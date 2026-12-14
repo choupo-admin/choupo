@@ -208,6 +208,7 @@ struct MixingMeta
 {
     std::string label;                  // "theta(NH4,Na)" / "psi(NH4,Na,Cl)"
     bool        hasT = false;
+    bool        hasSeries = false;      // the record carries a temperatureSeries list (C696 S2a-2E)
     double      Tmin = 0.0, Tmax = 0.0; // [K]
     double      Imax = std::nan("");    // [mol/kg]; NaN = not declared
     std::string reviewStatus;           // "" | interim | autoPromoted | ...
@@ -232,27 +233,33 @@ static std::map<std::string, const MixingMeta*>& mixingMetaInPlay()
 }
 
 static void noteMixingMeta(const std::string& kind, const std::string& name,
-                           const DictPtr& d)
+                           const DictPtr& d, bool hasSeries)
 {
     const bool hasValidity = d->found("validity");
     const bool hasProv     = d->found("provenance");
-    if (!hasValidity && !hasProv) return;
+    if (!hasValidity && !hasProv && !hasSeries) return;
     MixingMeta m;
     std::string ions = name;
     std::replace(ions.begin(), ions.end(), '-', ',');
     m.label = kind + "(" + ions + ")";
+    m.hasSeries = hasSeries;
+    const std::string rec = "Pitzer mixing record " + kind + "/" + name + ".dat";
+    //  The span has two homes (C696 S2a-2E): the top-level `validity { Tmin; Tmax; }`
+    //  (C570) and the pair records' `provenance.validity.temperature { min; max; }`.
+    //  Both present and different refuses; one end without the other refuses.
+    bool   haveTop = false, haveProvT = false;
+    double topLo = 0.0, topHi = 0.0, provLo = 0.0, provHi = 0.0;
     if (hasValidity)
     {
         const DictPtr v = d->subDict("validity");
         if (v->found("Tmin") != v->found("Tmax"))
-            throw std::runtime_error("Pitzer mixing record " + kind + "/" + name
-                + ".dat: `validity` declares one of Tmin / Tmax without the"
-                  " other -- a temperature span has two ends");
+            throw std::runtime_error(rec + ": `validity` declares one of Tmin / Tmax"
+                " without the other -- a temperature span has two ends");
         if (v->found("Tmin"))
         {
-            m.hasT = true;
-            m.Tmin = v->lookupScalar("Tmin");
-            m.Tmax = v->lookupScalar("Tmax");
+            haveTop = true;
+            topLo = v->lookupScalar("Tmin");
+            topHi = v->lookupScalar("Tmax");
         }
         if (v->found("ionicStrengthMax"))
             m.Imax = v->lookupScalar("ionicStrengthMax");
@@ -262,7 +269,40 @@ static void noteMixingMeta(const std::string& kind, const std::string& name,
         m.provenance   = d->subDict("provenance");
         m.reviewStatus = m.provenance->lookupWordOrDefault("reviewStatus", "");
         m.reviewReason = m.provenance->lookupWordOrDefault("reviewReason", "");
+        if (m.provenance->found("validity"))
+        {
+            const DictPtr pv = m.provenance->subDict("validity");
+            if (pv->found("temperature"))
+            {
+                const DictPtr t = pv->subDict("temperature");
+                if (t->found("min") != t->found("max"))
+                    throw std::runtime_error(rec + ": provenance.validity.temperature"
+                        " declares one of min / max without the other");
+                if (t->found("min"))
+                {
+                    haveProvT = true;
+                    provLo = t->lookupScalar("min", Dims::temperature);
+                    provHi = t->lookupScalar("max", Dims::temperature);
+                }
+            }
+        }
     }
+    if (haveTop && haveProvT
+        && (std::fabs(topLo - provLo) > 1e-9 || std::fabs(topHi - provHi) > 1e-9))
+        throw std::runtime_error(rec + ": the two declared temperature spans differ ("
+            + std::to_string(topLo) + "-" + std::to_string(topHi) + " K in `validity`, "
+            + std::to_string(provLo) + "-" + std::to_string(provHi)
+            + " K in provenance.validity.temperature) -- declare it once");
+    if (haveTop || haveProvT)
+    {
+        m.hasT = true;
+        m.Tmin = haveTop ? topLo : provLo;
+        m.Tmax = haveTop ? topHi : provHi;
+    }
+    if (hasSeries && !m.hasT)
+        throw std::runtime_error(rec + ": carries a temperatureSeries but declares no"
+            " temperature span (provenance { validity { temperature { min ..; max ..; } } })"
+            " -- a function of T without the window it was fitted for is a lie");
     if (!m.hasT && std::isnan(m.Imax)
         && m.reviewStatus != "autoPromoted" && m.reviewStatus != "interim")
         return;                                    // nothing this record would ever say
@@ -331,9 +371,13 @@ static void announceMixingUse(const MixingMeta& m, double T, double I)
         msg << (outT ? " and " : "used ") << "at I = " << I
             << " mol/kg, ABOVE the ionic strength of its evidence ("
             << m.Imax << " mol/kg)";
-    msg << " -- the value is extrapolated, still used; a Pitzer mixing term carries"
-           " no temperature dependence here, so it is the record's one value at"
-           " every T and I";
+    if (m.hasSeries)
+        msg << " -- its temperature function is used beyond the window it was fitted"
+               " for, so the term is extrapolated in T (still used)";
+    else
+        msg << " -- the value is extrapolated, still used; a Pitzer mixing term"
+               " without a temperatureSeries carries no temperature dependence, so"
+               " it is the record's one value at every T and I";
     //  echoUnderTrial = false (PO-02): a state a search visited is not the answer.
     if (log.addAnnouncedOnce(key, "validity", "warning", "Pitzer " + subject,
                              msg.str(), /*echoUnderTrial=*/false))
@@ -342,12 +386,25 @@ static void announceMixingUse(const MixingMeta& m, double T, double I)
                      " result is cited.\n";
 }
 
-static double mixingFileValue(const std::string& kind, const std::string& name)
+// A mixing value as the readers return it: the record's 25 C `value` and, when
+// the record carries a `temperatureSeries ( { basis ..; coefficient ..; } ... )`
+// list, its series (pointer into the per-file cache; null for a record without
+// one and for a case-local legacy entry or a fit's trial value).  at(T) is the
+// deviation form of the pair records: exactly `v` at 298.15 K.
+struct MixVal
 {
-    static std::map<std::string, double> cache;
+    double v = std::nan("");
+    const TemperatureSeries* series = nullptr;
+    double at(double T) const { return series ? v + series->delta(T) : v; }
+};
+
+static MixVal mixingFileValue(const std::string& kind, const std::string& name)
+{
+    struct Rec { MixVal mv; TemperatureSeries ts; };
+    static std::map<std::string, Rec> cache;
     const std::string key = kind + "/" + name;
     auto it = cache.find(key);
-    if (it != cache.end()) return it->second;
+    if (it != cache.end()) return it->second.mv;
 
     // ONE resolver (sealing redesign): case-local mirrored home
     // (constant/parameters/Pitzer/<kind>/<name>.dat) -> legacy snapshot ->
@@ -358,30 +415,49 @@ static double mixingFileValue(const std::string& kind, const std::string& name)
     // silently drops a present term.
     const fs::path tp = records::resolveRecord(
         std::string("parameters/Pitzer/") + kind + "/" + name + ".dat");
-    double v = std::nan("");
+    Rec rec;
     if (!tp.empty() && fs::exists(tp))
     {
         const DictPtr& d = parsedOnceHMW(tp);
-        v = d->lookupScalar("value");
-        if (kind == "theta" || kind == "psi") noteMixingMeta(kind, name, d);
+        rec.mv.v = d->lookupScalar("value");
+        const std::string who = "Pitzer mixing record " + kind + "/" + name
+                              + ".dat temperatureSeries";
+        bool hasSeries = false;
+        if (d->found("temperatureSeries"))
+        {
+            for (const auto& t : d->lookupDictList("temperatureSeries"))
+                rec.ts.add(t->lookupWord("basis"), t->lookupScalar("coefficient"),
+                           t->found("T0"), t->found("T0") ? t->lookupScalar("T0") : 0.0,
+                           who);
+            hasSeries = !rec.ts.empty();
+        }
+        noteMixingMeta(kind, name, d, hasSeries);
+        if (hasSeries)
+        {
+            const MixingMeta& m = mixingMetaByRecord().at(kind + "/" + name);
+            //  1/(T - 263) at 264 K is not an extrapolated number: a pole in or
+            //  within 5 K of the declared span refuses, naming record and term.
+            rec.ts.guardPoles(m.Tmin, m.Tmax, who);
+        }
     }
-    cache.emplace(key, v);
-    return v;
+    auto ins = cache.emplace(key, std::move(rec)).first;
+    if (!ins->second.ts.empty()) ins->second.mv.series = &ins->second.ts;
+    return ins->second.mv;
 }
 
 // theta_ij : order-independent (a,b) like-sign lookup.  Dual leg -- case-local
 // mixing.dat list (overlay, as before) then standards per-file.  Absent -> 0.
-double readTheta(const std::string& i, const std::string& j)
+MixVal readTheta(const std::string& i, const std::string& j)
 {
     if (activeMixingOverride)                  // a fit's trial value: never memoised
     {
         double trial = 0.0;
-        if (activeMixingOverride->findTheta(i, j, trial)) return trial;
+        if (activeMixingOverride->findTheta(i, j, trial)) return MixVal{trial, nullptr};
     }
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = i + "|" + j;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -392,13 +468,13 @@ double readTheta(const std::string& i, const std::string& j)
                 if (e->lookupWord("kind") != "theta") continue;
                 const std::string a = e->lookupWord("a"), b = e->lookupWord("b");
                 if ((a == i && b == j) || (a == j && b == i))
-                    return e->lookupScalar("theta");
+                    return MixVal{e->lookupScalar("theta"), nullptr};
             }
         }
-        double v = mixingFileValue("theta", i + "-" + j);
-        if (!std::isnan(v)) { noteMixingInPlay("theta", i + "-" + j, memoKey); return v; }
+        MixVal v = mixingFileValue("theta", i + "-" + j);
+        if (!std::isnan(v.v)) { noteMixingInPlay("theta", i + "-" + j, memoKey); return v; }
         v = mixingFileValue("theta", j + "-" + i);
-        if (std::isnan(v)) return 0.0;
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
         noteMixingInPlay("theta", j + "-" + i, memoKey);
         return v;
     }();
@@ -407,18 +483,18 @@ double readTheta(const std::string& i, const std::string& j)
 }
 
 // psi_ijk : (a,b) are the like-sign pair (order-independent), c the opposite ion.
-double readPsi(const std::string& like1, const std::string& like2,
+MixVal readPsi(const std::string& like1, const std::string& like2,
                const std::string& opp)
 {
     if (activeMixingOverride)                  // a fit's trial value: never memoised
     {
         double trial = 0.0;
-        if (activeMixingOverride->findPsi(like1, like2, opp, trial)) return trial;
+        if (activeMixingOverride->findPsi(like1, like2, opp, trial)) return MixVal{trial, nullptr};
     }
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = like1 + "|" + like2 + "|" + opp;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -431,15 +507,15 @@ double readPsi(const std::string& like1, const std::string& like2,
                                   c = e->lookupWord("c");
                 if (c != opp) continue;
                 if ((a == like1 && b == like2) || (a == like2 && b == like1))
-                    return e->lookupScalar("psi");
+                    return MixVal{e->lookupScalar("psi"), nullptr};
             }
         }
         const std::string n1 = like1 + "-" + like2 + "-" + opp;
         const std::string n2 = like2 + "-" + like1 + "-" + opp;
-        double v = mixingFileValue("psi", n1);
-        if (!std::isnan(v)) { noteMixingInPlay("psi", n1, memoKey); return v; }
+        MixVal v = mixingFileValue("psi", n1);
+        if (!std::isnan(v.v)) { noteMixingInPlay("psi", n1, memoKey); return v; }
         v = mixingFileValue("psi", n2);
-        if (std::isnan(v)) return 0.0;
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
         noteMixingInPlay("psi", n2, memoKey);
         return v;
     }();
@@ -451,12 +527,12 @@ double readPsi(const std::string& like1, const std::string& like2,
 // lambda_n,ion : a neutral solute n (by species KEY, e.g. CO2aq) with one ION.
 //   Enters the neutral's ln gamma (2 sum_ion m_ion lambda) and the ion's own
 //   ln gamma (2 m_n lambda) -- the CO2-brine salting-out.  Absent -> 0.
-double readLambda(const std::string& n, const std::string& ion)
+MixVal readLambda(const std::string& n, const std::string& ion)
 {
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = n + "|" + ion;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -466,11 +542,13 @@ double readLambda(const std::string& n, const std::string& ion)
             {
                 if (e->lookupWord("kind") != "lambda") continue;
                 if (e->lookupWord("n") == n && e->lookupWord("ion") == ion)
-                    return e->lookupScalar("lambda");
+                    return MixVal{e->lookupScalar("lambda"), nullptr};
             }
         }
-        const double v = mixingFileValue("lambda", n + "-" + ion);
-        return std::isnan(v) ? 0.0 : v;
+        const MixVal v = mixingFileValue("lambda", n + "-" + ion);
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
+        noteMixingInPlay("lambda", n + "-" + ion, memoKey);
+        return v;
     }();
     memo.emplace(memoKey, memoVal);
     return memoVal;
@@ -479,13 +557,13 @@ double readLambda(const std::string& n, const std::string& ion)
 // zeta_n,c,a : the neutral-cation-anion triplet (n by key, c a cation, a an
 //   anion).  Enters the neutral's ln gamma (sum_c sum_a m_c m_a zeta) and the
 //   symmetric ion legs.  Absent -> 0.
-double readZeta(const std::string& n, const std::string& cation,
+MixVal readZeta(const std::string& n, const std::string& cation,
                 const std::string& anion)
 {
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = n + "|" + cation + "|" + anion;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -496,11 +574,13 @@ double readZeta(const std::string& n, const std::string& cation,
                 if (e->lookupWord("kind") != "zeta") continue;
                 if (e->lookupWord("n") == n && e->lookupWord("c") == cation
                     && e->lookupWord("a") == anion)
-                    return e->lookupScalar("zeta");
+                    return MixVal{e->lookupScalar("zeta"), nullptr};
             }
         }
-        const double v = mixingFileValue("zeta", n + "-" + cation + "-" + anion);
-        return std::isnan(v) ? 0.0 : v;
+        const MixVal v = mixingFileValue("zeta", n + "-" + cation + "-" + anion);
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
+        noteMixingInPlay("zeta", n + "-" + cation + "-" + anion, memoKey);
+        return v;
     }();
     memo.emplace(memoKey, memoVal);
     return memoVal;
@@ -633,7 +713,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (i < j ? i * nT + j : j * nT + i);
         if (!tab.thetaSet[k])
         {
-            tab.theta[k] = readTheta(st.name[i], st.name[j]);
+            tab.theta[k] = readTheta(st.name[i], st.name[j]).at(T);
             tab.thetaSet[k] = 1;
         }
         return tab.theta[k];
@@ -643,7 +723,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (l1 < l2 ? l1 * nT + l2 : l2 * nT + l1) * nT + opp;
         if (!tab.psiSet[k])
         {
-            tab.psi[k] = readPsi(st.name[l1], st.name[l2], st.name[opp]);
+            tab.psi[k] = readPsi(st.name[l1], st.name[l2], st.name[opp]).at(T);
             tab.psiSet[k] = 1;
         }
         return tab.psi[k];
@@ -657,7 +737,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = nu * nT + ion;
         if (!tab.lambdaSet[k])
         {
-            tab.lambda[k] = readLambda(st.name[nu], st.name[ion]);
+            tab.lambda[k] = readLambda(st.name[nu], st.name[ion]).at(T);
             tab.lambdaSet[k] = 1;
         }
         return tab.lambda[k];
@@ -667,7 +747,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (nu * nT + c) * nT + a;
         if (!tab.zetaSet[k])
         {
-            tab.zeta[k] = readZeta(st.name[nu], st.name[c], st.name[a]);
+            tab.zeta[k] = readZeta(st.name[nu], st.name[c], st.name[a]).at(T);
             tab.zetaSet[k] = 1;
         }
         return tab.zeta[k];
@@ -978,6 +1058,31 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         };
         walk(cats, ans);
         walk(ans, cats);
+        //  Neutral legs (C696 S2a-2E): each neutral present with each ion, and
+        //  with each cation-anion pair present.
+        for (std::size_t ni : neus)
+        {
+            if (!(st.molality[ni] > 0.0)) continue;
+            const std::string& nn = st.name[ni];
+            for (const std::vector<std::size_t>* g : {&cats, &ans})
+                for (std::size_t io : *g)
+                {
+                    if (!(st.molality[io] > 0.0)) continue;
+                    const std::string k = "lambda:" + nn + "|" + st.name[io];
+                    note(k, k);
+                }
+            for (std::size_t ci : cats)
+            {
+                if (!(st.molality[ci] > 0.0)) continue;
+                for (std::size_t ai : ans)
+                {
+                    if (!(st.molality[ai] > 0.0)) continue;
+                    const std::string k = "zeta:" + nn + "|" + st.name[ci] + "|"
+                                        + st.name[ai];
+                    note(k, k);
+                }
+            }
+        }
     }
 
     return r;
@@ -1091,16 +1196,28 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         }
     if (nBin == 0) os << "      (none tabulated -- long-range DH term only)\n";
 
+    //  A mixing term with a temperatureSeries prints its value AT T beside the
+    //  25 C record value (the function in play, not only its constant).
+    auto atT = [&](const MixVal& mv) -> std::string
+    {
+        if (!mv.series) return std::string();
+        std::ostringstream o;
+        o.precision(15);
+        o << "   [temperatureSeries: " << mv.at(st.T) << " at T = " << st.T << " K]";
+        return o.str();
+    };
+
     // ternaries: theta (like-sign mixing) + psi (triplets), non-zero only
     auto listTheta = [&](const std::vector<std::string>& g, const char* tag)
     {
         for (std::size_t i = 0; i < g.size(); ++i)
             for (std::size_t j = i + 1; j < g.size(); ++j)
             {
-                const double th = readTheta(g[i], g[j]);
+                const MixVal mv = readTheta(g[i], g[j]);
+                const double th = mv.v;
                 if (th != 0.0)
                     os << "      theta(" << tag << ") " << g[i] << "-" << g[j]
-                       << " = " << th << "\n";
+                       << " = " << th << atT(mv) << "\n";
             }
     };
     os << "    ternary theta (theta + E_theta(I) higher-order electrostatic "
@@ -1115,11 +1232,12 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
             for (std::size_t j = i + 1; j < g.size(); ++j)
                 for (const auto& o : opp)
                 {
-                    const double ps = readPsi(g[i], g[j], o);
+                    const MixVal mv = readPsi(g[i], g[j], o);
+                    const double ps = mv.v;
                     if (ps != 0.0)
                     {
                         os << "      psi(" << tag << ") " << g[i] << "-" << g[j]
-                           << "-" << o << " = " << ps << "\n";
+                           << "-" << o << " = " << ps << atT(mv) << "\n";
                         ++nPsi;
                     }
                 }
@@ -1136,19 +1254,22 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         {
             for (const auto& c : cats)
             {
-                const double l = readLambda(n, c);
-                if (l != 0.0) { os << "      lambda " << n << "-" << c << " = " << l << "\n"; ++nNeu; }
+                const MixVal mv = readLambda(n, c);
+                const double l = mv.v;
+                if (l != 0.0) { os << "      lambda " << n << "-" << c << " = " << l << atT(mv) << "\n"; ++nNeu; }
             }
             for (const auto& a : ans)
             {
-                const double l = readLambda(n, a);
-                if (l != 0.0) { os << "      lambda " << n << "-" << a << " = " << l << "\n"; ++nNeu; }
+                const MixVal mv = readLambda(n, a);
+                const double l = mv.v;
+                if (l != 0.0) { os << "      lambda " << n << "-" << a << " = " << l << atT(mv) << "\n"; ++nNeu; }
             }
             for (const auto& c : cats)
                 for (const auto& a : ans)
                 {
-                    const double zt = readZeta(n, c, a);
-                    if (zt != 0.0) { os << "      zeta " << n << "-" << c << "-" << a << " = " << zt << "\n"; ++nNeu; }
+                    const MixVal mv = readZeta(n, c, a);
+                    const double zt = mv.v;
+                    if (zt != 0.0) { os << "      zeta " << n << "-" << c << "-" << a << " = " << zt << atT(mv) << "\n"; ++nNeu; }
                 }
         }
         if (nNeu == 0) os << "      (none non-zero for the present neutral(s))\n";

@@ -78,9 +78,14 @@ Description
     single-salt kernel uses (Pair::applyT in PitzerHMW.cpp: the declared
     linear slots or the Silvester-Pitzer 1977 eqs 30-32, a deviation that
     vanishes at 298.15 K; a pair record declaring neither keeps its 25 C
-    values).  The mixing terms theta, psi, lambda and zeta carry NO
-    temperature dependence: they are the 25 C values at every T -- the
-    deferral that remains.
+    values).  The mixing terms theta, psi, lambda and zeta are the
+    25 C `value` at every T unless their record carries a
+    `temperatureSeries ( { basis <word>; coefficient <c>; } ... )` list, the
+    pair records' deviation form: value(T) = value + sum c [phi(T) - phi(298.15)],
+    exactly `value` at 298.15 K, one implementation (PitzerTemperatureSeries.H).
+    A record with a series must declare its span in provenance.validity
+    .temperature; a pole within 5 K of it refuses.  A fit's trial theta / psi
+    replaces the whole term at every T.
 
     MIXING RECORDS MAY DECLARE THEIR EVIDENCE (C570 S1).  A theta or psi
     record may carry two OPTIONAL blocks, read here and moving no number:

@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  pitzer_tseries_mixing_identity
+  IDENTITY of the temperature series on the Pitzer MIXING terms (C696 S2a-2E).
+
+  A mixing record (theta, psi, lambda, zeta) may carry
+      temperatureSeries ( { basis <word>; coefficient <c>; [T0 <K>;] } ... );
+  and its value is  value(T) = value + sum_k c_k [phi_k(T) - phi_k(298.15)],
+  the pair records' deviation form, ONE evaluator (PitzerTemperatureSeries.H).
+
+  The case ships four CASE-LOCAL records, K-Na theta, K-Na-Cl psi, CO2aq-Na lambda and
+  CO2aq-Na-SO4 zeta, each with an ILLUSTRATIVE series (not a fit), span 278.15-358.15 K.
+  Brine: Na 1.0, K 0.5, Cl 0.9, SO4 0.3 mol/kg with CO2aq 0.1 mol/kg, at 298.15 K and
+  at 323.15 K.  The parameter dump (verbosity 3) prints each term's value AT T.
+
+  THE HAND SUMS (printed value at T = value + delta, delta by longhand):
+      theta(K,Na)       T 1.5e-4, invT 2.0              delta(323.15) =  0.0032310434110040948   value -0.0087689565889959055
+      psi(K,Na,Cl)      T2 2.0e-8, lnT 4.0e-3           delta(323.15) =  0.00063272958455915884  value -0.0011672704154408412
+      lambda(CO2aq,Na)  T 3.0e-4, invT0minusT 1.0e-3 (T0 380 K)
+                                                        delta(323.15) =  0.0075053726785327644  value  0.092505372678532774
+      zeta(CO2aq,Na,SO4) invTminusT0 2.0e-3 (T0 263 K), T3 1.0e-10
+                                                        delta(323.15) =  0.00070051749729637357  value -0.014299482502703626
+  At 298.15 K every printed value is bit-equal to `value` (the deviation is exactly 0).
+  The ln gamma of every ion moves by the longhand of that one term, e.g. for the
+  theta: 2 m_Na dtheta on K, 2 m_K dtheta on Na (plus the Z-sum terms), verified at
+  fixed molalities against the same brine with the series removed: every ion and the
+  neutral agree with the longhand to 2e-16 (build evidence, C696 S2a-2E).
+
+  Poles: a pole within 5 K of the declared span refuses by record and term.
+  Theory Guide: sec:pitzer-temperature-forms.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        mix_29815;
+        type        speciate;
+        temperature 298.15;
+        analyticalTotals      { Na 1.0 mol/kg;  K 0.5 mol/kg;  Cl 0.9 mol/kg;  SO4 0.3 mol/kg;  CO2aq 0.1 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na K Cl SO4 CO2aq );
+        output      { file mix_29815.csv; }
+    }
+    {
+        name        mix_32315;
+        type        speciate;
+        temperature 323.15;
+        analyticalTotals      { Na 1.0 mol/kg;  K 0.5 mol/kg;  Cl 0.9 mol/kg;  SO4 0.3 mol/kg;  CO2aq 0.1 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na K Cl SO4 CO2aq );
+        output      { file mix_32315.csv; }
+    }
+);

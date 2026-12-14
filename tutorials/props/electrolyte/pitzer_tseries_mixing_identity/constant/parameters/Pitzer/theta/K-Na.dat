@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer mixing term theta(K,Na) WITH A TEMPERATURE SERIES (case-local, identity case).
+  Role: the 25 C value plus a deviation series, value(T) = value + sum c [phi(T) - phi(298.15)];
+  exactly `value` at 298.15 K.  The coefficients are ILLUSTRATIVE (they exercise the
+  grammar and the arithmetic), not a fit of any measurement.
+  Source: none -- constructed for the identity case pitzer_tseries_mixing_identity;
+  the 25 C value is the catalogue's own.
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind theta;
+a K;
+b Na;
+value -0.012;
+temperatureSeries
+(
+    { basis T; coefficient 0.00015; }
+    { basis invT; coefficient 2.0; }
+);
+source "constructed for the identity case pitzer_tseries_mixing_identity (illustrative coefficients, not a fit)";
+
+provenance
+{
+    origin        constructed;
+    source        "constructed for the identity case pitzer_tseries_mixing_identity";
+    method        "illustrative series; the case checks the arithmetic, not the physics";
+    fitBasis      inSample;
+    validity
+    {
+        temperature { min 278.15 K; max 358.15 K; }
+        note        "illustrative window for the identity case";
+    }
+}
