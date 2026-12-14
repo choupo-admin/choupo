@@ -148,6 +148,42 @@ export const UF_STEPS: readonly LessonStep[] = [
     ],
     note: "For N tending to infinity the total-time optimum tends to c_g/e, the optimum of the washing alone.  It needs N above one.",
   },
+  {
+    n: 5,
+    title: "The plant: area, time and the washout curve",
+    body: "At the scale of the industrial problem the same two stages fix the membrane area.  The polymer mass \\(m\\) "
+      + "of the batch is constant; the volume falls as the permeate leaves, so the concentration stage is an integral "
+      + "of the gel flux over the rising concentration, and the washing at constant volume takes \\(N\\) times the "
+      + "retained volume at the flux of \\(C_D\\).  Given the time allowed, the area follows; a margin is then "
+      + "added.  During the washing the salt falls as \\(\\exp[-(1-R_s)n]\\) with the diavolumes \\(n\\) already "
+      + "used.  The polymer that passes the membrane, if its rejection is below one, is lost in both stages.",
+    formula: String.raw`A = \frac{m}{k\,t}\left[\int_{C_0}^{C_D}\frac{dC}{C^2\ln(c_g/C)} + \frac{N}{C_D\ln(c_g/C_D)}\right]`,
+    derivation: [
+      { step: "The volume is \\(V = m/C\\) and leaves at the flux times the area, with the gel flux at the bulk concentration.",
+        eq: String.raw`-\frac{dV}{dt} = A\,k\ln\frac{c_g}{C} \;\Rightarrow\; dt = \frac{m}{A k}\,\frac{dC}{C^2 \ln(c_g/C)}` },
+      { step: "The washing runs at the volume \\(V_r = m/C_D\\) and the flux of \\(C_D\\) for \\(N V_r\\) of diafiltrate.",
+        eq: String.raw`t_\mathrm{DF} = \frac{N V_r}{A k \ln(c_g/C_D)}` },
+      { step: "Add the two times, set the total to the time allowed \\(t\\) and solve for the area.",
+        eq: String.raw`A = \frac{m}{k\,t}\left[\int_{C_0}^{C_D}\frac{dC}{C^2\ln(c_g/C)} + \frac{N}{C_D\ln(c_g/C_D)}\right]` },
+      { step: "Polymer lost for a rejection \\(R\\) over a concentration by the factor \\(\\mathrm{VCF}\\) and \\(N\\) diavolumes.",
+        eq: String.raw`1 - \exp\left[(R-1)\left(\ln \mathrm{VCF} + N\right)\right]` },
+    ],
+    where: [
+      { sym: "A", means: "Membrane area needed for the time allowed.", unit: "m2" },
+      { sym: "m", means: "Mass of the retained polymer in the batch.", unit: "g" },
+      { sym: "k", means: "Mass-transfer coefficient of the film, as a velocity.", unit: "L/(m2 h)" },
+      { sym: "t", means: "Time allowed for the two stages.", unit: "h" },
+      { sym: "C_0", means: "Initial concentration of the polymer.", unit: "g/L" },
+      { sym: "C_D", means: "Concentration at which the washing begins.", unit: "g/L" },
+      { sym: "c_g", means: "Gel concentration of the polymer at the wall.", unit: "g/L" },
+      { sym: "N", means: "Number of diavolumes of washing." },
+      { sym: "t_\\mathrm{DF}", means: "Time of the washing stage.", unit: "h" },
+      { sym: "V_r", means: "Volume of the retentate at the end of the concentration.", unit: "L" },
+      { sym: "R", means: "Rejection of the polymer by the membrane." },
+      { sym: "\\mathrm{VCF}", means: "Volume concentration factor, the ratio of the final concentration to the initial one." },
+    ],
+    note: "The page integrates the gel law itself; the engine's batch run of the two stages is not in the tree yet.  Nothing here is a measurement.",
+  },
 ];
 
 export const UF_LIMITS: readonly { id: string; title: string; body: string }[] = [

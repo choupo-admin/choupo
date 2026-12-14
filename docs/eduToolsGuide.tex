@@ -1423,7 +1423,22 @@ plateau against $\ln C$, $F=CJ_v$ against $C$), overlays the two student groups'
 headers, and gives four problems with worked solutions.  The concentration to stop at is shown by three readings side by side, each with the
 quantity it minimises: the exact parabola of the protocol, $c_g/e$, and the minimum of the total time $C^*=c_g\exp[-N/(N-1)]$, derived in the
 page and in Section~\ref{sec:uf-gel-plateau}.  The numbers are a recorded run, not computed in the browser, and the page says so; the membrane
+is a declared one, not a measured one.  Four problems in the bench part; no multiple choice.
 is a declared one, not a measured one.  Four problems; no multiple choice.
+
+The chapter's last part is the plant room, the same operation at the scale of the industrial problem (1000\,L at 5\,g/L, salt from
+1000 to 20\,ppm, 8\,h, a 20\,\% margin on the area; the course's inputs, marked as assumptions).  The concentration to wash at depends on
+the washing and on the initial concentration: $C^*=c_g\exp[-N/(N-1)]$ when $C_0<C^*$, otherwise the batch is not concentrated, with
+$N=\ln(c_{s,0}/c_{s,f})/(1-R_s)$; for $k=12.2$\,L/(m$^2$\,h) and $c_g=300$\,g/L it is $40.6$, $78.2$ and $98.7$\,g/L at $N=2$, $3.9$ and $10$, and
+$c_g/e=110$\,g/L only as $N\to\infty$.  The page gives the area $A=(m/kt)[\int_{C_0}^{C_D}dC/(C^2\ln(c_g/C))+N/(C_D\ln(c_g/C_D))]$ for the report's
+route ($5.07$\,m$^2$) beside that of the total-time optimum, the time of each stage, $V(t)$, $C(t)$, $J_v(t)$, the salt washout curve for the
+hypothetical rejections $0$, $0.2$, $0.3$ and $0.6$, the total time against $C_D$ at the built area, and the sensitivity of the area to $R_s$.
+A cost sheet takes every factor from the reader (equipment $C_\mathrm{ref}(A/A_\mathrm{ref})^n$, membranes, pump energy $Q_fP_f/\eta$, diafiltrate,
+labour), offers none by default, and reports the dominant part, the cost per kilogram and the area at which equipment equals membranes.  Problems
+5 to 11 (diavolumes and washout, area, total time, sensitivity to $R_s$, polymer loss $1-\exp[(R-1)(\ln\mathrm{VCF}+N)]$, the cost sheet, the limits
+at scale) have worked solutions.  Every plant number is the page's integration of the gel law on the case's $k$ and $c_g$, marked \emph{page}; the
+engine's own batch run of the two stages (\code{batchDiafilter} with the gel law) is not in the tree yet and is the number to set beside them
+when it lands.
 
 \subsection*{Dimensional analysis and the form of engineering correlations \quad(\code{tool=correlation-simplicity})}\label{sec:edu-correlation-simplicity}
 A handbook chapter on why engineering correlations are simple.  The Buckingham Pi theorem reduces $n$ variables of rank $r$ to $n-r$
