@@ -2084,6 +2084,75 @@ WHAT IS VERIFIED AND WHAT IS NOT. Verified (check\_diafiltration): the DSPM-DE p
 \goldmore{41}
 \end{tutgolden}
 
+\clearpage
+\tutentry{diafilter04\_peg\_nacl\_concentrate\_wash}{tutorials/batch/membrane/diafilter04\_peg\_nacl\_concentrate\_wash}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (retentate) at (0.0,-0.0) {\textbf{retentate}\\[-1pt]{\tiny batchDiafilter}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm): stage 1, concentration on the gel law to C$\ast$}
+\begin{tutnarrative}
+/ system/flowsheetDict -- the module, its law and where each number comes from are in the case README. Every value below is the one of steady/membranes/membrane29\_labstak\_m20\_peg\_nacl (same membrane record, same k\_film, same c\_gel, same sieving) except the area and the pressure.
+
+\end{tutnarrative}
+\tutreadme{The industrial problem of the ultrafiltration laboratory (C702): 1000 L of PEG 20 000 at 5 g/L with NaCl at 1000 ppm, a product with NaCl at most 20 ppm and PEG as concentrated as the process allows. Stage 1 (this case) concentrates on the gel law to C$\ast$ = c\_g/e; stage 2 is the sibling case diafilter04b\_peg\_nacl\_wash (constant-volume wash). The pair is read as one process.}
+\tutreadme{The charge (0/internalStates/retentate) is 1000 L nominal: water 55.1123 kmol, NaCl 0.017112 kmol (1 g/L), PEG 2.5e-4 kmol (5 g/L). The unit's own density gives V0 = 0.99973 m3.}
+\tutreadme{batchDiafilter has one mode per unit (concentration or constantVolume) and no run-time parameter (setOperationParameter is not overridden), so one unit cannot switch from the first to the second. A recipe transfer into a second unit was built and tried: the receiving unit filters (and makes up solvent) from t = 0, so its permeated volume, diavolumes and recoveries count five hours of idle pure-water permeation. The two stages are therefore TWO cases: stage 2's 0/internalStates/retentate is the final state of this case's trajectory.csv (last row), copied with its digits. The hand-over is not a transcription of a different number: totalMoles and mole fractions are those moles, and the volume is the one the unit prints here. Engine gap, for the architect: a mode change by recipe (setParameter) in batchDiafilter would make this one case.}
+\tutreadme{Mass 3.6e-15, worst element 3.7e-15 (H, O for water; Na, Cl for NaCl; C for PEG, zero), all far inside 1e-9.}
+\tutreadme{With J = k ln(c\_g/C), C = m/V, m = 5000 g, from V0 to V\_r = m/(c\_g/e) (Simpson, 20 000 intervals):}
+\tutreadme{$\ast$ V\_r 45.30 L; the engine ends at 45.30 L (V\_final\_m3 0.0453022), C = 110.37 g/L. $\ast$ VCF 22.07; engine 22.068. $\ast$ t\_conc with V0 = 0.99973 m3 (the unit's volume): 18 487.6 s (5.1354 h); engine run, C$\ast$ reached at 18 487 s (5.1353 h); the case is ended there. With V0 = 1 m3 exactly the quadrature gives 18 491.4 s (5.1365 h), the 5.14 h of the report. $\ast$ J at the end: engine 12.1993 L/(m2 h); hand k ln(e) = 12.2.}
+\begin{tutgolden}
+\goldrow{kpi}{campaign}{element\_C\_closure\_rel}{0}
+\goldrow{kpi}{campaign}{element\_Cl\_closure\_rel}{2.43305443482e-15}
+\goldrow{kpi}{campaign}{element\_H\_closure\_rel}{3.72350808783e-15}
+\goldrow{kpi}{campaign}{element\_Na\_closure\_rel}{2.43305443482e-15}
+\goldrow{kpi}{campaign}{element\_O\_closure\_rel}{3.73116066345e-15}
+\goldrow{kpi}{campaign}{element\_worst\_closure\_rel}{3.73116066345e-15}
+\goldrow{kpi}{campaign}{energy\_balance\_available}{0}
+\goldrow{kpi}{campaign}{energy\_records\_invalid}{0}
+\goldrow{kpi}{campaign}{energy\_records\_valid}{0}
+\goldrow{kpi}{campaign}{mass\_closure\_rel}{3.64217193925e-15}
+\goldrow{kpi}{campaign}{mass\_kg\_external\_out}{953.586521677}
+\goldrow{kpi}{campaign}{mass\_kg\_final}{45.2622058874}
+\goldrow{kpi}{campaign}{mass\_kg\_initial}{998.848727564}
+\goldrow{kpi}{campaign}{mass\_residual\_kg}{3.63797880709e-12}
+\goldmore{39}
+\end{tutgolden}
+
+\clearpage
+\tutentry{diafilter04b\_peg\_nacl\_wash}{tutorials/batch/membrane/diafilter04b\_peg\_nacl\_wash}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (retentate) at (0.0,-0.0) {\textbf{retentate}\\[-1pt]{\tiny batchDiafilter}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{stage 2 of the 1000 L PEG 20 000 + NaCl problem: constant-volume wash of the concentrate of diafilter04 to 20 ppm of salt}
+\begin{tutnarrative}
+/ system/flowsheetDict -- the module, its law and where each number comes from are in the case README. Every value below is the one of steady/membranes/membrane29\_labstak\_m20\_peg\_nacl (same membrane record, same k\_film, same c\_gel, same sieving) except the area and the pressure.
+
+\end{tutnarrative}
+\tutreadme{Initial state: the final state of diafilter04\_peg\_nacl\_concentrate\_wash (see its README for the chaining). Same membrane, same k\_film, c\_gel, sieving and area (declared once, in the stage-1 README). mode constantVolume: make-up water at the permeate rate, volume held.}
+\tutreadme{$\ast$ Run until the NaCl mass fraction reaches 20 ppm: 10 363 s = 2.879 h (the case ends there; 10 320 s gives 20.32 ppm, 10 380 s gives 19.87 ppm). $\ast$ Diavolumes 3.931; diafiltration volume 174.9 L (V\_permeated), made up as the named inlet (mass\_kg\_amend\_in 177.9 kg). $\ast$ washoutActual\_NaCl 0.019902 against washoutIdeal\_NaCl 0.019917: the hand law exp(-(1-R)N) holds to 0.07 \%. $\ast$ Closures: mass 2.7e-14, worst element 2.7e-14 (inside 1e-9); volume constant.}
+\tutreadme{N = ln(50)/(1 - R\_s). With the declared sieving 0.99 (R\_s = 0.01) the hand time is N V\_r/(A k) = 2.893 h (V\_r 45.30 L, J = 12.2 LMH). The engine takes 2.879 h (-0.5 \%). The cause is traced to two engine numbers: the observed rejection is 0.00377, not 0.01 (the engine's own R\_obs\_NaCl; its origin was not isolated here), so N is 3.931 instead of 3.952; and the two stages see different volumes (stage 1 closes its volume on the density of the INITIAL holdup, 45.30 L; stage 2 prices the density of the concentrate, 44.49 L, so C is 112.4 g/L and J 11.98 L/(m2 h)); the volume ratio and the flux ratio cancel (44.49/11.98 = 3.714; 45.30/12.2 = 3.713). Total process time: 5.135 h + 2.879 h = 8.01 h against the limit of 8 h.}
+\begin{tutgolden}
+\goldrow{kpi}{campaign}{element\_C\_closure\_rel}{0}
+\goldrow{kpi}{campaign}{element\_Cl\_closure\_rel}{5.43389709162e-15}
+\goldrow{kpi}{campaign}{element\_H\_closure\_rel}{2.721509292e-14}
+\goldrow{kpi}{campaign}{element\_Na\_closure\_rel}{5.43389709162e-15}
+\goldrow{kpi}{campaign}{element\_O\_closure\_rel}{2.74678140075e-14}
+\goldrow{kpi}{campaign}{element\_worst\_closure\_rel}{2.74678140075e-14}
+\goldrow{kpi}{campaign}{energy\_balance\_available}{0}
+\goldrow{kpi}{campaign}{energy\_records\_invalid}{0}
+\goldrow{kpi}{campaign}{energy\_records\_valid}{0}
+\goldrow{kpi}{campaign}{mass\_closure\_rel}{2.69969065397e-14}
+\goldrow{kpi}{campaign}{mass\_kg\_amend\_in}{177.926417242}
+\goldrow{kpi}{campaign}{mass\_kg\_amend\_out}{0}
+\goldrow{kpi}{campaign}{mass\_kg\_external\_out}{177.926417242}
+\goldrow{kpi}{campaign}{mass\_kg\_final}{45.2622058833}
+\goldmore{50}
+\end{tutgolden}
+
 \subsection{plant}
 \grouptheory{plant}
 \clearpage

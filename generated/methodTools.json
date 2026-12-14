@@ -432,6 +432,7 @@
         "thermometer-trust",
         "what-is-entropy",
         "thermo-experiments",
+        "rankine-cycle",
         "two-roots",
         "pcsaft-theory",
         "how-many-phases",
@@ -453,6 +454,9 @@
         "syngas",
         "bjerrum",
         "electrolyte-models",
+        "electrolyte-engineering",
+        "electrolyte-parameter-sets",
+        "electrolyte-temperature",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -852,12 +856,6 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
-          "tool": "electrolyte-models",
-          "label": "Activity models",
-          "why": "Davies, Pitzer and eNRTL against measured activities",
-          "href": "/app/?workspace=methods&tool=electrolyte-models"
-        },
-        {
           "tool": "salt-mixing",
           "label": "Salt solubility",
           "why": "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.",
@@ -868,6 +866,38 @@
           "label": "Volatile weak electrolytes",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper.",
           "href": "/app/?workspace=methods&tool=sour-water"
+        }
+      ]
+    },
+    {
+      "id": "electrolyte-model-choice",
+      "title": "Electrolyte activity models",
+      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "href": "/app/?workspace=methods&family=electrolyte-model-choice",
+      "steps": [
+        {
+          "tool": "electrolyte-models",
+          "label": "Equations and the 25 °C tables",
+          "why": "Davies, Pitzer and eNRTL against measured activities",
+          "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         }
       ]
     },
@@ -1578,8 +1608,8 @@
       ]
     }
   ],
-  "liveTools": 134,
-  "registryTools": 134,
+  "liveTools": 138,
+  "registryTools": 138,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1594,6 +1624,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=thermodynamic-system"
+    },
+    {
+      "id": "rankine-cycle",
+      "label": "Electricity from heat: the steam cycle",
+      "blurb": "Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=rankine-cycle"
     },
     {
       "id": "thermo-experiments",
@@ -2034,6 +2078,51 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=electrolyte-models"
+    },
+    {
+      "id": "electrolyte-engineering",
+      "label": "Engineering family of electrolyte activity models",
+      "blurb": "Bromley and Meissner beside Pitzer: one parameter per salt.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+    },
+    {
+      "id": "electrolyte-temperature",
+      "label": "Temperature dependence of electrolyte models",
+      "blurb": "Where an electrolyte model's temperature dependence comes from.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+    },
+    {
+      "id": "electrolyte-parameter-sets",
+      "label": "Parameter sets and solubility",
+      "blurb": "Why ion pairs, coefficients and solubility constants are one parameter set.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "An attraction between two ions written as an ion pair or as a virial coefficient, and the parameter set that declares which; the solubility of gypsum at 25 °C on three states of the Pitzer records and on Davies, run by the engine from pure water to 6 mol/kg of NaCl; the lists a record declares (complexes, solid phases fitted with it) read from the catalogue; one solid with one saturation index.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
     },
     {
       "id": "mccabe",
@@ -2812,7 +2901,7 @@
       "blurb": "Ultrafiltration bench: tables, plateau and optimum concentration.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)).",
+      "teaches": "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
       "origins": [
         "engine",
         "page",

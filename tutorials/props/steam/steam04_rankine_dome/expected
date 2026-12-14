@@ -1,0 +1,12 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    dome                   n_points         120                1e-4
+diag    dome                   psat_from_Pa     611.657000011      1e-4
+diag    dome                   psat_to_Pa       22051673.3133      1e-4
+diag    boiler                 Tsat_K           568.159121229      1e-4
+diag    boiler                 n_points         117                1e-4
+diag    plateau                n_points         2                  1e-4
+diag    plateau                psat_from_Pa     7999999.97373      1e-4
+diag    plateau                psat_to_Pa       8000000.0883       1e-4

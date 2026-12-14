@@ -2947,6 +2947,60 @@
         }
       ]
     },
+    "electrolyte-engineering": {
+      "references": [
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "The evaluated NaCl and KCl tables (Tables 16 and 28) the page compares every model with.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Goldberg, R. N.; Nuttall, R. L. (1978). Evaluated activity and osmotic coefficients for aqueous solutions: The alkaline earth metal halides. J. Phys. Chem. Ref. Data 7(1), 263–310.",
+          "doi": "10.1063/1.555569",
+          "note": "The evaluated CaCl2 table (Table 20).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555569: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Goldberg, R. N. (1981). Evaluated activity and osmotic coefficients for aqueous solutions: thirty-six uni-bivalent electrolytes. J. Phys. Chem. Ref. Data 10(3), 671–764.",
+          "doi": "10.1063/1.555646",
+          "note": "The evaluated Na2SO4 table.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555646: title, container, volume, pages and year matched (electrolyte-engineering EduTool)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Bromley, L. A. (1973). Thermodynamic properties of strong electrolytes in aqueous solutions. AIChE Journal 19(2), 313–320.",
+          "doi": "10.1002/aic.690190216",
+          "note": "Equation (4), one parameter B per salt, and the ion additivity of B.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690190216: author, title, container, volume, pages and year matched (electrolyte-engineering EduTool)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Meissner, H. P. (1980). Prediction of Activity Coefficients of Strong Electrolytes in Aqueous Systems. In Thermodynamics of Aqueous Systems with Industrial Applications, ACS Symposium Series 133, 495–511.",
+          "doi": "10.1021/bk-1980-0133.ch025",
+          "note": "The reduced activity coefficient and the one-parameter curve q (equations 4 to 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/bk-1980-0133.ch025: author, title, container, pages and year matched (electrolyte-engineering EduTool)",
+            "date": "2026-12-14"
+          }
+        }
+      ]
+    },
     "batch-adsorption": {
       "references": [
         {
@@ -5366,6 +5420,67 @@
         }
       ]
     },
+    "rankine-cycle": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the steady-flow energy balance, the entropy balance and the Rankine cycle; cited as the place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read) (record carried to rankine-cycle, C675 R4, 2026-12-14: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "A graduate textbook on entropy generation and the mean temperature of heat addition; cited as the place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read (record carried to thermodynamic-system, C674, 2026-12-12) (record carried to rankine-cycle, C675 R4, 2026-12-14)",
+            "date": "2026-12-05"
+          }
+        },
+        {
+          "text": "Wagner, W.; Cooper, J. R.; Dittmann, A.; Kijima, J.; Kretzschmar, H.-J.; Kruse, A.; Mareš, R.; Oguchi, K.; Sato, H.; Stöcker, I.; Šifner, O.; Takaishi, Y.; Tanishita, I.; Trübenbach, J.; Willkommen, Th. (2000). The IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. J. Eng. Gas Turbines Power 122(1), 150–184.",
+          "doi": "10.1115/1.483186",
+          "note": "The paper of the formulation the engine's steam properties follow, regions and saturation line included.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.483186: title, the fifteen authors, container (Journal of Engineering for Gas Turbines and Power), volume 122, issue 1, pages 150-184 and year 2000 matched (C675 R4)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
+          "note": "The release the engine's steam equations cite: the regions, the saturation line and the stated range of validity.",
+          "verified": {
+            "method": "official",
+            "evidence": "iapws.org/technical-guidance/release/IF97-Rev read (canonical page of the release): designation R7-97(2012), title, filename IF97-Rev.pdf and the description of the range of validity matched; the PDF itself was not opened (C675 R4)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Carnot, S. (1824). Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance. Paris: Bachelier.",
+          "note": "The origin of the statement that the work obtainable from heat depends on the two temperatures between which it falls; cited as history, the chapter's Carnot efficiency is the modern form.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library work OL5260822W, editions: 'Réflexions sur la puissance motrice du feu', 1824, 'Chez Bachelier ...', Paris, by S. Carnot (C675 R4); the text was not read",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Rankine, W. J. M. (1859). A Manual of the Steam Engine and Other Prime Movers. Griffin.",
+          "note": "The treatise that gave the steam cycle its name; cited as history, not for any number of the chapter.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library work OL1091165W, editions: 'A manual of the steam engine and other prime movers', 1859, publisher 'R. Griffin', by William John Macquorn Rankine (C675 R4); the text was not read",
+            "date": "2026-12-14"
+          }
+        }
+      ]
+    },
     "thermo-experiments": {
       "references": [
         {
@@ -5574,6 +5689,44 @@
             "method": "pdf",
             "evidence": "Library copy Books/wankat-separation-process-engineering-2ed.pdf: author, title, edition, publisher, year and ISBN read from the title and copyright pages; equations read in the text layer (adsorption-isotherms integration review) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
             "date": "2026-11-12"
+          }
+        }
+      ]
+    },
+    "electrolyte-parameter-sets": {
+      "references": [
+        {
+          "text": "Harvie, C. E.; Møller, N.; Weare, J. H. (1984). The prediction of mineral solubilities in natural waters: the Na-K-Mg-Ca-H-Cl-SO4-OH-HCO3-CO3-CO2-H2O system to high ionic strengths at 25 °C. Geochim. Cosmochim. Acta 48, 723-751.",
+          "doi": "10.1016/0016-7037(84)90098-X",
+          "note": "The virial parameter set that treats the sulfates as completely dissociated (Table 4 lists the only complexes of their system).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0016-7037(84)90098-x: authors, title, container, volume, pages and year matched (electrolyte-parameter-sets EduTool)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Appelo, C. A. J. (2015). Principles, caveats and improvements in databases for calculating hydrogeochemical reactions in saline waters from 0 to 200 °C and 1 to 1000 atm. Applied Geochemistry 55, 62–71.",
+          "doi": "10.1016/j.apgeochem.2014.11.007",
+          "note": "The source of the Ca-SO4 coefficients and of the gypsum constant fitted with them.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2014.11.007: author, title, container, volume, pages and year matched (electrolyte-parameter-sets EduTool)",
+            "date": "2026-12-14"
+          }
+        }
+      ]
+    },
+    "electrolyte-temperature": {
+      "references": [
+        {
+          "text": "Snipes, H. P.; Manly, C.; Ensor, D. D. (1975). Heats of dilution of aqueous electrolytes. Temperature dependence. Journal of Chemical & Engineering Data 20(3), 287–291.",
+          "doi": "10.1021/je60066a027",
+          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C derived from the measured heats of dilution; the measured rows the page scores the three families against.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je60066a027: authors, title, container, volume, issue, pages and year matched (electrolyte-temperature EduTool)",
+            "date": "2026-12-14"
           }
         }
       ]

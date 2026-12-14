@@ -211,8 +211,8 @@ export const EM_STEPS: readonly LessonStep[] = [
     note: "In the engine: lnGammaPM of src/thermo/electrolyte/PitzerSingleSalt.H, built "
       + "from fGamma and bGammaSingleSalt of src/thermo/electrolyte/PitzerForm.H; the "
       + "parameters are read from data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat. "
-      + "Ninety-six of the catalogue's 99 Pitzer pair records hold parameters at 25 °C "
-      + "only; three carry a temperature dependence.",
+      + "Of the catalogue's 177 Pitzer pair records, 15 carry a temperature dependence; "
+      + "the other 162 hold parameters at 25 °C only (the Temperature limit below).",
   },
   {
     n: 4,
@@ -344,13 +344,18 @@ export const EM_LIMITS: readonly LessonLimit[] = [
   {
     id: "25C",
     title: "Temperature",
-    body: "The tables, the runs and the comparison are at 298.15 K. Away from "
-      + "25 °C the models are not equally prepared: 96 of the catalogue's 99 "
-      + "Pitzer pair records hold their parameters at 25 °C only, and the "
-      + "single-salt eNRTL scales its two energies as tau(25 °C) x 298.15/T "
-      + "and nothing else, which is the engine's own simplification and not "
-      + "the form of Chen and Evans (1986, eq 45). Neither model is tested "
-      + "here away from 25 °C.",
+    body: "The tables, the runs and the comparison on this page are at 298.15 K. "
+      + "Away from 25 °C the models are not equally prepared. Of the "
+      + "catalogue's 177 Pitzer pair records, 15 carry a temperature "
+      + "dependence (slopes of beta and Cphi in T, or a series in temperature, "
+      + "each record naming the range of its source); the other 162 hold their "
+      + "parameters at 25 °C only. The single-salt eNRTL scales its two "
+      + "energies as tau(25 °C) x 298.15/T and nothing else, which is the "
+      + "engine's own simplification and not the form of Chen and Evans "
+      + "(1986, eq 45). Bromley's B carries a temperature function and is "
+      + "held to measured activity coefficients of KCl at 40, 60 and 80 °C "
+      + "(case bromley_kcl_temperature_anchor, a 6 % band); the eNRTL and the "
+      + "25 °C Pitzer pairs are not tested here away from 25 °C.",
   },
   {
     id: "in-sample",

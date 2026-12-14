@@ -150,7 +150,7 @@ describe("the page", () => {
   it("draws the schematic, both tables, three figures, the readings and four problems with their solutions, and says it is recorded", () => {
     for (const k of ["data-uf-schematic", 'data-uf-table="3"', 'data-uf-table="5"', 'data-uf-plot="flux-pressure"', 'data-uf-plot="plateau-lnC"',
       'data-uf-plot="F-C"', "data-uf-readings", "data-uf-fits"]) expect(html).toContain(k);
-    expect((html.match(/data-problem-solution/g) ?? []).length).toBe(4);
+    expect((html.match(/data-problem-solution/g) ?? []).length).toBe(4 + 7)  // P1-P4 of the bench, P5-P11 of the plant room;
     expect(html).toMatch(/recorded/);
 
   });

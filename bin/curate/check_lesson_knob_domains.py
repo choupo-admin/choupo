@@ -141,6 +141,18 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "rankineCycleFacts.ts", "boilerPressure", 0.00611657, 220.64,
+     "water on IAPWS-IF97 has a saturation line from the triple point (611.657 Pa) to the critical pressure "
+     "(22.064 MPa = 220.64 bar); the engine refuses a boiler pressure above it (measured: 250 bar, exit 2); the knob runs 10 to 200 bar", False),
+    (M + "rankineCycleFacts.ts", "steamTemperature", 273.16, 1073.15,
+     "IF97 region 2, the steam region, ends at 1073.15 K (800 degC); the knob's upper end (893.15 K, 620 degC) is the page's "
+     "materials assumption and its lower end follows the last run's saturation temperature", False),
+    (M + "rankineCycleFacts.ts", "condenserPressure", 0.00611657, 220.64,
+     "a saturated condensate exists between the triple-point pressure and the critical pressure; the knob runs 0.03 to 1 bar", False),
+    (M + "rankineCycleFacts.ts", "turbineEta", 0.0, 1.0,
+     "an isentropic efficiency lies in (0, 1]; the engine refuses 0 and above 1 (Turbine.cpp:83)", False),
+    (M + "rankineCycleFacts.ts", "pumpEta", 0.0, 1.0,
+     "an isentropic efficiency lies in (0, 1]", False),
     (M + "UtilitiesHeatQualityTool.tsx", "tC", -273.15, None,
      "the Carnot factor 1 - T0/T needs an absolute temperature above zero (the knob is in degrees C and runs "
      "30 to 900, the page's own choice around the ranges of process heat)", False),

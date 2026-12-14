@@ -120,6 +120,8 @@ describe("the home", () => {
       for (const it of v.items) {
         if (it.kind === "node") { walk(descend(it.node).id, depth + 1); continue; }
         const cs = it.kind === "chapter" ? [it.chapter] : it.chapters;
+        //  a family card reaches its nested family through the node (C704): one more opening
+        if (it.kind === "family") for (const n of it.nested) walk(n.id, depth + 1);
         for (const c of cs) {
           seen.set(c.tool, (seen.get(c.tool) ?? 0) + 1);
           expect(page, c.tool).toContain(`data-method-home-tool="${c.tool}"`);

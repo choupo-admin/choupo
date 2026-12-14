@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  steam04_rankine_dome --- run control.  See system/propsDict for what the
+  case evaluates and why.
+\*---------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "The saturation dome of water from the triple point to the critical point and the 80 bar isobar of a Rankine boiler, IAPWS-IF97: the two curves the T-s and h-s diagrams of the chapter rankine-cycle are drawn on.";
+verbosity     2;
