@@ -1,0 +1,4 @@
+application   choupoBatch;
+description   "1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm): stage 1, concentration on the gel law to C*";
+
+verbosity     3;

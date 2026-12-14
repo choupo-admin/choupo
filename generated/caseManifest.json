@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2056,
+  "cases": 2058,
   "witnesses": 16,
   "validationOp": 8,
   "anchored": 45
@@ -22688,6 +22688,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/batch/membrane/diafilter04b_peg_nacl_wash": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/batch/plant/apalutamide01_tablets": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33811,6 +33839,8 @@
     "tutorials/batch/membrane/diafilter01_nf_desalting",
     "tutorials/batch/membrane/diafilter02_fouling_decline",
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
+    "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
     "tutorials/batch/reactor/batch01_first_order",
     "tutorials/batch/reactor/batch01b_first_order_eulersi",
     "tutorials/batch/reactor/batch02_adiabatic",
@@ -35909,7 +35939,9 @@
    "batchDiafilter": [
     "tutorials/batch/membrane/diafilter01_nf_desalting",
     "tutorials/batch/membrane/diafilter02_fouling_decline",
-    "tutorials/batch/membrane/diafilter03_dspmde_batch"
+    "tutorials/batch/membrane/diafilter03_dspmde_batch",
+    "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash"
    ],
    "batchDryer": [
     "tutorials/batch/drying/dryer01_sucrose_tray",
@@ -39153,6 +39185,8 @@
     "tutorials/batch/membrane/diafilter01_nf_desalting",
     "tutorials/batch/membrane/diafilter02_fouling_decline",
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
+    "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/batch/plant/donepezil01_tablets",
     "tutorials/batch/plant/donepezil02_two_strengths",
