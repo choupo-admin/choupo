@@ -27,7 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "Absorber.H"
-#include "LumpedCpEnergyNote.H"
+#include "KremserStageEnergy.H"
 #include "thermo/henrysLaw/HenrysLawRegistry.H"
 #include "KremserAcceptance.H"
 #include "thermo/ThermoPackage.H"
@@ -133,35 +133,68 @@ int Absorber::solve(const DictPtr& dict,
                         acceptance(), 1), thermo, locus);
     }
 
-    // ---- Energy data (heat-of-absorption balance; isothermal fallback) -
+    // ---- Energy: does the door price every species present? -----------
+    //  The stage energy rows close on `H_stream_formation`, the surface the
+    //  energy report prices (C707 S2).  The column is isothermal at T0 only
+    //  when that door cannot price a present species at T0.
     const scalar T0 = 0.5 * (T_gas + T_sol);
-    scalar Cp_L = 0.0, Cp_V = 0.0;
-    if (iSolv < n && thermo.comp(iSolv).hasCpLiquid())
-        Cp_L = thermo.comp(iSolv).cpLiquid().Cp(T0);
-    for (std::size_t i = 0; i < n; ++i)
-        if (thermo.comp(i).hasCpIdealGas())
-            Cp_V += y_in[i] * thermo.comp(i).cpIdealGas().Cp(T0);
-    sVector dHabs(n, 0.0);
-    bool anyHeat = false;
-    for (std::size_t i = 0; i < n; ++i)
-        if (isSolute[i])
+    bool nonIso = false;
+    {
+        try
         {
-            dHabs[i] = -HenrysLawRegistry::byPair(thermo.comp(i).name(), solv).dHdiss();
-            if (std::abs(dHabs[i]) > 1.0) anyHeat = true;
+            const scalar hl = thermo.H_stream_formation(T0, P, 0.0, x_in);
+            const scalar hv = thermo.H_stream_formation(T0, P, 1.0, y_in);
+            nonIso = std::isfinite(hl) && std::isfinite(hv);
         }
-    const bool nonIso = (Cp_L > 0.0 && Cp_V > 0.0 && anyHeat);
+        catch (const std::exception&) { nonIso = false; }
+    }
 
     // ---- Coupled mass (solutes only) + energy, stage by stage ----------
-    //  Stage 1 = top (lean solvent in, clean gas out), N = bottom.
+    //  Stage 1 = top (lean solvent in, clean gas out), N = bottom.  The water
+    //  that arrives with the gas condenses on the BOTTOM stage (named, C707
+    //  S2 review point 4 (ii)): it is the solvent's, held in the liquid by the
+    //  method's no-evaporation assumption, and its latent heat is inside the
+    //  rows of that stage.
     std::vector<scalar> Tprof(N, T0);
     std::vector<std::vector<scalar>> xs(n, std::vector<scalar>(N, 0.0)); // solute liquid frac (rel.)
     std::vector<std::vector<scalar>> ys(n, std::vector<scalar>(N, 0.0)); // solute gas frac (rel.)
-    const scalar CL = L_in * Cp_L, CV = V_in * Cp_V;
+    std::vector<std::vector<scalar>> gasMol(n, std::vector<scalar>(N, 0.0));
+    std::vector<std::vector<scalar>> liqMol(n, std::vector<scalar>(N, 0.0));
+    std::vector<std::vector<scalar>> xprof(n, std::vector<scalar>(N, 0.0));
+    std::vector<std::vector<scalar>> yprof(n, std::vector<scalar>(N, 0.0));
     const int    maxIt = nonIso ? 200 : 1;
-    const scalar relax = 0.5, tolT = 1.0e-3;
+    const scalar relax = 0.7;
     int iters = 0;
+    scalar energyResidual_W = 0.0;
+    bool energyConverged = !nonIso;
 
-    for (iters = 0; iters < maxIt; ++iters)
+    //  Stage flows from the SOLVED solute rows (C707 S2 review point 4 (i)):
+    //  solute transfer is added to the liquid and removed from the gas stage
+    //  by stage, so the stage sum telescopes to the outlet balance.
+    auto buildFlows = [&]()
+    {
+        for (int j = 0; j < N; ++j)
+        {
+            scalar Vj = 0.0, Lj = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                gasMol[i][j] = 0.0; liqMol[i][j] = 0.0;
+                if (isSolute[i]) { gasMol[i][j] = V_in * ys[i][j]; liqMol[i][j] = L_in * xs[i][j]; }
+                else if (i == iSolv)  { liqMol[i][j] = L_in * x_in[i]
+                                                    + ((j == N - 1) ? V_in * y_in[i] : 0.0); }
+                else             { gasMol[i][j] = V_in * y_in[i];            // inert stays gas
+                                   liqMol[i][j] = L_in * x_in[i]; }          // ...and a trace (above) in the liquid
+                Vj += gasMol[i][j]; Lj += liqMol[i][j];
+            }
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                yprof[i][j] = (Vj > 0.0) ? gasMol[i][j] / Vj : 0.0;
+                xprof[i][j] = (Lj > 0.0) ? liqMol[i][j] / Lj : 0.0;
+            }
+        }
+    };
+
+    for (iters = 0; iters <= maxIt; ++iters)
     {
         std::vector<sVector> Kstage(N);
         for (int j = 0; j < N; ++j) Kstage[j] = thermo.Kvec(Tprof[j], P, x_in, y_in);
@@ -178,78 +211,31 @@ int Absorber::solve(const DictPtr& dict,
             for (int j = 0; j < N - 1; ++j) c[j] = -V_in * Kstage[j + 1][i];
             //  ACCUMULATE, never assign (D08, 2026-09-27): with ONE stage the
             //  top and the bottom are the same slot, and `d[N-1] = ...`
-            //  overwrote the solvent's solute -- a semi-lean solvent's load
-            //  vanished from both outlets at exit 0.  The energy rows below
-            //  always used `+=`; the component rows now do too, so N = 1 is
-            //  a flash of the combined feeds, as a single stage must be.
-            d[0]     += L_in * x_in[i];     // lean solvent feed (top)
+            //  overwrote the feed's solute -- the load vanished from both
+            //  outlets at exit 0.
+            d[0]     += L_in * x_in[i];     // liquid feed (top)
             d[N - 1] += V_in * y_in[i];     // gas feed (bottom)
             xs[i] = thomasSolve(a, b, c, d);
             for (int j = 0; j < N; ++j) ys[i][j] = Kstage[j][i] * xs[i][j];
         }
+        buildFlows();
 
         if (!nonIso) break;
 
-        std::vector<scalar> Q(N, 0.0);
-        for (int j = 0; j < N; ++j)
-            for (std::size_t i = 0; i < n; ++i)
-            {
-                if (dHabs[i] == 0.0) continue;
-                const scalar yBelow = (j == N - 1) ? y_in[i] : ys[i][j + 1];
-                Q[j] += V_in * (yBelow - ys[i][j]) * dHabs[i];
-            }
-        std::vector<scalar> a(N, -CL), b(N, CL + CV), c(N, -CV), d = Q;
-        d[0]     += CL * T_sol;
-        d[N - 1] += CV * T_gas;
-        std::vector<scalar> Tnew = thomasSolve(a, b, c, d);
-        scalar dTmax = 0.0;
-        for (int j = 0; j < N; ++j)
-        {
-            const scalar t = Tprof[j] + relax * (Tnew[j] - Tprof[j]);
-            dTmax = std::max(dTmax, std::abs(t - Tprof[j]));
-            Tprof[j] = t;
-        }
-        recordResidual(dTmax);
-        if (dTmax < tolT) { ++iters; break; }
-    }
-
-    // ---- Molar flows per stage -> mole fractions (Σ = 1 by construction)
-    //  solute: from the tridiagonal; solvent: constant in the liquid (no
-    //  evaporation); inert: constant in the gas (no absorption).
-    std::vector<std::vector<scalar>> gasMol(n, std::vector<scalar>(N, 0.0));
-    std::vector<std::vector<scalar>> liqMol(n, std::vector<scalar>(N, 0.0));
-    std::vector<std::vector<scalar>> xprof(n, std::vector<scalar>(N, 0.0));
-    std::vector<std::vector<scalar>> yprof(n, std::vector<scalar>(N, 0.0));
-    for (int j = 0; j < N; ++j)
-    {
-        scalar Vj = 0.0, Lj = 0.0;
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            if (isSolute[i])      { gasMol[i][j] = V_in * ys[i][j]; liqMol[i][j] = L_in * xs[i][j]; }
-            //  SOLVENT ARRIVING WITH THE GAS WAS BEING DELETED (fixed
-            //  2026-08-12).  This read `L_in * x_in[i]` -- the solvent stream
-            //  ALONE -- so any solvent carried in by the gas feed went into
-            //  neither outlet.  Luyben's absorber gas carries 0.345 kmol/h of
-            //  water into a 20 kmol/h wash, and the run closed on mass at
-            //  99.12 % with oxygen off by 1.38 %, which is how it was found.
-            //  The line above it claimed "(mass closes)".
-            //
-            //  Where it goes is not a new assumption: this method has ALREADY
-            //  assumed the solvent does not evaporate (that is what the branch
-            //  means).  Under that assumption solvent entering with the gas
-            //  can only leave in the liquid, so it is added there.  A method
-            //  that wanted it otherwise would have to model solvent
-            //  volatility, which Kremser does not.
-            else if (i == iSolv)  { liqMol[i][j] = L_in * x_in[i] + V_in * y_in[i]; }
-            else                  { gasMol[i][j] = V_in * y_in[i];         // inert stays gas
-                                    liqMol[i][j] = L_in * x_in[i]; }       // ...and a trace (above) in the liquid
-            Vj += gasMol[i][j]; Lj += liqMol[i][j];
-        }
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            yprof[i][j] = (Vj > 0.0) ? gasMol[i][j] / Vj : 0.0;
-            xprof[i][j] = (Lj > 0.0) ? liqMol[i][j] / Lj : 0.0;
-        }
+        KremserEnergyFeeds feed;
+        feed.L = L_in; feed.T_L = T_sol; feed.x = &x_in;
+        feed.V = V_in; feed.T_V = T_gas; feed.y = &y_in;
+        std::vector<scalar> r, dLow, dDiag, dUp;
+        scalar tolW = 0.0;
+        energyResidual_W = kremserStageEnergy(thermo, P, liqMol, gasMol, Tprof,
+                                              feed, r, dLow, dDiag, dUp, tolW);
+        recordResidual(energyResidual_W / (tolW / 1.0e-3));      // K-equivalent
+        if (energyResidual_W < tolW) { energyConverged = true; ++iters; break; }
+        if (iters == maxIt) break;
+        std::vector<scalar> rhs(N);
+        for (int j = 0; j < N; ++j) rhs[j] = -r[j];
+        const std::vector<scalar> dT = thomasSolve(dLow, dDiag, dUp, rhs);
+        for (int j = 0; j < N; ++j) Tprof[j] += relax * dT[j];
     }
 
     // ---- Outlet streams from the terminal stages (mass closes) ---------
@@ -296,12 +282,10 @@ int Absorber::solve(const DictPtr& dict,
     kpis_["T_top"]        = T_top;
     kpis_["T_bottom"]     = T_bot;
     kpis_["dT_rise"]      = T_bot - T_sol;
+    kpis_["energyResidual_W"] = energyResidual_W;
+    kpis_["energyIterations"] = static_cast<scalar>(iters);
     kpis_["nonIsothermal"]= nonIso ? 1.0 : 0.0;
 
-    //  The energy model is a lumped-Cp one and must say so; the sentence
-    //  and the decision to say it live in ONE place, shared with Stripper,
-    //  which carries the same balance.
-    if (nonIso) announceLumpedCpColumnEnergy(type(), verbosity);
     for (std::size_t i = 0; i < n; ++i)
     {
         if (V_in * y_in[i] <= 0.0) continue;
@@ -344,7 +328,7 @@ int Absorber::solve(const DictPtr& dict,
                       << T_bot << " K  (liquid +" << (T_bot - T_sol) << " K)  ["
                       << iters << " iters]\n";
         else
-            std::cout << "  Isothermal (no Cp / heat-of-absorption data): T = "
+            std::cout << "  Isothermal (the enthalpy door cannot price a present species): T = "
                       << std::setprecision(2) << T0 << " K\n";
         std::cout << "  ------  per species in the gas  ------\n";
         for (std::size_t i = 0; i < n; ++i)
@@ -357,7 +341,7 @@ int Absorber::solve(const DictPtr& dict,
         }
         std::cout << "  Assumptions: counter-current, constant L/V (dilute),\n"
                   << "               lean solvent, no solvent evaporation,\n"
-                  << "               Cp_L = solvent, Cp_V = feed gas.\n"
+                  << "               stage first law on the enthalpy the energy report prices.\n"
                   << "==================================================================\n\n";
     }
     return 0;

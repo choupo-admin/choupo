@@ -254,7 +254,7 @@ def result_json(out: str) -> dict:
 def copy_probe(src: Path, dst: Path):
     case_records.copytree(src, dst)
     #  The probe is not testing the seal, and a modified record would
-    #  legitimately diverge from it (check_lumped_cp_note's precedent).
+    #  legitimately diverge from it (check_kremser_stage_energy's precedent).
     for junk in ("converged", "reports", "design", "log.choupoSolve",
                  "expected", "constant/propertyManifest"):
         tgt = dst / junk

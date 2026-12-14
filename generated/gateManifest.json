@@ -1056,11 +1056,6 @@
       "claim": "check_lookup_budget: OK  8 cards from the two witnesses, largest 1517 of 2048 bytes; curated pair returns its source line and no coefficient, the unknown pair and unknown compound return no number, UNIFAC says ESTIMATE, the lake compound prints no estimated value; NOT checked: the GUI reading, the archive rung (slice b), the truth of a record's provenance",
       "seconds": 0.1
     },
-    "check_lumped_cp_note": {
-      "exit": 0,
-      "claim": "check_lumped_cp_note: OK -- both column classes announce their lumped-Cp energy model, the note reaches the caveat summary and the result JSON, it names the ledger column carrying the size, a case with neither unit stays silent, and a SYNTHESISED isothermal column (heat of absorption zeroed) stays silent while provably reaching that branch.  NOT checked: whether the residual is correct, or whether the lumped-Cp model should be replaced.",
-      "seconds": 0.2
-    },
     "check_marcilla_lls": {
       "exit": 0,
       "claim": "check_marcilla_lls: OK -- brine + solid halite reproduced (one fluid liquid, V/F = 0), Davies extrapolation announced, wet-organic contract announced, and the water/1-butanol MISCIBILITY verdict of the corpus UNIFAC table still stands (the stale-pin arm fires the day curation opens the gap).  NOT covered: quantitative brine agreement (Davies out of band), and any PRESENT wet-organic split (no corpus case can exercise one until the same curation lands).",
@@ -2140,6 +2135,16 @@
       "exit": 0,
       "claim": "check_subcooled_reflux_limit: OK -- colLimit: subcooling 3.1e-10 K, Q_sub -1.8e-09 kW, L1/(RD) = 0.9803; 8 outputs equal colSat within 1e-07",
       "seconds": 0.0
+    },
+    "check_henry_stationarity": {
+      "exit": 0,
+      "claim": "check_henry_stationarity: OK -- 6 solute rows stationary on one Gibbs surface (|dG/dn|/RT < 1e-6), 5 OPEN rows named (solvent Poynting partner; N2 at 330 K).  NOT checked: the OPEN rows.",
+      "seconds": 1.5
+    },
+    "check_kremser_stage_energy": {
+      "exit": 0,
+      "claim": "check_kremser_stage_energy: OK -- the three Kremser cases close the first law on H_stream_formation (|raw_imbalance| absorber01 0.0020, stripper01 0.0017, acetone05 0.0002, zeroHeat 0.0000 kW), no lumped-Cp confession, and a zero heat of absorption does not make the column isothermal.  NOT checked: acetone05's second law.",
+      "seconds": 0.7
     }
   }
 }
