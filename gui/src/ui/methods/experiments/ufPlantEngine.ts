@@ -21,10 +21,11 @@
   diafilter04b_peg_nacl_wash (constant-volume wash to 20 ppm of NaCl).
   bin/curate/record_uf_plant_run.py wrote ufPlantEngineRun.json from the two
   trajectories (volume, polymer g/L and salt ppm are unit conversions of engine
-  columns).  The run is RECORDED, not live: the browser build of the engine
-  does not carry the two cases, and the dictionary overrides (C*, R_s, polymer
-  sieving) need a live run.  Nothing below integrates a law; it reads the
-  trajectory and says so (OriginMark mode "recorded").
+  columns).  This recorded run is the INITIAL state of the page and the fallback when
+  the browser build of the engine cannot run the two cases; the live run
+  (ufPlantLive.ts) replaces it as soon as the engine answers.  Nothing below
+  integrates a law; it reads the trajectory and says so (OriginMark mode
+  "recorded" or "live").
 \*---------------------------------------------------------------------------*/
 
 import run from "./ufPlantEngineRun.json";
@@ -32,7 +33,7 @@ import type { EngineRun } from "../originKinds.js";
 
 export interface EnginePoint { t_h: number; V_L: number; C_gL: number; J_LMH: number; cs_ppm: number; diavolumes: number; stage: "conc" | "DF"; }
 export interface EnginePlantRun {
-  cases: string[]; commit: string; area_m2: number; TMP_bar: number;
+  cases: string[]; commit: string; MW: { water: number; NaCl: number; PEG20000: number }; area_m2: number; TMP_bar: number;
   t_conc_s: number; t_DF_s: number; V_r_L: number; VCF: number; diavolumes: number; V_DF_L: number;
   R_obs_NaCl: number; recovery_PEG: number; washoutActual: number; washoutIdeal: number;
   points: EnginePoint[];
