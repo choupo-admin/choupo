@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (656 entries)
+## Components (657 entries)
 
 ### Volatile (curated for VLE)
 
@@ -862,6 +862,7 @@ level up.)
 | `trona` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `vivianite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `witherite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
+| `zabuyelite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 
 ## Henry's-law pairs
 

@@ -61,6 +61,7 @@ struct PairB
 {
     double B = 0.0;
     Origin origin = Origin::estimated;
+    double E = 0.0, alpha = 0.0; // eq. (34) of a bivalent sulfate (Table 4); 0 = none
     bool hasRecord = false;      // a pair record exists
     bool declared = false;       // it carries `complexes`
     std::vector<std::string> complexes;
@@ -138,6 +139,18 @@ const PairB& pairB(const std::string& cation, const std::string& anion)
         r.how = "pair " + key + ": B = " + num(r.B)
               + " kg/mol, a FITTED salt value (pair record; Bromley 1973)";
     }
+    else if (DictPtr d = readRecord("parameters/Bromley/sulfates/" + key + ".dat"))
+    {
+        auto p = d->subDict("parameters");
+        r.B = p->lookupScalar("B");
+        r.E = p->lookupScalar("E");
+        r.alpha = p->lookupScalar("alpha");
+        r.origin = Origin::fitted;
+        r.how = "pair " + key + ": B = " + num(r.B) + " kg/mol, E = " + num(r.E)
+              + ", alpha = " + num(r.alpha) + " -- a FITTED bivalent-sulfate "
+                "value of Bromley's eq. (34) (Table 4; ion association inside "
+                "the fit)";
+    }
     else
     {
         const IonRec c = readIon(cation), a = readIon(anion);
@@ -192,8 +205,58 @@ void kernelK(double x, double& K, double& Kp)
     Kp = 1.0 / (x * (1.0 + x) * (1.0 + x)) - 2.0 * S / (x * x * x);
 }
 
+//  Bromley's eq. (34) term, log10 units:  -E alpha sqrt(I) [1 - exp(-alpha sqrt(I))].
+double assocTermLog(double E, double alpha, double I)
+{
+    const double u = std::sqrt(I);
+    return -E * alpha * u * (1.0 - std::exp(-alpha * u));
+}
+
+//  Q = F/I^2 and h, with F(I) = INT_0^I alpha sqrt(I')(1 - exp(-alpha sqrt(I'))) dI'
+//  (u = sqrt(I'): F = 2 alpha INT u^2 (1 - e^{-alpha u}) du).  x = alpha sqrt(I):
+//    F = (2/alpha^2) sum_{k>=1} (-1)^(k+1) x^(k+3)/(k! (k+3))     (x < 2)
+//    F = 2 alpha [ U^3/3 - (2 - e^{-x}(x^2 + 2x + 2))/alpha^3 ]    (x >= 2).
+void assocKernel(double alpha, double I, double& Q, double& h)
+{
+    const double u = std::sqrt(I), x = alpha * u;
+    h = alpha * u * (1.0 - std::exp(-x));
+    if (x < 2.0)
+    {
+        double sum = 0.0, pw = 1.0, fact = 1.0;      // x^(k-1), k!
+        for (int k = 1; k < 60; ++k)
+        {
+            if (k > 1) { fact *= k; pw *= x; }
+            sum += ((k % 2) ? 1.0 : -1.0) * pw / (fact * (k + 3.0));
+        }
+        Q = 2.0 * alpha * alpha * sum;               // F/I^2
+        return;
+    }
+    const double F = 2.0 * alpha * (u * u * u / 3.0
+                   - (2.0 - std::exp(-x) * (x * x + 2.0 * x + 2.0)) / (alpha * alpha * alpha));
+    Q = F / (I * I);
+}
+
+//  B at temperature T by Bromley's eq. (33).  Eq. (4) (plus the eq. (34) term of
+//  a sulfate) is LINEAR in B, so "log Gamma_t(I=10) = [1 - 0.0050 (t-25)]
+//  log Gamma_25(I=10)" (Meissner, Kusik & Tester 1972) solves in closed form:
+//     B(T) (0.6 zz k + 10) = target + A(T) zz s - 0.06 zz k - Eterm(10),
+//  s = sqrt(10)/(1+sqrt(10)), k = 10/(1 + 15/zz)^2.  A(T) = 0.511 x the engine's
+//  Debye-Hueckel factor (the one PitzerForm::aPhi uses).  At T = 298.15 K the
+//  factor is exactly 1 and the target equals log Gamma_25: B(T) == B25.
+double bAtT(const PairB& p, double zz, double T)
+{
+    const double s = std::sqrt(10.0) / (1.0 + std::sqrt(10.0));
+    const double k = 10.0 / std::pow(1.0 + 15.0 / zz, 2);
+    const double eT = (p.E != 0.0) ? assocTermLog(p.E, p.alpha, 10.0) : 0.0;
+    const double logG25 = -A25 * zz * s + (0.06 + 0.6 * p.B) * zz * k + p.B * 10.0 + eT;
+    const double target = (1.0 - 0.0050 * (T - 298.15)) * logG25;
+    const double A = A25 * SolventProperties::debyeHuckelFactor(T);
+    return (target + A * zz * s - 0.06 * zz * k - eT) / (0.6 * zz * k + 10.0);
+}
+
 struct PairTable
 {
+    double T = -1.0;            // the temperature the cached B values belong to
     std::vector<std::string> names;
     std::vector<PairB> pb;      // n*n, [c*n + a] (cation-anion pairs only)
     std::vector<char> set;
@@ -253,12 +316,20 @@ Surface surface(const IonState& st, double T, const Frame& f, bool withGamma)
             const double pref = 2.0 * Zb * Zb * LN10;
             const double th  = pref * (c * zz * K + 0.5 * p.B);
             const double thP = pref * c * zz * ap * Kp;
-            Sth  += mc * ma * th;
-            SthP += mc * ma * thP;
+            double thT = th, thPT = thP;
+            if (p.E != 0.0 && I > 0.0)
+            {
+                double Q, h;
+                assocKernel(p.alpha, I, Q, h);
+                thT  -= pref * p.E * Q;
+                thPT -= pref * p.E * (h / (I * I) - 2.0 * Q / I);
+            }
+            Sth  += mc * ma * thT;
+            SthP += mc * ma * thPT;
             if (withGamma)
             {
-                sumTheta[ci] += ma * th;
-                sumTheta[ai] += mc * th;
+                sumTheta[ci] += ma * thT;
+                sumTheta[ai] += mc * thT;
             }
         }
     s.G = g0 + Sth;
@@ -272,7 +343,7 @@ Surface surface(const IonState& st, double T, const Frame& f, bool withGamma)
 }
 
 //  Build (or reuse) the pair table of this ion set and the frame.
-void makeFrame(const IonState& st, Frame& f, PairTable& tab)
+void makeFrame(const IonState& st, double T, Frame& f, PairTable& tab)
 {
     const std::size_t n = st.molality.size();
     f.n = n;
@@ -282,8 +353,9 @@ void makeFrame(const IonState& st, Frame& f, PairTable& tab)
         if (st.charge[i] > 0.0) f.cats.push_back(i);
         else if (st.charge[i] < 0.0) f.ans.push_back(i);
     }
-    if (tab.names != st.name)
+    if (tab.names != st.name || tab.T != T)
     {
+        tab.T = T;
         tab.names = st.name;
         tab.pb.assign(n * n, PairB());
         tab.set.assign(n * n, 0);
@@ -295,6 +367,8 @@ void makeFrame(const IonState& st, Frame& f, PairTable& tab)
             if (!tab.set[k])
             {
                 tab.pb[k] = pairB(st.name[ci], st.name[ai]);
+                tab.pb[k].B = bAtT(tab.pb[k],
+                                   std::fabs(st.charge[ci] * st.charge[ai]), T);
                 tab.set[k] = 1;
             }
         }
@@ -338,15 +412,19 @@ ActivityResult Bromley::evaluate(const IonState& st, double T) const
     ActivityResult r;
     r.A = A25 * SolventProperties::debyeHuckelFactor(T);
     if (std::fabs(T - 298.15) > 0.5)
-        say("bromley:T25", "warning", "bromley",
-            "B is the 25 C value at every temperature (Bromley's eq. 33 "
-            "recipe for B(T) is not in this version); the Debye-Hueckel "
-            "slope follows the solvent.  Result at T = " + num(T)
-            + " K is an extrapolation");
+        say("bromley:T", "info", "bromley",
+            "B(T) by Bromley's eq. (33) (log Gamma at I = 10 scaled by "
+            "1 - 0.005 (t - 25), Meissner-Kusik-Tester 1972; a correlation of "
+            "ACTIVITY data, not calorimetry) with the Debye-Hueckel slope of "
+            "the solvent; checked 0-100 C");
+    if (T < 273.15 || T > 373.15 + 0.5)
+        say("bromley:Trange", "warning", "bromley",
+            "T = " + num(T) + " K is outside 0-100 C, the range where eq. (33) "
+            "was checked here: an extrapolation");
 
     static thread_local PairTable tab;
     Frame f;
-    makeFrame(st, f, tab);
+    makeFrame(st, T, f, tab);
     const std::size_t n = st.molality.size();
 
     double sumM = 0.0;
@@ -390,7 +468,7 @@ double Bromley::excessGibbs(const IonState& st, double T) const
 {
     static thread_local PairTable tab;
     Frame f;
-    makeFrame(st, f, tab);
+    makeFrame(st, T, f, tab);
     return surface(st, T, f, false).G;
 }
 

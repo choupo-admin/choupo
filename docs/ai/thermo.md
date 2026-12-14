@@ -299,6 +299,17 @@ equilibrium
 Used by absorbers/strippers and aqueous gas absorption (CO2, NH3, O2, H2S,
 SO2, CH4, Cl2, HCl in water all ship as Henry pairs).
 
+Caloric rung (C707): a Henry solute's stream enthalpy and entropy are the
+infinite-dilution ones, `h_inf = h_ig + dHdiss`, `s_inf = s_ig(P0) - R ln(H/P0) + dHdiss/T`
+with `dHdiss = -R T^2 dlnH/dT`, plus the Poynting partner anchored at the solvent's Psat
+(`ThermoPackage::henryLegEnthalpy/henryLegEntropy/henryPressureLeg`); a non-ideal activity
+model with a Henry solute is refused by name; a record with `dHdiss` 0 is an isothermal
+absorption.  Absorber and Stripper close the first law on this surface
+(`KremserStageEnergy.H`) and are isothermal only when a present species cannot be priced.
+Gate `check_henry_stationarity` (6 solute rows PASS; solvent rows and N2/330 K OPEN, named).
+Anchor: NBS tables, NH3(g) -46.11 and NH3(ao) -80.29 kJ/mol, -34.18 vs the record's -33.70
+(-1.4 %).  Theory Guide `sec:henry-caloric`, `ch:absorber`.
+
 ### `phiPhi` — one cubic, both phases
 
 ```

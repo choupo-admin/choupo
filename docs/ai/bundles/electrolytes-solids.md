@@ -356,7 +356,7 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electr
 
 | Question | Package / op | Valid for |
 |---|---|---|
-| gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`); `ionActivity` bromley | NaCl-water: Pitzer, not eNRTL, off 25 C |
+| gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`); `ionActivity` bromley, meissner | NaCl-water: Pitzer, not eNRTL, off 25 C |
 | a salt in a flowsheet (evaporator, crystalliser, membrane concentrate) | `formulation electrolyteGammaPhi;` with `activityModel { model Pitzer; }` | single salt, water volatile |
 | speciation, pH, complexes, precipitation to saturation | `speciate` op (`choupoProps`); ionic rung `davies` (teaching) or `PitzerHMW` (a 2 mol/kg brine) | named species, a `chemistry` and `species` record per ion |
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
@@ -367,6 +367,8 @@ Outside a Pitzer pair record's temperature window every route prints one advisor
 Ten pairs carry linear slopes (278.15-318.15 K): L_phi holds for MgCl2 at 40 C (1.4 %), misses for KCl (55 %) and Na2SO4 (365 %); stay near 25 C .
 
 A pair may declare `tCorrelationForm temperatureSeries;`: basis words `T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0` (pole words take `T0`), a REQUIRED `provenance.validity.temperature` and `provenance.printed`. The 25 C value is the printed form at 298.15 K, never "the constant term"; `use deviation;` marks a hybrid. Refused: a bad or repeated word, `sp_q*` or `dbeta*_dT` beside it, no span, a pole within 5 K. `pitzer_tseries_nacl_equivalence`; `sec:pitzer-temperature-forms`.
+
+Lithium carbonate: solid `zabuyelite` (standard-state K(T), log K -3.1006 at 25 C) with the pair Li-CO3 (`origin fitted`: beta1 0.218036 - 0.0224225 (T - 298.15), beta0 = Cphi = 0 held), 293.15-363.15 K, carbonate below 0.2 mol/kg; solubility in water within 2 % of two laboratories (`lithium03_li2co3_solubility_T`, `sec:lithium-brine-pitzer-set`).  Declare a carbonate total as `HCO3` (the master), with `totalsBasis stoichiometric;` for a dissolved salt: a total written `CO3` is an inert ion, no bicarbonate, pH 7.
 
 On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 

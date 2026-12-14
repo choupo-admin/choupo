@@ -31,7 +31,7 @@
       liquid heats up ≈ +17 K (top 309 K, internal bulge ~318 K,
                                bottom 315 K --- the classic absorber
                                "temperature bulge")
-      recovery_NH3 ≈ 0.675   (only ~68 %, NOT the 97 % an isothermal
+      recovery_NH3 ≈ 0.677   (only ~68 %, NOT the 97 % an isothermal
                               Kremser would predict --- because T rises,
                               H rises, K rises, A falls: the exotherm
                               self-limits the absorption.  Real NH3 /

@@ -113,14 +113,14 @@ population, none is excluded (the Gibbs converter, which published only
 | | |
 |---|---|
 | hot streams, total | 135.9 MW<!--golden: kpi pinch Q_hot_total_kW *1e-3--> |
-| minimum heating, Q_H,min | **0** (0.06 MW<!--golden: kpi pinch Q_heat_current_kW *1e-3--> bought today, on the cold flash drums) |
+| minimum heating, Q_H,min | **0** (0.05 MW<!--golden: kpi pinch Q_heat_current_kW *1e-3--> bought today, on the cold flash drums) |
 | minimum cooling, Q_C,min | 71.43 MW<!--golden: kpi pinch Q_C_min_kW *1e-3--> (against 71.48 MW<!--golden: kpi pinch Q_cool_current_kW *1e-3--> cooled today) |
 | maximum recovery | 64.4 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3--> |
 | class | threshold problem, no hot utility, **no interior pinch** (the cascade touches zero only at the top of the range, 783.15 K shifted) |
 
 The plant has no heat to buy and nothing left to recover on the process side:
 the FEHE already carries 64.4 MW<!--golden: kpi FEHE Q_kW *1e-3--> of the 64.4 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3--> maximum recovery of this population (all
-but the 0.06 MW the flash drums draw), and the cooling it buys is within 0.1 % of its target. What the pinch
+but the 0.05 MW the flash drums draw), and the cooling it buys is within 0.1 % of its target. What the pinch
 now sees, which it could not before, is the converter's own heat: its 29.4 MW is the HOTTEST heat of the plant
 (788 K), above everything the FEHE serves, and it is raised as steam rather than
 thrown away.
@@ -374,7 +374,7 @@ on the same run, every row pinned to the golden.
 |---|---|---|---|---|
 | 1.5 | +96.3<!--golden: kpi economics sens_price_H2Feed_NPV_low *1e-6--> | 20.2<!--golden: kpi economics sens_price_H2Feed_IRR_low *100--> % | 6.5<!--golden: kpi economics sens_price_H2Feed_payback_low--> y | an ASSUMPTION: a site with cheap hydrogen; the plant pays |
 | **2.0 (base)** | **-164.0**<!--golden: kpi economics NPV *1e-6--> | none | never | ACER's cost of conventional (SMR) hydrogen: the plant does not pay |
-| 8.0 | -3 287.4<!--golden: kpi economics sens_price_H2Feed_NPV_high *1e-6--> | none | never | ACER's cost of renewable (RFNBO) hydrogen: the plant loses 3.3 billion EUR |
+| 8.0 | -3 287.5<!--golden: kpi economics sens_price_H2Feed_NPV_high *1e-6--> | none | never | ACER's cost of renewable (RFNBO) hydrogen: the plant loses 3.3 billion EUR |
 
 The **highest price of hydrogen the plant can bear** (NPV = 0, every other
 price held; found by pricing the same appraisal again) is
@@ -398,11 +398,11 @@ ammonia price and of the capital band (FCI, -30 % / +50 %).
 15<!--golden: kpi economics lossYears--> operating years, and by default the cash flow treats each year's
 negative tax as a credit: it assumes the owner has other taxable profit to set
 the loss against. At the base price that credit is worth
-26.1<!--golden: kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR of the NPV (44.9<!--golden: kpi economics taxCreditOnLoss *1e-6--> M EUR of tax credited over the 15
+26.2<!--golden: kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR of the NPV (44.9<!--golden: kpi economics taxCreditOnLoss *1e-6--> M EUR of tax credited over the 15
 years, undiscounted; the run announces it, with the KPIs `lossYears`,
 `taxCreditOnLoss` and `taxCreditOnLoss_NPV`). A stand-alone project has no
 such profit; declaring `taxOnLoss none;` in the `economics` block would lower
-the NPV by that amount, to -190.1<!--golden: kpi economics NPV &- kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR. Neither reading carries a loss
+the NPV by that amount, to -190.2<!--golden: kpi economics NPV &- kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR. Neither reading carries a loss
 forward. At the break-even prices every operating year has a positive taxable
 income, so the two break-evens are the same under either reading.
 
@@ -606,7 +606,7 @@ on to the east fence. Each branch is a pipe of its own in the register
 
 **The utilities block (2026-11-10).** The north-east corner of the plot
 holds three facilities that the run's own utility ledger consumes: the
-**cooling tower** (19.2 MW<!--golden: utility N2Cooler cooling.coolingWater.duty_kW & utility Intercooler cooling.coolingWater.duty_kW & utility Aftercooler cooling.coolingWater.duty_kW & utility WaterCooler cooling.coolingWater.duty_kW *-1e-3--> rejected by the four water coolers, 460 kg/s<!--golden: utility N2Cooler cooling.coolingWater.kg_s & utility Intercooler cooling.coolingWater.kg_s & utility Aftercooler cooling.coolingWater.kg_s & utility WaterCooler cooling.coolingWater.kg_s-->
+**cooling tower** (19.2 MW<!--golden: utility N2Cooler cooling.coolingWater.duty_kW & utility Intercooler cooling.coolingWater.duty_kW & utility Aftercooler cooling.coolingWater.duty_kW & utility WaterCooler cooling.coolingWater.duty_kW *-1e-3--> rejected by the four water coolers, 459 kg/s<!--golden: utility N2Cooler cooling.coolingWater.kg_s & utility Intercooler cooling.coolingWater.kg_s & utility Aftercooler cooling.coolingWater.kg_s & utility WaterCooler cooling.coolingWater.kg_s-->
 circulated), the **ammonia refrigeration package** (the 21.9 MW<!--golden: utility Chiller cooling.refrigerationNH3.duty_kW *-1e-3--> the Chiller
 takes at -33.3 C, 16.0 kg/s<!--golden: utility Chiller cooling.refrigerationNH3.kg_s--> of boiling ammonia) and the **flare** (the three
 gas outlets, 747 kg/h in all, with its own spur of the tank-farm road and
@@ -622,16 +622,16 @@ itself; `layoutDict` now DECLARES thirteen lines in `utilityLines` and the
 engine routes them on the pipe rack, on tiers above the process pipes' (no
 process route moves), and checks them like a process pipe: the cooling
 water from the tower to each of the four coolers and back (eight lines,
-carrying 47.3<!--golden: utility N2Cooler cooling.coolingWater.kg_s-->, 123.9<!--golden: utility Intercooler cooling.coolingWater.kg_s-->, 131.2<!--golden: utility Aftercooler cooling.coolingWater.kg_s--> and 157.8<!--golden: utility WaterCooler cooling.coolingWater.kg_s--> kg/s, the run's own utility
-allocation), the refrigerant between the package and the Chiller (two, 15.98<!--golden: utility Chiller cooling.refrigerationNH3.kg_s-->
+carrying 47.3<!--golden: utility N2Cooler cooling.coolingWater.kg_s-->, 123.9<!--golden: utility Intercooler cooling.coolingWater.kg_s-->, 131.2<!--golden: utility Aftercooler cooling.coolingWater.kg_s--> and 157.1<!--golden: utility WaterCooler cooling.coolingWater.kg_s--> kg/s, the run's own utility
+allocation), the refrigerant between the package and the Chiller (two, 15.97<!--golden: utility Chiller cooling.refrigerationNH3.kg_s-->
 kg/s) and a flare header from the separator and the two let-down drums (three,
 no flow: the case declares no relief valve, and its three vent gases are
 already piped to the fence as process streams). EVERY LINE IS UNSIZED:
 the layout sizes no pipe. They are listed under the pipe register in
 Reports -> Plant layout (3D) and drawn there by service.
 
-**What still hangs, and why.** No steam line: the run draws 0.03 kg/s<!--golden: utility Separator heating.steamLP.kg_s--> of
-low-pressure steam for the separator (55 kW<!--golden: utility Separator heating.steamLP.duty_kW-->), from a
+**What still hangs, and why.** No steam line: the run draws 0.02 kg/s<!--golden: utility Separator heating.steamLP.kg_s--> of
+low-pressure steam for the separator (52 kW<!--golden: utility Separator heating.steamLP.duty_kW-->), from a
 steam system outside this battery limit with no item on the plot to start a
 line from; the steam the converter raises is a credit, not equipment. Two
 things a real plant has and this case does not compute: the refrigeration

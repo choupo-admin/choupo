@@ -31,6 +31,7 @@ License
 #include "thermo/electrolyte/SolventProperties.H"
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/electrolyte/Bromley.H"
+#include "thermo/electrolyte/Meissner.H"
 #include "thermo/electrolyte/EdwardsCatalogue.H"
 
 #include <cmath>
@@ -233,6 +234,9 @@ void AqueousActivity::registerBuiltins()
     //  Bromley (1973) on ONE excess-Gibbs surface: the engineering family,
     //  25 C, I <= 6 mol/kg (C698).
     registerType("bromley", []{ return std::make_unique<Bromley>(); });
+    //  Meissner reduced activity coefficient (q), props-grade; never feeds the
+    //  caloric door (two separate correlations, not one surface).
+    registerType("meissner", []{ return std::make_unique<Meissner>(); });
 }
 
 } // namespace electrolyte

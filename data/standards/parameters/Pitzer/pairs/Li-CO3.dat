@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Li(+) / CO3(2-) in aqueous
+  solution, 20-90 C.
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) behind the solubility of
+  lithium carbonate, consumed by the pitzer and pitzerHMW activity engines.
+  Source: A FIT OF THIS PROJECT (origin fitted): the case
+  data/curation/electrolytes/Li-CO3 regresses beta1 and its slope in T on the
+  nine solubilities of Li2CO3 in water of Cheng, Li & Cheng, J. Chem.
+  Thermodynamics 67 (2013) 74-82, Table 5, with the solubility constant held
+  at its standard-state value (components/zabuyelite.dat, phase zabuyelite)
+  and the carbonate hydrolysed by the engine's own speciation.
+
+  WHY NOT THE PAPER'S OWN SET.  The paper's Table 3 (beta0 0.421037 -0.00868
+  2.642263; beta1 -0.78283 -0.19517 51.96328; Cphi -0.10123) with its Table 2
+  constant does not reproduce its Table 5: transcribed digit for digit, the
+  solubility RISES with temperature (0.164 mol/kg at 20 C, 0.427 at 40 C, no
+  saturation above 50 C) where the measured one falls; beta1 runs to -13.5 at
+  90 C.  Those numbers hold only inside the platform they were regressed in.
+
+  WHAT THIS SET IS.  TWO fitted numbers.  The data are one molality per
+  temperature (0.106 to 0.180 mol/kg, ionic strength 0.32 to 0.54), so they
+  fix ONE number per temperature, the second virial coefficient at that ionic
+  strength, and its trend in T; beta0, beta1 and Cphi are not separable on
+  them.  The trend is carried by beta1, whose weight dies with ionic strength
+  (g(2 sqrt I) is 0.43 at I 0.45 and 0.11 at I 4), so that the fit says the
+  least where it has no data; beta0 and Cphi are HELD AT ZERO, not measured
+  as zero.  beta1 goes from 0.330 at 20 C to -1.239 at 90 C: the mean activity
+  coefficient at saturation falls from 0.34 to 0.29 while the ionic strength
+  falls, the signature of Li+ - CO3-2 association growing with temperature,
+  which this set (complete dissociation) folds into beta1.
+  NOT a description of concentrated Li-CO3 solutions; never a source of
+  enthalpy (`calorimetricFit false`).  Valid only WITH the constant of the
+  phase `zabuyelite`.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+tCorrelationForm temperatureSeries;
+
+pair { cation Li; anion CO3; }
+
+//  The complexes these coefficients were fitted WITH: none (complete
+//  dissociation; no LiCO3- pair), so the speciation network activates no ion
+//  pair of these two ions on this set (Theory Guide, sec:pitzer-set-complexes).
+complexes ( );
+
+//  The solid phase whose solubility constant these coefficients were fitted
+//  WITH: the saturation index of lithium carbonate is judged on it.
+solidPhases ( zabuyelite );
+
+parameters
+{
+    beta0 0.0;           // HELD (not identifiable on the data; see header)
+    beta1 0.218036;      // fitted, 298.15 K
+    beta2 0.0;
+    Cphi 0.0;            // HELD
+    alpha1 2.0;
+    alpha2 12.0;
+    calorimetricFit false;   // fitted to solubilities; the slope in T is not L_phi
+}
+
+temperatureSeries
+{
+    // beta1(T) = beta1 + coefficient (T - 298.15 K): one basis word, fitted.
+    beta1
+    (
+        { basis T; coefficient -0.0224225; }
+    );
+}
+
+provenance
+{
+    origin        fitted;
+    source        "fit case data/curation/electrolytes/Li-CO3 (driver bin/curate/fit_pair_series_solubility.py) on Cheng, Li & Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, doi:10.1016/j.jct.2013.07.024, Table 5 (p. 78), the nine molalities of Li2CO3 in water, 20-90 C";
+    method        "Gauss-Newton on ln(m_model/m_measured), each m_model a saturation solved by the engine's speciation on pitzerHMW (pH solved, carbonate hydrolysed, Li-OH from the catalogue) with K(T) of the phase zabuyelite held fixed; free: beta1 at 298.15 K and its slope in T; beta0, Cphi held at zero";
+    fitBasis      inSample;
+    fit
+    {
+        points          9;
+        aad_pct         0.89;    // of the solubility, in-sample
+        max_pct         1.95;    // 20 and 40 C
+        se_beta1        0.029;
+        se_slope        0.00088;
+        correlation    -0.73;
+        check           "Wang, Du & Wang, J. Chem. Eng. Data 63 (2018), doi:10.1021/acs.jced.7b01012, Table 2 (seven points, 293.15-353.15 K, another laboratory, none fitted): AAD 1.95 %, max 3.91 %; the two laboratories differ from each other by 1.6 % on average and 4.0 % at 70 C";
+    }
+    validity
+    {
+        temperature { min 293.15 K; max 363.15 K; }
+        molality    { min 0.0; max 0.2; }   // mol/kg carbonate: the fitted solubilities reach 0.180
+        note        "two fitted numbers on one molality per temperature (ionic strength 0.32-0.54 mol/kg); beta0 and Cphi held at zero, not measured; beta1 0.330 at 20 C, -1.239 at 90 C; valid only with the standard-state constant of the phase zabuyelite, whose heat capacity of reaction (-290 +- 40 J/(mol K)) moves the slope between about -0.019 and -0.026 per K (hand estimate); not for concentrated Li-CO3 and never a source of enthalpy";
+    }
+}

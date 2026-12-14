@@ -1,0 +1,97 @@
+// [imported] origin "data/standards/parameters/Pitzer/pairs/K-OH.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- K(+) / OH(-) in aqueous
+  solution.
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the K-OH pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  25 C values: Pitzer & Mayorga (as tabulated by Holmes & Mesmer 1998,
+  Table 2, 298.15 K row): beta0 0.1298, beta1 0.320, Cphi 0.0041.
+  Temperature (C696): the three parameters carry a `temperatureSeries` of
+  three basis terms (1/T, ln T, T), written as a DEVIATION from the 25 C
+  value (exact at 298.15 K, so every 25 C result is unchanged).  The series
+  is a least-squares regression against the SMOOTHED mean activity
+  coefficients of Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311, Table 4
+  (K row: ln gamma at 323.15, 373.15 and 423.15 K, m = 0.1-5 mol/kg, 24
+  values) with the engine's own A_phi(T); residual 1e-4 in ln gamma (three
+  temperatures, three terms: the data fix the series); the 298.15 K column of
+  that table follows the paper's own 25 C set (not Pitzer & Mayorga) and
+  differs from the record's 25 C surface by at most 0.016 in ln gamma.  The
+  473 and 523 K columns are the paper's extrapolation and were not used.
+  CHECK (not fitted): the measured isopiestic phi of Table 1 at 383.25,
+  413.12, 443.09 K (the case pitzer_koh_holmes_mesmer_T): AAD 5.8e-3, 8.5e-3,
+  8.7e-3 against the paper's own s(phi) 2.6e-3, 2.4e-3, 3.4e-3, i.e. 2-3.5
+  s: the smoothed Table 4 and the isopiestic rows of Table 2 are not the
+  same curve above 373 K, and the record follows Table 4.  VALIDITY
+  298-443 K; outside it the engine announces the pair once per run as out of
+  validity and still evaluates the series: an extrapolation.  beta1 has a
+  shallow minimum (0.229) near 340 K that comes from joining the 25 C value
+  to Table 4.
+  DISAGREEMENT with Christov & Moller, Geochim. Cosmochim. Acta 68 (2004)
+  1309, Table 2 (K-OH, 0-169.94 C, a1 + a2 T + a5/T; coefficients read from
+  the page image): their osmotic coefficient at 1 mol/kg is higher than this
+  record's by 0.007 (25 C), 0.012 (50 C), 0.017 (75 C), 0.018 (110 C), 0.009
+  (140 C) and lower by 0.011 (170 C); at 4 mol/kg the difference is -0.009,
+  +0.004, +0.019, +0.011, -0.025 at 50, 75, 110, 140, 170 C.  Their beta1 is
+  about twice as large at 50-110 C (0.46-0.51 against 0.23-0.27) and their
+  Cphi has the opposite sign there.  The differences are 5-10 times the
+  sigma of Holmes & Mesmer (2.5e-3) at 50-110 C; this record follows Holmes
+  & Mesmer and does not fit Christov & Moller (information, not a target).
+  Source: Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311-326,
+  doi:10.1006/jcht.1997.0301, Tables 1 and 4; regressed here (Choupo curation).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+tCorrelationForm temperatureSeries;
+
+pair { cation K; anion OH; }
+
+parameters
+{
+    beta0 0.1298;
+    beta1 0.32;
+    beta2 0.0;
+    Cphi 0.0041;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+temperatureSeries
+{
+    beta0
+    (
+        { basis invT; coefficient -5006.424587662155; }
+        { basis lnT; coefficient -27.41013599654292; }
+        { basis T;   coefficient 0.036818367897293314; }
+    );
+    beta1
+    (
+        { basis invT; coefficient 17088.155770417496; }
+        { basis lnT; coefficient 92.99257256027009; }
+        { basis T;   coefficient -0.12545135100031646; }
+    );
+    Cphi
+    (
+        { basis invT; coefficient 796.2621446321717; }
+        { basis lnT; coefficient 4.2270522448905625; }
+        { basis T;   coefficient -0.005582033583920065; }
+    );
+}
+
+source "25 C: Pitzer & Mayorga (via Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311, Table 2); T 323-423 K: Holmes & Mesmer 1998, Table 4 smoothed ln gamma, series regressed here (engine A_phi)";
+
+provenance
+{
+    origin        fitted;
+    source        "Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311-326, doi:10.1006/jcht.1997.0301, Table 4 (K row, smoothed ln gamma at 323.15, 373.15, 423.15 K) and Table 2 (298.15 K row)";
+    method        "deviation series c1 (1/T-1/T0) + c2 ln(T/T0) + c3 (T-T0), T0 = 298.15 K, linear least squares of ln gamma (Pitzer single-salt expression, A_phi(T) of the engine) against Table 4 at 323.15, 373.15, 423.15 K, m = 0.1, 0.2, 0.5, 1, 2, 3, 4, 5 (24 values); residual max 1e-4 in ln gamma; the 25 C row is Pitzer & Mayorga, held exactly. Checked, not fitted, against the isopiestic phi of Table 1 at 383-443 K (AAD 5.8e-3, 8.5e-3, 8.7e-3 vs s 2.6e-3, 2.4e-3, 3.4e-3). Table 3 / eq. 14 of the paper was not used: its 25 C set (0.150, 0.226, 0.000) differs from Pitzer & Mayorga's and would move the 25 C surface";
+    fitBasis      inSample;
+    validity
+    {
+        temperature { min 298.15 K; max 443.09 K; }
+    }
+}

@@ -1,0 +1,48 @@
+/*---------------------------------------------------------------------------*\
+  pitzer_gamma_kim_frederick
+  ==========================
+
+  The first use of Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184
+  (Table I, 1-1 salts at 25 C): THREE of the 92 pair records it added to the
+  catalogue -- Na-ClO3, Na-ClO4, Li-ClO4 -- evaluated for gamma_pm and the
+  osmotic coefficient against the Hamer & Wu (1972) evaluated tables, ZERO
+  refitting, windows inside each pair's declared validity (m_max 3.0, 6.0,
+  4.5 mol/kg; the points stop at 3.0, 5.0, 4.5).
+
+  HONESTY NOTE: Kim & Frederick fitted these salts to Hamer & Wu's tables, so
+  an AAD here is a FIT-CONSISTENCY number (read against the paper's own SD of
+  the osmotic-coefficient fit: 0.00032, 0.00101, 0.00157), not an independent
+  validation; the headline says whether the engine reproduces what the paper
+  fitted.  The independent test is a salt neither source saw.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      gamma_naclo3;
+        type      pitzerActivity;
+        cation    Na;   anion ClO3;
+        source    "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table I";
+        molality  { from 0.1; to 3.0; n 30; }
+        validation { dataset "constant/experiments/hamer_wu_1972_perchlorates.dat"; series naclo3; }
+        output    { file pitzer_naclo3.csv; }
+    }
+    {
+        name      gamma_naclo4;
+        type      pitzerActivity;
+        cation    Na;   anion ClO4;
+        source    "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table I";
+        molality  { from 0.1; to 5.0; n 50; }
+        validation { dataset "constant/experiments/hamer_wu_1972_perchlorates.dat"; series naclo4; }
+        output    { file pitzer_naclo4.csv; }
+    }
+    {
+        name      gamma_liclo4;
+        type      pitzerActivity;
+        cation    Li;   anion ClO4;
+        source    "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table I";
+        molality  { from 0.1; to 4.5; n 45; }
+        validation { dataset "constant/experiments/hamer_wu_1972_perchlorates.dat"; series liclo4; }
+        output    { file pitzer_liclo4.csv; }
+    }
+);

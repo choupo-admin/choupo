@@ -45,7 +45,7 @@ WHAT IT CHECKS
 WHAT IT DOES NOT CHECK, stated so nothing is implied:
   * whether the Kremser answer is right (the corpus goldens pin it; the
     EduTool Kremser page plots it against the closed form);
-  * the lumped-Cp energy residuals of both units (check_lumped_cp_note and
+  * the energy residuals of both units (check_kremser_stage_energy and
     check_energy_closure's KNOWN_OPEN_KW own those);
   * a solvent arriving with an ABSORBER's gas: that routes to the liquid by
     the 2026-08-12 rule, and acetone05's golden pins it.
@@ -217,7 +217,7 @@ def main() -> int:
           " solvent (K3) and a package with no solvent (K4); a trace below"
           " 1e-12 of its stream is carried, not deleted (K5); absorber01 and"
           " stripper01 as shipped close at 100.000 % (K6).  NOT CHECKED:"
-          " whether the Kremser answer is right, the lumped-Cp energy"
+          " whether the Kremser answer is right, the energy"
           " residuals, the absorber's solvent-in-gas rule.")
     return 0
 

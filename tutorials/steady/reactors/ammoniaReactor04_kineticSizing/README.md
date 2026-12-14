@@ -103,7 +103,7 @@ far the two sit apart.
 | 2 | 7.5691 | 215.6 |
 | 3 | 8.0335 | 44.44 |
 | 4 | 8.1879 | 3.300 |
-| **converged** | **8.201350**<!--golden: kpi converter V_R--> | 2.2e-2 (16 evaluations) |
+| **converged** | **8.201048**<!--golden: kpi converter V_R--> | 2.2e-2 (16 evaluations) |
 
 The whole recycle loop is re-converged inside every evaluation (Newton on
 the tear, |r| 2.6e-9); the bed's RK4 was checked by rating the solved
@@ -115,24 +115,24 @@ relative and the approach by 1e-6 K.
 | quantity | 1 | 2 | 3 | **4** |
 |---|---|---|---|---|
 | converter model | conversion 25 % | Gibbs, 700 K isothermal | Gibbs + 5 K, 700 K isothermal | **Dyson–Simon bed, 700 K in, adiabatic** |
-| converter outlet y(NH₃) | 0.149271 | 0.274313 | 0.265937 | **0.101619**<!--golden: kpi converter y_NH3_out--> |
-| per-pass N₂ conversion | 25.0 (declared) | 45.5452 % | 44.2715 % | **16.2661 %**<!--golden: kpi converter X_N2 *100--> |
+| converter outlet y(NH₃) | 0.149271 | 0.274313 | 0.265937 | **0.101618**<!--golden: kpi converter y_NH3_out--> |
+| per-pass N₂ conversion | 25.0 (declared) | 45.5452 % | 44.2715 % | **16.2662 %**<!--golden: kpi converter X_N2 *100--> |
 | converter outlet T | 700 K | 700 K | 700 K | **838.92 K**<!--golden: kpi converter T_out--> (the hot spot: +138.92 K<!--golden: kpi converter hotSpot_dT-->, and it is the outlet) |
 | recycle / makeup (molar) | 2.698 | 1.2705 | 1.3249 | **4.1237** |
-| converter inlet, kmol/h | — | — | 18 599.42 | **40 989.32**<!--golden: kpi converter F_in_kmol_h--> (y(NH₃) 0.0172) |
-| product NH₃, kmol/h | — | — | 3 699.4 (1 512.1 t/d) | **3 101.7 (1 268 t/d)**, 99.93 mol% in 3 104.03 kmol/h<!--golden: stream productNH3 F *3600--> |
+| converter inlet, kmol/h | — | — | 18 599.42 | **40 989.07**<!--golden: kpi converter F_in_kmol_h--> (y(NH₃) 0.0172) |
+| product NH₃, kmol/h | — | — | 3 699.4 (1 512.1 t/d) | **3 101.7 (1 268 t/d)**, 99.93 mol% in 3 104.04 kmol/h<!--golden: stream productNH3 F *3600--> |
 | bed volume | none | none | 20.8443 m³ from an ASSUMED 20 000 Nm³/(m³ h) | **8.2013 m³, SOLVED for a 5 K approach** |
-| GHSV on the normal basis | — | — | 20 000 (the assumption) | **112 022<!--golden: kpi converter GHSV_normal_h--> Nm³/(m³ h)** (KPI, 0 °C / 1 atm ideal-gas convention, computed) |
+| GHSV on the normal basis | — | — | 20 000 (the assumption) | **112 026<!--golden: kpi converter GHSV_normal_h--> Nm³/(m³ h)** (KPI, 0 °C / 1 atm ideal-gas convention, computed) |
 | actual-gas residence time | — | — | — | **2.322 s**<!--golden: kpi converter tau_gas_s--> (SRK molar volume at the inlet) |
 | approach to equilibrium of the effluent | — | 0 | 5 K, imposed on the whole converter | **5.0004 K**<!--golden: kpi converter approach_K-->, reached, on the law's own equilibrium** |
-| rate at inlet → outlet, kmol NH₃/(m³ bed h) | — | — | — | **747.1**<!--golden: kpi converter rate_in_kmolNH3_m3_h--> → **52.57**<!--golden: kpi converter rate_out_kmolNH3_m3_h--> (a factor of 14.2) |
+| rate at inlet → outlet, kmol NH₃/(m³ bed h) | — | — | — | **747.2**<!--golden: kpi converter rate_in_kmolNH3_m3_h--> → **52.57**<!--golden: kpi converter rate_out_kmolNH3_m3_h--> (a factor of 14.2) |
 | preheat duty | inside the converter's duty | inside | inside (3 287 kW total) | **152 026 kW**, its own unit |
 
 **The two gaps are the lesson, and the second is larger than the first.**
 
 1. *The volume.*  The engine's bed at a 5 K approach is **8.20 m³ against
    the 20.84 m³** rung 3 sized from an assumed 20 000 Nm³/(m³ h) — the
-   kinetic bed runs at 112 022 Nm³/(m³ h) on the same basis.  Read this with
+   kinetic bed runs at 112 026 Nm³/(m³ h) on the same basis.  Read this with
    §5 in hand: it is a FRESH, CLEAN, FULLY REDUCED bed with the pellet
    correction UNPRICED, and both of those make it smaller than a real one.
 2. *The conversion.*  A single adiabatic bed converts **16.27 %** of its

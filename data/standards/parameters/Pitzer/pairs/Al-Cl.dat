@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Al / Cl in aqueous
+  solution (AlCl3).
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the Al-Cl pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table IV (3-1),
+  p. 181 (row AlCl3): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 22 of that table).
+  Validity: 25 C only, molality up to 1.800 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.0088 (the paper's SD column).
+  CAUTION: a trivalent-metal chloride fitted as a fully dissociated salt up to 1.800 mol/kg;
+  a speciation case that also hydrolyses Al double-counts the association.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation Al; anion Cl; }
+
+parameters
+{
+    beta0 0.68627;
+    beta1 6.0203;
+    beta2 0.0;
+    Cphi 0.00810;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table IV";

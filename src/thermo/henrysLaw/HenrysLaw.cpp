@@ -147,6 +147,16 @@ scalar HenrysLaw::H(scalar T) const
     return vantHoff(T);
 }
 
+scalar HenrysLaw::lnH(scalar T) const { return std::log(vantHoff(T)); }
+
+//  -R T^2 dlnH/dT.  ln H = ln H_ref + dHdiss/R (1/T - 1/T_ref) gives
+//  dlnH/dT = -dHdiss/(R T^2), so the result is dHdiss, independent of T.
+scalar HenrysLaw::dissolutionEnthalpy(scalar T) const
+{
+    const scalar dlnH_dT = -dHdiss_ / (constant::R * T * T);
+    return -constant::R * T * T * dlnH_dT;
+}
+
 //  The correlation itself, with NO reporting: the ONE home of the van't Hoff
 //  form, so `H()` and the excursion report cannot drift apart.
 scalar HenrysLaw::vantHoff(scalar T) const

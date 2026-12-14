@@ -629,6 +629,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Heat exchange (heater, cooler, exchanger, condenser, pinch)
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
+- Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
 - Choosing a centrifugal pump (specific speed, expected efficiency, NPSH required ...)
 - Which compressor, and how far can I turn it down ...
 - A calculated size turned into a bought one (a declared ...)
@@ -710,8 +711,10 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Dose to a target pH on the bench (titration, how ...)
 - Dose a stream to a target pH in a flowsheet ...
 - Engineering electrolyte activity (Bromley, mean ionic activity coefficient and osmotic ...)
+- Engineering electrolyte activity, Meissner reduced-activity-coefficient (q) method (gamma+- and phi ...)
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
+- Solubility of lithium carbonate against temperature (Li2CO3 retrograde solubility, zabuyelite ...)
 - Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner ...
 - Liquid density a pump or a CSTR uses (water at ...)
 - Judging where a fitted activity model may be trusted (the ...)

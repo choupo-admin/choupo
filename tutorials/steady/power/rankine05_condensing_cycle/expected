@@ -1,82 +1,88 @@
-# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
-# Reference KPIs (golden master, auto-recorded by runTests --record).
-# ANCHOR rows (hand, README.md): printed IAPWS-IF97 steam-table values at 8 MPa / 500 degC
-# (h 3399.5 kJ/kg, s 6.7266 kJ/(kg K)) and at 0.1 bar (hf 191.81, hfg 2392.1, sf 0.6492,
-# sfg 7.4996): W_turbine 19.4353 kW and exhaust quality 0.88995, to the tables' rounding.
-# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
-# kind   name      key         expected        reltol
-stream  condensate             F                0.001              1e-4
-stream  condensate             T                318.957548207      1e-4
-stream  feedwater              F                0.001              1e-4
-stream  feedwater              T                319.710442948      1e-4
-stream  superheatedSteam       F                0.001              1e-4
-stream  superheatedSteam       T                773.15             1e-4
-stream  wetExhaust             F                0.001              1e-4
-stream  wetExhaust             T                318.957548207      1e-4
-kpi     boiler                 F                0.001              1e-4
-kpi     boiler                 P                8000000            1e-4
-kpi     boiler                 Q                57602.427855       1e-4
-kpi     boiler                 Q_kW             57.602427855       1e-4
-kpi     boiler                 Q_latent_kW      25.9691862329      1e-4
-kpi     boiler                 Q_sensible_kW    31.6332416221      1e-4
-kpi     boiler                 T_in             319.710442948      1e-4
-kpi     boiler                 T_out            773.15             1e-4
-kpi     boiler                 Tsat             568.159121229      1e-4
-kpi     boiler                 vf_in            0                  1e-4
-kpi     boiler                 vf_out           1                  1e-4
-kpi     condenser              F                0.001              1e-4
-kpi     condenser              P                10000              1e-4
-kpi     condenser              Q                -38349.1545023     1e-4
-kpi     condenser              Q_kW             -38.3491545023     1e-4
-kpi     condenser              Q_latent_kW      -38.3491545023     1e-4
-kpi     condenser              Q_sensible_kW    4.26325641456e-14  1e-4
-kpi     condenser              T_in             318.957548207      1e-4
-kpi     condenser              T_out            318.957548207      1e-4
-kpi     condenser              Tsat             318.957548207      1e-4
-kpi     condenser              vf_in            0.889911460358     1e-4
-kpi     condenser              vf_out           0                  1e-4
-kpi     feedPump               F                0.001              1e-4
-kpi     feedPump               P_in             10000              1e-4
-kpi     feedPump               P_out            8000000            1e-4
-kpi     feedPump               T_in             318.957548207      1e-4
-kpi     feedPump               T_out            319.710442948      1e-4
-kpi     feedPump               W_hydraulic      145.416755295      1e-4
-kpi     feedPump               W_shaft          181.770944119      1e-4
-kpi     feedPump               W_shaft_kW       0.181770944119     1e-4
-kpi     feedPump               dP               7990000            1e-4
-kpi     feedPump               dT               0.752894741454     1e-4
-kpi     feedPump               eta              0.8                1e-4
-kpi     feedPump               head_m           823.113089167      1e-4
-kpi     feedPump               v_molar_liq      1.81998442172e-05  1e-4
-kpi     steamTurbine           F                0.001              1e-4
-kpi     steamTurbine           P_in             8000000            1e-4
-kpi     steamTurbine           P_out            10000              1e-4
-kpi     steamTurbine           T_in             773.15             1e-4
-kpi     steamTurbine           T_out            318.957548207      1e-4
-kpi     steamTurbine           T_out_isen       318.957548207      1e-4
-kpi     steamTurbine           W_gen_kW         19.43525           1e-3    anchor
-kpi     steamTurbine           W_generated      19435.0442968      1e-4
-kpi     steamTurbine           W_shaft          -19435.0442968     1e-4
-kpi     steamTurbine           W_shaft_kW       -19.4350442968     1e-4
-kpi     steamTurbine           dS_gen           10.7528997309      1e-4
-kpi     steamTurbine           dT               -454.192451793     1e-4
-kpi     steamTurbine           dT_isen          -454.192451793     1e-4
-kpi     steamTurbine           eta_isen         0.85               1e-4
-kpi     steamTurbine           ratio            800                1e-4
-boundary global               H_feeds_kW       0                  1e-4
-boundary global               Q_boundary_kW    0                  1e-4
-boundary global               H_products_kW    0                  1e-4
-boundary global               noBoundary       false              exact
-boundary global               residual_denom_kW 115.568397598      1e-4
-boundary global               W_shaft_kW       -19.2532733527     1e-4
-utility boiler                 heating.-.unserved 1                  1e-4
-utility condenser              cooling.coolingWater.duty_kW -38.3491545023     1e-4
-utility condenser              cooling.coolingWater.T 318.957548207      1e-4
-utility condenser              cooling.coolingWater.kg_s 0.917443887616     1e-4
-utility condenser              cooling.coolingWater.eur_h 0.0552227824834    1e-4
-utility feedPump               power.electricity.duty_kW 0.191337835915     1e-4
-utility feedPump               power.electricity.T -1                 1e-4
-utility feedPump               power.electricity.kg_s 0                  1e-4
-utility feedPump               power.electricity.eur_h 0.0191490906184    1e-4
-source  feedPump               liquidDensity    pureFluid.IF97     exact
-stream  wetExhaust             vf               0.88995            1e-3    anchor
+# Reference KPIs (golden master) -- condensing IF97 Rankine cycle, turbine on P_out 0.1 bar,
+#   80 bar / 773.15 K, eta 0.85, pump eta 0.80.  The three `anchor` rows are the HAND
+#   steam-table values (IAPWS-IF97; Wagner & Kruse 1998; IAPWS R7-97(2012)), 5 significant
+#   figures, at the cycle's own states (header of system/flowsheetDict):
+#     W_turbine = 0.018015 kg/s (2319.9 - 3399.5) kJ/kg   = -19.45 kW
+#     x_exhaust = (2319.9 - 191.81)/2392.1                  = 0.8896
+#     Q_condenser = 0.018015 (191.81 - 2319.9)              = -38.34 kW
+#   Closures: mass 0, global energy residual 0.0000 kW.
+# kind   name           key        expected           reltol
+kpi     boiler                 T_out            773.15           1e-9
+kpi     boiler                 vf_out           1                1e-6
+kpi     boiler                 Tsat             568.159121229    1e-5
+kpi     boiler                 Q_kW             57.602427855     1e-5
+kpi     condenser              vf_out           0                1e-6
+kpi     condenser              Tsat             318.957548207    1e-5
+kpi     condenser              Q_kW             -38.3491545023   1e-4
+kpi     steamTurbine           P_out            10000            1e-4
+kpi     steamTurbine           W_gen_kW         19.4350442968    1e-6
+stream  superheatedSteam       vf               1                1e-6
+stream  condensate             vf               0                1e-6
+utility boiler                 heating.-.unserved 1                1e-4
+utility condenser              cooling.coolingWater.duty_kW -38.3491545023   1e-4
+utility condenser              cooling.coolingWater.T 318.957548207    1e-4
+utility condenser              cooling.coolingWater.kg_s 0.917443887616   1e-4
+utility condenser              cooling.coolingWater.eur_h 0.0552227824834  1e-4
+utility feedPump               power.electricity.duty_kW 0.191337835915   1e-4
+utility feedPump               power.electricity.T -1               1e-4
+utility feedPump               power.electricity.kg_s 0                1e-4
+utility feedPump               power.electricity.eur_h 0.0191490906184  1e-4
+stream  condensate             F                0.001            1e-4
+stream  condensate             T                318.957548207    1e-4
+stream  feedwater              F                0.001            1e-4
+stream  feedwater              T                319.710442948    1e-4
+stream  superheatedSteam       F                0.001            1e-4
+stream  superheatedSteam       T                773.15           1e-4
+stream  wetExhaust             F                0.001            1e-4
+stream  wetExhaust             T                318.957548207    1e-4
+kpi     boiler                 F                0.001            1e-4
+kpi     boiler                 P                8000000          1e-4
+kpi     boiler                 Q                57602.427855     1e-4
+kpi     boiler                 Q_latent_kW      25.9691862329    1e-4
+kpi     boiler                 Q_sensible_kW    31.6332416221    1e-4
+kpi     boiler                 T_in             319.710442948    1e-4
+kpi     boiler                 vf_in            0                1e-4
+kpi     condenser              F                0.001            1e-4
+kpi     condenser              P                10000            1e-4
+kpi     condenser              Q                -38349.1545023   1e-4
+kpi     condenser              Q_latent_kW      -38.3491545023   1e-4
+kpi     condenser              Q_sensible_kW    4.26325641456e-14 1e-4
+kpi     condenser              T_in             318.957548207    1e-4
+kpi     condenser              T_out            318.957548207    1e-4
+kpi     condenser              vf_in            0.889911460358   1e-4
+kpi     feedPump               F                0.001            1e-4
+kpi     feedPump               P_in             10000            1e-4
+kpi     feedPump               P_out            8000000          1e-4
+kpi     feedPump               T_in             318.957548207    1e-4
+kpi     feedPump               T_out            319.710442948    1e-4
+kpi     feedPump               W_hydraulic      145.416755295    1e-4
+kpi     feedPump               W_shaft          181.770944119    1e-4
+kpi     feedPump               W_shaft_kW       0.181770944119   1e-4
+kpi     feedPump               dP               7990000          1e-4
+kpi     feedPump               dT               0.752894741454   1e-4
+kpi     feedPump               eta              0.8              1e-4
+kpi     feedPump               head_m           823.113089167    1e-4
+kpi     feedPump               v_molar_liq      1.81998442172e-05 1e-4
+kpi     steamTurbine           F                0.001            1e-4
+kpi     steamTurbine           P_in             8000000          1e-4
+kpi     steamTurbine           T_in             773.15           1e-4
+kpi     steamTurbine           T_out            318.957548207    1e-4
+kpi     steamTurbine           T_out_isen       318.957548207    1e-4
+kpi     steamTurbine           W_generated      19435.0442968    1e-4
+kpi     steamTurbine           W_shaft          -19435.0442968   1e-4
+kpi     steamTurbine           W_shaft_kW       -19.4350442968   1e-4
+kpi     steamTurbine           dS_gen           10.7528997309    1e-4
+kpi     steamTurbine           dT               -454.192451793   1e-4
+kpi     steamTurbine           dT_isen          -454.192451793   1e-4
+kpi     steamTurbine           eta_isen         0.85             1e-4
+kpi     steamTurbine           ratio            800              1e-4
+boundary global                 H_feeds_kW       0                1e-4
+boundary global                 Q_boundary_kW    0                abs:0.0001
+boundary global                 H_products_kW    0                1e-4
+boundary global                 W_shaft_kW       -19.2532733527   1e-4
+source  feedPump               liquidDensity    pureFluid.IF97   exact
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 115.568397598    1e-4
+kpi     steamTurbine           W_gen_kW         19.45            2e-3    anchor
+stream  wetExhaust             vf               0.8896           1e-3    anchor
+kpi     condenser              Q_kW             -38.34           2e-3    anchor

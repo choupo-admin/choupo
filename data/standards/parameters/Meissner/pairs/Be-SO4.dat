@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Meissner reduced-activity-coefficient parameter q --- BeSO4 (cation Be, anion SO4), 25 C.
+  Role: the single number that locates the reduced-activity-coefficient curve
+  Gamma0(I) of this salt in the `meissner` per-ion activity model (an
+  engineering correlation to saturation; q known to about +-0.1..0.3).
+  Source: Meissner 1980 (ACS Symp. Ser. 133, ch.25) Table III, p.501 (q25 column; maximum-I class not given), read from the page image.
+// Maximum-I class: NA (not given by the 1980 table).
+\*-----------------------------------------------------------------------------*/
+recordType meissnerPairParameters;
+schemaVersion 1;
+
+model meissner;
+
+pair { cation Be; anion SO4; }
+
+parameters
+{
+    q25 0.45;
+    maxIClass NA;   // a 3-4, b 4.5-6, c 9, d 15 mol/kg (u: limited data; NA: not given)
+}
+
+// The complexes q was fitted WITH: none.  Meissner's q is a fit to the salt's
+// mean activity coefficient; any association of the pair is inside q, so the
+// speciation network adds no ion pair beside it.
+complexes ( );
+
+source "Meissner 1980 (ACS Symp. Ser. 133, ch.25) Table III, p.501 (q25 column; maximum-I class not given)";

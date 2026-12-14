@@ -41,7 +41,7 @@ claim — *"Claims a mass balance"*.  This case used to be unable to claim a
 converged HEAT balance, because the conversion reactor priced its duty on a
 different enthalpy surface from its streams (the first law was out by
 2 278.14 kW); the outlet now means its own equilibrium (C72) and the global
-residual is **0.028 kW**<!--golden: boundary global residual_kW-->.  Section 4 keeps the diagnosis, as it was written.
+residual is **-0.000003 kW**<!--golden: boundary global residual_kW-->.  Section 4 keeps the diagnosis, as it was written.
 
 ## 1. Where this sits
 
@@ -66,13 +66,13 @@ one declared number.
 
 | quantity | value |
 |---|---|
-| converter inlet | 29 585.37 kmol/h<!--golden: kpi converter F_in_kmol_h-->, y(NH₃) = 0.015901 |
-| converter outlet | 26 152.06 kmol/h<!--golden: kpi converter F_out_kmol_h-->, y(NH₃) = 0.149271 |
+| converter inlet | 29 585.36 kmol/h<!--golden: kpi converter F_in_kmol_h-->, y(NH₃) = 0.015901 |
+| converter outlet | 26 152.05 kmol/h<!--golden: kpi converter F_out_kmol_h-->, y(NH₃) = 0.149271 |
 | per-pass N₂ conversion | **25.0000 %**<!--golden: kpi converter conversion *100--> — *declared*, and reproduced exactly |
 | recycle / makeup (molar) | 2.6982 |
 | product | 3 409.19 kmol/h<!--golden: stream productNH3 F *3600--> at 99.9221 mol% NH₃ → 1 392.4 t/d NH₃ |
 | global mass closure | 99.998 % |
-| **global first-law residual** | **+0.028 kW**<!--golden: boundary global residual_kW--> — the loop closes; see section 4 for the defect it once had |
+| **global first-law residual** | **-0.000003 kW**<!--golden: boundary global residual_kW--> — the loop closes; see section 4 for the defect it once had |
 
 ## 3. What this case REFUSES to claim — the load-bearing half
 
@@ -98,7 +98,7 @@ one declared number.
 ## 4. THE HEAT BALANCE DID NOT CLOSE, AND IT WAS NOT THE CASE'S FAULT (HISTORY: closed by C72)
 
 Everything below is the diagnosis as it stood when the defect was open; its
-numbers are that run's, not today's (today: 0.028 kW, section 2).  The engine's
+numbers are that run's, not today's (today: -0.000003 kW, section 2).  The engine's
 own report said so, at verbosity 3, in the run banner, in the
 end-of-run caveat block and in the result JSON:
 
@@ -176,7 +176,7 @@ ladder, and the verdict is recorded here as measured, whichever way it fell:
 **The screening assumption was PESSIMISTIC, and the price is visible.**  Stage
 Rung 1 recirculates 2.70 mol per mol of makeup where rung 3 needs 1.32 — 2.0
 times the recycle, which puts **1.59 times as much gas through the converter**
-(29 585.37 against 18 599.42 kmol/h).  Every unit on the loop is over-sized by
+(29 585.36 against 18 599.42 kmol/h).  Every unit on the loop is over-sized by
 that ratio, and so in a real plant would be the interchanger and the recycle
 compressor this flowsheet does not draw.  And it still makes **7.9 % less
 ammonia than rung 3**, because the larger recycle carries more argon out

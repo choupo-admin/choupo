@@ -1497,6 +1497,9 @@
   "Kinetics1D": [
    "src/propertyOps/Kinetics1D.H"
   ],
+  "KremserEnergyFeeds": [
+   "src/unitOperations/separation/KremserStageEnergy.H"
+  ],
   "LangmuirIsotherm": [
    "src/thermo/adsorbent/IsothermModel.H"
   ],
@@ -1769,6 +1772,9 @@
   ],
   "MeasurementDeclarations": [
    "src/thermo/liquidProperty/Measured.H"
+  ],
+  "Meissner": [
+   "src/thermo/electrolyte/Meissner.H"
   ],
   "Membrane": [
    "src/thermo/membrane/Membrane.H"
@@ -3912,6 +3918,10 @@
    {
     "key": "bromley",
     "type": "Bromley"
+   },
+   {
+    "key": "meissner",
+    "type": "Meissner"
    }
   ],
   "src/thermo/electrolyte/AqueousVolumetric.cpp": [
@@ -8307,6 +8317,7 @@
    "src/thermo/electrolyte/Bromley.H",
    "src/thermo/electrolyte/ENRTLSingleSalt.H",
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
+   "src/thermo/electrolyte/Meissner.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
    "src/thermo/electrolyte/PitzerTemperatureSeries.H",
@@ -12469,6 +12480,7 @@
    "src/thermo/VapourAssociation.H",
    "src/thermo/activityCoefficient/ActivityModel.H",
    "src/thermo/activityCoefficient/ElectrolyteActivity.H",
+   "src/thermo/activityCoefficient/IdealSolution.H",
    "src/thermo/activityCoefficient/UNIFAC.H",
    "src/thermo/activityCoefficient/UNIQUAC.H",
    "src/thermo/activityCoefficient/Wilson.H",
@@ -12917,6 +12929,7 @@
    "src/thermo/electrolyte/Bromley.H",
    "src/thermo/electrolyte/EdwardsCatalogue.H",
    "src/thermo/electrolyte/EdwardsPitzer.H",
+   "src/thermo/electrolyte/Meissner.H",
    "src/thermo/electrolyte/PitzerHMW.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -13033,6 +13046,35 @@
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H"
+  ],
+  "src/thermo/electrolyte/Meissner.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/ReadLog.H",
+   "src/core/ThermoResolution.H",
+   "src/core/Types.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/FitGrade.H",
+   "src/thermo/PairAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ReviewRecord.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/electrolyte/AqueousActivity.H",
+   "src/thermo/electrolyte/ENRTLSingleSalt.H",
+   "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
+   "src/thermo/electrolyte/Meissner.H",
+   "src/thermo/electrolyte/PitzerForm.H",
+   "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
+   "src/thermo/electrolyte/SaltFromCatalogue.H",
+   "src/thermo/electrolyte/SolventProperties.H"
   ],
   "src/thermo/electrolyte/OlssonNaOH.cpp": [
    "src/core/Constants.H",
@@ -20216,7 +20258,7 @@
    "src/unitOperations/UnitOperation.H",
    "src/unitOperations/separation/Absorber.H",
    "src/unitOperations/separation/KremserAcceptance.H",
-   "src/unitOperations/separation/LumpedCpEnergyNote.H"
+   "src/unitOperations/separation/KremserStageEnergy.H"
   ],
   "src/unitOperations/separation/BagFilter.cpp": [
    "src/core/Advisory.H",
@@ -20519,7 +20561,7 @@
    "src/unitOperations/UnitAcceptance.H",
    "src/unitOperations/UnitOperation.H",
    "src/unitOperations/separation/KremserAcceptance.H",
-   "src/unitOperations/separation/LumpedCpEnergyNote.H",
+   "src/unitOperations/separation/KremserStageEnergy.H",
    "src/unitOperations/separation/Stripper.H"
   ],
   "src/unitOperations/separation/TSATwinBed.cpp": [
@@ -21281,6 +21323,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -21864,6 +21907,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -22666,6 +22710,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -23148,6 +23193,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -23722,6 +23768,7 @@
    "src/thermo/electrolyte/DoseToPH.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -24301,6 +24348,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -25076,6 +25124,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -25551,6 +25600,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -25880,6 +25930,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -29960,6 +30011,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -30335,6 +30387,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -30555,6 +30608,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -30961,6 +31015,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -31173,6 +31228,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -31678,6 +31734,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -32053,6 +32110,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -32246,6 +32304,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -32618,6 +32677,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33461,6 +33521,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp"
   ],
   "src/thermo/activityCoefficient/IdealSolution.H": [
+   "src/thermo/ThermoPackage.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
    "src/thermo/activityCoefficient/IdealSolution.cpp"
   ],
@@ -33558,6 +33619,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/EdwardsPitzer.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
    "src/unitOperations/batch/BatchElectrodialysis.cpp",
@@ -33632,6 +33694,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33692,6 +33755,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33719,6 +33783,11 @@
    "src/unitOperations/membrane/massTransfer/Polarisation.cpp",
    "src/unitOperations/membrane/transport/DSPM_DE.cpp"
   ],
+  "src/thermo/electrolyte/Meissner.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
+   "src/thermo/electrolyte/AqueousActivity.cpp",
+   "src/thermo/electrolyte/Meissner.cpp"
+  ],
   "src/thermo/electrolyte/OlssonNaOH.H": [
    "src/thermo/ThermoPackage.cpp",
    "src/thermo/ThermoPackageBuilder.cpp",
@@ -33745,6 +33814,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33788,6 +33858,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33823,6 +33894,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33880,6 +33952,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -33922,6 +33995,7 @@
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsPitzer.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -37605,7 +37679,7 @@
    "src/unitOperations/separation/KremserAcceptance.cpp",
    "src/unitOperations/separation/Stripper.cpp"
   ],
-  "src/unitOperations/separation/LumpedCpEnergyNote.H": [
+  "src/unitOperations/separation/KremserStageEnergy.H": [
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/Stripper.cpp"
   ],

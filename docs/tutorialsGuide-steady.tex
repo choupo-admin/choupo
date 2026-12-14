@@ -24,27 +24,27 @@ Feed gas: 100 kmol/h, 10 \% NH3 / 90 \% N2 (N2 = inert carrier) Solvent: 150 kmo
 
 The model is NON-ISOTHERMAL: ammonia dissolution is strongly exothermic ($\Delta$H $\approx$ -34 kJ/mol), so the heat of absorption heats the column. The energy balance is solved coupled with the mass balance.
 
-Expected: liquid heats up $\approx$ +17 K (top 309 K, internal bulge \textasciitilde{}318 K, bottom 315 K --- the classic absorber "temperature bulge") recovery\_NH3 $\approx$ 0.675 (only \textasciitilde{}68 \%, NOT the 97 \% an isothermal Kremser would predict --- because T rises, H rises, K rises, A falls: the exotherm self-limits the absorption. Real NH3 / amine absorbers are cooled for this reason.) N2 stays in the gas (K\_N2 >> 1 $\to$ no absorption) NH3 mass balance closes (in = clean-gas NH3 + rich-liquid NH3)
+Expected: liquid heats up $\approx$ +17 K (top 309 K, internal bulge \textasciitilde{}318 K, bottom 315 K --- the classic absorber "temperature bulge") recovery\_NH3 $\approx$ 0.677 (only \textasciitilde{}68 \%, NOT the 97 \% an isothermal Kremser would predict --- because T rises, H rises, K rises, A falls: the exotherm self-limits the absorption. Real NH3 / amine absorbers are cooled for this reason.) N2 stays in the gas (K\_N2 >> 1 $\to$ no absorption) NH3 mass balance closes (in = clean-gas NH3 + rich-liquid NH3)
 
 Design question ("how many stages for 90 \%?") is a DesignSpec on `\$stages`, NOT a mode of this unit --- the column has the stages it has; the recovery is what comes out.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{cleanGas}{F}{0.0259019084984}
+\goldrow{stream}{cleanGas}{F}{0.0258963114712}
 \goldrow{stream}{gasFeed}{F}{0.0277777777778}
-\goldrow{stream}{richLiquid}{F}{0.043542535946}
+\goldrow{stream}{richLiquid}{F}{0.0435481329733}
 \goldrow{stream}{solvent}{F}{0.0416666666667}
 \goldrow{kpi}{scrubber}{A\_N2}{1.75689812621e-05}
 \goldrow{kpi}{scrubber}{A\_NH3}{1.53522727273}
-\goldrow{kpi}{scrubber}{F\_cleanGas}{0.0259019084984}
-\goldrow{kpi}{scrubber}{F\_richLiquid}{0.043542535946}
+\goldrow{kpi}{scrubber}{F\_cleanGas}{0.0258963114712}
+\goldrow{kpi}{scrubber}{F\_richLiquid}{0.0435481329733}
 \goldrow{kpi}{scrubber}{K\_N2}{85377.7448803}
 \goldrow{kpi}{scrubber}{K\_NH3}{0.977054034049}
 \goldrow{kpi}{scrubber}{L\_in}{0.0416666666667}
 \goldrow{kpi}{scrubber}{L\_over\_V}{1.5}
-\goldrow{kpi}{scrubber}{T\_bottom}{315.417418114}
-\goldrow{kpi}{scrubber}{T\_top}{308.88795701}
-\goldmore{15}
+\goldrow{kpi}{scrubber}{T\_bottom}{315.359818597}
+\goldrow{kpi}{scrubber}{T\_top}{308.795489882}
+\goldmore{19}
 \end{tutgolden}
 
 \clearpage
@@ -123,21 +123,21 @@ The thermodynamics is PREDICTIVE UNIFAC with H2 authorised outside the activity 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.00574366573439}
+\goldrow{stream}{bottoms}{F}{0.0056474939437}
 \goldrow{stream}{gasIn}{F}{0.0110555555556}
-\goldrow{stream}{offgas}{F}{0.0108674453767}
+\goldrow{stream}{offgas}{F}{0.0109636171674}
 \goldrow{stream}{washWater}{F}{0.00555555555556}
 \goldrow{kpi}{absorber}{A\_H2}{9.55089138396e-06}
 \goldrow{kpi}{absorber}{A\_acetone}{0.0857422914441}
 \goldrow{kpi}{absorber}{A\_isopropanol}{4.51803004485}
 \goldrow{kpi}{absorber}{A\_water}{8.021328015}
-\goldrow{kpi}{absorber}{F\_cleanGas}{0.0108674453767}
-\goldrow{kpi}{absorber}{F\_richLiquid}{0.00574366573439}
+\goldrow{kpi}{absorber}{F\_cleanGas}{0.0109636171674}
+\goldrow{kpi}{absorber}{F\_richLiquid}{0.0056474939437}
 \goldrow{kpi}{absorber}{K\_H2}{52614.2055869}
 \goldrow{kpi}{absorber}{K\_acetone}{5.86073166871}
 \goldrow{kpi}{absorber}{K\_isopropanol}{0.11122382052}
 \goldrow{kpi}{absorber}{K\_water}{0.0626470531905}
-\goldmore{20}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -346,20 +346,20 @@ Expected: S\_NH3 > 1 $\to$ most of the NH3 stripped into the gas; stripped liqui
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{liquidFeed}{F}{0.0277777777778}
-\goldrow{stream}{richGas}{F}{0.029140357434}
-\goldrow{stream}{strippedLiquid}{F}{0.0264151981216}
+\goldrow{stream}{richGas}{F}{0.0291372773251}
+\goldrow{stream}{strippedLiquid}{F}{0.0264182782305}
 \goldrow{stream}{strippingGas}{F}{0.0277777777778}
-\goldrow{kpi}{stripper}{F\_richGas}{0.029140357434}
-\goldrow{kpi}{stripper}{F\_strippedLiquid}{0.0264151981216}
+\goldrow{kpi}{stripper}{F\_richGas}{0.0291372773251}
+\goldrow{kpi}{stripper}{F\_strippedLiquid}{0.0264182782305}
 \goldrow{kpi}{stripper}{K\_NH3}{3.62862883208}
 \goldrow{kpi}{stripper}{K\_water}{0.169888686608}
 \goldrow{kpi}{stripper}{L\_in}{0.0277777777778}
 \goldrow{kpi}{stripper}{S\_NH3}{3.62862883208}
 \goldrow{kpi}{stripper}{S\_water}{0.169888686608}
-\goldrow{kpi}{stripper}{T\_bottom}{313.524974667}
-\goldrow{kpi}{stripper}{T\_top}{315.973930965}
+\goldrow{kpi}{stripper}{T\_bottom}{313.230016822}
+\goldrow{kpi}{stripper}{T\_top}{315.593714207}
 \goldrow{kpi}{stripper}{V\_in}{0.0277777777778}
-\goldmore{15}
+\goldmore{17}
 \end{tutgolden}
 
 \subsection{crystallisation}
@@ -8275,22 +8275,22 @@ HONEST SIMPLIFICATIONS. (1) The loop is isobaric at 200 bar; the makeup compress
 \tutreadme{The Haber-Bosch loop, five units: a mixer, a gibbsReactor converter at 700 K and 200 bar, an isothermalFlash separator chilled to 250 K at 200 bar, a let-down drum flashing the separator's liquid to 20 bar at the same 250 K, and a splitter that sends 5 \% of the unreacted gas to purge and 95 \% back to the mixer. The makeup is 1 kmol/h --- N2 0.2475, H2 0.7425, Ar 0.01 kmol/h --- a 1:3 stoichiometric ratio with a trace of inert argon.}
 \tutreadme{Every case before this one could be solved by running its units in declared order. This one cannot: recycle leaves the splitter and re-enters the mixer, so the mixer's inlet depends on an answer that is four units downstream of it.}
 \tutreadme{The golden: the converter reaches y\_NH3 = 0.2743 at equilibrium (y\_H2 0.4700, y\_N2 0.1543, y\_Ar 0.1014); the separator condenses V/F = 0.7410 with K\_NH3 = 0.02327; the let-down boils off V/F = 0.006711 with K\_NH3 = 0.09486; the mixer leaves at 271.52 K.}
-\tutreadme{1. The cut is declared, and the seed is yours. system/solverDict says tearStreams ( recycle ); with recycleSolver Newton;, recycleTol 1e-5;, recycleMaxIter 200; --- the topology stays in flowsheetDict and the numerical strategy sits here. 0/recycle carries the starting guess, and its own header says in so many words that it is an estimate and not a specification: the solver converges it and announces what it did. Nothing about closing this loop happens behind your back. 2. The recycle is visible in the arithmetic of the pinned numbers. One kmol/h of makeup enters, and the converter sees 2.27046417180 kmol/h. The difference is the recycle, and it is what turns a per-pass equilibrium of about 27 \% ammonia into a loop that recovers far more of the makeup than any single pass could. The reason the loop exists is a subtraction you can do in your head. 3. The converter is told elements, not a conversion. gibbsReactor takes elements ( N H Ar ) and a species list with their atom counts, and minimises Gibbs energy: no rate constant, no declared extent, no conversion specification anywhere. What comes back is y\_NH3 0.274313364666 plus the element potentials lambda\_N, lambda\_H, lambda\_Ar --- the Lagrange multipliers of the atom balances, printed because they are the answer's own arithmetic. 4. Two flashes, one temperature, two pressures. The separator at 250 K and 200 bar condenses ammonia out of the loop gas (K\_NH3 0.02327); the let-down drum holds the same 250 K at 20 bar and boils dissolved light gas back out of that liquid (K\_NH3 0.09486, V/F 0.006711). The liquid world is declared as a dilute solution --- ammonia as the solvent on the pure-liquid rung, N2 and H2 as Henry solutes on the infinite-dilution rung with their own pair files in constant/parameters/Henry/ --- while the vapour is fugacityModel SRK;, a real gas at 200 bar. Read constant/thermoPhysPropDict: one stream, two reference rungs in its liquid, and both of them declared. 5. The purge is a splitter and nothing else, and it is what makes the loop finite. Argon enters with the makeup at 0.01 kmol/h, takes part in no reaction, and would otherwise circulate for ever. fractions ( 0.05 0.95 ) is the entire mechanism. Then do the balance yourself: add the argon on every stream that leaves the plant boundary --- purge, letdownGas and productNH3 --- and check it against the 0.01 kmol/h that came in. It closes, and the exit carrying most of it may not be the one you would have guessed from the diagram.}
+\tutreadme{1. The cut is declared, and the seed is yours. system/solverDict says tearStreams ( recycle ); with recycleSolver Newton;, recycleTol 1e-5;, recycleMaxIter 200; --- the topology stays in flowsheetDict and the numerical strategy sits here. 0/recycle carries the starting guess, and its own header says in so many words that it is an estimate and not a specification: the solver converges it and announces what it did. Nothing about closing this loop happens behind your back. 2. The recycle is visible in the arithmetic of the pinned numbers. One kmol/h of makeup enters, and the converter sees 2.270463855 kmol/h. The difference is the recycle, and it is what turns a per-pass equilibrium of about 27 \% ammonia into a loop that recovers far more of the makeup than any single pass could. The reason the loop exists is a subtraction you can do in your head. 3. The converter is told elements, not a conversion. gibbsReactor takes elements ( N H Ar ) and a species list with their atom counts, and minimises Gibbs energy: no rate constant, no declared extent, no conversion specification anywhere. What comes back is y\_NH3 0.2743133597 plus the element potentials lambda\_N, lambda\_H, lambda\_Ar --- the Lagrange multipliers of the atom balances, printed because they are the answer's own arithmetic. 4. Two flashes, one temperature, two pressures. The separator at 250 K and 200 bar condenses ammonia out of the loop gas (K\_NH3 0.02327); the let-down drum holds the same 250 K at 20 bar and boils dissolved light gas back out of that liquid (K\_NH3 0.09486, V/F 0.006711). The liquid world is declared as a dilute solution --- ammonia as the solvent on the pure-liquid rung, N2 and H2 as Henry solutes on the infinite-dilution rung with their own pair files in constant/parameters/Henry/ --- while the vapour is fugacityModel SRK;, a real gas at 200 bar. Read constant/thermoPhysPropDict: one stream, two reference rungs in its liquid, and both of them declared. 5. The purge is a splitter and nothing else, and it is what makes the loop finite. Argon enters with the makeup at 0.01 kmol/h, takes part in no reaction, and would otherwise circulate for ever. fractions ( 0.05 0.95 ) is the entire mechanism. Then do the balance yourself: add the argon on every stream that leaves the plant boundary --- purge, letdownGas and productNH3 --- and check it against the 0.01 kmol/h that came in. It closes, and the exit carrying most of it may not be the one you would have guessed from the diagram.}
 \tutreadme{Change the splitter to fractions ( 0.02 0.98 ); --- a smaller purge. The recycle grows, the argon in the loop climbs, and the converter's y\_Ar rises at the expense of everything it is diluting. Push it far enough and the loop chokes on its own inert, which is the whole argument for spending reactants on a purge. Then open tutorials/plant/acetonePlant, the last case on this path: a published industrial process, closed, with a recycle, and a written account of where its errors come from.}
 \begin{tutgolden}
-\goldrow{stream}{letdownGas}{F}{8.71300212635e-07}
+\goldrow{stream}{letdownGas}{F}{8.71299497963e-07}
 \goldrow{stream}{makeup}{F}{0.000277777777778}
-\goldrow{stream}{mixed}{F}{0.000630684492168}
-\goldrow{stream}{productNH3}{F}{0.000128968440052}
-\goldrow{stream}{purge}{F}{1.85740329892e-05}
-\goldrow{stream}{rawLiquid}{F}{0.000129839740264}
-\goldrow{stream}{reacted}{F}{0.000501320400049}
-\goldrow{stream}{recycle}{F}{0.000352906626795}
-\goldrow{stream}{unreactedGas}{F}{0.000371480659785}
-\goldrow{kpi}{converter}{F\_in\_kmol\_h}{2.2704641718}
-\goldrow{kpi}{converter}{F\_out\_kmol\_h}{1.80475344018}
-\goldrow{kpi}{converter}{N\_in\_mol\_s}{0.630684492168}
-\goldrow{kpi}{converter}{N\_out\_mol\_s}{0.501320400049}
+\goldrow{stream}{mixed}{F}{0.000630684404076}
+\goldrow{stream}{productNH3}{F}{0.000128968443899}
+\goldrow{stream}{purge}{F}{1.85740283556e-05}
+\goldrow{stream}{rawLiquid}{F}{0.000129839743397}
+\goldrow{stream}{reacted}{F}{0.000501320310509}
+\goldrow{stream}{recycle}{F}{0.000352906538757}
+\goldrow{stream}{unreactedGas}{F}{0.000371480567112}
+\goldrow{kpi}{converter}{F\_in\_kmol\_h}{2.27046385467}
+\goldrow{kpi}{converter}{F\_out\_kmol\_h}{1.80475311783}
+\goldrow{kpi}{converter}{N\_in\_mol\_s}{0.630684404076}
+\goldrow{kpi}{converter}{N\_out\_mol\_s}{0.501320310509}
 \goldrow{kpi}{converter}{P}{20000000}
 \goldmore{67}
 \end{tutgolden}
@@ -8966,19 +8966,19 @@ feed      M1 mixer     recycle1 (hot)                              recycle2 (col
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{CW}{F}{0.0166666666667}
-\goldrow{stream}{cooledGas}{F}{0.000389123866717}
-\goldrow{stream}{dryGas}{F}{0.000371153629773}
-\goldrow{stream}{expandedProduct}{F}{0.000259807540841}
+\goldrow{stream}{cooledGas}{F}{0.000389124503187}
+\goldrow{stream}{dryGas}{F}{0.000371155747505}
+\goldrow{stream}{expandedProduct}{F}{0.000259809023254}
 \goldrow{stream}{feed}{F}{0.000277777777778}
-\goldrow{stream}{mixed}{F}{0.000555891238166}
-\goldrow{stream}{productGas}{F}{0.000259807540841}
-\goldrow{stream}{productWater}{F}{1.79702369432e-05}
-\goldrow{stream}{reacted}{F}{0.000555891238166}
-\goldrow{stream}{recycle1}{F}{0.00016676737145}
-\goldrow{stream}{recycle2}{F}{0.000111346088932}
-\goldrow{stream}{toFlash}{F}{0.000389123866717}
+\goldrow{stream}{mixed}{F}{0.00055589214741}
+\goldrow{stream}{productGas}{F}{0.000259809023254}
+\goldrow{stream}{productWater}{F}{1.79687556815e-05}
+\goldrow{stream}{reacted}{F}{0.00055589214741}
+\goldrow{stream}{recycle1}{F}{0.000166767644223}
+\goldrow{stream}{recycle2}{F}{0.000111346724252}
+\goldrow{stream}{toFlash}{F}{0.000389124503187}
 \goldrow{stream}{warmCW}{F}{0.0166666666667}
-\goldrow{kpi}{F1}{F\_alpha}{1.79702369432e-05}
+\goldrow{kpi}{F1}{F\_alpha}{1.79687556815e-05}
 \goldmore{102}
 \end{tutgolden}
 
@@ -11199,16 +11199,16 @@ Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{FlashGas}{F}{0.0474333821221}
-\goldrow{stream}{FlashGas}{T}{239.215406591}
+\goldrow{stream}{FlashGas}{F}{0.049644992798}
+\goldrow{stream}{FlashGas}{T}{239.223709655}
 \goldrow{stream}{FuelGas}{F}{0.00342759718297}
 \goldrow{stream}{FuelGas}{T}{248.248992505}
-\goldrow{stream}{LetdownGas}{F}{0.00354500625584}
-\goldrow{stream}{LetdownGas}{T}{255.029704143}
-\goldrow{stream}{LetdownLiquid}{F}{0.813214736805}
-\goldrow{stream}{LetdownLiquid}{T}{255.029704143}
-\goldrow{stream}{ProductNH3}{F}{0.765781354683}
-\goldrow{stream}{ProductNH3}{T}{239.215406591}
+\goldrow{stream}{LetdownGas}{F}{0.00355025339462}
+\goldrow{stream}{LetdownGas}{T}{255.682354808}
+\goldrow{stream}{LetdownLiquid}{F}{0.813209489666}
+\goldrow{stream}{LetdownLiquid}{T}{255.682354808}
+\goldrow{stream}{ProductNH3}{F}{0.763564496868}
+\goldrow{stream}{ProductNH3}{T}{239.223709655}
 \goldrow{stream}{Purge}{F}{0.00342759718297}
 \goldrow{stream}{Purge}{T}{253.15}
 \goldrow{stream}{RawLiquid}{F}{0.816759743061}
@@ -14308,45 +14308,36 @@ rankine03\_wet\_exhaust's turbine, followed by a phaseChanger that takes the exh
   \draw[->] (steamTurbine) -- (condenser) node[midway, above, font=\tiny] {wetExhaust};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Closed condensing IF97 Rankine cycle, turbine on P\_out: pump $\to$ boiler $\to$ turbine $\to$ condenser $\to$ recycle}
+\tutwhat{Condensing IF97 Rankine cycle: the turbine specified by its condenser pressure P\_out (W\_shaft is the result)}
 \begin{tutnarrative}
-a CLOSED condensing Rankine cycle, turbine given its exhaust pressure
+a condensing Rankine cycle, the turbine on P\_out
 
-                          recycle (condensate)                   [feedPump]     [boiler]     [steamTurbine]     [condenser]        raise P cross the extract work cross the dome to 80 bar dome up, (W\_shaft, eta), DOWN, land on (liquid) superheat P\_out 0.1 bar, eta wet exhaust, then saturated liquid
+[feedPump] -$\to$ [boiler] -$\to$ [steamTurbine] -$\to$ [condenser] --+ \textasciicircum{} | +---------------------- condensate <--------------------+
 
-A real Rankine: the working fluid crosses the saturation dome TWICE -- up in the boiler (subcooled liquid $\to$ superheated vapour) and down in the condenser (wet vapour $\to$ saturated liquid). Pure water on IF97 supplies the steam-table h/s/v surface, so:
+The textbook specification: the condenser pressure is what the plant owner fixes (0.1 bar, cooling water at \textasciitilde{}30 degC), so the TURBINE is written with `P\_out` and `eta`, and the shaft work is its RESULT. The turbine is the local closed-form inversion of the pump's grammar: s\_in $\to$ h\_s(P\_out, s\_in) ; h\_out = h\_in - eta (h\_in - h\_s) ; W\_shaft = n (h\_out - h\_in), exhaust (P\_out, h\_out) on the dome. Steam at 80 bar / 500 degC expands to 0.1 bar with eta 0.85 and exhausts WET (quality 0.89, 11 \% moisture, below the 12 \% erosion advisory).
 
-the boiler is a dome-crossing phaseChanger driven to superheatedVapour (its duty Q\_boiler is the result), the turbine expands on the IF97 entropy surface (H\_real/S\_real routed), the condenser is a dome-crossing phaseChanger driven to saturatedLiquid (its duty Q\_condenser is the result), the pump returns the condensate to boiler pressure (closed-form v$\ast$dP).
-
-The loop is CLOSED: the condensate is the tear stream, recycled to the pump. Wegstein/Newton drives the post-pass condensate to match the guess.
-
-First-law check (KPIs): Q\_boiler + Q\_condenser + W\_pump + W\_turbine \textasciitilde{} 0.
-
-Contrast: rankine02\_water gives the turbine its WORK (a fixed work, the exhaust pressure is then the result, dry). Here the turbine is given the pressure of the condenser it exhausts into, 0.1 bar, the form a steam-cycle design starts from: the isentropic state at (P\_out, s\_in) is one resolution, W\_shaft = eta (h\_isen - h\_in) m is the RESULT, and the exhaust is WET (quality about 0.89).
+Hand anchor: IAPWS-IF97 / the steam tables (Wagner \& Kruse 1998; IAPWS R7-97(2012)) at the cycle's states, in `expected` (rows marked anchor): inlet h 3399.5 kJ/kg, s 6.7240 kJ/(kg K); at 10 kPa sf 0.6492, sfg 7.4996, hf 191.81, hfg 2392.1 $\to$ x\_s 0.8100, h\_s 2129.4, h\_out 2319.9 kJ/kg, exhaust quality 0.8896. Same loop as rankine02\_water, which specifies W\_shaft instead and lets the back-pressure fall out.
 
 \end{tutnarrative}
-\tutreadme{The textbook steam power cycle on pure water (IAPWS-IF97), four devices, loop closed on the condensate: feedPump (80 bar, eta 0.80) $\to$ boiler (to 500 degC) $\to$ steamTurbine (P\_out 0.1 bar, eta 0.85) $\to$ condenser (to saturated liquid). 3.6 kmol/h = 64.85 kg/h of water.}
-\tutreadme{rankine02\_water gives the turbine its $\ast$work$\ast$ (W\_shaft, exhaust pressure is then the result: 8.59 bar, dry). A steam-cycle design starts the other way round -- from the pressure of the condenser the turbine exhausts into -- so the turbine takes exactly one of W\_shaft and P\_out (the compressor's contract; both, or neither, is refused by name; P\_out at or above the inlet pressure is refused: "a compression is a compressor"). With P\_out there is no outer Newton: the isentropic state at (P\_out, s\_in) is one resolution on the steam-table surface, w\_real = eta (h\_isen - h\_in), and W\_shaft is the result. The exhaust is inside the dome and is resolved by the same door as in rankine03\_wet\_exhaust.}
-\tutreadme{$\ast$ boiler duty Q = 57.60 kW $\ast$ condenser duty Q = -38.35 kW $\ast$ turbine work 19.435 kW, pump work 0.1818 kW $\ast$ exhaust quality x = 0.8899, so 11 \% of the exhaust mass is liquid (a moisture advisory fires above 12 \%: not here) $\ast$ thermal efficiency (W\_turbine - W\_pump) / Q\_boiler = (19.435 - 0.1818) / 57.602 = 33.42 \% $\ast$ cycle energy residual 0.0000 kW (report globalEnergyBoundary); mass and element closures 0 (massBalance\_byUnit, elementBalance); second law: 4 units hold (reports/laws).}
-\tutreadme{Values from the printed tables of Cengel \& Boles, $\ast$Thermodynamics: An Engineering Approach$\ast$, Tables A-5 (saturated water, pressure table) and A-6 (superheated water), which are generated from the IAPWS formulation; the engine prices water on IAPWS-IF97, so the two agree to the rounding of the printed five digits.}
-\tutreadme{Inlet 8 MPa, 500 degC: h1 = 3399.5 kJ/kg, s1 = 6.7266 kJ/(kg K). At 0.1 bar (Tsat 45.81 degC): hf = 191.81, hfg = 2392.1 kJ/kg, sf = 0.6492, sfg = 7.4996 kJ/(kg K).}
-\tutreadme{$\ast$ isentropic quality x\_s = (6.7266 - 0.6492) / 7.4996 = 0.8104, h\_s = 191.81 + 0.8104 x 2392.1 = 2130.3 kJ/kg $\ast$ w\_isen = 1269.2 kJ/kg, w\_real = 0.85 x 1269.2 = 1078.8 kJ/kg $\ast$ W\_turbine = 1078.8 x 0.018015 kg/s = 19.435 kW (engine 19.435 kW) $\ast$ h2 = 3399.5 - 1078.8 = 2320.7 kJ/kg, x = (2320.7 - 191.81) / 2392.1 = 0.8900 (engine 0.8899) $\ast$ condenser Q = x hfg m = 0.8900 x 2392.1 x 0.018015 = 38.35 kW (engine 38.349 kW)}
+\tutreadme{rankine02\_water's loop (pump, boiler, turbine, condenser; pure water on IAPWS-IF97, 80 bar / 773.15 K, pump eta 0.80) with the turbine written the way the plant owner states it: P\_out 0.1 bar; eta 0.85;. The condenser pressure is the specification and the shaft work is the result, a local closed-form inversion (no DesignSpec, no outer loop): the isentropic state at (P\_out, s\_in), h\_out = h\_in - eta (h\_in - h\_s), the exhaust at (P\_out, h\_out). W\_shaft and P\_out together, or neither, are refused by name.}
+\tutreadme{$\ast$ turbine shaft work 19.435 kW generated, exhaust quality 0.8899, 11 \% moisture (below the 12 \% advisory) $\ast$ boiler duty 57.602 kW, condenser duty -38.349 kW, pump 0.182 kW $\ast$ thermal efficiency (19.435 - 0.182)/57.602 = 33.4 \%; mass and energy residual 0}
+\tutreadme{m = 3.6 kmol/h = 0.018015 kg/s. Inlet (8 MPa, 500 degC): h = 3399.5 kJ/kg, s = 6.7240 kJ/(kg K). At 10 kPa: sf = 0.6492, sfg = 7.4996 kJ/(kg K), hf = 191.81, hfg = 2392.1 kJ/kg. x\_s = (6.7240 - 0.6492)/7.4996 = 0.8100, h\_s = 2129.4; h\_out = 3399.5 - 0.85 (3399.5 - 2129.4) = 2319.9 kJ/kg; x = 0.8896. W = 0.018015 (2319.9 - 3399.5) = -19.45 kW (engine -19.435, 0.08 \%); Q\_condenser = 0.018015 (191.81 - 2319.9) = -38.34 kW (engine -38.349, 0.02 \%). Source: Wagner and Kruse, Properties of Water and Steam (Springer, 1998) / IAPWS-IF97 (IAPWS R7-97(2012)). The three anchor rows of expected carry these hand values; steam-table values are read from the tables, not the engine.}
 \begin{tutgolden}
-\goldrow{stream}{condensate}{F}{0.001}
-\goldrow{stream}{condensate}{T}{318.957548207}
-\goldrow{stream}{feedwater}{F}{0.001}
-\goldrow{stream}{feedwater}{T}{319.710442948}
-\goldrow{stream}{superheatedSteam}{F}{0.001}
-\goldrow{stream}{superheatedSteam}{T}{773.15}
-\goldrow{stream}{wetExhaust}{F}{0.001}
-\goldrow{stream}{wetExhaust}{T}{318.957548207}
-\goldrow{kpi}{boiler}{F}{0.001}
-\goldrow{kpi}{boiler}{P}{8000000}
-\goldrow{kpi}{boiler}{Q}{57602.427855}
+\goldrow{kpi}{boiler}{T\_out}{773.15}
+\goldrow{kpi}{boiler}{vf\_out}{1}
+\goldrow{kpi}{boiler}{Tsat}{568.159121229}
 \goldrow{kpi}{boiler}{Q\_kW}{57.602427855}
-\goldrow{kpi}{boiler}{Q\_latent\_kW}{25.9691862329}
-\goldrow{kpi}{boiler}{Q\_sensible\_kW}{31.6332416221}
-\goldmore{61}
+\goldrow{kpi}{condenser}{vf\_out}{0}
+\goldrow{kpi}{condenser}{Tsat}{318.957548207}
+\goldrow{kpi}{condenser}{Q\_kW}{-38.3491545023}
+\goldrow{kpi}{steamTurbine}{P\_out}{10000}
+\goldrow{kpi}{steamTurbine}{W\_gen\_kW}{19.4350442968}
+\goldrow{stream}{superheatedSteam}{vf}{1}
+\goldrow{stream}{condensate}{vf}{0}
+\goldrow{utility}{boiler}{heating.-.unserved}{1}
+\goldrow{utility}{condenser}{cooling.coolingWater.duty\_kW}{-38.3491545023}
+\goldrow{utility}{condenser}{cooling.coolingWater.T}{318.957548207}
+\goldmore{65}
 \end{tutgolden}
 
 \subsection{reactors}
@@ -14561,21 +14552,21 @@ CHANGED, and each change is a consequence of the converter: the INTERCHANGER fal
 \tutreadme{A quench converter follows the locus instead --- in a staircase. Inside a bed the gas climbs its adiabatic line; at the cold shot it drops vertically (cold gas removes heat, and dilutes, but converts nothing). Up, down, up, down, up. That zigzag is the whole design.}
 \tutreadme{The picture is Dyson and Simon's. The rate contours in the conversion--temperature plane, the descending locus of maximum rate, and a cold-shot trajectory drawn as a zigzag about it, are Figure 2 of D. C. Dyson and J. M. Simon, $\ast$A kinetic expression with diffusion correction for ammonia synthesis on industrial catalyst$\ast$, Ind. Eng. Chem. Fundam. 7 (1968) 605--610. This case executes that figure with equilibrium beds. Their rate law is what would put the contours on it; see ?6.}
 \begin{tutgolden}
-\goldrow{stream}{bed1Out}{F}{3.31962507115}
-\goldrow{stream}{bed1Out}{T}{820.544776882}
-\goldrow{stream}{bed2Feed}{F}{5.24573103297}
-\goldrow{stream}{bed2Feed}{T}{666.449926271}
-\goldrow{stream}{bed2Out}{F}{4.90898814908}
-\goldrow{stream}{bed2Out}{T}{779.844354476}
-\goldrow{stream}{bed3Feed}{F}{7.06622682632}
-\goldrow{stream}{bed3Feed}{T}{665.985355122}
-\goldrow{stream}{chilledEffluent}{F}{6.67967663036}
-\goldrow{stream}{chilledEffluent}{T}{324.424644019}
+\goldrow{stream}{bed1Out}{F}{3.31962439972}
+\goldrow{stream}{bed1Out}{T}{820.545097052}
+\goldrow{stream}{bed2Feed}{F}{5.24573003803}
+\goldrow{stream}{bed2Feed}{T}{666.450151776}
+\goldrow{stream}{bed2Out}{F}{4.90898720707}
+\goldrow{stream}{bed2Out}{T}{779.844605018}
+\goldrow{stream}{bed3Feed}{F}{7.06622552198}
+\goldrow{stream}{bed3Feed}{T}{665.985548393}
+\goldrow{stream}{chilledEffluent}{F}{6.67967535323}
+\goldrow{stream}{chilledEffluent}{T}{324.424617595}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
 \goldrow{stream}{compMakeup}{T}{656.394258382}
-\goldrow{stream}{compRecycle}{F}{5.48220162505}
-\goldrow{stream}{compRecycle}{T}{273.422005439}
-\goldmore{287}
+\goldrow{stream}{compRecycle}{F}{5.48220033103}
+\goldrow{stream}{compRecycle}{T}{273.422010053}
+\goldmore{295}
 \end{tutgolden}
 
 \clearpage
@@ -14615,22 +14606,22 @@ TOPOLOGY ONLY. Stream state lives on disk in 0/, one file per stream.
 \tutreadme{Read the rungs in order; each README says what its rung claims and what it cannot. Background: docs/design/how-a-process-design-is-staged.md and the props bench tutorials/props/kinetics/ammoniaRate01\_dyson\_simon for the rate law of rung 4.}
 \tutreadme{This is a TEACHING SEQUENCE, not a family of plants. The reference plants of the same process live in tutorials/plant/ (ammonia02\_full\_plant, the conventional loop; ammoniaPEQ\_baseCase, the ammonia project). These cases moved here from tutorials/plant/ under DEV.md 4c C244 with their names, goldens and contents unchanged; the old identifiers resolve through tutorials/ALIASES.}
 \tutreadme{A DECLARED CONVERSION AND NOTHING ELSE. The reactor is a conversionReactor: it converts 25 \% of the inlet nitrogen because this case's dictionary says so, and it would do the same at any temperature and any pressure, whether or not equilibrium allows it. That is what a yield reactor $\ast$is$\ast$.}
-\tutreadme{SECTION 4 IS A HISTORY. DEV.md's C8 entry gives this stage exactly one claim --- $\ast$"Claims a mass balance"$\ast$. This case used to be unable to claim a converged HEAT balance, because the conversion reactor priced its duty on a different enthalpy surface from its streams (the first law was out by 2 278.14 kW); the outlet now means its own equilibrium (C72) and the global residual is 0.028 kW. Section 4 keeps the diagnosis, as it was written.}
+\tutreadme{SECTION 4 IS A HISTORY. DEV.md's C8 entry gives this stage exactly one claim --- $\ast$"Claims a mass balance"$\ast$. This case used to be unable to claim a converged HEAT balance, because the conversion reactor priced its duty on a different enthalpy surface from its streams (the first law was out by 2 278.14 kW); the outlet now means its own equilibrium (C72) and the global residual is -0.000003 kW. Section 4 keeps the diagnosis, as it was written.}
 \tutreadme{Three cases form a ladder of reactor fidelity over one unchanged ammonia synthesis loop. Between consecutive stages exactly one thing moves: the reactor model. Feed, pressure, components, property package, recycle plan, tear seed, separator, let-down and purge are byte-identical across all three.}
 \begin{tutgolden}
-\goldrow{stream}{letdownGas}{F}{0.00595275868657}
+\goldrow{stream}{letdownGas}{F}{0.00595277211606}
 \goldrow{stream}{letdownGas}{T}{250}
 \goldrow{stream}{makeup}{F}{2.22222222222}
 \goldrow{stream}{makeup}{T}{300}
-\goldrow{stream}{mixed}{F}{8.21815708965}
-\goldrow{stream}{mixed}{T}{263.179041119}
-\goldrow{stream}{productNH3}{F}{0.946997261404}
+\goldrow{stream}{mixed}{F}{8.21815569532}
+\goldrow{stream}{mixed}{T}{263.179148806}
+\goldrow{stream}{productNH3}{F}{0.946997327467}
 \goldrow{stream}{productNH3}{T}{250}
-\goldrow{stream}{purge}{F}{0.315575519342}
+\goldrow{stream}{purge}{F}{0.315575445957}
 \goldrow{stream}{purge}{T}{250}
-\goldrow{stream}{rawLiquid}{F}{0.95295002009}
+\goldrow{stream}{rawLiquid}{F}{0.952950099583}
 \goldrow{stream}{rawLiquid}{T}{250}
-\goldrow{stream}{reacted}{F}{7.26446040693}
+\goldrow{stream}{reacted}{F}{7.26445901873}
 \goldrow{stream}{reacted}{T}{700}
 \goldmore{62}
 \end{tutgolden}
@@ -14675,19 +14666,19 @@ TOPOLOGY ONLY. Stream state lives on disk in 0/, one file per stream.
 \tutreadme{One claim: the ceiling. With no conversion declared and no approach declared, the converter outlet is the composition that minimises the Gibbs energy of the four declared species at 700 K and 200 bar, subject to the feed's own element balance, with SRK fugacities.}
 \tutreadme{It also claims a converged heat and material balance, and here that claim holds: every unit closes at 100.00 \% and the plant boundary closes at 2.2e-6 \%.}
 \begin{tutgolden}
-\goldrow{stream}{letdownGas}{F}{0.00697040170065}
+\goldrow{stream}{letdownGas}{F}{0.00697039598088}
 \goldrow{stream}{letdownGas}{T}{250}
 \goldrow{stream}{makeup}{F}{2.22222222222}
 \goldrow{stream}{makeup}{T}{300}
-\goldrow{stream}{mixed}{F}{5.04547593563}
-\goldrow{stream}{mixed}{T}{271.518475134}
-\goldrow{stream}{productNH3}{F}{1.03174752114}
+\goldrow{stream}{mixed}{F}{5.04547523002}
+\goldrow{stream}{mixed}{T}{271.518496897}
+\goldrow{stream}{productNH3}{F}{1.03174755188}
 \goldrow{stream}{productNH3}{T}{250}
-\goldrow{stream}{purge}{F}{0.14859226375}
+\goldrow{stream}{purge}{F}{0.148592226642}
 \goldrow{stream}{purge}{T}{250}
-\goldrow{stream}{rawLiquid}{F}{1.03871792284}
+\goldrow{stream}{rawLiquid}{F}{1.03871794786}
 \goldrow{stream}{rawLiquid}{T}{250}
-\goldrow{stream}{reacted}{F}{4.01056319784}
+\goldrow{stream}{reacted}{F}{4.0105624807}
 \goldrow{stream}{reacted}{T}{700}
 \goldmore{68}
 \end{tutgolden}
@@ -14732,19 +14723,19 @@ TOPOLOGY ONLY. Stream state lives on disk in 0/, one file per stream.
 \tutreadme{The direction the engine assigns is the source's own, and the word that carries it is $\ast$above$\ast$. US 5,352,428 (M. L. Bhakta and B. J. Grotz, CF Braun and Co, issued 4 October 1994), $\ast$High conversion ammonia synthesis$\ast$, verbatim:}
 \tutreadme{The patent calls the 5 $^\circ$C example's conditions "typical and optimum in many commercial process designs", so 5 is a sourced value, not a round number. It is declared bare because it is a temperature $\ast$difference$\ast$: 5 K and 5 $^\circ$C are the same interval.}
 \begin{tutgolden}
-\goldrow{stream}{letdownGas}{F}{0.00691281582311}
+\goldrow{stream}{letdownGas}{F}{0.00691281052923}
 \goldrow{stream}{letdownGas}{T}{250}
 \goldrow{stream}{makeup}{F}{2.22222222222}
 \goldrow{stream}{makeup}{T}{300}
-\goldrow{stream}{mixed}{F}{5.16650636221}
-\goldrow{stream}{mixed}{T}{271.013054089}
-\goldrow{stream}{productNH3}{F}{1.02852259968}
+\goldrow{stream}{mixed}{F}{5.16650567558}
+\goldrow{stream}{mixed}{T}{271.01307483}
+\goldrow{stream}{productNH3}{F}{1.0285226292}
 \goldrow{stream}{productNH3}{T}{250}
-\goldrow{stream}{purge}{F}{0.154962292208}
+\goldrow{stream}{purge}{F}{0.154962256087}
 \goldrow{stream}{purge}{T}{250}
-\goldrow{stream}{rawLiquid}{F}{1.0354354155}
+\goldrow{stream}{rawLiquid}{F}{1.03543543973}
 \goldrow{stream}{rawLiquid}{T}{250}
-\goldrow{stream}{reacted}{F}{4.13468125966}
+\goldrow{stream}{reacted}{F}{4.13468056148}
 \goldrow{stream}{reacted}{T}{700}
 \goldmore{108}
 \end{tutgolden}
@@ -14797,19 +14788,19 @@ SCALE, TOPOLOGY, SEED: read rung 3's flowsheetDict; nothing about them moved. TO
 \tutreadme{$\ast$ A heater takes a DUTY and returns T\_out. A fixed duty in front of a kinetic bed inside a recycle is open-loop unstable: a larger recycle is heated less, the colder bed converts less, the recycle grows again. With the Wegstein recycle solver the loop ran away in three passes --- recycle 12 998 $\to$ 15 378 $\to$ 23 475 kmol/h while the bed inlet fell 697 $\to$ 597 $\to$ 532 $\to$ 480 K --- and with the Newton solver a trial step fed the let-down drum an empty stream and the run stopped. That is real physics, and it is why an industrial loop preheats through a feed-effluent exchanger under temperature control, never through a fixed-duty heater. $\ast$ The phaseChanger's emergent role label reads boiler (Q > 0 on the vapour side); the gas enters and leaves as superheated vapour and the duty is entirely sensible (Q\_latent\_kW 0). The Tsat 150 K it prints is the bracket centre of its inverse solve on a gas far above every critical temperature, not a claim about anything boiling.}
 \tutreadme{The 700 K inlet is inherited from rung 3: it is the one thermal fact rung 3 states about its converter, and inheriting it keeps the ladder's rule --- one thing moves per rung --- as close as a kinetic bed allows. It was a declared assumption there and is one here.}
 \begin{tutgolden}
-\goldrow{stream}{letdownGas}{F}{0.0052865122998}
+\goldrow{stream}{letdownGas}{F}{0.00528656605299}
 \goldrow{stream}{letdownGas}{T}{250}
 \goldrow{stream}{makeup}{F}{2.22222222222}
 \goldrow{stream}{makeup}{T}{300}
-\goldrow{stream}{mixed}{F}{11.3859226029}
-\goldrow{stream}{mixed}{T}{259.494615244}
-\goldrow{stream}{preheated}{F}{11.3859226029}
+\goldrow{stream}{mixed}{F}{11.385851766}
+\goldrow{stream}{mixed}{T}{259.495553709}
+\goldrow{stream}{preheated}{F}{11.385851766}
 \goldrow{stream}{preheated}{T}{700}
-\goldrow{stream}{productNH3}{F}{0.862230046333}
+\goldrow{stream}{productNH3}{F}{0.86223238068}
 \goldrow{stream}{productNH3}{T}{250}
-\goldrow{stream}{purge}{F}{0.482300020232}
+\goldrow{stream}{purge}{F}{0.482296291979}
 \goldrow{stream}{purge}{T}{250}
-\goldrow{stream}{rawLiquid}{F}{0.867516558633}
+\goldrow{stream}{rawLiquid}{F}{0.867518946733}
 \goldrow{stream}{rawLiquid}{T}{250}
 \goldmore{135}
 \end{tutgolden}

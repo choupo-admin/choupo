@@ -702,6 +702,12 @@ EVIDENCE_LEGACY_DATASETS = {
         "citation",
     "tutorials/props/curation/curate03_thermoml_fixture_bubble/constant/experiments/ethanol-water-bubble-binary-bubble-fixture.dat":
         "citation",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T/constant/experiments/hm1998_koh_383K.dat":
+        "grid,subject",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T/constant/experiments/hm1998_koh_413K.dat":
+        "grid,subject",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T/constant/experiments/hm1998_koh_443K.dat":
+        "grid,subject",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot/constant/experiments/archer92_tables9_10.dat":
         "grid,provenance,subject",
     "tutorials/props/electrolyte/enthalpy_naoh_water/constant/experiments/phiL_25C_parker1965.dat":
@@ -714,10 +720,16 @@ EVIDENCE_LEGACY_DATASETS = {
         "grid,provenance,subject",
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu/constant/experiments/hamer_wu_1972.dat":
         "grid,provenance,subject",
+    #  C698 S3 (2026-12-14): a byte-identical copy of the two above, read by the
+    #  `validation {}` op of meissner_q_curves; it lacks what they lack.
+    "tutorials/props/electrolyte/meissner_q_curves/constant/experiments/hamer_wu_1972.dat":
+        "grid,provenance,subject",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978/constant/experiments/silvester1978_eq9_phiL.dat":
         "citation,grid,sha256,subject",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978/constant/experiments/snipes1975_phiL.dat":
         "citation,grid,sha256,subject",
+    "tutorials/props/electrolyte/pitzer_gamma_kim_frederick/constant/experiments/hamer_wu_1972_perchlorates.dat":
+        "grid",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot/constant/experiments/sp77_tableV.dat":
         "grid,provenance,subject",
     "tutorials/props/fit/cp01_polynomial_recovery/constant/experiments/cp-dce-liquid-synthetic.dat":
@@ -866,7 +878,10 @@ SEALED_COPIES_ADOPTED = {}     # C413 slice 2: aceticAcid02_plant flipped to pin
 #  check_record_law_values from `choupoProps --record-law-checks`: a record
 #  that does not load leaves every law it holds outside that gate, so the
 #  count may only shrink, and a record carrying a `check` may never be one.
-RECORDS_NOT_LOADABLE = 64
+#  65 since lote 29 (2026-12-13): zabuyelite (Li2CO3, C696 S2b-1R) is a mineral
+#  record of the same form as the other solid-phase minerals (no MW at the root,
+#  loaded through the solid-phase door), and it carries no `check`.
+RECORDS_NOT_LOADABLE = 65
 
 RECORDS_NOT_LOADABLE_DEBT = {
     "why": "These catalogue records cannot be loaded as a component on their "

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Li / BrO3 in aqueous
+  solution (LiBrO3).
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the Li-BrO3 pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table I (1-1),
+  p. 178-179 (row LiBrO3): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 26 of that table).
+  Validity: 25 C only, molality up to 5.000 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.00096 (the paper's SD column).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation Li; anion BrO3; }
+
+parameters
+{
+    beta0 0.08928;
+    beta1 0.21573;
+    beta2 0.0;
+    Cphi -0.00005;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table I";

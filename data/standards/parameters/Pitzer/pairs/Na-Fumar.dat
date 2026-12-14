@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Na / Fumar in aqueous
+  solution (Na2 fumarate).
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the Na-Fumar pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table II (1-2),
+  p. 179 (row Na2 fumarate): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 13 of that table).
+  Validity: 25 C only, molality up to 2.000 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.00390 (the paper's SD column).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation Na; anion Fumar; }
+
+parameters
+{
+    beta0 0.23506;
+    beta1 0.87329;
+    beta2 0.0;
+    Cphi -0.02155;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table II";

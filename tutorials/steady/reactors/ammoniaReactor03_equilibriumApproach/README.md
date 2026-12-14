@@ -153,15 +153,15 @@ approach.
 | per-pass N₂ conversion | **44.2715 %** (ceiling 45.5452 %) |
 | recycle / makeup (molar) | 1.3249 (ceiling 1.2705) |
 | product | 3 702.68 kmol/h<!--golden: stream productNH3 F *3600--> at 99.9108 mol% NH₃ → 1 512.1 t/d NH₃ |
-| global first-law residual | +0.0021 kW<!--golden: boundary global residual_kW--> |
+| global first-law residual | -0.0008 kW<!--golden: boundary global residual_kW--> |
 | global mass closure | 99.997 % |
 
 Sizing and costing (`system/postDict`):
 
 | item | size | basis the engine recorded | C_BM | C_TM |
 |---|---|---|---|---|
-| converter | V_R = **20.8443 m³**<!--golden: equipment converter values.V_R-->, D 1.6415 m<!--golden: equipment converter values.D-->, H 9.8492 m<!--golden: equipment converter values.H-->, wall 147.69 mm<!--golden: equipment converter values.t_wall *1000-->, 60 011 kg<!--golden: equipment converter values.weight--> | `catalyst V = Q_normal/SV; SV declared on NORMAL gas volume …` | 4 751 968 €<!--golden: equipment converter cost.bareModule--> | 5 607 322 €<!--golden: equipment converter cost.totalModule--> |
-| separator | V_R = 14.4948 m³<!--golden: equipment separator values.V_R--> | `drum V = Q*tau` | 4 074 901 €<!--golden: equipment separator cost.bareModule--> | 4 808 383 €<!--golden: equipment separator cost.totalModule--> |
+| converter | V_R = **20.8443 m³**<!--golden: equipment converter values.V_R-->, D 1.6415 m<!--golden: equipment converter values.D-->, H 9.8492 m<!--golden: equipment converter values.H-->, wall 147.69 mm<!--golden: equipment converter values.t_wall *1000-->, 60 011 kg<!--golden: equipment converter values.weight--> | `catalyst V = Q_normal/SV; SV declared on NORMAL gas volume …` | 4 751 967 €<!--golden: equipment converter cost.bareModule--> | 5 607 321 €<!--golden: equipment converter cost.totalModule--> |
+| separator | V_R = 14.4948 m³<!--golden: equipment separator values.V_R--> | `drum V = Q*tau` | 4 074 900 €<!--golden: equipment separator cost.bareModule--> | 4 808 382 €<!--golden: equipment separator cost.totalModule--> |
 | let-down drum | V_R = 0.4311 m³<!--golden: equipment letdown values.V_R--> | `drum V = Q*tau` | 19 642 €<!--golden: equipment letdown cost.bareModule--> | 23 177 €<!--golden: equipment letdown cost.totalModule--> |
 | **total** | | | **8 846 511 €** | **10 438 882 €** |
 

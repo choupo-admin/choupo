@@ -1,0 +1,219 @@
+/*---------------------------------------------------------------------------*\
+  bromley_kcl_temperature_anchor
+  ==============================
+
+  Bromley's B(T) rule (eq. 33 of AIChE J. 19, 313: log Gamma at I = 10 scaled
+  by 1 - 0.005 (t - 25), Meissner-Kusik-Tester 1972; B solved from eq. 4 at
+  that T with the Debye-Hueckel slope of the solvent) tested on three things.
+
+  1. THE ANCHOR.  KCl gamma_pm at 40, 60 and 80 C, 1, 2 and 4 mol/kg, against
+     Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table V p. 290
+     (constant/experiments/snipes1975_kcl_*K.dat).  Bromley's B is a 25 C fit
+     and the T rule comes from vapour pressures: neither saw these numbers,
+     which come from heats of dilution.  Each (T, m) is one op, so the
+     gamma_AAD_pct of that op IS the error of that point; the nine rows are
+     `anchor` rows with a 6 % band.
+  2. NaCl at 0, 50 and 100 C, Bromley against the tree's Pitzer-HMW NaCl pair
+     (Silvester & Pitzer 1977 temperature function): two ops per T, same
+     molality grid; the pinned gamma_pm_1m and gamma_pm_3m of the pair give the
+     difference (plain rows, a model-to-model comparison, not an anchor).
+  3. MgSO4 at 25 C, the bivalent sulfate through Bromley's eq. (34) (Table 4,
+     parameters/Bromley/sulfates), against Snipes Table V 25 C column (its
+     ref. 12, Pitzer): 0.1-2 mol/kg, band 12 %.
+
+  HONEST LIMIT: B(T) is a correlation of ACTIVITY data; the sign of the
+  implied heat of dilution disagrees with calorimetry (Theory Guide).
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name kcl40_m1;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 313.15;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_313K.dat"; }
+        output { file kcl40_m1.csv; }
+    }
+    {
+        name kcl40_m2;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 313.15;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_313K.dat"; }
+        output { file kcl40_m2.csv; }
+    }
+    {
+        name kcl40_m4;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 313.15;
+        molality { from 4.0; to 4.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_313K.dat"; }
+        output { file kcl40_m4.csv; }
+    }
+    {
+        name kcl60_m1;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 333.15;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_333K.dat"; }
+        output { file kcl60_m1.csv; }
+    }
+    {
+        name kcl60_m2;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 333.15;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_333K.dat"; }
+        output { file kcl60_m2.csv; }
+    }
+    {
+        name kcl60_m4;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 333.15;
+        molality { from 4.0; to 4.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_333K.dat"; }
+        output { file kcl60_m4.csv; }
+    }
+    {
+        name kcl80_m1;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 353.15;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_353K.dat"; }
+        output { file kcl80_m1.csv; }
+    }
+    {
+        name kcl80_m2;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 353.15;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_353K.dat"; }
+        output { file kcl80_m2.csv; }
+    }
+    {
+        name kcl80_m4;
+        type ionActivity;
+        model bromley;
+        cation K;   anion Cl;
+        temperature 353.15;
+        molality { from 4.0; to 4.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_353K.dat"; }
+        output { file kcl80_m4.csv; }
+    }
+    {
+        name mgso4_25_m0p1;
+        type ionActivity;
+        model bromley;
+        cation Mg;   anion SO4;
+        molality { from 0.1; to 0.1; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m0p1.csv; }
+    }
+    {
+        name mgso4_25_m0p2;
+        type ionActivity;
+        model bromley;
+        cation Mg;   anion SO4;
+        molality { from 0.2; to 0.2; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m0p2.csv; }
+    }
+    {
+        name mgso4_25_m0p5;
+        type ionActivity;
+        model bromley;
+        cation Mg;   anion SO4;
+        molality { from 0.5; to 0.5; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m0p5.csv; }
+    }
+    {
+        name mgso4_25_m1p0;
+        type ionActivity;
+        model bromley;
+        cation Mg;   anion SO4;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m1p0.csv; }
+    }
+    {
+        name mgso4_25_m2p0;
+        type ionActivity;
+        model bromley;
+        cation Mg;   anion SO4;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m2p0.csv; }
+    }
+    {
+        name nacl0_bromley;
+        type ionActivity;
+        model bromley;
+        cation Na;   anion Cl;
+        temperature 273.15;
+        molality { from 0.1; to 6.0; n 60; }
+        output { file nacl0_bromley.csv; }
+    }
+    {
+        name nacl0_pitzerHMW;
+        type ionActivity;
+        model pitzerHMW;
+        cation Na;   anion Cl;
+        temperature 273.15;
+        molality { from 0.1; to 6.0; n 60; }
+        output { file nacl0_pitzerHMW.csv; }
+    }
+    {
+        name nacl50_bromley;
+        type ionActivity;
+        model bromley;
+        cation Na;   anion Cl;
+        temperature 323.15;
+        molality { from 0.1; to 6.0; n 60; }
+        output { file nacl50_bromley.csv; }
+    }
+    {
+        name nacl50_pitzerHMW;
+        type ionActivity;
+        model pitzerHMW;
+        cation Na;   anion Cl;
+        temperature 323.15;
+        molality { from 0.1; to 6.0; n 60; }
+        output { file nacl50_pitzerHMW.csv; }
+    }
+    {
+        name nacl100_bromley;
+        type ionActivity;
+        model bromley;
+        cation Na;   anion Cl;
+        temperature 373.15;
+        molality { from 0.1; to 6.0; n 60; }
+        output { file nacl100_bromley.csv; }
+    }
+    {
+        name nacl100_pitzerHMW;
+        type ionActivity;
+        model pitzerHMW;
+        cation Na;   anion Cl;
+        temperature 373.15;
+        molality { from 0.1; to 6.0; n 60; }
+        output { file nacl100_pitzerHMW.csv; }
+    }
+);

@@ -40,10 +40,12 @@ WHAT IT CHECKS
       Both outlets are compared with that, and the solute must be conserved.
   A2  the same for a ONE-STAGE stripper, a copy of stripper01_NH3_water: its
       stripping gas is clean, so the overwrite erased the ENTIRE solute.
-  A3  the probes provably reached the branch they test: `stages == 1` and
-      `nonIsothermal == 0` are read off the run before the identity is --
-      a probe that silently ran six stages or the energy loop would test
-      something else and could pass by accident.
+  A3  the probes provably reached the branch they test: `stages == 1` is
+      read off the run before the identity is -- a probe that silently ran
+      six stages would test something else and could pass by accident.
+      Since C707 the stage energy rows run on every priceable package, so
+      the one stage is not at the feed temperature; the identity is taken at
+      the unit's published K_NH3 (the stage's own K), which it holds to 1e-9.
   A4  (D06) a kinetic reactive column whose product carries an explicit
       adsorption constant `K 0;` has that product's adsorbed activity
       a'_i = K_i a_i / M_i identically ZERO on every stage, so its reverse
@@ -254,7 +256,7 @@ def result_json(out: str) -> dict:
 def copy_probe(src: Path, dst: Path):
     case_records.copytree(src, dst)
     #  The probe is not testing the seal, and a modified record would
-    #  legitimately diverge from it (check_lumped_cp_note's precedent).
+    #  legitimately diverge from it (check_kremser_stage_energy's precedent).
     for junk in ("converged", "reports", "design", "log.choupoSolve",
                  "expected", "constant/propertyManifest"):
         tgt = dst / junk
@@ -310,10 +312,9 @@ def one_stage(arm: str, src: Path, unit: str, liq_in: str, gas_in: str,
             return
         kp = js["kpis"].get(unit, {})
         # -- A3: the branch was reached
-        if kp.get("stages") != 1 or kp.get("nonIsothermal") != 0:
+        if kp.get("stages") != 1:
             failures.append(f"A3/{arm}: the probe did not reach the one-stage"
-                            f" isothermal branch (stages={kp.get('stages')},"
-                            f" nonIsothermal={kp.get('nonIsothermal')}) --"
+                            f" branch (stages={kp.get('stages')}) --"
                             f" its identity would prove nothing")
             return
         st = js["streams"]
@@ -1173,7 +1174,7 @@ def main() -> int:
           " solvent, NH3 in both feeds: %.6g kmol/h, K %.6g) and a ONE-STAGE"
           " stripper (%.6g kmol/h, K %.6g) each reproduce the flash of their"
           " combined feeds to %.0e of the solute, both probes provably on the"
-          " one-stage isothermal branch; a kinetic reactive column whose"
+          " one stage at the stage's published K; a kinetic reactive column whose"
           " product adsorbs with K 0 reproduces the same column with no"
           " reverse rate EXACTLY at %s, every KPI and stream (%s); a kinetic"
           " reactant with no `order` and an adsorbing product with no K both"

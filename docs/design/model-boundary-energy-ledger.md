@@ -568,3 +568,30 @@ does not reproduce the imbalance is printed and not credited, and an
 imbalance with no declaration is credited nothing.  What they no longer
 show is a non-zero but unreproducing step; A3b still does (the 1e-30
 tolerance on basis01).
+
+
+## C707 S3 (2026-12-14): the Kremser columns on the stream enthalpy, and the step that remains
+
+Since C707 the Absorber and Stripper close every stage on
+`H_stream_formation` (`KremserStageEnergy.H`) and a Henry solute carries its
+heat of solution in that surface, so the lumped-Cp residuals are gone
+(absorber01 -27.98 -> +0.002 kW, stripper01 +19.87 -> -0.002 kW, acetone05
++3.12 -> -0.0007 kW).  What the column still cannot close is the BOUNDARY
+between its own world and the plant's:
+
+* `tutorials/plant/acetonePlant`, absorber (`thermo henryAbsorber`, Henry
+  solutes on an ideal liquid) inside a UNIFAC plant: the first-law residual of
+  the plant is -2.64 kW, and all of it is the absorber's boundary step
+  (2.634 kW of 2.645 kW raw, status `unconfirmed`, not credited).  The
+  step is the heat of solution of acetone in the unit's world (Henry rung)
+  against the activity-model heat of mixing in the plant's world (UNIFAC):
+  the two liquids are different models of the same acetone-in-isopropanol/
+  water solution.  Open row: credit it by declaring the pair of worlds, or
+  price the plant's streams on the absorber's world at its ports.
+* The first S2 build showed +1.26 kW here with a bottoms 18 K too hot; the
+  difference is the water the gas carries, which the S3 rule now keeps in the
+  gas unless it exceeds saturation (hand estimate in the case README).
+* Caveat of the S3 rule: the gas keeps its water up the column
+  (g_j = min(g_{j+1}, saturation at stage j)); no evaporation of the liquid's
+  solvent into an undersaturated gas is modelled, so the cleanGas leaves drier
+  than a real column's, and the evaporative cooling is absent.  Open.

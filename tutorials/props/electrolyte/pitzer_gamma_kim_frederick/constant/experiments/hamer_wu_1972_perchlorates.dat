@@ -1,0 +1,51 @@
+/*---------------------------------------------------------------------------*\
+  Osmotic and mean activity coefficients of NaClO3, NaClO4 and LiClO4 in water
+  at 25 C -- CRITICALLY EVALUATED values.
+
+  PRIMARY: W. J. Hamer & Y.-C. Wu, J. Phys. Chem. Ref. Data 1 (1972) 1047,
+  Tables 20 (NaClO3), 21 (NaClO4) and 13 (LiClO4), read from the page images
+  (pp. 1069, 1070, 1065).  gamma = mean ionic activity coefficient gamma_pm,
+  phi = molal osmotic coefficient, molality mol/kg.
+  NOT INDEPENDENT of the parameters under test: Kim & Frederick (1988) fitted
+  their Pitzer parameters to these very evaluated tables (their ref. 12), so
+  the comparison is a FIT-CONSISTENCY check of the transcription and of the
+  engine's evaluation of the Pitzer form, not an independent validation.
+\*---------------------------------------------------------------------------*/
+
+system ( NaClO3 NaClO4 LiClO4 );
+
+provenance
+{
+    citation "W. J. Hamer and Y.-C. Wu, J. Phys. Chem. Ref. Data 1 (1972) 1047, Tables 13, 20, 21";
+    sha256 b28a205596cbe082da514e493c01c162e5271d3ed8fb31099faa3cfaa2b7e756;
+}
+
+naclo3
+(
+    { m 0.1; gamma 0.771; phi 0.928; }
+    { m 0.5; gamma 0.646; phi 0.895; }
+    { m 1.0; gamma 0.590; phi 0.881; }
+    { m 2.0; gamma 0.537; phi 0.873; }
+    { m 3.0; gamma 0.514; phi 0.880; }
+);
+
+naclo4
+(
+    { m 0.1; gamma 0.777; phi 0.931; }
+    { m 0.5; gamma 0.668; phi 0.911; }
+    { m 1.0; gamma 0.630; phi 0.913; }
+    { m 2.0; gamma 0.608; phi 0.933; }
+    { m 4.0; gamma 0.626; phi 0.991; }
+    { m 5.0; gamma 0.648; phi 1.023; }
+);
+
+liclo4
+(
+    { m 0.1; gamma 0.815; phi 0.954; }
+    { m 0.5; gamma 0.806; phi 0.997; }
+    { m 1.0; gamma 0.887; phi 1.072; }
+    { m 2.0; gamma 1.161; phi 1.240; }
+    { m 3.0; gamma 1.581; phi 1.418; }
+    { m 4.0; gamma 2.184; phi 1.596; }
+    { m 4.5; gamma 2.567; phi 1.683; }
+);

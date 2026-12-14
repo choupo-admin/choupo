@@ -592,16 +592,15 @@ SOURCE_SABOTAGES = [
                "the wrong sourceId.",
     },
     {
-        "gate": "check_lumped_cp_note.py",
-        "kind": "source/guard-removed",
+        "gate": "check_kremser_stage_energy.py",
+        "kind": "source/step-removed",
         "file": "src/unitOperations/separation/Absorber.cpp",
-        "find": "    if (nonIso) announceLumpedCpColumnEnergy(type(), verbosity);",
-        "replace": "    announceLumpedCpColumnEnergy(type(), verbosity);",
-        "why": "the note is a confession about the NON-isothermal energy "
-               "model.  Fired unconditionally it also lands on isothermal "
-               "columns, which make no temperature claim and have no such "
-               "approximation -- a note that always fires carries no "
-               "information.  A5 must catch it.",
+        "find": "Tprof[j] += relax * dT[j];",
+        "replace": "Tprof[j] += 0.0 * dT[j];   /* SELFTEST */",
+        "why": "the Newton step on the stage energy rows is what puts the "
+               "column on the enthalpy the energy report prices.  With the "
+               "step frozen the column stays at its start temperature and "
+               "leaves tens of kW on absorber01; A1 must catch it.",
     },
     {
         "gate": "check_convergence_residual.py",

@@ -87,6 +87,13 @@ public:
     scalar T_ref() const { return T_ref_; }
     scalar dHdiss() const { return dHdiss_; }
 
+    //  C707 S1: the CALORIC partners of H(T), with NO window report (the K
+    //  evaluation already raises it once per pair).  ln H(T) with H in Pa,
+    //  and the partial molar enthalpy of dissolution -R T^2 dlnH/dT
+    //  (dHdiss for the van't Hoff form: the one home of the derivative).
+    scalar lnH(scalar T_K) const;
+    scalar dissolutionEnthalpy(scalar T_K) const;
+
     // Krichevsky-Kasarnovsky / Krichevsky-Ilinskaya extensions (optional;
     // both default 0 -> the plain van't Hoff Henry above, byte-identical).
     //   v_inf     [m^3/mol]  partial molar volume of the DISSOLVED gas at

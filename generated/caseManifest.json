@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2059,
+  "cases": 2066,
   "witnesses": 16,
-  "validationOp": 8,
-  "anchored": 45
+  "validationOp": 12,
+  "anchored": 48
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -2266,6 +2266,16 @@
      "ideal"
     ]
    },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/electrolytes/Li-CO3": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "roles": [
     "curationTrace"
    ],
@@ -24512,6 +24522,23 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/bromley_kcl_temperature_anchor": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp",
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/citricAcid01_speciation": {
    "application": "choupoProps",
    "ops": [
@@ -24735,6 +24762,32 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/lithium03_li2co3_solubility_T": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/meissner_q_curves": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/olsson01_naoh_high_concentration": {
    "application": "choupoProps",
    "ops": [
@@ -24849,6 +24902,22 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/pitzer_gamma_kim_frederick": {
+   "application": "choupoProps",
+   "ops": [
+    "pitzerActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/pitzer_hmw_hot_agreement": {
    "application": "choupoProps",
    "ops": [
@@ -24856,6 +24925,22 @@
     "speciate"
    ],
    "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T": {
+   "application": "choupoProps",
+   "ops": [
+    "pitzerActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
    "hasGolden": true
   },
   "tutorials/props/electrolyte/pitzer_lphi_silvester1978": {
@@ -24964,6 +25049,14 @@
    ],
    "roles": [],
    "hasGolden": true
+  },
+  "tutorials/props/electrolyte/speciation_refuses_nonmaster_total": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [],
+   "hasGolden": false
   },
   "tutorials/props/electrolyte/tartaricAcid_acidulation": {
    "application": "choupoProps",
@@ -26707,7 +26800,9 @@
    "thermo": {
     "formulation": "diluteSolution"
    },
-   "roles": [],
+   "roles": [
+    "anchored"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/absorption/absorption01_CO2_water": {
@@ -34050,6 +34145,7 @@
     "data/curation/electrolytes/K-SO4",
     "data/curation/electrolytes/Li-Acetate",
     "data/curation/electrolytes/Li-Br",
+    "data/curation/electrolytes/Li-CO3",
     "data/curation/electrolytes/Li-Cl",
     "data/curation/electrolytes/Li-I",
     "data/curation/electrolytes/Li-NO3",
@@ -35228,6 +35324,7 @@
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
     "tutorials/props/electrolyte/borate01_felmyWeare",
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
+    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/citricAcid01_speciation",
     "tutorials/props/electrolyte/composition01_nacl",
     "tutorials/props/electrolyte/davies01_band_edge",
@@ -35246,6 +35343,8 @@
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
+    "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
@@ -35254,7 +35353,9 @@
     "tutorials/props/electrolyte/pitzer02_nacl_package",
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu",
+    "tutorials/props/electrolyte/pitzer_gamma_kim_frederick",
     "tutorials/props/electrolyte/pitzer_hmw_hot_agreement",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
     "tutorials/props/electrolyte/pitzer_seawater_verify",
@@ -35264,6 +35365,7 @@
     "tutorials/props/electrolyte/rainwater_air",
     "tutorials/props/electrolyte/scaling_ro_brackish",
     "tutorials/props/electrolyte/softener_brackish",
+    "tutorials/props/electrolyte/speciation_refuses_nonmaster_total",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/props/electrolyte/titrate01_acetic_to_pH",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
@@ -39286,13 +39388,17 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
+    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/electrolyteFit01_nacl",
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
+    "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu",
+    "tutorials/props/electrolyte/pitzer_gamma_kim_frederick",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence",
@@ -40783,7 +40889,9 @@
     "tutorials/props/hydraulics/moody02_correlation_sweeps"
    ],
    "ionActivity": [
-    "tutorials/props/electrolyte/bromley_gamma_hamer_wu"
+    "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
+    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
+    "tutorials/props/electrolyte/meissner_q_curves"
    ],
    "isothermEval": [
     "tutorials/props/adsorption/isotherm01_eval_13x_co2"
@@ -41081,7 +41189,9 @@
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu",
+    "tutorials/props/electrolyte/pitzer_gamma_kim_frederick",
     "tutorials/props/electrolyte/pitzer_hmw_hot_agreement",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence"
@@ -42098,6 +42208,7 @@
     "tutorials/props/molecular/solubility01_hildebrand_ladder"
    ],
    "speciate": [
+    "data/curation/electrolytes/Li-CO3",
     "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
     "tutorials/props/electrolyte/borate01_felmyWeare",
@@ -42112,6 +42223,7 @@
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
+    "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",
@@ -42121,6 +42233,7 @@
     "tutorials/props/electrolyte/precipitation_ro_brackish",
     "tutorials/props/electrolyte/rainwater_air",
     "tutorials/props/electrolyte/scaling_ro_brackish",
+    "tutorials/props/electrolyte/speciation_refuses_nonmaster_total",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/props/electrolyte/titrate01_acetic_to_pH",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",

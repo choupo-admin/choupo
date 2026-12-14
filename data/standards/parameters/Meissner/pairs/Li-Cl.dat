@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Meissner reduced-activity-coefficient parameter q --- LiCl (cation Li, anion Cl), 25 C.
+  Role: the single number that locates the reduced-activity-coefficient curve
+  Gamma0(I) of this salt in the `meissner` per-ion activity model (an
+  engineering correlation to saturation; q known to about +-0.1..0.3).
+  Source: Zemaitis et al. 1986, Appendix 4.3 (Kusik & Meissner 1978), p.175 (PDF 187), read from the page image.
+\*-----------------------------------------------------------------------------*/
+recordType meissnerPairParameters;
+schemaVersion 1;
+
+model meissner;
+
+pair { cation Li; anion Cl; }
+
+parameters
+{
+    q25 5.62;
+    maxIClass b;   // a 3-4, b 4.5-6, c 9, d 15 mol/kg (u: limited data; NA: not given)
+}
+
+// Cisternas & Galleguillos (1989) eq. (5), q = a + b T + c T^2 + d T^3, T in K;
+// preferred inside its window (the span of the authors' isotherms), the
+// Meissner eq. (5) rule outside it.  Table 3 prints c x 10^4 and d x 10^7.
+temperatureCubic
+{
+    a 17.2944;
+    b -0.0569;
+    c 7.297e-05;
+    d -3.613e-08;
+    TLo 273.15;
+    THi 373.15;
+}
+
+// The complexes q was fitted WITH: none.  Meissner's q is a fit to the salt's
+// mean activity coefficient; any association of the pair is inside q, so the
+// speciation network adds no ion pair beside it.
+complexes ( );
+
+source "Zemaitis et al. 1986, Appendix 4.3 (Kusik & Meissner 1978), p.175 (PDF 187)";

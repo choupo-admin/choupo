@@ -28,7 +28,6 @@ License
 
 #include "Turbine.H"
 #include "IsentropicCore.H"
-#include "core/Constants.H"
 
 #include "core/Advisory.H"
 
@@ -79,26 +78,39 @@ int Turbine::solve(const DictPtr& dict,
     }
 
     // ---- Hardware --------------------------------------------------------
-    //  eta plus EXACTLY ONE of W_shaft (the generator's side: P_out is then
-    //  the result) and P_out (the exhaust header: W_shaft is then the result).
-    //  The second form is the compressor's (Compressor.cpp) one: with P_out
-    //  given there is no outer Newton, the isentropic state at (P_out, s_in)
-    //  is ONE resolution and the work follows (C675).
+    //  EXACTLY ONE of W_shaft | P_out (the pump's grammar): W_shaft -> the
+    //  discharge pressure is the result (outer Newton, legacy); P_out -> the
+    //  shaft work is the result, a LOCAL closed-form inversion (isentropic
+    //  state at (P_out, s_in), h_out = h_in - eta (h_in - h_s)).
+    const std::string who = dict->name().empty() ? type() : dict->name();
+    const bool hasW = operDict->found("W_shaft");
+    const bool hasP = operDict->found("P_out");
+    if ((hasW ? 1 : 0) + (hasP ? 1 : 0) != 1)
+        throw std::runtime_error(
+            "Turbine '" + who + "': specify EXACTLY ONE of 'W_shaft' or "
+            "'P_out' in operation (got "
+            + std::to_string((hasW ? 1 : 0) + (hasP ? 1 : 0)) + ").  "
+            "W_shaft -> the discharge pressure is the result; P_out -> the "
+            "shaft power is the result.  Both are one-shot -- no DesignSpec "
+            "needed.");
     const scalar eta     = operDict->lookupScalar("eta");
     if (eta <= 0.0 || eta > 1.0)
         throw std::runtime_error(
             "Turbine: eta must satisfy 0 < eta <= 1 (got "
             + std::to_string(eta) + ")");
-    const bool hasW = operDict->found("W_shaft");
-    const bool hasP = operDict->found("P_out");
-    if (hasW == hasP)
-        throw std::runtime_error(
-            "Turbine: give eta plus EXACTLY ONE of `W_shaft` (the work"
-            " extracted, negative; P_out is then the result) and `P_out` (the"
-            " exhaust pressure; W_shaft is then the result).  Got "
-            + std::string(hasW ? "both" : "neither") + ".");
+    scalar P_spec = -1.0;
     scalar W_shaft = 0.0;
-    if (hasW)
+    if (hasP)
+    {
+        P_spec = operDict->lookupScalar("P_out", Dims::pressure);
+        if (P_spec <= 0.0 || P_spec >= P_in)
+            throw std::runtime_error(
+                "Turbine '" + who + "': P_out must satisfy 0 < P_out < P_in "
+                "(a turbine lowers pressure; use a compressor or pump to "
+                "raise it).  Got P_out = " + std::to_string(P_spec / 1.0e5)
+                + " bar, P_in = " + std::to_string(P_in / 1.0e5) + " bar");
+    }
+    else
     {
         W_shaft = operDict->lookupScalar("W_shaft", Dims::power);
         if (W_shaft >= 0.0)
@@ -107,68 +119,25 @@ int Turbine::solve(const DictPtr& dict,
                 "gas).  Use a compressor block for compression.  Got "
                 + std::to_string(W_shaft) + " W");
     }
-    const scalar P_out_spec = hasP
-        ? operDict->lookupScalar("P_out", Dims::pressure) : 0.0;
-    if (hasP && P_out_spec >= P_in)
-        throw std::runtime_error(
-            "Turbine: P_out must be below the inlet pressure (got P_out "
-            + std::to_string(P_out_spec / 1.0e5) + " bar against P_in "
-            + std::to_string(P_in / 1.0e5) + " bar; a compression is a"
-            " compressor, a let-down without work a valve).");
 
     // ---- Inlet thermo state ---------------------------------------------
     const scalar F_mol_s = F * 1000.0;                  // mol/s
     const scalar h_in    = thermo.H_real(T_in, P_in, y, DensityPhase::Vapour);
     const scalar s_in    = thermo.S_real(T_in, P_in, y, DensityPhase::Vapour);
 
-    rotating::DischargeResult disc;
-    if (hasW)
-    {
-        const scalar w_real_per_mol = W_shaft / F_mol_s;    // J/mol (negative)
-        // Turbine convention: eta = w_real / w_isen  =>  w_isen = w_real / eta.
-        // Both negative; |w_isen| > |w_real|.
-        const scalar w_isen_per_mol = w_real_per_mol / eta;
+    const scalar w_real_per_mol = hasP ? 0.0 : W_shaft / F_mol_s;  // J/mol (negative)
+    // Turbine convention: eta = w_real / w_isen  =>  w_isen = w_real / eta.
+    // Both negative; |w_isen| > |w_real|.
+    const scalar w_isen_per_mol = w_real_per_mol / eta;
 
-        // ---- Discharge solve (shared core, expansion branch) ------------
-        disc = rotating::solveDischarge(thermo, T_in, P_in, y, h_in, s_in,
-            w_real_per_mol, w_isen_per_mol,
-            /*expansion=*/true, verbosity);
-        if (!disc.converged)
-            throw std::runtime_error(
-                "Turbine: discharge solve did not converge");
-    }
-    else
-    {
-        //  The isentropic enthalpy at (P_out, s_in) from the same door the
-        //  W_shaft form ends in; real h_out = h_in + eta (h_isen - h_in).
-        const scalar Cp_in = thermo.Cp_ig(T_in, y);
-        const scalar gam   = Cp_in / (Cp_in - constant::R);
-        const scalar T_seed = std::max(
-            T_in * std::pow(P_out_spec / P_in, (gam - 1.0) / gam), 120.0);
-        scalar w_isen_per_mol = 0.0;
-        disc = rotating::dischargeAtPressure(thermo, y, s_in, P_out_spec,
-            /*expansion=*/true,
-            [&](scalar h_isen)
-            {
-                w_isen_per_mol = h_isen - h_in;
-                return h_in + eta * w_isen_per_mol;
-            },
-            T_seed, 0);
-        if (!disc.converged)
-            throw std::runtime_error(
-                "Turbine: discharge solve did not converge");
-        if (w_isen_per_mol >= 0.0)
-            throw std::runtime_error(
-                "Turbine: the isentropic work to P_out came out non-negative"
-                " (" + std::to_string(w_isen_per_mol) + " J/mol) -- the inlet"
-                " state or the EoS is not what the spec assumes.");
-        W_shaft = eta * w_isen_per_mol * F_mol_s;
-        if (verbosity >= 2)
-            std::cout << "  [turbine] P_out DECLARED (" << std::fixed
-                      << std::setprecision(3) << (P_out_spec / 1.0e5)
-                      << " bar): the shaft work is the RESULT of the"
-                         " isentropic path to that pressure, times eta\n";
-    }
+    // ---- Discharge solve (shared core, expansion branch) ----------------
+    auto disc = rotating::solveDischarge(thermo, T_in, P_in, y, h_in, s_in,
+        w_real_per_mol, w_isen_per_mol,
+        /*expansion=*/true, verbosity, P_spec, eta);
+    if (!disc.converged)
+        throw std::runtime_error(
+            "Turbine: discharge solve did not converge");
+    if (hasP) W_shaft = disc.W_real_per_mol * F_mol_s;   // RESULT (negative)
 
     const scalar P_out      = disc.P_out;
     const scalar T_out      = disc.T_out;

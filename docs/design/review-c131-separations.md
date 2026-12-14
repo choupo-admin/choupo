@@ -53,7 +53,7 @@ good practice expects).
 | M1 | Extractor: isothermal at the declared T with no duty published; a solvent at another T leaves a first-law hole at exit 0 | **MISSING** | proposal (the C74 mixer duty, `Q_kW = H(out) - ΣH(in)`) |
 | M2 | Crystalliser (MSMPR and FVM): the supersaturation Newton's `converged` flag is never read, and its tolerance is an absolute 1e-10 kg/s | **MISSING** | proposal (a normalised stop; `newtonIters` rows may move) |
 | M3 | MSMPR "CV = 1" is the NUMBER-distribution CV; the textbook MSMPR CV of ~50 % is the MASS distribution's; the basis is named nowhere | **MISSING** (prose) | proposal |
-| M4 | Kremser columns: the lumped-Cp energy model leaves first-law residuals (absorber01 -27.98 kW, stripper01 +19.87 kW) | **MISSING** (known, announced, pinned) | none new; already in `check_energy_closure.KNOWN_OPEN_KW` |
+| M4 | Kremser columns: the lumped-Cp energy model left first-law residuals (absorber01 -27.98 kW, stripper01 +19.87 kW) | CLOSED by C707 (stage rows on `H_stream_formation`; residuals below 3 mK of heat-capacity flow) | none |
 | M5 | Inline `feeds` entries default `quality` to 1, silently | **MISSING** | proposal (announce; no corpus case uses one) |
 | M6 | Kremser stripper: "solvent stays in the liquid" hides the solvent's own evaporation into a dry stripping gas | **MISSING** (the size is not announced) | proposal |
 | M7 | Extractor stops on TOTAL mass closure only, not on each component | **MISSING** (minor) | none; measured adequate |
@@ -142,7 +142,7 @@ good practice expects).
 
 **The fix and its test for W1-W3.** `src/unitOperations/separation/Absorber.cpp`,
 `Stripper.cpp`. New gate `bin/curate/check_kremser_inventory.py`, wired into
-`bin/runTests` beside `check_lumped_cp_note`, with arms K1-K6 (described in
+`bin/runTests` beside `check_kremser_stage_energy` (formerly `check_lumped_cp_note`), with arms K1-K6 (described in
 its docstring). **Fail-first, observed:** with the two sources restored to
 `79d152339` and rebuilt, the gate printed K1 91.807 %, K2 96.986 %,
 K3 97.469 %, K4(stripper) 60.926 % (each "the probe RAN, exit 0") and "K5:
@@ -290,11 +290,11 @@ student meets in Randolph & Larson and in Mullin is the MASS distribution's,
 √(μ3μ5/μ4² - 1) = √(6·120/24² - 1) = 0.5. Proposal: name the basis on the KPI
 and the page, and publish the mass CV beside it.
 
-**M4. The Kremser columns' energy model.** Lumped Cp, announced by
-`LumpedCpEnergyNote.H` and gated by `check_lumped_cp_note`. Its residuals are
-pinned in `check_energy_closure.KNOWN_OPEN_KW` (absorber01 -27.98,
-acetone05 3.12, stripper01 19.87 kW). Nothing new. Listed because the C131
-brief asks for "what is silently substituted": this one is not silent.
+**M4. The Kremser columns' energy model.** (Historical: a lumped Cp announced
+by `LumpedCpEnergyNote.H`, residuals absorber01 -27.98, acetone05 3.12,
+stripper01 19.87 kW.)  Closed by C707: the stage rows are written on
+`H_stream_formation`, `KremserStageEnergy.H`, gated by
+`check_kremser_stage_energy`; the three cases left `KNOWN_OPEN_KW`.
 
 **M5. Inline column feeds default q = 1.** `DistillationColumn.cpp:1802`
 (origin) reads `quality` with a default of 1.0 for a legacy inline `feeds`
@@ -419,7 +419,7 @@ aceticAcid02_plant, ChemicalPlantTutorial and lithiumBrinePlant: all PASS
 against their goldens, none re-recorded (sugarPlantEconomicsSweep ships no
 golden and passes its smoke and NaN guard).
 The gates that read the touched files: `check_kremser_inventory` (new),
-`check_feed_thermal_state` (+ arm j), `check_lumped_cp_note`,
+`check_feed_thermal_state` (+ arm j), `check_kremser_stage_energy` (formerly `check_lumped_cp_note`),
 `check_advisory_attribution`, `check_column_datum_downgrade`,
 `check_evaporator_chest_phase`, `check_forward_order`,
 `check_inlet_resolution`, `check_block_tridiagonal`,

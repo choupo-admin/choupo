@@ -63,6 +63,7 @@ License
 #include "activityCoefficient/ElectrolyteActivity.H"
 #include "core/Constants.H"
 #include "henrysLaw/HenrysLawRegistry.H"
+#include "activityCoefficient/IdealSolution.H"
 #include "solution/SolutionRegistry.H"
 #include "thermo/DerivedClosures.H"   // closures::rackettVliq (liquid Vm)
 #include "core/Advisory.H"
@@ -1137,6 +1138,50 @@ bool ThermoPackage::isHenrySolute(std::size_t i) const
         declaredSolutes_.end(), components_[i].name()) != declaredSolutes_.end();
     return (role == "solute" || declared)
         && HenrysLawRegistry::has(components_[i].name(), solventName_);
+}
+
+void ThermoPackage::henryRungGuard(std::size_t i) const
+{
+    if (activity_ && !dynamic_cast<const IdealSolution*>(activity_.get()))
+        throw std::runtime_error("Henry caloric rung: solute '"
+            + components_[i].name() + "' in solvent '" + solventName_
+            + "' is priced at infinite dilution (h_ig + dHdiss, s_ig + dHdiss/T"
+              " - R ln(H/P0)); a package whose activity model is not ideal would"
+              " count G^E on top of it.  Use `model ideal` with the diluteSolution"
+              " formulation.");
+}
+
+scalar ThermoPackage::henryLegEnthalpy(std::size_t i, scalar T) const
+{
+    henryRungGuard(i);
+    const auto& hl = HenrysLawRegistry::byPair(components_[i].name(), solventName_);
+    return components_[i].h_pure_ig(T) + hl.dissolutionEnthalpy(T);
+}
+
+scalar ThermoPackage::henryLegEntropy(std::size_t i, scalar T) const
+{
+    henryRungGuard(i);
+    const auto& hl = HenrysLawRegistry::byPair(components_[i].name(), solventName_);
+    return components_[i].s_pure_ig(T) + hl.dissolutionEnthalpy(T) / T
+         - constant::R * (hl.lnH(T) - std::log(constant::Pref));
+}
+
+void ThermoPackage::henryPressureLeg(std::size_t i, scalar T, scalar P,
+                                     scalar& h, scalar& s) const
+{
+    h = 0.0; s = 0.0;
+    const auto& hl = HenrysLawRegistry::byPair(components_[i].name(), solventName_);
+    const scalar v = hl.v_inf();
+    if (!(v > 0.0)) return;
+    scalar Ps = 0.0, dPs = 0.0;
+    const std::size_t sIdx = indexOf(solventName_);
+    if (hasSaturationCurve(sIdx))
+    {
+        Ps  = Psat(sIdx, T);
+        dPs = Ps * dlnPsatdT(sIdx, T);
+    }
+    h = v * (P - Ps) + T * v * dPs;
+    s = v * dPs;
 }
 
 // ---- VAPOUR ASSOCIATION (DEV.md 4c C201 item 1, piece 2) ----------------
@@ -2350,6 +2395,11 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
             cpAq = c.hasCpLiquid() ? c.cpLiquid().H(T, 298.15) : 0.0;
         return c.Hf298() + *dHsoln + cpAq;
     }
+    //  HENRY rung (C707 S1): a gas solute of the diluteSolution package is at
+    //  infinite dilution in the solvent, h_ig + dHdiss (the heat of solution
+    //  the K-value's own H(T) carries).  Before the ion and liquid-Cp rungs: a
+    //  Henry solute with a liquid Cp (NH3, acetone, CO2) must take this one.
+    if (isHenrySolute(i)) return henryLegEnthalpy(i, T);
     //  ION-DERIVED rung (C631 S3a): a strong electrolyte on the reactive
     //  package is the sum of its bridge species at infinite dilution.  It
     //  comes BEFORE a component liquid Cp on purpose: a nonvolatile's
@@ -2476,6 +2526,13 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
             r.form = bridge;
             r.referenceForm = "dissociated ions: " + bridgeTxt;
         }
+        return r;
+    }
+    if (isHenrySolute(i))
+    {
+        r.rung = "Henry infinite dilution in " + solventName_ + ", h_ig + dHdiss (Henry/"
+               + c.name() + "-" + solventName_ + ".dat)";
+        r.referenceForm = "itself, the ideal gas at the same T (dHdiss from the record's H(T))";
         return r;
     }
     if (onIonDerivedLeg(i))
@@ -2777,7 +2834,9 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                 " carries no entropy of solution, so its liquid entropy is not"
                 " defined on this surface.");
         }
-        if (c.hasCpLiquid())
+        if (isHenrySolute(i))                              // C707 S1, FIRST arm
+            s += x[i] * henryLegEntropy(i, T);
+        else if (c.hasCpLiquid())
             s += x[i] * c.s_formation(T, "liquid");
         else if (c.gasOnlyLiquidLeg("formation-datum entropy"))   // C458
             s += x[i] * c.s_pure_ig(T);
@@ -5247,6 +5306,12 @@ scalar ThermoPackage::liquidPressureEnthalpy(scalar T, scalar P, const sVector& 
         const LiquidPressureLeg l = liquidPressureLeg(i, T, P);
         announcePressureLeg(components_[i].name(), l);
         h += x[i] * l.h;
+        if (isHenrySolute(i))
+        {
+            scalar hp, sp;
+            henryPressureLeg(i, T, P, hp, sp);
+            h += x[i] * hp;
+        }
     }
     const SolutePressureLeg sl = aqueousSolutePressureLeg(T, P, x);
     announceSolutePressureLeg(sl);
@@ -5261,6 +5326,12 @@ scalar ThermoPackage::liquidPressureEntropy(scalar T, scalar P, const sVector& x
     {
         if (x[i] <= 0.0) continue;
         s += x[i] * liquidPressureLeg(i, T, P).s;
+        if (isHenrySolute(i))
+        {
+            scalar hp, sp;
+            henryPressureLeg(i, T, P, hp, sp);
+            s += x[i] * sp;
+        }
     }
     const SolutePressureLeg sl = aqueousSolutePressureLeg(T, P, x);     // C661 A3
     if (sl.priced) s += sl.s;

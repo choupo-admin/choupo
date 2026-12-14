@@ -75,7 +75,7 @@ tutorials/ctrl/ctrl19_freq_response_cstr	2
 tutorials/ctrl/ctrl20_bode_cstr	3
 tutorials/ctrl/ctrl21_tank_level_control	4
 tutorials/ctrl/ctrl22_reactor_level_and_temperature	1
-tutorials/plant/acetonePlant	8
+tutorials/plant/acetonePlant	7
 tutorials/plant/ammonia02_full_plant	7
 tutorials/plant/swro01_campoDalias	4
 tutorials/props/adsorption/isotherm01_eval_13x_co2	1
@@ -255,6 +255,7 @@ tutorials/steady/optimisation/optim04_membrane_recovery_scaling	1
 tutorials/steady/optimisation/optim05_reactor_npv	5
 tutorials/steady/optimisation/optim08_bayesian_membrane	1
 tutorials/steady/optimisation/optim09_sqp_fdmode_auto	5
+tutorials/steady/power/rankine05_condensing_cycle	9
 tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal	20
 tutorials/steady/reactors/acetone02_luyben_reactor	5
 tutorials/steady/reactors/ammonia03_quench_converter	30

@@ -48,6 +48,7 @@ inline AqueousSurface aqueousSurfaceOf(const DictPtr& authored)
         {"PitzerHMW",     "pitzerHMW"},
         {"EdwardsPitzer", "edwardsPitzer"},
         {"Bromley",       "bromley"},
+        {"Meissner",      "meissner"},
     };
     const std::string m = ac->lookupWord("model");
     for (const auto& [declared, key] : kModels)

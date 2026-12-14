@@ -1,0 +1,43 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    gamma_nacl_25          aw_1m            0.966534465623     1e-4
+diag    gamma_nacl_25          dev_meissner_gibbsDuhem 7.84261544595e-13 abs:1e-08
+diag    gamma_nacl_25          dev_meissner_kcl80_4m 8.01116615157e-07 abs:5e-06
+diag    gamma_nacl_25          dev_meissner_q100_tableIII 0.005275 abs:1e-06
+diag    gamma_nacl_25          dev_meissner_split 2.22044604925e-16 abs:1e-08
+diag    gamma_nacl_25          gamma_AAD_pct    2.09843276968      1e-4
+diag    gamma_nacl_25          gamma_nMeas      8                  1e-4
+diag    gamma_nacl_25          gamma_pm_1m      0.656560991022     1e-4
+diag    gamma_nacl_25          gamma_pm_3m      0.724241267191     1e-4
+diag    gamma_nacl_25          phi_1m           0.944721641102     1e-4
+diag    gamma_nacl_25          phi_AAD_pct      1.63942671128      1e-4
+diag    gamma_nacl_25          phi_nMeas        8                  1e-4
+diag    gamma_cacl2_25         aw_1m            0.94058916238      1e-4
+diag    gamma_cacl2_25         dev_meissner_gibbsDuhem 7.84261544595e-13 abs:1e-08
+diag    gamma_cacl2_25         dev_meissner_kcl80_4m 8.01116615157e-07 abs:5e-06
+diag    gamma_cacl2_25         dev_meissner_q100_tableIII 0.005275 abs:1e-06
+diag    gamma_cacl2_25         dev_meissner_split 2.22044604925e-16 abs:1e-08
+diag    gamma_cacl2_25         gamma_AAD_pct    9.15626771315      1e-4
+diag    gamma_cacl2_25         gamma_nMeas      14                 1e-4
+diag    gamma_cacl2_25         gamma_pm_1m      0.555327797544     1e-4
+diag    gamma_cacl2_25         gamma_pm_3m      1.73085639413      1e-4
+diag    gamma_cacl2_25         phi_1m           1.13329321059      1e-4
+diag    gamma_cacl2_25         phi_AAD_pct      5.83640491528      1e-4
+diag    gamma_cacl2_25         phi_nMeas        14                 1e-4
+diag    gamma_kcl_80           aw_1m            0.968210481727     1e-4
+diag    gamma_kcl_80           dev_meissner_gibbsDuhem 7.84261544595e-13 abs:1e-08
+diag    gamma_kcl_80           dev_meissner_kcl80_4m 8.01116615157e-07 abs:5e-06
+diag    gamma_kcl_80           dev_meissner_q100_tableIII 0.005275 abs:1e-06
+diag    gamma_kcl_80           dev_meissner_split 2.22044604925e-16 abs:1e-08
+diag    gamma_kcl_80           gamma_pm_1m      0.592701040447     1e-4
+diag    gamma_kcl_80           gamma_pm_3m      0.556146486402     1e-4
+diag    gamma_kcl_80           phi_1m           0.896635457712     1e-4
+diag    gamma_nacl_100         aw_1m            0.966831383947     1e-4
+diag    gamma_nacl_100         dev_meissner_gibbsDuhem 7.84261544595e-13 abs:1e-08
+diag    gamma_nacl_100         dev_meissner_kcl80_4m 8.01116615157e-07 abs:5e-06
+diag    gamma_nacl_100         dev_meissner_q100_tableIII 0.005275 abs:1e-06
+diag    gamma_nacl_100         dev_meissner_split 2.22044604925e-16 abs:1e-08
+diag    gamma_nacl_100         gamma_pm_1m      0.612057214716     1e-4
+diag    gamma_nacl_100         gamma_pm_3m      0.687671097549     1e-4
+diag    gamma_nacl_100         phi_1m           0.93619675285      1e-4

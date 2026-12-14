@@ -1,0 +1,119 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-13";
+    importerVersion    "3";
+    records
+    {
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "25bf69009cfd888ce942836e328576a99992e2b610d0aac6a57f9a9f0ed46b5f";
+            computationalSha256 "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+            origin        "data/standards/components/water.dat";
+            originSha256  "9f6221937f57e9f2846297c2594d81343cf9c438cb94eb17358642b2cdc0add9";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Li-ClO3.dat"
+        {
+            type          imported;
+            sha256        "0f88af2d3badd3381ba3e34b98c8cb2b52633957ad879b5eac280c64bcc212a6";
+            computationalSha256 "256bf0d6e7c6ef8f373481f11842074538dc83cea2ed7dadaaa61470ed24a9f9";
+            origin        "data/standards/parameters/Pitzer/pairs/Li-ClO3.dat";
+            originSha256  "bb7ca08660423de75149278a948202e88ef82c59fa88e89716e45961d662ceaa";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Li-ClO4.dat"
+        {
+            type          imported;
+            sha256        "f5c52ea22ec67aec463afc52453e67bc45f34bc28436a47ab2cb2b10b378811a";
+            computationalSha256 "e71aeeb8820e87916d437c87af0dab07e5a52804ef2f9960b00eac89a0196609";
+            origin        "data/standards/parameters/Pitzer/pairs/Li-ClO4.dat";
+            originSha256  "6e88329911ce8672013f6c39942459e62f2dd0906f96e104a1f51f45296648c4";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Na-ClO3.dat"
+        {
+            type          imported;
+            sha256        "ab1db414736d8fafe447ca927f6222dd9a8e2554b875efcd73ae2fe58fa07ae6";
+            computationalSha256 "5990a768161ee087c0974a8d893f2837e9dd9a4ca312e5eccece2510d32c0d16";
+            origin        "data/standards/parameters/Pitzer/pairs/Na-ClO3.dat";
+            originSha256  "51c98c88b62741e7ea720376144dc41b3a7abd80051faae354a0eafcc48d7948";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Na-ClO4.dat"
+        {
+            type          imported;
+            sha256        "0f8ef7741929bfab483c8cb369f71221f9759c14979d256c9cad582378334de1";
+            computationalSha256 "ad3652293579aa7d2feb14d6687d077aba4e3df7192b286a7a858dc14132bb1e";
+            origin        "data/standards/parameters/Pitzer/pairs/Na-ClO4.dat";
+            originSha256  "16fb50828782747ec236298ff60859171f65fb8f880a34d449270cba4644b1cb";
+            release       Choupo-2608;
+        }
+        "species/ClO3.dat"
+        {
+            type          imported;
+            sha256        "7dce42e7c1dd63cd6a598e413de963267defc31793c74bb9a697c847fc14b7b0";
+            computationalSha256 "345ddfcab2e1bb604cdc4055cc269d6efd33812e3eaed3448200dff4098844e8";
+            origin        "data/standards/species/ClO3.dat";
+            originSha256  "7dce42e7c1dd63cd6a598e413de963267defc31793c74bb9a697c847fc14b7b0";
+            release       Choupo-2608;
+        }
+        "species/ClO4.dat"
+        {
+            type          imported;
+            sha256        "9b963dbef6a6a4dd4dc9b2e8fa030900fd4d632b477b400692f1a9f0e8700121";
+            computationalSha256 "cfdabe462f7db97f7482ecc9bb6d5973c9d00bb4c66d9d0f93533c1546652f73";
+            origin        "data/standards/species/ClO4.dat";
+            originSha256  "9b963dbef6a6a4dd4dc9b2e8fa030900fd4d632b477b400692f1a9f0e8700121";
+            release       Choupo-2608;
+        }
+        "species/Li.dat"
+        {
+            type          imported;
+            sha256        "93fe69d248b0ab09b1099e5da55a70c162c70cdb8ce7d5f187f20fbe3d7674fb";
+            computationalSha256 "7f4452a2060803ff0ddc380b2d9c7924d992a27e28ad122f88e15979f6ca5e71";
+            origin        "data/standards/species/Li.dat";
+            originSha256  "93fe69d248b0ab09b1099e5da55a70c162c70cdb8ce7d5f187f20fbe3d7674fb";
+            release       Choupo-2608;
+        }
+        "species/Na.dat"
+        {
+            type          imported;
+            sha256        "20f052707ffeabf26f801d925834b27bbe88c46a0e93b95f63287fe3ba6ed527";
+            computationalSha256 "f402eae059145592ac7fcbf4ef1b37f93e0181e3e8278c49f28fd146dee217a9";
+            origin        "data/standards/species/Na.dat";
+            originSha256  "20f052707ffeabf26f801d925834b27bbe88c46a0e93b95f63287fe3ba6ed527";
+            release       Choupo-2608;
+        }
+    }
+}

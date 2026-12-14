@@ -373,11 +373,11 @@ export interface RecordedStageCase {
 
 export const RECORDED_STAGE_CASES: readonly RecordedStageCase[] = [
   { case: "plant/ammoniaPEQ02_feasibility150bar", stage: "FEL-2, feasibility, 150 bar",
-    fci: 42031999.8072, commit: "9e13b74c27" },
+    fci: 42028905.8397, commit: "89c2f53903" },
   { case: "plant/ammoniaPEQ03_basicDesign", stage: "FEL-3, basic design (process side)",
-    fci: 63240149.2191, commit: "9e13b74c27" },
+    fci: 63235341.3022, commit: "89c2f53903" },
   { case: "plant/ammoniaPEQ_baseCase", stage: "the project brief's reference case",
-    fci: 120593787.169, commit: "9e13b74c27" },
+    fci: 120588979.252, commit: "89c2f53903" },
 ];
 
 /** The two converter volumes of the ammonia reactor ladder, m3
@@ -385,9 +385,9 @@ export const RECORDED_STAGE_CASES: readonly RecordedStageCase[] = [
  *  rung 4). */
 export const RECORDED_LADDER = {
   approach: { case: "steady/reactors/ammoniaReactor03_equilibriumApproach",
-    volume: 20.8443449258, commit: "cdb52c8438" },
+    volume: 20.8443421556, commit: "89c2f53903" },
   kinetic: { case: "steady/reactors/ammoniaReactor04_kineticSizing",
-    volume: 8.20134984188, commit: "cf05c0c917" },
+    volume: 8.20104783768, commit: "89c2f53903" },
 } as const;
 
 // ---- The probability that A is the cheaper option ---------------------------

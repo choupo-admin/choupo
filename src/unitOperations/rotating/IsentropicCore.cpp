@@ -36,7 +36,6 @@ License
 #include "core/Advisory.H"
 
 #include <cmath>
-#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -275,131 +274,25 @@ scalar solveT_for_H(const ThermoPackage& thermo, scalar h_target,
     return r.x;
 }
 
-DischargeResult dischargeAtPressure(const ThermoPackage& thermo,
-                                    const sVector& y, scalar s_in,
-                                    scalar P_out, bool expansion,
-                                    const std::function<scalar(scalar)>& realTarget,
-                                    scalar T_isen_seed, int outerIters)
-{
-    DischargeResult res;
-    res.outerIters = outerIters;
-    res.P_out      = P_out;
-    scalar T_isen_warm = T_isen_seed;
-
-    //  The three branches the outer Newton of `solveDischarge` ends in
-    //  (mixture door, pure-fluid door, (T, P) search), extracted so a turbine
-    //  given its P_out resolves a wet exhaust exactly as one given W_shaft.
-    bool pureDoor = false;
-    if (expansion)
-    {
-        std::size_t dom = 0;
-        for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom]) dom = i;
-        pureDoor = thermo.hasPureFluid(dom)
-                && ThermoPackage::isEffectivelyPure(y, dom);
-    }
-    bool singleComponent = false;
-    {
-        std::size_t dom1 = 0;
-        for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom1]) dom1 = i;
-        singleComponent = ThermoPackage::isEffectivelyPure(y, dom1);
-    }
-    const bool mixDoor = expansion && !singleComponent;
-    auto doorState = [&](flashState::SpecPair pair, scalar P, scalar target,
-                         scalar seedT)
-    {
-        flashState::FlashSpecification spec;
-        spec.pair   = pair;
-        spec.P      = P;
-        spec.target = target;
-        spec.seed   = seedT;
-        if (mixDoor)
-        {
-            spec.controls = flashState::FlashSpecification::defaultControls(pair);
-            spec.controls.tolerance = (pair == flashState::SpecPair::PH)
-                                    ? 1.0e-9 : 1.0e-10;
-            spec.controls.maxIter   = 200;
-            spec.controlsDeclared   = true;
-        }
-        return flashState::specifiedFlash(thermo, y, spec, 0, /*wantS=*/true);
-    };
-
-    //  The real-state target follows the isentropic enthalpy at P_out (a
-    //  turbine given P_out: h_in + eta (h_isen - h_in)); a caller that already
-    //  knows it passes a constant.
-    if (mixDoor)
-    {
-        const auto iso = doorState(flashState::SpecPair::PS, P_out, s_in,
-                                   T_isen_warm);
-        const scalar h_out_real_target = realTarget(iso.H);
-        const auto rl  = doorState(flashState::SpecPair::PH, P_out,
-                                   h_out_real_target, iso.T);
-        res.T_out_isen = iso.T;
-        res.T_out      = rl.T;
-        if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
-            refuseFullyCondensed("turbine", res.T_out, res.P_out, "real");
-        if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
-            refuseFullyCondensed("turbine", res.T_out_isen, res.P_out,
-                                 "isentropic");
-        res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
-        res.converged  = true;
-        return res;
-    }
-    if (pureDoor)
-    {
-        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
-                                   T_isen_warm);
-        const scalar h_out_real_target = realTarget(iso.H);
-        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
-                                   h_out_real_target, iso.T);
-        //  A fully liquid discharge is outside the model, refused by name.
-        if (iso.vaporFraction <= 1.0e-9)
-            refuseFullyCondensed("turbine", iso.T, res.P_out, "isentropic");
-        if (rl.vaporFraction <= 1.0e-9)
-            refuseFullyCondensed("turbine", rl.T, res.P_out, "real");
-        res.T_out_isen    = iso.T;
-        res.T_out         = rl.T;
-        res.vf            = rl.vaporFraction;
-        res.wet           = rl.vaporFraction < 1.0 - 1.0e-12;
-        res.s_out         = rl.S;
-        res.pureFluidState = true;
-        res.converged     = true;
-        return res;
-    }
-    //  T_isen_warm holds the root at the LAST pressure the outer Newton
-    //  evaluated, which is a finite-difference neighbour of P_out (the
-    //  derivative's P +- dP), not P_out itself: published as is it satisfied
-    //  S(T, P_out) = S_in only to ~0.01 J/(mol K).  Re-solve at P_out.
-    T_isen_warm    = solveT_for_S(thermo, s_in, P_out, y, T_isen_warm, 1.0e-9);
-    res.T_out_isen = T_isen_warm;
-    const scalar h_out_real_target =
-        realTarget(outletH(thermo, res.T_out_isen, P_out, y));
-    res.T_out      = solveT_for_H(thermo, h_out_real_target, res.P_out, y,
-                                  T_isen_warm);
-    //  A fully condensed discharge (real or isentropic) is outside the model:
-    //  refuse it by name rather than price it as dry vapour.
-    if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
-        refuseFullyCondensed(expansion ? "turbine" : "compressor",
-                             res.T_out, res.P_out, "real");
-    if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
-        refuseFullyCondensed(expansion ? "turbine" : "compressor",
-                             res.T_out_isen, res.P_out, "isentropic");
-    res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
-    res.converged  = true;
-    return res;
-}
-
 DischargeResult solveDischarge(const ThermoPackage& thermo,
                                scalar T_in, scalar P_in, const sVector& y,
                                scalar h_in, scalar s_in,
                                scalar w_real_per_mol,
                                scalar w_isen_per_mol,
                                bool   expansion,
-                               int    verbosity)
+                               int    verbosity,
+                               scalar P_out_given,
+                               scalar eta_given)
 {
     DischargeResult res;
 
-    const scalar h_out_isen_target = h_in + w_isen_per_mol;
-    const scalar h_out_real_target = h_in + w_real_per_mol;
+    //  With `P_out_given` > 0 the discharge pressure is the SPECIFICATION and
+    //  the work is the result (a turbine's `P_out`): no outer Newton, one
+    //  closed-form pass -- isentropic state at (P_out, s_in), then
+    //  h_out = h_in - eta (h_in - h_s), the real state at (P_out, h_out).
+    const bool pressureGiven = P_out_given > 0.0;
+    scalar h_out_isen_target = h_in + w_isen_per_mol;
+    scalar h_out_real_target = h_in + w_real_per_mol;
 
     // Initial guess for P_out via the cold ideal-gas relation.
     const scalar Cp_in = thermo.Cp_ig(T_in, y);
@@ -525,12 +418,88 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
                       << std::setw(17) << tr.f << "\n";
     };
 
-    auto r = solver::newton1D(outerResidual, outerDeriv, P_out_guess0, oo);
+    solver::NRResult r;
+    if (pressureGiven)
+    {
+        scalar h_s = 0.0;
+        if (door)
+            h_s = doorState(flashState::SpecPair::PS, P_out_given, s_in,
+                            T_isen_warm).H;
+        else
+        {
+            T_isen_warm = solveT_for_S(thermo, s_in, P_out_given, y,
+                                       T_isen_warm);
+            h_s = outletH(thermo, T_isen_warm, P_out_given, y);
+        }
+        h_out_isen_target = h_s;
+        h_out_real_target = h_in + eta_given * (h_s - h_in);
+        res.W_real_per_mol = h_out_real_target - h_in;
+        r.x = P_out_given;
+        r.converged = true;
+    }
+    else
+        r = solver::newton1D(outerResidual, outerDeriv, P_out_guess0, oo);
     if (!r.converged) return res;     // converged stays false
 
-    return dischargeAtPressure(thermo, y, s_in, r.x, expansion,
-        [h_out_real_target](scalar) { return h_out_real_target; },
-        T_isen_warm, res.outerIters);
+    res.P_out      = r.x;
+    if (mixDoor)
+    {
+        //  A mixture: the states come from the door, the published stream is
+        //  re-priced by the caller on (T, P, y) as before.
+        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+                                   T_isen_warm);
+        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+                                   h_out_real_target, iso.T);
+        res.T_out_isen = iso.T;
+        res.T_out      = rl.T;
+        if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
+            refuseFullyCondensed("turbine", res.T_out, res.P_out, "real");
+        if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
+            refuseFullyCondensed("turbine", res.T_out_isen, res.P_out,
+                                 "isentropic");
+        res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
+        res.converged  = true;
+        return res;
+    }
+    if (pureDoor)
+    {
+        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+                                   T_isen_warm);
+        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+                                   h_out_real_target, iso.T);
+        //  A fully liquid discharge is outside the model, refused by name.
+        if (iso.vaporFraction <= 1.0e-9)
+            refuseFullyCondensed("turbine", iso.T, res.P_out, "isentropic");
+        if (rl.vaporFraction <= 1.0e-9)
+            refuseFullyCondensed("turbine", rl.T, res.P_out, "real");
+        res.T_out_isen    = iso.T;
+        res.T_out         = rl.T;
+        res.vf            = rl.vaporFraction;
+        res.wet           = rl.vaporFraction < 1.0 - 1.0e-12;
+        res.s_out         = rl.S;
+        res.pureFluidState = true;
+        res.converged     = true;
+        return res;
+    }
+    //  T_isen_warm holds the root at the LAST pressure the outer Newton
+    //  evaluated, which is a finite-difference neighbour of P_out (the
+    //  derivative's P +- dP), not P_out itself: published as is it satisfied
+    //  S(T, P_out) = S_in only to ~0.01 J/(mol K).  Re-solve at P_out.
+    T_isen_warm    = solveT_for_S(thermo, s_in, r.x, y, T_isen_warm, 1.0e-9);
+    res.T_out_isen = T_isen_warm;
+    res.T_out      = solveT_for_H(thermo, h_out_real_target, res.P_out, y,
+                                  T_isen_warm);
+    //  A fully condensed discharge (real or isentropic) is outside the model:
+    //  refuse it by name rather than price it as dry vapour.
+    if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
+        refuseFullyCondensed(expansion ? "turbine" : "compressor",
+                             res.T_out, res.P_out, "real");
+    if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
+        refuseFullyCondensed(expansion ? "turbine" : "compressor",
+                             res.T_out_isen, res.P_out, "isentropic");
+    res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
+    res.converged  = true;
+    return res;
 }
 
 } // namespace rotating
