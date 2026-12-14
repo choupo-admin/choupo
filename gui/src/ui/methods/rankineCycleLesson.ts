@@ -1,0 +1,251 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  Electricity from heat: the steam cycle, the chapter, as DATA (tool id
+  `rankine-cycle`, Thermodynamics family; BACKLOG C675, design
+  docs/design/c675-rankine-chapter.md, slice R2: sections 3.1 to 3.6 and the
+  problems).
+
+  THE TASK, in one sentence: given a heat source and a cooling water, the
+  student follows the working fluid through the four devices of a steam
+  power plant, writes the energy balance of each and of the cycle, sees why
+  part of the heat must be rejected, and reads the cycle on the T-s and h-s
+  diagrams, every number from one engine run.
+
+  THE FORM IS A HANDBOOK CHAPTER (lessonDocument.tsx, `form: "handbook"`).
+  The problems are open problems with the worked solution apart from the
+  statement; the chapter carries no multiple-choice quiz.
+
+  NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Every value the page shows is
+  a row of a live run of steady/power/rankine05_condensing_cycle (and of the
+  properties case props/steam/steam04_rankine_dome); the problems re-run the
+  same case with their own knob values (rankineCycleFacts.ts).
+\*---------------------------------------------------------------------------*/
+
+import type { LessonStep } from "./lessonStep.js";
+export type { LessonStep };
+
+/** The opening paragraph: the chapter's summary (its one number is drawn beside it). */
+export const RANKINE_OPENING = "A steam power plant turns heat into shaft work, and the shaft turns a generator.  "
+  + "Water is the working fluid and it never leaves the plant: it is boiled to high-pressure steam, expanded "
+  + "through a turbine, condensed and pumped back to the boiler.  The chapter counts what crosses the "
+  + "boundary of each of the four devices, adds the four balances into the balance of the cycle, shows why a "
+  + "part of the heat must be handed to the cooling water, and reads the same cycle on two diagrams.  Every "
+  + "number is a row of one engine run.";
+
+export const RANKINE_STEPS: readonly LessonStep[] = [
+  {
+    n: 1,
+    title: "The plant in four devices",
+    body: "A heat source (a flame, a reactor, a field of mirrors) lies outside the boundary of the cycle.  "
+      + "In the BOILER the water receives that heat at high pressure until it is superheated steam.  The "
+      + "steam expands in the TURBINE: it pushes the blades, its pressure and enthalpy fall, and the shaft "
+      + "turns a GENERATOR.  The exhausted steam enters the CONDENSER, where cooling water from a river or a "
+      + "cooling tower takes the heat that is left and turns the steam back to saturated liquid.  The PUMP "
+      + "raises that liquid to the boiler pressure and the cycle closes.  The liquid is pumped and not the "
+      + "vapour compressed because the work of raising the pressure of a flowing liquid is its specific "
+      + "volume times the pressure rise, and a liquid has a small specific volume; the compression of a "
+      + "gas is treated in the chapter on compression.  Four states number the loop: 1 at the condenser "
+      + "outlet, 2 at the pump outlet, 3 at the turbine inlet and 4 at the turbine outlet.  The generator "
+      + "is named here and not computed: the engine has a unit for it (an efficiency on the shaft work), "
+      + "and the case of this chapter stops at the shaft.",
+    note: "The loop is closed, so nothing feeds it: the flow that circulates is fixed by the starting "
+      + "value of the condensate stream and by nothing else.  The page therefore shows the engine's powers "
+      + "in kW and, beside them, the same quantities per kg of steam; every kW scales with the circulating "
+      + "flow and every kJ/kg does not.",
+  },
+  {
+    n: 2,
+    title: "The energy balance of each device",
+    body: "Each device is a steady flow system with one stream in and one stream out.  The energy balance of "
+      + "the chapter on balances applies to each: heat and work are positive when they enter the device, "
+      + "and the enthalpy flow that enters, less the one that leaves, makes up what heat and work do not.  "
+      + "The boiler exchanges heat and no work.  The turbine and the pump exchange work and no heat: both "
+      + "are adiabatic by the model.  The condenser exchanges heat and no work, and its heat is negative "
+      + "because it leaves.  The table sums the four terms of each device from the engine's own rows; the "
+      + "last column is the residual, and it is zero to the digits the engine prints.",
+    formula: String.raw`\dot Q + \dot W + \dot m\,h_\mathrm{in} - \dot m\,h_\mathrm{out} = 0`,
+    where: [
+      { sym: "\\dot Q", means: "Heat flow into the device (zero for the turbine and the pump).", unit: "kW" },
+      { sym: "\\dot W", means: "Shaft power into the device (negative for the turbine; zero for the boiler and the condenser).", unit: "kW" },
+      { sym: "\\dot m", means: "Mass flow of the working fluid, the same in every device of the loop.", unit: "kg/s" },
+      { sym: "h_\\mathrm{in}", means: "Specific enthalpy at the device inlet.", unit: "kJ/kg" },
+      { sym: "h_\\mathrm{out}", means: "Specific enthalpy at the device outlet.", unit: "kJ/kg" },
+    ],
+    note: "The sign convention is that of the chapter on balances and of the engine: a duty added to a unit "
+      + "is printed positive and a duty removed negative, and the shaft work of a turbine is printed "
+      + "negative, as work extracted.",
+  },
+  {
+    n: 3,
+    title: "The balance of the cycle",
+    body: "The outlet of each device is the inlet of the next, so the four enthalpy terms cancel when the "
+      + "four balances are added.  What is left is the balance of the whole cycle: the heat of the boiler "
+      + "and of the condenser and the two shaft works add up to zero.  The working fluid returns to its "
+      + "starting state, so nothing accumulates, and the net work delivered equals the net heat received.  "
+      + "The engine writes the same fact on the plant boundary (heat, shaft work and residual), shown "
+      + "beside the sum.  The thermal efficiency is the net work delivered per unit of heat paid for at the "
+      + "boiler; what remains is the heat handed to the cooling water.  The pump's work is a small "
+      + "fraction of the turbine's, which the back-work ratio states.",
+    formula: String.raw`\dot Q_\mathrm{b} + \dot Q_\mathrm{c} + \dot W_\mathrm{t} + \dot W_\mathrm{p} = 0, \qquad \eta_\mathrm{th} = \frac{-\dot W_\mathrm{t} - \dot W_\mathrm{p}}{\dot Q_\mathrm{b}}`,
+    where: [
+      { sym: "\\dot Q_\\mathrm{b}", means: "Heat received in the boiler.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{c}", means: "Heat in the condenser (negative: rejected).", unit: "kW" },
+      { sym: "\\dot W_\\mathrm{t}", means: "Shaft power of the turbine (negative: delivered).", unit: "kW" },
+      { sym: "\\dot W_\\mathrm{p}", means: "Shaft power of the pump (positive: absorbed).", unit: "kW" },
+      { sym: "\\eta_\\mathrm{th}", means: "Thermal efficiency of the cycle.", unit: "–" },
+    ],
+    note: "One definition serves the opening paragraph, the bar of the figure and the comparison of the next "
+      + "section: the thermal efficiency is computed once by the page and quoted wherever it appears.",
+  },
+  {
+    n: 4,
+    title: "Why heat must be rejected",
+    body: "The first law allows the whole of the heat to become work.  The second law does not.  The working "
+      + "fluid returns to state 1 after each turn, so in steady state the entropy it receives with the heat "
+      + "and the entropy generated inside the devices must all leave, and the only exit is the heat at the "
+      + "cold end.  The engine's ledger prices each duty at a temperature of the unit's own streams, the "
+      + "hottest for a heat received and the coldest for a heat rejected: the boiler heat at the steam "
+      + "temperature and the condenser heat at the condensate temperature.  With no generation and the "
+      + "heat taken at one temperature \\(T_\\mathrm{h}\\) and rejected at another \\(T_\\mathrm{c}\\), "
+      + "the balance gives the Carnot efficiency, and no cycle between those two temperatures does "
+      + "better.  The table compares three efficiencies.  The first uses the hottest and the coldest "
+      + "temperature of the working fluid.  The second uses the mean temperature at which the boiler heat "
+      + "is received, the heat divided by the entropy the water gains in the boiler: it is the one that "
+      + "explains superheat, pressure and every other design choice, because the heat that warms the "
+      + "liquid is received at a lower temperature than the steam.  The engine's cycle lies below both.  "
+      + "The last row draws the boundary at a furnace and a river, outside the engine's boundary: the "
+      + "efficiency allowed there is the same arithmetic on two assumed temperatures.",
+    formula: String.raw`\frac{\dot Q_\mathrm{b}}{T_\mathrm{b}} + \frac{\dot Q_\mathrm{c}}{T_\mathrm{c}} + \dot S_\mathrm{gen} = 0, \qquad \eta_\mathrm{C} = 1 - \frac{T_\mathrm{c}}{T_\mathrm{h}}, \qquad T_\mathrm{m} = \frac{\dot Q_\mathrm{b}}{\dot S_3 - \dot S_2}`,
+    where: [
+      { sym: "T_\\mathrm{b}", means: "Temperature at which the ledger prices the boiler heat.", unit: "K" },
+      { sym: "T_\\mathrm{c}", means: "Temperature at which the ledger prices the condenser heat.", unit: "K" },
+      { sym: "\\dot S_\\mathrm{gen}", means: "Entropy generated in all the devices of the cycle.", unit: "kW/K" },
+      { sym: "\\eta_\\mathrm{C}", means: "Carnot efficiency of the two temperatures.", unit: "–" },
+      { sym: "T_\\mathrm{h}", means: "Temperature of the hot end, where the heat is received.", unit: "K" },
+      { sym: "T_\\mathrm{m}", means: "Mean temperature of heat addition in the boiler.", unit: "K" },
+      { sym: "\\dot S_3", means: "Entropy flow of the steam leaving the boiler (state 3).", unit: "kW/K" },
+      { sym: "\\dot S_2", means: "Entropy flow of the water entering the boiler (state 2).", unit: "kW/K" },
+    ],
+    note: "The ledger's generation is a lower bound: a furnace hotter than the steam and a river colder than "
+      + "the condensate each add generation outside the boundary the engine draws.",
+  },
+  {
+    n: 5,
+    title: "The cycle on the temperature-entropy diagram",
+    body: "The diagram plots temperature against specific entropy.  The bell is the saturation dome, with "
+      + "saturated liquid on its left edge and saturated vapour on its right edge; inside it water is wet "
+      + "steam.  The heat received at constant pressure, 2 to 3, rises along the left of the dome, runs "
+      + "flat across it while the water boils, and rises again as the steam superheats.  The area under that "
+      + "path is the heat received per kg and the area under the condenser line 4 to 1 is the heat "
+      + "rejected, so the area between them is the work, to the extent that the processes are reversible: "
+      + "the reading is exact for the two constant-pressure legs and not for the irreversible expansion.  "
+      + "The expansion 3 to 4 leans to the right of the vertical line 3 to 4s, the isentropic expansion; "
+      + "the distance between them is the entropy the turbine generates.  The horizontal line at the mean "
+      + "temperature of heat addition has the same area under it as the heat path, and the long climb "
+      + "of the liquid is why it lies below the steam temperature.  The pump leg 1 to 2 is almost "
+      + "vertical and too short to see at this scale.",
+    note: "The bell is the saturation curve of the properties case, run with the same IAPWS-IF97 surface "
+      + "as the cycle; the points are the engine's states with their entropy from the second-law ledger.",
+  },
+  {
+    n: 6,
+    title: "The same cycle on the enthalpy-entropy diagram",
+    body: "The enthalpy-entropy diagram, the Mollier diagram, plots specific enthalpy against specific "
+      + "entropy.  Its vertical distances are the energies of the steady flow balance read directly in kJ "
+      + "per kg: the boiler heat is the rise from 2 to 3 and the turbine work is the drop from 3 to 4.  "
+      + "The isentropic drop from 3 to 4s is the most work the steam could give between those two "
+      + "pressures, and the ratio of the real drop to it is the isentropic efficiency of the turbine.  "
+      + "Turbine engineers work on this diagram for that reason.",
+    formula: String.raw`\eta_\mathrm{s} = \frac{h_3 - h_4}{h_3 - h_{4\mathrm{s}}}`,
+    where: [
+      { sym: "\\eta_\\mathrm{s}", means: "Isentropic efficiency of the turbine, a declared input of the case.", unit: "–" },
+      { sym: "h_3", means: "Specific enthalpy at the turbine inlet.", unit: "kJ/kg" },
+      { sym: "h_4", means: "Specific enthalpy of the real exhaust.", unit: "kJ/kg" },
+      { sym: "h_{4\\mathrm{s}}", means: "Specific enthalpy of the isentropic exhaust at the same pressure, state 4s.", unit: "kJ/kg" },
+    ],
+    note: "The enthalpy of state 4s is the page's arithmetic on the engine's work and efficiency; the "
+      + "temperature of state 4s is a kpi of the turbine.",
+  },
+];
+
+export const RANKINE_LIMITS: readonly { id: string; title: string; body: string }[] = [
+  {
+    id: "no-losses-outside",
+    title: "Pressure drops, losses outside the cycle",
+    body: "The boiler and the condenser hold their pressure from the inlet: the tubes lose no pressure.  "
+      + "The heat source is a plain duty and the cooling tower a utility allocation.  The generator and "
+      + "the mechanical losses are left out of the case.",
+  },
+  {
+    id: "equilibrium-expansion",
+    title: "Equilibrium expansion",
+    body: "The wet exhaust is equilibrium wet steam.  The loss of turbine efficiency with moisture, the "
+      + "erosion of the last blade rows and the supersaturation of a real expansion are left out of the run; "
+      + "the engine advises when the moisture of the exhaust is high.",
+  },
+  {
+    id: "one-cycle",
+    title: "Reheat, extraction and the critical pressure",
+    body: "The chapter treats the simple cycle: one turbine, a single boiler and a single condenser.  The "
+      + "engine's steam equations end at the critical pressure, which bounds the boiler pressure.",
+  },
+  {
+    id: "ledger-temperature",
+    title: "Temperature of a heat",
+    body: "The efficiencies are computed with the temperatures of the working fluid.  The mean temperature "
+      + "of heat addition is the heat divided by the entropy gained, and the ledger prices the heats at the "
+      + "stream temperatures of each unit; a furnace and a river are outside the engine's boundary.",
+  },
+];
+
+export interface RankineProblem { n: number; title: string; statement: string }
+
+/** The knob values of the problems; the runs the page makes for them (rankineCycleFacts.ts `knobOverrides`). */
+export const RANKINE_PROBLEM = {
+  /** problem 1: the condenser pressure rises from `before` to `after` (bar) */
+  summer: { before: 0.05, after: 0.15 },
+  /** problem 2: the turbine upgrade (isentropic efficiency) against the pump upgrade */
+  upgrade: { turbine: 0.90, pump: 1.00 },
+} as const;
+
+const Q = RANKINE_PROBLEM;
+export const RANKINE_PROBLEMS: readonly RankineProblem[] = [
+  {
+    n: 1, title: "A warm summer",
+    statement: `The cooling water warms in summer and the condenser pressure of the case rises from ${Q.summer.before} to `
+      + `${Q.summer.after} bar, the boiler conditions and both efficiencies unchanged.  Calculate the turbine work lost per kg of `
+      + "steam and the new thermal efficiency.  Use a steam table for the isentropic exhausts.",
+  },
+  {
+    n: 2, title: "Two upgrades",
+    statement: `Two upgrades are offered at the same cost: the turbine from its isentropic efficiency in the case to `
+      + `${Q.upgrade.turbine.toFixed(2)}, or the pump to ${Q.upgrade.pump.toFixed(2)}.  State which gives the larger `
+      + "gain in thermal efficiency, and why the answer is obvious from one number of the base case.",
+  },
+  {
+    n: 3, title: "The reversible cycle",
+    statement: "Both efficiencies are set to 1.  Show with the engine's ledger that the thermal efficiency "
+      + "of the reversible cycle equals one minus the ratio of the condenser temperature to the mean "
+      + "temperature of heat addition, and say where the remaining distance to the Carnot efficiency of the "
+      + "extreme temperatures is lost.",
+  },
+  {
+    n: 4, title: "Higher pressure, wetter exhaust",
+    statement: "A designer raises the boiler pressure at the same steam temperature.  The thermal efficiency "
+      + "rises and the exhaust becomes wetter.  State what the designer does next and what the engine can "
+      + "and cannot compute of it today.",
+  },
+];

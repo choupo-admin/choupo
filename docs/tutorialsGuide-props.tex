@@ -6869,6 +6869,37 @@ VALIDATED (the golden rows of the four Table A10 operations ARE the paper's prin
 \goldmore{34}
 \end{tutgolden}
 
+\clearpage
+\tutentry{steam04\_rankine\_dome}{tutorials/props/steam/steam04\_rankine\_dome}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{dome}\\[-1pt]{\tiny steamTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{boiler}\\[-1pt]{\tiny steamTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{plateau}\\[-1pt]{\tiny steamTables}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The saturation dome of water from the triple point to the critical point and the 80 bar isobar of a Rankine boiler, IAPWS-IF97: the two curves the T-s and h-s diagrams of the chapter rankine-cycle are drawn on.}
+\begin{tutnarrative}
+the curves a steam cycle is drawn on.
+
+Two operations, both IAPWS-IF97 (R7-97(2012)): `dome` -- the saturation line from the triple point (0.01 degC) to just under the critical point (373.9 degC; Tc = 373.946 degC), 120 points: T, psat, v\_f, v\_g, h\_f, h\_g, s\_f, s\_g, h\_fg. The T-s and h-s diagrams of the chapter rankine-cycle (EduTools, Thermodynamics) draw the bell of the dome from s\_f(T), s\_g(T) and h\_f, h\_g. `boiler` -- the 80 bar isobar from 40 degC (the liquid the feed pump delivers, below the 45.8 degC of the condenser) to 620 degC: T, region, v, h, s, cp. The run announces the saturation temperature at 80 bar where the isobar crosses the dome; the plateau of the boiler on the T-s diagram lies between s\_f and s\_g of that temperature. `plateau` -- the dome at that one temperature (568.159121 K, the Tsat the boiler operation announces), so the two ends of the plateau are engine values and not an interpolation of the page.
+
+The pressure of the isobar is the boiler pressure of tutorials/steady/power/rankine05\_condensing\_cycle (80 bar).
+
+VALIDATED: the property surface is held by steam01\_if97\_verification against the release's printed tables (Tables 5, 15, 35, 36) at 1e-8; this case adds no printed value. Its golden rows pin that the curves have not moved, never that they are right.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{dome}{n\_points}{120}
+\goldrow{diag}{dome}{psat\_from\_Pa}{611.657000011}
+\goldrow{diag}{dome}{psat\_to\_Pa}{22051673.3133}
+\goldrow{diag}{boiler}{Tsat\_K}{568.159121229}
+\goldrow{diag}{boiler}{n\_points}{117}
+\goldrow{diag}{plateau}{n\_points}{2}
+\goldrow{diag}{plateau}{psat\_from\_Pa}{7999999.97373}
+\goldrow{diag}{plateau}{psat\_to\_Pa}{8000000.0883}
+\end{tutgolden}
+
 \subsection{thermo}
 \grouptheory{thermo}
 \clearpage
