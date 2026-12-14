@@ -373,3 +373,79 @@ export function domeSpan(points: readonly DomePoint[]): { Tmin: number; Tmax: nu
 export function qualityFromEnthalpy(h: number | null, hf: number | null, hg: number | null): number | null {
   return all(h, hf, hg) && hg! > hf! ? (h! - hf!) / (hg! - hf!) : null;
 }
+
+// ---- R3: the knob panel's bounds, the exhaust moisture and the predictions -----------
+
+/** ASSUMPTION of the page: the steam is offered from this many kelvin above the saturation
+ *  temperature of the boiler pressure of the LAST run (below it the boiler delivers liquid
+ *  and the turbine refuses by name). */
+export const SUPERHEAT_MARGIN_K = 10;
+
+/** PAGE: the lowest steam temperature the knob offers, K: the saturation temperature of the last
+ *  run (a kpi of the boiler) plus the margin, rounded up to 0.01 K; the knob's own bound while no run is in. */
+export function steamTemperatureMin(r: RunResult | null | undefined): number {
+  const ts = fin(r?.kpis?.[BOILER.unit]?.["Tsat"]);
+  const spec = KNOBS.find((k) => k.id === "steamTemperature")!;
+  return ts === null ? spec.min : Math.min(spec.max, Math.ceil((ts + SUPERHEAT_MARGIN_K) * 100) / 100);
+}
+
+/** PAGE: the liquid fraction of the exhaust (mass), 1 - x, from the one `quality`. */
+export function exhaustMoisture(r: RunResult | null | undefined): number | null {
+  const x = quality(r);
+  return x === null ? null : 1 - x;
+}
+
+/** PAGE: the index of the choice nearest to `value` (the answer the run supports among numeric options). */
+export function nearestChoice(value: number | null, choices: readonly number[]): number | null {
+  if (value === null) return null;
+  let best = 0;
+  choices.forEach((c, i) => { if (Math.abs(c - value) < Math.abs(choices[best]! - value)) best = i; });
+  return best;
+}
+
+/** PAGE: prediction B.  Options [rises+drier, rises+wetter, falls+drier, falls+wetter], the lowered
+ *  condenser pressure against the base, from the efficiencies and the exhaust qualities of the two runs. */
+export function observedVacuum(base: RunResult | null | undefined, lowered: RunResult | null | undefined): number | null {
+  const e0 = efficiency(base), e1 = efficiency(lowered), x0 = quality(base), x1 = quality(lowered);
+  if (!all(e0, e1, x0, x1)) return null;
+  return (e1! > e0! ? 0 : 2) + (x1! > x0! ? 0 : 1);
+}
+
+/** PAGE: prediction C.  Options [drier, wetter, the same], the doubled boiler pressure against the base. */
+export function observedPressure(base: RunResult | null | undefined, raised: RunResult | null | undefined): number | null {
+  const x0 = quality(base), x1 = quality(raised);
+  if (!all(x0, x1)) return null;
+  return x1! > x0! + 1e-9 ? 0 : x1! < x0! - 1e-9 ? 1 : 2;
+}
+
+/** PAGE: prediction D.  Options [the weak pump hurts more, the weak turbine hurts more, they hurt the same]. */
+export function observedWeakDevice(base: RunResult | null | undefined, weakPump: RunResult | null | undefined,
+  weakTurbine: RunResult | null | undefined): number | null {
+  const e = efficiency(base), p = efficiency(weakPump), t = efficiency(weakTurbine);
+  if (!all(e, p, t)) return null;
+  const dp = e! - p!, dt = e! - t!;
+  return Math.abs(dp - dt) < 1e-6 ? 2 : dp > dt ? 0 : 1;
+}
+
+/** PAGE: prediction E.  Options [yes, no: it stays below]; reaches means within a tenth of a percentage point. */
+export function observedReachesCarnot(reversible: RunResult | null | undefined): number | null {
+  const e = efficiency(reversible), c = carnotExtreme(reversible);
+  if (!all(e, c)) return null;
+  return Math.abs(e! - c!) < 1e-3 ? 0 : 1;
+}
+
+/** The properties case's dictionary, the file its boiler isobar and plateau are declared in. */
+export const PROPS_FILE = "system/propsDict";
+
+/** Overrides of the dome case that move the boiler isobar to the boiler pressure `bar` and the plateau to the
+ *  saturation temperature `tsat` (K, the boiler's kpi of the cycle's run); none at the case's own 80 bar, so the
+ *  recorded run and the base page are the same run. */
+export function domeOverrides(bar: number | null, tsat: number | null): ScalarOverride[] {
+  const own = KNOBS.find((k) => k.id === "boilerPressure")!.declared;
+  if (bar === null || tsat === null || Math.abs(bar - own) < 1e-9) return [];
+  return [
+    { file: PROPS_FILE, key: "P", value: bar, unit: "bar" },
+    { file: PROPS_FILE, key: "from", value: tsat, occurrence: 3, unit: "K" },
+    { file: PROPS_FILE, key: "to", value: tsat + 1e-6, occurrence: 3, unit: "K" },
+  ];
+}
