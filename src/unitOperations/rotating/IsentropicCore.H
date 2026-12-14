@@ -56,6 +56,7 @@ Description
 
 #pragma once
 
+#include <functional>
 #include "core/Types.H"
 #include "thermo/ThermoPackage.H"
 
@@ -123,6 +124,17 @@ scalar solveT_for_S(const ThermoPackage& thermo, scalar s_target,
 // Newton-1D in T such that H(T, P, y) = h_target, H on the outlet surface.
 scalar solveT_for_H(const ThermoPackage& thermo, scalar h_target,
                     scalar P_Pa, const sVector& y, scalar T_guess);
+
+// The discharge at a KNOWN P_out: the isentropic state at (P_out, s_in) and the
+// real one at (P_out, realTarget(h_isen)), each resolved by the branch that
+// suits the fluid (mixture door, pure-fluid door with a wet exhaust, or the
+// (T, P) search), a fully liquid discharge refused by name.  Used by
+// `solveDischarge` after its outer Newton and by a turbine given P_out.
+DischargeResult dischargeAtPressure(const ThermoPackage& thermo,
+                                    const sVector& y, scalar s_in,
+                                    scalar P_out, bool expansion,
+                                    const std::function<scalar(scalar)>& realTarget,
+                                    scalar T_isen_seed, int outerIters);
 
 // Full discharge solve shared by compressor and turbine.
 //

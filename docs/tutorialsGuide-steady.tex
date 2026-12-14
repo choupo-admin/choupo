@@ -14294,6 +14294,61 @@ rankine03\_wet\_exhaust's turbine, followed by a phaseChanger that takes the exh
 \goldmore{28}
 \end{tutgolden}
 
+\clearpage
+\tutentry{rankine05\_condensing\_cycle}{tutorials/steady/power/rankine05\_condensing\_cycle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (feedPump) at (49.3,-0.0) {\textbf{feedPump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (boiler) at (52.2,-0.0) {\textbf{boiler}\\[-1pt]{\tiny boiler}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (steamTurbine) at (55.1,-0.0) {\textbf{steamTurbine}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny condenser}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (feedPump.south) node[midway, below, font=\tiny] {condensate};
+  \draw[->] (feedPump) -- (boiler) node[midway, above, font=\tiny] {feedwater};
+  \draw[->] (boiler) -- (steamTurbine) node[midway, above, font=\tiny] {superheatedSteam};
+  \draw[->] (steamTurbine) -- (condenser) node[midway, above, font=\tiny] {wetExhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Closed condensing IF97 Rankine cycle, turbine on P\_out: pump $\to$ boiler $\to$ turbine $\to$ condenser $\to$ recycle}
+\begin{tutnarrative}
+a CLOSED condensing Rankine cycle, turbine given its exhaust pressure
+
+                          recycle (condensate)                   [feedPump]     [boiler]     [steamTurbine]     [condenser]        raise P cross the extract work cross the dome to 80 bar dome up, (W\_shaft, eta), DOWN, land on (liquid) superheat P\_out 0.1 bar, eta wet exhaust, then saturated liquid
+
+A real Rankine: the working fluid crosses the saturation dome TWICE -- up in the boiler (subcooled liquid $\to$ superheated vapour) and down in the condenser (wet vapour $\to$ saturated liquid). Pure water on IF97 supplies the steam-table h/s/v surface, so:
+
+the boiler is a dome-crossing phaseChanger driven to superheatedVapour (its duty Q\_boiler is the result), the turbine expands on the IF97 entropy surface (H\_real/S\_real routed), the condenser is a dome-crossing phaseChanger driven to saturatedLiquid (its duty Q\_condenser is the result), the pump returns the condensate to boiler pressure (closed-form v$\ast$dP).
+
+The loop is CLOSED: the condensate is the tear stream, recycled to the pump. Wegstein/Newton drives the post-pass condensate to match the guess.
+
+First-law check (KPIs): Q\_boiler + Q\_condenser + W\_pump + W\_turbine \textasciitilde{} 0.
+
+Contrast: rankine02\_water gives the turbine its WORK (a fixed work, the exhaust pressure is then the result, dry). Here the turbine is given the pressure of the condenser it exhausts into, 0.1 bar, the form a steam-cycle design starts from: the isentropic state at (P\_out, s\_in) is one resolution, W\_shaft = eta (h\_isen - h\_in) m is the RESULT, and the exhaust is WET (quality about 0.89).
+
+\end{tutnarrative}
+\tutreadme{The textbook steam power cycle on pure water (IAPWS-IF97), four devices, loop closed on the condensate: feedPump (80 bar, eta 0.80) $\to$ boiler (to 500 degC) $\to$ steamTurbine (P\_out 0.1 bar, eta 0.85) $\to$ condenser (to saturated liquid). 3.6 kmol/h = 64.85 kg/h of water.}
+\tutreadme{rankine02\_water gives the turbine its $\ast$work$\ast$ (W\_shaft, exhaust pressure is then the result: 8.59 bar, dry). A steam-cycle design starts the other way round -- from the pressure of the condenser the turbine exhausts into -- so the turbine takes exactly one of W\_shaft and P\_out (the compressor's contract; both, or neither, is refused by name; P\_out at or above the inlet pressure is refused: "a compression is a compressor"). With P\_out there is no outer Newton: the isentropic state at (P\_out, s\_in) is one resolution on the steam-table surface, w\_real = eta (h\_isen - h\_in), and W\_shaft is the result. The exhaust is inside the dome and is resolved by the same door as in rankine03\_wet\_exhaust.}
+\tutreadme{$\ast$ boiler duty Q = 57.60 kW $\ast$ condenser duty Q = -38.35 kW $\ast$ turbine work 19.435 kW, pump work 0.1818 kW $\ast$ exhaust quality x = 0.8899, so 11 \% of the exhaust mass is liquid (a moisture advisory fires above 12 \%: not here) $\ast$ thermal efficiency (W\_turbine - W\_pump) / Q\_boiler = (19.435 - 0.1818) / 57.602 = 33.42 \% $\ast$ cycle energy residual 0.0000 kW (report globalEnergyBoundary); mass and element closures 0 (massBalance\_byUnit, elementBalance); second law: 4 units hold (reports/laws).}
+\tutreadme{Inlet 8 MPa, 500 degC: h1 = 3399.5 kJ/kg, s1 = 6.7266 kJ/(kg K). At 0.1 bar (Tsat 45.81 degC): hf = 191.81, hfg = 2392.1 kJ/kg, sf = 0.6492, sfg = 7.4996 kJ/(kg K).}
+\tutreadme{$\ast$ isentropic quality x\_s = (6.7266 - 0.6492) / 7.4996 = 0.8104, h\_s = 191.81 + 0.8104 x 2392.1 = 2130.3 kJ/kg $\ast$ w\_isen = 1269.2 kJ/kg, w\_real = 0.85 x 1269.2 = 1078.8 kJ/kg $\ast$ W\_turbine = 1078.8 x 0.018015 kg/s = 19.435 kW (engine 19.435 kW) $\ast$ h2 = 3399.5 - 1078.8 = 2320.7 kJ/kg, x = (2320.7 - 191.81) / 2392.1 = 0.8900 (engine 0.8899) $\ast$ condenser Q = x hfg m = 0.8900 x 2392.1 x 0.018015 = 38.35 kW (engine 38.349 kW)}
+\tutreadme{The differences are at the rounding of the printed tables (five digits). The steam-table values are read from the tables, not from the engine; the two anchor rows of expected carry them.}
+\begin{tutgolden}
+\goldrow{stream}{condensate}{F}{0.001}
+\goldrow{stream}{condensate}{T}{318.957548207}
+\goldrow{stream}{feedwater}{F}{0.001}
+\goldrow{stream}{feedwater}{T}{319.710442948}
+\goldrow{stream}{superheatedSteam}{F}{0.001}
+\goldrow{stream}{superheatedSteam}{T}{773.15}
+\goldrow{stream}{wetExhaust}{F}{0.001}
+\goldrow{stream}{wetExhaust}{T}{318.957548207}
+\goldrow{kpi}{boiler}{F}{0.001}
+\goldrow{kpi}{boiler}{P}{8000000}
+\goldrow{kpi}{boiler}{Q}{57602.427855}
+\goldrow{kpi}{boiler}{Q\_kW}{57.602427855}
+\goldrow{kpi}{boiler}{Q\_latent\_kW}{25.9691862329}
+\goldrow{kpi}{boiler}{Q\_sensible\_kW}{31.6332416221}
+\goldmore{61}
+\end{tutgolden}
+
 \subsection{reactors}
 \grouptheory{reactors}
 \clearpage

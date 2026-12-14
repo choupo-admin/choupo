@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2055,
+  "cases": 2056,
   "witnesses": 16,
   "validationOp": 8,
-  "anchored": 44
+  "anchored": 45
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -31990,6 +31990,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/power/rankine05_condensing_cycle": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "boiler",
+    "condenser",
+    "pump",
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/aceticAcid01_gibbsReactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35695,6 +35714,7 @@
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
@@ -35957,7 +35977,8 @@
    ],
    "boiler": [
     "tutorials/steady/heat/reboiler_water_copper",
-    "tutorials/steady/power/rankine02_water"
+    "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine05_condensing_cycle"
    ],
    "bubbleT": [
     "tutorials/steady/flash/bubbleT01_ethanol_water",
@@ -35994,7 +36015,8 @@
    "condenser": [
     "tutorials/steady/heat/condenser01_film_nusselt",
     "tutorials/steady/heat/phasechange01_partial_condenser",
-    "tutorials/steady/power/rankine02_water"
+    "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine05_condensing_cycle"
    ],
    "convectiveDryer": [
     "tutorials/steady/drying/convDryer01_sugar_curve",
@@ -36603,6 +36625,7 @@
     "tutorials/steady/membranes/membrane22_two_stage_nf_array_dspmde",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/pump01_water",
     "tutorials/steady/rotating/pump02_pressure_spec",
     "tutorials/steady/rotating/pump03_generic_selection",
@@ -36800,6 +36823,7 @@
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
@@ -39531,6 +39555,7 @@
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
