@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2063,
+  "cases": 2065,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -31631,6 +31631,46 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pump",
+    "spiralWoundModule"
+   ],
+   "unitModels": [
+    "SchockMiquel",
+    "package"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "bromley"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pump",
+    "spiralWoundModule"
+   ],
+   "unitModels": [
+    "SchockMiquel",
+    "package"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/designSpec01_triple_equal_areas": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35788,6 +35828,8 @@
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/optimisation/designSpec01_triple_equal_areas",
     "tutorials/steady/optimisation/optim01_column_reflux",
     "tutorials/steady/optimisation/optim02_process_cost",
@@ -36726,6 +36768,8 @@
     "tutorials/steady/membranes/membrane21_two_stage_nf_array",
     "tutorials/steady/membranes/membrane22_two_stage_nf_array_dspmde",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/pump01_water",
@@ -36810,6 +36854,8 @@
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/optimisation/optim04_membrane_recovery_scaling",
     "tutorials/steady/optimisation/optim08_bayesian_membrane",
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
@@ -37953,6 +37999,9 @@
    ],
    "Wilson": [
     "tutorials/steady/flash/flash03_wilson_ethanol_water"
+   ],
+   "bromley": [
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley"
    ],
    "cosmoSAC": [
     "tutorials/props/molecular/cosmoSAC01_water_ethanol",
@@ -39768,7 +39817,8 @@
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
-    "tutorials/steady/flash/flash21_brine_co2_pitzer"
+    "tutorials/steady/flash/flash21_brine_co2_pitzer",
+    "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer"
    ]
   },
   "byOp": {
