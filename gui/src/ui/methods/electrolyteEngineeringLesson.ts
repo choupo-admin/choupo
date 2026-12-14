@@ -35,6 +35,7 @@ export const EE_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "src/thermo/electrolyte/Meissner.H", line: 43, contains: "Gamma0 = [1 + B (1 + 0.1 I)^q - B] Gamma*" },
   { file: "src/thermo/electrolyte/Meissner.cpp", line: 220, contains: "const double B = 0.75 - 0.065 * q" },
   { file: "src/thermo/electrolyte/Meissner.cpp", line: 221, contains: "1.0 + 0.055 * q * std::exp(-0.023 * I * I * I)" },
+  { file: "src/thermo/electrolyte/Bromley.cpp", line: 413, contains: "d.I_max = 6.0" },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
 ];
 
@@ -82,11 +83,10 @@ export const EE_STEPS: readonly LessonStep[] = [
     body: "Meissner's method reduces the activity coefficient of a salt to one scale: "
       + "the reduced coefficient \\(\\Gamma\\) is the mean coefficient raised to the "
       + "power one over the product of the charges, so that salts of different valence "
-      + "fall on neighbouring curves against the ionic strength. Kusik and Meissner "
-      + "gave an analytic family of curves in which one number, \\(q\\), selects the "
-      + "curve of the salt. A larger q lifts the curve at high ionic strength. The "
-      + "value is a correlation known to a few tenths in q; for a salt absent "
-      + "from the records the engine estimates q and says so.",
+      + "fall on neighbouring curves against the ionic strength. Meissner (1980) prints "
+      + "an analytic family of curves in which one number, \\(q\\), selects the "
+      + "curve of the salt; for a salt absent from the records the engine estimates q and "
+      + "says so.",
     formula: String.raw`\Gamma = \gamma_\pm^{1/(z_+z_-)}, \qquad \log\Gamma = -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right], \qquad B_q = 0.75-0.065\,q, \quad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)`,
     where: [
       { sym: "\\Gamma", means: "reduced activity coefficient of the salt" },
@@ -104,13 +104,14 @@ export const EE_STEPS: readonly LessonStep[] = [
     title: "Comparison with measured tables at 25 °C",
     body: "Each family is asked for the activity coefficient of the salt at every molality "
       + "of the evaluated table of the tree (Hamer and Wu 1972 for NaCl and KCl, Goldberg "
-      + "and Nuttall 1978 for CaCl2, the table of the tree for Na2SO4), and the engine "
+      + "and Nuttall 1978 for CaCl2, Goldberg 1981 for Na2SO4; for NaCl, KCl and CaCl2 the rows of "
+      + "the published cases bromley_gamma_hamer_wu and meissner_q_curves, so that one deviation has one value), and the engine "
       + "returns the mean absolute deviation, in per cent, as the diagnostic "
       + "gamma_AAD_pct of each run. Bromley's parameter was fitted to activity data of the "
       + "same salts at 25 °C, so for Bromley the table measures how well one number "
       + "fits, and for Pitzer, whose records were fitted to the same salts, likewise: neither "
-      + "number is a prediction. Meissner's q is a correlation across many salts and carries "
-      + "the largest deviation where the salt differs most from its neighbours.",
+      + "number is a prediction. Meissner's q is one number per salt, and the table shows "
+      + "what that single number costs for each salt.",
   },
   {
     n: 4,
@@ -120,7 +121,7 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "at two to three mol/kg, and at six mol/kg a curve can lie a factor away from "
       + "another. The engine states, in a note, the ionic-strength class above which "
       + "Meissner's curve for a pair is an extrapolation; Bromley states a band of its own "
-      + "(6 mol/kg). Both curves go on returning a number past it. A difference between two "
+      + "(6 mol/kg, Bromley.cpp line 413). Both curves go on returning a number past it. A difference between two "
       + "families is an estimate of how uncertain the answer is, and a lower bound on that "
       + "uncertainty: families fitted to overlapping data can agree and both be wrong.",
   },
@@ -128,7 +129,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Self-tests of the run",
     body: "Each run of Bromley and Meissner prints deviations that the engine measures on "
-      + "itself: the osmotic coefficient against Bromley's equations (4) and (5), the "
+      + "itself, always on the same three salts at fixed ionic strengths, whatever salt the run is about: the mean activity coefficient against Bromley's equation (4), the osmotic coefficient against his equation (5), the "
       + "Gibbs-Duhem relation between activity coefficient and osmotic coefficient by finite "
       + "difference, and for Meissner the split of the per-ion coefficients against the "
       + "reduced curve. They prove that the code evaluates the equations it states and that "
@@ -158,8 +159,8 @@ export const EE_LIMITS: readonly LessonLimit[] = [
   {
     id: "measured-range",
     title: "Range of the tables",
-    body: "The evaluated tables end below the molality at which the curves are drawn for CaCl2 "
-      + "and Na2SO4. Beyond the last row the curves are the models' alone, and the "
+    body: "The evaluated tables end below the molality at which the curves are drawn for CaCl2, "
+      + "Na2SO4 and KCl (the last row of the KCl table is 4.5 mol/kg, the grid reaches 6). Beyond the last row the curves are the models' alone, and the "
       + "shaded part of each figure marks that range.",
   },
   {
@@ -175,6 +176,6 @@ export const EE_LIMITS: readonly LessonLimit[] = [
  *  states are CaCl2 at 3 mol/kg and Na2SO4 at 2 mol/kg; the numbers are read from the run. */
 export interface EeProblem { n: number; title: string; salt: "CaCl2" | "Na2SO4"; m: number }
 export const EE_PROBLEMS: readonly EeProblem[] = [
-  { n: 1, title: "Difference between families", salt: "CaCl2", m: 3 },
-  { n: 2, title: "Reduced coefficient and the charge product", salt: "Na2SO4", m: 2 },
+  { n: 1, title: "Difference between families", salt: "CaCl2", m: 2.5 },
+  { n: 2, title: "Reduced coefficient and the charge product", salt: "Na2SO4", m: 1.5 },
 ];

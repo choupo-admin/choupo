@@ -68,6 +68,35 @@ export function measuredTableRaw(s: SaltDef): string {
   return TABLE_RAW[key]!;
 }
 
+//  The datasets the PUBLISHED cases score against (bromley_gamma_hamer_wu): one number, one value --
+//  an AAD against "Hamer and Wu 1972" is computed on the same rows here and in the case.
+const SCORE_RAW = import.meta.glob(
+  "../../../../tutorials/props/electrolyte/bromley_gamma_hamer_wu/constant/experiments/*.dat",
+  { query: "?raw", import: "default", eager: true },
+) as Record<string, string>;
+
+export interface ScoreDataset { file: string; raw: string; series?: string; source: string }
+
+/** The rows the engine scores a salt against: the published cases' dataset where one exists
+ *  (NaCl, KCl: hamer_wu_1972.dat; CaCl2: goldberg_nuttall_1978_CaCl2.dat), else the curated table. */
+export function scoreDataset(s: SaltDef): ScoreDataset {
+  const pick = (name: string): [string, string] => {
+    const k = Object.keys(SCORE_RAW).find((x) => x.endsWith(`/${name}`));
+    if (!k) throw new Error(`electrolyteModelsData: ${name} is not bundled`);
+    return [repoPath(k), SCORE_RAW[k]!];
+  };
+  if (s.id === "NaCl" || s.id === "KCl") {
+    const [file, raw] = pick("hamer_wu_1972.dat");
+    return { file, raw, series: s.id === "NaCl" ? "nacl" : "kcl", source: "Hamer and Wu (1972)" };
+  }
+  if (s.id === "CaCl2") {
+    const [file, raw] = pick("goldberg_nuttall_1978_CaCl2.dat");
+    return { file, raw, source: "Goldberg and Nuttall (1978)" };
+  }
+  return { file: `${curationCaseOf(measuredTable(s))}/constant/experiments/${pairStem(s)}.dat`,
+    raw: measuredTableRaw(s), source: "Goldberg (1981)" };
+}
+
 /** The curation case a table belongs to (its folder). */
 export const curationCaseOf = (t: MeasuredTable): string =>
   t.file.replace(/\/constant\/experiments\/[^/]+$/, "");

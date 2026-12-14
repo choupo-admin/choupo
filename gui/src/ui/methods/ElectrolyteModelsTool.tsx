@@ -131,7 +131,7 @@ export function Plot({ lines, dots, xLabel, yLabel, logX, x0, x1, y0, y1, aria, 
         <g clipPath={`url(#${clip})`}>
           {shadeFrom !== undefined && shadeFrom < x1 && (
             <rect x={X(shadeFrom)} y={T} width={W - R - X(shadeFrom)} height={H - T - B}
-              fill={GRID} opacity={0.35} data-shade="beyond-table" />
+              fill={GRID} opacity={0.35} data-shade="beyond-table" data-shade-from={shadeFrom} />
           )}
           {lines.map((l) => (
             <path key={l.style.key} d={path(l.pts)} fill="none" stroke={l.style.color} strokeWidth={2.2}

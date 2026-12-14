@@ -68,7 +68,7 @@ type IndexModule = typeof import("./eduToolsIndex.js");
  *  compression rules aside). */
 export type NodeItem =
   | { kind: "chapter"; chapter: ChapterRef; under?: string }
-  | { kind: "family"; node: TreeNode; chapters: ChapterRef[] }
+  | { kind: "family"; node: TreeNode; chapters: ChapterRef[]; nested: TreeNode[] }
   | { kind: "node"; node: TreeNode; count: number; titles: string[] };
 
 export interface NodeView { node: TreeNode; path: TreeNode[]; items: NodeItem[] }
@@ -103,7 +103,13 @@ export function nodeView(id: string): NodeView | null {
       if (ix.homeOf.get(c.tool) === rec.node) items.push({ kind: "chapter", chapter: c });
     } else if (isTreeNode(c) && ix.published(c)) {
       const chs = ix.chaptersUnder(c);
-      if (ix.families.some((f) => f.id === c.id)) items.push({ kind: "family", node: c, chapters: chs });
+      const fam = ix.families.find((f) => f.id === c.id);
+      //  A family's card numbers ITS chapters, the ones its chapter bar holds (family.steps); the
+      //  chapters of a nested family are reached through that node (C704 review 2026-12-14).
+      if (fam) items.push({
+        kind: "family", node: c, chapters: chs.filter((x) => fam.steps.some((st) => st.tool === x.tool)),
+        nested: publishedKids(c).filter((k) => ix.families.some((f) => f.id === k.id)),
+      });
       else if (chs.length === 1) items.push({ kind: "chapter", chapter: chs[0]!, under: c.title });
       else items.push({ kind: "node", node: c, count: chs.length, titles: publishedKids(c).map((k) => k.title) });
     }
@@ -220,6 +226,14 @@ function NodePage({ view, coarse }: { view: NodeView; coarse: boolean }): JSX.El
                   <ChapterCard key={c.tool} chapter={c} number={i + 1} match={none} coarse={coarse} />
                 ))}
               </SimpleGrid>
+              {it.nested.map((k) => (
+                <UnstyledButton key={k.id} data-method-nested={k.id} onClick={() => goToEduToolsNode(k.id)}
+                  style={{ display: "block", textAlign: "left", padding: "8px 10px", marginTop: 8,
+                    border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
+                  <Text size="sm" fw={600}>{k.title}</Text>
+                  <Text size="xs" c="dimmed">{treeIndex().chaptersUnder(k).length} chapters</Text>
+                </UnstyledButton>
+              ))}
             </Box>
           );
         const target = descend(it.node);

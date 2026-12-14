@@ -64,15 +64,16 @@ const num = (v: number): string => v.toPrecision(10).replace(/(\.\d*?)0+$/, "$1"
 
 /** One run: the three families of a salt on a molality grid at T, each op
  *  scored against the measured table of the tree (the engine's own
- *  `gamma_AAD_pct`).  `tableRaw` is the text of the table, written into the
- *  case where the validation block reads it. */
-export function ionActivityCaseFiles(s: SaltDef, T: number, tableRaw: string | null,
+ *  `gamma_AAD_pct`).  `score` is the dataset text (and the series
+ *  name inside it), written into the case where the validation block reads it. */
+export function ionActivityCaseFiles(s: SaltDef, T: number,
+  score: { raw: string; series?: string } | null,
   families: readonly EsFamily[] = ES_FAMILIES): Record<string, string> {
   const dataset = `constant/experiments/${stem(s)}.dat`;
   const ops = families.map((f) =>
     `    { name ${esOpName(s, f)}; type ionActivity; model ${f}; cation ${s.cation}; anion ${s.anion}; `
     + `temperature ${num(T)}; molality { from 0.1; to ${num(ES_M_MAX)}; n ${ES_GRID_N}; } `
-    + (tableRaw ? `validation { dataset "${dataset}"; } ` : "")
+    + (score ? `validation { dataset "${dataset}"; ${score.series ? `series ${score.series}; ` : ""}} ` : "")
     + `output { file ${esFile(s, f)}; } }`);
   const files: Record<string, string> = {
     [`${ES_CASE_NAME}.cho`]: "",
@@ -80,7 +81,7 @@ export function ionActivityCaseFiles(s: SaltDef, T: number, tableRaw: string | n
     "system/propsDict": `operations\n(\n${ops.join("\n")}\n);\n`,
     "constant/thermoPhysPropDict": ES_THERMO,
   };
-  if (tableRaw) files[dataset] = tableRaw;
+  if (score) files[dataset] = score.raw;
   return files;
 }
 

@@ -36,7 +36,7 @@ import {
 } from "../src/case/electrolyteSection.js";
 import { filesToCaseFiles } from "../src/cases/tutorials.js";
 import { serialiseCase } from "../src/adapters/WasmAdapter.js";
-import { measuredTableRaw } from "../src/ui/methods/electrolyteModelsData.js";
+import { scoreDataset } from "../src/ui/methods/electrolyteModelsData.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
@@ -66,7 +66,7 @@ export function runNative(files: Record<string, string>): { status: number | nul
 /** The files the page sends for a salt on open: one function, one home. */
 export function onOpenFiles(saltIndex: number): Record<string, string> {
   const s = EM_SALTS[saltIndex]!;
-  return ionActivityCaseFiles(s, ES_T_25, measuredTableRaw(s));
+  return ionActivityCaseFiles(s, ES_T_25, scoreDataset(s));
 }
 
 describe("electrolyte-engineering: the run the page starts on open, per salt", () => {
@@ -88,17 +88,37 @@ describe("electrolyte-engineering: the run the page starts on open, per salt", (
     }, 120_000);
   });
 
-  it("the recorded fixture is what the engine answers now", () => {
+  it("the recorded fixture is what the engine answers now, for all four salts", () => {
     const fx = JSON.parse(readFileSync(FIXTURE_PATH, "utf-8")) as Record<string, EsRun>;
-    const s = EM_SALTS[2]!; // CaCl2
-    const r = runNative(onOpenFiles(2));
-    for (const f of ES_FAMILIES) {
-      const a = readCurve(fx[s.id]!, s, f), b = readCurve(r.run, s, f);
-      expect(a.length).toBe(b.length);
-      a.forEach((p, i) => expect(Math.abs(p.gamma / b[i]!.gamma - 1)).toBeLessThan(1e-6));
-      expect(readDiagnostic(fx[s.id]!, s, f, "gamma_AAD_pct"))
-        .toBeCloseTo(readDiagnostic(r.run, s, f, "gamma_AAD_pct"), 6);
-    }
-    expect(meissnerImax(fx[s.id]!, s)).toBe(meissnerImax(r.run, s));
-  }, 120_000);
+    EM_SALTS.forEach((s, k) => {
+      const r = runNative(onOpenFiles(k));
+      for (const f of ES_FAMILIES) {
+        const a = readCurve(fx[s.id]!, s, f), b = readCurve(r.run, s, f);
+        expect(a.length, `${s.id}/${f}`).toBe(b.length);
+        a.forEach((p, i) => expect(Math.abs(p.gamma / b[i]!.gamma - 1)).toBeLessThan(1e-6));
+        expect(readDiagnostic(fx[s.id]!, s, f, "gamma_AAD_pct")).toBeCloseTo(readDiagnostic(r.run, s, f, "gamma_AAD_pct"), 6);
+        expect(readDiagnostic(fx[s.id]!, s, f, "gamma_nMeas")).toBe(readDiagnostic(r.run, s, f, "gamma_nMeas"));
+      }
+      expect(meissnerImax(fx[s.id]!, s)).toBe(meissnerImax(r.run, s));
+    });
+  }, 240_000);
+
+  //  ONE NUMBER, ONE VALUE: the page's AAD is the published cases' own, row by row of their `expected`.
+  it("the AAD of the page equals the rows of the published cases' expected files", () => {
+    const diag = (rel: string, op: string): number => {
+      const line = readFileSync(join(REPO, "tutorials/props/electrolyte", rel, "expected"), "utf-8").split("\n")
+        .find((l) => new RegExp(`^diag\\s+${op}\\s+gamma_AAD_pct\\s`).test(l))!;
+      return Number(line.trim().split(/\s+/)[3]);
+    };
+    const fx = JSON.parse(readFileSync(FIXTURE_PATH, "utf-8")) as Record<string, EsRun>;
+    const aad = (id: string, f: "pitzerHMW" | "bromley" | "meissner") =>
+      readDiagnostic(fx[id]!, EM_SALTS.find((x) => x.id === id)!, f, "gamma_AAD_pct");
+    const B = "bromley_gamma_hamer_wu", M = "meissner_q_curves";
+    expect(aad("NaCl", "bromley")).toBeCloseTo(diag(B, "gamma_nacl"), 6);
+    expect(aad("KCl", "bromley")).toBeCloseTo(diag(B, "gamma_kcl"), 6);
+    expect(aad("CaCl2", "bromley")).toBeCloseTo(diag(B, "gamma_cacl2"), 6);
+    expect(aad("NaCl", "pitzerHMW")).toBeCloseTo(diag(B, "gamma_nacl_pitzer"), 6);
+    expect(aad("NaCl", "meissner")).toBeCloseTo(diag(M, "gamma_nacl_25"), 6);
+    expect(aad("CaCl2", "meissner")).toBeCloseTo(diag(M, "gamma_cacl2_25"), 6);
+  });
 });

@@ -41,7 +41,7 @@ import {
   ES_CASE_NAME, ES_FAMILIES, ES_FAMILY_LABEL, ES_M_MAX, ES_T_25, diffPct, ionActivityCaseFiles, meissnerImax,
   meissnerQ, pairNote, pointAt, readCurve, readDiagnostic, reducedGamma, type EsFamily, type EsPoint, type EsRun,
 } from "../../case/electrolyteSection.js";
-import { measuredTable, measuredTableRaw } from "./electrolyteModelsData.js";
+import { measuredTable, scoreDataset } from "./electrolyteModelsData.js";
 import { OriginMark } from "./origin.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { EE_LIMITS, EE_OPENING, EE_PROBLEMS, EE_STEPS, type EeProblem } from "./electrolyteEngineeringLesson.js";
@@ -57,6 +57,10 @@ const styles = (): Record<EsFamily, SeriesStyle> => ({
   bromley: { key: "bromley", label: "Bromley", color: ink("success"), dash: "10 4" },
   meissner: { key: "meissner", label: "Meissner", color: ink("warning"), dash: "4 3" },
 });
+
+/** The molalities the selector offers and the rows of the band table: the states of the problems lie outside both. */
+export const MOLALITY_CHOICES = ["0.5", "1", "2", "3", "4", "5", "6"] as const;
+export const BAND_GRID = [1, 2, 3, 6] as const;
 
 type FamilyChoice = "both" | "bromley" | "meissner";
 const shown = (c: FamilyChoice): EsFamily[] => c === "both" ? ["bromley", "meissner"] : [c];
@@ -110,7 +114,7 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
 
   //  One run per salt, started on open; with `runs` given (a recorded fixture) none is started.
   const hooks = EM_SALTS.map((x) => useCaseFilesRun(
-    runs ? null : () => filesToCaseFiles(ES_CASE_NAME, ionActivityCaseFiles(x, ES_T_25, measuredTableRaw(x))),
+    runs ? null : () => filesToCaseFiles(ES_CASE_NAME, ionActivityCaseFiles(x, ES_T_25, scoreDataset(x))),
     `ES|${x.id}`, "choupoProps"));
   const runOf = (x: SaltDef): EsRun | null => runs ? runs[x.id] ?? null
     : (hooks[EM_SALTS.indexOf(x)]!.result as EsRun | null);
@@ -148,7 +152,7 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
           <SegmentedControl fullWidth data={[{ value: "both", label: "both" }, { value: "bromley", label: "Bromley" },
             { value: "meissner", label: "Meissner" }]} value={choice} onChange={(v) => setChoice(v as FamilyChoice)} />
         </Box>
-        <Select label="molality of the tables, mol/kg" data={["0.5", "1", "2", "3", "4", "5", "6"]} value={mPick}
+        <Select label="molality of the tables, mol/kg" data={[...MOLALITY_CHOICES]} value={mPick}
           onChange={(v) => { if (v) setMPick(v); }} allowDeselect={false} style={{ maxWidth: 220 }} />
         <Text size="sm">
           {s.label}: {s.nuC} {s.cation} and {s.nuA} {s.anion} per formula unit, so I = {fmt(ionicStrength(s, 1), 0)} m.
@@ -224,7 +228,7 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
       <Wide>
         <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }}>
           <Table.Thead><Table.Tr>
-            <Table.Th>salt</Table.Th><Table.Th>rows</Table.Th>
+            <Table.Th>salt</Table.Th><Table.Th>rows</Table.Th><Table.Th>scored on</Table.Th>
             {ES_FAMILIES.map((f) => <Table.Th key={f}>{ES_FAMILY_LABEL[f]}, %</Table.Th>)}
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -234,6 +238,7 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
                 <Table.Tr key={x.id} data-aad-row={x.id}>
                   <Table.Td>{SALT_SHORT[x.id] ?? x.id}</Table.Td>
                   <Table.Td>{fmt(readDiagnostic(r, x, "bromley", "gamma_nMeas"), 0)}</Table.Td>
+                  <Table.Td>{scoreDataset(x).source}</Table.Td>
                   {ES_FAMILIES.map((f) => <Table.Td key={f}>{fmt(readDiagnostic(r, x, f, "gamma_AAD_pct"), 2)}</Table.Td>)}
                 </Table.Tr>
               );
@@ -242,14 +247,16 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
         </Table>
       </Wide>
       <Text size="xs" c="dimmed">
-        Every family was run at exactly the molalities of the table. Each value scores the quality of a fit to
-        data of the same salt at 25 °C, not a prediction.
+        Every family was run at exactly the molalities of the rows named in the last column, the rows the published
+        cases score against; the dots of the figure are the curated table of the tree, a different list of rows, and
+        carry no deviation of their own. Each value scores the quality of a fit to data of the same salt at 25 °C,
+        not a prediction.
       </Text>
     </Panel>
   );
 
   // ---- section 4: the band ------------------------------------------------------------------------
-  const grid = [1, 2, 3, 6];
+  const grid = BAND_GRID;
   const bandTable = (
     <Panel title={`Where the families part: ${s.label}`} origin={["engine", "page"]}
       originNote="values are engine runs; each difference is the page's arithmetic, 100 (x / Pitzer − 1)">
@@ -283,23 +290,26 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
     </Panel>
   );
 
-  // ---- section 5: the self-tests ----------------------------------------------------------------------
-  const selfTests: { f: EsFamily; name: string }[] = [
-    { f: "bromley", name: "dev_bromley_eq4" }, { f: "bromley", name: "dev_bromley_eq5" },
-    { f: "bromley", name: "dev_bromley_gibbsDuhem" }, { f: "meissner", name: "dev_meissner_split" },
-    { f: "meissner", name: "dev_meissner_gibbsDuhem" },
+  // ---- section 5: the self-tests (fixed states, independent of the salt chosen) ----------------
+  const selfTests: { f: EsFamily; name: string; what: string }[] = [
+    { f: "bromley", name: "dev_bromley_eq4", what: "γ± against equation (4)" },
+    { f: "bromley", name: "dev_bromley_eq5", what: "φ against equation (5)" },
+    { f: "bromley", name: "dev_bromley_gibbsDuhem", what: "Gibbs-Duhem by finite difference" },
+    { f: "meissner", name: "dev_meissner_split", what: "per-ion split against the reduced curve" },
+    { f: "meissner", name: "dev_meissner_gibbsDuhem", what: "Gibbs-Duhem by finite difference" },
   ];
   const selfTable = (
-    <Panel title="Identities the engine measures on itself" origin="engine"
-      originNote="each deviation is a diagnostic of the run, read from its structured result">
+    <Panel title="The engine's self-test on NaCl, CaCl₂ and Na₂SO₄" origin="engine"
+      originNote="Bromley::verify and Meissner::verify run on those three salts at fixed ionic strengths in every run, whatever the salt chosen above; each deviation is a diagnostic read from the structured result">
       <Wide>
-        <Table fz="xs" striped withTableBorder style={{ minWidth: 360 }}>
-          <Table.Thead><Table.Tr><Table.Th>family</Table.Th><Table.Th>diagnostic</Table.Th><Table.Th>deviation</Table.Th></Table.Tr></Table.Thead>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 420 }}>
+          <Table.Thead><Table.Tr><Table.Th>family</Table.Th><Table.Th>diagnostic</Table.Th><Table.Th>checks</Table.Th><Table.Th>deviation</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {selfTests.map((t) => (
-              <Table.Tr key={t.name}>
+              <Table.Tr key={t.name} data-selftest={t.name}>
                 <Table.Td>{ES_FAMILY_LABEL[t.f]}</Table.Td>
                 <Table.Td><Text span size="xs" ff="monospace">{t.name}</Text></Table.Td>
+                <Table.Td>{t.what}</Table.Td>
                 <Table.Td>{(() => { const v = readDiagnostic(run, s, t.f, t.name); return Number.isFinite(v) ? v.toExponential(2) : "—"; })()}</Table.Td>
               </Table.Tr>
             ))}
