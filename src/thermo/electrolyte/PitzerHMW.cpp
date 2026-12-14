@@ -1486,13 +1486,24 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     const double jDev = PitzerForm::verifyJ();
 
     // ---- every analytic dX/dT against a difference of its own value (S2a-4a) --
+    // Two limits, one function.  A per-run call (onlyIons given: every
+    // speciation run) refuses only above 1e-5 relative: the reference is a
+    // finite difference and carries its own truncation error (1.2e-8 on the
+    // K-OH record, whose temperature form has a pole near the span), which must
+    // never refuse a user's run; a wrong analytic slope (sign, factor, a
+    // dropped term) is orders of magnitude larger.  The FULL sweep (onlyIons ==
+    // nullptr: the dedicated verifyGlobal case pitzer_hmw_hot_agreement, run by
+    // the suite) holds the tight 1e-8 limit, three Richardson levels, and
+    // prints the worst departure at verbosity 3.
+    const double slopeLimit = onlyIons ? 1.0e-5 : 1.0e-8;
     const double slopeDev = verifyTemperatureForms(verbosity, onlyIons);
-    if (slopeDev > 1.0e-8)
+    if (slopeDev > slopeLimit)
     {
         verifyTemperatureForms(3, onlyIons);      // name the worst entry before refusing
+        std::ostringstream lim; lim << slopeLimit;
         throw std::runtime_error("PitzerHMW::verify: an analytic temperature slope departs from"
             " a central difference of its own value by " + std::to_string(slopeDev)
-            + " (relative, limit 1e-8); see the line above");
+            + " (relative, limit " + lim.str() + "); see the line above");
     }
 
     if (verbosity >= 3)

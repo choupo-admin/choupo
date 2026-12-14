@@ -193,7 +193,7 @@ public:
     // TemperatureSeries of the mixing terms (all eight bases), the
     // single-salt kernel's own slopes, daPhi_dT against aPhi, and dEtheta_dA
     // against a difference in A (I = 0.5 and 3; charge pairs (1,2) and (1,3)).
-    // Returns the worst relative departure (verify() throws above 1e-8).
+    // Returns the worst relative departure (verify() throws above 1e-5 per run, 1e-8 in the full verifyGlobal sweep).
     static double verifyTemperatureForms(int verbosity = 0,
                                          const std::set<std::string>* onlyIons = nullptr);
 
