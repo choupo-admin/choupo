@@ -33,6 +33,7 @@ License
 #include "core/Dimensions.H"
 #include "thermo/electrolyte/ScalingIndices.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
+#include "thermo/electrolyte/SideBySide.H"
 #include "CasePackage.H"
 
 #include "thermo/RecordResolver.H"
@@ -234,6 +235,9 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
         electrolyte::SpeciationInput inRaw = feed;
         for (auto& [name, tot] : inRaw.totals) tot = tot / (1.0 - r);
         const auto raw = solver.solve(inRaw, k == 0 ? verbosity : std::min(verbosity, 1));
+        if (k == 0 && dict->found("compareWith"))   // C698 S5: the feed point
+            electrolyte::reportSideBySide(solver, raw, inRaw.T, verbosity,
+                                          dict->lookupWord("compareWith"));
 
         // EQUILIBRATED speciation (precipitation to SI = 0) -- only when
         // asked, through the ONE door (S3b; coupled route, narration off:

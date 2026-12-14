@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "A small ion-basis reverse-osmosis stage (six seawater ions on Bromley, a pump and one spiral-wound bank): the same stage as membrane30_ro_ion_basis_pitzer under the engineering ionic model (Bromley 1973), to compare with its Pitzer-HMW twin";
+verbosity     3;
+tier          showcase;
+
+citations
+(
+    "Toray Industries, Seawater Desalination Using Toray's RO Membranes to Support a Thriving Agricultural Economy (Campo de Dalias Desalination Plant), case study MC-CS-CAMPODEDALIAS-1910, 2019 (feed analysis, TM820E-400 element)"
+)
+;
+
+reports
+{
+    streamTable {}
+}

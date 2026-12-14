@@ -1113,24 +1113,27 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
             " block (see edwards02_table7_vle); for this path declare"
             " `ionic davies;` or `ionic pitzerHMW;` IN PLACE OF the"
             " edwardsPitzer word.");
-    if (actModel != "davies" && actModel != "pitzerHMW")
+    if (actModel != "davies" && actModel != "pitzerHMW"
+        && actModel != "bromley")
         throw std::runtime_error("thermophysicalPropertySystem: the REACTIVE"
-            " electrolyteGammaPhi slice serves ionic davies or ionic"
-            " pitzerHMW (the speciation kernel's registered engines); '"
+            " electrolyteGammaPhi slice serves ionic davies, ionic"
+            " pitzerHMW or ionic bromley (the speciation kernel's registered engines); '"
             + actModel + "' declared.");
     //  The COMPOSITE routes were ratified ON DAVIES (mixed-solvent v1's
     //  multiplicative a_w decomposition and the second liquid's equality
     //  both carry Davies-validated postures) -- running pitzerHMW under
     //  either would be a physics claim nobody checked.  Refused by name,
     //  never silently narrowed.
-    if (actModel == "pitzerHMW" && !molecularModel.empty())
+    if ((actModel == "pitzerHMW" || actModel == "bromley")
+        && !molecularModel.empty())
         throw std::runtime_error("thermophysicalPropertySystem: the composite"
             " mixed-solvent route (`activityModel { ionic ...; molecular"
             " ...; }`) is ratified on ionic davies; pitzerHMW under the"
             " molecular backbone is its own slice (unvalidated) -- declare"
             " `ionic davies;` IN PLACE OF the pitzerHMW word (one ionic key,"
             " `model` or `ionic`, never both), or drop the backbone.");
-    if (actModel == "pitzerHMW" && eq->found("organic"))
+    if ((actModel == "pitzerHMW" || actModel == "bromley")
+        && eq->found("organic"))
         throw std::runtime_error("thermophysicalPropertySystem: the reactive"
             " second liquid (`equilibrium { organic {...} }`) is ratified on"
             " ionic davies; pitzerHMW under the organic split is its own"

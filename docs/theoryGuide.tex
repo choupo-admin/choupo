@@ -11086,6 +11086,20 @@ ions, at $25\,^\circ$C, to a stated ionic strength.  It is registered as
 \code{model bromley;} and, as a per-ion model of the speciation family, it
 also drives the property operation \code{ionActivity}.
 
+\paragraph{In a flowsheet (C698 S4).}
+Since C698 S4 \code{ionic bromley;} is accepted by a flowsheet's reactive
+\code{electrolyteGammaPhi} package beside \code{davies} and
+\code{pitzerHMW}; the twin cases
+\code{membrane30\_ro\_ion\_basis\_pitzer} and
+\code{membrane30\_ro\_ion\_basis\_bromley} differ in that one word.  The
+entropy is priced from the same excess-Gibbs surface, but the heat of
+dilution is \emph{omitted} from $H$ (it is printed as \code{omittedL}, not
+added), and for Bromley its sign is unreliable.  The run says so in the
+engine's own words: ``the heat of dilution is NOT in H (omittedL, the
+Gibbs-Helmholtz residual of the solution part); bromley's temperature slope
+is a CORRELATION of activity data (Bromley eq.~33, Meissner-Kusik-Tester),
+not calorimetry: the sign of omittedL is not reliable''.
+
 \paragraph{Single salt (Bromley's equations).}
 For a salt of charges $z_+, z_-$ (written $z_+z_-$ for $|z_+z_-|$) at ionic
 strength $I=\tfrac12\sum_i m_i z_i^2$ (mol/kg), Bromley's working equation
@@ -11266,6 +11280,38 @@ comparison with the tables.
 electrolytes in aqueous solutions'', \emph{AIChE J.}\ \textbf{19} (1973)
 313--320.  The surface \eqref{eq:bromley-surface} and the closed form
 \eqref{eq:bromley-theta} are this project's.
+
+\subsection{Pitzer and Bromley on the same state, side by side}\label{sec:electrolyte-side-by-side}
+A state priced by Pitzer-HMW can be read through the engineering rung without
+changing the run: the operation says \code{compareWith bromley;} (on
+\code{speciate} or \code{scalingScan}) and the report prints, once per reported
+state, one table (\file{src/thermo/electrolyte/SideBySide.cpp}).  For each
+cation--anion pair that carries more than $1$\,\% of the ionic strength $I$ it
+lists $\gamma_\pm$ from each family on the same speciated molalities, the
+difference in per cent (Bromley against Pitzer), and the water activity of
+each family.  A pair marked \code{*} has its Bromley $B$ estimated from
+eq.~\eqref{eq:bromley4}, not taken from a fitted salt.
+
+Two rules are printed, not applied.  A WARNING is raised when a pair above
+$1$\,\% of $I$ differs by more than $25$\,\%.  A temperature sentence is
+printed when a Pitzer pair record's temperature window does not reach the run's
+$T$: the slopes of that pair are then extrapolated, and Bromley is the only
+family with a stated temperature rule (eq.~(33), \eqref{eq:bromley-BT}).
+Pitzer remains the reference inside both domains; the table is a reading and
+moves no number of the run.  Nothing is printed when the model is not
+\code{pitzerHMW} or when a major pair has no Bromley value.
+
+The comparison is opt-in because reading the Bromley records is a pinned
+consumption: a case that asks pins the records it reads, a case that did not
+ask never reads them (a default read broke a strictly pinned case).  The case
+\code{pitzer\_vs\_bromley\_side\_by\_side} runs CaCl$_2$ at $1$\,mol/kg: at
+$25\,^\circ$C the Ca--Cl pair differs by $+1.2$\,\% and no sentence is printed;
+at $60\,^\circ$C it differs by $+4.0$\,\% and the sentence fires (the Pitzer
+Ca--Cl slopes are fitted for $5$--$45\,^\circ$C); NaCl at $60\,^\circ$C differs
+by $-3.7$\,\% with no sentence, the Na--Cl record carrying the Silvester and
+Pitzer temperature functions to $300\,^\circ$C.  The differences sit inside the
+engineering band of the family (\S\ref{sec:bromley-engineering}); they are a
+reading, not a validation of either.
 
 % ---------------------------------------------------------------------
 \section{Meissner's reduced activity coefficient (the $q$ method)}\label{sec:meissner-q}

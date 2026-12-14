@@ -38,6 +38,7 @@ License
 #include "thermo/Database.H"
 #include "thermo/electrolyte/DoseToPH.H"             // the dose-to-pH law (C629)
 #include "thermo/electrolyte/SpeciationSolver.H"
+#include "thermo/electrolyte/SideBySide.H"
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/solidEquilibrium/SolidEquilibriumService.H"
 
@@ -431,6 +432,11 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
         ? solver.solve(in, verbosity)
         : solidEq::SolidEquilibriumService::equilibrateMinerals(
               solver, in, admitted, verbosity).aqueous;
+    //  C698 S5: the Pitzer / Bromley table, one per reported state.
+    electrolyte::SideBySide sideBySide;
+    if (dict->found("compareWith"))
+        sideBySide = electrolyte::reportSideBySide(solver, res, in.T, verbosity,
+                                                   dict->lookupWord("compareWith"));
 
     // -- species table CSV ------------------------------------------------------
     const std::string outFile_ = dict->subDict("output")->lookupWord("file");
@@ -447,6 +453,21 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
     // -- diagnostics (golden-master KPIs; word-char keys) ------------------------
     diag_["I"]  = res.I;
     diag_["aw"] = res.aw;
+    //  C698 S5: the side-by-side table is published, so the golden pins
+    //  what the log prints (one quantity, one value).
+    if (sideBySide.available)
+    {
+        diag_["sbs_aw_bromley"] = sideBySide.awBromley;
+        for (const auto& r : sideBySide.rows)
+        {
+            std::string key = r.pair;                 // "Ca-Cl" -> "Ca_Cl"
+            for (char& ch : key) if (ch == '-') ch = '_';
+            diag_["sbs_gPitzer_"  + key] = r.gPitzer;
+            diag_["sbs_gBromley_" + key] = r.gBromley;
+            diag_["sbs_diffPct_"  + key] = r.diffPct;
+        }
+        diag_["sbs_tNotes"] = static_cast<double>(sideBySide.tNotes.size());
+    }
     diag_["pH"] = res.pH;     // solved (electroneutrality) or echoed (given)
 
     //  THE CHARGE THE ANSWER CARRIES, and why it belongs HERE rather than only
