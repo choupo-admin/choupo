@@ -35,21 +35,24 @@
   so that slice adds a panel and no arithmetic.
 \*---------------------------------------------------------------------------*/
 
-import { Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
+import { useRef, useState } from "react";
+import { Alert, Box, Button, Group, Loader, Slider, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { LessonPredict, type Prediction } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import {
-  RANKINE_LIMITS, RANKINE_OPENING, RANKINE_PROBLEM, RANKINE_PROBLEMS, RANKINE_STEPS,
+  RANKINE_LIMITS, RANKINE_OPENING, RANKINE_PREDICT, RANKINE_PROBLEM, RANKINE_PROBLEMS, RANKINE_STEPS,
 } from "./rankineCycleLesson.js";
 import {
-  ASSUMED_SINK_T, ASSUMED_SOURCE_T, BOILER, CONDENSER, DOME_WITNESS, PUMP, RANKINE_WITNESS, TURBINE,
+  ASSUMED_SINK_T, ASSUMED_SOURCE_T, BOILER, CONDENSER, DOME_WITNESS, KNOBS, PUMP, RANKINE_WITNESS, TURBINE,
   backWorkRatio, carnot, carnotAssumed, carnotExtreme, carnotMean, condenserTemperature, cycleBalance,
-  cycleDevices, efficiency, isentropicExhaust, knobOverrides, meanHeatTemperature, netWork, perKg, quality,
-  rejectedFraction, states, type KnobSpec,
+  cycleDevices, domeOverrides, efficiency, exhaustMoisture, isentropicExhaust, knobOverrides, meanHeatTemperature,
+  nearestChoice, netWork, observedPressure, observedReachesCarnot, observedVacuum, observedWeakDevice, perKg, quality,
+  rejectedFraction, SUPERHEAT_MARGIN_K, specific, states, steamTemperatureMin, type KnobSpec,
 } from "./rankineCycleFacts.js";
 import { EnergyBar, EntropyAccountFigure, HsDiagram, PlantSchematic, TsDiagram } from "./rankineFigures.js";
 
@@ -88,11 +91,21 @@ export interface RankineRuns {
   /** problems: condenser at the two pressures, the turbine upgrade, the pump upgrade, the reversible cycle */
   lowCondenser: RunResult | null; highCondenser: RunResult | null;
   betterTurbine: RunResult | null; betterPump: RunResult | null; reversible: RunResult | null;
+  /** the case's own knobs, for the problems and the predictions (the knob panel moves `cycle`, not this) */
+  base?: RunResult | null;
+  /** predictions: the boiler pressure doubled, a weak pump, a weak turbine */
+  doublePressure?: RunResult | null; weakPump?: RunResult | null; weakTurbine?: RunResult | null;
+  /** the dome run of the page, with the isobar drawn at this boiler pressure (bar) */
+  isobarBar?: number;
 }
 
 type KnobValues = Partial<Record<KnobSpec["id"], number>>;
 const PQ = RANKINE_PROBLEM;
-export const PROBLEM_KNOBS: Readonly<Record<keyof Omit<RankineRuns, "cycle" | "dome">, KnobValues>> = {
+export const PROBLEM_KNOBS: Readonly<Record<"lowCondenser" | "highCondenser" | "betterTurbine" | "betterPump" | "reversible"
+  | "doublePressure" | "weakPump" | "weakTurbine", KnobValues>> = {
+  doublePressure: { boilerPressure: 2 * KNOBS[0]!.declared },
+  weakPump: { pumpEta: RANKINE_PREDICT.weakPump },
+  weakTurbine: { turbineEta: RANKINE_PREDICT.weakTurbine },
   lowCondenser: { condenserPressure: PQ.summer.before },
   highCondenser: { condenserPressure: PQ.summer.after },
   betterTurbine: { turbineEta: PQ.upgrade.turbine },
@@ -100,23 +113,42 @@ export const PROBLEM_KNOBS: Readonly<Record<keyof Omit<RankineRuns, "cycle" | "d
   reversible: { turbineEta: 1, pumpEta: 1 },
 };
 
-function useRankineRuns(): { runs: RankineRuns; busy: boolean; err: string | null } {
+/** The knob values that differ from the case's own (the overrides of the panel's run). */
+export function changedKnobs(values: Record<KnobSpec["id"], number>): KnobValues {
+  const out: KnobValues = {};
+  for (const k of KNOBS) if (Math.abs(values[k.id] - k.declared) > 1e-9) out[k.id] = values[k.id];
+  return out;
+}
+export const declaredKnobs = (): Record<KnobSpec["id"], number> =>
+  Object.fromEntries(KNOBS.map((k) => [k.id, k.declared])) as Record<KnobSpec["id"], number>;
+
+function useRankineRuns(knobs: Record<KnobSpec["id"], number>): { runs: RankineRuns; busy: boolean; err: string | null; log: string | null } {
   const run = (k: KnobValues): ReturnType<typeof useMethodRun> => {
     const ov = knobOverrides(k);
     // eslint-disable-next-line react-hooks/rules-of-hooks -- a fixed number of calls per render
     return useMethodRun(RANKINE_WITNESS, ov, JSON.stringify(k), "choupoSolve");
   };
-  const cycle = run({});
-  const dome = useMethodRun(DOME_WITNESS, [], "", "choupoProps");
+  const cycle = run(changedKnobs(knobs));
+  const base = run({});
+  //  the dome's boiler isobar follows the boiler pressure and the plateau the saturation temperature of the panel's run
+  const tsat = cycle.result?.kpis?.[BOILER.unit]?.["Tsat"];
+  const domeOv = domeOverrides(cycle.result ? knobs.boilerPressure : null, typeof tsat === "number" ? tsat : null);
+  const dome = useMethodRun(DOME_WITNESS, domeOv, JSON.stringify(domeOv), "choupoProps");
   const lo = run(PROBLEM_KNOBS.lowCondenser), hi = run(PROBLEM_KNOBS.highCondenser);
   const bt = run(PROBLEM_KNOBS.betterTurbine), bp = run(PROBLEM_KNOBS.betterPump), rev = run(PROBLEM_KNOBS.reversible);
-  const all = [cycle, dome, lo, hi, bt, bp, rev];
+  const dp = run(PROBLEM_KNOBS.doublePressure), wp = run(PROBLEM_KNOBS.weakPump), wt = run(PROBLEM_KNOBS.weakTurbine);
+  const all = [cycle, base, dome, lo, hi, bt, bp, rev, dp, wp, wt];
   return {
     runs: {
       cycle: cycle.result, dome: dome.result, lowCondenser: lo.result, highCondenser: hi.result,
-      betterTurbine: bt.result, betterPump: bp.result, reversible: rev.result,
+      betterTurbine: bt.result, betterPump: bp.result, reversible: rev.result, base: base.result,
+      doublePressure: dp.result, weakPump: wp.result, weakTurbine: wt.result,
+      isobarBar: domeOv.length ? knobs.boilerPressure : undefined,
     },
-    busy: all.some((r) => r.busy), err: cycle.err ?? dome.err ?? all.find((r) => r.err)?.err ?? null,
+    busy: all.some((r) => r.busy),
+    //  the panel's own run is the one whose refusal the student must read; the others' errors follow
+    err: cycle.err ?? dome.err ?? all.find((r) => r.err)?.err ?? null,
+    log: cycle.err ? cycle.log : null,
   };
 }
 
@@ -295,13 +327,155 @@ function IsentropicTable({ run, busy }: { run: RunResult | null; busy: boolean }
   );
 }
 
+// ---- the knob panel (section 5.1 of the design) -----------------------------------
+
+const C_OFFSET = 273.15;
+/** One slider's face: how the knob's value is shown, and how a slider position maps to it. */
+interface KnobFace {
+  id: KnobSpec["id"]; label: string; unit: string; step: number;
+  /** position <-> value (the condenser pressure is logarithmic) */
+  toPos: (v: number) => number; fromPos: (p: number) => number; show: (v: number) => string;
+}
+const log10 = Math.log10;
+const FACES: readonly KnobFace[] = [
+  { id: "boilerPressure", label: "boiler pressure", unit: "bar", step: 1, toPos: (v) => v, fromPos: (p) => p, show: (v) => String(Math.round(v)) },
+  { id: "steamTemperature", label: "steam temperature", unit: "°C", step: 1, toPos: (v) => v - C_OFFSET, fromPos: (p) => p + C_OFFSET, show: (v) => (v - C_OFFSET).toFixed(0) },
+  { id: "condenserPressure", label: "condenser pressure", unit: "bar", step: 0.005, toPos: (v) => log10(v), fromPos: (p) => Number((10 ** p).toPrecision(3)), show: (v) => g3(v) },
+  { id: "turbineEta", label: "turbine isentropic efficiency", unit: "", step: 0.01, toPos: (v) => v, fromPos: (p) => Number(p.toFixed(2)), show: (v) => v.toFixed(2) },
+  { id: "pumpEta", label: "pump isentropic efficiency", unit: "", step: 0.01, toPos: (v) => v, fromPos: (p) => Number(p.toFixed(2)), show: (v) => v.toFixed(2) },
+];
+
+/** The five sliders; each commits on release (one engine run per change).  The steam temperature's lower end
+ *  is the saturation temperature of the LAST solved cycle plus the page's margin, never a rule of the page's own. */
+function KnobPanel({ knobs, onCommit, onReset, last, busy, err, log }: {
+  knobs: Record<KnobSpec["id"], number>; onCommit: (id: KnobSpec["id"], v: number) => void; onReset: () => void;
+  last: RunResult | null; busy: boolean; err: string | null; log: string | null;
+}): JSX.Element {
+  const [draft, setDraft] = useState<Partial<Record<KnobSpec["id"], number>>>({});
+  const tMin = steamTemperatureMin(last);
+  return (
+    <Box p="xs" style={CARD} data-card="knob-panel">
+      <Title order={5}>The five knobs of the cycle</Title>
+      <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `knobs:${JSON.stringify(knobs)}`)}
+        note="every release of a slider writes the key of the case's dictionary and the engine solves the cycle again" />
+      <OriginMark of="assumption"
+        assumed={<>the steam temperature up to {(KNOBS[1]!.max - C_OFFSET).toFixed(0)} °C, a materials limit of the page, and from {SUPERHEAT_MARGIN_K} K above the boiler's saturation temperature</>}
+        note="the upper end is not a property of water; the lower end is the last run's saturation temperature plus the margin" />
+      <Stack gap="xs" mt="xs">
+        {FACES.map((f) => {
+          const spec = KNOBS.find((k) => k.id === f.id)!;
+          const lo = f.id === "steamTemperature" ? Math.min(tMin, knobs[f.id]) : spec.min;
+          const v = draft[f.id] ?? knobs[f.id];
+          return (
+            <Box key={f.id} data-knob={f.id}>
+              <Group justify="space-between" gap={6}>
+                <Text size="xs">{f.label}</Text>
+                <Text size="xs" ff="monospace" data-knob-value={f.id}>{f.show(v)} {f.unit}</Text>
+              </Group>
+              <Slider min={f.toPos(lo)} max={f.toPos(spec.max)} step={f.step} value={f.toPos(v)} label={null}
+                aria-label={f.label} size="sm"
+                onChange={(p) => setDraft((d) => ({ ...d, [f.id]: f.fromPos(p) }))}
+                onChangeEnd={(p) => { setDraft((d) => { const n = { ...d }; delete n[f.id]; return n; }); onCommit(f.id, f.fromPos(p)); }} />
+              <Text size="xs" c="dimmed">
+                from {f.show(lo)} to {f.show(spec.max)} {f.unit}; the case declares {f.show(spec.declared)}
+              </Text>
+            </Box>
+          );
+        })}
+        <Group gap="xs">
+          <Button size="xs" variant="default" onClick={onReset} data-knob-reset="">Back to the case's values</Button>
+          {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the cycle</Text></Group>}
+        </Group>
+        {err && (
+          <Alert color="red" p="xs" data-engine-sentence="" title="The engine could not solve this cycle">
+            <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{err}</Text>
+            {log && <Text size="xs" ff="monospace" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>{log.split("\n").filter((l) => l.trim()).slice(-3).join("\n")}</Text>}
+          </Alert>
+        )}
+      </Stack>
+    </Box>
+  );
+}
+
+function MoistureTable({ run, busy }: { run: RunResult | null; busy: boolean }): JSX.Element {
+  const x = quality(run), w = exhaustMoisture(run), s = specific(run, 4);
+  return (
+    <Box p="xs" style={CARD} data-card="moisture-table">
+      <Title order={5}>The state of the exhaust</Title>
+      <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `moisture:${x ?? "-"}`)}
+        note="the exhaust temperature, pressure and vapour fraction are the stream row of the run" />
+      <OriginMark of="page" arithmetic="moisture = 1 − x"
+        note="the liquid fraction is the page's arithmetic on the engine's vapour fraction, the one function every sentence calls" />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-moisture-table="">
+          {HEAD}
+          <Table.Tbody>
+            <Row what="exhaust temperature, T_4" value={g5(s.T)} unit="K" by="engine" />
+            <Row what="exhaust pressure, P_4" value={bar(s.P)} unit="bar" by="engine" />
+            <Row what="quality, x (vapour fraction)" value={g4(x)} unit="–" by="engine" />
+            <Row what="moisture, 1 − x" value={pct(w)} unit="–" by="page" />
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="xs" c="dimmed" mt={4} data-moisture-note="">
+        {w !== null && w > 0
+          ? "The exhaust is wet steam: that fraction is liquid droplets at the last blade rows.  Whether the engine's own advisory on the moisture fires is read in the run's log; its limit is declared by the turbine."
+          : "The exhaust leaves as dry or superheated steam: no liquid reaches the last blade rows."}
+      </Text>
+    </Box>
+  );
+}
+
+// ---- the predictions of section 5.2 of the design ---------------------------------
+
+/** The five predictions; `observed` is an ORDERING of numbers of the runs, never a physics rule of the page. */
+export function rankinePredictions(r: RankineRuns): Prediction[] {
+  const base = r.base ?? r.cycle;
+  const Tc = condenserTemperature(r.reversible), Th = states(r.reversible)[2]!.T;
+  const degC = (K: number | null): string => (K === null ? "—" : String(Math.round(K - C_OFFSET)));
+  const P0 = KNOBS[0]!.declared, E = RANKINE_PREDICT;
+  return [
+    {
+      id: "rk-a", q: "Of 100 kJ of heat given to the water in the boiler, how many kJ become net shaft work?",
+      options: E.shares.map((s) => `about ${s} kJ`),
+      observed: nearestChoice(efficiency(base) === null ? null : 100 * efficiency(base)!, E.shares),
+      why: `Net work per 100 kJ of boiler heat: ${g3(efficiency(base) === null ? null : 100 * efficiency(base)!)} kJ (the thermal efficiency, ${pct(efficiency(base))}).`,
+    },
+    {
+      id: "rk-b", q: `The condenser pressure is lowered from the case's value to ${E.vacuum} bar.  What happens to the efficiency and to the exhaust?`,
+      options: ["the efficiency rises and the exhaust is drier", "the efficiency rises and the exhaust is wetter",
+        "the efficiency falls and the exhaust is drier", "the efficiency falls and the exhaust is wetter"],
+      observed: observedVacuum(base, r.lowCondenser),
+      why: `Efficiency ${pct(efficiency(base))} to ${pct(efficiency(r.lowCondenser))}; quality of the exhaust ${g4(quality(base))} to ${g4(quality(r.lowCondenser))}.`,
+    },
+    {
+      id: "rk-c", q: `The boiler pressure is doubled from ${P0} to ${2 * P0} bar at the same steam temperature.  Is the exhaust drier or wetter?`,
+      options: ["drier", "wetter", "the same"],
+      observed: observedPressure(base, r.doublePressure),
+      why: `Quality of the exhaust ${g4(quality(base))} to ${g4(quality(r.doublePressure))}.`,
+    },
+    {
+      id: "rk-d", q: `Which hurts the thermal efficiency more: a pump at ${E.weakPump.toFixed(2)} (the case's pump is better) or a turbine at ${E.weakTurbine.toFixed(2)}?`,
+      options: ["the weak pump", "the weak turbine", "both the same"],
+      observed: observedWeakDevice(base, r.weakPump, r.weakTurbine),
+      why: `Efficiency ${pct(efficiency(base))} in the case; ${pct(efficiency(r.weakPump))} with the weak pump; ${pct(efficiency(r.weakTurbine))} with the weak turbine.`,
+    },
+    {
+      id: "rk-e", q: `With an ideal turbine and an ideal pump, does the cycle reach the Carnot efficiency between the hottest and the coldest temperature of the fluid (${degC(Th)} °C and ${degC(Tc)} °C)?`,
+      options: ["yes, it reaches it", "no, it stays below it"],
+      observed: observedReachesCarnot(r.reversible),
+      why: `Reversible cycle ${pct(efficiency(r.reversible))}; Carnot between the extremes ${pct(carnotExtreme(r.reversible))}; Carnot at the mean temperature of heat addition ${pct(carnotMean(r.reversible))}.`,
+    },
+  ];
+}
+
 // ---- the problems ----------------------------------------------------------------
 
 const wPerKg = (r: RunResult | null): number | null => perKg(cycleBalance(r).Wturbine === null ? null : -cycleBalance(r).Wturbine!, r);
 
 /** The worked solutions, as lines of text from the runs of each problem.  Exported so a test holds the numbers. */
 export function problemSolutions(runs: RankineRuns): Record<number, { lines: string[]; error: string }> {
-  const base = runs.cycle;
+  const base = runs.base ?? runs.cycle;
   const wLo = wPerKg(runs.lowCondenser), wHi = wPerKg(runs.highCondenser);
   const etaBase = efficiency(base);
   const gainTurbine = efficiency(runs.betterTurbine) !== null && etaBase !== null ? efficiency(runs.betterTurbine)! - etaBase : null;
@@ -382,6 +556,7 @@ function Problems({ runs, busy, err }: { runs: RankineRuns; busy: boolean; err: 
 export function rankineBlocks(parts: {
   plant: React.ReactNode; devices: React.ReactNode; cycle: React.ReactNode; entropy: React.ReactNode;
   carnot: React.ReactNode; ts: React.ReactNode; hs: React.ReactNode; problems: React.ReactNode;
+  designer: React.ReactNode; moisture: React.ReactNode;
 }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
@@ -389,22 +564,42 @@ export function rankineBlocks(parts: {
   return [
     section("plant", 1, bench(parts.plant)),
     section("devices", 2, bench(parts.devices)),
-    section("cycle", 3, bench(parts.cycle)),
-    section("entropy", 4, bench(parts.entropy), bench(parts.carnot)),
+    section("cycle", 3, { kind: "predict", id: "rk-a", children: parts.cycle }),
+    section("entropy", 4, bench(parts.entropy), { kind: "predict", id: "rk-e", children: parts.carnot }),
     section("ts-diagram", 5, bench(parts.ts)),
     section("hs-diagram", 6, bench(parts.hs)),
+    section("designer", 7, bench(parts.designer)),
+    section("moisture", 8, bench(parts.moisture)),
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
   ];
 }
 
 export function RankineCycleTool({ runs }: { runs?: RankineRuns } = {}): JSX.Element {
-  const live = useRankineRuns();
+  const [knobs, setKnobs] = useState<Record<KnobSpec["id"], number>>(declaredKnobs);
+  const live = useRankineRuns(knobs);
   const given = runs !== undefined;
   const r = given ? runs : live.runs;
   const busy = !given && live.busy;
   const err = given ? null : live.err;
-  const cycle = r.cycle;
+  //  a refused or running cycle leaves the last solved one on the page, greyed (never an empty page)
+  const lastGood = useRef<RunResult | null>(null);
+  if (r.cycle) lastGood.current = r.cycle;
+  const cycle = r.cycle ?? lastGood.current;
+  const stale = !given && (r.cycle === null || busy);
   const ck = `${efficiency(cycle) ?? "-"}`;
+  const preds = rankinePredictions(r);
+  const [pb, pc, pd] = [preds[1]!, preds[2]!, preds[3]!];
+  const isobarBar = r.isobarBar ?? KNOBS[0]!.declared;
+  const panel = (
+    <Stack gap="xs">
+      <KnobPanel knobs={knobs} last={cycle} busy={busy} err={err} log={given ? null : live.log}
+        onCommit={(id, v) => setKnobs((k) => ({ ...k, [id]: v }))} onReset={() => setKnobs(declaredKnobs())} />
+      <Text size="xs" c="dimmed" data-knob-scope="">
+        The tables and figures of the chapter follow the knobs; the predictions and the problems always use the case's own values.
+      </Text>
+      <Box style={{ opacity: stale ? 0.5 : 1 }}><TsDiagram run={cycle} domeRun={r.dome} isobarBar={isobarBar} /></Box>
+    </Stack>
+  );
 
   const doc: LessonDoc = {
     form: "handbook",
@@ -423,6 +618,7 @@ export function RankineCycleTool({ runs }: { runs?: RankineRuns } = {}): JSX.Ele
     ),
     steps: RANKINE_STEPS,
     quiz: [],
+    predictions: preds,
     limits: RANKINE_LIMITS,
     blocks: rankineBlocks({
       plant: <PlantSchematic run={cycle} />,
@@ -433,8 +629,12 @@ export function RankineCycleTool({ runs }: { runs?: RankineRuns } = {}): JSX.Ele
       </Stack>,
       entropy: <Stack gap="xs"><StateTable run={cycle} busy={busy} /><EntropyAccountFigure run={cycle} /></Stack>,
       carnot: <CarnotTable run={cycle} busy={busy} />,
-      ts: <TsDiagram run={cycle} domeRun={r.dome} />,
-      hs: <Stack gap="xs"><IsentropicTable run={cycle} busy={busy} /><HsDiagram run={cycle} domeRun={r.dome} /></Stack>,
+      ts: <TsDiagram run={cycle} domeRun={r.dome} isobarBar={isobarBar} />,
+      hs: <Stack gap="xs"><IsentropicTable run={cycle} busy={busy} /><HsDiagram run={cycle} domeRun={r.dome} isobarBar={isobarBar} /></Stack>,
+      designer: (
+        <LessonPredict prediction={pb}><LessonPredict prediction={pc}><LessonPredict prediction={pd}>{panel}</LessonPredict></LessonPredict></LessonPredict>
+      ),
+      moisture: <MoistureTable run={cycle} busy={busy} />,
       problems: <Problems runs={r} busy={busy} err={err} />,
     }),
   };
