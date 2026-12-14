@@ -123,34 +123,23 @@ caveat surface.
 - water's 0.70 K Antoine deficit, shared with `acetone01` and `acetone04`.
 
 
-## The absorber's -11.25 kW is the energy MODEL, not the model boundary (2026-08-14)
+## The absorber's -11.25 kW was the energy MODEL, closed by C707 (2026-12-14)
 
-The absorber carries the plant's only per-unit variant (`thermo henryAbsorber;`), so its
-enthalpy step was the obvious suspect for the -11.2496 kW the energy report
-attributes to it.  It is not.  The model-boundary auditor prices all four of
-its streams in both worlds and the step is **zero on every one**: changing the
-liquid activity model (UNIFAC -> diluteSolution/Henry) changes K-values, not
-the enthalpy datum, so at this boundary there is nothing to credit.
+Until C707 the absorber solved a lumped-Cp textbook balance of its own (liquid
+Cp = the solvent's alone, vapour Cp = the feed gas's, constant across the
+column, source = heat of absorption) whose converged profile did not conserve
+the canonical enthalpy: -11.25 kW on this absorber, -19.87 kW on
+`stripper01_NH3_water`, which has no model boundary at all.  The model-boundary
+auditor priced all four streams in both worlds and the step was zero on every
+one (changing the liquid activity model changes K, not the datum), so the
+residual was the unit's, not the boundary's.
 
-The residual is the absorber's own energy balance -- a lumped-Cp textbook
-model (liquid Cp = the solvent's alone, vapour Cp = the feed gas at feed
-composition, both constant across the column, source = heat of absorption)
-whose converged temperature profile does not conserve canonical enthalpy.  The
-proof is that a standalone column with **no model boundary at all** shows the
-same thing: `stripper01_NH3_water` carries -19.87 kW.
-(`absorber01_NH3_water`'s +82.93 kW was first cited here too; it is a poor
-witness -- two thirds of it is its gas feed priced as a liquid, an unrelated
-defect corrected the same day in
-`docs/design/model-boundary-energy-ledger.md`.  This plant's absorber is
-unaffected: its inlets are correctly phased.)
-
-None of that was visible before this date: every one of those units read `n/a`
-in the ledger, because the model-boundary audit only ran on units declaring a
-duty and all three are adiabatic.  The unit now ANNOUNCES the approximation
-(the choupoCtrl dynamicCSTR posture), the size stays where the report already
-publishes it, and NO number in this plant moved.
-
-Still open, and deliberately: whether the lumped-Cp balance should be replaced
-by a canonical enthalpy formulation.  That would move the temperature profile,
-hence the K-values, hence every product composition in this plant and in every
-other absorber case -- it is a physics change, not a reporting one.
+C707 replaced it: a Henry solute carries its infinite-dilution H and S from the
+Henry record (S1) and the Absorber/Stripper stage rows are written on
+`H_stream_formation`, the surface the report prices (`KremserStageEnergy.H`,
+S2).  The plant's residual is now -2.64 kW, wholly the absorber's
+model-boundary step (Henry world against UNIFAC world); the water of the gas
+condenses only above saturation (S3).  The temperature profile moved by the
+solute's heat of solution: absorber bottoms 324.6 -> 324.7 K, M2 steam
+10.61 -> 10.55 kW; goldens re-recorded with the cause.  Open, named: the
+2.63 kW step has no credited declaration.

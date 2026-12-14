@@ -206,7 +206,7 @@ The chain, all of it self-inflicted:
 
 1. the SIGKILL above left `src/unitOperations/separation/Absorber.cpp`
    sabotaged — its `if (nonIso)` guard removed, so an isothermal column
-   announces a lumped-Cp approximation it is not making;
+   announces an approximation it is not making (the lumped-Cp note of the day, since replaced by the exact stage rows of `KremserStageEnergy.H`);
 2. the recovery procedure the refusal printed named **five record files** and
    not that one, so it stayed sabotaged;
 3. `make all` baked it into the binary;
@@ -220,7 +220,7 @@ a recovery procedure that LOOKS complete and leaves damage behind — the
 slightly-louder-form-of-silence, one layer up.
 
 What caught it is the system working exactly as designed:
-`check_lumped_cp_note`, the gate written for that defect, detected that defect;
+`check_lumped_cp_note` (today `check_kremser_stage_energy`), the gate written for that defect, detected that defect;
 and the new refusal in `gate_manifest` **declined to write the manifest**
 instead of recording the failure as a claim.  The cost was one manifest run and
 one regression started against the wrong binary; both were killed and their

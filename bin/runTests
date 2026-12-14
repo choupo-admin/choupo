@@ -8137,16 +8137,27 @@ PYEOF
     fi
     rm -f /tmp/ccl.$$
 
-    if gate_exec "$ROOT/bin/curate/check_lumped_cp_note.py" > /tmp/lcp.$$ 2>&1; then
-        printf "PASS  %-40s  (%s)\n" "check_lumped_cp_note" "$(tail -1 /tmp/lcp.$$)"
+    if gate_exec "$ROOT/bin/curate/check_kremser_stage_energy.py" > /tmp/ksenergy.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_kremser_stage_energy" "$(tail -1 /tmp/ksenergy.$$)"
         pass=$((pass+1))
     else
-        printf "FAIL  %-40s  (an approximate energy model stopped declaring itself)\n" \
-            "check_lumped_cp_note"
-        cat /tmp/lcp.$$
+        printf "FAIL  %-40s  (a Kremser column left the enthalpy the energy report prices)\n" \
+            "check_kremser_stage_energy"
+        cat /tmp/ksenergy.$$
         fail=$((fail+1))
     fi
-    rm -f /tmp/lcp.$$
+    rm -f /tmp/ksenergy.$$
+
+    if gate_exec "$ROOT/bin/curate/check_henry_stationarity.py" > /tmp/hstat.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_henry_stationarity" "$(tail -1 /tmp/hstat.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (a Henry solute left its Gibbs surface)\n" \
+            "check_henry_stationarity"
+        cat /tmp/hstat.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/hstat.$$
 
     if gate_exec "$ROOT/bin/curate/check_kremser_inventory.py" > /tmp/kri.$$ 2>&1; then
         printf "PASS  %-40s  (%s)\n" "check_kremser_inventory" \

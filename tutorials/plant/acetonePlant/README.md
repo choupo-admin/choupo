@@ -54,15 +54,29 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    own for exactly that reason.  The model-boundary ledger then prices the
    crossing independently and writes its verdict to
    `reports/balances/energyBalance_byUnit.csv`: raw imbalance
-   **−11.2496 kW**, declared boundary step **0.0000 kW**, remaining
-   **−11.2496 kW**, and in the report's own words *the step is NOT
+   **-11.2496 kW** (before C707), declared boundary step **0.0000 kW**,
+   remaining **-11.2496 kW**, and in the report's own words *the step is NOT
    credited*.  Read the report for it, not the `expected` file: that row
    is held by `check_model_boundary_ledger`, and this case's golden
-   carries no row kind that can read it.  Changing the liquid activity model changes
-   K-values, not the enthalpy datum, so there is nothing to credit at this
-   boundary — and the residual that remains belongs to the absorber's own
-   lumped-Cp energy model, which the case's `CLAUDE.md` traces and does not
-   excuse.
+   carries no row kind that can read it.  Since C707 the absorber's stage
+   energy rows are written on the very enthalpy surface the report prices
+   (`KremserStageEnergy.H`; a Henry solute carries its heat of solution), the
+   plant's first-law residual is **-2.64 kW** (was +11.16) and it sits wholly
+   in the absorber's model-boundary step (2.63 kW, the unit's Henry world
+   against the plant's UNIFAC world; named in
+   `docs/design/model-boundary-energy-ledger.md`).
+
+   The absorber bottoms read 324.7 K (324.6 before).  Between the first and
+   the final C707 build they read 343 K, and that 18 K was an artefact worth
+   keeping in mind: the method assumes no evaporation, and the first build
+   condensed ALL the 0.31 mol/s of water of the gas (y = 2.6 mol %, below the
+   3.6 % saturation at 318 K and 5 % at 324 K) onto the bottom stage, at
+   43 kJ/mol = 13.4 kW into a 5.96 mol/s liquid of about 0.79 kW/K, i.e.
+   +17 K by hand (+18.5 K measured).  An undersaturated gas condenses nothing;
+   the absorber now condenses only the water above saturation, and the heat
+   that heats the bottoms is the acetone's: 0.21 mol/s absorbed at about
+   -42 kJ/mol = 9 kW, of which about 6 kW warms the gas (leaves at 333 K) and
+   about 3 kW the liquid (+4 K).  M2's steam duty is 10.55 kW (10.61 before).
 3. **A declared approximation was not locally contained.**  `constant/thermoPhysPropDict`
    authorises hydrogen to run at gamma = 1, by name and with its reason: no
    UNIFAC group for hydrogen exists, and inventing one would be fabrication.

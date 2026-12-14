@@ -1170,6 +1170,21 @@ public:
     // "K from Henry pair ..." instead of showing a Psat the K never touched.
     bool isHenrySolute(std::size_t i) const;
 
+    //  C707 S1: the caloric rung of a Henry solute (infinite dilution in the
+    //  declared solvent, mole-fraction basis, H in Pa).  One surface with K:
+    //    h_inf = h_ig(T) - R T^2 dlnH/dT              (= h_ig + dHdiss)
+    //    s_inf = s_ig(T, P0) + dHdiss/T - R ln(H(T)/P0),  P0 = constant::Pref
+    //  (the mixing term -R x ln x is the liquid loop's own).  REFUSED by name
+    //  on a package whose activity model is not ideal.
+    void    henryRungGuard(std::size_t i) const;
+    scalar henryLegEnthalpy(std::size_t i, scalar T_K) const;
+    scalar henryLegEntropy(std::size_t i, scalar T_K) const;
+    //  The Krichevsky-Kasarnovsky Poynting partner of Kvec (v_inf anchored at
+    //  the SOLVENT's Psat(T)): h += v (P - Ps) + T v dPs/dT, s += v dPs/dT.
+    //  Zero for a record with no v_inf.
+    void henryPressureLeg(std::size_t i, scalar T_K, scalar P_Pa,
+                          scalar& h, scalar& s) const;
+
     // ---- Pure-fluid absolute-property override (IF97 et al.) -------------
     //
     // A `pureFluids { water { method IF97; } }` block in the thermoPackage
