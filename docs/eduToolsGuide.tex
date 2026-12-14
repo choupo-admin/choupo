@@ -1960,6 +1960,26 @@ prediction; the curves are one salt at 25~\textdegree C; the tables end below th
 enthalpy.  The node's other chapters (parameter sets, temperature, two models side by side) follow in later slices.
 \declaredanchor{sec:bromley-engineering}
 
+\subsection*{Temperature dependence of electrolyte models \quad(\code{tool=electrolyte-temperature})}\label{sec:edu-electrolyte-temperature}
+The fourth chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: where the temperature
+dependence of an electrolyte model comes from.  For an activity coefficient it is an integral of the relative partial molar enthalpy
+(Gibbs--Helmholtz), $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$; for a solubility constant it is an integral of the heat of
+solution of the solid, $\mathrm{d}\ln K_{sp}/\mathrm{d}T=\Delta H^\circ/(RT^2)$.  The chapter shows five things, each from the engine.
+The catalogue counts, read from the files of \code{data/standards/parameters/Pitzer/pairs} when the page is built and typed nowhere: how many
+Pitzer pair records exist, how many carry linear slopes, a series or the printed Silvester--Pitzer functions, how many declare the span of
+their data.  The one measured anchor of the temperature chapter: nine \code{ionActivity} operations (Pitzer-HMW, Bromley, Meissner at 40, 60 and
+80~\textdegree C) scored by the engine's \code{gamma\_AAD\_pct} against the activity coefficients of KCl derived by Snipes, Manly and Ensor
+(1975, Table V) from measured heats of dilution, where the model fitted best at 25~\textdegree C is the worst at 80~\textdegree C because its record carries
+linear slopes without a declared span (backlog item C711), and the engine says nothing about it.  A pair used outside its window, with
+the engine's own validity sentence and the difference of Bromley from Pitzer-HMW over temperature, the part beyond the declared span shaded.
+Gypsum and anhydrite from 10 to 150~\textdegree C on Pitzer-HMW, where the change of stable solid between 40 and 60~\textdegree C and the fall of
+solubility come from the constants $K(T)$ of the two solids while the engine states that the Ca--SO$_4$ coefficients stay at their
+25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Two open problems close the chapter,
+each on a state that appears nowhere else on the page, the worked solution apart from the statement; their numbers are held by a test against
+the recorded native runs.  The limits are stated: three molalities per temperature anchor one 1-1 salt only, no measured solubility curve is in the
+tree, the engine has no model above 100 to 150~\textdegree C (a third family is the usual choice there), and the gypsum result is an equilibrium ceiling.
+\declaredanchor{sec:pitzer-temperature-forms}
+
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
 The residue curve map of a three-component mixture, written as a handbook chapter with a live engine.
 Its opening paragraph is the chapter's summary: a residue curve is the path of the liquid left in the pot of a simple still on the composition triangle,

@@ -57,7 +57,7 @@ describe("the tree covers the live tools exactly once", () => {
       for (const c of node.children) if (isChapterRef(c)) seen.push(c.tool);
     expect(seen.length).toBe(new Set(seen).size);
     expect([...seen].sort()).toEqual([...live].sort());
-    expect(live.length).toBe(136);
+    expect(live.length).toBe(137);
     expect(idx.duplicates).toEqual([]);
     for (const t of live) expect(idx.homeOf.has(t), t).toBe(true);
   });
@@ -83,7 +83,7 @@ describe("the tree covers the live tools exactly once", () => {
   it("to-write nodes and chapters are in the file and in no derived view", () => {
     const towrite: string[] = [];
     for (const { node } of idx.nodes) for (const c of node.children) if (isToWrite(c)) towrite.push(c.toWrite);
-    expect(towrite.length).toBe(14);
+    expect(towrite.length).toBe(13);
     const hidden = idx.nodes.filter(({ node }) => !idx.published(node)).map(({ node }) => node.id);
     expect(hidden).toContain("balances");
     //  C675 R2: the steam cycle is a tool, so the node of pure substances and cycles is published
