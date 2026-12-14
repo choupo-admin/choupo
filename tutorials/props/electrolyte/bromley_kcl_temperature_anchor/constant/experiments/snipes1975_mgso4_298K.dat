@@ -1,0 +1,36 @@
+/*---------------------------------------------------------------------------*\
+  MEASURED-DERIVED mean molal activity coefficients gamma_pm of MgSO4 25 C (the table's 25 C column, its ref. 12, Pitzer).
+  PRIMARY: H. P. Snipes, C. Manly and D. D. Ensor, J. Chem. Eng. Data 20 (1975)
+  287-291, Table V "Activity Coefficients", p. 290, read on the page image at
+  150 dpi (columns checked against the 25/40/50/60/70/80 C headings).  The
+  paper calculates them from its own measured heats of dilution, integrated
+  from the literature 25 C values; independent of Bromley's eq. (4) (1973) and
+  of the Meissner-Kusik-Tester rule (1972), both published before it.
+\*---------------------------------------------------------------------------*/
+provenance
+{
+    source        "Snipes, Manly and Ensor, J. Chem. Eng. Data 20 (1975) 287-291, Table V";
+    location      "Table V, p. 290";
+    citation      "H. P. Snipes, C. Manly and D. D. Ensor, J. Chem. Eng. Data 20 (1975) 287-291, Table V, p. 290";
+    sha256        "af9778110319116289d1b0b3d0bf9fbe78c4de416bdd2cee0785d1d3dc637347";   // snipes1975-heats-of-dilution-temperature-dependence.pdf, the reprint transcribed from
+    reviewStatus  transcribed;
+}
+
+component MgSO4;
+
+temperature 298.15;   // K, every row
+
+columns
+(
+    { name m;     unit mol/kg; }
+    { name gamma; unit -; }       // gamma_pm, molality scale
+);
+
+data
+(
+    0.1  0.161
+    0.2  0.116
+    0.5  0.073
+    1.0  0.0524
+    2.0  0.0451
+);
