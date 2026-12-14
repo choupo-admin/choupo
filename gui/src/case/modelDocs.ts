@@ -684,6 +684,19 @@ export function postDictKeyTheoryLink(key: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The props-operation KEYS that switch on a report with a section of its own
+// (C698 S5): `compareWith bromley;` on `speciate` / `scalingScan` prints the
+// Pitzer/Bromley side-by-side table.  A real \label of docs/theoryGuide.tex.
+const OP_KEY_DEST: Record<string, string> = {
+  compareWith: "sec:electrolyte-side-by-side",
+};
+
+// The Theory link of such a key, or null for a key with no section of its own.
+export function opKeyTheoryLink(key: string): string | null {
+  const dest = OP_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // The solverDict RECYCLE keys whose word chooses a METHOD with a section of
 // its own (C587 S-C1): `recycleJacobian chain;` opens the chain-product tear
 // Jacobian.  A real \label of docs/theoryGuide.tex (recycleKeyTheoryLink test).

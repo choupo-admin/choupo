@@ -1,6 +1,6 @@
 # Pack: electrolytes (salts in water: activity, speciation, precipitation, evaporation and crystallisation of brines)
 
-budget: 1430 words (~2300 tokens)
+budget: 1550 words (~2500 tokens)
 
 Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (`speciate`). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 
@@ -11,6 +11,7 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 | gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`); `ionActivity` bromley, meissner | NaCl-water: Pitzer, not eNRTL, off 25 C |
 | a salt in a flowsheet (evaporator, crystalliser, membrane concentrate) | `formulation electrolyteGammaPhi;` with `activityModel { model Pitzer; }` | single salt, water volatile |
 | the same ion-basis flowsheet under the engineering rung (C698 S4) | `ionic bromley;` in `constant/thermoPhysPropDict` (twin cases `tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer` and `..._bromley`: recovery 44.716 % vs 44.646 %) | seawater strength; the heat of dilution is NOT in H and its sign is unreliable (announced); not a substitute for Pitzer where mixing terms matter |
+| Pitzer against Bromley on one speciated state (C698 S5) | `compareWith bromley;` in a `speciate` or `scalingScan` op (`tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side`: CaCl2 25 C +1.2 %, 60 C +4.0 %, NaCl 60 C -3.7 %) | a reading, moves no number; WARNING above 25 % on a pair above 1 % of I; opt-in (the case pins the Bromley records); nothing printed unless the model is pitzerHMW |
 | speciation, pH, complexes, precipitation to saturation | `speciate` op (`choupoProps`); ionic rung `davies` (teaching) or `PitzerHMW` (a 2 mol/kg brine) | named species, a `chemistry` and `species` record per ion |
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
