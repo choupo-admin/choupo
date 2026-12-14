@@ -103,6 +103,40 @@ export function knobOverrides(values: Partial<Record<KnobSpec["id"], number>>): 
   }));
 }
 
+// ---- other heat sources (section 3.10 of the design) ----------------------------
+
+/** A source of heat other than the base boiler, as the knob values the engine can follow.  The numbers are
+ *  ASSUMPTIONS of the page (the page marks them so): illustrative steam conditions, no source is cited for them.
+ *  A saturated source sits a tenth of a kelvin above the saturation temperature of its pressure, because the
+ *  engine refuses a boiler outlet that lies on the liquid side of the saturation line (measured 2026-12-14,
+ *  fixtures c675_refusal_wet_inlet.json and the 453.0 K geothermal try). */
+export interface HeatSource {
+  id: "solar" | "nuclear" | "geothermal";
+  label: string;
+  /** the knob values the button writes; the others return to the case's own */
+  knobs: Partial<Record<KnobSpec["id"], number>>;
+}
+export const HEAT_SOURCES: readonly HeatSource[] = [
+  { id: "solar", label: "concentrated solar", knobs: { boilerPressure: 100, steamTemperature: 813.15 } },
+  { id: "nuclear", label: "nuclear (pressurised water), saturated steam", knobs: { boilerPressure: 65, steamTemperature: 554.1 } },
+  { id: "geothermal", label: "geothermal, saturated steam", knobs: { boilerPressure: 10, steamTemperature: 453.15 } },
+];
+
+/** The five knob values of a source: the case's own, then the source's. */
+export function sourceKnobValues(s: HeatSource): Record<KnobSpec["id"], number> {
+  return { ...Object.fromEntries(KNOBS.map((k) => [k.id, k.declared])), ...s.knobs } as Record<KnobSpec["id"], number>;
+}
+
+/** What a source's run shows: ENGINE rows and the page's one `efficiency` and `exhaustMoisture`. */
+export interface SourceRow {
+  T3: number | null; P3: number | null; vf3: number | null;
+  efficiency: number | null; moisture: number | null;
+}
+export function sourceRow(r: RunResult | null | undefined): SourceRow {
+  const s3 = states(r)[2]!;
+  return { T3: s3.T, P3: s3.P, vf3: s3.vf, efficiency: efficiency(r), moisture: exhaustMoisture(r) };
+}
+
 // ---- the devices and the states -------------------------------------------------
 
 export interface CycleDevices { pump: DeviceFacts; boiler: DeviceFacts; turbine: DeviceFacts; condenser: DeviceFacts }
