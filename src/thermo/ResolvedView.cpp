@@ -256,7 +256,9 @@ std::string pureFluidAspectLine(const ThermoPackage& pkg, std::size_t i, const s
 std::string recordLinesOf(const std::string& form, const ThermoPackage& pkg)
 {
     if (form == "diluteSolution")
-        return "the [henry] and [builder] lines of this run, and the Henry pairs below";
+        return "the [henry] and [builder] lines of this run, and the Henry pairs below;"
+               " a Henry solute's liquid H and S are on the infinite-dilution rung"
+               " (h_ig + dHdiss, s_ig + dHdiss/T - R ln(H/P0), C707), one surface with K";
     if (form == "electrolyteGammaPhi")
         return pkg.hasElectrolyte() ? "the [v2 native] and [builder] lines of this run"
                                     : "the [resolver] lines of this run (the reactive engine)";
