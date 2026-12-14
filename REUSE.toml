@@ -50,6 +50,7 @@ path = [
   "gui/src/case/pcSaftRecorded.json",
   "gui/tests/fixtures/*.json",
   "gui/tests/fixtures/*.csv",
+  "gui/tests/fixtures/ufPlant/*.csv",
   ".claude/settings.json",
   "gui/public/manifest.webmanifest",
   "gui/tests/thermomlShapes.synthetic.xml",

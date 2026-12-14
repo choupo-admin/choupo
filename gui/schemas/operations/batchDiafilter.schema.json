@@ -230,8 +230,7 @@
     "area",
     "P_feed",
     "P_permeate",
-    "k_film",
-    "osmotic"
+    "k_film"
   ],
   "additionalProperties": false
 }
