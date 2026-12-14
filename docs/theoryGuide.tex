@@ -13585,6 +13585,79 @@ constants are infinite-dilution values from Sander's compilation
 $\Delta H_{\mathrm{diss}}$ is taken constant across that window, so do
 not extrapolate far beyond it.
 
+\subsection{The caloric rung of a Henry solute}\label{sec:henry-caloric}
+
+A solute priced by Eq.~\eqref{eq:henry-K} has a $K$-value; the stream
+enthalpy and entropy must come from the \emph{same} Gibbs surface, or
+an energy balance across an absorber would count the heat of
+absorption in one place and not in another.  The standard state is the
+Henry one: the solute at \emph{mole fraction} basis, at infinite
+dilution in the declared solvent, at the system temperature, with
+$H = p/x$ in Pa.  Its chemical potential is
+$\mu_i^\infty = \mu_i^{\mathrm{ig}}(T,P^0) + RT\ln(H/P^0)$, and the
+Gibbs--Helmholtz relation applied to it gives, with
+$\Delta H_{\mathrm{diss}} = -R T^2\,\mathrm d\ln H/\mathrm dT$
+(Eq.~\eqref{eq:henry-vanthoff} differentiated),
+\begin{align}
+   h_i^\infty(T) &= h_i^{\mathrm{ig}}(T) + \Delta H_{\mathrm{diss}}(T),
+   \label{eq:henry-h-inf}\\
+   s_i^\infty(T) &= s_i^{\mathrm{ig}}(T,P^0) - R\ln\frac{H(T)}{P^0}
+      + \frac{\Delta H_{\mathrm{diss}}(T)}{T}.
+   \label{eq:henry-s-inf}
+\end{align}
+(\code{ThermoPackage::henryLegEnthalpy}, \code{henryLegEntropy};
+$\Delta H_{\mathrm{diss}}$ from \code{HenrysLaw::dissolutionEnthalpy}.)
+Then $h^\infty - T s^\infty = h^{\mathrm{ig}} - T s^{\mathrm{ig}}
++ RT\ln(H/P^0)$, which is exactly the $\mu$ the $K$-value was built
+from: $H$, $S$ and $K$ stand on one surface.
+
+\paragraph{The Poynting partner.}  Eq.~\eqref{eq:henry-K-highP} raises
+the solute's liquid fugacity by $\exp[\bar v^\infty(P-P^{\mathrm{s}})/RT]$
+with $P^{\mathrm s}$ the solvent's saturation pressure; its
+$T$- and $P$-derivatives belong in $h$ and $s$ too
+(\code{ThermoPackage::henryPressureLeg}):
+\begin{equation}
+   \Delta h = \bar v^\infty\,(P - P^{\mathrm s})
+      + T\,\bar v^\infty\,\frac{\mathrm dP^{\mathrm s}}{\mathrm dT},
+   \qquad
+   \Delta s = \bar v^\infty\,\frac{\mathrm dP^{\mathrm s}}{\mathrm dT}.
+   \label{eq:henry-poynting-hs}
+\end{equation}
+The leg is zero when the record carries no \code{v\_inf}.
+
+\paragraph{Validity and refusals.}  The rung assumes $x_i \ll 1$ and a
+constant $\Delta H_{\mathrm{diss}}$, so $c_{p}^\infty = c_p^{\mathrm{ig}}$;
+a record whose $\Delta H_{\mathrm{diss}}$ is $0$ gives $h^\infty =
+h^{\mathrm{ig}}$ and an isothermal absorption, stated and not hidden.
+A package whose activity model is not ideal is \emph{refused} by name:
+$G^{\mathrm E}$ would be counted on top of the infinite-dilution
+surface.  Use \code{model ideal} with the \code{diluteSolution}
+formulation.
+
+\paragraph{The gate.}  \code{check\_henry\_stationarity} moves $\mathrm
+dn$ of one species from the liquid to the vapour at a converged bubble
+state and reads $\mathrm dG/\mathrm dn$ from the stream's formation
+enthalpy and entropy, pressure legs included; a stationary state has
+$|\mathrm dG/\mathrm dn|/RT < 10^{-6}$.  It would catch a missing
+Poynting partner, a mixing term counted twice, or an $H$/$S$ pair that
+is not the surface $K$ came from.  Six solute rows pass.  Two kinds of
+row are OPEN, printed and not failed: every \emph{solvent} row (about
+$v\,\mathrm dP/RT$: the solvent's Poynting term is in the stream's
+liquid pressure leg but not in $K$ on the dilute package) and N$_2$ in
+water at 330~K, 14~bar ($5\times10^{-3}\,RT$, not yet attributed).
+
+\paragraph{Anchor.}  Wagman et al., \emph{J.\ Phys.\ Chem.\ Ref.\ Data}
+11, Suppl.\ 2 (1982), the NBS tables, p.~2-64, Table~18:
+$\Delta_f H^\circ(\mathrm{NH_3,g}) = -46.11$ and
+$\Delta_f H^\circ(\mathrm{NH_3,ao}) = -80.29$~kJ\,mol$^{-1}$, so the
+heat of solution at infinite dilution is $-34.18$~kJ\,mol$^{-1}$
+against the record's $-33.70$ ($-1.4\,\%$).  The entropy $s^\infty$
+from Eq.~\eqref{eq:henry-s-inf} is $79.82$ against the tabulated
+$77.9$~J\,mol$^{-1}$K$^{-1}$ (the table's standard state is the molal
+one; the difference of the two conventions is not removed here).  The
+anchor certifies the sign and size of $\Delta H_{\mathrm{diss}}$, not
+the stationarity, which the gate does.
+
 \subsection{Why the simulator uses two solver layers, not one}
 
 In code, Eq.~\eqref{eq:modified-raoult} is a strong coupling between
@@ -31261,11 +31334,18 @@ balance would promise.}
 \label{fig:absorber-stripper-mirror}
 \end{figure}
 
-heat of solution --- here recovered from the Henry's-law van't Hoff
-slope, Chapter~\ref{ch:electrolytes}'s sibling).  Choupo solves a
-\emph{second} tridiagonal, in the stage temperatures $T_j$, with that
-heat as a source, and iterates the two balances to convergence (falling
-back to isothermal cleanly when no heat data exist).  The coupling is a
+heat of solution --- here the Henry rung's $\Delta H_{\mathrm{diss}}$ of
+Section~\ref{sec:henry-caloric}) is already in the \emph{stream enthalpy}
+of every liquid and vapour the column prices: a dissolved solute carries
+$h^\infty = h^{\mathrm{ig}} + \Delta H_{\mathrm{diss}}$, so the heat is not
+a separate source term.  Each stage balance is the first law written on
+that surface, $L_{j-1}h_L + V_{j+1}h_V - L_j h_L - V_j h_V = 0$
+(\code{KremserStageEnergy.H}), solved by Newton on the tridiagonal in the
+stage temperatures $T_j$ with $\mathrm dh/\mathrm dT$ by a 1~K difference of
+the same surface, and iterated with the mass tridiagonal.  The column is
+isothermal only when the property door cannot price a species present;
+that is announced, and a zero heat of absorption no longer makes a column
+isothermal.  The coupling is a
 vicious circle:
 \begin{equation}
    \text{absorb} \;\Rightarrow\; \text{heat released}
