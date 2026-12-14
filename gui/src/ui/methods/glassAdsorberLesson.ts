@@ -86,7 +86,10 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "second of the clock), Pause holds it, and the slider puts it anywhere.  Between two engine instants the "
       + "instruments show the straight line between the two, never a number the engine did not compute.  The "
       + "analyser and the chart recorder follow the cursor: the curve is drawn up to it.  With reduced motion "
-      + "requested the picture holds still at the cursor and Play is off; the slider still works.",
+      + "requested the picture holds still at the cursor and Play is off; the slider still works.  Sound is off until its button is pressed: the hiss of the gas grows with the "
+      + "feed velocity over the full scale of the knob, and one blip sounds when the cursor passes the engine's "
+      + "breakthrough time (a higher pitch for the second bed); the loudness follows the case, the timbre is "
+      + "synthesised and illustrative.",
   },
   {
     n: 6,
