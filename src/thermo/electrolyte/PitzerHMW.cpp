@@ -76,29 +76,32 @@ struct Pair
     std::string name;                       // "cation|anion" for advisories
     TemperatureSpan span;                   // the record's temperature validity (EL-02)
 
-    // d/dT [1/K] of the four virials AT the applied T (C696 S2a-4a), filled by
-    // applyT at every T including 298.15 K.  The same forms as the single-salt
-    // kernel's dbeta0T_dT .. dCphiT_dT (spDeriv30-32 / dDelta / the linear slots).
-    double dB0 = 0.0, dB1 = 0.0, dB2 = 0.0, dCp = 0.0;
-
-    void fillSlopes(double T)
+    // d/dT [1/K] of the four virials at T (C696 S2a-4a).  LAZY and NOT stored in
+    // Pair (a Pair is copied per cell of the parameter table on every reset, and
+    // four extra doubles there cost 9 % of an evaluate): a caller that wants the
+    // slopes (verifyTemperatureForms, the dump, the future L^E path) asks.  The
+    // same forms as the single-salt kernel's dbeta0T_dT .. dCphiT_dT.
+    struct Slopes { double dB0 = 0.0, dB1 = 0.0, dB2 = 0.0, dCp = 0.0; };
+    Slopes slopes(double T) const
     {
+        Slopes d;
         if (seriesForm)
         {
-            dB0 = sB0.dDelta(T); dB1 = sB1.dDelta(T);
-            dB2 = sB2.dDelta(T); dCp = sCp.dDelta(T);
+            d.dB0 = sB0.dDelta(T); d.dB1 = sB1.dDelta(T);
+            d.dB2 = sB2.dDelta(T); d.dCp = sCp.dDelta(T);
         }
         else if (spForm)
         {
-            dB0 = PitzerSingleSalt::spDeriv30(spB0, T);
-            dB1 = PitzerSingleSalt::spDeriv31(spB1, T);
-            dB2 = 0.0;
-            dCp = PitzerSingleSalt::spDeriv32(spCp, T);
+            d.dB0 = PitzerSingleSalt::spDeriv30(spB0, T);
+            d.dB1 = PitzerSingleSalt::spDeriv31(spB1, T);
+            d.dB2 = 0.0;
+            d.dCp = PitzerSingleSalt::spDeriv32(spCp, T);
         }
         else
         {
-            dB0 = dbeta0_dT; dB1 = dbeta1_dT; dB2 = dbeta2_dT; dCp = dCphi_dT;
+            d.dB0 = dbeta0_dT; d.dB1 = dbeta1_dT; d.dB2 = dbeta2_dT; d.dCp = dCphi_dT;
         }
+        return d;
     }
 
     // Shift the virials to T (mutating: applied ONCE on cache insert).
@@ -107,7 +110,6 @@ struct Pair
     {
         if (!found) return;
         span.check(T);                      // the shared line, once per pair per run
-        fillSlopes(T);                      // BEFORE the 298.15 K return (L^E at 25 C needs them)
         if (T == 298.15) return;
         if (seriesForm)
         {
@@ -699,6 +701,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         // is rare), so the common reset pays four clears and nothing else; an empty
         // array means every slope is 0.  Read by S2a-4b (L^E of the multi-ion model).
         std::vector<double> dtheta, dpsi, dlambda, dzeta;
+        // LAZY: the slope arrays are filled only when a caller sets this (the future
+        // L^E path); the value path of every evaluate() pays nothing for them.
+        bool needSlopes = false;
         static void putSlope(std::vector<double>& v, std::size_t size, std::size_t k, double d)
         {
             if (d == 0.0) return;
@@ -754,7 +759,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readTheta(st.name[i], st.name[j]);
             tab.theta[k] = mv.at(T);
-            ParamTable::putSlope(tab.dtheta, nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dtheta, nT * nT, k, mv.dAt(T));
             tab.thetaSet[k] = 1;
         }
         return tab.theta[k];
@@ -766,7 +771,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readPsi(st.name[l1], st.name[l2], st.name[opp]);
             tab.psi[k] = mv.at(T);
-            ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv.dAt(T));
             tab.psiSet[k] = 1;
         }
         return tab.psi[k];
@@ -782,7 +787,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readLambda(st.name[nu], st.name[ion]);
             tab.lambda[k] = mv.at(T);
-            ParamTable::putSlope(tab.dlambda, nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dlambda, nT * nT, k, mv.dAt(T));
             tab.lambdaSet[k] = 1;
         }
         return tab.lambda[k];
@@ -794,7 +799,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readZeta(st.name[nu], st.name[c], st.name[a]);
             tab.zeta[k] = mv.at(T);
-            ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv.dAt(T));
             tab.zetaSet[k] = 1;
         }
         return tab.zeta[k];
@@ -1242,8 +1247,7 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
             os << " Cphi=" << p.Cphi;
             //  The slope column (C696 S2a-4a): d/dT at THIS T [1/K], printed for a
             //  pair whose record gives the virials any temperature dependence.
-            Pair q = p;
-            q.fillSlopes(st.T);
+            const Pair::Slopes q = p.slopes(st.T);
             if (q.dB0 != 0.0 || q.dB1 != 0.0 || q.dB2 != 0.0 || q.dCp != 0.0)
             {
                 os << "  d/dT[1/K]@" << st.T << "K: db0=" << q.dB0 << " db1=" << q.dB1;
@@ -1586,21 +1590,22 @@ double PitzerHMW::verifyTemperatureForms(int verbosity, const std::set<std::stri
         for (double T : Ts)
         {
             const Pair p = at(T);
+            const Pair::Slopes ps = p.slopes(T);
             const double fdB0 = richardson([&](double x) { return at(x).beta0; }, T);
             const double fdB1 = richardson([&](double x) { return at(x).beta1; }, T);
             const double fdB2 = richardson([&](double x) { return at(x).beta2; }, T);
             const double fdCp = richardson([&](double x) { return at(x).Cphi;  }, T);
             const std::string w = label + " T=" + std::to_string(T);
-            note(p.dB0, fdB0, w + " dB0"); note(p.dB1, fdB1, w + " dB1");
-            note(p.dB2, fdB2, w + " dB2"); note(p.dCp, fdCp, w + " dCphi");
+            note(ps.dB0, fdB0, w + " dB0"); note(ps.dB1, fdB1, w + " dB1");
+            note(ps.dB2, fdB2, w + " dB2"); note(ps.dCp, fdCp, w + " dCphi");
             if (kernelToo)
             {
                 note(ks.dbeta0T_dT(T), richardson([&](double x) { return ks.beta0T(x); }, T), w + " kernel dB0");
                 note(ks.dbeta1T_dT(T), richardson([&](double x) { return ks.beta1T(x); }, T), w + " kernel dB1");
                 note(ks.dbeta2T_dT(T), richardson([&](double x) { return ks.beta2T(x); }, T), w + " kernel dB2");
                 note(ks.dCphiT_dT(T),  richardson([&](double x) { return ks.CphiT(x);  }, T), w + " kernel dCphi");
-                note(ks.dbeta0T_dT(T), p.dB0, w + " kernel=HMW dB0");
-                note(ks.dCphiT_dT(T),  p.dCp, w + " kernel=HMW dCphi");
+                note(ks.dbeta0T_dT(T), ps.dB0, w + " kernel=HMW dB0");
+                note(ks.dCphiT_dT(T),  ps.dCp, w + " kernel=HMW dCphi");
             }
         }
     };
