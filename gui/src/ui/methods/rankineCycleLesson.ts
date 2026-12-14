@@ -210,28 +210,69 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "The engine's expansion is the equilibrium one, and the turbine efficiency is not degraded by moisture.",
     note: "The advisory changes no number: the exhaust state, the work and the efficiency are those of the run.",
   },
+  {
+    n: 9,
+    title: "Other heat sources",
+    body: "The cycle does not care where the heat comes from: the boiler is a duty, and what changes with the source is the "
+      + "steam it can make.  A boiler fired with fossil fuel or biomass is the base case.  A field of mirrors heats a "
+      + "transfer fluid that raises steam of conditions close to the base case, and the plant stops with the sun.  A "
+      + "pressurised-water reactor makes saturated steam at a moderate pressure and cannot superheat it, so the expansion "
+      + "ends very wet, and real turbines separate the liquid and reheat the steam between sections.  A geothermal well "
+      + "gives saturated steam at a low pressure, with the same wet exhaust and a low efficiency.  A low-temperature "
+      + "source of heat is the field of the organic Rankine cycle, whose working fluid is not water but one whose "
+      + "saturation curve suits the source and whose exhaust stays dry.  The table below sets the knobs of the case to "
+      + "illustrative steam conditions of each source where the engine can follow; each button writes the five knobs "
+      + "and the whole chapter above follows.",
+    note: "The steam conditions of the buttons are assumptions of the page, not data of any plant.  A source the engine "
+      + "cannot follow is named in the table with its reason.  No run was made on an organic fluid, so the page claims "
+      + "nothing about the organic Rankine cycle beyond its definition.",
+  },
 ];
 
 export const RANKINE_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
-    id: "no-losses-outside",
-    title: "Pressure drops, losses outside the cycle",
-    body: "The boiler and the condenser hold their pressure from the inlet: the tubes lose no pressure.  "
-      + "The heat source is a plain duty and the cooling tower a utility allocation.  The generator and "
-      + "the mechanical losses are left out of the case.",
+    id: "no-extraction",
+    title: "No extraction from the turbine",
+    body: "The turbine has one inlet and one outlet stream (Turbine.cpp:186): steam cannot be bled between stages.  "
+      + "Regenerative feedwater heating needs that bleed and a solve of its flow, and the engine has neither; "
+      + "reheat is run by chaining two turbines and a second boiler, which this chapter does not do.",
   },
   {
-    id: "equilibrium-expansion",
-    title: "Equilibrium expansion",
-    body: "The wet exhaust is equilibrium wet steam.  The loss of turbine efficiency with moisture, the "
-      + "erosion of the last blade rows and the supersaturation of a real expansion are left out of the run; "
-      + "the engine advises when the moisture of the exhaust is high.",
+    id: "no-moisture-penalty",
+    title: "Moisture changes no number",
+    body: "The exhaust is the equilibrium wet steam of the pressure and the efficiency.  The engine raises an "
+      + "advisory when the moisture is above the limit declared for the turbine and says that the numbers are not "
+      + "changed by it (Turbine.cpp:210-235): the efficiency does not fall with moisture, the liquid is not separated "
+      + "and the expansion is not stage by stage.",
   },
   {
-    id: "one-cycle",
-    title: "Reheat, extraction and the critical pressure",
-    body: "The chapter treats the simple cycle: one turbine, a single boiler and a single condenser.  The "
-      + "engine's steam equations end at the critical pressure, which bounds the boiler pressure.",
+    id: "wet-inlet",
+    title: "A wet turbine inlet",
+    body: "The turbine accepts a vapour and nothing else (Turbine.cpp:64).  A boiler outlet on the liquid side of "
+      + "the saturation line stops the run with the engine's sentence, which is why a source of saturated steam "
+      + "sits a tenth of a kelvin above its saturation temperature in the table of sources.  The inlet of a "
+      + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.",
+  },
+  {
+    id: "no-supercritical",
+    title: "No supercritical boiler",
+    body: "The engine's steam equations end at the critical pressure: the saturation temperature is defined up to "
+      + "22.064 MPa only and a boiler pressure above it stops the run (IF97.cpp:388).  The boiler pressure of the "
+      + "panel is bounded below that, and a supercritical steam generator is outside the chapter.",
+  },
+  {
+    id: "no-pressure-drop",
+    title: "No pressure drop tied to the flow",
+    body: "The boiler and the condenser hold the pressure of their inlet unless the case states another "
+      + "(PhaseChanger.cpp:248): the tubes lose no pressure, and a pressure drop that grows with the flow is not "
+      + "computed.",
+  },
+  {
+    id: "no-source-side",
+    title: "No heat-source side, no cooling tower",
+    body: "The boiler is a bare duty: the flue gas, the furnace efficiency, the reactor and the mirrors are outside "
+      + "the case, and so are the generator and the mechanical losses.  The cooling water is a utility allocation "
+      + "and the cooling tower is left out.",
   },
   {
     id: "ledger-temperature",
