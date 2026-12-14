@@ -5398,7 +5398,7 @@
           }
         },
         {
-          "text": "Carnot, S. (1824). Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance. Paris: Bachelier.",
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
           "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
           "note": "The release the engine's steam equations cite: the regions, the saturation line and the stated range of validity.",
           "verified": {
@@ -5408,20 +5408,20 @@
           }
         },
         {
-          "text": "Rankine, W. J. M. (1859). A Manual of the Steam Engine and Other Prime Movers. Griffin.",
+          "text": "Carnot, S. (1824). Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance. Paris: Bachelier.",
           "note": "The origin of the statement that the work obtainable from heat depends on the two temperatures between which it falls; cited as history, the chapter's Carnot efficiency is the modern form.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library work OL1091165W, editions: 'A manual of the steam engine and other prime movers', 1859, publisher 'R. Griffin', by William John Macquorn Rankine (C675 R4); the text was not read",
+            "evidence": "Open Library work OL5260822W, editions: 'Réflexions sur la puissance motrice du feu', 1824, 'Chez Bachelier ...', Paris, by S. Carnot (C675 R4); the text was not read",
             "date": "2026-12-14"
           }
         },
         {
-          "text": "Rankine, W. J. M. (1859). A Manual of the Steam Engine and Other Prime Movers. London and Glasgow: Griffin.",
+          "text": "Rankine, W. J. M. (1859). A Manual of the Steam Engine and Other Prime Movers. Griffin.",
           "note": "The treatise that gave the steam cycle its name; cited as history, not for any number of the chapter.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library work OL1091165W, editions: 'A manual of the steam engine and other prime movers', 1859, publisher 'R. Griffin', by William John Macquorn Rankine (C675 R4); the text was not read; the place of publication is not in the record and is stated from the title-page tradition of the publisher, so it is not verified here",
+            "evidence": "Open Library work OL1091165W, editions: 'A manual of the steam engine and other prime movers', 1859, publisher 'R. Griffin', by William John Macquorn Rankine (C675 R4); the text was not read",
             "date": "2026-12-14"
           }
         }
