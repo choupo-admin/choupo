@@ -1187,8 +1187,11 @@ Witness: `tutorials/steady/rotating/compressor03_staged_design`, and `ammonia02_
 <!-- END GENERATED unit-acceptance compressor -->
 
 ### `turbine`
-Mirror of compressor.  `W_shaft` is NEGATIVE (energy out).  Same
-operation block.  A wet-gas expansion that crosses its dew point is priced on its
+Mirror of compressor.  `eta` plus EXACTLY ONE of `W_shaft` (NEGATIVE, energy out; the
+discharge pressure is the result) or `P_out` (the shaft work is the result: a local
+closed-form inversion, isentropic state at (P_out, s_in), h_out = h_in - eta (h_in - h_s); the
+pump's grammar; both, neither, or P_out >= P_in refused by name).  Witness
+`rankine05_condensing_cycle` (0.1 bar, quality 0.8899, anchored to the steam tables).  A wet-gas expansion that crosses its dew point is priced on its
 equilibrium phases and published two-phase, announced once (C493).
 A two-phase discharge whose liquid MASS fraction (moisture) exceeds
 `operation { maxExhaustMoisture 0.12; }` (dimensionless, default 0.12, the

@@ -41,6 +41,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Heat exchange (heater, cooler, exchanger, condenser, pinch)
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
+- Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
 - Choosing a centrifugal pump (specific speed, expected efficiency, NPSH required ...)
 - Which compressor, and how far can I turn it down ...
 - A calculated size turned into a bought one (a declared ...)

@@ -280,12 +280,19 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
                                scalar w_real_per_mol,
                                scalar w_isen_per_mol,
                                bool   expansion,
-                               int    verbosity)
+                               int    verbosity,
+                               scalar P_out_given,
+                               scalar eta_given)
 {
     DischargeResult res;
 
-    const scalar h_out_isen_target = h_in + w_isen_per_mol;
-    const scalar h_out_real_target = h_in + w_real_per_mol;
+    //  With `P_out_given` > 0 the discharge pressure is the SPECIFICATION and
+    //  the work is the result (a turbine's `P_out`): no outer Newton, one
+    //  closed-form pass -- isentropic state at (P_out, s_in), then
+    //  h_out = h_in - eta (h_in - h_s), the real state at (P_out, h_out).
+    const bool pressureGiven = P_out_given > 0.0;
+    scalar h_out_isen_target = h_in + w_isen_per_mol;
+    scalar h_out_real_target = h_in + w_real_per_mol;
 
     // Initial guess for P_out via the cold ideal-gas relation.
     const scalar Cp_in = thermo.Cp_ig(T_in, y);
@@ -411,7 +418,27 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
                       << std::setw(17) << tr.f << "\n";
     };
 
-    auto r = solver::newton1D(outerResidual, outerDeriv, P_out_guess0, oo);
+    solver::NRResult r;
+    if (pressureGiven)
+    {
+        scalar h_s = 0.0;
+        if (door)
+            h_s = doorState(flashState::SpecPair::PS, P_out_given, s_in,
+                            T_isen_warm).H;
+        else
+        {
+            T_isen_warm = solveT_for_S(thermo, s_in, P_out_given, y,
+                                       T_isen_warm);
+            h_s = outletH(thermo, T_isen_warm, P_out_given, y);
+        }
+        h_out_isen_target = h_s;
+        h_out_real_target = h_in + eta_given * (h_s - h_in);
+        res.W_real_per_mol = h_out_real_target - h_in;
+        r.x = P_out_given;
+        r.converged = true;
+    }
+    else
+        r = solver::newton1D(outerResidual, outerDeriv, P_out_guess0, oo);
     if (!r.converged) return res;     // converged stays false
 
     res.P_out      = r.x;

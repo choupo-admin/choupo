@@ -37122,7 +37122,9 @@ with $\Delta H_{\mathrm{ads},i}$ from the pair's isotherm record.  The cooling d
 
 \begin{whatyoulllearn}
 A compressor, turbine or pump is specified by the \emph{work} you put
-on its shaft and its efficiency --- never by the outlet pressure.  That
+on its shaft and its efficiency --- not by the outlet pressure (a pump, and
+a turbine whose condenser pressure is the plant's given, may take
+\code{P\_out}: Section~\ref{sec:turbine-pout}).  That
 is the credo for rotating gear (Chapter~\ref{ch:op-is-equipment}): you
 furnish $W_{\text{shaft}}$ and $\eta$, the pressure \emph{emerges}.
 This chapter shows how the discharge state is found from an isentropic
@@ -37159,6 +37161,28 @@ The real discharge temperature then follows from the first law,
 $h(T_{\text{out}}, P_{\text{out}}) = h_{\text{in}} + w_{\text{real}}$
 --- the lost work reappears as heat, so $T_{\text{out}} >
 T_{\text{out,isen}}$.
+
+\subsection{A turbine on its outlet pressure}\label{sec:turbine-pout}
+
+A turbine may instead be specified by $\eta$ and \code{P\_out}, exactly one of
+\code{W\_shaft} or \code{P\_out} (both, neither, or $P_{\text{out}} \ge P_{\text{in}}$
+are refused by name, the pump's grammar).  The inversion is local and closed
+form, with no outer Newton, no \code{DesignSpec}: the isentropic state is
+$(P_{\text{out}}, s_{\text{in}})$ with enthalpy $h_s$, and
+\begin{equation}
+  h_{\text{out}} = h_{\text{in}} - \eta\,(h_{\text{in}} - h_s), \qquad
+  \dot W_{\text{shaft}} = \dot n\,(h_{\text{out}} - h_{\text{in}}) < 0 ,
+\end{equation}
+the real discharge being the state $(P_{\text{out}}, h_{\text{out}})$, on the same
+state-inversion door as the legacy branch (pairs $PS$ then $PH$;
+\file{src/unitOperations/rotating/IsentropicCore.cpp}, \code{solveDischarge}
+with \code{P\_out\_given}).  A pure fluid exhausting inside the dome lands on the
+saturation plateau with its quality by the lever rule.  Validity: a vapour
+inlet, an exhaust that is not fully liquid.  Witness
+\code{steady/power/rankine05\_condensing\_cycle}: steam at 80~bar and 500~$^\circ$C
+expanded to 0.1~bar with $\eta=0.85$ gives $-19.435$~kW, quality $0.8899$; the
+steam tables (IAPWS-IF97, Wagner and Kruse 1998) give $h_s = 2129.4$,
+$h_{\text{out}} = 2319.9$~kJ/kg, $x = 0.8896$ and $-19.45$~kW at 0.018015~kg/s.
 
 \subsection{Why a nested Newton (compressor / turbine)}
 

@@ -14294,6 +14294,52 @@ rankine03\_wet\_exhaust's turbine, followed by a phaseChanger that takes the exh
 \goldmore{28}
 \end{tutgolden}
 
+\clearpage
+\tutentry{rankine05\_condensing\_cycle}{tutorials/steady/power/rankine05\_condensing\_cycle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (feedPump) at (49.3,-0.0) {\textbf{feedPump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (boiler) at (52.2,-0.0) {\textbf{boiler}\\[-1pt]{\tiny boiler}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (steamTurbine) at (55.1,-0.0) {\textbf{steamTurbine}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny condenser}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (feedPump.south) node[midway, below, font=\tiny] {condensate};
+  \draw[->] (feedPump) -- (boiler) node[midway, above, font=\tiny] {feedwater};
+  \draw[->] (boiler) -- (steamTurbine) node[midway, above, font=\tiny] {superheatedSteam};
+  \draw[->] (steamTurbine) -- (condenser) node[midway, above, font=\tiny] {wetExhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing IF97 Rankine cycle: the turbine specified by its condenser pressure P\_out (W\_shaft is the result)}
+\begin{tutnarrative}
+a condensing Rankine cycle, the turbine on P\_out
+
+[feedPump] -$\to$ [boiler] -$\to$ [steamTurbine] -$\to$ [condenser] --+ \textasciicircum{} | +---------------------- condensate <--------------------+
+
+The textbook specification: the condenser pressure is what the plant owner fixes (0.1 bar, cooling water at \textasciitilde{}30 degC), so the TURBINE is written with `P\_out` and `eta`, and the shaft work is its RESULT. The turbine is the local closed-form inversion of the pump's grammar: s\_in $\to$ h\_s(P\_out, s\_in) ; h\_out = h\_in - eta (h\_in - h\_s) ; W\_shaft = n (h\_out - h\_in), exhaust (P\_out, h\_out) on the dome. Steam at 80 bar / 500 degC expands to 0.1 bar with eta 0.85 and exhausts WET (quality 0.89, 11 \% moisture, below the 12 \% erosion advisory).
+
+Hand anchor: IAPWS-IF97 / the steam tables (Wagner \& Kruse 1998; IAPWS R7-97(2012)) at the cycle's states, in `expected` (rows marked anchor): inlet h 3399.5 kJ/kg, s 6.7240 kJ/(kg K); at 10 kPa sf 0.6492, sfg 7.4996, hf 191.81, hfg 2392.1 $\to$ x\_s 0.8100, h\_s 2129.4, h\_out 2319.9 kJ/kg, exhaust quality 0.8896. Same loop as rankine02\_water, which specifies W\_shaft instead and lets the back-pressure fall out.
+
+\end{tutnarrative}
+\tutreadme{rankine02\_water's loop (pump, boiler, turbine, condenser; pure water on IAPWS-IF97, 80 bar / 773.15 K, pump eta 0.80) with the turbine written the way the plant owner states it: P\_out 0.1 bar; eta 0.85;. The condenser pressure is the specification and the shaft work is the result, a local closed-form inversion (no DesignSpec, no outer loop): the isentropic state at (P\_out, s\_in), h\_out = h\_in - eta (h\_in - h\_s), the exhaust at (P\_out, h\_out). W\_shaft and P\_out together, or neither, are refused by name.}
+\tutreadme{$\ast$ turbine shaft work -19.435 kW extracted, exhaust quality 0.8899, 11 \% moisture (below the 12 \% advisory) $\ast$ boiler duty 57.602 kW, condenser duty -38.349 kW, pump 0.182 kW $\ast$ thermal efficiency (19.435 - 0.182)/57.602 = 33.4 \%; mass and energy residual 0}
+\tutreadme{m = 3.6 kmol/h = 0.018015 kg/s. Inlet (8 MPa, 500 degC): h = 3399.5 kJ/kg, s = 6.7240 kJ/(kg K). At 10 kPa: sf = 0.6492, sfg = 7.4996 kJ/(kg K), hf = 191.81, hfg = 2392.1 kJ/kg. x\_s = (6.7240 - 0.6492)/7.4996 = 0.8100, h\_s = 2129.4; h\_out = 3399.5 - 0.85 (3399.5 - 2129.4) = 2319.9 kJ/kg; x = 0.8896. W = 0.018015 (2319.9 - 3399.5) = -19.45 kW (engine -19.435, 0.08 \%); Q\_condenser = 0.018015 (191.81 - 2319.9) = -38.34 kW (engine -38.349, 0.02 \%). Source: Wagner and Kruse, Properties of Water and Steam (Springer, 1998) / IAPWS-IF97 (IAPWS R7-97(2012)). The three anchor rows of expected carry these hand values; steam-table values are read from the tables, not the engine.}
+\begin{tutgolden}
+\goldrow{kpi}{boiler}{T\_out}{773.15}
+\goldrow{kpi}{boiler}{vf\_out}{1}
+\goldrow{kpi}{boiler}{Tsat}{568.159121229}
+\goldrow{kpi}{boiler}{Q\_kW}{57.602427855}
+\goldrow{kpi}{condenser}{vf\_out}{0}
+\goldrow{kpi}{condenser}{Tsat}{318.957548207}
+\goldrow{kpi}{condenser}{Q\_kW}{-38.3491545023}
+\goldrow{kpi}{steamTurbine}{P\_out}{10000}
+\goldrow{kpi}{steamTurbine}{W\_gen\_kW}{19.4350442968}
+\goldrow{stream}{superheatedSteam}{vf}{1}
+\goldrow{stream}{condensate}{vf}{0}
+\goldrow{utility}{boiler}{heating.-.unserved}{1}
+\goldrow{utility}{condenser}{cooling.coolingWater.duty\_kW}{-38.3491545023}
+\goldrow{utility}{condenser}{cooling.coolingWater.T}{318.957548207}
+\goldmore{65}
+\end{tutgolden}
+
 \subsection{reactors}
 \grouptheory{reactors}
 \clearpage

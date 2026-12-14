@@ -2,14 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/turbine.schema.json",
   "title": "turbine operation",
-  "description": "Gas-phase turbine (expander). Given the shaft power (negative, work extracted) and isentropic efficiency, the discharge pressure, discharge temperature and expansion ratio follow from the energy balance.",
+  "description": "Gas-phase turbine (expander). Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).",
   "type": "object",
   "properties": {
     "W_shaft": {
       "type": "number",
       "exclusiveMaximum": 0,
       "title": "Shaft power (extracted)",
-      "description": "Mechanical power extracted from the gas (negative).",
+      "description": "Mechanical power extracted from the gas (negative). One of W_shaft / P_out fixes the machine; with W_shaft the discharge pressure is the result.",
       "unit": "W"
     },
     "eta": {
@@ -19,6 +19,13 @@
       "title": "Isentropic efficiency",
       "description": "Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust.",
       "unit": "-"
+    },
+    "P_out": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Discharge pressure",
+      "description": "Specify the outlet pressure instead of the power (below the inlet pressure); the shaft work follows from the isentropic state at (P_out, s_in) and eta.",
+      "unit": "Pa"
     },
     "maxExhaustMoisture": {
       "type": "number",
@@ -30,6 +37,10 @@
       "unit": "-"
     }
   },
-  "required": ["W_shaft", "eta"],
+  "required": ["eta"],
+  "oneOf": [
+    { "required": ["W_shaft"], "not": { "required": ["P_out"] } },
+    { "required": ["P_out"], "not": { "required": ["W_shaft"] } }
+  ],
   "additionalProperties": false
 }
