@@ -1732,8 +1732,8 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "uf-virtual-lab", level: "core", blurb: "Ultrafiltration bench: tables, plateau and optimum concentration.", label: "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)).",
-    theory: "sec:uf-gel-plateau",
+    teaches: "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
+    theory: "sec:uf-batch-plant",
   },
   {
     id: "batch-membrane", level: "core", blurb: "Concentration and diafiltration of a UF/NF batch: closed forms and engine.", label: "Batch membrane filtration (UF/NF)",
