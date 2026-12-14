@@ -37,19 +37,35 @@ operations
     {
         name   dome;
         type   steamTables;
-        saturation { from 0.01 degC; to 373.9 degC; n 120; }
+        saturation
+        {
+            from 0.01 degC;
+            to   373.9 degC;
+            n    120;
+        }
         output { file saturation.csv; }
     }
     {
         name   boiler;
         type   steamTables;
-        isobar { P 80 bar; from 40 degC; to 620 degC; n 117; }
+        isobar
+        {
+            P    80 bar;          // the page of rankine-cycle moves it to the boiler pressure of its run
+            from 40 degC;
+            to   620 degC;
+            n    117;
+        }
         output { file isobar.csv; }
     }
     {
         name   plateau;
         type   steamTables;
-        saturation { from 568.159121 K; to 568.159122 K; n 2; }
+        saturation
+        {
+            from 568.159121 K;    // the page of rankine-cycle moves the pair to the saturation temperature of its run
+            to   568.159122 K;
+            n    2;
+        }
         output { file plateau.csv; }
     }
 )
