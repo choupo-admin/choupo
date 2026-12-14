@@ -37,9 +37,10 @@ const cycleCase = {
   ] },
 } as unknown as CaseFiles;
 
-export function fixture(name: string): RunResult {
-  const fx = JSON.parse(readFileSync(join(REPO, "gui", "tests", "fixtures", `c675_${name}.json`), "utf-8")) as
-    { exit: number; result?: unknown; files: Record<string, string> };
+type FixtureObject = { exit: number; result?: unknown; files: Record<string, string> };
+
+/** A recorded run object (a fixture file's content, or one corner of c675_corners.json) as the page's RunResult. */
+export function runFromRecord(name: string, fx: FixtureObject): RunResult {
   expect(fx.exit, `fixture ${name}: the engine run exited 0`).toBe(0);
   const log = `<<<Choupo:result-begin>>>\n${JSON.stringify(fx.result)}\n<<<Choupo:result-end>>>`;
   const ex = extractStructured(log, name === "dome" ? ({ thermoPackage: {}, controlDict: {} } as CaseFiles) : cycleCase);
@@ -48,3 +49,16 @@ export function fixture(name: string): RunResult {
   return { status: "done", log: "", ...ex, reportFiles, csvFiles } as unknown as RunResult;
 }
 
+export function fixture(name: string): RunResult {
+  const fx = JSON.parse(readFileSync(join(REPO, "gui", "tests", "fixtures", `c675_${name}.json`), "utf-8")) as FixtureObject;
+  return runFromRecord(name, fx);
+}
+
+export interface Corner { knobs: Record<string, number>; exit: number; result?: unknown; files: Record<string, string> }
+
+/** The 2^5 corners of the knob domain, recorded natively (c675_corners.json). */
+export function corners(): { Tsat: Record<string, number>; runs: { knobs: Record<string, number>; run: RunResult }[] } {
+  const c = JSON.parse(readFileSync(join(REPO, "gui", "tests", "fixtures", "c675_corners.json"), "utf-8")) as
+    { Tsat: Record<string, number>; corners: Corner[] };
+  return { Tsat: c.Tsat, runs: c.corners.map((k, i) => ({ knobs: k.knobs, run: runFromRecord(`corner${i}`, k) })) };
+}
