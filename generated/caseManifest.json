@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2056,
+  "cases": 2057,
   "witnesses": 16,
   "validationOp": 8,
   "anchored": 45
@@ -26285,6 +26285,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/steam/steam04_rankine_dome": {
+   "application": "choupoProps",
+   "ops": [
+    "steamTables"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/bubble01_reaction_mass_boiling_point": {
    "application": "choupoProps",
    "ops": [
@@ -35316,6 +35330,7 @@
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
+    "tutorials/props/steam/steam04_rankine_dome",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -39306,6 +39321,7 @@
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
+    "tutorials/props/steam/steam04_rankine_dome",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -42083,7 +42099,8 @@
    ],
    "steamTables": [
     "tutorials/props/steam/steam01_if97_verification",
-    "tutorials/props/steam/steam03_if97_region3"
+    "tutorials/props/steam/steam03_if97_region3",
+    "tutorials/props/steam/steam04_rankine_dome"
    ],
    "table": [
     "tutorials/props/estimate/estimate_acetone",

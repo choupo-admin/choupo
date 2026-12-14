@@ -852,6 +852,22 @@ solved with a constant heat capacity beside a live run of \code{steady/thermo/ai
 multiple-choice questions.  Theory: Section~\ref{sec:thermo-system-balances}.
 \declaredanchor{sec:thermo-system-balances}
 
+\subsection*{Electricity from heat: the steam cycle \quad(\code{tool=rankine-cycle})}\label{sec:edu-rankine-cycle}
+A handbook chapter on the steam power plant (C675), in the Pure substances and cycles branch of Thermodynamics.  It starts from the plant,
+not from the diagram: the four devices (boiler, turbine with its generator, condenser, pump) in a closed loop, drawn as a schematic with the
+engine's temperature, pressure and vapour fraction on each numbered state; the energy balance of each device, with its residual; the balance of
+the cycle (the four duties and works sum to zero, beside the engine's own plant-boundary line), the thermal efficiency and the back-work ratio,
+and a bar of the heat received split into net work and heat rejected; why heat must be rejected, by the entropy account of the second-law ledger
+and three efficiencies in one table (Carnot between the extreme temperatures, Carnot at the mean temperature of heat addition, the engine's
+cycle, and a row with an assumed furnace and river); then the cycle on the temperature-entropy diagram, drawn on the saturation dome and the
+80~bar boiler isobar of \code{props/steam/steam04\_rankine\_dome} with the isentropic exhaust 4s beside the real one, and on the enthalpy-entropy
+diagram.  Everything is a live run of \code{steady/power/rankine05\_condensing\_cycle}; the page's own arithmetic (specific values, sums,
+efficiencies, Carnot numbers) is marked and each repeated number has one function.  Four open problems (a warm summer, two upgrades, the reversible
+cycle, higher pressure) re-run the cycle with their own knob values, each with a folded worked solution.  The knobs (boiler pressure, steam
+temperature, condenser pressure, the two efficiencies) and the predictions are the next slice; reheat and regeneration are named, not modelled.
+Theory: Section~\ref{sec:rankine-cycle}.
+\declaredanchor{sec:rankine-cycle}
+
 \subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
 The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
 parts: the apparatus drawn from the numbers of a run, a prediction typed first (one number; never locked, never graded, never stored; the
