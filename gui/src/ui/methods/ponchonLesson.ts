@@ -98,7 +98,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "liquids.  The textbook diagram is built from liquid heat capacities above a reference "
       + "temperature and the heat of solution, with the pure liquids at the reference temperature as "
       + "datum.  The datum differs by a constant for each component and cancels in every construction: "
-      + "each is a component balance and an energy balance written together, and a constant per "
+      + "each is a {@component-balance|component balance} and an energy balance written together, and a constant per "
       + "component drops out of the pair.  The heat of solution is a real difference between the two "
       + "diagrams.  The enthalpy difference "
       + "between the two ends of a tie line, \\(\\lambda\\), is the heat of vaporisation of the pure "

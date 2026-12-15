@@ -225,7 +225,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
 \text{dead time} & \exp(-\theta s) & \lvert G \rvert = 1 & \text{slope } 0 \quad \angle G = -\omega\theta
 \end{array}`,
     where: [
-      { sym: "K", means: "the steady-state gain of the process, the final change of the output per unit sustained change of the input" },
+      { sym: "K", means: "the {@steady-state|steady-state} gain of the process, the final change of the output per unit sustained change of the input" },
       { sym: "\\theta", means: "dead time, a pure delay", unit: "s" },
     ],
     note: "The phase of a dead time, \\(-\\omega\\theta\\), is linear in \\(\\omega\\) and passes "

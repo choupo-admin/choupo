@@ -24438,6 +24438,32 @@ The GUI draws these artefacts and never recomputes them: the engine
 owns the physics; the browser owns the pixels.
 
 % ---------------------------------------------------------------------
+\subsection{A process problem: boundary, streams, specifications and closure}\label{sec:process-formulation}
+
+A process problem is posed on a closed \emph{system boundary}.  Every stream $s$ that crosses it is fixed by the molar flow of each of
+the $N_c$ components and by two intensive variables, the temperature and the pressure: $N_c + 2$ numbers.  At \emph{steady state} nothing
+accumulates inside the boundary, and the balance of any extensive quantity is in $=$ out $+$ generation.  For component $i$ without a
+reaction, and for the atoms of an element $e$ (with $a_{ie}$ atoms of $e$ in one molecule of $i$), which hold with or without one:
+\begin{equation}\label{eq:pf-balances}
+\sum_{s\in\mathrm{in}} \dot n_{i,s} = \sum_{s\in\mathrm{out}} \dot n_{i,s},
+\qquad
+\sum_{s\in\mathrm{in}} \sum_i a_{ie}\,\dot n_{i,s} = \sum_{s\in\mathrm{out}} \sum_i a_{ie}\,\dot n_{i,s}.
+\end{equation}
+The energy balance of the same boundary, with no shaft work, is $\sum_\mathrm{in}\dot H_s + \dot Q = \sum_\mathrm{out}\dot H_s$.  The
+problem is \emph{posed} when the independent equations are as many as the unknowns.  For a tank without reaction, split or duty, with $S$
+feeds and one outlet, the variables are $(S+1)(N_c+2)$, the equations are the $N_c$ component balances, the energy balance and the
+pressure rule of the unit, $N_c + 2$ in all, and the numbers to be specified are
+\begin{equation}\label{eq:pf-count}
+N_\mathrm{spec} = N_\mathrm{var} - N_\mathrm{eq} = (S+1)(N_c+2) - (N_c+2) = S\,(N_c+2),
+\end{equation}
+exactly the feeds.  This count of specifications is not the count of the phase rule, which gives the intensive variables that can be
+changed independently while the phases of one equilibrium state coexist.  The \emph{balance closure} of a solved problem is the quantity
+out over the quantity in, in per cent, for the total mass, each component, each element and the energy; the engine writes it in
+\code{reports/balances/} for every steady run (Section~\ref{ch:balances}).  A closure of 100\,\% shows that the unknowns satisfy the equations
+they were solved from, not that the equations are the right ones.  The liquid mixture of the worked case is ideal, so its heat of mixing is
+zero and the outlet temperature is slightly cooler than the real one.  Implementation: the mixer (\file{src/unitOperations/mixer/Mixer.cpp}),
+the balance reports (\file{src/reporting/BalanceMath.H}).  Chapter: \code{tool=process-formulation} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]

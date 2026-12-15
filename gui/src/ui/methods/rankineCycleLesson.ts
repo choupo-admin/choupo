@@ -114,7 +114,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Why heat must be rejected",
     body: "The first law allows the whole of the heat to become work.  The second law does not.  The working "
-      + "fluid returns to state 1 after each turn, so in steady state the entropy it receives with the heat "
+      + "fluid returns to state 1 after each turn, so in {@steady-state|steady state} the entropy it receives with the heat "
       + "and the entropy generated inside the devices must all leave, and the only exit is the heat at the "
       + "cold end.  The engine's ledger prices each duty at a temperature of the unit's own streams, the "
       + "hottest for a heat received and the coldest for a heat rejected: the boiler heat at the steam "

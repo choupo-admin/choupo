@@ -343,7 +343,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "Module and the atoms of the feed",
-    body: "The element balances of a reformer fed methane, CO2, oxygen, steam and hydrogen give the module "
+    body: "The {@element-balance|element balances} of a reformer fed methane, CO2, oxygen, steam and hydrogen give the module "
       + "directly, and the steam cancels.  The shift moves H2/CO and cannot move the module: it adds one "
       + "hydrogen and one CO2 to the numerator and exchanges one CO for one CO2 in the denominator.  Once the "
       + "methane is converted, the module of any of these gases is fixed by what was fed and not by the "

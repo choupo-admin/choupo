@@ -488,9 +488,9 @@ describe("Diagnosis: the page", () => {
     const open = h.indexOf("data-handbook-opening"), table = h.indexOf("data-verdict-table");
     expect(open).toBeGreaterThan(0);
     expect(table).toBeGreaterThan(open);
-    expect(table).toBeLessThan(h.indexOf("Each row of the table is one steady-state run"));
+    expect(table).toBeLessThan(h.indexOf("Each row of the table is one"));
     expect(h.indexOf(AIR_KNOB.label)).toBeGreaterThan(table);   // its control stands with it
-    expect(h.indexOf(AIR_KNOB.label)).toBeLessThan(h.indexOf("Each row of the table is one steady-state run"));
+    expect(h.indexOf(AIR_KNOB.label)).toBeLessThan(h.indexOf("Each row of the table is one"));
     expect(h).toContain("data-opening-number");
   });
   it("carries no coaching chrome: no lead box, no anchor tags, no numbered steps, no prediction", () => {

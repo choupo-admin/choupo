@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 69,
-  "linkCount": 480,
-  "chapterCount": 114,
+  "conceptCount": 76,
+  "linkCount": 534,
+  "chapterCount": 119,
   "concepts": [
     {
       "id": "vapour-pressure",
@@ -942,6 +942,326 @@
       ]
     },
     {
+      "id": "system-boundary",
+      "name": "System boundary",
+      "terms": [
+        "system boundary",
+        "system boundaries"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "boundary-and-streams",
+      "title": "Boundary and streams",
+      "linkedFrom": []
+    },
+    {
+      "id": "stream-specification",
+      "name": "Stream specification",
+      "terms": [
+        "stream specification",
+        "stream specifications"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "stream-variables-and-the-basis",
+      "title": "Stream variables and the basis",
+      "linkedFrom": []
+    },
+    {
+      "id": "basis-of-calculation",
+      "name": "Basis of calculation",
+      "terms": [
+        "basis of calculation",
+        "calculation basis"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "stream-variables-and-the-basis",
+      "title": "Stream variables and the basis",
+      "linkedFrom": []
+    },
+    {
+      "id": "steady-state",
+      "name": "Steady state",
+      "terms": [
+        "steady state",
+        "steady-state",
+        "steady operation"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "balances-at-steady-state",
+      "title": "Balances at steady state",
+      "linkedFrom": [
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
+          "marks": 1
+        },
+        {
+          "tool": "drying-balance",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-operation",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "loop-placement",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "fluidised-beds",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "column-control",
+          "marks": 1
+        },
+        {
+          "tool": "bode",
+          "marks": 1
+        },
+        {
+          "tool": "data-reconciliation",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "component-balance",
+      "name": "Component balance",
+      "terms": [
+        "component balance",
+        "component balances",
+        "species balance",
+        "species balances"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "balances-at-steady-state",
+      "title": "Balances at steady state",
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "data-reconciliation",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "element-balance",
+      "name": "Element balance",
+      "terms": [
+        "element balance",
+        "element balances",
+        "atom balance",
+        "atom balances"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "balances-at-steady-state",
+      "title": "Balances at steady state",
+      "linkedFrom": [
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "balance-closure",
+      "name": "Balance closure",
+      "terms": [
+        "balance closure",
+        "closure of the balance",
+        "closure of the balances",
+        "closure of a balance"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "closure-of-a-solved-problem",
+      "title": "Closure of a solved problem",
+      "linkedFrom": []
+    },
+    {
       "id": "degrees-of-freedom",
       "name": "Degrees of freedom",
       "terms": [
@@ -960,6 +1280,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "process-formulation",
           "marks": 1
         },
         {
@@ -2955,6 +3279,17 @@
       ]
     },
     {
+      "tool": "rankine-cycle",
+      "label": "rankine-cycle",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Why heat must be rejected"
+        }
+      ]
+    },
+    {
       "tool": "thermo-experiments",
       "label": "thermo-experiments",
       "homes": 0,
@@ -3384,6 +3719,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "component-balance",
+          "in": "Saturated-liquid and saturated-vapour enthalpy"
+        },
+        {
           "concept": "azeotrope",
           "in": "Tie lines"
         },
@@ -3398,6 +3737,10 @@
       "label": "claus-gibbs",
       "homes": 0,
       "marks": [
+        {
+          "concept": "element-balance",
+          "in": "Sulfur recovery: the Claus reactions"
+        },
         {
           "concept": "fugacity",
           "in": "Gibbs-energy minimisation with element balances"
@@ -3496,6 +3839,14 @@
           "in": "x-y diagram of a binary flash"
         },
         {
+          "concept": "steady-state",
+          "in": "Flash balance and operating line"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Flash balance and operating line"
+        },
+        {
           "concept": "fugacity",
           "in": "K-values"
         },
@@ -3526,10 +3877,29 @@
       ]
     },
     {
+      "tool": "process-formulation",
+      "label": "Process formulation",
+      "homes": 7,
+      "marks": [
+        {
+          "concept": "degrees-of-freedom",
+          "in": "Unknowns, equations and specifications"
+        }
+      ]
+    },
+    {
       "tool": "column-system",
       "label": "The column as a system",
       "homes": 1,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Products and the overall balances"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Products and the overall balances"
+        },
         {
           "concept": "bubble-point",
           "in": "Reflux and the condenser"
@@ -3541,6 +3911,17 @@
         {
           "concept": "composition-pinch",
           "in": "Balance on a section: the operating line"
+        }
+      ]
+    },
+    {
+      "tool": "glass-column",
+      "label": "glass-column",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "A steady state, animated"
         }
       ]
     },
@@ -3811,6 +4192,10 @@
           "in": "Relative volatility"
         },
         {
+          "concept": "component-balance",
+          "in": "Distribution of the non-key components"
+        },
+        {
           "concept": "dew-point",
           "in": "Product temperatures and duties"
         }
@@ -3862,6 +4247,10 @@
           "in": "Rate-based model of a packed segment"
         },
         {
+          "concept": "component-balance",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
           "concept": "newton-method",
           "in": "Rate-based model of a packed segment"
         },
@@ -3883,6 +4272,10 @@
         {
           "concept": "wet-bulb-temperature",
           "in": "Heat requirement"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Vapour into a condenser under vacuum"
         }
       ]
     },
@@ -3975,6 +4368,10 @@
         {
           "concept": "operating-line",
           "in": "The stirred tank: the operating line and the isotherm"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Regeneration and the cycle"
         }
       ]
     },
@@ -4029,6 +4426,10 @@
         {
           "concept": "relative-volatility",
           "in": "HETP and its relation to the height of a transfer unit"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Packed column of the engine"
         }
       ]
     },
@@ -4037,6 +4438,10 @@
       "label": "Mass-transfer coefficients",
       "homes": 6,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Two-film model of the interfacial flux"
+        },
         {
           "concept": "vant-hoff-equation",
           "in": "Henry's law constants"
@@ -4110,6 +4515,10 @@
       "label": "Heat transfer between two streams",
       "homes": 1,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Energy balance of each stream"
+        },
         {
           "concept": "log-mean-difference",
           "in": "Integrated forms: log-mean difference and effectiveness"
@@ -4223,6 +4632,10 @@
         {
           "concept": "degrees-of-freedom",
           "in": "Control degrees of freedom"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Steady-state gain matrix"
         }
       ]
     },
@@ -4389,6 +4802,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "steady-state",
+          "in": "Reduction of a fast variable"
+        },
+        {
           "concept": "time-constant",
           "in": "Two tanks in series: size of the error"
         },
@@ -4462,6 +4879,10 @@
         {
           "concept": "overall-mass-transfer-coefficient",
           "in": "Enthalpy driving force"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Assumptions of Merkel's method as implemented"
         }
       ]
     },
@@ -4493,6 +4914,10 @@
         {
           "concept": "newton-method",
           "in": "Reflux policies"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Ideal stages and quasi-steady column"
         }
       ]
     },
@@ -4565,6 +4990,10 @@
           "in": "Feasible products and the material balance"
         },
         {
+          "concept": "steady-state",
+          "in": "Feasible products and the material balance"
+        },
+        {
           "concept": "newton-method",
           "in": "Reflux ratio and number of stages"
         },
@@ -4601,6 +5030,10 @@
       "marks": [
         {
           "concept": "operating-line",
+          "in": "Optimum feed stage on the McCabe-Thiele diagram"
+        },
+        {
+          "concept": "component-balance",
           "in": "Optimum feed stage on the McCabe-Thiele diagram"
         },
         {
@@ -4655,6 +5088,10 @@
           "in": "Network material balance"
         },
         {
+          "concept": "steady-state",
+          "in": "Network material balance"
+        },
+        {
           "concept": "fenske-equation",
           "in": "Shortcut sizing"
         },
@@ -4678,6 +5115,10 @@
           "in": "Continuous stirred-tank reactor"
         },
         {
+          "concept": "steady-state",
+          "in": "Continuous stirred-tank reactor"
+        },
+        {
           "concept": "arrhenius-law",
           "in": "Example: one reaction in a stirred tank and in a tube"
         }
@@ -4688,6 +5129,10 @@
       "label": "levenspiel",
       "homes": 0,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Perfectly mixed tank"
+        },
         {
           "concept": "newton-method",
           "in": "Perfectly mixed tank"
@@ -4751,6 +5196,10 @@
           "in": "Equilibrium by Gibbs-energy minimisation"
         },
         {
+          "concept": "element-balance",
+          "in": "Equilibrium by Gibbs-energy minimisation"
+        },
+        {
           "concept": "lagrange-multiplier",
           "in": "Equilibrium by Gibbs-energy minimisation"
         },
@@ -4801,6 +5250,10 @@
           "in": "Reference pressure and pressure correction"
         },
         {
+          "concept": "element-balance",
+          "in": "Zero of enthalpy"
+        },
+        {
           "concept": "kirchhoff-relation",
           "in": "Standard reaction enthalpy at 298.15 K and at the process temperature"
         },
@@ -4819,10 +5272,29 @@
       ]
     },
     {
+      "tool": "limiting-reactant",
+      "label": "limiting-reactant",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Plant balance and the fresh-feed ratio"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Reactor-inlet ratio of a loop with a purge"
+        }
+      ]
+    },
+    {
       "tool": "equilibrium-landscapes",
       "label": "equilibrium-landscapes",
       "homes": 0,
       "marks": [
+        {
+          "concept": "element-balance",
+          "in": "Equilibrium composition by Gibbs minimisation"
+        },
         {
           "concept": "vant-hoff-equation",
           "in": "Effect of temperature and pressure on the equilibrium"
@@ -4859,6 +5331,10 @@
           "in": "Species list and reaction list"
         },
         {
+          "concept": "element-balance",
+          "in": "Independent reactions and the complete set"
+        },
+        {
           "concept": "vant-hoff-equation",
           "in": "Approach temperature of a declared reaction"
         },
@@ -4886,6 +5362,10 @@
           "in": "Equilibrium of steam reforming: effect of temperature and pressure"
         },
         {
+          "concept": "element-balance",
+          "in": "Module and the atoms of the feed"
+        },
+        {
           "concept": "langmuir-isotherm",
           "in": "Gas cleaning: sulfur, CO2 and the last impurities"
         },
@@ -4904,6 +5384,10 @@
       "label": "vanheerden",
       "homes": 0,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Steady-state energy balance as two curves"
+        },
         {
           "concept": "arrhenius-law",
           "in": "Heat generation and heat removal"
@@ -4927,6 +5411,10 @@
       "label": "why-did-it-not-dry",
       "homes": 0,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Four dryers and their limits"
+        },
         {
           "concept": "wet-bulb-temperature",
           "in": "Four dryers and their limits"
@@ -4973,6 +5461,10 @@
         {
           "concept": "lewis-number",
           "in": "Wet-bulb temperature at Lewis factor one"
+        },
+        {
+          "concept": "element-balance",
+          "in": "Latent load and the energy ledger"
         }
       ]
     },
@@ -5023,6 +5515,10 @@
         {
           "concept": "biot-number",
           "in": "Intraparticle resistance and the Biot number"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Solid-phase linear driving force: the engine's batch adsorber"
         }
       ]
     },
@@ -5059,12 +5555,20 @@
           "in": "Adsorption isotherm"
         },
         {
+          "concept": "element-balance",
+          "in": "Constant-velocity closure"
+        },
+        {
           "concept": "ergun-equation",
           "in": "Constant-velocity closure"
         },
         {
           "concept": "mass-transfer-coefficient",
           "in": "Transport coefficients"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Single loading step from a clean bed"
         }
       ]
     },
@@ -5122,6 +5626,10 @@
         {
           "concept": "reynolds-number",
           "in": "Minimum fluidisation velocity"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Fixed beds below minimum fluidisation"
         }
       ]
     },
@@ -5130,6 +5638,14 @@
       "label": "membrane-separation",
       "homes": 0,
       "marks": [
+        {
+          "concept": "steady-state",
+          "in": "The system: one feed, two products"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Recovery, stage cut and rejection"
+        },
         {
           "concept": "vapour-pressure",
           "in": "Flux, permeance and driving force"
@@ -5156,6 +5672,21 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Flux, pressure and the plateau"
+        },
+        {
+          "concept": "steady-state",
+          "in": "What the model leaves out"
+        }
+      ]
+    },
+    {
+      "tool": "batch-membrane",
+      "label": "batch-membrane",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "State variables of a batch membrane run"
         }
       ]
     },
@@ -5164,6 +5695,10 @@
       "label": "hunter-nash",
       "homes": 0,
       "marks": [
+        {
+          "concept": "component-balance",
+          "in": "Lever rule and the mixing point"
+        },
         {
           "concept": "newton-method",
           "in": "Binodal curve and tie lines"
@@ -5215,6 +5750,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "steady-state",
+          "in": "Interaction of the composition loops"
+        },
+        {
           "concept": "azeotrope",
           "in": "Choice of the temperature-sensing tray"
         },
@@ -5232,7 +5771,12 @@
       "tool": "bode",
       "label": "Frequency response (Bode diagram)",
       "homes": 1,
-      "marks": []
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Gain, integrator and dead time"
+        }
+      ]
     },
     {
       "tool": "data-reconciliation",
@@ -5240,8 +5784,16 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "steady-state",
+          "in": "Balance constraints"
+        },
+        {
           "concept": "lagrange-multiplier",
           "in": "Closed form and balance multipliers"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Linear mass balances"
         }
       ]
     },
@@ -5316,6 +5868,10 @@
           "in": "Fixed-point form of a recycle"
         },
         {
+          "concept": "steady-state",
+          "in": "The tear vector"
+        },
+        {
           "concept": "jacobian",
           "in": "Coupling and the cost of Newton's Jacobian"
         }
@@ -5356,6 +5912,10 @@
         {
           "concept": "jacobian",
           "in": "Inertia of the step system and the stiffness correction"
+        },
+        {
+          "concept": "element-balance",
+          "in": "Multipliers and element potentials of the Gibbs reactor"
         }
       ]
     },
@@ -5391,6 +5951,10 @@
       "label": "element-potential",
       "homes": 0,
       "marks": [
+        {
+          "concept": "element-balance",
+          "in": "Unknowns of the element-potential method"
+        },
         {
           "concept": "lagrange-multiplier",
           "in": "Unknowns of the element-potential method"
@@ -5448,6 +6012,14 @@
         {
           "concept": "newton-method",
           "in": "Newton trace of a unit"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Newton trace of a unit"
+        },
+        {
+          "concept": "element-balance",
+          "in": "Balances and the two end blocks"
         },
         {
           "concept": "vapour-pressure",
@@ -5521,6 +6093,10 @@
         {
           "concept": "fugacity",
           "in": "Equilibrium conversion"
+        },
+        {
+          "concept": "element-balance",
+          "in": "Composition at the minimum of Gibbs energy"
         }
       ]
     },

@@ -65,7 +65,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "in the ratio one to one consumes oxygen in the proportion one half of a mole per mole of "
       + "\\(\\mathrm{H_2S}\\) fed, so the air rate is the single manipulated variable of the furnace.  The sulfur "
       + "vapour is a mixture of molecules \\(\\mathrm{S}_x\\) from \\(\\mathrm{S}_2\\) to \\(\\mathrm{S}_8\\) "
-      + "whose proportions depend on temperature.  The atom balance closes for any \\(x\\), since \\(3/x\\) "
+      + "whose proportions depend on temperature.  The {@element-balance|atom balance} closes for any \\(x\\), since \\(3/x\\) "
       + "moles of \\(\\mathrm{S}_x\\) carry three moles of sulfur atoms, but the mole count does not: it changes "
       + "the flow of every stream downstream.  A hand calculation therefore fixes \\(x\\) by assumption and "
       + "fixes it again at each temperature of the plant.  In the case the acid gas is 90 mol % hydrogen "

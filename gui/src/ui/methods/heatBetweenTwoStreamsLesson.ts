@@ -59,7 +59,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Energy balance of each stream",
-    body: "Each stream is a system with one inlet and one outlet.  At steady state, with no shaft work and "
+    body: "Each stream is a system with one inlet and one outlet.  At {@steady-state|steady state}, with no shaft work and "
       + "negligible changes of kinetic and potential energy, the heat a stream exchanges is the change of "
       + "its enthalpy flow.  With no loss to the surroundings the heat that leaves the hot stream is the "
       + "heat that enters the cold stream: one duty \\(Q\\), written twice.  The balance holds whatever "

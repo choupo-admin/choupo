@@ -73,7 +73,7 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
       + "the stripping line before it, is shorter than the step the other line allows, so the "
       + "largest separation for a given number of stages is obtained when the staircase changes "
       + "line at the step that crosses the intersection. The engine's simultaneous column "
-      + "(DistillationColumn.cpp, model simultaneous) solves the component balances and the "
+      + "(DistillationColumn.cpp, model simultaneous) solves the {@component-balance|component balances} and the "
       + "equilibrium relations of every stage with these constant flows. It adds the liquid part "
       + "of the feed, \\(qF\\), to the liquid of stage \\(N_F\\), so the liquid leaving the feed "
       + "stage is already on the stripping line: in the engine's count the optimum feed stage is "

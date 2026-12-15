@@ -92,7 +92,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
     ],
     derivation: [
       { step: "Stationarity of the Lagrangian of the minimisation, with one multiplier π_j (the element "
-          + "potential, dimensionless, in units of RT) per element balance.",
+          + "potential, dimensionless, in units of RT) per {@element-balance|element balance}.",
         eq: String.raw`\frac{\mu_i}{RT} = \sum_j a_{ji}\,\pi_j` },
       { step: "Ideal-gas outlet: the chemical potential of species i inserted.",
         eq: String.raw`\ln\frac{y_i P}{P_0} = \sum_j a_{ji}\,\pi_j - \frac{g^\circ_i}{RT}` },

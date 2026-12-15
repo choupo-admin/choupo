@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 140,
+      "chapterCount": 141,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -27,6 +27,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "process-formulation",
+          "label": "Process formulation",
+          "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
+          "href": "/app/?workspace=methods&tool=process-formulation"
         },
         {
           "tool": "thermodynamic-system",
@@ -900,19 +906,20 @@
       ],
       "line": "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
       "intro": null,
-      "entry": null,
+      "entry": "process-formulation",
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
-      "toWrite": [
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "process-formulation",
-          "title": "Entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet)",
-          "backlog": null
+          "tool": "process-formulation",
+          "label": "Process formulation",
+          "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
+          "href": "/app/?workspace=methods&tool=process-formulation"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4578,6 +4585,12 @@
       "referencedFrom": [
         "phase-equilibrium"
       ]
+    },
+    {
+      "id": "process-formulation",
+      "home": "balances",
+      "family": null,
+      "referencedFrom": []
     },
     {
       "id": "column-system",

@@ -95,7 +95,7 @@ r_\mathrm{in} = \frac{F_B^\mathrm{in}}{F_A^\mathrm{in}}`,
   {
     n: 2,
     title: "Plant balance and the fresh-feed ratio",
-    body: "The balance is drawn around the whole plant, not around the reactor.  At steady state nothing "
+    body: "The balance is drawn around the whole plant, not around the reactor.  At {@steady-state|steady state} nothing "
       + "accumulates, so every mole of A that enters either reacts or leaves in a loss stream (a purge, a gas "
       + "dissolved in the product, a vent), and likewise for B.  The reaction consumes them in the stoichiometric "
       + "proportion.  The fresh ratio is therefore the stoichiometric ratio plus a correction for whatever leaves "
@@ -130,7 +130,7 @@ r_\mathrm{f} &= \frac{\nu\,\xi + L_B}{\xi + L_A}
     body: "The simplest loop that shows the effect consists of a reactor converting a fraction \\(X\\) of the A "
       + "that enters it, a separator that removes the product completely, and a purge that discards a fraction "
       + "\\(p\\) of the unreacted gas, A and B alike, before the rest is recycled.  The fresh-feed ratio is written "
-      + "as the stoichiometric one with a small relative excess \\(\\varepsilon\\).  The component balances around "
+      + "as the stoichiometric one with a small relative excess \\(\\varepsilon\\).  The {@component-balance|component balances} around "
       + "the mixing point close in two lines, and the inlet ratio follows in closed form.  The error "
       + "\\(\\varepsilon\\) of the fresh ratio is divided by \\(p\\): a purge is kept small because it discards "
       + "reactant, so a fresh-feed error of one part in ten thousand becomes a large change in the reactor-inlet "

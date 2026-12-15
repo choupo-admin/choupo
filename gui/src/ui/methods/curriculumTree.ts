@@ -108,9 +108,10 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "balances", title: "1. Process formulation and balances",
       line: "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
+      entry: "process-formulation",
       accent: "Modelling & scale-up",
       children: [
-        { toWrite: "process-formulation", title: "Entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet)" },
+        { tool: "process-formulation", label: "Process formulation", why: "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet." },
         {
           id: "balance-equations", title: "Mass, species, element and energy balances",
           children: [

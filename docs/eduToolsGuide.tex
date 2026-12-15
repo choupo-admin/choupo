@@ -475,6 +475,21 @@ Absorption and extraction is read as one family of four chapters, in the order o
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
+\subsection*{Process formulation \quad(\code{tool=process-formulation})}\label{sec:edu-process-formulation}
+The entry chapter of the branch \emph{Process formulation and balances}, written as a handbook chapter.  It starts before any equation, at
+a drawing: a closed boundary round one tank with two feeds and one outlet, and the three streams that cross it, each fixed by the flow of
+every component and two variables.  Sections, each titled by its subject: the boundary and the streams; the stream variables and the basis
+of calculation; the balances at steady state, total, per component and per element; the energy balance of the same boundary; the count of
+unknowns, equations and specifications that says whether the problem is posed, with two live refusals of damaged copies of the case (the
+file of the outlet deleted, the temperature of a feed deleted); the closure of a solved problem; and the variants (accumulation, reaction,
+recycle, several units, a separation) with the chapter that treats each.  The worked example is a live run of
+\code{steady/flowsheets/tank01\_two\_feeds}: the engine's flows, temperatures, enthalpy flows and three balance reports, with every sum,
+difference and count as page arithmetic.  The liquid of the case is an ideal mixture, so its heat of mixing is zero; the chapter says so.
+Three open problems on new states (two feeds on a new basis, a count with a redundant specification, a closure that fails on one
+component) close the chapter, each with its worked solution folded apart; it has no multiple-choice questions.  Theory:
+Section~\ref{sec:process-formulation}.
+\declaredanchor{sec:process-formulation}
+
 \subsection*{Two phases in counter-current contact \quad(\code{tool=phase-contact})}\label{sec:edu-phase-contact}
 The first chapter of the Absorption and extraction family, written as a handbook chapter.  It starts at the system, before any method: two
 phases that do not mix flow in opposite directions and a solute passes from the feed phase to the solvent phase, as in an absorber, a stripper

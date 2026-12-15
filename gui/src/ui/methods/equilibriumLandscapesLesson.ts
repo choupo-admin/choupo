@@ -52,7 +52,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
     title: "Equilibrium composition by Gibbs minimisation",
     body: "The property operation gibbsMap (GibbsMapOp.cpp) takes a list of species with their atom counts, a "
       + "feed, a temperature grid and a pressure grid, and at every cell of the grid minimises the Gibbs "
-      + "energy of the mixture subject to the element balances.  The solution is the element-potential "
+      + "energy of the mixture subject to the {@element-balance|element balances}.  The solution is the element-potential "
       + "kernel (ElementPotential.cpp) on an ideal-gas mixture.  One row per cell is written to a CSV file "
       + "with the approach used, a converged flag, the metric and the gas mole fraction of every species.  "
       + "The metric is one of two quantities: the gas-phase mole fraction \\(y_p\\) of a product, or the "

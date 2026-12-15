@@ -90,7 +90,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Four dryers and their limits",
-    body: "Each row of the table is one steady-state run of the engine: a hygroscopic solid (sugar) in a "
+    body: "Each row of the table is one {@steady-state|steady-state} run of the engine: a hygroscopic solid (sugar) in a "
       + "solid dryer with ample air; the same dryer with one eighth of the air; a non-hygroscopic crystal "
       + "carrying free water in an evaporative dryer short of gas; and a coarse spray in a short chamber.  "
       + "A fifth row is the first dryer at the air flow set in the control beside the table.  Columns: the "

@@ -157,7 +157,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     title: "The tear vector",
     body: "A process stream carries a total flow, a composition, a temperature, a pressure and a phase "
       + "split.  The phase split follows from a flash and is not torn.  The pressure is torn: a loop "
-      + "whose units change the pressure has a steady state only if the pressure that returns equals "
+      + "whose units change the pressure has a {@steady-state|steady state} only if the pressure that returns equals "
       + "the pressure handed in.  The Wegstein branch of the engine packs, per torn stream, the total "
       + "flow, every mole fraction, the temperature and the pressure in bar.  That is one number more "
       + "than the stream has independent content, because the fractions sum to one; the unpacking step "

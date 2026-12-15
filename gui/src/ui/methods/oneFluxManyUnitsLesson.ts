@@ -54,7 +54,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     title: "Two-film model of the interfacial flux",
     body: "The two-film model places the whole resistance to transfer between a gas and a liquid in two "
       + "stagnant films, one on each side of the interface, and takes the two phases to be in equilibrium at "
-      + "the interface. At steady state the flux of the solute A through the gas film equals its flux through "
+      + "the interface. At {@steady-state|steady state} the flux of the solute A through the gas film equals its flux through "
       + "the liquid film, N_A = k_y (y_b − y_i) = k_x (x_i − x_b) (Treybal, Eqs. 5.1-5.9, pp. 108-110). On "
       + "the x-y diagram the bulk compositions are one point, (x_b, y_b), and the interface is a point of the "
       + "equilibrium curve. Dividing the two expressions of the flux gives (y_b − y_i)/(x_b − x_i) = "

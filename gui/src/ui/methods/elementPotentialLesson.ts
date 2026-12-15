@@ -94,7 +94,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Unknowns of the element-potential method",
     body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimises the Gibbs "
-      + "energy under the atom balances (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
+      + "energy under the {@element-balance|atom balances} (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
       + "to each element balance turns the condition on every species into a statement about the multipliers, and "
       + "that statement can be solved for the amount of the species.  The engine therefore moves the multipliers "
       + "and \\(\\ln N\\), never the amounts: the water-gas shift reactor of the figure carries four species over "

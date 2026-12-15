@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 69 concepts, each with one home section, and 480 links to them from the prose of 114 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 76 concepts, each with one home section, and 534 links to them from the prose of 119 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -22,7 +22,14 @@ There are 69 concepts, each with one home section, and 480 links to them from th
 | K-value (`k-value`) | K-values | `flash-operating-line`: K-values (`step=k-values`) | 14 chapters |
 | Bubble point (`bubble-point`) | - | `flash-operating-line`: Bubble point and dew point (`step=bubble-point-and-dew-point`) | 17 chapters |
 | Dew point (`dew-point`) | - | `flash-operating-line`: Bubble point and dew point (`step=bubble-point-and-dew-point`) | 5 chapters |
-| Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `column-system`: Degrees of freedom and the specifications (`step=degrees-of-freedom-and-the-specifications`) | 7 chapters |
+| System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 0 chapters |
+| Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 0 chapters |
+| Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 0 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 28 chapters |
+| Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 13 chapters |
+| Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 12 chapters |
+| Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 0 chapters |
+| Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `column-system`: Degrees of freedom and the specifications (`step=degrees-of-freedom-and-the-specifications`) | 8 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 8 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 11 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |

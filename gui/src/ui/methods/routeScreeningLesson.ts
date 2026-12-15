@@ -268,7 +268,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "n_{\\mathrm{CH_4}}", means: "the amount of methane fed", unit: "mol" },
     ],
     note: "In the engine. gibbsReactor (src/unitOperations/reactor/GibbsReactor.cpp) minimises \\(G\\) over the species the case lists, with the "
-      + "element balances C, H and O, and prints the multipliers \\(\\lambda_k\\) (KPI lambda_C, lambda_H, lambda_O). The package is the ideal gas of "
+      + "{@element-balance|element balances} C, H and O, and prints the multipliers \\(\\lambda_k\\) (KPI lambda_C, lambda_H, lambda_O). The package is the ideal gas of "
       + "the witness. Validity. The result is the thermodynamic limit of the listed species; a species the case does not list (carbon, ethane, formaldehyde) is not offered to the minimum.",
   },
   {

@@ -61,7 +61,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
     title: "The system: one feed, two products",
     body: "The system is the membrane module with its feed channel and its permeate channel.  One stream "
       + "enters, the feed, and two leave, the retentate along the feed channel and the permeate through the "
-      + "barrier.  At steady state nothing accumulates, so the mass flow of the feed equals the sum of the "
+      + "barrier.  At {@steady-state|steady state} nothing accumulates, so the mass flow of the feed equals the sum of the "
       + "mass flows of the two outlets, and so does the mass flow of every component that is neither "
       + "created nor consumed, which includes every component of a physical separation.  These balances "
       + "hold without any model of the barrier: they are the check that a measured or a computed split "
@@ -97,7 +97,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "is not a number that can be used.  Recovery and rejection are not independent of the retentate: "
       + "with a given rejection, a higher recovery leaves the retained component in less retentate, and "
       + "the retentate concentration rises with it.  The concentration of the retentate follows from the "
-      + "component balance, for outlets of equal density.",
+      + "{@component-balance|component balance}, for outlets of equal density.",
     formula: String.raw`R_\mathrm{obs} = 1 - \frac{c_P}{c_F}`,
     derivation: [
       { step: "Recovery and stage cut are the permeate fraction of the feed, by volume or by moles.",

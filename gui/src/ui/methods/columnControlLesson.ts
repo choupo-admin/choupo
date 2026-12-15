@@ -129,7 +129,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
     body: "The two handles are not independent inputs to independent halves of the "
       + "equipment.  An increase of reflux purifies the top and changes the bottom; an "
       + "increase of boilup acts from the other end.  Each loop is therefore a disturbance "
-      + "on the other, and a pairing that is acceptable on a steady-state balance can be "
+      + "on the other, and a pairing that is acceptable on a {@steady-state|steady-state balance} can be "
       + "hard to tune once both loops are closed.  The structures differ in the kind of "
       + "handle each loop uses: in LV both composition loops drive internal flows, in DV "
       + "the top loop drives a material-balance stream directly.  Whether that helps a given "
@@ -256,7 +256,7 @@ export const COLUMN_CONTROL_LIMITS: readonly {
 }[] = [
   {
     id: "no-dynamics",
-    title: "Steady state",
+    title: "No dynamics: the column is held at steady state",
     body: "A level that moves is an accumulation term and needs a dynamic column; Choupo's "
       + "dynamic tier is stirred vessels (the reactor, a tank with a level loop, a "
       + "quasi-steady wrapper) and a few reference plants, and no column of the corpus is "

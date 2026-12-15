@@ -405,7 +405,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "between species; and the rate is a linear driving force written in the solid, "
       + "\\(\\mathrm{d}q_i/\\mathrm{d}t = k_i (q_i^{*} - q_i)\\).  The state integrated is the "
       + "loading; the gas inventory is reconstructed at every evaluation from the constant "
-      + "total of each species, so the species balance closes by construction.  The rate "
+      + "total of each species, so the {@component-balance|species balance} closes by construction.  The rate "
       + "constant \\(k_i\\) is not computed from a diffusivity or a film coefficient: it is "
       + "declared in the case (`operation.kLDF`) with its basis, scope and source, and a "
       + "species with an isotherm must carry a declared rate constant for the run to start.  The "

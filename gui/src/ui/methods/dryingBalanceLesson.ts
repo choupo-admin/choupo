@@ -193,7 +193,7 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       + "temperature.  Humidity plays no part.  The chamber pressure \\(P\\) fixes the temperature of the "
       + "wet solid: free water evaporates at its saturation temperature at \\(P\\), 60 °C at 20 kPa and "
       + "46 °C at 10 kPa, so the pressure is chosen from the temperature the product tolerates.  The "
-      + "balance closes on the condenser: at steady state the condensate is the water removed, and the "
+      + "balance closes on the condenser: at {@steady-state|steady state} the condensate is the water removed, and the "
       + "condenser duty is its latent heat, with a small sensible term where the condensate is subcooled.  "
       + "The heat through the wall is the energy floor of the section Heat requirement, with \\(T_e\\) the "
       + "saturation temperature at \\(P\\), plus the losses of the casing.  The vacuum pump removes only "

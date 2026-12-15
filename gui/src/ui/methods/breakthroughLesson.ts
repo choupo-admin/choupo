@@ -404,7 +404,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
       + "velocity constant creates carrier at the rate of the net uptake.  The engine states "
       + "the amount.  It publishes the carrier created as the KPI carrier_fabricated_mol "
       + "and, relative to the total gas fed, as carrier_makeup_rel, and the campaign books "
-      + "it as a named inlet stream, carrierMakeUp, so that the mass and element balances of "
+      + "it as a named inlet stream, carrierMakeUp, so that the mass and {@element-balance|element balances} of "
       + "the run close.  The balance of the solute itself closes to round-off "
       + "(mass_closure).  The flow model ergun integrates every gas species, with the "
       + "pressure from the ideal-gas law on their sum and face velocities from the {@ergun-equation|Ergun} "
@@ -546,7 +546,7 @@ export const BREAKTHROUGH_LIMITS:
       + "strip, so its usable swing is smaller than q* and its service "
       + "breakthrough time is shorter than the one drawn from a clean bed. "
       + "The corpus carries the regeneration steps — a concentration-swing "
-      + "purge, a hot purge, cycling to a cyclic steady state — as separate "
+      + "purge, a hot purge, cycling to a cyclic {@steady-state|steady state} — as separate "
       + "cases; none of them is this plot.",
   },
 ];

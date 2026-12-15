@@ -390,7 +390,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "air is saturated.  (4) The specific heats are evaluated once and held constant: those of "
       + "the dry gas and of the vapour at the mean of the two inlet temperatures, that of the "
       + "liquid at the mean of the hot-water inlet temperature and a fixed 25 °C.  To these the "
-      + "formulation adds: one-dimensional counter-current flow at steady state, an overall "
+      + "formulation adds: one-dimensional counter-current flow at {@steady-state|steady state}, an overall "
       + "coefficient with the saturation enthalpy read at the bulk water temperature, ideal-gas "
       + "humid air, and a tower characteristic that is declared and not computed from a packing.",
     note: "Of the four, the second is the one with a published measure: the evaporation as a "

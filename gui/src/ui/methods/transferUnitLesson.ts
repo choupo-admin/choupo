@@ -333,7 +333,7 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
       + "\\(\\mathrm{d}y/\\mathrm{d}z = (y^* - y)/H_{OG}(z)\\) up the bed with \\(y = x\\) "
       + "on every cross-section, the operating line of total reflux.  The rate-based "
       + "bed (model rateBased) does not integrate that equation: in each segment it "
-      + "solves the component balances of the two bulk phases, the two film "
+      + "solves the {@component-balance|component balances} of the two bulk phases, the two film "
       + "equations, the interface equilibrium and the energy balances, with plug flow "
       + "in both phases.  Equimolar counter-diffusion is not imposed and the vapour "
       + "flow changes along the bed.  After convergence it publishes, per segment, "

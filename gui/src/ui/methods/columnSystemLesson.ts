@@ -55,10 +55,10 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Products and the overall balances",
-    body: "At steady state the moles that enter the boundary of the figure leave it, and so does each "
+    body: "At {@steady-state|steady state} the moles that enter the boundary of the figure leave it, and so does each "
       + "component.  A column with one feed and two products, without reaction, therefore obeys a total "
       + "balance and one balance per component.  Written on the feed \\(F\\), the distillate \\(D\\) and the "
-      + "bottoms \\(B\\), the component balances fix the split of the feed between the two products once "
+      + "bottoms \\(B\\), the {@component-balance|component balances} fix the split of the feed between the two products once "
       + "their compositions are known, and they do so before any equation of the stages is considered.  A "
       + "specification on the purity of both products is a specification on the flows: the column cannot "
       + "return a distillate of any flow with the purity chosen for it.  The recovery of a component in the "

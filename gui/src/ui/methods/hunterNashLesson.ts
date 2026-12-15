@@ -72,7 +72,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Lever rule and the mixing point",
     body: "The mixture of two streams lies on the straight line that joins them, because each "
-      + "component balance is linear in the flows.  For the feed \\(F\\) and the solvent \\(S\\) of an "
+      + "{@component-balance|component balance} is linear in the flows.  For the feed \\(F\\) and the solvent \\(S\\) of an "
       + "extractor the mixture is the mixing point \\(M\\); it divides the segment FS in inverse "
       + "proportion to the two flows, so it lies nearer the larger stream.  The same rule applies to "
       + "any stream that separates into two: the three points are collinear and the two arms are "

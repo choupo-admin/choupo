@@ -41,6 +41,7 @@ import {
   routeKey, signedAt, slopeAt, tallyOf, tallyWord, valueAt, type Curve,
 } from "../src/ui/methods/EquilibriumLandscapesTool.js";
 import { chapterSlug } from "../src/ui/methods/chapters.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import type { GibbsMapData } from "../src/ui/plotting/gibbsMapCsv.js";
 
@@ -76,7 +77,7 @@ describe("the equilibrium-landscapes chapter", () => {
   });
 
   it("opens on the Gibbs minimisation and the two permitted metrics, and names the ban", () => {
-    const t = all(1);
+    const t = stripConceptMarks(all(1));
     expect(t).toContain("minimises the Gibbs energy of the mixture subject to the element balances");
     expect(t).toContain("element-potential kernel");
     expect(t).toContain("mole fraction");

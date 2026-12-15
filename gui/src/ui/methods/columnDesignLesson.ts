@@ -95,7 +95,7 @@ F\,z &= D\,x_D + B\,x_B\\
       { sym: "x_B", means: "Mole fraction of the light key in the bottoms.",
         unit: "dimensionless" },
     ],
-    note: "Validity: steady state, one feed, two products, two components. For three "
+    note: "Validity: {@steady-state|steady state}, one feed, two products, two components. For three "
       + "components the same balance is drawn on a triangle and the regions are bounded by "
       + "distillation boundaries found from residue curves.",
     leadsTo: {

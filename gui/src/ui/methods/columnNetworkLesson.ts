@@ -205,7 +205,7 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
       { sym: "S", means: "Circulating solvent flow entering the extractive column's mixer "
           + "(the {@tear-stream|tear stream}'s flow).", unit: "kmol/h" },
       { sym: "S^{+}", means: "The same flow one pass of the loop later, the tear's new value; "
-          + "a steady state is a flow with S^{+} = S.", unit: "kmol/h" },
+          + "a {@steady-state|steady state} is a flow with S^{+} = S.", unit: "kmol/h" },
       { sym: "F", means: "Fresh ethanol-water feed to the extractive plant.", unit: "kmol/h" },
       { sym: "M", means: "Solvent make-up stream joining the recycle.", unit: "kmol/h" },
       { sym: "D_\\mathrm{E}", means: "Distillate rate of the extractive column (the ethanol "

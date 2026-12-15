@@ -5797,6 +5797,29 @@
           }
         }
       ]
+    },
+    "process-formulation": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "The steady-state balances of a flow system and the first law written on the same boundary, as the textbook states them; the bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to process-formulation, C747 P1, 2026-12-15: the catalogue record is what was checked; the chapters were not read for this page)",
+            "date": "2026-12-15"
+          }
+        },
+        {
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "A graduate textbook on the balances of open systems and on entropy generation; cited as the place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read (record carried to thermodynamic-system, C674, 2026-12-12)",
+            "date": "2026-12-05"
+          }
+        }
+      ]
     }
   }
 }

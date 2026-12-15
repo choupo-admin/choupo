@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -846,6 +846,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
+  },
+  //  C747 P1 (2026-12-15): the entry chapter of the branch "Process formulation and balances".
+  //  A tank with two feeds and one outlet, the case steady/flowsheets/tank01_two_feeds run live:
+  //  boundary, streams, basis, steady state, component and element balances, the energy
+  //  balance, the count of specifications and the closure of a solved problem.
+  {
+    id: "process-formulation", level: "core",
+    blurb: "Boundary, streams, basis, unknowns and specifications, and the closure of a balance.",
+    label: "Process formulation",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A process problem before any equation: the system boundary and the streams that cross it, the stream specification and the basis of calculation, steady state with the component and element balances, the energy balance of the same boundary, the count of unknowns, equations and specifications that says whether the problem is posed, and the closure of a solved problem; one tank with two feeds run live, the engine's stop on an absent outlet file and on an absent temperature, and three open problems on new states with worked solutions.",
+    theory: "sec:process-formulation",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

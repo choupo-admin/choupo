@@ -69,7 +69,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
       + "towards a root of g, \\(y = h(x)\\), provided that root is stable, \\(\\partial g/\\partial y < 0\\).  "
       + "Beyond the layer y follows x, so y is eliminated and x is integrated alone with \\(h(x)\\) in place of "
       + "y.  The reduced model neglects the layer, which is the source of its error; the error of the slow variable "
-      + "is of order \\(\\varepsilon\\) (Tikhonov's theorem; Segel and Slemrod, the quasi-steady-state "
+      + "is of order \\(\\varepsilon\\) (Tikhonov's theorem; Segel and Slemrod, the quasi-{@steady-state|steady-state} "
       + "assumption as a singular perturbation).  The reduction is exact only in the limit.  "
       + "Two forms occur in reaction engineering: a fast reversible step at equilibrium (the partial-equilibrium "
       + "assumption) and a fast-consumed intermediate at a steady state (the Bodenstein quasi-steady-state "

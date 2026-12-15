@@ -72,8 +72,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Flash balance and operating line",
-    body: "At steady state the feed equals the sum of the two products, in total and for each component.  "
-      + "Divided by the feed flow, the component balance is linear in \\(x\\) and \\(y\\): on the x-y "
+    body: "At {@steady-state|steady state} the feed equals the sum of the two products, in total and for each component.  "
+      + "Divided by the feed flow, the {@component-balance|component balance} is linear in \\(x\\) and \\(y\\): on the x-y "
       + "diagram it is a straight line, the operating line of the flash.  It passes through \\((z, z)\\) "
       + "for every vapour fraction, so it turns about the feed point on the diagonal, and its slope is "
       + "\\(-L/V = -(1-\\psi)/\\psi\\).  At \\(\\psi = 0\\) the line is vertical through \\(x = z\\); at "

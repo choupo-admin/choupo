@@ -273,7 +273,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "the two bulk compositions, the two interface compositions, the transfer rate of "
       + "each component, the temperatures of the bulk vapour, the bulk liquid and the "
       + "interface, and the two flows: 5n + 5 for n components, 15 for a binary. The "
-      + "equations are the component balances of each phase, the summations, the "
+      + "equations are the {@component-balance|component balances} of each phase, the summations, the "
       + "interface equilibrium with the K-values of the property package, one film "
       + "relation per phase (the first two relations below, each with a convective term "
       + "proportional to the total transfer rate), the energy balances of the two bulk "

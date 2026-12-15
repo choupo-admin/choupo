@@ -519,7 +519,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
       + "campaign energy balance as UNAVAILABLE rather than closing it with a term it cannot price.  "
       + "latentEnergy_kJ is the moisture evaporated times the latent heat at the wet bulb, for both "
       + "periods.  The evaporated moisture is booked as an outlet stream of the campaign, and the "
-      + "mass and element balances close with it.",
+      + "mass and {@element-balance|element balances} close with it.",
   },
 ];
 

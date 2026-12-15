@@ -339,7 +339,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "balances \\(\\sum_i a_{ei} n_i = b_e\\), and the objective is the Gibbs energy.  The Lagrangian condition for "
       + "species i, in units of RT, is \\(\\mu_i / RT + \\sum_e \\lambda_e a_{ei} = 0\\) in the optimiser's sign "
       + "convention.  The element-potential method writes the same condition as \\(\\mu_i / RT = \\sum_e \\pi_e a_{ei}\\), "
-      + "so the multiplier of an element balance is the element potential with the opposite sign.  The interior-point "
+      + "so the multiplier of an {@element-balance|element balance} is the element potential with the opposite sign.  The interior-point "
       + "run therefore delivers the element potentials as a by-product, and the engine uses \\(-\\lambda\\) as the "
       + "start of the finishing Newton step of the element-potential method.  Example 5 gives the iteration log of the "
       + "gibbs14 run (CO + 3 H2O at 350 K and 1 bar, `model interiorPoint;`) and the two sets of values.  The "

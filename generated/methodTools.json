@@ -421,6 +421,16 @@
       ]
     },
     {
+      "id": "balances",
+      "title": "1. Process formulation and balances",
+      "line": "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
+      "light": "#8a3fc0",
+      "dark": "#cd9cf0",
+      "tools": [
+        "process-formulation"
+      ]
+    },
+    {
       "id": "thermo",
       "title": "2. Thermodynamics",
       "line": "State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.",
@@ -1622,8 +1632,8 @@
       ]
     }
   ],
-  "liveTools": 140,
-  "registryTools": 140,
+  "liveTools": 141,
+  "registryTools": 141,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1977,6 +1987,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=flash-operating-line"
+    },
+    {
+      "id": "process-formulation",
+      "label": "Process formulation",
+      "blurb": "Boundary, streams, basis, unknowns and specifications, and the closure of a balance.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "A process problem before any equation: the system boundary and the streams that cross it, the stream specification and the basis of calculation, steady state with the component and element balances, the energy balance of the same boundary, the count of unknowns, equations and specifications that says whether the problem is posed, and the closure of a solved problem; one tank with two feeds run live, the engine's stop on an absent outlet file and on an absent temperature, and three open problems on new states with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=process-formulation"
     },
     {
       "id": "column-system",

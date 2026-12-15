@@ -198,8 +198,8 @@ N_\mathrm{min} &= \frac{\ln S}{\ln \alpha_\mathrm{LK}}
     title: "Distribution of the non-key components",
     body: "The Fenske equation holds for any pair of components.  Written for component i "
       + "and the heavy key over \\(N_\\mathrm{min}\\) stages, it gives the ratio of the "
-      + "component's flow in the distillate to its flow in the bottoms; with the component "
-      + "balance this fixes both flows.  The engine applies the relation to every component "
+      + "component's flow in the distillate to its flow in the bottoms; with the {@component-balance|component "
+      + "balance} this fixes both flows.  The engine applies the relation to every component "
       + "of the feed, the keys included (for the light key it returns the specified "
       + "recovery), and sums the results to obtain \\(D\\), \\(B\\) and the product "
       + "compositions.  A component much lighter than the light key has "

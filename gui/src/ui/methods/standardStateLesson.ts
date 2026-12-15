@@ -206,7 +206,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         eq: String.raw`\Delta_r H^\circ \;\to\; \Delta_r H^\circ + \sum_i \nu_i\, c_i` },
       { step: "The sum vanishes when the constants are built from a datum the reaction conserves.  The "
           + "elements are such a datum: with each species' constant written as the sum of its atoms' "
-          + "constants, the atom balance of the reaction makes the stoichiometric sum zero for every "
+          + "constants, the {@element-balance|atom balance} of the reaction makes the stoichiometric sum zero for every "
           + "reaction at once.",
         eq: String.raw`c_i = \sum_e n_{e,i}\, c_e \;\Rightarrow\; \sum_i \nu_i\, c_i = \sum_e c_e \sum_i \nu_i\, n_{e,i} = 0` },
       { step: "The formation convention is such a choice: every element in its reference phase is set "

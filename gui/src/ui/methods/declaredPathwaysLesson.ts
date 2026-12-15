@@ -127,8 +127,8 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
     where: [
       { sym: "R", means: "the number of independent reactions a species set admits" },
       { sym: "N", means: "the number of species in the list" },
-      { sym: "\\mathrm{rank}", means: "the rank of a matrix: here, the number of independent element "
-        + "balances" },
+      { sym: "\\mathrm{rank}", means: "the rank of a matrix: here, the number of independent {@element-balance|element "
+        + "balances}" },
     ],
   },
   {
