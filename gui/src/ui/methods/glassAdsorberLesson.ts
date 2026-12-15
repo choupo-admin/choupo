@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   The chapter "The glass adsorption column" as DATA (tool id `glass-adsorber`;
-  BACKLOG C705, slice A2: real mode).  NO RESULT NUMBER IS TYPED HERE: every
+  BACKLOG C705, slices A2, A3 and A5: real mode).  NO RESULT NUMBER IS TYPED HERE: every
   time, pressure and fraction on the page is read from the engine's run of
   batch/adsorber/batch31_glass_bed_packings by case/glassBed.ts.
 \*---------------------------------------------------------------------------*/
@@ -75,8 +75,9 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "of the particle, the crystal diffusion, the voidage of the extrudates and the three isotherms, which are "
       + "teaching data of a sample, not measurements of a real sample.  The extrudate is drawn as a cylinder of 1.6 by "
       + "3.2 mm; the engine knows a particle only as the sphere of equal volume and a sphericity, and integrates "
-      + "that.  Drawn for the eye: the colour of the adsorbent, the arrangement of the particles, the float of the "
-      + "rotameter, the room.",
+      + "that.  Drawn for the eye (illustrative): the colour and surface of the adsorbent, the arrangement of the particles, "
+      + "the height of the float in the rotameter, the tubing, the room, and the choice of downflow (the engine has "
+      + "no gravity, so the direction changes nothing in its numbers).",
   },
   {
     n: 5,
@@ -86,8 +87,8 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "second of the clock), Pause holds it, and the slider puts it anywhere.  Between two engine instants the "
       + "instruments show the straight line between the two, never a number the engine did not compute.  The "
       + "analyser and the chart recorder follow the cursor: the curve is drawn up to it.  With reduced motion "
-      + "requested the picture holds still at the cursor and Play is off; the slider still works.  Sound is off until its button is pressed: the hiss of the gas grows with the "
-      + "feed velocity over the full scale of the knob, and one blip sounds when the cursor passes the engine's "
+      + "requested the picture holds still at the cursor and Play is off; the slider still works.  Sound is off until its button is pressed: the level of the hiss is the "
+      + "feed velocity of the case over the full scale of the rotameter, and one blip sounds when the cursor passes the engine's "
       + "breakthrough time (a higher pitch for the second bed); the loudness follows the case, the timbre is "
       + "synthesised and illustrative.",
   },
@@ -150,8 +151,8 @@ export const GLASS_ADSORBER_PROBLEMS: readonly GlassProblem[] = [
   {
     n: 3, title: "Why the powder is not used in a bed",
     statement: "A powder of 0.2 mm gives the narrowest front of the packings of the page.  From its run, calculate "
-      + "its capacity used at breakthrough and its unused length, read its pressure drop over the 0.50 m, divide it "
-      + "by the length, and express it as a fraction of the outlet pressure.  Compare it with the 4 mm bed and "
+      + "its capacity used at breakthrough and its unused length, read its pressure drop (first cell centre to outlet), divide it "
+      + "by the bed length, and express it as a fraction of the outlet pressure.  Compare it with the 4 mm bed and "
       + "say what the gain in unused length costs.",
   },
 ];

@@ -50,7 +50,7 @@ export function glassProblemSolutions(runs: ProblemRuns): Readonly<Record<number
     3: {
       lines: [
         `Powder: t_5 = ${fmtSeconds(w.tBreakthrough_s)}, t_st = ${fmtSeconds(w.tStoichiometric_s)}; capacity used = ${fmtPercent(w.capacityUsed)}; L_UB = ${fmtMillimetres(w.lub_m)} (4 mm bed: ${fmtMillimetres(a.lub_m)}).`,
-        `Pressure drop over ${r2(L)} m: ${fmtPa(w.pressureDrop_Pa)}; per metre = ${fmtPa(w.pressureDrop_Pa / L)} per m.`,
+        `Pressure drop, first cell centre to outlet: ${fmtPa(w.pressureDrop_Pa)}; over the bed length of ${r2(L)} m = ${fmtPa(w.pressureDrop_Pa / L)} per m (the reading is half a cell short of the inlet face, so this is slightly low).`,
         `As a fraction of the outlet pressure (${r1(w.pOut_Pa / 1000)} kPa): ${fmtPercent(w.pressureDrop_Pa / w.pOut_Pa)}.`,
         `Against the 4 mm bed the powder gains ${r1(1000 * (a.lub_m - w.lub_m))} mm of unused length and costs ${r1(w.pressureDrop_Pa / a.pressureDrop_Pa)} times the pressure drop.`,
       ],
