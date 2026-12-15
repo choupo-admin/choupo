@@ -17,6 +17,9 @@
 //   E. salt-free H2O-MEA equals the engine's molecular NRTL with Table IV's taus (1e-12);
 //   F. single salt in water equals ENRTLSingleSalt (1:1 and 2:1), ln gamma+- and ln a_w (1e-10);
 //   G. Table V: K_mc = K_7a (1000/M_w) / gamma_MEA^inf = 0.03941 (40 C), 0.1802 (120 C).
+//   H. refined convention (Hessen et al. 2010): H1 the Y-live derivative vs a five-point FD
+//      (1e-8); H2 its x_w -> 1 reference: first-order approach and an independent ratio-10
+//      Richardson (1e-8 rel); H3 Euler; H4 d/dT; H5 single salt = Chen-Evans; H6 alpha refusal.
 // Printed: served minus exact, the differential Gibbs-Duhem residual of the served form, and
 // ln gamma*_CO2 under both conventions.
 
@@ -368,27 +371,50 @@ int main(int argc, char** argv)
             const ENRTLSolventState s = solvent(T, NS, true);
             std::vector<double> dN, inf, lr, lc;
             kr.refinedPieces(T, st.n, dN, inf);
-            // H1: the refined short-range derivative against central FD of n g_NRTL (Y live).
-            std::vector<double> fd(NS);
-            const double h = 1.0e-5;
-            for (int i = 0; i < NS; ++i)
+            // H1: the refined short-range derivative against a five-point central difference of
+            //     n g_NRTL (Y live).  The three-point stencil at h = 1e-5 missed by 1.7e-8: its error
+            //     scaled as h^2 (1.6e-4, 1.6e-6, 1.6e-8 at h = 1e-3, 1e-4, 1e-5), i.e. truncation,
+            //     not the 1e-12 species (n g_NRTL is polynomial-rational through n_i = 0).  Five
+            //     points at h = 1e-3: truncation O(h^4), measured 3e-7 .. 8e-11 at 1e-3, 2e-10 .. 2e-9
+            //     at 1e-4 (round-off floor); h = 1e-4 is used.
             {
-                std::vector<double> np = st.n, nm = st.n;
-                np[i] += h; nm[i] -= h;
-                fd[i] = (kr.terms(T, np, s).nrtl - kr.terms(T, nm, s).nrtl) / (2 * h);
+                const double h = 1.0e-4;
+                std::vector<double> fd(NS);
+                for (int i = 0; i < NS; ++i)
+                {
+                    auto f = [&](double d) { std::vector<double> m = st.n; m[i] += d; return kr.terms(T, m, s).nrtl; };
+                    fd[i] = (8.0 * (f(h) - f(-h)) - (f(2 * h) - f(-2 * h))) / (12.0 * h);
+                }
+                verdict(std::string("H1: refined d(n g_NRTL)/dn vs 5-point FD, ") + st.label, maxAbs(dN, fd), 1e-8);
             }
-            verdict(std::string("H1: refined d(n g_NRTL)/dn vs central FD, ") + st.label, maxAbs(dN, fd), 1e-8);
-            // H2: the reference is the x_w -> 1 limit: direct evaluation at delta = 1e-9.
+            // H2: the reference is the x_w -> 1 limit.  The derivative at n_w = 1, n_i = delta r_i
+            //     approaches it at FIRST order with slopes up to 2.4e4 (so a direct evaluation at
+            //     delta = 1e-9 is still 2e-5 away, and below 1e-10 round-off takes over).  Two checks
+            //     independent of the kernel's delta: (a) first order onto the kernel's limit,
+            //     log10[(f(1e-5) - L)/(f(1e-6) - L)] = 1; (b) an independent ratio-10 three-point
+            //     Richardson over delta = 1e-4, 1e-5, 1e-6 equals L (relative to max(1, |L|)).
             {
                 double sol = 0.0;
                 for (int i = 1; i < NS; ++i) sol += st.n[i];
-                std::vector<double> nl(NS), d2, i2;
-                nl[0] = 1.0;
-                for (int i = 1; i < NS; ++i) nl[i] = 1e-9 * st.n[i] / sol;
-                kr.refinedPieces(T, nl, d2, i2);
-                double e = 0.0;
-                for (int i = 1; i < NS; ++i) e = std::max(e, std::abs(d2[i] - inf[i]));
-                verdict(std::string("H2: refined reference vs derivative at delta 1e-9, ") + st.label, e, 1e-7);
+                auto at = [&](double d)
+                {
+                    std::vector<double> nl(NS), d2, i2;
+                    nl[0] = 1.0;
+                    for (int i = 1; i < NS; ++i) nl[i] = d * st.n[i] / sol;
+                    kr.refinedPieces(T, nl, d2, i2);
+                    return d2;
+                };
+                const std::vector<double> a = at(1e-4), b = at(1e-5), c = at(1e-6);
+                double order = 0.0, lim = 0.0;
+                for (int i = 1; i < NS; ++i)
+                {
+                    order = std::max(order, std::abs(std::log10(std::abs((b[i] - inf[i]) / (c[i] - inf[i]))) - 1.0));
+                    const double r1 = (10.0 * b[i] - a[i]) / 9.0, r2 = (10.0 * c[i] - b[i]) / 9.0;
+                    const double L = (100.0 * r2 - r1) / 99.0;
+                    lim = std::max(lim, std::abs(L - inf[i]) / std::max(1.0, std::abs(inf[i])));
+                }
+                verdict(std::string("H2a: x_w -> 1 approach is first order, |log10 ratio - 1|, ") + st.label, order, 1e-3);
+                verdict(std::string("H2b: reference vs ratio-10 Richardson (1e-4..1e-6) (rel), ") + st.label, lim, 1e-8);
             }
             // H3: Euler on the refined served gamma; H4: d(nG*/RT)/dT vs central FD (refined G*).
             kr.lnGammaServed(T, st.n, s, lr);
