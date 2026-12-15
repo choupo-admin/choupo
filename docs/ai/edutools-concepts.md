@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 66 concepts, each with one home section, and 468 links to them from the prose of 114 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 67 concepts, each with one home section, and 473 links to them from the prose of 114 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -13,6 +13,7 @@ There are 66 concepts, each with one home section, and 468 links to them from th
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 7 chapters |
 | Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 16 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 15 chapters |
+| COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 5 chapters |
 | Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 5 chapters |
 | NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 13 chapters |
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |

@@ -303,7 +303,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "property other than the one fitted (a heat of mixing computed from parameters fitted to bubble "
       + "temperatures is an extrapolation).  For a pair with parameters in none of the three, the fitted "
       + "models give the neutral value of the preceding section; a group-contribution model (UNIFAC), a "
-      + "surface-charge model (COSMO-SAC) or an {@equation-of-state|equation of state} with a predictive mixing rule then "
+      + "surface-charge model ({@cosmo-sac|COSMO-SAC}) or an {@equation-of-state|equation of state} with a predictive mixing rule then "
       + "supplies an estimate, at an accuracy below that of a fitted pair.",
   },
 ];
