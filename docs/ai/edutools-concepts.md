@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 38 concepts, each with one home section, and 371 links to them from the prose of 108 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 52 concepts, each with one home section, and 388 links to them from the prose of 110 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -25,15 +25,29 @@ There are 38 concepts, each with one home section, and 371 links to them from th
 | Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 14 chapters |
 | Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 3 chapters |
-| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 15 chapters |
+| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 16 chapters |
 | Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 5 chapters |
-| Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 0 chapters |
+| Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 1 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 1 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 1 chapters |
 | Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 8 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 6 chapters |
+| Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 1 chapters |
+| Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 1 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 1 chapters |
+| Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 1 chapters |
+| Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 1 chapters |
+| Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 1 chapters |
+| Péclet number (`peclet-number`) | Peclet number | `dimensionless-groups`: Péclet number: convection against diffusion (`step=peclet-number-convection-against-diffusion`) | 1 chapters |
+| Nusselt number (`nusselt-number`) | Nusselt numbers | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 1 chapters |
+| Sherwood number (`sherwood-number`) | - | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 1 chapters |
+| Stanton number (`stanton-number`) | - | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 1 chapters |
+| Chilton-Colburn analogy (`chilton-colburn-analogy`) | Chilton-Colburn, j-factor, j factor | `dimensionless-groups`: The analogy between heat and mass transfer (`step=the-analogy-between-heat-and-mass-transfer`) | 1 chapters |
+| Biot number (`biot-number`) | - | `dimensionless-groups`: Biot number: resistance inside against resistance outside (`step=biot-number-resistance-inside-against-resistance-outside`) | 1 chapters |
+| Damköhler number (`damkohler-number`) | Damkohler number | `dimensionless-groups`: Damköhler number: reaction against transport (`step=damkohler-number-reaction-against-transport`) | 1 chapters |
+| Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 1 chapters |
 | Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 6 chapters |
-| Lewis factor (`lewis-factor`) | - | `merkel`: Lewis factor (`step=limits/lewis-factor`) | 0 chapters |
+| Lewis factor (`lewis-factor`) | - | `merkel`: Lewis factor (`step=limits/lewis-factor`) | 1 chapters |
 | van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 15 chapters |
 | Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 12 chapters |
 | Langmuir isotherm (`langmuir-isotherm`) | Langmuir | `adsorption-isotherms`: Langmuir isotherm (`step=langmuir-isotherm`) | 7 chapters |
