@@ -184,9 +184,6 @@ TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd, bool e
             "(got '" + type + "') -- valve and bubble-cap trays carry different "
             "dry-tray and flooding correlations, and Choupo does not fake them");
     const int passes = static_cast<int>(hyd->lookupScalarOrDefault("passes", 1.0));
-    if (passes != 1 && !efficiencyReads)
-        throw std::runtime_error("TrayHydraulics: `passes " + std::to_string(passes) + "` is read only by the "
-            "computed tray efficiency (`efficiency { }`); the hydraulics have no multi-pass correlation");
     if (passes != 1 && passes != 2)
         throw std::runtime_error("TrayHydraulics: `passes` is 1 or 2 (got " + std::to_string(passes) + ")");
 
@@ -197,15 +194,31 @@ TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd, bool e
     {
         //  C734 S5 (review S2-6): per pass Z is declared, A_a is the tray's total, and the flow
         //  width is the mean of the side and centre weirs (Klemola & Ilme 1996, p. 4581).
+        //  C737 S1: each weir length is ONE weir; the downcomer areas are optional here (the
+        //  efficiency does not read them) and REQUIRED by the rating.
         geo.flowPathPerPass  = hyd->lookupScalar("flowPathLength",  Dims::length);
         geo.activeAreaTotal  = hyd->lookupScalar("activeArea",      Dims::area);
         geo.sideWeirLength   = hyd->lookupScalar("sideWeirLength",  Dims::length);
         geo.centreWeirLength = hyd->lookupScalar("centreWeirLength", Dims::length);
+        geo.sideDowncomerArea   = hyd->lookupScalarOrDefault("sideDowncomerArea",   0.0);
+        geo.centreDowncomerArea = hyd->lookupScalarOrDefault("centreDowncomerArea", 0.0);
         if (!(geo.flowPathPerPass > 0.0) || !(geo.activeAreaTotal > 0.0)
             || !(geo.sideWeirLength > 0.0) || !(geo.centreWeirLength > 0.0))
             throw std::runtime_error("TrayHydraulics: `passes 2` needs positive flowPathLength, activeArea, "
                 "sideWeirLength and centreWeirLength");
+        if (geo.sideDowncomerArea < 0.0 || geo.centreDowncomerArea < 0.0)
+            throw std::runtime_error("TrayHydraulics: sideDowncomerArea and centreDowncomerArea are "
+                "areas (m2) and cannot be negative");
+        if (!(hyd->lookupScalarOrDefault("diameter", 0.0) > 0.0))
+            throw std::runtime_error("TrayHydraulics: `passes 2` is RATED at a declared `diameter` "
+                "(the layout is in metres); DESIGN of a two-pass tray is not implemented");
     }
+    else if (hyd->found("sideDowncomerArea") || hyd->found("centreDowncomerArea"))
+        throw std::runtime_error("TrayHydraulics: sideDowncomerArea / centreDowncomerArea belong to "
+            "`passes 2`; a single-pass tray's downcomer is `downcomerAreaFraction`");
+    geo.downcomerClearance = hyd->lookupScalarOrDefault("downcomerClearance", 0.0);
+    if (hyd->found("downcomerClearance") && !(geo.downcomerClearance > 0.0))
+        throw std::runtime_error("TrayHydraulics: downcomerClearance must be positive (m)");
     geo.diameter       = hyd->lookupScalarOrDefault("diameter",        0.0);
     geo.traySpacing    = hyd->lookupScalarOrDefault("traySpacing",     0.50);
     geo.weirHeight     = hyd->lookupScalarOrDefault("weirHeight",      0.050);
@@ -258,6 +271,17 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
     Result res;
     res.designed = (geo.diameter <= 0.0);
     if (N < 3) return res;                      // no trays between the ends
+    if (geo.passes > 1)
+    {
+        if (!(geo.sideDowncomerArea > 0.0) || !(geo.centreDowncomerArea > 0.0))
+            throw std::runtime_error("TrayHydraulics: rating a `passes 2` tray needs `sideDowncomerArea` "
+                "(the SUM of the two side downcomers, m2) and `centreDowncomerArea` (the one centre "
+                "downcomer, m2) -- the downcomer backup and the net flooding area read them");
+        const scalar AT = 0.25 * constant::pi * geo.diameter * geo.diameter;
+        if (geo.activeAreaTotal + geo.sideDowncomerArea + geo.centreDowncomerArea > 1.02 * AT)
+            throw std::runtime_error("TrayHydraulics: active + side + centre downcomer areas exceed the "
+                "tower cross-section by more than 2 % -- the layout cannot fit in the declared diameter");
+    }
 
     //  C574: is stage j held as two liquids, with a usable lever fraction?
     const auto splitOn = [&](std::size_t j)
@@ -373,7 +397,9 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
                 " tauPower; } } }` (water, alcohols: NOT BrockBird) to the property dictionary -- it will not be guessed,"
                 " and a column block does not carry a property (C398 A4)");
 
-        s.F_LV  = (mL / mV) * std::sqrt(s.rhoV / s.rhoL);
+        //  Perry 9th p. 14-36: for multipass trays L/G is divided by the number of passes
+        //  (Kister 1992 Example 6.1 p. 347-348: "L (per pass)").  `passes 1` divides by 1.0, exact.
+        s.F_LV  = floodParameter(mL, mV, s.rhoL, s.rhoV, geo.passes);
         if (s.F_LV < 0.03) res.lowFlowParam = true;
 
         s.C_SB   = cSB_fair(TS_mm, s.F_LV);
@@ -386,7 +412,7 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         // Net area = tower area less ONE downcomer.  Invert for the diameter that
         // would put this tray exactly at `floodFraction` of its flood velocity.
         const scalar Anet = Qv / (geo.floodFraction * s.uFlood);
-        const scalar At   = Anet / (1.0 - geo.downcomerFrac);
+        const scalar At   = Anet / netFraction(geo);
         s.diameterRequired = std::sqrt(4.0 * At / constant::pi);
 
         requireFinite(s.sigma,            "the surface tension", s);
@@ -445,14 +471,14 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
 
     // ---- Pass 2: with a diameter, every head follows --------------------
     const scalar D    = res.diameter;
-    const scalar At   = 0.25 * constant::pi * D * D;
-    const scalar Ad   = geo.downcomerFrac * At;
-    const scalar Anet = At - Ad;
-    const scalar Aa   = At - 2.0 * Ad;                 // active (bubbling) area
-    const scalar Ah   = geo.holeAreaFrac * Aa;
-    const scalar lw   = geo.weirLengthFrac * D;        // m
-    // Sinnott's default: the apron clears the tray floor 10 mm below the weir.
-    const scalar hap  = std::max(geo.weirHeight - 0.010, 0.005);
+    const Layout lay  = layout(geo, D);      // the ONE home of the areas (C737 S1)
+    const scalar Anet = lay.Anet;
+    const scalar Aa   = lay.Aa;
+    const scalar Ah   = lay.Ah;
+    const scalar lw   = lay.lw;
+    const scalar Ad   = lay.Ad;
+    // Sinnott's default: the apron clears the tray floor 10 mm below the weir (or `downcomerClearance`).
+    const scalar hap  = lay.hap;
     const scalar Aap  = hap * lw;
     const scalar Am   = std::min(Aap, Ad);
     const scalar hbMax_mm = 0.5 * (geo.traySpacing + geo.weirHeight) * 1000.0;
@@ -482,38 +508,87 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         s.u_h = Qv / Ah;
         s.h_d = 51.0 * std::pow(s.u_h / geo.orificeCoeff, 2.0) * (s.rhoV / s.rhoL);
 
-        // Crest over the weir (Francis), and the residual head that stands in
-        // for aeration in this lineage.
-        s.h_ow = (mL > 0.0) ? 750.0 * std::pow(mL / (s.rhoL * lw), 2.0 / 3.0) : 0.0;
-        s.h_r  = 12.5e3 / s.rhoL;
-        s.h_t  = s.h_d + hw_mm + s.h_ow + s.h_r;
-        if (geo.bollesFair)
+        //  The tray's heads over ONE kind of outlet weir `lwK` carrying `mLw` kg/s (the whole liquid
+        //  of a single-pass tray; q/2 over each weir of a two-pass tray).  Crest over the weir
+        //  (Francis), and the residual head that stands in for aeration in this lineage -- or,
+        //  on the Bolles-Fair route, Perry's crest and aeration factor.
+        struct Heads { scalar h_ow, h_r, h_t, beta; };
+        const auto heads = [&](scalar mLw, scalar lwK)
         {
-            //  Perry 9th ed. p. 14-41/42: h_t = h_d + beta h_ds (14-100,
-            //  14-106), h_ds = h_w + h_ow (14-108, gradient dropped as the
-            //  text allows), h_ow = 664 (Q/L_w)^(2/3) (14-109), and the sieve
-            //  aeration factor beta = 0.0825 ln(Q/L_w) - 0.269 ln F_h + 1.679
-            //  (14-107), F_h the hole F-factor.  h_d stays the orifice
-            //  equation above (Perry 14-101 with K = 50.8/C_v^2 is the same
-            //  form).  No residual head: aeration replaces it.
-            const scalar QperLw = (mL > 0.0) ? mL / (s.rhoL * lw) : 0.0;  // m2/s
-            if (!(QperLw > 0.0))
-                throw std::runtime_error("TrayHydraulics: the Bolles-Fair route"
-                    " needs a liquid load on the weir");
-            const scalar Fh = s.u_h * std::sqrt(s.rhoV);
-            s.h_ow = 664.0 * std::pow(QperLw, 2.0 / 3.0);
-            s.beta = 0.0825 * std::log(QperLw) - 0.269 * std::log(Fh) + 1.679;
-            s.h_r  = 0.0;
-            s.h_t  = s.h_d + s.beta * (hw_mm + s.h_ow);
-        }
-        s.dP   = (s.h_t / 1000.0) * s.rhoL * g_acc;     // Pa
+            Heads h;
+            h.h_ow = TrayHydraulics::crestSinnott(mLw, s.rhoL, lwK);
+            h.h_r  = 12.5e3 / s.rhoL;
+            h.h_t  = s.h_d + hw_mm + h.h_ow + h.h_r;
+            h.beta = 0.0;
+            if (geo.bollesFair)
+            {
+                //  Perry 9th ed. p. 14-41/42: h_t = h_d + beta h_ds (14-100,
+                //  14-106), h_ds = h_w + h_ow (14-108, gradient dropped as the
+                //  text allows), h_ow = 664 (Q/L_w)^(2/3) (14-109), and the sieve
+                //  aeration factor beta = 0.0825 ln(Q/L_w) - 0.269 ln F_h + 1.679
+                //  (14-107), F_h the hole F-factor.  h_d stays the orifice
+                //  equation above (Perry 14-101 with K = 50.8/C_v^2 is the same
+                //  form).  No residual head: aeration replaces it.
+                const scalar QperLw = (mLw > 0.0) ? mLw / (s.rhoL * lwK) : 0.0;  // m2/s
+                if (!(QperLw > 0.0))
+                    throw std::runtime_error("TrayHydraulics: the Bolles-Fair route"
+                        " needs a liquid load on the weir");
+                const scalar Fh = s.u_h * std::sqrt(s.rhoV);
+                h.h_ow = 664.0 * std::pow(QperLw, 2.0 / 3.0);
+                h.beta = 0.0825 * std::log(QperLw) - 0.269 * std::log(Fh) + 1.679;
+                h.h_r  = 0.0;
+                h.h_t  = s.h_d + h.beta * (hw_mm + h.h_ow);
+            }
+            return h;
+        };
+        if (!lay.twoPass)
+        {
+            const Heads h = heads(mL, lw);
+            s.h_ow = h.h_ow;  s.h_r = h.h_r;  s.h_t = h.h_t;  s.beta = h.beta;
+            s.dP   = (s.h_t / 1000.0) * s.rhoL * g_acc;     // Pa
 
-        // Downcomer: the liquid backs up until it can push through the apron gap.
-        s.h_dc = (mL > 0.0) ? 166.0 * std::pow(mL / (s.rhoL * Am), 2.0) : 0.0;
-        s.h_b  = hw_mm + s.h_ow + s.h_t + s.h_dc;
-        s.h_bMax = hbMax_mm;
-        s.downcomerFloods = (s.h_b > hbMax_mm);
-        s.tResidence = (mL > 0.0) ? Ad * (s.h_b / 1000.0) * s.rhoL / mL : 0.0;
+            // Downcomer: the liquid backs up until it can push through the apron gap.
+            s.h_dc = TrayHydraulics::apronLoss(mL, s.rhoL, Am);
+            s.h_b  = hw_mm + s.h_ow + s.h_t + s.h_dc;
+            s.h_bMax = hbMax_mm;
+            s.downcomerFloods = (s.h_b > hbMax_mm);
+            s.tResidence = (mL > 0.0) ? Ad * (s.h_b / 1000.0) * s.rhoL / mL : 0.0;
+        }
+        else
+        {
+            //  TWO PASSES (C737 S1; Kister 1992 Example 6.1 pp. 337-352).  Two tray kinds alternate:
+            //  C-S (inlet at the centre, outlet over the two SIDE weirs) and S-C (inlet at the sides,
+            //  outlet over the two CENTRE weirs).  Every outlet weir and apron carries q/2.
+            const Heads hCS = heads(0.5 * mL, lay.lwSide);
+            const Heads hSC = heads(0.5 * mL, lay.lwCentre);
+            s.h_tCS = hCS.h_t;  s.h_tSC = hSC.h_t;
+            //  Column dP: the trays alternate, so each stage carries the MEAN of the two kinds;
+            //  flood, backup and residence take the worse (review S2-3).
+            s.h_ow = 0.5 * (hCS.h_ow + hSC.h_ow);
+            s.h_r  = 0.5 * (hCS.h_r + hSC.h_r);
+            s.h_t  = 0.5 * (hCS.h_t + hSC.h_t);
+            s.beta = 0.5 * (hCS.beta + hSC.beta);
+            s.dP   = (s.h_t / 1000.0) * s.rhoL * g_acc;     // Pa
+            //  Apron loss: q/2 under each apron; the clearance area of a downcomer kind is
+            //  2 h_ap l (centre: two aprons) or its own area, whichever is smaller (one apron on each
+            //  of the two side downcomers).  I5: equal kinds reduce to a single-pass tray at L/2.
+            s.hda_side   = TrayHydraulics::apronLoss(mL, s.rhoL, std::min(2.0 * hap * lay.lwSide,   lay.AdSide));
+            s.hda_centre = TrayHydraulics::apronLoss(mL, s.rhoL, std::min(2.0 * hap * lay.lwCentre, lay.AdCentre));
+            const Backup bk = TrayHydraulics::pairedBackup(hCS.h_t, hw_mm + hCS.h_ow,
+                                                           hSC.h_t, hw_mm + hSC.h_ow,
+                                                           s.hda_side, s.hda_centre);
+            s.hb_side = bk.side;  s.hb_centre = bk.centre;
+            s.governsCentre = (bk.centre > bk.side);
+            s.h_b  = std::max(bk.side, bk.centre);
+            s.h_dc = s.governsCentre ? s.hda_centre : s.hda_side;
+            s.h_bMax = hbMax_mm;
+            s.downcomerFloods = (s.h_b > hbMax_mm);
+            //  Residence: A h_b rho / m_L per downcomer kind (side: two downcomers of half the area
+            //  and q/2 each, the same ratio); the worse (shorter) is kept.
+            s.tRes_side   = (mL > 0.0) ? lay.AdSide   * (bk.side   / 1000.0) * s.rhoL / mL : 0.0;
+            s.tRes_centre = (mL > 0.0) ? lay.AdCentre * (bk.centre / 1000.0) * s.rhoL / mL : 0.0;
+            s.tResidence  = std::min(s.tRes_side, s.tRes_centre);
+        }
 
         if (res.weepChecked)
         {
@@ -581,6 +656,18 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
         std::cout << "  roundTo ignored: the diameter is given (RATING)\n";
     std::cout << "  entrainment NOT checked (no entrainment / Fair-correlation check in this"
                  " pass; `efficiency { entrainment ...; }` is a separate block)\n";
+    if (geo.passes > 1)
+    {
+        const Layout lay = layout(geo, r.diameter);
+        std::cout << "  TWO PASSES (Perry 9th ed. p. 14-36; Kister 1992 pp. 337-352): F_LV per pass (L/2); every"
+                     " outlet weir and apron carries q/2; side weir " << lay.lwSide << " m, centre weir "
+                  << lay.lwCentre << " m, side downcomers (sum of two) " << lay.AdSide << " m2, centre "
+                  << lay.AdCentre << " m2, active " << lay.Aa << " m2; downcomer backup PAIRS the tray above with"
+                     " the tray below (side: h_t(C-S) + h_c(S-C) + apron; centre: h_t(S-C) + h_c(C-S) + apron);"
+                     " the stage dP is the MEAN of the two tray kinds, flood, backup and residence the WORSE\n"
+                  << "  section diameters (D_req) are what a tray of THIS layout's net fraction "
+                  << netFraction(geo) << " would need\n";
+    }
     if (geo.bollesFair)
         std::cout << "  pressure drop: Bolles & Fair, h_d + beta (h_w + h_ow)"
                      " (Perry 9th ed. Eqs. 14-100..14-109)\n";
@@ -657,15 +744,15 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
     //  tower's; the section's own requirement is printed beside them.
     if (r.feedStage > 0 && r.diameter > 0.0)
     {
-        const scalar At = 0.25 * constant::pi * r.diameter * r.diameter;
-        const scalar Ad = geo.downcomerFrac * At;
-        const scalar Aa = At - 2.0 * Ad;
+        const Layout lay = layout(geo, r.diameter);
+        const scalar At = lay.At, Ad = lay.Ad, Aa = lay.Aa;
         std::cout << std::setprecision(4)
                   << "\n  design by section (tower built at D = " << r.diameter << " m):"
                      "  A_tower " << At << " m2,  A_downcomer " << Ad
-                  << " m2 (each),  A_net " << (At - Ad) << " m2,  A_active " << Aa
-                  << " m2,  A_holes " << geo.holeAreaFrac * Aa << " m2,  weir "
-                  << geo.weirLengthFrac * r.diameter << " m\n"
+                  << (lay.twoPass ? " m2 (the larger kind)" : " m2 (each)")
+                  << ",  A_net " << lay.Anet << " m2,  A_active " << Aa
+                  << " m2,  A_holes " << lay.Ah << " m2,  weir "
+                  << lay.lw << " m\n"
                   << "  section      trays   D_req   %flood    backup / limit   weir crest"
                      "    dP per tray     hole velocity / weep point\n"
                      "                        (m)     (max)        (mm, max)      (mm)    "
