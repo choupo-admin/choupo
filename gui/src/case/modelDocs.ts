@@ -622,6 +622,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  The packed absorber on a structured packing and the aqueous laws (C715 S4f).
   "packedAbsorber.operation.packing.effectiveArea:Tsai":     { guide: "theory", dest: "sec:packing-tsai" },
   "packedAbsorber.operation.packing.filmCoefficients:Wang":  { guide: "theory", dest: "sec:packing-wang-films" },
+  "packedAbsorber.operation.packing.hydraulics:GPDC":        { guide: "theory", dest: "sec:packing-gpdc" },
   //  Solid-liquid separation (DEV.md 4c C361 slice 4): the unit's `model` word
   //  and the washing law of a cake filter.
   "cakeFilter.model:rotaryDrum":            { guide: "theory", dest: "sec:cakeFilter-rotaryDrum" },
