@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*133 of 133 registered operations carry a schema and are documented below.*
+*134 of 134 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -951,6 +951,18 @@ The conjugate-phase curve of a ternary liquid-liquid system at one (T, P): the f
 | `extractant` | ✓ | string | — | The component that defines the extract (the extracting solvent). |
 | `feed` | ✓ | object | — | `soluteMassFraction { from; to; n; }` and `carrierToExtractant` (kg carrier per kg extractant of the rest). |
 | `output` | ✓ | object | — | `{ file <name>.csv; }` — one row per splitting feed, abscissa first. |
+
+## `loadedSolvent`  (CO2-loaded reactive solvent (partial pressure and heat of absorption))
+
+A CO2-loaded amine solution on the package's own reactive surface: the equilibrium CO2 partial pressure over a liquid of given temperature and loading (the incipient pressure of the fully speciated liquid, a property of the liquid alone) and the differential heat of absorption (central difference of the package's liquid enthalpy minus the ideal-gas CO2 enthalpy), each beside the measurement the case carries. Nothing is fitted. Diagnostics: <name>_p_kPa, _ratio, _dlnp, _q_kJmol, _qdev_kJmol, AADlnp_<group>, n_<group>, meanLnRatio_<group>.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `solvent` | ✓ | object | — | `{ absorbent <comp>; gas <comp>; water <comp>; massFraction <w>; }` -- the unloaded solvent, w the mass fraction of absorbent in absorben… |
+| `pressure` |   | number | Pa | Defaults to 1 atm; the partial pressure published does not depend on it. |
+| `pPoints` |   | array[object] | — |  |
+| `heatPoints` |   | array[object] | — |  |
+| `output` | ✓ | object | — | `{ file <name>.csv; }` -- per-point results, relative to the case directory. |
 
 ## `membraneSW`  (membraneSW operation)
 
