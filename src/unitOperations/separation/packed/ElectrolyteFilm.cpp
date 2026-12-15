@@ -156,6 +156,7 @@ ElectrolyteFilmSolution solveElectrolyteFilm(
     auto speciate = [&](const std::vector<scalar>& x, const SpeciationResult* seed)
     {
         FilmNodeTotals t;
+        t.waterO = pb.bulk.waterO;
         t.held.resize(nH);
         for (std::size_t k = 0; k < nH; ++k) t.held[k] = std::exp(x[k]);
         for (std::size_t k = nH; k < nT - 1; ++k)
