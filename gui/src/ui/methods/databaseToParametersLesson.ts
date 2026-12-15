@@ -165,16 +165,12 @@ export const DP_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "NRTL equation",
+    title: "NRTL form of the regression",
     body: "The {@nrtl|NRTL} equation gives the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component i in a liquid of mole "
       + "fractions x from two interaction terms per pair, \\(\\tau_{ij}\\) and \\(\\tau_{ji}\\), and one "
-      + "non-randomness parameter \\(\\alpha_{ij} = \\alpha_{ji}\\).  The engine evaluates the multicomponent "
-      + "sums with \\(\\tau_{ii} = 0\\) and \\(G_{ii} = 1\\) (src/thermo/activityCoefficient/NRTL.cpp); for two "
-      + "components they reduce to the binary form below.  "
-      + "Renon and Prausnitz write the interaction term as an energy difference, "
-      + "\\(\\tau_{ij} = (g_{ij} - g_{jj})/RT\\); the engine's \\(b_{ij}\\) is that difference divided by the "
-      + "gas constant, in kelvin, and \\(a_{ij}\\) is a dimensionless constant that gives the term a second "
-      + `temperature dependence.  The regression of this chapter holds a at 0 and \\(\\alpha\\) at ${ALPHA} and `
+      + "non-randomness parameter \\(\\alpha_{ij} = \\alpha_{ji}\\); for two "
+      + "components the sums reduce to the binary form below.  "
+      + `The regression of this chapter holds a at 0 and \\(\\alpha\\) at ${ALPHA} and `
       + "adjusts the two b.  A catalogue record may carry its own a and \\(\\alpha\\).",
     formula: String.raw`\ln\gamma_1 = x_2^{2}\left[\tau_{21}\left(\frac{G_{21}}{x_1 + x_2 G_{21}}\right)^{2} + \frac{\tau_{12}\,G_{12}}{(x_2 + x_1 G_{12})^{2}}\right], \qquad \tau_{12} = a_{12} + \frac{b_{12}}{T}, \qquad G_{12} = \exp(-\alpha\,\tau_{12})`,
     where: [

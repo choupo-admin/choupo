@@ -186,8 +186,8 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "NRTL equation",
-    body: "Per pair, the dimensionless interaction parameters τ_ij and "
+    title: "NRTL record of the pair",
+    body: "The {@nrtl|NRTL} equation takes, per pair, the dimensionless interaction parameters τ_ij and "
       + "τ_ji and one non-randomness constant α "
       + "(src/thermo/activityCoefficient/NRTL.cpp).  The engine writes "
       + "τ_ij = a_ij + b_ij/T, with a_ij a pure number and b_ij in kelvin, "
@@ -237,7 +237,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "UNIFAC",
+    title: "UNIFAC on the pair",
     body: "The original {@unifac|UNIFAC} method "
       + "(src/thermo/activityCoefficient/UNIFAC.cpp): the activity "
       + "coefficient is the product of a combinatorial part, in the "
@@ -303,7 +303,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
-    title: "Azeotrope",
+    title: "Azeotrope of the pair seen by four models",
     body: "At an azeotrope the vapour has the composition of the liquid, "
       + "y_i = x_i, and at fixed pressure the bubble temperature is "
       + "stationary in composition.  With the relation of the first "

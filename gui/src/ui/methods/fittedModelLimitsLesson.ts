@@ -71,7 +71,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
     title: "Fitted parameters and their data",
     body: "The {@nrtl|NRTL} model gives the molar excess Gibbs energy of a liquid from one pair of interaction "
       + "terms per pair of components. The engine evaluates it in "
-      + "src/thermo/activityCoefficient/NRTL.cpp in the form below: \\(\\tau_{ij}\\) is linear in "
+      + "src/thermo/activityCoefficient/NRTL.cpp, where \\(\\tau_{ij}\\) is linear in "
       + "\\(1/T\\), so a pair carries \\(a_{ij}\\), \\(a_{ji}\\) (pure numbers), \\(b_{ij}\\), "
       + "\\(b_{ji}\\) (K) and one non-randomness factor \\(\\alpha_{ij} = \\alpha_{ji}\\), and the "
       + "{@activity-coefficient|activity coefficient} is the mole-number derivative of the excess Gibbs energy. The five numbers "
@@ -84,39 +84,13 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "temperature all fall within what was regressed. It leaves the data in one of four ways, "
       + "treated in the sections that follow in order of increasing risk: another composition, another "
       + "temperature, a third component, another kind of equilibrium.",
-    formula: String.raw`\tau_{ij} = a_{ij} + \frac{b_{ij}}{T}
-\qquad
-G_{ij} = \exp\!\left(-\alpha_{ij}\,\tau_{ij}\right)
-\qquad
-\frac{g^{E}}{R\,T} = \sum_i x_i\,\frac{\sum_j \tau_{ji}\,G_{ji}\,x_j}{\sum_k G_{ki}\,x_k}
-\qquad
-\ln\gamma_i = \frac{\partial\,(n\,g^{E}/R\,T)}{\partial n_i}`,
-    where: [
-      { sym: "\\tau_{ij}", means: "dimensionless interaction term of the ordered pair i, j" },
-      { sym: "a_{ij}", means: "temperature-independent part of the interaction term" },
-      { sym: "b_{ij}", means: "coefficient of the 1/T part of the interaction term", unit: "K" },
-      { sym: "T", means: "temperature", unit: "K" },
-      { sym: "G_{ij}", means: "local-composition weight of the ordered pair i, j" },
-      { sym: "\\alpha_{ij}", means: "non-randomness factor of the pair, the same for i, j and j, i" },
-      { sym: "g^{E}", means: "molar excess Gibbs energy of the liquid", unit: "J/mol" },
-      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
-      { sym: "x_i", means: "liquid mole fraction of component i" },
-      { sym: "\\tau_{ji}", means: "interaction term of the ordered pair j, i" },
-      { sym: "G_{ji}", means: "local-composition weight of the ordered pair j, i" },
-      { sym: "x_{j}", means: "liquid mole fraction of component j, the index of the inner sum" },
-      { sym: "G_{ki}", means: "local-composition weight of the ordered pair k, i" },
-      { sym: "x_{k}", means: "liquid mole fraction of component k, the index of the normalising sum" },
-      { sym: "\\gamma_i", means: "activity coefficient of component i" },
-      { sym: "n", means: "total amount of liquid", unit: "mol" },
-      { sym: "n_i", means: "amount of component i in the liquid", unit: "mol" },
-    ],
     note: "A predictive model (group contributions, a surface-charge model) is bounded in the same way, "
       + "with the database it was built on in the place of the fitted set.",
   },
   {
     n: 2,
     title: "Thermodynamic consistency of measured data",
-    body: "In a binary liquid at constant temperature and pressure the two activity coefficients are "
+    body: "In a binary liquid at constant temperature and pressure the two {@activity-coefficient|activity coefficients} are "
       + "tied by the Gibbs-Duhem equation. A vapour-liquid set that reports the liquid composition, the "
       + "temperature and the vapour composition at a known pressure is therefore over-determined, and "
       + "the surplus is a test of the measurements that uses no model. The engine's vleConsistency "
@@ -149,6 +123,9 @@ D = 100\,\frac{\left|\int \ln(\gamma_1/\gamma_2)\,dx_1\right|}{\int \left|\ln(\g
 \qquad
 J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
     where: [
+      { sym: "\\gamma_i", means: "activity coefficient of component i, computed from the measured point" },
+      { sym: "x_i", means: "liquid mole fraction of component i" },
+      { sym: "T", means: "temperature of the measured point", unit: "K" },
       { sym: "y_i", means: "measured vapour mole fraction of component i" },
       { sym: "P", means: "pressure of the measured set", unit: "Pa" },
       { sym: "P_i^{\\mathrm{sat}}", means: "vapour pressure of pure component i at the temperature of the point", unit: "Pa" },
@@ -221,6 +198,9 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
 \qquad
 \bar h_i^{E} \approx R\,\frac{\ln\!\left[\gamma_i(T_1)/\gamma_i(T_2)\right]}{1/T_1 - 1/T_2}`,
     where: [
+      { sym: "\\gamma_i", means: "activity coefficient of component i" },
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "P", means: "pressure, held constant", unit: "Pa" },
       { sym: "x", means: "liquid composition, held constant" },
       { sym: "\\bar h_i^{E}", means: "partial molar excess enthalpy of component i", unit: "J/mol" },
@@ -249,6 +229,9 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       + "differences; the analytic derivatives in NRTL.cpp are those of the pair form.",
     formula: String.raw`\tau_{ij}^{\mathrm{ext}} = a_{ij} + \frac{b_{ij}}{T} + \frac{1}{R\,T}\sum_{k} x_k\,\Delta g_{ijk}`,
     where: [
+      { sym: "a_{ij}", means: "temperature-independent part of the interaction term of the binary pair" },
+      { sym: "b_{ij}", means: "coefficient of the 1/T part of the interaction term of the binary pair", unit: "K" },
+      { sym: "x_k", means: "liquid mole fraction of the third component k" },
       { sym: "\\tau_{ij}^{\\mathrm{ext}}", means: "interaction term of the extended NRTL, used in the place of tau_ij in the relations of the first section" },
       { sym: "\\Delta g_{ijk}", means: "ternary energy of the ordered pair i, j with third component k", unit: "J/mol" },
     ],

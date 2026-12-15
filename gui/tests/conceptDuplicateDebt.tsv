@@ -1,22 +1,18 @@
 # C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
 # tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
-# D1 (10)
-four-ways-mixture	azeotrope	azeotrope	D1	debt	no	case 22 (F1a): retitled "Azeotrope of the pair seen by four models"
+# D1 (6)
 mccabe	azeotropes	azeotrope	D1	debt	no	case 23 (F3): retitled "Azeotrope on the x-y diagram", with its alias
-database-to-parameters	nrtl-equation	nrtl	D1	debt	no	case 1 (F1a): retitled "NRTL form of the regression"
-four-ways-mixture	nrtl-equation	nrtl	D1	debt	no	case 14 (F1a): retitled "NRTL record of the pair"
-four-ways-mixture	unifac	unifac	D1	debt	no	case 16 (F1a): retitled "UNIFAC on the pair"
 psychro	dew-point	dew-point	D1	debt	no	case 24 (F2): retitled "Dew point of humid air"
 kremser	operating-line	operating-line	D1	debt	no	case 25 (F3): retitled "Operating line of the absorber"
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
 gas-line	friction-factor	friction-factor	D1	debt	no	case 7 (F2): retitled "Friction factor along a gas line"
 thermo-experiments	limits/equation-of-state	equation-of-state	D1	debt	no	case 26 (F1b): the limit gets a title that says what it limits
 # D2 (13)
-fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	debt	no	case 20 (F1a): the consistency test integrates the binary Gibbs-Duhem equation; becomes restated when it carries the mark
-four-ways-mixture	nrtl-equation	nrtl	D2	debt	no	case 14 (F1a): the chapter evaluates four models on one record with the home's tau, G and ln gamma; becomes restated when it carries the mark
-fitted-model-limits	fitted-parameters-and-their-data	nrtl	D2	debt	no	case 2 (F1a): the formula and its glossary are deleted, the five numbers stay
-four-ways-mixture	unifac	unifac	D2	debt	no	case 16 (F1a): one line, ln gamma = combinatorial + residual; becomes restated when it carries the mark
+fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
+four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
+four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
+database-to-parameters	nrtl-form-of-the-regression	nrtl	D2	restated	no	the regression residual is computed with the binary form (tau = b/T, a held at 0, alpha at 0.30), which the home now prints as its derivation row; marked
 cosmo-sac-theory	activity-coefficient-from-surface-contacts	unifac	D2	other-equation	no	COSMO-SAC's own split ln gamma = C + R, of the same form as UNIFAC's, not the group-contribution model
 bjerrum	electroneutrality-and-the-ph	speciation	D2	other-equation	no	electroneutrality, a balance every electrolyte chapter writes
 methane-assembly	rate-constant-of-an-elementary-reaction	arrhenius-law	D2	debt	no	case 18 (F4): the chapter reads the three numbers of a library record into k = A T^b exp(-Ea/RT); becomes restated when it carries the mark

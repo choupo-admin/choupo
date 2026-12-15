@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 62,
-  "linkCount": 447,
+  "linkCount": 449,
   "chapterCount": 114,
   "concepts": [
     {
@@ -391,7 +391,7 @@
         },
         {
           "tool": "fitted-model-limits",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "sle-pair",
@@ -521,6 +521,10 @@
         },
         {
           "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
           "marks": 1
         },
         {
@@ -2881,11 +2885,11 @@
       "marks": [
         {
           "concept": "nrtl",
-          "in": "NRTL equation"
+          "in": "NRTL form of the regression"
         },
         {
           "concept": "activity-coefficient",
-          "in": "NRTL equation"
+          "in": "NRTL form of the regression"
         },
         {
           "concept": "bubble-point",
@@ -2997,8 +3001,12 @@
           "in": "Ideal solution"
         },
         {
+          "concept": "nrtl",
+          "in": "NRTL record of the pair"
+        },
+        {
           "concept": "unifac",
-          "in": "UNIFAC"
+          "in": "UNIFAC on the pair"
         }
       ]
     },
@@ -3287,6 +3295,10 @@
         {
           "concept": "activity-coefficient",
           "in": "Fitted parameters and their data"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "Thermodynamic consistency of measured data"
         },
         {
           "concept": "raoult-law",
