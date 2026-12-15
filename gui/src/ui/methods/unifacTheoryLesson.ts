@@ -61,10 +61,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       { id: "unifac", name: "UNIFAC",
         terms: ["UNIFAC"] },
     ],
-    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) is the ratio of its activity to its "
-      + "mole fraction \\(x_i\\) in the liquid (dimensionless); it is 1 in an ideal solution and tends to 1 "
-      + "as \\(x_i \\to 1\\), the pure liquid at the same temperature being the standard state.  UNIFAC "
-      + "writes its logarithm as the sum of a combinatorial part \\(\\ln\\gamma_i^{C}\\) and a residual part "
+    body: "UNIFAC writes the logarithm of the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) as the sum of a combinatorial part \\(\\ln\\gamma_i^{C}\\) and a residual part "
       + "\\(\\ln\\gamma_i^{R}\\).  The inputs are the temperature, the composition, the count of each group "
       + "in each molecule, and two published tables: the group parameters and the main-group interaction "
       + "parameters.  A binary parameter fitted to the mixture is absent from the list of inputs, which is "

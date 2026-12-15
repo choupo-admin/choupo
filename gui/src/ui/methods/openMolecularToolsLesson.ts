@@ -618,11 +618,8 @@ export const OT_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Activity coefficients from group counts: UNIFAC",
-    body: "{@unifac|UNIFAC} (Fredenslund, Jones and Prausnitz, 1975) treats a molecule as a set of functional groups and a "
-      + "mixture as a solution of groups.  The activity coefficient is the sum of a combinatorial part, from the "
-      + "sizes of the molecules, and a residual part, from the group interactions: the residual of component i is "
-      + "the sum over the groups k that it contains, \\(\\nu_k^{(i)}\\) times the difference of the group "
-      + "activity coefficient in the mixture and in the pure component.  The original model uses "
+    body: "{@unifac|UNIFAC} (Fredenslund, Jones and Prausnitz, 1975) is the original model of the family; the formula below is written for it and for its Dortmund modification.  "
+      + "The original model uses "
       + "\\(\\Psi_{mn} = \\exp(-a_{mn}/T)\\); the Dortmund modification (Weidlich and Gmehling, 1987) makes the "
       + "interaction a quadratic function of the temperature inside the exponent, and replaces the volume ratio "
       + "of the combinatorial part by one built from \\(r_i^{3/4}\\), so that large molecules in small ones are "
@@ -657,8 +654,6 @@ export const OT_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Dortmund combinatorial part (the r^3/4 form of Gmehling and co-workers):",
         eq: String.raw`\ln\gamma_i^{\mathrm{C}} = 1 - V'_i + \ln V'_i - 5 q_i\left(1 - \frac{V_i}{F_i} + \ln\frac{V_i}{F_i}\right)` },
-      { step: "Group activity coefficient (the same form in both models, with Psi_mn of each):",
-        eq: String.raw`\ln\Gamma_k = Q_k\left[1 - \ln\sum_m \Theta_m\Psi_{mk} - \sum_m \frac{\Theta_m\Psi_{km}}{\sum_n \Theta_n\Psi_{nm}}\right]` },
       { step: "The group interaction of each model:",
         eq: String.raw`\Psi_{mn}^{\mathrm{original}} = \exp\!\left(-\frac{a_{mn}}{T}\right), \qquad \Psi_{mn}^{\mathrm{Dortmund}} = \exp\!\left(-\frac{a_{mn} + b_{mn}T + c_{mn}T^{2}}{T}\right)` },
     ],

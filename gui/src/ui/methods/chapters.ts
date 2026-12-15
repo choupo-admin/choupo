@@ -91,6 +91,10 @@ export function chapterOf(el: Element): Chapter | null {
  *  renders each prop-free tool and holds every new key to a heading or an anchored element of
  *  its page (psychroLesson.test.ts does it for psychro, which is mounted with props). */
 export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "thermo-experiments": {
+    // 2026-12-15 (C720 F1b): the limit named after the concept now names what it limits.
+    "limits/equation-of-state": "gas-model-of-the-piston",
+  },
   "dryer-selection": {
     // 2026-11-25: the "steps 9 to 12" group became part C of four; 2026-11-28 (C535 S3, S7): parts, then blocks;
     // 2026-12-06 (C535 rollout): a handbook chapter, its sections named by their subject.
