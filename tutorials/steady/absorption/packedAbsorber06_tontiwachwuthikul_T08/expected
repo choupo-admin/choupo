@@ -67,3 +67,5 @@ utility scrubber               cooling.-.unserved 1                  1e-4
 source  scrubber               liquidDensity    referenceEquation.IAPWS95 exact
 source  scrubber               liquidViscosity  Vogel/GrunbergNissan exact
 source  scrubber               surfaceTension   StoredCorrelation/Butler exact
+kpi     scrubber               outerLastChange  8.89102574031e-09 1e-4
+kpi     scrubber               outerPassCapHit  1                1e-4
