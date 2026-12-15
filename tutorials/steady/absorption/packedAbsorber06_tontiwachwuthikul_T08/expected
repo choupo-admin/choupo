@@ -55,7 +55,6 @@ kpi     scrubber               secantFloorCells 0                  1e-4
 kpi     scrubber               sectionResidual_kmol_s 3.28225267061e-21  1e-4
 kpi     scrubber               segments         30                 1e-4
 kpi     scrubber               speciations_bulk_total 1786               1e-4
-kpi     scrubber               wall_seconds_bedSolves 28.336475141       1e-4
 kpi     scrubber               x_out_CO2        0.0212589182502    1e-4
 kpi     scrubber               y_out_CO2        0.00452309517946   1e-4
 boundary global               H_feeds_kW       -365.429084277     1e-4
