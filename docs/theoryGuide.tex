@@ -45867,7 +45867,7 @@ route.  Entrainment is not checked in this pass either, and the run says so.
 \subsection{Two-pass sieve trays: rating by the paired downcomer backup}\label{sec:two-pass-hydraulics}
 
 \code{hydraulics \{ passes 2; \}} on a \emph{sieve} tray is rated by the same pass as a
-single-pass tray, with the changes below (a valve tray stays \emph{NOT RATED}, Section~\ref{sec:tray-efficiency-twopass}).
+single-pass tray, with the changes below (a valve tray is rated in Sections~\ref{sec:valve-tray-dry-head} and~\ref{sec:valve-tray-wet-head}).
 It is a rating only: the layout is in metres, so \code{diameter} must be declared and the
 DESIGN of a two-pass tray is refused by name.  The two tray kinds alternate down the column:
 \emph{C--S} (liquid enters at the centre and leaves over the two side weirs) and \emph{S--C}
@@ -45979,8 +45979,63 @@ slot fraction is 0.06--0.10 and the hole fraction at least 0.10; the report says
 
 \paragraph{Validity.}  Klein's correlation has no measured anchor in this tree (his Fig.~14-37 points
 are not in hand); it is held by the transcription and balance identities above.  The wet head, the
-aeration factor, the downcomer backup and the pressure drop of a valve tray are not yet rated:
-the column still prints \emph{NOT RATED}.
+backup and the report are Section~\ref{sec:valve-tray-wet-head}.
+
+\subsection{Moving valve trays: the wet head, the backup and the report}\label{sec:valve-tray-wet-head}
+
+The head the gas pays on a tray is the dry head plus the liquid it bubbles through (Perry 9th ed.\
+p.~14-42, Eqs.~14-106, 14-108, 14-109):
+\begin{equation}
+h_t = h_d + \beta\,(h_w + h_{ow}),\qquad h_{ow} = 664\,(Q/L_w)^{2/3}\ [\text{mm}],\ Q/L_w\ \text{in m}^2/\text{s},
+\end{equation}
+the hydraulic gradient dropped as Perry allows.  $\beta$ is Klein's aeration factor, read from the
+\emph{upper} curve of Perry Fig.~14-38b (Kister Fig.~6.22b), against the valve F-factor
+$F_{va}=u_a\sqrt{\rho_V}$ ($u_a$ the gas velocity on the active area $A_a$) in the chart's units, ft/s\,(lb/ft$^3)^{0.5}$ ($=0.8197\times$ the SI value).
+\code{aerationFactor} is \emph{declared, one value for the column, with no default}: the same
+contract as the sieve tray's $K_2$, a chart constant the author reads and owns.  One value does little
+harm because Klein's $\beta$ curve is flat over the operating range (about 0.68, 0.61 and 0.57 at
+$F_{va}=0.5$, 1.0 and 2.5).  The run prints the trays' $F_{va}$ range and, where it reaches below 0.4,
+warns that the curve rises steeply and a single $\beta$ is not safe.  It also names the trap: the figure
+carries a second, lower curve, the froth density $\phi$, near 0.2--0.3 at ordinary loads; read there it
+would halve the wet head.  Take $\beta$, not $\phi$.  Absent \code{aerationFactor} the dry head and the
+regime are computed and the wet head, the stage pressure drop and the downcomer backup are \emph{not
+computed}: the run says so, and the KPIs \code{dP\_column\_kPa}, \code{downcomerBackup\_max\_mm} and
+\code{downcomerFloodStages} are not published (never zero).  \code{pressureDropModel} on a valve tray is
+Klein only; the sieve routes (Sinnott, Bolles--Fair 14-107) are refused by name.
+
+\paragraph{Downcomer.}  The backup is the sieve tray's, unchanged:
+apron loss $166\,(q/(\rho_L A_{ap}))^2$, backup against $0.5\,(TS+h_w)$, residence time; for two passes the
+paired backup of Section~\ref{sec:two-pass-hydraulics}.  The two weir-crest constants in the tree are not
+a bug: the sieve route uses Sinnott's mass form (750), the valve route Perry's 664 (Eq.~14-109); they
+differ by about 13\,\% and each is used for its own route only.
+
+\paragraph{Flooding.}  Fair's approach (Eqs.~14-90, 14-91) is the sieve code unchanged (Perry p.~14-36:
+valid for sieve, valve or bubble-cap trays), $F_{LV}$ per pass.  The column figure \code{floodApproach\_mean}
+is the mean over the trays of that approach on the \emph{net} area ($A_T$ less the largest downcomer);
+\code{floodApproach\_max} is the worst tray.  A published ``percent of flood'' for a column may be another
+definition (a vendor's active-area F-factor approach, or a mean over a section), so comparing a number
+to a paper's requires its definition first.
+
+\paragraph{Weeping: not checked.}  Perry prints no weep correlation for a valve tray.  What it gives is
+Bolles' statement (p.~14-45): in a \emph{well-designed} valve tray the weep point lies below the gas load
+at which the valves open; too many valves, or valves too light, and weeping can be troublesome.  The run
+reports the count of trays below the closed balance point ($u_h\le U_{h,\mathrm{CBP}}$) and the premise;
+a tray above its CBP is clear of weeping only if the tray is well designed in Bolles' sense, which this
+pass does not check.  No \code{weepingStages} KPI is published for a valve tray; \code{K2} is refused.
+
+\paragraph{The report.}  The header reads ``Tray hydraulics (valve, two-pass)''; below it the F-factor
+range, the beta line (declared, and which curve), the regime counts (closed, partly open on the plateau,
+fully open) and $U_{h,\mathrm{CBP}}$ smallest, the worst and mean flood, the column $\Delta p$ and backup.
+Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{h\_d\_mm},
+\code{F\_va}, \code{h\_wet\_mm}): regime, $u_h/U_{h,\mathrm{CBP}}$, $h_d$, $\beta(h_w+h_{ow})$, $F_{va}$,
+flood, $\Delta p$ and backup.  For two passes the stage $\Delta p$ is the mean of the two tray kinds, the
+flood and backup the worse.  A valve tray declared without the Klein keys (the computed efficiency alone
+reads it) is not rated: the pass says which keys it needs and publishes nothing.
+
+\paragraph{Validity.}  Klein's wet head is a one-column-wide $\beta$ read by the author; $F_{va}<0.4$ is
+outside the flat part of the curve; no system (foaming) factor is applied (Fair's restriction~1,
+non-foaming); no valve-tray measurement is anchored in this tree.  Sources: Perry 9th ed.\ pp.~14-36,
+14-42, 14-43 (Fig.~14-38b), 14-45; Kister (1992) pp.~312--314; Klein, \emph{Chem.\ Eng.}, 3 May 1982.
 
 
 \subsection{Rounding the diameter, and what the pass assumes}\label{sec:hydraulics-round}
@@ -46361,19 +46416,18 @@ is Fenske's with one $\alpha$) and refuses a mixture of more than two components
 
 \subsubsection{Valve trays for the efficiency only; two-pass trays}\label{sec:tray-efficiency-twopass}
 
-\code{hydraulics \{ trayType valve; \}} is accepted \emph{only} where \code{efficiency \{ \}}
-reads the tray.  The rating, sizing and hydraulics passes keep their refusal of
-\code{trayType valve} word for word; a run whose efficiency reads a valve tray prints
-\emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
-approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
-valve-tray correlation for them.  The efficiency is then reported for a tray
-nobody has verified can operate.  A two-pass \emph{sieve} tray is rated
+\code{hydraulics \{ trayType valve; \}} is read by \code{efficiency \{ \}} and, with the Klein keys
+(Sections~\ref{sec:valve-tray-dry-head} and~\ref{sec:valve-tray-wet-head}), rated by the hydraulics pass.
+A valve tray in the efficiency path stays \code{model AIChE; entrainment none;}: the Fair-median
+entrainment correction is Perry's Eq.~14-99, which ``has been tested with sieve trays'' (p.~14-41), and the
+other models read the sieve hole area or weir load.  A valve tray declared without the Klein keys is
+simply not rated, and says which keys it needs.  A two-pass \emph{sieve} tray is rated
 (Section~\ref{sec:two-pass-hydraulics}) and every efficiency model reads it.
 
 \paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
 hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
-entrainment correction are refused by name, because they read the sieve tray's holes or its
-single-pass flood approach.  The equations are those of Section~\ref{sec:eff-aiche},
+entrainment correction are refused by name: the first two read the sieve tray's holes or weir load, and the
+correction is Perry's Eq.~14-99, tested with sieve trays only (p.~14-41).  The equations are those of Section~\ref{sec:eff-aiche},
 unchanged.  Source for applying them to a valve tray: Treybal \cite{Treybal1980}, p.~182, on
 the AIChE expressions, ``the relatively fewer data together with subsequent information from
 sieve trays indicate that the empirical expressions below represent the performance of sieve
