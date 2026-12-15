@@ -555,9 +555,11 @@ from Colburn's equation and the Kremser count, for two straight lines.}
 \declaredanchor{sec:rateBasedSegment}
 
 \noindent\textit{\small Tool:} \code{tool=one-flux-many-units}.  \textit{\small
-Case it starts from:} none --- every number of the chapter is the page's own
-arithmetic on the relation printed beside it; the engine is cited by source
-file where it forms one of the relations, never run.
+Case it starts from:} \code{props/reactor/reactiveFilm01\_testB} for the section
+on the reacting film with a finite bulk concentration, run in the browser;
+every other number of the chapter is the page's own arithmetic on the relation
+printed beside it, and the engine is cited by source file where it forms one of
+the relations.
 
 The flux of a solute across a gas--liquid interface is a coefficient times a
 driving force, and the coefficient takes the units of the driving force:
@@ -581,8 +583,18 @@ share of each film.  \emph{Overall coefficient on a curved equilibrium line}:
 three slope choices against the exact interface; a straight Henry line misses
 the flux by more than 80\,\%.  \emph{Reaction in the liquid film}: the Hatta
 number, $E = \mathrm{Ha}/\tanh\mathrm{Ha}$, the instantaneous limit and van
-Krevelen and Hoftijzer's approximation, drawn as $E$ against Ha.  Six worked
-examples stand where their quantity is defined; four optional problems close
+Krevelen and Hoftijzer's approximation, drawn as $E$ against Ha.  \emph{The reacting film with a finite bulk
+concentration}: the general solution of the film with a first-order reaction
+when the bulk holds the solute, the two film numbers $a = \mathrm{Ha}\coth\mathrm{Ha}$ and
+$b = \mathrm{Ha}/\sinh\mathrm{Ha}$, the flux at the interface $J_0$ and at the
+bulk edge $J_\delta$, and why $J_\delta$ changes sign where
+$C_b = C_I/\cosh\mathrm{Ha}$.  The section is a run of the engine's case
+\code{reactiveFilm01\_testB} (Theory Guide section
+\ref{sec:linear-reactive-film}): its table is the operation's output, its
+figures are the sweep file the case writes for $C_b = 0$ and $C_b = 1$, and the
+reader's one control is the rate constant $k'$.  The engine prints the two end
+fluxes and not the concentration profile, so no profile is drawn.  Six worked
+examples stand where their quantity is defined; five optional problems close
 the chapter.
 
 \subsubsection*{The engine and the textbook}

@@ -1159,8 +1159,8 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "one-flux-many-units", level: "core", blurb: "Film coefficients, Henry constants, overall coefficients and reaction in the film.",
     label: "Mass-transfer coefficients",
     discipline: "Separations & phase equilibria", kind: "notes", status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, and where the engine's unit operations form their own flux.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, the reacting film with a finite bulk concentration (its two fluxes, from a run of the engine's case, and why the flux at the bulk edge can reverse), and where the engine's unit operations form their own flux.",
     theory: "sec:rateBasedSegment",
   },
   {
