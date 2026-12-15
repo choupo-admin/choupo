@@ -484,13 +484,21 @@ std::vector<S> ENRTLMixedAqueous::refinedReference(const S& T, const std::vector
     std::vector<S> r(ns, S(0.0));
     for (std::size_t i = 1; i < ns; ++i)
         r[i] = value(sol) > 0.0 ? n[i] / sol : S(1.0 / double(ns - 1));
+    //  The derivative at n_w = 1, n_i = delta r_i is linear in delta to leading order (measured:
+    //  slope up to 2.4e4, second-order coefficient ~5e5 on the C715 test states), so a two-point
+    //  Richardson leaves ~c2 delta 2 delta ~ 1e-6.  Three points (delta, 2 delta, 4 delta) remove
+    //  the delta and delta^2 terms: L = (8 f(d) - 6 f(2d) + f(4d)) / 3, residual ~c3 8 delta^3.
     constexpr double delta = 1.0e-6;
-    std::vector<S> n1(ns), n2(ns);
-    n1[0] = n2[0] = S(1.0);
-    for (std::size_t i = 1; i < ns; ++i) { n1[i] = S(delta) * r[i]; n2[i] = S(2.0 * delta) * r[i]; }
-    const std::vector<S> f1 = refinedDerivative<S>(T, n1), f2 = refinedDerivative<S>(T, n2);
+    std::vector<S> n1(ns), n2(ns), n4(ns);
+    n1[0] = n2[0] = n4[0] = S(1.0);
+    for (std::size_t i = 1; i < ns; ++i)
+    {
+        n1[i] = S(delta) * r[i]; n2[i] = S(2.0 * delta) * r[i]; n4[i] = S(4.0 * delta) * r[i];
+    }
+    const std::vector<S> f1 = refinedDerivative<S>(T, n1), f2 = refinedDerivative<S>(T, n2),
+                         f4 = refinedDerivative<S>(T, n4);
     std::vector<S> out(ns);
-    for (std::size_t i = 0; i < ns; ++i) out[i] = S(2.0) * f1[i] - f2[i];
+    for (std::size_t i = 0; i < ns; ++i) out[i] = (S(8.0) * f1[i] - S(6.0) * f2[i] + f4[i]) / S(3.0);
     return out;
 }
 

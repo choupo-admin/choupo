@@ -78,7 +78,8 @@ License
   the current ion ratios (Appendix A eqs 30, 32), subtracted from the
   derivative.  G* carries that reference, so Euler and H^ex still come from
   ONE G*.  The limit: the same derivative at n_w = 1, n_i = delta r_i,
-  Richardson over delta = 1e-6 and 2e-6 (error ~1e-12).  Eqs 22-25 use
+  three-point Richardson over delta = 1e-6, 2e-6, 4e-6 (measured against
+  an independent ratio-10 extrapolation: 1e-9 relative).  Eqs 22-25 use
   alpha_cm where this kernel uses alpha_ca,m; they agree when each
   molecule's ion pairs share one alpha, and the refined switch refuses a
   parameter set where they do not.
