@@ -616,6 +616,14 @@ const GasEntry* ReactiveVLE::gasFor(std::size_t appIdx) const
     return nullptr;
 }
 
+std::optional<VolatileEquilibrium>
+ReactiveVLE::volatileEquilibrium(std::size_t appIdx, scalar T_K) const
+{
+    const GasEntry* g = gasFor(appIdx);
+    if (!g) return std::nullopt;
+    return VolatileEquilibrium{ g->gas, g->species, gasLogK(*g, T_K) };
+}
+
 // K(T) of a gas-liquid record: the SAME anchored doctrine as the speciation
 // kernel (analytic anchored on logK25 > van't Hoff > flat), mirrored here so
 // the two legs of one equilibrium network can never use different K(T) math.

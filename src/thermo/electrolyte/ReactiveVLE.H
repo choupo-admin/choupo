@@ -109,6 +109,7 @@ Description
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
 #include <stdexcept>    // NonConvergence : std::runtime_error (g++ lends it
                         // transitively; emscripten's libc++ does not)
@@ -372,6 +373,15 @@ struct ReactiveVLEResult
     sVector nOrgApp;
 };
 
+//  C715 E0a: the gas-liquid equilibrium of one declared volatile, as the
+//  engine's own K(T) states it: a(dissolvedSpecies) = 10^log10K * p_gas[atm].
+struct VolatileEquilibrium
+{
+    std::string gas;               // the record's gas name
+    std::string dissolvedSpecies;  // the species it pins
+    scalar      log10K = 0.0;
+};
+
 class ReactiveVLE
 {
 public:
@@ -553,6 +563,14 @@ public:
                             const sVector& nTitrant, scalar pHtarget,
                             scalar maxMultiple, const std::string& caller,
                             int verbosity) const;
+
+    //  C715 E0a: the gas-liquid equilibrium of one declared volatile, READ
+    //  ONLY.  a(dissolvedSpecies) = 10^log10K * p_gas[atm] at T_K, the very
+    //  K(T) the solver uses (gasFor / gasLogK, no second copy of the doctrine).
+    //  `gas` is the record's gas name.  Empty when appIdx is not a declared
+    //  volatile of this engine.  No state is touched.
+    std::optional<VolatileEquilibrium> volatileEquilibrium(std::size_t appIdx,
+                                                           scalar T_K) const;
 
 private:
     ReactiveVLEConfig                 cfg_;
