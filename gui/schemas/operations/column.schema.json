@@ -376,7 +376,7 @@
             2
           ],
           "title": "Liquid passes",
-          "description": "1 (default) or 2; read ONLY by `efficiency { }` (each pass carries q/2; Z per pass, z = mean of the side and centre weirs; hydraulics NOT RATED; C734 S5). Needs flowPathLength, activeArea, sideWeirLength, centreWeirLength."
+          "description": "1 (default) or 2. Two-pass SIEVE trays are RATED (C737 S1: F_LV per pass, each weir and apron carries q/2, downcomer backup paired per Kister 1992 pp. 351-352; needs `diameter`, the four keys below and the two downcomer areas); on a valve tray the hydraulics print NOT RATED and only `efficiency { }` reads it."
         },
         "flowPathLength": {
           "type": "number",
@@ -397,14 +397,14 @@
           "exclusiveMinimum": 0,
           "title": "Side weir length",
           "unit": "m",
-          "description": "passes 2."
+          "description": "passes 2: the length of ONE side weir (the tray has two)."
         },
         "centreWeirLength": {
           "type": "number",
           "exclusiveMinimum": 0,
           "title": "Centre weir length",
           "unit": "m",
-          "description": "passes 2."
+          "description": "passes 2: the length of ONE centre weir (the centre downcomer has a weir on each side)."
         }
       }
     },
@@ -421,6 +421,27 @@
           ],
           "title": "Boil-up (vapour leaving the reboiler)",
           "unit": "kmol/s"
+        },
+        "sideDowncomerArea": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Side downcomer area",
+          "unit": "m2",
+          "description": "passes 2, required to RATE the tray: the SUM of the TWO side downcomers' top areas (A_a + side + centre = A_T closes only so). C737 S1."
+        },
+        "centreDowncomerArea": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Centre downcomer area",
+          "unit": "m2",
+          "description": "passes 2, required to RATE the tray: the area of the ONE centre downcomer. C737 S1."
+        },
+        "downcomerClearance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Apron clearance",
+          "unit": "m",
+          "description": "Clearance under the downcomer apron, both tray kinds. Absent: weir height - 10 mm (Sinnott), as before. C737 S1."
         },
         "fFactor": {
           "type": "number",
