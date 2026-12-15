@@ -210,9 +210,15 @@ struct PackingBlock
     PackingDelft::Geometry dg;      // filled when delft
     PackingBS::Geometry bg;         // filled when bs
     PackingOnda::Geometry og;       // filled when onda
+    //  `hydraulics GPDC;` (C715 S4h, PackingGPDC.H): the pressure drop, flood
+    //  fraction and flood refusal by the GPDC with the Kister-Gill flood drop,
+    //  on the packing factor F_P (1/m); absent: the model's own hydraulics.
+    bool gpdc = false;
+    scalar Fp = 0.0;
 };
+//  `allowGPDC` false (the readers that do not consume it) refuses `hydraulics`.
 PackingBlock readBlock(const Dictionary& pk, const std::string& who,
-                       bool allowBilletSchultes);
+                       bool allowBilletSchultes, bool allowGPDC = false);
 
 //  THE HEAT/MASS ANALOGY on the films of a packed bed.  Vapour: Sh ~ Re^a
 //  Sc^(1/3) carried to Nu ~ Re^a Pr^(1/3), h_G = k_G (rho cp)_G (alpha_G/D_G)^(2/3);

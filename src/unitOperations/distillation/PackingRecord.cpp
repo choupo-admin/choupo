@@ -73,6 +73,9 @@ const std::map<std::string, std::vector<std::string>>& correlationConstants()
         //  RANDOM packing, 1/m3, for k_L and k_G (`filmCoefficients Wang;`, Eq 5-13,
         //  Mi = M/a_p^3).  Back-calculated from the packing's own k_L, k_G data.
         { "Wang", { "MkL", "MkG" } },
+        //  The GPDC hydraulics (`hydraulics GPDC;`, PackingGPDC.H, C715 S4h): the
+        //  packing factor F_P, 1/m (Perry 9th ed. Table 14-13 random, 14-14 structured).
+        { "GPDC", { "packingFactor" } },
     };
     return c;
 }
@@ -110,6 +113,7 @@ std::string meaning(const std::string& f)
     if (f == "elementHeight")      return "the height of one packing element h_pe, m";
     if (f == "holeFraction")       return "the fraction of the surface occupied by holes, Omega";
     if (f == "surface")            return "the surface, gauze or sheetMetal";
+    if (f == "packingFactor")      return "the packing factor F_P, 1/m, of `hydraulics GPDC;` (Perry 9th ed. Table 14-13/14-14)";
     if (f == "CS")  return "Billet-Schultes' loading-point constant C_S (1999 Table 2)";
     if (f == "CFl") return "Billet-Schultes' flooding-point constant C_Fl (1999 Table 2)";
     if (f == "Ch")  return "Billet-Schultes' hydraulic-area constant C_h (1999 Table 2)";
@@ -242,7 +246,7 @@ void PackingRecord::read(const DictPtr& d, const std::string& sourcePath)
             if (it == correlationConstants().end())
                 throw std::runtime_error(locus + ": `correlations { " + model + " }`: "
                     + registryRefusal::message("packing correlation", model,
-                        {"RochaBravoFair", "Delft", "BilletSchultes", "Onda", "Wang"}, "Accepted"));
+                        {"RochaBravoFair", "Delft", "BilletSchultes", "Onda", "Wang", "GPDC"}, "Accepted"));
             auto m = c->subDict(model);
             for (const auto& k : m->keys())
             {
@@ -616,6 +620,9 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     if (wangRandom)
         for (const auto& c : correlationConstants().at("Wang"))
             if (!rec.hasConstant("Wang", c)) missing.push_back(c);
+    const bool gpdcH = pk->found("hydraulics") && pk->lookupWord("hydraulics") == "GPDC";
+    if (gpdcH && !pk->found("packingFactor") && !rec.hasConstant("GPDC", "packingFactor"))
+        missing.push_back("packingFactor");
     if (rbf && !tsai && rec.surface().empty()) missing.push_back("surface");
     const bool sheet = rbf && !tsai && rec.surface() == "sheetMetal";
     if (sheet && !borrowed.count("surfaceEnhancement")
@@ -644,6 +651,8 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
                                    ? "correlations { Onda { " + f + " } }"
                                    : (f == "MkL" || f == "MkG")
                                    ? "correlations { Wang { " + f + " } }"
+                                   : (f == "packingFactor")
+                                   ? "correlations { GPDC { " + f + " } }"
                                    : f)
               << "` -- " << meaning(f);
         o << "\n  The record states only what its source printed.  Add the value to"
@@ -744,6 +753,18 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
             line(c, fmt(v), how);
         }
     }
+    if (gpdcH && !pk->found("packingFactor"))
+    {
+        rep << "    hydraulics         GPDC  (pressure drop and flood: the GPDC of Wang 2015 Eq 6-22 with the"
+               " Kister-Gill flood drop, Perry 9th Eq 14-142; holdup, area and films stay the model's)\n";
+        const scalar v = rec.constant("GPDC", "packingFactor");
+        std::string how = "record, a constant of this packing under GPDC, 1/m";
+        if (const auto* pv = rec.provenanceOf("GPDC"))
+            if (pv->origin == "estimated")
+                how += ", an ESTIMATE (" + pv->reviewStatus + "): " + pv->notes;
+        wpk->insert("packingFactor", EntryValue(v));
+        line("packingFactor", fmt(v) + " 1/m", how);
+    }
     if (tsai)
         rep << "    effectiveArea      Tsai  (Tsai et al. 2011 Eq 21; k_L, k_G, hydraulics: Rocha-Bravo-Fair;"
                " no surface, no F_SE)\n";
@@ -825,9 +846,30 @@ void transferReads(const Dictionary& from, const Dictionary& to)
 }
 
 PackingBlock readBlock(const Dictionary& pk, const std::string& who,
-                       bool allowBilletSchultes)
+                       bool allowBilletSchultes, bool allowGPDC)
 {
     PackingBlock b;
+    if (pk.found("hydraulics"))
+    {
+        const std::string hw = pk.lookupWord("hydraulics");
+        if (hw != "GPDC")
+            throw std::runtime_error(who + registryRefusal::message("packing hydraulics law",
+                hw, {"GPDC"}, "Accepted") + "  Absent, the bed's model gives its own pressure"
+                " drop and flood.");
+        if (!allowGPDC)
+            throw std::runtime_error(who + "`hydraulics GPDC;` is implemented in the packedAbsorber"
+                " only (C715 S4h); this unit reads the pressure drop and flood of its packing model.");
+        if (!pk.found("packingFactor"))
+            throw std::runtime_error(who + "`hydraulics GPDC;` reads the packing factor F_P (1/m) of"
+                " the packing, `packingFactor`, which neither the block nor its record states (a record"
+                " states it under `correlations { GPDC { packingFactor; } }`, from Perry 9th ed."
+                " Table 14-13 or 14-14 with its source).  The engine does not default it.");
+        b.Fp = pk.lookupScalar("packingFactor");
+        if (!(b.Fp > 0.0) || !std::isfinite(b.Fp))
+            throw std::runtime_error(who + "`packingFactor` must be positive (1/m); read "
+                + std::to_string(b.Fp) + ".");
+        b.gpdc = true;
+    }
     b.modelDeclared = pk.found("model");
     b.model = pk.lookupWordOrDefault("model", "RochaBravoFair");
     const bool ok = (b.model == "RochaBravoFair" || b.model == "Delft"
