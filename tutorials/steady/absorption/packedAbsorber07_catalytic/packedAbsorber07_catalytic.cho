@@ -7,27 +7,60 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  packedAbsorber02_NH3_air_water_adiabatic
+  packedAbsorber07_catalytic
 
-  WHAT IT IS.  A packed tower (0.6 m diameter, 4 m of 50 mm metal Pall rings)
-  that scrubs ammonia out of a 5 mol % NH3 / N2 gas, saturated with water
-  vapour, with water, both inlets at 298.15 K and 1.3 bar, ADIABATIC: nothing
-  holds the bed isothermal.  The heat of solution of NH3 warms the liquid and
-  evaporates some water; the liquid temperature passes through a maximum
-  (the bulge) inside the bed.  Solved in space by the packed-section kernel
-  with its thermal block: three temperatures per cell (gas, liquid, interface),
-  the solvent crossing the gas film, and the film heat conductances from the
-  heat/mass analogy on the packing record's films.
+  WHAT IT IS.  A packed tower (0.6 m diameter, 4 m of 50 mm metal Pall rings,
+  ADIABATIC) in which 1 kmol/h of methyl acetate carried by 36 kmol/h of N2
+  (with 3.5 kmol/h of water vapour) is washed with 120 kmol/h of water, and
+  the dissolved ester is HYDROLYSED on an acid ion-exchange resin (Amberlyst
+  15) held in the bed (C715 R1b: a reaction SOURCE in the packed section,
+  `reaction { locus catalyst; }` with `catalyst { mass ...; }`):
 
-  TARGET.  The liquid temperature bulge and its position, the recovery of
-  NH3, the heat of solution per mole absorbed (equal to the staged absorber's
-  dHdiss298 on the same package), and the energy closure of the four end
-  streams.  The heat of absorption is NOT a source term anywhere: it is
-  W (Hbar^V - Hbar^L) at the interface, on the package's own liquid surface.
+      methylAcetate + water  ->  methanol + aceticAcid
+      (the esterification methanol + aceticAcid <=> methylAcetate + water,
+       written as the paper writes it; here it runs backwards, water in large
+       excess).
 
-  NOT A VALIDATION.  Billet-Schultes constants are in-sample; the Henry
-  constant and the caloric rung of NH3 are the catalogue's; the film heat
-  coefficients are the analogy, not a measured quantity.  See README.md.
+  THE LAW (case-carried `expression`).  Poepken, Goetze & Gmehling, Ind. Eng.
+  Chem. Res. 39 (2000) 2601-2611, Table 11, the pseudohomogeneous model with an
+  IDEAL liquid (Eq. 10 in mole fractions), per gram of dry catalyst:
+
+      r = k1 x_HOAc x_MeOH - k_-1 x_MeOAc x_H2O       [kmol/(kg s)]
+      k1  = 1.648e4 exp(-47980/(R T)),  k_-1 = 1.161e5 exp(-58600/(R T))
+
+  measured 303-333 K (the case announces a cell outside it); the paper's own
+  mean relative error for this form is 14.6 %.  The ideal-liquid form is the
+  one the package's ideal activity model (required by `energy adiabatic;`)
+  can honestly feed; the paper's better adsorption-based law needs activities
+  this Henry package does not price.
+
+  WHAT THE BED DOES.  The source nu r m_cat dz/Z enters the liquid row of every
+  cell; there is no extent unknown and NO heat-of-reaction term (the energy rows
+  price on the elements datum, which already holds it).  Theory Guide
+  sec:packedAbsorberReaction.
+
+  DIFFUSIVITIES (constant/thermoPhysPropDict).  Methanol 1.26e-9 m2/s at
+  288 K and acetic acid 1.19e-9 m2/s at 293 K: Poling, Prausnitz & O'Connell,
+  5th ed., Table 11-5 p. 11.31, infinite dilution in water, MEASURED.  Methyl
+  acetate 9.7e-10 m2/s at 293 K is an ESTIMATE and is announced as one: Wilke-
+  Chang (Treybal, Eq. 2.44) with the Le Bas volume 83.1 cm3/mol; the same
+  arithmetic against measured neighbours gives -16 % (ethyl acetate), -8 %
+  (acetic acid) and +9 % (methanol).  Fuller diffusion volumes were checked on
+  Poling Table 11-1 p. 11.11.  The engine carries each declared D to T by
+  Stokes-Einstein (announced).
+
+  THE CATALYST MASS (150 kg) IS ILLUSTRATIVE, no real column's loading; the
+  bed's hydraulics are the Pall rings' (the resin is assumed to sit in the
+  packing without changing them -- a statement, not a model).
+
+  TARGET.  Extent, conversion of the absorbed ester, the catalyst mass summed
+  over the cells, the bulk-liquid volume and the film share, the temperature
+  profile, the element closures.  See README.md.
+
+  NOT A VALIDATION.  Billet-Schultes constants are in-sample, the Henry
+  constants are the catalogue's, the catalyst loading is invented, and the law
+  is a pseudohomogeneous fit with 14.6 % scatter.  Nothing here was read off,
+  or fitted to, any simulator's result.
 \*---------------------------------------------------------------------------*/
 application   choupoSolve;
 description   "Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)";
