@@ -46380,10 +46380,72 @@ Valenz is independent of the correlation's data but not of the packing;
 the $a_e$ result is a check of the law on a second laboratory, not a blind
 prediction, and the $k_La$ result is a statement about $k_L$ alone.
 
+\paragraph{Wang (2015): measured $a_e$, $k_L$ and $k_G$, point by point.}\label{sec:packing-wang}
+Wang (PhD dissertation, The University of Texas at Austin, 2015, supervisor
+G.~T.~Rochelle, Appendix~D, printed pp.~145--159) tabulates every measured point:
+the effective area by CO$_2$ absorbed from air into $0.1$~kmol/m$^3$ NaOH
+(Table~D.1, $a_e = a_f a_p$), $k_L$ by toluene stripped from water by air
+(Table~D.2, $k_L = k_La/a_e$ with the area of the same run) and $k_G$ by SO$_2$
+absorbed from air into the same NaOH (Table~D.3), each with its own $L$, $u_G$
+and temperature. The gate \texttt{check\_packing\_anchor} reads the transcription
+(\texttt{tutorials/props/transport/packingAnchor02\_wang2015/constant/wang2015\_appendixD.dat},
+Mellapak~250Y: 22, 7 and 6 points of D.1, D.2, D.3 on pp.~150--151, 155, 158;
+Super-Ring \#0.3: 17, 10, 4 on pp.~152, 156--157, 159; \#0.5: 18 of D.1, p.~147;
+\#0.7: 23, 7, 6, pp.~148, 154, 157--158; the pages 150, 151, 155 and 158 were
+checked on the page image, the others by the text layer, which agreed with every
+image read; the point of Mellapak~250Y at 36.7~m/h and 2.31~m/s prints
+$25.0\,^\circ$C among neighbours at $12\,^\circ$C and is kept as printed), and evaluates
+the engine at each point's $L$, $u_G$ and $T$ with the liquid and gas properties of the
+packages \texttt{packingAnchor02\_wang2015} (water through the liquid-property
+door; toluene in water by Wilke--Chang) and \texttt{packingAnchor03\_wang2015\_gas}
+(air with 0.1~mol\,\% SO$_2$ at 1 atm, Chung viscosity). Two substitutions are declared: the
+NaOH solution of D.1 and D.3 is dilute and is priced as water (density and
+viscosity differ by a few percent; surface tension by under 1\,\%), and the
+SO$_2$-in-air diffusivity is computed in the gate by the equation of Fuller,
+Schettler and Giddings (1966; diffusion volumes 41.1 for SO$_2$ and 20.1 for air
+as printed in Geankoplis, 5th ed., Table~18.2-2) because the engine's SO$_2$ record
+carries no diffusion volume. Wang's channel base and crimp height for Mellapak~250Y
+(Table~5.1: $B = 30.16$~mm, $h = 11.1$~mm) differ from those Tsai et al.\ print
+(24.1 and 11.9~mm, the record); both are evaluated (\textsc{TSAI}: the record;
+\textsc{TSAI-W}: Wang's). Billet--Schultes constants exist in a primary (Billet and
+Schultes 1999, Table~2a, page image read) for the Super-Ring sizes 0.3 and 0.5 mm
+(records \texttt{RaschigSuperRing-metal-No0.3} and \texttt{-No0.5}; $d_S = 0.428$~m,
+Wang's column) but not for Wang's \#0.7 (25~mm, 180~m$^2$/m$^3$; Table~2a
+lists only 0.3, 0.5, 1, 2, 3), and Onda needs a nominal size and a critical surface
+tension that no source in hand gives for it; Rocha--Bravo--Fair and Tsai are structured-packing
+models. Result, average absolute deviation (AAD) of the engine against the measured value, number of points $n$:
+\begin{center}
+\begin{tabular}{llrrrr}
+\hline
+packing & model & $a_e$ & $k_L$ & $k_G$ & $n$ (D.1/D.2/D.3)\\
+\hline
+Mellapak 250Y & Rocha--Bravo--Fair & 75.1\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Mellapak 250Y & Tsai area (record $B,h$) & 7.3\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Mellapak 250Y & Tsai area (Wang $B,h$) & 6.4\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Super-Ring \#0.3 & Billet--Schultes & 63.0\,\% & 215.8\,\% & 27.3\,\% & 17/10/4\\
+Super-Ring \#0.5 & Billet--Schultes & 57.9\,\% & -- & -- & 18/0/0\\
+Super-Ring \#0.7 & (no constants) & -- & -- & -- & 23/7/6\\
+\hline
+\end{tabular}
+\end{center}
+Signs: every area is below the measured one (Rocha $-75\,\%$, Billet--Schultes
+$-63\,\%$ and $-58\,\%$; the Tsai area $-6.6\,\%$ on average), every $k_L$ is above
+it (Rocha and Tsai-area runs share Rocha's film coefficient), and the Rocha gas film
+$k_G$ is $27\,\%$ below the measured one while Billet--Schultes' is $27\,\%$ above.
+The film coefficient of Rocha's Eq.~9 is thus 2.6 times the measured one on
+Mellapak~250Y in water on a second laboratory, in agreement with the Valenz result above.
+Independence: Tsai's area fit and Wang's area data come from the same
+UT Austin rig, so for the area the independent set remains Valenz; for $k_L$ and $k_G$
+Wang's is a measured set that none of the engine's models was fitted on (the Billet--Schultes
+constants are fitted to their own database, in-sample by construction). Wang's $k_L$
+is $k_La/a_e$ with his own measured area, so a $k_L$ comparison inherits his area error;
+the gas phase in the $k_L$ runs and the liquid in the $k_G$ runs (water at the gas
+temperature) only enter the hydraulics.
+
 Validity of the comparison: the
 measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
 effective area was measured below the loading point only. Source: Valenz
-et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2; Rocha et al.\ (1996), Eqs.~9--12.
+et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2; Rocha et al.\ (1996), Eqs.~9--12; Wang (2015), Appendix~D, Tables~5.1--5.2; Billet and Schultes (1999), Table~2a.
 
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by

@@ -62,7 +62,8 @@ RTOL = 1e-9
 RECORDS = {"PallRing-metal-50", "PallRing-metal-25", "PallRing-plastic-50", "PallRing-plastic-25",
            "Raschig-ceramic-25", "Hiflow-metal-25", "Hiflow-metal-50", "NORPAC-plastic-35",
            "NORPAC-plastic-50", "PallRing-metal-35", "PallRing-plastic-35",
-           "RaschigSuperRing-metal-No1", "RaschigSuperRing-metal-No2"}
+           "RaschigSuperRing-metal-No1", "RaschigSuperRing-metal-No2",
+           "RaschigSuperRing-metal-No0.3", "RaschigSuperRing-metal-No0.5"}
 STRUCTURED = {"MontzB1-200", "MontzB2-300"}        # carry the six constants (Table 2b)
 ONDA = {"PallRing-metal-25": (0.025, 0.075), "PallRing-metal-50": (0.050, 0.075),
         "Raschig-ceramic-25": (0.025, 0.061)}     # records that also carry an Onda block

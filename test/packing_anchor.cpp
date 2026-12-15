@@ -13,20 +13,69 @@
   Rocha-Bravo-Fair's k_L (the combination of effectiveArea Tsai;).
   Geometry: data/standards/assets/Mellapak-250Y.dat (Tsai 2011 Table 2; Rocha
   1996 Table 1).
+  --wang: reads, from stdin, one state per line (C715 S4d, Wang 2015 Appendix D):
+      model pack L[m/h] uG[m/s] rhoL muL sigma DL rhoG muG DG
+  model RBF (Rocha-Bravo-Fair), TSAI (Tsai area, B and h of Tsai 2011 Table 2 as in the
+  record), TSAIW (the same area with B 0.03016 m and h 0.0111 m of Wang Table 5.1), BS
+  (Billet-Schultes, d_S 0.428 m, Wang's column); pack MP250Y, RSR0.3, RSR0.5 (Billet 1999
+  Table 2a sizes 0.3 and 0.5).  Prints "W model pack L uG ae kL kG flooded".
   SPDX-License-Identifier: GPL-3.0-or-later
 \*---------------------------------------------------------------------------*/
 
+#include "unitOperations/distillation/PackingBS.H"
 #include "unitOperations/distillation/PackingRBF.H"
 
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <iostream>
+#include <sstream>
 #include <string>
 
 using namespace Choupo;
 
+static int wang()
+{
+    std::string line;
+    while (std::getline(std::cin, line))
+    {
+        std::istringstream is(line);
+        std::string model, pack;
+        double L, uG, rhoL, muL, sigma, DL, rhoG, muG, DG;
+        if (!(is >> model >> pack >> L >> uG >> rhoL >> muL >> sigma >> DL >> rhoG >> muG >> DG)) continue;
+        PackingRBF::State s;
+        s.rhoL = rhoL; s.muL = muL; s.sigma = sigma; s.DL = DL; s.UGs = uG; s.ULs = L / 3600.0;
+        s.rhoG = rhoG; s.muG = muG; s.DG = DG;
+        PackingRBF::Result r;
+        if (model == "BS")
+        {
+            PackingBS::Geometry g;
+            g.colDiameter = 0.428;
+            if (pack == "RSR0.3") { g.ap = 315; g.eps = 0.96; g.CS = 3.56; g.CFl = 2.34; g.Ch = 0.75; g.CP0 = 0.76; g.CL = 1.5; g.CV = 0.45; }
+            else if (pack == "RSR0.5") { g.ap = 250; g.eps = 0.975; g.CS = 3.35; g.CFl = 2.2; g.Ch = 0.62; g.CP0 = 0.78; g.CL = 1.45; g.CV = 0.43; }
+            else { std::fprintf(stderr, "no Billet-Schultes constants for %s\n", pack.c_str()); return 2; }
+            s.lambda = 1.0;
+            r = PackingBS::evaluate(g, s);
+        }
+        else
+        {
+            PackingRBF::Geometry g;
+            g.ap = 250.0; g.eps = 0.95; g.theta = 45.0 * M_PI / 180.0; g.S = 0.017;
+            g.gauze = false; g.FSE = 0.350;
+            g.tsaiArea = (model == "TSAI" || model == "TSAIW");
+            g.B = (model == "TSAIW") ? 0.03016 : 0.0241; g.h = (model == "TSAIW") ? 0.0111 : 0.0119;
+            r = PackingRBF::evaluate(g, s);
+        }
+        std::printf("W %s %s %.17g %.17g ae %.17g kL %.17g kG %.17g flooded %d\n", model.c_str(), pack.c_str(), L, uG,
+                    r.ae, r.kL, r.kG, r.flooded ? 1 : 0);
+    }
+    std::puts("PACKING_ANCHOR_OK");
+    return 0;
+}
+
 int main(int argc, char** argv)
 {
+    if (argc > 1 && std::string(argv[1]) == "--wang") return wang();
     bool tsai = false;
     if (argc > 1 && std::string(argv[1]) == "--tsai")
     {
