@@ -47,7 +47,7 @@ namespace columnTrayEfficiency
 
 Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
               const std::string& unit, std::size_t n, bool hasHyd,
-              const TrayHydraulics::Geometry& geo, scalar A_T)
+              const TrayHydraulics::Geometry& geo, scalar A_T, bool allowPseudoBinary)
 {
     //  ---- The efficiency: declared (default 1) or computed ------------
     const bool declaredE = operDict->found("murphreeEfficiency");
@@ -61,7 +61,8 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
         throw std::runtime_error("DistillationColumn: murphreeEfficiency must be "
             "POSITIVE -- a tray that transfers nothing is not a tray");
 
-    std::size_t lk = 0;
+    std::size_t lk = 0, hk = 1;
+    bool pseudo = false;
     bool entrainment = false;
     TrayEfficiency::Geometry tg;
     TrayEfficiency::Model effModel = TrayEfficiency::Model::AIChE;
@@ -78,11 +79,11 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                 + registryRefusal::message("tray efficiency model", model,
                     {"AIChE", "ChanFair", "SyedaChuang"}, "Accepted"));
         effModelName = model;
-        if (n != 2)
+        if (n != 2 && !allowPseudoBinary)
             throw std::runtime_error("DistillationColumn '" + unit + "': the "
-                + model + " tray efficiency is implemented for a BINARY (one key"
-                " pair, one liquid and one gas diffusivity); this package has "
-                + std::to_string(n) + " components.");
+                + model + " tray efficiency is implemented for a BINARY at total reflux (its report is Fenske's, with one alpha"
+                " and one key pair); this package has " + std::to_string(n) + " components.  The full MESH"
+                " (`model fullMESH;`) computes it on a pseudo-binary of two declared keys.");
         if (!hasHyd || !(geo.diameter > 0.0))
             throw std::runtime_error("DistillationColumn '" + unit + "': a computed"
                 " efficiency reads the tray geometry from `hydraulics {}` and"
@@ -92,7 +93,55 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                 " gas-phase transfer units need the vapour Schmidt number --"
                 " declare `transport { vapour { viscosity { model Chung; }"
                 " diffusivity { model Fuller; } } }` in the thermo package.");
-        if (ed->found("lightKey")) lk = thermo.indexOf(ed->lookupWord("lightKey"));
+        if (n == 2)
+        {
+            if (ed->found("lightKey")) lk = thermo.indexOf(ed->lookupWord("lightKey"));
+        }
+        else
+        {
+            //  C734 S4 (design 3.2): n > 2 reads one E_MV per tray on the PSEUDO-BINARY of two
+            //  declared keys (Klemola & Ilme 1996 p. 4580): `efficiency { lightKey; heavyKey; }`,
+            //  else the operation's own pair; a contradiction between the two is refused.
+            pseudo = true;
+            auto keyOf = [&](const char* kw, bool& fromEff) -> long
+            {
+                const bool inE = ed->found(kw), inO = operDict->found(kw);
+                fromEff = inE;
+                if (!inE && !inO) return -1;
+                auto idx = [&](const DictPtr& d, const char* where) -> std::size_t
+                {
+                    const std::string nm = d->lookupWord(kw);
+                    try { return thermo.indexOf(nm); }
+                    catch (const std::exception&)
+                    {
+                        throw std::runtime_error("DistillationColumn '" + unit + "': " + where + "`" + kw + " " + nm
+                            + ";` names a component that is not in the column's package -- the pseudo-binary of a"
+                              " computed tray efficiency takes two components the column carries.");
+                    }
+                };
+                const std::size_t ie = inE ? idx(ed, "`efficiency { ... }`: ") : 0;
+                const std::size_t io = inO ? idx(operDict, "operation: ") : 0;
+                if (inE && inO && ie != io)
+                    throw std::runtime_error("DistillationColumn '" + unit + "': `efficiency { " + kw
+                        + " " + thermo.comp(ie).name() + "; }` contradicts the operation's `" + kw + " "
+                        + thermo.comp(io).name() + ";` -- the efficiency's pseudo-binary and the column's"
+                        " key pair must be the same pair; drop one of the two.");
+                return static_cast<long>(inE ? ie : io);
+            };
+            bool fe1 = false, fe2 = false;
+            const long l = keyOf("lightKey", fe1), h = keyOf("heavyKey", fe2);
+            if (l < 0 || h < 0)
+                throw std::runtime_error("DistillationColumn '" + unit + "': a computed tray efficiency on "
+                    + std::to_string(n) + " components needs the two keys of its pseudo-binary (Klemola &"
+                    " Ilme 1996, p. 4580: one E_MV per tray from Y = y_LK/(y_LK + y_HK)); `" + std::string(l < 0 ? "lightKey" : "heavyKey")
+                    + "` is not declared -- write `efficiency { lightKey <name>; heavyKey <name>; }` or the"
+                    " operation's `lightKey`/`heavyKey` pair.");
+            if (l == h)
+                throw std::runtime_error("DistillationColumn '" + unit + "': the efficiency's `lightKey` and"
+                    " `heavyKey` name the same component.");
+            lk = static_cast<std::size_t>(l);
+            hk = static_cast<std::size_t>(h);
+        }
         columnTypedProperties::requireEffectiveLiquidDiffusivity(thermo, "DistillationColumn '" + unit + "': ");
         if (!thermo.hasLiquidViscosity())
             throw std::runtime_error("DistillationColumn '" + unit + "': the liquid"
@@ -122,6 +171,8 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
     spec.computed = computedE;
     spec.Edecl = Edecl;
     spec.lk = lk;
+    spec.hk = (n == 2) ? 1 - lk : hk;
+    spec.pseudoBinary = pseudo;
     spec.entrainment = entrainment;
     spec.tg = tg;
     spec.model = effModel;
@@ -147,18 +198,43 @@ TrayEfficiency::Result evaluateTray(const Spec& spec, const ThermoPackage& therm
     scalar MWL = 0.0;
     for (std::size_t i = 0; i < n; ++i) MWL += xj[i] * thermo.comp(i).MW();
     const scalar muV = thermo.viscosityGas(Tj, yj);
-    const scalar DV  = thermo.diffusivityGas(Tj, P, 0, 1);
+    const std::size_t hk = spec.hk;
+    //  C734 S4: n = 2 keeps the literal binary path (pair (0,1), x[j], y*[lk]: the bits of every
+    //  binary case); n > 2 evaluates the PSEUDO-BINARY of the two keys (design 3.2).
+    const scalar DV  = spec.pseudoBinary ? thermo.diffusivityGas(Tj, P, lk, hk)
+                                         : thermo.diffusivityGas(Tj, P, 0, 1);
     const scalar muL = liquidProperty::evaluate(thermo, liquidProperty::Property::viscosity, Tj, P, xj).value;
     //  The liquid diffusivity the property dictionary DECLARES (C398 slice
     //  (d)): the effective value of the binary by the case's composition
-    //  rule, the thermodynamic factor taken as 1.
-    const scalar DL  = liquidProperty::evaluate(thermo, liquidProperty::Property::diffusivity, Tj, P, xj).value;
-    //  The local slope of the equilibrium line for the light key.
-    const scalar xl = xj[lk];
+    //  rule, the thermodynamic factor taken as 1.  Pseudo-binary: the liquid is the two keys
+    //  alone (normalised), so the package's rule sees a binary (it counts the PRESENT components).
+    sVector xKeys(n, 0.0);
+    scalar Xk = xj[lk];
+    scalar Sk = 1.0;
+    if (spec.pseudoBinary)
+    {
+        Sk = xj[lk] + xj[hk];
+        Xk = xj[lk] / Sk;
+        xKeys[lk] = Xk; xKeys[hk] = 1.0 - Xk;
+    }
+    const scalar DL  = liquidProperty::evaluate(thermo, liquidProperty::Property::diffusivity, Tj, P,
+                                                spec.pseudoBinary ? xKeys : xj).value;
+    //  The local slope of the equilibrium line for the light key.  Pseudo-binary: dY*/dX with
+    //  Y = y_lk/(y_lk + y_hk), X = x_lk/(x_lk + x_hk) at the tray's own non-key liquid held fixed
+    //  (x_lk = X S, x_hk = (1 - X) S, S = x_lk + x_hk): LOCAL, not Klemola's chord (design 3.2).
+    const scalar xl = spec.pseudoBinary ? Xk : xj[lk];
     const scalar h  = std::min({1.0e-4, 0.5 * xl, 0.5 * (1.0 - xl)});
     auto ystarAt = [&](scalar xv)
     {
         sVector xp(n, 0.0);
+        if (spec.pseudoBinary)
+        {
+            xp = xj;
+            xp[lk] = xv * Sk; xp[hk] = (1.0 - xv) * Sk;
+            const scalar Tb = bubble(xp, Tj);
+            const sVector ys = equilibriumVapour(xp, Tb);
+            return ys[lk] / (ys[lk] + ys[hk]);
+        }
         xp[lk] = xv; xp[1 - lk] = 1.0 - xv;
         const scalar Tb = bubble(xp, Tj);
         return equilibriumVapour(xp, Tb)[lk];
@@ -183,7 +259,9 @@ TrayEfficiency::Result evaluateTray(const Spec& spec, const ThermoPackage& therm
     st.GoverL   = (Vj * vapourMW(yj)) / (Lj * MWL);
     st.floodApproach = Phi;
     st.entrainment   = spec.entrainment;
-    return TrayEfficiency::evaluate(spec.model, spec.tg, st);
+    TrayEfficiency::Result res = TrayEfficiency::evaluate(spec.model, spec.tg, st);
+    res.m = m;
+    return res;
 }
 
 std::vector<scalar> floodApproach(const Spec& spec, const ThermoPackage& thermo,

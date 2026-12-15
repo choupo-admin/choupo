@@ -850,7 +850,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const bool hasHydE = od->found("hydraulics");
         if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"));
         const scalar A_TE = (effGeo.diameter > 0.0) ? 0.25 * constant::pi * effGeo.diameter * effGeo.diameter : 0.0;
-        effSpec = columnTrayEfficiency::readSpec(od, thermo, dict->name(), thermo.n(), hasHydE, effGeo, A_TE);
+        effSpec = columnTrayEfficiency::readSpec(od, thermo, dict->name(), thermo.n(), hasHydE, effGeo, A_TE, true);
         auto refuseE = [&](bool c, const std::string& what)
         {
             if (c) throw std::runtime_error(who + what + " -- the efficiency kernel has no model"
@@ -4346,6 +4346,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         cols["Pe"].assign(N, 0.0);
         cols["F_active"].assign(N, 0.0);
         cols["sigma_efficiency"].assign(N, 0.0);
+        if (effSpec.pseudoBinary) cols["m_pseudoBinary"].assign(N, 0.0);
         scalar sum = 0.0, lo = 1.0e300, hi = -1.0e300;
         for (std::size_t j = jTopE; j + 1 < N; ++j)
         {
@@ -4354,6 +4355,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             cols["Pe"][j] = effRes[j].Pe;
             cols["F_active"][j] = effRes[j].Fa;
             cols["sigma_efficiency"][j] = effSigma[j];
+            if (effSpec.pseudoBinary) cols["m_pseudoBinary"][j] = effRes[j].m;
             sum += EmvStage[j];  lo = std::min(lo, EmvStage[j]);  hi = std::max(hi, EmvStage[j]);
         }
         const scalar nt = static_cast<scalar>(N - 1 - jTopE);
@@ -4375,6 +4377,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << std::setw(10) << EmvStage[j] << std::setw(10) << effRes[j].EOG
                   << std::setprecision(3) << std::setw(10) << effRes[j].Pe
                   << std::setw(11) << effRes[j].Fa << "\n";
+            if (effSpec.pseudoBinary)
+            {
+                o << "\n  Pseudo-binary of the keys " << thermo.comp(effSpec.lk).name() << " / "
+                  << thermo.comp(effSpec.hk).name() << " (Klemola & Ilme 1996 p. 4580; Y = y_LK/(y_LK + y_HK)),"
+                     " local slope m = dY*/dX at the tray's own non-key liquid:\n    stage         m\n";
+                for (std::size_t j = jTopE; j + 1 < N; ++j)
+                    o << "    " << std::setw(4) << j + 1 << std::fixed << std::setprecision(5)
+                      << std::setw(10) << effRes[j].m << "\n";
+            }
             o << "    pass    max|dE_MV|  stage       rho\n" << std::scientific << std::setprecision(3);
             for (const auto& h : effSettle.history)
             {

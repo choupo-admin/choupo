@@ -51,6 +51,8 @@ struct Spec
     bool computed = false;
     scalar Edecl = 1.0;
     std::size_t lk = 0;                 // light key
+    std::size_t hk = 1;                 // heavy key (the other component of a binary)
+    bool pseudoBinary = false;          // n > 2: one E_MV per tray on the keys' pseudo-binary (C734 S4)
     bool entrainment = false;
     TrayEfficiency::Geometry tg;
     TrayEfficiency::Model model = TrayEfficiency::Model::AIChE;
@@ -69,7 +71,8 @@ struct Spec
 //  on a contradictory or incomplete declaration.
 Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
               const std::string& unit, std::size_t n, bool hasHyd,
-              const TrayHydraulics::Geometry& geo, scalar A_T);
+              const TrayHydraulics::Geometry& geo, scalar A_T,
+              bool allowPseudoBinary = false);
 
 //  The two thermodynamic closures the kernel needs from its caller:
 //  the bubble temperature of a liquid and its equilibrium vapour.
