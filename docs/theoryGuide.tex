@@ -47585,6 +47585,41 @@ H $3.2\times10^{-13}$, apparent flows $1.4\times10^{-17}$, $\max|W_k+A_kJ_{0,k}|
 211 bulk speciations, 14.3~s wall for the column.  The absorber's physical inputs of this run (amine $D$, packing) are declared in the
 case; the first shipped amine case is slice E4c.
 
+\subsubsection{The high-flux gas film (\code{gasFilm highFlux;})}\label{sec:packedHighFluxFilm}
+The default gas film of the packed absorber is the linearised stagnant film, $N_i=k_y(y_{I,i}-\bar y_i)/(1-\tilde y_t)$,
+$\tilde y_t$ the mean of the transferring fraction over the film, frozen per outer pass and refused above $\tilde y_t=0.5$.
+In a stripper the gas is mostly the solvent's vapour and the total flux is of the order of the gas flow, so the
+linearisation fails: at $y_I=0.95$, $\bar y=0.30$ the exact factor is 4.06 against the linear 2.67.
+\code{gasFilm highFlux;} replaces it with the film at a finite total flux (Taylor and Kooijman 2014, eqs 3.73--3.82,
+pp.~116--117; the bootstrap eqs 3.50--3.55, pp.~112--113).  With fluxes counted from the interface into the bulk:
+\begin{equation}
+\Phi=\frac{N_t}{c_t k},\qquad \Xi(\Phi)=\frac{\Phi}{e^{\Phi}-1},\qquad
+N_i=y_{I,i}N_t+c_t k_i\,\Xi(N_t/c_tk_i)\,(y_{I,i}-\bar y_i),\qquad N_t=\textstyle\sum_{i}N_i ,
+\end{equation}
+the sum over the transferring species (the carrier stagnant, eq 3.55).
+\emph{With \code{energy adiabatic;}} the rows of the thermal kernel carry this film for every solute and for the
+solvent (no drift factor; the solute's interface from its liquid film, $W_s=A k_x(\bar x_s-x_{I,s})$, $y_{I,s}=m_s(T_I)x_{I,s}$),
+and the gas-side conductance carries Ackermann's correction (Treybal 1980, eqs 3.67--3.70, p.~79):
+\begin{equation}
+e_V=\Gamma_V\,\Xi(\Phi_H)\,(T_I-\bar T_G)+\textstyle\sum_i W_i\bar H_i^V(T_I),\qquad \Phi_H=\frac{\sum_i W_i C_{p,i}^{V}}{\Gamma_V},
+\end{equation}
+$C_{p,i}^V$ the ideal-gas heat capacity of the package at the film's mean temperature.  Newton reads both through its
+difference Jacobian.  \emph{Isothermal} (the solvent does not transfer), the factor is frozen per pass as the drift was:
+$F_i=\Xi(\Phi_t)+y_{I,i}\Phi_t/(y_{I,i}-\bar y_i)$ with $\Phi_t=\ln(y_{c,b}/y_{c,I})$ (eq 3.82): for one transferring
+species $F=1/(1-y)_{\rm lm}$ exactly, the linear drift's limit to $O(\Delta y^2)$ (at $\Delta y=10^{-8}$ equal to
+round-off); for several, the equal-coefficient film.  The reactive film reads the same factor on its gas side.
+No 0.5 cap; an isothermal film with no carrier left is refused.  The default stays \code{drift}, byte for byte.
+\emph{Held:} $\Xi$ against its series to round-off for $|\Phi|\le10^{-3}$; the bootstrap at $\Phi=2.64$ to $10^{-15}$;
+Treybal's Illustration 3.7 (pp.~80--81): $q_s$ 871.7 against the printed 875~W/m$^2$ (his $N_A$ has three digits);
+\code{check\_packed\_section} arm 9.  \emph{Validity:} film theory, one rate factor per species (effective-diffusivity
+form, not Maxwell--Stefan); no correction on the liquid side.
+\emph{Scratch runs (2026-12-15, not shipped).}  A sour-water steam stripper (Pall 50, 0.6~m by 4~m, 40 cells; 120~kmol/h
+water with 1.2 NH$_3$ at 368~K, 14~kmol/h steam at 390~K, 1.3~bar): $x_{\rm NH_3}$ 0.0099 to $1.0\times10^{-5}$,
+3.42~kmol/h of the steam condensed, max $|\Phi|$ 0.23 and $|\Phi_H|$ 0.34, energy closure $8.9\times10^{-7}$
+relative, 4.9~s.  An MEA section (30~wt\,\%, loading 0.45 to 0.245, 378~K isothermal, steam as the stagnant gas,
+Aboudheir's law extrapolated in 20 of 20 cells, announced): factor 1.03--1.14, 126~s.  The reactive film with
+\code{energy adiabatic;} is refused (the heat of the aqueous reactions in the interface row is a later slice).
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,
