@@ -1,0 +1,382 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  aniline01_water_lle -- the aniline + water pair, FITTED BY THE ENGINE.
+  README.md has the question, the band and the reading.
+
+  FIT-CONSISTENCY ONLY.  The targets are the evaluators' curve (Goral et al.
+  2012, IUPAC-NIST SDS 96-3 sec. 2.1, Eqs. 1-2, p. 043108-4), which already
+  contains the raw points of Grenner 2006 (333.15 K) and Griswold 1940, so
+  nothing here is an independent anchor; the independent check is Griswold's
+  heteroazeotrope VLE, requested, not read.
+
+  fit_uniquac and fit_nrtl: the same twenty numbers, composite fit with one LLE
+  block; each carries its own `thermo {}` start point.  `acceptance` is the band
+  declared BEFORE the run.  The system (constant/thermoPhysPropDict) reads the
+  fitted UNIQUAC record constant/parameters/UNIQUAC/aniline-water.dat.
+  tie_*: the engine's liquid-liquid flash at other temperatures, UNIQUAC and the
+  fitted NRTL (values copied from the fit's printout), 393 and 421 K being
+  OUTSIDE the grid.  ginf_*: infinite-dilution activity coefficients.
+  tie_hz_* / hz_*: the PREDICTED HETEROAZEOTROPE at 1 atm -- the layers of the
+  UNIQUAC flash (copied from tie_hz_*) priced as bubble points; the same P on
+  both layers is the iso-activity check, the crossing of 101.325 kPa near
+  372.25 K is the prediction (aniline's Antoine law is read 48 K below its
+  range).
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC; binaryParameters { aniline-water { i aniline; j water; a_ij -100; b_ij 0; c_ij 0; a_ji 300; b_ji 0; c_ji 0; } } } } }
+        }
+
+        parameters
+        (
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.a_ij;  initial -100;  min -3000;  max 3000; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.b_ij;  initial 0;  min -10;  max 10; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.c_ij;  initial 0;  min -0.02;  max 0.02; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.a_ji;  initial 300;  min -3000;  max 3000; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.b_ji;  initial 0;  min -10;  max 10; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.c_ji;  initial 0;  min -0.02;  max 0.02; }
+        );
+
+
+        acceptance
+        {
+            maxLLE  0.001;
+            origin  "declared before this run: 1e-3 in mole fraction, a fit-consistency band tighter than the evaluators' own 'doubtful' flag (10 % of the smallest solubility, 0.0007 in x1 at 283 K is 10 %) and wide enough for a four-number model to be judged by it; not a claim about the pair";
+        }
+
+        objective { method leastSquares; }
+        residual
+        {
+            kind        composite;
+            blocks
+            (
+                {
+                    kind     LLE;
+                    pair     ( aniline water );
+                    dataset  "constant/experiments/aniline-water-goral2012-recommended-curve.dat";
+                    liquidLiquid
+                    {
+                        sigmaRelative 0.01;
+                        origin  "declared by this case: 1 % of each mole fraction, the order of the evaluators' own scatter of the recommended points about their curve (the doubtful flag is 10 %)";
+                    }
+                }
+            );
+        }
+
+        options { maxIter 300; tolerance 1.0e-8; fdStep 1.0e-5; lambda0 1.0e-3; }
+        output  { fit_log fit_uniquac_history.csv; proposal aniline-water.UNIQUAC.proposal.dat; }
+    }
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij 0; b_ij 500; a_ji 0; b_ji 1000; alpha 0.3; } } } } }
+        }
+
+        parameters
+        (
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.a_ij;  initial 0;  min -10;  max 10; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.b_ij;  initial 500;  min -5000;  max 5000; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.a_ji;  initial 0;  min -10;  max 10; }
+            { path equilibrium.liquid.activityModel.binaryParameters.aniline-water.b_ji;  initial 1000;  min -5000;  max 5000; }
+        );
+
+
+        acceptance
+        {
+            maxLLE  0.001;
+            origin  "declared before this run: 1e-3 in mole fraction, a fit-consistency band tighter than the evaluators' own 'doubtful' flag (10 % of the smallest solubility, 0.0007 in x1 at 283 K is 10 %) and wide enough for a four-number model to be judged by it; not a claim about the pair";
+        }
+
+        objective { method leastSquares; }
+        residual
+        {
+            kind        composite;
+            blocks
+            (
+                {
+                    kind     LLE;
+                    pair     ( aniline water );
+                    dataset  "constant/experiments/aniline-water-goral2012-recommended-curve.dat";
+                    liquidLiquid
+                    {
+                        sigmaRelative 0.01;
+                        origin  "declared by this case: 1 % of each mole fraction, the order of the evaluators' own scatter of the recommended points about their curve (the doubtful flag is 10 %)";
+                    }
+                }
+            );
+        }
+
+        options { maxIter 300; tolerance 1.0e-8; fdStep 1.0e-5; lambda0 1.0e-3; }
+        output  { fit_log fit_nrtl_history.csv; proposal aniline-water.NRTL.proposal.dat; }
+    }
+    {
+        name        tie_uniquac_298K;
+        type        propertyScanBinary;
+        
+        state       { T 298.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_uniquac_298K.csv; }
+    }
+    {
+        name        tie_nrtl_298K;
+        type        propertyScanBinary;
+        thermo { equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij -2.12670400; b_ij 924.57624423; a_ji 3.14506200; b_ji 332.54836996; alpha 0.3; } } } } } }
+        state       { T 298.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_nrtl_298K.csv; }
+    }
+    {
+        name        tie_uniquac_313K;
+        type        propertyScanBinary;
+        
+        state       { T 313.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_uniquac_313K.csv; }
+    }
+    {
+        name        tie_nrtl_313K;
+        type        propertyScanBinary;
+        thermo { equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij -2.12670400; b_ij 924.57624423; a_ji 3.14506200; b_ji 332.54836996; alpha 0.3; } } } } } }
+        state       { T 313.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_nrtl_313K.csv; }
+    }
+    {
+        name        tie_uniquac_333K;
+        type        propertyScanBinary;
+        
+        state       { T 333.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_uniquac_333K.csv; }
+    }
+    {
+        name        tie_nrtl_333K;
+        type        propertyScanBinary;
+        thermo { equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij -2.12670400; b_ij 924.57624423; a_ji 3.14506200; b_ji 332.54836996; alpha 0.3; } } } } } }
+        state       { T 333.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_nrtl_333K.csv; }
+    }
+    {
+        name        tie_uniquac_353K;
+        type        propertyScanBinary;
+        
+        state       { T 353.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_uniquac_353K.csv; }
+    }
+    {
+        name        tie_nrtl_353K;
+        type        propertyScanBinary;
+        thermo { equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij -2.12670400; b_ij 924.57624423; a_ji 3.14506200; b_ji 332.54836996; alpha 0.3; } } } } } }
+        state       { T 353.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_nrtl_353K.csv; }
+    }
+    {
+        name        tie_uniquac_393K;
+        type        propertyScanBinary;
+        
+        state       { T 393.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_uniquac_393K.csv; }
+    }
+    {
+        name        tie_nrtl_393K;
+        type        propertyScanBinary;
+        thermo { equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij -2.12670400; b_ij 924.57624423; a_ji 3.14506200; b_ji 332.54836996; alpha 0.3; } } } } } }
+        state       { T 393.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_nrtl_393K.csv; }
+    }
+    {
+        name        tie_uniquac_421K;
+        type        propertyScanBinary;
+        
+        state       { T 421.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_uniquac_421K.csv; }
+    }
+    {
+        name        tie_nrtl_421K;
+        type        propertyScanBinary;
+        thermo { equilibrium { liquid { activityModel { model NRTL; binaryParameters { aniline-water { i aniline; j water; a_ij -2.12670400; b_ij 924.57624423; a_ji 3.14506200; b_ji 332.54836996; alpha 0.3; } } } } } }
+        state       { T 421.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_nrtl_421K.csv; }
+    }
+    {
+        name        tie_hz_366K;
+        type        propertyScanBinary;
+        
+        state       { T 366.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_hz_366K.csv; }
+    }
+    {
+        name        tie_hz_368K;
+        type        propertyScanBinary;
+        
+        state       { T 368.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_hz_368K.csv; }
+    }
+    {
+        name        tie_hz_370K;
+        type        propertyScanBinary;
+        
+        state       { T 370.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_hz_370K.csv; }
+    }
+    {
+        name        tie_hz_372K;
+        type        propertyScanBinary;
+        
+        state       { T 372.15 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_hz_372K.csv; }
+    }
+    {
+        name        ginf_w_298K;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 101.325 kPa;  composition { aniline 1.0e-8;  water 0.99999999; } }
+        properties  ( gamma_aniline );
+    }
+    {
+        name        ginf_a_298K;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 101.325 kPa;  composition { water 1.0e-8;  aniline 0.99999999; } }
+        properties  ( gamma_water );
+    }
+    {
+        name        ginf_w_333K;
+        type        propertyPoint;
+        state       { T 333.15 K;  P 101.325 kPa;  composition { aniline 1.0e-8;  water 0.99999999; } }
+        properties  ( gamma_aniline );
+    }
+    {
+        name        ginf_a_333K;
+        type        propertyPoint;
+        state       { T 333.15 K;  P 101.325 kPa;  composition { water 1.0e-8;  aniline 0.99999999; } }
+        properties  ( gamma_water );
+    }
+    {
+        name        ginf_w_363K;
+        type        propertyPoint;
+        state       { T 363.15 K;  P 101.325 kPa;  composition { aniline 1.0e-8;  water 0.99999999; } }
+        properties  ( gamma_aniline );
+    }
+    {
+        name        ginf_a_363K;
+        type        propertyPoint;
+        state       { T 363.15 K;  P 101.325 kPa;  composition { water 1.0e-8;  aniline 0.99999999; } }
+        properties  ( gamma_water );
+    }
+    {
+        name        ginf_w_373K;
+        type        propertyPoint;
+        state       { T 373.15 K;  P 101.325 kPa;  composition { aniline 1.0e-8;  water 0.99999999; } }
+        properties  ( gamma_aniline );
+    }
+    {
+        name        ginf_a_373K;
+        type        propertyPoint;
+        state       { T 373.15 K;  P 101.325 kPa;  composition { water 1.0e-8;  aniline 0.99999999; } }
+        properties  ( gamma_water );
+    }
+    {
+        name        hz_wlayer_366K;
+        type        propertyPoint;
+        state       { T 366.15 K;  P 101.325 kPa;  composition { aniline 0.0132608808;  water 0.9867391192; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_olayer_366K;
+        type        propertyPoint;
+        state       { T 366.15 K;  P 101.325 kPa;  composition { aniline 0.6581081425;  water 0.3418918575; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_wlayer_368K;
+        type        propertyPoint;
+        state       { T 368.15 K;  P 101.325 kPa;  composition { aniline 0.0136103059;  water 0.9863896941; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_olayer_368K;
+        type        propertyPoint;
+        state       { T 368.15 K;  P 101.325 kPa;  composition { aniline 0.6524421018;  water 0.3475578982; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_wlayer_370K;
+        type        propertyPoint;
+        state       { T 370.15 K;  P 101.325 kPa;  composition { aniline 0.0139769706;  water 0.9860230294; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_olayer_370K;
+        type        propertyPoint;
+        state       { T 370.15 K;  P 101.325 kPa;  composition { aniline 0.6466232336;  water 0.3533767664; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_wlayer_372K;
+        type        propertyPoint;
+        state       { T 372.15 K;  P 101.325 kPa;  composition { aniline 0.0143619678;  water 0.9856380322; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        hz_olayer_372K;
+        type        propertyPoint;
+        state       { T 372.15 K;  P 101.325 kPa;  composition { aniline 0.6406476884;  water 0.3593523116; } }
+        properties  ( P_bubble  y_eqT_aniline );
+    }
+    {
+        name        tie_hz_372p26K;
+        type        propertyScanBinary;
+        state       { T 372.26 K;  P 101.325 kPa; }
+        grid        { n 41; }
+        feed        { water 0.5; }
+        output      { file tie_hz_372p26K.csv; }
+    }
+    {
+        name        hz_wlayer_372p26K;
+        type        propertyPoint;
+        state       { T 372.26 K;  P 101.325 kPa;  composition { aniline 0.0143836976;  water 0.9856163024; } }
+        properties  ( P_bubble  y_eqT_aniline  Psat_aniline  Psat_water );
+    }
+);

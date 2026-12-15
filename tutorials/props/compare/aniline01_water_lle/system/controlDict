@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  aniline01_water_lle: the aniline + water liquid-liquid pair FITTED BY THE
+    ENGINE (fitParameters, kind composite) to the evaluated mutual solubilities
+    of Goral et al. 2012, UNIQUAC and NRTL side by side.  See system/propsDict
+    and README.md.  Fit-consistency only: no independent anchor yet.  */
+
+application   choupoProps;
+description   "aniline + water LLE: UNIQUAC (a + bT + cT^2) and NRTL (a + b/T) fitted to the IUPAC-NIST evaluated curve, 283-373 K";
+verbosity     2;

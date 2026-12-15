@@ -1,0 +1,59 @@
+/*---------------------------------------------------------------------------*\
+  RECOMMENDED MUTUAL SOLUBILITY OF ANILINE (1) + WATER (2), 283.15-373.15 K, every
+  10 K: the evaluators' REFERENCE CURVE, not raw measurements.
+
+  Source: B. Wisniewska-Goclowska, in G. Goral et al., IUPAC-NIST Solubility
+  Data Series 96, Part 3, J. Phys. Chem. Ref. Data 41 (2012) 043108, section 2.1
+  (aniline + water), read on the page images:
+    p. 043108-4, Eq. (1) (aniline in water) and Eq. (2) (water in aniline):
+        ln x1 = ln xc     + a1 (Tc/T - 1) + a2 |1 - T/Tc|^(1/3) + a3 (1 - T/Tc)
+        ln x2 = ln(1 - xc) + b1 (Tc/T - 1) + b2 |1 - T/Tc|^(1/3) + b3 (1 - T/Tc)
+        Tc = 439.0 K, xc = 0.16 (estimated upper critical point, Table 2 last row)
+        a1 = 2.40, a2 = -4.003, a3 = -4.63;  b1 = 2.08, b2 = -0.573, b3 = -6.01
+    p. 043108-5 Table 2 and p. 043108-6 Table 3: the printed "reference values"
+    the same equations give (checked: 298.2 K 7.27e-3 / 0.2205 against the
+    printed 7.26e-3 / 0.220; 323.2 K 8.555e-3 / 0.2511 against 8.55e-3 / 0.251;
+    333.2 K 9.303e-3 / 0.2674 against 9.30e-3 / 0.267; 368.2 K 0.01361 / 0.3480
+    against 0.0136 / 0.348).
+  The rows below are the equations evaluated on a 10 K grid (no table is
+  transcribed).  x_aniline_phase1 is the water-rich liquid (x1, Eq. 1);
+  x_aniline_phase2 is the aniline-rich liquid, 1 - x2 (Eq. 2).
+
+  FIT-CONSISTENCY, NOT AN ANCHOR.  The evaluators' regression used the raw
+  points that include Grenner et al. 2006 (298.15 and 333.15 K, "R" in Tables 2
+  and 3) and Griswold et al. 1940 (298-323 K); a fit to this curve has seen
+  them.  The evaluators' own flag: a point more than 10 % from the curve is
+  "doubtful", the scale of the data's own uncertainty.
+\*---------------------------------------------------------------------------*/
+
+property     binaryLLE.binodal;
+system       ( aniline water );
+
+provenance
+{
+    citation "Goral, Wisniewska-Goclowska et al., IUPAC-NIST Solubility Data Series 96, Part 3, J. Phys. Chem. Ref. Data 41 (2012) 043108, section 2.1, Eqs. (1)-(2) p. 043108-4 with the printed reference values of Table 2 (p. 043108-5) and Table 3 (p. 043108-6)";
+    sha256   "0f632d0ab887511a04d1101005fc0caac09f9b872c893488ba5dd698f9011fd0";   // of the data rows below as written (generated from the equations; there is no archive file)
+    source  evaluated;
+    note    "evaluators' smoothing curve evaluated on a 10 K grid; fit-consistency evidence, not an independent measurement";
+}
+
+columns
+(
+    { name T;                    unit K;  }
+    { name x_aniline_phase1;     unit -;  }
+    { name x_aniline_phase2;     unit -;  }
+);
+
+data
+(
+      283.15  0.006808  0.791713
+      293.15  0.007089  0.784129
+      303.15  0.007466  0.774545
+      313.15  0.007948  0.762875
+      323.15  0.008552  0.748978
+      333.15  0.009298  0.732660
+      343.15  0.010219  0.713667
+      353.15  0.011355  0.691677
+      363.15  0.012768  0.666281
+      373.15  0.014546  0.636961
+);
