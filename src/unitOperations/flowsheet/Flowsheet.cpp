@@ -1156,7 +1156,7 @@ void runUnit(const DictPtr&                                          udict,
              std::map<std::string,std::map<std::string,scalar>>&      unitKpis,
              std::map<std::string,std::map<std::string,std::string>>& unitKpiUnits,
              std::map<std::string,std::vector<scalar>>&               unitResiduals,
-             std::map<std::string,UnitProfile>&                       unitProfiles, std::map<std::string,ColumnParts>& unitParts, std::map<std::string,std::vector<ClosureVariable>>& unitClosures,
+             std::map<std::string,UnitProfile>&                       unitProfiles, std::map<std::string,ColumnParts>& unitParts, std::map<std::string,std::vector<HeadlinePointer>>& unitHeadlines, std::map<std::string,std::vector<ClosureVariable>>& unitClosures,
              std::map<std::string,std::shared_ptr<solver::JacobianAuditLedger>>& unitJacobianAudits,
              const std::map<std::string,
                             std::map<std::string,UnitProfile>>&       declaredInteriors,
@@ -1686,7 +1686,7 @@ void runUnit(const DictPtr&                                          udict,
     }
 
     // Capture KPIs declared by this unit op (empty if it didn't override kpis()).
-    unitKpis[uname] = unit->kpis();  unitKpiUnits[uname] = unit->kpiUnits();  recordClosureVariables(unitClosures, uname, *unit);   // C174
+    unitKpis[uname] = unit->kpis();  unitKpiUnits[uname] = unit->kpiUnits();  unitHeadlines[uname] = unit->headline();   // C736 S1a  recordClosureVariables(unitClosures, uname, *unit);   // C174
 
     // Convergence history (per-iteration residuals).  Empty for algebraic
     // units; pushed by iterative ones via UnitOperation::recordResidual.
@@ -2406,7 +2406,7 @@ int Flowsheet::solve(const DictPtr& dict,
     // unit residual history + per-unit 1-D profiles).
     streams_.clear();
     topology_.clear();  unitDicts_.clear();
-    unitKpis_.clear();  unitKpiUnits_.clear();
+    unitKpis_.clear();  unitKpiUnits_.clear();  unitHeadlines_.clear();
     unitResiduals_.clear();
     globalMassResiduals_.clear();
     globalEnergyResiduals_.clear();
@@ -3522,7 +3522,7 @@ int Flowsheet::solve(const DictPtr& dict,
         {
             auto wires = resolveEnergyInputs(udict, units, unitKpis_);
             for (auto& w : wires) energyWires_.push_back(std::move(w));
-            runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitClosures_, unitJacobianAudits_,
+            runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitHeadlines_, unitClosures_, unitJacobianAudits_,
                     declaredInteriors_,
                     thermoFor(udict->lookupWord("name"), udict, thermo),
                     solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
@@ -3660,7 +3660,7 @@ int Flowsheet::solve(const DictPtr& dict,
             {
                 auto wires = resolveEnergyInputs(udict, units, unitKpis_);
                 for (auto& w : wires) energyWires_.push_back(std::move(w));
-                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitClosures_, unitJacobianAudits_,
+                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitHeadlines_, unitClosures_, unitJacobianAudits_,
                         declaredInteriors_,
                         thermoFor(udict->lookupWord("name"), udict, thermo),
                         solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
@@ -4306,7 +4306,7 @@ int Flowsheet::solve(const DictPtr& dict,
                             else if (udict->found("in")) ins.push_back(udict->lookupWord("in"));
                             if (udict->found("outputs")) outs = udict->lookupWordList("outputs");
                             auto runOne = [&]() {
-                                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitClosures_, unitJacobianAudits_,
+                                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitHeadlines_, unitClosures_, unitJacobianAudits_,
                                         declaredInteriors_,
                                         thermoFor(uname, udict, thermo),
                                         solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
