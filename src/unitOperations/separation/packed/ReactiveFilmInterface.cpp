@@ -38,6 +38,7 @@ Class
 #include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
 
+#include "core/Dictionary.H"
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
@@ -150,7 +151,7 @@ scalar FilmKinetics::uncertaintyPercent(scalar T) const
     return uncAAD[best];
 }
 
-std::string FilmKinetics::checkReport(scalar* worstIdentity) const
+std::string FilmKinetics::amineCheckReport(scalar* worstIdentity) const
 {
     std::ostringstream o;
     if (!termolecular()) return "";
@@ -198,62 +199,154 @@ FilmKinetics FilmKinetics::read(const Dictionary& d, const std::string& who)
     FilmKinetics k;
     if (d.found("record"))
     {
-        if (d.found("model") || d.found("A") || d.found("B") || d.found("b"))
+        if (d.found("model") || d.found("A") || d.found("B"))
             throw std::runtime_error(who + "`kinetics { record ..; }` takes its constants from the record;"
-                " `model`, `A`, `B` or `b` written beside it would be a second home for them.");
+                " `model`, `A` and `B` written beside it would be a second home for them.");
         const std::string name = d.lookupWord("record");
         std::string path;
         const DictPtr r = findFilmKineticsRecord(name, who, path);
         const std::string where = path + ": ";
-        const std::string model = r->lookupWordOrDefault("model", "");
-        if (model != "termolecularAmine")
-            throw std::runtime_error(where + "`model " + model + ";` -- this build reads a film-kinetics"
-                " record of `model termolecularAmine;` (Aboudheir et al. 2003); the Pohorecki-Moniuk"
-                " constants are declared in the case (`model PohoreckiMoniuk1988; A; B; b {}`).");
-        for (const char* key : { "kAmine", "kWater", "validity", "uncertainty", "provenance" })
+        //  The record's `model` word dispatches: absent = PohoreckiMoniuk1988 (C715 E2, CO2-OH-),
+        //  `termolecularAmine` = Aboudheir et al. 2003 (C715 E4a, CO2-MEA).
+        const std::string model = r->lookupWordOrDefault("model", "PohoreckiMoniuk1988");
+        if (model == "termolecularAmine")
+        {
+            if (d.found("b"))
+                throw std::runtime_error(who + "`kinetics { b { } }` beside the record '" + name
+                    + "': the termolecular amine law has no ionic-strength terms.");
+            for (const char* key : { "kAmine", "kWater", "validity", "uncertainty", "provenance" })
+                if (!r->found(key)) throw std::runtime_error(where + "no `" + key + "`.");
+            k.model = model;
+            k.recordName = name;
+            k.recordPath = path;
+            k.source = r->subDict("provenance")->lookupWordOrDefault("source", "");
+            const auto ka = r->subDict("kAmine"), kw = r->subDict("kWater");
+            k.aAmine = ka->lookupScalar("A"); k.eAmine = ka->lookupScalar("E");
+            k.aWater = kw->lookupScalar("A"); k.eWater = kw->lookupScalar("E");
+            const auto Tw = r->subDict("validity")->lookupList("T");
+            if (Tw.size() != 2 || !(Tw[0] < Tw[1]))
+                throw std::runtime_error(where + "`validity { T (Tmin Tmax); }`.");
+            k.Tmin = Tw[0]; k.Tmax = Tw[1];
+            const auto u = r->subDict("uncertainty");
+            for (double v : u->lookupList("T")) k.uncT.push_back(v);
+            for (double v : u->lookupList("AADpercent")) k.uncAAD.push_back(v);
+            if (k.uncT.size() != k.uncAAD.size() || k.uncT.empty())
+                throw std::runtime_error(where + "`uncertainty { T (..); AADpercent (..); }` of equal length.");
+            if (r->found("checks"))
+            {
+                const auto c = r->subDict("checks");
+                auto rows = [&](const char* key, std::vector<AmineCheckRow>& out)
+                {
+                    if (!c->found(key)) return;
+                    for (const auto& row : c->lookupDictList(key))
+                        out.push_back({ row->lookupScalar("T"), row->lookupScalar("kAmine"), row->lookupScalar("kWater") });
+                };
+                rows("identity", k.identity);
+                rows("fitted", k.fitted);
+            }
+            return k;
+        }
+        if (model != "PohoreckiMoniuk1988")
+            throw std::runtime_error(where + "`model " + model + ";` -- a film-kinetics record is"
+                " PohoreckiMoniuk1988 (no `model` word, CO2-OH-) or `model termolecularAmine;` (CO2-MEA).");
+        for (const char* key : { "A", "B", "b", "z", "provenance" })
             if (!r->found(key)) throw std::runtime_error(where + "no `" + key + "`.");
-        k.model = model;
+        k.model = "PohoreckiMoniuk1988";
+        k.A = r->lookupScalar("A");
+        k.B = r->lookupScalar("B");
+        const auto bd = r->subDict("b");
+        const auto zd = r->subDict("z");
+        for (const auto& key : bd->keys())
+        {
+            if (!zd->found(key)) throw std::runtime_error(where + "`b` names '" + key + "' with no valence in `z`.");
+            k.b[key] = bd->lookupScalar(key);
+            k.z[key] = zd->lookupScalar(key);
+        }
+        //  `b { <ion> <m3/kmol>; }` beside the record states ions the record does NOT carry (the case's
+        //  hypothesis, announced in the report); one the record has is refused (one home).
+        if (d.found("b"))
+        {
+            const auto xd = d.subDict("b");
+            for (const auto& key : xd->keys())
+            {
+                if (k.b.count(key))
+                    throw std::runtime_error(who + "`kinetics { b { " + key + " } }`: the record '" + name
+                        + "' already carries b for '" + key + "'; one home for a constant.");
+                k.b[key] = xd->lookupScalar(key);
+                k.statedB.push_back(key);
+            }
+        }
         k.recordName = name;
         k.recordPath = path;
         k.source = r->subDict("provenance")->lookupWordOrDefault("source", "");
-        const auto ka = r->subDict("kAmine"), kw = r->subDict("kWater");
-        k.aAmine = ka->lookupScalar("A"); k.eAmine = ka->lookupScalar("E");
-        k.aWater = kw->lookupScalar("A"); k.eWater = kw->lookupScalar("E");
-        const auto Tw = r->subDict("validity")->lookupList("T");
-        if (Tw.size() != 2 || !(Tw[0] < Tw[1]))
-            throw std::runtime_error(where + "`validity { T (Tmin Tmax); }`.");
-        k.Tmin = Tw[0]; k.Tmax = Tw[1];
-        const auto u = r->subDict("uncertainty");
-        for (double v : u->lookupList("T")) k.uncT.push_back(v);
-        for (double v : u->lookupList("AADpercent")) k.uncAAD.push_back(v);
-        if (k.uncT.size() != k.uncAAD.size() || k.uncT.empty())
-            throw std::runtime_error(where + "`uncertainty { T (..); AADpercent (..); }` of equal length.");
         if (r->found("checks"))
         {
-            const auto c = r->subDict("checks");
-            auto rows = [&](const char* key, std::vector<CheckRow>& out)
+            const auto cd = r->subDict("checks");
+            k.checkT = cd->lookupScalar("T");
+            k.checkTol = cd->lookupScalar("tolerance");
+            for (const auto& row : cd->lookupDictList("rows"))
             {
-                if (!c->found(key)) return;
-                for (const auto& row : c->lookupDictList(key))
-                    out.push_back({ row->lookupScalar("T"), row->lookupScalar("kAmine"), row->lookupScalar("kWater") });
-            };
-            rows("identity", k.identity);
-            rows("fitted", k.fitted);
+                CheckRow cr;
+                cr.k_kmol = row->lookupScalar("k");
+                const auto id = row->subDict("ions");
+                for (const auto& ion : id->keys()) cr.ions[ion] = id->lookupScalar(ion);
+                k.checks.push_back(std::move(cr));
+            }
         }
         return k;
     }
     k.model = d.lookupWordOrDefault("model", "");
     if (k.model != "PohoreckiMoniuk1988")
         throw std::runtime_error(who + "`kinetics { model .. }` is `PohoreckiMoniuk1988` (log10 k ="
-            " A - B/T + sum b_ion I_ion, k in m3/(kmol s)); read '" + k.model + "'.");
+            " A - B/T + sum b_ion I_ion, k in m3/(kmol s)); read '" + k.model + "'.  Or `kinetics"
+            " { record <name>; }`.");
     if (!d.found("A") || !d.found("B") || !d.found("b"))
         throw std::runtime_error(who + "`kinetics { }` needs `A`, `B` (K) and `b { <ion> <m3/kmol>; }`"
-            " (Pohorecki and Moniuk 1988, eq 33-34 and Table 6).");
+            " (Pohorecki and Moniuk 1988, eq 33-34 and Table 6), or `record <name>;`.");
     k.A = d.lookupScalar("A");
     k.B = d.lookupScalar("B");
     const auto bd = d.subDict("b");
     for (const auto& key : bd->keys()) k.b[key] = bd->lookupScalar(key);
     return k;
+}
+
+scalar FilmKinetics::kOH(scalar T, const std::map<std::string, scalar>& ions) const
+{
+    scalar s = 0.0;
+    for (const auto& [ion, c] : ions)
+    {
+        const auto ib = b.find(ion);
+        const auto iz = z.find(ion);
+        if (ib == b.end() || iz == z.end())
+            throw std::runtime_error("FilmKinetics::kOH: no b or valence for the ion '" + ion + "'");
+        s += ib->second * 0.5 * c * iz->second * iz->second;
+    }
+    return std::pow(10.0, A - B / T + s);
+}
+
+std::string FilmKinetics::checkReport(scalar* aadPercent) const
+{
+    if (checks.empty()) return "";
+    std::ostringstream o;
+    o << "    k_OH check rows (" << recordName << ", Table 5, 20 C): row, printed, engine, deviation %\n";
+    scalar sum = 0.0, worst = 0.0;
+    int n = 0;
+    for (const auto& r : checks)
+    {
+        const scalar kc = kOH(checkT, r.ions);
+        const scalar dev = 100.0 * (kc / r.k_kmol - 1.0);
+        sum += std::fabs(dev);
+        worst = std::max(worst, std::fabs(std::log10(kc / r.k_kmol)));
+        o << "      " << std::setw(2) << ++n << "  " << std::setprecision(4) << std::setw(8) << r.k_kmol
+          << "  " << std::setw(8) << kc << "  " << std::showpos << std::fixed << std::setprecision(1)
+          << dev << std::noshowpos << std::defaultfloat << "\n";
+    }
+    const scalar aad = sum / static_cast<scalar>(n);
+    if (aadPercent) *aadPercent = aad;
+    o << "    AAD " << std::fixed << std::setprecision(1) << aad << " %, worst |log10 ratio| "
+      << std::setprecision(3) << worst << " against the record's band " << checkTol
+      << (worst <= checkTol ? "  (inside)" : "  OUTSIDE") << std::defaultfloat << "\n";
+    return o.str();
 }
 
 ReactiveFilmInterface::ReactiveFilmInterface(const ThermoPackage& thermo, std::size_t solute,

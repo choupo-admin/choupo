@@ -113,15 +113,28 @@ struct FilmKinetics
     std::string model;                // PohoreckiMoniuk1988 | termolecularAmine
     scalar A = 0.0, B = 0.0;          // log10 k_inf = A - B/T, k in m3/(kmol s)
     std::map<std::string, scalar> b;  // m3/kmol per ion
+    //  `kinetics { record <name>; }` reads the constants from a `kind filmKinetics;` record
+    //  (data/standards/assets/ or the case's constant/assets/); `A`, `B`, `b` written beside a
+    //  record are refused (one home).  Without `record` the three are the case's own.
     static FilmKinetics read(const Dictionary& d, const std::string& who);
 
+    std::string recordName, recordPath;     // empty when the case declares the constants itself
+    std::vector<std::string> statedB;       // ions whose b the CASE states beside the record
+    std::string source;                     // the record's citation
+    std::map<std::string, scalar> z;        // |valence| per ion (the record's)
+    struct CheckRow { scalar k_kmol = 0.0; std::map<std::string, scalar> ions; };   // k in m3/(kmol s), c in kmol/m3
+    scalar checkT = 0.0, checkTol = 0.0;
+    std::vector<CheckRow> checks;
+    //  k_OH, m3/(kmol s), eq (33)-(34) at T for ions in kmol/m3 (I_ion = c z^2 / 2)
+    scalar kOH(scalar T, const std::map<std::string, scalar>& ions) const;
+    //  The record's Table 5 rows, evaluated: one line per row and the AAD (empty without checks).
+    std::string checkReport(scalar* aadPercent = nullptr) const;
     //  ---- termolecularAmine (Aboudheir et al. 2003 eq 41-43) -------------
-    std::string recordName, recordPath, source;
     scalar aAmine = 0.0, eAmine = 0.0;   // k_RNH2 = a exp(-e/T), dm6/(mol2 s)
     scalar aWater = 0.0, eWater = 0.0;   // k_H2O
     scalar Tmin = 0.0, Tmax = 0.0;       // K, the data's window
-    struct CheckRow { scalar T = 0.0, kAmine = 0.0, kWater = 0.0; };
-    std::vector<CheckRow> identity, fitted;
+    struct AmineCheckRow { scalar T = 0.0, kAmine = 0.0, kWater = 0.0; };
+    std::vector<AmineCheckRow> identity, fitted;
     std::vector<scalar> uncT, uncAAD;    // Table 4's AAD % of k_app per T
     bool termolecular() const { return model == "termolecularAmine"; }
     //  m6/(mol2 s)
@@ -132,7 +145,7 @@ struct FilmKinetics
     //  The check rows evaluated: identity (tolerance half the last digit)
     //  and fitted (deviation printed).  `worstIdentity` the largest
     //  |relative deviation| / tolerance of the identity rows.
-    std::string checkReport(scalar* worstIdentity = nullptr) const;
+    std::string amineCheckReport(scalar* worstIdentity = nullptr) const;
 };
 
 struct ReactiveCell

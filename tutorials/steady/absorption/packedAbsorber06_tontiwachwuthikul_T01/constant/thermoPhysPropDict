@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- the REACTIVE package of the CO2 - NaOH packed absorber
+  (C715 E1b): CO2, NaOH and water as an aqueous network (water dissociation,
+  CO2aq / HCO3- / CO3--, Na+ on the ion leg) on PITZER (HMW) activity
+  coefficients, ideal-gas vapour, N2 the carrier gas.  The CO2 diffusivity in
+  water is the measured one of packedAbsorber01/03; the ions' D0 come from
+  their species records (the film reads them, ReactiveFilmInterface.H).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( CO2  N2  NaOH  water );
+
+equilibrium
+{
+    formulation electrolyteGammaPhi;
+    aqueous
+    {
+        activityModel { ionic pitzerHMW; }
+    }
+    vapour    { fugacityModel idealGas; }
+    volatiles ( CO2  N2  water );
+}
+
+approximations
+{
+    idealMolecularVLE
+    {
+        components ( N2 );
+        reason "N2 is the carrier gas; it never transfers in the packed absorber (the unit confines it), so its molecular activity is not exercised";
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity   { model Chung; }
+        diffusivity { model Fuller; }
+    }
+
+    liquid
+    {
+        viscosity { model Vogel; }
+
+        diffusivity
+        {
+            returns          infiniteDilution;
+            infiniteDilution
+            {
+                entries
+                (
+                    { solute CO2; solvent water; kind infiniteDilution;
+                      value 1.925e-09 m2/s;  T 298.15 K;  box { T (288.15 308.15); }
+                      reason "the diffusivity of CO2 in water is a measured quantity; the engine's Wilke-Chang cannot take V_A for CO2 (no liquid at its normal boiling point)";
+                      source "Versteeg, G. F. and van Swaaij, W. P. M. (1988), J. Chem. Eng. Data 33, 29: Eq. 8 (p. 31), D_CO2 = 2.35e-6 exp(-2119/T) m2/s, evaluated at 298.15 K = 1.925e-9 m2/s (the paper's Table VIII scatter at 298 K is 1.74-2.05e-9)"; }
+                );
+            }
+        }
+    }
+
+    interface
+    {
+        surfaceTension { model StoredCorrelation; }   // water's own record law; the solvent alone (dilute liquid)
+    }
+}

@@ -499,6 +499,261 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T01}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T01}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T1: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 3.25 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 0.75 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 75.6 \%.}
+\tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000127594833333}
+\goldrow{stream}{gasIn}{T}{291.9}
+\goldrow{stream}{gasOut}{F}{0.000117401977756}
+\goldrow{stream}{gasOut}{T}{291.9}
+\goldrow{stream}{liquidIn}{F}{0.00165881155556}
+\goldrow{stream}{liquidIn}{T}{291.9}
+\goldrow{stream}{liquidOut}{F}{0.00166900441113}
+\goldrow{stream}{liquidOut}{T}{291.9}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2795.93108591}
+\goldrow{kpi}{scrubber}{E\_max}{44.1327041985}
+\goldrow{kpi}{scrubber}{E\_min}{10.8793198713}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000117401977756}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00166900441113}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.48117559539}
+\goldmore{51}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T02}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T02}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T2: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 3.25 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.0 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 73.1 \%.}
+\tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T03}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T03}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T3: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 3.25 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.02 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 62.2 \%.}
+\tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T04}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T04}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T4: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 0.8 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 89.4 \%.}
+\tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000127875555556}
+\goldrow{stream}{gasIn}{T}{294.65}
+\goldrow{stream}{gasOut}{F}{0.000116629004491}
+\goldrow{stream}{gasOut}{T}{294.65}
+\goldrow{stream}{liquidIn}{F}{0.00166040638889}
+\goldrow{stream}{liquidIn}{T}{294.65}
+\goldrow{stream}{liquidOut}{F}{0.00167165293995}
+\goldrow{stream}{liquidOut}{T}{294.65}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2200.9528911}
+\goldrow{kpi}{scrubber}{E\_max}{48.3745696203}
+\goldrow{kpi}{scrubber}{E\_min}{9.51381616771}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116629004491}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00167165293995}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.31845242351}
+\goldmore{51}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T05}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T05}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T5: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 0.86 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 78.4 \%.}
+\tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T06}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T06}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T6: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.03 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 86.8 \%.}
+\tutreadme{It STOPS: the outer iteration on W = A J0 reached 2e-6 against its tolerance in 40 passes and the unit says the column's transfer is not the film's. Not a slow-regime refusal; the profile of OH- is depleted at the bottom (0.07 kmol/m3), like T5.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T07}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T07}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T7: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 9.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 2.0 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 93.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T08}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T08}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T8: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 9.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 2.5 kmol/m3 measured at z' = 0 (the paper's feed column says 2.5), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 92.5 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T09}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T09}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T9: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 2.0 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 95.5 \%.}
+\tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000142536972222}
+\goldrow{stream}{gasIn}{T}{296.75}
+\goldrow{stream}{gasOut}{F}{0.000116451472582}
+\goldrow{stream}{gasOut}{T}{296.75}
+\goldrow{stream}{liquidIn}{F}{0.00169869388889}
+\goldrow{stream}{liquidIn}{T}{296.75}
+\goldrow{stream}{liquidOut}{F}{0.00172477938853}
+\goldrow{stream}{liquidOut}{T}{296.75}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{17470.8424879}
+\goldrow{kpi}{scrubber}{E\_max}{94.6899168167}
+\goldrow{kpi}{scrubber}{E\_min}{27.5167025668}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116451472582}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00172477938853}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.944591530131}
+\goldmore{51}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T10}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T10}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T10: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.5 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 90.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T11}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T11}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T11: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 6.55 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.53 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 100.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T12}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T12}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T12: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 6.55 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.9 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 100.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. Five high-Ha runs (T7, T8, T10, T11, T12) stop in the film's Newton, a separate limit. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
 \tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3465,7 +3720,7 @@ The rating runs AFTER the solution and its pressure drop is not fed back.
 \begin{tutnarrative}
 THE TRAY EFFICIENCY COMPUTED INSIDE THE FULL MESH (C734 S3): the FRI 14 \% sieve tray of trayEfficiency01\_yanagi14 (Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table I), now on a column with a feed and two products at FINITE reflux. Each tray's Murphree efficiency is computed from its geometry, its own leaving traffic (V\_j, L\_j) and the transport properties of its phases (AIChE, Fair's median entrainment) and the full MESH is re-solved at those efficiencies until they stop moving (the outer loop of ColumnTrayEfficiency).
 
-STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (constant/experiments, as trayEfficiency01), the pressure 34 kPa. ASSUMED (this case, no source): the feed (25 kmol/h equimolar liquid at 320 K, stage 6), the reflux ratio 5 and the distillate 12.5 kmol/h -- chosen so the vapour traffic (about 75 kmol/h) is near run 628's F-factor 1.47. FITTED PARAMETERS: NONE. This is a WITNESS of the loop, not a validation: no measured column at finite reflux with these trays is in hand (the Yanagi anchors stay on the total-reflux cases, trayEfficiency01-07).
+STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (constant/experiments, as trayEfficiency01), the pressure 34 kPa. ASSUMED (this case, no source): the feed (25 kmol/h equimolar liquid at 320 K, stage 6), the reflux ratio 5 and the distillate 12.5 kmol/h -- chosen so the vapour traffic (about 75 kmol/h) is near the F-factor of Yanagi's run 628 (see trayEfficiency01). FITTED PARAMETERS: NONE. This is a WITNESS of the loop, not a validation: no measured column at finite reflux with these trays is in hand (the Yanagi anchors stay on the total-reflux cases, trayEfficiency01-07).
 
 \end{tutnarrative}
 \tutreadme{The FRI 14 \% hole-area sieve tray of trayEfficiency01\_yanagi14 (Yanagi and Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712-717, Table I: diameter 1.2 m, spacing 0.610 m, weir 0.0508 m, holes 12.7 mm, 13.87 \% hole area, weir 0.940 m, downcomer 0.14 m2) on a column with a feed and two products at FINITE reflux: cyclohexane / n-heptane, 34 kPa, 10 trays and the reboiler, feed 25 kmol/h of an equimolar liquid at 320 K on stage 6, R = 5, D = 12.5 kmol/h. The feed, R and D are this case's assumptions (no source); no measured column at finite reflux with these trays is in hand, so this is a witness of the loop, not a validation. Nothing is fitted.}

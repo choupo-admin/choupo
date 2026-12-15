@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber06_tontiwachwuthikul_T06
+  WHAT IT IS.  Run T6 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381, Table 1:
+  CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles, L 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of
+  inert, NaOH 1.03 kmol/m3 at the top (paper's feed column 1.2), 21.7 C mean liquid temperature.
+  TARGET.  CO2 recovery against the measured 86.8 %.  A COMPARISON row, not an anchor: nothing tuned.
+  See README.md and Theory Guide sec:reactiveFilmColumn.
+\*---------------------------------------------------------------------------*/

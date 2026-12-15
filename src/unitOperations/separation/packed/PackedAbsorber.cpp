@@ -1266,18 +1266,26 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                           << "/T), k_H2O = " << std::scientific << std::setprecision(3) << kin.aWater << " exp(-" << std::fixed << std::setprecision(0)
                           << kin.eWater << "/T) dm6/(mol2 s); stated uncertainty (AAD of k_app) "
                           << std::setprecision(1) << kpis_["kinetics_uncertainty_percent"] << " % at the nearest tabulated T.\n"
-                          << kin.checkReport()
+                          << kin.amineCheckReport()
                           << "  Data window " << std::setprecision(0) << kin.Tmin << "-" << kin.Tmax << " K: "
                           << static_cast<int>(kpis_["kinetics_extrapolatedCells"]) << " of " << M << " cells EXTRAPOLATE the law.\n"
                           << "  Diffusivity of MEA, MEAH+ and MEACOO-: the amine's, from the liquid door, " << std::scientific << std::setprecision(3)
                           << kpis_["D_amine_m2_s"] << " m2/s at the inlet (no measured D of the two ions: ANNOUNCED, design 7.6.4).\n";
             }
             else
+            {
             std::cout << "  INTERFACE reactiveFilm: each cell's bulk liquid at full equilibrium (pH solved); the liquid film solved"
                       << " with CO2aq + OH- -> HCO3- KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
                       << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = k_f c_CO2 c_OH (1 - Q_a/K).  W = A_k J0 in BOTH phases (apparent flows).\n"
                       << "  k_f: " << kin.model << ", log10 k [m3/(kmol s)] = " << std::setprecision(3) << kin.A << " - " << std::setprecision(0) << kin.B
-                      << "/T + sum b_ion I_ion (declared in the case).\n";
+                      << "/T + sum b_ion I_ion ("
+                      << (kin.recordName.empty() ? std::string("declared in the case")
+                                                 : "record " + kin.recordName + ", " + kin.source) << ").\n"
+                      << [&]{ std::string t; for (const auto& i : kin.statedB)
+                                  t += "  b of " + i + " = " + std::to_string(kin.b.at(i)) + " m3/kmol is STATED BY THE CASE (the record has none): a hypothesis.\n";
+                              return t; }()
+                      << kin.checkReport();
+            }
             std::cout
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
                       << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
