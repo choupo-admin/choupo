@@ -512,6 +512,13 @@
             "Tsai"
           ]
         },
+        "filmCoefficients": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Wang"
+          ]
+        },
         "lightKey": {
           "type": "string"
         },
