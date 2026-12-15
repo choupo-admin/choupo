@@ -30,6 +30,7 @@ License
 #include "core/Dictionary.H"
 #include "core/Identifiers.H"
 #include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/ENRTLActivity.H"
 
 #include <cmath>
 #include <limits>
@@ -120,6 +121,7 @@ FilmSpeciation::FilmSpeciation(const SpeciationSolver& master,
 :
     model_(master.activity().modelName()),
     set_(master.set()),
+    density_(master.solventDensities()),
     steps_(std::move(steps))
 {
     if (master.restricted())
@@ -131,7 +133,13 @@ FilmSpeciation::FilmSpeciation(const SpeciationSolver& master,
     //  The twin: built from the model name as the engine builds its own
     //  (ReactiveVLE.cpp:123); the same constructor loads the same tree plus
     //  the case's delta.  A master restriction travels with it.
+    //  A set-owned model names itself `<model>/<set>` (ENRTLActivity.cpp:118);
+    //  the solver's constructor composes that key from (model, set).
+    if (!set_.empty() && model_.size() > set_.size() + 1
+        && model_.compare(model_.size() - set_.size() - 1, std::string::npos, "/" + set_) == 0)
+        model_.resize(model_.size() - set_.size() - 1);
     twin_ = std::make_unique<SpeciationSolver>(model_, set_);
+    for (const auto& [solvent, rho] : density_) twin_->setSolventDensity(solvent, rho);
     if (!masterRecords_.empty())
         twin_->applyNetworkScope(scopeBlock(masterRecords_, masterReason_));
 
@@ -260,12 +268,21 @@ SpeciesForm FilmSpeciation::form(const std::string& species, scalar T_K) const
     return Expand{ *twin_, T_K }(species, 0);
 }
 
+scalar FilmSpeciation::apparentOxygen(const SpeciationResult& s) const
+{
+    if (set_.empty()) return std::numeric_limits<scalar>::quiet_NaN();
+    scalar o = s.waterRatio * 1000.0 / electrolyte::ENRTLActivity::Mw;
+    for (const auto& r : s.rows) o += r.molality * SpeciationSolver::oxygenOfSpecies(r.name);
+    return o;
+}
+
 SpeciationResult FilmSpeciation::solveTwin(
     const std::map<std::string, scalar>& totals, scalar T_K,
-    const SpeciationResult* seed) const
+    const SpeciationResult* seed, scalar apparentO) const
 {
     SpeciationInput in;
     in.T = T_K;
+    in.apparentOxygen = apparentO;
     in.solvePH = true;
     in.stoichiometricTotals = true;
     in.announceClosure = false;
@@ -313,6 +330,7 @@ void FilmSpeciation::restrictOn(const SpeciationResult& reference)
     reason += steps_.empty() ? " nothing held kinetic"
                              : " held kinetic";
     restricted_ = std::make_unique<SpeciationSolver>(model_, set_);
+    for (const auto& [solvent, rho] : density_) restricted_->setSolventDensity(solvent, rho);
     restricted_->applyNetworkScope(scopeBlock(admitted_, reason));
 
     //  ---- the tableau, from the twin's stoichiometry --------------------
@@ -388,6 +406,14 @@ FilmNodeTotals FilmSpeciation::split(const SpeciationResult& eq) const
         for (const auto& [mm, v] : form(s.heldSpecies, Tref).masters)
             if (mm != "H") n.masters[mm] -= v * m;
     }
+    const scalar aO = apparentOxygen(eq);
+    if (std::isfinite(aO))
+    {
+        n.waterO = aO;
+        for (const auto& [mm, v] : n.masters) n.waterO -= v * SpeciationSolver::oxygenOfSpecies(mm);
+        for (std::size_t k = 0; k < steps_.size(); ++k)
+            n.waterO -= n.held[k] * SpeciationSolver::oxygenOfSpecies(steps_[k].heldSpecies);
+    }
     return n;
 }
 
@@ -407,6 +433,17 @@ SpeciationResult FilmSpeciation::solveNode(const FilmNodeTotals& node,
         if (m != "H") in.totals[SpeciesId(m)] = v;
     for (std::size_t k = 0; k < steps_.size(); ++k)
         in.totals[SpeciesId(steps_[k].heldSpecies)] = node.held.at(k);
+    //  A true-water set: the node's apparent O = the water basis's (a film
+    //  constant) + the O its transported totals carry.
+    if (std::isfinite(node.waterO))
+    {
+        scalar o = node.waterO;
+        for (const auto& [m, v] : node.masters)
+            if (m != "H") o += v * SpeciationSolver::oxygenOfSpecies(m);
+        for (std::size_t k = 0; k < steps_.size(); ++k)
+            o += node.held.at(k) * SpeciationSolver::oxygenOfSpecies(steps_[k].heldSpecies);
+        in.apparentOxygen = o;
+    }
     return restricted_->solve(in, 0);
 }
 
