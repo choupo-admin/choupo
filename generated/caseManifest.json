@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2086,
+  "cases": 2092,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 48
+  "anchored": 49
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24788,6 +24788,23 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/mea01_austgen1989": {
+   "application": "choupoProps",
+   "ops": [
+    "loadedSolvent"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "eNRTL"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/meissner_q_curves": {
    "application": "choupoProps",
    "ops": [
@@ -26815,6 +26832,48 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/props/transport/packingAnchor02_wang2015": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/props/transport/packingAnchor03_wang2015_gas": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
    "ops": [
@@ -26984,6 +27043,34 @@
    ],
    "unitModels": [
     "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "RochaBravoFair"
    ],
    "thermo": {
     "formulation": "diluteSolution"
@@ -35650,6 +35737,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
@@ -35797,6 +35885,9 @@
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/mixing01_water_acetone",
     "tutorials/props/transport/onda01_table1_liquids",
+    "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz",
+    "tutorials/props/transport/packingAnchor02_wang2015",
+    "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -35842,6 +35933,8 @@
     "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry",
     "tutorials/steady/absorption/extraction01_waterButanol",
     "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
+    "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic",
+    "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
@@ -37022,6 +37115,8 @@
    ],
    "packedAbsorber": [
     "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
+    "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic",
+    "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
@@ -38425,6 +38520,7 @@
     "tutorials/steady/thermo/basis01_two_unit_chain"
    ],
    "eNRTL": [
+    "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/steady/crystallisation/crystalliser06_nacl_antisolvent",
     "tutorials/steady/crystallisation/crystalliser07_nacl_antisolvent_cooled",
     "tutorials/steady/crystallisation/crystalliser08_nacl_antisolvent_msmpr",
@@ -39836,6 +39932,9 @@
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/onda01_table1_liquids",
+    "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz",
+    "tutorials/props/transport/packingAnchor02_wang2015",
+    "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -41271,6 +41370,9 @@
    "lleTieLines": [
     "tutorials/props/compare/lle01_acetic_mibk_perry"
    ],
+   "loadedSolvent": [
+    "tutorials/props/electrolyte/mea01_austgen1989"
+   ],
    "membraneShortlist": [
     "tutorials/props/membrane/shortlist01_class_to_modules"
    ],
@@ -41612,6 +41714,9 @@
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/mixing01_water_acetone",
     "tutorials/props/transport/onda01_table1_liquids",
+    "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz",
+    "tutorials/props/transport/packingAnchor02_wang2015",
+    "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
