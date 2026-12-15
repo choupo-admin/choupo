@@ -83,6 +83,19 @@ License
   alpha_cm where this kernel uses alpha_ca,m; they agree when each
   molecule's ion pairs share one alpha, and the refined switch refuses a
   parameter set where they do not.
+  The refined ln gamma exists on the ELECTRONEUTRAL compositions only
+  (C715, 2026-12-15): the Y-live derivative carries X_a / sum_c' X_c' and
+  X_c / sum_a' X_a' (Bollas et al. 2008 eq 6, p. 1611, the 1/sum X_c'' terms),
+  which equal Y_a and Y_c when the charges balance and grow without bound when
+  one sign is missing.  Measured at a speciation cold start (HCO3- 4.97 mol/kg,
+  H+ 1e-7 the only cation, MEAH+ 0): ln gamma(MEAH+) = -3.20e6, scaling exactly
+  as sum X_a / sum X_c (-3.20e4 at H+ 1e-5); at the same state made neutral it
+  is -1.07, so an ABSENT ion is not the cause and its limit is already right.
+  At a state whose relative charge imbalance |sum z n| / sum |z| n exceeds
+  kRefinedNeutrality the served ln gamma is the Chen-Evans (Y-held) derivative
+  of the same G expression, a seed for the solver that calls there, never an
+  answer: a speciation converges on a neutral state, where the refined value
+  is served.  The adapter announces every such call.
   The ion pair-ion pair parameters are zero, as Austgen fixes them (p. 1064,
   "Following Chen and Evans (1986), all ion pair-ion pair parameters were
   fixed at zero"); the kernel does not carry them.
@@ -195,6 +208,17 @@ public:
     // UNSERVED: eq 11 exactly, d(n G* / RT)/dn_i with every dependence kept.
     void lnGammaExact(double T, const std::vector<double>& n, const ENRTLSolventState& s,
                       std::vector<double>& lnGamma) const;
+
+    // Relative charge imbalance |sum z_i n_i| / sum |z_i| n_i (0 when no ion is present).
+    double chargeImbalance(const std::vector<double>& n) const;
+    // Above this imbalance the refined ln gamma is not defined; see the header.
+    static constexpr double kRefinedNeutrality = 1.0e-3;
+    // True when lnGammaServed returns the refined derivative at n.
+    bool servesRefined(const std::vector<double>& n) const
+    {
+        return p_.derivative == ENRTLDerivative::refinedBollas2008
+               && chargeImbalance(n) <= kRefinedNeutrality;
+    }
 
     // Refined convention only: the two short-range pieces of the served ln gamma,
     // d(n g_NRTL)/dn_i with Y live, and its x_w -> 1 limit (the unsymmetric reference).

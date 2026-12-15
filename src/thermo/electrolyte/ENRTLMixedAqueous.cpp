@@ -509,6 +509,18 @@ void ENRTLMixedAqueous::refinedPieces(double T, const std::vector<double>& n,
     lnInf = refinedReference<double>(T, n);
 }
 
+double ENRTLMixedAqueous::chargeImbalance(const std::vector<double>& n) const
+{
+    double net = 0.0, tot = 0.0;
+    for (std::size_t i = 0; i < p_.size(); ++i)
+    {
+        const double z = p_.species[i].charge;
+        net += z * n[i];
+        tot += std::abs(z) * n[i];
+    }
+    return tot > 0.0 ? std::abs(net) / tot : 0.0;
+}
+
 // ---------------------------------------------------------------------------
 ENRTLMixedAqueousTerms ENRTLMixedAqueous::terms(double T, const std::vector<double>& n,
                                                 const ENRTLSolventState& s) const
@@ -541,7 +553,7 @@ void ENRTLMixedAqueous::lnGammaServed(double T, const std::vector<double>& n,
     charges(anions_, Yan);
 
     std::vector<double> lnLoc, lnInf, xw(ns, 0.0);
-    if (p_.derivative == ENRTLDerivative::refinedBollas2008)
+    if (servesRefined(n))
         refinedPieces(T, n, lnLoc, lnInf);           // Hessen et al. 2010: Y live
     else
     {
