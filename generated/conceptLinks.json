@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 76,
-  "linkCount": 534,
+  "linkCount": 532,
   "chapterCount": 119,
   "concepts": [
     {
@@ -991,7 +991,11 @@
         "steady-state",
         "steady operation"
       ],
-      "not": [],
+      "not": [
+        "quasi-steady-state",
+        "quasi-steady state",
+        "cyclic steady state"
+      ],
       "tool": "process-formulation",
       "toolLabel": "Process formulation",
       "key": "balances-at-steady-state",
@@ -1034,10 +1038,6 @@
           "marks": 1
         },
         {
-          "tool": "fast-and-slow",
-          "marks": 1
-        },
-        {
           "tool": "merkel",
           "marks": 1
         },
@@ -1071,10 +1071,6 @@
         },
         {
           "tool": "why-did-it-not-dry",
-          "marks": 1
-        },
-        {
-          "tool": "breakthrough",
           "marks": 1
         },
         {
@@ -4802,10 +4798,6 @@
       "homes": 0,
       "marks": [
         {
-          "concept": "steady-state",
-          "in": "Reduction of a fast variable"
-        },
-        {
           "concept": "time-constant",
           "in": "Two tanks in series: size of the error"
         },
@@ -5565,10 +5557,6 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Transport coefficients"
-        },
-        {
-          "concept": "steady-state",
-          "in": "Single loading step from a clean bed"
         }
       ]
     },

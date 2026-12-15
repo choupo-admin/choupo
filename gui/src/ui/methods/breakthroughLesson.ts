@@ -546,7 +546,7 @@ export const BREAKTHROUGH_LIMITS:
       + "strip, so its usable swing is smaller than q* and its service "
       + "breakthrough time is shorter than the one drawn from a clean bed. "
       + "The corpus carries the regeneration steps — a concentration-swing "
-      + "purge, a hot purge, cycling to a cyclic {@steady-state|steady state} — as separate "
+      + "purge, a hot purge, cycling to a cyclic steady state — as separate "
       + "cases; none of them is this plot.",
   },
 ];

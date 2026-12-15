@@ -102,7 +102,8 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
     title: "Balances at steady state",
     defines: [
       { id: "steady-state", name: "Steady state",
-        terms: ["steady state", "steady-state", "steady operation"] },
+        terms: ["steady state", "steady-state", "steady operation"],
+        not: ["quasi-steady-state", "quasi-steady state", "cyclic steady state"] },
       { id: "component-balance", name: "Component balance",
         terms: ["component balance", "component balances", "species balance", "species balances"] },
       { id: "element-balance", name: "Element balance",
