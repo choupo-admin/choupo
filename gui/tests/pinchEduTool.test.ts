@@ -42,6 +42,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect, vi } from "vitest";
+
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
@@ -93,7 +95,7 @@ const text = (h: string) => h.replace(/<style[\s\S]*?<\/style>/g, " ")
   .replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"")
   .replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
   .replace(/\s+/g, " ");
-const prose = (s: string) => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 
 function edu(sweep: unknown[] = []): string {
   mock.state = { runResult: null, displayPrefs: { ...DEFAULT_PREFS }, setDisplayPrefs: () => undefined };
@@ -189,7 +191,8 @@ describe("every definition and every limit is on the page", () => {
     expect(H).not.toContain("data-symbols-panel");
     for (const s of PINCH_STEPS)
       for (const g of s.where ?? [])
-        expect(T, `${s.title} ${g.sym}`).toContain(prose(g.means));
+        // a concept link is an element: its closing tag leaves a space before the stop
+        expect(T.replace(/ ([.,;:])/g, "$1"), `${s.title} ${g.sym}`).toContain(prose(g.means));
   });
   it("and so is every limit, under Limits and sources", () => {
     const l = sectionText("Limits and sources");
