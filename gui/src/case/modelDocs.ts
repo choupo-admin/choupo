@@ -613,6 +613,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "hydrocyclone.operation.partition.model:whiten":           { guide: "theory", dest: "sec:partition-whiten" },
   "hydrocyclone.operation.partition.model:rosinRammler":     { guide: "theory", dest: "sec:partition-rr" },
   "hydrocyclone.operation.partition.model:tabulated":        { guide: "theory", dest: "sec:partition-tab" },
+  //  The packed absorber's `energy adiabatic;` (C715 S3b).
+  "packedAbsorber.operation.energy:adiabatic": { guide: "theory", dest: "sec:packedAbsorberEnergy" },
   //  Solid-liquid separation (DEV.md 4c C361 slice 4): the unit's `model` word
   //  and the washing law of a cake filter.
   "cakeFilter.model:rotaryDrum":            { guide: "theory", dest: "sec:cakeFilter-rotaryDrum" },
