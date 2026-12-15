@@ -536,6 +536,10 @@ public:
     //  true-water oxygen balance's own count, for a caller that builds
     //  SpeciationInput::apparentOxygen on another basis (C715 E4a, the film).
     static double oxygenOfSpecies(const std::string& species);
+    //  The elemental formula of a species from its record ("" when no record
+    //  carries one): a caller that needs atoms reads this, never the NAME
+    //  (MEA is C2H7NO, C715 E4a).
+    static std::string formulaOfSpecies(const std::string& species);
 
     ~SpeciationSolver();
 
