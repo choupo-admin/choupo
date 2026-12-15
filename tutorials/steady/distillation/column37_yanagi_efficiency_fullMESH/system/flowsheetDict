@@ -19,7 +19,7 @@
     (constant/experiments, as trayEfficiency01), the pressure 34 kPa.
   ASSUMED (this case, no source): the feed (25 kmol/h equimolar liquid at 320 K, stage 6),
     the reflux ratio 5 and the distillate 12.5 kmol/h -- chosen so the vapour traffic
-    (about 75 kmol/h) is near run 628's F-factor 1.47.
+    (about 75 kmol/h) is near the F-factor of Yanagi's run 628 (see trayEfficiency01).
   FITTED PARAMETERS: NONE.  This is a WITNESS of the loop, not a validation: no measured
     column at finite reflux with these trays is in hand (the Yanagi anchors stay on the
     total-reflux cases, trayEfficiency01-07).
