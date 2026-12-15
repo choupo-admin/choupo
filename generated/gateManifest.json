@@ -2145,6 +2145,11 @@
       "exit": 0,
       "claim": "check_kremser_stage_energy: OK -- the three Kremser cases close the first law on H_stream_formation (|raw_imbalance| absorber01 0.0020, stripper01 0.0017, acetone05 0.0002, zeroHeat 0.0000 kW), no lumped-Cp confession, and a zero heat of absorption does not make the column isothermal.  NOT checked: acetone05's second law.",
       "seconds": 0.7
+    },
+    "check_concept_links": {
+      "exit": 0,
+      "claim": "check_concept_links: OK -- generated/conceptLinks.json equals a fresh derivation of the lessons, docs/ai/edutools-concepts.md equals its render, docs/ai/edutools.md points at it (NOT checked: that a mention is linked, which gui/tests/conceptLinks.test.ts holds)",
+      "seconds": 17.1
     }
   }
 }

@@ -16,11 +16,17 @@
   ConceptLink -- a word of lesson prose that is explained in another chapter
   (C719 S2; docs/design/c719-concept-links.md, decision D3).
 
+  C719 S5 (decision of the architect, 2026-12-15, external review adopted): under
+  "Explained in ..." the card shows the FIRST SENTENCE of the home section's body,
+  extracted at run time from the very text the section prints (`firstSentenceOf`),
+  never a text written apart: one explanation, one home.  The footer carries
+  "How these links work", which opens the EduTools Guide at its section.
+
   The link is a button with a dotted underline (dotted = "explained in another
   chapter"; solid = leaves the application).  A tap opens a CARD, never the
   jump: the card names the concept, says "explained in <chapter> > <section>"
-  and offers "Open the section".  The card holds no definition text of its own
-  (that would be a second home of the explanation).  Enter opens the card,
+  and offers "Open the section".  Its only definition is that first sentence,
+  read from the section itself.  Enter opens the card,
   Escape closes it; the card traps focus so a second Enter opens the section.
 
   The jump pushes the origin (tool, chapter in view, scroll offsets) on the
@@ -44,6 +50,23 @@ import {
   useMethodReturn, type MethodReturn, type MethodToolId,
 } from "./registry.js";
 import { useNarrowViewport } from "./methodsChrome.js";
+import { firstSentenceOf } from "./lessonTex.js";
+import { TexText } from "./lessonStep.js";
+import { guideUrl, openGuide } from "../../help/guideLinks.js";
+
+/** The one place a "How these links work" link points: the section of the
+ *  EduTools Guide that explains the links (`\label{sec:edu-concept-links}`). */
+export const CONCEPT_GUIDE_ANCHOR = "sec:edu-concept-links";
+
+/** The footer link of the card and of the home's "Concepts" list. */
+export function ConceptGuideLink(): JSX.Element {
+  return (
+    <Anchor component="button" type="button" size="xs" data-concept-guide=""
+      onClick={() => openGuide(guideUrl("eduToolsGuide", CONCEPT_GUIDE_ANCHOR))}>
+      How these links work
+    </Anchor>
+  );
+}
 
 // ---- Scroll offsets (pure, testable on plain objects) ----------------------
 
@@ -168,12 +191,18 @@ type Resolved = ConceptEntry | "unknown" | null;
 export function ConceptCardBody({ entry, onOpen, isolated }: {
   entry: ConceptEntry; onOpen: () => void; isolated: boolean;
 }): JSX.Element {
+  const sentence = firstSentenceOf(entry.body);
   return (
     <Box data-concept-card={entry.id}>
       <Text size="sm" fw={700}>{entry.name}</Text>
       <Text size="xs" c="dimmed" mt={2}>
         Explained in {entry.toolLabel} &gt; {entry.title}
       </Text>
+      {sentence !== "" && (
+        <Text size="sm" mt={6} data-concept-definition="">
+          <TexText text={sentence} />
+        </Text>
+      )}
       {isolated ? (
         <Button component="a" href={conceptHref(entry)} target="_blank" rel="noopener noreferrer"
           size="xs" mt={8} fullWidth data-concept-open="">
@@ -184,6 +213,7 @@ export function ConceptCardBody({ entry, onOpen, isolated }: {
           Open the section
         </Button>
       )}
+      <Box mt={8} style={{ textAlign: "right" }}><ConceptGuideLink /></Box>
     </Box>
   );
 }

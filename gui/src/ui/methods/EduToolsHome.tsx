@@ -54,6 +54,8 @@ import { Box, Select, SimpleGrid, Stack, Text, TextInput, UnstyledButton } from 
 import { IconSearch } from "@tabler/icons-react";
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useCoarsePointer } from "./methodsChrome.js";
+import { ConceptGuideLink } from "./ConceptLink.js";
+import type { ConceptEntry } from "./conceptIndex.js";
 import { accentCss } from "./sectionAccents.js";
 import { groupHits, rankByScore, type HomeMatch } from "./homeFilter.js";
 import { isChapterRef, isTreeNode, type ChapterRef, type TreeNode } from "./curriculumTree.js";
@@ -272,6 +274,48 @@ function BranchCard({ node, coarse }: { node: TreeNode; coarse: boolean }): JSX.
   );
 }
 
+/** C719 S5: the concepts the lessons declare, each with the one section that
+ *  explains it (chapter > section), a tap opens that section as the Find does.
+ *  Generated at run time from the concept index (nothing listed by hand); the
+ *  index imports every lesson, so it loads after the page, like the Find's. */
+export const sortedConcepts = (all: readonly ConceptEntry[]): ConceptEntry[] =>
+  [...all].sort((a, b) => a.name.localeCompare(b.name));
+
+export function ConceptsList({ coarse }: { coarse: boolean }): JSX.Element | null {
+  const [entries, setEntries] = useState<readonly ConceptEntry[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    import("./conceptIndex.js").then((m) => {
+      if (live) setEntries(sortedConcepts(m.conceptIndex().all));
+    }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  if (!entries || entries.length === 0) return null;
+  return (
+    <Box component="section" data-method-concepts="">
+      <Box style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 12 }}>
+        <Text fw={600} size="md">Concepts</Text>
+        <Text size="xs" c="dimmed" data-method-concepts-count="">{entries.length} concepts, one section each</Text>
+        <ConceptGuideLink />
+      </Box>
+      <Text size="sm" c="dimmed" mb={8}>
+        A word that another chapter uses is explained in one section; a tap opens it.
+      </Text>
+      <SimpleGrid cols={GRID} spacing="xs">
+        {entries.map((c) => (
+          <Box key={c.id} className="choupo-edu-card" data-method-concept={c.id} style={{ borderRadius: 4, minWidth: 0 }}>
+            <UnstyledButton onClick={() => openMethodToolAt(c.tool, c.key)}
+              style={{ display: "block", width: "100%", textAlign: "left", padding: coarse ? "10px 12px" : "8px 12px" }}>
+              <Text size="sm" fw={600}>{c.name}</Text>
+              <Text size="xs" c="dimmed">{c.toolLabel} &gt; {c.title}</Text>
+            </UnstyledButton>
+          </Box>
+        ))}
+      </SimpleGrid>
+    </Box>
+  );
+}
+
 function Index({ coarse }: { coarse: boolean }): JSX.Element {
   const { branches, aside, shelf } = indexBranches();
   const none: HomeMatch = useMemo(() => groupHits([], ""), []);
@@ -303,6 +347,7 @@ function Index({ coarse }: { coarse: boolean }): JSX.Element {
           </SimpleGrid>
         </Box>
       )}
+      <ConceptsList coarse={coarse} />
     </Stack>
   );
 }

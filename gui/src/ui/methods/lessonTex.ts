@@ -185,6 +185,43 @@ function splitConcepts(piece: InlinePiece, out: InlinePiece[]): void {
   if (i < piece.s.length || i === 0) out.push(i === 0 ? piece : { math: false, s: piece.s.slice(i) });
 }
 
+/** Abbreviations whose full stop does not end a sentence. */
+const NOT_A_STOP = /(?:^|[\s(])(?:e\.g|i\.e|cf|vs|etc|approx|ca|Fig|Figs|Eq|Eqs|Sec|No|Ref|Refs|et al|al)$/;
+
+/** C719 S5: the FIRST SENTENCE of a lesson body, for the card of a concept.
+ *  Taken from the text the lesson prints, never written apart: concept marks
+ *  show as their text, a full stop inside `\( \)` does not end it, a stop after
+ *  an abbreviation or a single capital does not end it, and a sentence longer
+ *  than `max` characters is cut at a word boundary OUTSIDE any formula and
+ *  closed with an ellipsis, so the string always holds balanced math.
+ *  Pure; "" for an empty body. */
+export function firstSentenceOf(body: string, max = 320): string {
+  const text = stripConceptMarks(body).replace(/\s+/g, " ").trim();
+  let out = "";
+  let cut = -1;                       // last word boundary outside math within max
+  let i = 0;
+  while (i < text.length) {
+    if (text.startsWith("\\(", i)) {
+      const close = text.indexOf("\\)", i + 2);
+      const end = close < 0 ? text.length : close + 2;
+      out += text.slice(i, end);
+      i = end;
+      continue;
+    }
+    const ch = text[i]!;
+    out += ch;
+    i += 1;
+    if (ch === " " && out.length <= max) cut = out.length - 1;
+    if (/[.!?]/.test(ch) && (i >= text.length || text[i] === " ")
+      && !NOT_A_STOP.test(out.slice(0, -1))) {
+      break;
+    }
+  }
+  const sentence = out.trim();
+  if (sentence.length <= max) return sentence;
+  return cut > 0 ? `${out.slice(0, cut).trim()}\u2026` : sentence;
+}
+
 export function splitInlineTex(text: string): InlinePiece[] {
   const out: InlinePiece[] = [];
   for (const p of splitMath(text)) {
