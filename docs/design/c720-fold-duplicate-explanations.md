@@ -26,11 +26,11 @@ the engine and writes no equation.
    most of those sections are not a second definition: each writes the
    balance of ITS OWN equipment (a flash, a column section, an absorber, a
    cooling tower, a stirred tank), with a different equation.  That is the
-   local context the principle keeps.  Of the 106 flagged pairs, **16 (15
-   sections) repeat a definition or a derivation and lose text or move a
-   home; 5 restate an equation they compute with and only gain a mark and a
-   reason; 5 more only carry a title equal to the concept's.**  The other 80
-   stay as they are (section 1.3).
+   local context the principle keeps.  Of the 106 flagged pairs, after the
+   review of 2026-12-15, **13 (12 sections) repeat a definition or a
+   derivation and lose text; 8 restate an equation they compute with and
+   only gain a mark and a reason; 5 more only carry a title equal to the
+   concept's.**  The other 80 stay as they are (section 1.3).
 2. **No objective rule can recognise a repeated DEFINITION in prose.**  The
    phrase heuristic ("is defined as", "is the ratio of") found 30 sentences;
    read by hand, 6 are repeated definitions and 24 are local forms, one clause
@@ -49,9 +49,11 @@ the engine and writes no equation.
    equations are identical in `knowKLesson.ts` and `methaneAssemblyLesson.ts`;
    the plug-flow design equation in `levenspielLesson.ts` and
    `reactorBalancesLesson.ts`.  They need a home DECLARED first (slice F5).
-5. **Three homes chosen by C719 are the weaker text of the pair** (section
-   2, cases 5, 13, 18): the fold there is a move of the home, and one of them
-   needs the architect's word.
+5. **No home moves.**  The first draft moved the home of the log-mean
+   difference and proposed to move a sentence into the home of the activity
+   coefficient; the review refused both (section 7, B1 and C1).  Two NEW
+   concepts are declared, by the architect's decision: `kirchhoff-relation`
+   (case 12) and `overall-mass-transfer-coefficient` (case 10).
 
 ## 1. The measurement
 
@@ -105,20 +107,23 @@ opening and formula.
 
 | class | pairs | decision |
 |---|---|---|
-| A. a definition or a derivation written again | 16 (15 sections; two concepts share one) | fold (section 2) |
-| B. an equation of the home restated because the section computes with it | 5 | stays, carries the mark, listed with its reason (rule D2) |
-| C. only a title equal to the concept's, over local content | 5 (the title is equal in 10 pairs: 3 more are in A, 1 in B, 1 is another sense) | retitled by what is local (rule D1) |
+| A. a definition or a derivation written again | 13 (12 sections; two concepts share one) | fold (section 2) |
+| B. an equation of the home restated because the section computes with it | 8 | stays, carries the mark, listed with its reason (rule D2) |
+| C. only a title equal to the concept's, over local content | 5 (the title is equal in 10 pairs: 2 more are in A, 2 in B, 1 is another sense) | retitled by what is local (rule D1) |
 | D. the equipment's or the chapter's own form of the concept, under a title that names it | 43 | legitimate; nothing changes |
 | E. another concept or another sense under a qualified title ("Segment activity coefficient", "Group activity coefficient", "The pinch" of heat, statistical degrees of freedom, the osmotic van 't Hoff relation, "Critical Reynolds numbers") | 11 | not a duplicate |
 | F. flagged by an equation only, and not the concept: a generic left-hand side (`K_i`, `\ln\gamma_i`, `\alpha`, `f`), an equation of the same form, or one clause of reminder | 26 | not a duplicate; the reason signal L is not a rule |
 
 Classes A, B and C were assigned by reading; E by a list of eleven titles; F
-is every remaining pair with neither T nor E; D is what is left.  One more
-case of class A (22, below) is outside the 106: only signal D found it.
+is every remaining pair with neither T nor E; D is what is left.  The table
+is the classification AFTER the review (section 7): four pairs left A (three
+to B, one to D) and one pair of D entered A.  One more case of class A (13,
+below) is outside the 106: only signal D found it.
 
-Precision of each signal on the 106, by that reading (pairs of class A or B;
-with C in brackets): E 10 of 13; title equal 4 of 10 (9); T 13 of 72 (18);
-V 7 of 28 (8); L 5 of 27; D 6 of 10.
+Precision of each signal on the 106, by the reading (pairs of class A or B;
+with C in brackets; A and B swap members in the review, their sum moves by
+zero): E 10 of 13; title equal 4 of 10 (9); T 13 of 72 (18); V 7 of 28 (8);
+L 5 of 27; D 6 of 10.
 
 ## 2. The cases
 
@@ -126,209 +131,190 @@ V 7 of 28 (8); L 5 of 27; D 6 of 10.
 the body with marks stripped.  Each decision says what is deleted, what stays
 as local context, and where the link goes.
 
-### Class A -- folded
+Cases are numbered 1 to 27 without gaps; section 7 maps the numbers of the
+first draft to these.
 
-**1. NRTL, `fourWaysMixtureLesson.ts:189`, step 5 "NRTL equation" (T, E, L;
-133 words, 20 glossary rows).**  Home `localCompositionLesson.ts:143`.  The
-formula prints `\tau_{ij} = a_{ij} + b_{ij}/T`, `G_{ij}` and the
-multicomponent `\ln\gamma_i`, the home's three equations (two canonically
-equal; the third differs by one summation index, `\sum_l` for `\sum_k`).
-*Deleted:* the formula and its glossary.  *Stays:* "Per pair, the
-dimensionless interaction parameters ... and one non-randomness constant",
-and everything about the RECORD read here (256 bubble temperatures of 16
-laboratories, 83 excess enthalpies, alpha fixed at 0.30, the frame of the
-regression): that is this chapter's context.  *Link:* `{@nrtl|NRTL}` in the
-first sentence (today the row `four-ways-mixture nrtl debt` of
-`gui/tests/conceptLinkDebt.tsv:20` says the first mention is a file path; the
-mark goes on the prose mention that the fold makes first).  *Title:* "NRTL
-record of the pair" (rule D1).
+### Class A -- folded (text is deleted)
 
-**2. NRTL, `databaseToParametersLesson.ts:168`, step 2 "NRTL equation" (T;
-130 words).**  Repeats in prose what the home says: `\tau_{ii} = 0`,
-`G_{ii} = 1`, Renon and Prausnitz's `\tau_{ij} = (g_{ij} - g_{jj})/RT`, the
-meaning of `b_{ij}` and `a_{ij}`.  Its formula is the BINARY form, which the
-home does not print.  *Moved to the home:* the binary form, as one
-`derivation` row ("for two components the sums reduce to").  *Deleted here:*
-the three repeated sentences.  *Stays:* "The regression of this chapter holds
-a at 0 and alpha at 0.30 and adjusts the two b.  A catalogue record may carry
-its own a and alpha", and the binary formula as a restatement (class B: the
-chapter's residual is computed with it).  *Title:* "NRTL form of the
-regression".
+**1. NRTL, `databaseToParametersLesson.ts:168`, step 2 "NRTL equation" (T;
+130 words).**  Home `localCompositionLesson.ts:143`.  Repeats in prose what
+the home says: `\tau_{ii} = 0`, `G_{ii} = 1`, Renon and Prausnitz's
+`\tau_{ij} = (g_{ij} - g_{jj})/RT`, the meaning of `b_{ij}` and `a_{ij}`.
+Its formula is the BINARY form, which the home does not print.  *Moved to
+the home:* the binary form, as one `derivation` row ("for two components the
+sums reduce to").  *Deleted here:* the three repeated sentences.  *Stays:*
+"The regression of this chapter holds a at 0 and alpha at 0.30 and adjusts
+the two b.  A catalogue record may carry its own a and alpha", and the binary
+formula as a restatement (class B: the chapter's residual is computed with
+it).  The mark is there.  *Title:* "NRTL form of the regression" (rule D1).
 
-**3. NRTL, `fittedModelLimitsLesson.ts:71`, step 1 "Fitted parameters and
+**2. NRTL, `fittedModelLimitsLesson.ts:71`, step 1 "Fitted parameters and
 their data" (E, L; 197 words).**  The formula prints `\tau_{ij}`, `G_{ij}`,
-`g^E/RT` and `\ln\gamma_i` again.  *Deleted:* the formula and the sentence
-that describes the form ("tau is linear in 1/T, so a pair carries ...").
-*Stays:* what the chapter is about, "The five numbers are regressed to
-measurements: bubble temperatures, vapour compositions, excess enthalpies,
-the two liquids of a split" and what follows.  The mark is already there.
+`g^E/RT` and `\ln\gamma_i` again.  *Deleted:* the formula with its glossary.
+*Stays:* the whole body, and in particular the enumeration of the five
+numbers of a pair (`a_{ij}`, `a_{ji}`, `b_{ij}`, `b_{ji}` and one
+`\alpha_{ij}`): it is what "the five numbers are regressed to measurements"
+refers to, and the chapter is about those five.  The mark is there.
 
-**4. NRTL, `slePairLesson.ts:211`, step 6 "Two NRTL parameters from the
-activity coefficients" (L, T; 124 words).**  Prints the binary form and
-`G_{ij}` before its own objective.  *Deleted:* the first two rows of the
-formula, once the home holds the binary form (case 2).  *Stays:* the
-objective `\min \sum (\ln\gamma_1 ...)^2`, alpha held at 0.3, the grid of 49
-starts, the held-out points.  The mark is already there.
-
-**5. Activity coefficient, `localCompositionLesson.ts:60`, step 1 "Activity
+**3. Activity coefficient, `localCompositionLesson.ts:60`, step 1 "Activity
 coefficient and excess Gibbs energy" (D, T; 201 words).**  Home
-`mixtureEquilibriumLesson.ts:159`, step 4 (154 words, 2 derivation rows).
-The two sections write the same two relations (`g^E/RT = \sum x_i
-\ln\gamma_i`; `\ln\gamma_i` as the mole-number derivative) in two notations.
-The twin OPENS with the definition ("the ratio of its fugacity to the
-fugacity of an ideal solution of the same composition"); the home never
-states it.  *Decision:* the home stays (it is where the fugacity of the
-liquid is built, the step before); the defining sentence MOVES to it as its
-first sentence, word for word, so that the card of C719 shows a definition
-(rule L8, `conceptLinkDebt.tsv:34`).  *Deleted here:* the definition, the
-standard state, modified Raoult's law and the formula.  *Stays (two
-sentences):* "The activity coefficients of a mixture are the partial molar
-properties of one function, the molar excess Gibbs energy; a model of g^E is
-a model of every gamma, consistent by construction", which is what the
-chapter's models are about.  The notation (`g^E` or `G^E`) is C722's ruling;
-this slice keeps the home's.
+`mixtureEquilibriumLesson.ts:159`, step 4.  The two sections write the same
+two relations (`g^E/RT = \sum x_i \ln\gamma_i`; `\ln\gamma_i` as the
+mole-number derivative) in two notations.  *Deleted here, and only here:* the
+definition by the ratio of fugacities with its standard state, the sentence
+of modified Raoult's law, and the formula with its glossary.  *Stays:* the
+sentence of `g^E` ("The activity coefficients of a mixture are the partial
+molar properties of one function, the molar excess Gibbs energy ...") and
+everything that describes the chapter's figure and its controls.  NOTHING
+moves to `mixtureEquilibriumLesson.ts`: the home is not edited by this case.
+The marks of `activity-coefficient`, `fugacity` and `raoult-law` are there;
+a mark whose sentence is deleted moves to the next mention (rule L4).  The
+notation (`g^E` or `G^E`) is C722's ruling.
 
-**6, 7. Activity coefficient, `unifacTheoryLesson.ts:59` step 1 and
+**4, 5. Activity coefficient, `unifacTheoryLesson.ts:59` step 1 and
 `cosmoSacTheoryLesson.ts:62` step 1 (D, T).**  Both open with the same
 sentence, word for word: "The activity coefficient \(\gamma_i\) of component
 \(i\) is the ratio of its activity to its mole fraction \(x_i\) in the liquid
 (dimensionless)", then the standard state.  *Deleted:* that sentence in each.
 *Stays:* everything from "UNIFAC writes its logarithm ..." / "COSMO-SAC
-writes its logarithm ...", which then opens the section and carries the mark
-`{@activity-coefficient|...}` on "its logarithm" rewritten as "the logarithm
-of the activity coefficient" (the one wording change of these two cases).
-Side effect wanted: the home of `unifac` then opens by naming UNIFAC.
+writes its logarithm ...", which then opens the section, with "its logarithm"
+written as "the logarithm of the {@activity-coefficient|activity
+coefficient}" (the one wording change of these two cases).  Side effect
+wanted: the home of `unifac` then opens by naming UNIFAC.
 
-**8. UNIFAC, `openMolecularToolsLesson.ts:620`, step 3 "Activity
+**6. UNIFAC, `openMolecularToolsLesson.ts:620`, step 3 "Activity
 coefficients from group counts: UNIFAC" (L, T, V; 211 words, 3 derivation
-rows, 20 glossary rows).**  Home `unifacTheoryLesson.ts:59` and the steps
-after it.  The section re-explains the model (solution of groups, the
-residual as a sum over groups, the original and the Dortmund interaction).
-*Deleted:* the derivation rows and the formula with its glossary.  *Stays:*
-the sentences of the body that say which open tool produces the group counts
-and what the engine does with them, and the mark, which is there.  The same holds for step 2,
-`openMolecularToolsLesson.ts:562` (COSMO-SAC), once `cosmo-sac` has a home
-(slice F5).
+rows).**  Home `unifacTheoryLesson.ts:59` and the steps after it.  *Deleted,
+and nothing else:* the re-explanation of the ORIGINAL model, that is the
+sentence of the "solution of groups" and, if the derivation carries it, the
+row that writes `\ln\Gamma_k` as the home's step 5 does
+(`unifacTheoryLesson.ts:150`).  *Stays:* the combinatorial part and the
+interaction `\Psi` of the Dortmund modification, with their formula and
+glossary: `unifacTheoryLesson.ts` has no Dortmund form, and it is the subject
+of this chapter.  The mark is there.
 
-**10. Friction factor, `gasLineLesson.ts:155`, step 2 "Friction factor" (E,
+**7. Friction factor, `gasLineLesson.ts:155`, step 2 "Friction factor" (E,
 T; 210 words).**  Home `flowInALineLesson.ts:140`.  The formula is Churchill's
 expression, canonically equal to the home's.  *Deleted:* the formula, the
 glossary rows of `A` and `B`, and the sentences that describe the expression.
-*Stays:* the local context, which is exactly the principle's example: "The
+*Stays:* the local context, which is the principle's own example: "The
 Reynolds number of a gas line is \(\mathrm{Re} = G D/\mu\).  G and D are
 constant, and the viscosity of a gas at moderate pressure depends on
 temperature only, so in isothermal flow Re is the same along the line", with
-its consequence for `f`.  The Darcy against Fanning sentence MOVES to the
-home if the home lacks it (the builder reads `flowInALineLesson.ts:110-160`
-first).  *Link:* `{@friction-factor|...}` at the first mention.  *Title:*
-"Friction factor along a gas line".
+its consequence for `f`.  The Darcy against Fanning sentence stays here
+unless the home already holds it.  *Link:* `{@friction-factor|...}` at the
+first mention (none today).  *Title:* "Friction factor along a gas line".
 
-**11. Wet-bulb temperature, `merkelLesson.ts:131`, step 3 "Wet-bulb
+**8. Friction factor, `pumpSystemLesson.ts:134`, step 3 "Friction factor and
+fittings" (T; 119 words).**  Classed D in the first draft; the review found
+that it writes Churchill's expression in full (section 7, C1).  *Deleted:*
+the expression and the sentences that describe it.  *Stays:* that the pipe
+unit takes the factor from the correlation the case declares, which one the
+case of the figure declares, and the fittings.  *Link:* the mark of
+`friction-factor`.  `gui/tests/pumpSystemLesson.test.ts:407` ("Churchill's
+expression and the regime limits are those of the Friction factor section")
+reads this text: the builder reads the test first and moves its assertion to
+the home's test if it asserts the expression.
+
+**9. Wet-bulb temperature, `merkelLesson.ts:131`, step 3 "Wet-bulb
 temperature of the inlet air" (D, T; 296 words).**  Home
-`psychroLesson.ts:226`.  The second sentence is the home's definition again
-("the steady temperature of a small wetted surface in a large stream of the
-gas, where the heat transferred to the surface equals the latent heat of the
-vapour leaving it").  *Deleted:* that definition; the adiabatic-saturation
-contrast MOVES to the home if the home does not hold it.  *Stays:* why the
-inlet wet bulb is the floor of the cold water in THIS tower, and how the
-engine obtains it.  *Link:* at the first mention.  The title is local
-already.
+`psychroLesson.ts:226`.  *Deleted:* ONE sentence, the definition ("The
+wet-bulb temperature is the steady temperature of a small wetted surface in
+a large stream of the gas, where the heat transferred to the surface equals
+the latent heat of the vapour leaving it; ...").  *Stays:* everything else,
+the contrast with the adiabatic-saturation temperature included.  *Link:* the
+mark at the first mention.
 
-**12. Film and overall coefficients, `transferUnitLesson.ts:129`, step 2
-"Film coefficients and the overall coefficient" (T, V; 206 words, 3
-derivation rows).**  Homes `oneFluxManyUnitsLesson.ts:89` (film coefficient)
-and the step "Overall coefficients" of the same chapter
-(`docs/design/c719-concept-links.md:287`).  The derivation adds
-the two film resistances again.  *Deleted:* the derivation rows that end at
-the sum of resistances.  *Stays:* the step this chapter owns, "Dividing by
-the gas flux turns the sum of resistances into a sum of heights, H_OG = H_G +
-lambda H_L", its formula and glossary.  The marks of `two-film-model` and
-`henry-law` are there; `{@mass-transfer-coefficient|...}` is added.
+**10. Overall coefficient, `transferUnitLesson.ts:129`, step 2 "Film
+coefficients and the overall coefficient" (T, V; 206 words, 3 derivation
+rows).**  The derivation adds the two film resistances again, which
+`oneFluxManyUnitsLesson.ts:262`, step 5 "Overall coefficients", already does
+(`1/K_y = 1/k_y + m/k_x`).  DECISION of the architect: that step declares a
+new concept `overall-mass-transfer-coefficient` (name "Overall mass-transfer
+coefficient"); its body gains or reorders ONE sentence so that the first one
+names the concept (rule L8).  *Deleted in `transferUnitLesson.ts`:* the
+derivation rows that end at the sum of resistances.  *Stays:* the step this
+chapter owns, "Dividing by the gas flux turns the sum of resistances into a
+sum of heights, H_OG = H_G + lambda H_L", its formula and glossary.  *Link:*
+`{@overall-mass-transfer-coefficient|...}`; the other chapters that name the
+overall mass coefficient get their mark or their debt row by rule L4.
 
-**13. Log-mean difference, `heatBetweenTwoStreamsLesson.ts:224`, step 5
-"Integrated forms: log-mean difference and effectiveness" (T, V, W; 204
-words, 2 derivation rows).**  Home today `epsilonNtuLesson.ts:296`, step 7,
-which has NO derivation row and refers to "the same integration" without
-writing it.  The twin is the section that integrates the rate
-equation.  *Decision: the home moves* to `heatBetweenTwoStreamsLesson.ts:224`
-(one `defines` entry moves; rule L1 holds because it is deleted at the old
-place in the same commit; no link changes, an address is derived from the
-home's title, `conceptIndex.ts:116`).  `epsilonNtuLesson.ts:296` keeps its
-two sentences of statement, loses nothing else, and gains the mark.  The
-test that reads its note by title (`gui/tests/physicsEpsilonNtu.test.ts:70`)
-is untouched because the title stays.
+**11. Tear stream, `wegsteinLesson.ts:136`, step 1 "Fixed-point form of a
+recycle" (E, V; 111 words, 3 derivation rows).**  Home `tearLesson.ts:71`.
+Both derive `x = G(x)` and the residual `r(x) = G(x) - x = 0`.  *Deleted:*
+the derivation rows.  *Stays:* the body (already a summary, already marked)
+and the formula as a restatement (class B: every later step is written on
+`G` and `r`).
 
-**14. Tear stream, `wegsteinLesson.ts:136`, step 1 "Fixed-point form of a
-recycle" (E, V; 111 words, 3 derivation rows).**  Home `tearLesson.ts:71`
-(144 words, 3 derivation rows).  Both derive `x = G(x)` and the residual
-`r(x) = G(x) - x = 0`.  *Deleted:* the derivation rows.  *Stays:* the body
-(five sentences, already a summary, already marked) and the formula as a
-restatement (class B: every later step of the chapter is written on `G` and
-`r`).
-
-**21, 22. Lewis number, `psychroLesson.ts:226` (D, L, W) and
-`dryingLesson.ts:480` (limit).**  Home `dimensionlessGroupsLesson.ts:120`.
-The first prints `\mathrm{Le} = \alpha/D_{AB}` in its formula; the second
-defines the number in a parenthesis.  *Deleted:* that one equation of the
-formula (the glossary row of `Le` stays and names the ratio in five words);
-the parenthesis, replaced by `{@lewis-number|Lewis number}`.
-
-### Class A, with the architect's word
-
-**18. Kirchhoff's relation.**  `standardStateLesson.ts:329` (home of
+**12. Kirchhoff's relation.**  `standardStateLesson.ts:329` (home of
 `vant-hoff-equation` and `equilibrium-constant`) prints it as the first of
 three derivatives; `reactionEnthalpyLesson.ts:94`, step 2 "Kirchhoff's
-relation", derives it (3 rows) and has no `defines`.  The duplicate runs
-from the home outwards.  *Proposed:* `reaction-enthalpy` step 2 declares
-`kirchhoff-relation`; `standardStateLesson.ts:329` keeps the equation as a
-restatement (its subject is the contrast of the three derivatives) with the
-mark.  A new concept is a decision of the architect, not of a builder.
+relation", derives it (3 rows).  DECIDED (decision records): step 2 of
+`reaction-enthalpy` declares `kirchhoff-relation`.  For rule L8 the slice
+writes ONE sentence in that body, taken word for word from
+`standardStateLesson.ts`: "Kirchhoff's relation gives the change of the
+standard reaction enthalpy."  `standardStateLesson.ts:329` keeps the equation
+as a restatement (its subject is the contrast of the three derivatives) and
+its mention becomes `{@kirchhoff-relation|Kirchhoff's relation}`.  No text is
+deleted in either.
 
-**30. Newton's method.**  Home `relaxationLesson.ts:198` (the scalar loop and
-the line search, 132 words); `linearAlgebraLesson.ts:119` states the method
-for n equations and is the home of `jacobian`.  They are not the same text
-and neither is deleted; the question is only which is the better target for
-the 26 chapters that link `newton-method` (`generated/conceptLinks.json`).
-*Proposed:* no change in C720; noted for the architect.
+**13. Lewis number, `dryingLesson.ts:480`, limit "Wet-bulb temperature at
+Lewis factor one" (outside the 106; signal D only).**  Home
+`dimensionlessGroupsLesson.ts:120`.  The limit defines the number in a
+parenthesis and gives its value for air and water.  *Deleted:* the defining
+clause only ("the Lewis number is the ratio of the thermal to the mass
+diffusivity of the gas").  *Stays:* "for air and water it is about 0.85 to
+0.9" (`dryingLesson.ts:485`): the number has no other place, and it is why
+the assumption is close.  If the clause cannot be cut without breaking the
+sentence, the limit stays as it is and only gains the mark.
 
 ### Class B -- restated, kept, marked, listed with a reason
 
-Five flagged pairs (9, 17, 25, 26, 24) and the two restatements that remain
-after a fold of class A (14, 18).
-
 | # | section | equation of the home it restates | why it stays |
 |---|---|---|---|
-| 9 | `fourWaysMixtureLesson.ts:240` "UNIFAC" | `\ln\gamma_i = \ln\gamma_i^C + \ln\gamma_i^R` | one line; the chapter compares four routes side by side; marked |
-| 14 | `wegsteinLesson.ts:136` | `r(x) = G(x) - x = 0` | every later step is written on it (derivation deleted, above) |
-| 17 | `methaneAssemblyLesson.ts:100` "Rate constant of an elementary reaction" | `k = A T^b \exp(-E_a/RT)` | the chapter reads the three numbers of a library record into it; marked |
-| 25 | `correlationSimplicityLesson.ts:228` | `f = 64/\mathrm{Re}` | another argument (a group drops out of the dimensional analysis); needs the mark |
-| 26 | `fittedModelLimitsLesson.ts:118` | the binary Gibbs-Duhem equation | the consistency test integrates it; needs the mark |
-| 24 | `lubScaleupLesson.ts:73` | `c_\mathrm{out}(t)/c_\mathrm{in}` (written `f(t)`; the home writes `X(t)`, so signal E does not fire: a row for C722) | the experiment's record; marked |
-| 18 | `standardStateLesson.ts:329` | Kirchhoff's relation | the contrast of three derivatives (above) |
+| 14 | `fourWaysMixtureLesson.ts:189` "NRTL equation" | `\tau_{ij}`, `G_{ij}`, the multicomponent `\ln\gamma_i` | the chapter evaluates four models side by side on one record; gains the mark (the word NRTL enters the first sentence, which today has only the file path: `conceptLinkDebt.tsv:20`, a row that then goes); title by rule D1: "NRTL record of the pair" |
+| 15 | `slePairLesson.ts:211` "Two NRTL parameters from the activity coefficients" | the binary form (once the home prints it, case 1) | the least-squares objective is written on it, with `\tau = b/T`; marked |
+| 16 | `fourWaysMixtureLesson.ts:240` "UNIFAC" | `\ln\gamma_i = \ln\gamma_i^C + \ln\gamma_i^R` | one line; marked; title by rule D1: "UNIFAC on the pair" |
+| 17 | `heatBetweenTwoStreamsLesson.ts:224` "Integrated forms: log-mean difference and effectiveness" | none (it states the log-mean relation, it does not derive it) | the home stays `epsilonNtuLesson.ts:296`, the most complete text; the section already carries the mark (`heatBetweenTwoStreamsLesson.ts:230`); nothing changes |
+| 18 | `methaneAssemblyLesson.ts:100` "Rate constant of an elementary reaction" | `k = A T^b \exp(-E_a/RT)` | the chapter reads the three numbers of a library record into it; marked |
+| 19 | `correlationSimplicityLesson.ts:228` | `f = 64/\mathrm{Re}` | another argument (a group drops out of the dimensional analysis); gains the mark |
+| 20 | `fittedModelLimitsLesson.ts:118` | the binary Gibbs-Duhem equation | the consistency test integrates it; gains the mark |
+| 21 | `lubScaleupLesson.ts:73` | `c_\mathrm{out}(t)/c_\mathrm{in}` (written `f(t)`; the home writes `X(t)`, so signal E does not fire: a row for C722) | the experiment's record; marked |
+
+Also restated after a fold of class A: the binary form in case 1, the formula
+in case 11, Kirchhoff's relation in `standardStateLesson.ts:329` (case 12).
 
 Not a restatement although signal E fires: `cosmoSacTheoryLesson.ts:62`
 (`\ln\gamma = C + R` is COSMO-SAC's own split, of the same form as UNIFAC's);
 `bjerrumLesson.ts:106` (electroneutrality, a balance every electrolyte
 chapter writes); `thermometerTrustLesson.ts:71` (`B = bP/RT` is an auxiliary
-of the cubic, not the concept).  They are `other-equation` rows of rule D2.
+of the cubic, not the concept).  They are `other-equation` rows of rule D2
+and need no mark.
 
 ### Class C -- the title claims the explanation
 
 Ten sections have a title equal to the concept's name, one of its terms or
-the home's title: `databaseToParametersLesson.ts:168` and
-`fourWaysMixtureLesson.ts:189` "NRTL equation"; `fourWaysMixtureLesson.ts:240`
-"UNIFAC"; `fourWaysMixtureLesson.ts:306` "Azeotrope"; `mccabeLesson.ts:391`
-"Azeotropes"; `psychroLesson.ts:167` "Dew point"; `kremserLesson.ts:132`
-"Operating line"; `gasLineLesson.ts:155` "Friction factor"; the limits
-"Film coefficients" (`heatBetweenTwoStreamsLesson.ts:336`) and "Equation of
-state" (thermo-experiments).  The Find then lists two sections under one
-name and a reader cannot tell the explanation from the use.  *Decision:* the
-title says what is local ("Operating line of the absorber", "Dew point of
-humid air", "Azeotrope on the x-y diagram", "Azeotrope of the pair seen by
-four models", ...).  "Film coefficients" of the heat chapter is another
-sense of the term (heat, not mass): an `other-sense` row, no change.  A
-renamed title changes the section's address (`chapters.ts:46`): each rename
-adds its alias row (`chapters.ts:93`).
+the home's title.  Four are cases above (1, 7, 14, 16).  The other six:
+
+| # | section | decision |
+|---|---|---|
+| 22 | `fourWaysMixtureLesson.ts:306` "Azeotrope" | "Azeotrope of the pair seen by four models" |
+| 23 | `mccabeLesson.ts:391` "Azeotropes" | "Azeotrope on the x-y diagram" (pinned by `gui/tests/mccabeLesson.test.ts:69`) |
+| 24 | `psychroLesson.ts:167` "Dew point" | "Dew point of humid air" (pinned by `gui/tests/psychroLesson.test.ts:82`) |
+| 25 | `kremserLesson.ts:132` "Operating line" | "Operating line of the absorber" (pinned by `gui/tests/kremserLesson.test.ts:53`) |
+| 26 | `thermoExperimentsLesson.ts:174`, limit "Equation of state" | a title that says what the limit limits; the builder reads the limit and names it by its content |
+| -- | `heatBetweenTwoStreamsLesson.ts:336`, limit "Film coefficients" | another sense of the term (heat, not mass): an `other-sense` row, no change |
+
+The Find lists two sections under one name and a reader cannot tell the
+explanation from the use.  A renamed title changes the section's address
+(`chapters.ts:46`): each rename adds its alias row (`chapters.ts:93`).
+
+### Noted, no change
+
+**27. Newton's method.**  Home `relaxationLesson.ts:198` (the scalar loop and
+the line search); `linearAlgebraLesson.ts:119` states the method for n
+equations and is the home of `jacobian`.  They are not the same text and
+neither is deleted.
 
 ### Class D -- legitimate repetition, against the principle
 
@@ -346,7 +332,9 @@ adds its alias row (`chapters.ts:93`).
   `k\tau`), `flowInALineLesson.ts:110` ("the ratio of inertial to viscous
   forces", one clause).  This is the principle's own example: which length,
   which coefficient, here.
-* **A specialisation with its own equation.**  `psychroLesson.ts:167` (the
+* **A specialisation with its own equation.**  `psychroLesson.ts:226` (the
+  wet-bulb step prints `\mathrm{Le} = \alpha/D_{AB}`, the quantity its
+  psychrometric ratio is written on; class D by the review), `psychroLesson.ts:167` (the
   dew point of a humid gas), `rayleighLesson.ts:142` (the binary relative
   volatility and its closed integral), `kremserLesson.ts:98` (Henry's law as
   the straight equilibrium line), `sourWaterLesson.ts:127` (the K-value of a
@@ -366,17 +354,20 @@ adds its alias row (`chapters.ts:93`).
 
 | risk | measured fact | mitigation |
 |---|---|---|
-| a test pins a title that the fold renames | `gui/tests/fourWaysMixtureTool.test.ts:100` and `:280` ("NRTL equation", "UNIFAC"), `gasLine.test.ts:374`, `kremserLesson.test.ts:53`, `flowInALine.test.ts:97`, `localCompositionLesson.test.ts:55` and `:284`, `merkelLesson.test.ts:87` and `:552`, `wegsteinLesson.test.ts:208`, `heatBetweenTwoStreams.test.ts:110`, `epsilonNtuLesson.test.ts:49` | the slice that renames owns the test file and edits the title in the same commit; a test that reads a step's formula by title (`fourWaysMixtureTool.test.ts:280`) is read first: if it asserts the formula, the assertion moves to the home's test |
+| a test pins a title that the fold renames | `gui/tests/fourWaysMixtureTool.test.ts:100` and `:280` ("NRTL equation", "UNIFAC"), `gasLine.test.ts:374`, `kremserLesson.test.ts:53`, `flowInALine.test.ts:97`, `localCompositionLesson.test.ts:55` and `:284`, `merkelLesson.test.ts:87` and `:552`, `wegsteinLesson.test.ts:208`, `mccabeLesson.test.ts:69`, `psychroLesson.test.ts:82`, `pumpSystemLesson.test.ts:101` and `:407` (`heatBetweenTwoStreams.test.ts:110` and `epsilonNtuLesson.test.ts:49` name titles that no longer change) | the slice that renames owns the test file and edits the title in the same commit; a test that reads a step's formula by title (`fourWaysMixtureTool.test.ts:280`) is read first: if it asserts the formula, the assertion moves to the home's test |
 | a deep link to a renamed section dies | the address is the title's slug (`chapters.ts:46`) | one alias row per rename (`chapters.ts:93`); `chapterOrder.test.ts` holds each alias to a drawn heading |
-| a quiz question tests the folded step | `LessonQuiz.steps` are step NUMBERS (`lessonQuiz.tsx:104`); `fourWaysMixtureLesson.ts:442` (`fit-scope`, steps [5]) tests case 1's step; `merkelLesson.ts:512` (`floor`, steps [3]) case 11's; `localCompositionLesson.ts:335` (`nrtl-alpha`, steps [4]) the home of `nrtl`, which gains a row | NO step is deleted or renumbered in C720: a fold shortens a section, it never removes it.  Each slice reads the questions whose `steps` name a folded step and confirms that the feedback does not quote a deleted sentence |
+| a quiz question tests the folded step | `LessonQuiz.steps` are step NUMBERS (`lessonQuiz.tsx:104`); `fourWaysMixtureLesson.ts:442` (`fit-scope`, steps [5]) case 14; `merkelLesson.ts:512` (`floor`, steps [3]) case 9; `localCompositionLesson.ts:335` (`nrtl-alpha`, steps [4]) the home of `nrtl`; `slePairLesson.ts:420` (`held-out`, steps [6, 8]) case 15; `unifacTheoryLesson.ts:226` (`why-predictive`, steps [1, 5]) case 4; `psychroLesson.ts:498` (`wet-bulb`, steps [6]) the home of case 9; `reactionEnthalpyLesson.ts:323` (`kirchhoff`, steps [2]) case 12.  The review read them: none quotes a sentence that is deleted | NO step is deleted or renumbered in C720: a fold shortens a section, it never removes it.  Each slice reads the questions whose `steps` name a folded step and confirms that the feedback does not quote a deleted sentence |
 | prose that says "the first section", "step 5" | 2 such references in `fourWaysMixtureLesson.ts`, 2 in `wegsteinLesson.ts`, 1 in `cosmoSacTheoryLesson.ts` (grep of "the first section / previous section / preceding step / as step N") | no renumbering, so they stay true; the slice greps its own files after the edit |
 | `check_lesson_prose_citations` | a per-file ratchet that fails in BOTH directions: more unmanaged citations than the pin (`bin/curate/check_lesson_prose_citations.py:75`) and fewer (`:78`) | a deleted sentence that held a file citation lowers the pin in the same commit; a sentence MOVED to a home raises that file's count, so a moved citation is written as a managed one |
-| `check_lesson_typed_numbers` | per-file pins, "may only fall, a fall may be DRIFT" (`bin/curate/check_lesson_typed_numbers.py:342`) | case 1 keeps every number of the record (256, 16, 83, 0.30) in the section that reads the record; a slice reports each pin it lowered, with the sentence that held the number |
-| `check_lesson_symbols` | every symbol of a `formula` must be glossed; the debt registry is empty and kept so (`bin/curate/check_lesson_symbols.py:65`) | a deleted formula takes its glossary rows with it; a formula moved to a home brings them |
+| `check_lesson_typed_numbers` | per-file pins, "may only fall, a fall may be DRIFT" (`bin/curate/check_lesson_typed_numbers.py:342`) | case 14 keeps every number of the record (256, 16, 83, 0.30) in the section that reads the record; a slice reports each pin it lowered, with the sentence that held the number |
+| `check_lesson_symbols` | every symbol of a `formula` must be glossed; the debt registry is empty and kept so (`bin/curate/check_lesson_symbols.py:65`) | EVERY slice runs `check_lesson_symbols` after its edits: a glossary row deleted with a formula may also serve a LATER step of the same chapter, and the gate says so; a row moved to a home comes with its formula |
 | a number loses its home | rule "one quantity, one value" (`CLAUDE.md` section 2) | no number is deleted without the slice naming where it still stands; a number that existed only in the deleted text and is not local context moves to the home with its origin |
-| the home's card changes | the card shows the home's first sentence (rule L8, `conceptLinkDebt.tsv:34`) | cases 5, 6, 7 improve it; each slice re-runs `conceptLinks.test.ts` |
-| C722 (notation) | the symbols of two neighbours meet when one is folded into the other (case 5: `g^E`, `G^E`) | ORDER: C720 first, as `BACKLOG.tsv:680` already states (C722 depends on C720).  Reasons: after the fold there are fewer places to rename; and a fold never CHOOSES a notation, the home's stands.  After C722 the measurement is run again: equations that were twins in two notations become signal E and enter rule D2 as debt |
-| recorded DOM | `gui/tests/lessonAnchors.test.ts` | re-recorded only for the chapters a slice edits, named in its report |
+| the home's card changes | the card shows the home's first sentence (rule L8, `conceptLinkDebt.tsv:34`) | cases 4, 5, 10, 12 change a home's opening; each slice re-runs `conceptLinks.test.ts` |
+| C722 (notation) | the symbols of two neighbours meet when one is folded into the other (case 3: `g^E`, `G^E`) | ORDER: C720 first, as `BACKLOG.tsv:680` already states (C722 depends on C720).  Reasons: after the fold there are fewer places to rename; and a fold never CHOOSES a notation, the home's stands.  After C722 the measurement is run again: equations that were twins in two notations become signal E and enter rule D2 as debt |
+| shared files | every slice edits `gui/tests/conceptDuplicateDebt.tsv`; most edit `gui/tests/conceptLinkDebt.tsv`, `chapters.ts` (`CHAPTER_ALIASES`), `bin/curate/debt_registry.py`, and regenerate `generated/conceptLinks.json` and `docs/ai/edutools-concepts.md` | the slices run IN SERIES (section 5) |
+
+`gui/tests/lessonAnchors.test.ts` is not a risk (review): no step is removed
+or reordered.
 
 ## 4. The rules that keep it folded
 
@@ -393,16 +384,37 @@ explanation.  An exception is a row of kind `other-sense` with its reason
 **D2 -- a restated equation is marked and listed.**  A step outside the
 home's tool whose `formula` or `derivation[].eq` contains an equation
 canonically equal (the form of section 1.1, 8 characters or more) to an
-equation of the home's `formula` or derivation fails unless (a) a prose field
-of the same step carries `{@id}` of that concept, and (b) it has a row in the
-debt file of kind `restated` (permanent, with what the section computes with
-it), `other-equation` (permanent: an equation of the same form that is not
-the concept) or `debt`.  Failures today: 13 pairs, 5 of them with no mark of
-the concept in the step.  After the folds: `other-equation` 3, `restated` 6
-(cases 9, 14, 17, 25, 26, and case 2's binary form once the home prints it),
-7 with case 18, `debt` 0.  The defect it catches: the copy-and-paste of a
-home's equation into a new chapter with no way back to its derivation (case
-10 was exactly that: `gasLineLesson.ts:155`, no mark of `friction-factor`).
+equation of the home's `formula` or derivation fails unless it has a row in
+the debt file of kind `restated` (permanent, with what the section computes
+with it), `other-equation` (permanent: an equation of the same form that is
+not the concept) or `debt`.  A `restated` row also requires `{@id}` of that
+concept in a prose field of the same step; an `other-equation` row requires
+no mark (the equation is not the concept's).  A section that is ITSELF the
+home of a concept owning that equation is ignored (two homes may print one
+relation: `reactionEnthalpyLesson.ts:94` and `standardStateLesson.ts:329`
+once case 12 lands, where each is judged only as the non-home of the other's
+concept).
+
+Failures today: 13 pairs, 5 of them with no mark of the concept in the step.
+Expected after the slices:
+
+| kind | rows | which |
+|---|---|---|
+| `restated` | 8 | cases 14, 16, 18, 19, 20; the formula of case 11; the binary form of case 1; Kirchhoff's relation in `standardStateLesson.ts:329` against `kirchhoff-relation` |
+| `restated`, if the canonical forms meet | 1 | case 15 (it writes `\tau = b/T` inside an `aligned` block) |
+| `other-equation` | 3 | `cosmoSacTheoryLesson.ts:62`, `bjerrumLesson.ts:106`, `thermometerTrustLesson.ts:71` |
+| ignored (a home of its own concept) | 2 pairs | `reactionEnthalpyLesson.ts:94` against `vant-hoff-equation` and `equilibrium-constant` |
+| gone with a deleted formula | 2 | cases 2 and 7 |
+| `debt` | 0 | |
+
+The defect it catches: the copy-and-paste of a home's equation into a new
+chapter with no way back to its derivation (case 7 was exactly that:
+`gasLineLesson.ts:155`, no mark of `friction-factor`).
+
+The canonical form has ONE authority: the function in
+`gui/tests/conceptLinks.test.ts`.  The Python script of Appendix A carries a
+copy for reading only and is never a gate; where the two disagree the test
+is right.
 
 **Considered and not proposed: "no derivation outside the home".**  A step
 that prints a home's equation AND has a `derivation` (signals E and V): 5
@@ -426,97 +438,157 @@ the measurement script, which the architect runs before an EduTools batch is
 called done and reads; its output is a list to read, not a verdict.
 
 **Honest limits of D2.**  It compares strings.  A renamed index
-(`\sum_l` for `\sum_k`, case 1), another notation (case 5), or an equation
+(`\sum_l` for `\sum_k`, case 14), another notation (case 3), or an equation
 written in the body between `\( \)` escapes it.  It is a tripwire for the
 commonest way a duplicate is born, not a proof that none exists.
 
 ## 5. Building slices
 
-One general each (Sonnet), its own worktree, about 60 tool calls.  Slices F1
-to F4 own DISJOINT lesson modules, so they can run two at a time; F0 lands
-first because the others shrink its debt file.  Validation by reach, read
-from `bin/integrate --plan` before launching: `gui/` moves, so `--gui` and
-the text gates (`check_lesson_symbols`, `check_lesson_typed_numbers`,
-`check_lesson_prose_citations`, `check_concept_links`); no engine path, no
-golden, no full sweep.
+One general each (Sonnet), its own worktree, about 60 tool calls.  **The
+slices run IN SERIES, one landed before the next starts** (review, C4): all
+of them edit `gui/tests/conceptDuplicateDebt.tsv`, and most edit
+`gui/tests/conceptLinkDebt.tsv`, `chapters.ts` (`CHAPTER_ALIASES`),
+`bin/curate/debt_registry.py`, and regenerate `generated/conceptLinks.json`
+and `docs/ai/edutools-concepts.md`.  Order: F0, F1a, F1b, F2, F3, F4, F5.
+Validation by reach, read from `bin/integrate --plan` before launching:
+`gui/` moves, so `--gui` and the text gates (`check_lesson_symbols`,
+`check_lesson_typed_numbers`, `check_lesson_prose_citations`,
+`check_concept_links`); no engine path, no golden, no full sweep.
 
-What a builder may write: deletions; a sentence MOVED word for word; a
-concept mark; a title of class C; one connecting clause where a deletion
-leaves a sentence without its subject.  Nothing else.  Every slice reports,
-per section: words before and after, each sentence deleted, each sentence
-moved and to where, each pin lowered.
+What a builder may write: deletions; a concept mark; a title of class C with
+its alias; one connecting clause where a deletion leaves a sentence without
+its subject; and the two sentences this design names (cases 10 and 12).
+Nothing else.  Every slice runs `check_lesson_symbols` and reports, per
+section: words before and after, each sentence deleted, each pin lowered,
+each quiz question whose `steps` name an edited step and that its feedback
+still holds.
 
-**F0 -- the rules and the measurement.**  Owns
-`gui/tests/conceptLinks.test.ts` (D1, D2), new
+**F0 -- the rules and the measurement.**  Files:
+`gui/tests/conceptLinks.test.ts` (D1, D2 and the one canonical form), new
 `gui/tests/conceptDuplicateDebt.tsv` (equal to today's failures),
-`bin/curate/concept_links.mjs` (a `--units` output: tool, module, kind,
-title, key and the row of every section, the input of the script), new
-`bin/curate/measure_duplicate_explanations.py` (Appendix A, read-only),
-`docs/eduToolsGuide.tex` (section "Links between chapters",
-`\label{sec:edu-concept-links}`, line 3056: what belongs to the home, what
-stays local, the two rules and the file), `docs/ai/edutools.md` (one
-paragraph).  Acceptance: D1 and D2 green with the file equal to the failures
-(10 rows of D1, 13 of D2); deleting one row makes the test fail
-and name the section; the script reproduces the table of section 1.2 on the
-unchanged tree; the EduTools Guide PDF rebuilt.
+`bin/curate/concept_links.mjs` (a `--units` output), new
+`bin/curate/measure_duplicate_explanations.py` (Appendix A, reading only),
+`docs/eduToolsGuide.tex` (section `sec:edu-concept-links`, line 3056: what
+belongs to the home, what stays local, the two rules and the file),
+`docs/ai/edutools.md` (one paragraph).  Acceptance: D1 and D2 green with the
+file equal to the failures (10 rows of D1, 13 of D2); deleting one row makes the test
+fail and name the section; the script reproduces the table of section 1.2 on
+the unchanged tree; the EduTools Guide PDF rebuilt.
 
-**F1 -- activity models** (cases 1-9, class C rows of these files).  Owns
-`fourWaysMixtureLesson.ts`, `databaseToParametersLesson.ts`,
-`fittedModelLimitsLesson.ts`, `slePairLesson.ts`,
-`localCompositionLesson.ts`, `mixtureEquilibriumLesson.ts`,
-`unifacTheoryLesson.ts`, `cosmoSacTheoryLesson.ts`,
-`openMolecularToolsLesson.ts` and their tests
-(`fourWaysMixtureTool.test.ts`, `localCompositionLesson.test.ts`).
-Acceptance: the debt rows of these files are gone or of a permanent kind;
-the home of `nrtl` holds the binary form; the home of `activity-coefficient`
-opens with the definition and its L8 state is green; the quiz questions
-`fit-scope` and `nrtl-alpha` read against the folded steps.
+**F1a -- NRTL** (cases 1, 2, 14, 15, 20, and the titles 16 and 22, which are
+in the same file as 14).  Files: `databaseToParametersLesson.ts`,
+`fittedModelLimitsLesson.ts`, `fourWaysMixtureLesson.ts`, `slePairLesson.ts`,
+`localCompositionLesson.ts` (the home of `nrtl` only: one derivation row,
+the binary form), `gui/tests/fourWaysMixtureTool.test.ts`, `chapters.ts`,
+the two debt files, the generated pair.  Acceptance: the debt rows of these
+files are gone or of a permanent kind; the home of `nrtl` holds the binary
+form; `conceptLinkDebt.tsv:20` is deleted; the five numbers of case 2 are
+still enumerated; the questions `fit-scope`, `nrtl-alpha`, `held-out` hold.
 
-**F2 -- flow, heat and humid air** (cases 10, 11, 13, 21, 22, 25).  Owns
-`gasLineLesson.ts`, `flowInALineLesson.ts`, `correlationSimplicityLesson.ts`,
-`merkelLesson.ts`, `psychroLesson.ts`, `dryingLesson.ts`,
-`heatBetweenTwoStreamsLesson.ts`, `epsilonNtuLesson.ts` and their tests.
-Acceptance: as F1; `log-mean-difference` is declared by
-`heat-between-two-streams` and by nothing else; `generated/conceptLinks.json`
-and `docs/ai/edutools-concepts.md` regenerated (the home's chapter changed).
+**F1b -- activity coefficient and UNIFAC** (cases 3, 4, 5, 6, 26).  Files:
+`localCompositionLesson.ts` (step 1), `unifacTheoryLesson.ts`,
+`cosmoSacTheoryLesson.ts`, `openMolecularToolsLesson.ts`,
+`thermoExperimentsLesson.ts`, `gui/tests/localCompositionLesson.test.ts`,
+`chapters.ts`, the debt files, the generated pair.
+`mixtureEquilibriumLesson.ts` is NOT edited.  Acceptance: as F1a; the
+Dortmund text of case 6 is intact; the question `why-predictive` holds.
 
-**F3 -- contact, separation and recycle** (cases 12, 14, 16, 24, the class C
-titles of `mccabeLesson.ts` and `kremserLesson.ts`).  Owns
-`transferUnitLesson.ts`, `oneFluxManyUnitsLesson.ts`, `kremserLesson.ts`,
-`mccabeLesson.ts`, `wegsteinLesson.ts`, `tearLesson.ts`,
-`lubScaleupLesson.ts` and their tests.  Acceptance: as F1.
+**F2 -- flow, heat and humid air** (cases 7, 8, 9, 13, 19, 24).  Files:
+`gasLineLesson.ts`, `pumpSystemLesson.ts`, `correlationSimplicityLesson.ts`,
+`merkelLesson.ts`, `psychroLesson.ts` (the title of step 4 only),
+`dryingLesson.ts`, `flowInALineLesson.ts` (only if a test assertion moves to
+the home), `gui/tests/gasLine.test.ts`, `pumpSystemLesson.test.ts`,
+`psychroLesson.test.ts`, `merkelLesson.test.ts`, `chapters.ts`, the debt
+files, the generated pair.  `heatBetweenTwoStreamsLesson.ts` and
+`epsilonNtuLesson.ts` are NOT edited (case 17).  Acceptance: as F1a; "about
+0.85 to 0.9" still stands in `dryingLesson.ts`; the questions `floor` and
+`wet-bulb` hold.
 
-**F4 -- reaction** (cases 17, 18 once the architect has ruled).  Owns
-`reactionEnthalpyLesson.ts`, `standardStateLesson.ts`,
-`methaneAssemblyLesson.ts`, `knowKLesson.ts`.  Acceptance: as F1;
-`kirchhoff-relation` declared once if ruled so.
+**F3 -- contact, separation and recycle** (cases 10, 11, 21, 23, 25).
+Files: `oneFluxManyUnitsLesson.ts` (step 5 declares
+`overall-mass-transfer-coefficient`; one sentence for L8),
+`transferUnitLesson.ts`, `wegsteinLesson.ts`, `kremserLesson.ts`,
+`mccabeLesson.ts`, `lubScaleupLesson.ts` (nothing unless L4 asks),
+`gui/tests/kremserLesson.test.ts`, `mccabeLesson.test.ts`,
+`wegsteinLesson.test.ts`, `chapters.ts`, the debt files (the new concept
+brings L4 rows: marks or `debt`), the generated pair.  Acceptance: as F1a;
+the new concept has one home, an L8-green first sentence, and every chapter
+L4 names is marked or listed.
 
-**F5 -- homes for the duplicates outside the 62** (section 0, item 4):
-`wilson-equation`, `uniquac`, `cosmo-sac`, the Staverman-Guggenheim
-combinatorial part, the fall-off rate constant, the plug-flow design
-equation.  A DESIGN step first (which section is the home, by the criterion
-of case 13: the one that derives), then a slice like F1.  After F1-F4, on
-the measurement run again.
+**F4 -- reaction** (cases 12, 18).  Files: `reactionEnthalpyLesson.ts`
+(step 2 declares `kirchhoff-relation`; the one adopted sentence),
+`standardStateLesson.ts` (the mark), `methaneAssemblyLesson.ts` and
+`knowKLesson.ts` (nothing unless a rule asks), the debt files, the generated
+pair.  Acceptance: as F1a; L8 green for `kirchhoff-relation` with no debt
+row; the question `kirchhoff` holds.
+
+**F5 -- duplicates outside the declared concepts** (section 0, item 4):
+`wilson-equation`, `uniquac`, `cosmo-sac` (then step 2 of
+`openMolecularToolsLesson.ts:562`), the Staverman-Guggenheim combinatorial
+part, the fall-off rate constant, the plug-flow design equation, and the
+optimal finite-difference step, derived twice with two formulas
+(`stiffChemistryLesson.ts:360`, step 2, and `leastSquaresLesson.ts:231`,
+step 6; also a note for C722: two notations for one step).  A DESIGN step
+first (which section is the home: the one that derives), then a slice like
+F1a, on the measurement run again after F1a-F4.
 
 Documentation acceptance (rule 3 of `CLAUDE.md`, for a text mechanism with no
 model, as C719 read it, `docs/design/c719-concept-links.md` section 8): the
 EduTools Guide section with its label (F0) and its PDF; the Theory Guide
 gains nothing, no equation is new; the Tutorials Guide and
-`docs/tutorials-catalogue.md` are untouched because no case is added, and
-each slice says so; `docs/ai/edutools-concepts.md` regenerated when a home
-moves (F2, F4, F5).  BRAIN row "EduTools and GUI" gains one dated line when
-F1-F4 have landed: sections folded, debt rows left, by kind.
+`docs/tutorials-catalogue.md` are untouched because no case is added; the
+capability index does not apply (no capability of the engine or of the
+application is added); each slice says these three in its report.
+`docs/ai/edutools-concepts.md` is regenerated by every slice that adds a
+mark or a concept.  BRAIN row "EduTools and GUI" gains one dated line when
+F1a-F4 have landed: sections folded, debt rows left, by kind.
 
 ## 6. What this design does not do
 
-No section is deleted or renumbered; no chapter is merged; no notation is
-chosen (C722); no sentence is rewritten for style; no home is written for a
-concept that has none (C721, and F5 for the six named here); the sixteen
+No section is deleted or renumbered; no chapter is merged; no home moves; no
+notation is chosen (C722); no sentence is rewritten for style; no home is written for a
+concept that has none (C721; the two declared by cases 10 and 12; F5 for
+those named there); the sixteen
 inline-TSX chapters are not read (they hold no lesson module,
 `docs/design/c719-concept-links.md` section 1), so every count is a lower
 bound.
 
-## Appendix A -- the measurement, reproducible
+## 7. Review 2026-12-15
+
+Independent review (Opus) of the first draft (`e989d703ce`), with the
+architect's decisions.  Old numbers are those of that draft.
+
+| # | finding | answer |
+|---|---|---|
+| B1 | the home of the log-mean difference must not move: `epsilonNtuLesson.ts:296` is the most complete text; `heatBetweenTwoStreamsLesson.ts:224` does not derive it and already carries the mark at `:230`, so rule L5 would break; the card would quote the sentence of the factor F | ACCEPTED.  The home stays.  Old case 13 is now case 17, class B, no edit.  The draft's claim "the twin is the section that integrates" was wrong |
+| B2 | `kirchhoff-relation`: the home is step 2 of `reaction-enthalpy` (already decided); no "Proposed / if ruled so"; for L8 the slice adopts word for word "Kirchhoff's relation gives the change of the standard reaction enthalpy." from `standardStateLesson.ts` | ACCEPTED.  Case 12 and slice F4 |
+| B3 | old case 8: only the re-explanation of the original UNIFAC is deleted (the "solution of groups" sentence and, if so, the `\ln\Gamma_k` row); the combinatorial part and the Dortmund `\Psi` stay | ACCEPTED.  Case 6.  The draft deleted the formula and the derivation whole |
+| C1 | old case 4 (`slePair`) is B | ACCEPTED.  Case 15 |
+| C1 | old case 21 (`psychro`, `Le = \alpha/D_{AB}`) is D | ACCEPTED.  Listed under class D; no edit |
+| C1 | old case 22 (`drying`) must not delete "about 0.85 to 0.9", a number with no other place | ACCEPTED.  Case 13: only the defining clause goes, or nothing |
+| C1 | old case 11 (`merkel`): only the defining sentence of the wet bulb | ACCEPTED.  Case 9; the adiabatic-saturation contrast stays and nothing moves to the home |
+| C1 | old case 3: the enumeration of the five numbers stays | ACCEPTED.  Case 2 |
+| C1 | old case 1 (`fourWays`, NRTL) is B with the mark; the word NRTL enters | ACCEPTED.  Case 14; the formula and its glossary stay |
+| C1 | old case 5: delete only in `localComposition` (definition, modified Raoult, formula); the `g^E` sentence and what describes the figure and the controls stay; nothing moves to `mixtureEquilibrium` | ACCEPTED.  Case 3; F1b does not edit the home |
+| C1 | `pumpSystem` step 3 writes Churchill in full: class A, in F2 like the gas line | ACCEPTED.  Case 8.  The draft read only its opening and classed it D |
+| C1 | the optimal finite-difference step is derived twice (`stiffChemistry` step 2, `leastSquares` step 6, different formulas) | ACCEPTED.  F5, with a note for C722 |
+| C2 | D2: a section that is itself a home of the concept owning the equation is ignored; the mark is required for `restated`, not for `other-equation`; redo the expected balance | ACCEPTED.  Section 4: 8 `restated` (9 if case 15 meets), 3 `other-equation`, 2 pairs ignored, 2 gone, 0 `debt` |
+| C3 | number the cases without gaps | DONE.  1 to 27.  Old to new: 1->14, 2->1, 3->2, 4->15, 5->3, 6->4, 7->5, 8->6, 9->16, 10->7, 11->9, 12->10, 13->17, 14->11, 17->18, 18->12, 21->class D, 22->13, 24->21, 25->19, 26->20, 30->27; new: 8, 22-26 |
+| C4 | slices in series, not two at a time | ACCEPTED.  Section 5, with the shared files named |
+| C5 | the limit "Equation of state" of `thermoExperiments` enters a slice (F1b); "Dew point" of `psychro` in F2 | DONE.  Cases 26 and 24 |
+| C5 | old case 12: declare `overall-mass-transfer-coefficient`, home `oneFluxManyUnits` > "Overall coefficients" (`:262`); say which slice and that the home needs a sentence naming it | DONE.  Case 10, slice F3 |
+| minor | quiz questions missing from the list (`held-out`, `why-predictive`, `wet-bulb`, `kirchhoff`); none quotes deleted text | ADDED to section 3 |
+| minor | tests that pin titles: `mccabeLesson.test.ts:69`, `psychroLesson.test.ts:82` | ADDED to section 3 and to cases 23, 24 |
+| minor | `lessonAnchors` is not a risk | row removed, sentence added |
+| minor | every slice runs `check_lesson_symbols` (a glossary may serve later steps) | section 3 and section 5 |
+| minor | F1 split into F1a (NRTL) and F1b (activity, UNIFAC, `thermoExperiments`) | DONE |
+| minor | rule 3: the capability index does not apply, say so | DONE, section 5 |
+| minor | one authority for D2's canonical form (the TS test); the Python script is for reading only | DONE, section 4 and F0 |
+
+Effect on the numbers of section 1.3: A 16 -> 13 pairs (15 -> 12 sections),
+B 5 -> 8, D 43 -> 43 (one in, one out); C, E, F unchanged; the sum stays 106.
+
+## Appendix A -- the measurement, reproducible## Appendix A -- the measurement, reproducible
 
 Two files, both read-only.  The first asks the bundler for the sections (the
 route of `bin/curate/concept_links.mjs:87`); in the build it becomes that
