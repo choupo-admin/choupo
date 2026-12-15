@@ -35,6 +35,7 @@ License
 
 #include "unitOperations/distillation/ColumnInternal.H"
 #include <functional>
+#include <string>
 
 namespace Choupo
 {
@@ -89,11 +90,83 @@ std::vector<scalar> floodApproach(const Spec& spec, const ThermoPackage& thermo,
         const std::vector<sVector>& y, const std::vector<scalar>& V,
         const std::vector<scalar>& L, const TrayHydraulics::Geometry& geo);
 
+//  ---- C734 S3: THE ONE TRAY VAPOUR (design 4.1) ----------------------------
+//  The vapour the MESH rows used: y*_j (= K_j x_j) through the Murphree map
+//  (`map`, null = no map), a component absent from a stage's liquid
+//  (x <= 1e-12) keeping its equilibrium y.  The publication's fold, the
+//  efficiency kernel and the flood approach all start from this vector.
+std::vector<sVector> trayVapour(const std::vector<sVector>& yStar,
+        const std::vector<sVector>& x,
+        const std::function<void(std::vector<sVector>&)>* map);
+
+//  The PROPERTY vapour: the row vapour clipped at zero and renormalised (the
+//  total-reflux rule).  The rows are never clipped; this copy is what the
+//  kernel, the flood approach and the published hydraulics read.  `neg`
+//  (optional) counts the stages that had a negative entry and keeps the worst.
+struct NegativeTrace
+{
+    int stages = 0;
+    scalar worst = 0.0;
+    std::size_t comp = 0, stage = 0;
+};
+std::vector<sVector> propertyVapour(const std::vector<sVector>& y, NegativeTrace* neg);
+
+//  What one evaluation of the kernel on a profile returns: tray results
+//  (index = stage; entries outside [jTop, N-1) untouched), Phi, sigma.
+struct ProfilePass
+{
+    std::vector<TrayEfficiency::Result> eff;
+    std::vector<scalar> Phi, sigma;
+    NegativeTrace neg;
+};
+
+//  THE FULL-MESH ADAPTER: the kernel on the trays [jTop, N-1) of a profile
+//  (T, x, leaving flows V, L, the row vapour yRows from `trayVapour`), the
+//  flood approach on the same property vapour.  Stage jTop - 1 (a partial
+//  condenser, V = 0) and the reboiler are not trays.
+ProfilePass evaluateProfile(const Spec& spec, const ThermoPackage& thermo, scalar P,
+        const std::vector<scalar>& T, const std::vector<sVector>& x,
+        const std::vector<scalar>& V, const std::vector<scalar>& L,
+        const std::vector<sVector>& yRows, std::size_t jTop,
+        const TrayHydraulics::Geometry& geo,
+        const BubbleFn& bubble, const EquilibriumFn& equilibriumVapour);
+
+struct PassRecord
+{
+    int pass = 0;
+    scalar dE = 0.0;                 // max_j |G_j - E_j| on this pass
+    std::size_t jStar = 0;           // its tray (0-based stage)
+    scalar rho = -1.0;               // dE_k / dE_{k-1} (-1 on pass 1)
+    bool relaxed = false;            // the E handed on was Wegstein's
+    bool halfStep = false;           // the inner solve needed the half step
+};
+
 struct SettleResult
 {
     int passes = 0;
     scalar dE = 1.0;
     bool converged = false;
+    //  C734 S3 (the contracting policy only)
+    std::vector<PassRecord> history;
+    scalar rho = -1.0;               // the last contraction ratio
+    int relaxedFrom = 0;             // pass Wegstein engaged at (0 never)
+    scalar qLo = 0.0, qHi = 0.0;     // q range taken once engaged
+    int clampsMin = 0, clampsMax = 0;
+    int halfSteps = 0;
+};
+
+//  C734 S3: the full MESH's policy for `settle` (design 2.2).  With it the
+//  loop measures rho_k, stops on the contraction's a-posteriori bound
+//  dE rho/(1 - rho) < tol, relaxes by Wegstein (qMin, qMax) only on a
+//  measured trigger, refuses early on divergence, and re-solves through
+//  `innerAt(E)` (true = converged) with one half-step retry.
+struct SettlePolicy
+{
+    std::size_t jTop = 0;            // first tray the kernel evaluates
+    scalar qMin = -5.0, qMax = 0.8;
+    std::function<bool(const std::vector<scalar>& E)> innerAt;
+    std::function<std::string(std::size_t j)> describeTray;   // the stage name and any kernel switch
+    std::function<void(const PassRecord&)> onPass;            // printing (verbosity)
 };
 
 //  The outer loop: on each pass, `phi()` gives the flood approaches,
@@ -106,6 +179,18 @@ SettleResult settle(std::size_t N, std::vector<scalar>& E,
         const std::function<std::vector<scalar>()>& phi,
         const std::function<TrayEfficiency::Result(std::size_t, scalar)>& tray,
         const std::function<void()>& inner);
+
+//  The contracting loop of the full MESH (C734 S3): the profile handed in is
+//  already solved at E (pass 1, E = 1 on the trays).  On return E is the
+//  efficiency the last profile was solved at and `eff` the kernel on that
+//  profile; r.dE is the fixed-point residual max_j |f(u)_j - E_j|.  Throws
+//  by name on divergence, an unsolved pass, or a kernel refusal on a pass
+//  (worded as not a verdict on the column).
+SettleResult settle(std::size_t N, std::vector<scalar>& E,
+        std::vector<TrayEfficiency::Result>& eff, scalar tol, int maxPasses,
+        const std::function<std::vector<scalar>()>& phi,
+        const std::function<TrayEfficiency::Result(std::size_t, scalar)>& tray,
+        const SettlePolicy& policy);
 
 }   // namespace columnTrayEfficiency
 }   // namespace Choupo

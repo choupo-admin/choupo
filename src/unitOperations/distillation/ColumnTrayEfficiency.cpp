@@ -34,7 +34,11 @@ License
 #include <algorithm>
 #include <functional>
 #include <cmath>
+#include <iomanip>
 #include <stdexcept>
+#include <limits>
+#include <sstream>
+#include "solver/Wegstein.H"
 
 namespace Choupo
 {
@@ -225,6 +229,224 @@ SettleResult settle(std::size_t N, std::vector<scalar>& E,
     r.dE = dE;
     r.converged = (dE < tol);
     return r;
+}
+
+
+//  ---- C734 S3: the one tray vapour, the adapter, the contracting loop -----
+
+std::vector<sVector> trayVapour(const std::vector<sVector>& yStar,
+        const std::vector<sVector>& x,
+        const std::function<void(std::vector<sVector>&)>* map)
+{
+    std::vector<sVector> y = yStar;
+    if (map && *map)
+    {
+        std::vector<sVector> yM = yStar;
+        (*map)(yM);
+        for (std::size_t j = 0; j < y.size(); ++j)
+            for (std::size_t i = 0; i < y[j].size(); ++i)
+                if (x[j][i] > 1.0e-12) y[j][i] = yM[j][i];
+    }
+    return y;
+}
+
+std::vector<sVector> propertyVapour(const std::vector<sVector>& y, NegativeTrace* neg)
+{
+    std::vector<sVector> yp = y;
+    for (std::size_t j = 0; j < yp.size(); ++j)
+    {
+        bool any = false;
+        scalar s = 0.0;
+        for (std::size_t i = 0; i < yp[j].size(); ++i)
+        {
+            if (yp[j][i] < 0.0)
+            {
+                if (neg && yp[j][i] < neg->worst)
+                { neg->worst = yp[j][i]; neg->comp = i; neg->stage = j; }
+                yp[j][i] = 0.0;
+                any = true;
+            }
+            s += yp[j][i];
+        }
+        if (s > 0.0) for (auto& v : yp[j]) v /= s;
+        if (any && neg) ++neg->stages;
+    }
+    return yp;
+}
+
+ProfilePass evaluateProfile(const Spec& spec, const ThermoPackage& thermo, scalar P,
+        const std::vector<scalar>& T, const std::vector<sVector>& x,
+        const std::vector<scalar>& V, const std::vector<scalar>& L,
+        const std::vector<sVector>& yRows, std::size_t jTop,
+        const TrayHydraulics::Geometry& geo,
+        const BubbleFn& bubble, const EquilibriumFn& equilibriumVapour)
+{
+    const std::size_t N = T.size();
+    ProfilePass pp;
+    pp.eff.assign(N, TrayEfficiency::Result{});
+    pp.sigma.assign(N, 0.0);
+    const std::vector<sVector> yp = propertyVapour(yRows, &pp.neg);
+    //  the flood approach on the same vapour (a partial condenser has V = 0 and drops out)
+    pp.Phi = floodApproach(spec, thermo, P, T, x, yp, V, L, geo);
+    for (std::size_t j = jTop; j + 1 < N; ++j)
+        pp.eff[j] = evaluateTray(spec, thermo, P, T[j], x[j], yp[j], V[j], L[j],
+                                 pp.Phi[j], bubble, equilibriumVapour, pp.sigma[j]);
+    return pp;
+}
+
+SettleResult settle(std::size_t N, std::vector<scalar>& E,
+        std::vector<TrayEfficiency::Result>& eff, scalar tol, int maxPasses,
+        const std::function<std::vector<scalar>()>& phi,
+        const std::function<TrayEfficiency::Result(std::size_t, scalar)>& tray,
+        const SettlePolicy& pol)
+{
+    SettleResult r;
+    const std::size_t j0 = pol.jTop;
+    solver::Wegstein weg(N, pol.qMin, pol.qMax);
+    bool relaxed = false;
+    int rhoAbove = 0, rhoDiverging = 0;
+    std::vector<int> signPrev(N, 0), flips(N, 0);
+    scalar dEprev = -1.0;
+    auto fmt = [](scalar v) { std::ostringstream o; o << std::scientific << std::setprecision(3) << v; return o.str(); };
+    std::vector<scalar> G(N, 1.0);
+    for (int k = 1; ; ++k)
+    {
+        //  G^k = f(u^k): the kernel on the profile solved at E^k
+        std::vector<TrayEfficiency::Result> effK(eff);
+        try
+        {
+            const std::vector<scalar> Phi = phi();
+            for (std::size_t j = j0; j + 1 < N; ++j) effK[j] = tray(j, Phi[j]);
+        }
+        catch (const std::exception& ex)
+        {
+            throw std::runtime_error(std::string("on efficiency pass ") + std::to_string(k)
+                + ", before the efficiencies settled -- this is the efficiency of a column"
+                  " solved at the pass's E (E = 1 on pass 1), not the column's answer: " + ex.what());
+        }
+        eff = effK;
+        PassRecord rec;
+        rec.pass = k;
+        rec.dE = 0.0;
+        for (std::size_t j = 0; j < N; ++j) G[j] = E[j];
+        for (std::size_t j = j0; j + 1 < N; ++j)
+        {
+            G[j] = effK[j].EMV;
+            const scalar d = G[j] - E[j];
+            if (std::abs(d) > rec.dE) { rec.dE = std::abs(d); rec.jStar = j; }
+            const int sg = (d > 0.0) - (d < 0.0);
+            flips[j] = (sg != 0 && signPrev[j] != 0 && sg != signPrev[j]) ? flips[j] + 1 : 0;
+            signPrev[j] = sg;
+        }
+        rec.rho = (dEprev > 0.0) ? rec.dE / dEprev : -1.0;
+        r.history.push_back(rec);
+        r.passes = k;
+        r.dE = rec.dE;
+        r.rho = rec.rho;
+        const scalar dE = rec.dE, rho = rec.rho;
+        //  THE STOP (design 2.2): the a-posteriori bound of a contraction once two ratios
+        //  exist; plain dE on a fast contraction; dE_1 below 1e-10 on pass 1.
+        const bool stop = (k >= 3 && rho >= 0.0 && rho < 1.0 && dE * rho / (1.0 - rho) < tol)
+                       || (k >= 2 && rho >= 0.0 && rho < 0.1 && dE < tol)
+                       || (k == 1 && dE < 1.0e-10);
+        if (stop)
+        {
+            if (pol.onPass) pol.onPass(rec);
+            r.converged = true;
+            if (k == 1) return r;                    // dE_1 < 1e-10: E^1 already is the fixed point
+            //  THE FINAL PASS: the bound says G^k is within tol of the fixed point, so the column
+            //  is re-solved once at E = G^k and the kernel evaluated on that profile; the residual
+            //  max_j |f(u)_j - E_j| published is this pass's (E4: < tol).
+            if (!pol.innerAt(G))
+                throw std::runtime_error("the column did not converge at the settled efficiencies"
+                    " (final pass " + std::to_string(k + 1) + ", the bound had been met at "
+                    + fmt(dE * rho / (1.0 - rho)) + ") -- the efficiencies are not published.");
+            E = G;
+            std::vector<TrayEfficiency::Result> effF(eff);
+            const std::vector<scalar> PhiF = phi();
+            PassRecord fin;
+            fin.pass = k + 1;
+            for (std::size_t j = j0; j + 1 < N; ++j)
+            {
+                effF[j] = tray(j, PhiF[j]);
+                const scalar d = std::abs(effF[j].EMV - E[j]);
+                if (d > fin.dE) { fin.dE = d; fin.jStar = j; }
+            }
+            fin.rho = (dE > 0.0) ? fin.dE / dE : -1.0;
+            eff = effF;
+            r.history.push_back(fin);
+            r.passes = k + 1;
+            r.dE = fin.dE;
+            r.rho = fin.rho;
+            if (pol.onPass) pol.onPass(fin);
+            return r;
+        }
+        //  EARLY REFUSAL: rho >= 1 on three consecutive passes after relaxation engaged.
+        rhoDiverging = (relaxed && rho >= 1.0) ? rhoDiverging + 1 : 0;
+        if (rhoDiverging >= 3 || k >= maxPasses)
+        {
+            if (pol.onPass) pol.onPass(rec);
+            throw std::runtime_error(std::string("the computed tray efficiencies did not settle: ")
+                + (rhoDiverging >= 3 ? "the loop DIVERGES (contraction ratio >= 1 on three"
+                                       " consecutive passes after the relaxation engaged)"
+                                     : "pass cap of " + std::to_string(maxPasses) + " reached")
+                + " on pass " + std::to_string(k) + ", last change " + fmt(dE) + " on "
+                + (pol.describeTray ? pol.describeTray(rec.jStar) : "stage " + std::to_string(rec.jStar + 1))
+                + ", last ratio " + fmt(rho) + ".");
+        }
+        //  THE MEASURED TRIGGER of the relaxation: rho > 0.5 on two consecutive passes,
+        //  or the worst tray's change alternating in sign twice running on a pass with rho > 0.5.
+        rhoAbove = (rho > 0.5) ? rhoAbove + 1 : 0;
+        const bool alternating = flips[rec.jStar] >= 2 && rho > 0.5;
+        const sVector xw(E.begin(), E.end()), gw(G.begin(), G.end());
+        const sVector wNext = weg.step(xw, gw);       // the secant history runs from pass 1
+        if (!relaxed && (rhoAbove >= 2 || alternating))
+        {
+            relaxed = true;
+            r.relaxedFrom = k;
+        }
+        std::vector<scalar> En(G);
+        if (relaxed)
+        {
+            rec.relaxed = true;
+            const auto& q = weg.lastQ();
+            const auto& st = weg.lastStatus();
+            bool first = (r.qLo == 0.0 && r.qHi == 0.0);
+            for (std::size_t j = j0; j + 1 < N; ++j)
+            {
+                En[j] = wNext[j];
+                if (j < st.size() && st[j] != 0)
+                {
+                    if (first) { r.qLo = r.qHi = q[j]; first = false; }
+                    r.qLo = std::min(r.qLo, q[j]);  r.qHi = std::max(r.qHi, q[j]);
+                    if (st[j] == 2) ++r.clampsMin;
+                    if (st[j] == 3) ++r.clampsMax;
+                }
+            }
+        }
+        if (!pol.innerAt(En))
+        {
+            std::vector<scalar> Eh(E);
+            for (std::size_t j = 0; j < N; ++j) Eh[j] = E[j] + 0.5 * (En[j] - E[j]);
+            rec.halfStep = true;
+            ++r.halfSteps;
+            if (!pol.innerAt(Eh))
+            {
+                if (pol.onPass) pol.onPass(rec);
+                throw std::runtime_error("the column did not converge on efficiency pass "
+                    + std::to_string(k + 1) + ", nor at the half step back toward the E it"
+                    " was last solved at -- this is not a verdict on the column at its"
+                    " computed efficiencies, which were not reached (last change " + fmt(dE)
+                    + " on " + (pol.describeTray ? pol.describeTray(rec.jStar)
+                                                 : "stage " + std::to_string(rec.jStar + 1)) + ").");
+            }
+            En = Eh;
+        }
+        r.history.back() = rec;
+        if (pol.onPass) pol.onPass(rec);
+        E = En;
+        dEprev = dE;
+    }
 }
 
 }   // namespace columnTrayEfficiency
