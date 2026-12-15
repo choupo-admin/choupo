@@ -10154,6 +10154,73 @@ solvent--solvent equilibria were not fitted in the ternaries.
 Jou and Kim comparisons above, and the README's tables.
 \end{tutoriallink}
 
+\subsection{Amine--CO$_2$--water: the Zhang, Que and Chen 2011 set}
+\label{sec:enrtl-zhang}
+
+The second set on the same kernel is that of Zhang, Que and Chen (Fluid
+Phase Equilib.\ 311 (2011) 67--75), registered as \code{eNRTL/Zhang2011}
+(\code{data/standards/parameters/eNRTL/Zhang2011/}).  The excess Gibbs energy
+is the one of \S\ref{sec:enrtl-austgen} (all $\alpha=0.2$, the
+molecule--electrolyte defaults $(8,-4)$ for every molecule, MEA permittivity
+$37.72$); what differs is the parameters.  The paper prints $\tau_{ij}=a_{ij}+b_{ij}/T$
+for H$_2$O--MEA and MEA--H$_2$O (its Table~8) and for the two ion pairs
+$(\mathrm{MEAH^+},\mathrm{MEACOO^-})$ and $(\mathrm{MEAH^+},\mathrm{HCO_3^-})$
+with water (Table~10).  It does not print $K(T)$ of the reactions: it computes
+\begin{equation}\label{eq:zhang-lnk}
+  \ln K(T) = -\frac{\Delta G^{\circ}(T)}{RT},\qquad
+  \Delta G^{\circ}=\sum_i\nu_i\,\Delta G^{\circ}_{f,i}(T),
+\end{equation}
+from standard-state Gibbs energies.  Reactions 2 (MEAH$^+$ dissociation) and
+3 (carbamate reversion) are derived here from the printed
+$\Delta G_f$, $\Delta H_f$ and $C_p$ of MEA, MEAH$^+$ and MEACOO$^-$ (its Tables 2, 3, 10) by
+exact integration of $\Delta C_p$ and then represented in the four-term form
+$\ln K=C_1+C_2/T+C_3\ln T+C_4T$ over 273--443~K
+(\code{bin/curate/derive\_zhang2011\_lnK.py}, residual $\le 2.5\times10^{-3}$).
+Against Austgen's constants $\ln K$ is higher by $0.18$, $0.23$, $0.37$ (reaction 2)
+and $0.57$, $0.67$, $1.35$ (reaction 3) at 298, 313, 393~K.
+
+\paragraph{Declared stand-ins.}  Reactions 1, 4, 5 (Austgen's 1a, 4a, 5a,
+Edwards et al.\ 1978), the Henry constant of CO$_2$ in water (Chen et al.\ 1979)
+and the H$_2$O--CO$_2$ pair (Chen and Evans 1986) are not printed in the paper;
+$C_p$ of HCO$_3^-$ is taken as zero ($-84$~J/mol/K would move $\ln K_3$ at
+393~K by $-0.35$); $\rho=14.9$, Born radius $3$~\AA\ and the mass-fraction
+mixing of permittivities are assumed.  The paper's mixed-solvent Henry constant
+(its eqs 8--10) is not in the engine: at 40~$^\circ$C and 30~wt\,\% a hand
+estimate puts the paper's $p_{\mathrm{CO_2}}$ at about $0.7$ of the water-referenced one.
+The paper's eNRTL is the refined derivative of Song and Chen (2009); the run
+uses the Chen--Evans derivative of the same $G^{*}$, because the refined switch
+returns $\ln\gamma_{\mathrm{MEAH^+}}\approx-1.65\times10^{6}$ at the speciation first
+guess and the Newton step is singular (open).
+
+\paragraph{What the numbers are.}  Zhang et al.\ regressed Jou et al.\ (1995) and
+Kim and Svendsen (2007): agreement with those is \emph{fit consistency}.
+Boettinger, Maiwald and Hasse (2008) were excluded from the regression: their
+NMR speciation is \emph{independent}.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+ & Zhang & Austgen \\
+\hline
+AAD $\ln p_{\mathrm{CO_2}}$, 40~$^\circ$C, 9 rows $\le300$~kPa (Jou; fit consistency) & 0.179 & 0.997 \\
+AAD $\ln p_{\mathrm{CO_2}}$, 120~$^\circ$C, 3 rows $\le300$~kPa (Jou; fit consistency) & 0.720 & 0.591 \\
+heat of absorption, 40~$^\circ$C, deviations from Kim (kJ/mol; fit consistency) &
+  $+6.3,+10.1,-14.4,-9.4$ & $-0.8,+3.0,-6.0,+1.4$ \\
+mean $|\Delta x|$ MEA+MEAH$^+$, 13 points (Boettinger; independent) & 0.0015 & 0.0022 \\
+mean $|\Delta x|$ MEACOO$^-$ & 0.0027 & 0.0024 \\
+mean $|\Delta x|$ HCO$_3^-$+CO$_3^{2-}$ & 0.0021 & 0.0021 \\
+\hline
+\end{tabular}
+\end{center}
+The two sets reproduce the NMR speciation to a few $10^{-3}$ in mole fraction
+alike; they differ in the CO$_2$ partial pressure and the heat.  Source:
+Zhang, Que and Chen (2011), Tables 8 and 10; Boettinger et al.\ (2008), Table~3.
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea03\_zhang2011} --- the same
+\code{loadedSolvent} operation on this set, with the \code{speciesPoints}
+comparison; the README gives every row and the stand-ins.
+\end{tutoriallink}
+
 
 % =====================================================================
 % =====================================================================
