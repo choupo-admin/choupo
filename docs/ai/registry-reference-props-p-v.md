@@ -239,6 +239,27 @@ output.file* s
 ```
 
 
+### reactiveFilm
+The PROPS BENCH for the linear reactive liquid film (Danckwerts film theory): one solute diffuses through a... [`src/propertyOps/ReactiveFilmBench.H`]
+```
+D_A* n [m2/s] >0
+kL* n [m/s] >0
+kG n [m/s] >=0
+gasResistance s {none}
+kprime* n [1/s] >=0
+mc* n >0
+CGb* n [mol/m3]
+Cb* n [mol/m3]
+continuity s {yes|no}
+sweep o
+sweep.Ha* a<n>
+sweep.points i >=2
+sweep.Cb a<n>
+output o
+output.sweep s
+```
+
+
 ### referenceEoS
 A pure fluid from its REFERENCE (multiparameter Helmholtz-energy) equation of state, read from... [`src/propertyOps/ReferenceEoSOp.H`]
 ```

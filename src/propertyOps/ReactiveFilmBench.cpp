@@ -104,7 +104,7 @@ int ReactiveFilmBench::run(const DictPtr& dict,
     if (dict->lookupWordOrDefault("continuity", "no") == "yes")
     {
         auto rel = [](scalar x, scalar y)
-        { return std::fabs(x - y) / std::max(std::fabs(y), 1.0e-300); };
+        { return std::fabs(x - y) / std::fabs(y); };   // a, b, a-b > 0 on both branch points: no floor
         const scalar us = 1.0e-3, ul = 20.0;
         //  series side of u = 1e-3 (evaluated just below) against the direct
         //  form just below too: the jump is series - direct at the same u.

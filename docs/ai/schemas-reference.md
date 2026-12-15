@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*131 of 131 registered operations carry a schema and are documented below.*
+*132 of 132 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1380,6 +1380,24 @@ The standard reaction thermochemistry of declared reactions -- dH, dS, dG and ln
 | `phases` | ✓ | object | — | `{ glucose pureSolid; water pureLiquid; N2 idealGas; ... }` -- the standard state EACH species of every listed reaction is priced on. Req… |
 | `temperatures` | ✓ | array[number] | K | The temperatures at which each reaction is priced. 298.15 K is the datum temperature, where a declared rung answers without a heat capacity. |
 | `output` | ✓ | object | — | `{ file <name>.csv; }` -- one row per (reaction, temperature): dH_kJ_mol, dS_J_molK, dG_kJ_mol, lnK, and the route each species was price… |
+
+## `reactiveFilm`  (reactiveFilm operation)
+
+The PROPS BENCH for the linear reactive liquid film (Danckwerts film theory): one solute diffuses through a liquid film of thickness D/kL and reacts there at pseudo-first-order rate k' C, with a gas film in series. Publishes the Hatta number, a = Ha coth Ha, b = Ha/sinh Ha, the interface concentration, the fluxes at the interface and at the bulk edge of the film, the amount consumed in the film and the enhancement factor, all in closed form. The physics is NOT here: it is in unitOperations/separation/packed/LinearReactiveFilm. The knobs are declared bench values, not properties of any liquid; concentrations are in mol/m3 by convention. kL = 0 is refused by name.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `D_A` | ✓ | number | m2/s | Must be positive. |
+| `kL` | ✓ | number | m/s | Must be positive: kL = 0 leaves no film and refuses by name. |
+| `kG` |   | number | m/s | On concentration; zero means no supply from the gas. Omit when `gasResistance none`. |
+| `gasResistance` |   | string | — | `none` takes kG as infinite: the interface sits at CGb/mc. |
+| `kprime` | ✓ | number | 1/s | Zero gives the Ha -> 0 limit. |
+| `mc` | ✓ | number | - | C_G^I / C_I on the concentration basis; positive. |
+| `CGb` | ✓ | number | mol/m3 | Bench units (mol/m3 by convention). |
+| `Cb` | ✓ | number | mol/m3 | Bench units (mol/m3 by convention). |
+| `continuity` |   | string | — | With `yes` publishes the relative jump of the small-Ha series (Ha = 1e-3) and the large-Ha form (Ha = 20) against the direct forms. |
+| `sweep` |   | object | — | Log-spaced Ha over (low high), `points` per Cb in the `Cb` list, with D_A, kL, kG, mc, CGb held and k' = (Ha kL)^2/D_A; written to output… |
+| `output` |   | object | — | CSV written by the sweep. |
 
 ## `reagentDoser`  (reagentDoser operation)
 
