@@ -40,9 +40,9 @@ kpi     scrubber               diameter_m       0.1                1e-4
 kpi     scrubber               dilutionDefect_CO2 0.0170675817282    1e-4
 kpi     scrubber               direction_CO2    1                  1e-4
 kpi     scrubber               discretisationError 0.000190245857592  1e-4
-kpi     scrubber               elementClosure_apparent_cellMax 1.08956523312e-16  1e-4
+kpi     scrubber               elementClosure_apparent_cellMax 2.00340175847e-16  1e-4
 kpi     scrubber               elementClosure_speciationH_cellMax 8.8287110134e-13   1e-4
-kpi     scrubber               elementClosure_speciation_cellMax 7.89873321915e-15  1e-4
+kpi     scrubber               elementClosure_speciation_cellMax 8.20179270695e-15  1e-4
 kpi     scrubber               filmColdStarts   2                  1e-4
 kpi     scrubber               filmSolves_total 855                1e-4
 kpi     scrubber               floodFraction_max 0.385392479797     1e-4
@@ -52,7 +52,7 @@ kpi     scrubber               packing_specificArea_m2_m3 545                1e-
 kpi     scrubber               packing_voidFraction 0.65               1e-4
 kpi     scrubber               recovery_CO2     0.897578851964     1e-4
 kpi     scrubber               secantFloorCells 0                  1e-4
-kpi     scrubber               sectionResidual_kmol_s 1.16467030247e-21  1e-4
+kpi     scrubber               sectionResidual_kmol_s 1.27054942088e-21  1e-4
 kpi     scrubber               segments         30                 1e-4
 kpi     scrubber               speciations_bulk_total 856                1e-4
 kpi     scrubber               x_out_CO2        0.00610714717674   1e-4
