@@ -4347,19 +4347,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         cols["F_active"].assign(N, 0.0);
         cols["sigma_efficiency"].assign(N, 0.0);
         if (effSpec.pseudoBinary) cols["m_pseudoBinary"].assign(N, 0.0);
-        //  C734 S6: the DRY point quantities (they do not depend on pooling, eddy diffusion or
-        //  entrainment) and N_tG under BOTH readings of the AIChE liquid term 104.6 q/Z:
-        //  per flow PATH (this engine, TrayEfficiency.cpp pointAIChE: q_pass/Z, Treybal 6.61) and per
-        //  tray WIDTH (Klemola & Ilme p. 4581, Perry 9th Eq 13-77: q_total/W, W = passes x z).
-        //  AIChE only; the per-width columns are a printed comparison, never read back by the solve.
+        //  C734 S6 / C737: the DRY point quantities (they do not depend on pooling, eddy diffusion or
+        //  entrainment) and N_tG under BOTH readings of the AIChE liquid term 104.6 q/l: per WEIR
+        //  LENGTH (the engine since C735, TrayEfficiency.cpp pointAIChE; Perry 13-77, Klemola & Ilme
+        //  p. 4581) and per flow PATH Z (Treybal 6.61 as printed).  AIChE only; the per-path columns
+        //  are a printed comparison, never read back by the solve.
         const bool aicheDry = effSpec.model == TrayEfficiency::Model::AIChE;
         if (aicheDry)
         {
             cols["N_tG"].assign(N, 0.0);  cols["N_tL"].assign(N, 0.0);  cols["N_tOG"].assign(N, 0.0);
-            cols["N_tG_perWidth"].assign(N, 0.0);  cols["N_tOG_perWidth"].assign(N, 0.0);
-            cols["E_OG_perWidth"].assign(N, 0.0);
+            cols["N_tG_perPath"].assign(N, 0.0);  cols["N_tOG_perPath"].assign(N, 0.0);
+            cols["E_OG_perPath"].assign(N, 0.0);
         }
-        scalar sNG = 0.0, sNL = 0.0, sNOG = 0.0, sEOG = 0.0, sNGw = 0.0, sNOGw = 0.0, sEOGw = 0.0;
+        scalar sNG = 0.0, sNL = 0.0, sNOG = 0.0, sEOG = 0.0, sNGp = 0.0, sNOGp = 0.0, sEOGp = 0.0;
         scalar sum = 0.0, lo = 1.0e300, hi = -1.0e300;
         for (std::size_t j = jTopE; j + 1 < N; ++j)
         {
@@ -4372,17 +4372,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             if (aicheDry)
             {
                 const auto& r = effRes[j];  const auto& g = effSpec.tg;
-                const scalar qPass = r.hL * g.flowWidth * g.flowPath / r.thetaL;
+                const scalar qPass = r.hL * g.flowWidth * g.flowPath / r.thetaL;   // liquid rate of one pass
                 const scalar lead = 0.776 + 4.57 * g.weirHeight - 0.238 * r.Fa;
-                const scalar sqrtSc = (lead + 104.6 * qPass / g.flowPath) / r.NG;
-                const scalar NGw = (lead + 104.6 * (qPass * effSpec.passes) / (effSpec.passes * g.flowWidth)) / sqrtSc;
+                const scalar sqrtSc = (lead + 104.6 * qPass / g.weirLength) / r.NG;   // engine reading: q / weir length
+                const scalar NGp = (lead + 104.6 * qPass / g.flowPath) / sqrtSc;      // Treybal 6.61 as printed: q / Z
                 const scalar lambdaNL = 1.0 / r.NOG - 1.0 / r.NG;            // lambda / N_tL
-                const scalar NOGw = 1.0 / (1.0 / NGw + lambdaNL);
+                const scalar NOGp = 1.0 / (1.0 / NGp + lambdaNL);
                 cols["N_tG"][j] = r.NG;  cols["N_tL"][j] = r.NL;  cols["N_tOG"][j] = r.NOG;
-                cols["N_tG_perWidth"][j] = NGw;  cols["N_tOG_perWidth"][j] = NOGw;
-                cols["E_OG_perWidth"][j] = 1.0 - std::exp(-NOGw);
+                cols["N_tG_perPath"][j] = NGp;  cols["N_tOG_perPath"][j] = NOGp;
+                cols["E_OG_perPath"][j] = 1.0 - std::exp(-NOGp);
                 sNG += r.NG;  sNL += r.NL;  sNOG += r.NOG;  sEOG += r.EOG;
-                sNGw += NGw;  sNOGw += NOGw;  sEOGw += 1.0 - std::exp(-NOGw);
+                sNGp += NGp;  sNOGp += NOGp;  sEOGp += 1.0 - std::exp(-NOGp);
             }
             sum += EmvStage[j];  lo = std::min(lo, EmvStage[j]);  hi = std::max(hi, EmvStage[j]);
         }
@@ -4394,8 +4394,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             kpis_["N_tG_mean"] = sNG / nt;   kpis_["N_tL_mean"] = sNL / nt;
             kpis_["N_tOG_mean"] = sNOG / nt; kpis_["E_OG_mean"] = sEOG / nt;
-            kpis_["N_tG_perWidth_mean"] = sNGw / nt;  kpis_["N_tOG_perWidth_mean"] = sNOGw / nt;
-            kpis_["E_OG_perWidth_mean"] = sEOGw / nt;
+            kpis_["N_tG_perPath_mean"] = sNGp / nt;  kpis_["N_tOG_perPath_mean"] = sNOGp / nt;
+            kpis_["E_OG_perPath_mean"] = sEOGp / nt;
         }
         kpis_["efficiencyPasses"] = static_cast<scalar>(effSettle.passes);
         kpis_["efficiencyContraction"] = effSettle.rho;
@@ -4415,17 +4415,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             o << effSpec.note;
             if (aicheDry)
             {
-                o << "\n  Dry point quantities (no pooling, eddy diffusion or entrainment), AIChE; N_tG twice: per flow PATH"
-                     " (the engine, q_pass/Z) and per tray WIDTH (Klemola p. 4581, q/W):\n"
-                     "    stage      N_tG   N_tG/width      N_tL     N_tOG  N_tOG/width\n";
+                o << "\n  Dry point quantities (no pooling, eddy diffusion or entrainment), AIChE; N_tG twice: per WEIR LENGTH"
+                     " (the engine, q/l_w, Perry 13-77, Klemola p. 4581) and per flow PATH (Treybal 6.61 as printed, q/Z):\n"
+                     "    stage      N_tG   N_tG/path      N_tL     N_tOG  N_tOG/path\n";
                 for (std::size_t j = jTopE; j + 1 < N; ++j)
                     o << "    " << std::setw(4) << j + 1 << std::fixed << std::setprecision(4)
-                      << std::setw(10) << cols["N_tG"][j] << std::setw(13) << cols["N_tG_perWidth"][j]
+                      << std::setw(10) << cols["N_tG"][j] << std::setw(13) << cols["N_tG_perPath"][j]
                       << std::setw(10) << cols["N_tL"][j] << std::setw(10) << cols["N_tOG"][j]
-                      << std::setw(13) << cols["N_tOG_perWidth"][j] << "\n";
-                o << "    mean" << std::setw(10) << sNG / nt << std::setw(13) << sNGw / nt << std::setw(10) << sNL / nt
-                  << std::setw(10) << sNOG / nt << std::setw(13) << sNOGw / nt << "   E_OG mean " << sEOG / nt
-                  << " (per path), " << sEOGw / nt << " (per width)\n";
+                      << std::setw(13) << cols["N_tOG_perPath"][j] << "\n";
+                o << "    mean" << std::setw(10) << sNG / nt << std::setw(13) << sNGp / nt << std::setw(10) << sNL / nt
+                  << std::setw(10) << sNOG / nt << std::setw(13) << sNOGp / nt << "   E_OG mean " << sEOG / nt
+                  << " (per weir length), " << sEOGp / nt << " (per path)\n";
             }
             if (effSpec.pseudoBinary)
             {
