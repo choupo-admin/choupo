@@ -19,7 +19,9 @@
 //   G. Table V: K_mc = K_7a (1000/M_w) / gamma_MEA^inf = 0.03941 (40 C), 0.1802 (120 C).
 //   H. refined convention (Hessen et al. 2010): H1 the Y-live derivative vs a five-point FD
 //      (1e-8); H2 its x_w -> 1 reference: first-order approach and an independent ratio-10
-//      Richardson (1e-8 rel); H3 Euler; H4 d/dT; H5 single salt = Chen-Evans; H6 alpha refusal.
+//      Richardson (1e-8 rel); H3 Euler; H4 d/dT; H5 single salt = Chen-Evans; H6 alpha refusal;
+//      H7 an ABSENT ion on a neutral state (FD, reference, Euler) and the non-neutral cold start
+//      of the speciation (served = Chen-Evans there, the refined pieces scale as 1/sum X_c).
 // Printed: served minus exact, the differential Gibbs-Duhem residual of the served form, and
 // ln gamma*_CO2 under both conventions.
 
@@ -465,6 +467,59 @@ int main(int argc, char** argv)
             bool refused = false;
             try { ENRTLMixedAqueous k6(p); } catch (const std::invalid_argument&) { refused = true; }
             verdict("H6: refined refuses unequal alphas (eqs 22-25)", refused ? 0.0 : 1.0, 0.5);
+        }
+        // H7 (C715, 2026-12-15).  The refined derivative carries X_a / sum X_c' (Bollas et al. 2008
+        //     eq 6, p. 1611): bounded on neutral states, unbounded where one charge sign is almost
+        //     missing.  The speciation's cold start is such a state (every master free: HCO3- at its
+        //     total, MEAH+ 0, H+ 1e-7 the only cation): ln gamma(MEAH+) was -3.2e6 and the Newton
+        //     singular.  (a) MEAH+ ABSENT on a NEUTRAL state: the refined derivative is finite and
+        //     equals a five-point FD through n_MEAH = 0 (n g_NRTL is analytic there), Euler holds;
+        //     (b) the cold start: the refined pieces scale as sum X_a / sum X_c (x100 per decade of
+        //     H+), and the SERVED value there is the Chen-Evans one, bit for bit.
+        {
+            const double T = 313.15;
+            const ENRTLSolventState s = solvent(T, NS, true);
+            //                        W      MEA    CO2     MEAH  H3O      MEACOO HCO3  CO3   OH
+            std::vector<double> n = { 38.20, 0.6110, 1.0e-3, 0.0, 2.50001, 1.80, 0.60, 0.05, 1.0e-5 };
+            std::vector<double> dN, inf, lr;
+            kr.refinedPieces(T, n, dN, inf);
+            const double h = 1.0e-4;
+            auto f = [&](double d) { std::vector<double> m = n; m[MEAH] += d; return kr.terms(T, m, s).nrtl; };
+            const double fd = (8.0 * (f(h) - f(-h)) - (f(2 * h) - f(-2 * h))) / (12.0 * h);
+            verdict("H7a: MEAH+ absent, neutral: refined d(n g_NRTL)/dn_MEAH vs 5-point FD",
+                    std::abs(dN[MEAH] - fd), 1e-8);
+            kr.lnGammaServed(T, n, s, lr);
+            double euler = 0.0;
+            for (int i = 0; i < NS; ++i) euler += n[i] * lr[i];
+            const double tot = kr.terms(T, n, s).total;
+            verdict("H7a: MEAH+ absent, neutral: served refined, Euler (rel)",
+                    kr.servesRefined(n) ? std::abs(euler - tot) / std::abs(tot) : 1.0, 1e-10);
+            //  The absent ion's value is the limit of the present one: MEAH+ at 1e-9 (H+ lowered by
+            //  as much, neutrality kept) moves every ln gamma by O(1e-9) only.
+            {
+                std::vector<double> m = n, lm;
+                m[MEAH] = 1.0e-9; m[H3O] -= 1.0e-9;
+                kr.lnGammaServed(T, m, s, lm);
+                verdict("H7a: MEAH+ absent = limit of MEAH+ 1e-9, every ln gamma", maxAbs(lr, lm), 1e-6);
+            }
+            std::printf("     ln gamma*(MEAH+) absent on a neutral state: %.6f (dN %.6f, reference %.6f)\n",
+                        lr[MEAH], dN[MEAH], inf[MEAH]);
+
+            std::vector<double> c1 = { 50.53481, 7.016205, 0.0, 0.0, 1.0e-7, 0.0, 4.97449, 0.0, 0.0 };
+            std::vector<double> c2 = c1;
+            c2[H3O] = 1.0e-5;
+            std::vector<double> d1, i1, d2, i2, sr, sc;
+            kr.refinedPieces(T, c1, d1, i1);
+            kr.refinedPieces(T, c2, d2, i2);
+            const double scale = (d1[MEAH] - i1[MEAH]) / (d2[MEAH] - i2[MEAH]);
+            std::printf("     cold start: refined pieces ln gamma*(MEAH+) = %.4e at H+ 1e-7, %.4e at 1e-5\n",
+                        d1[MEAH] - i1[MEAH], d2[MEAH] - i2[MEAH]);
+            verdict("H7b: cold start, refined pieces scale as sum X_a / sum X_c (|ratio/100 - 1|)",
+                    std::abs(scale / 100.0 - 1.0), 1e-2);
+            kr.lnGammaServed(T, c1, s, sr);
+            kc.lnGammaServed(T, c1, s, sc);
+            verdict("H7b: cold start (imbalance 1): served = Chen-Evans, not refined",
+                    kr.servesRefined(c1) ? 1.0 : maxAbs(sr, sc), 0.0);
         }
     }
 
