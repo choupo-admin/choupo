@@ -113,6 +113,19 @@ public:
     //  inputs to an independent code.
     ENRTLSolventState solventState(double T, const std::vector<std::string>& species) const;
 
+    //  C715 E4-0e: the caloric side of the ONE G*.  `species[0]` is "H2O";
+    //  n in mol (any scale: n G*/RT is extensive).  nGstarRT is n G*/RT [-];
+    //  excessEnthalpy is H^ex = -R T^2 d(n G*/RT)/dT at fixed n [J], the
+    //  kernel's analytic d/dT with the solvents' permittivity and density
+    //  slopes (design note E4-0a Rev 1, sections 1.4 and E4-0e).
+    double nGstarRT(double T, const std::vector<std::string>& species,
+                    const std::vector<int>& charge, const std::vector<double>& n) const;
+    double excessEnthalpy(double T, const std::vector<std::string>& species,
+                          const std::vector<int>& charge, const std::vector<double>& n) const;
+    //  The same at a solved state, per kg of APPARENT water [J/kg]: true water
+    //  r_w 1000/M_w beside the species' molalities, as evaluate() builds it.
+    double excessEnthalpy(const IonState& st, double T) const;
+
     //  The frame's water molar mass [g/mol]: the solver's a_w uses 18.015e-3
     //  kg/mol (SpeciationSolver.cpp, a_w = exp(-M_w phi sum m)); the adapter
     //  uses the SAME number, so a_w = gamma_w x_w holds to round-off.

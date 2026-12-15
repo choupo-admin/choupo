@@ -33,6 +33,7 @@ License
 
 #include "thermo/electrolyte/ENRTLActivity.H"
 
+#include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
@@ -376,6 +377,35 @@ ActivityResult ENRTLActivity::evaluate(const IonState& st, double T) const
     const double phi = sumM > 0.0 ? -lnaw / (Mw * 1.0e-3 * sumM) : 1.0;
     r.osmotic = [phi]() { return phi; };
     return r;
+}
+
+double ENRTLActivity::nGstarRT(double T, const std::vector<std::string>& species,
+                               const std::vector<int>& charge,
+                               const std::vector<double>& n) const
+{
+    return kernelFor(species, charge).nGstarRT(T, n, solventState(T, species));
+}
+
+double ENRTLActivity::excessEnthalpy(double T, const std::vector<std::string>& species,
+                                     const std::vector<int>& charge,
+                                     const std::vector<double>& n) const
+{
+    return -constant::R * T * T
+         * kernelFor(species, charge).dnGstarRTdT(T, n, solventState(T, species));
+}
+
+double ENRTLActivity::excessEnthalpy(const IonState& st, double T) const
+{
+    std::vector<std::string> species{ "H2O" };
+    std::vector<int> charge{ 0 };
+    std::vector<double> n{ st.waterRatio * 1000.0 / Mw };
+    for (std::size_t k = 0; k < st.name.size(); ++k)
+    {
+        species.push_back(st.name[k]);
+        charge.push_back(static_cast<int>(std::lround(st.charge[k])));
+        n.push_back(st.molality[k]);
+    }
+    return excessEnthalpy(T, species, charge, n);
 }
 
 std::string ENRTLActivity::domainNote(const IonState& st) const
