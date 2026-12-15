@@ -50,19 +50,18 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
     if (!operDict->found("hydraulics")) return;
 
     const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
-    if (geo.notRated())
+    if (geo.valve)
     {
-        //  C734 S5: no valve-tray correlation exists; the efficiency alone read this tray.
-        //  (A two-pass SIEVE tray is rated since C737 S1.)
-        //  C737 S2a: the valve grammar and Klein's dry head exist in TrayHydraulics; the wet head, the
-        //  backup and the report land in S2b, so the column still says NOT RATED.
-        if (verbosity >= 1)
-            std::cout << "  [hydraulics] " << unitName << ": NOT RATED: nobody checked this tray's hydraulic"
-                         " feasibility (flooding, weeping, pressure drop, downcomer) -- the tray is"
-                         " a valve tray" << (geo.passes > 1 ? " (two-pass)" : "")
-                      << (operDict->found("efficiency") ? " and only the computed efficiency reads it.\n"
-                                                        : "; its wet head and downcomer are not yet rated.\n");
-        return;
+        //  A valve tray declared for the computed efficiency alone (no Klein keys) is not asked to be
+        //  rated: say which keys the rating needs, publish nothing.
+        const std::string missing = TrayHydraulics::valveKeysMissing(geo);
+        if (!missing.empty())
+        {
+            if (verbosity >= 1)
+                std::cout << "  [hydraulics] " << unitName << ": valve tray, hydraulics not run -- Klein's rating needs "
+                          << missing << " (the computed efficiency reads this geometry without them).\n";
+            return;
+        }
     }
     const auto res =
         TrayHydraulics::evaluate(thermo, P, T, x, y, V, L, geo, feedStage, split);
@@ -115,10 +114,26 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         kpis_["diameter_stripping"]  = res.diameterStripping;
     kpis_["floodApproach_max"] = res.floodApproachMax;
     kpis_["floodStage"]        = static_cast<scalar>(res.floodStage);
-    kpis_["dP_column_kPa"]     = res.dPColumn / 1000.0;
-    kpis_["downcomerBackup_max_mm"] = res.backupMax;
-    kpis_["downcomerFloodStages"]   = static_cast<scalar>(res.nDcFlood);
+    //  A valve tray without `aerationFactor` has NO stage dP and no downcomer backup (C737 S2b): the
+    //  KPIs are not published, never zero.
+    if (!geo.valve || res.wetComputed)
+    {
+        kpis_["dP_column_kPa"]     = res.dPColumn / 1000.0;
+        kpis_["downcomerBackup_max_mm"] = res.backupMax;
+        kpis_["downcomerFloodStages"]   = static_cast<scalar>(res.nDcFlood);
+    }
     if (res.weepChecked) kpis_["weepingStages"] = static_cast<scalar>(res.nWeeping);
+    if (geo.valve)
+    {
+        //  Fair's approach on the NET area, averaged over the trays (a vendor's published column figure
+        //  may be another definition -- the report says so).  Weeping is NOT checked: the counts below
+        //  are Klein's regimes, not a weep verdict.
+        kpis_["trayTypeValve"]          = 1.0;
+        kpis_["floodApproach_mean"]     = res.floodApproachMean;
+        kpis_["valvesClosedStages"]     = static_cast<scalar>(res.valvesClosedStages);
+        kpis_["valvesFullyOpenStages"]  = static_cast<scalar>(res.valvesFullyOpenStages);
+        kpis_["U_CBP_min"]              = res.U_CBPmin;
+    }
 
     //  THE OVERHEAD CONDENSATE, AS A VOLUME PER SECOND -- what a reflux drum
     //  is sized on (2026-09-07).
@@ -251,6 +266,33 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         hb[st.index - 1] = st.h_b;
         sg[st.index - 1] = st.sigma;
         su[st.index - 1] = st.sigmaUnpriced;
+    }
+    if (geo.valve)
+    {
+        //  The valve tray's per-tray report (C737 S2b); a tray with no stage dP leaves no dP column.
+        auto& rg = profile_.columns["valveRegime"];
+        auto& uc = profile_.columns["uOverCBP"];
+        auto& hd = profile_.columns["h_d_mm"];
+        auto& fv = profile_.columns["F_va"];
+        rg.assign(N, 0.0); uc.assign(N, 0.0); hd.assign(N, 0.0); fv.assign(N, 0.0);
+        for (const auto& st : res.stages)
+        {
+            rg[st.index - 1] = static_cast<scalar>(st.valveRegime);
+            uc[st.index - 1] = st.uOverCBP;
+            hd[st.index - 1] = st.h_d;
+            fv[st.index - 1] = st.F_va;
+        }
+        if (res.wetComputed)
+        {
+            auto& hw = profile_.columns["h_wet_mm"];
+            hw.assign(N, 0.0);
+            for (const auto& st : res.stages) hw[st.index - 1] = st.h_wet;
+        }
+        else
+        {
+            profile_.columns.erase("dP_Pa");
+            profile_.columns.erase("h_backup_mm");
+        }
     }
 }
 
