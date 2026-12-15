@@ -96,6 +96,12 @@ public:
     ActivityDomain validityDomain() const override;
     const std::string& modelName() const override { return name_; }
     const std::string& pHScale() const override { return pHScale_; }
+
+    // ln gamma of a molecule at infinite dilution in water, on the set's
+    // symmetric scale (pure-liquid reference), from the set's own taus: the
+    // conversion of a K printed on the infinite-dilution reference of a species
+    // the set treats as a solvent (Hessen et al. 2010 Table 1 footnote a).
+    double lnGammaInfiniteDilution(const std::string& label, double T) const;
     ActivityResult evaluate(const IonState& st, double T) const override;
     bool wantsTrueWater() const override { return true; }
     std::string domainNote(const IonState& st) const override;
@@ -138,6 +144,7 @@ private:
 
     std::string set_, name_, pHScale_;
     double rho_ = 14.9, bornRadius_ = 3.0e-10;
+    ENRTLDerivative derivative_ = ENRTLDerivative::chenEvans1986;   // set.dat `derivative`
     double alphaMM_ = 0.2, alphaWaterIon_ = 0.2, alphaAmineIon_ = 0.1, alphaAcidGasIon_ = 0.1;
     ENRTLTau defWaterIon_[2], defAmineIon_[2], defAcidGasIon_[2];
     std::map<std::string, std::array<double,3>> dielectric_;   // species -> D0 D1 T0
@@ -154,6 +161,8 @@ private:
     mutable std::vector<double> lastLnGamma_;
 
     Kind kindOf(const std::string& sp, int z) const;
+    ENRTLMixedAqueousParameters parametersFor(const std::vector<std::string>& species,
+                                              const std::vector<int>& charge) const;
     const ENRTLMixedAqueous& kernelFor(const std::vector<std::string>& species,
                                        const std::vector<int>& charge) const;
 };
