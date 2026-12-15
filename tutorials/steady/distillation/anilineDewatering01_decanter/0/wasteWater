@@ -1,0 +1,8 @@
+componentMolarFlows
+{
+    aniline 1 kmol/h;
+    water 1 kmol/h;
+    nitrobenzene 0 kmol/h;
+}
+T 313.15 K;
+P 101325 Pa;
