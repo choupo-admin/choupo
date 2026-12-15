@@ -43,7 +43,8 @@ import gatekit  # noqa: E402
 
 SCAN_ROOTS = ("src/thermo/activityCoefficient", "test/nrtl_derivatives_check.cpp",
               "src/thermo/electrolyte/ENRTLMixedAqueous.H", "src/thermo/electrolyte/ENRTLMixedAqueous.cpp",
-              "test/enrtl_mixed_aqueous_check.cpp", "test/scratch/enrtl_eq9.py")
+              "test/enrtl_mixed_aqueous_check.cpp", "test/scratch/enrtl_eq9.py",
+              "test/enrtl_speciation_check.cpp")
 SYSTEMS = [
     ("binary", ["ethanol", "water"]),
     ("ternary", ["ethanol", "benzene", "water"]),
@@ -115,6 +116,60 @@ def main():
             lines.append("eNRTL Austgen kernel: "
                          + str(sum(ln.startswith("PASS ") for ln in r.stdout.splitlines()))
                          + " checks, numpy served " + (m.group(1) if m else "?"))
+        # ARM enrtl-speciation (C715 E4-0d): the Austgen set inside the SpeciationSolver, warm
+        # against cold, the solver/factory refusals, and the three builder-level refusals
+        # (R-A4 NaOH bridging to a master the set lacks, R-A5 a molecular backbone beside the
+        # set, R-A6 a case-local Henry pair beside the set) run on a minimal flash case.
+        exe3 = work / "enrtlspec"
+        r = subprocess.run([cxx, "-std=c++17", "-O1", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
+                            "-I", str(root / "src"), "-I", str(root),
+                            str(root / "test/enrtl_speciation_check.cpp"), "-L", str(lib.parent), "-lchoupo",
+                            "-Wl,-rpath," + str(lib.parent), "-o", str(exe3)],
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            failures.append("enrtl-speciation: test/enrtl_speciation_check.cpp did not compile: " + r.stderr[-800:])
+        else:
+            r = subprocess.run([str(exe3), str(work / "spec_states.json")], capture_output=True, text=True,
+                               timeout=600, cwd=str(root))
+            bad = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
+            if r.returncode != 0 or bad or "PASS: 0 failure(s)" not in r.stdout:
+                failures.append("enrtl-speciation: " + ("; ".join(bad) or (r.stdout + r.stderr)[-400:]))
+            lines.append("eNRTL Austgen speciation: "
+                         + str(sum(ln.startswith("PASS ") for ln in r.stdout.splitlines())) + " checks")
+        solve = sorted((root / "build").glob("*/choupoSolve"))
+        if solve:
+            probes = [("R-A4", "monoethanolamine CO2 water NaOH", "ionic eNRTL; set Austgen1989;", False),
+                      ("R-A5", "monoethanolamine CO2 water", "ionic eNRTL; molecular NRTL; set Austgen1989;", False),
+                      ("R-A6", "monoethanolamine CO2 water", "ionic eNRTL; set Austgen1989;", True)]
+            nref = 0
+            for tag, comps, am, henry in probes:
+                d = work / ("ref_" + tag)
+                for sub in ("0", "constant", "system"):
+                    (d / sub).mkdir(parents=True)
+                (d / (d.name + ".cho")).write_text("")
+                (d / "constant/thermoPhysPropDict").write_text(
+                    "recordType thermophysicalPropertySystem;\nschemaVersion 1;\ncomponents ( " + comps + " );\n"
+                    "equilibrium\n{\n    formulation electrolyteGammaPhi;\n    aqueous { activityModel { " + am + " } }\n"
+                    "    vapour { fugacityModel idealGas; }\n    volatiles ( CO2 water monoethanolamine );\n}\n")
+                if henry:
+                    (d / "constant/parameters/Henry").mkdir(parents=True)
+                    shutil.copy(root / "data/standards/parameters/Henry/CO2-water.dat",
+                                d / "constant/parameters/Henry/CO2-water.dat")
+                (d / "system/controlDict").write_text("application choupoSolve;\nverbosity 1;\n")
+                (d / "system/flowsheetDict").write_text(
+                    "units\n(\n    { name flash01; type isothermalFlash; in feed; outputs ( liquid vapor );\n"
+                    "      operation { T 313.15 K; P 10.0 atm; } }\n);\n")
+                feed = ("componentMolarFlows\n{\n    monoethanolamine 7.016 kmol/h;\n    CO2 3.0 kmol/h;\n"
+                        "    water 55.508 kmol/h;\n" + ("    NaOH 0.1 kmol/h;\n" if "NaOH" in comps else "")
+                        + "}\nT 313.15 K;\nP 1013250 Pa;\n")
+                for st in ("feed", "liquid", "vapor"):
+                    (d / "0" / st).write_text(feed)
+                r = subprocess.run([str(solve[0])], capture_output=True, text=True, timeout=300, cwd=str(d))
+                if r.returncode == 0 or ("[" + tag + "]") not in (r.stdout + r.stderr):
+                    failures.append(f"enrtl-speciation: refusal {tag} did not fire by name (exit {r.returncode})")
+                else:
+                    nref += 1
+            lines.append(f"eNRTL Austgen builder refusals R-A4/5/6: {nref}/3 fire by name")
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_activity_derivatives", failures,
