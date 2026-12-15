@@ -15,10 +15,17 @@
 //       trays, so the dense differences themselves cross zero; the chain rule must give what
 //       they give (before the two side slopes of C603 S3 it gave one side: 0.24 of a row on
 //       column14's energy rows).
+//   (5) C734 S2, E PER TRAY: a non-uniform profile with an E = 1 tray mid-column (its factor
+//       (1 - E) = 0 cuts every reach through it: `if (c == 0.0) continue`), trays above 1 and a
+//       kink in the profile, on 3 components; held to 1e-7 of the row.  Then the same profile
+//       with jTop 1 and the box, and the same profile on the y = 0 kink of case (4).
+//   (6) a UNIFORM vector through applyMap is the scalar recursion bit for bit (the declared-E
+//       cases' bytes: the running product of the Jacobian is checked by their runs).
 //  Build: g++ -std=c++17 -I src test/murphree_jacobian_check.cpp
 //             src/unitOperations/distillation/ColumnMurphreeJacobian.cpp
 #include "unitOperations/distillation/ColumnMurphreeJacobian.H"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <vector>
@@ -69,7 +76,7 @@ static sVector rows(const sVector& u, const std::vector<sVector>& y)
     return g;
 }
 
-static double compare(double E, std::size_t jTop, const sVector& u, const sVector* lo, const sVector* hi)
+static double compare(const sVector& E, std::size_t jTop, const sVector& u, const sVector* lo, const sVector* hi)
 {
     cm::ChainProblem p;
     p.N = N; p.bs = bs; p.n = n; p.E = E; p.jTop = jTop;
@@ -106,8 +113,9 @@ static double compare(double E, std::size_t jTop, const sVector& u, const sVecto
             if (c / bs > r / bs + 1) far = std::max(far, std::abs(Jd[r][c]) / rowMax);
         }
     }
-    std::printf("  E %.3f jTop %zu: max |J_chain - J_dense| / row max = %.3e; largest dense entry"
-                " beyond the band (the Murphree reach) = %.3e\n", E, jTop, mis, far);
+    std::printf("  E %.3f%s jTop %zu: max |J_chain - J_dense| / row max = %.3e; largest dense entry"
+                " beyond the band (the Murphree reach) = %.3e\n", E[0],
+                std::equal(E.begin() + 1, E.end() - 1, E.begin()) ? "" : " (per tray)", jTop, mis, far);
     return mis;
 }
 
@@ -115,11 +123,12 @@ int main()
 {
     sVector u(N*bs);
     for (std::size_t c = 0; c < u.size(); ++c) u[c] = 0.3 + 0.37 * std::sin(1.3 * c);
-    const double m1 = compare(1.191, 0, u, nullptr, nullptr);
+    const sVector E1191(N, 1.191), E06(N, 0.6);
+    const double m1 = compare(E1191, 0, u, nullptr, nullptr);
     check(m1 < 1.0e-6, "E 1.191: chain rule equals the dense differences", m1);
     sVector lo(u.size(), -1.0e30), hi(u.size(), 1.0e30);
     for (std::size_t k = 0; k < N; k += 2) lo[k*bs + 1] = u[k*bs + 1];   // on the bound: forward probes
-    const double m2 = compare(0.6, 1, u, &lo, &hi);
+    const double m2 = compare(E06, 1, u, &lo, &hi);
     check(m2 < 1.0e-6, "E 0.6, jTop 1, box: chain rule equals the dense differences", m2);
     {
         std::vector<sVector> y(N), z;
@@ -128,16 +137,45 @@ int main()
         const double E = 1.191;
         for (std::size_t j = N - 1; j-- > 0; )
             for (std::size_t i = 0; i < n; ++i) z[j][i] = z[j+1][i] + E * (z[j][i] - z[j+1][i]);
-        cm::applyMap(y, E, 0);
+        cm::applyMap(y, sVector(N, E), 0);
         double d = 0.0;
         for (std::size_t j = 0; j < N; ++j) for (std::size_t i = 0; i < n; ++i) d = std::max(d, std::abs(y[j][i] - z[j][i]));
         check(d == 0.0, "applyMap is the residual's recursion, bit for bit", d);
     }
     {
         kinkOn = true;  u0kink = u;
-        const double m4 = compare(1.191, 0, u, nullptr, nullptr);
+        const double m4 = compare(E1191, 0, u, nullptr, nullptr);
         check(m4 < 1.0e-6, "E 1.191, a trace vapour at the y = 0 kink: chain rule equals the dense differences", m4);
         kinkOn = false;
+    }
+    {
+        //  (5) one E per tray: E = 1 on stage 5 (index 4), above 1 on stages 3 and 7, a kink
+        //  0.58 -> 1.27 between neighbours; the reboiler's entry (index 8) is never read.
+        const sVector Ej = {0.62, 0.85, 1.18, 0.71, 1.0, 0.93, 1.27, 0.58, 0.40};
+        const double m5 = compare(Ej, 0, u, nullptr, nullptr);
+        check(m5 < 1.0e-7, "E per tray (an E = 1 tray mid-column, E > 1, a kink), 3 components:"
+              " chain rule equals the dense differences to 1e-7", m5);
+        const double m5b = compare(Ej, 1, u, &lo, &hi);
+        check(m5b < 1.0e-7, "E per tray, jTop 1, box: chain rule equals the dense differences to 1e-7", m5b);
+        kinkOn = true;  u0kink = u;
+        const double m5c = compare(Ej, 0, u, nullptr, nullptr);
+        check(m5c < 1.0e-6, "E per tray at the y = 0 kink: chain rule equals the dense differences", m5c);
+        kinkOn = false;
+    }
+    {
+        //  (6) a uniform vector is the scalar map, bit for bit, at E = 0.7 and 1.191
+        for (const double E : {0.7, 1.191})
+        {
+            std::vector<sVector> y(N), z;
+            for (std::size_t k = 0; k < N; ++k) y[k] = yStar(u, k);
+            z = y;
+            for (std::size_t j = N - 1; j-- > 1; )
+                for (std::size_t i = 0; i < n; ++i) z[j][i] = z[j+1][i] + E * (z[j][i] - z[j+1][i]);
+            cm::applyMap(y, sVector(N, E), 1);
+            bool same = true;
+            for (std::size_t j = 0; j < N; ++j) for (std::size_t i = 0; i < n; ++i) same = same && y[j][i] == z[j][i];
+            check(same, "a uniform E vector through applyMap is the scalar recursion, bit for bit", E);
+        }
     }
     std::printf("%s\n", fails ? "FAILED" : "ALL PASS");
     return fails ? 1 : 0;
