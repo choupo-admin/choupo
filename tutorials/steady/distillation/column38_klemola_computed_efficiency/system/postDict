@@ -206,7 +206,7 @@ views
         name    table_dry_efficiency;
         type    table;
         title   "Dry point quantities N_tG, N_tL, N_tOG, E_OG: Klemola and Ilme, Table 4, against Choupo";
-        note    "Means over the 74 trays (E_OG as a fraction). Klemola's AIChE row is their own run of the AIChE correlation on their properties; the observed row is the scale-down row of Table 4. Choupo gives the quantities under the two readings of the liquid load: per flow path (q/Z, the default) and per width (q/W, tray width 4.744 m). The per-width gas transfer units land within 8 % of Klemola's AIChE value, the per-path reading is 2.2 times too large; the liquid-phase N_tL (5.54) is not explained and rests on the liquid viscosity and diffusivity hypotheses stated in the README. The comparison is not an anchor.";
+        note    "Means over the 74 trays (E_OG as a fraction). Klemola's AIChE row is their own run of the AIChE correlation on their properties; the observed row is the scale-down row of Table 4. Choupo's row reads the liquid load per unit weir length (q/l_w, Perry 9th ed. Eq 13-77, C735): N_tG lands within 8 % of Klemola's AIChE value; the liquid-phase N_tL (5.55) is not explained and rests on the liquid viscosity and diffusivity hypotheses stated in the README. The comparison is not an anchor.";
         columns
         (
             { name NTU_v;  label "N_tG";  unit "-"; }
@@ -239,25 +239,14 @@ views
                 }
             }
             {
-                name    perPath;
-                label   "Choupo, liquid load per flow path";
+                name    perWeirLength;
+                label   "Choupo, liquid load per weir length (Perry 13-77)";
                 cells
                 {
                     NTU_v  { unitOp splitter; key N_tG_mean; }
                     NTU_l  { unitOp splitter; key N_tL_mean; }
                     NTU_ov { unitOp splitter; key N_tOG_mean; }
                     E_OG   { unitOp splitter; key E_OG_mean; }
-                }
-            }
-            {
-                name    perWidth;
-                label   "Choupo, liquid load per width";
-                cells
-                {
-                    NTU_v  { unitOp splitter; key N_tG_perWidth_mean; }
-                    NTU_l  { unitOp splitter; key N_tL_mean; }
-                    NTU_ov { unitOp splitter; key N_tOG_perWidth_mean; }
-                    E_OG   { unitOp splitter; key E_OG_perWidth_mean; }
                 }
             }
         );
