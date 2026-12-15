@@ -37,10 +37,10 @@ if not base.is_dir():
 #  RUN still exits 0, because the simulation result is valid and it is the
 #  post chain that reports its own gap.  So a probe passes when the named
 #  message fired AND the exclusion is announced, never on exit code.
-def probe(mutate, must_match, excl_match, label):
+def probe(mutate, must_match, excl_match, label, src=None):
     with tempfile.TemporaryDirectory() as td:
         case = Path(td) / "probe"
-        case_records.copytree(base, case)
+        case_records.copytree(src or base, case)
         mutate(case)
         r = subprocess.run([str(solve)], cwd=case, capture_output=True,
                            text=True, timeout=600)
@@ -88,8 +88,23 @@ def no_sigma_material(case):
     (ad / "mystAlloy.dat").write_text(
         'kind constructionMaterial;\nname mystAlloy;\ndensity 7800;\n')
 
+#  C737 S4a (review S2-1): the tray spacing has ONE home, the hydraulics block.  column09 declares
+#  0.50 m in both; a designRules value that differs (0.60 m) must be refused BY NAME, never shown beside
+#  a flood computed at 0.50 m.
+column09 = repo / "tutorials/steady/distillation/column09_tray_hydraulics"
+
+def spacing_disagrees(case):
+    pd = case / "system/postDict"
+    t = pd.read_text()
+    t2 = re.sub(r'(designRules\s*\{\s*traySpacing\s+)[0-9.]+;', r'\g<1>0.60;', t, count=1)
+    assert t2 != t, "no designRules traySpacing line found to change"
+    pd.write_text(t2)
+
 fails = []
 for f in (
+    probe(spacing_disagrees,
+          r"designRules traySpacing .* disagrees with the\s+`hydraulics \{ traySpacing",
+          r"incomplete-sizing|FAILED", "tray-spacing-disagrees probe", src=column09),
     probe(drop_pressure,
           r"FAILED: .*missing scalar entry 'pressureDesign'",
           r"incomplete-sizing", "missing-pressureDesign probe"),
@@ -109,7 +124,7 @@ if fails:
     for x in fails:
         print("  -", x)
     sys.exit(1)
-print("costing-refusals: OK -- all three refusals fire from a real corpus"
+print("costing-refusals: OK -- all four refusals fire from a real corpus"
       " case, each unit named FAILED, excluded, and the totals stamped"
       " INCOMPLETE, with their named remedies (declare pressureDesign; add sigma_y"
       " to the material record; pick a stronger material or lower the"

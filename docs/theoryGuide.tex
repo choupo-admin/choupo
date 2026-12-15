@@ -48640,6 +48640,20 @@ table was not consulted.  $F_q > 1$ for a short run: at fourteen trays the
 bare-module cost carries $F_q = 1.31$ (\file{column09\_tray\_hydraulics}).  The tray cost is then escalated and
 converted exactly as below, and $C_{\mathrm{TM}} = 1.18\,C_{\mathrm{BM}}$.
 
+\paragraph{Valve-tray towers (C737 S4a).}  A single-pass valve tower is sized exactly as a
+sieve tower: the diameter is the widest tray's Fair flooding requirement at the declared
+\code{floodFraction}, so the two diameters are equal by construction when the same flows and
+spacing are used; the valves per tray follow from the open area,
+$N_v = \lceil \phi_h A_a / (\pi d_v^2/4) \rceil$ (KPI \code{valvesPerTray}), or are the declared
+\code{numberOfValves}.  The stack is the item \code{valveTrays} and is priced with the same
+equation as above on Turton's valve row, $K_1 = 3.3322$, $K_2 = 0.4838$, $K_3 = 0.3434$,
+$0.70 \le A \le 10.50$~m$^2$ (\cite{Turton}, 3rd ed., Table~A.1, p.~851, read on the page image);
+$F_{\mathrm{BM}}$ and $F_q$ are the sieve stack's (Table~A.5, p.~868; Table~A.6, p.~870, IDs 60--62).
+An area outside the range is extrapolated and announced.  The tray spacing has one home, the
+\code{hydraulics} block (KPI \code{traySpacing}); a \code{designRules traySpacing} that differs is refused.
+On \file{column09} as a valve tower: $D = 1.2219$~m, 75 valves of 39~mm per tray, stack
+$C_p$ = 61\,980 EUR against 28\,355 EUR for sieve trays.
+
 \subsection{Year and currency scaling}
 
 Costs are escalated from the Turton reference year (2001) to the user's

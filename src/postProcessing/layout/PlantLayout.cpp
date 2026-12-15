@@ -233,6 +233,7 @@ const std::map<std::string, std::string>& internalKinds()
 {
     static const std::map<std::string, std::string> m = {
         { "sieveTrays",     "inside the column shell of the same unit" },
+        { "valveTrays",     "inside the column shell of the same unit" },
         { "catalystCharge", "inside the bed of the same unit" },
         { "reliefValve",    "mounted on the item it protects" },
     };

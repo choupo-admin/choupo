@@ -314,6 +314,7 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "title": "Tray spacing",
+          "description": "The one home of the spacing: published as the traySpacing KPI; a sizing designRules traySpacing that differs is refused.",
           "unit": "m"
         },
         "weirHeight": {

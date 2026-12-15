@@ -117,6 +117,7 @@ kpi     column28               decanterXreflux_benzene 0.582757668295   1e-4
 kpi     column28               decanterXreflux_ethanol 0.306521196006   1e-4
 kpi     column28               decanterXreflux_water 0.110721135699   1e-4
 kpi     column28               diameter         0.434125405879   1e-4
+kpi     column28               traySpacing      0.5              1e-4
 kpi     column28               diameterDesigned 1                1e-4
 kpi     column28               diameter_rectifying 0.424611098064   1e-4
 kpi     column28               diameter_stripping 0.434125405879   1e-4
@@ -129,6 +130,7 @@ kpi     column28               weepingStages    0                1e-4
 kpi     recovery               Q_condensate_m3_s 5.88370991712e-05 1e-4
 kpi     recovery               dP_column_kPa    6.89492475175    1e-4
 kpi     recovery               diameter         0.156272811489   1e-4
+kpi     recovery               traySpacing      0.5              1e-4
 kpi     recovery               diameterDesigned 1                1e-4
 kpi     recovery               diameter_rectifying 0.156272811489   1e-4
 kpi     recovery               diameter_stripping 0.150390036021   1e-4

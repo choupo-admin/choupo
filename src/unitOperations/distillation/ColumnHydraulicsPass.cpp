@@ -83,6 +83,10 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
     scalar      droppedMax = res.liquidDensityDroppedMax;
 
     kpis_["diameter"]          = res.diameter;
+    //  THE TRAY SPACING, ONE HOME (C737 S4a, review S2-1).  It is the case's `hydraulics {}` value or
+    //  the assumed 0.50 m; it sets the flood capacity and the tower height, so the sizing pass reads it
+    //  from here and refuses a `designRules traySpacing` that disagrees.
+    kpis_["traySpacing"]       = geo.traySpacing;
     //  HOW MANY TRAYS THERE ACTUALLY ARE, from the pass that ENUMERATES them.
     //  `nStages` counts equilibrium stages and the two conventions do not
     //  agree: this solver's stage list carries the reboiler and not the
@@ -129,6 +133,15 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         //  may be another definition -- the report says so).  Weeping is NOT checked: the counts below
         //  are Klein's regimes, not a weep verdict.
         kpis_["trayTypeValve"]          = 1.0;
+        //  The valves per tray: the declared count, or the one the open area gives at the tower
+        //  diameter (holeAreaFraction x A_a / (pi d^2/4)), rounded up to a whole valve.
+        {
+            const scalar Ah = TrayHydraulics::layout(geo, res.diameter).Ah;
+            const scalar a1 = 0.25 * constant::pi * geo.holeDiameter * geo.holeDiameter;
+            if (geo.holeDiameter > 0.0 && a1 > 0.0)
+                kpis_["valvesPerTray"] = (geo.numberOfValves > 0.0) ? geo.numberOfValves
+                                                                    : std::ceil(Ah / a1 - 1e-9);
+        }
         kpis_["floodApproach_mean"]     = res.floodApproachMean;
         kpis_["valvesClosedStages"]     = static_cast<scalar>(res.valvesClosedStages);
         kpis_["valvesFullyOpenStages"]  = static_cast<scalar>(res.valvesFullyOpenStages);
