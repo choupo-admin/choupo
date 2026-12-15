@@ -8,7 +8,6 @@ fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coeffici
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
 four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
 database-to-parameters	nrtl-form-of-the-regression	nrtl	D2	restated	no	the regression residual is computed with the binary form (tau = b/T, a held at 0, alpha at 0.30), which the home now prints as its derivation row; marked
-cosmo-sac-theory	activity-coefficient-from-surface-contacts	unifac	D2	other-equation	no	COSMO-SAC's own split ln gamma = C + R, of the same form as UNIFAC's, not the group-contribution model
 bjerrum	electroneutrality-and-the-ph	speciation	D2	other-equation	no	electroneutrality, a balance every electrolyte chapter writes
 methane-assembly	rate-constant-of-an-elementary-reaction	arrhenius-law	D2	restated	no	the chapter reads the three numbers of a library record into k = A T^b exp(-Ea/RT), the modified form of the home; marked in the body
 correlation-simplicity	laminar-flow-a-group-drops-out-the-other-enters-as-a-power	friction-factor	D2	restated	yes	another argument for f = 64/Re (a group drops out of the dimensional analysis), derived from the momentum balance; marked
@@ -20,3 +19,4 @@ four-ways-mixture	wilson-record-of-the-case	wilson-equation	D2	restated	no	the c
 unifac-theory	combinatorial-part	uniquac	D2	restated	no	the hand calculation of the chapter computes with the Staverman-Guggenheim formula of the home; marked
 cosmo-sac-theory	combinatorial-part	uniquac	D2	restated	no	the same formula with r and q taken from the cavity; the chapter keeps it for its own sources of r and q; marked
 open-molecular-tools	activity-coefficients-from-the-sigma-profile-cosmo-sac	uniquac	D2	restated	yes	row 3 of the derivation, kept because the question l-size computes l from it; marked
+four-ways-mixture	unifac-on-the-pair	cosmo-sac	D2	other-equation	no	UNIFAC's split ln gamma = combinatorial + residual, of the same form as COSMO-SAC's, not COSMO-SAC

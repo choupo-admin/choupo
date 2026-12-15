@@ -60,6 +60,9 @@ export const COSMO_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient from surface contacts",
+    defines: [
+      { id: "cosmo-sac", name: "COSMO-SAC", terms: ["COSMO-SAC"], not: ["CosmoSac.cpp"] },
+    ],
     body: "COSMO-SAC writes the logarithm of the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) as "
       + "a combinatorial part and a residual part.  The inputs are the temperature, the composition and, for "
       + "each component, the area, the volume and the \\(\\sigma\\)-profile of one parameter set; the "

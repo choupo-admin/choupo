@@ -97,7 +97,7 @@ describe("the handbook form", () => {
     expect(FOUR_WAYS_STEPS.map((s) => s.title)).toEqual([
       "Bubble temperature and vapour composition at fixed pressure",
       "Thermodynamic consistency of the measured data",
-      "Ideal solution", "Wilson record of the case", "NRTL record of the pair", "UNIFAC on the pair", "COSMO-SAC", "PC-SAFT",
+      "Ideal solution", "Wilson record of the case", "NRTL record of the pair", "UNIFAC on the pair", "COSMO-SAC and the profiles of the public tree", "PC-SAFT",
       "Azeotrope of the pair seen by four models", "Average absolute deviation", "Selection of a model",
     ]);
     //  Every step is placed in a section of the page.
@@ -258,7 +258,7 @@ describe("the models and what each requires", () => {
   });
 
   it("COSMO-SAC states the synthetic profiles and the import route", () => {
-    const step = FOUR_WAYS_STEPS.find((s) => s.title === "COSMO-SAC")!;
+    const step = FOUR_WAYS_STEPS.find((s) => s.title === "COSMO-SAC and the profiles of the public tree")!;
     expect(step.body).toContain("synthetic teaching surrogates");
     expect(step.body).toContain("bin/choupo-import-cosmo");
     expect(step.body).toContain("absent from the figure and from the table of deviations");

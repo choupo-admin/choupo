@@ -243,7 +243,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "local-composition equations of {@wilson-equation|Wilson}, {@nrtl|NRTL} and {@uniquac|UNIQUAC} are regressed on them and are the most "
       + "accurate for that pair.  Where there are no data of the pair but the molecules are made of known "
       + "groups, {@unifac|UNIFAC} predicts the coefficients from group interactions.  Where only the molecule is "
-      + "known, COSMO-SAC predicts them from its screening-charge surface.  And where an equation of "
+      + "known, {@cosmo-sac|COSMO-SAC} predicts them from its screening-charge surface.  And where an equation of "
       + "state should describe both phases, as at high pressure or for a polymer or an associating "
       + "fluid, PC-SAFT replaces the gamma-phi route by phi-phi.  The figure sets each against the "
       + "information it needs and the chapter of the family that treats it.  Two matters lie outside the "

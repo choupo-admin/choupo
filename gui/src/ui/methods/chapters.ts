@@ -699,6 +699,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "unifac": "unifac-on-the-pair",
     "the-question": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
     "wilson-equation": "wilson-record-of-the-case",
+    "cosmo-sac": "cosmo-sac-and-the-profiles-of-the-public-tree",
     "the-score-live": "average-absolute-deviation",
     "what-you-see": "average-absolute-deviation",
     "why-it-goes-wrong": "selection-of-a-model",

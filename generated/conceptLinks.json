@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 66,
-  "linkCount": 468,
+  "conceptCount": 67,
+  "linkCount": 473,
   "chapterCount": 114,
   "concepts": [
     {
@@ -483,6 +483,42 @@
         },
         {
           "tool": "process-safety",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "cosmo-sac",
+      "name": "COSMO-SAC",
+      "terms": [
+        "COSMO-SAC"
+      ],
+      "not": [
+        "CosmoSac.cpp"
+      ],
+      "tool": "cosmo-sac-theory",
+      "toolLabel": "COSMO-SAC",
+      "key": "activity-coefficient-from-surface-contacts",
+      "title": "Activity coefficient from surface contacts",
+      "linkedFrom": [
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
           "marks": 1
         }
       ]
@@ -2927,6 +2963,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "cosmo-sac",
+          "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
+        },
+        {
           "concept": "activity-coefficient",
           "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
         },
@@ -3090,6 +3130,10 @@
           "in": "The map of the family and what lies outside it"
         },
         {
+          "concept": "cosmo-sac",
+          "in": "The map of the family and what lies outside it"
+        },
+        {
           "concept": "henry-law",
           "in": "The map of the family and what lies outside it"
         }
@@ -3151,13 +3195,17 @@
         {
           "concept": "uniquac",
           "in": "UNIFAC on the pair"
+        },
+        {
+          "concept": "cosmo-sac",
+          "in": "COSMO-SAC and the profiles of the public tree"
         }
       ]
     },
     {
       "tool": "cosmo-sac-theory",
-      "label": "cosmo-sac-theory",
-      "homes": 0,
+      "label": "COSMO-SAC",
+      "homes": 1,
       "marks": [
         {
           "concept": "activity-coefficient",
@@ -3181,6 +3229,10 @@
         {
           "concept": "unifac",
           "in": "UNIQUAC equation"
+        },
+        {
+          "concept": "cosmo-sac",
+          "in": "Choice of model"
         },
         {
           "concept": "equation-of-state",
@@ -3238,6 +3290,10 @@
         },
         {
           "concept": "unifac",
+          "in": "Residual Helmholtz energy"
+        },
+        {
+          "concept": "cosmo-sac",
           "in": "Residual Helmholtz energy"
         },
         {

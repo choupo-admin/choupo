@@ -258,11 +258,11 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
-    title: "COSMO-SAC",
+    title: "COSMO-SAC and the profiles of the public tree",
     body: "The activity coefficient follows from the σ-profile of each "
       + "molecule, the distribution of screening charge density over its "
       + "surface obtained from a quantum-chemical calculation, through the "
-      + "statistics of contacting surface segments "
+      + "{@cosmo-sac|statistics of contacting surface segments} "
       + "(src/thermo/activityCoefficient/CosmoSac.cpp).  Neither pair data "
       + "nor group tables are required; the quality of a prediction "
       + "depends on the profiles and on the universal constants of the "
