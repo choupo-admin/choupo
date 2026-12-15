@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  aniline01_water_lle -- the thermophysical system.
+
+  TWO LIQUIDS, ONE ACTIVITY MODEL (the way binary01_lle_water_nbutanol and
+  curate13 declare it): gammaGamma, two liquid phases sharing the model below.
+  The pair is the case's own fitted record (constant/parameters/UNIQUAC/
+  aniline-water.dat); the fit's start points live in the fit operations'
+  `thermo {}` fragments in system/propsDict.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( aniline  water );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters
+            {
+                aniline-water { }   // the case's own record, constant/parameters/UNIQUAC/aniline-water.dat
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name liquid1; }
+        { name liquid2; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
