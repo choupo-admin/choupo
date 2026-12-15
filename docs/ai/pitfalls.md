@@ -376,7 +376,15 @@ an ALARM (one `[laws] SECOND LAW ALARM` line; exit code unchanged).  A
 specification that forces it (an isothermal drum colder than its feed with no
 duty, a split that unmixes for free) is the case's to declare.
 `exergyBalance_byUnit.csv` is the same balance at `T0` (298.15 K; set `T0`
-in the `energyBalance` report).  A run with no judged pass still writes
+in the `energyBalance` report).  `summary.csv` (13 columns, `value,band,scope,ref` last) has its `mass`,
+`elements` and `energy` rows COPIED from the decisions each binary acted on
+(`src/reporting/LawVerdicts.cpp`, written after the chain and after
+`conservationBroken`; choupoBatch and DynamicDriver write them too; the result
+JSON carries a `verdicts` array).  Verdicts: HOLDS, VIOLATES (GROSS fails the
+run, ALARM does not), NOT_JUDGED (reason per row), NOT_APPLICABLE, PARTIAL,
+CREDITED, KNOWN_OPEN (`etc/knownOpenEnergyClosure.txt`).  A reason is per row:
+`NO_ENERGY_BALANCE` no longer erases a judged mass row.
+A run with no judged pass still writes
 `reports/laws/summary.csv`, every law `NOT_JUDGED` with a run-level `reason`:
 `NO_REPRESENTATIVE_PASS` (sweep, grid, Pareto, fit: no point is judged, run
 one point as a plain case), `RUN_NOT_CONVERGED`, `NOTHING_TO_SIMULATE`,

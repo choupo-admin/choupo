@@ -3774,7 +3774,9 @@ writes (\file{reports/balances/entropyBalance\_byUnit.csv},
 per unit gives the entropy generated $S_{\mathrm{gen}}$ in W/K, the tolerance
 the engine judged it against, the exergy destroyed in kW, and the outcome:
 \emph{HOLDS}, \emph{VIOLATES} (in the alarm red) or \emph{NOT JUDGED}, the last
-two with the engine's reason beside them.  The plant row closes the table and
+two with the engine's reason beside them.  The mass, elements and energy rows of the same file are the verdicts the run
+itself acted on (value, band and scope beside each; batch and dynamic runs write
+them too), and the result carries them as \code{verdicts}.  The plant row closes the table and
 a line counts the units by outcome.  $S_{\mathrm{gen}}$ is a \emph{lower
 bound}, because a heat is taken at the stream temperature that favours the
 unit, so a negative value beyond the tolerance is a definite violation of the

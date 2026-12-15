@@ -3880,3 +3880,13 @@ other consumer stays on the slice-0 door until it moves.  Gates:
 `check_property_route_bench` (the kernel against the package, bit for bit,
 and the address and domain-trial checks) · `check_liquid_density_entry_callers`.
 Record: [`docs/design/density-pilot-plan.md`](../design/density-pilot-plan.md).
+
+### The `verdicts` array is exempt from golden pinning (settled 2026-12-15, C736 S0, do NOT relitigate)
+The `verdicts` array of the result JSON and the `mass`/`elements`/`energy` rows of
+`reports/laws/summary.csv` are a PROVEN COPY: `reporting::writeLawVerdicts` copies
+the `LawDecision` each report or binary stamped when it took the decision (band,
+scope, value), and never judges again.  They are therefore not a golden kind of
+their own: the decision they copy is already pinned where it is taken (the
+closure KPIs, the alarm, the exit code), and a second pin would only make one
+quantity move in two places.  A gate that wants the verdict reads the file.  The
+quantity is still ONE value: the row's `value` is the number the report printed.
