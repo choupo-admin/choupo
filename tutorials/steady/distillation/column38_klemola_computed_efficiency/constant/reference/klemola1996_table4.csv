@@ -5,6 +5,6 @@
 #   theory" row.  Only the columns this case compares.  Units: NTU dimensionless, E_ov in %.
 #   The AIChE row is Klemola's own run of the AIChE correlation on THEIR properties and a
 #   per-width liquid load: a comparison, not an anchor.
-item,NTU_v,NTU_l,NTU_ov,E_ov_pct
-AIChE,2.56,4.20,1.57,79
-observed,2.22,7.39,1.71,81.6
+item,NTU_v,NTU_l,NTU_ov,E_ov_pct,E_mv_pct
+AIChE,2.56,4.20,1.57,79,
+observed,2.22,7.39,1.71,81.6,119.1

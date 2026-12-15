@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column14_klemola_c4_splitter -- the VIEWS the run is read through (C271).
+  column38_klemola_computed_efficiency -- the VIEWS the run is read through (C271).
 
   This postDict runs no pass (no sizing, no costing): it declares how the
   run is DRAWN against the measured plant.  The same `references ( ... )` and
@@ -45,6 +45,13 @@ references
         role      experiment;
         citation  "K. T. Klemola, J. K. Ilme, Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator, Ind. Eng. Chem. Res. 35 (1996) 4579-4586, Table 2 (measured plant data), doi:10.1021/ie960390r";
         units     { nC4_top_kgph "kg/h"; iC4_bottoms_kgph "kg/h"; }
+    }
+    {
+        name      klemolaTable4;
+        file      "constant/reference/klemola1996_table4.csv";
+        role      experiment;
+        citation  "K. T. Klemola, J. K. Ilme, Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator, Ind. Eng. Chem. Res. 35 (1996) 4579-4586, Table 4 (efficiency prediction methods) and the observed averages of the text, doi:10.1021/ie960390r";
+        units     { NTU_v "-"; NTU_l "-"; NTU_ov "-"; E_ov_pct "%"; E_mv_pct "%"; }
     }
 );
 
@@ -191,6 +198,86 @@ views
                     iC4_bot { stream bottoms;    key m_isoButane; }
                 }
             }
+        );
+    }
+
+    //  4. THE DRY EFFICIENCY QUANTITIES -- Klemola's Table 4 against the two readings of the liquid load
+    {
+        name    table_dry_efficiency;
+        type    table;
+        title   "Dry point quantities N_tG, N_tL, N_tOG, E_OG: Klemola and Ilme, Table 4, against Choupo";
+        note    "Means over the 74 trays (E_OG as a fraction). Klemola's AIChE row is their own run of the AIChE correlation on their properties; the observed row is the scale-down row of Table 4. Choupo gives the quantities under the two readings of the liquid load: per flow path (q/Z, the default) and per width (q/W, tray width 4.744 m). The per-width gas transfer units land within 8 % of Klemola's AIChE value, the per-path reading is 2.2 times too large; the liquid-phase N_tL (5.54) is not explained and rests on the liquid viscosity and diffusivity hypotheses stated in the README. The comparison is not an anchor.";
+        columns
+        (
+            { name NTU_v;  label "N_tG";  unit "-"; }
+            { name NTU_l;  label "N_tL";  unit "-"; }
+            { name NTU_ov; label "N_tOG"; unit "-"; }
+            { name E_OG;   label "E_OG";  unit "-"; }
+        );
+        rows
+        (
+            {
+                name    klemolaAIChE;
+                label   "Klemola AIChE row";
+                cells
+                {
+                    NTU_v  { reference klemolaTable4; select { item AIChE; } key NTU_v; }
+                    NTU_l  { reference klemolaTable4; select { item AIChE; } key NTU_l; }
+                    NTU_ov { reference klemolaTable4; select { item AIChE; } key NTU_ov; }
+                    E_OG   { reference klemolaTable4; select { item AIChE; } key E_ov_pct; }
+                }
+            }
+            {
+                name    klemolaObserved;
+                label   "Klemola observed (scale-down row)";
+                cells
+                {
+                    NTU_v  { reference klemolaTable4; select { item observed; } key NTU_v; }
+                    NTU_l  { reference klemolaTable4; select { item observed; } key NTU_l; }
+                    NTU_ov { reference klemolaTable4; select { item observed; } key NTU_ov; }
+                    E_OG   { reference klemolaTable4; select { item observed; } key E_ov_pct; }
+                }
+            }
+            {
+                name    perPath;
+                label   "Choupo, liquid load per flow path";
+                cells
+                {
+                    NTU_v  { unitOp splitter; key N_tG_mean; }
+                    NTU_l  { unitOp splitter; key N_tL_mean; }
+                    NTU_ov { unitOp splitter; key N_tOG_mean; }
+                    E_OG   { unitOp splitter; key E_OG_mean; }
+                }
+            }
+            {
+                name    perWidth;
+                label   "Choupo, liquid load per width";
+                cells
+                {
+                    NTU_v  { unitOp splitter; key N_tG_perWidth_mean; }
+                    NTU_l  { unitOp splitter; key N_tL_mean; }
+                    NTU_ov { unitOp splitter; key N_tOG_perWidth_mean; }
+                    E_OG   { unitOp splitter; key E_OG_perWidth_mean; }
+                }
+            }
+        );
+    }
+
+    {
+        name    table_murphree;
+        type    table;
+        title   "Murphree vapour efficiency E_MV: Choupo against the measured average";
+        note    "Klemola and Ilme's observed average E_mv is 119.1 % (1.191). Choupo's E_MV, mean over the trays with its minimum (stage 1) and maximum (stage 74), lies above it: no entrainment, AIChE eddy mixing.";
+        columns
+        (
+            { name E_MV; label "E_MV"; unit "-"; }
+        );
+        rows
+        (
+            { name measured; label "Klemola observed average"; cells { E_MV { reference klemolaTable4; select { item observed; } key E_mv_pct; } } }
+            { name mean;     label "Choupo mean"; cells { E_MV { unitOp splitter; key E_MV_mean; } } }
+            { name min;      label "Choupo minimum"; cells { E_MV { unitOp splitter; key E_MV_min; } } }
+            { name max;      label "Choupo maximum"; cells { E_MV { unitOp splitter; key E_MV_max; } } }
         );
     }
 

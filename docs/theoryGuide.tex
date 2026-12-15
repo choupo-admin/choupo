@@ -46031,7 +46031,7 @@ with $t_L = h_L z Z/q$, $V_a$ the vapour velocity on the active area, $q$ the
 liquid flow (m$^3$/s), $z$ the average flow width.  Treybal's Illustration
 6.4 is reproduced by these equations as printed.  Perry 9th ed.\ Eq.~(13-77)
 prints $Q_L/W$ (weir length) where Treybal prints $q/Z$ (length of travel); the
-difference is an open uncertainty.  \textbf{The AIChE correlations carry no
+difference is an open uncertainty.  A measured industrial column bears on it: the case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings.  With $q/Z$ (per flow path, the default) the mean gas-phase transfer units are $N_{tG}=5.59$; with $q/W$ (per width) 2.77; Klemola's own AIChE run gives 2.56 and the observed value is 2.22, so the per-width reading is within 8~\% of Klemola and the per-path reading 2.2 times too large.  The liquid-phase $N_{tL}$ (5.54 against 4.20) is not explained.  The default is not changed by this evidence; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
 hole area}: open area reaches the efficiency only through the flood approach.
 
 \subsubsection{Chan and Fair (\code{model ChanFair;})}\label{sec:eff-chanfair}
@@ -46179,6 +46179,8 @@ $0.07$--$0.10$ and gives $E_{MV}=0.741$ at the top tray to $0.976$ at the
 bottom tray; at $V=113$\,kmol/h and $R=500$ its top tray gives $0.586$ against
 $0.583$ at total reflux (\file{trayEfficiency01\_yanagi14}).  That is a trend,
 not an identity: the feed and the liquid composition differ below the top.
+
+The case \file{column38\_klemola\_computed\_efficiency} runs this loop on a measured industrial splitter and compares the computed $E_{MV}$ (mean 1.41) and the dry transfer units with Klemola and Ilme's Table~4 (Section~\ref{sec:eff-aiche}).
 
 \paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
 system; $\rho$ is measured, not bounded a priori, and a column whose
