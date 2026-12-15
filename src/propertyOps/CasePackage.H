@@ -13,6 +13,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 namespace Choupo { namespace propertyOps {
@@ -84,6 +85,24 @@ inline std::string resolveAqueousActivity(const DictPtr& opDict,
         return opDict->lookupWord("activityModel");
     const AqueousSurface s = aqueousSurfaceOf(authored);
     return s.present ? s.model : "davies";
+}
+
+//  C715 E4-0d: the parameter SET of a set-owned aqueous model (eNRTL
+//  Austgen1989) for the same ops: the op's own `activitySet <name>;`, else
+//  the system's `equilibrium { aqueous { activityModel { set <name>; } } }`,
+//  else "" (the tree path).  The SpeciationSolver owns the refusals.
+inline std::string resolveAqueousSet(const DictPtr& opDict,
+                                     const DictPtr& authored)
+{
+    if (opDict->found("activitySet")) return opDict->lookupWord("activitySet");
+    if (!authored || !authored->found("equilibrium")) return "";
+    const DictPtr eq = authored->subDict("equilibrium");
+    if (!eq->found("aqueous")) return "";
+    const DictPtr aq = eq->subDict("aqueous");
+    if (!aq->found("activityModel")
+        || std::holds_alternative<std::string>(aq->entryValue("activityModel")))
+        return "";
+    return aq->subDict("activityModel")->lookupWordOrDefault("set", "");
 }
 
 }} // namespace Choupo::propertyOps
