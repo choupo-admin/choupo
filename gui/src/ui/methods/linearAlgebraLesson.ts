@@ -380,7 +380,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "coupling c between neighbours) the determinant is 24 - 6c², so the smallest eigenvalue vanishes "
       + "at c = 2 and is negative beyond. In floating point a pivot of order 1e-17 is zero for this "
       + "purpose, so the test carries a tolerance. A mixture is locally stable when the matrix of second "
-      + "derivatives of its Gibbs energy with respect to composition is positive definite: a negative "
+      + "derivatives of its {@gibbs-energy|Gibbs energy} with respect to composition is positive definite: a negative "
       + "eigenvalue marks a composition direction along which an infinitesimal split lowers the energy. "
       + "The global question, whether any other composition lies below the tangent plane drawn at the feed, "
       + "is the tangent-plane test of Michelsen (1982). Source: Strang (2016), Chapter 6; Trefethen and Bau "

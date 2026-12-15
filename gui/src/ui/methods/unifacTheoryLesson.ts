@@ -214,7 +214,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       + "parameter set.  A component whose record declares no groups stops the run with a message "
       + "naming it.  Where the case authorises the approximation, such a component is given "
       + "\\(\\gamma = 1\\) and the others are evaluated at the composition restricted to the components "
-      + "with groups and renormalised, which keeps the model consistent with the Gibbs-Duhem relation.",
+      + "with groups and renormalised, which keeps the model consistent with the {@gibbs-duhem|Gibbs-Duhem} relation.",
   },
 ];
 

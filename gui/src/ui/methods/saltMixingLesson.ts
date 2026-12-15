@@ -50,7 +50,7 @@ export const SALT_MIXING_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Solubility product",
     body: "A crystal of the salt MX in contact with water dissolves until the "
-      + "chemical potential of MX in solution equals that of the solid. On "
+      + "{@chemical-potential|chemical potential} of MX in solution equals that of the solid. On "
       + "the molality scale, with activity coefficients referred to infinite "
       + "dilution in water, that equality is one number per salt and per "
       + "temperature, the solubility product. It carries no information about "

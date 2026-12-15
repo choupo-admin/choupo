@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 141,
+      "chapterCount": 142,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -63,6 +63,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
         },
         {
           "tool": "rankine-cycle",
@@ -992,7 +998,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 34,
+      "chapterCount": 35,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1023,6 +1029,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
         },
         {
           "tool": "rankine-cycle",
@@ -1216,7 +1228,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1247,15 +1259,15 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
-        }
-      ],
-      "toWrite": [
+        },
         {
-          "id": "gibbs-chemical-potential",
-          "title": "Gibbs energy and chemical potential",
-          "backlog": null
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4590,6 +4602,12 @@
       "id": "process-formulation",
       "home": "balances",
       "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "gibbs-chemical-potential",
+      "home": "thermodynamics",
+      "family": "thermodynamics",
       "referencedFrom": []
     },
     {

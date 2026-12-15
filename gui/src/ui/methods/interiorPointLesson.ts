@@ -336,7 +336,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Multipliers and element potentials of the Gibbs reactor",
     body: "In the Gibbs reactor the unknowns are the species amounts \\(n_i\\), the equalities are the element "
-      + "balances \\(\\sum_i a_{ei} n_i = b_e\\), and the objective is the Gibbs energy.  The Lagrangian condition for "
+      + "balances \\(\\sum_i a_{ei} n_i = b_e\\), and the objective is the {@gibbs-energy|Gibbs energy}.  The Lagrangian condition for "
       + "species i, in units of RT, is \\(\\mu_i / RT + \\sum_e \\lambda_e a_{ei} = 0\\) in the optimiser's sign "
       + "convention.  The element-potential method writes the same condition as \\(\\mu_i / RT = \\sum_e \\pi_e a_{ei}\\), "
       + "so the multiplier of an {@element-balance|element balance} is the element potential with the opposite sign.  The interior-point "
@@ -347,7 +347,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
     formula: String.raw`\pi_{e} = -\lambda_{e}`,
     where: [
       { sym: "n_{i}", means: "the amount of species i", unit: "mol" },
-      { sym: "\\mu_{i}", means: "the chemical potential of species i", unit: "J/mol" },
+      { sym: "\\mu_{i}", means: "the {@chemical-potential|chemical potential} of species i", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "the temperature", unit: "K" },
       { sym: "a_{ei}", means: "the number of atoms of element e in species i", unit: "-" },

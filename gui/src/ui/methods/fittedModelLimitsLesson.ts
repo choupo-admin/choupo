@@ -91,7 +91,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Thermodynamic consistency of measured data",
     body: "In a binary liquid at constant temperature and pressure the two {@activity-coefficient|activity coefficients} are "
-      + "tied by the Gibbs-Duhem equation. A vapour-liquid set that reports the liquid composition, the "
+      + "tied by the {@gibbs-duhem|Gibbs-Duhem} equation. A vapour-liquid set that reports the liquid composition, the "
       + "temperature and the vapour composition at a known pressure is therefore over-determined, and "
       + "the surplus is a test of the measurements that uses no model. The engine's vleConsistency "
       + "operation (src/propertyOps/VleConsistency.cpp) applies it as follows. Each measured point "

@@ -124,7 +124,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "(1 − β) Σ x_i^α (ln x_i^α + ln γ_i^α) + β Σ x_i^β (ln x_i^β + ln γ_i^β), by a simplex "
       + "search from several starting points, and then finishes with a {@newton-method|Newton iteration} on the "
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
-      + "distinct and the Gibbs energy is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
+      + "distinct and the {@gibbs-energy|Gibbs energy} is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
       + "A direct minimisation is used because successive substitution on the equal-activity "
       + "equations can converge to the trivial root in which both liquids equal the feed.  The "
       + "map of the diagram is the ternary scan (PropertyScanTernary.cpp): this flash at every "

@@ -172,15 +172,15 @@ u &= \frac{v}{b} = \frac{Z}{B},\qquad \beta = \frac{a}{b\,R\,T} = \frac{A}{B},\q
           + "the least value of h.", unit: "dimensionless" },
     ],
     note: "Mechanical stability is a condition on one homogeneous phase. A state that "
-      + "meets it can still have a higher Gibbs energy than a second phase at the same "
+      + "meets it can still have a higher {@gibbs-energy|Gibbs energy} than a second phase at the same "
       + "temperature and pressure; such states are treated under Metastable states.",
   },
   {
     n: 3,
     title: "Saturation pressure of the equation of state",
     body: "Every pressure between the two spinodal pressures gives a liquid root and a "
-      + "vapour root. The two phases coexist at the one pressure at which the chemical "
-      + "potential is the same on both, which for a pure fluid is the same {@fugacity|fugacity} "
+      + "vapour root. The two phases coexist at the one pressure at which the {@chemical-potential|chemical "
+      + "potential} is the same on both, which for a pure fluid is the same {@fugacity|fugacity} "
       + "coefficient on the two roots. That pressure is the {@vapour-pressure|vapour pressure} the equation of "
       + "state itself predicts, \\(P^{\\mathrm{sat}}\\). The fugacity coefficient is the "
       + "generalised-cubic form of the engine's header (CubicEoS.H), here for one component. "

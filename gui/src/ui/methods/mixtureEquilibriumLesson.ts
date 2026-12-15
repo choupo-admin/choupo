@@ -59,8 +59,8 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The system and the criterion of equilibrium",
     body: "The system is a liquid mixture of \\(N\\) components in contact with its vapour, at a temperature "
-      + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the Gibbs energy "
-      + "of the whole is at its lowest, and there the chemical potential of every component is the same in "
+      + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the {@gibbs-energy|Gibbs energy} "
+      + "of the whole is at its lowest, and there the {@chemical-potential|chemical potential} of every component is the same in "
       + "both phases.  The chemical potential is awkward to use, because it tends to minus infinity as a "
       + "component vanishes; Lewis (1901) replaced it by the fugacity, a pressure that carries the same "
       + "information and has the ideal-gas value \\(y_i P\\) in the limit of low pressure.  The condition is "
@@ -167,7 +167,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "\\(i\\) at constant \\(T\\), \\(P\\) and the other moles.  Summed with the mole fractions, the "
       + "coefficients return the whole.  Because \\(G^{\\mathrm{E}}\\) is one function of composition, the "
       + "coefficients of a mixture are not independent: at constant \\(T\\) and \\(P\\) they obey the "
-      + "Gibbs-Duhem equation, which for a binary ties the slopes of \\(\\ln\\gamma_1\\) and "
+      + "{@gibbs-duhem|Gibbs-Duhem} equation, which for a binary ties the slopes of \\(\\ln\\gamma_1\\) and "
       + "\\(\\ln\\gamma_2\\) against \\(x_1\\).  A model is one expression for \\(G^{\\mathrm{E}}\\); its "
       + "coefficients follow by differentiation and satisfy the equation by construction.  Measured "
       + "coefficients do so only within their uncertainty, and the equation is the standard test of "
@@ -179,7 +179,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
           + "activity coefficients as its partial molar derivatives at constant \\(T\\) and \\(P\\).",
         eq: String.raw`\ln\gamma_i = \left[\frac{\partial\,(nG^{\mathrm{E}}/RT)}{\partial n_i}\right]_{T,P,n_{j\ne i}}` },
       { step: "\\(G^{\\mathrm{E}}/RT\\) is homogeneous of degree one in the moles, so Euler's theorem "
-          + "returns the sum of the partial molar quantities; differentiating that sum and subtracting the "
+          + "returns the sum of the {@partial-molar-property|partial molar quantities}; differentiating that sum and subtracting the "
           + "derivative of the function gives the Gibbs-Duhem equation.",
         eq: String.raw`\sum_i x_i\,\mathrm{d}\ln\gamma_i = 0 \quad (T, P \text{ constant})` },
     ],

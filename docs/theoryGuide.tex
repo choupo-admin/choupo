@@ -13299,6 +13299,37 @@ the shipped tutorials; the cubic equations of state that produce
 $\varphi_i \neq 1$ at higher pressures are on the v1.x roadmap.
 \end{whatyoulllearn}
 
+\subsection{The Gibbs energy and the chemical potential}\label{sec:chemical-potential}
+
+At constant temperature $T$ and pressure $P$, with expansion work only, the second law gives
+$(\mathrm{d}G)_{T,P} = -T\,\mathrm{d}S_\mathrm{gen} \le 0$ for $G = H - TS$: the \emph{Gibbs energy} of a system can only fall, and the
+equilibrium state is its minimum under the constraints.  For a system of amounts $n_i$ the total differential and the definition of the
+\emph{chemical potential} are
+\begin{equation}\label{eq:gcp-dg}
+\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \sum_i \mu_i\,\mathrm{d}n_i,
+\qquad
+\mu_i = \Bigl(\frac{\partial G}{\partial n_i}\Bigr)_{T,P,n_{j\neq i}},
+\end{equation}
+and $G$ is homogeneous of degree one in the amounts, so Euler's theorem gives the sum rule $G = \sum_i n_i\mu_i$: $\mu_i$ is the
+\emph{partial molar} Gibbs energy.  Differentiating the sum rule and subtracting~\eqref{eq:gcp-dg} at fixed $T$ and $P$ gives the
+\emph{Gibbs--Duhem relation}, $\sum_i x_i\,\mathrm{d}\mu_i = 0$, which for a binary liquid with $\mu_i - \mu_i^{\mathrm{pure}} = RT\ln a_i$
+reads $x_1\,\mathrm{d}\ln a_1 + x_2\,\mathrm{d}\ln a_2 = 0$.  A transfer of $\mathrm{d}n$ of component $i$ from phase $\alpha$ to phase
+$\beta$ changes $G$ by $(\mu_i^\beta - \mu_i^\alpha)\,\mathrm{d}n$, and a reaction of extent $\xi$ by $(\sum_i \nu_i\mu_i)\,\mathrm{d}\xi$, so
+the \emph{criterion of equilibrium} is
+\begin{equation}\label{eq:gcp-criterion}
+\mu_i^{\alpha} = \mu_i^{\beta}\ \ (\text{every component, every pair of phases}),
+\qquad
+\sum_i \nu_i\,\mu_i = 0\ \ (\text{every independent reaction}).
+\end{equation}
+The pressure and composition scales of Section~\ref{ch:fugacity} turn it into equal fugacities or equal activities.  A zero change of $G$
+is necessary and not sufficient: a stationary point can be a saddle or a minimum that is not the lowest, and the test of the lowest one is
+the tangent-plane distance.  Engine: the pure-fluid $g$ and $\varphi$ of a state are published by \code{referenceEoS}
+(\file{src/propertyOps/ReferenceEoSOp.cpp}), the element potentials $\lambda_e$ by the Gibbs reactor
+(\file{src/unitOperations/reactor/GibbsReactor.cpp}), with $\mu_i = \sum_e a_{ie}\lambda_e$ as the page's declared sum; the engine does not
+print the fugacity of a component of a mixture (BACKLOG C748).  Cases: \code{refEoS02\_water\_saturation\_phases} (liquid and vapour of
+water at 450~K have the same $g$ and the same $\varphi$), \code{gibbs01\_water\_gas\_shift}, \code{binary04\_tangent\_plane\_water\_nbutanol}.
+Chapter: \code{tool=gibbs-chemical-potential} of the EduTools Guide.
+
 \subsection{Why we need fugacity at all}
 
 The chemical potential of a real gas is not $\mu = \mu^0(T) + RT \ln

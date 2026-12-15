@@ -163,7 +163,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
       + `critical pressure.  The constant of the boiling point is ${C.Tb0} K.  The critical temperature is `
       + "a quadratic function of the sum \\(S_{T_c}\\) fitted by the authors, and it takes the estimated boiling "
       + "point as its input, so an error of \\(T_b\\) carries into \\(T_c\\) (Example 3 of the next section).  "
-      + "The same sums give the critical volume, the formation enthalpy and Gibbs energy, the heat of "
+      + "The same sums give the critical volume, the formation enthalpy and {@gibbs-energy|Gibbs energy}, the heat of "
       + "vaporisation at \\(T_b\\), and the four coefficients of the ideal-gas heat capacity polynomial.  The "
       + "acentric factor is not a group sum: the engine takes it from the estimated \\(T_b\\), \\(T_c\\) and "
       + "\\(P_c\\) by the Lee-Kesler relation, with \\(P_c\\) in atm.  Example 2 evaluates the relations for "

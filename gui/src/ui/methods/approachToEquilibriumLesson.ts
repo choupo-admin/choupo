@@ -52,8 +52,8 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Equilibrium by Gibbs-energy minimisation",
     body: "A Gibbs reactor is specified by its elements, a list of candidate species with their atom counts, a "
-      + "temperature T and a pressure P.  Its outlet is the vector of molar flows n that minimises the Gibbs "
-      + "energy G of the mixture with every element conserved: A n = b, with A the atom matrix and b the atom "
+      + "temperature T and a pressure P.  Its outlet is the vector of molar flows n that minimises the {@gibbs-energy|Gibbs "
+      + "energy} G of the mixture with every element conserved: A n = b, with A the atom matrix and b the atom "
       + "inventory of the feed.  Choupo builds b from the feed itself, as A n_feed (GibbsReactor.cpp, solve), "
       + "and stops the run with the element named when the feed contains an element that the unit does not "
       + "list.  The reactions implied by the species list are never written down.  The engine solves the "
@@ -73,7 +73,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       { sym: "G", means: "total Gibbs energy of the outlet mixture, the quantity minimised", unit: "J/s" },
       { sym: "n", means: "vector of outlet molar flows, one entry per candidate species: the unknown", unit: "mol/s" },
       { sym: "n_i", means: "outlet molar flow of species i, one component of n", unit: "mol/s" },
-      { sym: "\\mu_i", means: "chemical potential of species i in the outlet mixture; for an ideal gas the "
+      { sym: "\\mu_i", means: "{@chemical-potential|chemical potential} of species i in the outlet mixture; for an ideal gas the "
         + "standard Gibbs energy of the pure species plus RT ln(y_i P/P0), and for a real gas a fugacity "
         + "coefficient is added", unit: "J/mol" },
       { sym: "T", means: "temperature of the reactor and of the stream that leaves it", unit: "K" },
@@ -149,7 +149,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
         + "temperature and pressure it is given", unit: "mol/s" },
       { sym: "H", means: "enthalpy flow carried by the outlet stream, on the elements and formation datum of "
         + "the engine; the quantity the energy balance and the downstream exchangers use", unit: "J/s" },
-      { sym: "h_i", means: "partial molar enthalpy of species i, at the physical temperature and pressure and "
+      { sym: "h_i", means: "{@partial-molar-property|partial molar enthalpy} of species i, at the physical temperature and pressure and "
         + "not at the shifted one", unit: "J/mol" },
     ],
   },

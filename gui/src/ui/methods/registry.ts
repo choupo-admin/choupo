@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -859,6 +859,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "A process problem before any equation: the system boundary and the streams that cross it, the stream specification and the basis of calculation, steady state with the component and element balances, the energy balance of the same boundary, the count of unknowns, equations and specifications that says whether the problem is posed, and the closure of a solved problem; one tank with two feeds run live, the engine's stop on an absent outlet file and on an absent temperature, and three open problems on new states with worked solutions.",
     theory: "sec:process-formulation",
+  },
+  //  C747 P2 (2026-12-15): the last chapter of the trunk of the branch "Thermodynamics".  The Gibbs
+  //  energy as the potential at fixed T and P, the chemical potential, the partial molar property,
+  //  the Gibbs-Duhem relation and the criterion of equilibrium, on water on its saturation line
+  //  (props/thermo/refEoS02_water_saturation_phases), the element potentials of the water-gas shift
+  //  (steady/gibbs/gibbs01_water_gas_shift) and the liquid pair of binary04.
+  {
+    id: "gibbs-chemical-potential", level: "core",
+    blurb: "Gibbs energy as the potential at fixed T and P; chemical potential.",
+    label: "Gibbs energy and chemical potential",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as the change of it per mole added, the partial molar property and the sum over components, the Gibbs-Duhem relation, and the criterion of equilibrium for phases and for a reaction; read on water on its saturation line (the Gibbs energy and the fugacity coefficient equal in the liquid and the vapour at 450 K), on the element potentials of the water-gas shift (the stoichiometric sum of the chemical potentials), and on the liquid pair of water and 1-butanol (equal activities and the Gibbs-Duhem terms of the engine's table); three open problems with worked solutions.",
+    theory: "sec:chemical-potential",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

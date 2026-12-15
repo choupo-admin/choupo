@@ -136,7 +136,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "proportional to the driving force acting on it, with a coefficient that belongs to the membrane "
       + "and the species.  This is the one law common to all variants.  In the solution-diffusion model "
       + "(Wijmans and Baker, 1995) the species dissolves in the barrier, diffuses across it under a "
-      + "gradient of chemical potential, and leaves on the other side; each variant is that gradient "
+      + "gradient of {@chemical-potential|chemical potential}, and leaves on the other side; each variant is that gradient "
       + "written in its own measurable form.  In reverse osmosis and nanofiltration the driving force "
       + "for water is the pressure difference across the membrane less the difference of osmotic pressure "
       + "between the wall and the permeate; the solute crosses by its own concentration difference and the "

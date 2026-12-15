@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 76,
-  "linkCount": 532,
-  "chapterCount": 119,
+  "conceptCount": 81,
+  "linkCount": 589,
+  "chapterCount": 120,
   "concepts": [
     {
       "id": "vapour-pressure",
@@ -201,6 +201,10 @@
           "marks": 1
         },
         {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -379,6 +383,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "gibbs-chemical-potential",
           "marks": 1
         },
         {
@@ -1196,6 +1204,10 @@
           "marks": 1
         },
         {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
           "tool": "approach-to-equilibrium",
           "marks": 1
         },
@@ -1255,6 +1267,308 @@
       "toolLabel": "Process formulation",
       "key": "closure-of-a-solved-problem",
       "title": "Closure of a solved problem",
+      "linkedFrom": []
+    },
+    {
+      "id": "gibbs-energy",
+      "name": "Gibbs energy",
+      "terms": [
+        "Gibbs energy",
+        "Gibbs free energy",
+        "Gibbs function"
+      ],
+      "not": [
+        "excess Gibbs energy",
+        "Gibbs energy of mixing",
+        "mixing Gibbs energy",
+        "standard Gibbs energy",
+        "Gibbs energy of formation",
+        "Gibbs energy of reaction",
+        "Gibbs energy of activation"
+      ],
+      "tool": "gibbs-chemical-potential",
+      "toolLabel": "Gibbs energy and chemical potential",
+      "key": "a-potential-at-fixed-temperature-and-pressure",
+      "title": "A potential at fixed temperature and pressure",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "property-origins",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "linear-algebra-without-pain",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "chemical-potential",
+      "name": "Chemical potential",
+      "terms": [
+        "chemical potential",
+        "chemical potentials"
+      ],
+      "not": [],
+      "tool": "gibbs-chemical-potential",
+      "toolLabel": "Gibbs energy and chemical potential",
+      "key": "open-systems-what-a-mole-of-a-component-adds",
+      "title": "Open systems: what a mole of a component adds",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "partial-molar-property",
+      "name": "Partial molar property",
+      "terms": [
+        "partial molar property",
+        "partial molar properties",
+        "partial molar volume",
+        "partial molar enthalpy",
+        "partial molar quantity",
+        "partial molar quantities"
+      ],
+      "not": [],
+      "tool": "gibbs-chemical-potential",
+      "toolLabel": "Gibbs energy and chemical potential",
+      "key": "partial-molar-properties-and-the-sum-over-components",
+      "title": "Partial molar properties and the sum over components",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "gibbs-duhem",
+      "name": "Gibbs-Duhem relation",
+      "terms": [
+        "Gibbs-Duhem"
+      ],
+      "not": [],
+      "tool": "gibbs-chemical-potential",
+      "toolLabel": "Gibbs energy and chemical potential",
+      "key": "what-cannot-vary-independently",
+      "title": "What cannot vary independently",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "unifac-theory",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "equilibrium-criterion",
+      "name": "Equilibrium criterion",
+      "terms": [
+        "equilibrium criterion",
+        "criterion of equilibrium",
+        "equilibrium criteria",
+        "criterion for equilibrium",
+        "equal chemical potentials",
+        "equality of the chemical potentials"
+      ],
+      "not": [],
+      "tool": "gibbs-chemical-potential",
+      "toolLabel": "Gibbs energy and chemical potential",
+      "key": "equilibrium-as-the-minimum-of-the-gibbs-energy",
+      "title": "Equilibrium as the minimum of the Gibbs energy",
       "linkedFrom": []
     },
     {
@@ -3196,6 +3510,10 @@
           "marks": 1
         },
         {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -3271,6 +3589,14 @@
         {
           "concept": "equation-of-state",
           "in": "Where the subject divides"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "Where the subject divides"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Where the subject divides"
         }
       ]
     },
@@ -3334,6 +3660,10 @@
         {
           "concept": "equation-of-state",
           "in": "Correlated values: vapour pressure and the acentric factor"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Joback relations"
         }
       ]
     },
@@ -3376,6 +3706,10 @@
         {
           "concept": "equation-of-state",
           "in": "Activity coefficients from group counts: UNIFAC"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "Coexistence and adsorption by molecular simulation"
         },
         {
           "concept": "vapour-pressure",
@@ -3426,6 +3760,18 @@
         {
           "concept": "activity-coefficient",
           "in": "Activity coefficients from measured equilibrium"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "Gibbs-Duhem equation"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Gibbs-Duhem equation"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Gibbs-Duhem equation"
         },
         {
           "concept": "antoine-equation",
@@ -3497,6 +3843,14 @@
       "homes": 5,
       "marks": [
         {
+          "concept": "gibbs-energy",
+          "in": "The system and the criterion of equilibrium"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "The system and the criterion of equilibrium"
+        },
+        {
           "concept": "degrees-of-freedom",
           "in": "The system and the criterion of equilibrium"
         },
@@ -3507,6 +3861,14 @@
         {
           "concept": "vapour-pressure",
           "in": "Low pressure: modified Raoult's law and Raoult's law"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "The activity coefficient and the excess Gibbs energy"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "The activity coefficient and the excess Gibbs energy"
         },
         {
           "concept": "wilson-equation",
@@ -3568,6 +3930,10 @@
           "in": "Bubble temperature and vapour composition at fixed pressure"
         },
         {
+          "concept": "gibbs-duhem",
+          "in": "Thermodynamic consistency of the measured data"
+        },
+        {
           "concept": "raoult-law",
           "in": "Ideal solution"
         },
@@ -3622,6 +3988,14 @@
           "in": "Activity coefficient and excess Gibbs energy"
         },
         {
+          "concept": "partial-molar-property",
+          "in": "Activity coefficient and excess Gibbs energy"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Activity coefficient and excess Gibbs energy"
+        },
+        {
           "concept": "unifac",
           "in": "UNIQUAC equation"
         },
@@ -3659,6 +4033,10 @@
         {
           "concept": "henry-law",
           "in": "Activity coefficient at infinite dilution"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Unlisted parameters"
         }
       ]
     },
@@ -3696,7 +4074,19 @@
           "in": "Residual Helmholtz energy"
         },
         {
+          "concept": "chemical-potential",
+          "in": "Pressure, density roots and fugacity coefficient"
+        },
+        {
           "concept": "fugacity",
+          "in": "Pressure, density roots and fugacity coefficient"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Pressure, density roots and fugacity coefficient"
+        },
+        {
+          "concept": "gibbs-energy",
           "in": "Pressure, density roots and fugacity coefficient"
         },
         {
@@ -3738,7 +4128,15 @@
           "in": "Sulfur recovery: the Claus reactions"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
           "concept": "fugacity",
+          "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
+          "concept": "chemical-potential",
           "in": "Gibbs-energy minimisation with element balances"
         },
         {
@@ -3884,6 +4282,29 @@
       ]
     },
     {
+      "tool": "gibbs-chemical-potential",
+      "label": "Gibbs energy and chemical potential",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "element-balance",
+          "in": "Open systems: what a mole of a component adds"
+        },
+        {
+          "concept": "fugacity",
+          "in": "The chemical potential on a pressure scale and on a composition scale"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "The chemical potential on a pressure scale and on a composition scale"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "The engine does not print the fugacity of a component of a mixture"
+        }
+      ]
+    },
+    {
       "tool": "column-system",
       "label": "The column as a system",
       "homes": 1,
@@ -3954,6 +4375,10 @@
           "in": "Thermodynamic consistency of measured data"
         },
         {
+          "concept": "gibbs-duhem",
+          "in": "Thermodynamic consistency of measured data"
+        },
+        {
           "concept": "raoult-law",
           "in": "Thermodynamic consistency of measured data"
         },
@@ -4004,6 +4429,14 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "chemical-potential",
+          "in": "Saturation condition of a solid in a liquid"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Saturation condition of a solid in a liquid"
+        },
+        {
           "concept": "fugacity",
           "in": "Saturation condition of a solid in a liquid"
         },
@@ -4031,6 +4464,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "chemical-potential",
+          "in": "Solubility product"
+        },
+        {
           "concept": "pitzer-equations",
           "in": "Pitzer mixing terms"
         },
@@ -4046,12 +4483,24 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "gibbs-duhem",
+          "in": "Debye-Hückel limiting law"
+        },
+        {
           "concept": "speciation",
           "in": "Davies equation"
         },
         {
           "concept": "nrtl",
           "in": "eNRTL"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "Osmotic pressure"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "Osmotic pressure"
         }
       ]
     },
@@ -4067,6 +4516,10 @@
         {
           "concept": "pitzer-equations",
           "in": "Comparison with measured tables at 25 °C"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Self-tests of the run"
         }
       ]
     },
@@ -4075,6 +4528,10 @@
       "label": "electrolyte-temperature",
       "homes": 0,
       "marks": [
+        {
+          "concept": "partial-molar-property",
+          "in": "Temperature from an excess enthalpy"
+        },
         {
           "concept": "pitzer-equations",
           "in": "Temperature from an excess enthalpy"
@@ -5169,6 +5626,10 @@
           "in": "Equilibrium reactor"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "Gibbs reactor over the same species"
+        },
+        {
           "concept": "arrhenius-law",
           "in": "Plug-flow reactor"
         },
@@ -5184,6 +5645,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "gibbs-energy",
+          "in": "Equilibrium by Gibbs-energy minimisation"
+        },
+        {
           "concept": "fugacity",
           "in": "Equilibrium by Gibbs-energy minimisation"
         },
@@ -5192,8 +5657,16 @@
           "in": "Equilibrium by Gibbs-energy minimisation"
         },
         {
+          "concept": "chemical-potential",
+          "in": "Equilibrium by Gibbs-energy minimisation"
+        },
+        {
           "concept": "lagrange-multiplier",
           "in": "Equilibrium by Gibbs-energy minimisation"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "Temperature approach"
         },
         {
           "concept": "vant-hoff-equation",
@@ -5214,6 +5687,10 @@
       "label": "Reaction enthalpy and temperature",
       "homes": 1,
       "marks": [
+        {
+          "concept": "gibbs-energy",
+          "in": "Kirchhoff's relation"
+        },
         {
           "concept": "vant-hoff-equation",
           "in": "Kirchhoff's relation"
@@ -5244,6 +5721,10 @@
         {
           "concept": "element-balance",
           "in": "Zero of enthalpy"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Enthalpy datum of the engine"
         },
         {
           "concept": "kirchhoff-relation",
@@ -5284,6 +5765,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "gibbs-energy",
+          "in": "Equilibrium composition by Gibbs minimisation"
+        },
+        {
           "concept": "element-balance",
           "in": "Equilibrium composition by Gibbs minimisation"
         },
@@ -5315,6 +5800,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "gibbs-energy",
+          "in": "Species list and reaction list"
+        },
+        {
           "concept": "equilibrium-constant",
           "in": "Species list and reaction list"
         },
@@ -5331,6 +5820,10 @@
           "in": "Approach temperature of a declared reaction"
         },
         {
+          "concept": "chemical-potential",
+          "in": "Carbon formation in steam reforming"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Ideal-gas equilibrium constants at 50 bar"
         }
@@ -5341,6 +5834,10 @@
       "label": "syngas",
       "homes": 0,
       "marks": [
+        {
+          "concept": "gibbs-energy",
+          "in": "Equilibrium reformer and its duty"
+        },
         {
           "concept": "newton-method",
           "in": "Adiabatic routes: partial oxidation and autothermal reforming"
@@ -5635,6 +6132,10 @@
           "in": "Recovery, stage cut and rejection"
         },
         {
+          "concept": "chemical-potential",
+          "in": "Flux, permeance and driving force"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Flux, permeance and driving force"
         },
@@ -5689,6 +6190,10 @@
         },
         {
           "concept": "newton-method",
+          "in": "Binodal curve and tie lines"
+        },
+        {
+          "concept": "gibbs-energy",
           "in": "Binodal curve and tie lines"
         },
         {
@@ -5814,6 +6319,10 @@
           "in": "Newton step and the Jacobian system"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "Eigenvalues and pivots in n variables"
+        },
+        {
           "concept": "tangent-plane-distance",
           "in": "Eigenvalues and pivots in n variables"
         }
@@ -5902,7 +6411,15 @@
           "in": "Inertia of the step system and the stiffness correction"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "Multipliers and element potentials of the Gibbs reactor"
+        },
+        {
           "concept": "element-balance",
+          "in": "Multipliers and element potentials of the Gibbs reactor"
+        },
+        {
+          "concept": "chemical-potential",
           "in": "Multipliers and element potentials of the Gibbs reactor"
         }
       ]
@@ -5940,6 +6457,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "gibbs-energy",
+          "in": "Unknowns of the element-potential method"
+        },
+        {
           "concept": "element-balance",
           "in": "Unknowns of the element-potential method"
         },
@@ -5949,6 +6470,10 @@
         },
         {
           "concept": "jacobian",
+          "in": "Unknowns of the element-potential method"
+        },
+        {
+          "concept": "chemical-potential",
           "in": "Unknowns of the element-potential method"
         },
         {
@@ -6083,7 +6608,15 @@
           "in": "Equilibrium conversion"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "Equilibrium conversion"
+        },
+        {
           "concept": "element-balance",
+          "in": "Composition at the minimum of Gibbs energy"
+        },
+        {
+          "concept": "chemical-potential",
           "in": "Composition at the minimum of Gibbs energy"
         }
       ]
@@ -6185,8 +6718,20 @@
           "in": "Gibbs energy of mixing"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "Gibbs energy of mixing"
+        },
+        {
           "concept": "uniquac",
           "in": "Gibbs energy of mixing"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Common tangent and the lever rule"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "Common tangent and the lever rule"
         },
         {
           "concept": "equation-of-state",
@@ -6211,6 +6756,14 @@
       "label": "Roots of a cubic equation of state",
       "homes": 1,
       "marks": [
+        {
+          "concept": "gibbs-energy",
+          "in": "Spinodals"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "Saturation pressure of the equation of state"
+        },
         {
           "concept": "fugacity",
           "in": "Saturation pressure of the equation of state"

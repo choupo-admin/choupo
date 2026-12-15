@@ -87,7 +87,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Thermodynamic consistency of the measured data",
     body: "A measured T-x-y set over-determines the binary: γ_1 and γ_2 "
-      + "follow from each point separately, and the Gibbs-Duhem equation "
+      + "follow from each point separately, and the {@gibbs-duhem|Gibbs-Duhem} equation "
       + "ties them together.  The engine's vleConsistency operation "
       + "(src/propertyOps/VleConsistency.cpp) takes γ_i = y_i P/(x_i "
       + "P_i^sat(T)) at every measured point with 0 < x_1 < 1 (ideal-gas "

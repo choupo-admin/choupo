@@ -442,6 +442,7 @@
         "thermometer-trust",
         "what-is-entropy",
         "thermo-experiments",
+        "gibbs-chemical-potential",
         "rankine-cycle",
         "two-roots",
         "pcsaft-theory",
@@ -706,6 +707,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
         }
       ]
     },
@@ -1632,8 +1639,8 @@
       ]
     }
   ],
-  "liveTools": 141,
-  "registryTools": 141,
+  "liveTools": 142,
+  "registryTools": 142,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2001,6 +2008,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=process-formulation"
+    },
+    {
+      "id": "gibbs-chemical-potential",
+      "label": "Gibbs energy and chemical potential",
+      "blurb": "Gibbs energy as the potential at fixed T and P; chemical potential.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "The Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as the change of it per mole added, the partial molar property and the sum over components, the Gibbs-Duhem relation, and the criterion of equilibrium for phases and for a reaction; read on water on its saturation line (the Gibbs energy and the fugacity coefficient equal in the liquid and the vapour at 450 K), on the element potentials of the water-gas shift (the stoichiometric sum of the chemical potentials), and on the liquid pair of water and 1-butanol (equal activities and the Gibbs-Duhem terms of the engine's table); three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
     },
     {
       "id": "column-system",

@@ -105,7 +105,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Equilibrium reformer and its duty",
     body: "The Gibbs reactor is given a temperature, a pressure, the elements and the list of species allowed "
-      + "to exist, and returns the composition of lowest Gibbs energy that conserves the atoms of the feed; "
+      + "to exist, and returns the composition of lowest {@gibbs-energy|Gibbs energy} that conserves the atoms of the feed; "
       + "no reaction list and no rate enter.  This is the model of a reformer whose catalyst brings the gas "
       + "close to equilibrium at the tube exit; the departure of a real outlet from equilibrium is the temperature "
       + "approach of the chapter on the Gibbs reactor, and the minimisation itself is the subject of the "

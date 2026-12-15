@@ -90,12 +90,12 @@ export const SLE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Saturation condition of a solid in a liquid",
-    body: "A crystal in contact with a solution is at equilibrium when the chemical potential of the "
+    body: "A crystal in contact with a solution is at equilibrium when the {@chemical-potential|chemical potential} of the "
       + "solute is the same in the two phases.  The liquid-phase potential is written from a "
       + "reference that is convenient to reason about: the pure solute as a liquid at the same "
       + "temperature and pressure, even below its melting point, where this liquid is "
       + "hypothetical (subcooled).  The pressure dependence of the crystal is neglected.  The "
-      + "difference of the two pure potentials is the Gibbs energy of fusion, and the condition "
+      + "difference of the two pure potentials is the {@gibbs-energy|Gibbs energy} of fusion, and the condition "
       + "becomes one line: the activity of the solute equals the ratio of the crystal's {@fugacity|fugacity} "
       + "to that of the pure liquid.  The solvent does not appear on the right-hand side; "
       + "whatever it does to the solubility passes through \\(\\gamma_1\\), which is why a "

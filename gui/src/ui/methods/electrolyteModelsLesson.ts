@@ -104,7 +104,7 @@ export const EM_STEPS: readonly LessonStep[] = [
           + "mean over the ions of one salt; electroneutrality turns the "
           + "sum of squared charges into the product of the two charges:",
         eq: String.raw`\ln\gamma_\pm = \frac{\nu_+\ln\gamma_+ + \nu_-\ln\gamma_-}{\nu}, \qquad \nu_+ z_+ = \nu_- \lvert z_- \rvert` },
-      { step: "The osmotic coefficient follows from the Gibbs-Duhem "
+      { step: "The osmotic coefficient follows from the {@gibbs-duhem|Gibbs-Duhem} "
           + "equation of a single salt. With ln gamma_pm "
           + "proportional to the square root of m, the integral evaluates to a "
           + "third of the coefficient of that square root:",
@@ -286,7 +286,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "\\(\\phi\\) passes 1, as for NaCl between 2 and 2.5 mol/kg in the "
       + "table, the pressure exceeds the ideal one.",
     derivation: [
-      { step: "At equilibrium across the membrane the chemical potential of "
+      { step: "At equilibrium across the membrane the {@chemical-potential|chemical potential} of "
           + "water is equal on both sides: pure water at P on one, the "
           + "solution at P + Pi on the other.",
         eq: String.raw`\mu_w^{\circ}(T,P) = \mu_w^{\circ}(T,P+\Pi) + RT\ln a_w` },
@@ -400,7 +400,7 @@ export const EM_LIMITS: readonly LessonLimit[] = [
     id: "osmotic",
     title: "Osmotic pressure",
     body: "The pressure computed is the thermodynamic minimum. It takes the "
-      + "molar volume of pure water for the partial molar volume of water in "
+      + "molar volume of pure water for the {@partial-molar-property|partial molar volume} of water in "
       + "the solution, ignores the compressibility of water, and omits the "
       + "concentration at the membrane wall, which in a module exceeds the "
       + "bulk value.",

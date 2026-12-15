@@ -169,9 +169,9 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Gibbs-Duhem equation",
-    body: "The activity coefficients of the two components of a liquid are partial molar quantities of one "
+    body: "The activity coefficients of the two components of a liquid are {@partial-molar-property|partial molar quantities} of one "
       + "function, \\(g^E\\), and cannot vary independently.  The relation between their changes is the "
-      + "Gibbs-Duhem equation; at constant temperature and pressure it reduces to a single constraint on the "
+      + "{@gibbs-duhem|Gibbs-Duhem} equation; at constant temperature and pressure it reduces to a single constraint on the "
       + "slopes of \\(\\ln\\gamma_1\\) and \\(\\ln\\gamma_2\\) with composition.  The engine evaluates the "
       + "residual \\(\\varepsilon\\) of that constraint at each interior point of the set by central differences "
       + "over the neighbouring points, on their actual spacing.  The textbook equation for an isobaric set "
@@ -192,7 +192,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       { sym: "x_2", means: "liquid mole fraction of component 2, 1 - x_1", unit: "mol/mol" },
     ],
     derivation: [
-      { step: "The molar Gibbs energy of the mixture at fixed T and P changes only through composition, and g^E/RT is a sum of the partial properties",
+      { step: "The molar {@gibbs-energy|Gibbs energy} of the mixture at fixed T and P changes only through composition, and g^E/RT is a sum of the partial properties",
         eq: String.raw`\frac{g^{E}}{R\,T} = x_1 \ln\gamma_1 + x_2 \ln\gamma_2` },
       { step: "Differentiating with respect to x_1 at constant T and P (x_2 = 1 - x_1)",
         eq: String.raw`\frac{\mathrm{d}}{\mathrm{d}x_1}\frac{g^{E}}{R\,T} = \ln\gamma_1 - \ln\gamma_2 + x_1\frac{\mathrm{d}\ln\gamma_1}{\mathrm{d}x_1} + x_2\frac{\mathrm{d}\ln\gamma_2}{\mathrm{d}x_1}` },

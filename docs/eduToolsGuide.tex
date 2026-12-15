@@ -475,6 +475,20 @@ Absorption and extraction is read as one family of four chapters, in the order o
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
+\subsection*{Gibbs energy and chemical potential \quad(\code{tool=gibbs-chemical-potential})}\label{sec:edu-gibbs-chemical-potential}
+The last chapter of the trunk of the branch \emph{Thermodynamics}, written as a handbook chapter.  It founds, before any model of a mixture,
+the Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as its change per mole added, the
+partial molar property and the sum over components, the Gibbs--Duhem relation, and the criterion of equilibrium for phases and for a
+reaction.  Three live runs stand under it: water on its saturation line at 450~K (\code{refEoS02\_water\_saturation\_phases}: the liquid and
+the vapour have the same Gibbs energy and the same fugacity coefficient), the element potentials of the water-gas shift
+(\code{gibbs01\_water\_gas\_shift}: the chemical potential of each species as the page's declared sum over its atoms, and the stoichiometric
+sum zero), and the liquid pair of water and 1-butanol (\code{binary04\_tangent\_plane\_water\_nbutanol}, the case of \emph{How many
+phases?}: the activities equal in the two liquids, and the Gibbs--Duhem terms of the engine's own table).  The common tangent is not
+rederived; the chapter links the one that treats it.  The limits say that the engine does not print the fugacity of a component of a
+mixture and that the potentials of the reacting gas carry the engine's element datum.  Three open problems on new states close the chapter,
+each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:chemical-potential}.
+\declaredanchor{sec:chemical-potential}
+
 \subsection*{Process formulation \quad(\code{tool=process-formulation})}\label{sec:edu-process-formulation}
 The entry chapter of the branch \emph{Process formulation and balances}, written as a handbook chapter.  It starts before any equation, at
 a drawing: a closed boundary round one tank with two feeds and one outlet, and the three streams that cross it, each fixed by the flow of

@@ -130,7 +130,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     title: "Self-tests of the run",
     body: "Each run of Bromley and Meissner prints deviations that the engine measures on "
       + "itself, always on the same three salts at fixed ionic strengths, whatever salt the run is about: the mean activity coefficient against Bromley's equation (4), the osmotic coefficient against his equation (5), the "
-      + "Gibbs-Duhem relation between activity coefficient and osmotic coefficient by finite "
+      + "{@gibbs-duhem|Gibbs-Duhem} relation between activity coefficient and osmotic coefficient by finite "
       + "difference, and for Meissner the split of the per-ion coefficients against the "
       + "reduced curve. They prove that the code evaluates the equations it states and that "
       + "its two outputs are consistent with each other. They do not prove that the equations "

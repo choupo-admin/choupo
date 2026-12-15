@@ -138,7 +138,7 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       stepTitle: "Temperature dependence of the equilibrium constant",
       body: "Kirchhoff's relation gives the change of the reaction enthalpy with "
         + "temperature.  The Gibbs–Helmholtz relation connects the reaction enthalpy "
-        + "to the change of the reaction Gibbs energy over T with temperature, "
+        + "to the change of the reaction {@gibbs-energy|Gibbs energy} over T with temperature, "
         + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into {@vant-hoff-equation|van 't Hoff}'s relation for the {@equilibrium-constant|equilibrium "
         + "constant}.  The chain has three links:",
       chain: String.raw`\Delta_r c_p^\circ

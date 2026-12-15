@@ -58,10 +58,10 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient and excess Gibbs energy",
-    body: "The {@activity-coefficient|activity coefficients} of a mixture are the partial molar properties of one function, the "
+    body: "The {@activity-coefficient|activity coefficients} of a mixture are the {@partial-molar-property|partial molar properties} of one function, the "
       + "molar excess Gibbs energy \\(g^E\\) (J/mol): a model of the liquid is an expression for "
       + "\\(g^E(T, x)\\), and its \\(\\gamma_i\\) follow by differentiation, which makes them satisfy the "
-      + "Gibbs-Duhem equation \\(\\sum_i x_i\\,d\\ln\\gamma_i = 0\\) at constant temperature and pressure.  In "
+      + "{@gibbs-duhem|Gibbs-Duhem} equation \\(\\sum_i x_i\\,d\\ln\\gamma_i = 0\\) at constant temperature and pressure.  In "
       + "the three models of this chapter \\(g^E\\) depends on temperature and composition only; the pressure "
       + "of the state is declared and leaves \\(\\gamma_i\\) unchanged.  The engine publishes \\(\\gamma_i\\) as "
       + "the property gamma_<component> of its property operations; each curve of the figure is one "

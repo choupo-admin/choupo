@@ -81,8 +81,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "miscibility gap exactly when its curve at that \\(T\\) and \\(P\\) is not convex over the "
       + "whole range.  The engine evaluates the relation below at the interior nodes "
       + "\\(x_1 = k/n\\) of a uniform grid (PropertyScanBinary.cpp); the end points are excluded "
-      + "because \\(\\ln x_i\\) diverges there.  Validity: a liquid at low pressure, where the Gibbs "
-      + "energy is independent of \\(P\\) and the standard state of each component is the pure liquid "
+      + "because \\(\\ln x_i\\) diverges there.  Validity: a liquid at low pressure, where the {@gibbs-energy|Gibbs "
+      + "energy} is independent of \\(P\\) and the standard state of each component is the pure liquid "
       + "at \\(T\\); the activity coefficients are those of the case's model ({@uniquac|UNIQUAC}) and parameter set, and "
       + "the accuracy of the curve is that of the set.",
     formula: String.raw`\frac{g_\mathrm{mix}}{RT} = x_1 \ln a_1 + x_2 \ln a_2 \qquad a_i = x_i\,\gamma_i`,
@@ -140,9 +140,9 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { sym: "g_{x''}", means: "The tangent to g drawn at the composition x''.", unit: "-" },
     ],
     derivation: [
-      { step: "For a binary the Gibbs-Duhem relation x_1 d ln a_1 + x_2 d ln a_2 = 0 makes the slope of g the difference of the two log-activities.",
+      { step: "For a binary the {@gibbs-duhem|Gibbs-Duhem} relation x_1 d ln a_1 + x_2 d ln a_2 = 0 makes the slope of g the difference of the two log-activities.",
         eq: String.raw`\frac{\mathrm{d}g}{\mathrm{d}x_1} = \ln a_1 - \ln a_2` },
-      { step: "The tangent to g at a composition z therefore cuts the axis x_1 = 0 at ln a_2(z) and the axis x_1 = 1 at ln a_1(z): its intercepts are the chemical potentials of the two components, over RT, relative to the pure liquids.",
+      { step: "The tangent to g at a composition z therefore cuts the axis x_1 = 0 at ln a_2(z) and the axis x_1 = 1 at ln a_1(z): its intercepts are the {@chemical-potential|chemical potentials} of the two components, over RT, relative to the pure liquids.",
         eq: String.raw`g_z(x_1) = \ln a_2(z) + \bigl[\ln a_1(z) - \ln a_2(z)\bigr]\,x_1` },
       { step: "Two compositions share one tangent when both intercepts agree: the common tangent is the statement of equal activities of each component in the two liquids.",
         eq: String.raw`g_{x'}(x_1) = g_{x''}(x_1)` },

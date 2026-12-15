@@ -93,8 +93,8 @@ export const EP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Unknowns of the element-potential method",
-    body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimises the Gibbs "
-      + "energy under the {@element-balance|atom balances} (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
+    body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimises the {@gibbs-energy|Gibbs "
+      + "energy} under the {@element-balance|atom balances} (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
       + "to each element balance turns the condition on every species into a statement about the multipliers, and "
       + "that statement can be solved for the amount of the species.  The engine therefore moves the multipliers "
       + "and \\(\\ln N\\), never the amounts: the water-gas shift reactor of the figure carries four species over "
@@ -105,7 +105,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "has still to achieve is that the atoms balance and that \\(N\\) is the true total.",
     derivation: [
       { step: "The function made stationary is the Gibbs energy of the gas minus a multiple of each atom "
-          + "balance, with the ideal-gas chemical potential of species i.",
+          + "balance, with the ideal-gas {@chemical-potential|chemical potential} of species i.",
         eq: String.raw`\Phi = \sum_i n_i \mu_i - \sum_k \lambda_k\left(\sum_i A_{ki}\,n_i - b_k\right), \qquad \mu_i = g^\circ_i + RT\ln\frac{n_i\,P}{N\,P^\circ}` },
       { step: "Setting the derivative with respect to each amount to zero, and using that the derivative of the "
           + "mixture's Gibbs energy with respect to n_i is \\(\\mu_i\\) (Gibbs-Duhem), gives the chemical "
