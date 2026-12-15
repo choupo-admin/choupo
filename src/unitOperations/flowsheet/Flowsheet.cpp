@@ -1686,7 +1686,8 @@ void runUnit(const DictPtr&                                          udict,
     }
 
     // Capture KPIs declared by this unit op (empty if it didn't override kpis()).
-    unitKpis[uname] = unit->kpis();  unitKpiUnits[uname] = unit->kpiUnits();  unitHeadlines[uname] = unit->headline();   // C736 S1a  recordClosureVariables(unitClosures, uname, *unit);   // C174
+    unitKpis[uname] = unit->kpis();  unitKpiUnits[uname] = unit->kpiUnits();  unitHeadlines[uname] = unit->headline();   // C736 S1a
+    recordClosureVariables(unitClosures, uname, *unit);   // C174
 
     // Convergence history (per-iteration residuals).  Empty for algebraic
     // units; pushed by iterative ones via UnitOperation::recordResidual.
