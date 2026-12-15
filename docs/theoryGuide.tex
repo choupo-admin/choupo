@@ -46185,7 +46185,58 @@ system; $\rho$ is measured, not bounded a priori, and a column whose
 efficiencies depend strongly on the flood approach near flood may need the
 relaxation or be refused.  No measured column at finite reflux with these trays
 is in hand: the case is a witness of the loop, and the Yanagi anchors stay on
-total reflux.  The extension to a pseudo-binary liquid diffusivity is not built.
+total reflux.  A mixture of more than two components is read on a pseudo-binary of two declared keys
+(Section~\ref{sec:tray-efficiency-pseudobinary}).
+
+\subsubsection{More than two components: the pseudo-binary of two keys}\label{sec:tray-efficiency-pseudobinary}
+
+The correlations of Section~\ref{sec:tray-efficiency} are binary: one slope, one
+vapour and one liquid diffusivity.  Under \code{model fullMESH;} a column of $n>2$
+components declares the two keys of its pseudo-binary,
+\code{efficiency \{ lightKey a; heavyKey b; \}} (or the operation's own
+\code{lightKey}/\code{heavyKey}; the two are refused if they differ, and so is a
+missing key or one the column does not carry), and has \emph{one} $E_{MV}$ per
+tray.  This is the reading of Klemola and Ilme \cite{Klemola1996}, p.~4580,
+Eqs.~(1)--(2) and steps~1--6: the pseudo-binary compositions
+$Y = y_a/(y_a+y_b)$, $X = x_a/(x_a+x_b)$ and one apparent Murphree efficiency per
+tray used in the rigorous column.  Their Figs.~6--7 show that the component
+efficiencies of a multicomponent column differ and oscillate from tray to tray;
+one value per tray is therefore the efficiency \emph{of the pair}, not of every
+component.  The route through the binary transfer-unit matrices of Taylor and
+Kooijman (Mass Transfer in Distillation, 2014; p.~135, Eqs.~3.150--3.153) needs a matrix
+mixing model and a Maxwell--Stefan liquid side and is not taken.
+
+What the kernel reads, per tray, with $S = x_a + x_b$ and $X = x_a/S$:
+\begin{center}
+\begin{tabular}{ll}
+quantity & pseudo-binary ($n>2$); the binary path is unchanged ($n=2$)\\\hline
+slope $m$ & $dY^{*}/dX$ at the tray's \emph{own} non-key liquid held fixed:
+$x_a = XS$, $x_b=(1-X)S$, $Y^{*}=y^{*}_a/(y^{*}_a+y^{*}_b)$ at the bubble point of each\\
+gas diffusivity & $D_V(a,b)$\\
+liquid diffusivity & the package's effective $D_L$ of the liquid with \emph{only the two keys}
+non-zero, $(X,1-X)$\\
+$\rho,\mu,\sigma$, flows, $\lambda=mV/L$ & the tray's whole mixture (Klemola Eq.~4)
+\end{tabular}
+\end{center}
+The binary branch is kept literally, so every binary column keeps its bits.  The
+slope is local, not Klemola's chord between adjacent trays: that chord is taken on
+an ideal-tray simulation, where $Y=Y^*$, and on actual trays the same formula on
+the actual $Y$ would not be an equilibrium slope.  For a constant-relative-volatility curve
+the two differ by the curvature $|d^2Y^*/dX^2| = 2\alpha(\alpha-1)/(1+(\alpha-1)X)^3$,
+about $0.6$--$0.9$ for the C$_4$ pair; with $\Delta X\le0.02$ between trays the chord and
+the local slope differ by about 1\,\% in $m$, a fraction of a point in $E$.  The slope used
+is printed for every tray (and published as the profile column \code{m\_pseudoBinary}).
+
+\paragraph{Limit and check.}  With a third component at trace level the pseudo-binary
+tends to the binary: on \file{column37\_yanagi\_efficiency\_fullMESH} with toluene fed at
+$10^{-4}$, $10^{-5}$ and $10^{-6}$ of the feed (the viscosity left to the package's own
+law, since a measured value covers the binary only) the largest per-tray change in
+$E_{MV}$ is $1.1\times10^{-5}$, $1.1\times10^{-6}$ and $1.1\times10^{-7}$: it
+vanishes in proportion to the trace.  What the pseudo-binary does \emph{not} give is a
+per-component efficiency: the other components ride on the pair's $E$, which is the
+approximation Klemola and Ilme themselves state.  Total reflux stays binary (its report
+is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
+
 
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
