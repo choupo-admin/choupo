@@ -212,7 +212,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "from fGamma and bGammaSingleSalt of src/thermo/electrolyte/PitzerForm.H; the "
       + "parameters are read from data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat. "
       + "Of the catalogue's 177 Pitzer pair records, 15 carry a temperature dependence; "
-      + "the other 162 hold parameters at 25 °C only (the Temperature limit below).",
+      + "the other 162 hold parameters at 25 °C only (the chapter \"Temperature\" of this section).",
   },
   {
     n: 4,
@@ -318,7 +318,9 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "(pitzerHMW); a single salt in water calls for Davies where the ionic "
       + "strength stays below about 0.1 mol/kg and for Pitzer above it. The "
       + "threshold is the deviation of Davies on the measured tables, shown "
-      + "beside the selection.",
+      + "beside the selection. How far two models disagree on a given solution, "
+      + "and where that disagreement is an honest error bar, is the last chapter "
+      + "of this section, \"Two models side by side\".",
     note: "In the engine: the declarations are activityModel edwardsPitzer, eNRTL, "
       + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter on "
       + "salt mixtures, the acid-gas route in the sour-water chapter.",
@@ -344,18 +346,12 @@ export const EM_LIMITS: readonly LessonLimit[] = [
   {
     id: "25C",
     title: "Temperature",
-    body: "The tables, the runs and the comparison on this page are at 298.15 K. "
-      + "Away from 25 °C the models are not equally prepared. Of the "
-      + "catalogue's 177 Pitzer pair records, 15 carry a temperature "
-      + "dependence (slopes of beta and Cphi in T, or a series in temperature, "
-      + "each record naming the range of its source); the other 162 hold their "
-      + "parameters at 25 °C only. The single-salt eNRTL scales its two "
-      + "energies as tau(25 °C) x 298.15/T and nothing else, which is the "
-      + "engine's own simplification and not the form of Chen and Evans "
-      + "(1986, eq 45). Bromley's B carries a temperature function and is "
-      + "held to measured activity coefficients of KCl at 40, 60 and 80 °C "
-      + "(case bromley_kcl_temperature_anchor, a 6 % band); the eNRTL and the "
-      + "25 °C Pitzer pairs are not tested here away from 25 °C.",
+    body: "The tables, the runs and the comparison on this page are at 298.15 K, "
+      + "and nothing here says how a model behaves away from it. Where a "
+      + "temperature dependence comes from, which records carry one, and what "
+      + "happens outside it, is the question of the chapter \"Temperature\" "
+      + "of this section, with the counts of the catalogue and a model held "
+      + "to measured KCl at 40, 60 and 80 °C.",
   },
   {
     id: "in-sample",
