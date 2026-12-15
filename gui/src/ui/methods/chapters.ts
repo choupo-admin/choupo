@@ -164,6 +164,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "where-is-the-product-hot": "example-5-temperature-of-the-solid-through-the-two-periods",
   },
   psychro: {
+    // 2026-12-15 (C720 F2): the section named after the concept now names what it is about.
+    "dew-point": "dew-point-of-humid-air",
     // 2026-12-06 (C535, the handbook pilot): the five steps and the blocks of the
     // prediction-first page became sections named by their quantity.
     "every-point-is-a-state-of-moist-gas": "humidity-ratio",
@@ -341,6 +343,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "which-way-does-it-fail-and-who-is-hurt": "fail-position-on-loss-of-actuator-air",
   },
   "gas-line": {
+    // 2026-12-15 (C720 F2): the section named after the concept now names what it adds.
+    "friction-factor": "friction-factor-along-a-gas-line",
     // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
     "a-gas-speeds-up-as-it-loses-pressure": "isothermal-flow",
     "check-your-understanding": "problems",

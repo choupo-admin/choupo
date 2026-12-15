@@ -164,7 +164,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
   },
   {
     n: 4,
-    title: "Dew point",
+    title: "Dew point of humid air",
     body: "The dew point \\(T_\\mathrm{dp}\\) is the temperature at which the gas becomes saturated "
       + "when it is cooled at constant total pressure and constant \\(Y\\), that is at constant "
       + "\\(p_v\\).  On the chart it is the abscissa of the point where the horizontal line through "

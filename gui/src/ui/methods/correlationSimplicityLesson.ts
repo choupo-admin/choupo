@@ -229,7 +229,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
     body: "Below Re of about 2300, a convention whose history is the last section, "
       + "the flow is laminar and the momentum equation can be solved exactly for a "
       + "straight pipe (the Hagen-Poiseuille profile).  The result is "
-      + "\\(f=64/\\mathrm{Re}\\): the roughness has vanished from the problem, and the "
+      + "the {@friction-factor|friction factor} \\(f=64/\\mathrm{Re}\\): the roughness has vanished from the problem, and the "
       + "Reynolds number enters as a single power, minus one.  On the logarithmic "
       + "plane this is a straight line of slope \\(-1\\), and the local slope in "
       + "Example 5 is \\(-1\\) to the last digit on every laminar point, because the "

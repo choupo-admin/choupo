@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 62,
-  "linkCount": 446,
+  "linkCount": 451,
   "chapterCount": 114,
   "concepts": [
     {
@@ -1079,7 +1079,7 @@
         },
         {
           "tool": "merkel",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "why-did-it-not-dry",
@@ -1631,7 +1631,7 @@
         },
         {
           "tool": "drying",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -2524,7 +2524,7 @@
       "linkedFrom": [
         {
           "tool": "pump-system",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "control-valve",
@@ -2536,11 +2536,11 @@
         },
         {
           "tool": "correlation-simplicity",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "gas-line",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -3829,6 +3829,10 @@
           "in": "System curve"
         },
         {
+          "concept": "friction-factor",
+          "in": "Friction factor and fittings"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Friction factor and fittings"
         },
@@ -4054,6 +4058,10 @@
           "in": "Non-uniqueness of the groups"
         },
         {
+          "concept": "friction-factor",
+          "in": "Laminar flow: a group drops out, the other enters as a power"
+        },
+        {
           "concept": "nusselt-number",
           "in": "The boundary layer slaved to the outer flow"
         },
@@ -4130,6 +4138,10 @@
         {
           "concept": "wet-bulb-temperature",
           "in": "The Merkel diagram"
+        },
+        {
+          "concept": "wet-bulb-temperature",
+          "in": "Wet-bulb temperature of the inlet air"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -4633,6 +4645,10 @@
         {
           "concept": "sherwood-number",
           "in": "Declared gas-film coefficient k_Y"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "Wet-bulb temperature at Lewis factor one"
         }
       ]
     },
@@ -5220,8 +5236,12 @@
           "in": "Isothermal flow"
         },
         {
+          "concept": "friction-factor",
+          "in": "Friction factor along a gas line"
+        },
+        {
           "concept": "reynolds-number",
-          "in": "Friction factor"
+          "in": "Friction factor along a gas line"
         },
         {
           "concept": "mach-number",

@@ -481,9 +481,8 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
     body: "The engine solves the balance Y_sat(T_wb) − Y = (c_c + Y c_v)(T − T_wb)/λ for T_wb by "
       + "bisection at Lewis = 1 and publishes it as the T_wb KPI; the flux is then formed on the "
       + "mass-transfer side alone.  The heat and mass statements are the same one only because "
-      + "Lewis = 1 is assumed (the Lewis number is the ratio of the thermal to the mass diffusivity "
-      + "of the gas; for air and water it is about 0.85 to 0.9, a close assumption, not an exact "
-      + "one).  The bracket of the bisection starts at 273.65 K: a gas whose wet bulb would lie at or "
+      + "Lewis = 1 is assumed (for air and water the {@lewis-number|Lewis number} is about 0.85 to 0.9, "
+      + "a close assumption, not an exact one).  The bracket of the bisection starts at 273.65 K: a gas whose wet bulb would lie at or "
       + "below freezing is outside this psychrometry.  And k_Y is declared sample and equipment data, "
       + "not a correlation: this model does not predict a transfer coefficient from the state of the "
       + "gas.",

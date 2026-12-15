@@ -132,27 +132,16 @@ v &= \frac{Q}{A}
   {
     n: 3,
     title: "Friction factor and fittings",
-    body: "The friction factor is a function of the {@reynolds-number|Reynolds number} and the relative roughness.  The pipe "
-      + "unit takes it from the correlation the case declares; the case of the figure declares Churchill's, "
-      + "one explicit expression for every Reynolds number and roughness, which contains the laminar law "
-      + "\\(f = 64/\\mathrm{Re}\\) as its limit at low Reynolds number and a turbulent rough-pipe form at "
-      + "high.  In turbulent flow \\(f\\) decreases slowly as the flow increases, so the distributed "
+    body: "The {@friction-factor|friction factor} is a function of the {@reynolds-number|Reynolds number} and the relative roughness.  The pipe "
+      + "unit takes it from the correlation the case declares; the case of the figure declares Churchill's.  "
+      + "In turbulent flow \\(f\\) decreases slowly as the flow increases, so the distributed "
       + "friction grows with an exponent somewhat below 2, while the fittings term, whose coefficients are "
       + "constants, is proportional to \\(\\rho v^2\\).  The viscosity comes from the case's property "
       + "dictionary; a pipe without a liquid viscosity is refused, because the Reynolds number needs it.",
-    formula: String.raw`\begin{aligned}
-\mathrm{Re} &= \frac{\rho\, v\, D}{\mu}\\[4pt]
-f &= 8\left[\left(\frac{8}{\mathrm{Re}}\right)^{12} + \frac{1}{(a + b)^{3/2}}\right]^{1/12}\\[4pt]
-a &= \left\{-2.457\,\ln\!\left[\left(\frac{7}{\mathrm{Re}}\right)^{0.9} + 0.27\,\frac{\varepsilon}{D}\right]\right\}^{16},
-\qquad b = \left(\frac{37530}{\mathrm{Re}}\right)^{16}
-\end{aligned}`,
+    formula: String.raw`\mathrm{Re} = \frac{\rho\, v\, D}{\mu}`,
     where: [
       { sym: "\\mathrm{Re}", means: "Reynolds number of the pipe flow.", unit: "dimensionless" },
       { sym: "\\mu", means: "Dynamic viscosity of the liquid at the pipe inlet state.", unit: "Pa·s" },
-      { sym: "a", means: "Turbulent group of Churchill's expression.", unit: "dimensionless" },
-      { sym: "b", means: "Transition group of Churchill's expression.", unit: "dimensionless" },
-      { sym: "\\varepsilon", means: "Absolute roughness of the pipe wall, declared with the geometry.",
-        unit: "m" },
     ],
     note: "The engine classifies the flow as laminar below Re = 2300 and turbulent from 4000.  Between "
       + "the two the regime is not set by the Reynolds number, and the run announces that the friction "

@@ -130,9 +130,8 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
     n: 3,
     title: "Wet-bulb temperature of the inlet air",
     body: "Two temperatures are defined for a humid gas and they are not the same quantity.  The "
-      + "wet-bulb temperature is the steady temperature of a small wetted surface in a large stream "
-      + "of the gas, where the heat transferred to the surface equals the latent heat of the vapour "
-      + "leaving it; it depends on the ratio of the heat-transfer to the {@mass-transfer-coefficient|mass-transfer coefficient}.  "
+      + "{@wet-bulb-temperature|wet-bulb temperature} depends on the ratio of the heat-transfer to the "
+      + "{@mass-transfer-coefficient|mass-transfer coefficient}.  "
       + "The adiabatic-saturation temperature is the temperature the gas reaches when it is brought "
       + "to saturation adiabatically by liquid supplied at that temperature; it is a thermodynamic "
       + "property of the state.  For air and water the two nearly coincide, because the Lewis factor "
