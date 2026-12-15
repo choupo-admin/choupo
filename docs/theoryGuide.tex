@@ -46283,6 +46283,41 @@ the phase-contact area, which depends on the flow regime).  Neither is measured 
 spread of two published correlations on one bed, not an error of either.  Both are in-sample for their own
 data; the witnesses pin what the engine prints.
 
+\subsubsection{Packing correlations against measured data: what can be compared}
+\label{sec:packing-anchor}
+The packing correlations of this chapter are held against their own fits
+(Billet--Schultes, Onda's Table~1: sections~\ref{sec:billetSchultes} and
+\ref{sec:packing-onda}) and against no measurement. The one measured set
+in hand with tabulated numbers on a packing the engine carries is that of
+Valenz, Rejl, \v{S}\'{\i}ma and Linek (Ind.\ Eng.\ Chem.\ Res.\ 50 (2011)
+12134): Mellapak~250Y, water at 20~$^\circ$C, $B = 2.5$--$100$~m/h. They
+measured $k_La$ by oxygen desorption, correlated as $k_La = a_1 B^{\alpha}$
+with $a_1 = 2.37\times10^{-3}$~s$^{-1}$ and $\alpha = 0.668$ (their
+Table~1, a fit of their data, $B$ in m/h), and the effective area $a$ by
+CO$_2$/NaOH chemisorption (their Table~2: 177--243~m$^{-1}$ at $0.63$~m
+of bed, $u_G = 0.5$ and $1.0$~m/s).
+
+The comparison is \emph{not possible} with any of the three models, and the
+reason is the result: Rocha--Bravo--Fair refuses a liquid with
+$\sigma \ge 0.055$~N/m (water is 0.0728; Eq.~28 of the 1993 paper is not
+implemented), Billet--Schultes' Table~2b leaves $C_L$ and $C_V$ blank for
+Mellapak~250Y (no record can carry them), and Delft needs an element
+height that Tsai et al.\ (2011, Table~2) and Rocha et al.\ (1996,
+Table~1) do not print. The record
+\texttt{Mellapak-250Y} carries what those sources print (Tsai Table~2:
+$a_p = 250$~m$^2$/m$^3$, $45^\circ$, $S = 17$~mm, $B = 24.1$~mm,
+$h = 11.9$~mm; Rocha Table~1: $F_{SE} = 0.350$, $\varepsilon = 0.95$)
+and nothing else; the record \texttt{Berl-ceramic-13} carries the
+Billet--Schultes constants $C_h$, $C_L$, $C_V$ of the 13~mm ceramic Berl
+saddle (Table~2a) without $C_S$, $C_{Fl}$, $C_{P,0}$, which are blank, so
+\texttt{model BilletSchultes;} and \texttt{model Onda;} refuse it by name.
+The gate \texttt{check\_packing\_anchor} prints the measured values beside
+the water properties of this package and fails the day a model answers
+without a deviation per point and an AAD being published. Validity: the
+measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
+effective area was measured below the loading point only. Source: Valenz
+et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2.
+
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
 stages: gas rising, liquid falling, both in plug flow, with the transferring solutes crossing two films.
