@@ -1312,4 +1312,25 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     return 0;
 }
 
+std::vector<UnitOperation::HeadlinePointer> PackedAbsorber::headline() const
+{
+    std::vector<HeadlinePointer> out;
+    std::vector<std::string> solutes;                // from the keys the solve published
+    for (const auto& kv : kpis_)
+        if (kv.first.rfind("recovery_", 0) == 0) solutes.push_back(kv.first.substr(9));
+    if (!solutes.empty())
+    {
+        const std::string& nm = solutes.front();
+        out.push_back(HeadlinePointer::ofKpi("recovery_" + nm, nm + " recovered from the gas"));
+        if (kpis_.count("H_OG_" + nm + "_m"))
+            out.push_back(HeadlinePointer::ofKpi("H_OG_" + nm + "_m", "height of a gas-phase transfer unit (" + nm + ")"));
+    }
+    if (kpis_.count("floodFraction_max"))
+        out.push_back(HeadlinePointer::ofKpi("floodFraction_max", "largest flood fraction in the bed"));
+    for (std::size_t k = 1; k < solutes.size(); ++k)
+        out.push_back(HeadlinePointer::ofKpi("recovery_" + solutes[k], solutes[k] + " recovered from the gas"));
+    if (out.size() > kMaxHeadline) out.resize(kMaxHeadline);
+    return out;
+}
+
 } // namespace Choupo
