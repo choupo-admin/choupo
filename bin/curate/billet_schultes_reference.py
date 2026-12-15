@@ -22,6 +22,17 @@ PACKINGS = {
     "PallRing-plastic-50": dict(a=111.1, e=0.919, CS=2.816, CFl=1.757, Ch=0.593, CP0=0.698, CL=1.239, CV=0.368),
     "PallRing-plastic-25": dict(a=225.0, e=0.887, CS=2.696, CFl=2.064, Ch=0.528, CP0=0.865, CL=0.905, CV=0.446),
     "Raschig-ceramic-25":  dict(a=190.0, e=0.680, CS=2.454, CFl=1.899, Ch=0.577, CP0=1.329, CL=1.361, CV=0.412),
+    # Table 2a/2b rows added with the Onda slice (C715 S1b); checked by the RECORD arm only, never evaluated by states()
+    "Hiflow-metal-25": dict(a=202.9, e=0.962, CS=2.918, CFl=2.177, Ch=0.799, CP0=0.689, CL=1.641, CV=0.402),
+    "Hiflow-metal-50": dict(a=92.3, e=0.977, CS=2.702, CFl=1.626, Ch=0.876, CP0=0.421, CL=1.168, CV=0.408),
+    "MontzB1-200": dict(a=200.0, e=0.979, CS=3.116, CFl=2.339, Ch=0.547, CP0=0.355, CL=0.971, CV=0.39),
+    "MontzB2-300": dict(a=300.0, e=0.93, CS=3.098, CFl=2.464, Ch=0.482, CP0=0.295, CL=1.165, CV=0.422),
+    "NORPAC-plastic-35": dict(a=141.8, e=0.944, CS=3.179, CFl=2.242, Ch=0.587, CP0=0.371, CL=0.756, CV=0.425),
+    "NORPAC-plastic-50": dict(a=86.8, e=0.947, CS=2.959, CFl=1.786, Ch=0.651, CP0=0.35, CL=1.08, CV=0.322),
+    "PallRing-metal-35": dict(a=139.4, e=0.965, CS=2.629, CFl=1.679, Ch=0.644, CP0=0.967, CL=1.012, CV=0.341),
+    "PallRing-plastic-35": dict(a=151.1, e=0.906, CS=2.654, CFl=1.742, Ch=0.718, CP0=0.927, CL=0.856, CV=0.38),
+    "RaschigSuperRing-metal-No1": dict(a=160.0, e=0.98, CS=3.491, CFl=2.2, Ch=0.75, CP0=0.5, CL=1.29, CV=0.44),
+    "RaschigSuperRing-metal-No2": dict(a=97.6, e=0.985, CS=3.326, CFl=2.096, Ch=0.72, CP0=0.464, CL=1.323, CV=0.4),
 }
 
 

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "The liquid properties of the two absorption systems of Onda et al.'s Table 1 (CO2 into carbon tetrachloride at 25 C and into methanol at 20 C) as this package returns them: density, viscosity, surface tension and the infinite-dilution diffusivity of CO2; read by bin/curate/check_onda.py to evaluate Onda's k_L correlation at the paper's own conditions";
+verbosity     2;

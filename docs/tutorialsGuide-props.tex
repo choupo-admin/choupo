@@ -8176,6 +8176,33 @@ The golden master locks every computed value at reltol 1e-4.
 \end{tutgolden}
 
 \clearpage
+\tutentry{onda01\_table1\_liquids}{tutorials/props/transport/onda01\_table1\_liquids}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{ccl4\_298K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{methanol\_293K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The liquid properties of the two absorption systems of Onda et al.'s Table 1 (CO2 into carbon tetrachloride at 25 C and into methanol at 20 C) as this package returns them: density, viscosity, surface tension and the infinite-dilution diffusivity of CO2; read by bin/curate/check\_onda.py to evaluate Onda's k\_L correlation at the paper's own conditions}
+\begin{tutgolden}
+\goldrow{diag}{ccl4\_298K}{Cp\_ig}{83.4404866819}
+\goldrow{diag}{ccl4\_298K}{D\_L\_inf\_CO2\_in\_carbonTetrachloride}{3.966e-09}
+\goldrow{diag}{ccl4\_298K}{H\_R}{0}
+\goldrow{diag}{ccl4\_298K}{H\_ig}{-95810}
+\goldrow{diag}{ccl4\_298K}{H\_real}{-95810}
+\goldrow{diag}{ccl4\_298K}{P}{100000}
+\goldrow{diag}{ccl4\_298K}{S\_R}{0}
+\goldrow{diag}{ccl4\_298K}{S\_ig}{309.91}
+\goldrow{diag}{ccl4\_298K}{S\_real}{309.91}
+\goldrow{diag}{ccl4\_298K}{T}{298.15}
+\goldrow{diag}{ccl4\_298K}{Z}{1}
+\goldrow{diag}{ccl4\_298K}{gamma}{1.11067353453}
+\goldrow{diag}{ccl4\_298K}{rho\_liquid\_kernel}{1584.24291985}
+\goldrow{diag}{ccl4\_298K}{surface\_tension}{0.025110186356}
+\goldmore{20}
+\end{tutgolden}
+
+\clearpage
 \tutentry{purelaws01\_methanol\_isopropanol\_water}{tutorials/props/transport/purelaws01\_methanol\_isopropanol\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

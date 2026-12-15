@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ratebased06_onda_pall25_c6c7  --  THE SAME BED AS ratebased05 WITH ONDA'S
+  FILMS: 25 mm metal Pall rings at total reflux, solved as rate-based
+  segments; the wetted area, k_L and k_G of Onda, Takeuchi & Okumoto, J. Chem.
+  Eng. Japan 1 (1968) 56 (`model Onda;`; DEV.md C715 S1b; Theory Guide
+  sec:packing-onda), the hydraulics of Billet & Schultes (1999).
+
+  WHAT THIS CASE IS.  ratebased05 with one word changed: the cyclohexane /
+  n-heptane pair, 1 atm at the top, a 0.5 m column with 3 m of packing, the
+  boil-up declared as an F-factor.  Onda gives no pressure drop, holdup or
+  flooding point, so those are Billet-Schultes' on the same record
+  PallRing-metal-25 (the run says so); the record adds Onda's nominal size
+  (25 mm) and the critical surface tension of steel (0.075 N/m, Bravo & Fair
+  1982; Onda 1968 names it and does not tabulate it).
+
+  WHAT IT IS NOT.  A VALIDATION: the golden pins what the engine prints.  The
+  law is held to Onda's own Table 1 by bin/curate/check_onda.py.  Compare its
+  HETP with ratebased05's: two published correlations, one bed, and no
+  measurement to say which is right.
+
+  THE TWO HETPs, same bed, same properties, run 2026-12-15: ratebased05
+  (Billet-Schultes) 0.4659 m; this case (Onda) 0.3495 m, 25 % shorter.  Onda's
+  wetted area is 0.856 of the packing's a_t here; Billet-Schultes' 0.348.
+  The gap between the two published laws is the size of the model error the
+  golden does NOT measure.
+
+  INPUTS: as ratebased05.  MEASURED: nothing.  ESTIMATED: every transport
+  property of the package.  FITTED: nothing.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        distillationColumn;
+        model       rateBased;
+
+        operation
+        {
+            P              0.5 bar;       // TOP pressure
+            condenser      { type total; }
+
+            totalReflux
+            {
+                fFactor        1.2;       // (m/s)(kg/m3)^0.5, reboiler vapour on the tower area
+                specifiedAt    reboiler;
+                composition
+                {
+                    cyclohexane  0.5;
+                    nHeptane     0.5;
+                }
+            }
+
+            packing
+            {
+                record            PallRing-metal-25;   // data/standards/assets (Billet & Schultes 1999, Table 2a)
+                model             Onda;
+                diameter          0.5 m;
+                height            3.0 m;
+                lightKey          cyclohexane;
+                segments          100;
+            }
+        }
+    }
+);

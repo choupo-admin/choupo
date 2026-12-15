@@ -704,39 +704,13 @@ int DistillationColumn::solveTotalRefluxPacked(const DictPtr& dict,
     const scalar Fspec = tr->lookupScalar("fFactor");
 
     auto pk = operDict->subDict("packing");
-    const std::string pmodel = pk->lookupWordOrDefault("model", "RochaBravoFair");
-    if (pmodel != "RochaBravoFair" && pmodel != "Delft")
-        throw std::runtime_error("DistillationColumn '" + unit + "': "
-            + registryRefusal::message("packing model", pmodel, {"RochaBravoFair", "Delft"}, "Accepted"));
-    const bool delft = (pmodel == "Delft");
-    const scalar Dcol = pk->lookupScalar("diameter", Dims::length);
-    const scalar Hbed = pk->lookupScalar("height", Dims::length);
-    PackingRBF::Geometry pg;
-    PackingDelft::Geometry dg;
-    pg.ap    = pk->lookupScalar("specificArea");
-    pg.eps   = pk->lookupScalar("voidFraction");
-    pg.theta = packingRecord::angleDegrees(*pk) * constant::pi / 180.0;
-    if (delft)
-    {
-        //  The Delft model reads the corrugation base and height and the
-        //  element height (Fair et al. 2000, Table 2); its side follows.
-        dg.ap = pg.ap; dg.eps = pg.eps; dg.alpha = pg.theta;
-        dg.b   = pk->lookupScalar("corrugationBase", Dims::length);
-        dg.h   = pk->lookupScalar("corrugationHeight", Dims::length);
-        dg.hpe = pk->lookupScalar("elementHeight", Dims::length);
-        dg.hpb = Hbed; dg.dc = Dcol;
-        dg.Omega = pk->lookupScalarOrDefault("holeFraction", 0.0);
-    }
-    else
-    {
-        pg.S     = pk->lookupScalar("corrugationSide", Dims::length);
-        const std::string surf = pk->lookupWordOrDefault("surface", "gauze");
-        if (surf != "gauze" && surf != "sheetMetal")
-            throw std::runtime_error("DistillationColumn '" + unit + "': "
-                + registryRefusal::message("packing surface", surf, {"gauze", "sheetMetal"}, "Accepted"));
-        pg.gauze = (surf == "gauze");
-        if (!pg.gauze) pg.FSE = pk->lookupScalar("surfaceEnhancement");
-    }
+    const packingRecord::PackingBlock pb = packingRecord::readBlock(
+        *pk, "DistillationColumn '" + unit + "': ", false);
+    const bool delft = pb.delft;
+    const scalar Dcol = pb.Dcol;
+    const scalar Hbed = pb.Hbed;
+    PackingRBF::Geometry pg = pb.pg;
+    PackingDelft::Geometry dg = pb.dg;
     const std::size_t lk = pk->found("lightKey") ? thermo.indexOf(pk->lookupWord("lightKey")) : 0;
     const std::size_t hk = 1 - lk;
     if (!thermo.hasLiquidViscosity())

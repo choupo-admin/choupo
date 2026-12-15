@@ -26771,6 +26771,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/transport/onda01_table1_liquids": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
    "ops": [
@@ -28098,6 +28112,25 @@
    ],
    "unitModels": [
     "BilletSchultes",
+    "rateBased"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "Onda",
     "rateBased"
    ],
    "thermo": {
@@ -35579,6 +35612,7 @@
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/mixing01_water_acetone",
+    "tutorials/props/transport/onda01_table1_liquids",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -35692,6 +35726,7 @@
     "tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar",
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
@@ -36408,6 +36443,7 @@
     "tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar",
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
@@ -37050,6 +37086,7 @@
     "tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar",
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
@@ -39582,6 +39619,7 @@
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
+    "tutorials/props/transport/onda01_table1_liquids",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -39623,6 +39661,7 @@
     "tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar",
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
@@ -41352,6 +41391,7 @@
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/mixing01_water_acetone",
+    "tutorials/props/transport/onda01_table1_liquids",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
