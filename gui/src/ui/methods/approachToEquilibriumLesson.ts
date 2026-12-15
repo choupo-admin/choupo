@@ -62,7 +62,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "unknowns are the M element potentials and the total flow, not the N species flows.  For an ideal-gas "
       + "outlet the equation of species i is ln(y_i P/P0) = Σ_j a_ji π_j − g°_i/RT, with P0 = 1 bar in the "
       + "engine.  With a real-gas package the same equation holds with g°_i/RT replaced by "
-      + "g°_i/RT + ln φ_i, the fugacity coefficients being evaluated at the outlet composition and iterated; "
+      + "g°_i/RT + ln φ_i, the {@fugacity|fugacity} coefficients being evaluated at the outlet composition and iterated; "
       + "for an ideal-gas package φ_i = 1 and one pass suffices.  The species list is the only kinetic "
       + "statement the model admits: a species that is listed is available to the minimisation, and one that "
       + "is not listed cannot form, however favourable its formation.  The element-potential construction is "
@@ -227,7 +227,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "identify what the gap is made of.  In a 200 bar ammonia converter the non-ideality is large: the "
       + "case gibbs10_ammonia_fugacity reports an ammonia mole fraction of 32.4 % with the package's SRK "
       + "fugacity coefficients and 30.0 % with an ideal-gas package, from the same minimisation.  A ΔT "
-      + "fitted with the ideal-gas package then represents the equation of state as well as the catalyst, and "
+      + "fitted with the ideal-gas package then represents the {@equation-of-state|equation of state} as well as the catalyst, and "
       + "it carries that error to another pressure.  (The 32.4 % is the recorded golden of the case; the "
       + "30.0 % was obtained by setting the case's fugacityModel to idealGas and running it.)",
   },

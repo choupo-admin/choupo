@@ -404,7 +404,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     body: "The flask balance is also a design equation.  A volume of solution contacted with "
       + "a dose of adsorbent until equilibrium ends at a state that satisfies the isotherm "
       + "and the balance.  In the plane of q against c the balance is a straight line, the "
-      + "operating line, from the initial state (c_0, q_0) with slope −V/M; its intersection "
+      + "{@operating-line|operating line}, from the initial state (c_0, q_0) with slope −V/M; its intersection "
       + "with the isotherm is the final state.  For a specified final concentration the "
       + "isotherm gives the loading there and the balance gives the dose.  The page computes "
       + "the dose on the fitted isotherm selected, after converting c and q to one basis, and "

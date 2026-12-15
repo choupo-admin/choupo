@@ -408,7 +408,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       { sym: "w_k", means: "the k-th entry of w: the weight of the k-th pivot" },
     ],
     note: "In the engine: the stability test states the tangent-plane question "
-      + "(src/solver/StabilityTest.H:39-43) and evaluates the tangent-plane distance tm "
+      + "(src/solver/StabilityTest.H:39-43) and evaluates the {@tangent-plane-distance|tangent-plane distance} tm "
       + "(src/solver/StabilityTest.cpp:133-137). The positive-definiteness of the Hessian of G rules out "
       + "only an infinitesimal split; the engine's test also asks the finite one.",
   },

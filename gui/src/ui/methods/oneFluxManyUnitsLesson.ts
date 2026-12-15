@@ -195,6 +195,10 @@ export const OFMU_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Henry's law constants",
+    defines: [
+      { id: "henry-law", name: "Henry's law",
+        terms: ["Henry's law", "Henry constant", "Henry's constant"] },
+    ],
     body: "A Henry's-law constant relates the amounts of a dissolved gas in the gas phase and in the aqueous "
       + "phase at equilibrium, at infinite dilution. Sander's compilation sorts the variants into two types: "
       + "a solubility, aqueous over gas (H), and a volatility, gas over aqueous (K_H), its inverse; "
@@ -208,7 +212,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "records store p/x in Pa under the name H_xp (data/standards/parameters/Henry/README.md); in Sander's "
       + "notation that quantity is K_H^px, and Sander's own H^xp is its inverse, x/p. The engine reads the "
       + "stored value as a pressure and carries it in temperature with {@vant-hoff-equation|van 't Hoff}'s form "
-      + "(src/thermo/henrysLaw/HenrysLaw.cpp), and divides it by the total pressure to obtain the K-value of "
+      + "(src/thermo/henrysLaw/HenrysLaw.cpp), and divides it by the total pressure to obtain the {@k-value|K-value} of "
       + "the solute (src/thermo/ThermoPackage.cpp). The converter is preset to Sander's value for oxygen and "
       + "sets it beside the engine's oxygen record.",
     derivation: [
@@ -446,7 +450,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{1}{N_\mathrm{OG}} = \frac{1}{N_G} + \frac{m\,G/L}{N_L}, \qquad E_\mathrm{OG} = 1 - \exp(-N_\mathrm{OG})` },
       { step: "Cooling tower (src/unitOperations/heatTransfer/CoolingTower.cpp): Merkel's enthalpy driving force, "
           + "with a Lewis number of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
-          + "intervals along the operating line of the air:",
+          + "intervals along the {@operating-line|operating line} of the air:",
         eq: String.raw`\mathrm{Me} = \frac{K_h\,a\,V_p}{L_w} = c_{pL}\int_{T_\mathrm{out}}^{T_\mathrm{in}} \frac{\mathrm{d}T_w}{h^{*}(T_w) - h(T_w)}` },
       { step: "Spiral-wound membrane, solution-diffusion "
           + "(src/unitOperations/membrane/transport/SolutionDiffusion.cpp): water on a pressure driving force, "

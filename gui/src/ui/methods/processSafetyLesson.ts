@@ -363,7 +363,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "temperature, usually measured by differential scanning calorimetry "
       + "(DSC) and adiabatic calorimetry (ARC), through an approximation of "
       + "the form below.  In this chapter the MTT is the engine's: the "
-      + "bubble point of the reactor contents at the failure instant, "
+      + "{@bubble-point|bubble point} of the reactor contents at the failure instant, "
       + "computed at the reactor's pressure, 1.013 bar.  The lowest normal "
       + "boiling point among the components is offered beside it as a cruder "
       + "proxy: a number of the right size, not the boiling point of the "
@@ -410,7 +410,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "of reaction, the rate constants) is an author-set assumption, "
       + "chosen to make the quantities of the chapter visible and coherent "
       + "by construction: each boiling point and latent heat follows from "
-      + "its own vapour-pressure equation, the heat of reaction (-60 kJ per "
+      + "its own {@vapour-pressure|vapour-pressure} equation, the heat of reaction (-60 kJ per "
       + "mol of B) follows from the records' own formation data and does "
       + "not change with temperature, and mass is conserved.  An earlier "
       + "version ran a real esterification, one of whose records priced the "
@@ -423,8 +423,8 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "temperatures above the MTT are the hypothetical the methodology "
       + "defines the MTSR on, not a prediction of what a vessel does.  "
       + "T_D24 is assumed: no decomposition is modelled, so its value is an "
-      + "input.  The liquid is declared ideal (Raoult's law), so it has no "
-      + "azeotrope and its bubble point lies between the boiling points of "
+      + "input.  The liquid is declared ideal ({@raoult-law|Raoult's law}), so it has no "
+      + "{@azeotrope|azeotrope} and its bubble point lies between the boiling points of "
       + "the substances in it.  Each component's heat capacity is a "
       + "constant, while the mixture's specific heat changes with "
       + "composition: the reaction does not change it here (the product's "
@@ -647,7 +647,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
         + "own temperature and pressure", unit: "m³/h" },
       { sym: "F", means: "its molar flow", unit: "kmol/h" },
       { sym: "Z", means: "its compressibility factor at that state (the "
-        + "engine's, on the loop gas's own equation of state)", unit: "–" },
+        + "engine's, on the loop gas's own {@equation-of-state|equation of state})", unit: "–" },
       { sym: "T", means: "its temperature", unit: "K" },
       { sym: "P", means: "its pressure", unit: "Pa" },
       { sym: "Q_{50}", means: "Q of the 50 bar loop (subscripts 50 and "

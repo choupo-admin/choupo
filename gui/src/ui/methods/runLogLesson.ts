@@ -86,7 +86,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Newton trace of a unit",
     body: "Inside a unit's block the unit reports its own solve.  The isothermal flash prints its feed, "
-      + "its K-values from the vapour pressures, a phase test, and then the Rachford-Rice {@newton-method|Newton "
+      + "its {@k-value|K-values} from the vapour pressures, a phase test, and then the Rachford-Rice {@newton-method|Newton "
       + "iteration}: on each row the vapour fraction V, the residual g(V), its slope g'(V) and the "
       + "step.  The equation is derived from the component balances with K_i = y_i / x_i (Rachford "
       + "and Rice 1952; Seader, Henley and Roper, Separation Process Principles, isothermal flash "
@@ -220,12 +220,12 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "Advisory, divergence and refusal",
     body: "An advisory qualifies an answer that exists.  The run went on, and the number is the "
-      + "model's value at conditions where the model is extrapolated: a vapour pressure evaluated "
+      + "model's value at conditions where the model is extrapolated: a {@vapour-pressure|vapour pressure} evaluated "
       + "outside the range its fit declares, an enthalpy integrated beyond its data, a model beyond "
       + "its trust range.  The advisory is printed where it happens and put on the advisory log, "
       + "which is how it reaches the caveat block.  A divergence states that the answer belongs to a "
       + "different question: shortcut01 asks for a distillation and receives the "
-      + "Fenske-Underwood-Gilliland shortcut, and the block names what was requested, what was "
+      + "{@fenske-equation|Fenske}-Underwood-Gilliland shortcut, and the block names what was requested, what was "
       + "solved and why.  A refusal states that no answer exists: the engine prints ERROR: with what "
       + "is wrong, and usually the remedy, and exits with code 2.  The exit code summarises the run "
       + "and the browser prints it as the worker's \"run_case returned rc=\" line.  Code 0 is an "

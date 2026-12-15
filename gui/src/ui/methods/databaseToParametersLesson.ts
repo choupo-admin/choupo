@@ -166,7 +166,7 @@ export const DP_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "NRTL equation",
-    body: "The NRTL equation gives the activity coefficient \\(\\gamma_i\\) of component i in a liquid of mole "
+    body: "The {@nrtl|NRTL} equation gives the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component i in a liquid of mole "
       + "fractions x from two interaction terms per pair, \\(\\tau_{ij}\\) and \\(\\tau_{ji}\\), and one "
       + "non-randomness parameter \\(\\alpha_{ij} = \\alpha_{ji}\\).  The engine evaluates the multicomponent "
       + "sums with \\(\\tau_{ii} = 0\\) and \\(G_{ii} = 1\\) (src/thermo/activityCoefficient/NRTL.cpp); for two "
@@ -196,23 +196,23 @@ export const DP_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Bubble-point relation",
-    body: "A bubble point is the state at which a liquid of composition x forms its first vapour: "
+    body: "A {@bubble-point|bubble point} is the state at which a liquid of composition x forms its first vapour: "
       + "\\(\\sum_i K_i x_i = 1\\).  At a fixed pressure the unknown is the temperature; at a fixed temperature "
       + "it is the pressure.  The activity coefficients are evaluated at the measured x, which is constant "
       + "during the search, so the bubble temperature is the root of a function of one variable "
-      + "(src/unitOperations/saturation/BubblePoint.H).  The general K-value of the activity-coefficient "
+      + "(src/unitOperations/saturation/BubblePoint.H).  The general {@k-value|K-value} of the activity-coefficient "
       + "formulation is \\(K_i = \\gamma_i P_i^{\\mathrm{sat}} \\varphi_i^{\\mathrm{sat}} "
       + "\\exp[v_i^{L}(P - P_i^{\\mathrm{sat}})/RT] / (\\varphi_i^{V} P)\\).  The case of this chapter declares an "
-      + "ideal-gas vapour, and with that declaration the engine sets the saturation fugacity coefficient and "
+      + "ideal-gas vapour, and with that declaration the engine sets the saturation {@fugacity|fugacity} coefficient and "
       + "the Poynting factor to 1 with the vapour fugacity coefficient (src/thermo/ThermoPackage.cpp), which "
-      + "leaves the modified Raoult law below.  The vapour pressures are the catalogue's correlations.",
+      + "leaves the modified {@raoult-law|Raoult law} below.  The vapour pressures are the catalogue's correlations.",
     formula: String.raw`\sum_i K_i\,x_i = 1, \qquad K_i = \frac{\gamma_i(T, x)\,P_i^{\mathrm{sat}}(T)}{P}`,
     where: [
       { sym: "K_i", means: "the vapour-liquid equilibrium ratio of component i, y over x" },
       { sym: "x_i", means: "the measured liquid mole fraction of component i", unit: "mol/mol" },
       { sym: "\\gamma_i", means: "the NRTL activity coefficient of component i at T and x" },
       { sym: "x", means: "the liquid composition, the set of mole fractions" },
-      { sym: "P_i^{\\mathrm{sat}}", means: "the vapour pressure of pure component i at T", unit: "Pa" },
+      { sym: "P_i^{\\mathrm{sat}}", means: "the {@vapour-pressure|vapour pressure} of pure component i at T", unit: "Pa" },
       { sym: "P", means: "the total pressure", unit: "Pa" },
     ],
     note: `Validity: the pipeline admits pressures up to ${FIT_RULE.pMaxKPa} kPa, where the two factors set to 1 `

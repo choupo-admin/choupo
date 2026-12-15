@@ -63,6 +63,10 @@ export const TWO_ROOTS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Isotherm of a cubic equation of state",
+    defines: [
+      { id: "equation-of-state", name: "Equation of state",
+        terms: ["equation of state", "equations of state"] },
+    ],
     body: "A two-parameter cubic equation of state writes the pressure as a repulsive term "
       + "that diverges at the co-volume \\(b\\) and an attractive term in \\(a(T)\\). The engine "
       + "carries one generic form for Soave-Redlich-Kwong and Peng-Robinson "
@@ -176,8 +180,8 @@ u &= \frac{v}{b} = \frac{Z}{B},\qquad \beta = \frac{a}{b\,R\,T} = \frac{A}{B},\q
     title: "Saturation pressure of the equation of state",
     body: "Every pressure between the two spinodal pressures gives a liquid root and a "
       + "vapour root. The two phases coexist at the one pressure at which the chemical "
-      + "potential is the same on both, which for a pure fluid is the same fugacity "
-      + "coefficient on the two roots. That pressure is the vapour pressure the equation of "
+      + "potential is the same on both, which for a pure fluid is the same {@fugacity|fugacity} "
+      + "coefficient on the two roots. That pressure is the {@vapour-pressure|vapour pressure} the equation of "
       + "state itself predicts, \\(P^{\\mathrm{sat}}\\). The fugacity coefficient is the "
       + "generalised-cubic form of the engine's header (CubicEoS.H), here for one component. "
       + "Maxwell's construction is the same condition written as areas: along an isotherm "

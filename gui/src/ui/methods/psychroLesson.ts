@@ -109,7 +109,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "relation below; the second is its inverse, used by the engine when a state is given by "
       + "\\(Y\\).  The molar masses are those of the two component records, so the chart of water in "
       + "nitrogen is not the chart of water in air.  Validity: both species ideal gases.  No "
-      + "enhancement factor, fugacity coefficient or Poynting correction is applied; the error is "
+      + "enhancement factor, {@fugacity|fugacity} coefficient or Poynting correction is applied; the error is "
       + "small at ambient pressure and grows with \\(P\\).",
     formula: String.raw`\begin{aligned}
 Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]\\[4pt]
@@ -137,7 +137,7 @@ p_v &= \frac{Y\, P}{M_v / M_c + Y}
       + "saturation pressure at the same temperature.  It is a ratio of pressures, not of humidity "
       + "ratios: \\(Y/Y_\\mathrm{sat} = \\varphi\\,(P - P_\\mathrm{sat})/(P - \\varphi P_\\mathrm{sat})\\), "
       + "which is smaller than \\(\\varphi\\).  The engine takes \\(P_\\mathrm{sat}(T)\\) from the "
-      + "vapour-pressure model of the condensable's component record, the function a flash of that "
+      + "{@vapour-pressure|vapour-pressure} model of the condensable's component record, the function a flash of that "
       + "component uses, and draws each line of constant \\(\\varphi\\) as \\(Y(\\varphi, T)\\).  "
       + "Validity: the liquid is the pure condensable; a solution, or moisture bound in a solid, "
       + "is in equilibrium with a lower vapour pressure (see Limits).",

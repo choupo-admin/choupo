@@ -103,7 +103,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     ],
     derivation: [
       { step: "The pressure derivative of the enthalpy at constant temperature is a property of "
-          + "the equation of state alone:",
+          + "the {@equation-of-state|equation of state} alone:",
         eq: String.raw`\left(\frac{\partial h}{\partial P}\right)_T = v - T \left(\frac{\partial v}{\partial T}\right)_P` },
       { step: "For an ideal gas the molar volume is RT/P, the second term equals v, and the two cancel:",
         eq: String.raw`v = \frac{R T}{P} \;\Rightarrow\; v - T\,\frac{R}{P} = 0` },
@@ -259,7 +259,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
       + "second evaluates the reaction enthalpy at the reactor temperature by Kirchhoff's relation and arranges "
-      + "the sensible terms accordingly.  The 298.15 K value is correct with its sensible terms and "
+      + "the sensible terms accordingly.  The 298.15 {@k-value|K value} is correct with its sensible terms and "
       + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
       + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
       + "is worked on the reaction enthalpy chapter for ammonia synthesis.  The basis is the reaction as "
@@ -338,7 +338,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "
       + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
       + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
-      + "dimensionless and defined through activities.  For a real gas the activity is the fugacity over the "
+      + "dimensionless and defined through activities.  For a real gas the activity is the {@fugacity|fugacity} over the "
       + "standard pressure, so a K computed from standard properties does not require the real mixture to be "
       + "ideal: the fugacity coefficients carry the non-ideality, as the residual enthalpy does in the "
       + "enthalpy of a stream.",

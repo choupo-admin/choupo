@@ -524,10 +524,10 @@ export const SYNGAS_LIMITS: readonly LessonLimit[] = [
       + "equilibrium.  Char, tar, ash and slag, the devolatilisation of the fuel and the behaviour of a real "
       + "gasifier are outside the model." },
   { id: "ideal", title: "Ideal-gas thermodynamics",
-    body: "The benches use ideal-gas thermodynamics at every pressure, and no fugacity correction is applied.  "
+    body: "The benches use ideal-gas thermodynamics at every pressure, and no {@fugacity|fugacity} correction is applied.  "
       + "The size of that correction at tens of bar depends on the composition and the temperature: modest "
       + "for hot hydrogen and carbon monoxide, larger for a cooler gas rich in steam, carbon dioxide or "
-      + "methane.  It has been evaluated against no equation of state on these benches." },
+      + "methane.  It has been evaluated against no {@equation-of-state|equation of state} on these benches." },
   { id: "cleaning", title: "Gas cleaning and the adsorber model",
     body: "CO2 removal by a solvent and sulfur removal are described and not run.  The PSA is an equilibrium "
       + "shortcut: it carries no breakthrough, cycle schedule or thermal swing, and its purge can only cost "

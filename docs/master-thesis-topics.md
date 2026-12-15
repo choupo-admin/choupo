@@ -23,6 +23,16 @@ time.
 segment exists (`RateBasedSegment.cpp`), without work counters; the thesis
 completes the rate-based column and builds a crude unit with pseudo-components,
 judged against a published crude assay and plant.
+A technical note (2026-12-12, written at Vítor's request by an external
+assistant, checked by the architect on 2026-12-14) is the starting point for
+the reactive part: the film and bulk balances with face fluxes, the energy on
+one reference, where the reaction happens, Maxwell-Stefan with Gamma, the
+film condensed into the axial Newton, and two synthetic checks with exact
+solutions (both reproduced to the last digit).  Its physical dilute packed
+absorber (check A) left the thesis as C715, with the engine function of the
+reactive film (check B) that the EduTools card C714 reads.  What stays here: finite reflux on the
+segment, multicomponent Maxwell-Stefan, the numerical multi-reaction film,
+electrolytes in the film, the condensed Jacobian.
 
 **C582 — Minimum reflux of azeotropic columns** (Doherty & Malone; boundary
 value method; rectification bodies; heterogeneous columns with a decanter).

@@ -261,7 +261,7 @@ export const VAN_HEERDEN_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-a-safety-analysis",
     title: "Hazard assessment",
-    body: "Loss of coolant, loss of agitation, a blocked vent, external fire, the vapour pressure at the hot "
+    body: "Loss of coolant, loss of agitation, a blocked vent, external fire, the {@vapour-pressure|vapour pressure} at the hot "
       + "intersection, relief sizing and the path of the reactor between states are outside these axes and are "
       + "computed nowhere in this chapter.  The diagram motivates those analyses and does not replace any of them.",
   },

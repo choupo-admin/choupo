@@ -74,7 +74,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "formation data the Gibbs reactor minimises over (pureSolidPhase::reactionEquilibrium, which is "
       + "Reaction::equilibrium itself for a reaction with no pure solid).  The engine evaluates \\(K_j\\) on "
       + "the ideal-gas rung and forms \\(Q_j\\) from mole fractions and the pressure ratio \\(P/P^\\circ\\); "
-      + "with the declared fugacity model idealGas the textbook relation and the engine's coincide.  The "
+      + "with the declared {@fugacity|fugacity} model idealGas the textbook relation and the engine's coincide.  The "
       + "engine solves for the logarithms of the outlet amounts and recovers \\(\\xi\\) from them, which "
       + "changes the route to the solution and leaves the equilibrium unchanged; a species at "
       + "\\(10^{-14}\\) of the feed is resolved and not lost to a subtraction.",
@@ -279,7 +279,7 @@ export const PATHWAYS_LIMITS: readonly LessonLimit[] = [
     id: "ideal-gas-at-fifty-bar",
     title: "Ideal-gas equilibrium constants at 50 bar",
     body: "Every equilibrium constant of the declared reactor is on the ideal-gas rung, so the witness "
-      + "declares `fugacityModel idealGas` for both reactors; a real equation of state in the Gibbs reactor "
+      + "declares `fugacityModel idealGas` for both reactors; a real {@equation-of-state|equation of state} in the Gibbs reactor "
       + "alone would make the two columns answer different questions.  At 50 bar the ideal-gas treatment is "
       + "an approximation, and the case states it.",
   },

@@ -78,9 +78,14 @@ Description
     single-salt kernel uses (Pair::applyT in PitzerHMW.cpp: the declared
     linear slots or the Silvester-Pitzer 1977 eqs 30-32, a deviation that
     vanishes at 298.15 K; a pair record declaring neither keeps its 25 C
-    values).  The mixing terms theta, psi, lambda and zeta carry NO
-    temperature dependence: they are the 25 C values at every T -- the
-    deferral that remains.
+    values).  The mixing terms theta, psi, lambda and zeta are the
+    25 C `value` at every T unless their record carries a
+    `temperatureSeries ( { basis <word>; coefficient <c>; } ... )` list, the
+    pair records' deviation form: value(T) = value + sum c [phi(T) - phi(298.15)],
+    exactly `value` at 298.15 K, one implementation (PitzerTemperatureSeries.H).
+    A record with a series must declare its span in provenance.validity
+    .temperature; a pole within 5 K of it refuses.  A fit's trial theta / psi
+    replaces the whole term at every T.
 
     MIXING RECORDS MAY DECLARE THEIR EVIDENCE (C570 S1).  A theta or psi
     record may carry two OPTIONAL blocks, read here and moving no number:
@@ -179,6 +184,18 @@ public:
     // validation case (pitzer_hmw_hot_agreement, verifyGlobal).
     static double verify(int verbosity = 0,
                          const std::set<std::string>* onlyIons = nullptr);
+
+    // C696 S2a-4a: every analytic dX/dT against a Richardson central difference
+    // (h = 1 K and 0.5 K) of its own value function, at five temperatures
+    // (298.15 K among them): the three pair forms (linear slots, Silvester-
+    // Pitzer 1977, temperatureSeries; synthetic records AND every catalogue pair
+    // that carries a form, restricted to `onlyIons` like verify()), the
+    // TemperatureSeries of the mixing terms (all eight bases), the
+    // single-salt kernel's own slopes, daPhi_dT against aPhi, and dEtheta_dA
+    // against a difference in A (I = 0.5 and 3; charge pairs (1,2) and (1,3)).
+    // Returns the worst relative departure (verify() throws above 1e-5 per run, 1e-8 in the full verifyGlobal sweep).
+    static double verifyTemperatureForms(int verbosity = 0,
+                                         const std::set<std::string>* onlyIons = nullptr);
 
     // TRIAL theta / psi FOR A FIT (C570 S1): the seam through which a
     // regression prices its residual with this engine rather than with a

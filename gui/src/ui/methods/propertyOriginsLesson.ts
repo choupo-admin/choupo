@@ -88,6 +88,10 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Correlated values: vapour pressure and the acentric factor",
+    defines: [
+      { id: "vapour-pressure", name: "Vapour pressure",
+        terms: ["vapour pressure", "vapor pressure"] },
+    ],
     body: "The Antoine equation expresses the vapour pressure through three fitted coefficients, valid over the "
       + "temperature range of the data; the engine announces an evaluation outside that range.  The acentric "
       + "factor is defined from the vapour pressure of the fluid at a reduced temperature of 0.7, relative to the "
@@ -108,7 +112,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
       { sym: "T", means: "the temperature", unit: "K" },
     ],
     note: "In the engine: the Antoine form with the coefficients in bar is src/thermo/vaporPressure/Antoine.cpp. "
-      + "The definition of the acentric factor is the one used by the cubic equations of state that read it "
+      + "The definition of the acentric factor is the one used by the cubic {@equation-of-state|equations of state} that read it "
       + "(Pitzer and co-workers, 1955).",
   },
   {

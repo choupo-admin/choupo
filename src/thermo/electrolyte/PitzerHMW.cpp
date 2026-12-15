@@ -76,6 +76,34 @@ struct Pair
     std::string name;                       // "cation|anion" for advisories
     TemperatureSpan span;                   // the record's temperature validity (EL-02)
 
+    // d/dT [1/K] of the four virials at T (C696 S2a-4a).  LAZY and NOT stored in
+    // Pair (a Pair is copied per cell of the parameter table on every reset, and
+    // four extra doubles there cost 9 % of an evaluate): a caller that wants the
+    // slopes (verifyTemperatureForms, the dump, the future L^E path) asks.  The
+    // same forms as the single-salt kernel's dbeta0T_dT .. dCphiT_dT.
+    struct Slopes { double dB0 = 0.0, dB1 = 0.0, dB2 = 0.0, dCp = 0.0; };
+    Slopes slopes(double T) const
+    {
+        Slopes d;
+        if (seriesForm)
+        {
+            d.dB0 = sB0.dDelta(T); d.dB1 = sB1.dDelta(T);
+            d.dB2 = sB2.dDelta(T); d.dCp = sCp.dDelta(T);
+        }
+        else if (spForm)
+        {
+            d.dB0 = PitzerSingleSalt::spDeriv30(spB0, T);
+            d.dB1 = PitzerSingleSalt::spDeriv31(spB1, T);
+            d.dB2 = 0.0;
+            d.dCp = PitzerSingleSalt::spDeriv32(spCp, T);
+        }
+        else
+        {
+            d.dB0 = dbeta0_dT; d.dB1 = dbeta1_dT; d.dB2 = dbeta2_dT; d.dCp = dCphi_dT;
+        }
+        return d;
+    }
+
     // Shift the virials to T (mutating: applied ONCE on cache insert).
     // The formulas are the single-salt kernel's own statics -- ONE source.
     void applyT(double T)
@@ -208,6 +236,7 @@ struct MixingMeta
 {
     std::string label;                  // "theta(NH4,Na)" / "psi(NH4,Na,Cl)"
     bool        hasT = false;
+    bool        hasSeries = false;      // the record carries a temperatureSeries list (C696 S2a-2E)
     double      Tmin = 0.0, Tmax = 0.0; // [K]
     double      Imax = std::nan("");    // [mol/kg]; NaN = not declared
     std::string reviewStatus;           // "" | interim | autoPromoted | ...
@@ -232,27 +261,33 @@ static std::map<std::string, const MixingMeta*>& mixingMetaInPlay()
 }
 
 static void noteMixingMeta(const std::string& kind, const std::string& name,
-                           const DictPtr& d)
+                           const DictPtr& d, bool hasSeries)
 {
     const bool hasValidity = d->found("validity");
     const bool hasProv     = d->found("provenance");
-    if (!hasValidity && !hasProv) return;
+    if (!hasValidity && !hasProv && !hasSeries) return;
     MixingMeta m;
     std::string ions = name;
     std::replace(ions.begin(), ions.end(), '-', ',');
     m.label = kind + "(" + ions + ")";
+    m.hasSeries = hasSeries;
+    const std::string rec = "Pitzer mixing record " + kind + "/" + name + ".dat";
+    //  The span has two homes (C696 S2a-2E): the top-level `validity { Tmin; Tmax; }`
+    //  (C570) and the pair records' `provenance.validity.temperature { min; max; }`.
+    //  Both present and different refuses; one end without the other refuses.
+    bool   haveTop = false, haveProvT = false;
+    double topLo = 0.0, topHi = 0.0, provLo = 0.0, provHi = 0.0;
     if (hasValidity)
     {
         const DictPtr v = d->subDict("validity");
         if (v->found("Tmin") != v->found("Tmax"))
-            throw std::runtime_error("Pitzer mixing record " + kind + "/" + name
-                + ".dat: `validity` declares one of Tmin / Tmax without the"
-                  " other -- a temperature span has two ends");
+            throw std::runtime_error(rec + ": `validity` declares one of Tmin / Tmax"
+                " without the other -- a temperature span has two ends");
         if (v->found("Tmin"))
         {
-            m.hasT = true;
-            m.Tmin = v->lookupScalar("Tmin");
-            m.Tmax = v->lookupScalar("Tmax");
+            haveTop = true;
+            topLo = v->lookupScalar("Tmin");
+            topHi = v->lookupScalar("Tmax");
         }
         if (v->found("ionicStrengthMax"))
             m.Imax = v->lookupScalar("ionicStrengthMax");
@@ -262,7 +297,40 @@ static void noteMixingMeta(const std::string& kind, const std::string& name,
         m.provenance   = d->subDict("provenance");
         m.reviewStatus = m.provenance->lookupWordOrDefault("reviewStatus", "");
         m.reviewReason = m.provenance->lookupWordOrDefault("reviewReason", "");
+        if (m.provenance->found("validity"))
+        {
+            const DictPtr pv = m.provenance->subDict("validity");
+            if (pv->found("temperature"))
+            {
+                const DictPtr t = pv->subDict("temperature");
+                if (t->found("min") != t->found("max"))
+                    throw std::runtime_error(rec + ": provenance.validity.temperature"
+                        " declares one of min / max without the other");
+                if (t->found("min"))
+                {
+                    haveProvT = true;
+                    provLo = t->lookupScalar("min", Dims::temperature);
+                    provHi = t->lookupScalar("max", Dims::temperature);
+                }
+            }
+        }
     }
+    if (haveTop && haveProvT
+        && (std::fabs(topLo - provLo) > 1e-9 || std::fabs(topHi - provHi) > 1e-9))
+        throw std::runtime_error(rec + ": the two declared temperature spans differ ("
+            + std::to_string(topLo) + "-" + std::to_string(topHi) + " K in `validity`, "
+            + std::to_string(provLo) + "-" + std::to_string(provHi)
+            + " K in provenance.validity.temperature) -- declare it once");
+    if (haveTop || haveProvT)
+    {
+        m.hasT = true;
+        m.Tmin = haveTop ? topLo : provLo;
+        m.Tmax = haveTop ? topHi : provHi;
+    }
+    if (hasSeries && !m.hasT)
+        throw std::runtime_error(rec + ": carries a temperatureSeries but declares no"
+            " temperature span (provenance { validity { temperature { min ..; max ..; } } })"
+            " -- a function of T without the window it was fitted for is a lie");
     if (!m.hasT && std::isnan(m.Imax)
         && m.reviewStatus != "autoPromoted" && m.reviewStatus != "interim")
         return;                                    // nothing this record would ever say
@@ -331,9 +399,13 @@ static void announceMixingUse(const MixingMeta& m, double T, double I)
         msg << (outT ? " and " : "used ") << "at I = " << I
             << " mol/kg, ABOVE the ionic strength of its evidence ("
             << m.Imax << " mol/kg)";
-    msg << " -- the value is extrapolated, still used; a Pitzer mixing term carries"
-           " no temperature dependence here, so it is the record's one value at"
-           " every T and I";
+    if (m.hasSeries)
+        msg << " -- its temperature function is used beyond the window it was fitted"
+               " for, so the term is extrapolated in T (still used)";
+    else
+        msg << " -- the value is extrapolated, still used; a Pitzer mixing term"
+               " without a temperatureSeries carries no temperature dependence, so"
+               " it is the record's one value at every T and I";
     //  echoUnderTrial = false (PO-02): a state a search visited is not the answer.
     if (log.addAnnouncedOnce(key, "validity", "warning", "Pitzer " + subject,
                              msg.str(), /*echoUnderTrial=*/false))
@@ -342,12 +414,26 @@ static void announceMixingUse(const MixingMeta& m, double T, double I)
                      " result is cited.\n";
 }
 
-static double mixingFileValue(const std::string& kind, const std::string& name)
+// A mixing value as the readers return it: the record's 25 C `value` and, when
+// the record carries a `temperatureSeries ( { basis ..; coefficient ..; } ... )`
+// list, its series (pointer into the per-file cache; null for a record without
+// one and for a case-local legacy entry or a fit's trial value).  at(T) is the
+// deviation form of the pair records: exactly `v` at 298.15 K.
+struct MixVal
 {
-    static std::map<std::string, double> cache;
+    double v = std::nan("");
+    const TemperatureSeries* series = nullptr;
+    double at(double T) const { return series ? v + series->delta(T) : v; }
+    double dAt(double T) const { return series ? series->dDelta(T) : 0.0; }   // d/dT [1/K]
+};
+
+static MixVal mixingFileValue(const std::string& kind, const std::string& name)
+{
+    struct Rec { MixVal mv; TemperatureSeries ts; };
+    static std::map<std::string, Rec> cache;
     const std::string key = kind + "/" + name;
     auto it = cache.find(key);
-    if (it != cache.end()) return it->second;
+    if (it != cache.end()) return it->second.mv;
 
     // ONE resolver (sealing redesign): case-local mirrored home
     // (constant/parameters/Pitzer/<kind>/<name>.dat) -> legacy snapshot ->
@@ -358,30 +444,49 @@ static double mixingFileValue(const std::string& kind, const std::string& name)
     // silently drops a present term.
     const fs::path tp = records::resolveRecord(
         std::string("parameters/Pitzer/") + kind + "/" + name + ".dat");
-    double v = std::nan("");
+    Rec rec;
     if (!tp.empty() && fs::exists(tp))
     {
         const DictPtr& d = parsedOnceHMW(tp);
-        v = d->lookupScalar("value");
-        if (kind == "theta" || kind == "psi") noteMixingMeta(kind, name, d);
+        rec.mv.v = d->lookupScalar("value");
+        const std::string who = "Pitzer mixing record " + kind + "/" + name
+                              + ".dat temperatureSeries";
+        bool hasSeries = false;
+        if (d->found("temperatureSeries"))
+        {
+            for (const auto& t : d->lookupDictList("temperatureSeries"))
+                rec.ts.add(t->lookupWord("basis"), t->lookupScalar("coefficient"),
+                           t->found("T0"), t->found("T0") ? t->lookupScalar("T0") : 0.0,
+                           who);
+            hasSeries = !rec.ts.empty();
+        }
+        noteMixingMeta(kind, name, d, hasSeries);
+        if (hasSeries)
+        {
+            const MixingMeta& m = mixingMetaByRecord().at(kind + "/" + name);
+            //  1/(T - 263) at 264 K is not an extrapolated number: a pole in or
+            //  within 5 K of the declared span refuses, naming record and term.
+            rec.ts.guardPoles(m.Tmin, m.Tmax, who);
+        }
     }
-    cache.emplace(key, v);
-    return v;
+    auto ins = cache.emplace(key, std::move(rec)).first;
+    if (!ins->second.ts.empty()) ins->second.mv.series = &ins->second.ts;
+    return ins->second.mv;
 }
 
 // theta_ij : order-independent (a,b) like-sign lookup.  Dual leg -- case-local
 // mixing.dat list (overlay, as before) then standards per-file.  Absent -> 0.
-double readTheta(const std::string& i, const std::string& j)
+MixVal readTheta(const std::string& i, const std::string& j)
 {
     if (activeMixingOverride)                  // a fit's trial value: never memoised
     {
         double trial = 0.0;
-        if (activeMixingOverride->findTheta(i, j, trial)) return trial;
+        if (activeMixingOverride->findTheta(i, j, trial)) return MixVal{trial, nullptr};
     }
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = i + "|" + j;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -392,13 +497,13 @@ double readTheta(const std::string& i, const std::string& j)
                 if (e->lookupWord("kind") != "theta") continue;
                 const std::string a = e->lookupWord("a"), b = e->lookupWord("b");
                 if ((a == i && b == j) || (a == j && b == i))
-                    return e->lookupScalar("theta");
+                    return MixVal{e->lookupScalar("theta"), nullptr};
             }
         }
-        double v = mixingFileValue("theta", i + "-" + j);
-        if (!std::isnan(v)) { noteMixingInPlay("theta", i + "-" + j, memoKey); return v; }
+        MixVal v = mixingFileValue("theta", i + "-" + j);
+        if (!std::isnan(v.v)) { noteMixingInPlay("theta", i + "-" + j, memoKey); return v; }
         v = mixingFileValue("theta", j + "-" + i);
-        if (std::isnan(v)) return 0.0;
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
         noteMixingInPlay("theta", j + "-" + i, memoKey);
         return v;
     }();
@@ -407,18 +512,18 @@ double readTheta(const std::string& i, const std::string& j)
 }
 
 // psi_ijk : (a,b) are the like-sign pair (order-independent), c the opposite ion.
-double readPsi(const std::string& like1, const std::string& like2,
+MixVal readPsi(const std::string& like1, const std::string& like2,
                const std::string& opp)
 {
     if (activeMixingOverride)                  // a fit's trial value: never memoised
     {
         double trial = 0.0;
-        if (activeMixingOverride->findPsi(like1, like2, opp, trial)) return trial;
+        if (activeMixingOverride->findPsi(like1, like2, opp, trial)) return MixVal{trial, nullptr};
     }
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = like1 + "|" + like2 + "|" + opp;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -431,15 +536,15 @@ double readPsi(const std::string& like1, const std::string& like2,
                                   c = e->lookupWord("c");
                 if (c != opp) continue;
                 if ((a == like1 && b == like2) || (a == like2 && b == like1))
-                    return e->lookupScalar("psi");
+                    return MixVal{e->lookupScalar("psi"), nullptr};
             }
         }
         const std::string n1 = like1 + "-" + like2 + "-" + opp;
         const std::string n2 = like2 + "-" + like1 + "-" + opp;
-        double v = mixingFileValue("psi", n1);
-        if (!std::isnan(v)) { noteMixingInPlay("psi", n1, memoKey); return v; }
+        MixVal v = mixingFileValue("psi", n1);
+        if (!std::isnan(v.v)) { noteMixingInPlay("psi", n1, memoKey); return v; }
         v = mixingFileValue("psi", n2);
-        if (std::isnan(v)) return 0.0;
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
         noteMixingInPlay("psi", n2, memoKey);
         return v;
     }();
@@ -451,12 +556,12 @@ double readPsi(const std::string& like1, const std::string& like2,
 // lambda_n,ion : a neutral solute n (by species KEY, e.g. CO2aq) with one ION.
 //   Enters the neutral's ln gamma (2 sum_ion m_ion lambda) and the ion's own
 //   ln gamma (2 m_n lambda) -- the CO2-brine salting-out.  Absent -> 0.
-double readLambda(const std::string& n, const std::string& ion)
+MixVal readLambda(const std::string& n, const std::string& ion)
 {
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = n + "|" + ion;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -466,11 +571,13 @@ double readLambda(const std::string& n, const std::string& ion)
             {
                 if (e->lookupWord("kind") != "lambda") continue;
                 if (e->lookupWord("n") == n && e->lookupWord("ion") == ion)
-                    return e->lookupScalar("lambda");
+                    return MixVal{e->lookupScalar("lambda"), nullptr};
             }
         }
-        const double v = mixingFileValue("lambda", n + "-" + ion);
-        return std::isnan(v) ? 0.0 : v;
+        const MixVal v = mixingFileValue("lambda", n + "-" + ion);
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
+        noteMixingInPlay("lambda", n + "-" + ion, memoKey);
+        return v;
     }();
     memo.emplace(memoKey, memoVal);
     return memoVal;
@@ -479,13 +586,13 @@ double readLambda(const std::string& n, const std::string& ion)
 // zeta_n,c,a : the neutral-cation-anion triplet (n by key, c a cation, a an
 //   anion).  Enters the neutral's ln gamma (sum_c sum_a m_c m_a zeta) and the
 //   symmetric ion legs.  Absent -> 0.
-double readZeta(const std::string& n, const std::string& cation,
+MixVal readZeta(const std::string& n, const std::string& cation,
                 const std::string& anion)
 {
-    static std::map<std::string, double> memo;
+    static std::map<std::string, MixVal> memo;
     const std::string memoKey = n + "|" + cation + "|" + anion;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
-    const double memoVal = [&]() -> double
+    const MixVal memoVal = [&]() -> MixVal
     {
         const fs::path cl = caseElectrolytePath("mixing.dat");
         if (!cl.empty())
@@ -496,11 +603,13 @@ double readZeta(const std::string& n, const std::string& cation,
                 if (e->lookupWord("kind") != "zeta") continue;
                 if (e->lookupWord("n") == n && e->lookupWord("c") == cation
                     && e->lookupWord("a") == anion)
-                    return e->lookupScalar("zeta");
+                    return MixVal{e->lookupScalar("zeta"), nullptr};
             }
         }
-        const double v = mixingFileValue("zeta", n + "-" + cation + "-" + anion);
-        return std::isnan(v) ? 0.0 : v;
+        const MixVal v = mixingFileValue("zeta", n + "-" + cation + "-" + anion);
+        if (std::isnan(v.v)) return MixVal{0.0, nullptr};
+        noteMixingInPlay("zeta", n + "-" + cation + "-" + anion, memoKey);
+        return v;
     }();
     memo.emplace(memoKey, memoVal);
     return memoVal;
@@ -587,8 +696,25 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         std::vector<double> psi;     std::vector<char> psiSet;      // n^3   [(lo*n + hi)*n + opp]
         std::vector<double> lambda;  std::vector<char> lambdaSet;   // n*n   [neutral*n + ion]
         std::vector<double> zeta;    std::vector<char> zetaSet;     // n^3   [(neutral*n + c)*n + a]
+        // d/dT of the mixing values, parallel to the arrays above (C696 S2a-4a).
+        // Allocated on the FIRST nonzero slope only (a record with a temperatureSeries
+        // is rare), so the common reset pays four clears and nothing else; an empty
+        // array means every slope is 0.  Read by S2a-4b (L^E of the multi-ion model).
+        std::vector<double> dtheta, dpsi, dlambda, dzeta;
+        // LAZY: the slope arrays are filled only when a caller sets this (the future
+        // L^E path); the value path of every evaluate() pays nothing for them.
+        bool needSlopes = false;
+        // out of line: keeps the value path's lambdas small enough to inline
+        [[gnu::noinline]] static void putSlope(std::vector<double>& v, std::size_t size, std::size_t k, const MixVal& mv, double T)
+        {
+            const double d = mv.dAt(T);
+            if (d == 0.0) return;
+            if (v.empty()) v.assign(size, 0.0);
+            v[k] = d;
+        }
         void reset(const std::vector<std::string>& nm, double T_)
         {
+            if (needSlopes) { dtheta.clear(); dpsi.clear(); dlambda.clear(); dzeta.clear(); }
             names = nm;  T = T_;  n = nm.size();
             pair.assign(n * n, Pair());        pairSet.assign(n * n, 0);
             theta.assign(n * n, 0.0);          thetaSet.assign(n * n, 0);
@@ -633,7 +759,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (i < j ? i * nT + j : j * nT + i);
         if (!tab.thetaSet[k])
         {
-            tab.theta[k] = readTheta(st.name[i], st.name[j]);
+            const MixVal mv = readTheta(st.name[i], st.name[j]);
+            tab.theta[k] = mv.at(T);
+            if (tab.needSlopes) ParamTable::putSlope(tab.dtheta, nT * nT, k, mv, T);
             tab.thetaSet[k] = 1;
         }
         return tab.theta[k];
@@ -643,7 +771,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (l1 < l2 ? l1 * nT + l2 : l2 * nT + l1) * nT + opp;
         if (!tab.psiSet[k])
         {
-            tab.psi[k] = readPsi(st.name[l1], st.name[l2], st.name[opp]);
+            const MixVal mv = readPsi(st.name[l1], st.name[l2], st.name[opp]);
+            tab.psi[k] = mv.at(T);
+            if (tab.needSlopes) ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv, T);
             tab.psiSet[k] = 1;
         }
         return tab.psi[k];
@@ -657,7 +787,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = nu * nT + ion;
         if (!tab.lambdaSet[k])
         {
-            tab.lambda[k] = readLambda(st.name[nu], st.name[ion]);
+            const MixVal mv = readLambda(st.name[nu], st.name[ion]);
+            tab.lambda[k] = mv.at(T);
+            if (tab.needSlopes) ParamTable::putSlope(tab.dlambda, nT * nT, k, mv, T);
             tab.lambdaSet[k] = 1;
         }
         return tab.lambda[k];
@@ -667,7 +799,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (nu * nT + c) * nT + a;
         if (!tab.zetaSet[k])
         {
-            tab.zeta[k] = readZeta(st.name[nu], st.name[c], st.name[a]);
+            const MixVal mv = readZeta(st.name[nu], st.name[c], st.name[a]);
+            tab.zeta[k] = mv.at(T);
+            if (tab.needSlopes) ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv, T);
             tab.zetaSet[k] = 1;
         }
         return tab.zeta[k];
@@ -978,6 +1112,31 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         };
         walk(cats, ans);
         walk(ans, cats);
+        //  Neutral legs (C696 S2a-2E): each neutral present with each ion, and
+        //  with each cation-anion pair present.
+        for (std::size_t ni : neus)
+        {
+            if (!(st.molality[ni] > 0.0)) continue;
+            const std::string& nn = st.name[ni];
+            for (const std::vector<std::size_t>* g : {&cats, &ans})
+                for (std::size_t io : *g)
+                {
+                    if (!(st.molality[io] > 0.0)) continue;
+                    const std::string k = "lambda:" + nn + "|" + st.name[io];
+                    note(k, k);
+                }
+            for (std::size_t ci : cats)
+            {
+                if (!(st.molality[ci] > 0.0)) continue;
+                for (std::size_t ai : ans)
+                {
+                    if (!(st.molality[ai] > 0.0)) continue;
+                    const std::string k = "zeta:" + nn + "|" + st.name[ci] + "|"
+                                        + st.name[ai];
+                    note(k, k);
+                }
+            }
+        }
     }
 
     return r;
@@ -1087,9 +1246,31 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
             os << "      " << c << "-" << a
                << "  b0=" << p.beta0 << " b1=" << p.beta1;
             if (p.beta2 != 0.0) os << " b2=" << p.beta2;
-            os << " Cphi=" << p.Cphi << "\n";
+            os << " Cphi=" << p.Cphi;
+            //  The slope column (C696 S2a-4a): d/dT at THIS T [1/K], printed for a
+            //  pair whose record gives the virials any temperature dependence.
+            const Pair::Slopes q = p.slopes(st.T);
+            if (q.dB0 != 0.0 || q.dB1 != 0.0 || q.dB2 != 0.0 || q.dCp != 0.0)
+            {
+                os << "  d/dT[1/K]@" << st.T << "K: db0=" << q.dB0 << " db1=" << q.dB1;
+                if (q.dB2 != 0.0) os << " db2=" << q.dB2;
+                os << " dCphi=" << q.dCp;
+            }
+            os << "\n";
         }
     if (nBin == 0) os << "      (none tabulated -- long-range DH term only)\n";
+
+    //  A mixing term with a temperatureSeries prints its value AT T beside the
+    //  25 C record value (the function in play, not only its constant).
+    auto atT = [&](const MixVal& mv) -> std::string
+    {
+        if (!mv.series) return std::string();
+        std::ostringstream o;
+        o.precision(15);
+        o << "   [temperatureSeries: " << mv.at(st.T) << " at T = " << st.T
+          << " K, d/dT = " << mv.dAt(st.T) << " 1/K]";
+        return o.str();
+    };
 
     // ternaries: theta (like-sign mixing) + psi (triplets), non-zero only
     auto listTheta = [&](const std::vector<std::string>& g, const char* tag)
@@ -1097,10 +1278,11 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         for (std::size_t i = 0; i < g.size(); ++i)
             for (std::size_t j = i + 1; j < g.size(); ++j)
             {
-                const double th = readTheta(g[i], g[j]);
+                const MixVal mv = readTheta(g[i], g[j]);
+                const double th = mv.v;
                 if (th != 0.0)
                     os << "      theta(" << tag << ") " << g[i] << "-" << g[j]
-                       << " = " << th << "\n";
+                       << " = " << th << atT(mv) << "\n";
             }
     };
     os << "    ternary theta (theta + E_theta(I) higher-order electrostatic "
@@ -1115,11 +1297,12 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
             for (std::size_t j = i + 1; j < g.size(); ++j)
                 for (const auto& o : opp)
                 {
-                    const double ps = readPsi(g[i], g[j], o);
+                    const MixVal mv = readPsi(g[i], g[j], o);
+                    const double ps = mv.v;
                     if (ps != 0.0)
                     {
                         os << "      psi(" << tag << ") " << g[i] << "-" << g[j]
-                           << "-" << o << " = " << ps << "\n";
+                           << "-" << o << " = " << ps << atT(mv) << "\n";
                         ++nPsi;
                     }
                 }
@@ -1136,19 +1319,22 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         {
             for (const auto& c : cats)
             {
-                const double l = readLambda(n, c);
-                if (l != 0.0) { os << "      lambda " << n << "-" << c << " = " << l << "\n"; ++nNeu; }
+                const MixVal mv = readLambda(n, c);
+                const double l = mv.v;
+                if (l != 0.0) { os << "      lambda " << n << "-" << c << " = " << l << atT(mv) << "\n"; ++nNeu; }
             }
             for (const auto& a : ans)
             {
-                const double l = readLambda(n, a);
-                if (l != 0.0) { os << "      lambda " << n << "-" << a << " = " << l << "\n"; ++nNeu; }
+                const MixVal mv = readLambda(n, a);
+                const double l = mv.v;
+                if (l != 0.0) { os << "      lambda " << n << "-" << a << " = " << l << atT(mv) << "\n"; ++nNeu; }
             }
             for (const auto& c : cats)
                 for (const auto& a : ans)
                 {
-                    const double zt = readZeta(n, c, a);
-                    if (zt != 0.0) { os << "      zeta " << n << "-" << c << "-" << a << " = " << zt << "\n"; ++nNeu; }
+                    const MixVal mv = readZeta(n, c, a);
+                    const double zt = mv.v;
+                    if (zt != 0.0) { os << "      zeta " << n << "-" << c << "-" << a << " = " << zt << atT(mv) << "\n"; ++nNeu; }
                 }
         }
         if (nNeu == 0) os << "      (none non-zero for the present neutral(s))\n";
@@ -1305,6 +1491,27 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     // ---- J(x) higher-order electrostatic kernel vs the published anchors -----
     const double jDev = PitzerForm::verifyJ();
 
+    // ---- every analytic dX/dT against a difference of its own value (S2a-4a) --
+    // Two limits, one function.  A per-run call (onlyIons given: every
+    // speciation run) refuses only above 1e-5 relative: the reference is a
+    // finite difference and carries its own truncation error (1.2e-8 on the
+    // K-OH record, whose temperature form has a pole near the span), which must
+    // never refuse a user's run; a wrong analytic slope (sign, factor, a
+    // dropped term) is orders of magnitude larger.  The FULL sweep (onlyIons ==
+    // nullptr: the dedicated verifyGlobal case pitzer_hmw_hot_agreement, run by
+    // the suite) holds the tight 1e-8 limit, three Richardson levels, and
+    // prints the worst departure at verbosity 3.
+    const double slopeLimit = onlyIons ? 1.0e-5 : 1.0e-8;
+    const double slopeDev = verifyTemperatureForms(verbosity, onlyIons);
+    if (slopeDev > slopeLimit)
+    {
+        verifyTemperatureForms(3, onlyIons);      // name the worst entry before refusing
+        std::ostringstream lim; lim << slopeLimit;
+        throw std::runtime_error("PitzerHMW::verify: an analytic temperature slope departs from"
+            " a central difference of its own value by " + std::to_string(slopeDev)
+            + " (relative, limit " + lim.str() + "); see the line above");
+    }
+
     if (verbosity >= 3)
     {
         std::cout << "  [pitzer] HMW self-check:\n"
@@ -1331,6 +1538,177 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     // threshold ever tested phi.  The returned number is the larger of the
     // two relative deviations; the verbosity-3 lines above name which.
     return std::max(maxDev, maxDevPhi);
+}
+
+// ----------------------------------------------------------------------------
+// C696 S2a-4a: the analytic temperature slopes against differences of their own
+// value functions.  Richardson on two central differences:
+//   D(h) = [f(T+h) - f(T-h)]/(2h),  R = (4 D(0.5) - D(1)) / 3   (error O(h^4)).
+double PitzerHMW::verifyTemperatureForms(int verbosity, const std::set<std::string>* onlyIons)
+{
+    double worst = 0.0;
+    std::string worstName;
+    int nChecks = 0;
+    auto rel = [](double a, double fd)
+    { return std::fabs(a - fd) / std::max({std::fabs(a), std::fabs(fd), 1.0e-6}); };   // floor 1e-6 /K: below it the difference itself is roundoff-limited (eps|f|/h)
+    auto note = [&](double analytic, double fd, const std::string& what)
+    {
+        const double d = rel(analytic, fd);
+        ++nChecks;
+        if (d > worst) { worst = d; worstName = what; }
+    };
+    auto richardson = [](const auto& f, double T)
+    {
+        auto D = [&](double h) { return (f(T + h) - f(T - h)) / (2.0 * h); };
+        // h = 1, 0.5 (the contract) and 0.25: a second Richardson level, so a record
+        // with a pole near the span (K-OH) is limited by its own value, not by the
+        // O(h^4) truncation of the two-step difference (1.2e-8 there).
+        const double r1 = (4.0 * D(0.5) - D(1.0)) / 3.0;
+        const double r2 = (4.0 * D(0.25) - D(0.5)) / 3.0;
+        return (16.0 * r2 - r1) / 15.0;
+    };
+    const double Ts[5] = {298.15, 283.15, 323.15, 373.15, 473.15};
+
+    // One pair record (any form): the four slopes of Pair and, for a synthetic
+    // record, of the single-salt kernel built from the same parameters.
+    auto checkPair = [&](const Pair& base, const std::string& label, bool kernelToo)
+    {
+        Pair b = base;
+        b.span.active = false;                  // the catalogue spans are not under test
+        PitzerSingleSalt ks;
+        if (kernelToo)
+        {
+            ks.beta0 = b.beta0; ks.beta1 = b.beta1; ks.beta2 = b.beta2; ks.Cphi = b.Cphi;
+            ks.dbeta0_dT = b.dbeta0_dT; ks.dbeta1_dT = b.dbeta1_dT;
+            ks.dCphi_dT = b.dCphi_dT;   ks.dbeta2_dT = b.dbeta2_dT;
+            ks.seriesForm = b.seriesForm;
+            ks.sB0 = b.sB0; ks.sB1 = b.sB1; ks.sB2 = b.sB2; ks.sCp = b.sCp;
+            ks.spForm = b.spForm;
+            for (int i = 0; i < 5; ++i) ks.spB0[i] = b.spB0[i];
+            for (int i = 0; i < 3; ++i) ks.spB1[i] = b.spB1[i];
+            for (int i = 0; i < 4; ++i) ks.spCp[i] = b.spCp[i];
+        }
+        auto at = [&](double TT) { Pair p = b; p.applyT(TT); return p; };
+        for (double T : Ts)
+        {
+            const Pair p = at(T);
+            const Pair::Slopes ps = p.slopes(T);
+            const double fdB0 = richardson([&](double x) { return at(x).beta0; }, T);
+            const double fdB1 = richardson([&](double x) { return at(x).beta1; }, T);
+            const double fdB2 = richardson([&](double x) { return at(x).beta2; }, T);
+            const double fdCp = richardson([&](double x) { return at(x).Cphi;  }, T);
+            const std::string w = label + " T=" + std::to_string(T);
+            note(ps.dB0, fdB0, w + " dB0"); note(ps.dB1, fdB1, w + " dB1");
+            note(ps.dB2, fdB2, w + " dB2"); note(ps.dCp, fdCp, w + " dCphi");
+            if (kernelToo)
+            {
+                note(ks.dbeta0T_dT(T), richardson([&](double x) { return ks.beta0T(x); }, T), w + " kernel dB0");
+                note(ks.dbeta1T_dT(T), richardson([&](double x) { return ks.beta1T(x); }, T), w + " kernel dB1");
+                note(ks.dbeta2T_dT(T), richardson([&](double x) { return ks.beta2T(x); }, T), w + " kernel dB2");
+                note(ks.dCphiT_dT(T),  richardson([&](double x) { return ks.CphiT(x);  }, T), w + " kernel dCphi");
+                note(ks.dbeta0T_dT(T), ps.dB0, w + " kernel=HMW dB0");
+                note(ks.dCphiT_dT(T),  ps.dCp, w + " kernel=HMW dCphi");
+            }
+        }
+    };
+
+    // ---- synthetic records, one per form (poles outside every tested T) -------
+    {
+        Pair lin;  lin.found = true;
+        lin.beta0 = 0.0765; lin.beta1 = 0.2664; lin.beta2 = -1.2; lin.Cphi = 0.00127;
+        lin.dbeta0_dT = 7.1e-4; lin.dbeta1_dT = 1.3e-3; lin.dCphi_dT = -4.0e-5; lin.dbeta2_dT = 2.0e-3;
+        checkPair(lin, "linear", true);
+
+        Pair sp;   sp.found = true;
+        sp.beta0 = 0.0765; sp.beta1 = 0.2664; sp.Cphi = 0.00127;
+        sp.spForm = true;
+        const double q30[5] = {0.0, -5.0, 0.3, 1.0e-3, -2.0e-6};
+        const double q31[3] = {0.0, 2.0e-3, 1.0e-6};
+        const double q32[4] = {0.0, -1.0, 1.0e-2, 1.0e-4};
+        for (int i = 0; i < 5; ++i) sp.spB0[i] = q30[i];
+        for (int i = 0; i < 3; ++i) sp.spB1[i] = q31[i];
+        for (int i = 0; i < 4; ++i) sp.spCp[i] = q32[i];
+        checkPair(sp, "silvesterPitzer1977", true);
+
+        Pair se;   se.found = true; se.seriesForm = true;
+        se.beta0 = 0.0765; se.beta1 = 0.2664; se.beta2 = 0.3; se.Cphi = 0.00127;
+        const char* words[8] = {"T", "T2", "T3", "invT", "lnT",
+                                "invTminusT0", "invT0minusT", "lnTminusT0"};
+        TemperatureSeries* tgt[4] = {&se.sB0, &se.sB1, &se.sB2, &se.sCp};
+        for (int k = 0; k < 4; ++k)
+            for (int i = 0; i < 8; ++i)
+            {
+                const bool pole = (i >= 5);
+                // poles at 200 K (below) and 650 K (above) every tested T
+                const double T0 = (i == 6) ? 650.0 : 200.0;
+                tgt[k]->add(words[i], (0.3 + 0.1 * k) * (i % 2 ? -1.0 : 1.0)
+                            * std::pow(10.0, -2.0 * (i < 5 ? i : 2) - (i == 2 ? 3 : 0)),
+                            pole, pole ? T0 : 0.0, "verifyTemperatureForms");
+            }
+        checkPair(se, "temperatureSeries", true);
+
+        // the mixing terms use the same evaluator: one series per MixVal
+        for (int k = 0; k < 4; ++k)
+        {
+            MixVal mv; mv.v = 0.01; mv.series = tgt[k];
+            for (double T : Ts)
+                note(mv.dAt(T), richardson([&](double x) { return mv.at(x); }, T),
+                     std::string("mixing series ") + std::to_string(k) + " T=" + std::to_string(T));
+        }
+    }
+
+    // ---- every catalogue pair that carries a temperature dependence ----------
+    int nCat = 0;
+    for (const auto& ca : enumeratePitzerPairs())
+    {
+        if (onlyIons && (!onlyIons->count(ca.first) || !onlyIons->count(ca.second))) continue;
+        const Pair p = readPair(ca.first, ca.second);
+        if (!p.found) continue;
+        if (!(p.seriesForm || p.spForm || p.dbeta0_dT != 0.0 || p.dbeta1_dT != 0.0
+              || p.dCphi_dT != 0.0 || p.dbeta2_dT != 0.0)) continue;
+        checkPair(p, ca.first + "-" + ca.second, false);
+        ++nCat;
+    }
+
+    // ---- dA_phi/dT against aPhi (inside the fitted window) --------------------
+    for (double T : Ts)
+        note(PitzerForm::daPhi_dT(T), richardson([](double x) { return PitzerForm::aPhi(x); }, T),
+             "daPhi_dT T=" + std::to_string(T));
+
+    // ---- dE_theta/dA against a difference in A --------------------------------
+    {
+        const double A0 = PitzerForm::aPhi(298.15);
+        const double zs[2][2] = {{1.0, 2.0}, {1.0, 3.0}};
+        for (const auto& z : zs)
+            for (double I : {0.5, 3.0})
+            {
+                const auto d = PitzerForm::dEtheta_dA(z[0], z[1], I, A0);
+                for (int part = 0; part < 2; ++part)
+                {
+                    auto f = [&](double A)
+                    {
+                        const auto e = PitzerForm::Etheta(z[0], z[1], I, A);
+                        return part == 0 ? e.first : e.second;
+                    };
+                    auto D = [&](double h) { return (f(A0 + h) - f(A0 - h)) / (2.0 * h); };
+                    const double h1 = 1.0e-3 * A0, h2 = 0.5e-3 * A0;
+                    const double fd = (4.0 * D(h2) - D(h1)) / 3.0;
+                    note(part == 0 ? d.first : d.second, fd,
+                         "dEtheta_dA z=(" + std::to_string(static_cast<int>(z[0])) + ","
+                         + std::to_string(static_cast<int>(z[1])) + ") I=" + std::to_string(I)
+                         + (part == 0 ? " Etheta" : " Etheta'"));
+                }
+            }
+    }
+
+    if (verbosity >= 3)
+        std::cout << "  [pitzer] temperature-slope self-check: worst relative departure of "
+                     "an analytic dX/dT from a Richardson difference (h = 1, 0.5 K) = "
+                  << std::scientific << worst << std::defaultfloat << " over " << nChecks
+                  << " checks (3 synthetic forms, 4 mixing series, " << nCat
+                  << " catalogue pairs with a form, aPhi, E_theta); worst: "
+                  << worstName << "\n";
+    return worst;
 }
 
 } // namespace electrolyte

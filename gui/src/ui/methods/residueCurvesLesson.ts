@@ -113,11 +113,11 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "the liquid \\(x\\) at the pressure of the still.  The engine finds it by solving the bubble "
       + "condition for the temperature \\(T_\\mathrm{b}\\) with a bracketed {@newton-method|Newton iteration} between 200 K "
       + "and 700 K (BubblePoint::compute in src/unitOperations/saturation/BubblePoint.cpp), and then sets "
-      + "\\(y_i^{*} = K_i x_i\\).  The K-value is the activity-coefficient form of the package used here, an "
-      + "NRTL liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL pair parameters, "
-      + "\\(P_i^\\mathrm{sat}\\) from the component's vapour-pressure correlation (ThermoPackage::Kvec, "
+      + "\\(y_i^{*} = K_i x_i\\).  The {@k-value|K-value} is the {@activity-coefficient|activity-coefficient} form of the package used here, an "
+      + "{@nrtl|NRTL} liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL pair parameters, "
+      + "\\(P_i^\\mathrm{sat}\\) from the component's {@vapour-pressure|vapour-pressure} correlation (ThermoPackage::Kvec, "
       + "ThermoPackage::liquidReferenceFugacity in src/thermo/ThermoPackage.cpp; the liquid reference "
-      + "carries a saturation fugacity coefficient and a Poynting factor only where the package declares "
+      + "carries a saturation {@fugacity|fugacity} coefficient and a Poynting factor only where the package declares "
       + "a non-ideal vapour, which it does not here).  Validity: one liquid phase at every composition; "
       + "an ideal vapour, adequate at the pressures of the controls only as far as the engine's own "
       + "advisories allow.  A composition for which the iteration does not converge, or returns the "
@@ -159,7 +159,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Singular points",
     body: "A residue curve stops moving where the vapour has the composition of the liquid.  That "
-      + "happens at the three pure components and at every azeotrope, binary on an edge of the "
+      + "happens at the three pure components and at every {@azeotrope|azeotrope}, binary on an edge of the "
       + "triangle or ternary inside it.  These are the singular points, and each is one of three "
       + "kinds.  An unstable node is where curves begin: it boils lower than everything around it.  "
       + "A stable node is where curves end: it boils higher than everything around it.  A saddle boils "
@@ -229,7 +229,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "alter that.  A heavy entrainer fed near the top of the column (extractive distillation) can be "
       + "chosen so that the map is a single region: the ethanol, water and ethylene glycol map is one "
       + "region, the glycol its stable node, so no boundary blocks the split.  Whether the entrainer then "
-      + "separates the water in a column depends on the relative volatility it raises, a property "
+      + "separates the water in a column depends on the {@relative-volatility|relative volatility} it raises, a property "
       + "outside the map.  A heterogeneous entrainer splits into two liquids, and a decanter carries "
       + "the composition across the boundary along a tie line; that needs the liquid-liquid split "
       + "inside the map, which the section on the heterogeneous map computes for water, ethanol "
@@ -240,7 +240,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Single-liquid assumption",
-    body: "Every bubble point of the map is computed for one liquid.  Where the liquid would split "
+    body: "Every {@bubble-point|bubble point} of the map is computed for one liquid.  Where the liquid would split "
       + "into two, the true map differs (a heterogeneous azeotrope, a three-phase line) and the "
       + "single-liquid map is wrong there.  The chapter asks the engine's own liquid-liquid flash "
       + "(propertyScanTernary, mode lle, a package with two NRTL liquid phases), over the whole "
@@ -289,7 +289,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
           + "phase equilibrium between the three phases (equal fugacity of every component):",
         eq: String.raw`x_i = (1-\beta)\,x_i^{\mathrm{I}} + \beta\,x_i^{\mathrm{II}}, \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}` },
       { step: "The vapour fractions sum to one, which closes the problem and fixes \\(T_\\mathrm{b}\\) "
-          + "(three components, three phases, a fixed pressure: one degree of freedom, the position "
+          + "(three components, three phases, a fixed pressure: one {@degrees-of-freedom|degree of freedom}, the position "
           + "along the family of tie lines):",
         eq: String.raw`\sum_{i=1}^{3} y_i^{*} = 1` },
     ],

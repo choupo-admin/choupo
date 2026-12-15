@@ -243,7 +243,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     body: "Neither a liquid nor a solid makes the Newton larger.  The engine solves the gas alone, tests whether a "
       + "new phase would lower \\(G\\), and only then searches for the amount that forms, by a one-dimensional "
       + "bisection each step of which is a complete gas Newton.  For a liquid the test compares \\(y_iP\\) with "
-      + "\\(P^{sat}_i\\) for every species with a vapour pressure; the engine fixes the liquid amount \\(L\\), solves the "
+      + "\\(P^{sat}_i\\) for every species with a {@vapour-pressure|vapour pressure}; the engine fixes the liquid amount \\(L\\), solves the "
       + "gas on the atoms that remain, and bisects \\(L\\) until the gas is exactly saturated (Example 4).  For a solid "
       + "the pure phase has activity one and no mole fraction, so the test is the activity that the gas "
       + "potentials imply, and the bisection runs on the deposited amount between zero and the point at which "
@@ -337,7 +337,7 @@ export const EP_LIMITS: readonly LessonLimit[] = [
   {
     id: "ideal-gas",
     title: "Ideal gas",
-    body: "Every witness declares `fugacityModel idealGas`.  Under a real equation of state the engine folds "
+    body: "Every witness declares `fugacityModel idealGas`.  Under a real {@equation-of-state|equation of state} the engine folds "
       + "ln φ_i into g°/RT and repeats the Newton until φ settles; those passes are logged as `warmStartPass` "
       + "stages and are outside the tables of this chapter.",
   },

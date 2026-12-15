@@ -195,7 +195,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     note: "In the engine. equilibriumReactor (src/unitOperations/reactor/EquilibriumReactor.cpp) solves \\(\\ln Q=\\ln K\\) for the "
       + "logarithms of the amounts by a damped {@newton-method|Newton iteration}; \\(K\\) comes from Reaction::equilibrium (src/thermo/reaction/Reaction.cpp), "
       + "\\(\\exp(-\\Delta G^\\circ/RT)\\) with \\(g_i^\\circ\\) the ideal-gas Gibbs energy at 1 bar from the species' formation data and "
-      + "heat capacity. Under an equation of state the engine multiplies each \\(y_i\\) by its fugacity coefficient (the real-gas condition "
+      + "heat capacity. Under an {@equation-of-state|equation of state} the engine multiplies each \\(y_i\\) by its {@fugacity|fugacity} coefficient (the real-gas condition "
       + "of Smith, Van Ness and Abbott); the witness declares an ideal gas, so the relation above is the one evaluated. "
       + "Where the textbook differs: the hand estimate in the last derivation step holds \\(\\Delta H^\\circ\\) and \\(\\Delta S^\\circ\\) at 298.15 K and so omits "
       + "the heat-capacity term the engine carries. Validity. Single reaction, ideal gas, stoichiometric feed.",
