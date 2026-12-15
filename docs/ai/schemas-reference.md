@@ -1051,10 +1051,16 @@ Multi-stream heat exchanger: several hot and cold streams exchanging in one bloc
 
 ## `packedAbsorber`  (packedAbsorber operation)
 
-Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal, dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.
+Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal by default, or `energy adiabatic` (bed energy solved: gas, liquid and interface temperatures per cell, solvent transfer, heat of absorption emerging from the interface enthalpies); dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction in the default interface (`interface speciatedBulk` speciates the bulk liquid of each cell, isothermal, physical film on the free species); the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
+| `interface` |   | string | — | `molecularHenry` (default): the film law reads the package's Henry surface. `speciatedBulk`: the bulk liquid of every cell is speciated o… |
+| `solutes` |   | array[string] | — | With `interface speciatedBulk`: the declared volatile(s) that cross the films, by component name (one in this slice). Ignored by `molecul… |
+| `kinetics` |   | object | — | The rate constant of the film reaction CO2aq + OH- -> HCO3-: `model PohoreckiMoniuk1988; A; B (K); b { <ion> <m3/kmol>; }` with log10 k =… |
+| `filmCells` |   | number | — | Number of cells of the graded film grid of the electrolyte film (default 40). |
+| `filmGrading` |   | number | — | Exponential grading beta of the film grid, s = delta (e^(beta xi) - 1)/(e^beta - 1), refined towards the gas-liquid interface (default 4). |
+| `energy` |   | string | — | `isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solv… |
 | `packing` | ✓ | object | — | A packing record (`record`) or the geometry and constants written out. The column diameter and bed height are the case's. |
 | `limit` |   | string | — | `dilute` is the check mode; absent means none. |
 
