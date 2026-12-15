@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 62,
-  "linkCount": 449,
+  "linkCount": 448,
   "chapterCount": 114,
   "concepts": [
     {
@@ -837,10 +837,6 @@
       "key": "degrees-of-freedom-and-the-specifications",
       "title": "Degrees of freedom and the specifications",
       "linkedFrom": [
-        {
-          "tool": "thermodynamic-system",
-          "marks": 1
-        },
         {
           "tool": "mixture-equilibrium",
           "marks": 1
@@ -2732,10 +2728,6 @@
       "label": "thermodynamic-system",
       "homes": 0,
       "marks": [
-        {
-          "concept": "degrees-of-freedom",
-          "in": "State and its variables"
-        },
         {
           "concept": "equation-of-state",
           "in": "Where the subject divides"
