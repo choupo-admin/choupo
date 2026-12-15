@@ -332,6 +332,116 @@ int main(int argc, char** argv)
                     -std::log10(std::exp(lnK6a) * (1000.0 / Mw) / std::exp(lg[MEA])));
     }
 
+    // ---- H. refined convention (Hessen et al. 2010, Chem. Eng. Sci. 65, 3638; C715 E4-H) ----
+    //  Table 2 (p. 3641) MEA rows; defaults p. 3642; alphas p. 3643 (molecule-molecule 0.2 assumed).
+    {
+        auto hessen = [](ENRTLDerivative d)
+        {
+            ENRTLMixedAqueousParameters p;
+            p.species = {
+                { "water", 0, true, Mw, 3e-10 },        { "monoethanolamine", 0, true, Mmea, 3e-10 },
+                { "CO2", 0, false, 44.0095, 3e-10 },     { "MEAH", 1, false, 62.091, 3e-10 },
+                { "H3O", 1, false, 19.023, 3e-10 },      { "MEACOO", -1, false, 104.08, 3e-10 },
+                { "HCO3", -1, false, 61.017, 3e-10 },    { "CO3", -2, false, 60.009, 3e-10 },
+                { "OH", -1, false, 17.007, 3e-10 } };
+            p.derivative = d;
+            p.allocate();
+            p.setMoleculePair(W, MEA, { -0.5897, 250.6 }, { 1.998, -1030.0 }, 0.2);
+            p.setMoleculePair(W, CO2, { -2.929, 1080.0 }, { 25.34, -8429.0 }, 0.2);
+            p.setMoleculePair(MEA, CO2, { 8.22, 0.0 }, { 0.756, 181.0 }, 0.2);
+            for (int c : { MEAH, H3O })
+                for (int a : { MEACOO, HCO3, CO3, OH })
+                {
+                    p.setIonPair(W, c, a, { 8.0, 0.0 }, { -4.0, 0.0 }, 0.2);
+                    p.setIonPair(MEA, c, a, { 15.0, 0.0 }, { -8.0, 0.0 }, 0.1);
+                    p.setIonPair(CO2, c, a, { 15.0, 0.0 }, { -8.0, 0.0 }, 0.1);
+                }
+            p.setIonPair(W, MEAH, MEACOO, { 8.563, 31.08 }, { -4.350, 0.0 }, 0.2);
+            p.setIonPair(W, MEAH, HCO3, { 2.430, -4659.0 }, { -11.35, -2175.0 }, 0.2);
+            return ENRTLMixedAqueous(p);
+        };
+        const ENRTLMixedAqueous kr = hessen(ENRTLDerivative::refinedBollas2008);
+        const ENRTLMixedAqueous kc = hessen(ENRTLDerivative::chenEvans1986);
+        for (const State& st : states())
+        {
+            const double T = st.T;
+            const ENRTLSolventState s = solvent(T, NS, true);
+            std::vector<double> dN, inf, lr, lc;
+            kr.refinedPieces(T, st.n, dN, inf);
+            // H1: the refined short-range derivative against central FD of n g_NRTL (Y live).
+            std::vector<double> fd(NS);
+            const double h = 1.0e-5;
+            for (int i = 0; i < NS; ++i)
+            {
+                std::vector<double> np = st.n, nm = st.n;
+                np[i] += h; nm[i] -= h;
+                fd[i] = (kr.terms(T, np, s).nrtl - kr.terms(T, nm, s).nrtl) / (2 * h);
+            }
+            verdict(std::string("H1: refined d(n g_NRTL)/dn vs central FD, ") + st.label, maxAbs(dN, fd), 1e-8);
+            // H2: the reference is the x_w -> 1 limit: direct evaluation at delta = 1e-9.
+            {
+                double sol = 0.0;
+                for (int i = 1; i < NS; ++i) sol += st.n[i];
+                std::vector<double> nl(NS), d2, i2;
+                nl[0] = 1.0;
+                for (int i = 1; i < NS; ++i) nl[i] = 1e-9 * st.n[i] / sol;
+                kr.refinedPieces(T, nl, d2, i2);
+                double e = 0.0;
+                for (int i = 1; i < NS; ++i) e = std::max(e, std::abs(d2[i] - inf[i]));
+                verdict(std::string("H2: refined reference vs derivative at delta 1e-9, ") + st.label, e, 1e-7);
+            }
+            // H3: Euler on the refined served gamma; H4: d(nG*/RT)/dT vs central FD (refined G*).
+            kr.lnGammaServed(T, st.n, s, lr);
+            kc.lnGammaServed(T, st.n, s, lc);
+            const auto t = kr.terms(T, st.n, s);
+            double euler = 0.0;
+            for (int i = 0; i < NS; ++i) euler += st.n[i] * lr[i];
+            verdict(std::string("H3: Euler sum n_i ln gamma_i(refined) = nG*/RT (rel), ") + st.label,
+                    std::abs(euler - t.total) / std::abs(t.total), 1e-10);
+            {
+                const double hT = 1.0e-3;
+                const double fdT = (kr.nGstarRT(T + hT, st.n, solvent(T + hT, NS, true))
+                                    - kr.nGstarRT(T - hT, st.n, solvent(T - hT, NS, true))) / (2 * hT);
+                verdict(std::string("H4: refined d(nG*/RT)/dT vs central FD, ") + st.label,
+                        std::abs(kr.dnGstarRTdT(T, st.n, s) - fdT), 1e-8);
+            }
+            std::printf("     %-18s %14s %14s %12s\n", "species", "refined", "Chen-Evans", "difference");
+            for (int i = 0; i < NS; ++i)
+                std::printf("     %-18s %14.8f %14.8f %12.3e\n", kr.parameters().species[i].name.c_str(),
+                            lr[i], lc[i], lr[i] - lc[i]);
+        }
+        // H5: one cation, one anion: Y is 1, the refined and Chen-Evans derivatives coincide.
+        {
+            ENRTLMixedAqueousParameters p;
+            p.species = { { "water", 0, true, Mw, 3e-10 }, { "M", 1, false, 1.0, 3e-10 },
+                          { "X", -1, false, 1.0, 3e-10 } };
+            p.allocate();
+            p.setIonPair(0, 1, 2, { 8.885, 0.0 }, { -4.549, 0.0 }, 0.2);
+            const ENRTLMixedAqueous a(p);
+            p.derivative = ENRTLDerivative::refinedBollas2008;
+            const ENRTLMixedAqueous b(p);
+            const std::vector<double> n = { 55.5, 2.0, 2.0 };
+            std::vector<double> ga, gb;
+            const ENRTLSolventState s = solvent(298.15, 3, false);
+            a.lnGammaServed(298.15, n, s, ga);
+            b.lnGammaServed(298.15, n, s, gb);
+            verdict("H5: single salt, refined = Chen-Evans", maxAbs(ga, gb), 1e-10);
+        }
+        // H6: the refined switch refuses unequal alphas on one molecule's ion pairs (eqs 22-25).
+        {
+            ENRTLMixedAqueousParameters p;
+            p.species = { { "water", 0, true, Mw, 3e-10 }, { "M", 1, false, 1.0, 3e-10 },
+                          { "X", -1, false, 1.0, 3e-10 }, { "Y", -1, false, 1.0, 3e-10 } };
+            p.allocate();
+            p.setIonPair(0, 1, 2, { 8.0, 0.0 }, { -4.0, 0.0 }, 0.2);
+            p.setIonPair(0, 1, 3, { 8.0, 0.0 }, { -4.0, 0.0 }, 0.3);
+            p.derivative = ENRTLDerivative::refinedBollas2008;
+            bool refused = false;
+            try { ENRTLMixedAqueous k6(p); } catch (const std::invalid_argument&) { refused = true; }
+            verdict("H6: refined refuses unequal alphas (eqs 22-25)", refused ? 0.0 : 1.0, 0.5);
+        }
+    }
+
     std::printf("\n%s: %d failure(s)\n", failures ? "FAIL" : "PASS", failures);
     return failures ? 1 : 0;
 }
