@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/eNRTL/Hessen2010/set.dat -- the REFINED eNRTL parameter SET of
+  Hessen, Haug-Warberg and Svendsen, Chem. Eng. Sci. 65 (2010) 3638-3648, for
+  MEA - CO2 - H2O: the solvents, the fixed parameters, the windows.  One set,
+  one source: its records (1-5, CO2-henry, MEA-vapour, pairs) are read together,
+  every one carrying `convention Hessen2010-x`.  The MDEA rows of the paper are
+  not carried.  Decision note: C715 E4-H (hessen-note.md).
+\*-----------------------------------------------------------------------------*/
+recordType eNRTLSet;
+schemaVersion 1;
+
+name        Hessen2010;
+model       eNRTL;
+convention  Hessen2010-x;
+
+// The activity coefficients are the REFINED ones (Bollas, Chen & Barton 2008):
+// the charge fractions and the Y-weighted G, alpha are differentiated (p. 3641);
+// the density and permittivity of the mixed solvent are not (p. 3641).  The
+// other value, chenEvans1986, is Austgen 1989's.
+derivative  refinedBollas2008;
+
+serves      ( carbonate alkanolamine );
+
+// "For water and amine the symmetrical reference state is used, for CO2 and the
+// ionic components the reference state is infinitely dilute aqueous solution" (p. 3640).
+solvents    ( water monoethanolamine );
+
+admitsTreeRecords ( water-vapour-equilibrium N2-dissolution O2-dissolution );
+
+fixed
+{
+    rho         14.9;                // "rho = 14.9 is the so-called closest approach parameter" (p. 3641)
+    bornRadius  3.0e-10;             // m.  NOT PRINTED: eq 28 carries one r_Born without a value;
+                                     // 3 A is the eNRTL default (Austgen 1989 p. 1064).  Assumed.
+    alpha
+    {
+        moleculeMolecule   0.2;      // NOT PRINTED for H2O-MEA, H2O-CO2, MEA-CO2.  Assumed: 0.2, the
+                                     // Chen-Evans value; with it reaction (4) reproduces Austgen's 6a
+                                     // to 3 decimals in log10 K at 25 C (hessen-note.md).
+        waterIon           0.2;      // "0.2 for water-salt pairs" (p. 3643)
+        alkanolamineIon    0.1;      // "0.1 for Amine/CO2-salt pairs" (p. 3643)
+        acidGasIon         0.1;      // idem
+    }
+    ionPairIonPairTau        0.0;    // not used by the paper (p. 3640: "rarely taken into account")
+    moleculeMoleculeTauUnlisted  0.0;  // "The default value for the binary interaction parameters, tau_mm' is zero" (p. 3642)
+}
+
+// "The parameters not given here are set equal to the default values ...:
+// tau_H2O,ca = 8, tau_ca,H2O = -4, tau_amine/CO2,ca = 15 and tau_ca,amine/CO2 = -8" (p. 3642).
+defaultTauDirections
+{
+    waterIon         ( 8.0 -4.0 );
+    alkanolamineIon  ( 15.0 -8.0 );
+    acidGasIon       ( 15.0 -8.0 );
+}
+
+// The paper takes the permittivities "from" a commercial simulator's databank
+// (p. 3639) and prints none.  NOT PRINTED: the MEA law of Austgen 1989 Table II
+// (Ikada et al. 1968) is used; water is the engine's own law.  Assumed.
+dielectricConstant
+{
+    monoethanolamine
+    {
+        D0      35.76;
+        D1      14836;       // K
+        T0      273.15;      // K
+    }
+    mixingRule  massFractionAverage;
+}
+
+// The paper states no window.  The 30 wt % MEA data it regressed span 25-120 C
+// (Fig. 3, p. 3643); loading up to about 0.6 in Fig. 3 and up to 1 in Fig. 11.
+windows
+{
+    stated
+    {
+        Trange              ( 298.15 393.15 );   // K, the temperatures of Fig. 3
+        amineConcentration  ( 0.0 0.0 );         // none stated
+    }
+    regressed
+    {
+        Trange              ( 298.15 393.15 );   // K, Fig. 3 (25, 40, 100, 120 C)
+        amineMassPercent    ( 30.0 60.0 );       // wt %, Figs. 3-4
+        loading             ( 0.0 1.0 );         // mol CO2 / mol MEA, axis of Figs. 3, 11
+    }
+    solventPhaseEquilibriaFitted  yes;           // H2O-MEA regressed to binary VLE, h^E and freezing points (p. 3642)
+}
+
+provenance
+{
+    set
+    {
+        origin        literature;
+        source        "Hessen, Haug-Warberg & Svendsen, Chem. Eng. Sci. 65 (2010) 3638-3648: refined model p. 3641, rho p. 3641, defaults p. 3642, alphas p. 3643, Fig. 3 p. 3643 for the window; MEA permittivity from Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) Table II p. 1064 (assumed, see above)";
+        page          3641;
+        reviewStatus  interim;
+        method        "read on the 300 dpi page images, pp. 3639-3643 (2026-12-15)";
+    }
+}
