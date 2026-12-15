@@ -120,7 +120,7 @@ function MacroPanel({ S, legs, path, u, R, p }: MacroProps): JSX.Element {
   );
   const stateDots = (fx: (n: StateName) => [number, number]) => names.map((n) => {
     const [x, y] = fx(n);
-    return (<g key={n}><circle cx={x} cy={y} r={3.5} fill={TEXT} /><text x={x + 5} y={y - 5} fontSize={11} fill={TEXT}>{n}</text></g>);
+    return (<g key={n}><circle cx={x} cy={y} r={3.5} fill={TEXT} /><text x={n === "C2" ? x - 5 : x + 5} y={y - 5} fontSize={11} fill={TEXT} textAnchor={n === "C2" ? "end" : "start"}>{n}</text></g>);
   });
   // piston: height proportional to v = T / P (page arithmetic), full height 100 px
   const h = (pt.v / vmax) * 100;
