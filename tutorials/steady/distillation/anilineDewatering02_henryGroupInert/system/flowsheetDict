@@ -1,0 +1,57 @@
+/*---------------------------------------------------------------------------*\
+  anilineDewatering01_decanter -- separator and dewatering column of the
+  aniline plant (C723 slice A4).  See README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        flash;
+        in          feed;
+        outputs     ( organic  wasteWater );
+        operation
+        {
+            T          313.15 K;
+            P          1.01325 bar;
+            phaseSet   LL;
+            alphaRich  aniline;
+            betaRich   water;
+        }
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+    {
+        name        preheat01;
+        type        phaseChanger;
+        in          organic;
+        outputs     ( organicHot );
+        operation   { outletT 379 K; }
+    }
+    {
+        name        dewater;
+        type        distillationColumn;
+        model       fullMESH;
+        in          organicHot;
+        outputs     ( columnAqueous  anilineDry );
+
+        operation
+        {
+            nStages        12;
+            feedStage      2;
+            distillateRate 41.17 kmol/h;
+            P              1.01325 bar;
+            condenser
+            {
+                type    decanter;
+                T       313.15 K;
+                reflux  organic;
+                organic { returnT 377 K; }
+            }
+            certifyLiquids yes;
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

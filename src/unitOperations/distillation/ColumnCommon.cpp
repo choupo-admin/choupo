@@ -184,7 +184,7 @@ bool gammaTimesTemperatureFactorK(const ThermoPackage& thermo)
     {
         const Component& c = thermo.comp(i);
         if (c.isNonvolatile() || c.isGasOnly() || c.hasNoLiquidModel()
-            || thermo.isHenrySolute(i))
+            || thermo.isHenrySolute(i) || thermo.isMixedHenrySolute(i))
             return false;
     }
     return true;

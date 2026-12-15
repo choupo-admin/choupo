@@ -9944,6 +9944,168 @@ the figure's axis label says $\ln$ but plots log$_{10}$) and locking the
 reduction pin, the Harned slopes, and the declared Gibbs--Duhem deviation.
 \end{tutoriallink}
 
+\subsection{Amine--CO$_2$--water: the Austgen 1989 set, on the reactive package}
+\label{sec:enrtl-austgen}
+
+The set of Austgen, Rochelle, Peng and Chen \cite{Austgen1989} is the eNRTL
+model of an aqueous alkanolamine loaded with CO$_2$: nine true liquid species
+(H$_2$O, MEA, CO$_2$, MEAH$^+$, MEACOO$^-$, HCO$_3^-$, CO$_3^{2-}$, OH$^-$,
+H$_3$O$^+$), five reactions written on the \emph{mole-fraction} basis,
+\begin{equation}
+K_k=\prod_i (x_i\gamma_i)^{\nu_{ik}},\qquad
+\ln K_k=C_1+C_2/T+C_3\ln T+C_4T,
+\label{eq:austgen-K}
+\end{equation}
+and a symmetric reference for the solvents (water and MEA) with an
+unsymmetric, infinitely-dilute-in-water reference for every solute.  Choupo
+carries it \emph{as a parameter set} on the existing speciation framework
+(molality per kilogram of apparent water), not as a second speciation stack;
+what the mapping needs is stated here because each item is a place where the
+engine and the paper could silently differ.
+
+\paragraph{True water.}
+The framework's currency is the molality per kg of \emph{apparent} water,
+$m_{\mathrm{app}}$, and the water a reaction consumes is never taken out of
+that kilogram.  With the ratio $r_w=n_{w,\mathrm{true}}/n_{w,\mathrm{app}}$,
+computed from an oxygen balance over the non-water species (H$^+$ carries no
+oxygen), the mole fractions are $x_j=m_j/N_{\mathrm{true}}$ with
+$N_{\mathrm{true}}=r_w\,1000/M_w+\sum_j m_j$.  At 30\,wt\% MEA and loading 0.7,
+$r_w\approx0.96$; ignoring it moves every $x$ by about 4\,\%.  The activity the
+solver sees for an unsymmetric solute $i$ is
+$\gamma'_i=\gamma^*_i\,x_{w,\mathrm{true}}/r_w$ and for MEA (symmetric, a
+master) $\gamma'_{\mathrm{MEA}}=\gamma_{\mathrm{MEA}}(M_w/1000)\,x_{w,\mathrm{true}}/r_w$;
+the water activity is $a_w=\gamma_w x_{w,\mathrm{true}}$ through the osmotic
+coefficient the hook returns.
+
+\paragraph{The H$^+$ convention.}
+The master $\mathrm{H}$ is bare H$^+$ with $\mu_{\mathrm{H}^+}:=\mu_{\mathrm{H_3O^+}}-\mu_{\mathrm{H_2O}}$, so
+$a_{\mathrm{H}}=a_{\mathrm{H_3O}}/a_w$ and
+$\gamma'_{\mathrm H}=\gamma^*_{\mathrm{H_3O}}\,x_{w,\mathrm{true}}/(r_w a_w)$.
+The pH the package reports on this set is therefore the molal H$_3$O$^+$ pH
+plus $\log_{10}a_w$ (about $-0.05$ at $a_w=0.89$).
+
+\paragraph{Mole fraction to molality.}
+Each unsymmetric species shifts the constant of eq.~\eqref{eq:austgen-K} by
+$\log_{10}(1000/M_w)=1.744366$ per net unsymmetric product,
+\begin{equation}
+\log_{10}K_m=\frac{\ln K_x}{\ln 10}+
+\Big(\sum_{\mathrm{prod,unsym}}\nu-\sum_{\mathrm{react,unsym}}\nu\Big)\log_{10}\frac{1000}{M_w}.
+\label{eq:austgen-shift}
+\end{equation}
+The hand check is Austgen's Table~V: the MEA mole-fraction constants
+$K_{mc}=0.03941$ (40\,$^\circ$C) and $0.1802$ (120\,$^\circ$C) are reproduced to
+the digits printed through the kernel's $\gamma_{\mathrm{MEA}}^\infty$.
+
+\paragraph{The served activity coefficient.}
+Table~IV was regressed with the Chen--Evans expressions
+\cite{ChenEvans1986}, in which the ionic fractions $Y_a,Y_c$ and the
+dielectric constant, density and molar mass of the mixed solvent are held
+constant while $n_i$ is differentiated (Bollas, Chen and Barton
+\cite{BollasChenBarton2008} state this).  Choupo \emph{serves that derivative},
+not the exact derivative of the excess Gibbs energy $G^*/RT$ of Austgen's
+eqs.~(6)--(10) (Pitzer--Debye--H\"uckel, Born correction on the ions only,
+local NRTL).  The cost is stated: the \emph{differential} Gibbs--Duhem
+relation is lost by the omitted terms, while the Euler sum
+$\sum_i n_i\ln\gamma_i=nG^*/RT$ holds, because those quantities are
+homogeneous of degree zero in the mole numbers.
+
+\paragraph{Heat.}
+The excess enthalpy is the temperature derivative of the \emph{same} $G^*$ at
+fixed mole numbers,
+\begin{equation}
+H^{\mathrm{ex}}=-RT^2\,\frac{\partial (G^*/RT)}{\partial T}\Big|_{n},
+\label{eq:austgen-Hex}
+\end{equation}
+which does not depend on the composition-derivative convention.  It joins the
+heat of the five reactions ($\Delta H_r=RT^2\,\mathrm d\ln K/\mathrm dT$ from
+the same $K(T)$ the speciation solves with) and the heat of dissolution of
+CO$_2$, which the Henry rung takes from the set's own $\ln H(T)$ (in pascals,
+$0$--$100$\,$^\circ$C), never from the tree's CO$_2$--water Henry record.  The
+gate is the identity: $H^{\mathrm{ex}}$ against a central difference of
+$G^*/RT$ in $T$, and the infinite-dilution excess enthalpy of MEA in water,
+$h^{E,\infty}=-11.994$\,kJ/mol at 25\,$^\circ$C (calorimetry near
+$-12$\,kJ/mol).
+
+\paragraph{Registration and refusals.}
+The word \code{eNRTL} already means the single-salt model, so the set is
+registered under the key \code{eNRTL/Austgen1989} and declared by
+\verb|activityModel { ionic eNRTL; set Austgen1989; }|; a bare \code{eNRTL} on
+the reactive path is refused (R-A1).  Each refusal names its remedy:
+R-A1 no default set; R-A2 a hybrid of this set with records of another
+convention (a second formation of a set species, a record naming MEA as a
+molal solute, a CO$_2$ or MEA gas record from outside the set, a tree record
+the set does not admit); R-A3 the \code{convention} key, required on every
+set record and refused on the other loader; R-A4 a component whose bridge
+names a master outside the set; R-A5 a molecular backbone, an organic phase or
+a solid; R-A6 a declared CO$_2$ Henry pair beside the set; R-A7 a set with an
+ionic word other than its own.
+
+\paragraph{Windows (announced, never refused).}
+Step 6a (MEA protonation) is fitted 0--50\,$^\circ$C, the CO$_2$ gas--liquid
+constant 0--100\,$^\circ$C, the carbamate step 25--120\,$^\circ$C, the
+dielectric law of water 0--100\,$^\circ$C; the set was regressed at
+25--140\,$^\circ$C, 1--5\,M, loadings 0.09--2.00.  Outside a window the run
+announces the extrapolation once.
+
+\paragraph{Evidence.}
+Table~\ref{tab:austgen-evidence} is the tutorial
+\code{mea01\_austgen1989}, produced by the property operation
+\code{loadedSolvent}, which returns the CO$_2$ partial pressure of a loaded
+liquid (the incipient pressure of the fully speciated liquid, a property of
+the liquid alone) and its differential heat of absorption
+$q=-(\partial(NH_L)/\partial n_{\mathrm{CO_2}}-h^{\mathrm{ig}}_{\mathrm{CO_2}})$
+by a central difference.  Nothing is fitted.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.20\linewidth}p{0.40\linewidth}@{}}
+\hline
+quantity & reference & result \\
+\hline
+$K_{mc}$ at 40, 120\,$^\circ$C & Austgen Table~V & 0.03941, 0.1802 (to the printed digits) \\
+$h^{E,\infty}$ MEA in water, 25\,$^\circ$C & calorimetry & $-11.994$\,kJ/mol \\
+$p_{\mathrm{CO_2}}$, 40\,$^\circ$C, 9 rows, loading 0.09--0.71 & Jou et al.\ 1995, Table~2 \cite{Jou1995} &
+model \emph{above} the measurement on every row, ratio 1.24--7.06
+(AAD of $\ln p$ 0.997, geometric-mean factor 2.7) \\
+$p_{\mathrm{CO_2}}$, 120\,$^\circ$C, 3 rows within 300\,kPa & Jou et al.\ 1995 &
+ratios 2.63, 1.37, 1.64 (thin: three rows) \\
+$q$, 40\,$^\circ$C, loadings 0.21, 0.21, 0.49, 0.51 & Kim and Svendsen 2007, Table~1 \cite{KimSvendsen2007} &
+84.5, 84.5, 78.1, 74.9 against 85.3, 81.5, 84.1, 73.6\,kJ/mol; the measurement's stated
+uncertainty is 2.2\,\%: two points agree, two miss ($-7.1$\,\%, $+3.7$\,\%) \\
+\hline
+\end{tabular}
+\caption{The Austgen 1989 set on the reactive package against measurements
+(30\,wt\% MEA).}
+\label{tab:austgen-evidence}
+\end{table}
+
+The partial-pressure finding is a finding about the model: the engine
+reproduces Austgen's own model (Table~V by hand, his Fig.~9), and the set was
+regressed on earlier data, not on Jou et al.  The disagreement, worst
+(4.5--7 times) around loading 0.5--0.6 at 40\,$^\circ$C, is stated and not
+tuned away.  The heat is a \emph{prediction}: the set was fitted to
+vapour--liquid equilibrium only.
+
+\paragraph{Caveats.}
+(i) The 120\,$^\circ$C rows extrapolate step 6a (0--50\,$^\circ$C), the CO$_2$
+constant (0--100\,$^\circ$C) and the permittivity law (0--100\,$^\circ$C).
+(ii) MEA has no liquid heat-capacity record; its liquid enthalpy falls back to
+$h^{\mathrm{ig}}-\Delta_{\mathrm{vap}}H(T)$ (Watson), announced.  (iii) MEA's
+vapour-pressure record is interim (an auto-promoted Antoine law).  (iv) The
+vapour is ideal: the package's limit is 300\,kPa, and at 40\,$^\circ$C at
+loadings of 0.646 and above the model's $p_{\mathrm{CO_2}}$ itself exceeds
+300\,kPa, where it is not a fugacity.  (v) Water's partial pressure over the
+loaded solvent is a prediction from the water--MEA binary, because
+solvent--solvent equilibria were not fitted in the ternaries.
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea01\_austgen1989} --- the operation
+\code{loadedSolvent} (\S\ref{op:loadedSolvent} of the Properties Guide), the
+Jou and Kim comparisons above, and the README's tables.
+\end{tutoriallink}
+
+
 % =====================================================================
 % =====================================================================
 \section{Cohesive energy density and the solubility parameter}
@@ -13846,6 +14008,290 @@ $77.9$~J\,mol$^{-1}$K$^{-1}$ (the table's standard state is the molal
 one; the difference of the two conventions is not removed here).  The
 anchor certifies the sign and size of $\Delta H_{\mathrm{diss}}$, not
 the stationarity, which the gate does.
+
+\subsection{A Henry solute in a mixed solvent}\label{sec:henry-mixed}
+
+Section~\ref{sec:henry} prices a dissolved gas against \emph{one}
+solvent, on an ideal liquid.  A gas dissolved in a liquid of several
+solvents (hydrogen in an organic phase that carries water, the same
+hydrogen in the aqueous phase beside it) is declared as a
+\texttt{solutes} \emph{group} inside a \texttt{gammaPhi} or
+\texttt{gammaGamma} liquid:
+\begin{verbatim}
+liquid
+{
+    activityModel { model NRTL; binaryParameters { benzene-water { } } }
+    solutes { components ( H2 ); solvents ( benzene water ); }
+}
+\end{verbatim}
+Only the components listed join the group.  Each (solute, declared
+solvent) pair is a Henry record found by name.  A component that is
+neither a solute nor a declared solvent is a \emph{spectator}: inside
+the activity model, outside the weights below.
+
+\paragraph{The rule.}  With $S$ the declared solvents, $x'_j = x_j /
+\sum_{k\in S} x_k$ and $x''$ the liquid with the group's solutes
+removed and renormalised (spectators kept),
+\begin{equation}\label{eq:henry-mixed}
+  \ln H_{i,\mathrm{mix}}(T,x) \;=\; \sum_{j\in S} x'_j \,\ln H_{i,j}(T)
+      \;-\; \frac{g^E(T,x'')}{RT},
+  \qquad f_i^L = x_i\,H_{i,\mathrm{mix}} ,
+\end{equation}
+with $g^E/RT = \sum_k x''_k \ln\gamma_k(T,x'')$ from the liquid's own
+activity model.  This is the next-order estimate of Poling, Prausnitz
+and O'Connell, \emph{The Properties of Gases and Liquids}, 5th ed.
+(2001), Sec.~8-11, Eq.~(8-11.8), p.~8.117, which they attribute to
+Prausnitz, Lichtenthaler and de Azevedo and, for two solvents, to
+O'Connell and Prausnitz (1964); the page read here is Poling's.  The
+printed equation omits the logarithm in front of $H$; the form above is
+the one that reduces correctly: for a two-suffix Margules liquid with
+all three pairs, $\ln\gamma_2^{\infty,\mathrm{mix}} = a_{12}x_1 +
+a_{23}x_3 - a_{13}x_1x_3$ and $\ln\gamma_2^{\infty,j} = a_{2j}$, so
+$\ln H_{2,\mathrm{mix}} = x_1\ln H_{2,1} + x_3\ln H_{2,3} -
+g^E_{13}/RT$ exactly.  The rule is the symmetric model with the
+solute--solvent interactions replaced by the \emph{measured} Henry
+constants; it needs only the solvent--solvent model the case already
+has.
+
+\paragraph{As implemented.}  The group installs a decorator around the
+liquid's activity model (one declared solvent included).  The inner
+model is built on the component list \emph{without} the group's
+solutes and is evaluated once, at $x''$.  With $r$ the first declared
+solvent (a normalisation, never a key), the solute is an ordinary
+$\gamma$--$\varphi$ component with
+\begin{equation}\label{eq:henry-mixed-gamma}
+  f^{\mathrm{ref}}_i = H_{i,r}(T), \qquad
+  \gamma_i = \frac{H_{i,\mathrm{mix}}(T,x)}{H_{i,r}(T)}, \qquad
+  K_i = \frac{\gamma_i\,H_{i,r}(T)}{\varphi_i^V P},
+\end{equation}
+so the vapour--liquid K-value, the fugacity of a named liquid phase and
+the two-liquid Gibbs search all read the same product.  Between two
+liquids $\alpha$, $\beta$ the gas partitions as
+$x_i^\alpha/x_i^\beta = H_{i,\mathrm{mix}}(x^\beta)/H_{i,\mathrm{mix}}(x^\alpha)$.
+
+\paragraph{One Gibbs surface: the solvents' partner term.}
+Eq.~\eqref{eq:henry-mixed} fixes the solute's chemical potential, and
+Gibbs--Duhem then fixes a term in every other component's.  Both are
+derivatives of one postulated function,
+\[
+  \frac{G^L}{RT} = \sum_{k\notin H} n_k\Bigl[\frac{\mu_k^0}{RT}+\ln x_k\Bigr]
+   + n_{S^+}\frac{g^E(x'')}{RT}
+   + \sum_{i\in H} n_i\Bigl[\frac{\mu_i^{ig}}{RT}
+        + \ln\frac{H_{i,\mathrm{mix}}}{P^0} + \ln x_i\Bigr],
+\]
+($H$ the group's solutes, $S^+$ every other component), which gives
+\begin{equation}\label{eq:henry-mixed-partner}
+  \ln\gamma_k^{\mathrm{eff}} = \ln\gamma_k(x'')
+   + \sum_{i\in H} x_i\Bigl[\frac{g^E/RT-\ln\gamma_k(x'')}{x_{S^+}}
+   + \mathbf{1}_{k\in S}\,\frac{\ln H_{i,k}-\sum_{j\in S}x'_j\ln H_{i,j}}{x_S}\Bigr].
+\end{equation}
+With no spectator the bracket is $(\ln H_{i,k}-\ln H_{i,\mathrm{mix}}
+-\ln\gamma_k)/x_S$.  The partner adds exactly zero to
+$\sum_k x_k\ln\gamma_k^{\mathrm{eff}}$, so a direct Gibbs minimisation
+does not see it; a K-value built from each solvent's own $\gamma$ does,
+and without it the two would stand on two surfaces.  Its size is
+$0.06$--$0.08$ in $\ln\gamma$ at 5\,\% of solute and about $10^{-3}$ at
+a solute fraction of $10^{-3}$.
+
+\paragraph{Domain and validity.}  The convention is a dilute one
+($\gamma^*_i = 1$ with respect to the mixed solvent).  The kernel
+returns finite numbers over the whole simplex so that a search can
+cross it, flags a liquid with more than half of its moles in the
+group's solutes, and a \emph{converged} liquid in that state is refused
+by name.  A group solute seeds no stability probe of its own and is
+never the default rich component of a two-liquid search.  A record
+that carries $v^\infty$ or a Margules $A$
+(Section~\ref{sec:henry}) is refused in a group: no mixing rule for
+either is implemented.  Poling's stated limit of the rule: it ``usually
+gives the proper correction \ldots{} except aqueous alcohols''; an
+aqueous--organic solvent is therefore the case to distrust, and no
+measured mixed-solvent solubility anchors the implementation yet.
+
+\paragraph{What refuses.}  The Kremser absorber and stripper, the
+rate-based packed section and the ion-diffusivity factor are written
+for one Henry solvent and refuse a package with a group by name.
+
+\paragraph{Enthalpy and entropy (as implemented).}\label{sec:henry-mixed-caloric}
+Gibbs--Helmholtz on the $G$ above, with $\Delta H_{i,j}=-RT^2\,\mathrm{d}\ln
+H_{i,j}/\mathrm{d}T$ the record's dissolution enthalpy, gives the partial
+molar enthalpy of a group solute
+\begin{equation}\label{eq:henry-mixed-hbar}
+  \bar h_i = h_i^{\mathrm{ig}}(T) + \sum_{j\in S} x'_j\,\Delta H_{i,j}
+            - h^E(T,\mathbf{x}'') ,
+\end{equation}
+and the liquid of the package is priced term by term so that no term is
+counted twice (the liquid entropy already carries $-R\sum_k x_k\ln\gamma_k$
+from the activity model, and with the decorator that sum holds
+$x_i\ln(H_{i,\mathrm{mix}}/H_{i,r})$):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item the solute's \emph{leg}, composition-free, at infinite dilution in
+        the reference solvent $r$ (the bodies of
+        Section~\ref{sec:henry-caloric} called with $r$'s record):
+        $h_i = h_i^{\mathrm{ig}} + \Delta H_{i,r}$,
+        $s_i = s_i^{\mathrm{ig}}(P_0) + \Delta H_{i,r}/T - R\ln(H_{i,r}/P_0)$.
+        It is a defined state, so a reactor's datum check and a reaction
+        heat read it for a dissolved-gas reactant;
+  \item the mixing term of the activity model, $-R\sum_k x_k\ln\gamma_k$,
+        unchanged (the decorator's $\gamma$);
+  \item the \emph{measured} heat of changing the solvent,
+        \begin{equation}\label{eq:henry-mixed-hhenry}
+          h_{\mathrm{Henry}} = \sum_{i\in H} x_i\Big(\sum_{j\in S} x'_j\,
+              \Delta H_{i,j} - \Delta H_{i,r}\Big) ,
+        \end{equation}
+        added to $H$ and $h_{\mathrm{Henry}}/T$ to $S$ \emph{always}: it is
+        the records' heat of solution, not a fitted excess enthalpy, so it
+        is outside the calorimetric gate of the molecular liquid;
+  \item the excess enthalpy of the solvents' model with the weight
+        Gibbs--Helmholtz gives it, $(x_{S+}-x_H)\,h^E(T,\mathbf{x}'')$, and
+        its $/T$ partner in $S$, \emph{inside} that gate: it enters exactly
+        when the solvents' own model is calorimetric, as for any molecular
+        liquid, and is otherwise the announced omission of the heats of
+        mixing.
+\end{enumerate}
+Then $h-Ts=\sum_k x_k\mu_k$ with the $\mu_k$ the $K$-values were built from,
+whatever the gate does: $\Delta H_{i,r}$, $h_{\mathrm{Henry}}$ and $h^E$
+cancel.  The pressure leg of a group solute is zero (no $v^\infty$ is
+admitted in a group).  The leg of item~1 is \emph{not} the partial molar
+enthalpy of Eq.~\eqref{eq:henry-mixed-hbar}; that one is the derivative of
+the mixture's $H$.  With one declared solvent and no spectator
+$h_{\mathrm{Henry}}=0$ and $h^E=0$, and the rung is that of
+Section~\ref{sec:henry-caloric}.
+
+A gate that reads only $\partial G/\partial n$ cannot see a wrong split
+(a term moved between $H$ and $TS$ leaves $G$ alone).  The package-level
+Gibbs--Helmholtz test can: $-T^2\,\partial(G/T)/\partial T$ by central
+difference must equal $H$, and $-\partial G/\partial T$ must equal $S$, on
+a liquid over two solvents of opposite $\Delta H$.
+
+\emph{Verified by} \texttt{check\_henry\_mixture} (the kernel is the
+derivative of the Gibbs function above, by central difference in long
+double) and \texttt{check\_henry\_mixed\_package} (a package built from
+the grammar returns $K_i = H_{i,\mathrm{mix}}/\varphi_i P$ and the
+partner of Eq.~\eqref{eq:henry-mixed-partner} against values formed
+from the records and from the solvents' model alone; each refusal
+above trips; the liquid $H$ and $S$ against the four items above; the
+Gibbs--Helmholtz identities to $10^{-7}$ relative with an ideal and a
+calorimetric inner model, and, for an uncalorimetric one, a gap equal
+to the unfitted $(x_{S+}-x_H)h^E$ and nothing else) and
+\texttt{check\_henry\_stationarity} (at 373.15\,K and 30\,bar with a real
+vapour, every species stationary, $|\partial G/\partial n|/RT<10^{-6}$,
+between the liquid and the vapour and across the three phases of a VLLE
+flash; the solvent rows fail when the partner term is dropped).
+
+\paragraph{Two witnesses, and what they do not prove.}
+\texttt{vlle12\_h2\_aniline\_water\_separator} puts hydrogen in a
+three-phase drum (5 H$_2$ / 10 aniline / 20 water kmol/h, 313.15\,K,
+10\,bar; aniline--water on UNIQUAC, ideal-gas vapour): $V/F=0.1436$,
+$y_{\mathrm{H_2}}=0.9924$; the aniline-rich liquid (12.943 kmol/h) carries
+$x_{\mathrm{H_2}}=8.34\times10^{-4}$ and the water-rich one (17.032 kmol/h)
+$1.35\times10^{-4}$; duty $-43.015$\,kW; mass, element and energy closures
+hold.  \texttt{henry\_mixed02\_h2\_aniline\_nitrobenzene} (a
+\texttt{choupoProps} case, the pair aniline--nitrobenzene ideal by name)
+gives $H_{\mathrm{mix}}=897.07$, $947.09$, $996.92$, $1046.48$ and
+$1095.72$\,MPa at $x'_{\mathrm{aniline}}=0$, $0.2713$, $0.5276$, $0.7701$
+and $1$ (313.15\,K).  Against Fig.~9 of Srebniak et al.~\cite{Srebniak2017}
+(read from the plot) the model is $+9.2$, $+13.7$ and $+23.4\,\%$ high at
+the three mixtures; this comparison \emph{cannot discriminate mixing
+rules}, because the paper's mixtures (867, 877, 848\,MPa) lie below both
+of its own pure constants, while any mean of two constants lies between
+them.  There is no independent anchor: the measurements of Radhakrishnan
+et al.\ (1983) are not in hand.  The records H2-aniline and H2-nitrobenzene
+come from Srebniak et al.\ (their Eqs.~4 and 5, converted from the
+concentration basis to mole fraction by the catalogue's molar volume at
+$T$; $\pm16\,\%$ against the paper's own points).  A \texttt{choupoProps}
+run now arms the Henry registry before building its package, which it did
+not before (a mixed-solvent case there was refused for a missing record).
+
+\subsection{The gas-phase aniline plant: a hydrogen loop and two columns}\label{sec:aniline-hydrogenation}
+
+\texttt{tutorials/plant/aniline01\_gas\_phase} assembles five cases
+into the vapour-phase route of Ullmann's encyclopedia~\cite{Kahl2011}
+(p.~468--470, Fig.~3).  Nitrobenzene (NB) is sprayed into a hydrogen recycle
+(H$_2$:NB about 120 at the bed inlet, the low end of the printed 120--200), and
+the mixture is heated to 300\,$^\circ$C and passed at 3\,bar through an adiabatic
+Pd/alumina bed.  The effluent raises steam down to 160\,$^\circ$C, is cooled to
+40\,$^\circ$C and is split under pressure into recycle gas (0.1\,\% purged),
+crude aniline and crude waste water.  The crude aniline is degassed at 1\,atm,
+dewatered in a column whose overhead decanter draws the water layer, and
+finished at 0.4\,bar.
+
+\paragraph{Reaction and its heat.}
+\begin{equation}
+\mathrm{C_6H_5NO_2 + 3\,H_2 \longrightarrow C_6H_5NH_2 + 2\,H_2O}
+\qquad (\mathrm{C}\ 6{=}6,\ \mathrm{H}\ 11{=}11,\ \mathrm{N}\ 1{=}1,\ \mathrm{O}\ 2{=}2).
+\end{equation}
+From the records' ideal-gas formation enthalpies,
+$\Delta_r H^\circ(298\,\mathrm{K, ideal\ gas}) = 2(-241.826) + 87.1 - 67.5
+= -464.05$~kJ\,mol$^{-1}$.  With the two waters condensed (latent heat of water
+44.0~kJ\,mol$^{-1}$ at 298\,K) the value is $-552.1$~kJ\,mol$^{-1}$.  Ullmann
+prints $-544$~kJ\,mol$^{-1}$ ``at 200\,$^\circ$C'' without naming the phase of
+the water.  Its number lies near the condensed-water value, and the engine's
+balance uses the phase each stream is in.  The bed is adiabatic: the energy
+released raises the gas from 573.15 to 695.30\,K, below the printed 460\,$^\circ$C
+ceiling.
+
+\paragraph{Rate law and the pellet factor.}
+The law is that of Amon et al.~\cite{Amon1999} and Klemm et
+al.~\cite{Klemm2001}, written in the case's \texttt{constant/reactions}:
+\begin{equation}
+r = \eta\,\frac{k\,p_{\mathrm{NB}}\,p_{\mathrm{H_2}}^{1/2}}
+{\left(1 + K_{\mathrm{NB}}\,p_{\mathrm{NB}} + K_{\mathrm{H_2}}\,p_{\mathrm{H_2}}^{1/2}\right)^2},
+\qquad k = 1.86\times10^{-4}\,e^{-10\,000/RT}\ \mathrm{kmol\,kg^{-1}s^{-1}kPa^{-1.5}},
+\end{equation}
+with $K_{\mathrm{NB}} = 1.51\times10^{-2}$~kPa$^{-1}$ and
+$K_{\mathrm{H_2}} = 0.14$~kPa$^{-1/2}$.  The printed $k$ is read as the
+LUMPED constant $k\,K_{\mathrm{NB}}\,K_{\mathrm{H_2}}$.  Taken literally, with
+$K_{\mathrm{NB}}K_{\mathrm{H_2}}$ in the numerator, the law under-predicts the
+paper's Figs.~7--8 by a factor of 270--500.  The lumped reading reproduces them
+with no rescale (\texttt{anilineRate01\_amon\_klemm}).  The intrinsic law is for a
+ground wall-coated catalyst at 1\,atm and 548--698\,K.  Its use at 3\,bar is an
+announced extrapolation.  The 5\,mm sphere is a first-order effectiveness factor
+evaluated in the law's own definitions, $\eta = \phi^{-1}(\coth 3\phi -
+1/(3\phi))$ with $\phi = (R_p/3)\sqrt{k_v/D_{\mathrm{eff}}}$.  Here $k_v$ is
+the pseudo-first-order constant at the local $T$ and $p_{\mathrm{H_2}}$, and
+$D_{\mathrm{eff}}$ is the bench value of \texttt{anilinePellet01\_effectiveness}
+scaled as $T^{1.75}$.  The porosity, tortuosity, particle density and uniform
+Pd activity are declared choices, not printed by any paper; $\eta \approx 0.18$
+at the inlet.  The engine applies no factor of its own, and the run announces
+this.
+
+\paragraph{The separation and the mixed-solvent Henry group.}
+One package serves the whole plant: aniline + water on UNIQUAC (two liquids),
+the pair fitted by the engine to the evaluated mutual solubilities of
+G\'oral et al.~\cite{Goral2012} (\texttt{aniline01\_water\_lle},
+fit-consistency only).  Hydrogen is a mixed-solvent Henry solute over aniline,
+water and nitrobenzene (Section~\ref{sec:henry-mixed}).  Its records H$_2$--aniline
+and H$_2$--nitrobenzene come from Srebniak et al.~\cite{Srebniak2017}, and
+H$_2$--water from the Sander compilation.  This is what puts the dissolved hydrogen
+where it goes: 0.045~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
+the degasser vents 0.032.  The rest (0.014) rides the dewatering column overhead
+and leaves in the decanter's water draw, since the decanter has no vent.  The
+separator is a VL drum and an LL boot at the same $T$ and $P$.  The one-step
+VLLE flash on a 95\,\% hydrogen feed did not verify, and the run announces it.
+The dewatering column's draw is set by the water balance.  The finishing
+column, at 0.4\,bar the lowest pressure whose whole profile lies inside
+aniline's fitted Antoine window, sends the aniline overhead and the
+nitrobenzene to a 0.5~kmol\,h$^{-1}$ bottoms.
+
+\paragraph{What the plant prints, and what rests on no measurement.}
+The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 423~ppm water
+and 0.7~ppm nitrobenzene by mass, against the specification's 99.9\,\%,
+500~ppm and 2~ppm.  The run also prints the H$_2$ make-up (418.56~kmol\,h$^{-1}$),
+the aniline lost to the waste water (1.60\,\% of the make, not recovered) and
+the closures: elements exact, and energy $-0.07$~kW on 151\,836~kW exchanged.
+Several inputs are announced rather than measured:
+(i)~the nitrobenzene pairs are IDEAL (no primary pair in hand), so the 2~ppm
+comparison is not a prediction;
+(ii)~aniline's vapour pressure is CONTINUED below 420.7\,K, the foot of its
+fitted Antoine window, at every cold unit;
+(iii)~Srebniak's mixture solubilities lie below both pure-solvent constants,
+which no mixing rule reproduces;
+(iv)~the aniline--water pair has no independent anchor until Griswold et al.\
+(1940) is read;
+(v)~the feed is preheated by a utility while the effluent exports steam:
+no feed--effluent exchange is modelled yet.
+Validity: the window of each piece above; outside it the run announces the
+extrapolation.
 
 \subsection{Why the simulator uses two solver layers, not one}
 
@@ -31339,7 +31785,7 @@ golden and fails if either part of that statement breaks.
 \paragraph{The condenser duty, split into two parts.}  The condenser removes
 two kinds of heat: it condenses the vapour to a saturated liquid, and it cools
 that liquid down to $T_R$.  The run publishes the two separately, each
-computed from its own terms (\file{ColumnPublish.cpp:614-617}):
+computed from its own terms (\file{ColumnPublish.cpp:633-636}):
 \begin{align}
   Q_{c,\text{cond}} &= -V_1\,\bigl[h_V(\yv_D, T_1) - h_L(\yv_D, T_{\text{bub}})\bigr],\\
   Q_{c,\text{sub}}  &= -(R+1)\,D\,\bigl[h_L(\yv_D, T_{\text{bub}}) - h_L(\yv_D, T_R)\bigr],
@@ -31383,7 +31829,7 @@ starts from the CMO at the external $R$.
 
 \paragraph{What is refused, and why.}  Each by name, with the reason in the
 message (\file{ColumnSpec.cpp:165-189}, \file{:529-532};
-\file{ColumnPublish.cpp:355-371}):
+\file{ColumnPublish.cpp:373-389}):
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
   \item \code{model simultaneous;} --- the CMO rows have no stage energy
         balance to carry $T_R$; the message names \code{fullMESH} and
@@ -45578,16 +46024,20 @@ $K^{\mathrm{eff}}_{j,i} = y_{j,i}/x_{j,i}$ of the converged rows, the same
 fold as Eq.~\eqref{eq:keff}; the light and heavy keys are chosen on the
 equilibrium $K$.
 
-\paragraph{Limits.}  One number for every tray and every component (a
-component-wise efficiency is not declared; in a multicomponent mixture the
-Murphree efficiencies of the components differ and may leave $[0,1]$).  The
-efficiency \emph{computed} from the tray geometry
+\paragraph{Limits.}  A declared \code{murphreeEfficiency} is one number for every
+tray and every component (a component-wise efficiency is not declared; in a
+multicomponent mixture the Murphree efficiencies of the components differ and
+may leave $[0,1]$).  The efficiency \emph{computed} from the tray geometry
 (Section~\ref{sec:tray-efficiency}) is on the bubble-point and total-reflux
-paths only.  A feed's vapour is not part of $y_{j+1}$: the definition is on the
-vapour rising from the tray below.  Evidence: at $E_{MV} = 0.7$ the
-simultaneous column agrees with the bubble-point column as closely as the two
-agree at $E_{MV} = 1$ (gate \code{check\_murphree\_mesh});
-\file{column27\_murphree\_fullMESH} is the witness under the full MESH.
+paths and, with \code{model fullMESH;}, inside the full MESH itself
+(Section~\ref{sec:tray-efficiency-mesh}); under the full MESH it is refused
+together with a decanter, two liquid phases, a reaction, reflux shares and side
+draws, and it needs a binary liquid diffusivity.  A feed's vapour is not part
+of $y_{j+1}$: the definition is on the vapour rising from the tray below.
+Evidence: at $E_{MV} = 0.7$ the simultaneous column agrees with the
+bubble-point column as closely as the two agree at $E_{MV} = 1$ (gate
+\code{check\_murphree\_mesh}); \file{column27\_murphree\_fullMESH} is the
+witness under the full MESH.
 
 \subsubsection{The Murphree Jacobian by the chain rule}\label{sec:murphree-chain-jacobian}
 
@@ -45638,6 +46088,29 @@ and each factor is sparse or known in closed form:
         $k \ge l$, $(1-E)^{N-l}$ for the reboiler $k = N$, and $0$ for $k < l$
         (a tray's vapour never reads the trays above it).
 \end{itemize}
+
+\paragraph{One efficiency per tray.}  The map and its derivative take one
+efficiency per tray, $\yv_j = E_j\,\yv^*_j + (1-E_j)\,\yv_{j+1}$, and then
+\begin{equation}
+  M_{lk} \;=\; c(l,k) \;=\; \Bigl[\,\prod_{m=l}^{k-1} (1-E_m)\Bigr]\,E_k,
+  \qquad k \ge l,
+  \label{eq:murphree-chain-ctray}
+\end{equation}
+with $E_k$ read as 1 on the reboiler (and on a stage above the first tray
+the map covers, which keeps $\yv = \yv^*$).  A tray with $E_m = 1$ makes every
+product through it zero: the trays above it no longer read the stages below
+it.  The code accumulates the bracket \emph{incrementally}, one factor
+$(1-E_{k-1})$ per step of the loop over $k$, starting from 1 at $k = l$
+(\file{ColumnMurphreeJacobian.cpp}, step 5).  With every $E_m$ equal this is
+the same left-to-right product, in the same order, as the powers
+$(1-E)^{k-l}$ of a single declared $E$, so a column that declares one
+\code{murphreeEfficiency} gives the same doubles as before; a product formed
+as a ratio of prefix products, or tabulated in another order, would not.
+\file{test/murphree\_jacobian\_check.cpp} case (5) holds the chain rule to
+the dense differences at a profile with an $E = 1$ tray mid-column, trays
+above 1 and a jump between neighbours (agreement $8\times10^{-9}$ of the
+row on three components; an index slip of one tray in the product gives
+0.5).  The run publishes the profile tray by tray when its entries differ.
 The product is exact in structure: no entry of the dense Jacobian is dropped;
 the two differ by difference error only.  With $E = 1.191$, $1 - E = -0.191$:
 $M_{l,l+1} = 1.191 \times (-0.191) = -0.2275$, and each further tray down
@@ -45645,8 +46118,8 @@ multiplies by $-0.191$, so ten trays down the weight is $7.7\times10^{-8}$,
 alternating in sign.  Implemented in \file{ColumnMurphreeJacobian.cpp}
 (steps 1--5), used by the CMO and the full MESH when the column has a
 Murphree efficiency and no decanter, reflux shares, reaction or
-\code{jacobian fd;} (\file{DistillationColumn.cpp:1892-1893},
-\file{:3685-3686}); announced.
+\code{jacobian fd;} (\file{DistillationColumn.cpp:1894-1895},
+\file{:3692-3693}); announced.
 
 \paragraph{A kink at $y = 0$, and how it is handled.}  The vapour's ideal-gas
 enthalpy is $\sum_i y_i\,h_i^{\text{ig}}(T)$ summed over $y_i > 0$ only (an
@@ -45683,7 +46156,7 @@ that opens in seconds and one that does not.
 the map can give a trace component a vapour fraction just below zero:
 $y_{j,i} < 0$ exactly when $y^*_{j,i} < (1 - 1/E)\,y_{j+1,i}$.  The run
 prints the smallest $y_{j,i}$ of the converged answer (\code{[solver] Murphree
-trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3981-3998}).
+trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3993-4010}).
 Column14: $+9.0\times10^{-25}$ (i-pentane, stage~1); the same column fed a
 saturated liquid at the column pressure: $-7.3\times10^{-17}$ (n-pentane,
 stage~10), round-off below the Newton's tolerance of $10^{-9}$.  A clamp would
@@ -46096,6 +46569,167 @@ outside the mean and maximum above, and they are counted here as what they are:
 the model floods the 165~kPa trays too early.  The full tables are in
 \code{docs/design/c329-ratebased-first-delivery.md}.
 
+\subsubsection{The computed efficiency inside the full MESH}\label{sec:tray-efficiency-mesh}
+
+With \code{model fullMESH;} and \code{efficiency \{ model AIChE; ... \}} the
+column is solved at an efficiency profile $E = (E_1,\dots,E_{N-1})$ and the
+profile is then \emph{recomputed} from the converged column:
+$f(u)_j = E_{MV,j}\bigl(V_j, L_j, T_j, x_j, y_j\bigr)$ by the kernel of
+Section~\ref{sec:tray-efficiency}, evaluated on the column's own leaving flows
+and on the vapour of Eq.~\eqref{eq:murphree-mesh}.  The reboiler (and a partial
+condenser) keeps $E = 1$.  The outer loop is a fixed-point iteration
+$E^{k+1} = f\bigl(u(E^k)\bigr)$ started at $E = 1$ on the trays; each pass is
+one warm-started full-MESH Newton solve (chain-rule Jacobian,
+Section~\ref{sec:murphree-chain-jacobian}).
+
+\paragraph{One vapour.}  The tray vapour is built in one place from the rows
+of Eq.~\eqref{eq:murphree-mesh} and used by the efficiency kernel, the flood
+approach and the hydraulics of the published profile, so the efficiency printed
+is the one the column was solved at.  Where the recursion returns a slightly
+negative component (a trace on a tray far from equilibrium) the properties see
+the vapour clipped at zero and renormalised, the rows keep the raw value, and
+the count of such trays is published (\code{negativeTraceVapourTrays}).
+
+\paragraph{The stop and the contraction.}  After pass $k$ let
+$\Delta_k = \max_j |f(u^k)_j - E^k_j|$ and $\rho_k = \Delta_k/\Delta_{k-1}$.  For
+a contraction with ratio $\rho<1$ the distance to the fixed point is bounded by
+$\Delta_k\,\rho/(1-\rho)$, and the loop stops when this is below the
+tolerance $10^{-8}$ (from the third pass; at once if $\rho<0.1$ and
+$\Delta_k<10^{-8}$).  The column is then solved once more at the settled
+$E = f(u^k)$ and the kernel is evaluated on that profile, so the published
+fixed-point residual $\max_j|f(u)_j - E_j|$ is below the tolerance by
+construction, not by estimate.  Every pass prints $\Delta_k$, the tray where it
+occurs and $\rho_k$.
+
+\paragraph{Relaxation and refusals.}  If $\rho > 0.5$ on two consecutive
+passes, or the worst tray's change alternates in sign twice with
+$\rho>0.5$, the loop switches to Wegstein acceleration per tray with the slope
+bounded in $[-5, 0.8]$ and says so.  Three consecutive passes with $\rho\ge1$
+after that, or 30 passes, end in a refusal by name; so does a kernel failure
+(for example Fair's entrainment ratio $\psi\ge1$, a tray past entrainment
+flood), worded as ``on efficiency pass $k$, before the efficiencies settled'':
+the efficiency of a column solved at a trial $E$ is not the column's answer.
+A Newton failure at a trial $E$ is retried from a half step before it is
+refused.
+
+\paragraph{What the efficiency is.}  The tray's leaving flows $V_j,L_j$ are
+those of the full MESH, not the constant molal overflow of the total-reflux
+march.  At total reflux the two agree: the one-home test
+(\code{CHOUPO\_EFFICIENCY\_ONE\_HOME=1}) packs the converged total-reflux state
+of 133 states into a full-MESH vector and the full-MESH adapter returns the
+march's efficiency to $10^{-15}$.  At finite reflux the efficiency profile
+approaches the total-reflux one as the reflux grows at fixed vapour traffic:
+\file{column37\_yanagi\_efficiency\_fullMESH} (Yanagi and Sakata's 14\,\% tray,
+cyclohexane/n-heptane, 34\,kPa, $R=5$) settles in 8 passes with contraction
+$0.07$--$0.10$ and gives $E_{MV}=0.741$ at the top tray to $0.976$ at the
+bottom tray; at $V=113$\,kmol/h and $R=500$ its top tray gives $0.586$ against
+$0.583$ at total reflux (\file{trayEfficiency01\_yanagi14}).  That is a trend,
+not an identity: the feed and the liquid composition differ below the top.
+
+\paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
+system; $\rho$ is measured, not bounded a priori, and a column whose
+efficiencies depend strongly on the flood approach near flood may need the
+relaxation or be refused.  No measured column at finite reflux with these trays
+is in hand: the case is a witness of the loop, and the Yanagi anchors stay on
+total reflux.  A mixture of more than two components is read on a pseudo-binary of two declared keys
+(Section~\ref{sec:tray-efficiency-pseudobinary}).
+
+\subsubsection{More than two components: the pseudo-binary of two keys}\label{sec:tray-efficiency-pseudobinary}
+
+The correlations of Section~\ref{sec:tray-efficiency} are binary: one slope, one
+vapour and one liquid diffusivity.  Under \code{model fullMESH;} a column of $n>2$
+components declares the two keys of its pseudo-binary,
+\code{efficiency \{ lightKey a; heavyKey b; \}} (or the operation's own
+\code{lightKey}/\code{heavyKey}; the two are refused if they differ, and so is a
+missing key or one the column does not carry), and has \emph{one} $E_{MV}$ per
+tray.  This is the reading of Klemola and Ilme \cite{Klemola1996}, p.~4580,
+Eqs.~(1)--(2) and steps~1--6: the pseudo-binary compositions
+$Y = y_a/(y_a+y_b)$, $X = x_a/(x_a+x_b)$ and one apparent Murphree efficiency per
+tray used in the rigorous column.  Their Figs.~6--7 show that the component
+efficiencies of a multicomponent column differ and oscillate from tray to tray;
+one value per tray is therefore the efficiency \emph{of the pair}, not of every
+component.  The route through the binary transfer-unit matrices of Taylor and
+Kooijman (Mass Transfer in Distillation, 2014; p.~135, Eqs.~3.150--3.153) needs a matrix
+mixing model and a Maxwell--Stefan liquid side and is not taken.
+
+What the kernel reads, per tray, with $S = x_a + x_b$ and $X = x_a/S$:
+\begin{center}
+\begin{tabular}{ll}
+quantity & pseudo-binary ($n>2$); the binary path is unchanged ($n=2$)\\\hline
+slope $m$ & $dY^{*}/dX$ at the tray's \emph{own} non-key liquid held fixed:
+$x_a = XS$, $x_b=(1-X)S$, $Y^{*}=y^{*}_a/(y^{*}_a+y^{*}_b)$ at the bubble point of each\\
+gas diffusivity & $D_V(a,b)$\\
+liquid diffusivity & the package's effective $D_L$ of the liquid with \emph{only the two keys}
+non-zero, $(X,1-X)$\\
+$\rho,\mu,\sigma$, flows, $\lambda=mV/L$ & the tray's whole mixture (Klemola Eq.~4)
+\end{tabular}
+\end{center}
+The binary branch is kept literally, so every binary column keeps its bits.  The
+slope is local, not Klemola's chord between adjacent trays: that chord is taken on
+an ideal-tray simulation, where $Y=Y^*$, and on actual trays the same formula on
+the actual $Y$ would not be an equilibrium slope.  For a constant-relative-volatility curve
+the two differ by the curvature $|d^2Y^*/dX^2| = 2\alpha(\alpha-1)/(1+(\alpha-1)X)^3$,
+about $0.6$--$0.9$ for the C$_4$ pair; with $\Delta X\le0.02$ between trays the chord and
+the local slope differ by about 1\,\% in $m$, a fraction of a point in $E$.  The slope used
+is printed for every tray (and published as the profile column \code{m\_pseudoBinary}).
+
+\paragraph{Limit and check.}  With a third component at trace level the pseudo-binary
+tends to the binary: on \file{column37\_yanagi\_efficiency\_fullMESH} with toluene fed at
+$10^{-4}$, $10^{-5}$ and $10^{-6}$ of the feed (the viscosity left to the package's own
+law, since a measured value covers the binary only) the largest per-tray change in
+$E_{MV}$ is $1.1\times10^{-5}$, $1.1\times10^{-6}$ and $1.1\times10^{-7}$: it
+vanishes in proportion to the trace.  What the pseudo-binary does \emph{not} give is a
+per-component efficiency: the other components ride on the pair's $E$, which is the
+approximation Klemola and Ilme themselves state.  Total reflux stays binary (its report
+is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
+
+
+\subsubsection{Valve trays and two-pass trays, for the efficiency only}\label{sec:tray-efficiency-twopass}
+
+\code{hydraulics \{ trayType valve; \}} and \code{hydraulics \{ passes 2; \}} are accepted
+\emph{only} where \code{efficiency \{ \}} reads the tray.  The rating, sizing and hydraulics
+passes keep their refusal of \code{trayType valve} word for word, and refuse \code{passes};
+a run whose efficiency reads such a tray prints
+\emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
+approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
+valve-tray or multi-pass correlation for them.  The efficiency is then reported for a tray
+nobody has verified can operate.
+
+\paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
+hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
+entrainment correction are refused by name, because they read the sieve tray's holes or its
+single-pass flood approach.  The equations are those of Section~\ref{sec:eff-aiche},
+unchanged.  Source for applying them to a valve tray: Treybal \cite{Treybal1980}, p.~182, on
+the AIChE expressions, ``the relatively fewer data together with subsequent information from
+sieve trays indicate that the empirical expressions below represent the performance of sieve
+trays reasonably well and even valve trays as a first approximation''; Perry \cite{Perry9},
+p.~14-27: ``Sieve and valve trays are comparable in capacity, efficiency, entrainment, and
+pressure drop.''  Klemola and Ilme \cite{Klemola1996}, p.~4581, apply the same correlation to
+the valve trays of their column.
+
+\paragraph{Two passes.}  \code{passes 2;} declares \code{flowPathLength} ($Z$ per pass),
+\code{activeArea} (the whole tray, $A_a$), \code{sideWeirLength} and \code{centreWeirLength}.
+Each pass is a single-pass tray carrying $q/2$ with
+\begin{equation}
+  Z = Z_{\text{pass}},\qquad z = l_w = \tfrac12\,(l_{\text{side}} + l_{\text{centre}}),\qquad
+  V_a = \dot V/A_a,
+\end{equation}
+so that Eqs.~(6.38), (6.61), (6.62) and the eddy diffusivity of Section~\ref{sec:eff-aiche}
+read $q/2$, $Z$ and $z$.  The mean of the two weirs is the analogue of Treybal's
+$z=(D+l_w)/2$ (the mean of the widths at the ends of the path, \cite{Treybal1980} p.~172) and
+is Klemola and Ilme's averaged weir (p.~4581): for their tray, $(1.859+2.885)/2 = 2.372$~m.  A
+two-pass tray whose two weirs are equal gives exactly the single-pass arithmetic for that $z$,
+$Z$ and $q/2$.  The run prints $Z$, $z$ and $A_a$ beside the efficiency table.
+
+\paragraph{Limits.}  Perry \cite{Perry9}, p.~14-50: the AIChE model was developed on
+bubble-cap trays, and eddy-diffusivity models from small columns ``severely underestimate
+liquid backmixing'' in columns above 1.2~m; for those, the enhancement $E_{MV}/E_{OG}$ is the
+least trusted part of the result.  Treybal \cite{Treybal1980}, p.~183: in large columns the
+entering vapour may not be mixed.  The number reported for a valve tray is an AIChE estimate
+by analogy, not a valve-tray correlation, and the hydraulic feasibility of the tray is not
+rated.  A two-pass tray with \code{entrainment FairMedian;} is refused (the flood approach is
+a single-pass sieve figure).
+
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
 \code{hydraulics \{ pressureDropModel BollesFair; \}} replaces the default
@@ -46283,6 +46917,307 @@ the phase-contact area, which depends on the flow regime).  Neither is measured 
 spread of two published correlations on one bed, not an error of either.  Both are in-sample for their own
 data; the witnesses pin what the engine prints.
 
+\subsubsection{Packing correlations against measured data: what can be compared}
+\label{sec:packing-anchor}
+The packing correlations of this chapter are held against their own fits
+(Billet--Schultes, Onda's Table~1: sections~\ref{sec:billetSchultes} and
+\ref{sec:packing-onda}) and against no measurement. The one measured set
+in hand with tabulated numbers on a packing the engine carries is that of
+Valenz, Rejl, \v{S}\'{\i}ma and Linek (Ind.\ Eng.\ Chem.\ Res.\ 50 (2011)
+12134): Mellapak~250Y, water at 20~$^\circ$C, $B = 2.5$--$100$~m/h. They
+measured $k_La$ by oxygen desorption, correlated as $k_La = a_1 B^{\alpha}$
+with $a_1 = 2.37\times10^{-3}$~s$^{-1}$ and $\alpha = 0.668$ (their
+Table~1, a fit of their data, $B$ in m/h), and the effective area $a$ by
+CO$_2$/NaOH chemisorption (their Table~2: 177--243~m$^{-1}$ at $0.63$~m
+of bed, $u_G = 0.5$ and $1.0$~m/s).
+
+Rocha--Bravo--Fair is the one model that can answer for this packing and
+liquid, since the contact-angle term of its area group is implemented for an
+aqueous liquid as printed in Rocha, Bravo and Fair (1996, p.~1665):
+\begin{align}
+\cos\gamma &= 0.9 && \sigma < 0.055~\mathrm{N/m}, \tag{11}\\
+\cos\gamma &= 5.211\times10^{-16.835\,\sigma} && \sigma > 0.055~\mathrm{N/m},
+\ \sigma\ \text{in N/m}, \tag{12}
+\end{align}
+(0.31 for water at 20~$^\circ$C), entering
+$a_e/a_p = F_{SE}\,29.12\,(We_L Fr_L)^{0.15} S^{0.359}\big/
+[Re_L^{0.2}\varepsilon^{0.6}(1-0.93\cos\gamma)(\sin\theta)^{0.3}]$
+(their Eq.~10) and $k_L = 2\sqrt{D_L C_E u_{Le}/(\pi S)}$ (their Eq.~9), the
+two branches being discontinuous at 0.055~N/m exactly as printed (0.9 against
+0.62). Organic liquids below 0.055~N/m are untouched. The gate
+\texttt{check\_packing\_anchor} evaluates the model with the water of this
+package (998.2~kg/m$^3$, 1.001~mPa\,s, 72.3~mN/m, $D_{O_2} = 2.01\times10^{-9}$~m$^2$/s)
+and prints the deviation per point and the AAD, and pins the AAD.
+Result: the area $a_e$ is below the measured one at every point, by
+$-62$ to $-84\,\%$ (AAD $74.1\,\%$, ten points of Table~2; $a_e$ = 29.1, 38.4,
+50.7, 66.9, 78.7~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243), and
+$k_La$ is below the published fit by $-41$ to $-54\,\%$ (AAD $49.2\,\%$, eight
+points of the fit, evaluated at the 0.03~m/s nitrogen of the measurement; the
+paper's data points themselves are in a figure, not tabulated). The
+$k_La$ miss is the area miss ($a_e/a_p$ 0.12--0.31 against a measured
+0.64--0.97) partly cancelled by a film coefficient that is too high
+(see the Tsai area below). The model is the one the author printed and the numbers are what it
+returns for water on this packing; the correlation was developed for
+organic distillation systems and this comparison says it does not carry to
+water without correction, which is a finding about the correlation and not a
+fit. Billet--Schultes' Table~2b leaves $C_L$ and $C_V$ blank for
+Mellapak~250Y (no record can carry them), and Delft needs an element
+height that Tsai et al.\ (2011, Table~2) and Rocha et al.\ (1996,
+Table~1) do not print: those two are not compared.
+The record
+\texttt{Mellapak-250Y} carries what those sources print (Tsai Table~2:
+$a_p = 250$~m$^2$/m$^3$, $45^\circ$, $S = 17$~mm, $B = 24.1$~mm,
+$h = 11.9$~mm; Rocha Table~1: $F_{SE} = 0.350$, $\varepsilon = 0.95$)
+and nothing else; the record \texttt{Berl-ceramic-13} carries the
+Billet--Schultes constants $C_h$, $C_L$, $C_V$ of the 13~mm ceramic Berl
+saddle (Table~2a) without $C_S$, $C_{Fl}$, $C_{P,0}$, which are blank, so
+\texttt{model BilletSchultes;} and \texttt{model Onda;} refuse it by name.
+\paragraph{The effective area of Tsai et al.\ (2011), a selectable law
+(\texttt{effectiveArea Tsai;}).}\label{sec:packing-tsai}
+Tsai, Seibert, Eldridge and Rochelle (AIChE J.\ 57 (2011) 1173--1184,
+p.~1177, Eqs.~21--23, read on the page image) correlated the effective area
+of nine structured packings measured by CO$_2$/NaOH absorption in water-based
+liquids:
+\begin{align}
+a_e/a_p &= 1.34\Big[\frac{\rho_L}{\sigma}\,g^{1/3}\Big(\frac{Q}{L_p}\Big)^{4/3}\Big]^{0.116}, \tag{21--22}\\
+\frac{Q}{L_p} &= u_{Ls}\,\frac{B\,h}{4S}, \qquad L_p = \frac{4S}{Bh}A, \tag{22--23}
+\end{align}
+with $S$, $B$, $h$ the channel side, base and crimp height of the packing
+(their Fig.~1, Table~2) and $Q/A = u_{Ls}$. The printed fit is
+$\ln(a_e/a_p) = 0.116\ln[We_L Fr_L^{-1/3}] + 0.292$ (Eq.~20a; $1.34 =
+e^{0.292}$), standard error of $\ln a_f$ $0.065$: $\pm13\,\%$ at two standard
+deviations on their data. Printed window: $a_p$ 125--500 m$^2$/m$^3$, liquid
+load 2.5--75 m$^3$/m$^2$h, $\sigma$ 30--72 mN/m, $\mu_L$ 1--15 mPa\,s, gas
+0.6--2.3 m/s (gas velocity and viscosity are not in the law); they state that
+air--water at high pressure would need an effective gravity, which is not
+included. Nothing bounds $a_e/a_p$ by one: the law returns 1.01 for Mellapak
+250Y at 60 m/h, which is inside its printed scatter and is reported as is.
+The engine offers it inside the Rocha--Bravo--Fair block of a structured
+packing as \texttt{effectiveArea Tsai;} (default \texttt{RochaBravoFair});
+the packing then reads $S$, $B$ and $h$ in place of the surface and $F_{SE}$.
+This is a \emph{combination}, not a published model: $k_L$, $k_G$, the
+holdup and the pressure drop remain Rocha--Bravo--Fair's, because Tsai et
+al.\ correlated an area only; it exists so that the area can be changed and
+the film coefficients judged separately.
+Result on the Valenz points (same gate): $a_e$ 171.5, 191.0, 212.6, 236.6,
+251.9~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243: AAD
+$7.5\,\%$ (ten points, maximum $+21\,\%$ at 60~m/h and $u_G = 0.5$), against
+$74.1\,\%$ for the Rocha area. With that area $k_La$ is \emph{above} the
+published fit at every load, by $+309\,\%$ at 2.5~m/h to $+29\,\%$ at
+100~m/h (AAD $125.9\,\%$, against $49.2\,\%$): the film coefficient of
+Eq.~9 is two to four times the measured $k_La/a_e$ at low load
+($1.3\times10^{-4}$ against $3.9\times10^{-5}$~m/s at 5~m/h), and the
+$-49\,\%$ of the Rocha model was an area error cancelling a film error.
+Independence: Tsai's regression contains Mellapak 250Y data from his own rig
+and Valenz et al.\ measured the same packing in another rig and method, so
+Valenz is independent of the correlation's data but not of the packing;
+the $a_e$ result is a check of the law on a second laboratory, not a blind
+prediction, and the $k_La$ result is a statement about $k_L$ alone.
+
+\paragraph{Wang (2015): measured $a_e$, $k_L$ and $k_G$, point by point.}\label{sec:packing-wang}
+Wang (PhD dissertation, The University of Texas at Austin, 2015, supervisor
+G.~T.~Rochelle, Appendix~D, printed pp.~145--159) tabulates every measured point:
+the effective area by CO$_2$ absorbed from air into $0.1$~kmol/m$^3$ NaOH
+(Table~D.1, $a_e = a_f a_p$), $k_L$ by toluene stripped from water by air
+(Table~D.2, $k_L = k_La/a_e$ with the area of the same run) and $k_G$ by SO$_2$
+absorbed from air into the same NaOH (Table~D.3), each with its own $L$, $u_G$
+and temperature. The gate \texttt{check\_packing\_anchor} reads the transcription
+(\texttt{tutorials/props/transport/packingAnchor02\_wang2015/constant/wang2015\_appendixD.dat},
+Mellapak~250Y: 22, 7 and 6 points of D.1, D.2, D.3 on pp.~150--151, 155, 158;
+Super-Ring \#0.3: 17, 10, 4 on pp.~152, 156--157, 159; \#0.5: 18 of D.1, p.~147;
+\#0.7: 23, 7, 6, pp.~148, 154, 157--158; the pages 150, 151, 155 and 158 were
+checked on the page image, the others by the text layer, which agreed with every
+image read; the point of Mellapak~250Y at 36.7~m/h and 2.31~m/s prints
+$25.0\,^\circ$C among neighbours at $12\,^\circ$C and is kept as printed), and evaluates
+the engine at each point's $L$, $u_G$ and $T$ with the liquid and gas properties of the
+packages \texttt{packingAnchor02\_wang2015} (water through the liquid-property
+door; toluene in water by Wilke--Chang) and \texttt{packingAnchor03\_wang2015\_gas}
+(air with 0.1~mol\,\% SO$_2$ at 1 atm, Chung viscosity). Two substitutions are declared: the
+NaOH solution of D.1 and D.3 is dilute and is priced as water (density and
+viscosity differ by a few percent; surface tension by under 1\,\%), and the
+SO$_2$-in-air diffusivity is computed in the gate by the equation of Fuller,
+Schettler and Giddings (1966; diffusion volumes 41.1 for SO$_2$ and 20.1 for air
+as printed in Geankoplis, 5th ed., Table~18.2-2) because the engine's SO$_2$ record
+carries no diffusion volume. Wang's channel base and crimp height for Mellapak~250Y
+(Table~5.1: $B = 30.16$~mm, $h = 11.1$~mm) differ from those Tsai et al.\ print
+(24.1 and 11.9~mm, the record); both are evaluated (\textsc{TSAI}: the record;
+\textsc{TSAI-W}: Wang's). Billet--Schultes constants exist in a primary (Billet and
+Schultes 1999, Table~2a, page image read) for the Super-Ring sizes 0.3 and 0.5 mm
+(records \texttt{RaschigSuperRing-metal-No0.3} and \texttt{-No0.5}; $d_S = 0.428$~m,
+Wang's column) but not for Wang's \#0.7 (25~mm, 180~m$^2$/m$^3$; Table~2a
+lists only 0.3, 0.5, 1, 2, 3), and Onda needs a nominal size and a critical surface
+tension that no source in hand gives for it; Rocha--Bravo--Fair and Tsai are structured-packing
+models. Result, average absolute deviation (AAD) of the engine against the measured value, number of points $n$:
+\begin{center}
+\begin{tabular}{llrrrr}
+\hline
+packing & model & $a_e$ & $k_L$ & $k_G$ & $n$ (D.1/D.2/D.3)\\
+\hline
+Mellapak 250Y & Rocha--Bravo--Fair & 75.1\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Mellapak 250Y & Tsai area (record $B,h$) & 7.3\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Mellapak 250Y & Tsai area (Wang $B,h$) & 6.4\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Super-Ring \#0.3 & Billet--Schultes & 63.0\,\% & 215.8\,\% & 27.3\,\% & 17/10/4\\
+Super-Ring \#0.5 & Billet--Schultes & 57.9\,\% & -- & -- & 18/0/0\\
+Super-Ring \#0.7 & (no constants) & -- & -- & -- & 23/7/6\\
+Mellapak 250Y & Wang films (Eqs.~5-16, 5-17), in-sample & -- & 16.5\,\% & 2.5\,\% & 0/7/6\\
+Super-Ring \#0.3 & Wang films, $M_{kL}$, $M_{kG}$ of Table~5.3, in-sample & -- & 7.9\,\% & 7.3\,\% & 0/10/4\\
+Super-Ring \#0.7 & Wang films, Table~5.3, in-sample & -- & 18.7\,\% & 11.2\,\% & 0/7/6\\
+\hline
+\end{tabular}
+\end{center}
+Signs: every area is below the measured one (Rocha $-75\,\%$, Billet--Schultes
+$-63\,\%$ and $-58\,\%$; the Tsai area $-6.6\,\%$ on average), every $k_L$ is above
+it (Rocha and Tsai-area runs share Rocha's film coefficient), and the Rocha gas film
+$k_G$ is $27\,\%$ below the measured one while Billet--Schultes' is $27\,\%$ above.
+The film coefficient of Rocha's Eq.~9 is thus 2.6 times the measured one on
+Mellapak~250Y in water on a second laboratory, in agreement with the Valenz result above.
+Independence: Tsai's area fit and Wang's area data come from the same
+UT Austin rig, so for the area the independent set remains Valenz; for $k_L$ and $k_G$
+Wang's is a measured set that none of the engine's models was fitted on (the Billet--Schultes
+constants are fitted to their own database, in-sample by construction). Wang's $k_L$
+is $k_La/a_e$ with his own measured area, so a $k_L$ comparison inherits his area error;
+the gas phase in the $k_L$ runs and the liquid in the $k_G$ runs (water at the gas
+temperature) only enter the hydraulics.
+
+Validity of the comparison: the
+measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
+effective area was measured below the loading point only. Source: Valenz
+et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2; Rocha et al.\ (1996), Eqs.~9--12; Wang (2015), Appendix~D, Tables~5.1--5.2; Billet and Schultes (1999), Table~2a.
+
+\paragraph{Hydraulics held to measured pressure drop, holdup and flood (C715 S4g).}\label{sec:packing-hydraulics-anchor}
+The mass-transfer anchor above reads areas and films; the hydraulics that every packed unit also reads
+(the pressure drop of the profile, the holdup inside the film model, the flooding fraction of the report)
+had no measurement behind them.  Wang (2015), Appendix~C, Table~C.1, measured $\Delta P/Z$ and the fractional
+holdup $h_L$ point by point in air and water at atmospheric pressure in a 0.428~m column, each point at its own
+liquid load $L$ (0 and 12--73~m$^3$/m$^2$h) and gas F-factor $F_G=u_G\sqrt{\rho_G}$ (Pa$^{0.5}$).  The case
+\code{tutorials/props/transport/packingHydraulics01\_wang2015} carries the 130 Mellapak~250Y and Super-Ring
+\#0.3 rows used and the 84 Super-Ring \#0.7 rows (printed pp.~129--130, 137--139, 142--144; blocks checked on the
+page images); \code{bin/curate/check\_packing\_hydraulics.py} evaluates the engine at each point (water and air
+properties from the case through the liquid-property door, air density ideal gas, both fluids at the printed
+$T_{liq,in}$ because the printed $T_{air,in}$ is erratic, 13--60~$^\circ$C on one packing), prints every point and pins
+the AADs (band $\pm1$ point).  Flood: the thesis identifies it by $\Delta P/Z\ge1630$~Pa/m (p.~29); the measured
+flood $F_G$ of a series is the log-log interpolation to 1630~Pa/m, the model's is its own $F_G$ at that drop
+(Rocha--Bravo--Fair with \code{dPflood} 1630, Billet--Schultes by its pressure-drop crossing or its flooding point
+(36)--(40), whichever comes first).
+
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+quantity (AAD, \%) & model on packing & points & AAD & mean signed\\
+\hline
+dry $\Delta P/Z$ & Rocha--Bravo--Fair, Mellapak 250Y & 14 & 11.6 & $+11.6$\\
+irrigated, measured $<300$~Pa/m & same & 38 & 16.6 & $+15.7$\\
+irrigated, measured $<1630$~Pa/m & same & 48 & 22.9 & $+2.7$\\
+holdup $h_L$ & same & 48 & 37.0 & $-37.0$\\
+flood $F_G$ (1630~Pa/m) & same & 5 & 61.0 & $+61.0$\\
+dry $\Delta P/Z$ & Billet--Schultes, Super-Ring \#0.3 & 13 & 37.3 & $+37.3$\\
+irrigated, measured $<300$~Pa/m & same & 17 & 22.6 & $-22.6$\\
+irrigated, measured $<1630$~Pa/m & same & 43 & 28.6 & $-28.6$\\
+holdup $h_L$ & same & 43 & 24.9 & $-24.9$\\
+flood $F_G$ (1630~Pa/m) & same & 6 & 41.5 & $+41.5$\\
+\hline
+\end{tabular}
+\end{center}
+Reading it.  Rocha--Bravo--Fair has no loading region: its irrigated drop grows smoothly and stays about
+$+10$ to $+30$\,\% above the measurement below loading, then misses the measured rise by $-35$ to $-80$\,\% once the
+measured drop climbs (the mean $+2.7$\,\% of the irrigated set is cancellation of the two), and it reaches
+1630~Pa/m at an $F_G$ 51--66\,\% above the measured one.  Its holdup is low by 30--60\,\% at every point (the
+measured $h_L$ is printed to two decimals, a resolution of 12--25\,\% at $L=12$~m/h).  Billet--Schultes on
+Super-Ring \#0.3 has a loading point inside the measured series (its loading $F_G$ 2.69 at 12~m/h) and its flood
+comes 11\,\% late at 12~m/h and 82\,\% late at 73~m/h; its dry drop is 37\,\% high and its irrigated drop below
+the flood 29\,\% low.  Neither model is held by these data to better than tens of percent; the Super-Ring
+constants of Table~2a are in-sample by the paper's own fit, the Mellapak geometry is the record's.
+
+Not comparable, and why: Delft on Mellapak 250Y (no element height $h_{pe}$ in the sources of the record);
+Billet--Schultes on Mellapak 250Y (Table~2b leaves $C_L$, $C_V$ blank) and on Super-Ring \#0.7 (no row in
+Table~2a); Table~C.1 has no Super-Ring \#0.5 block, though Table~2a has its constants; the loading point (the thesis
+states no measured loading onset); and the dependence on the air temperature (not recoverable from the printed
+columns).  Source: Wang (2015), Appendix~C Table~C.1 and Sec.~3.1.3 (p.~29); Rocha et al.\ (1993, 1996);
+Billet and Schultes (1999), Table~2a.
+
+\paragraph{The generalised pressure-drop chart as a flood check (\texttt{hydraulics GPDC;}, C715 S4h).}\label{sec:packing-gpdc}
+The packed absorber can take its pressure drop, flooding fraction and flood refusal from the generalised
+pressure-drop correlation (GPDC) instead of the packing model's own laws: \texttt{hydraulics GPDC;} with
+\texttt{packingFactor} ($F_P$, 1/m) in the packing block (the record's \texttt{GPDC} entry otherwise).  Only these
+three outputs change; areas, films and holdup stay with the selected model.  The curve fit is Wang (2015),
+Eqs.~6-22 to 6-25 (printed pp.~96--97), in GPDC units ($C_S$ in ft/s, $F_P$ in 1/ft, $\nu$ in cSt, $\Delta P/Z$ in
+in~H$_2$O/ft $=x$):
+\begin{align}
+C_P &= C_S\,\sqrt{F_P}\,\nu_L^{0.05}, \qquad C_S = u_G\sqrt{\frac{\rho_G}{\rho_L-\rho_G}} \tag{6-23, 6-24}\\
+F_{LV} &= \frac{u_L\rho_L}{u_G\rho_G}\sqrt{\frac{\rho_G}{\rho_L}} \tag{6-25}\\
+C_P &= \frac{3.8617\,x^{0.6609}}{\left(1 + 6.3763\,x^{0.6609/0.7206}F_{LV}^{0.2898}\right)^{0.7206}}
+\left[1-\exp\!\left(-0.9093\,F_{LV}^{-0.6819}\right)\right] \tag{6-22}
+\end{align}
+Given the loads, (6-23)--(6-25) give $C_P$ and $F_{LV}$ and (6-22) is inverted for $x$ by bisection (it is monotone in
+$x$): that is the pressure drop.  The flood is the Kister--Gill drop $\Delta P_{flood}=0.12\,F_P^{0.7}$ in
+H$_2$O/ft with $F_P$ in 1/ft (Perry 9th ed., Eq.~14-142, p.~14-56; 802~Pa/m at $F_P=66$~1/m); the flooding fraction is
+$C_P/C_P(\Delta P_{flood},F_{LV})$, the ratio of the gas velocities at the same $L/G$, and a fraction of 1 or more
+refuses the run by name.  The packing factor of Mellapak 250Y, $F_P=66$~1/m, is Perry 9th Table~14-14, p.~14-60;
+it predates Wang's measurements, so the flood comparison is independent of them, whereas the six fitted constants of
+(6-22) are Wang's own fit of the chart (the thesis does not name the chart's source) and the dP comparison is
+in-sample in kind.
+
+Validity: the chart is drawn for $F_{LV}$ from 0.005 to 5 (Perry Fig.~14-55, p.~14-57); outside it the report
+announces the span as EXTRAPOLATED.  Selectable on the packed absorber only; the packed column segments and the
+total-reflux column refuse it by name.  No dry pressure drop and no holdup.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+quantity vs Wang Table C.1 (Mellapak 250Y) & law & points & AAD (\%) & mean signed (\%)\\
+\hline
+flood $F_G$ at 1630~Pa/m & GPDC & 5 & 6.3 & $+6.3$\\
+flood $F_G$ at the Kister--Gill drop & GPDC & 5 & 5.3 & $-5.3$ (early, safe)\\
+flood $F_G$ at 1630~Pa/m & Rocha--Bravo--Fair & 5 & 61.0 & $+61.0$\\
+irrigated $\Delta P/Z$, $<1630$~Pa/m & GPDC & 48 & 63.6 & $+60.2$\\
+irrigated $\Delta P/Z$, $<1630$~Pa/m & Rocha--Bravo--Fair & 48 & 22.9 & $+2.7$\\
+\hline
+\end{tabular}
+\end{center}
+Advice: use GPDC for the flood check (the Kister--Gill drop floods about 5\,\% early, on the safe side, where
+Rocha--Bravo--Fair floods 61\,\% late) and keep the packing model for the pressure drop (GPDC is $+60$\,\% high
+on the irrigated drop).  Pinned by \code{bin/curate/check\_packing\_hydraulics.py}
+(Sec.~\ref{sec:packing-hydraulics-anchor}).  Source: Wang (2015), Eqs.~6-22 to 6-25, pp.~96--97 and
+Appendix~C Table~C.1; Perry's Chemical Engineers' Handbook, 9th ed., Eq.~14-142 (p.~14-56), Fig.~14-55
+(p.~14-57), Table~14-14 (p.~14-60).
+
+\paragraph{Wang's film coefficients, a selectable law (\texttt{filmCoefficients Wang;}).}\label{sec:packing-wang-films}
+Wang (2015, chapter~5, read on the page images, printed pp.~69--73 and 82) built $k_L$ and $k_G$
+models on the aqueous measurements of the previous paragraph. The mixing-point density is that of
+the crossed corrugations, pyramids of base $B\,h$ and height $(B/2)\tan\theta$ with five shared
+vertices (Eqs.~5-8 to 5-10, p.~69), made dimensionless with the packing length $l_{eq}=1/a_p$ (Eqs.~5-18, 5-19, p.~72):
+\begin{align}
+M &= \frac{6}{B^{2}\,h\,\tan\theta}, \qquad Mi = \frac{M}{a_p^{3}} \tag{1}\\
+Sh_L &= 1.79\,Re_L^{0.74}\,Mi^{0.42}\,Sc_L^{0.5}, \qquad k_L = Sh_L\,a_p\,D_L \tag{2}\\
+Sh_G &= 0.83\,Re_G^{0.58}\,Mi^{0.30}\,Sc_G^{0.5}, \qquad k_G = Sh_G\,a_p\,D_G \tag{3}
+\end{align}
+(Eqs.~5-16, 5-17, p.~72), with $Re=\rho u/(\mu a_p)$ on the \emph{superficial} velocity, $Sc=\mu/(\rho D)$ and
+$Sh = k/(D a_p)$ (Eqs.~5-20 to 5-22, p.~73). For the random Super-Rings the mixing-point density is not geometric:
+$M_{kL}$ and $M_{kG}$ are back-fitted to the data of each packing (Table~5.3, p.~82: $M_{kL}/M_{kG}$ in $10^6$
+m$^{-3}$ = 2.44/4.33 for \#0.3, 0.47/0.56 for \#0.5, 0.73/0.39 for \#0.7) and enter $Mi = M_k/a_p^3$.
+The thesis states the deviation of the dimensionless forms as 22\,\% ($k_L$) and 12\,\% ($k_G$) on its structured database
+(pp.~71, 73), and 3--12\,\% on the random packings in Table~5.3's back-fit.
+The engine takes the structured form (1)--(3): \texttt{filmCoefficients Wang;} in the packing block of
+\texttt{model RochaBravoFair;} replaces $k_L$ and $k_G$ and leaves the area (\texttt{effectiveArea}) and the hydraulics
+as declared; it reads $a_p$, $\theta$, \texttt{corrugationBase} $B$ and \texttt{corrugationHeight} $h$ of the record or the block,
+and the default (\texttt{RochaBravoFair}) is unchanged. On a \emph{random} packing the law is selectable under
+\texttt{model BilletSchultes;} in the packed absorber (Sec.~\ref{sec:packedAbsorber}): the record states
+$M_{kL}$ and $M_{kG}$ under \texttt{correlations \{ Wang \{ MkL; MkG; \} \}} (Table~5.3; the Super-Ring \#0.3 and \#0.5 records
+carry them, \#0.7 has no Billet--Schultes constants and no record), $Mi = M_k/a_p^3$ replaces the geometric form (1) and the area and
+hydraulics stay Billet--Schultes'; a record without the densities, and Onda or Delft, are refused by name.
+\emph{Validity as printed}: aqueous systems with liquid properties close to those of water, eleven structured packings of
+$a_p$ 125--500~m$^2$/m$^3$ and corrugation $45$--$70^\circ$ (p.~87); a non-aqueous organic or vacuum service is
+outside it (a total-reflux xylene bed of the tutorials returns an HETP three times its Rocha--Bravo--Fair value:
+the law is not for that service, and no measurement of it is held).
+\emph{Held to}: (a) IN-SAMPLE, Wang's own Appendix~D points (a fit-consistency check, not a validation): average absolute
+deviation of $k_L$ 16.5\,\% (Mellapak 250Y, $-11.6\,\%$ mean, 7 points), 7.9\,\% (\#0.3, 10), 18.7\,\% (\#0.7, 7); of $k_G$ 2.5\,\%,
+7.3\,\%, 11.2\,\% (6, 4, 6 points), against 158\,\% and 27\,\% of Rocha--Bravo--Fair on Mellapak 250Y; (b) INDEPENDENT, the
+Valenz et al.\ (2011) fit $k_La = 2.37\times10^{-3}B^{0.668}$ at the Tsai area and Wang's $k_L$ (the record's $B$, $h$):
+AAD 25.0\,\% over the eight loads, signed $-55\,\%$ at $B = 2.5$~m/h, $-39\,\%$ at 10, $-8\,\%$ at 60, $+3\,\%$ at 100 (Rocha--Bravo--Fair's
+product: AAD 125.9\,\%, every point above). The deviation is a film coefficient too low at small load
+(or the area of Tsai's fit too low there), and the law is not conservative at low load. Source: Wang (2015), Eqs.~5-8 to 5-10, 5-16 to 5-22,
+Table~5.3; Valenz et al.\ (2011); Tsai et al.\ (2011), Eq.~21.
+
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
 stages: gas rising, liquid falling, both in plug flow, with the transferring solutes crossing two films.
@@ -46327,6 +47262,22 @@ $D = 2.35\times10^{-6}\exp(-2119/T)$ m$^2$/s, $1.925\times10^{-9}$ at 298.15~K. 
 an aqueous liquid is the record's law (71.5~mN/m for water); the predictive Brock--Bird model gives
 106.5~mN/m for water, which moves $N_{OG}$ from 8.5 to 6.3, and is not to be used for associating liquids.
 
+\emph{A structured packing and the aqueous laws} (C715 S4f).  The same unit takes \code{model RochaBravoFair;}
+(record \code{Mellapak-250Y} or the geometry written out) with \code{effectiveArea Tsai;} (Sec.~\ref{sec:packing-tsai})
+and \code{filmCoefficients Wang;} (Sec.~\ref{sec:packing-wang-films}); \code{filmCoefficients Wang;} also on a
+random record that states Wang's mixing-point densities, under \code{model BilletSchultes;}.  The kernel is
+unchanged: only $a_e$, $k_G$, $k_L$ of the cell differ.  Evidence, from the packing sections and measured on
+water: Rocha--Bravo--Fair's $k_L$ is about 2.6 times Wang's measured value and its area about 75\,\% low;
+Tsai's area is within 6--7\,\% of the measured $a_e$; Wang's films are 2--19\,\% off on her own data
+(in-sample); the independent Valenz et al.\ (2011) $k_La$ of Mellapak 250Y with Tsai $\times$ Wang has an
+AAD of 25\,\% ($-55\,\%$ at 2.5~m/h to $+3\,\%$ at 100~m/h).  The case
+\code{packedAbsorber03\_CO2\_water\_mellapak250Y} (30 bar, 49.7~m/h of water, gas load 0.01~m/s, far below
+the 0.6--2.3~m/s of Wang's gas data; CO$_2$ in water is liquid-film controlled) recovers 93.6\,\% of the CO$_2$ in
+4~m with these laws, 86.7\,\% with the default ones ($H_{OG}$ 0.508 against 0.878~m): the spread between the two
+sets is the evidence's spread, not a validation of this bed.  Refused by name: \code{effectiveArea Tsai;} with
+any model but Rocha--Bravo--Fair; \code{filmCoefficients Wang;} with Onda or Delft, or on a random record without
+the densities.
+
 \emph{Refusals, by name}: a reaction or reactive package; a non-ideal vapour; no transferring solute; a
 liquid solute above 0.10 mole fraction (case \code{packedAbsorber90}); a gas whose transferring fraction
 exceeds 0.5 (\code{packedAbsorber91}); packing constants missing (\code{packedAbsorber92}); a flooded bed
@@ -46344,6 +47295,160 @@ $O(y)$.  The film coefficients are the packing record's correlation (Billet--Sch
 in-sample for their own data.  \emph{No measured packed-absorber anchor is in yet} (slice S4 of C715): the
 case \code{packedAbsorber01\_CO2\_N2\_water\_isothermal} pins what the engine prints, not what a rig
 measured.  Gate \code{check\_packed\_section}.
+
+\subsubsection{The packed absorber with its energy solved (\code{energy adiabatic;})}\label{sec:packedAbsorberEnergy}
+By default the bed is isothermal and the heat that would hold it so is reported as a duty.
+\code{energy adiabatic;} instead solves the bed's energy in space.  Per cell $k$ three temperatures are
+added to the unknowns of Sec.~\ref{sec:packedAbsorber}: that of the gas leaving upward $T_{G,k}$, of the
+liquid leaving downward $T_{L,k}$ and of the interface $T_{I,k}$; with them the solvent's transfer $W_{w,k}$
+and its gas flow $G_{w,k}$ (the solvent is no longer inert: it evaporates or condenses across the gas film).
+The block has $3(n_s+1)+3$ unknowns for $n_s$ transferring solutes, as many rows:
+\begin{align}
+G_{w,k}-G_{w,k+1}-W_{w,k} &= 0, \qquad L_{w,k}-L_{w,k-1}+W_{w,k}=0, \tag{1}\\
+W_{w,k} - A_k k_{y,w}\,(K_w(T_{I,k})\,\bar x_w-\bar y_w) &= 0, \tag{2}\\
+G_k h_V(y_k,T_{G,k}) - G_{k+1}h_V(y_{k+1},T_{G,k+1}) - e_{V,k} &= 0, \tag{3}\\
+L_k h_L(x_k,T_{L,k}) - L_{k-1}h_L(x_{k-1},T_{L,k-1}) + e_{L,k} &= 0, \tag{4}\\
+e_{V,k} - e_{L,k} &= 0, \tag{5}
+\end{align}
+together with the solute rows of Sec.~\ref{sec:packedAbsorber} evaluated at the interface temperature,
+$m_s=m_s(T_{I,k})$.  Row (2) is the gas film only: the liquid is nearly pure solvent, so $x_{w,I}=\bar x_w$.
+The energy carried across the interface is
+\begin{equation}
+e_{V} = \Gamma_V\,(T_I-\bar T_G)+\sum_i W_i\,\bar H^V_i(T_I),\qquad
+e_{L} = \Gamma_L\,(\bar T_L-T_I)+\sum_i W_i\,\bar H^L_i(T_I),\tag{6}
+\end{equation}
+with $\Gamma=h\,a_e A_T\,\Delta z$ and $h$ the film heat coefficients of the packing record from the
+heat/mass analogy (vapour conductivity by Eucken, liquid conductivity by Sato--Riedel, both declared in the
+case's \code{transport} block).  $h_V,h_L$ are the package's stream enthalpy on the elements datum, the
+same surface the staged absorber closes on and the energy report prices; for a Henry solute it already
+carries the heat of solution (Sec.~\ref{sec:henry-caloric}).  $\bar H^V_i$ is the ideal-gas enthalpy at
+$T_I$; $\bar H^L_i=\partial(n h_L)/\partial n_i$ at $(T_I,P,x_I)$ on that same surface by central
+differences of step $10^{-5}$, so the interface row cannot drift from the surface the bulk rows close on.
+
+\emph{Single reference, single count.}  The heat of absorption is \emph{never added} as a source term.
+It emerges from $W_s(\bar H^V_s-\bar H^L_s)$ at the interface, and adding $-\Delta H_{abs}W$ anywhere
+would count it twice.  At infinite dilution $\bar H^L_s$ equals the Henry rung $h_{ig}-RT^2\,d\ln H/dT$
+(the check), and $\sum_i x_i\bar H^L_i=h_L$ holds on the converged states.
+
+\emph{Tolerance.}  The kernel's Newton tolerance is $10^{-10}$ on the scaled residual, not the default:
+the finite-difference surface noise floors the scaled residual at about $2\times10^{-12}$, so a tighter
+target cannot be met and a looser one leaves an energy gap that shows in the closure.
+
+\emph{Validity.}  Everything of Sec.~\ref{sec:packedAbsorber} except the isothermal hypothesis: ideal-gas
+vapour, no reaction, dilute liquid, a liquid solvent-dominated enough for the solvent's properties to stand.
+The film heat coefficients are the analogy, not a measured quantity.
+
+\emph{Refusals, by name}: \code{limit dilute;} together with \code{energy adiabatic;} (a frozen total does
+not close the energy); a non-ideal activity model (the Henry caloric rung requires an ideal liquid);
+the vapour or liquid thermal-conductivity model not declared; no carrier gas (a gas component that is neither
+a transferring solute nor the solvent) to carry the heat; an \code{energy} word other than
+\code{isothermal} or \code{adiabatic}.
+
+\emph{Evidence.}  Case \code{packedAbsorber02\_NH3\_air\_water\_adiabatic} (5~mol\,\% NH$_3$ in N$_2$ with
+water vapour, 1.3~bar, 120~kmol/h water, 4~m of 50~mm Pall rings): the four end streams close the first law
+to $1.9\times10^{-16}$ relative; the heat of solution per mole absorbed is $33700.0$~J/mol, equal to the
+staged absorber's $\Delta H_{diss,298}$ of NH$_3$ on the same package; recovery 99.970\,\%; the gas
+temperature peaks at 303.38~K at $z=3.4$~m from the top, the liquid leaves at its maximum, 305.38~K (no
+interior bulge: the liquid is the larger heat capacity).  These are identities and what the engine prints;
+no measured temperature profile of a packed absorber is in, and the packing constants are in-sample.
+Gate \code{check\_packed\_section}.
+
+\subsubsection{The packed absorber with a speciated bulk liquid (\code{interface speciatedBulk;})}\label{sec:speciatedFilm}
+By default the film law reads the package's Henry surface for a molecular solute.  A volatile that reacts in
+the liquid (NH$_3$ + H$_2$O $\rightleftharpoons$ NH$_4^+$ + OH$^-$) is held in the bulk partly as ions, which
+the gas does not see.  \code{interface speciatedBulk; solutes ( NH3 );} speciates the bulk liquid of every cell
+on the package's reactive network (pH solved, Davies activity coefficients) and puts the \emph{free}
+species at the interface:
+\begin{align}
+p^* &= 101325\,\frac{a_{\mathrm{free}}}{K_v(T)}, \qquad a_{\mathrm{free}}=\gamma_{\mathrm{free}}\,m_{\mathrm{free}}=K_v\,p^*/101325, \tag{1}\\
+H_c &= \frac{\partial p^*}{\partial m_{\mathrm{free}}} = 101325\,\frac{\gamma_{\mathrm{free}}}{K_v}\ \ [\mathrm{Pa\,kg/mol}], \tag{2}\\
+N &= \frac{p^*-p}{R T_G/k_G + H_c/(k_L\,\rho_w)}\ \ [\mathrm{mol/(m^2\,s)}], \tag{3}
+\end{align}
+with $K_v(T)$ the volatile's record ($a=K\,p$ in atm) and $\rho_w$ the kg of water per m$^3$ of liquid.  The
+section kernel (Sec.~\ref{sec:packedAbsorber}) keeps its linear row $W=A\,K_y(m\bar x-\bar y)$, $1/K_y=1/(k_y\,\text{drift})+m/k_x$; the
+interface model supplies the two numbers that put (1)--(3) in that form at the cell's bulk state:
+\begin{equation}
+m_{\mathrm{eff}}=\frac{p^*}{P\,\bar x},\qquad k_{x,\mathrm{eff}}=10^{-3}\,\frac{m_{\mathrm{eff}}\,P\,k_L\,\rho_w}{H_c},\tag{4}
+\end{equation}
+a secant at the apparent mole fraction $\bar x$ (the $10^{-3}$ takes the mol/(m$^2$\,s) of (3) to the kernel's kmol/(m$^2$\,s); without it the liquid film resists 1000 times too little, the defect the identity arm of \code{check\_packed\_section} names), so $m_{\mathrm{eff}}/k_{x,\mathrm{eff}}=H_c/(P k_L\rho_w)$ is the
+liquid-film resistance of (3).  Both are frozen inside each Newton solve and refreshed by the outer passes (one
+speciation per cell per pass), which iterate the secant to a fixed point; the gas-side drift factor
+$1/(1-\tilde y)$ is frozen per pass as in the molecular unit.
+
+\emph{Enhancement.}  The film is physical, $E=1$, on the free species.  A liquid that reacts in the film has
+$E\ge1$, so the recovery is a \emph{lower bound}; the run states it.
+
+\emph{Validity.}  Isothermal; one volatile; ideal-gas vapour; the activity model inside its declared domain in
+every cell, Davies $I<0.5$~mol/kg.  The check reads the solver's own \code{activityBeyondDomain}, not a number
+typed in the unit; beyond it the unit refuses by name and directs the case to \code{ionic pitzerHMW}.  The
+element (N, H, O) and charge closure of every cell's speciation is checked, and the unit refuses above $10^{-8}$.
+
+\emph{Refusals, by name}: a package that is not reactive; a solute that is not a declared volatile; an
+\code{interface} word other than \code{molecularHenry}, \code{speciatedBulk} or \code{reactiveFilm}; an ionic strength beyond the
+domain; \code{energy adiabatic;} with it.
+
+\emph{Evidence.}  Case \code{packedAbsorber04\_NH3\_water\_speciated} (5~mol\,\% NH$_3$ in N$_2$, 120~kmol/h
+water, 4~m of 50~mm Pall rings, 1.3~bar, 298.15~K): recovery 99.9882\,\% against 99.9808\,\% on the molecular
+interface (same bed), $y_{\mathrm{out}}=6.24\times10^{-6}$ against $1.01\times10^{-5}$, $N_{OG}$ 10.99 against
+10.83, $H_{OG}$ 0.364 against 0.369~m; free fraction of the dissolved NH$_3$ 0.375 at the top to 0.995 at the
+bottom; maximum $I=4.10\times10^{-3}$~mol/kg; per-cell closure N $4.2\times10^{-15}$, H $1.4\times10^{-10}$,
+charge $1.2\times10^{-15}$.  Identity: on a loaded liquid (free fraction 0.992) the two interfaces agree in $N_{OG}$ to 1.5\,\% (10.909 against 10.746), the ionised remainder.  Refusal case \code{packedAbsorber94\_refusal\_davies\_ionic\_strength} (HCl wash,
+$I=0.93$).  These are closures and what the engine prints; no measured profile is in and the packing constants are in-sample.
+
+\subsubsection{The packed absorber with the electrolyte reactive film (\code{interface reactiveFilm;})}\label{sec:reactiveFilmColumn}
+A liquid that reacts with the solute in the film (CO$_2$ into NaOH) transfers more than the physical film of
+Sec.~\ref{sec:speciatedFilm} says: the enhancement $E\gg1$.  \code{interface reactiveFilm;} replaces, cell by cell, the
+physical secant by the electrolyte film of the properties layer (\code{solveElectrolyteFilm}), and imposes its flux
+on the section kernel.
+
+\emph{Per cell and per outer pass.}  (i) The cell's bulk liquid, at the apparent composition of the kernel's last
+box mean $\bar x$, is speciated at full equilibrium on the package's activity model (\code{ionic pitzerHMW}), pH
+solved; its ionic strength must lie inside the model's declared domain, else the unit refuses by name.  (ii) The film
+between the gas, at $\bar y$ with the gas coefficient $k_G$ (times the drift factor $1/(1-\tilde y)$ unless
+\code{limit dilute}), and that bulk is solved on a exponentially graded grid, $s=\delta(e^{\beta\xi}-1)/(e^\beta-1)$ (\code{filmCells}, default 40, $\beta=$\code{filmGrading},
+default 4) with dilute Nernst--Planck fluxes, electroneutrality per node, and the kinetic step
+\begin{equation}
+\mathrm{CO_2(aq)}+\mathrm{OH^-}\longrightarrow\mathrm{HCO_3^-},\qquad
+\log_{10}k_f=\underbrace{A-\frac{B}{T}}_{\log_{10}k_\infty}+\sum_{\mathrm{ion}} b_{\mathrm{ion}}\,I_{\mathrm{ion}},
+\tag{1}
+\end{equation}
+$k_f$ in m$^3$/(kmol\,s), $I_{\mathrm{ion}}$ in kmol/m$^3$, with $A$, $B$ and the $b_{\mathrm{ion}}$ declared in the
+case's \code{kinetics \{ model PohoreckiMoniuk1988; \}} block (Pohorecki and Moniuk 1988, eq.~33--34, Table 6; the
+$b$ of HCO$_3^-$ is not in their table and is \emph{stated 0}, an assumption of the case, not a datum).  The film
+returns the closed gas-side flux $J_0$ [kmol/(m$^2$\,s)] and the enhancement $E=J_0/J_{\mathrm{phys}}$.  (iii) Both
+phases of the kernel take the same transfer, in apparent (undissociated-total) flows,
+\begin{equation}
+W_k=-A_k\,J_{0,k}\quad[\mathrm{kmol/s}],\qquad A_k=a_e\,A_T\,\Delta z,\tag{2}
+\end{equation}
+($W>0$ liquid to gas), the same $W$ leaving the gas and entering the liquid, so the column conserves mass and every
+element by construction.
+
+\emph{The secant and the outer passes.}  The kernel's row is linear, $W=A\,K_y(m\bar x-\bar y)$,
+$1/K_y=1/(k_y\,\mathrm{drift})+m/k_x$.  Per pass the unit freezes $m=p^*/(P\bar x)$ ($p^*$ of the bulk's free
+species) and chooses $k_x$ so that $A\,K_y(m\bar x-\bar y)=-A\,J_0$ at the \emph{last pass's} box means; the kernel
+then solves its Newton on frozen $(m,k_x)$ and the passes iterate until the transfer moves by less than $10^{-10}$
+of $\sum|W|$.  At the fixed point $W_k=-A_k J_{0,k}$ exactly; the column reports
+$\max|W_k+A_kJ_{0,k}|/\max|W|$ and refuses above $10^{-6}$, or if any secant hit its floor.
+The secant is not Newton on the film: the film's derivative is not exported (route~2 of the design was not
+needed: six passes at $M=40$).
+
+\emph{Regime, by number.}  Per cell, $Ha=\sqrt{k' D}/k_L$ with $k'=k_f\,c_{\mathrm{OH}}$, and
+$Da_b=k'\,h_L/(k_L a_e)$, the ratio of the reaction rate in the holdup to the film's transfer.  The bulk is taken at
+full equilibrium, which fails when the reaction is too slow to equilibrate it: if $Ha<3$ \emph{and} $Da_b<10$ the unit
+refuses at the first such cell, printing both numbers (the bound 10 is a declared modelling bound).
+
+\emph{Closures and their refusals.}  Every cell: the speciation's element closure (the heavy element, C or Na, and H
+against the O-fixed water consumption) must be $\le10^{-8}$, the apparent element flows of the cell closed to
+$10^{-12}$; the unit refuses by name above either.  Isothermal; one volatile; no heat of absorption or reaction.
+
+\emph{Evidence.}  Case \code{packedAbsorber05\_CO2\_NaOH\_reactive} (0.3~m, 3~m of 25~mm Pall rings, 10~kmol/h N$_2$ with
+1~mol\,\% CO$_2$, 0.5~kg/s of 0.5~mol/kg NaOH with 1\,\% carbonate, 298.15~K, 1~atm): recovery 44.80\,\% against
+5.18\,\% for the same bed at $E=1$ (the physical film of \code{speciatedBulk}); $E$ 11.52--12.20 against $Ha$
+11.59--12.24 (pseudo-first order: $E\approx Ha$); $Da_b\ge1.19\times10^{4}$; bulk pH 13.48--13.53; closures: speciation
+$6.0\times10^{-15}$, H $1.9\times10^{-12}$, apparent flows $1.7\times10^{-16}$; 360 film solves; 4.2~s the run.
+Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-4 mol/kg NaOH: $Ha=0.155$, $Da_b=2.11$).
+\emph{Not a validation}: Tontiwachwuthikul et al.\ (1992) and Pohorecki and Moniuk's Table 5 are slice E2; the packing
+constants are in-sample.
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
@@ -48530,6 +49635,21 @@ rules (\S\ref{sec:enrtl-multisalt}); Choupo's \code{ENRTLMultiSalt}.
 Gibbs--Duhem consistency the published multi-salt mixing rules lose ---
 Choupo's \code{formulation consistent;}.
 
+\bibitem{Austgen1989} Austgen, Rochelle, Peng and Chen, \emph{Ind.\ Eng.\
+Chem.\ Res.}\ \textbf{28}, 1060, 1989.  Model for vapor--liquid equilibria
+of aqueous acid gas--alkanolamine systems using the electrolyte-NRTL
+equation (\S\ref{sec:enrtl-austgen}); parameter set \code{eNRTL/Austgen1989}.
+
+\bibitem{Jou1995} Jou, Mather and Otto, \emph{Can.\ J.\ Chem.\ Eng.}\
+\textbf{73}, 140, 1995.  The solubility of CO$_2$ in a 30 mass percent
+monoethanolamine solution (Table~2), the measurement of
+\S\ref{sec:enrtl-austgen}.
+
+\bibitem{KimSvendsen2007} Kim and Svendsen, \emph{Ind.\ Eng.\ Chem.\ Res.}\
+\textbf{46}, 5803, 2007.  Heat of absorption of carbon dioxide in
+monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
+(Table~1, uncertainty $\pm2.2$\,\% of the molar heat, p.~5806).
+
 \bibitem{Teas1968} Teas, J. P., ``Graphic Analysis of Resin Solubilities'',
 \emph{J. Paint Technol.}, 40 (516), 19--25 (1968).  The origin of the
 fractional-parameter ternary plot of Eq.~\eqref{eq:teas}.  Cited for the
@@ -48640,6 +49760,31 @@ hydrogen in water at high pressures'', \emph{J.\ Am.\ Chem.\ Soc.},
 \textbf{57}(11), 2168--2171 (1935), DOI \texttt{10.1021/ja01314a036}.
 The Poynting correction of the Henry fugacity
 (Eq.~\ref{eq:henry-K-highP}).
+
+\bibitem{Srebniak2017} Srebniak, A., Kraut, M., Goerke, O., \&
+Sobieszuk, P., Measurements of hydrogen solubility in
+nitrobenzene/aniline mixtures, \emph{Chem.\ Process Eng.}\ \textbf{38}(2),
+241--248 (2017). doi:10.1515/cpe-2017-0018
+
+\bibitem{Kahl2011} Kahl, T., Schr\"oder, K.-W., Lawrence, F.~R., Marshall,
+W.~J., H\"oke, H., \& J\"ackh, R., Aniline, in \emph{Ullmann's Encyclopedia
+of Industrial Chemistry}, Wiley-VCH, Weinheim (2011), vol.~3, the article from p.~465.
+doi:10.1002/14356007.a02\_303.pub2
+
+\bibitem{Amon1999} Amon, B., Redlingsh\"ofer, H., Klemm, E., Dieterich, E.,
+\& Emig, G., Kinetic investigations of the deactivation by coking of a noble
+metal catalyst in the catalytic hydrogenation of nitrobenzene using a
+catalytic wall reactor, \emph{Chem.\ Eng.\ Process.}\ \textbf{38}, 395--404
+(1999). doi:10.1016/S0255-2701(99)00037-9
+
+\bibitem{Klemm2001} Klemm, E., Amon, B., Redlingsh\"ofer, H., Dieterich, E.,
+\& Emig, G., Deactivation kinetics in the hydrogenation of nitrobenzene to
+aniline on the basis of a coke formation kinetics, \emph{Chem.\ Eng.\ Sci.}\
+\textbf{56}, 1347--1353 (2001). doi:10.1016/S0009-2509(00)00357-2
+
+\bibitem{Goral2012} G\'oral, M., et al., IUPAC-NIST Solubility Data
+Series 96.  Amines with water, Part 3: non-aliphatic amines, \emph{J.\ Phys.\
+Chem.\ Ref.\ Data} \textbf{41} (2012). doi:10.1063/1.4756039
 
 \bibitem{GraboskiDaubert1978} Graboski, M. S., \& Daubert, T. E., ``A
 Modified Soave Equation of State for Phase Equilibrium Calculations.

@@ -62,6 +62,11 @@ hydraulics.orificeCoefficient n >0
 hydraulics.floodFraction n >0 <=1
 hydraulics.K2 n >0
 hydraulics.pressureDropModel s {Sinnott|BollesFair}
+hydraulics.passes i {1|2}
+hydraulics.flowPathLength n [m] >0
+hydraulics.activeArea n [m2] >0
+hydraulics.sideWeirLength n [m] >0
+hydraulics.centreWeirLength n [m] >0
 totalReflux o
 totalReflux.boilupRate n|s [kmol/s]
 totalReflux.fFactor n [(m/s)(kg/m3)^0.5] >0
@@ -70,6 +75,7 @@ totalReflux.composition o
 efficiency o
 efficiency.model s {AIChE|ChanFair|SyedaChuang}
 efficiency.lightKey s
+efficiency.heavyKey s
 efficiency.liquidViscosity n|s [Pa s] >0
 efficiency.entrainment s {FairMedian|none}
 efficiency.holePitch n|s [m]
@@ -83,6 +89,8 @@ packing.corrugationAngle n [deg]
 packing.corrugationSide n|s [m]
 packing.surface s {gauze|sheetMetal}
 packing.surfaceEnhancement n
+packing.effectiveArea s {RochaBravoFair|Tsai}
+packing.filmCoefficients s {RochaBravoFair|Wang}
 packing.lightKey s
 packing.liquidViscosity n|s [Pa s]
 packing.segments n

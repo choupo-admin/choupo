@@ -209,7 +209,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
         "lookupScalarOrDefault(\"murphreeEfficiency\", 1.0);",
         "Keff[j][i] = std::max(0.0, Emv * K[j][i] + (1.0 - Emv) * yDown / xj);",
         "if (xj <= 1.0e-12) continue;",
-        "y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);",
+        "y[j][i] = y[j+1][i] + E[j] * (y[j][i] - y[j+1][i]);",
         "murphreeEfficiency must be \"\n            \"POSITIVE",
         "tray efficiency is implemented for a BINARY",
         "alphaMean = std::sqrt(alphaAt(0) * alphaAt(N - 2));",
@@ -251,7 +251,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
       expect(all, `the chapter no longer names ${file}`).toContain(file);
       //  The column was split by concern (C566): the chapter's "DistillationColumn.cpp" is the group.
       const text = file === "DistillationColumn.cpp"
-        ? ["DistillationColumn", "ColumnSpec", "ColumnCommon", "ColumnWangHenke", "ColumnTotalReflux"]
+        ? ["DistillationColumn", "ColumnSpec", "ColumnCommon", "ColumnWangHenke", "ColumnTotalReflux", "ColumnMurphreeJacobian", "ColumnTrayEfficiency"]
             .map((f) => tree(`src/unitOperations/distillation/${f}.cpp`)).join("\n")
         : tree(`src/unitOperations/distillation/${file}`);
       for (const want of wants) expect(text, `${file}: ${want}`).toContain(want);

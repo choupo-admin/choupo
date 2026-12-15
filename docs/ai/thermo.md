@@ -299,6 +299,52 @@ equilibrium
 Used by absorbers/strippers and aqueous gas absorption (CO2, NH3, O2, H2S,
 SO2, CH4, Cl2, HCl in water all ship as Henry pairs).
 
+### A `solutes` group in a `gammaPhi` / `gammaGamma` liquid: Henry in a MIXED solvent
+
+A gas dissolved in a liquid of several solvents (or in each liquid of a
+two-liquid system) is a GROUP inside the liquid, beside its activity model
+(Theory Guide `sec:henry-mixed`):
+
+```
+equilibrium
+{
+    formulation gammaGamma;            // or gammaPhi
+    liquid
+    {
+        activityModel { model NRTL; binaryParameters { benzene-water { } } }
+        solutes
+        {
+            components ( H2 );               // ONLY these join the group
+            solvents   ( benzene water );    // one Henry record per (solute, solvent)
+            binaryParameters { H2-benzene { }  H2-water { } }   // optional, found by name
+        }
+    }
+    liquidPhases ( { name organic; } { name aqueous; } );
+    vapour { fugacityModel idealGas; }
+}
+```
+
+`ln H_mix = sum x'_j ln H_j - g^E(x'')/RT` (x' over the declared solvents,
+g^E from the liquid's own model on the solute-free liquid); `K = H_mix /
+(phi P)`, per liquid.  A non-solute not listed in `solvents` is a spectator
+(inside the activity model, outside the weights).  No other key exists in the
+group (no `standardState`, no `solutionModel`, no reference solvent).
+Refused by name: the group under `phiPhi` / `electrolyteGammaPhi`; a missing
+`<solute>-<solvent>` record; a record with `v_inf` or `margulesA`; a
+component both solute and solvent; a `solvents` list under `diluteSolution`;
+the Kremser absorber / stripper and the rate-based packed section on such a
+package.  Caloric (Theory Guide `sec:henry-mixed-caloric`): a group solute's
+leg is infinite dilution in the FIRST declared solvent (h_ig + dHdiss_r,
+s_ig + dHdiss_r/T - R ln(H_r/P0)); the liquid adds the measured heat of the
+solvent change `hHenry = sum_i x_i (sum_j x'_j dHdiss_ij - dHdiss_ir)` to H
+(and hHenry/T to S) ALWAYS, and the solvents' model's h^E weighted
+(x_S+ - x_H) only when that model is calorimetric.  No pressure leg for a
+group solute.  One solvent and an ideal liquid: use `diluteSolution`.
+
+Witnesses: `tutorials/steady/flash/vlle12_h2_aniline_water_separator` (H2 over aniline-water, two liquids, closures hold) and `tutorials/props/compare/henry_mixed02_h2_aniline_nitrobenzene` (`choupoProps`; H_mix 897-1096 MPa against Srebniak Fig. 9, which cannot discriminate rules: its mixtures lie below both pure constants); records H2-aniline, H2-nitrobenzene (Srebniak 2017); no independent anchor yet.
+
+Plant: `tutorials/plant/aniline01_gas_phase` (Theory `sec:aniline-hydrogenation`) carries the H2 group through a recycle loop, a 40 C degasser and a decanter column: product 99.958 % aniline / 423 ppm water / 0.7 ppm NB, H2 make-up 418.56 kmol/h, dissolved-H2 loss 0.055 kmol/h (vent + waste water), aniline in waste water 1.60 %; elements exact, energy -0.07 kW on 151 836 kW.
+
 Caloric rung (C707): a Henry solute's stream enthalpy and entropy are the
 infinite-dilution ones, `h_inf = h_ig + dHdiss`, `s_inf = s_ig(P0) - R ln(H/P0) + dHdiss/T`
 with `dHdiss = -R T^2 dlnH/dT`, plus the Poynting partner anchored at the solvent's Psat

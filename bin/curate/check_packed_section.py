@@ -32,11 +32,36 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
   (5) FULL AGAINST DILUTE.  With the running totals instead of the frozen inlet totals the answer
       moves by O(y): the relative defect falls by a factor 10 +- 0.2 per decade of concentration.
 
-NOT CHECKED: the kernel's use inside a unit (S2b), the film coefficients, any measurement.
+  (6) THERMAL BLOCK, ANALYTIC SURFACE (C715 S3a, design 2.4).  Hbar^L as the derivative of the
+      liquid surface equals the exact partial molar enthalpy: 1e-9 relative on a linear surface
+      at x_s = 0, 1e-6, 0.05, and on a surface with an excess enthalpy A x_s x_w (Hbar = h_i +
+      A x_j^2) to 1e-5 at x_s 1e-6 (the difference is centred at x_s = step there) and 1e-9 at
+      0.05; Euler's sum x.Hbar = h to 1e-9.  An adiabatic dilute probe (2 % solute, gas saturated
+      with the solvent, 20 cells): Newton converged in <= 8 steps with a step from above 1e-9
+      that at least squares the residual (quadratic), energy out = in to 1e-12 relative, and the
+      heat released, sum W (Hbar^L - Hbar^V), equals -(W_s dHs + W_w lam) of the surface's own
+      constants to 1e-8 and the sensible heat the four end streams carry away to 1e-8.  A heat
+      of absorption added as a source on top of the surface would double the released heat
+      against the sensible books.
+  (7) THERMAL BLOCK ON A REAL PACKAGE: test/packed_section_thermal_check.cpp, built against
+      build/ libchoupo (skipped with a FAIL when the library is absent): the Henry solute's Hbar
+      read off H_stream_formation equals henryLegEnthalpy + the pressure leg to 1e-6 (CO2 and NH3,
+      three temperatures, x = 0 and 1e-6), the solvent's its pure liquid and Euler's sum to 1e-9;
+      the NH3-N2-water adiabatic probe converges quadratically and closes to 1e-9.
 
+  (8) UNITS IDENTITY (C715 E1b): `interface speciatedBulk` against `molecularHenry` on one duty at a
+      free fraction >= 0.98: N_OG within 3 %.  Names the mol/kmol slip in the speciated liquid film.
+
+NOT CHECKED: the kernel's use inside a unit (S2b, S3b), the film coefficients, any measurement.
+
+SABOTAGES (arm 8, 2026-12-15, InterfaceModel.cpp: the 1e-3 removed, restored): N_OG 12.925 vs 10.746, 20.3 % apart, FAILS.
 SABOTAGES (run by hand 2026-12-15 on PackedSection.cpp, restored after): the gas box average taken on
 the lower face only: arm (1) fails at all four M, y0 off by 7e-5 .. 9e-6, order 0.97-0.99; the sign
 of W in the liquid row flipped: the kernel reports "Newton did not converge" and the gate fails on it.
+Thermal block (2026-12-15, C715 S3a): the released heat added once more as a source in the liquid
+bulk row (the double count of design 2.4): arm (6) fails, energy out - in 9.8e-5 relative and the
+sensible books off; Hbar^L priced as Hbar^V (the heat of absorption lost): arm (6) fails, the
+sensible books 6e-11 kW against 14.08 kW released.
 """
 import math
 import re
@@ -78,6 +103,131 @@ def build_and_run(failures):
         failures.append("packed_section failed: " + r.stdout[-400:] + r.stderr[-200:])
         return None
     return r.stdout
+
+
+LIB = REPO / "build" / "linux64Gcc"
+
+
+def thermal_package_check(failures, notes):
+    """Arm (7): the thermal block on a real package (needs build/ libchoupo)."""
+    cxx = shutil.which("g++") or shutil.which("clang++")
+    if not cxx or not (LIB / "libchoupo.so").exists():
+        failures.append("(7) no compiler or no build/linux64Gcc/libchoupo.so -- build first")
+        return
+    with tempfile.TemporaryDirectory(prefix="pst_") as td:
+        exe = Path(td) / "pst"
+        r = subprocess.run([cxx, "-std=c++17", "-O1", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
+                            "-I", "src", "-I", ".", "test/packed_section_thermal_check.cpp",
+                            "-L", str(LIB), "-lchoupo", f"-Wl,-rpath,{LIB}", "-o", str(exe)],
+                           cwd=REPO, capture_output=True, text=True, timeout=900)
+        if r.returncode != 0 or r.stderr.strip():
+            failures.append("(7) the package check did not build cleanly: " + r.stderr[-600:])
+            return
+        p = subprocess.run([str(exe)], cwd=REPO, capture_output=True, text=True, timeout=600)
+    rows = [ln for ln in p.stdout.splitlines() if re.match(r"(PASS|FAIL) ", ln)]
+    bad = [ln for ln in rows if ln.startswith("FAIL")]
+    if p.returncode != 0 or bad or len(rows) < 13 or "NOT_CONVERGED" in p.stdout:
+        failures.append("(7) package check: " + "; ".join(bad or [p.stdout[-400:] + p.stderr[-300:]]))
+        return
+    worst = max(float(re.search(r" rel=(\S+)", ln).group(1)) for ln in rows if ln[5:].startswith("hbar_"))
+    clo = next(re.search(r"closure_rel=(\S+)", ln).group(1) for ln in rows if "probe_NH3" in ln)
+    notes.append(f"Henry Hbar by the surface derivative = the C707 rung to {worst:.1e} (CO2, NH3), "
+                 f"NH3 adiabatic probe closes to {clo}")
+
+
+def thermal_arm(R, failures, notes):
+    """Arm (6): the thermal block on the analytic surface of test/packed_section.cpp."""
+    for r in R.get("hbar_linear", []):
+        if max(r["rel_s"], r["rel_w"], r["euler_rel"]) > 1e-9:
+            failures.append(f"(6) linear surface, x_s {r['xs']:.0e}: Hbar off the exact by "
+                            f"{max(r['rel_s'], r['rel_w']):.2e} or Euler {r['euler_rel']:.2e} > 1e-9")
+    for r in R.get("hbar_excess", []):
+        tol = 1e-5 if r["xs"] < 1e-3 else 1e-9
+        if r["rel_s"] > tol or r["rel_w"] > 1e-9 or r["euler_rel"] > 1e-9:
+            failures.append(f"(6) excess surface, x_s {r['xs']:.0e}: Hbar_s off by {r['rel_s']:.2e} "
+                            f"(tol {tol:.0e}), Hbar_w {r['rel_w']:.2e}, Euler {r['euler_rel']:.2e}")
+    if len(R.get("hbar_linear", [])) != 3 or len(R.get("hbar_excess", [])) != 2:
+        failures.append("(6) the Hbar rows are missing")
+        return
+    h = [r["residual"] for r in R.get("adiabatic_newton", [])]
+    quad = any(1e-9 < a < 1e-2 and math.log(b) / math.log(a) > 1.8 for a, b in zip(h, h[1:]))
+    if not h or h[-1] > 1e-12 or len(h) > 9 or not quad:
+        failures.append(f"(6) adiabatic probe Newton history {h}: not converged in 8 steps or not "
+                        f"quadratic")
+    e = R["adiabatic_energy"][0]
+    if e["rel"] > 1e-12:
+        failures.append(f"(6) adiabatic probe energy out - in = {e['rel']:.2e} relative > 1e-12")
+    q = R["adiabatic_heat"][0]
+    b = R["adiabatic_books"][0]
+    if q["rel"] > 1e-8 or b["rel"] > 1e-8 or not q["qAbs"] > 0.0:
+        failures.append(f"(6) heat released {q['qAbs']!r} vs the surface's -(W_s dHs + W_w lam) "
+                        f"{q['q_hand']!r} ({q['rel']:.2e}) and vs the sensible books "
+                        f"{b['sensible_out']!r} ({b['rel']:.2e}); a source added on top of the "
+                        f"surface doubles one of them")
+    if R["adiabatic_euler"][0]["max_rel"] > 1e-9:
+        failures.append("(6) Euler's sum on the converged interface states off by "
+                        f"{R['adiabatic_euler'][0]['max_rel']:.2e}")
+    notes.append(f"thermal block: Hbar = surface derivative, adiabatic probe in {len(h) - 1} Newton "
+                 f"steps (last {h[-2]:.1e} -> {h[-1]:.1e}), energy closes to {e['rel']:.1e}, "
+                 f"heat released {q['qAbs']:.4g} kW = W (Hbar^L - Hbar^V)")
+
+
+ABS = REPO / "tutorials/steady/absorption"
+
+
+def _run_case(case_dir):
+    p = subprocess.run([str(REPO / "choupoSolve")], cwd=case_dir, capture_output=True, text=True,
+                       timeout=600)
+    m = re.search(r"NH3\s*: y_in \S+ -> y_out (\S+), x_out (\S+), absorbing, recovery (\S+) %, "
+                  r"N_OG (\S+), H_OG", p.stdout)
+    f = re.search(r"Free fraction of NH3 per cell: (\S+) \(min\)", p.stdout)
+    if p.returncode != 0 or not m:
+        return None
+    return {"y_out": float(m.group(1)), "rec": float(m.group(3)), "nog": float(m.group(4)),
+            "free": float(f.group(1)) if f else 1.0}
+
+
+def interface_identity_arm(failures, notes):
+    """Arm (8): the units identity.  `interface speciatedBulk` and `interface molecularHenry` are the
+    SAME physical duty when the dissolved ammonia is >= 99 % free (a loaded liquid, 0.6 kmol/h of NH3
+    already in the water), so N_OG must agree to 3 % (the free-species activity and the apparent mole
+    fraction differ by the ionised <= 1 %, which moves N_OG by 1.5 %).  THE DEFECT IT NAMES: the
+    liquid-film coefficient handed to the kernel in mol/(m2 s) where the kernel reads kmol/(m2 s)
+    (InterfaceModel.cpp, SpeciatedBulkInterface::effective) made the liquid film 1000x too weak a
+    resistance: N_OG drifted 19 % from the molecular run."""
+    exe = REPO / "choupoSolve"
+    if not exe.exists():
+        failures.append("(8) no choupoSolve in the repository root -- build first")
+        return
+    with tempfile.TemporaryDirectory(prefix="pk_id_") as td:
+        td = Path(td)
+        spec, mol = td / "spec", td / "mol"
+        shutil.copytree(ABS / "packedAbsorber04_NH3_water_speciated", spec,
+                        ignore=shutil.ignore_patterns("converged", "reports", "expected", "0.*"))
+        shutil.copytree(ABS / "packedAbsorber02_NH3_air_water_adiabatic", mol,
+                        ignore=shutil.ignore_patterns("converged", "reports", "expected", "0"))
+        # the loaded liquid and the leaner gas, on both
+        li = (spec / "0/liquidIn").read_text().replace("water    120 kmol/h;",
+                                                       "NH3      0.6 kmol/h;\n    water    120 kmol/h;")
+        gi = (spec / "0/gasIn").read_text().replace("NH3      2.0 kmol/h;", "NH3      1.0 kmol/h;") \
+                                             .replace("N2      37.1 kmol/h;", "N2      38.1 kmol/h;")
+        (spec / "0/liquidIn").write_text(li)
+        (spec / "0/gasIn").write_text(gi)
+        shutil.copytree(spec / "0", mol / "0")
+        fs = (spec / "system/flowsheetDict").read_text()
+        (mol / "system").mkdir(exist_ok=True)
+        (mol / "system/flowsheetDict").write_text(fs.replace("speciatedBulk;", "molecularHenry;"))
+        a, b = _run_case(spec), _run_case(mol)
+    if a is None or b is None:
+        failures.append("(8) the speciated or the molecular twin did not run")
+        return
+    d = abs(a["nog"] - b["nog"]) / b["nog"]
+    if a["free"] < 0.98 or d > 0.03:
+        failures.append(f"(8) speciatedBulk N_OG {a['nog']:.4f} vs molecularHenry {b['nog']:.4f} "
+                        f"({100 * d:.2f} % apart, tol 3 %) with the free fraction {a['free']:.4f} "
+                        f"(>= 0.98 required): a unit slip in the speciated film coefficient")
+    notes.append(f"speciatedBulk = molecularHenry at free fraction {a['free']:.3f}: N_OG "
+                 f"{a['nog']:.3f} vs {b['nog']:.3f} ({100 * d:.2f} %)")
 
 
 def parse(out):
@@ -214,6 +364,10 @@ def main():
     if any(abs(r - 10.0) > 0.2 for r in ratios) or d[0]["defect"] <= 0.0:
         failures.append(f"(5) dilution defect ratios per decade {ratios}, expected 10 +- 0.2")
     notes.append(f"dilution defect {d[0]['defect']:.2e} at y 0.003, O(y)")
+    # (6), (7) the thermal block
+    thermal_arm(R, failures, notes)
+    thermal_package_check(failures, notes)
+    interface_identity_arm(failures, notes)
     return gatekit.verdict(
         NAME, failures,
         "the packed-section kernel equals the note's test A table (" + "; ".join(notes)

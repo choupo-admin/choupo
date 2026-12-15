@@ -128,10 +128,12 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
 - Solubility of lithium carbonate against temperature (Li2CO3 retrograde solubility, zabuyelite ...)
+- CO2 partial pressure over a loaded amine and its heat ...
 - Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner ...
 - Liquid density a pump or a CSTR uses (water at ...)
 - Judging where a fitted activity model may be trusted (the ...)
 - Open programs that compute a property from the molecule (quantum ...)
+- A gas dissolved in a mixed solvent (hydrogen in aniline ...)
 
 ## Property sources, measured data and case views (residue curves, petroleum cuts, estimates)
 

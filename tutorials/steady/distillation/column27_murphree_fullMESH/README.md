@@ -30,7 +30,7 @@ partial condenser stage 1 would be the condenser and stay at equilibrium too.
 ## Limits
 
 One declared number for every tray and component.  The efficiency computed
-from tray geometry (`efficiency { model ...; }`) is on the bubble-point and
-total-reflux paths.  Nothing measured stands behind this case: it is the
+from tray geometry (`efficiency { model ...; }`) is on the bubble-point,
+total-reflux and full-MESH paths (`column37_yanagi_efficiency_fullMESH`).  Nothing measured stands behind this case: it is the
 witness of the equations, held by `check_murphree_mesh` against the
 bubble-point method at the same efficiency.

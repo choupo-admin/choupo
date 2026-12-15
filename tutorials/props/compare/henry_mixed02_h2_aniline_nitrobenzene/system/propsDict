@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  henry_mixed02_h2_aniline_nitrobenzene -- the operations.
+  One activityCoefficients point per solvent composition at 313.15 K with H2
+  at infinite dilution (x_H2 = 0): the op prints gamma and, for the group,
+  H_mix, each solvent's own H and the log-linear value.  x'_aniline 0 and 1
+  are the two records themselves; 0.271261, 0.527566 and 0.770120 are the
+  25, 50 and 75 volume % of Srebniak's Fig. 9 converted by
+  bin/curate/convert_srebniak2017_fig9.py (the
+  points and their reading are in README.md).
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        xAN_000;
+        type        activityCoefficients;
+        temperature 313.15;
+        composition { H2 0; aniline 0; nitrobenzene 1.0; }
+    }
+    {
+        name        xAN_027;
+        type        activityCoefficients;
+        temperature 313.15;
+        composition { H2 0; aniline 0.271261; nitrobenzene 0.728739; }
+    }
+    {
+        name        xAN_053;
+        type        activityCoefficients;
+        temperature 313.15;
+        composition { H2 0; aniline 0.527566; nitrobenzene 0.472434; }
+    }
+    {
+        name        xAN_077;
+        type        activityCoefficients;
+        temperature 313.15;
+        composition { H2 0; aniline 0.770120; nitrobenzene 0.22988; }
+    }
+    {
+        name        xAN_100;
+        type        activityCoefficients;
+        temperature 313.15;
+        composition { H2 0; aniline 1; nitrobenzene 0.0; }
+    }
+);

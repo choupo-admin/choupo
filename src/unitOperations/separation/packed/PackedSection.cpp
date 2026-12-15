@@ -26,13 +26,15 @@ License
     Required legal notices:  see NOTICE
 -------------------------------------------------------------------------------
     Implementation of PackedSection.H: block-tridiagonal Newton, block size
-    3 n_s, dense LU with partial pivoting inside each block.
+    3 n_s (isothermal) or 3 (n_s + 1) + 3 (thermal), dense LU with partial
+    pivoting inside each block.
 \*---------------------------------------------------------------------------*/
 
 #include "PackedSection.H"
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 
 namespace Choupo
 {
@@ -75,6 +77,65 @@ bool denseSolve(Mat& A, Mat& B, int n, int nrhs)
             double s = B[c*nrhs + j];
             for (int q = c + 1; q < n; ++q) s -= A[c*n + q]*B[q*nrhs + j];
             B[c*nrhs + j] = s/A[c*n + c];
+        }
+    }
+    return true;
+}
+
+// Solve  Lo_k dx_{k-1} + D_k dx_k + Up_k dx_{k+1} = -F_k  for k = 0..M-1 by block
+// forward elimination and back substitution.  `blocks(k, Lo, D, Up)` fills the
+// three B x B blocks of cell k.  False on a singular block.
+bool blockTridiagonalSolve(int M, int B, const std::function<void(int, Mat&, Mat&, Mat&)>& blocks,
+                           const std::vector<double>& F, std::vector<double>& dx)
+{
+    std::vector<Mat> Z(M), Y(M);
+    Mat Lo(B*B), D(B*B), Up(B*B);
+    for (int k = 0; k < M; ++k)
+    {
+        blocks(k, Lo, D, Up);
+        Mat rhs(B);
+        for (int i = 0; i < B; ++i) rhs[i] = -F[k*B + i];
+        if (k > 0)
+        {
+            for (int i = 0; i < B; ++i)
+            {
+                for (int j = 0; j < B; ++j)
+                {
+                    double a = 0.0;
+                    for (int q = 0; q < B; ++q) a += Lo[i*B + q]*Z[k-1][q*B + j];
+                    D[i*B + j] -= a;
+                }
+                double r = 0.0;
+                for (int q = 0; q < B; ++q) r += Lo[i*B + q]*Y[k-1][q];
+                rhs[i] -= r;
+            }
+        }
+        Mat sys = D;
+        Mat rz(B*(B + 1));
+        for (int i = 0; i < B; ++i)
+        {
+            for (int j = 0; j < B; ++j) rz[i*(B + 1) + j] = Up[i*B + j];
+            rz[i*(B + 1) + B] = rhs[i];
+        }
+        if (!denseSolve(sys, rz, B, B + 1)) return false;
+        Z[k].assign(B*B, 0.0);
+        Y[k].assign(B, 0.0);
+        for (int i = 0; i < B; ++i)
+        {
+            for (int j = 0; j < B; ++j) Z[k][i*B + j] = rz[i*(B + 1) + j];
+            Y[k][i] = rz[i*(B + 1) + B];
+        }
+    }
+    for (int k = M - 1; k >= 0; --k)
+    {
+        for (int i = 0; i < B; ++i)
+        {
+            double v = Y[k][i];
+            if (k + 1 < M)
+            {
+                for (int q = 0; q < B; ++q) v -= Z[k][i*B + q]*dx[(k + 1)*B + q];
+            }
+            dx[k*B + i] = v;
         }
     }
     return true;
@@ -198,11 +259,313 @@ struct Section
     }
 };
 
+// ---- The thermal section (S3a) ------------------------------------------
+// Species index i = 0..n_s-1 the solutes, n_s the solvent; a composition
+// handed to the surface has n_s + 2 entries, the last the inert.
+struct ThermalSection
+{
+    const SectionInput& in;
+    int M, n, nw, B;
+    double hRef, flowScale, soluteScale;
+    std::vector<double> gIn, lIn;      // [i] inlet flows of species 0..n_s
+
+    explicit ThermalSection(const SectionInput& i)
+    : in(i), M(i.nCells), n(i.nSpecies), nw(i.nSpecies + 1), B(3*(i.nSpecies + 1) + 3),
+      hRef(8.314462618*std::max(i.gasInletT, i.liquidInletT)), flowScale(0.0), soluteScale(0.0),
+      gIn(i.gasInlet), lIn(i.liquidInlet)
+    {
+        gIn.push_back(i.gasSolventInlet);
+        lIn.push_back(i.liquidSolventInlet);
+        flowScale = i.gasInert + i.liquidInert;
+        for (int q = 0; q < nw; ++q) flowScale += gIn[q] + lIn[q];
+        for (int s = 0; s < n; ++s) soluteScale = std::max(soluteScale, gIn[s] + lIn[s]);
+        if (soluteScale <= 0.0) soluteScale = 1e-300;
+    }
+
+    int iG(int k, int q) const { return k*B + q; }
+    int iL(int k, int q) const { return k*B + nw + q; }
+    int iW(int k, int q) const { return k*B + 2*nw + q; }
+    int iTG(int k) const { return k*B + 3*nw; }
+    int iTL(int k) const { return k*B + 3*nw + 1; }
+    int iTI(int k) const { return k*B + 3*nw + 2; }
+
+    // the gas entering cell k from below and the liquid entering from above
+    const double* gasFace(const std::vector<double>& x, int k) const
+    {
+        return (k + 1 < M) ? &x[iG(k + 1, 0)] : gIn.data();
+    }
+    double gasFaceT(const std::vector<double>& x, int k) const
+    {
+        return (k + 1 < M) ? x[iTG(k + 1)] : in.gasInletT;
+    }
+    const double* liqFace(const std::vector<double>& x, int k) const
+    {
+        return (k > 0) ? &x[iL(k - 1, 0)] : lIn.data();
+    }
+    double liqFaceT(const std::vector<double>& x, int k) const
+    {
+        return (k > 0) ? x[iTL(k - 1)] : in.liquidInletT;
+    }
+    // full composition [species, inert] and the total of a face
+    double compose(const double* f, double inert, std::vector<double>& z) const
+    {
+        double t = inert;
+        for (int q = 0; q < nw; ++q) t += f[q];
+        for (int q = 0; q < nw; ++q) z[q] = f[q]/t;
+        z[nw] = inert/t;
+        return t;
+    }
+
+    // The 3 nw + 3 rows of cell k into F[k*B ...]; optional diagnostics.
+    void cellRows(const std::vector<double>& x, int k, double* F,
+                  std::vector<double>* xIout = nullptr, std::vector<double>* hbOut = nullptr,
+                  double* eVout = nullptr, double* qAbsOut = nullptr) const
+    {
+        const double* gu = gasFace(x, k);
+        const double* gl = &x[iG(k, 0)];
+        const double* lu = liqFace(x, k);
+        const double* ll = &x[iL(k, 0)];
+        const double TGu = gasFaceT(x, k), TGl = x[iTG(k)];
+        const double TLu = liqFaceT(x, k), TLl = x[iTL(k)];
+        const double TI = x[iTI(k)];
+        std::vector<double> yu(nw + 1), yl(nw + 1), xu(nw + 1), xl(nw + 1);
+        const double Gu = compose(gu, in.gasInert, yu), Gl = compose(gl, in.gasInert, yl);
+        const double Lu = compose(lu, in.liquidInert, xu), Ll = compose(ll, in.liquidInert, xl);
+        std::vector<double> yb(nw + 1), xb(nw + 1), xI(nw + 1);
+        for (int q = 0; q <= nw; ++q)
+        {
+            yb[q] = 0.5*(yu[q] + yl[q]);
+            xb[q] = 0.5*(xu[q] + xl[q]);
+            xI[q] = xb[q];
+        }
+        for (int q = 0; q < nw; ++q)
+        {
+            const double W = x[iW(k, q)];
+            F[iG(0, q)] = gl[q] - gu[q] - W;
+            F[iL(0, q)] = ll[q] - lu[q] + W;
+        }
+        for (int s = 0; s < n; ++s)
+        {
+            const int c = k*n + s;
+            const double m = in.kValue(s, TI, xb);
+            const double kyE = in.ky[c]*(in.drift.empty() ? 1.0 : in.drift[c]);
+            const double Ky = 1.0/(1.0/kyE + m/in.kx[c]);
+            F[iW(0, s)] = x[iW(k, s)] - in.area[c]*Ky*(m*xb[s] - yb[s]);
+            xI[s] = (in.kx[c]*xb[s] + kyE*yb[s])/(in.kx[c] + m*kyE);
+        }
+        {
+            const double Kw = in.kValue(n, TI, xb);
+            const double kyw = in.kySolvent[k]*(in.driftSolvent.empty() ? 1.0 : in.driftSolvent[k]);
+            F[iW(0, n)] = x[iW(k, n)] - in.areaSolvent[k]*kyw*(Kw*xb[n] - yb[n]);
+        }
+        const std::vector<double> hb = partialMolarEnthalpies(in.hLiq, TI, xI, in.partialMolarStep);
+        double eV = in.gamV[k]*(TI - 0.5*(TGu + TGl));
+        double eL = in.gamL[k]*(0.5*(TLu + TLl) - TI);
+        double qAbs = 0.0;
+        for (int q = 0; q < nw; ++q)
+        {
+            const double W = x[iW(k, q)];
+            const double hv = in.hBarGas(q, TI);
+            eV += W*hv;
+            eL += W*hb[q];
+            qAbs += W*(hb[q] - hv);
+        }
+        F[iTG(0)] = (Gl*in.hGas(TGl, yl) - Gu*in.hGas(TGu, yu) - eV)/hRef;
+        F[iTL(0)] = (Ll*in.hLiq(TLl, xl) - Lu*in.hLiq(TLu, xu) + eL)/hRef;
+        F[iTI(0)] = (eV - eL)/hRef;
+        if (xIout) *xIout = xI;
+        if (hbOut) *hbOut = hb;
+        if (eVout) *eVout = eV;
+        if (qAbsOut) *qAbsOut = qAbs;
+    }
+
+    // Row weights: a solute row is judged on the solute scale, the rest on the flows.
+    double rowScale(int r) const
+    {
+        const int q = r % B;
+        if (q < 3*nw)
+        {
+            const int sp = q % nw;
+            return (sp < n) ? soluteScale : flowScale;
+        }
+        return flowScale;
+    }
+    double stepOf(const std::vector<double>& x, int j) const
+    {
+        const int q = j % B;
+        if (q >= 3*nw) return in.tStep;
+        const int sp = q % nw;
+        const double sc = (sp < n) ? soluteScale : flowScale;
+        return 1e-7*std::max(std::fabs(x[j]), sc);
+    }
+
+    void residual(const std::vector<double>& x, std::vector<double>& F) const
+    {
+        for (int k = 0; k < M; ++k) cellRows(x, k, &F[k*B]);
+    }
+
+    // Jacobian blocks of every cell by central differences of the cell rows:
+    // the unknowns of cell p enter the rows of cells p-1, p, p+1 only.
+    void jacobian(std::vector<double> x, std::vector<Mat>& Lo, std::vector<Mat>& D,
+                  std::vector<Mat>& Up) const
+    {
+        Lo.assign(M, Mat(B*B, 0.0)); D.assign(M, Mat(B*B, 0.0)); Up.assign(M, Mat(B*B, 0.0));
+        std::vector<double> Fp(B), Fm(B);
+        for (int p = 0; p < M; ++p)
+        {
+            for (int c = 0; c < B; ++c)
+            {
+                const int j = p*B + c;
+                const double h = stepOf(x, j), x0 = x[j];
+                for (int k = std::max(0, p - 1); k <= std::min(M - 1, p + 1); ++k)
+                {
+                    x[j] = x0 + h; cellRows(x, k, Fp.data());
+                    x[j] = x0 - h; cellRows(x, k, Fm.data());
+                    x[j] = x0;
+                    Mat& blk = (k == p) ? D[k] : (k == p + 1 ? Lo[k] : Up[k]);
+                    for (int r = 0; r < B; ++r) blk[r*B + c] = (Fp[r] - Fm[r])/(2.0*h);
+                }
+            }
+        }
+    }
+};
+
+SectionResult solveSectionThermal(const SectionInput& in)
+{
+    SectionResult res;
+    const int M = in.nCells, n = in.nSpecies;
+    if (in.dilute)
+    {
+        res.message = "packed section: the thermal block needs the running totals (`dilute`"
+                      " false); a frozen total does not close the energy";
+        return res;
+    }
+    if (!in.hGas || !in.hLiq || !in.hBarGas || !in.kValue
+        || int(in.areaSolvent.size()) != M || int(in.kySolvent.size()) != M
+        || int(in.gamV.size()) != M || int(in.gamL.size()) != M
+        || (!in.driftSolvent.empty() && int(in.driftSolvent.size()) != M)
+        || !(in.gasInletT > 0.0) || !(in.liquidInletT > 0.0)
+        || in.gasSolventInlet < 0.0 || in.liquidSolventInlet < 0.0)
+    {
+        res.message = "packed section: the thermal block lacks its surface, its solvent"
+                      " coefficients, its film heat conductances or an inlet temperature";
+        return res;
+    }
+    for (int k = 0; k < M; ++k)
+    {
+        if (!(in.kySolvent[k] > 0.0) || !(in.areaSolvent[k] > 0.0)
+            || !(in.gamV[k] >= 0.0) || !(in.gamL[k] >= 0.0))
+        {
+            res.message = "packed section: non-positive solvent ky or area, or negative film"
+                          " heat conductance";
+            return res;
+        }
+    }
+    ThermalSection S(in);
+    const int B = S.B, N = M*B, nw = S.nw;
+    // seed: inlet flows through every cell, no transfer, each phase at its inlet T,
+    // the interface between them
+    std::vector<double> x(N, 0.0), F(N), dx(N);
+    for (int k = 0; k < M; ++k)
+    {
+        for (int q = 0; q < nw; ++q) { x[S.iG(k, q)] = S.gIn[q]; x[S.iL(k, q)] = S.lIn[q]; }
+        x[S.iTG(k)] = in.gasInletT;
+        x[S.iTL(k)] = in.liquidInletT;
+        x[S.iTI(k)] = 0.5*(in.gasInletT + in.liquidInletT);
+    }
+    std::vector<Mat> Lo, D, Up;
+    for (int it = 0; it <= in.maxIter; ++it)
+    {
+        S.residual(x, F);
+        double nr = 0.0, raw = 0.0;
+        for (int r = 0; r < N; ++r)
+        {
+            nr = std::max(nr, std::fabs(F[r])/S.rowScale(r));
+            raw = std::max(raw, std::fabs(F[r]));
+        }
+        res.newtonHistory.push_back(nr);
+        res.residual = raw;
+        res.iterations = it;
+        if (!std::isfinite(nr)) break;
+        if (nr <= in.tol) { res.converged = true; break; }
+        if (it == in.maxIter) break;
+        S.jacobian(x, Lo, D, Up);
+        if (!blockTridiagonalSolve(M, B,
+                [&](int k, Mat& lo, Mat& d, Mat& up) { lo = Lo[k]; d = D[k]; up = Up[k]; }, F, dx))
+        {
+            res.message = "packed section: singular Jacobian block (thermal)";
+            return res;
+        }
+        // fraction to the boundary on every flow; a temperature moves at most 25 K a step
+        double alpha = 1.0;
+        for (int k = 0; k < M; ++k)
+        {
+            for (int q = 0; q < nw; ++q)
+            {
+                for (int idx : {S.iG(k, q), S.iL(k, q)})
+                {
+                    if (x[idx] + dx[idx] < 0.0) alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
+                }
+            }
+            for (int idx : {S.iTG(k), S.iTL(k), S.iTI(k)})
+            {
+                if (std::fabs(dx[idx]) > 25.0) alpha = std::min(alpha, 25.0/std::fabs(dx[idx]));
+            }
+        }
+        for (int i = 0; i < N; ++i) x[i] += alpha*dx[i];
+    }
+    if (!res.converged) res.message = "packed section: Newton did not converge (thermal)";
+
+    const int nc = n + 2;
+    res.G.resize(M*n); res.L.resize(M*n); res.W.resize(M*n);
+    res.yBar.resize(M*n); res.xBar.resize(M*n); res.yI.resize(M*n); res.xI.resize(M*n);
+    res.GW.resize(M); res.LW.resize(M); res.WW.resize(M);
+    res.TG.resize(M); res.TL.resize(M); res.TI.resize(M); res.eV.resize(M);
+    res.absorptionHeat.resize(M); res.xIfull.resize(M*nc); res.hBarLiq.resize(M*nc);
+    std::vector<double> Fk(B), xI, hb, yu(nc), yl(nc), xu(nc), xl(nc);
+    for (int k = 0; k < M; ++k)
+    {
+        double eV = 0.0, qA = 0.0;
+        S.cellRows(x, k, Fk.data(), &xI, &hb, &eV, &qA);
+        S.compose(S.gasFace(x, k), in.gasInert, yu); S.compose(&x[S.iG(k, 0)], in.gasInert, yl);
+        S.compose(S.liqFace(x, k), in.liquidInert, xu); S.compose(&x[S.iL(k, 0)], in.liquidInert, xl);
+        for (int s = 0; s < n; ++s)
+        {
+            const int q = k*n + s;
+            res.G[q] = x[S.iG(k, s)];
+            res.L[q] = x[S.iL(k, s)];
+            res.W[q] = x[S.iW(k, s)];
+            res.yBar[q] = 0.5*(yu[s] + yl[s]);
+            res.xBar[q] = 0.5*(xu[s] + xl[s]);
+            res.xI[q] = xI[s];
+            std::vector<double> xb(nc);
+            for (int c = 0; c < nc; ++c) xb[c] = 0.5*(xu[c] + xl[c]);
+            res.yI[q] = in.kValue(s, x[S.iTI(k)], xb)*xI[s];
+        }
+        res.GW[k] = x[S.iG(k, n)]; res.LW[k] = x[S.iL(k, n)]; res.WW[k] = x[S.iW(k, n)];
+        res.TG[k] = x[S.iTG(k)]; res.TL[k] = x[S.iTL(k)]; res.TI[k] = x[S.iTI(k)];
+        res.eV[k] = eV; res.absorptionHeat[k] = qA;
+        for (int c = 0; c < nc; ++c) { res.xIfull[k*nc + c] = xI[c]; res.hBarLiq[k*nc + c] = hb[c]; }
+    }
+    // the section's energy books, recomputed from its four end streams
+    std::vector<double> z(nc);
+    const double GinT = S.compose(S.gIn.data(), in.gasInert, z);
+    res.energyIn = GinT*in.hGas(in.gasInletT, z);
+    const double LinT = S.compose(S.lIn.data(), in.liquidInert, z);
+    res.energyIn += LinT*in.hLiq(in.liquidInletT, z);
+    const double GoT = S.compose(&x[S.iG(0, 0)], in.gasInert, z);
+    res.energyOut = GoT*in.hGas(x[S.iTG(0)], z);
+    const double LoT = S.compose(&x[S.iL(M - 1, 0)], in.liquidInert, z);
+    res.energyOut += LoT*in.hLiq(x[S.iTL(M - 1)], z);
+    return res;
+}
+
 } // namespace
 
 SectionResult solveSection(const SectionInput& in)
 {
     SectionResult res;
+    if (in.thermal) return solveSectionThermal(in);
     const int M = in.nCells, n = in.nSpecies;
     if (M < 1 || n < 1 || int(in.gasInlet.size()) != n || int(in.liquidInlet.size()) != n
         || int(in.area.size()) != M*n || int(in.ky.size()) != M*n || int(in.kx.size()) != M*n
@@ -236,8 +599,6 @@ SectionResult solveSection(const SectionInput& in)
     {
         for (int s = 0; s < n; ++s) { x[S.iG(k, s)] = in.gasInlet[s]; x[S.iL(k, s)] = in.liquidInlet[s]; }
     }
-    std::vector<Mat> Dp(M), Z(M), Y(M);
-    Mat Lo(B*B), D(B*B), Up(B*B);
     for (int it = 0; it <= in.maxIter; ++it)
     {
         S.residual(x, F);
@@ -248,57 +609,12 @@ SectionResult solveSection(const SectionInput& in)
         if (nr <= in.tol*scale) { res.converged = true; break; }
         if (it == in.maxIter) break;
         // block forward elimination of  Lo x_{k-1} + D x_k + Up x_{k+1} = -F_k
-        for (int k = 0; k < M; ++k)
+        if (!blockTridiagonalSolve(M, B,
+                [&S, &x](int k, Mat& Lo, Mat& D, Mat& Up) { S.jacobian(x, k, Lo, D, Up); },
+                F, dx))
         {
-            S.jacobian(x, k, Lo, D, Up);
-            Mat rhs(B);
-            for (int i = 0; i < B; ++i) rhs[i] = -F[k*B + i];
-            if (k > 0)
-            {
-                for (int i = 0; i < B; ++i)
-                {
-                    for (int j = 0; j < B; ++j)
-                    {
-                        double a = 0.0;
-                        for (int q = 0; q < B; ++q) a += Lo[i*B + q]*Z[k-1][q*B + j];
-                        D[i*B + j] -= a;
-                    }
-                    double r = 0.0;
-                    for (int q = 0; q < B; ++q) r += Lo[i*B + q]*Y[k-1][q];
-                    rhs[i] -= r;
-                }
-            }
-            Mat sys = D;
-            Mat rz(B*(B + 1));
-            for (int i = 0; i < B; ++i)
-            {
-                for (int j = 0; j < B; ++j) rz[i*(B + 1) + j] = Up[i*B + j];
-                rz[i*(B + 1) + B] = rhs[i];
-            }
-            if (!denseSolve(sys, rz, B, B + 1))
-            {
-                res.message = "packed section: singular Jacobian block";
-                return res;
-            }
-            Z[k].assign(B*B, 0.0);
-            Y[k].assign(B, 0.0);
-            for (int i = 0; i < B; ++i)
-            {
-                for (int j = 0; j < B; ++j) Z[k][i*B + j] = rz[i*(B + 1) + j];
-                Y[k][i] = rz[i*(B + 1) + B];
-            }
-        }
-        for (int k = M - 1; k >= 0; --k)
-        {
-            for (int i = 0; i < B; ++i)
-            {
-                double v = Y[k][i];
-                if (k + 1 < M)
-                {
-                    for (int q = 0; q < B; ++q) v -= Z[k][i*B + q]*dx[(k + 1)*B + q];
-                }
-                dx[k*B + i] = v;
-            }
+            res.message = "packed section: singular Jacobian block";
+            return res;
         }
         // fraction to the boundary: component flows stay >= 0
         double alpha = 1.0;
@@ -337,6 +653,34 @@ SectionResult solveSection(const SectionInput& in)
         }
     }
     return res;
+}
+
+std::vector<double> partialMolarEnthalpies(
+    const std::function<double(double, const std::vector<double>&)>& h,
+    double T, const std::vector<double>& x, double step)
+{
+    const int nc = int(x.size());
+    double sum = 0.0;
+    for (double v : x) sum += v;
+    std::vector<double> nm(nc), z(nc), hb(nc, 0.0);
+    for (int i = 0; i < nc; ++i) nm[i] = x[i]/sum;
+    auto H = [&](const std::vector<double>& nv)
+    {
+        double t = 0.0;
+        for (double v : nv) t += v;
+        for (int i = 0; i < nc; ++i) z[i] = nv[i]/t;
+        return t*h(T, z);
+    };
+    for (int i = 0; i < nc; ++i)
+    {
+        std::vector<double> a = nm;
+        if (a[i] < step) a[i] = step;
+        std::vector<double> b = a;
+        a[i] += step;
+        b[i] -= step;
+        hb[i] = (H(a) - H(b))/(2.0*step);
+    }
+    return hb;
 }
 
 } // namespace packed

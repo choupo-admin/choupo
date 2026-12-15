@@ -120,6 +120,13 @@ struct IonState
     std::vector<double> charge;     // z_i (parallel to molality)
     double              I = 0.0;    // ionic strength [mol/kg] (solver-computed)
     double              T = 298.15; // [K]
+    //  r_w = n_w,true / n_w,apparent (C715 E4-0d, design note E4-0a 2.1).
+    //  The framework's molality is per kg of APPARENT water; a model whose
+    //  activities are on TRUE water (the Austgen 1989 eNRTL set) needs the
+    //  water the formations consumed or released.  The solver fills it from
+    //  an oxygen balance ONLY for a model that asks (`wantsTrueWater`); every
+    //  other model sees 1.0 and is byte-identical.
+    double              waterRatio = 1.0;
 };
 
 // The model's output for the pass: the Debye-Huckel slope echoed into the
@@ -254,6 +261,27 @@ public:
     virtual PairComplexes pairComplexes(const std::string& /*cation*/,
                                         const std::string& /*anion*/) const
     { return {}; }
+
+    //  TRUE WATER (C715 E4-0d).  True: the solver computes r_w from the
+    //  oxygen balance of the apparent material once per gamma pass and hands
+    //  it in IonState::waterRatio, and it iterates the pass until the frozen
+    //  gammas themselves have converged (the gammas then depend on the
+    //  composition through x_w,true, not on I and a_w alone).  Default false:
+    //  davies, pitzerHMW, bromley, ... stay byte-identical.
+    virtual bool wantsTrueWater() const { return false; }
+
+    //  THE COMPOSITION WINDOW a parameter SET was regressed on (design note
+    //  E4-0a section 5): a sentence when the state is beyond it, else empty.
+    //  `validityDomain()` stays the ionic-strength band; this is the set's
+    //  own (amine concentration, loading).  Default: no set, no window.
+    virtual std::string domainNote(const IonState& /*st*/) const { return {}; }
+
+    //  A model whose long-range term needs a pure SOLVENT's liquid density
+    //  (the mixed-solvent A_phi of eNRTL) receives it from the caller, who
+    //  takes it from liquidProperty::evaluate (CLAUDE.md section 6: a liquid
+    //  density has ONE door).  Default: the model needs none; ignored.
+    virtual void setSolventDensity(const std::string& /*solvent*/,
+                                   std::function<double(double T)> /*rho*/) {}
 
     // ---- explicit factory (the settled Choupo pattern; NO auto-registration) -
     using Factory = std::function<std::unique_ptr<AqueousActivity>()>;

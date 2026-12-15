@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  PACKING: Mellapak 250Y, a corrugated sheet-metal structured packing
+  (45 deg corrugations)
+
+  WHAT THIS RECORD IS.  The NOMINAL geometry and surface constant of one
+  structured packing, as its sources printed them, for a column's
+  `packing { record Mellapak-250Y; ... }` (kind packing, read by
+  src/unitOperations/distillation/PackingRecord.cpp; Theory Guide
+  sec:packing-record, sec:packing-anchor).
+
+  EVERY VALUE, AND WHERE IT WAS READ (primaries read 2026-12-15 on the page
+  images):
+   - Tsai, Seibert, Eldridge & Rochelle, AIChE J. 57 (2011) 1173-1184,
+     Table 2, p. 1176: Mellapak 250Y: a_p 250 m2/m3, corrugation angle 45 deg,
+     channel side S 17 mm, channel base B 24.1 mm, crimp height h 11.9 mm
+     (their parameter source for the geometry is Petre et al.).
+   - Rocha, Bravo & Fair, Ind. Eng. Chem. Res. 35 (1996) 1660-1667, Table 1,
+     p. 1661: Mellapak 250Y: surface area 250, void fraction 0.95,
+     surface enhancement factor F_SE 0.350, corrugation angle 45 deg.
+   - Perry's Chemical Engineers' Handbook, 9th ed. (2019), Section 14,
+     Table 14-14, p. 14-60: Mellapak 250Y (metal, corrugated sheets),
+     normal packing factor F_P 66 1/m (the table's footnote: from Kister,
+     Distillation Design, 1992, and Kister, Larson & Gill 1995), read by
+     `hydraulics GPDC;` (C715 S4h).
+  Two void fractions are printed: 0.95 (Rocha et al. 1996, kept here) and
+  0.970 (Billet & Schultes 1999, Table 2b); the packing's own value differs
+  by 2 % between sources and the correlations of this record read the first.
+
+  MISSING, ON PURPOSE.  No element height (h_pe) is printed in either source
+  for the Mellapak 250Y that this record describes, so `model Delft;` refuses
+  the record naming it.  Billet & Schultes' Table 2b has no C_L and C_V for
+  this packing (blank), so `model BilletSchultes;` refuses it naming them.
+  Nothing is borrowed.
+
+  WHAT IT SERVES.  `model RochaBravoFair;` (sheet-metal surface, Eq 10 with
+  F_SE) and the comparison with Valenz et al. 2011 in
+  bin/curate/check_packing_anchor.py.
+\*---------------------------------------------------------------------------*/
+
+name              Mellapak-250Y;
+kind              packing;
+arrangement       structured;
+
+specificArea      250;          // m2/m3 (Tsai 2011 Table 2; Rocha 1996 Table 1)
+voidFraction      0.95;         // (Rocha 1996 Table 1)
+corrugationAngle  45;           // deg from the horizontal (Tsai 2011 Table 2)
+corrugationSide   0.017 m;      // S (Tsai 2011 Table 2)
+corrugationBase   0.0241 m;     // B (Tsai 2011 Table 2)
+corrugationHeight 0.0119 m;     // h (Tsai 2011 Table 2)
+surface           sheetMetal;   // Mellapak is a sheet-metal packing
+
+correlations
+{
+    RochaBravoFair
+    {
+        surfaceEnhancement 0.350;   // F_SE (Rocha et al. 1996 Table 1)
+    }
+    GPDC
+    {
+        packingFactor 66;           // F_P, 1/m (Perry 9th ed. Table 14-14)
+    }
+}
+
+provenance
+{
+    source  "R. E. Tsai, A. F. Seibert, R. B. Eldridge, G. T. Rochelle, A dimensionless model for predicting the mass-transfer area of structured packing, AIChE J. 57 (2011) 1173-1184, Table 2, p. 1176; J. A. Rocha, J. L. Bravo, J. R. Fair, Distillation columns containing structured packings: a comprehensive model for their performance. 2. Mass-transfer model, Ind. Eng. Chem. Res. 35 (1996) 1660-1667, Table 1, p. 1661";
+    specificArea      { origin literature; method "Tsai 2011 Table 2 (250); Rocha 1996 Table 1 (250)"; }
+    voidFraction      { origin literature; method "Rocha 1996 Table 1"; }
+    corrugationAngle  { origin literature; method "Tsai 2011 Table 2"; }
+    corrugationSide   { origin literature; method "Tsai 2011 Table 2, S"; }
+    corrugationBase   { origin literature; method "Tsai 2011 Table 2, B"; }
+    corrugationHeight { origin literature; method "Tsai 2011 Table 2, h"; }
+    surface           { origin literature; method "Mellapak is a corrugated sheet-metal packing (Rocha 1996 Table 1 lists it with the sheet-metal packings; Valenz 2011 p. 12134)"; }
+    RochaBravoFair    { origin literature; method "Rocha 1996 Table 1, F_SE"; }
+    GPDC              { origin literature; method "Perry's Chemical Engineers' Handbook 9th ed. (2019) Table 14-14 p. 14-60, normal F_P 66 1/m (20.1 1/ft)"; }
+}

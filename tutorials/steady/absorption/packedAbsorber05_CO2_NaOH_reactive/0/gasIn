@@ -1,0 +1,11 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+
+componentMolarFlows
+{
+    CO2      0.10 kmol/h;
+    N2       9.90 kmol/h;
+}
+
+phase           gas;
+T               298.15 K;
+P               101325 Pa;

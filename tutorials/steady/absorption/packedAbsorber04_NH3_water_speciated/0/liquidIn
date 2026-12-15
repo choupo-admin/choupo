@@ -1,0 +1,10 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+
+componentMolarFlows
+{
+    water    120 kmol/h;
+}
+
+phase           liquid;
+T               298.15 K;
+P               130000 Pa;

@@ -48,10 +48,27 @@ Description
     surface, then packed::solveSection.  Coefficients and pressures are frozen
     inside each Newton solve and refreshed by outer passes.
 
-    Assumptions announced in every run: isothermal at the mean of the two
+    `energy isothermal;` (the default) or `energy adiabatic;` (C715 S3b).
+    Adiabatic adds per cell the gas, liquid and interface temperatures and the
+    solvent transfer (the packed::solveSection thermal block), on the package's
+    H_stream_formation surface; the heat of absorption EMERGES from
+    W (Hbar^V - Hbar^L) at the interface and is never added as a source.  It
+    is refused with `limit dilute;`, a non-ideal activity model, missing film
+    heat-conductivity models, or no carrier gas.  Theory Guide
+    sec:packedAbsorberEnergy.
+
+    Assumptions announced in every run (isothermal): isothermal at the mean of the two
     inlet temperatures; the solvent and the carrier gas do not transfer;
-    ideal-gas vapour; no chemical reaction; liquid-side solute mole fraction
+    ideal-gas vapour; no chemical reaction in the default interface (see below); liquid-side solute mole fraction
     below 0.10; gas-side drift factor 1/(1 - ytilde) frozen per pass.
+
+    `interface molecularHenry;` (default) or `interface speciatedBulk; solutes
+    ( NH3 );` (C715 E0b-1, InterfaceModel.H): the bulk liquid of every cell is
+    speciated on the package's reactive network (isothermal, Davies, I < 0.5
+    mol/kg) and the physical film carries the FREE species, p* = 101325 a/K,
+    enhancement 1 (a lower bound for a reacting liquid).  Theory Guide
+    sec:speciatedFilm.  Under it a reactive package is accepted for the volatile
+    declared; the default interface still refuses a reaction.
 
     What is refused, by name: a reaction, a reactive package, a non-ideal
     vapour, no transferring solute, a liquid solute above 0.10, a gas whose

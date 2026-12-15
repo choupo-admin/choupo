@@ -1,0 +1,32 @@
+// [imported] origin "data/standards/parameters/eNRTL/Austgen1989/MEA-vapour.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Austgen1989/MEA-vapour.dat -- the MEA gas entry of the Austgen1989 set.
+  The paper takes the pure-MEA vapour pressure from a published property
+  compilation (p. 1063) and prints no coefficients.  NO vapour-pressure value is stored here: the one home
+  of MEA's psat is components/monoethanolamine.dat's own law, evaluated at run
+  time (design note E4-0a S3-6; a second record would be a second home).  The
+  set's standard state for MEA is the pure liquid at the system temperature
+  and its vapour pressure (p. 1063), so a_MEA = p_MEA / psat_MEA(T).
+\*-----------------------------------------------------------------------------*/
+recordType gasLiquidEquilibrium;
+schemaVersion 1;
+
+convention       Austgen1989-x;
+set              Austgen1989;
+gasSpecies       monoethanolamine;
+dissolvedSpecies MEA;
+solvent          monoethanolamine;
+
+fromComponent    monoethanolamine;
+
+provenance
+{
+    fromComponent
+    {
+        origin        definition;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, p. 1063: pure-component vapour pressures of water, MEA and DEA taken from a published property compilation, no coefficients printed; standard state of the solvents = pure liquid at the system temperature and its vapour pressure (p. 1063)";
+        page          1063;
+        reviewStatus  interim;
+        notes         "The component's law is an autoPromoted Antoine (AAD 2.86 %), not the paper's compilation: the difference is one of source, not of model; announced by the engine.";
+    }
+}

@@ -5547,6 +5547,9 @@ int Flowsheet::runInit0(const std::vector<DictPtr>&     units,
                 {
                     const ThermoPackage& ut = thermoFor(
                         u->lookupWordOrDefault("name", "unit"), u, thermo);
+                    //  (C729 S2: a mixed-solvent Henry group leaves this name
+                    //  empty, so no absorber seed is re-composed for it; the
+                    //  absorber itself refuses such a package by name.)
                     const std::string& solv = ut.solventName();
                     if (!solv.empty())
                     {

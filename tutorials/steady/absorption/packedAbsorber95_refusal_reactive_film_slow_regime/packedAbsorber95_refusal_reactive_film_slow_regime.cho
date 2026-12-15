@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber95_refusal_reactive_film_slow_regime
+  WHAT IT IS.  The scrubber of packedAbsorber05 with a liquor of 1e-4 mol/kg
+  NaOH and 0.01 mol % CO2 in the gas: the film reaction is SLOW (Ha about 0.15)
+  and the holdup cannot keep the bulk at equilibrium (Da_b about 2).
+  TARGET.  The unit REFUSES by name with both numbers (design 7.3.1): the
+  bulk-equilibrium hypothesis of `interface reactiveFilm;` is not supported.
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Refusal: the reactive film in the slow regime (Ha < 3 and Da_b < 10), C715 E1b";
+verbosity     3;

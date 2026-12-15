@@ -302,6 +302,14 @@ Result evaluateImpl(const ThermoPackage& thermo, Property p, scalar T, scalar P,
             r.methodId = "perConstituent";
             r.label = "property kernel: one law per constituent -- " + laws;
         }
+        //  The same for surface tension (an empty `surfaceTension { }` block):
+        //  the source was published as "" and no golden row could pin it.
+        if (p == Property::surfaceTension && m.empty())
+        {
+            r.methodId = "perConstituent";
+            r.label = "property kernel: one law per constituent -- each record's own "
+                      "surface-tension law (the block names no model)";
+        }
         pressure = (p == Property::viscosity) ? "not applied (saturated liquid)" : "";
         scalar zs = 0.0;
         for (std::size_t k = 0; k < x.size(); ++k) if (x[k] > 0.0) zs += x[k];

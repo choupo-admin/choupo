@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  mea01_austgen1989 -- the package: 30 wt % MEA + CO2 + water on the Austgen,
+  Rochelle, Peng & Chen (1989) eNRTL set (parameters/eNRTL/Austgen1989/), true
+  species, the set's own K(T), Henry constant and vapour pressure of MEA.
+\*-----------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+components    ( monoethanolamine  CO2  water );
+equilibrium
+{
+    formulation electrolyteGammaPhi;
+    aqueous
+    {
+        activityModel { ionic eNRTL; set Austgen1989; }
+    }
+    vapour    { fugacityModel idealGas; }
+    volatiles ( CO2  water  monoethanolamine );
+}

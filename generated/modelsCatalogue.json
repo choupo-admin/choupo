@@ -1335,7 +1335,7 @@
         "key": "species",
         "name": "Aqueous / gas / solid model-species records",
         "source": "data/standards/species/",
-        "count": 250,
+        "count": 251,
         "since": "Choupo-2612"
       },
       {
@@ -1384,7 +1384,7 @@
         "key": "parameters.Henry",
         "name": "Henry's-law gas-solvent pairs",
         "source": "data/standards/parameters/Henry/",
-        "count": 486,
+        "count": 488,
         "since": "Choupo-2612"
       },
       {
@@ -1398,7 +1398,7 @@
         "key": "parameters.eNRTL",
         "name": "eNRTL electrolyte pairs",
         "source": "data/standards/parameters/eNRTL/",
-        "count": 48,
+        "count": 57,
         "since": "Choupo-2612"
       },
       {
@@ -1447,7 +1447,7 @@
         "key": "assets",
         "name": "Plant assets, flat with a `kind` field: construction materials, membranes, membrane classes, membrane modules, feed spacers, electrodialysis stacks, adsorbents, ion-exchange media, column packings",
         "source": "data/standards/assets/",
-        "count": 50,
+        "count": 54,
         "since": "Choupo-2612"
       },
       {

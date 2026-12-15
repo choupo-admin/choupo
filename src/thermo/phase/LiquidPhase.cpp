@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "LiquidPhase.H"
+#include "thermo/activityCoefficient/HenryMixedSolventActivity.H"
 #include "core/Constants.H"
 #include "thermo/Component.H"
 #include "thermo/pureFluid/PureFluidModel.H"
@@ -59,8 +60,19 @@ sVector LiquidPhase::fEffective(scalar T, scalar P_Pa, const sVector& x) const
 {
     auto gamma = activity_->gamma(T, x);
     sVector f(n_);
+    const HenryMixedSolventActivity* henryGroup = activity_->asHenryMixedSolvent();
     for (std::size_t i = 0; i < n_; ++i)
     {
+        //  C729 S2: a solute of this liquid's mixed-solvent Henry group is
+        //  referenced to infinite dilution in the group's first solvent,
+        //  f_i = gamma_i H_i,r(T) = H_i,mix(T, x) per unit x_i -- the same
+        //  product ThermoPackage::KvecAtGamma forms, so the VL and the
+        //  named-phase paths stand on one fugacity.
+        if (henryGroup && henryGroup->isSolute(i))
+        {
+            f[i] = gamma[i] * henryGroup->referenceFugacity(i, T);
+            continue;
+        }
         // f_i = γ_i · f_i^ref  (Pa, the canonical SI internal unit).
         //
         // The reference fugacity is the pure-liquid Psat when the species has

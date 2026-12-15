@@ -31,6 +31,7 @@ License
 //  below is the old text with the stage vapour read from `stageVapours`.
 
 #include "unitOperations/distillation/ColumnPublish.H"
+#include "unitOperations/distillation/ColumnTrayEfficiency.H"
 #include "unitOperations/distillation/DistillationColumn.H"
 #include "unitOperations/distillation/ColumnInternal.H"
 #include "unitOperations/distillation/ColumnDiagnosis.H"
@@ -103,10 +104,10 @@ Vapours stageVapours(const ThermoPackage& thermo, scalar P, const sVector& T,
     //  Under a Murphree efficiency: the EFFECTIVE vapour of the trays (the same fold the
     //  Wang-Henke path publishes).  A component absent from a stage's liquid keeps its
     //  equilibrium K and y there (y ~ 0 either way).
+    //  C734 S3: the fold is the ONE tray-vapour builder's (ColumnTrayEfficiency, trayVapour).
     if (murphreeMesh)
     {
-        std::vector<sVector> yM = v.y;
-        applyMurphree(yM);
+        const std::vector<sVector> yM = columnTrayEfficiency::trayVapour(v.y, x, &applyMurphree);
         for (std::size_t j = 0; j < N; ++j)
             for (std::size_t i = 0; i < n; ++i)
                 if (x[j][i] > 1.0e-12)
@@ -133,6 +134,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     const auto& D = in.D;
     const auto& Bf = in.Bf;
     const auto& EmvMesh = in.EmvMesh;
+    const auto& EmvStage = in.EmvStage;
     const auto& kaTmin = in.kaTmin;
     const auto& kaTmax = in.kaTmax;
     const auto& mCatPerStage = in.mCatPerStage;
@@ -194,13 +196,30 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     if (!pv.allOk) announceUnconvergedVapour(dict->name());
     const std::vector<sVector>& Keq = pv.Keq;      // THE EQUILIBRIUM K (what the key choice reads)
     const std::vector<sVector>& yPub = pv.y;       // the vapour the trays send up, as published
+    //  C734 S2: E_MV per tray.  The trays the map covers are stages jTop..N-1 (1-based);
+    //  a vector equal on all of them is published as today's one number, word for word.
+    const std::size_t trayFirst = partialCond ? 1 : 0;      // 0-based first tray of the map
+    bool EmvUniform = true;
+    scalar EmvMax = 0.0;                                     // read only when not uniform
+    for (std::size_t j = trayFirst; j + 1 < N && j < EmvStage.size(); ++j)
+    {
+        EmvUniform = EmvUniform && EmvStage[j] == EmvMesh;
+        EmvMax = std::max(EmvMax, EmvStage[j]);
+    }
     if (murphreeMesh)
     {
         if (verbosity >= 1)
         {
             const std::size_t jTop = partialCond ? 2 : 1;
-            std::cout << "  [column] Murphree vapour efficiency E_MV = " << EmvMesh
-                      << " in the MESH rows: y_j = y_{j+1} + E_MV (K_j x_j - y_{j+1})"
+            std::cout << "  [column] Murphree vapour efficiency E_MV = ";
+            if (EmvUniform) std::cout << EmvMesh;
+            else
+            {
+                std::cout << "per tray (stage:E)";
+                for (std::size_t j = trayFirst; j + 1 < N; ++j)
+                    std::cout << (j == trayFirst ? " " : ", ") << (j + 1) << ":" << EmvStage[j];
+            }
+            std::cout << " in the MESH rows: y_j = y_{j+1} + E_MV (K_j x_j - y_{j+1})"
                          " on stages " << jTop << " to " << (N - 1) << " (REAL trays,"
                          " counted from the top); the reboiler (stage " << N << ")"
                       << (partialCond ? " and the partial condenser (stage 1) are"
@@ -212,12 +231,18 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                              " vapour in equilibrium with BOTH liquids (equal activities,"
                              " K^I x^I = K^II x^II); the overall liquid has no K of its"
                              " own and is not used (a modelling choice).\n";
-            announceMurphreeAboveOne(EmvMesh, verbosity);
+            announceMurphreeAboveOne(EmvUniform ? EmvMesh : EmvMax, verbosity);
         }
     }
     sVector xD(n);
     { scalar s = 0.0;
-      for (std::size_t i = 0; i < n; ++i) { xD[i] = yPub[0][i]; s += xD[i]; }
+      for (std::size_t i = 0; i < n; ++i)
+      {
+          //  C732: a component no feed carries is published as exactly zero, never as the
+          //  Newton's +-1e-16 round-off (a negative fraction a bubble point refuses).
+          xD[i] = (decant && decSpec.isAbsent(i)) ? 0.0 : yPub[0][i];
+          s += xD[i];
+      }
       if (s > 0.0) for (auto& v : xD) v /= s; }
 
     // Profile.
@@ -422,7 +447,8 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         decanterRnew_ = (decSpec.word == "organic") ? decRes.wOrg / decRes.wAq
                                                     : decRes.wAq / decRes.wOrg;
         for (std::size_t i = 0; i < n; ++i)
-            xDist[i] = (decC * xD[i] - R * D * decRes.xReflux[i]) / D;
+            xDist[i] = decSpec.isAbsent(i) ? 0.0                        // C732
+                     : (decC * xD[i] - R * D * decRes.xReflux[i]) / D;
         dStream.z           = xDist;
         dStream.T           = decSpec.T;
         dStream.vf          = 0.0;
@@ -474,7 +500,8 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     }
 
     kpis_.clear();
-    if (murphreeMesh) kpis_["murphreeEfficiency"] = EmvMesh;
+    //  one number when the trays share it; a profile is not one number (C734 S2)
+    if (murphreeMesh && EmvUniform) kpis_["murphreeEfficiency"] = EmvMesh;
     for (const auto& pf : feedQualityPublished)
     {
         kpis_["feed_" + pf.first + "_q"]          = pf.second.q;
@@ -966,14 +993,16 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     //  Wang-Henke path.  The reboiler is the last stage.  The non-trays drop
     //  out of the tray list on their own.
     {
-        std::vector<sVector> yAll(N, sVector(n, 0.0));
-        for (std::size_t j = 0; j < N; ++j)
-        {
-            const auto& yK = yPub[j];
-            scalar sy = 0.0;
-            for (std::size_t i = 0; i < n; ++i) { yAll[j][i] = yK[i]; sy += yAll[j][i]; }
-            if (sy > 0.0) for (auto& v : yAll[j]) v /= sy;
-        }
+        //  C734 S3: the PROPERTY vapour of the one builder (clipped at zero, renormalised), the
+        //  vector a computed efficiency's kernel and flood approach read: one Phi, one value.
+        columnTrayEfficiency::NegativeTrace negHyd;
+        const std::vector<sVector> yAll = columnTrayEfficiency::propertyVapour(yPub, &negHyd);
+        if (negHyd.stages > 0 && verbosity >= 1)
+            std::cout << "  [column] " << negHyd.stages << " stage(s) had a negative trace vapour"
+                         " (worst: " << thermo.comp(negHyd.comp).name() << ", stage "
+                      << negHyd.stage + 1 << ", " << std::scientific << std::setprecision(3)
+                      << negHyd.worst << std::defaultfloat << "); the hydraulics read it as zero"
+                         " (the MESH rows are not clipped).\n";
         std::vector<scalar> Vs = V, Ls = L;
         Vs[N-1] = 0.0;                     // the reboiler is not a tray
         //  C574: the split stages hand their two liquids to the rating pass.

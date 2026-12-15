@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber94_refusal_davies_ionic_strength
+
+  WHAT IT IS.  A REFUSAL case of the speciated packed absorber: the wash water
+  carries 2 mol % HCl (about 1.1 mol/kg, a strong acid, fully ionised), so the
+  ionic strength of the very first cell is about 0.9 mol/kg, beyond the Davies
+  trust range (about 0.5 mol/kg).  Everything else is packedAbsorber04.
+  TARGET: the run exits 2 and prints the sentence in .expect-refusal; no number
+  is produced.  Not a validation.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Packed absorber, NH3 from N2 into water: two films, isothermal, speciated bulk (Davies), Billet-Schultes packing (C715 E0b-1)";
+verbosity     3;

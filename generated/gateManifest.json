@@ -2160,6 +2160,36 @@
       "exit": 0,
       "claim": "check_concept_links: OK -- generated/conceptLinks.json equals a fresh derivation of the lessons, docs/ai/edutools-concepts.md equals its render, docs/ai/edutools.md points at it (NOT checked: that a mention is linked, which gui/tests/conceptLinks.test.ts holds)",
       "seconds": 20.9
+    },
+    "check_henry_mixed_package": {
+      "exit": 0,
+      "claim": "check_henry_mixed_package: OK -- 36 rows on H2 + benzene + water (NRTL): K of the solute equals H_mix/(phi P) within 8.9e-16 and the solvents' partner term within 6.7e-16 in a benzene-rich and a water-rich liquid, against values formed from the records and the solvents' model alone; the named liquid phases and the LL partition on the same fugacity; an ideal inner model is not 'ideal'; 9 refusals trip by name.  NOT checked: any measured solubility (the H2-benzene record is a fixture); a flash end to end (the caloric leg of a group solute is refused).",
+      "seconds": 1.6
+    },
+    "check_henry_mixture": {
+      "exit": 0,
+      "claim": "check_henry_mixture: OK -- 30 rows: mu = dG/dn of solutes and solvents within 1.9e-14 (limit 1e-9) and Euler within 1.1e-16 on a Margules pair inside its LL region, three solvents, and three solvents + a spectator; Margules closed form; one solvent bit-equal to the single-solvent formula; domain finite on x_S+ in [0, 1] and refused by name; partner term 0.06-0.08 at 5 % solute.  NOT checked: any measured solubility; no package reads the kernel yet.",
+      "seconds": 1.4
+    },
+    "check_henry_srebniak": {
+      "exit": 0,
+      "claim": "check_henry_srebniak: OK -- H2-aniline and H2-nitrobenzene re-evaluated from Eq. 4/5 of Srebniak et al. 2017 (typed again, own molar volume) at 5 temperatures each: nitrobenzene 2.83 % (record fit 2.83 %); aniline 0.72 % (record fit 0.71 %)",
+      "seconds": 0.0
+    },
+    "check_packing_anchor": {
+      "exit": 0,
+      "claim": "check_packing_anchor: OK -- Rocha-Bravo-Fair on Mellapak 250Y in water at 20 C against Valenz et al. 2011: AAD of a_e 74.1 % (10 points, Table 2), of k_L a 49.2 % (8 points of the published fit); with the Tsai 2011 area a_e 7.5 %, k_L a 125.9 %; all pinned; Billet-Schultes has no C_L, C_V for the packing, Delft no element height; Wang 2015 Appendix D (19 model/packing/quantity AADs pinned: Mellapak 250Y a_e 75.1 % RBF, 7.3 % Tsai; k_L 157.9 %, k_G 27.2 % RBF; Super-Ring #0.3 Billet-Schultes a_e 63.0 %, k_L 215.8 %, k_G 27.3 %; #0.7 has no constants in Billet 1999 Table 2a)",
+      "seconds": 2.3
+    },
+    "check_packing_hydraulics": {
+      "exit": 0,
+      "claim": "check_packing_hydraulics: OK -- packed-bed hydraulics against Wang 2015 Table C.1 (214 points), AAD pinned (RBF and GPDC Mellapak 250Y / BS Super-Ring #0.3, percent): BS RSR#0.3 dP dry 37.3; BS RSR#0.3 dP irr. <300 22.6; BS RSR#0.3 dP irrigated 28.6; BS RSR#0.3 flood F_G 41.5; BS RSR#0.3 holdup 24.9; GPDC MP250Y dP irr. <300 72.1; GPDC MP250Y dP irrigated 63.6; GPDC MP250Y flood F_G 6.3; GPDC MP250Y flood KisterGill 5.3; RBF MP250Y dP dry 11.6; RBF MP250Y dP irr. <300 16.6; RBF MP250Y dP irrigated 22.9; RBF MP250Y flood F_G 61.0; RBF MP250Y holdup 37.0; Delft, Billet-Schultes on Mellapak 250Y and either model on Super-Ring #0.7 are not comparable (no h_pe, no C_L/C_V, no Table 2a row)",
+      "seconds": 1.9
+    },
+    "check_set_records": {
+      "exit": 0,
+      "claim": "check_set_records: OK -- (1 set(s), 9 records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry",
+      "seconds": 0.0
     }
   }
 }

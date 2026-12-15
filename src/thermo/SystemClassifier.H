@@ -96,6 +96,12 @@ struct SystemClassification
 //  recognises a solvent by name).
 SystemClassification classifySystem(const std::vector<Component>& comps,
                                     const std::vector<std::string>& names,
-                                    const std::string& declaredSolvent);
+                                    const std::string& declaredSolvent,
+                                    const std::string& activitySet = "",
+                                    const std::vector<std::string>& setSolvents = {});
+//  C715 E4-0d: `activitySet` names a set-owned activity model's parameter set
+//  (eNRTL Austgen1989) and `setSolvents` the components it declares as its
+//  symmetric solvents; a molecular reactive component among them is noted on
+//  the pure-liquid reference, not the Henry convention.  Empty: unchanged.
 
 } // namespace Choupo

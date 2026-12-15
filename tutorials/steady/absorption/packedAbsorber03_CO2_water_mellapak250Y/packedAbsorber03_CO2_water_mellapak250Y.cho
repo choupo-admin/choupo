@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber03_CO2_water_mellapak250Y
+
+  WHAT IT IS.  The packed tower of packedAbsorber01 (CO2 washed out of a 10 mol %
+  CO2 / N2 gas by water at 298.15 K and 30 bar) on a STRUCTURED packing: 1.0 m
+  diameter, 8 m of Mellapak 250Y, with the effective area of Tsai et al. (2011)
+  (`effectiveArea Tsai;`) and the film coefficients of Wang (2015)
+  (`filmCoefficients Wang;`), both built on aqueous CO2 absorption into NaOH.
+  The bed is solved in space by the two-film packed-section kernel.
+
+  TARGET.  The recovery of CO2, N_OG, H_OG, the pressure drop and the flood
+  fraction, with the aqueous laws; the README states the same case with the
+  default Rocha-Bravo-Fair laws for contrast.
+
+  NOT A VALIDATION OF THIS RUN.  The laws are held to measured water data
+  elsewhere (props cases packingAnchor01 and 02: Tsai area within 6-7 % of
+  Wang's measured a_e; Wang films 2-19 % in-sample; the independent Valenz et
+  al. 2011 k_L a with Tsai x Wang, AAD 25 %).  Here the gas load (0.01 m/s) is
+  far below the 0.6-2.3 m/s of those data (a 30 bar gas at this solvent rate is
+  that light); the physical absorption is liquid-film controlled, which is the
+  side the data cover.  The diffusivity of CO2 in water is DECLARED (Versteeg and
+  van Swaaij 1988, as in packedAbsorber01).
+
+  LIMITS.  Isothermal, dilute, no chemical reaction in the film.  See README.md.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Packed absorber, CO2 from N2 into water: Mellapak 250Y, Tsai effective area and Wang films (C715 S4f)";
+verbosity     3;

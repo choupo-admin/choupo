@@ -98,6 +98,7 @@ Description
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/membrane/MembraneRegistry.H"
 #include "thermo/membrane/MembraneModuleRegistry.H"
+#include "thermo/henrysLaw/HenrysLawRegistry.H"
 #include "thermo/liquidProperty/DensityMethod.H"   // the liquid-density methods (C378 pilot)
 #include <cmath>
 #include <filesystem>
@@ -594,6 +595,15 @@ try
     //  reads its own constant/assets/ alone, as in choupoSolve.
     MembraneRegistry::loadFrom(dataRoot.string());
     MembraneModuleRegistry::loadFrom(dataRoot.string());   // the membraneShortlist op (C189 slice 5)
+    //  The Henry records (C729 S5).  Every Henry use reads the registry
+    //  through HenrysLawRegistry::has/byPair, which loads only what loadFrom
+    //  ARMED (the data root, the seal, the case-local dirs).  choupoProps
+    //  never armed it, so the registry stayed empty here while choupoSolve,
+    //  the dynamic driver and the C++ harnesses (which call loadFrom) saw
+    //  every record: a mixed-solvent `solutes` group refused "no Henry
+    //  record" in a props case although the builder had parsed its line.
+    //  Armed here, after the chdir, so the case-local scan sees the case.
+    HenrysLawRegistry::loadFrom(dataRoot.string());
 
     // --- Dictionaries ---------------------------------------------------
     //  Cascade resolution (folder cascade), identical to choupoSolve: a sector node

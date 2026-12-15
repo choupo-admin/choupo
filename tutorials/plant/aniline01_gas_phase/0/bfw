@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Boiler feed water at 105 C and 11 bar (declared, the steamMP header): 3073 kmol/h is sized so the steam raised by the steam generator's duty leaves saturated (vf 0.9997), not superheated. */
+
+componentMolarFlows
+{
+    water 3073 kmol/h;
+}
+T               378.15 K;
+P               1100 kPa;

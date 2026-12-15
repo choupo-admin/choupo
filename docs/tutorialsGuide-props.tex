@@ -586,6 +586,45 @@ Source: Perry's Chemical Engineers' Handbook, 9th ed., Examples 15-1 to 15-3, re
 \end{tutgolden}
 
 \clearpage
+\tutentry{henry\_mixed02\_h2\_aniline\_nitrobenzene}{tutorials/props/compare/henry\_mixed02\_h2\_aniline\_nitrobenzene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{xAN\_000}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{xAN\_027}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{xAN\_053}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{xAN\_077}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{xAN\_100}\\[-1pt]{\tiny activityCoefficients}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{H2 in aniline + nitrobenzene at 313.15 K: H\_mix by the mixed-solvent Henry rule (Srebniak 2017 pure-solvent records, ideal solvent pair announced) across x'\_aniline 0..1, beside the three 313 K points of Srebniak's Fig. 9 (read from a figure; a comparison that cannot discriminate rules)}
+\begin{tutnarrative}
+the operations. One activityCoefficients point per solvent composition at 313.15 K with H2 at infinite dilution (x\_H2 = 0): the op prints gamma and, for the group, H\_mix, each solvent's own H and the log-linear value. x'\_aniline 0 and 1 are the two records themselves; 0.271261, 0.527566 and 0.770120 are the 25, 50 and 75 volume \% of Srebniak's Fig. 9 converted by bin/curate/convert\_srebniak2017\_fig9.py (the points and their reading are in README.md).
+
+\end{tutnarrative}
+\tutreadme{Hydrogen is a mixed-solvent Henry solute over aniline + nitrobenzene (313.15 K, infinite dilution). The solvent pair has no activity record in the catalogue, so it is authorised ideal BY NAME (idealBinaryPair): g\textasciicircum{}E = 0 and the rule reduces to the log-linear mean ln H\_mix = x'\_AN ln H\_AN + x'\_NB ln H\_NB. Theory Guide sec:henry-mixed.}
+\tutreadme{The figure values are READ from the plot and converted from volume \% by bin/curate/convert\_srebniak2017\_fig9.py; their reading error is not zero.}
+\tutreadme{It cannot discriminate mixing rules. The paper's mixtures lie BELOW both of its own pure constants (897 and 1096 MPa) and fall as aniline is added, while its pure-solvent correlations give H\_aniline > H\_nitrobenzene. A mean of the two constants, log-linear or any other, lies between them, so no rule of this family can follow that curve. The gap is a property of the figure against the paper's own pure data, not evidence for or against the rule.}
+\tutreadme{$\ast$ No independent anchor: Radhakrishnan et al. 1983 is not in hand. $\ast$ The liquids are not certifiable: the decorator over the activity surface has no interval enclosure, and the run says so. $\ast$ The pair aniline-nitrobenzene is ideal by declaration, not by measurement.}
+\tutreadme{Companion: tutorials/steady/flash/vlle12\_h2\_aniline\_water\_separator uses the same rule inside a three-phase drum.}
+\begin{tutgolden}
+\goldrow{diag}{xAN\_000}{H\_H2\_aniline}{1095723960.01}
+\goldrow{diag}{xAN\_000}{H\_H2\_nitrobenzene}{897068445.317}
+\goldrow{diag}{xAN\_000}{HmixLogLinear\_H2}{897068445.317}
+\goldrow{diag}{xAN\_000}{Hmix\_H2}{897068445.317}
+\goldrow{diag}{xAN\_000}{gE\_over\_RT}{0}
+\goldrow{diag}{xAN\_000}{gamma\_H2}{0.818699305718}
+\goldrow{diag}{xAN\_000}{gamma\_aniline}{1}
+\goldrow{diag}{xAN\_000}{gamma\_nitrobenzene}{1}
+\goldrow{diag}{xAN\_027}{H\_H2\_aniline}{1095723960.01}
+\goldrow{diag}{xAN\_027}{H\_H2\_nitrobenzene}{897068445.317}
+\goldrow{diag}{xAN\_027}{HmixLogLinear\_H2}{947090622.736}
+\goldrow{diag}{xAN\_027}{Hmix\_H2}{947090622.736}
+\goldrow{diag}{xAN\_027}{gE\_over\_RT}{0}
+\goldrow{diag}{xAN\_027}{gamma\_H2}{0.864351476561}
+\goldmore{26}
+\end{tutgolden}
+
+\clearpage
 \tutentry{lkp02\_n2\_ch4\_ar\_112K}{tutorials/props/compare/lkp02\_n2\_ch4\_ar\_112K}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2863,6 +2902,46 @@ Sources: Cheng, Li \& Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, Table 5; W
 \goldrow{diag}{water\_25C}{aw}{0.993298105796}
 \goldrow{diag}{water\_25C}{chargeImposed}{1}
 \goldmore{85}
+\end{tutgolden}
+
+\clearpage
+\tutentry{mea01\_austgen1989}{tutorials/props/electrolyte/mea01\_austgen1989}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{jou40}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{jou120}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{heat40}\\[-1pt]{\tiny loadedSolvent}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Austgen (1989) eNRTL for MEA-CO2-H2O held to independent measurements: CO2 partial pressure against Jou et al. (1995), the differential heat of absorption against Kim \& Svendsen (2007).}
+\begin{tutnarrative}
+see README.md. Two operations on the same package:
+
+jou40 CO2 partial pressure over 30 wt \% MEA at 40 C against Jou, Mather \& Otto (1995) Table 2 (GC loading, p\_CO2 column), total pressure <= 300 kPa (the ideal-vapour limit of the package) in group within40, rows above in above40 (printed, not in the AAD). jou120 the same at 120 C. heat40 the differential heat of CO2 absorption at 40 C against Kim \& Svendsen (2007) Table 1: a PREDICTION, the set was fitted to VLE.
+
+\end{tutnarrative}
+\tutreadme{What it is. The reactive package of 30 wt \% monoethanolamine (MEA) + CO2 + water on the parameter SET of Austgen, Rochelle, Peng \& Chen (1989), data/standards/parameters/eNRTL/Austgen1989/ (species MEA, MEAH+, MEACOO-, HCO3-, CO3--, CO2, water; the set's own K(T), Henry constant for CO2 and vapour pressure of MEA), run through the loadedSolvent operation of choupoProps. The operation takes the solvent at a CO2 loading (mol CO2 per mol MEA), speciates it, and returns (a) the CO2 partial pressure of the incipient vapour and (b) the differential heat of absorption, the central difference of the package's liquid enthalpy at constant T and P minus the ideal-gas enthalpy of CO2. Nothing is fitted here: the set is the paper's, the measurements are not in its regression (Austgen fitted Lee et al. 1976; Jou et al. 1995 and Kim \& Svendsen 2007 came later).}
+\tutreadme{CO2 partial pressure against Jou et al. 1995, Table 2 (model/measured; the ideal-vapour package is trusted to 300 kPa total, so the rows with a total pressure up to 300 kPa form the group of the AAD, the rows above are printed beside it and not counted).}
+\tutreadme{AAD of ln p over the 9 rows within 300 kPa: 0.997 (all rows the same sign: the model is HIGH, a factor e\textasciicircum{}0.997 = 2.7 on the geometric mean); the 2 rows above 300 kPa: 0.961.}
+\tutreadme{AAD of ln p over the 3 rows within 300 kPa: 0.591; the 6 rows above 300 kPa: 0.526. Only three rows of Jou's 120 C isotherm lie within the package's ideal-vapour limit, so this AAD is thin.}
+\tutreadme{Differential heat of absorption at 40 C against Kim \& Svendsen 2007 (kJ per mol CO2):}
+\tutreadme{The four measured values are judged against ONE band, Kim \& Svendsen's own stated uncertainty of the molar heat of absorption, +-2.2 \% (p. 5806: 1.9 \% in the heat released, 1.2 \% in the CO2 added). The band was not chosen from the deviations. Two rows agree (loading 0.211 run 1, -0.9 \%; 0.507 run 2, +1.9 \%) and are anchor rows. Two do NOT (0.494 run 1, -7.1 \%; 0.210 run 2, +3.7 \%): they are pinned as the model's own value (a self-recorded row, like the Jou rows), not as anchors, because the model misses the measurement beyond its uncertainty. The Jou rows are not anchored either (below).}
+\begin{tutgolden}
+\goldrow{diag}{jou40}{AADlnp\_above40}{0.960956410879}
+\goldrow{diag}{jou40}{AADlnp\_within40}{0.997119517592}
+\goldrow{diag}{jou40}{meanLnRatio\_above40}{0.960956410879}
+\goldrow{diag}{jou40}{meanLnRatio\_within40}{0.997119517592}
+\goldrow{diag}{jou40}{n\_above40}{2}
+\goldrow{diag}{jou40}{n\_within40}{9}
+\goldrow{diag}{jou120}{AADlnp\_above120}{0.52563416724}
+\goldrow{diag}{jou120}{AADlnp\_within120}{0.591149481621}
+\goldrow{diag}{jou120}{meanLnRatio\_above120}{0.52563416724}
+\goldrow{diag}{jou120}{meanLnRatio\_within120}{0.591149481621}
+\goldrow{diag}{jou120}{n\_above120}{6}
+\goldrow{diag}{jou120}{n\_within120}{3}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_dlnp}{0.886384371208}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_p\_kPa}{2409.35663702}
+\goldmore{66}
 \end{tutgolden}
 
 \clearpage
@@ -8293,6 +8372,75 @@ The golden master locks every computed value at reltol 1e-4.
 \goldrow{diag}{ccl4\_298K}{surface\_tension}{0.025110186356}
 \goldmore{20}
 \end{tutgolden}
+
+\clearpage
+\tutentry{packingAnchor01\_mellapak250Y\_valenz}{tutorials/props/transport/packingAnchor01\_mellapak250Y\_valenz}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_293K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water at 20 C as this package returns it: density, viscosity, surface tension and the infinite-dilution diffusivity of O2; read by bin/curate/check\_packing\_anchor.py to evaluate the packing correlations at the conditions of Valenz et al. (2011)}
+
+\clearpage
+\tutentry{packingAnchor02\_wang2015}{tutorials/props/transport/packingAnchor02\_wang2015}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_10C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{water\_11C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{water\_12C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{water\_13C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{water\_14C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{water\_15C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{water\_16C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{water\_17C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{water\_18C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{water\_19C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{water\_20C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{water\_21C}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Wang (2015) packing anchor, liquid side: water and toluene in water, 10-46 C}
+
+\clearpage
+\tutentry{packingAnchor03\_wang2015\_gas}{tutorials/props/transport/packingAnchor03\_wang2015\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gas\_10C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gas\_11C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gas\_12C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gas\_13C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{gas\_14C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{gas\_15C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{gas\_16C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{gas\_17C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{gas\_18C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{gas\_19C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{gas\_20C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{gas\_21C}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Wang (2015) packing anchor, gas side: viscosity of air with 0.1 mol \% SO2 at 1 atm, 10-46 C}
+
+\clearpage
+\tutentry{packingHydraulics01\_wang2015}{tutorials/props/transport/packingHydraulics01\_wang2015}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_5C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gas\_5C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{water\_6C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gas\_6C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{water\_7C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{gas\_7C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{water\_8C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{gas\_8C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{water\_9C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{gas\_9C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{water\_10C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{gas\_10C}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Wang (2015) packed-bed hydraulics anchor: water and air properties, 5-46 C, for the pressure drop, holdup and flood of Table C.1}
 
 \clearpage
 \tutentry{purelaws01\_methanol\_isopropanol\_water}{tutorials/props/transport/purelaws01\_methanol\_isopropanol\_water}

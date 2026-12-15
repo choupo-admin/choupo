@@ -108,10 +108,12 @@ namespace electrolyte {
 class  ReactiveVLE;
 class  SpeciationSolver;
 struct ReactiveVLEResult;
+struct VolatileEquilibrium;
 struct ReactiveVLEConfig;
 struct SpeciationInput;
 struct SpeciationResult;
 struct DoseToPHResult;
+struct GasEntry;
 }
 
 // Which bulk phase a density() request refers to.  The caller knows the phase
@@ -730,8 +732,13 @@ public:
     //  electrolyte::ReactiveVLE::reactionEnthalpy.  It is PART of
     //  H_liquid_formation (and, over T, of S_liquid_formation); exposed so a
     //  unit can show it apart.  Exactly 0, with no speciation, off the
-    //  reactive package and when no bridged component is present.
+    //  reactive package and when no bridged component is present.  On a
+    //  set-owned eNRTL (C715 E4-0e) it also carries H^ex of the set's G*,
+    //  from the same solve (ReactiveVLE::aqueousHeat).
     scalar reactionEnthalpy(scalar T, const sVector& nApp) const;
+    //  C715 E4-0e: the reaction heat ALONE (no H^ex of a set-owned eNRTL):
+    //  the entropy's exact partner (S = (H - G)/T at sum nu mu = 0).
+    scalar aqueousReactionHeat(scalar T, const sVector& nApp) const;
 
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute
@@ -789,6 +796,7 @@ public:
     {
         bool                     declared = false;
         std::string              activityModel;   // davies | Pitzer | eNRTL
+        std::string              activitySet;     // C715 E4-0d: a set-owned model's set ("" = tree)
         std::vector<std::string> masters;         // the speciation network
         std::vector<std::string> solidPhases;     // admitted (constant/chemistryDict)
         DictPtr                  speciationBlock; // the case's raw speciation{}
@@ -877,6 +885,11 @@ public:
     //  door reads the solved speciation, the network and the activity model
     //  through it).  Null when the package is not reactive.
     const electrolyte::ReactiveVLE* reactiveEngine() const { return reactive_.get(); }
+    //  The gas-liquid K(T) of a declared volatile, read-only (C715 E0a; see
+    //  ReactiveVLE::volatileEquilibrium).  Empty when not reactive or appIdx
+    //  is not a declared volatile.
+    std::optional<electrolyte::VolatileEquilibrium>
+        volatileEquilibrium(std::size_t appIdx, scalar T_K) const;   // .cpp
 
     //  A species' composition in MASTERS, from the reactive engine's network
     //  (see ReactiveVLE::masterComposition).  Empty when not reactive or the
@@ -893,7 +906,8 @@ public:
     //  It is the speciation the membrane module and a properties run solve,
     //  and the one the report pass uses on a stream that carries no solid.
     electrolyte::SpeciationResult
-    speciateReactivePlain(scalar T_K, const sVector& nApp) const;     // .cpp
+    speciateReactivePlain(scalar T_K, const sVector& nApp,
+                          const electrolyte::SpeciationResult* seed = nullptr) const;  // .cpp
 
     //  The dose-to-pH law on a material of this package (C629): the
     //  multiple of `nTitrant` that brings the liquid `nApp` to `pHtarget`
@@ -1170,6 +1184,36 @@ public:
     // "K from Henry pair ..." instead of showing a Psat the K never touched.
     bool isHenrySolute(std::size_t i) const;
 
+    //  C729 S2: THE MIXED-SOLVENT HENRY GROUP (Theory Guide sec:henry-mixed).
+    //  A `solutes` group declared inside a gammaPhi / gammaGamma liquid puts
+    //  its components on  f_i = x_i H_i,mix(T, x)  through the Henry-aware
+    //  decorator of the liquid's activity model.  This is a population
+    //  DISJOINT from isHenrySolute above (that one needs the diluteSolution
+    //  solvent, which is empty here): no component answers true to both, and
+    //  isHenrySolute is not widened.  A consumer of either predicate decides
+    //  for the other BY NAME (serve or refuse), never by falling through.
+    bool hasMixedHenryGroup() const;
+    bool isMixedHenrySolute(std::size_t i) const;
+    //  The group's decorator (null: no group).
+    const class HenryMixedSolventActivity* mixedHenry() const;
+    //  The declared solvents of the group (empty: no group).
+    const std::vector<std::string>& henrySolvents() const;
+    //  Where ONE solvent name is needed (a liquid diffusivity's medium): the
+    //  declared solvent with the largest mole fraction in the liquid x.
+    const std::string& henryMixedLiquidSolvent(const sVector& x) const;
+    //  A unit that assumes ONE Henry solvent refuses a package with the group.
+    void refuseMixedHenryGroup(const std::string& who, const std::string& why) const;
+    //  C729 S3: the composition-free caloric leg of a group solute is the
+    //  one at infinite dilution in the REFERENCE solvent r (the first
+    //  declared), the same bodies as C707 called with r's record:
+    //    h = h_ig + DeltaH_i,r,   s = s_ig + DeltaH_i,r/T - R ln(H_i,r/P0).
+    //  The solvent change (hHenry) and the unfitted h^E are MIXTURE terms of
+    //  H_ / S_liquid_formation, never of this leg (Theory Guide sec:henry-mixed).
+    scalar mixedHenryLegEnthalpy(std::size_t i, scalar T_K) const;
+    scalar mixedHenryLegEntropy(std::size_t i, scalar T_K) const;
+    //  hHenry of the group, J/mol of liquid; 0 without a group.
+    scalar mixedHenryHeat(scalar T_K, const sVector& x) const;
+
     //  C707 S1: the caloric rung of a Henry solute (infinite dilution in the
     //  declared solvent, mole-fraction basis, H in Pa).  One surface with K:
     //    h_inf = h_ig(T) - R T^2 dlnH/dT              (= h_ig + dHdiss)
@@ -1179,6 +1223,15 @@ public:
     void    henryRungGuard(std::size_t i) const;
     scalar henryLegEnthalpy(std::size_t i, scalar T_K) const;
     scalar henryLegEntropy(std::size_t i, scalar T_K) const;
+    //  C715 E4-0e: the Henry rung of a SET-owned gas (the Austgen 1989 eNRTL
+    //  set's gasLiquidEquilibrium entry, its own ln H(T)).  On a set package a
+    //  gas the set dissolves (CO2 -> CO2aq) is priced as that dissolved
+    //  species at infinite dilution in water, h_ig(T) + dH_diss(T) with
+    //  dH_diss = R T^2 d ln K_gas/dT of the K the speciation solves with (one
+    //  surface with K, SpeciationSolver::dH_T); the ionic and non-ideal parts
+    //  are the reaction heat and H^ex.  nullptr off a set, for a gas whose K
+    //  is a component's psat (`fromComponent`), and with no analytic K(T).
+    const electrolyte::GasEntry* setHenryEntry(std::size_t i) const;
     //  The Krichevsky-Kasarnovsky Poynting partner of Kvec (v_inf anchored at
     //  the SOLVENT's Psat(T)): h += v (P - Ps) + T v dPs/dT, s += v dPs/dT.
     //  Zero for a record with no v_inf.

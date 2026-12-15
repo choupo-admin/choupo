@@ -1,0 +1,31 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- the case REFERENCES the catalogue
+  (DEV.md 4c C413; context: case root).  Written by
+  bin/choupo-import --pin from an OBSERVED run: one line per catalogue
+  record the run CONSUMED, keyed by its data/standards/ path, valued by
+  the COMPUTATIONAL hash of the record (comments, whitespace and unit
+  spellings are cosmetic) -- and, per scanned registry directory, ONE
+  `"<dir>/"  "relevant:<hash>"` line: the hash of the sorted names that
+  EXIST there and are relevant to the case (a Henry or solution pair among
+  its components), so a relevant pair that arrives or leaves is a drift
+  and an unrelated edit is not.  A registry parses a whole directory;
+  only the names the case selects are pinned.  A run hashes every pin at start and compares what it consumed
+  with the pins at the end: `pinned` | `drifted` in the result's seal
+  block; strict (CHOUPO_PINS=refuse, runCase --strict) refuses a drift.
+  Follow a changed record with `bin/choupo-import --repin <record>`.
+  `held` (transitional): a local copy kept IN FORCE, read alone, verified
+  against its own hash -- debt that only shrinks (check_case_records).
+\*----------------------------------------------------------*/
+propertyManifest
+{
+    pins
+    {
+        "components/H2.dat"  "879162454da7c142677b0029de8484c451f251e8a5e9f1cdb1794522535ae9be";
+        "components/aniline.dat"  "856db33434214348e51f240a711fb87413f71c251d97ac972e5d55fd73092f5f";
+        "components/nitrobenzene.dat"  "656e7e869fd050a91f7c4e3fcc16a6a06dd9e201b1222af21a9b203499caaa82";
+        "parameters/Henry/"  "relevant:383bc5b5b9fd81ed994dc1d08cf1171e0713a38fe2cea9aa9299d47d7dfcb0b2";
+        "parameters/Henry/H2-aniline.dat"  "c8bea8f7c83e096e236c708e6446620812212691a022a79e9cc523e75b309f85";
+        "parameters/Henry/H2-nitrobenzene.dat"  "50b08808e20f3af1681a5a8feaab7ce792dac1e6fe73dca57076f6a263da3bbf";
+        "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+    }
+}

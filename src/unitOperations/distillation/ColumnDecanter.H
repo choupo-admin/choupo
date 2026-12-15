@@ -149,6 +149,12 @@ struct Spec
     std::string other() const { return word == "organic" ? "aqueous" : "organic"; }
     bool        mixedReflux() const { return mode != SplitMode::none; }
     bool        byParts() const { return mixedReflux() || hasReturnT; }
+    //  C732: a component NO feed of the column carries (set by the column from its feeds).
+    //  Its layer compositions are zero at the solution, where ln(gamma x) is undefined, so
+    //  its equilibrium row is the identity x_org,i - x_aq,i = 0 (an absent component is not
+    //  a term).  Empty, or every entry false, is the original rows, number for number.
+    std::vector<bool> absent;
+    bool isAbsent(std::size_t i) const { return i < absent.size() && absent[i]; }
 };
 
 //  The share of the reflux that is the WHOLE layer (1 in the default), from the organic

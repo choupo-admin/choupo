@@ -1663,8 +1663,15 @@ dense FD; column14 fullMESH 158.5 s -> 6.51 s single thread, same answer), dense
 with a decanter, reflux shares, reaction or `jacobian fd;`.  `E > 1` is accepted
 (measured on industrial trays) and announced; the smallest tray vapour fraction of the
 answer is printed, never clamped.  On a two-liquid stage `y*` is the vapour in equilibrium with both
-liquids (`K^I x^I = K^II x^II`), printed.  The computed `efficiency { model ...; }` stays
-on `WangHenke` / `totalReflux`.  Witness: `column27_murphree_fullMESH`; gate
+liquids (`K^I x^I = K^II x^II`), printed.  The computed `efficiency { model ...; }` is on
+`WangHenke` / `totalReflux` and, since C734 S3, on `model fullMESH;`: the full MESH is
+re-solved at the efficiencies the kernel computes from its own traffic until they stop
+moving (a fixed point: stop by the a-posteriori bound `dE rho/(1-rho) < 1e-8`, final pass
+at the settled E so the printed residual is below it, Wegstein only if rho > 0.5, refusal
+by name on rho >= 1, 30 passes or Fair psi >= 1; Theory Guide `sec:tray-efficiency-mesh`;
+refused with decanter, two liquids, reaction, shares and side draws).  Witness of the
+computed arm: `column37_yanagi_efficiency_fullMESH` (8 passes, rho 0.07-0.10, E_MV 0.741
+to 0.976).  Witness: `column27_murphree_fullMESH`; gate
 `check_murphree_mesh` (simultaneous vs Wang-Henke at E = 0.7, E = 1 bytes, monotone sweep).
 
 **A column that does not converge says which of four things it is** (C184 slice 1;
@@ -1721,7 +1728,7 @@ stages), and `packing {}` with `efficiency {}` on one column is refused too.
 
 **Computed tray efficiency** (`operation { efficiency { model AIChE; lightKey a;
 entrainment FairMedian|none; } }`, exclusive with
-`murphreeEfficiency`; implemented under `model totalReflux;`, binary only): each tray's
+`murphreeEfficiency`; implemented under `model totalReflux;`, binary only, and under `model fullMESH;` (C734 S3), where a mixture of more than two components takes `efficiency { lightKey a; heavyKey b; }` (or the operation's own pair, refused if they differ; refused if absent or not in the package) and ONE E_MV per tray on the pseudo-binary Y = y_a/(y_a + y_b) with the local slope m printed per tray; Theory Guide `sec:tray-efficiency-pseudobinary`); `hydraulics { trayType valve; }` and `hydraulics { passes 2; flowPathLength; activeArea; sideWeirLength; centreWeirLength; }` are read ONLY by `efficiency { }` (AIChE, `entrainment none;`; hydraulics printed NOT RATED; two-pass z = mean of the two weirs, each pass q/2; every other reader still refuses them; Theory Guide `sec:tray-efficiency-twopass`): each tray's
 E_MV from the `hydraulics` geometry, its own traffic and the package's transport
 (Chung + Fuller in the vapour; in the liquid the viscosity and the EFFECTIVE
 diffusivity the property dictionary declares, see "Liquid properties of a column"
@@ -1770,6 +1777,12 @@ paper's Table 2 is in-sample.  Catalogue (random): `PallRing-metal-50`, `PallRin
 `PallRing-plastic-50`, `PallRing-plastic-25`, `Raschig-ceramic-25`.  Example:
 `ratebased05_billetSchultes_pall25_c6c7`.  Theory Guide: sec:billetSchultes.
 **`model Onda;`** (Onda, Takeuchi & Okumoto, J Chem Eng Japan 1 (1968) 56; `model rateBased;` ONLY) gives `a_w`, `k_L`, `k_G` of a RANDOM packing from its Eqs (1)-(3); needs `nominalSize` and `criticalSurfaceTension` (Bravo & Fair 1982 p. 163) under `correlations { Onda { } }` of the record, and takes hydraulics from Billet-Schultes on the same record (refused by name without its six constants).  `k_G` constant 2.00 below 15 mm, else 5.23, announced.  Stated scatter +-20 % (k_L), +-30 % (k_G); Table 1 check worst -34.7 % (fit-consistency, `check_onda`).  Same bed as ratebased05: HETP 0.3495 m against 0.4659 m (wetted fraction 0.856 against 0.348).  Example `ratebased06_onda_pall25_c6c7`, props `onda01_table1_liquids`.  Theory Guide: sec:packing-onda.
+
+**Packing records for measured columns** (C715 S4): `Berl-ceramic-13` (Billet-Schultes 1999 Table 2a: `Ch`, `CL`, `CV` only; `CS`, `CFl`, `CP0` are blank in the paper, so `model BilletSchultes;` and `model Onda;` refuse it by name) and `Mellapak-250Y` (Tsai 2011 Table 2 geometry, `surfaceEnhancement` 0.350 from Rocha 1996 Table 1; no element height, no `CL`/`CV`: Delft and Billet-Schultes refuse by name).  Valenz et al. 2011 measured kLa and a on Mellapak 250Y in water; Rocha-Bravo-Fair answers for aqueous liquids since C715 S4b (cos gamma = 5.211e-16.835 sigma above 0.055 N/m, Rocha 1996 Eq 12): a_e AAD 74.1 % and kLa AAD 49.2 % against the measurements (model below at every point), pinned by `check_packing_anchor`.  `effectiveArea Tsai;` in a `model RochaBravoFair;` packing (default `RochaBravoFair`) swaps the area for Tsai et al. 2011 Eq 21 (reads `corrugationSide`, `corrugationBase`, `corrugationHeight`; no `surface`, no `surfaceEnhancement`; k_L, k_G, hydraulics stay Rocha-Bravo-Fair's: a combination); window ap 125-500, 2.5-75 m/h, sigma 30-72 mN/m; on Valenz: a_e AAD 7.5 %, kLa AAD 125.9 % (film coefficient high).  `filmCoefficients Wang;` (default `RochaBravoFair`) in the same block replaces k_L and k_G by Wang 2015 Eqs 5-16, 5-17 (Sh_L = 1.79 Re^0.74 Mi^0.42 Sc^0.5, Sh_G = 0.83 Re^0.58 Mi^0.30 Sc^0.5, Mi = 6/(a_p^3 B^2 h tan theta); reads `corrugationBase`, `corrugationHeight`; aqueous data, outside that window the law is not held); in-sample on Wang's Appendix D: k_L AAD 16.5 % (Mellapak 250Y), k_G 2.5 % (fit-consistency, not validation); independent, Tsai area x Wang k_L against Valenz: kLa AAD 25.0 % (signed -55 % at 2.5 m/h to +3 % at 100).  Theory Guide: sec:packing-anchor, sec:packing-tsai, sec:packing-wang-films.
+
+**Packing hydraulics against measurement** (C715 S4g): Wang 2015 Table C.1 measured dP/Z and holdup in air/water (Mellapak 250Y, Super-Ring #0.3, #0.7; case `props/transport/packingHydraulics01_wang2015`, gate `check_packing_hydraulics`).  AAD of the engine: Rocha-Bravo-Fair on Mellapak 250Y dry dP 11.6 %, irrigated dP below flood 22.9 % (+2.7 % signed: no loading region, high below loading and 35-80 % low in it), holdup 37.0 % low, F_G at 1630 Pa/m 61 % high; Billet-Schultes on Super-Ring #0.3 dry dP 37.3 % high, irrigated 28.6 % low, holdup 24.9 % low, flood F_G 41.5 % high (11 % at 12 m/h, 82 % at 73 m/h).  Not comparable: Delft (no h_pe), Billet-Schultes on Mellapak 250Y (no C_L, C_V) and on #0.7 (no Table 2a row); Table C.1 has no #0.5.  Theory Guide: sec:packing-hydraulics-anchor.
+
+**GPDC flood law** (C715 S4h): `hydraulics GPDC;` with `packingFactor` (1/m; Mellapak 250Y 66, Perry 9th Table 14-14) in the `packedAbsorber` packing block replaces only the pressure drop, flood fraction and flood refusal with the GPDC fit of Wang 2015 Eqs. 6-22..6-25 and the Kister-Gill flood drop 0.12 F_P^0.7 H2O/ft (Perry Eq. 14-142); F_LV outside 0.005-5 is announced EXTRAPOLATED; the packed column segments and the total-reflux column refuse it.  Against Wang App. C (Mellapak 250Y): flood F_G AAD 6.3 % (5.3 % early at the Kister-Gill drop; Rocha-Bravo-Fair 61 %), irrigated dP AAD 63.6 % (+60 %): use GPDC for the flood check, the packing model for the drop.  Theory Guide: sec:packing-gpdc.
 
 **The packing as a record** (`packing { record <name>; model ...; diameter; height;
 [installed { <field> <v>; source "..."; }] [borrowed { <field> { from <record>;
@@ -2120,13 +2133,22 @@ Solute(s) must have a Henry pair (`role solute;` in their.dat).
 Packed gas absorber solved in SPACE (two films, box scheme), not by stages;
 Billet-Schultes or Onda packing record.  Isothermal, dilute, no reaction; the
 liquid's properties are the solvent's.  A bed that floods or a liquid beyond
-the dilute bound is refused by name.
+the dilute bound is refused by name.  `energy adiabatic;` (default `isothermal`)
+solves the bed's energy in space: gas, liquid and interface temperature per cell,
+the solvent crossing the gas film, heat of absorption emerging from the interface
+enthalpies (never added); needs a carrier gas, an ideal activity model, `transport
+{ vapour { thermalConductivity } liquid { thermalConductivity } }`; refused with
+`limit dilute;`.  A Henry solute's liquid diffusivity must be a declared datum
+(Wilke-Chang needs a pure-liquid volume at Tb).
 ```
 inputs  (gasIn  liquidIn );
 outputs (gasOut  liquidOut );
 operation { packing { record PallRing-metal-50; model BilletSchultes; diameter 0.6 m; height 8 m; segments 40; } }
 ```
-Case: `tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal`.
+Structured packing: `model RochaBravoFair;` (record `Mellapak-250Y`) accepts `effectiveArea Tsai;` and `filmCoefficients Wang;` (aqueous laws; Theory Guide sec:packing-tsai, sec:packing-wang-films); `filmCoefficients Wang;` also under `model BilletSchultes;` on a random record with `correlations { Wang { MkL; MkG; } }` (Raschig Super-Ring #0.3, #0.5; Wang 2015 Table 5.3).  Refused by name: Tsai with any other model, Wang with Onda or Delft, Wang on a random record without the densities.  Measured on water: Tsai area within 6-7 %, Wang films 2-19 % in-sample, Valenz 2011 k_L a AAD 25 %; Rocha-Bravo-Fair's k_L ~2.6x measured.  Case `tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y`.
+Speciated bulk (C715 E0b-1): `interface speciatedBulk; solutes ( NH3 );` on a reactive package speciates each cell's liquid (Davies, pH solved) and the physical film carries the FREE species, p* = 101325 a/K, E = 1 (a lower bound); isothermal only; default `interface molecularHenry;`.  Refused: I >= 0.5 mol/kg (use `ionic pitzerHMW`), non-reactive package, non-volatile solute.  Cases `packedAbsorber04_NH3_water_speciated` (recovery 99.9882 % vs 99.9808 % molecular), `packedAbsorber94_refusal_davies_ionic_strength`; Theory Guide sec:speciatedFilm.
+Reactive film (C715 E1b): `interface reactiveFilm; solutes ( CO2 ); kinetics { model PohoreckiMoniuk1988; A 11.916; B 2382; b { Na 0.12; OH 0.22; CO3 0.085; HCO3 0.0; } }` (optional `filmCells` 40, `filmGrading` 4) on a Pitzer reactive package: per cell the bulk is speciated at equilibrium and the electrolyte film (CO2aq + OH- -> HCO3- kinetic) is solved; W = -A J0 on both phases through a per-pass secant; isothermal.  Ha and Da_b printed per cell; Ha < 3 AND Da_b < 10 refused; element closures gated (1e-8 speciation, 1e-12 apparent), W + A J0 consistency 1e-6.  Cases `packedAbsorber05_CO2_NaOH_reactive` (recovery 44.80 % against 5.18 % at E = 1, E 11.5-12.2), `packedAbsorber95_refusal_reactive_film_slow_regime`; Theory Guide sec:reactiveFilmColumn.
+Case: `tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal`; adiabatic: `tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic` (Theory Guide sec:packedAbsorberEnergy).
 Theory Guide: sec:packedAbsorber (equations, validity, refusals, evidence: identities plus an in-sample correlation, no measured anchor yet).  Refusal cases `packedAbsorber90`-`93`.
 
 <!-- BEGIN GENERATED unit-acceptance packedAbsorber -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->

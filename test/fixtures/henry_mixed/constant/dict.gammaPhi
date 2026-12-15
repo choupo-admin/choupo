@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): the same liquid as one gamma-phi liquid (VL K path).
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 benzene water );
+equilibrium { formulation gammaPhi; liquid { activityModel { model NRTL; binaryParameters { benzene-water { } } } solutes { components ( H2 ); solvents ( benzene water ); } } vapour { fugacityModel idealGas; } }

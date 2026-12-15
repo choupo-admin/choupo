@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column37_yanagi_efficiency_fullMESH  --  THE TRAY EFFICIENCY COMPUTED INSIDE THE FULL
+  MESH (C734 S3): the FRI 14 % sieve tray of trayEfficiency01_yanagi14 (Yanagi & Sakata,
+  Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table I), now on a column with a feed
+  and two products at FINITE reflux.  Each tray's Murphree efficiency is computed from
+  its geometry, its own leaving traffic (V_j, L_j) and the transport properties of its
+  phases (AIChE, Fair's median entrainment) and the full MESH is re-solved at those
+  efficiencies until they stop moving (the outer loop of ColumnTrayEfficiency).
+
+  STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity
+    (constant/experiments, as trayEfficiency01), the pressure 34 kPa.
+  ASSUMED (this case, no source): the feed (25 kmol/h equimolar liquid at 320 K, stage 6),
+    the reflux ratio 5 and the distillate 12.5 kmol/h -- chosen so the vapour traffic
+    (about 75 kmol/h) is near the F-factor of Yanagi's run 628 (see trayEfficiency01).
+  FITTED PARAMETERS: NONE.  This is a WITNESS of the loop, not a validation: no measured
+    column at finite reflux with these trays is in hand (the Yanagi anchors stay on the
+    total-reflux cases, trayEfficiency01-07).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column37;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        11;          // 10 sieve trays + the reboiler
+            feedStage      6;
+            refluxRatio    5;
+            distillateRate 12.5 kmol/h;
+            P              34 kPa;
+            condenser      { type total; }
+
+            efficiency
+            {
+                model            AIChE;
+                lightKey         cyclohexane;
+                entrainment      FairMedian;
+            }
+
+            hydraulics
+            {
+                trayType               sieve;
+                pressureDropModel      BollesFair;   // Perry 9ed 14-100..14-109
+                diameter               1.2;      // m  (Table I)
+                traySpacing            0.610;    // m  (Table I)
+                weirHeight             0.0508;   // m  (Table I, efficiency runs)
+                holeDiameter           0.0127;   // m  (Table I)
+                holeAreaFraction       0.1387;   // 0.118 m2 holes / 0.851 m2 active (Table I)
+                downcomerAreaFraction  0.1238;   // 0.14 m2 / 1.131 m2 (Table I)
+                weirLengthFraction     0.7833;   // 0.940 m / 1.2 m (Table I)
+                orificeCoefficient     0.693;    // Perry 9ed Eq 14-102a
+            }
+        }
+    }
+);

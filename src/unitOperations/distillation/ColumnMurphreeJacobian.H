@@ -32,10 +32,11 @@ Description
     THE MESH JACOBIAN OF A COLUMN WITH A MURPHREE EFFICIENCY, BY THE CHAIN
     RULE (C603 S3).
 
-    With E_MV the tray vapour is y_j = E y*_j + (1 - E) y_{j+1} (y*_j =
-    K_j(T_j, x_j) x_j; the reboiler and any stage above `jTop` keep y = y*),
-    so y_j depends on EVERY stage below j: dy_j/du_k = E (1 - E)^{k-j}
-    dy*_k/du_k for k >= j.  The Jacobian of the residual F(u) = H(u, y(u)) is
+    With E_MV the tray vapour is y_j = E_j y*_j + (1 - E_j) y_{j+1} (y*_j =
+    K_j(T_j, x_j) x_j; the reboiler and any stage above `jTop` keep y = y*;
+    E_j per tray since C734 S2), so y_j depends on EVERY stage below j:
+    dy_j/du_k = c(j,k) dy*_k/du_k for k >= j, with
+    c(j,k) = [prod_{m=j}^{k-1} (1 - E_m)] E_k (E_k read as 1 on the reboiler).  The Jacobian of the residual F(u) = H(u, y(u)) is
     therefore dense in the upper (below-the-tray) triangle and no colouring of
     F itself is exact.  Its FACTORS are sparse:
 
@@ -86,7 +87,11 @@ struct ChainProblem
     std::size_t N  = 0;     // stages
     std::size_t bs = 0;     // unknowns per stage (the system is N*bs, no tail)
     std::size_t n  = 0;     // components (entries of y per stage)
-    scalar      E  = 1.0;   // Murphree vapour efficiency
+    //  the Murphree vapour efficiency PER STAGE (C734 S2), size N: E[k] is read on the trays
+    //  the map covers (jTop <= k <= N-2); the reboiler (k = N-1) and the stages above jTop
+    //  keep y = y* whatever their entry holds.  A uniform vector is today's scalar E, bit
+    //  for bit (the powers (1-E)^{k-l} are the running product, same order).
+    sVector     E;
     std::size_t jTop = 0;   // first stage the map applies to (stages above keep y*)
     //  y*_k from stage k's block alone.
     std::function<sVector(const sVector&, std::size_t)> yStarStage;
@@ -99,8 +104,9 @@ struct ChainProblem
     const sVector* upper = nullptr;
 };
 
-//- The Murphree map y = M(y*), as the residual applies it.
-void applyMap(std::vector<sVector>& y, scalar E, std::size_t jTop);
+//- The Murphree map y = M(y*), as the residual applies it: y_j = y_{j+1} + E_j (y*_j - y_{j+1})
+//  for jTop <= j <= N-2, from the bottom up.  E has one entry per stage (E.size() == y.size()).
+void applyMap(std::vector<sVector>& y, const sVector& E, std::size_t jTop);
 
 //- Fill J (N bs x N bs, assigned here) at u.  `sweeps`, if given, counts the
 //  probes: [0] stage-vapour sweeps (all stages' K once), [1] rowsGivenY calls.

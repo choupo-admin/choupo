@@ -289,6 +289,12 @@ struct StabilityStarts
     //  the file header).  Default false: the first-order path, byte for byte.
     //  The isothermal flash asks for it under `model tpdNewton;` (C550 S3a).
     bool                 secondOrder = false;
+    //  C729 S2: components that never seed their OWN pure-biased probe: the
+    //  solutes of a liquid's mixed-solvent Henry group (a trial phase that is
+    //  99 % dissolved gas is outside the dilute convention).  They stay in
+    //  the search.  michelsenTPD(Phase, ...) fills it from the phase; empty
+    //  everywhere else, and then every probe is seeded as before.
+    std::vector<std::size_t> noSelfProbe;
 };
 
 // Run the Michelsen stability test.

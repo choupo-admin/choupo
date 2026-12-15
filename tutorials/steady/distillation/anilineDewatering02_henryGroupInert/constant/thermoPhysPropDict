@@ -1,0 +1,55 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- the package of anilineDewatering01_decanter with
+  hydrogen listed as a SOLUTE of a mixed-solvent Henry group (C729) and fed
+  NOWHERE.  The witness of C732: a group whose solute is absent is inert, so
+  every number this case pins is the golden of anilineDewatering01_decanter,
+  copied unchanged (expected).
+
+  ACTIVITY MODEL: UNIQUAC on aniline, water, nitrobenzene (the case-carried
+  aniline-water record of anilineDewatering01_decanter; the nitrobenzene pairs
+  ideal, declared below).  H2 is priced by the group: its Henry constants in
+  aniline and in water (catalogue records), mixed by the mixed-solvent rule.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( aniline  water  nitrobenzene  H2 );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters
+            {
+                aniline-water { }   // the case's own record
+            }
+        }
+        solutes { components ( H2 ); solvents ( aniline  water ); }
+    }
+
+    liquidPhases
+    (
+        { name organic; }
+        { name aqueous; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+approximations
+{
+    idealBinaryPair
+    {
+        pairs  ( aniline-nitrobenzene  water-nitrobenzene );
+        reason "no primary pair record in hand for nitrobenzene with aniline or water; nitrobenzene is at 0.01 kmol/h in 402 (ppm level), so the split and the column are not sensitive to it; the 2 ppm nitrobenzene figure is a comparison for a later slice, never a prediction here";
+    }
+}

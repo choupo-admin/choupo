@@ -406,9 +406,10 @@ describe("the lesson", () => {
       "ColumnSpec.cpp": { file: D + "ColumnSpec.cpp", has: [
         'lookupScalarOrDefault("murphreeEfficiency", 1.0)',
       ] },
-      "DistillationColumn.cpp": { file: D + "DistillationColumn.cpp", has: [
-        // Murphree inside the stage equations, the reboiler left an equilibrium stage, default one
-        "y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);",
+      //  Murphree inside the stage equations, the reboiler left an equilibrium stage, one E per tray (C734 S2)
+      //  (the chapter's "DistillationColumn.cpp" is the group; the Murphree map moved to ColumnMurphreeJacobian.cpp)
+      "DistillationColumn.cpp": { file: D + "ColumnMurphreeJacobian.cpp", has: [
+        "y[j][i] = y[j+1][i] + E[j] * (y[j][i] - y[j+1][i]);",
         "for (std::size_t j = Ns - 1; j-- > jTop; )",
       ] },
       "ColumnPublish.cpp": { file: D + "ColumnPublish.cpp", has: [

@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  mea01_austgen1989 -- see README.md.  Two operations on the same package:
+
+    jou40   CO2 partial pressure over 30 wt % MEA at 40 C against Jou, Mather &
+            Otto (1995) Table 2 (GC loading, p_CO2 column), total pressure
+            <= 300 kPa (the ideal-vapour limit of the package) in group
+            within40, rows above in above40 (printed, not in the AAD).
+    jou120  the same at 120 C.
+    heat40  the differential heat of CO2 absorption at 40 C against Kim &
+            Svendsen (2007) Table 1: a PREDICTION, the set was fitted to VLE.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name     jou40;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        pPoints
+        (
+        { name j40_P300_a0p709; group within40; T 313.15 K; loading 0.709; measured 293 kPa; }
+        { name j40_P110_a0p646; group within40; T 313.15 K; loading 0.646; measured 103 kPa; }
+        { name j40_P210_a0p609; group within40; T 313.15 K; loading 0.609; measured 36.1 kPa; }
+        { name j40_P230_a0p557; group within40; T 313.15 K; loading 0.557; measured 8.09 kPa; }
+        { name j40_P220_a0p513; group within40; T 313.15 K; loading 0.513; measured 2.57 kPa; }
+        { name j40_P210_a0p461; group within40; T 313.15 K; loading 0.461; measured 0.604 kPa; }
+        { name j40_P300_a0p365; group within40; T 313.15 K; loading 0.365; measured 0.0677 kPa; }
+        { name j40_P200_a0p203; group within40; T 313.15 K; loading 0.203; measured 0.00896 kPa; }
+        { name j40_P200_a0p0888; group within40; T 313.15 K; loading 0.0888; measured 0.00147 kPa; }
+        { name j40_P600_a0p794; group above40; T 313.15 K; loading 0.794; measured 593 kPa; }
+        { name j40_P1000_a0p844; group above40; T 313.15 K; loading 0.844; measured 993 kPa; }
+        );
+        output   { file jou40.csv; }
+    }
+    {
+        name     jou120;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        pPoints
+        (
+        { name j120_P300_a0p403; group within120; T 393.15 K; loading 0.403; measured 122 kPa; }
+        { name j120_P300_a0p119; group within120; T 393.15 K; loading 0.119; measured 2.29 kPa; }
+        { name j120_P250_a0p00333; group within120; T 393.15 K; loading 0.00333; measured 0.00202 kPa; }
+        { name j120_P350_a0p349; group above120; T 393.15 K; loading 0.349; measured 46.8 kPa; }
+        { name j120_P400_a0p444; group above120; T 393.15 K; loading 0.444; measured 222 kPa; }
+        { name j120_P400_a0p0247; group above120; T 393.15 K; loading 0.0247; measured 0.0984 kPa; }
+        { name j120_P350_a0p0112; group above120; T 393.15 K; loading 0.0112; measured 0.0221 kPa; }
+        { name j120_P600_a0p473; group above120; T 393.15 K; loading 0.473; measured 422 kPa; }
+        { name j120_P1000_a0p536; group above120; T 393.15 K; loading 0.536; measured 822 kPa; }
+        );
+        output   { file jou120.csv; }
+    }
+    {
+        name     heat40;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        heatPoints
+        (
+        { name kim_run1_L0p211; T 313.15 K; loading 0.211; measured 85.312 kJ/mol; }
+        { name kim_run2_L0p210; T 313.15 K; loading 0.21; measured 81.533 kJ/mol; }
+        { name kim_run1_L0p494; T 313.15 K; loading 0.494; measured 84.074 kJ/mol; }
+        { name kim_run2_L0p507; T 313.15 K; loading 0.507; measured 73.567 kJ/mol; }
+        );
+        output   { file heat40.csv; }
+    }
+);

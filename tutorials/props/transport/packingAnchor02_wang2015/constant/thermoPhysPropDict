@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  packingAnchor02_wang2015 -- the properties behind the Wang (2015) comparison
+    of bin/curate/check_packing_anchor.py.
+
+    Wang, C., PhD dissertation, The University of Texas at Austin (2015),
+    Appendix D, measured the effective area (CO2 into 0.1 M NaOH, Table D.1),
+    k_L (toluene stripped from water by air, Table D.2) and k_G (SO2 into
+    0.1 M NaOH from air, Table D.3), each point at its own temperature.  The
+    thesis does not print the liquid's density, viscosity or surface tension:
+    this package supplies them for WATER (the NaOH solution is dilute, 0.1
+    kmol/m3; the difference is not corrected and is said so in the gate), the
+    infinite-dilution diffusivity of toluene in water (Wilke-Chang), and the
+    one point per degree from 10 to 46 C (the gas is in packingAnchor03_wang2015_gas).  Nothing flashes.  Not sealed.  */
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water toluene );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid { activityModel { model ideal; } }
+    vapour { fugacityModel idealGas; }
+}
+
+transport
+{
+    vapour { viscosity { model Chung; } }
+    interface { surfaceTension { } }
+    liquid { viscosity { } diffusivity { returns infiniteDilution; infiniteDilution { default { model WilkeChang; } } } }
+}

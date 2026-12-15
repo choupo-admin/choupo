@@ -232,6 +232,7 @@ public:
         scalar EMVdry = 0.0;                     // eddy-diffusion Murphree
         scalar psi = 0.0;                        // fractional entrainment
         scalar EMV = 0.0;                        // what the stage uses
+        scalar m = 0.0;                          // local slope dY*/dX the kernel took (C734 S4; set by the caller)
         scalar FSB = 0.0, fj = 0.0;              // SyedaChuang only
         bool   plugFlow = false;                 // ChanFair: D_E <= 0
         bool   ShOutOfRange = false;             // SyedaChuang: Pe_G < 40

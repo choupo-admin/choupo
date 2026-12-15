@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): the solvents alone, no group: the inner model the hand value is built from.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( benzene water );
+equilibrium { formulation gammaPhi; liquid { activityModel { model NRTL; binaryParameters { benzene-water { } } } } vapour { fugacityModel idealGas; } }

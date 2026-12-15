@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Austgen1989/6a-MEAH-dissociation.dat -- reaction 6a of Austgen, Rochelle, Peng and Chen,
+  Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), as PRINTED:
+  ln K = C1 + C2/T + C3 ln T + C4 T, T in K, K on the MOLE-FRACTION basis of the
+  paper's eq 2 (not a molality constant).  The paper's numbering is kept.
+  Part of the Austgen1989 set (set.dat); read ONLY through that set -- the
+  PHREEQC loader refuses a `convention Austgen1989-x` record.  The conversion to
+  the engine's molal frame (2.2 of the design note) is the loader's, never
+  written here.
+\*-----------------------------------------------------------------------------*/
+recordType aqueousSpeciation;
+schemaVersion 1;
+
+convention  Austgen1989-x;
+basis       moleFraction;
+set         Austgen1989;
+reaction    "6a: MEAH+ + H2O = MEA + H3O+";
+
+// the paper's Table I row 6a: C1 C2 C3 C4
+lnK         ( 2.1211 -8189.38 0.0 -0.007484 );
+
+// Table I "temp range, C" column: 0-50 C, here in K.  A window, never a refusal:
+// the engine announces a run outside it.
+Trange      ( 273.15 323.15 );
+
+provenance
+{
+    lnK
+    {
+        origin        literature;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), row 6a MEA, columns C1-C4 and temp range; the table's own source letter is (e): Bates and Pinching, 1951";
+        page          1063;
+        table         I;
+        printedRange  "0-50 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+        notes         "The paper converted this constant from a molality basis to mole fraction and applied an additional correction for the different MEA reference state (p. 1063).  The window ends at 50 C: an absorber above 50 C and a stripper are BEYOND it.";
+    }
+}
