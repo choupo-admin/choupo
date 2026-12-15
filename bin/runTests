@@ -6597,6 +6597,21 @@ PYEOF
     fi
     rm -f /tmp/billetschultes.$$
 
+    # packed-section kernel gate (2026-12-15, C715 S2a).  A box scheme that mis-weights the
+    # half cells is first order, converges to the right limit and closes every balance;
+    # a sign slip in W absorbs where it should strip.  test/packed_section.cpp (the kernel
+    # alone, built with g++) against the external note's test A table to 1e-15, order 2.00,
+    # alpha = 1, zero flux, stripping by sign, Kremser, Geankoplis Example 22.5-3.
+    if gate_exec "$ROOT/bin/curate/check_packed_section.py" > /tmp/packedsection.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "packed-section-gate" "$(head -1 /tmp/packedsection.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_packed_section.py)\n" "packed-section-gate"
+        cat /tmp/packedsection.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/packedsection.$$
+
     # ignition-sensitivity gate (2026-11-20).  `sensitivity { }` on a batchReactor
     # multiplies ONE reaction's NET rate and integrates N+1 times.  The defect it
     # would have caught: a multiplier on the forward rate only, which moves the
