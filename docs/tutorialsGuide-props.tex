@@ -3352,6 +3352,48 @@ DATA SCOPE: the SPECIATION network is a complete case-local replace-mode snapsho
 \end{tutgolden}
 
 \clearpage
+\tutentry{pitzer\_tseries\_mixing\_identity}{tutorials/props/electrolyte/pitzer\_tseries\_mixing\_identity}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{mix\_29815}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{mix\_32315}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pitzer mixing terms theta psi lambda zeta with a temperatureSeries: identity at 298.15 K, hand sum at 323.15 K}
+\begin{tutnarrative}
+IDENTITY of the temperature series on the Pitzer MIXING terms (C696 S2a-2E).
+
+A mixing record (theta, psi, lambda, zeta) may carry temperatureSeries ( \{ basis <word>; coefficient <c>; [T0 <K>;] \} ... ); and its value is value(T) = value + sum\_k c\_k [phi\_k(T) - phi\_k(298.15)], the pair records' deviation form, ONE evaluator (PitzerTemperatureSeries.H).
+
+The case ships four CASE-LOCAL records, K-Na theta, K-Na-Cl psi, CO2aq-Na lambda and CO2aq-Na-SO4 zeta, each with an ILLUSTRATIVE series (not a fit), span 278.15-358.15 K. Brine: Na 1.0, K 0.5, Cl 0.9, SO4 0.3 mol/kg with CO2aq 0.1 mol/kg, at 298.15 K and at 323.15 K. The parameter dump (verbosity 3) prints each term's value AT T.
+
+THE HAND SUMS (printed value at T = value + delta, delta by longhand): theta(K,Na) T 1.5e-4, invT 2.0 delta(323.15) = 0.0032310434110040948 value -0.0087689565889959055 psi(K,Na,Cl) T2 2.0e-8, lnT 4.0e-3 delta(323.15) = 0.00063272958455915884 value -0.0011672704154408412 lambda(CO2aq,Na) T 3.0e-4, invT0minusT 1.0e-3 (T0 380 K) delta(323.15) = 0.0075053726785327644 value 0.092505372678532774 zeta(CO2aq,Na,SO4) invTminusT0 2.0e-3 (T0 263 K), T3 1.0e-10 delta(323.15) = 0.00070051749729637357 value -0.014299482502703626 At 298.15 K every printed value is bit-equal to `value` (the deviation is exactly 0). The ln gamma of every ion moves by the longhand of that one term, e.g. for the theta: 2 m\_Na dtheta on K, 2 m\_K dtheta on Na (plus the Z-sum terms), verified at fixed molalities against the same brine with the series removed: every ion and the neutral agree with the longhand to 2e-16 (build evidence, C696 S2a-2E).
+
+Poles: a pole within 5 K of the declared span refuses by record and term. Theory Guide: sec:pitzer-mixing-temperature, sec:pitzer-temperature-forms.
+
+\end{tutnarrative}
+\tutreadme{The temperature series on the Pitzer MIXING terms (theta, psi, lambda, zeta), C696 slice S2a-2E. A mixing record may carry temperatureSeries ( \{ basis <word>; coefficient <c>; [T0 <K>;] \} ... );; its value is value + sum c [phi(T) - phi(298.15)], exactly value at 298.15 K (the pair records' deviation form, one evaluator).}
+\tutreadme{The case ships four case-local records with ILLUSTRATIVE coefficients (not a fit) and runs one brine (Na 1.0, K 0.5, Cl 0.9, SO4 0.3, CO2aq 0.1 mol/kg) at 298.15 and 323.15 K. The parameter dump prints each term's value at T; the hand sums are in system/propsDict. At 298.15 K the four printed values are bit-equal to value. A record with a series must declare provenance.validity.temperature; a pole within 5 K of the span refuses by record and term.}
+\tutreadme{bin/runTests --record pins the printed rows. Theory Guide: sec:pitzer-mixing-temperature (the mixing terms) and sec:pitzer-temperature-forms.}
+\begin{tutgolden}
+\goldrow{diag}{mix\_29815}{I}{1.59334115326}
+\goldrow{diag}{mix\_29815}{SI\_arcanite}{-1.79880942142}
+\goldrow{diag}{mix\_29815}{SI\_glaserite}{-3.0161894218}
+\goldrow{diag}{mix\_29815}{SI\_halite}{-2.3460690071}
+\goldrow{diag}{mix\_29815}{SI\_mirabilite}{-2.36845061514}
+\goldrow{diag}{mix\_29815}{SI\_misenite}{-52.033010378}
+\goldrow{diag}{mix\_29815}{SI\_sylvite}{-2.00649842814}
+\goldrow{diag}{mix\_29815}{SI\_thenardite}{-3.56395057935}
+\goldrow{diag}{mix\_29815}{T\_K}{298.15}
+\goldrow{diag}{mix\_29815}{aw}{0.963718057151}
+\goldrow{diag}{mix\_29815}{chargeImposed}{0}
+\goldrow{diag}{mix\_29815}{chargeResidual}{5.73344518985e-08}
+\goldrow{diag}{mix\_29815}{gamma\_CO2aq}{1.17060767855}
+\goldrow{diag}{mix\_29815}{gamma\_Cl}{0.433213183203}
+\goldmore{32}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pitzer\_tseries\_nacl\_equivalence}{tutorials/props/electrolyte/pitzer\_tseries\_nacl\_equivalence}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

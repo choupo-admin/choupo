@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2069,
+  "cases": 2070,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -24986,6 +24986,20 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/pitzer_tseries_mixing_identity": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence": {
    "application": "choupoProps",
    "ops": [
@@ -35407,6 +35421,7 @@
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
     "tutorials/props/electrolyte/pitzer_seawater_verify",
+    "tutorials/props/electrolyte/pitzer_tseries_mixing_identity",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence",
     "tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
@@ -39459,6 +39474,7 @@
     "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
+    "tutorials/props/electrolyte/pitzer_tseries_mixing_identity",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence",
     "tutorials/props/estimate/estimate_acetone",
     "tutorials/props/estimate/estimate_ethanol_benzene",
@@ -42288,6 +42304,7 @@
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_hmw_hot_agreement",
     "tutorials/props/electrolyte/pitzer_seawater_verify",
+    "tutorials/props/electrolyte/pitzer_tseries_mixing_identity",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence",
     "tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side",
     "tutorials/props/electrolyte/precipitation_ro_brackish",
