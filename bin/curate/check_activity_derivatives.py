@@ -52,7 +52,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
-SCAN_ROOTS = ("src/thermo/activityCoefficient", "test/nrtl_derivatives_check.cpp",
+SCAN_ROOTS = ("src", "src/thermo/activityCoefficient", "test/nrtl_derivatives_check.cpp",
               "src/thermo/electrolyte/ENRTLMixedAqueous.H", "src/thermo/electrolyte/ENRTLMixedAqueous.cpp",
               "test/enrtl_mixed_aqueous_check.cpp", "test/scratch/enrtl_eq9.py",
               "test/enrtl_speciation_check.cpp", "test/enrtl_caloric_check.cpp")
