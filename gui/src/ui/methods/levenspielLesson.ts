@@ -79,7 +79,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "for the ideal tank and not an approximation: on the Levenspiel plot it is the rectangle of width "
       + "\\(X_\\mathrm{exit}\\) and height \\(1/(-r_A)_\\mathrm{exit}\\).  The engine's CSTR unit solves the "
       + "same balance for the extent of reaction \\(\\xi\\) (mol/s) of the declared volume, \\(\\xi = r(\\xi)\\,V\\), "
-      + "by a bracketed one-dimensional Newton iteration (CSTR.cpp), and publishes \\(X\\) as the KPI "
+      + "by a bracketed one-dimensional {@newton-method|Newton iteration} (CSTR.cpp), and publishes \\(X\\) as the KPI "
       + "X_limiting, the rate \\(-r_A = |\\nu_A|\\,\\xi/V\\) as minus_r_<limiting>, and the volume as V_R.  "
       + "The volume is therefore an input of the engine and the conversion a result; the chart reads the "
       + "same equation in the other direction, as the volume that a conversion requires.",
@@ -95,7 +95,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
     title: "Rate law and concentration basis",
     body: "The rate that the two units evaluate is the single-reaction mass-action law of the reaction "
       + "dictionary: \\(r = k\\prod_j C_j^{n_j}\\), with the orders \\(n_j\\) declared in the stoichiometry "
-      + "list (a species of order 0 does not enter) and the rate constant of the Arrhenius form "
+      + "list (a species of order 0 does not enter) and the rate constant of the {@arrhenius-law|Arrhenius} form "
       + "\\(k = A\\exp[-E_a/(RT)]\\) at the feed temperature, which both units hold for the whole reactor "
       + "(isothermal).  The rate of consumption of the limiting reactant is \\(-r_A = -\\nu_A\\,r\\) and "
       + "\\(\\mathrm{d}F_j/\\mathrm{d}V = \\nu_j\\,r\\) in the PFR.  The concentration is a molar flow divided by "

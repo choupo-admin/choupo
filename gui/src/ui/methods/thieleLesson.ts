@@ -116,8 +116,8 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "the deviation of one from the other is published.  The numerical scheme is second-order central "
       + "differences on a uniform grid of an odd number of nodes; at the centre the singular term is removed by "
       + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the residual "
-      + "is multiplied by \\(h^2\\) so that its entries are of order one, and Newton's method with a "
-      + "finite-difference Jacobian converges in one step because the discretised problem is linear.  The "
+      + "is multiplied by \\(h^2\\) so that its entries are of order one, and {@newton-method|Newton's method} with a "
+      + "finite-difference {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
       + "truncation error scales as \\((\\phi_c h)^2\\), and the engine announces when \\(\\phi_c h\\) exceeds "
       + "0.25, the boundary layer of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
       + "below are evaluated with rescaled exponentials and, for \\(I_0\\) and \\(I_1\\), with the ascending "
@@ -177,7 +177,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "\\(\\Lambda\\) doubles it.  In the same regime the apparent activation energy falls towards half of the "
       + "intrinsic one when the temperature dependence of \\(D_\\mathrm{eff}\\) is negligible (a textbook "
       + "consequence; the engine's rate constant is a declared number, and the Fuller diffusivity rises with "
-      + "temperature).  An Arrhenius slope far below the chemistry's value is the experimental sign of this "
+      + "temperature).  An {@arrhenius-law|Arrhenius} slope far below the chemistry's value is the experimental sign of this "
       + "regime.",
     formula: String.raw`\eta \to 1 - \frac{\phi_c^2}{(s+1)(s+3)} \;\;(\phi_c \ll 1) \qquad \eta \to \frac{s+1}{\phi_c} = \frac{1}{\phi} \;\;(\phi \gg 1) \qquad \eta\,k \to \frac{\sqrt{k\,D_\mathrm{eff}}}{\Lambda}`,
   },

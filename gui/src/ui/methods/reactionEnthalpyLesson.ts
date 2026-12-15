@@ -135,8 +135,8 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       body: "Kirchhoff's relation gives the change of the reaction enthalpy with "
         + "temperature.  The Gibbs–Helmholtz relation connects the reaction enthalpy "
         + "to the change of the reaction Gibbs energy over T with temperature, "
-        + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into van 't Hoff's relation for the equilibrium "
-        + "constant.  The chain has three links:",
+        + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into {@vant-hoff-equation|van 't Hoff}'s relation for the {@equilibrium-constant|equilibrium "
+        + "constant}.  The chain has three links:",
       chain: String.raw`\Delta_r c_p^\circ
 \xrightarrow{\ \text{Kirchhoff}\ }
 \Delta_r H^\circ(T)

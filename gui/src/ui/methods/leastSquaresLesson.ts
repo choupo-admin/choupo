@@ -127,7 +127,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     title: "Normal equations of the Gauss-Newton step",
     body: "The residuals depend on the coefficients through a bubble-point calculation, so "
       + "\\(\\chi^2\\) is not quadratic in \\(p\\) and lacks a closed-form minimum.  About the current "
-      + "coefficients each residual is replaced by its linearisation, with the Jacobian \\(J\\) of "
+      + "coefficients each residual is replaced by its linearisation, with the {@jacobian|Jacobian} \\(J\\) of "
       + "first derivatives; the sum of squares of the linearised residuals is quadratic in the step "
       + "\\(\\delta\\), has one minimum when \\(J\\) has full column rank, and that minimum is the "
       + "solution of one linear system.  The matrix \\(J'J\\) is the Hessian of \\(\\tfrac12\\chi^2\\) "

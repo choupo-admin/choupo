@@ -203,7 +203,7 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
 \end{aligned}`,
     where: [
       { sym: "S", means: "Circulating solvent flow entering the extractive column's mixer "
-          + "(the tear stream's flow).", unit: "kmol/h" },
+          + "(the {@tear-stream|tear stream}'s flow).", unit: "kmol/h" },
       { sym: "S^{+}", means: "The same flow one pass of the loop later, the tear's new value; "
           + "a steady state is a flow with S^{+} = S.", unit: "kmol/h" },
       { sym: "F", means: "Fresh ethanol-water feed to the extractive plant.", unit: "kmol/h" },
@@ -408,7 +408,7 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
     body: "A recycle is closed by tearing it: the stream is guessed, the units are run once "
       + "round the loop, the stream that comes back is compared with the guess, and the "
       + "guess is updated. Wegstein's method accelerates the substitution with a secant "
-      + "slope per component; Newton on the tear streams uses the loop's Jacobian. Both "
+      + "slope per component; Newton on the tear streams uses the loop's {@jacobian|Jacobian}. Both "
       + "plants here are closed by Wegstein, and the example prints the recorded history "
       + "of each tear (the change of the tear stream per iteration, and the tear flow). "
       + "Convergence in a few iterations proves that the loop's map is contracting from "

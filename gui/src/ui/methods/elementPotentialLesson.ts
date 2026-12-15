@@ -94,7 +94,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Unknowns of the element-potential method",
     body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimises the Gibbs "
-      + "energy under the atom balances (White, Johnson and Dantzig 1958).  Attaching one Lagrange multiplier "
+      + "energy under the atom balances (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
       + "to each element balance turns the condition on every species into a statement about the multipliers, and "
       + "that statement can be solved for the amount of the species.  The engine therefore moves the multipliers "
       + "and \\(\\ln N\\), never the amounts: the water-gas shift reactor of the figure carries four species over "
@@ -154,13 +154,13 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "e^±50 so that a trial step cannot overflow; the published amounts are not capped).  The textbook "
       + "reduced formulation (Gordon and McBride, NASA RP-1311) takes the corrections of ln n_i and ln N as the "
       + "unknowns of a linear system with an analytic matrix; the engine moves \\(\\pi\\) and \\(\\ln N\\) and "
-      + "forms the Jacobian by finite differences.  The reduced formulation is present in the engine as the "
+      + "forms the {@jacobian|Jacobian} by finite differences.  The reduced formulation is present in the engine as the "
       + "primal seed of the section on the starting point.",
   },
   {
     n: 2,
     title: "Newton iteration and line search",
-    body: "The engine solves \\(F(x)=0\\) with its general Newton method (solver/NewtonND.cpp): a "
+    body: "The engine solves \\(F(x)=0\\) with its general {@newton-method|Newton method} (solver/NewtonND.cpp): a "
       + "finite-difference Jacobian, one Gauss elimination for the step, and a line search that halves the step "
       + "until \\(|F|\\) falls.  The iteration stops when \\(|F|\\) is below \\(10^{-8}\\) of the feed's total moles "
       + "(a relative residual) within 80 iterations.  The start is a least-squares fit of the potentials that takes "
@@ -230,7 +230,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\nu_i", means: "the stoichiometric coefficient of species i in a reaction: negative for a reactant, "
         + "positive for a product" },
-      { sym: "K", means: "the equilibrium constant of that reaction at T, on the ideal-gas rung, exp(−Σ ν g°/RT)" },
+      { sym: "K", means: "the {@equilibrium-constant|equilibrium constant} of that reaction at T, on the ideal-gas rung, exp(−Σ ν g°/RT)" },
       { sym: "\\lambda_k", means: "the element potential of element k in energy units: the Gibbs energy one mole of "
         + "its atoms carries in this mixture, published as the KPI `lambda_<element>`", unit: "J/mol" },
     ],

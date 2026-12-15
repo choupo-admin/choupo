@@ -152,11 +152,11 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     title: "Equilibrium conversion",
     body: "A route that makes money on paper can still be forbidden by thermodynamics at the temperature a catalyst works at. "
       + "For a single reaction in an ideal-gas mixture, equilibrium at temperature \\(T\\) and pressure \\(P\\) fixes the composition through the "
-      + "equilibrium constant \\(K(T)\\), a function of temperature alone, defined from the standard Gibbs energy of reaction at the "
+      + "{@equilibrium-constant|equilibrium constant} \\(K(T)\\), a function of temperature alone, defined from the standard Gibbs energy of reaction at the "
       + "standard pressure of 1 bar (Smith, Van Ness and Abbott, Introduction to Chemical Engineering Thermodynamics, chapter 13). "
       + "The conversion follows from the extent \\(\\xi\\) that satisfies \\(Q(\\xi)=K\\). Two consequences hold for the three routes. "
       + "The coefficients sum to a negative number in each (\\(-2\\), \\(-2\\) and \\(-1\\) for A, B and C), so the factor \\((P/P^\\circ)^{\\sum\\nu}\\) "
-      + "falls as the pressure rises and the extent at which \\(Q=K\\) rises with it. Each reaction is exothermic, so by the van 't Hoff "
+      + "falls as the pressure rises and the extent at which \\(Q=K\\) rises with it. Each reaction is exothermic, so by the {@vant-hoff-equation|van 't Hoff} "
       + "relation \\(K\\) falls as the temperature rises, and the conversion with it. A conversion below one is not a verdict on the route: "
       + "unreacted feed is separated and recycled at a cost in flow, compression and separation, which the next level of design prices, "
       + "and with recycle the consumption of raw material is set by the selectivity and the losses, not by the conversion per pass. "
@@ -193,7 +193,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "\\Delta S^\\circ_{298}", means: "the standard entropy of reaction at 298.15 K", unit: "J/(mol K)" },
     ],
     note: "In the engine. equilibriumReactor (src/unitOperations/reactor/EquilibriumReactor.cpp) solves \\(\\ln Q=\\ln K\\) for the "
-      + "logarithms of the amounts by a damped Newton iteration; \\(K\\) comes from Reaction::equilibrium (src/thermo/reaction/Reaction.cpp), "
+      + "logarithms of the amounts by a damped {@newton-method|Newton iteration}; \\(K\\) comes from Reaction::equilibrium (src/thermo/reaction/Reaction.cpp), "
       + "\\(\\exp(-\\Delta G^\\circ/RT)\\) with \\(g_i^\\circ\\) the ideal-gas Gibbs energy at 1 bar from the species' formation data and "
       + "heat capacity. Under an equation of state the engine multiplies each \\(y_i\\) by its fugacity coefficient (the real-gas condition "
       + "of Smith, Van Ness and Abbott); the witness declares an ideal gas, so the relation above is the one evaluated. "

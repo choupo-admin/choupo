@@ -52,7 +52,7 @@ export const CB_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Calculated, required and bought area",
-    body: "The area of a heat exchanger follows from the rate equation of a bundle with a log-mean temperature difference \\(\\Delta T_{\\mathrm{lm}}\\) "
+    body: "The area of a heat exchanger follows from the rate equation of a bundle with a {@log-mean-difference|log-mean temperature difference} \\(\\Delta T_{\\mathrm{lm}}\\) "
       + "corrected by the factor \\(F\\) for the flow arrangement.  The area that just delivers the duty is the calculated area \\(A_{\\mathrm{calc}}\\): "
       + "a minimum specification, since nothing on sale has exactly that area.  A margin \\(m\\), a fraction of the duty or area added for an "
       + "uncertainty, gives the required area \\(A_{\\mathrm{req}}\\).  The bought area \\(A_{\\mathrm{bought}}\\) is that of the smallest bundle that can "
@@ -66,7 +66,7 @@ export const CB_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "the outside area of a bundle", unit: "m2" },
       { sym: "A_{\\mathrm{calc}}", means: "the area of the smallest bundle that delivers the duty", unit: "m2" },
       { sym: "Q", means: "the heat duty", unit: "W" },
-      { sym: "U", means: "the overall heat-transfer coefficient, from the film coefficients, the wall and the declared fouling", unit: "W/(m2 K)" },
+      { sym: "U", means: "the {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}, from the film coefficients, the wall and the declared fouling", unit: "W/(m2 K)" },
       { sym: "F", means: "the correction of the log-mean temperature difference for the flow arrangement", unit: "–" },
       { sym: "\\Delta T_{\\mathrm{lm}}", means: "the log-mean temperature difference of a counter-current exchanger", unit: "K" },
       { sym: "A_{\\mathrm{req}}", means: "the area required once the margin is added", unit: "m2" },

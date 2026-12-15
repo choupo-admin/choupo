@@ -98,8 +98,8 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       { sym: "T_{1,0}", means: "Initial temperature of body 1.", unit: "°C or K" },
       { sym: "T_{2,0}", means: "Initial temperature of body 2.", unit: "°C or K" },
       { sym: "\\dot Q", means: "Heat flow from body 1 to body 2.", unit: "W" },
-      { sym: "G", means: "Conductance of the thermal contact, the product of the overall heat-transfer "
-        + "coefficient and the contact area.", unit: "W/K" },
+      { sym: "G", means: "Conductance of the thermal contact, the product of the {@overall-heat-transfer-coefficient|overall heat-transfer "
+        + "coefficient} and the contact area.", unit: "W/K" },
       { sym: "T_1", means: "Temperature of body 1 at the time considered.", unit: "°C or K" },
       { sym: "T_2", means: "Temperature of body 2 at the time considered.", unit: "°C or K" },
       { sym: "\\tau", means: "Time constant of the approach to equilibrium.", unit: "s" },

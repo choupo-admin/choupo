@@ -100,7 +100,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "simultaneous methods (`model simultaneous;`, `model fullMESH;`) eliminate the "
       + "vapour by the first relation as a recursion from the reboiler upwards; the "
       + "summation \\(\\sum_i y_{i,j} = 1\\) still places the liquid at its bubble point, "
-      + "and the Jacobian is then dense and taken by finite differences. Difference from "
+      + "and the {@jacobian|Jacobian} is then dense and taken by finite differences. Difference from "
       + "the textbook definition: the textbook efficiency is a result, one per component "
       + "and tray; the engine's is an input, one for the column.",
     formula: String.raw`\begin{aligned} y_{i,j} &= y_{i,j+1} + E_{\mathrm{MV}}\left(y^{*}_{i,j} - y_{i,j+1}\right), \qquad y^{*}_{i,j} = K_{i,j}\,x_{i,j} \\ K^{\mathrm{eff}}_{i,j} &= \max\!\left(0,\; E_{\mathrm{MV}}\,K_{i,j} + \left(1 - E_{\mathrm{MV}}\right)\frac{y_{i,j+1}}{x_{i,j}}\right) \end{aligned}`,
@@ -185,7 +185,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "`efficiency { model AIChE | ChanFair | SyedaChuang; }`; at total reflux "
       + "\\(\\lambda = m\\). `AIChE` takes \\(N_G\\), \\(N_L\\) and the eddy diffusivity "
       + "from the sieve-tray correlations of the Bubble-Tray Manual; `ChanFair` takes the "
-      + "volumetric film coefficients and the residence times of the two phases from "
+      + "volumetric {@mass-transfer-coefficient|film coefficients} and the residence times of the two phases from "
       + "Chan and Fair, as functions of the approach to flood; `SyedaChuang` computes the "
       + "point efficiency of a bubbling zone and of a jetting zone and weights them. All "
       + "three use one slope \\(m\\) per tray, the local slope of the equilibrium curve "
@@ -282,7 +282,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "a segment's inlet and outlet. The film conductances come from the packing "
       + "model's coefficients and effective area; the film heat-transfer coefficients "
       + "come from the same coefficients by the analogy of heat and mass transfer. The "
-      + "set is solved by Newton's method on a block-tridiagonal Jacobian. The reboiler "
+      + "set is solved by {@newton-method|Newton's method} on a block-tridiagonal Jacobian. The reboiler "
       + "below the bed is an equilibrium stage and the condenser is total. After the "
       + "solution the engine publishes per segment the film heights of the last three "
       + "relations, the slope \\(m\\) and the liquid-film share of the resistance, "

@@ -87,6 +87,10 @@ export const OFMU_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Film coefficients and their driving forces",
+    defines: [
+      { id: "mass-transfer-coefficient", name: "Mass-transfer coefficient",
+        terms: ["mass-transfer coefficient", "mass-transfer coefficients", "film coefficient", "film coefficients"] },
+    ],
     body: "The flux N_A, in moles per unit interfacial area and per unit time, is one quantity. A film "
       + "coefficient is that flux divided by a driving force, and the driving force is written as a "
       + "difference of mole fractions, of molar concentrations or of partial pressures. In the gas, N_A = k_y "
@@ -203,7 +207,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "(Eq. 6-128, p. 181); Missen's H_A is a volatility p/c (Eq. 9.2-8, p. 241). The engine's Henry "
       + "records store p/x in Pa under the name H_xp (data/standards/parameters/Henry/README.md); in Sander's "
       + "notation that quantity is K_H^px, and Sander's own H^xp is its inverse, x/p. The engine reads the "
-      + "stored value as a pressure and carries it in temperature with van 't Hoff's form "
+      + "stored value as a pressure and carries it in temperature with {@vant-hoff-equation|van 't Hoff}'s form "
       + "(src/thermo/henrysLaw/HenrysLaw.cpp), and divides it by the total pressure to obtain the K-value of "
       + "the solute (src/thermo/ThermoPackage.cpp). The converter is preset to Sander's value for oxygen and "
       + "sets it beside the engine's oxygen record.",

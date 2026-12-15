@@ -111,7 +111,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
     title: "Equilibrium vapour and bubble temperature",
     body: "The vapour composition \\(y^{*}\\) of the residue equation is that of the incipient vapour of "
       + "the liquid \\(x\\) at the pressure of the still.  The engine finds it by solving the bubble "
-      + "condition for the temperature \\(T_\\mathrm{b}\\) with a bracketed Newton iteration between 200 K "
+      + "condition for the temperature \\(T_\\mathrm{b}\\) with a bracketed {@newton-method|Newton iteration} between 200 K "
       + "and 700 K (BubblePoint::compute in src/unitOperations/saturation/BubblePoint.cpp), and then sets "
       + "\\(y_i^{*} = K_i x_i\\).  The K-value is the activity-coefficient form of the package used here, an "
       + "NRTL liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL pair parameters, "
@@ -164,7 +164,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "kinds.  An unstable node is where curves begin: it boils lower than everything around it.  "
       + "A stable node is where curves end: it boils higher than everything around it.  A saddle boils "
       + "higher than its neighbours in some directions and lower in others, so curves approach it and "
-      + "turn away.  The type follows from the signs of the eigenvalues of the Jacobian \\(J\\): two "
+      + "turn away.  The type follows from the signs of the eigenvalues of the {@jacobian|Jacobian} \\(J\\): two "
       + "positive for an unstable node, two negative for a stable node, one of each for a saddle.",
     formula: String.raw`x^{\star} = y^{*}(x^{\star}), \qquad J = \frac{\partial (x - y^{*})}{\partial x}\Big|_{x^{\star}}`,
     where: [

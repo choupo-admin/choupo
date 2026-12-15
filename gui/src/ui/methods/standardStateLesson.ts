@@ -327,6 +327,12 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Temperature dependence of the equilibrium constant",
+    defines: [
+      { id: "vant-hoff-equation", name: "van 't Hoff equation",
+        terms: ["van 't Hoff", "van't Hoff"] },
+      { id: "equilibrium-constant", name: "Equilibrium constant",
+        terms: ["equilibrium constant", "equilibrium constants"] },
+    ],
     body: "Three derivatives with respect to temperature belong to three different quantities.  Kirchhoff's "
       + "relation gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
       + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "

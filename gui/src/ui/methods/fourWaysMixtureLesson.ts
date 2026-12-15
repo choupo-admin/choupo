@@ -54,7 +54,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     body: "At a set pressure P and liquid composition x, the bubble "
       + "temperature is the temperature at which the K-values satisfy "
       + "Σ K_i x_i = 1; the engine solves this single equation in T by "
-      + "Newton iteration with a bisection fall-back, the activity "
+      + "{@newton-method|Newton iteration} with a bisection fall-back, the activity "
       + "coefficients being evaluated at the given x "
       + "(src/unitOperations/saturation/BubblePoint.cpp).  The case declares "
       + "the γ-φ formulation with an ideal-gas vapour and the pure liquid as "

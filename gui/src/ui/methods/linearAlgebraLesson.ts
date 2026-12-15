@@ -117,7 +117,11 @@ export const LA_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Newton step and the Jacobian system",
-    body: "For n equations F(x) = 0 in n unknowns, Newton's method replaces F by its first-order expansion "
+    defines: [
+      { id: "jacobian", name: "Jacobian",
+        terms: ["Jacobian", "Jacobians"] },
+    ],
+    body: "For n equations F(x) = 0 in n unknowns, {@newton-method|Newton's method} replaces F by its first-order expansion "
       + "at the current iterate x. The expansion vanishes at the step Δx that solves one linear system, "
       + "whose coefficient matrix is the Jacobian J (entry J_ij = ∂F_i/∂x_j) and whose right-hand side is "
       + "−F. The linear model is exact only to first order, so the step is repeated; near a root at which J "

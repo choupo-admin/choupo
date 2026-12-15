@@ -38,7 +38,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "below the resolution of the picture (the powder), that layer is a surface of discs at the true pitch.  "
       + "Beside the column are the instruments of the experiment: the rotameter on the feed, the differential "
       + "pressure across the bed, the pressures at the two ends, the CO2 analyser on the outlet and a chart "
-      + "recorder drawing the breakthrough curve.  This adsorbent does not change colour as it loads; what moves is "
+      + "recorder drawing the {@breakthrough-curve|breakthrough curve}.  This adsorbent does not change colour as it loads; what moves is "
       + "the instruments.",
   },
   {

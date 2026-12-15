@@ -224,6 +224,10 @@ Y_\mathrm{sat}(T) &= Y(1, T)
   {
     n: 6,
     title: "Wet-bulb temperature",
+    defines: [
+      { id: "wet-bulb-temperature", name: "Wet-bulb temperature",
+        terms: ["wet-bulb temperature", "wet-bulb temperatures", "wet-bulb"] },
+    ],
     body: "The wet-bulb temperature \\(T_\\mathrm{wb}\\) is the steady temperature of a small wetted "
       + "surface, the wick of a wet-bulb thermometer, in a stream of the gas.  It is fixed by a "
       + "balance of rates, not by an equilibrium: the heat transferred from the gas to the surface "
@@ -252,7 +256,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "h_c", means: "Heat-transfer coefficient from the gas to the wetted surface.",
         unit: "W/(m²·K)" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
-      { sym: "k_Y", means: "Mass-transfer coefficient on a humidity-ratio driving force.",
+      { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio driving force.",
         unit: "kg dry gas/(m²·s)" },
       { sym: "\\mathrm{Le}", means: "Lewis number: thermal diffusivity of the gas over the "
         + "diffusivity of the vapour in it.", unit: "dimensionless" },

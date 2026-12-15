@@ -180,7 +180,7 @@ q &= \frac{V' + B - R\,D}{F}
       + "column is a rating model, with \\(N\\) and \\(N_F\\) as inputs, so the penalty appears "
       + "in the products. The reboiler duty changes little along this sweep, because the boil-up "
       + "is fixed by \\(R\\), \\(D\\) and \\(q\\). Each point of the sweep is one solution of the "
-      + "column by Newton's method on all stages, run in the browser.",
+      + "column by {@newton-method|Newton's method} on all stages, run in the browser.",
     formula: String.raw`\Delta x_D(N_F) = x_D^{\max} - x_D(N_F), \qquad D\,x_D + B\,x_B = F\,z`,
     where: [
       { sym: "\\Delta x_D", means: "Loss of distillate purity at feed stage N_F against the best feed stage of the sweep.",

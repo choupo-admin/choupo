@@ -211,7 +211,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "accumulate in a thin layer next to the wall, until the diffusion back into the bulk balances the "
       + "convection toward the wall.  At steady state the concentration at the wall \\(c_m\\) exceeds the "
       + "concentration in the bulk \\(c_b\\), and the film model of mass transfer gives the ratio from "
-      + "the flux and the mass-transfer coefficient \\(k\\) of the channel.  The consequences are the same "
+      + "the flux and the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) of the channel.  The consequences are the same "
       + "in every variant that retains a solute: the osmotic pressure is that of the wall, so the net "
       + "driving force of reverse osmosis is smaller than the bulk value predicts; the solute flux "
       + "through the barrier, driven by \\(c_m\\), is larger, so the observed rejection is below the "
@@ -288,7 +288,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     title: "Osmotic pressure by the van 't Hoff relation",
     body: "The page computes the osmotic pressure as \\(\\nu c R T\\), which is the engine's default model and "
       + "sets the osmotic coefficient to one.  Concentrated brines depart from it; the engine offers a "
-      + "Pitzer model for them, declared by the case.  The flux of the example reproduces the "
+      + "{@pitzer-equations|Pitzer} model for them, declared by the case.  The flux of the example reproduces the "
       + "membrane record's permeability within one per cent on the van 't Hoff pressure, a "
       + "check of the model on this one case and not a proof of it at other concentrations.",
   },

@@ -160,7 +160,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "who attribute it to Davies (1962); the engine uses 0.3. The engine "
       + "declares its band as I of about 0.5 mol/kg, with Davies (1962) as "
       + "the source. Davies gives no expression for the water: the "
-      + "speciation solver takes the water activity at \\(\\phi = 1\\) on "
+      + "{@speciation|speciation} solver takes the water activity at \\(\\phi = 1\\) on "
       + "the species it carries, so an osmotic coefficient computed from it "
       + "describes ion pairing, not the water.",
     formula: String.raw`\ln\gamma_i = -\ln(10)\,A\,z_i^2\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right), \qquad \log_{10}\gamma_\pm = -A\,\lvert z_+ z_-\rvert\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
@@ -175,6 +175,10 @@ export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Pitzer equations",
+    defines: [
+      { id: "pitzer-equations", name: "Pitzer equations",
+        terms: ["Pitzer"] },
+    ],
     body: "Pitzer writes the excess Gibbs energy as the Debye-Hückel term in an "
       + "extended form plus a virial expansion in the molality. For one salt "
       + "the activity coefficient contains the extended limit \\(f^\\gamma\\), a "

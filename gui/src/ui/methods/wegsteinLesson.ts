@@ -139,7 +139,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       + "G has no formula: it is a reactor, a flash and a splitter run in order.  The plant is "
       + "consistent when the returned state equals the assumed one, x = G(x), which is the same as a "
       + "zero of the tear residual r(x) = G(x) - x.  The fixed-point form is the one that direct "
-      + "substitution and Wegstein's method use; the residual form is the one Newton's method uses "
+      + "substitution and Wegstein's method use; the residual form is the one {@newton-method|Newton's method} uses "
       + "(Westerberg, Hutchison, Motard and Winter 1979, Process Flowsheeting).",
     derivation: [
       { step: "One complete pass through the flowsheet turns the assumed tear into its consequence.",
@@ -158,7 +158,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the flattened units run in declared order and are never sorted "
       + "topologically, so the sweep is the walk of the flowsheetDict.  The choice of the cut "
-      + "belongs to the case (see the tear-streams chapter).",
+      + "belongs to the case (see the {@tear-stream|tear-streams} chapter).",
   },
   {
     n: 2,
@@ -359,7 +359,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       + "defines what the method ignores.  The secant of variable i measures the response of g_i to a "
       + "change of x_i along the path the iteration took, in which every other variable moved too; it "
       + "equals the partial derivative only if the other variables stood still.  The coupling between "
-      + "variables contaminates the slope.  Newton's method forms the whole Jacobian of the residual "
+      + "variables contaminates the slope.  Newton's method forms the whole {@jacobian|Jacobian} of the residual "
       + "and solves for all corrections together, so on a linear map it lands in one step at any "
       + "coupling.  The Jacobian is built by central finite differences, two sweeps per variable, "
       + "against one sweep per step for Wegstein whatever the length of the vector.",

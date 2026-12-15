@@ -86,8 +86,8 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Newton trace of a unit",
     body: "Inside a unit's block the unit reports its own solve.  The isothermal flash prints its feed, "
-      + "its K-values from the vapour pressures, a phase test, and then the Rachford-Rice Newton "
-      + "iteration: on each row the vapour fraction V, the residual g(V), its slope g'(V) and the "
+      + "its K-values from the vapour pressures, a phase test, and then the Rachford-Rice {@newton-method|Newton "
+      + "iteration}: on each row the vapour fraction V, the residual g(V), its slope g'(V) and the "
       + "step.  The equation is derived from the component balances with K_i = y_i / x_i (Rachford "
       + "and Rice 1952; Seader, Henley and Roper, Separation Process Principles, isothermal flash "
       + "chapter).  The residual is strictly decreasing in V, so one root lies in the interval "

@@ -178,7 +178,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
       { sym: "k_f", means: "rate constant of A to B (fast)", unit: "1/s" },
       { sym: "k_r", means: "rate constant of B to A (fast)", unit: "1/s" },
       { sym: "k", means: "rate constant of B to C (slow)", unit: "1/s" },
-      { sym: "K", means: "equilibrium constant of the fast pair, the forward over the reverse rate constant" },
+      { sym: "K", means: "{@equilibrium-constant|equilibrium constant} of the fast pair, the forward over the reverse rate constant" },
       { sym: "P", means: "the pool, A and B together", unit: "kmol" },
       { sym: "P_0", means: "the pool at t = 0, the charge", unit: "kmol" },
       { sym: "\\mathrm{d}P", means: "a small change of the pool", unit: "kmol" },

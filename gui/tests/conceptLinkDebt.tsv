@@ -2,3 +2,10 @@
 # tool\tconcept\tkind\treason   (kind: other-sense = permanent, the word means something else there; debt = should link, does not yet; concept "leadsTo:<step title>" = a leadsTo pointer that resolves to no chapter, rule L7)
 psychro	enhancement-factor	other-sense	the vapour-pressure enhancement factor of water in air (a fugacity correction), not the reaction factor of a film
 merkel	enhancement-factor	other-sense	the vapour-pressure enhancement factor of water in air (a fugacity correction), not the reaction factor of a film
+property-origins	pitzer-equations	other-sense	Pitzer's name on the acentric factor (Pitzer and co-workers, 1955), not the electrolyte equations
+membrane-separation	vant-hoff-equation	other-sense	the osmotic-pressure relation of van 't Hoff, not the temperature law of an equilibrium constant
+electrolyte-models	vant-hoff-equation	other-sense	the osmotic-pressure relation of van 't Hoff (the ideal-solution limit of the osmotic coefficient), not the temperature law of an equilibrium constant
+heat-between-two-streams	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer (h), not a mass-transfer coefficient
+entu	mass-transfer-coefficient	other-sense	the film coefficients of the two fluids of an exchanger (heat), not a mass-transfer coefficient
+calculated-to-bought	mass-transfer-coefficient	other-sense	the film coefficients of an exchanger's overall coefficient (heat), not a mass-transfer coefficient
+pinch-composite	mass-transfer-coefficient	other-sense	the film coefficients per stream of a heat exchanger (heat), not a mass-transfer coefficient

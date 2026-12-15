@@ -138,7 +138,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "temperature dependence.  The engine's linear isotherm, model henry in "
       + "src/thermo/adsorbent/IsothermModel.cpp, is written for a gas: the loading in mol/kg is "
       + "proportional to the partial pressure of the adsorbate, with a Henry coefficient that "
-      + "follows the van 't Hoff relation from its value at a reference temperature declared "
+      + "follows the {@vant-hoff-equation|van 't Hoff} relation from its value at a reference temperature declared "
       + "in the record.  At one temperature the two forms are the same relation, with the "
       + "partial pressure in the place of the concentration.",
     derivation: [
@@ -164,6 +164,10 @@ export const ISO_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Langmuir isotherm",
+    defines: [
+      { id: "langmuir-isotherm", name: "Langmuir isotherm",
+        terms: ["Langmuir"] },
+    ],
     body: "The Langmuir isotherm follows from a fixed number of identical, independent sites, "
       + "each holding one molecule.  The loading saturates at the capacity q_max, the loading "
       + "of a full monolayer, and reaches half of it at the concentration K_L.  At "
@@ -298,7 +302,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { step: "Levenberg-Marquardt: linearise the model about the current β and solve the "
           + "damped normal equations for the step δ:",
         eq: String.raw`\begin{aligned} &\left( J^\mathrm{T} W J + \lambda\, \mathrm{diag}(J^\mathrm{T} W J) \right) \delta \\ &\qquad = -J^\mathrm{T} W r \end{aligned}` },
-      { step: "with the Jacobian and the residuals",
+      { step: "with the {@jacobian|Jacobian} and the residuals",
         eq: String.raw`\begin{aligned} J_{ik} &= \frac{\partial q^{*}(c_i;\beta)}{\partial \beta_k} \\ r_i &= q^{*}(c_i;\beta) - q_i \end{aligned}` },
     ],
     formula: String.raw`S(\beta) = \sum_{i=1}^{N} w_i^2 \left[ q^{*}(c_i;\beta) - q_i \right]^2`,
@@ -317,7 +321,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "\\beta_k", means: "the k-th parameter" },
       { sym: "W", means: "the diagonal matrix of the squared weights" },
       { sym: "\\lambda", means: "the damping: large, a short step along the gradient; small, "
-        + "a Gauss-Newton step" },
+        + "a Gauss-{@newton-method|Newton step}" },
       { sym: "\\delta", means: "the step in the parameters" },
       { sym: "r", means: "the vector of residuals r_i" },
       { sym: "r_i", means: "residual of point i: model minus measurement", unit: "units of q" },

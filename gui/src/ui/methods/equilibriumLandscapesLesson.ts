@@ -97,7 +97,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Effect of temperature and pressure on the equilibrium",
     body: "Two derivatives fix the shape of an ideal-gas landscape, and both are signs readable from the "
-      + "reaction before any solution.  By van 't Hoff's relation the equilibrium constant falls with "
+      + "reaction before any solution.  By {@vant-hoff-equation|van 't Hoff}'s relation the {@equilibrium-constant|equilibrium constant} falls with "
       + "temperature for an exothermic reaction and rises for an endothermic one.  For an ideal gas the "
       + "constant in mole fractions carries the pressure to the power minus \\(\\Delta\\nu\\): a reaction that "
       + "makes fewer moles is favoured by pressure, one that makes more is opposed, and one that conserves "

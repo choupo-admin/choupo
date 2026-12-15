@@ -58,7 +58,7 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "derivative at fixed molality is an enthalpy: the relative partial molar enthalpy of the "
       + "salt, \\(\\bar L_2\\), the heat absorbed on diluting an infinite amount of solution of that "
       + "molality by one mole of solvent per mole of solute. Integrated from 25 °C, the relation "
-      + "gives the coefficient at T when the enthalpy is known along the path. A Pitzer record "
+      + "gives the coefficient at T when the enthalpy is known along the path. A {@pitzer-equations|Pitzer} record "
       + "carries that enthalpy in one of two forms: linear slopes of \\(\\beta^{(0)}\\), "
       + "\\(\\beta^{(1)}\\) and \\(C^{\\phi}\\) in T, fitted to calorimetric data around 25 °C, or "
       + "a series in T over a wide range. A record with neither keeps its 25 °C parameters at "
@@ -127,9 +127,9 @@ export const ET_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "The solid carries the rest",
-    body: "A solubility is an equilibrium constant divided by activity coefficients, and the "
+    body: "A solubility is an {@equilibrium-constant|equilibrium constant} divided by activity coefficients, and the "
       + "constant belongs to the solid, not to the activity model. The engine moves \\(K_{sp}\\) in "
-      + "T from the heat of solution of the solid (van't Hoff, constant enthalpy) or, where the "
+      + "T from the heat of solution of the solid ({@vant-hoff-equation|van't Hoff}, constant enthalpy) or, where the "
       + "catalogue carries it, from an analytic expression anchored on the 25 °C value. Gypsum "
       + "and anhydrite are the case: the Ca-SO4 record carries no temperature dependence, so its "
       + "coefficients stay at 25 °C, and the whole change of solubility with temperature, "

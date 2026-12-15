@@ -100,7 +100,7 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
       + "in the colour of each tray: its equilibrium moisture content \\(X_\\mathrm{eq}\\), reported by the "
       + "engine.  Dashed grey line: the critical moisture \\(X_c\\) declared by the case, above which the "
       + "surface of the solid is wet.  The two gases have the same temperature and pressure and the same "
-      + "gas-film coefficient; they differ in humidity ratio \\(Y\\), in kg of water vapour per kg of dry "
+      + "gas-{@mass-transfer-coefficient|film coefficient}; they differ in humidity ratio \\(Y\\), in kg of water vapour per kg of dry "
       + "carrier gas.  The humidity ratio of gas A is fixed; that of gas B is the control of the figure, and "
       + "both runs are repeated when it is moved.  Each curve has a straight part, down to \\(X_c\\), and a "
       + "tail that approaches its own dotted line.",
@@ -206,7 +206,7 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
       + "free liquid surface.  The gas in contact with it is saturated at the surface temperature, and "
       + "the flux is the gas-film coefficient \\(k_Y\\) multiplied by the difference between that "
       + "saturation humidity and the humidity ratio of the bulk gas.  The engine takes the surface "
-      + "temperature as the wet-bulb temperature \\(T_\\mathrm{wb}\\) of the declared gas and finds it by "
+      + "temperature as the {@wet-bulb-temperature|wet-bulb temperature} \\(T_\\mathrm{wb}\\) of the declared gas and finds it by "
       + "bisection on the adiabatic-saturation balance below, with the Lewis number taken as 1, the "
       + "humid heat evaluated at the gas temperature and at the humidity ratio of the entering gas, and "
       + "the latent heat at \\(T_\\mathrm{wb}\\).  The general wet-bulb relation is a balance of rates in "

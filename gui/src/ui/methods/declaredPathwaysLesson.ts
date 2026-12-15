@@ -69,7 +69,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "the feed in GibbsReactor.cpp).  An equilibrium reactor is specified by a list of reaction names from "
       + "constant/reactions, each a stoichiometry.  The outlet moves only along those reactions, "
       + "\\(n = n_0 + \\nu^{\\top}\\xi\\); the engine imposes this as the conservation laws that the declared "
-      + "set leaves intact, and drives each declared reaction to its own equilibrium constant through the "
+      + "set leaves intact, and drives each declared reaction to its own {@equilibrium-constant|equilibrium constant} through the "
       + "residual \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
       + "formation data the Gibbs reactor minimises over (pureSolidPhase::reactionEquilibrium, which is "
       + "Reaction::equilibrium itself for a reaction with no pure solid).  The engine evaluates \\(K_j\\) on "
@@ -186,7 +186,7 @@ s_j = \begin{cases} +1 & \xi_j^{\,0}\,\Delta H_j < 0 \\ -1 & \xi_j^{\,0}\,\Delta
         + "physical T (the probe solve); its sign is the direction the reaction runs from this feed",
         unit: "mol/s" },
       { sym: "\\Delta H_j", means: "the enthalpy of reaction j as written, at the physical T, on the "
-        + "ideal-gas rung on which its K is priced; by van 't Hoff its sign is the sign of d ln K_j / dT",
+        + "ideal-gas rung on which its K is priced; by {@vant-hoff-equation|van 't Hoff} its sign is the sign of d ln K_j / dT",
         unit: "J/mol" },
     ],
     note: "The sign is read per reaction and not jointly.  In a coupled set a shift of one K moves the "

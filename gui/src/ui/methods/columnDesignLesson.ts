@@ -117,7 +117,7 @@ F\,z &= D\,x_D + B\,x_B\\
       + "rate D) and two are specified (the light key in the distillate, the heavy key in "
       + "the bottoms), so the engine's designSpec, the outer driver that adjusts declared "
       + "variables until named results reach their targets, solves two equations in two "
-      + "unknowns by a Newton iteration around the whole column, once per N "
+      + "unknowns by a {@newton-method|Newton iteration} around the whole column, once per N "
       + "(DesignSpec.cpp). The purities it matches are the column's own published x_D_LK "
       + "and x_B_HK (DistillationColumn.cpp). Every point of the curve is therefore on "
       + "specification, and moving along it trades stages against reflux and nothing else. "
@@ -266,7 +266,7 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       { sym: "A_\\mathrm{r}", means: "Heat-transfer area of the reboiler.", unit: "m2" },
       { sym: "Q_\\mathrm{c}", means: "Condenser duty the column publishes.", unit: "W" },
       { sym: "Q_\\mathrm{r}", means: "Reboiler duty the column publishes.", unit: "W" },
-      { sym: "U_\\mathrm{c}", means: "Overall heat-transfer coefficient of the condenser, "
+      { sym: "U_\\mathrm{c}", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient} of the condenser, "
           + "declared in the case.", unit: "W/(m2 K)" },
       { sym: "U_\\mathrm{r}", means: "Overall heat-transfer coefficient of the reboiler, "
           + "declared in the case.", unit: "W/(m2 K)" },
@@ -583,7 +583,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
     id: "cost-model",
     title: "Cost model",
     body: "Capital is the engine's Turton total-module cost of the equipment the "
-      + "hydraulics sized, with the exchanger areas from declared U and LMTD; the "
+      + "hydraulics sized, with the exchanger areas from declared U and {@log-mean-difference|LMTD}; the "
       + "capital charge, the heat price and the operating hours are assumptions "
       + "stated where they are used. The trays are equilibrium trays. The cost in euros "
       + "is a study estimate.",

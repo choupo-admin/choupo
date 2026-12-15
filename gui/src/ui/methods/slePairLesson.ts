@@ -214,7 +214,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "non-randomness \\(\\alpha\\) is held at 0.3 and \\(b_{12}\\) and \\(b_{21}\\) are fitted, "
       + "in the form the engine evaluates with \\(a_{ij}\\) set to zero, by least squares on "
       + "\\(\\ln\\gamma_1\\).  The minimisation is Levenberg-Marquardt with a central-difference "
-      + "Jacobian, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
+      + "{@jacobian|Jacobian}, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
       + "of squares is kept.  Every fourth measurement is held out of the fit and only predicted "
       + "afterwards.  The residual on the points the fit saw is in-sample; the residual on the "
       + "points it did not see is held-out, and only the second could contradict the pair.",

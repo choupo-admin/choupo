@@ -285,7 +285,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "One feed judged three ways",
     body: "The test of the previous section searches: successive substitution from a few starts, "
-      + "each finished by Newton's method on the tangent-plane distance (the second-order finish), "
+      + "each finished by {@newton-method|Newton's method} on the tangent-plane distance (the second-order finish), "
       + "returns the lowest value met, and a negative value is a proof of instability.  A value "
       + "that is not negative proves nothing about the compositions the starts did not reach.  The "
       + "props operation stabilityCertificate asks the other question: whether "

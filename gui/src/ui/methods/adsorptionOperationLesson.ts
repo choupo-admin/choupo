@@ -98,7 +98,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     title: "The kinds of isotherm",
     body: "Six forms cover most of the data a design meets, and they differ in what they do at the two ends of "
       + "the range.  The linear form, Henry's law, is the low-concentration limit of all the others.  "
-      + "Langmuir's form saturates at a capacity \\(q_\\mathrm{max}\\) and applies to a uniform surface with one "
+      + "{@langmuir-isotherm|Langmuir}'s form saturates at a capacity \\(q_\\mathrm{max}\\) and applies to a uniform surface with one "
       + "layer.  Freundlich's form is a power law with no saturation, used over a middle range of "
       + "concentration, and especially for liquids.  The BET form describes several layers on a surface and is "
       + "the basis of the measurement of surface area from nitrogen.  The Sips and the Toth forms combine "

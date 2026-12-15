@@ -154,17 +154,17 @@ describe("C719 the marks", () => {
     const re = /const (\w+) = lazy\(\(\) =>\s*import\("\.\/methods\/(\w+)\.js"\)\s*\.then\(\(m\) => \(\{ default: m\.(\w+) \}\)\)\)/g;
     for (let m = re.exec(WORKSPACE); m; m = re.exec(WORKSPACE)) lazy.set(m[1]!, [m[2]!, m[3]!]);
     const mounted = new Map<string, [string, string]>();
-    const d = /tool === "([\w-]+)" \? <(\w+) \/>/g;
+    const d = /tool === "([\w-]+)" \? <(\w+) (?:catalogue=\{catalogue\} componentFiles=\{componentFiles\} )?\/>/g;
     for (let m = d.exec(WORKSPACE); m; m = d.exec(WORKSPACE)) { const t = lazy.get(m[2]!); if (t) mounted.set(m[1]!, t); }
     const MODULES = import.meta.glob("../src/ui/methods/*.tsx") as Record<string, () => Promise<unknown>>;
     for (const tool of new Set(IDX.all.map((c) => c.tool))) {
       const t = mounted.get(tool);
       expect(t, `${tool}: not mounted prop-free, the key cannot be read`).toBeDefined();
       const mod = await MODULES[`../src/ui/methods/${t![0]}.tsx`]!() as Record<string, never>;
-      const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(mod[t![1]] as never)));
+      const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(mod[t![1]] as never, { catalogue: [], componentFiles: {} } as never)));
       const keys = new Set(headingsOf(html).map((x) => chapterSlug(x.title)));
       for (const c of IDX.all.filter((x) => x.tool === tool)) {
-        expect(keys.has(c.key) || html.includes(`data-chapter-anchor="${c.key}"`),
+        expect(keys.has(c.key) || html.includes(`data-chapter-anchor="${c.key.split("/").pop()}"`),
           `${c.id}: key ${c.key} is not drawn by ${tool}`).toBe(true);
       }
     }

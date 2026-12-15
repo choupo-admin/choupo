@@ -392,7 +392,7 @@ export const LC_LIMITS: readonly LessonLimit[] = [
     id: "other-mixtures",
     title: "Electrolytes, associating vapours and polymers",
     body: "The three equations are written for molecular species.  Dissolved salts need a long-range "
-      + "electrostatic term (Pitzer, electrolyte NRTL); a carboxylic acid dimerises in the vapour, which is "
+      + "electrostatic term ({@pitzer-equations|Pitzer}, electrolyte NRTL); a carboxylic acid dimerises in the vapour, which is "
       + "a correction to the vapour model; a polymer solution needs a free-volume term beyond the "
       + "combinatorial part given here.",
   },

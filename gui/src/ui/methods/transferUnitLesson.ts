@@ -112,7 +112,7 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       { sym: "z", means: "height along the packing", unit: "m" },
       { sym: "G", means: "molar flux of the gas, per unit column cross-section",
         unit: "kmol/(m^2 s)" },
-      { sym: "K_y a", means: "overall gas-phase mass-transfer coefficient "
+      { sym: "K_y a", means: "overall gas-phase {@mass-transfer-coefficient|mass-transfer coefficient} "
         + "times the interfacial area per unit volume of bed",
         unit: "kmol/(m^3 s)" },
       { sym: "y, y^*", means: "solute mole fraction in the gas, and in the "

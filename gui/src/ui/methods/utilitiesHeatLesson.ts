@@ -210,8 +210,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "recommends it for process temperatures above about 40 °C.  Below that the catalogue offers "
       + "chilledWater (supply 280.15 K, 7 °C; return 12 °C), then the propylene-glycol brine "
       + "refrigerationPG (supply 273.15 K, 0 °C; return 5 °C), then evaporating ammonia.  The supply "
-      + "temperature of a tower loop is not a constant of the plant: it follows the wet-bulb "
-      + "temperature of the ambient air, which the chapter on cooling towers treats; an air cooler "
+      + "temperature of a tower loop is not a constant of the plant: it follows the {@wet-bulb-temperature|wet-bulb "
+      + "temperature} of the ambient air, which the chapter on cooling towers treats; an air cooler "
       + "rejects against the dry-bulb temperature.  Rejection near ambient temperature has a Carnot "
       + "factor near zero and needs no work beyond pumps and fans.  Every level below it is produced by "
       + "a refrigerating machine and is paid for in work.",
@@ -311,8 +311,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "streams, a counter-current exchanger recovers at most "
       + "\\(\\mathrm{CP}_\\mathrm{min}\\,(T_\\mathrm{h,in} - T_\\mathrm{c,in} - \\Delta T_\\mathrm{min})\\), "
       + "and the area grows without bound as \\(\\Delta T_\\mathrm{min}\\) tends to zero, because the "
-      + "log-mean difference falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) requires more area and saves "
-      + "utility, a large one the reverse; pinch analysis sets this trade-off for a whole process.  The "
+      + "{@log-mean-difference|log-mean difference} falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) requires more area and saves "
+      + "utility, a large one the reverse; {@heat-pinch|pinch analysis} sets this trade-off for a whole process.  The "
       + "page's exchanger never cools the hot stream below its target, and what remains above the "
       + "target goes to the cold utility.  Heat that leaves the recovery exchanger below about the "
       + "cooling-water temperature plus \\(\\Delta T_\\mathrm{min}\\) can be given only to cooling water "
@@ -322,7 +322,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "trade-off, not a design.",
     formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
     where: [
-      { sym: "U", means: "The overall heat-transfer coefficient.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m^2 K)" },
+      { sym: "U", means: "The {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m^2 K)" },
       { sym: "A", means: "The heat-transfer area the duty needs.", unit: "m^2" },
       { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger.", unit: "K" },
       { sym: "\\Delta T_1", means: "The temperature difference between the streams at one end of the exchanger.", unit: "K" },

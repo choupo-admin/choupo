@@ -124,7 +124,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
       toolLabel: "Tear streams",
       stepTitle: "Sequential solution in declared order",
       body: "flash01 holds one unit, so the declared order is trivial here.  In a plant with a "
-        + "recycle that order decides which stream is assumed and iterated; the tear-streams "
+        + "recycle that order decides which stream is assumed and iterated; the {@tear-stream|tear-streams} "
         + "chapter starts from this move.",
     },
   },

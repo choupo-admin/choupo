@@ -118,7 +118,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(N\\) unknown amounts reduce to \\(M + 1\\) unknowns, the \\(M\\) potentials and \\(\\ln n_t\\), "
       + "where \\(M\\) is the number of elements.  Substitution into the \\(M\\) element balances and into "
       + "\\(\\sum_i n_i = n_t\\) leaves \\(M + 1\\) equations.  The engine (GibbsMethod.cpp) solves them by a "
-      + "Newton iteration with a finite-difference Jacobian, seeded by a least-squares fit of the potentials "
+      + "{@newton-method|Newton iteration} with a finite-difference {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
       + "to the feed composition, with a residual tolerance of \\(10^{-8}\\) of the feed's moles; the "
       + "exponent of every amount is limited to \\(\\pm 50\\) inside the residual so that a trial point "
       + "cannot overflow.  The reactor publishes \\(\\lambda_j = \\pi_j RT\\) among its "
@@ -135,7 +135,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     formula: String.raw`n_i = \exp\!\left(\ln n_t - \ln\frac{P}{P^{\circ}} - \frac{g^{\circ}_i}{RT} + \sum_j \pi_j\,A_{ji}\right) \qquad \pi_j = \frac{\lambda_j}{RT}`,
     where: [
       { sym: "L", means: "Lagrangian of the constrained minimisation", unit: "J" },
-      { sym: "\\lambda_j", means: "Lagrange multiplier of the balance of element j (element potential)", unit: "J/mol" },
+      { sym: "\\lambda_j", means: "{@lagrange-multiplier|Lagrange multiplier} of the balance of element j (element potential)", unit: "J/mol" },
       { sym: "\\pi_j", means: "element potential in units of RT, dimensionless" },
       { sym: "n_t", means: "total amount of gas at equilibrium", unit: "mol" },
     ],
@@ -155,7 +155,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "its equilibrium relates the two mole fractions to \\(\\Delta g^\\circ = g^\\circ_8 - 4\\,g^\\circ_2\\) "
       + "alone.  The relation shows that the larger molecule is favoured by high pressure, through the cube "
       + "of \\(P/P^\\circ\\), and by low temperature, through \\(\\Delta g^\\circ\\).  The textbook form "
-      + "uses tabulated equilibrium constants of chosen reactions; the engine obtains the same "
+      + "uses tabulated {@equilibrium-constant|equilibrium constants} of chosen reactions; the engine obtains the same "
       + "\\(\\Delta g^\\circ\\) from the two records and does not need the reaction to be chosen.",
     derivation: [
       { step: "Enthalpy and entropy of species i at T from its record.",

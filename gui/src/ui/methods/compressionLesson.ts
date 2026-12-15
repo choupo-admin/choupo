@@ -391,8 +391,8 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
       { step: "Each section starts at the same temperature, so its work is a common factor c times "
           + "the ratio to the power m, minus one.",
         eq: String.raw`W = c\sum_{i=1}^{N}\left(r_i^{\,m}-1\right),\qquad m=\frac{n-1}{n}` },
-      { step: "The ratios multiply to the overall ratio.  Minimise the sum with a Lagrange "
-          + "multiplier on the logarithm of that constraint.",
+      { step: "The ratios multiply to the overall ratio.  Minimise the sum with a {@lagrange-multiplier|Lagrange "
+          + "multiplier} on the logarithm of that constraint.",
         eq: String.raw`J=\sum_i r_i^{\,m}-\lambda\left(\sum_i\ln r_i-\ln R\right)` },
       { step: "The derivative with respect to each ratio is zero.  Every section satisfies the "
           + "same equation, so the ratios are equal.",

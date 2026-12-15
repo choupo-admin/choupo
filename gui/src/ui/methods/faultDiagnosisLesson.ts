@@ -145,10 +145,10 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
     body: "The overall conductance UA of an exchanger is estimated from the measured temperatures and flows. Fouling builds up slowly and its rate falls as the deposit grows: the estimated UA drifts. A thermometer that shifts does so at one moment: the estimated UA steps. A further check separates the two: the heat lost by the hot side equals the heat gained by the cold side. With fouling both duties still agree and only UA falls; with a shifted thermometer the two duties disagree from the day of the shift. The figure draws the estimated UA and the difference of the duties for either fault or none.",
     formula: String.raw`UA = \frac{Q}{\Delta T_{\mathrm{lm}}}, \qquad \Delta T_{\mathrm{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln\left(\Delta T_1 / \Delta T_2\right)}`,
     where: [
-      { sym: "U", means: "overall heat-transfer coefficient", unit: "kW/(m2 K)" },
+      { sym: "U", means: "{@overall-heat-transfer-coefficient|overall heat-transfer coefficient}", unit: "kW/(m2 K)" },
       { sym: "A", means: "heat-transfer area (U times A is the conductance that the figure calls UA)", unit: "m2" },
       { sym: "Q", means: "heat duty, taken here from the cold stream", unit: "kW" },
-      { sym: "\\Delta T_{\\mathrm{lm}}", means: "log-mean temperature difference of a counter-current exchanger", unit: "K" },
+      { sym: "\\Delta T_{\\mathrm{lm}}", means: "{@log-mean-difference|log-mean temperature difference} of a counter-current exchanger", unit: "K" },
       { sym: "\\Delta T_1 \\,/\\, \\Delta T_2", means: "the temperature differences between the streams at the two ends of the exchanger", unit: "K" },
     ],
   },
@@ -186,7 +186,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Measurements y carry noise of standard deviation sigma. The reconciled values x are those closest to y, in units of that noise, that satisfy every balance A x = 0. For the splitter F1 = F2 + F3 the single row is (1, -1, -1).",
         eq: String.raw`\min_{x} \sum_{i} \left(\frac{y_{i} - x_{i}}{\sigma_{i}}\right)^{2} \quad \text{subject to} \quad A\,x = 0` },
-      { step: "The solution (a Lagrange multiplier per balance) gives the adjustment: the balance residual, spread over the meters in proportion to their variance. V is the diagonal matrix of the variances.",
+      { step: "The solution (a {@lagrange-multiplier|Lagrange multiplier} per balance) gives the adjustment: the balance residual, spread over the meters in proportion to their variance. V is the diagonal matrix of the variances.",
         eq: String.raw`x = y - V A^{\mathsf{T}} \left(A V A^{\mathsf{T}}\right)^{-1} A\,y` },
       { step: "On the splitter there is one balance: r = y1 - y2 - y3 and the variance of r is the sum of the three variances. Each meter is moved by its share of r.",
         eq: String.raw`r = y_{1} - y_{2} - y_{3}, \qquad \sigma_{r}^{2} = \sigma_{1}^{2} + \sigma_{2}^{2} + \sigma_{3}^{2}, \qquad x_{i} = y_{i} - \frac{a_{i}\,\sigma_{i}^{2}}{\sigma_{r}^{2}}\,r` },

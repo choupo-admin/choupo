@@ -122,7 +122,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     note: "The engine solves the two-liquid equilibrium by minimising the Gibbs energy of mixing "
       + "of the two liquids, per mole of mixture and divided by RT, "
       + "(1 − β) Σ x_i^α (ln x_i^α + ln γ_i^α) + β Σ x_i^β (ln x_i^β + ln γ_i^β), by a simplex "
-      + "search from several starting points, and then finishes with a Newton iteration on the "
+      + "search from several starting points, and then finishes with a {@newton-method|Newton iteration} on the "
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
       + "distinct and the Gibbs energy is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
       + "A direct minimisation is used because successive substitution on the equal-activity "

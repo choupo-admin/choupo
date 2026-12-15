@@ -53,7 +53,7 @@ export const SBS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The table the engine prints",
-    body: "A state priced by Pitzer-HMW can be read through the engineering family without changing "
+    body: "A state priced by {@pitzer-equations|Pitzer}-HMW can be read through the engineering family without changing "
       + "the run: the operation says compareWith bromley, and the engine prints, for every "
       + "cation-anion pair that carries more than 1 % of the ionic strength, the activity "
       + "coefficient of each family on the same speciated molalities, the difference of Bromley "

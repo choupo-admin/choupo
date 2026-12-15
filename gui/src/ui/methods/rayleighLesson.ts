@@ -200,7 +200,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "the reflux required passes what the column can carry.  With \\(x_D\\) constant the integral "
       + "reduces to a logarithm.  The engine models both (refluxPolicy constantReflux or "
       + "constantComposition).  Under constantComposition it solves \\(R(t)\\) at each step by a bracketed "
-      + "search over \\([0, R_{max}]\\), never an unbracketed Newton iteration, and when the ceiling "
+      + "search over \\([0, R_{max}]\\), never an unbracketed {@newton-method|Newton iteration}, and when the ceiling "
       + "cannot reach the target it announces onRefluxLimit stopDistillation: the product rate becomes "
       + "zero, the run idles to its end time and the flag refluxLimitReached is set in the trajectory.  "
       + "Three conditions stop the run with a message: a target below the value at \\(R = 0\\), a target "
