@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  aniline01_gas_phase -- ONE thermophysical system for the whole plant.
+  Aniline + water: two liquids on one UNIQUAC surface (gammaGamma), the pair
+  constant/parameters/UNIQUAC/aniline-water.dat copied unchanged from
+  aniline01_water_lle (C723 A1; fitted to Goral et al. 2012, 283-373 K;
+  FIT-CONSISTENCY, no independent anchor until Griswold et al. 1940 is read).
+  Hydrogen: a mixed-solvent Henry solute (C729) over aniline, water and
+  nitrobenzene (records H2-aniline, H2-nitrobenzene: Srebniak et al. 2017;
+  H2-water: Sander 2015), exactly as vlle12_h2_aniline_water_separator.
+  Nitrobenzene: ideal with aniline and with water (declared below), as in
+  anilineDewatering01_decanter and anilineRectification01.
+  Vapour ideal at 3 bar and above 313 K (hydrogen-rich).  The reactor case
+  (anilineReactor01_adiabatic_pd) ran on an ideal-gas package: in the bed
+  every species is vapour, so the gas enthalpy is the same surface.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( nitrobenzene  H2  aniline  water );
+
+equilibrium
+{
+    formulation gammaGamma;
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters
+            {
+                aniline-water { }   // the case's own record, constant/parameters/UNIQUAC/aniline-water.dat
+            }
+        }
+        solutes { components ( H2 ); solvents ( aniline  water  nitrobenzene ); }
+    }
+    liquidPhases
+    (
+        { name organic; }
+        { name aqueous; }
+    );
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+approximations
+{
+    idealBinaryPair
+    {
+        pairs  ( aniline-nitrobenzene  water-nitrobenzene );
+        reason "no primary pair record in hand for nitrobenzene with aniline or water; nitrobenzene leaves the bed at the 1e-4 level of the aniline, so no split in the plant is sensitive to it; the 2 ppm product figure is a comparison resting on no measured pair, never a prediction";
+    }
+}
+
+//  The bed's Ergun pressure drop reads the gas viscosity: declared, as in the reactor case.
+transport
+{
+    vapour { viscosity { model Chung; } }
+}

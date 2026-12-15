@@ -1,0 +1,207 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  aniline01_gas_phase -- the gas-phase aniline plant (C723 A6).
+      C6H5NO2 + 3 H2 -> C6H5NH2 + 2 H2O    (C 6=6, H 5+6=11=7+4, N 1=1, O 2=2)
+  Ullmann (Kahl et al. 2011, p. 468-470, Fig. 3): nitrobenzene sprayed into
+  a large hot hydrogen recycle, an ADIABATIC Pd/alumina bed, the heat raising
+  steam, the effluent cooled and split under pressure into recycle gas, crude
+  aniline and crude waste water; the crude aniline dewatered and distilled.
+
+      nbFeed --+
+      h2Makeup +-> feedMix -> preheat -> reactor -> steamGen -> cooler -> separator
+  recycleGas --+                           (heat wire -> boiler: bfw -> steam)  |
+      ^                                                                       |
+      recycleComp <- recycle <- purgeSplit <- gas  (purge: named)            |
+                                         organic -> degasser -> preheatOrg -> dewater
+                        waterLayer + columnAqueous -> wasteMix -> wasteWater (named)
+                         anilineDry -> letdown -> rectify -> anilineProduct / heavies
+
+  DECLARED CHOICES (each inside Ullmann's window, p. 468): capacity 0.0373
+  kmol/s nitrobenzene (134.28 kmol/h, about 100 kt/y of aniline at 8000 h);
+  bed inlet 300 C (250-350 C); loop about 3 bar (100-700 kPa); hydrogen make-up
+  sized for H2:NB about 120 at the bed inlet (1:120 to 1:200: the low end,
+  least dilution, hottest bed); effluent to 160 C in the steam generator
+  (140-180 C); separator at 40 C and 2.9 bar ("under pressure"); purge 0.1 %
+  of the separator gas (the make-up is pure hydrogen: the purge only guards
+  against inerts and is a named loss).
+  PIECES REUSED (copied with their provenance, one number one home):
+  reactor = anilineReactor01_adiabatic_pd bed120 (same law, pellet factor,
+  catalyst loading, length; diameter scaled to the plant's 13.4-fold flow);
+  separator = vlle12_h2_aniline_water_separator (H2 as a C729 solute);
+  dewatering column = anilineDewatering01_decanter; finishing column =
+  anilineRectification01.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    { name feedMix;  type mixer;  inputs ( nbFeed  h2Makeup  recycleGas );  outputs ( mixed ); }
+
+    //  The vaporiser-preheater: nitrobenzene sprayed into the gas and the mix brought to the bed inlet.
+    { name preheat;  type phaseChanger;  in mixed;  outputs ( reactorIn );
+      operation { outletT 573.15 K; } }
+
+    {
+        name        reactor;
+        type        pfr;
+        in          reactorIn;
+        outputs     ( effluent );
+        operation
+        {
+            V_R              24.17;      // m3 = 1.8 m3 of anilineReactor01 bed120 x 13.428 (the plant's flow ratio)
+            diameter         5.50 m;     // 1.5 m x sqrt(13.428): the same bed length (1.02 m) and gas velocity
+            catalystLoading  780;        // kg/m3 bulk density (anilinePellet01_effectiveness, a declared choice)
+            catalyst         { particleDiameter 5 mm; }   // Klemm 2001 p. 1348
+            pressureDrop     { model Ergun;  voidFraction 0.4; }         // declared choice
+            thermalMode      adiabatic;
+            nSteps           400;
+        }
+        reactions   ( nitrobenzeneHydrogenationPellet );
+    }
+
+    //  STEAM GENERATOR: the effluent gives its heat to boiler feed water.  Heat is a
+    //  STREAM: the duty leaves steamGen on a heat wire and enters `boiler`, whose
+    //  outlet state (steam at 4 bar) is the result.
+    { name steamGen;  type phaseChanger;  in effluent;  outputs ( effluent160 );
+      operation { outletT 433.15 K; }
+      energyOutputs ( { name heat;  kind heat;  expression "-Q";  unit W; } ); }
+
+    { name boiler;  type heater;  in bfw;  outputs ( steam );
+      operation { Q 0 W; }
+      energyInputs ( { from steamGen.heat;  kind heat;  target Q; } ); }
+
+    { name cooler;  type phaseChanger;  in effluent160;  outputs ( effluent40 );
+      operation { outletT 313.15 K; } }
+
+    //  THE SEPARATOR, as a drum and its boot: the gas is drawn off one liquid
+    //  (VL), and the condensate settles into two layers (LL) at the same T and P.
+    //  A one-step VLLE flash on this feed (95 % hydrogen, 4 % liquid) did not
+    //  verify (tpdNewton and the Gibbs multi-start both refused, announced; the
+    //  same flash converges on vlle12's 14 % hydrogen feed): the case answers
+    //  the two narrower questions instead (README, "The separator").
+    {
+        name        separator;
+        type        isothermalFlash;
+        in          effluent40;
+        outputs     ( condensate  gas );
+        operation
+        {
+            T          313.15 K;
+            P          2.9 bar;      // the loop's low point, declared; the compressor restores the loop drop
+            phaseSet   VL;
+        }
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+    {
+        name        settler;
+        type        flash;
+        in          condensate;
+        outputs     ( organic  waterLayer );
+        operation
+        {
+            T          313.15 K;
+            P          2.9 bar;
+            phaseSet   LL;
+            alphaRich  aniline;
+            betaRich   water;
+        }
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+
+    { name purgeSplit;  type splitter;  in gas;  outputs ( purge  recycle );
+      operation { fractions ( 0.001  0.999 ); } }
+
+    //  Shaft work and efficiency are the hardware; the discharge pressure is a result.
+    { name recycleComp;  type compressor;  in recycle;  outputs ( recycleGas );
+      operation { W_shaft 540 kW;  eta 0.75; } }
+
+    //  DEGASSER: the crude aniline let down to 1 atm and heated to 379 K (the
+    //  dewatering column's feed temperature, anilineDewatering01_decanter); the
+    //  hydrogen it dissolved under 2.9 bar leaves in the flash vapour, a named vent.
+    { name preheatOrg;  type phaseChanger;  in organic;  outputs ( organicHot );
+      operation { outletT 379 K;  P 1.01325 bar; } }
+    {
+        name        degasser;
+        type        isothermalFlash;
+        in          organicHot;
+        outputs     ( degassedOrganic  vent );
+        operation
+        {
+            T          379 K;
+            P          1.01325 bar;
+            phaseSet   VL;
+        }
+        compositionTol   1e-9;
+        maxOuterIter     200;
+    }
+
+    {
+        name        dewater;
+        type        distillationColumn;
+        model       fullMESH;
+        in          degassedOrganic;
+        outputs     ( columnAqueous  anilineDry );
+        operation
+        {
+            nStages        12;
+            feedStage      2;
+            distillateRate 41.17 kmol/h;
+            P              1.01325 bar;
+            condenser
+            {
+                type    decanter;
+                T       313.15 K;
+                reflux  organic;
+                organic { returnT 377 K; }
+            }
+            certifyLiquids yes;
+        }
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+
+    //  The crude waste water: the settler's water layer and the column's decanter water.
+    { name wasteMix;  type mixer;  inputs ( waterLayer  columnAqueous );  outputs ( wasteWater ); }
+
+    //  FINISHING: anilineRectification01's column, unchanged; its feed is let down
+    //  to 0.4 bar and brought to 422 K, the stand-alone case's declared state.
+    { name letdown;  type phaseChanger;  in anilineDry;  outputs ( rectFeed );
+      operation { outletT 422 K;  P 0.4 bar; } }
+
+    {
+        name        rectify;
+        type        distillationColumn;
+        model       fullMESH;
+        in          rectFeed;
+        outputs     ( anilineProduct  heavies );
+        operation
+        {
+            nStages        20;
+            feedStage      10;
+            refluxRatio    3.0;
+            distillateRate 131.90 kmol/h;
+            P              0.4 bar;
+        }
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);
+
+utilities
+(
+    {
+        name     steam4bar;
+        service  steamLP;
+        supply   bfw;
+        return   steam;
+        note     "boiler feed water at 105 C raised to 4 bar steam by the reactor effluent (steamGen -> boiler heat wire)";
+    }
+);
