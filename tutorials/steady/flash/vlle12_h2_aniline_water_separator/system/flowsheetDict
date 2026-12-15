@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*  vlle12_h2_aniline_water_separator -- one isothermal VLLE drum.
+  WHAT IT IS.  The cold separator after the nitrobenzene hydrogenation
+  reactor, C6H5NO2 + 3 H2 -> C6H5NH2 + 2 H2O: per mole of aniline the reactor
+  makes two of water, and the hydrogen it did not consume leaves with them.
+  At 40 C the condensate splits into an aniline-rich and a water-rich liquid,
+  and the gas is nearly pure hydrogen.  The question this case answers is how
+  much H2 each liquid carries away dissolved: the organic product's H2 is a
+  loss to the downstream column's vent, the water's goes to the stripper.
+  WHAT TO READ.  The flash header prints K of H2 in each liquid ("K from H_mix
+  over (aniline water)"); x_H2 of anilineRich and of waterRich; the layers'
+  compositions against aniline01_water_lle's curve at 313 K; the plant's mass,
+  element and energy closure.
+  WHAT IT IS NOT.  Not a validated solubility: H2-aniline is Srebniak's
+  measurement (no second source), the mixed rule in a wet aniline is Poling's
+  exception (aqueous-organic solvents), and the family's one anchor
+  (Radhakrishnan et al. 1983) is NOT in hand.  A model, announced.
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        separator01;
+        type        isothermalFlash;
+        model       gibbsMinimisation;
+        in          feed;
+        outputs     ( vapour  anilineRich  waterRich );
+
+        operation
+        {
+            T          313.15 K;
+            P          10.0 bar;
+            phaseSet   VLLE;
+            alphaRich  aniline;
+            betaRich   water;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);

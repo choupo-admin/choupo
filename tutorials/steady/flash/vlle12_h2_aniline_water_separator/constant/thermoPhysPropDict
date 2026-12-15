@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*  vlle12_h2_aniline_water_separator -- the thermophysical system.
+  TWO LIQUIDS ON ONE UNIQUAC SURFACE (gammaGamma) for aniline + water: the
+  pair is the case's own record constant/parameters/UNIQUAC/aniline-water.dat,
+  copied unchanged from aniline01_water_lle (fitted there to Goral et al. 2012,
+  283-373 K; interim, fit-consistency only).
+  HYDROGEN IS A MIXED-SOLVENT HENRY SOLUTE (C729): its liquid fugacity in each
+  liquid is f = x gamma H_r, with ln H_mix = sum x'_j ln H_j - g^E(x'')/RT
+  over the declared solvents (Theory Guide sec:henry-mixed).  Records read:
+  parameters/Henry/H2-aniline.dat (Srebniak et al. 2017, Eq. 4) and
+  parameters/Henry/H2-water.dat (Sander 2015).  No H2-solvent activity pair
+  exists or is needed.  Ideal-gas vapour: H2 at 10 bar, 313 K is within
+  0.6 % of ideal (Z from its second virial coefficient), announced here.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( H2  aniline  water );
+
+equilibrium
+{
+    formulation gammaGamma;
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters
+            {
+                aniline-water { }   // the case's own record, constant/parameters/UNIQUAC/aniline-water.dat
+            }
+        }
+        solutes { components ( H2 ); solvents ( aniline  water ); }
+    }
+    liquidPhases
+    (
+        { name anilineRich; }
+        { name waterRich; }
+    );
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

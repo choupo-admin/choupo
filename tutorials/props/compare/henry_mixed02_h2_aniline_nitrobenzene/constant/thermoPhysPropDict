@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*  henry_mixed02_h2_aniline_nitrobenzene -- the thermophysical system.
+  H2 is a mixed-solvent Henry solute over (aniline nitrobenzene): records
+  parameters/Henry/H2-aniline.dat and H2-nitrobenzene.dat (Srebniak et al.
+  2017, Eq. 5 and Eq. 4, mole-fraction basis by the catalogue's molar volume).
+  THE SOLVENT PAIR IS IDEAL, AUTHORISED BY NAME: no aniline-nitrobenzene
+  activity record exists in the catalogue (design sec. 4.2).  With g^E = 0
+  the rule is the log-linear mean ln H_mix = x'_AN ln H_AN + x'_NB ln H_NB,
+  and the case prints it as such.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( H2  aniline  nitrobenzene );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;     // its one pair, aniline-nitrobenzene, is authorised ideal below
+        }
+        solutes { components ( H2 ); solvents ( aniline  nitrobenzene ); }
+    }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+approximations
+{
+    idealBinaryPair
+    {
+        pairs  ( aniline-nitrobenzene );
+        reason "no aniline-nitrobenzene activity record in the catalogue (C729 design sec. 4.2); two aromatic amine/nitro solvents of similar size, g^E taken as 0, so H_mix is the log-linear mean of the two measured constants -- a model, announced";
+    }
+}

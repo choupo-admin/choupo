@@ -28,7 +28,9 @@ License
             output      { file gamma.csv; }
         }
 
-  Diagnostics: gamma_<component> for each component.
+  Diagnostics: gamma_<component> for each component.  With a mixed-solvent
+  Henry group (C729): Hmix_<solute>, HmixLogLinear_<solute>, H_<solute>_<solvent>
+  (Pa, mole-fraction basis) and gE_over_RT, from the kernel the package reads.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -51,7 +53,12 @@ public:
     std::map<std::string, scalar> diagnostics() const override { return diag_; }
     //  gamma_<component> is dimensionless (C480: the page printed "unit not published")
     std::string diagnosticUnit(const std::string& key) const override
-    { return key.compare(0, 6, "gamma_") == 0 ? "-" : std::string(); }
+    {
+        if (key.compare(0, 6, "gamma_") == 0 || key == "gE_over_RT") return "-";
+        if (key.compare(0, 2, "H_") == 0 || key.compare(0, 5, "Hmix_") == 0
+            || key.compare(0, 14, "HmixLogLinear_") == 0) return "Pa";
+        return std::string();
+    }
 
 private:
     std::map<std::string, scalar> diag_;
