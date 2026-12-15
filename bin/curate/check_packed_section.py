@@ -49,8 +49,12 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
       three temperatures, x = 0 and 1e-6), the solvent's its pure liquid and Euler's sum to 1e-9;
       the NH3-N2-water adiabatic probe converges quadratically and closes to 1e-9.
 
+  (8) UNITS IDENTITY (C715 E1b): `interface speciatedBulk` against `molecularHenry` on one duty at a
+      free fraction >= 0.98: N_OG within 3 %.  Names the mol/kmol slip in the speciated liquid film.
+
 NOT CHECKED: the kernel's use inside a unit (S2b, S3b), the film coefficients, any measurement.
 
+SABOTAGES (arm 8, 2026-12-15, InterfaceModel.cpp: the 1e-3 removed, restored): N_OG 12.925 vs 10.746, 20.3 % apart, FAILS.
 SABOTAGES (run by hand 2026-12-15 on PackedSection.cpp, restored after): the gas box average taken on
 the lower face only: arm (1) fails at all four M, y0 off by 7e-5 .. 9e-6, order 0.97-0.99; the sign
 of W in the liquid row flipped: the kernel reports "Newton did not converge" and the gate fails on it.
@@ -166,6 +170,64 @@ def thermal_arm(R, failures, notes):
     notes.append(f"thermal block: Hbar = surface derivative, adiabatic probe in {len(h) - 1} Newton "
                  f"steps (last {h[-2]:.1e} -> {h[-1]:.1e}), energy closes to {e['rel']:.1e}, "
                  f"heat released {q['qAbs']:.4g} kW = W (Hbar^L - Hbar^V)")
+
+
+ABS = REPO / "tutorials/steady/absorption"
+
+
+def _run_case(case_dir):
+    p = subprocess.run([str(REPO / "choupoSolve")], cwd=case_dir, capture_output=True, text=True,
+                       timeout=600)
+    m = re.search(r"NH3\s*: y_in \S+ -> y_out (\S+), x_out (\S+), absorbing, recovery (\S+) %, "
+                  r"N_OG (\S+), H_OG", p.stdout)
+    f = re.search(r"Free fraction of NH3 per cell: (\S+) \(min\)", p.stdout)
+    if p.returncode != 0 or not m:
+        return None
+    return {"y_out": float(m.group(1)), "rec": float(m.group(3)), "nog": float(m.group(4)),
+            "free": float(f.group(1)) if f else 1.0}
+
+
+def interface_identity_arm(failures, notes):
+    """Arm (8): the units identity.  `interface speciatedBulk` and `interface molecularHenry` are the
+    SAME physical duty when the dissolved ammonia is >= 99 % free (a loaded liquid, 0.6 kmol/h of NH3
+    already in the water), so N_OG must agree to 3 % (the free-species activity and the apparent mole
+    fraction differ by the ionised <= 1 %, which moves N_OG by 1.5 %).  THE DEFECT IT NAMES: the
+    liquid-film coefficient handed to the kernel in mol/(m2 s) where the kernel reads kmol/(m2 s)
+    (InterfaceModel.cpp, SpeciatedBulkInterface::effective) made the liquid film 1000x too weak a
+    resistance: N_OG drifted 19 % from the molecular run."""
+    exe = REPO / "choupoSolve"
+    if not exe.exists():
+        failures.append("(8) no choupoSolve in the repository root -- build first")
+        return
+    with tempfile.TemporaryDirectory(prefix="pk_id_") as td:
+        td = Path(td)
+        spec, mol = td / "spec", td / "mol"
+        shutil.copytree(ABS / "packedAbsorber04_NH3_water_speciated", spec,
+                        ignore=shutil.ignore_patterns("converged", "reports", "expected", "0.*"))
+        shutil.copytree(ABS / "packedAbsorber02_NH3_air_water_adiabatic", mol,
+                        ignore=shutil.ignore_patterns("converged", "reports", "expected", "0"))
+        # the loaded liquid and the leaner gas, on both
+        li = (spec / "0/liquidIn").read_text().replace("water    120 kmol/h;",
+                                                       "NH3      0.6 kmol/h;\n    water    120 kmol/h;")
+        gi = (spec / "0/gasIn").read_text().replace("NH3      2.0 kmol/h;", "NH3      1.0 kmol/h;") \
+                                             .replace("N2      37.1 kmol/h;", "N2      38.1 kmol/h;")
+        (spec / "0/liquidIn").write_text(li)
+        (spec / "0/gasIn").write_text(gi)
+        shutil.copytree(spec / "0", mol / "0")
+        fs = (spec / "system/flowsheetDict").read_text()
+        (mol / "system").mkdir(exist_ok=True)
+        (mol / "system/flowsheetDict").write_text(fs.replace("speciatedBulk;", "molecularHenry;"))
+        a, b = _run_case(spec), _run_case(mol)
+    if a is None or b is None:
+        failures.append("(8) the speciated or the molecular twin did not run")
+        return
+    d = abs(a["nog"] - b["nog"]) / b["nog"]
+    if a["free"] < 0.98 or d > 0.03:
+        failures.append(f"(8) speciatedBulk N_OG {a['nog']:.4f} vs molecularHenry {b['nog']:.4f} "
+                        f"({100 * d:.2f} % apart, tol 3 %) with the free fraction {a['free']:.4f} "
+                        f"(>= 0.98 required): a unit slip in the speciated film coefficient")
+    notes.append(f"speciatedBulk = molecularHenry at free fraction {a['free']:.3f}: N_OG "
+                 f"{a['nog']:.3f} vs {b['nog']:.3f} ({100 * d:.2f} %)")
 
 
 def parse(out):
@@ -305,6 +367,7 @@ def main():
     # (6), (7) the thermal block
     thermal_arm(R, failures, notes)
     thermal_package_check(failures, notes)
+    interface_identity_arm(failures, notes)
     return gatekit.verdict(
         NAME, failures,
         "the packed-section kernel equals the note's test A table (" + "; ".join(notes)

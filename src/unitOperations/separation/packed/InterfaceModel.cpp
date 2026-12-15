@@ -182,7 +182,9 @@ SpeciatedBulkInterface::effective(const SpeciatedFilmState& st, scalar P, scalar
     Effective e;
     e.rhoW = rhoL * wWater;
     e.m = st.pStar_Pa / (P * st.xApparent);
-    e.kx = e.m * P * kL * e.rhoW / st.Hc;
+    //  m P kL rhoW / Hc is in mol/(m2 s) (Pa x m/s x kg/m3 / (Pa kg/mol)); the section kernel's kx is
+    //  kmol/(m2 s) (PackedSection.H), hence the 1e-3.  Without it the liquid film resists 1000x too little.
+    e.kx = 1.0e-3 * e.m * P * kL * e.rhoW / st.Hc;
     return e;
 }
 
