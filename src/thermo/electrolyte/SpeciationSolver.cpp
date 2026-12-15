@@ -1192,6 +1192,16 @@ double SpeciationSolver::chargeOf(const std::string& master) const
     return z;
 }
 
+std::vector<std::string> SpeciationSolver::setSolventComponents(const std::string& set)
+{
+    const std::string dir = "parameters/eNRTL/" + set;
+    const fs::path sp = records::resolveRecord(dir + "/set.dat");
+    if (sp.empty() || !fs::exists(sp))
+        throw std::runtime_error("speciation: set '" + set + "' -- " + dir
+                                 + "/set.dat not found.");
+    return Dictionary::fromFile(sp.string())->lookupWordList("solvents");
+}
+
 void SpeciationSolver::setSolventDensity(const std::string& solvent,
                                          std::function<double(double)> rho)
 {

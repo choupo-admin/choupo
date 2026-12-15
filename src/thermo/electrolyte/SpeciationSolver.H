@@ -521,6 +521,10 @@ public:
     explicit SpeciationSolver(const std::string& activityModel = "davies",
                               const std::string& set = "");
     const std::string& set() const { return set_; }
+    //  The COMPONENT names a set declares as its symmetric solvents (set.dat
+    //  `solvents`, e.g. water monoethanolamine): read by the builder for the
+    //  classifier's note, before any solver exists.  Throws if no set.dat.
+    static std::vector<std::string> setSolventComponents(const std::string& set);
     //  Forwarded to the activity model (liquidProperty::evaluate's density of
     //  a pure solvent, kg/m3, as a function of T in K).
     void setSolventDensity(const std::string& solvent, std::function<double(double)> rho);
