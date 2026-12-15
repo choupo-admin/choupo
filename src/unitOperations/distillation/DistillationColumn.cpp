@@ -36,6 +36,7 @@ License
 #include "core/Formula.H"
 #include "core/Advisory.H"
 #include "core/RegistryRefusal.H"
+#include "unitOperations/distillation/ColumnReactionRate.H"
 #include "unitOperations/flash/StreamEquilibrium.H"   // the ONE resolve-and-price home
 #include "unitOperations/flash/IncipientPhase.H"      // the ONE incipient-vapour iteration
 #include "thermo/equationOfState/EquationOfState.H"  // isIdeal(): does phi depend on y?
@@ -1167,12 +1168,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool& kinetic = rxs.kinetic;
     const bool& adsorption = rxs.adsorption;
     const bool& kineticExpr = rxs.kineticExpr;
-    const std::unique_ptr<ReactionRate>& exprLaw = rxs.exprLaw;
-    const scalar& kfA = rxs.kfA;  const scalar& kfEa = rxs.kfEa;
-    const scalar& krA = rxs.krA;  const scalar& krEa = rxs.krEa;
     const scalar& mCatPerStage = rxs.mCatPerStage;
-    const sVector& Kads = rxs.Kads;
-    const sVector& order = rxs.order;
     const bool& reactive = rxs.reactive;
     //  ln K_a(T): THE ONE HOME of the equilibrium constant, whatever form the
     //  case declared.  `Ka298`/`dHrxn`/`Ka` keep their arithmetic exactly (the
@@ -1366,35 +1362,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  patched apart again.  For a > 0 and a mass-action order (order = |nu|)
     //  the arithmetic is unchanged.
     auto rateAt = [&](const sVector& xj, scalar Tj, const sVector& gam) -> scalar {
-        if (kineticExpr)
-        {
-            //  The law WRITTEN in the case (C233): T, P, x[i] and the activities
-            //  a[i] = gamma_i x_i the package prices at this stage.  Returns
-            //  kmol/(kg s), numerically mol/(g s) -- the unit the extent below
-            //  multiplies by the catalyst mass in grams.  A non-finite value
-            //  (a_MeOH -> 0) throws from the law; the trial wrapper turns it
-            //  into an infeasible trial, never a floor.
-            sVector act(n, 0.0);
-            for (std::size_t i = 0; i < n; ++i) act[i] = gam[i] * xj[i];
-            RateState st;
-            st.T = Tj; st.P = P; st.x = &xj; st.act = &act;
-            return exprLaw->netRate(thermo, st);
-        }
-        const scalar Rg = 8.314462;
-        const scalar kf = kfA * std::exp(-kfEa / (Rg * Tj));
-        const scalar kr = krA * std::exp(-krEa / (Rg * Tj));
-        scalar af = 1.0, ar = 1.0, sumA = 0.0;
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            scalar a = std::max(gam[i] * xj[i], 0.0);
-            if (adsorption) a = Kads[i] * a / thermo.comp(i).MW();   // a'_i
-            sumA += a;
-            if (order[i] != 0.0) af *= std::pow(a, order[i]);
-            if (nu[i]    >  0.0) ar *= std::pow(a, nu[i]);
-        }
-        scalar r = kf * af - kr * ar;
-        if (adsorption) r /= std::max(sumA * sumA, 1.0e-300);
-        return r;
+        return columnReaction::rate(rxs, thermo, xj, Tj, P, gam);
     };
 
     // Pack/unpack u = [x_{0,0..n-2}, T_0, x_{1,...}, T_1,...].
