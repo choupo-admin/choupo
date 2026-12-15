@@ -117,6 +117,7 @@ def main():
     # built-in negative: remove `convention` from one record of a copy, must FAIL
     with tempfile.TemporaryDirectory() as tmp:
         dd = Path(tmp) / sets[0].name
+        # C421 exception: a parameter-set directory (data/standards), not a case; the negative edits one record.
         shutil.copytree(sets[0], dd)
         victim = sorted(p for p in dd.glob("*.dat") if p.name != "set.dat")[0]
         victim.write_text(re.sub(r"(?m)^convention\s+[^;]+;\n", "", victim.read_text()))
