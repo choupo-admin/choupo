@@ -1,6 +1,6 @@
 # Pack: electrolytes (salts in water: activity, speciation, precipitation, evaporation and crystallisation of brines)
 
-budget: 1550 words (~2500 tokens)
+budget: 1650 words (~2650 tokens)
 
 Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (`speciate`). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 
@@ -15,6 +15,7 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 | speciation, pH, complexes, precipitation to saturation | `speciate` op (`choupoProps`); ionic rung `davies` (teaching) or `PitzerHMW` (a 2 mol/kg brine) | named species, a `chemistry` and `species` record per ion |
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
+| CO2 partial pressure and heat of absorption of a loaded amine (30 wt % MEA) | Austgen 1989 eNRTL set on the reactive package (`activityModel { ionic eNRTL; set Austgen1989; }`), op `loadedSolvent` | `tutorials/props/electrolyte/mea01_austgen1989`: model ABOVE Jou 1995 by 1.2-7x at 40 C; 120 C extrapolates three windows |
 
 Outside a Pitzer pair record's temperature window every route prints one advisory.
 

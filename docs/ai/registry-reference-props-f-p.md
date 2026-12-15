@@ -216,6 +216,31 @@ output.file* s
 ```
 
 
+### loadedSolvent
+A CO2-loaded amine solution on the package's own reactive surface: the equilibrium CO2 partial pressure over... [`src/propertyOps/LoadedSolvent.H`]
+```
+solvent* o
+solvent.absorbent* s
+solvent.gas* s
+solvent.water* s
+solvent.massFraction* n >0 <1
+pressure n [Pa] >0
+pPoints a<o>
+pPoints[].name* s
+pPoints[].group s
+pPoints[].T* n [K] >0
+pPoints[].loading* n >=0
+pPoints[].measured* n [Pa] >0
+heatPoints a<o>
+heatPoints[].name* s
+heatPoints[].T* n [K] >0
+heatPoints[].loading* n >=0
+heatPoints[].measured* n [J/mol]
+output* o
+output.file* s
+```
+
+
 ### membraneShortlist
 FROM A FUNCTIONAL CLASS TO THE COMMERCIAL ELEMENTS THAT DO IT [`src/propertyOps/MembraneShortlist.H`]
 ```
