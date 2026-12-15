@@ -291,7 +291,7 @@
         "trayType": {
           "type": "string",
           "title": "Tray type",
-          "description": "sieve (default). `valve` is accepted ONLY where `efficiency { }` reads the tray (AIChE, entrainment none; NOT RATED hydraulically, C734 S5); every other reader refuses it."
+          "description": "sieve (default). `valve` is accepted ONLY where `efficiency { }` reads the tray (AIChE, entrainment none; rated by Klein's dry head and, with `aerationFactor`, a wet head, C737 S2); every other reader refuses it."
         },
         "diameter": {
           "type": "number",

@@ -301,7 +301,7 @@
         "trayType": {
           "type": "string",
           "title": "Tray type",
-          "description": "sieve (default) or valve (MOVING valves, rated by Klein's dry head, Perry 9th p. 14-42; C737 S2a). The valve tray's wet head, backup and pressure drop are not yet rated: the column still prints NOT RATED. `bubbleCap` and `fixedValve` are refused by name (Perry prints no bubble-cap correlation; a fixed valve's K is vendor-specific, Eq. 14-103). Sieve-only keys (orificeCoefficient, K2, pressureDropModel Sinnott|BollesFair) are refused on a valve tray and valve-only keys on a sieve tray."
+          "description": "sieve (default) or valve (MOVING valves, rated by Klein's dry head, Perry 9th p. 14-42; C737 S2a). Its wet head, backup and stage pressure drop are rated when `aerationFactor` is declared (C737 S2b); weeping is NOT CHECKED. Without the Klein keys the hydraulics pass does not run and the computed efficiency alone reads the tray. `bubbleCap` and `fixedValve` are refused by name (Perry prints no bubble-cap correlation; a fixed valve's K is vendor-specific, Eq. 14-103). Sieve-only keys (orificeCoefficient, K2, pressureDropModel Sinnott|BollesFair) are refused on a valve tray and valve-only keys on a sieve tray."
         },
         "diameter": {
           "type": "number",
@@ -483,6 +483,14 @@
           "title": "Open-slot area fraction",
           "unit": "-",
           "description": "trayType valve: A_SO/A_a, the slot area with all valves open (Perry p. 14-27). Fair's restriction 4 (the open-area flood factor) reads it when declared, else the hole-area fraction (not conservative when the slot fraction is 0.06-0.10 and the hole fraction >= 0.10; the report says so). C737 S2a."
+        },
+        "aerationFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Aeration factor beta",
+          "unit": "-",
+          "description": "trayType valve: Klein's aeration factor beta (Perry 9th Fig. 14-38b p. 14-43, the UPPER curve, not the froth-density curve), one value for the column, DECLARED with no default (the K2 precedent). The wet head is h_t = h_d + beta (h_w + h_ow). Klein's curve is flat at about 0.68 / 0.61 / 0.57 for F_va 0.5 / 1.0 / 2.5 ft/s (lb/ft3)^0.5; the run prints the trays' F_va range and warns below 0.4. Absent: dry head and regime are computed, stage dP and downcomer backup are NOT COMPUTED and their KPIs are not published. C737 S2b."
         }
       }
     },
