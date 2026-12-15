@@ -64,6 +64,7 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
     std::size_t lk = 0, hk = 1;
     bool pseudo = false;
     bool entrainment = false;
+    std::string spec_note;
     TrayEfficiency::Geometry tg;
     TrayEfficiency::Model effModel = TrayEfficiency::Model::AIChE;
     std::string effModelName = "AIChE";
@@ -154,6 +155,22 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                 + registryRefusal::message("entrainment correction", ent,
                     {"FairMedian", "none"}, "Accepted"));
         entrainment = (ent == "FairMedian");
+        if (geo.notRated())
+        {
+            //  C734 S5 (design 4.3): a valve tray or a two-pass tray is read by the AIChE
+            //  efficiency alone, without the entrainment correction (it reads Fair's flood
+            //  approach, which is a single-pass SIEVE correlation).
+            const std::string what = geo.valve && geo.passes > 1 ? "a valve, two-pass tray"
+                                   : geo.valve ? "a valve tray" : "a two-pass tray";
+            if (effModel != TrayEfficiency::Model::AIChE)
+                throw std::runtime_error("DistillationColumn '" + unit + "': " + what + " is read by `model AIChE;`"
+                    " only (Treybal 3rd ed. p. 182; Perry 9th ed. p. 14-27); `model " + model + ";` reads the sieve"
+                    " tray's hole area, weir load or flood approach and has no valve or two-pass form.");
+            if (entrainment)
+                throw std::runtime_error("DistillationColumn '" + unit + "': " + what + " needs `entrainment none;`"
+                    " in `efficiency { }` -- the Fair-median entrainment correction reads the single-pass sieve"
+                    " hydraulics' flood approach, which this tray does not have.");
+        }
         const scalar lw = geo.weirLengthFrac * geo.diameter;
         tg.activeArea = A_T * (1.0 - 2.0 * geo.downcomerFrac);
         tg.weirHeight = geo.weirHeight;
@@ -163,6 +180,34 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
         tg.weirLength = lw;
         tg.holeDiameter = geo.holeDiameter;
         tg.holeAreaFrac = geo.holeAreaFrac;
+        if (geo.passes > 1)
+        {
+            //  Review S2-6: z (and l_w) = the mean of the side and centre weirs; Z per pass; A_a total.
+            const scalar zmean = 0.5 * (geo.sideWeirLength + geo.centreWeirLength);
+            tg.activeArea = geo.activeAreaTotal;
+            tg.flowPath   = geo.flowPathPerPass;
+            tg.flowWidth  = zmean;
+            tg.weirLength = zmean;
+        }
+        {
+            std::ostringstream o;
+            if (geo.valve)
+                o << "  NOT RATED: nobody checked this tray's hydraulic feasibility -- no valve-tray flooding,"
+                     " weeping, pressure-drop or downcomer correlation is in the tree; the efficiency is"
+                     " reported for a valve tray (AIChE applied to it as a first approximation, Treybal 3rd ed."
+                     " p. 182; Perry 9th ed. p. 14-27), without the entrainment correction.\n";
+            if (geo.passes > 1)
+            {
+                if (!geo.valve)
+                    o << "  NOT RATED: nobody checked this tray's hydraulic feasibility -- the hydraulics have"
+                         " no two-pass correlation.\n";
+                o << "  Two liquid passes: each carries q/" << geo.passes << "; Z = " << std::setprecision(4)
+                  << tg.flowPath << " m per pass, flow width z = mean(side " << geo.sideWeirLength << ", centre "
+                  << geo.centreWeirLength << ") = " << tg.flowWidth << " m, active area (whole tray) "
+                  << tg.activeArea << " m2.\n";
+            }
+            spec_note = o.str();
+        }
         if (effModel == TrayEfficiency::Model::SyedaChuang)
             tg.holePitch = ed->lookupScalar("holePitch", Dims::length);
     }
@@ -174,6 +219,8 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
     spec.hk = (n == 2) ? 1 - lk : hk;
     spec.pseudoBinary = pseudo;
     spec.entrainment = entrainment;
+    spec.passes = geo.passes;
+    spec.note = spec_note;
     spec.tg = tg;
     spec.model = effModel;
     spec.modelName = effModelName;
@@ -242,7 +289,7 @@ TrayEfficiency::Result evaluateTray(const Spec& spec, const ThermoPackage& therm
     const scalar m = (h > 0.0) ? (ystarAt(xl + h) - ystarAt(xl - h)) / (2.0 * h) : 1.0;
     TrayEfficiency::State st;
     st.vapourVolFlow = Vj * vapourMW(yj) / rhoV;
-    st.liquidVolFlow = Lj * MWL / rhoL;
+    st.liquidVolFlow = Lj * MWL / rhoL / spec.passes;   // C734 S5: each pass carries q/passes
     st.rhoV   = rhoV;
     st.rhoL   = rhoL;
     st.ScV    = muV / (rhoV * DV);

@@ -848,7 +848,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const DictPtr& od = spec.operDict;
         const std::string who = "DistillationColumn '" + dict->name() + "' (fullMESH, computed tray efficiency): ";
         const bool hasHydE = od->found("hydraulics");
-        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"));
+        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"), true);
         const scalar A_TE = (effGeo.diameter > 0.0) ? 0.25 * constant::pi * effGeo.diameter * effGeo.diameter : 0.0;
         effSpec = columnTrayEfficiency::readSpec(od, thermo, dict->name(), thermo.n(), hasHydE, effGeo, A_TE, true);
         auto refuseE = [&](bool c, const std::string& what)
@@ -4377,6 +4377,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << std::setw(10) << EmvStage[j] << std::setw(10) << effRes[j].EOG
                   << std::setprecision(3) << std::setw(10) << effRes[j].Pe
                   << std::setw(11) << effRes[j].Fa << "\n";
+            o << effSpec.note;
             if (effSpec.pseudoBinary)
             {
                 o << "\n  Pseudo-binary of the keys " << thermo.comp(effSpec.lk).name() << " / "

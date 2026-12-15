@@ -49,7 +49,17 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
 {
     if (!operDict->found("hydraulics")) return;
 
-    const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
+    const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"),
+                                                  operDict->found("efficiency"));
+    if (geo.notRated())
+    {
+        //  C734 S5: no valve or multi-pass correlation exists; the efficiency alone read this tray.
+        if (verbosity >= 1)
+            std::cout << "  [hydraulics] " << unitName << ": NOT RATED: nobody checked this tray's hydraulic"
+                         " feasibility (flooding, weeping, pressure drop, downcomer) -- the tray is"
+                         " a " << (geo.valve ? "valve" : "two-pass") << " tray and only the computed efficiency reads it.\n";
+        return;
+    }
     const auto res =
         TrayHydraulics::evaluate(thermo, P, T, x, y, V, L, geo, feedStage, split);
     if (res.stages.empty()) return;

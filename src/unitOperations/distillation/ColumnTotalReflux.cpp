@@ -170,7 +170,7 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     //  Tray geometry, one home: the hydraulics block.
     const bool hasHyd = operDict->found("hydraulics");
     TrayHydraulics::Geometry geo;
-    if (hasHyd) geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
+    if (hasHyd) geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"), operDict->found("efficiency"));
     const scalar A_T = (geo.diameter > 0.0)
                      ? 0.25 * constant::pi * geo.diameter * geo.diameter : 0.0;
     if (hasF && !(A_T > 0.0))
@@ -421,6 +421,7 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
               << "\n  Q_reboiler = " << QR << " kW   Q_condenser = " << QC << " kW\n"
               << "  Overall tray efficiency (Fenske slope over the trays, alpha = "
               << alphaMean << "): " << Eo << "\n";
+    if (computedE) rep << effSpec.note;
     if (computedE && effModel == TrayEfficiency::Model::AIChE)
         rep << "  NOT SEEN by the AIChE correlations: hole area, hole diameter, tray"
                      " spacing; open area acts only through the hydraulics (flood approach"

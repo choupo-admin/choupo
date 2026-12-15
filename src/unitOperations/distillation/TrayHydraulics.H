@@ -177,6 +177,17 @@ public:
         //  9th ed. Eqs. 14-100..14-109, h_d + beta (h_w + h_ow), the aeration
         //  factor beta read from the hole F-factor and the weir load.
         bool   bollesFair    = false;
+        //  C734 S5: a VALVE tray and/or a TWO-PASS tray, accepted ONLY where the computed
+        //  tray efficiency reads the geometry (`readGeometry(hyd, true)`).  The hydraulics
+        //  (flooding, weeping, pressure drop, downcomer) have no correlation for either and
+        //  are NOT RATED; every other reader refuses both, as before.
+        bool   valve         = false;
+        int    passes        = 1;
+        scalar flowPathPerPass  = 0.0;   // Z per pass, m (passes >= 2)
+        scalar activeAreaTotal  = 0.0;   // A_a of the whole tray, m2 (passes >= 2)
+        scalar sideWeirLength   = 0.0;   // m (passes >= 2)
+        scalar centreWeirLength = 0.0;   // m (passes >= 2)
+        bool   notRated() const { return valve || passes > 1; }
     };
 
     // One tray's verdict.
@@ -279,7 +290,9 @@ public:
     static void noteDropped(const LiquidDensity& d, std::string& names,
                             scalar& maxFraction);
 
-    static Geometry readGeometry(const DictPtr& hyd);
+    //  `efficiencyReads` = the caller is the computed tray efficiency (C734 S5): only then are
+    //  `trayType valve` and `passes 2` accepted.
+    static Geometry readGeometry(const DictPtr& hyd, bool efficiencyReads = false);
 
     //  Fair's flood velocity multiplier for an open area below 10 % of the
     //  active area (Perry 9th ed. p. 14-36): 1 at >= 0.10, 0.9 at 0.08,

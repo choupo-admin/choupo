@@ -54,6 +54,8 @@ struct Spec
     std::size_t hk = 1;                 // heavy key (the other component of a binary)
     bool pseudoBinary = false;          // n > 2: one E_MV per tray on the keys' pseudo-binary (C734 S4)
     bool entrainment = false;
+    int  passes = 1;                    // C734 S5: liquid passes (each carries q/passes)
+    std::string note;                   // C734 S5: the valve / two-pass lines of the report ("" = neither)
     TrayEfficiency::Geometry tg;
     TrayEfficiency::Model model = TrayEfficiency::Model::AIChE;
     std::string modelName = "AIChE";
