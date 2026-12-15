@@ -13330,6 +13330,36 @@ print the fugacity of a component of a mixture (BACKLOG C748).  Cases: \code{ref
 water at 450~K have the same $g$ and the same $\varphi$), \code{gibbs01\_water\_gas\_shift}, \code{binary04\_tangent\_plane\_water\_nbutanol}.
 Chapter: \code{tool=gibbs-chemical-potential} of the EduTools Guide.
 
+\subsection{States of a pure fluid: saturation, quality and latent heat}\label{sec:pure-fluid-states}
+
+The equilibrium pressure of one substance is a surface $P = P(T,v)$; its regions of one phase are smooth, its region of two phases is a
+ruled strip, and the projection on the $P$--$T$ plane collapses the strip to the \emph{saturation line} $P = P^{\mathrm{sat}}(T)$, the
+\emph{vapour pressure} against temperature, which runs from the \emph{triple point} (solid, liquid and vapour together) to the
+\emph{critical point}, where the two fluid phases become one and the latent heat falls to zero.  A state inside the strip is fixed by
+the temperature (or the pressure) and the \emph{vapour quality} $x$, the mass fraction of vapour; every specific property $y$ of the
+mixture is the mass-weighted mean of the saturated values, the \emph{lever rule},
+\begin{equation}\label{eq:pfs-lever}
+y = (1 - x)\,y_{\mathrm{f}} + x\,y_{\mathrm{g}}, \qquad x = \frac{y - y_{\mathrm{f}}}{y_{\mathrm{g}} - y_{\mathrm{f}}}.
+\end{equation}
+Along the saturation line the Gibbs energies of the two phases are equal (equation~\eqref{eq:gcp-criterion}), which gives the
+\emph{latent heat} $h_{\mathrm{fg}} = h_{\mathrm{g}} - h_{\mathrm{f}} = T\,(s_{\mathrm{g}} - s_{\mathrm{f}})$, and, since a step along the line
+keeps them equal, $-s_{\mathrm{f}}\,\mathrm{d}T + v_{\mathrm{f}}\,\mathrm{d}P = -s_{\mathrm{g}}\,\mathrm{d}T + v_{\mathrm{g}}\,\mathrm{d}P$, the
+\emph{Clapeyron equation}
+\begin{equation}\label{eq:pfs-clapeyron}
+\frac{\mathrm{d}P^{\mathrm{sat}}}{\mathrm{d}T} = \frac{h_{\mathrm{fg}}}{T\,(v_{\mathrm{g}} - v_{\mathrm{f}})}.
+\end{equation}
+Outside the strip the pair $(T,P)$ names the state again; a vapour at $T > T^{\mathrm{sat}}(P)$ is \emph{superheated} by
+$\Delta T_{\mathrm{sh}} = T - T^{\mathrm{sat}}$, a liquid at $T < T^{\mathrm{sat}}$ is \emph{subcooled} by
+$\Delta T_{\mathrm{sc}} = T^{\mathrm{sat}} - T$.  On the saturation line $(T,P)$ is one condition, so the engine's flash takes the pairs
+$(P,S)$, $(P,H)$, $(P,\text{vapour fraction})$ and $(T,\text{vapour fraction})$ and prices the plateau by the lever rule on the saturated
+legs.  Validity: a pure fluid at equilibrium; the page's numbers are those of water from IAPWS-IF97 (the dome, the flash) and IAPWS-95
+(the pair of states at 450~K); the engine carries two critical temperatures of water (the component record's and the upper end of the
+IF97 saturation window), which the chapter prints from their own runs.  Source: Wagner et al.\ 2000 for IF97 and IAPWS R7-97(2012);
+the Clapeyron equation is a thermodynamic identity.  Engine: \file{src/propertyOps/SteamTables.cpp} (dome and plateau),
+\file{src/propertyOps/FlashSpec.cpp} (the four pairs), \file{src/propertyOps/PurePhaseDiagram.cpp} (the $P$--$T$ diagram).  Cases:
+\code{steam04\_rankine\_dome}, \code{flashSpec01\_wet\_steam\_expansion}, \code{phase01\_water\_full},
+\code{refEoS02\_water\_saturation\_phases}.  Chapter: \code{tool=pure-fluid-states} of the EduTools Guide.
+
 \subsection{Why we need fugacity at all}
 
 The chemical potential of a real gas is not $\mu = \mu^0(T) + RT \ln

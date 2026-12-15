@@ -85,7 +85,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Sensitivity of the vapour pressure to the boiling point",
     body: "A residual \\(r\\) corresponds to a temperature error, and the relation between them follows from the "
-      + "Clapeyron equation.  For a vapour treated as an ideal gas and a liquid volume neglected beside the "
+      + "{@clapeyron-equation|Clapeyron equation}.  For a vapour treated as an ideal gas and a liquid volume neglected beside the "
       + "vapour's, the slope of \\(\\ln P_{\\mathrm{sat}}\\) against \\(T\\) is \\(\\Delta H_{\\mathrm{vap}} / (R T^2)\\) "
       + "(Clapeyron 1834, in the form of Clausius 1850).  Near \\(T_{\\mathrm{b}}\\), a record whose declared "
       + "\\(T_{\\mathrm{b}}\\) differs by \\(\\delta T\\) from the temperature at which its own correlation gives one "
@@ -96,10 +96,10 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\mathrm{d}\ln P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{\Delta H_{\mathrm{vap}}}{R\,T^{2}} \qquad r \approx \frac{\Delta H_{\mathrm{vap}}}{R\,T_{\mathrm{b}}^{2}}\,\delta T`,
     where: [
       { sym: "T", means: "temperature", unit: "K" },
-      { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar enthalpy of vaporisation", unit: "J/mol" },
+      { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar {@latent-heat|enthalpy of vaporisation}", unit: "J/mol" },
       { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
       { sym: "\\delta T", means: "declared T_b minus the temperature at which the correlation gives P_atm", unit: "K" },
-      { sym: "\\Delta V", means: "molar volume of the saturated vapour minus that of the saturated liquid", unit: "m³/mol" },
+      { sym: "\\Delta V", means: "molar volume of the {@saturation|saturated vapour} minus that of the saturated liquid", unit: "m³/mol" },
     ],
     derivation: [
       { step: "Clapeyron equation for the saturated pure liquid, with the molar volume change of vaporisation",

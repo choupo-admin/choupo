@@ -189,7 +189,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "exchanged with the surroundings, the liquid being supplied at \\(T_\\mathrm{as}\\).  It is a "
       + "thermodynamic property of the state.  The energy balance, per kilogram of dry gas, "
       + "between the state \\((T, Y)\\) and the saturated outlet equates the sensible heat given "
-      + "up by the humid gas to the latent heat of the vapour added: the first relation below.  As "
+      + "up by the humid gas to the {@latent-heat|latent heat} of the vapour added: the first relation below.  As "
       + "the engine evaluates it for the state point, \\(T_\\mathrm{as}\\) is the root of that "
       + "relation found by bisection between the dew point and the dry-bulb temperature, with the "
       + "latent heat \\(\\lambda\\) and both heat capacities evaluated at \\(T_\\mathrm{as}\\), and with "
@@ -335,7 +335,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
         unit: "J/kg dry gas" },
       { sym: "G", means: "Mass flow of dry carrier gas in a stream.", unit: "kg dry gas/s" },
     ],
-    note: "The mixing relation is the lever rule: the mixed state divides the segment in the "
+    note: "The mixing relation is the {@lever-rule|lever rule}: the mixed state divides the segment in the "
       + "inverse ratio of the two dry-gas flows.  A convective dryer is two of these paths in "
       + "series: sensible heating of the intake, then adiabatic humidification over the wet solid.",
   },

@@ -287,7 +287,7 @@ C_r = 0 \text{, any arrangement} & \varepsilon = 1 - \exp(-\mathrm{NTU})
     note: "The two lines give the same temperatures when the enthalpy of the package is the "
       + "integral of the heat capacity used to form \\(C\\).  They differ when the heat capacity "
       + "varies between inlet and outlet, when the package applies a pressure correction to a "
-      + "vapour, and when a stream crosses its saturation line.  In the last case the duty is "
+      + "vapour, and when a stream crosses its {@saturation|saturation line}.  In the last case the duty is "
       + "still the sensible one of the inlet phase: it is not the duty of a condenser or of an "
       + "evaporator, and the run announces it, naming the side and the two phases.",
   },
@@ -330,7 +330,7 @@ Q &= U A\, \Delta T_\mathrm{lm}
       + "at constant temperature.  A pure fluid condensing or boiling at constant temperature "
       + "against a single-phase stream satisfies it exactly (\\(C_r = 0\\), "
       + "\\(\\varepsilon = 1 - \\exp(-\\mathrm{NTU})\\)).  It does not hold where the temperature "
-      + "of a stream is not linear in the heat exchanged: a desuperheating or subcooling zone "
+      + "of a stream is not linear in the heat exchanged: a desuperheating or {@subcooling|subcooling} zone "
       + "beside a condensing one, a condensation temperature that glides, strongly varying "
       + "properties; such an exchanger is divided into zones and each is treated alone.  In the "
       + "engine the product \\(UA\\,\\Delta T_\\mathrm{lm}\\) and the duty agree only as far as the "

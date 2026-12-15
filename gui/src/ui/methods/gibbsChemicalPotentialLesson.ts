@@ -232,7 +232,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "reaction advances by an amount \\(\\mathrm{d}\\xi\\): the change of \\(G\\) is the sum of the "
       + "chemical potentials weighted by the stoichiometric numbers \\(\\nu_i\\) (negative for a reactant), "
       + "and its vanishing is the criterion of chemical equilibrium.  The examples below read both on the "
-      + "engine, in the order of this paragraph.  Water on its saturation line has two states at the same \\(T\\) and \\(P\\), a liquid and a "
+      + "engine, in the order of this paragraph.  Water on its {@saturation|saturation line} has two states at the same \\(T\\) and \\(P\\), a liquid and a "
       + "vapour, and their Gibbs energies per unit mass are equal.  The reacting gas of the water-gas shift "
       + "has its species' potentials from the element potentials, and the products' sum equals the "
       + "reactants'.  For a liquid pair the equality is the equality of activities that "

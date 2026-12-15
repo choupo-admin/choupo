@@ -150,8 +150,9 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
+          intro: "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
           children: [
-            { toWrite: "pure-fluid-states", title: "Entry: the P-v-T surface, saturation, quality" },
+            { tool: "pure-fluid-states", label: "Pure fluid states", why: "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water." },
             { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
           ],
         },

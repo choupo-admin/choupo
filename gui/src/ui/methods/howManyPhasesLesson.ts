@@ -114,7 +114,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "available to a feed inside the gap is the common tangent, the straight line that touches "
       + "the curve at two compositions; these are the coexisting liquids (the binodal compositions at "
       + "this \\(T\\)), and they are the same for every feed between them.  The feed sets only the "
-      + "amounts, by the material balance \\(z = \\beta' x' + \\beta'' x''\\) (the lever rule).  "
+      + "amounts, by the material balance \\(z = \\beta' x' + \\beta'' x''\\) (the {@lever-rule|lever rule}).  "
       + "Splitting lowers the Gibbs energy by \\(\\Delta g\\), the height of the curve above the "
       + "common tangent at \\(z\\).  For a feed outside the interval \\([x', x'']\\) the lever rule "
       + "returns a fraction below 0 or above 1: the pair of liquids exists, and that feed is one liquid.",

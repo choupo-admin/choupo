@@ -593,7 +593,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "streets of Manchester; it states no value.  The lower value is the physics.  "
       + "Following turbulent puffs for very long times, Avila and co-authors (The "
       + "onset of turbulence in pipe flow) found that puff decay and puff splitting "
-      + "balance near Re = 2040, and Mukund and Hof (The critical point of the "
+      + "balance near Re = 2040, and Mukund and Hof (The {@critical-point|critical point} of the "
       + "transition to turbulence in pipe flow) that at 2020 every flow they followed "
       + "eventually returned to laminar while at 2060 and above turbulence persisted.  "
       + "The 2300 of the textbooks, and of the engine's band, is a convention and not "

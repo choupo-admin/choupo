@@ -655,7 +655,7 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "Boltzmann distribution.  Two ensembles serve the properties of a process model.  In the Gibbs ensemble "
       + "two boxes at the same temperature exchange volume and molecules, so that at equilibrium the pressures "
       + "and {@chemical-potential|chemical potentials} of the coexisting phases are equal; the densities of the two boxes are the "
-      + "saturated liquid and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
+      + "{@saturation|saturated liquid} and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
       + "1987).  In the grand-canonical ensemble a single box exchanges molecules with a reservoir of fixed "
       + "chemical potential; the mean number of molecules in a pore gives one point of an adsorption isotherm.  "
       + "The acceptance rule of a molecule transfer in the Gibbs ensemble follows from the statistical weight "

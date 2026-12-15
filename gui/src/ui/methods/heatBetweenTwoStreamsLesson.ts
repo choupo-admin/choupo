@@ -65,16 +65,16 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "heat that enters the cold stream: one duty \\(Q\\), written twice.  The balance holds whatever "
       + "happens inside the stream.  A stream that only changes temperature has an enthalpy change "
       + "proportional to its temperature change, the factor being its heat capacity rate \\(C\\).  A pure "
-      + "fluid that condenses or boils at constant pressure exchanges its latent heat at one temperature: "
+      + "fluid that condenses or boils at constant pressure exchanges its {@latent-heat|latent heat} at one temperature: "
       + "its temperature does not change, and its heat capacity rate is infinite.  A stream that is "
-      + "desuperheated, condensed and subcooled is the sum of three such terms.  The balance of each "
+      + "desuperheated, condensed and {@subcooling|subcooled} is the sum of three such terms.  The balance of each "
       + "stream gives its outlet state from the duty, or the duty from its two states; it does not give "
       + "the size of the equipment.",
     formula: String.raw`Q = H_{h,\mathrm{in}} - H_{h,\mathrm{out}} = H_{c,\mathrm{out}} - H_{c,\mathrm{in}}`,
     derivation: [
       { step: "A stream that only changes temperature, with a constant specific heat capacity.",
         eq: String.raw`Q = C_h\,(T_{h,\mathrm{in}} - T_{h,\mathrm{out}}) = C_c\,(T_{c,\mathrm{out}} - T_{c,\mathrm{in}}), \qquad C = m\,c_p` },
-      { step: "A saturated pure vapour condensed to saturated liquid, or a saturated liquid boiled, at "
+      { step: "A saturated pure vapour condensed to {@saturation|saturated liquid}, or a saturated liquid boiled, at "
         + "constant pressure: the temperature is the saturation temperature throughout.",
         eq: String.raw`Q = m\,\lambda` },
     ],

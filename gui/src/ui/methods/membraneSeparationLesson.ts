@@ -190,7 +190,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { sym: "x_i", means: "Mole fraction of \\(i\\) in the feed liquid or gas.", unit: "mol/mol" },
       { sym: "y_i", means: "Mole fraction of \\(i\\) in the permeate.", unit: "mol/mol" },
       { sym: "\\gamma_i", means: "{@activity-coefficient|Activity coefficient} of \\(i\\) in the feed liquid.", unit: "dimensionless" },
-      { sym: "p_i^{\\mathrm{sat}}", means: "Saturation pressure of pure \\(i\\) at the feed temperature.", unit: "Pa" },
+      { sym: "p_i^{\\mathrm{sat}}", means: "{@saturation|Saturation pressure} of pure \\(i\\) at the feed temperature.", unit: "Pa" },
       { sym: "n_\\mathrm{ion}", means: "Molar flow of ion pairs moved from diluate to concentrate.", unit: "mol/s" },
       { sym: "\\xi", means: "Current efficiency: the fraction of the current carried by the ion considered.",
         unit: "dimensionless" },

@@ -406,8 +406,8 @@ export const LC_LIMITS: readonly LessonLimit[] = [
     title: "Vapour phase and pressure",
     body: "An activity-coefficient model describes the liquid.  A phase-equilibrium calculation adds the "
       + "vapour pressures of the pure components and a model of the vapour; the chapter's run declares an "
-      + "ideal-gas vapour, which its three scans leave unused.  At high pressure, or near the critical "
-      + "point of a component, an equation of state for both phases is the appropriate formulation.",
+      + "ideal-gas vapour, which its three scans leave unused.  At high pressure, or near the {@critical-point|critical "
+      + "point} of a component, an equation of state for both phases is the appropriate formulation.",
   },
   {
     id: "other-mixtures",

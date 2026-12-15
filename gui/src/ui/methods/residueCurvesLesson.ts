@@ -131,7 +131,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       { sym: "y_i^{*}", means: "mole fraction of i in the equilibrium vapour" },
       { sym: "T_\\mathrm{b}", means: "the bubble temperature of the liquid at the pressure P", unit: "K" },
       { sym: "\\gamma_i", means: "activity coefficient of i in the liquid, from NRTL at T_b and x" },
-      { sym: "P_i^\\mathrm{sat}", means: "saturation pressure of pure i at T_b, from the component record", unit: "Pa" },
+      { sym: "P_i^\\mathrm{sat}", means: "{@saturation|saturation pressure} of pure i at T_b, from the component record", unit: "Pa" },
       { sym: "P", means: "pressure of the still, set by the pressure control", unit: "bar" },
     ],
     note: "The engine is asked once per grid composition, through one propertyPoint operation that "
@@ -284,7 +284,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
           + "still: the pot of \\(W\\) moles loses \\(\\mathrm{d}W\\) as vapour \\(y^{*}\\), and \\(x\\) is "
           + "the overall composition.  With the warped time \\(\\xi\\) of the first section:",
         eq: String.raw`\frac{\mathrm{d}x_i}{\mathrm{d}\xi} = x_i - y_i^{*}(x)` },
-      { step: "The overall liquid is the lever-rule sum of the two liquids, with \\(\\beta\\) the fraction "
+      { step: "The overall liquid is the {@lever-rule|lever-rule} sum of the two liquids, with \\(\\beta\\) the fraction "
           + "of liquid II; the vapour is the same from either liquid, which is the condition of "
           + "phase equilibrium between the three phases (equal fugacity of every component):",
         eq: String.raw`x_i = (1-\beta)\,x_i^{\mathrm{I}} + \beta\,x_i^{\mathrm{II}}, \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}` },

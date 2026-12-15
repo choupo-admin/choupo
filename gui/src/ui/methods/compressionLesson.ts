@@ -365,7 +365,7 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
     note: "Limits of this treatment: the mean of \\(Z\\) is over the two end states only, and the "
       + "exponent is that of the isentropic path between the same pressures; neither is corrected for "
       + "the curvature of the real path.  Both are as good as the {@equation-of-state|equation of state} of the case, and "
-      + "degrade near the critical point.  The intercoolers are single-phase coolers in this design: a "
+      + "degrade near the {@critical-point|critical point}.  The intercoolers are single-phase coolers in this design: a "
       + "gas that condenses between sections needs a separator at each cooler, which the sheet states "
       + "it has not tested.",
   },

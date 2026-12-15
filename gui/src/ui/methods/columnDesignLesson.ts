@@ -68,7 +68,7 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
       + "the light key, the more volatile of the pair whose separation is wanted, and the "
       + "heavy key, the other. The overall and the light-key balances fix the amount of "
       + "each product: feed, distillate and bottoms lie on one straight line in composition, "
-      + "and the amounts follow the lever rule. Whether the two products are reachable is a "
+      + "and the amounts follow the {@lever-rule|lever rule}. Whether the two products are reachable is a "
       + "property of the mixture. For two components the only barrier is an {@azeotrope|azeotrope}, a "
       + "composition at which the equilibrium vapour has the composition of the liquid "
       + "({@relative-volatility|relative volatility} of one), so a further stage changes nothing: at fixed pressure "
@@ -201,7 +201,7 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
         unit: "dimensionless" },
       { sym: "\\theta", means: "Underwood's root, between one and the light key's volatility.",
         unit: "dimensionless" },
-      { sym: "q", means: "Liquid fraction of the feed (one for a saturated liquid).",
+      { sym: "q", means: "Liquid fraction of the feed (one for a {@saturation|saturated liquid}).",
         unit: "dimensionless" },
       { sym: "X", means: "Gilliland's abscissa, the excess of reflux over the minimum.",
         unit: "dimensionless" },

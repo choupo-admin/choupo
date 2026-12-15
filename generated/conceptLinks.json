@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 81,
-  "linkCount": 589,
-  "chapterCount": 120,
+  "conceptCount": 90,
+  "linkCount": 683,
+  "chapterCount": 122,
   "concepts": [
     {
       "id": "vapour-pressure",
@@ -56,6 +56,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "pure-fluid-states",
           "marks": 1
         },
         {
@@ -1316,6 +1320,10 @@
           "marks": 1
         },
         {
+          "tool": "pure-fluid-states",
+          "marks": 1
+        },
+        {
           "tool": "sle-pair",
           "marks": 1
         },
@@ -1569,7 +1577,522 @@
       "toolLabel": "Gibbs energy and chemical potential",
       "key": "equilibrium-as-the-minimum-of-the-gibbs-energy",
       "title": "Equilibrium as the minimum of the Gibbs energy",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "pure-fluid-states",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "saturation",
+      "name": "Saturation",
+      "terms": [
+        "saturation line",
+        "saturation curve",
+        "saturation pressure",
+        "saturation temperature",
+        "saturated liquid",
+        "saturated vapour",
+        "saturated vapor",
+        "saturated steam"
+      ],
+      "not": [
+        "adiabatic saturation temperature",
+        "adiabatic saturation"
+      ],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "the-saturation-line-vapour-pressure-against-temperature",
+      "title": "The saturation line: vapour pressure against temperature",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "rankine-cycle",
+          "marks": 2
+        },
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "drying-balance",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "entu",
+          "marks": 1
+        },
+        {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "fault-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "case-assembly",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "triple-point",
+      "name": "Triple point",
+      "terms": [
+        "triple point"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "the-saturation-line-vapour-pressure-against-temperature",
+      "title": "The saturation line: vapour pressure against temperature",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "thermometer-trust",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "drying-balance",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "critical-point",
+      "name": "Critical point",
+      "terms": [
+        "critical point"
+      ],
+      "not": [
+        "critical point of the transition",
+        "critical point of the ternary mixture"
+      ],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "the-saturation-line-vapour-pressure-against-temperature",
+      "title": "The saturation line: vapour pressure against temperature",
+      "linkedFrom": [
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "compression",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "vapour-quality",
+      "name": "Vapour quality",
+      "terms": [
+        "vapour quality",
+        "vapor quality",
+        "steam quality",
+        "dryness fraction"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "inside-the-dome-quality-and-the-lever-rule",
+      "title": "Inside the dome: quality and the lever rule",
+      "linkedFrom": [
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "lever-rule",
+      "name": "Lever rule",
+      "terms": [
+        "lever rule"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "inside-the-dome-quality-and-the-lever-rule",
+      "title": "Inside the dome: quality and the lever rule",
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "latent-heat",
+      "name": "Latent heat",
+      "terms": [
+        "latent heat",
+        "heat of vaporisation",
+        "heat of vaporization",
+        "enthalpy of vaporisation",
+        "enthalpy of vaporization"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "latent-heat-and-the-slope-of-the-saturation-line",
+      "title": "Latent heat and the slope of the saturation line",
+      "linkedFrom": [
+        {
+          "tool": "property-origins",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "pure-fluid-states",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "drying-balance",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "process-safety",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "pool-fire",
+          "marks": 1
+        },
+        {
+          "tool": "solvent-mixture",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "clapeyron-equation",
+      "name": "Clapeyron equation",
+      "terms": [
+        "Clapeyron equation",
+        "Clapeyron relation",
+        "Clausius-Clapeyron"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "latent-heat-and-the-slope-of-the-saturation-line",
+      "title": "Latent heat and the slope of the saturation line",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "superheat",
+      "name": "Superheat",
+      "terms": [
+        "superheat",
+        "superheated"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "outside-the-dome-and-which-pair-of-variables-names-a-state",
+      "title": "Outside the dome, and which pair of variables names a state",
+      "linkedFrom": [
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "drying-balance",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "subcooling",
+      "name": "Subcooling",
+      "terms": [
+        "subcooling",
+        "subcooled"
+      ],
+      "not": [],
+      "tool": "pure-fluid-states",
+      "toolLabel": "States of a pure fluid",
+      "key": "outside-the-dome-and-which-pair-of-variables-names-a-state",
+      "title": "Outside the dome, and which pair of variables names a state",
+      "linkedFrom": [
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "drying-balance",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "entu",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "degrees-of-freedom",
@@ -3587,6 +4110,14 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "saturation",
+          "in": "State and its variables"
+        },
+        {
+          "concept": "triple-point",
+          "in": "Energy balance of a steady flow device: enthalpy"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Where the subject divides"
         },
@@ -3606,8 +4137,24 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "superheat",
+          "in": "The plant in four devices"
+        },
+        {
+          "concept": "saturation",
+          "in": "The plant in four devices"
+        },
+        {
           "concept": "steady-state",
           "in": "Why heat must be rejected"
+        },
+        {
+          "concept": "saturation",
+          "in": "The cycle on the temperature-entropy diagram"
+        },
+        {
+          "concept": "vapour-quality",
+          "in": "The exhaust: quality and moisture"
         }
       ]
     },
@@ -3634,6 +4181,10 @@
         {
           "concept": "time-constant",
           "in": "Thermal contact and equilibrium"
+        },
+        {
+          "concept": "saturation",
+          "in": "Temperature in the engine"
         }
       ]
     },
@@ -3649,6 +4200,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Realisation of ITS-90"
+        },
+        {
+          "concept": "triple-point",
+          "in": "Realisation of ITS-90"
         }
       ]
     },
@@ -3657,6 +4212,10 @@
       "label": "Origin of property data (measurement, correlation, Joback)",
       "homes": 2,
       "marks": [
+        {
+          "concept": "latent-heat",
+          "in": "Measured, correlated and estimated values"
+        },
         {
           "concept": "equation-of-state",
           "in": "Correlated values: vapour pressure and the acentric factor"
@@ -3712,6 +4271,10 @@
           "in": "Coexistence and adsorption by molecular simulation"
         },
         {
+          "concept": "saturation",
+          "in": "Coexistence and adsorption by molecular simulation"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Coexistence and adsorption by molecular simulation"
         },
@@ -3744,6 +4307,18 @@
         {
           "concept": "vapour-pressure",
           "in": "Normal boiling point and the vapour-pressure record"
+        },
+        {
+          "concept": "clapeyron-equation",
+          "in": "Sensitivity of the vapour pressure to the boiling point"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Sensitivity of the vapour pressure to the boiling point"
+        },
+        {
+          "concept": "saturation",
+          "in": "Sensitivity of the vapour pressure to the boiling point"
         },
         {
           "concept": "poynting-factor",
@@ -3856,6 +4431,14 @@
         },
         {
           "concept": "equation-of-state",
+          "in": "Two ways to write the fugacity of the liquid"
+        },
+        {
+          "concept": "saturation",
+          "in": "Two ways to write the fugacity of the liquid"
+        },
+        {
+          "concept": "critical-point",
           "in": "Two ways to write the fugacity of the liquid"
         },
         {
@@ -4008,6 +4591,10 @@
           "in": "Choice of model"
         },
         {
+          "concept": "critical-point",
+          "in": "Vapour phase and pressure"
+        },
+        {
           "concept": "pitzer-equations",
           "in": "Electrolytes, associating vapours and polymers"
         }
@@ -4105,6 +4692,14 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "saturation",
+          "in": "Enthalpy-concentration diagram"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Saturated-liquid and saturated-vapour enthalpy"
+        },
+        {
           "concept": "component-balance",
           "in": "Saturated-liquid and saturated-vapour enthalpy"
         },
@@ -4115,6 +4710,10 @@
         {
           "concept": "composition-pinch",
           "in": "Minimum reflux and total reflux"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "Constant molar overflow"
         }
       ]
     },
@@ -4201,6 +4800,10 @@
         {
           "concept": "pitzer-equations",
           "in": "Anchors and status of the numbers"
+        },
+        {
+          "concept": "saturation",
+          "in": "Declared feed state"
         }
       ]
     },
@@ -4241,6 +4844,10 @@
           "in": "Flash balance and operating line"
         },
         {
+          "concept": "lever-rule",
+          "in": "Vapour fraction"
+        },
+        {
           "concept": "fugacity",
           "in": "K-values"
         },
@@ -4259,6 +4866,14 @@
         {
           "concept": "raoult-law",
           "in": "K-values"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Rachford-Rice equation"
+        },
+        {
+          "concept": "superheat",
+          "in": "Rachford-Rice equation"
         },
         {
           "concept": "newton-method",
@@ -4291,6 +4906,10 @@
           "in": "Open systems: what a mole of a component adds"
         },
         {
+          "concept": "saturation",
+          "in": "Equilibrium as the minimum of the Gibbs energy"
+        },
+        {
           "concept": "fugacity",
           "in": "The chemical potential on a pressure scale and on a composition scale"
         },
@@ -4301,6 +4920,29 @@
         {
           "concept": "equation-of-state",
           "in": "The engine does not print the fugacity of a component of a mixture"
+        }
+      ]
+    },
+    {
+      "tool": "pure-fluid-states",
+      "label": "States of a pure fluid",
+      "homes": 9,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "The saturation line: vapour pressure against temperature"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "The saturation line: vapour pressure against temperature"
+        },
+        {
+          "concept": "equilibrium-criterion",
+          "in": "Latent heat and the slope of the saturation line"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Latent heat and the slope of the saturation line"
         }
       ]
     },
@@ -4320,6 +4962,18 @@
         {
           "concept": "bubble-point",
           "in": "Reflux and the condenser"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Reflux and the condenser"
+        },
+        {
+          "concept": "saturation",
+          "in": "Energy balance of the column"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Energy balance of the column"
         },
         {
           "concept": "operating-line",
@@ -4443,6 +5097,10 @@
         {
           "concept": "activity-coefficient",
           "in": "Saturation condition of a solid in a liquid"
+        },
+        {
+          "concept": "triple-point",
+          "in": "Gibbs energy of fusion"
         },
         {
           "concept": "nrtl",
@@ -4594,8 +5252,24 @@
           "in": "Equilibrium curve"
         },
         {
+          "concept": "latent-heat",
+          "in": "Constant molar overflow"
+        },
+        {
           "concept": "operating-line",
           "in": "Rectifying and stripping operating lines"
+        },
+        {
+          "concept": "saturation",
+          "in": "q-line and feed condition"
+        },
+        {
+          "concept": "subcooling",
+          "in": "q-line and feed condition"
+        },
+        {
+          "concept": "superheat",
+          "in": "q-line and feed condition"
         },
         {
           "concept": "dew-point",
@@ -4647,6 +5321,22 @@
         {
           "concept": "component-balance",
           "in": "Distribution of the non-key components"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Minimum reflux ratio: the Underwood equations"
+        },
+        {
+          "concept": "superheat",
+          "in": "Minimum reflux ratio: the Underwood equations"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Minimum reflux ratio: the Underwood equations"
+        },
+        {
+          "concept": "saturation",
+          "in": "Product temperatures and duties"
         },
         {
           "concept": "dew-point",
@@ -4723,11 +5413,31 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "latent-heat",
+          "in": "Heat requirement"
+        },
+        {
           "concept": "wet-bulb-temperature",
           "in": "Heat requirement"
         },
         {
+          "concept": "saturation",
+          "in": "Heat requirement"
+        },
+        {
+          "concept": "superheat",
+          "in": "Heat requirement"
+        },
+        {
           "concept": "steady-state",
+          "in": "Vapour into a condenser under vacuum"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Vapour into a condenser under vacuum"
+        },
+        {
+          "concept": "triple-point",
           "in": "Vapour into a condenser under vacuum"
         }
       ]
@@ -4746,6 +5456,10 @@
           "in": "Equilibrium moisture content and the sorption isotherm"
         },
         {
+          "concept": "saturation",
+          "in": "Equilibrium moisture content and the sorption isotherm"
+        },
+        {
           "concept": "time-constant",
           "in": "Free moisture"
         },
@@ -4755,6 +5469,10 @@
         },
         {
           "concept": "lewis-number",
+          "in": "Gas humidity and the constant drying rate"
+        },
+        {
+          "concept": "latent-heat",
           "in": "Gas humidity and the constant drying rate"
         }
       ]
@@ -4777,6 +5495,10 @@
           "in": "Saturation and relative humidity"
         },
         {
+          "concept": "latent-heat",
+          "in": "Adiabatic saturation temperature"
+        },
+        {
           "concept": "chilton-colburn-analogy",
           "in": "Wet-bulb temperature"
         },
@@ -4791,6 +5513,10 @@
         {
           "concept": "thermal-diffusivity",
           "in": "Wet-bulb temperature"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "Processes on the chart"
         }
       ]
     },
@@ -4931,7 +5657,23 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "latent-heat",
+          "in": "Steam"
+        },
+        {
+          "concept": "saturation",
+          "in": "Steam"
+        },
+        {
           "concept": "vapour-pressure",
+          "in": "Steam"
+        },
+        {
+          "concept": "triple-point",
+          "in": "Steam"
+        },
+        {
+          "concept": "critical-point",
           "in": "Steam"
         },
         {
@@ -4973,6 +5715,18 @@
           "in": "Energy balance of each stream"
         },
         {
+          "concept": "latent-heat",
+          "in": "Energy balance of each stream"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Energy balance of each stream"
+        },
+        {
+          "concept": "saturation",
+          "in": "Energy balance of each stream"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Integrated forms: log-mean difference and effectiveness"
         }
@@ -4986,6 +5740,14 @@
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Number of transfer units"
+        },
+        {
+          "concept": "saturation",
+          "in": "Outlet temperatures"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Log-mean temperature difference"
         }
       ]
     },
@@ -5011,6 +5773,10 @@
           "in": "Net positive suction head"
         },
         {
+          "concept": "saturation",
+          "in": "Net positive suction head"
+        },
+        {
           "concept": "raoult-law",
           "in": "NPSH is computed for the pump on a declared curve only."
         }
@@ -5030,6 +5796,10 @@
           "in": "Real-gas effects"
         },
         {
+          "concept": "critical-point",
+          "in": "Real-gas effects"
+        },
+        {
           "concept": "lagrange-multiplier",
           "in": "Staging with intercooling and the optimum ratio per section"
         }
@@ -5045,12 +5815,20 @@
           "in": "Heat-sensitive materials"
         },
         {
+          "concept": "triple-point",
+          "in": "Classification of dryers"
+        },
+        {
           "concept": "lewis-number",
           "in": "Balances along the dryer, as the engine solves them"
         },
         {
           "concept": "mass-transfer-coefficient",
           "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Energy consumption"
         },
         {
           "concept": "log-mean-difference",
@@ -5063,6 +5841,10 @@
       "label": "fault-diagnosis",
       "homes": 0,
       "marks": [
+        {
+          "concept": "saturation",
+          "in": "Controller sensing its own effect"
+        },
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Heat exchanger: fouling and thermometer shift"
@@ -5246,6 +6028,10 @@
         {
           "concept": "thermal-diffusivity",
           "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Critical Reynolds numbers: Reynolds' experiments and later measurements"
         }
       ]
     },
@@ -5295,6 +6081,18 @@
           "in": "Letdown case and pressure profile"
         },
         {
+          "concept": "saturation",
+          "in": "Isenthalpic expansion"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "Isenthalpic expansion"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Flashing of a liquid and the vapour fraction at the outlet"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Volumetric flow and line velocity at the outlet"
         },
@@ -5323,6 +6121,10 @@
         },
         {
           "concept": "mass-transfer-coefficient",
+          "in": "Wet-bulb temperature of the inlet air"
+        },
+        {
+          "concept": "latent-heat",
           "in": "Wet-bulb temperature of the inlet air"
         },
         {
@@ -5404,6 +6206,10 @@
           "in": "Equilibrium vapour and bubble temperature"
         },
         {
+          "concept": "saturation",
+          "in": "Equilibrium vapour and bubble temperature"
+        },
+        {
           "concept": "azeotrope",
           "in": "Singular points"
         },
@@ -5420,6 +6226,10 @@
           "in": "Single-liquid assumption"
         },
         {
+          "concept": "lever-rule",
+          "in": "Heterogeneous map: boiling with two liquids"
+        },
+        {
           "concept": "degrees-of-freedom",
           "in": "Heterogeneous map: boiling with two liquids"
         }
@@ -5430,6 +6240,10 @@
       "label": "column-design",
       "homes": 0,
       "marks": [
+        {
+          "concept": "lever-rule",
+          "in": "Feasible products and the material balance"
+        },
         {
           "concept": "azeotrope",
           "in": "Feasible products and the material balance"
@@ -5463,6 +6277,10 @@
           "in": "Minimum reflux and minimum stages by the shortcut"
         },
         {
+          "concept": "saturation",
+          "in": "Minimum reflux and minimum stages by the shortcut"
+        },
+        {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Column pressure and the condenser coolant"
         },
@@ -5484,6 +6302,18 @@
         {
           "concept": "component-balance",
           "in": "Optimum feed stage on the McCabe-Thiele diagram"
+        },
+        {
+          "concept": "saturation",
+          "in": "Feed condition and the q-line"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Feed condition and the q-line"
+        },
+        {
+          "concept": "superheat",
+          "in": "Feed condition and the q-line"
         },
         {
           "concept": "bubble-point",
@@ -5530,6 +6360,10 @@
         },
         {
           "concept": "degrees-of-freedom",
+          "in": "Network material balance"
+        },
+        {
+          "concept": "lever-rule",
           "in": "Network material balance"
         },
         {
@@ -5665,6 +6499,10 @@
           "in": "Equilibrium by Gibbs-energy minimisation"
         },
         {
+          "concept": "saturation",
+          "in": "Temperature approach"
+        },
+        {
           "concept": "partial-molar-property",
           "in": "Temperature approach"
         },
@@ -5687,6 +6525,10 @@
       "label": "Reaction enthalpy and temperature",
       "homes": 1,
       "marks": [
+        {
+          "concept": "latent-heat",
+          "in": "Kirchhoff's relation"
+        },
         {
           "concept": "gibbs-energy",
           "in": "Kirchhoff's relation"
@@ -5909,7 +6751,15 @@
           "in": "Four dryers and their limits"
         },
         {
+          "concept": "saturation",
+          "in": "Four dryers and their limits"
+        },
+        {
           "concept": "lewis-number",
+          "in": "Air-limited operation"
+        },
+        {
+          "concept": "latent-heat",
           "in": "Air-limited operation"
         },
         {
@@ -5928,11 +6778,19 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "latent-heat",
+          "in": "Constant-rate period"
+        },
+        {
           "concept": "wet-bulb-temperature",
           "in": "Constant-rate period"
         },
         {
           "concept": "lewis-number",
+          "in": "Constant-rate period"
+        },
+        {
+          "concept": "saturation",
           "in": "Constant-rate period"
         },
         {
@@ -6144,6 +7002,10 @@
           "in": "Flux, permeance and driving force"
         },
         {
+          "concept": "saturation",
+          "in": "Flux, permeance and driving force"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Concentration polarisation: the wall is not the bulk"
         },
@@ -6189,6 +7051,10 @@
           "in": "Lever rule and the mixing point"
         },
         {
+          "concept": "lever-rule",
+          "in": "Lever rule and the mixing point"
+        },
+        {
           "concept": "newton-method",
           "in": "Binodal curve and tie lines"
         },
@@ -6203,6 +7069,10 @@
         {
           "concept": "unifac",
           "in": "Binodal curve and tie lines"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Plait point"
         },
         {
           "concept": "operating-line",
@@ -6510,6 +7380,10 @@
         {
           "concept": "degrees-of-freedom",
           "in": "Topology and state of a stream"
+        },
+        {
+          "concept": "saturation",
+          "in": "Topology and state of a stream"
         }
       ]
     },
@@ -6554,6 +7428,10 @@
           "in": "Technical limit and T_D24"
         },
         {
+          "concept": "latent-heat",
+          "in": "Test reaction and reactor model"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Test reaction and reactor model"
         },
@@ -6577,8 +7455,27 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "latent-heat",
+          "in": "External fire"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Liquid valve"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Ratio of specific heats"
+        }
+      ]
+    },
+    {
+      "tool": "pool-fire",
+      "label": "pool-fire",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "latent-heat",
+          "in": "Heat of combustion from formation enthalpies"
         }
       ]
     },
@@ -6626,6 +7523,10 @@
       "label": "solvent-mixture",
       "homes": 0,
       "marks": [
+        {
+          "concept": "latent-heat",
+          "in": "Hansen solubility parameters"
+        },
         {
           "concept": "tangent-plane-distance",
           "in": "Phase check of the blend"
@@ -6726,6 +7627,10 @@
           "in": "Gibbs energy of mixing"
         },
         {
+          "concept": "lever-rule",
+          "in": "Common tangent and the lever rule"
+        },
+        {
           "concept": "gibbs-duhem",
           "in": "Common tangent and the lever rule"
         },
@@ -6757,6 +7662,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "critical-point",
+          "in": "Spinodals"
+        },
+        {
           "concept": "gibbs-energy",
           "in": "Spinodals"
         },
@@ -6770,6 +7679,10 @@
         },
         {
           "concept": "vapour-pressure",
+          "in": "Saturation pressure of the equation of state"
+        },
+        {
+          "concept": "saturation",
           "in": "Saturation pressure of the equation of state"
         }
       ]

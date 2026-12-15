@@ -187,7 +187,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
     title: "Constant-rate period",
     body: "While liquid moisture covers the surface, the flux is that of evaporation from a free "
       + "liquid surface and does not depend on the solid.  The surface takes the temperature at which "
-      + "the heat arriving from the gas equals the latent heat leaving with the vapour, the {@wet-bulb-temperature|wet-bulb "
+      + "the heat arriving from the gas equals the {@latent-heat|latent heat} leaving with the vapour, the {@wet-bulb-temperature|wet-bulb "
       + "temperature} \\(T_\\mathrm{wb}\\), below the gas temperature \\(T\\); a heat-sensitive material "
       + "therefore stays cool through this period, whatever the gas temperature.  The engine finds "
       + "\\(T_\\mathrm{wb}\\) from the first relation below by bisection between 273.65 K and \\(T\\), to "
@@ -196,7 +196,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
       + "latent heat at \\(T_\\mathrm{wb}\\).  The psychrometric wet bulb of the Psychrometrics chapter "
       + "multiplies the right-hand side by \\(\\mathrm{Le}^{2/3}\\); the two coincide closely for water "
       + "in air and differ for other pairs.  The saturation humidity is Dalton's relation on the "
-      + "saturation pressure of the thermodynamic package, third line.  The flux is then formed on the "
+      + "{@saturation|saturation pressure} of the thermodynamic package, third line.  The flux is then formed on the "
       + "mass-transfer side alone, second line, with a gas-{@mass-transfer-coefficient|film coefficient} \\(k_Y\\) that is declared "
       + "sample and equipment data: no correlation in gas velocity or geometry is evaluated, so the "
       + "controls move \\(T_\\mathrm{wb}\\) and the driving force and leave \\(k_Y\\) as the case declares "

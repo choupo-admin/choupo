@@ -443,6 +443,7 @@
         "what-is-entropy",
         "thermo-experiments",
         "gibbs-chemical-potential",
+        "pure-fluid-states",
         "rankine-cycle",
         "two-roots",
         "pcsaft-theory",
@@ -713,6 +714,26 @@
           "label": "Gibbs energy",
           "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
           "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+        }
+      ]
+    },
+    {
+      "id": "pure-fluids-cycles",
+      "title": "Pure substances and cycles",
+      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
+      "href": "/app/?workspace=methods&family=pure-fluids-cycles",
+      "steps": [
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
+        },
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
         }
       ]
     },
@@ -1639,8 +1660,8 @@
       ]
     }
   ],
-  "liveTools": 142,
-  "registryTools": 142,
+  "liveTools": 143,
+  "registryTools": 143,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2022,6 +2043,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+    },
+    {
+      "id": "pure-fluid-states",
+      "label": "States of a pure fluid",
+      "blurb": "Saturation line, quality, lever rule and latent heat of water.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "How one substance divides the pressure-temperature plane into solid, liquid and vapour; the saturation line from the triple point to the critical point (vapour pressure against temperature); the vapour quality and the lever rule inside the dome, checked on the exhaust of an expansion; the latent heat as the temperature times the entropy difference and the Clapeyron slope of the line, checked on the engine's table; superheat and subcooling at the boiler pressure; and the four pairs of variables that fix a state on the plateau, read on a flash; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=pure-fluid-states"
     },
     {
       "id": "column-system",

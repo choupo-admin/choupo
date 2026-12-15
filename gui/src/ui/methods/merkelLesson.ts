@@ -142,7 +142,7 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
       + "temperature to a width of 1e-7 K.  The humid heat is taken at the inlet humidity "
       + "\\(Y_\\mathrm{in}\\), with the heat capacities of the dry gas and of the vapour evaluated "
       + "once, at the mean of the two inlet temperatures of the tower (air and hot water); the "
-      + "latent heat is evaluated at \\(T_\\mathrm{wb,in}\\).  Air at or below 273.65 K is outside "
+      + "{@latent-heat|latent heat} is evaluated at \\(T_\\mathrm{wb,in}\\).  Air at or below 273.65 K is outside "
       + "the relation and stops the run.  \\(T_\\mathrm{wb,in}\\) is a property of the entering air "
       + "alone: it depends on its dry-bulb temperature, its humidity and the total pressure, and not "
       + "on the tower.  It is the lower limit of the cold-water temperature.  A design specification "

@@ -142,7 +142,7 @@ Z &= \frac{P\,v}{R\,T},\qquad A = \frac{a\,P}{(R\,T)^{2}},\qquad B = \frac{b\,P}
       + "(CubicEoS.cpp, pickRoot): with the reduced volume \\(u = v/b\\) and the reduced "
       + "attraction \\(\\beta = a/(bRT)\\), zero slope reads \\(\\beta = h(u)\\). The function "
       + "\\(h\\) has one minimum on \\(u > 1\\), at \\((u_{c}, \\beta_{c})\\), which is the "
-      + "critical point of the cubic. For \\(\\beta \\le \\beta_{c}\\) the isotherm is "
+      + "{@critical-point|critical point} of the cubic. For \\(\\beta \\le \\beta_{c}\\) the isotherm is "
       + "monotone. For \\(\\beta > \\beta_{c}\\) the line of constant \\(\\beta\\) cuts \\(h\\) "
       + "at two reduced volumes \\(u_{L} < u_{c} < u_{V}\\), the liquid and vapour spinodals; "
       + "the engine finds the minimum by a golden-section search and each spinodal by "
@@ -213,7 +213,7 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
         unit: "dimensionless" },
       { sym: "P^{\\mathrm{sat}}", means: "The saturation (vapour) pressure the "
           + "equation of state predicts at this temperature.", unit: "Pa" },
-      { sym: "v_{L}", means: "Molar volume of the saturated liquid: the smallest "
+      { sym: "v_{L}", means: "Molar volume of the {@saturation|saturated liquid}: the smallest "
           + "root at the saturation pressure.", unit: "m3/mol" },
       { sym: "v_{V}", means: "Molar volume of the saturated vapour: the largest "
           + "root at the saturation pressure.", unit: "m3/mol" },

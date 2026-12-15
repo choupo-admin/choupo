@@ -359,7 +359,7 @@ export function parseCsv(text: string): Table {
 }
 const num = (v: string | undefined): number => (v === undefined || v.trim() === "" ? NaN : Number(v));
 
-function csvOf(r: RunResult | null | undefined, name: string): Table | null {
+export function csvOf(r: RunResult | null | undefined, name: string): Table | null {
   const f = r?.csvFiles;
   const key = f && Object.keys(f).find((k) => k === name || k.endsWith("/" + name));
   return key !== undefined ? parseCsv(f![key]!) : null;

@@ -136,7 +136,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
     formula: String.raw`-\frac{\Delta G_\mathrm{fus}(T)}{R\,T} = -\frac{\Delta H_\mathrm{fus}}{R}\left(\frac{1}{T}-\frac{1}{T_\mathrm{fus}}\right) + \frac{\Delta C_p}{R}\left(\frac{T_\mathrm{fus}}{T}-1+\ln\frac{T}{T_\mathrm{fus}}\right)`,
     where: [
       { sym: "\\Delta H_\\mathrm{fus}", means: "The molar enthalpy of fusion of the crystal, measured at its melting point.", unit: "J/mol" },
-      { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its triple point; the difference is a few millikelvin).", unit: "K" },
+      { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its {@triple-point|triple point}; the difference is a few millikelvin).", unit: "K" },
       { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol·K)" },
       { sym: "\\Delta H", means: "The enthalpy of melting at T (liquid minus crystal), along the path of the derivation.", unit: "J/mol" },
       { sym: "\\Delta S", means: "The entropy of melting at T, along the same path.", unit: "J/(mol·K)" },

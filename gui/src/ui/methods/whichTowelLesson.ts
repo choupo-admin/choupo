@@ -138,7 +138,7 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)(1 - K a_w + C\, K a_w)} \q
       { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.",
         unit: "dimensionless" },
       { sym: "p_v", means: "Partial pressure of the vapour in the gas.", unit: "Pa" },
-      { sym: "P_\\mathrm{sat}", means: "Saturation pressure of the pure moisture at the temperature "
+      { sym: "P_\\mathrm{sat}", means: "{@saturation|Saturation pressure} of the pure moisture at the temperature "
         + "in brackets, from the property package.", unit: "Pa" },
       { sym: "T", means: "Temperature of the gas (dry bulb).", unit: "K" },
       { sym: "Y", means: "Humidity ratio of the gas: mass of vapour per unit mass of dry carrier gas.",
@@ -209,7 +209,7 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
       + "temperature as the {@wet-bulb-temperature|wet-bulb temperature} \\(T_\\mathrm{wb}\\) of the declared gas and finds it by "
       + "bisection on the adiabatic-saturation balance below, with the {@lewis-number|Lewis number} taken as 1, the "
       + "humid heat evaluated at the gas temperature and at the humidity ratio of the entering gas, and "
-      + "the latent heat at \\(T_\\mathrm{wb}\\).  The general wet-bulb relation is a balance of rates in "
+      + "the {@latent-heat|latent heat} at \\(T_\\mathrm{wb}\\).  The general wet-bulb relation is a balance of rates in "
       + "which the ratio \\(h_c/k_Y\\) of the heat- and mass-transfer coefficients stands in the place of "
       + "the humid heat; the two coincide for a Lewis number of 1 (chapter Psychrometrics, Wet-bulb "
       + "temperature).  \\(k_Y\\) is declared by the case: it belongs to the equipment and to the gas "
