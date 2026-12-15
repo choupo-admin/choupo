@@ -5,9 +5,8 @@
   aceticAcid-water (data/standards/parameters/Henry).  And the Fuller diffusion volume the gas binary
   diffusivity needs, summed from the Fuller et al. (1969) atomic increments
   C 15.9, H 2.31, O 6.11 (Poling, Prausnitz and O'Connell, The Properties of
-  Gases and Liquids, 5th ed. (2001), Table 11-1): 2C+4H+2O = 53.26.  The increments
-  were NOT read on the page image in this slice (C715 R1b): verify before the
-  case is cited.
+  Gases and Liquids, 5th ed. (2001), Table 11-1, p. 11.11): 2C+4H+2O = 53.26.  The increments
+  were read on the page image (PDF page 645), 2026-12-15.
 \*---------------------------------------------------------------------------*/
 overlayOf        aceticAcid;
 variationReason  "role solute: dilute in water, transferred on the catalogue Henry pair aceticAcid-water (the catalogue record is a pure liquid with no role) and the Fuller diffusion volume summed from the atomic increments";
