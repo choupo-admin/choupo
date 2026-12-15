@@ -81,6 +81,7 @@ import { Anchor, Box, Text, Title } from "@mantine/core";
 
 import { renderTex, splitInlineTex } from "./lessonTex.js";
 import { chapterSlug } from "./chapters.js";
+import { ConceptLink, jumpWithReturn } from "./ConceptLink.js";
 import { lessonReferences } from "./lessonReferences.js";
 import { openMethodToolAt, type MethodToolId } from "./registry.js";
 
@@ -213,8 +214,10 @@ export function TexText({ text }: { text: string }): JSX.Element {
     <>
       {splitInlineTex(text).map((p, i) => (p.math
         ? <Tex key={i} src={p.s} mode="inline" />
-        // C719 S1: a concept mark is drawn as its shown text, no link yet.
-        : <span key={i}>{p.concept && p.s === "" ? p.concept.replace(/-/g, " ") : p.s}</span>))}
+        // C719 S2: a concept mark is a link to the section that explains it.
+        : p.concept
+          ? <ConceptLink key={i} id={p.concept}>{p.s === "" ? undefined : p.s}</ConceptLink>
+          : <span key={i}>{p.s}</span>))}
     </>
   );
 }
@@ -307,7 +310,7 @@ export function LessonStepView(
                 e.preventDefault();
                 const lt = step.leadsTo;
                 // AT the step it names (DEV.md 4c C113), not at the top.
-                if (lt) openMethodToolAt(lt.tool, chapterSlug(lt.stepTitle));
+                if (lt) jumpWithReturn(e.currentTarget as HTMLElement, lt.tool, chapterSlug(lt.stepTitle));
               }}>
               {step.leadsTo.toolLabel} — “{step.leadsTo.stepTitle}”
             </Text>

@@ -174,7 +174,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "batch-adsorption",
       toolLabel: "Batch",
-      stepTitle: "Dose of adsorbent",
+      stepTitle: "Adsorbent dose for a specified removal",
       body: "The chapter Batch takes the line and the isotherm of the stirred tank to the dose, the number of "
         + "stages and the time of uptake.",
     },

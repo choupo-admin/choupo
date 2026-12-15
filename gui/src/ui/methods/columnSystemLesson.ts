@@ -202,7 +202,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "mccabe",
       toolLabel: "McCabe-Thiele",
-      stepTitle: "Operating lines",
+      stepTitle: "Rectifying and stripping operating lines",
       body: "The chapter McCabe-Thiele draws the two operating lines of a binary column with the equilibrium "
         + "curve and steps off the stages between them; the line of this step is its rectifying line.",
     },

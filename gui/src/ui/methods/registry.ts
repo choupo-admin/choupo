@@ -2668,14 +2668,79 @@ export function setMethodChapterInUrl(key: string | null): void {
   } catch { /* opaque URL / blocked history */ }
 }
 
-/** Open a tool AT a chapter (the Find, a deep link, a "continue to"). */
+/** Open a tool AT a chapter (the Find, a deep link, a "continue to").  A new
+ *  reading: the return stack of the concept links is cleared. */
 export function openMethodToolAt(id: MethodToolId, chapterKey: string | null): void {
-  setActiveMethodTool(id);
+  returnStack = [];
+  openKeepingReturn(id, chapterKey);
+}
+
+function openKeepingReturn(id: MethodToolId, chapterKey: string | null): void {
+  activate(id);
   if (chapterKey) {
     chapterRequest = { tool: id, key: chapterKey, seq: ++chapterSeq };
     setMethodChapterInUrl(chapterKey);
     for (const fn of listeners) fn();
   }
+}
+
+// ---- The return stack of the concept links (C719 S2) -----------------------
+// A jump from a concept link (or a "continue to") remembers where it left: the
+// tool, the chapter in view and the scroll offsets, so the destination page can
+// offer one line "Back to ...".  Module state beside `chapterRequest`, capped at
+// eight; cleared by anything that is a NEW reading (the menu, the home, the
+// Find: every path through `setActiveMethodTool` / `openMethodToolAt`).
+// The browser's Back button is NOT wired (slice S6; design D3.4).
+
+export interface MethodReturn {
+  readonly tool: MethodToolId;
+  readonly toolLabel: string;
+  /** The chapter key in view at the origin, or null (top of the page). */
+  readonly key: string | null;
+  readonly title: string;
+  /** Scroll offset of the page's scroller, and where to find it again: child indices from the page root. */
+  readonly scrollTop: number;
+  readonly scrollerPath: readonly number[];
+}
+
+export const RETURN_STACK_CAP = 8;
+let returnStack: MethodReturn[] = [];
+
+/** Jump to a section and remember the origin. */
+export function openMethodToolWithReturn(
+  origin: MethodReturn, id: MethodToolId, chapterKey: string | null,
+): void {
+  returnStack = [...returnStack, origin].slice(-RETURN_STACK_CAP);
+  openKeepingReturn(id, chapterKey);
+  for (const fn of listeners) fn();
+}
+
+/** The origin the "Back to ..." line leads to, or null. */
+export function getMethodReturn(): MethodReturn | null {
+  return returnStack.length ? returnStack[returnStack.length - 1]! : null;
+}
+
+/** Take the top origin off and reopen its tool (no chapter request: the
+ *  caller restores the scroll offset itself).  Returns it, or null. */
+export function popMethodReturn(): MethodReturn | null {
+  const r = returnStack[returnStack.length - 1];
+  if (!r) return null;
+  returnStack = returnStack.slice(0, -1);
+  activate(r.tool);
+  chapterRequest = null;
+  setMethodChapterInUrl(r.key);
+  for (const fn of listeners) fn();
+  return r;
+}
+
+export function clearMethodReturns(): void {
+  if (!returnStack.length) return;
+  returnStack = [];
+  for (const fn of listeners) fn();
+}
+
+export function useMethodReturn(): MethodReturn | null {
+  return useSyncExternalStore(subscribe, getMethodReturn, getMethodReturn);
 }
 
 /** The pending chapter request as React state. */
@@ -2698,6 +2763,11 @@ function subscribe(fn: () => void): () => void {
  *  legacy `?explore=mccabe` param is dropped on the way (it would otherwise
  *  out-vote `tool=` on the next boot). */
 export function setActiveMethodTool(id: MethodToolId | null): void {
+  returnStack = [];
+  activate(id);
+}
+
+function activate(id: MethodToolId | null): void {
   activeTool = id;
   // A plain tool switch carries no chapter: a pending request for another
   // tool is dropped, and so is a `&step=` that described the previous page.

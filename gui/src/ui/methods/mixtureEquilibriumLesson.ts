@@ -208,7 +208,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "how-many-phases",
       toolLabel: "How many phases",
-      stepTitle: "The tangent plane",
+      stepTitle: "Tangent-plane distance",
       body: "The chapter How many phases takes the convexity condition of this section to the tangent-plane test "
         + "and the construction of the two liquids.",
     },

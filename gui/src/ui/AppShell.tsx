@@ -344,7 +344,8 @@ export function AppShell() {
   // It booted the store from its stash (state/store.ts bootCase) and refuses
   // honestly when the stash is gone.
   if (typeof window !== "undefined"
-      && new URLSearchParams(window.location.search).has("step")) {
+      && new URLSearchParams(window.location.search).has("step")
+      && new URLSearchParams(window.location.search).has("id")) {
     return (
       <Suspense fallback={<Box style={{ padding: 16 }}>Loading...</Box>}>
         <StepTab />

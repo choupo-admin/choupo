@@ -193,7 +193,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "kremser",
       toolLabel: "Stages",
-      stepTitle: "Absorption factor",
+      stepTitle: "Absorption factor and stripping factor",
       body: "The chapter Stages takes the lines of this chapter for a straight equilibrium line and "
         + "counts the ideal stages of the absorber and stripper with the Kremser equation.",
     },

@@ -209,7 +209,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "levenspiel",
       toolLabel: "Reactor sizing: the Levenspiel plot",
-      stepTitle: "Design equations",
+      stepTitle: "Reactor volume as an area",
       body: "The chapter Sizing draws the two design equations on one plot of the reciprocal rate against "
         + "conversion: the area under the curve is the volume of the tube, the rectangle that of the tank.",
     },

@@ -2,9 +2,3 @@
 # tool\tconcept\tkind\treason   (kind: other-sense = permanent, the word means something else there; debt = should link, does not yet; concept "leadsTo:<step title>" = a leadsTo pointer that resolves to no chapter, rule L7)
 psychro	enhancement-factor	other-sense	the vapour-pressure enhancement factor of water in air (a fugacity correction), not the reaction factor of a film
 merkel	enhancement-factor	other-sense	the vapour-pressure enhancement factor of water in air (a fugacity correction), not the reaction factor of a film
-mixture-equilibrium	leadsTo:Deviations, azeotropes and two liquids	debt	leadsTo.stepTitle "The tangent plane" is a title how-many-phases does not draw
-column-system	leadsTo:Balance on a section: the operating line	debt	leadsTo.stepTitle "Operating lines" is a title mccabe does not draw
-phase-contact	leadsTo:Variants and the chapters that treat them	debt	leadsTo.stepTitle "Absorption factor" is a title kremser does not draw
-adsorption-operation	leadsTo:The stirred tank: the operating line and the isotherm	debt	leadsTo.stepTitle "Dose of adsorbent" is a title batch-adsorption does not draw
-fault-diagnosis	leadsTo:Data reconciliation	debt	leadsTo.stepTitle is a sentence, not a title data-reconciliation draws
-reactor-balances	leadsTo:Plug-flow reactor	debt	leadsTo.stepTitle "Design equations" is a title levenspiel does not draw

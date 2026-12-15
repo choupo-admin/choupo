@@ -126,6 +126,7 @@ import {
 } from "@mantine/core";
 import { IconBook, IconSearch } from "@tabler/icons-react";
 import { ChapterIndex } from "./methods/ChapterIndex.js";
+import { ReturnLine } from "./methods/ConceptLink.js";
 import { OriginLegend, OriginWordsProvider } from "./methods/origin.js";
 import { originWordsMode } from "./methods/originKinds.js";
 import { EngineCaveats } from "./methods/EngineCaveats.js";
@@ -634,6 +635,8 @@ export function MethodsWorkspace() {
             caption sits OUTSIDE that last child, which is the one control the
             other ten pages have always rested on (exposure.mjs: reach 1). */}
         <TeachesLine tool={active} pageRef={pageRef} />
+        {/* C719 S2: "Back to ..." while a concept link or a "continue to" has left a chapter. */}
+        <ReturnLine />
         {/* THE ORIGIN LEGEND (DEV.md 4c C112, points 15 and 18), drawn here
             once for every tool: which of the four origins this page's numbers
             have -- read from the tool's own registry entry -- and what each

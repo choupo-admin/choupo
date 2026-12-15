@@ -217,7 +217,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "data-reconciliation",
       toolLabel: "Data reconciliation",
-      stepTitle: "the engine's own reconciliation of a recycle loop",
+      stepTitle: "Measurement model",
       body: "The same idea on a recycle plant, solved by the engine, with a gross error planted on a chosen meter.",
     },
   },
