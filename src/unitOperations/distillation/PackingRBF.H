@@ -43,7 +43,7 @@ Class
         F_t     = 29.12 (We_L Fr_L)^0.15 S^0.359
                   / (Re_L^0.2 eps^0.6 (1 - 0.93 cos g)(sin th)^0.3) (25)
         g_eff   = g [(rho_L - rho_g)/rho_L][1 - (dP/dZ)/(dP/dZ)_flood]  (26)
-        cos g   = 0.9 (sigma < 0.055 N/m), 5.211e-16.835 sigma above (27-28)
+        cos g   = 0.9 (sigma < 0.055 N/m), 5.211e-16.835 sigma above (27-28; 1996 eq 11-12, p. 1665)
         K2      = 0.614 + 71.35 S                                  (29)
         (dP/dZ)_flood = 1025 Pa/m (p. 649, "all calculations")
         Re_L = U_Ls S rho_L/mu_L, We_L = U_Ls^2 rho_L S/sigma, Fr_L =

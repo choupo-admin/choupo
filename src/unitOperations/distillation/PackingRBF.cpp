@@ -71,14 +71,14 @@ PackingRBF::Result PackingRBF::evaluate(const Geometry& g, const State& s)
     Result r;
     const scalar sth  = std::sin(g.theta);
     const scalar S    = g.S, eps = g.eps;
-    //  (27)-(28): cos(gamma) = 0.9 below sigma = 0.055 N/m.  Eq 28, for an
-    //  aqueous liquid above it, is printed "5.211 x 10-16.835 sigma" and its
-    //  reading is ambiguous in the scan, so that branch is refused, not guessed.
-    if (!(s.sigma < 0.055))
-        throw std::runtime_error("PackingRBF: sigma >= 0.055 N/m needs Eq 28 of"
-            " Rocha-Bravo-Fair 1993, whose printed exponent is ambiguous in the"
-            " scan; not implemented");
-    const scalar cosGamma = 0.9;
+    //  Contact-angle term of the area group (1-0.93 cos gamma), Rocha, Bravo & Fair,
+    //  Ind. Eng. Chem. Res. 35 (1996) 1660-1667, p. 1665 (read on the page image):
+    //      cos gamma = 0.9                          for sigma < 0.055 N/m   (11)
+    //      cos gamma = 5.211 x 10^(-16.835 sigma)   for sigma > 0.055 N/m   (12)
+    //  with sigma in N/m (water, 0.0728: 0.31).  The 1993 paper numbers these (27)-(28).
+    //  The two branches are discontinuous at 0.055 (0.9 against 0.62), as printed.
+    const scalar cosGamma = (s.sigma < 0.055) ? 0.9
+        : 5.211 * std::pow(10.0, -16.835 * s.sigma);
 
     //  Liquid groups (part 1 nomenclature).
     const scalar ReL = s.ULs * S * s.rhoL / s.muL;
