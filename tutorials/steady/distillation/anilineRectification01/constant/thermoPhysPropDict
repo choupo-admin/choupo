@@ -1,0 +1,56 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- aniline + water + hydrogen + nitrobenzene,
+  gammaGamma: two named liquids (organic, aqueous) and an ideal vapour.
+
+  ACTIVITY MODEL: UNIQUAC.  The aniline-water pair is the CASE-CARRIED record
+  constant/parameters/UNIQUAC/aniline-water.dat, fitted in
+  tutorials/props/compare/aniline01_water_lle to the evaluated mutual-solubility
+  curve of Goral et al. 2012 (fit-consistency; no independent anchor yet).
+  The two nitrobenzene pairs have no record and no primary in hand: they run
+  as IDEAL (gamma = 1), DECLARED in `approximations` below.  There is NO
+  hydrogen here: UNIQUAC refuses H2 (no r/q in its record), and a supercritical
+  gas belongs on the Henry route, not on an extrapolated Antoine line.  The
+  hydrogen separator is a separate slice (README).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( aniline  water  nitrobenzene );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters
+            {
+                aniline-water { }   // the case's own record
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name organic; }
+        { name aqueous; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+approximations
+{
+    idealBinaryPair
+    {
+        pairs  ( aniline-nitrobenzene  water-nitrobenzene );
+        reason "no primary pair record in hand for nitrobenzene with aniline or water; nitrobenzene is at 0.01 kmol/h in 402 (ppm level), so the split and the column are not sensitive to it; the 2 ppm nitrobenzene figure is a comparison for a later slice, never a prediction here";
+    }
+}
