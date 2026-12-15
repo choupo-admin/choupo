@@ -2,7 +2,7 @@
 
 **What it is.**  The reactive package of 30 wt % monoethanolamine (MEA) + CO2 + water on the
 parameter SET of Austgen, Rochelle, Peng & Chen (1989), `data/standards/parameters/eNRTL/Austgen1989/`
-(true species MEA, MEAH+, MEACOO-, HCO3-, CO3--, CO2, water; the set's own K(T), Henry
+(species MEA, MEAH+, MEACOO-, HCO3-, CO3--, CO2, water; the set's own K(T), Henry
 constant for CO2 and vapour pressure of MEA), run through the `loadedSolvent` operation
 of `choupoProps`.  The operation takes the solvent at a CO2 loading (mol CO2 per mol MEA),
 speciates it, and returns (a) the CO2 partial pressure of the incipient vapour and
