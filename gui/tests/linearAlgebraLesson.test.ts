@@ -237,7 +237,7 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     "SQP.cpp:1721": ["src/solver/SQP.cpp", 1721, undefined, "t.fdReport = fdReportStr"],
     "SQP.cpp:1724-1726": ["src/solver/SQP.cpp", 1724, 1726, /skipped -- curvature condition violated,[\s\S]*likely gradient noise/],
     "StabilityTest.H:39-43": ["src/solver/StabilityTest.H", 39, 43, /Is there another composition y at which the chemical potential[\s\S]*lies strictly below the tangent plane[\s\S]*If yes \(TPD < 0\)/],
-    "StabilityTest.cpp:133-137": ["src/solver/StabilityTest.cpp", 133, 137, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
+    "StabilityTest.cpp:134-138": ["src/solver/StabilityTest.cpp", 134, 138, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
   };
   const all = `${prose}\n${readFileSync(new URL("../src/ui/methods/linearAlgebraLesson.ts", import.meta.url), "utf-8")}\n${readFileSync(new URL("../src/ui/methods/LinearAlgebraTool.tsx", import.meta.url), "utf-8")}`;
   const cited = new Set([...all.matchAll(/\b((?:NewtonND|Rosenbrock23|LU|SQP|StabilityTest|OptimizationDriver)\.cpp|(?:BlockTridiagonal|ActiveSetQP|StabilityTest|NewtonND)\.H):(\d+)(?:-(\d+))?/g)]
