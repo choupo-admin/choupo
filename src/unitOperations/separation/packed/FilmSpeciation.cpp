@@ -88,6 +88,25 @@ KineticStep KineticStep::co2Hydroxide()
     return s;
 }
 
+KineticStep KineticStep::co2Carbamate()
+{
+    KineticStep s;
+    s.heldSpecies = "CO2aq";
+    s.reactants   = { { "CO2aq", 1.0 }, { "MEA", 2.0 } };
+    s.products    = { { "MEACOO", 1.0 }, { "HMEA", 1.0 } };
+    s.extraTerms  = { { { "CO2aq", 1.0 }, { "MEA", 1.0 }, { "H2O", 1.0 } } };
+    return s;
+}
+
+KineticStep KineticStep::carbamateReversion()
+{
+    KineticStep s;
+    s.heldSpecies = "MEACOO";
+    s.reactants   = { { "MEACOO", 1.0 }, { "H2O", 1.0 } };
+    s.products    = { { "MEA", 1.0 }, { "HCO3", 1.0 } };
+    return s;
+}
+
 scalar FilmTableau::chargeOfSource(std::size_t step) const
 {
     scalar q = 0.0;
@@ -100,6 +119,7 @@ FilmSpeciation::FilmSpeciation(const SpeciationSolver& master,
                                std::vector<KineticStep> steps)
 :
     model_(master.activity().modelName()),
+    set_(master.set()),
     steps_(std::move(steps))
 {
     if (master.restricted())
@@ -111,12 +131,32 @@ FilmSpeciation::FilmSpeciation(const SpeciationSolver& master,
     //  The twin: built from the model name as the engine builds its own
     //  (ReactiveVLE.cpp:123); the same constructor loads the same tree plus
     //  the case's delta.  A master restriction travels with it.
-    twin_ = std::make_unique<SpeciationSolver>(model_);
+    twin_ = std::make_unique<SpeciationSolver>(model_, set_);
     if (!masterRecords_.empty())
         twin_->applyNetworkScope(scopeBlock(masterRecords_, masterReason_));
 
     for (auto& s : steps_)
     {
+        if (s.heldRecord.empty())
+        {
+            //  The network's one record forming the held species (a set's
+            //  records carry their paper's stems).
+            for (const auto& r : twin_->reactions())
+                if (r.species == s.heldSpecies)
+                {
+                    if (!s.heldRecord.empty())
+                        throw std::runtime_error("FilmSpeciation: two records"
+                            " of the network form '" + s.heldSpecies + "' ("
+                            + s.heldRecord + ", " + r.record + ").");
+                    s.heldRecord = r.record;
+                }
+            if (s.heldRecord.empty())
+                throw std::runtime_error("FilmSpeciation: the film holds '"
+                    + s.heldSpecies + "' kinetic, but no record of the"
+                    " package's speciation network forms it -- nothing to"
+                    " hold (is the package's network the one this step is"
+                    " written for?).");
+        }
         const SpeciationReaction* rec = recordOf(s.heldRecord);
         if (!rec)
             throw std::runtime_error("FilmSpeciation: the film holds '"
@@ -191,6 +231,7 @@ SpeciesForm FilmSpeciation::form(const std::string& species, scalar T_K) const
         scalar T;
         SpeciesForm operator()(const std::string& sp, int depth) const
         {
+            if (sp == "H2O") { SpeciesForm w; w.nuWater = 1.0; return w; }
             if (depth > maxDepth)
                 throw std::runtime_error("FilmSpeciation: the formation"
                     " chain of '" + sp + "' is deeper than "
@@ -271,7 +312,7 @@ void FilmSpeciation::restrictOn(const SpeciationResult& reference)
     for (const auto& s : steps_) reason += " " + s.heldRecord;
     reason += steps_.empty() ? " nothing held kinetic"
                              : " held kinetic";
-    restricted_ = std::make_unique<SpeciationSolver>(model_);
+    restricted_ = std::make_unique<SpeciationSolver>(model_, set_);
     restricted_->applyNetworkScope(scopeBlock(admitted_, reason));
 
     //  ---- the tableau, from the twin's stoichiometry --------------------
@@ -378,7 +419,7 @@ scalar FilmSpeciation::omega(std::size_t k, const SpeciationResult& node,
     auto term = [&](const std::string& sp, scalar nu)
     {
         const SpeciesRow* r = row(node, sp);
-        const scalar a = r ? r->activity : 0.0;
+        const scalar a = (sp == "H2O") ? node.aw : (r ? r->activity : 0.0);
         if (a <= 0.0) (nu > 0.0 ? zeroProduct : zeroReactant) = true;
         else logQ += nu * std::log10(a);
         const SpeciesForm f = form(sp, T_K);
@@ -393,17 +434,58 @@ scalar FilmSpeciation::omega(std::size_t k, const SpeciationResult& node,
     return std::pow(10.0, logQ - logK);
 }
 
-scalar FilmSpeciation::rate(std::size_t k, const SpeciationResult& node,
-                            scalar T_K, scalar kf, scalar kgwPerM3) const
+scalar FilmSpeciation::concentration(const SpeciationResult& node,
+                                     const std::string& species,
+                                     scalar kgwPerM3)
+{
+    if (species == "H2O") return kgwPerM3 / 18.01528e-3;
+    const SpeciesRow* r = row(node, species);
+    return (r ? r->molality : 0.0) * kgwPerM3;
+}
+
+scalar FilmSpeciation::kprime(std::size_t k, const SpeciationResult& node,
+                              scalar kf, scalar kgwPerM3,
+                              const std::vector<scalar>& kExtra) const
 {
     const KineticStep& s = steps_.at(k);
-    scalar fwd = kf;
-    for (const auto& [sp, nu] : s.reactants)
+    auto termOf = [&](scalar kc, const std::vector<std::pair<std::string, scalar>>& orders)
     {
-        const SpeciesRow* r = row(node, sp);
-        const scalar c = (r ? r->molality : 0.0) * kgwPerM3;
-        fwd *= std::pow(c, nu);
-    }
+        scalar v = kc, held = 0.0;
+        for (const auto& [sp, nu] : orders)
+        {
+            if (sp == s.heldSpecies) { held += nu; continue; }
+            v *= std::pow(concentration(node, sp, kgwPerM3), nu);
+        }
+        if (held != 1.0)
+            throw std::runtime_error("FilmSpeciation::kprime: step '" + s.heldRecord
+                + "' is not first order in its held species '" + s.heldSpecies + "'.");
+        return v;
+    };
+    scalar kp = termOf(kf, s.reactants);
+    if (kExtra.size() > s.extraTerms.size())
+        throw std::logic_error("FilmSpeciation::kprime: more constants than extra terms");
+    for (std::size_t t = 0; t < kExtra.size(); ++t)
+        kp += termOf(kExtra[t], s.extraTerms[t]);
+    return kp;
+}
+
+scalar FilmSpeciation::rate(std::size_t k, const SpeciationResult& node,
+                            scalar T_K, scalar kf, scalar kgwPerM3,
+                            const std::vector<scalar>& kExtra) const
+{
+    const KineticStep& s = steps_.at(k);
+    auto termOf = [&](scalar kc, const std::vector<std::pair<std::string, scalar>>& orders)
+    {
+        scalar v = kc;
+        for (const auto& [sp, nu] : orders)
+            v *= std::pow(concentration(node, sp, kgwPerM3), nu);
+        return v;
+    };
+    scalar fwd = termOf(kf, s.reactants);
+    if (kExtra.size() > s.extraTerms.size())
+        throw std::logic_error("FilmSpeciation::rate: more constants than extra terms");
+    for (std::size_t t = 0; t < kExtra.size(); ++t)
+        fwd += termOf(kExtra[t], s.extraTerms[t]);
     if (fwd == 0.0) return 0.0;
     return fwd * (1.0 - omega(k, node, T_K));
 }
