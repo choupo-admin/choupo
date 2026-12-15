@@ -50,4 +50,4 @@ boundary global               residual_denom_kW 20.2930102966      1e-4
 utility scrubber               cooling.-.unserved 1                  1e-4
 source  scrubber               liquidDensity    referenceEquation.IAPWS95 exact
 source  scrubber               liquidViscosity  Vogel/GrunbergNissan exact
-source  scrubber               surfaceTension                      exact
+source  scrubber               surfaceTension                      perConstituent exact

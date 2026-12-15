@@ -225,6 +225,12 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
   { cls: "Absorber", label: "absorber (packed)",
     path: COLUMN_SHELL + " M18 16q6 6 12 0 M18 24q6 6 12 0 M18 32q6 6 12 0"
         + " M3 34h13" + TOP_NOZZLE + BOTTOM_NOZZLE, tag: "ABS" },
+  //  The rate-based packed bed solved in space (C715): its own class, so
+  //  it does not share the staged absorber's picture by accident.
+  { cls: "PackedAbsorber", label: "packed absorber (rate-based, solved in space)",
+    //  A bed drawn as random packing (crossed), not the staged waves.
+    path: COLUMN_SHELL + " M18 16l12 8 M30 16l-12 8 M18 27l12 8 M30 27l-12 8"
+        + " M3 34h13" + TOP_NOZZLE + BOTTOM_NOZZLE },
   { cls: "Stripper", label: "stripper (packed)",
     path: COLUMN_SHELL + " M18 16q6 6 12 0 M18 24q6 6 12 0 M18 32q6 6 12 0"
         + " M3 34h13" + TOP_NOZZLE + BOTTOM_NOZZLE, tag: "STR" },
@@ -524,7 +530,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   distillationColumn: "DistillationColumn",
   column: "DistillationColumn",
   absorber: "Absorber",
-  packedAbsorber: "Absorber",
+  packedAbsorber: "PackedAbsorber",
   stripper: "Stripper",
   cyclone: "Cyclone",
   bagFilter: "BagFilter",

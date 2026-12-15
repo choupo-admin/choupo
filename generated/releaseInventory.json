@@ -17,15 +17,15 @@
     "utilities": 10
   },
   "engine": {
-    "unitOperations": 62,
+    "unitOperations": 63,
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 811,
-    "regressionChecks": 774,
+    "runnableCases": 817,
+    "regressionChecks": 776,
     "byTier": {
-      "witness": 720,
-      "tutorial": 73,
+      "witness": 725,
+      "tutorial": 74,
       "showcase": 18
     }
   },
