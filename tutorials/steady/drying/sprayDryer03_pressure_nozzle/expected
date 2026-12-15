@@ -57,5 +57,5 @@ boundary global                 H_products_kW    -265.620602227   1e-4
 boundary global                 residual_kW      -4.06289473176e-08 abs:0.001
 source  dryer                  liquidDensity    idealMixing[referenceEquation.IAPWS95+flatVliq] exact
 source  dryer                  liquidViscosity  stated.swindellsSucroseWaterViscosity exact
-source  dryer                  surfaceTension   BrockBird/Butler exact
+source  dryer                  surfaceTension   StoredCorrelation/Butler exact
 boundary global                 noBoundary       false            exact
