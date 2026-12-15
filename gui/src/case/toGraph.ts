@@ -192,12 +192,14 @@ export function stubSize(port: string): { width: number; height: number } {
   if (port === "decanter") return { width: 150, height: DECANTER_H };
   if (port === "condPart") return { width: 150, height: CONDPART_H };
   if (port === "reboilerPart") return { width: 130, height: REBPART_H };
+  if (port.startsWith("eout:") || port.startsWith("ein:")) return { width: 150, height: STUB_H };
   return { width: port === "power" ? 150 : 96, height: STUB_H };
 }
 
 /** A utility stub docked to a unit, and on which side of the box it sits. */
 export interface StubPlan {
-  port: "reboiler" | "condenser" | "Q" | "jacket" | "power" | "decanter" | "condPart" | "reboilerPart";
+  port: "reboiler" | "condenser" | "Q" | "jacket" | "power" | "decanter" | "condPart" | "reboilerPart"
+    | `eout:${string}` | `ein:${string}`;
   side: "above" | "below";
   width: number;
 }
@@ -221,11 +223,49 @@ function jacketHeating(
   return !(Number.isFinite(tJacket) && Number.isFinite(tInit) && tJacket < tInit);
 }
 
+/** An energy port nobody pairs: an `energyOutputs` entry no unit consumes, or an
+ *  `energyInputs` entry whose producer is not a unit of this flowsheet.  It is
+ *  drawn as a docked stub + a dashed energy wire (heat/work is a STREAM, never
+ *  a node label), valued from the run's own kpi by the canvas. */
+export interface UnpairedEnergyPort {
+  dir: "out" | "in";
+  name: string;
+  kind: "work" | "heat";
+  /** the unit kpi the stub reads (without `_kW`), from the declared expression */
+  quantity?: string;
+}
+
+export function unpairedEnergyPorts(units: UnitSpec[]): Map<string, UnpairedEnergyPort[]> {
+  const names = new Set(units.map((u) => u.name));
+  const consumed = new Set<string>();
+  for (const cu of units)
+    for (const ein of cu.energyInputs ?? [])
+      if (typeof ein.from === "string") consumed.add(ein.from);
+  const out = new Map<string, UnpairedEnergyPort[]>();
+  for (const u of units) {
+    const list: UnpairedEnergyPort[] = [];
+    for (const eo of u.energyOutputs ?? []) {
+      if (consumed.has(`${u.name}.${eo.name}`)) continue;
+      const m = /[A-Za-z_][A-Za-z0-9_]*/.exec(eo.expression ?? "");
+      list.push({ dir: "out", name: eo.name, kind: eo.kind,
+                  ...(m ? { quantity: m[0] } : {}) });
+    }
+    for (const ein of u.energyInputs ?? []) {
+      const d = typeof ein.from === "string" ? ein.from.indexOf(".") : -1;
+      if (d > 0 && names.has(ein.from.slice(0, d))) continue;
+      list.push({ dir: "in", name: ein.target, kind: ein.kind });
+    }
+    if (list.length > 0) out.set(u.name, list);
+  }
+  return out;
+}
+
 /** Every stub flowsheetToGraph docks to this unit -- the SAME conditions as the
  *  stub nodes it builds, gathered once so the layout can keep their room free. */
 function stubPlanFor(
   u: UnitSpec, flowsheet: JsonDict, rawFiles: { [relPath: string]: string } | undefined,
   heatLinked: Set<string>, workCoupled: Set<string>, dutyTier: DutyTier,
+  unpaired?: UnpairedEnergyPort[],
 ): StubPlan[] {
   const plan: StubPlan[] = [];
   if (COLUMN_TYPES.has(u.type)) {
@@ -253,6 +293,9 @@ function stubPlanFor(
   const isDraw = POWER_DRAW_TYPES.has(u.type);
   if (u.type === "electricLoad" || (isDraw && !workCoupled.has(u.name)))
     plan.push({ port: "power", side: "below", width: stubSize("power").width });
+  for (const ep of unpaired ?? [])
+    plan.push({ port: `${ep.dir === "out" ? "eout" : "ein"}:${ep.name}`, side: "below",
+                width: stubSize("eout:").width });
   return plan;
 }
 
@@ -385,10 +428,11 @@ function buildGraph(
   const dutyTierOf = new Map<string, DutyTier>();
   for (const u of view.units)
     if (HEAT_DUTY_TYPES.has(u.type)) dutyTierOf.set(u.name, preRunDutyTier(u, dutyCtx));
+  const unpairedOf = unpairedEnergyPorts(view.units);
   const stubsOf = new Map<string, StubPlan[]>();
   for (const u of view.units)
     stubsOf.set(u.name, stubPlanFor(u, flowsheet, rawFiles, heatLinked, workCoupled,
-                                    dutyTierOf.get(u.name) ?? "unknown"));
+                                    dutyTierOf.get(u.name) ?? "unknown", unpairedOf.get(u.name)));
 
   const lNodes: LayoutNode[] = [];
   for (const f of feeds)
@@ -709,6 +753,22 @@ function buildGraph(
     });
   }
 
+  // Unpaired energy ports (work exported with no consumer, an input with no
+  // producer): a docked stub on the unit.  The value is the run's own kpi,
+  // filled by the canvas (FlowCanvas) -- never computed here.
+  for (const u of view.units) {
+    for (const ep of unpairedOf.get(u.name) ?? []) {
+      const port = `${ep.dir === "out" ? "eout" : "ein"}:${ep.name}`;
+      nodes.push({
+        id: stubNodeId(u.name, port),
+        type: "streamTerminal",
+        data: { name: ep.name, role: "utility", ownerUnit: u.name,
+                energyStub: { dir: ep.dir, kind: ep.kind, quantity: ep.quantity } },
+        position: stubAt(u, port as StubPlan["port"]),
+      });
+    }
+  }
+
   // Build edges. One per (stream, consumer) pair so multi-consumer streams render.
   //
   // Each unit-node now exposes ONE handle per input stream (left side)
@@ -802,11 +862,27 @@ function buildGraph(
     // + warm accent so the energy graph is visually distinct from the
     // material graph.  Both endpoints are units --- there is no
     // intermediate stream node (energy is bookkeeping, not a stream).
+    for (const ep of unpairedOf.get(u.name) ?? []) {
+      const isOut = ep.dir === "out";
+      const stub = stubNodeId(u.name, `${isOut ? "eout" : "ein"}:${ep.name}`);
+      const col = ep.kind === "heat" ? ink("heat") : ink("work");
+      edges.push({
+        id: `e:energy:${u.name}:${isOut ? "out" : "in"}:${ep.name}`,
+        source: isOut ? `unit:${u.name}` : stub,
+        target: isOut ? stub : `unit:${u.name}`,
+        ...(isOut ? { sourceHandle: "energy-out" } : { targetHandle: "energy-in" }),
+        type: "smoothstep",
+        animated: false,
+        style: { stroke: col, strokeWidth: 1.6, strokeDasharray: DASH("energy") },
+        data: { kind: "energy", energyKind: ep.kind, unpaired: true },
+      });
+    }
     if (u.energyInputs) {
       for (const ein of u.energyInputs) {
         const dot = ein.from.indexOf(".");
         if (dot < 0) continue;
         const srcUnit = ein.from.slice(0, dot);
+        if (!unitsByName.has(srcUnit)) continue;   // unpaired: drawn as a stub above
         const srcPort = ein.from.slice(dot + 1);
         const isHeat = ein.kind === "heat";
         // A heat-link FROM a column's condenser/reboiler leaves that port's

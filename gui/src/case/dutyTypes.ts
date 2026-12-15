@@ -59,7 +59,7 @@ export const COLUMN_TYPES = new Set(["distillationColumn", "shortcutColumn"]);
 // between its own water and air), a tsaTwinBed (two ports, no stub drawn).
 export const HEAT_DUTY_TYPES = new Set([
   "heater", "heatExchanger", "cooler", "isothermalFlash", "flash", "crystalliser",
-  "phaseChanger",
+  "phaseChanger", "boiler", "condenser",   // engine aliases of phaseChanger (UnitOperation.cpp)
   "gibbsReactor", "cstr", "conversionReactor", "equilibriumReactor", "pfr",
 ]);
 

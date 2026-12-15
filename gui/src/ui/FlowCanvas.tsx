@@ -1145,6 +1145,20 @@ function CanvasInner({ flowsheet, scrubInstant }: {
             if (dutyKW === undefined && typeof alloc.duty_kW === "number") dutyKW = alloc.duty_kW;
           }
         }
+        //  An unpaired energy port's value: the run's own unit kpi (the number
+        //  its report prints), `<quantity>_kW`, else the kind's generic one.
+        const eStub = (n.data as { energyStub?: { kind: string; quantity?: string } }).energyStub;
+        let energyKW: number | undefined;
+        if (eStub) {
+          const owner = (n.data as { ownerUnit?: string }).ownerUnit;
+          const k = owner ? runResult?.kpis?.[owner] : undefined;
+          const cand = [eStub.quantity ? `${eStub.quantity}_kW` : "",
+                        eStub.kind === "heat" ? "Q_kW" : "W_shaft_kW", "W_kW"];
+          for (const key of cand) {
+            const v = key ? k?.[key] : undefined;
+            if (typeof v === "number") { energyKW = v; break; }
+          }
+        }
         const stubRun = dport === "Q" ? dutyRun.get(n.id) : undefined;
         const unitOnLoop = show.recycle && n.type === "unitNode"
           && loops.unitOnLoop((n.data as { name?: string }).name
@@ -1172,12 +1186,13 @@ function CanvasInner({ flowsheet, scrubInstant }: {
           ...(Object.keys(extraStyle).length ? { style: { ...(n.style ?? {}), ...extraStyle } } : {}),
           selected: n.id === selectedNodeId,
           hidden: (energyOnly && !show.energy)
+               || (eStub !== undefined && !show.energy)
                || (isUtilityTerminal && !show.utility)
                || (dport !== undefined && !show.utility)
                || (stubRun?.idle ?? false),
           data: {...(n.data as object), drillable, phaseColor, phaseLabel, phaseGlyph,
                   ...(stubRun ? { tier: stubRun.tier } : {}),
-                  utilityCategory, resolved, dutyKW, dutyAlloc, dutyEurH,
+                  utilityCategory, resolved, dutyKW, dutyAlloc, dutyEurH, energyKW,
                   feedDrivenTag, kpiTint,
                   //  A SEED IS NOT A RESULT (DEV.md 4c C168): before a run a
                   //  PRODUCT terminal shows its 0/ file, which for a stream a
