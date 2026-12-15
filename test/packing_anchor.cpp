@@ -47,7 +47,20 @@ static int wang()
         s.rhoL = rhoL; s.muL = muL; s.sigma = sigma; s.DL = DL; s.UGs = uG; s.ULs = L / 3600.0;
         s.rhoG = rhoG; s.muG = muG; s.DG = DG;
         PackingRBF::Result r;
-        if (model == "BS")
+        if (model == "WANG")
+        {
+            //  Wang 2015 Eqs 5-16, 5-17; structured: Mi from Table 5.1 B, h, 45 deg; random: Mi = M_k/a_p^3, Table 5.3
+            double ap, MiL, MiG;
+            if (pack == "MP250Y") { ap = 250.0; MiL = MiG = PackingRBF::wangMixingNumber(250.0, 0.03016, 0.0111, M_PI / 4.0); }
+            else if (pack == "RSR0.3") { ap = 315.0; MiL = 2.44e6 / (ap * ap * ap); MiG = 4.33e6 / (ap * ap * ap); }
+            else if (pack == "RSR0.5") { ap = 250.0; MiL = 0.47e6 / (ap * ap * ap); MiG = 0.56e6 / (ap * ap * ap); }
+            else if (pack == "RSR0.7") { ap = 180.0; MiL = 0.73e6 / (ap * ap * ap); MiG = 0.39e6 / (ap * ap * ap); }
+            else { std::fprintf(stderr, "no Wang constants for %s\n", pack.c_str()); return 2; }
+            r.ae = 0.0;
+            r.kL = PackingRBF::wangKL(ap, MiL, s.rhoL, s.muL, s.DL, s.ULs);
+            r.kG = PackingRBF::wangKG(ap, MiG, s.rhoG, s.muG, s.DG, s.UGs);
+        }
+        else if (model == "BS")
         {
             PackingBS::Geometry g;
             g.colDiameter = 0.428;
@@ -76,8 +89,14 @@ static int wang()
 int main(int argc, char** argv)
 {
     if (argc > 1 && std::string(argv[1]) == "--wang") return wang();
-    bool tsai = false;
-    if (argc > 1 && std::string(argv[1]) == "--tsai")
+    bool tsai = false, wangf = false;
+    if (argc > 1 && std::string(argv[1]) == "--tsai-wang")
+    {
+        tsai = true; wangf = true;     //  Tsai area x Wang k_L (the engine's `effectiveArea Tsai; filmCoefficients Wang;`)
+        for (int i = 1; i + 1 < argc; ++i) argv[i] = argv[i + 1];
+        --argc;
+    }
+    else if (argc > 1 && std::string(argv[1]) == "--tsai")
     {
         tsai = true;
         for (int i = 1; i + 1 < argc; ++i) argv[i] = argv[i + 1];
@@ -91,7 +110,7 @@ int main(int argc, char** argv)
     PackingRBF::Geometry g;
     g.ap = 250.0; g.eps = 0.95; g.theta = 45.0 * M_PI / 180.0; g.S = 0.017;
     g.gauze = false; g.FSE = 0.350;
-    g.tsaiArea = tsai; g.B = 0.0241; g.h = 0.0119;
+    g.tsaiArea = tsai; g.B = 0.0241; g.h = 0.0119; g.wangFilms = wangf;
     PackingRBF::State s;
     s.rhoL = std::atof(argv[1]); s.muL = std::atof(argv[2]); s.sigma = std::atof(argv[3]);
     s.DL = std::atof(argv[4]); s.UGs = std::atof(argv[5]);
