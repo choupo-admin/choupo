@@ -298,6 +298,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   electrolyteMixingFit: { pdf: "theoryGuide.pdf", dest: "par:hmw-mixing-fit" },  // theta/psi from solubilities (C570)
   enrtlMixedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-mixed" },  // Chen & Song segment eNRTL
   enrtlMultiSalt: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },     // Song & Chen 2009 multicomponent
+  loadedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-austgen" },    // Austgen 1989 set, MEA-CO2-H2O (C715)
   gibbsMap: { pdf: "theoryGuide.pdf", dest: "sec:gibbs-maps" },                  // equilibrium maps (forum 2026-07-02)
   fitParameters:     { pdf: "theoryGuide.pdf", dest: "sec:fit-shows-itself" },  // points, curve, residuals, verdict (C581); the search is ch:lm
   vaporPressureFit:  { pdf: "theoryGuide.pdf", dest: "ch:lm" },

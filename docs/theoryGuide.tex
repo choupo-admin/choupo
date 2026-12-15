@@ -9944,6 +9944,168 @@ the figure's axis label says $\ln$ but plots log$_{10}$) and locking the
 reduction pin, the Harned slopes, and the declared Gibbs--Duhem deviation.
 \end{tutoriallink}
 
+\subsection{Amine--CO$_2$--water: the Austgen 1989 set, on the reactive package}
+\label{sec:enrtl-austgen}
+
+The set of Austgen, Rochelle, Peng and Chen \cite{Austgen1989} is the eNRTL
+model of an aqueous alkanolamine loaded with CO$_2$: nine true liquid species
+(H$_2$O, MEA, CO$_2$, MEAH$^+$, MEACOO$^-$, HCO$_3^-$, CO$_3^{2-}$, OH$^-$,
+H$_3$O$^+$), five reactions written on the \emph{mole-fraction} basis,
+\begin{equation}
+K_k=\prod_i (x_i\gamma_i)^{\nu_{ik}},\qquad
+\ln K_k=C_1+C_2/T+C_3\ln T+C_4T,
+\label{eq:austgen-K}
+\end{equation}
+and a symmetric reference for the solvents (water and MEA) with an
+unsymmetric, infinitely-dilute-in-water reference for every solute.  Choupo
+carries it \emph{as a parameter set} on the existing speciation framework
+(molality per kilogram of apparent water), not as a second speciation stack;
+what the mapping needs is stated here because each item is a place where the
+engine and the paper could silently differ.
+
+\paragraph{True water.}
+The framework's currency is the molality per kg of \emph{apparent} water,
+$m_{\mathrm{app}}$, and the water a reaction consumes is never taken out of
+that kilogram.  With the ratio $r_w=n_{w,\mathrm{true}}/n_{w,\mathrm{app}}$,
+computed from an oxygen balance over the non-water species (H$^+$ carries no
+oxygen), the mole fractions are $x_j=m_j/N_{\mathrm{true}}$ with
+$N_{\mathrm{true}}=r_w\,1000/M_w+\sum_j m_j$.  At 30\,wt\% MEA and loading 0.7,
+$r_w\approx0.96$; ignoring it moves every $x$ by about 4\,\%.  The activity the
+solver sees for an unsymmetric solute $i$ is
+$\gamma'_i=\gamma^*_i\,x_{w,\mathrm{true}}/r_w$ and for MEA (symmetric, a
+master) $\gamma'_{\mathrm{MEA}}=\gamma_{\mathrm{MEA}}(M_w/1000)\,x_{w,\mathrm{true}}/r_w$;
+the water activity is $a_w=\gamma_w x_{w,\mathrm{true}}$ through the osmotic
+coefficient the hook returns.
+
+\paragraph{The H$^+$ convention.}
+The master $\mathrm{H}$ is bare H$^+$ with $\mu_{\mathrm{H}^+}:=\mu_{\mathrm{H_3O^+}}-\mu_{\mathrm{H_2O}}$, so
+$a_{\mathrm{H}}=a_{\mathrm{H_3O}}/a_w$ and
+$\gamma'_{\mathrm H}=\gamma^*_{\mathrm{H_3O}}\,x_{w,\mathrm{true}}/(r_w a_w)$.
+The pH the package reports on this set is therefore the molal H$_3$O$^+$ pH
+plus $\log_{10}a_w$ (about $-0.05$ at $a_w=0.89$).
+
+\paragraph{Mole fraction to molality.}
+Each unsymmetric species shifts the constant of eq.~\eqref{eq:austgen-K} by
+$\log_{10}(1000/M_w)=1.744366$ per net unsymmetric product,
+\begin{equation}
+\log_{10}K_m=\frac{\ln K_x}{\ln 10}+
+\Big(\sum_{\mathrm{prod,unsym}}\nu-\sum_{\mathrm{react,unsym}}\nu\Big)\log_{10}\frac{1000}{M_w}.
+\label{eq:austgen-shift}
+\end{equation}
+The hand check is Austgen's Table~V: the MEA mole-fraction constants
+$K_{mc}=0.03941$ (40\,$^\circ$C) and $0.1802$ (120\,$^\circ$C) are reproduced to
+the digits printed through the kernel's $\gamma_{\mathrm{MEA}}^\infty$.
+
+\paragraph{The served activity coefficient.}
+Table~IV was regressed with the Chen--Evans expressions
+\cite{ChenEvans1986}, in which the ionic fractions $Y_a,Y_c$ and the
+dielectric constant, density and molar mass of the mixed solvent are held
+constant while $n_i$ is differentiated (Bollas, Chen and Barton
+\cite{BollasChenBarton2008} state this).  Choupo \emph{serves that derivative},
+not the exact derivative of the excess Gibbs energy $G^*/RT$ of Austgen's
+eqs.~(6)--(10) (Pitzer--Debye--H\"uckel, Born correction on the ions only,
+local NRTL).  The cost is stated: the \emph{differential} Gibbs--Duhem
+relation is lost by the omitted terms, while the Euler sum
+$\sum_i n_i\ln\gamma_i=nG^*/RT$ holds, because those quantities are
+homogeneous of degree zero in the mole numbers.
+
+\paragraph{Heat.}
+The excess enthalpy is the temperature derivative of the \emph{same} $G^*$ at
+fixed mole numbers,
+\begin{equation}
+H^{\mathrm{ex}}=-RT^2\,\frac{\partial (G^*/RT)}{\partial T}\Big|_{n},
+\label{eq:austgen-Hex}
+\end{equation}
+which does not depend on the composition-derivative convention.  It joins the
+heat of the five reactions ($\Delta H_r=RT^2\,\mathrm d\ln K/\mathrm dT$ from
+the same $K(T)$ the speciation solves with) and the heat of dissolution of
+CO$_2$, which the Henry rung takes from the set's own $\ln H(T)$ (in pascals,
+$0$--$100$\,$^\circ$C), never from the tree's CO$_2$--water Henry record.  The
+gate is the identity: $H^{\mathrm{ex}}$ against a central difference of
+$G^*/RT$ in $T$, and the infinite-dilution excess enthalpy of MEA in water,
+$h^{E,\infty}=-11.994$\,kJ/mol at 25\,$^\circ$C (calorimetry near
+$-12$\,kJ/mol).
+
+\paragraph{Registration and refusals.}
+The word \code{eNRTL} already means the single-salt model, so the set is
+registered under the key \code{eNRTL/Austgen1989} and declared by
+\verb|activityModel { ionic eNRTL; set Austgen1989; }|; a bare \code{eNRTL} on
+the reactive path is refused (R-A1).  Each refusal names its remedy:
+R-A1 no default set; R-A2 a hybrid of this set with records of another
+convention (a second formation of a set species, a record naming MEA as a
+molal solute, a CO$_2$ or MEA gas record from outside the set, a tree record
+the set does not admit); R-A3 the \code{convention} key, required on every
+set record and refused on the other loader; R-A4 a component whose bridge
+names a master outside the set; R-A5 a molecular backbone, an organic phase or
+a solid; R-A6 a declared CO$_2$ Henry pair beside the set; R-A7 a set with an
+ionic word other than its own.
+
+\paragraph{Windows (announced, never refused).}
+Step 6a (MEA protonation) is fitted 0--50\,$^\circ$C, the CO$_2$ gas--liquid
+constant 0--100\,$^\circ$C, the carbamate step 25--120\,$^\circ$C, the
+dielectric law of water 0--100\,$^\circ$C; the set was regressed at
+25--140\,$^\circ$C, 1--5\,M, loadings 0.09--2.00.  Outside a window the run
+announces the extrapolation once.
+
+\paragraph{Evidence.}
+Table~\ref{tab:austgen-evidence} is the tutorial
+\code{mea01\_austgen1989}, produced by the property operation
+\code{loadedSolvent}, which returns the CO$_2$ partial pressure of a loaded
+liquid (the incipient pressure of the fully speciated liquid, a property of
+the liquid alone) and its differential heat of absorption
+$q=-(\partial(NH_L)/\partial n_{\mathrm{CO_2}}-h^{\mathrm{ig}}_{\mathrm{CO_2}})$
+by a central difference.  Nothing is fitted.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.20\linewidth}p{0.40\linewidth}@{}}
+\hline
+quantity & reference & result \\
+\hline
+$K_{mc}$ at 40, 120\,$^\circ$C & Austgen Table~V & 0.03941, 0.1802 (to the printed digits) \\
+$h^{E,\infty}$ MEA in water, 25\,$^\circ$C & calorimetry & $-11.994$\,kJ/mol \\
+$p_{\mathrm{CO_2}}$, 40\,$^\circ$C, 9 rows, loading 0.09--0.71 & Jou et al.\ 1995, Table~2 \cite{Jou1995} &
+model \emph{above} the measurement on every row, ratio 1.24--7.06
+(AAD of $\ln p$ 0.997, geometric-mean factor 2.7) \\
+$p_{\mathrm{CO_2}}$, 120\,$^\circ$C, 3 rows within 300\,kPa & Jou et al.\ 1995 &
+ratios 2.63, 1.37, 1.64 (thin: three rows) \\
+$q$, 40\,$^\circ$C, loadings 0.21, 0.21, 0.49, 0.51 & Kim and Svendsen 2007, Table~1 \cite{KimSvendsen2007} &
+84.5, 84.5, 78.1, 74.9 against 85.3, 81.5, 84.1, 73.6\,kJ/mol; the measurement's stated
+uncertainty is 2.2\,\%: two points agree, two miss ($-7.1$\,\%, $+3.7$\,\%) \\
+\hline
+\end{tabular}
+\caption{The Austgen 1989 set on the reactive package against measurements
+(30\,wt\% MEA).}
+\label{tab:austgen-evidence}
+\end{table}
+
+The partial-pressure finding is a finding about the model: the engine
+reproduces Austgen's own model (Table~V by hand, his Fig.~9), and the set was
+regressed on earlier data, not on Jou et al.  The disagreement, worst
+(4.5--7 times) around loading 0.5--0.6 at 40\,$^\circ$C, is stated and not
+tuned away.  The heat is a \emph{prediction}: the set was fitted to
+vapour--liquid equilibrium only.
+
+\paragraph{Caveats.}
+(i) The 120\,$^\circ$C rows extrapolate step 6a (0--50\,$^\circ$C), the CO$_2$
+constant (0--100\,$^\circ$C) and the permittivity law (0--100\,$^\circ$C).
+(ii) MEA has no liquid heat-capacity record; its liquid enthalpy falls back to
+$h^{\mathrm{ig}}-\Delta_{\mathrm{vap}}H(T)$ (Watson), announced.  (iii) MEA's
+vapour-pressure record is interim (an auto-promoted Antoine law).  (iv) The
+vapour is ideal: the package's limit is 300\,kPa, and at 40\,$^\circ$C at
+loadings of 0.646 and above the model's $p_{\mathrm{CO_2}}$ itself exceeds
+300\,kPa, where it is not a fugacity.  (v) Water's partial pressure over the
+loaded solvent is a prediction from the water--MEA binary, because
+solvent--solvent equilibria were not fitted in the ternaries.
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea01\_austgen1989} --- the operation
+\code{loadedSolvent} (\S\ref{op:loadedSolvent} of the Properties Guide), the
+Jou and Kim comparisons above, and the README's tables.
+\end{tutoriallink}
+
+
 % =====================================================================
 % =====================================================================
 \section{Cohesive energy density and the solubility parameter}
@@ -48806,6 +48968,21 @@ rules (\S\ref{sec:enrtl-multisalt}); Choupo's \code{ENRTLMultiSalt}.
 \textbf{54}, 1608, 2008.  The \emph{refined} eNRTL that restores the
 Gibbs--Duhem consistency the published multi-salt mixing rules lose ---
 Choupo's \code{formulation consistent;}.
+
+\bibitem{Austgen1989} Austgen, Rochelle, Peng and Chen, \emph{Ind.\ Eng.\
+Chem.\ Res.}\ \textbf{28}, 1060, 1989.  Model for vapor--liquid equilibria
+of aqueous acid gas--alkanolamine systems using the electrolyte-NRTL
+equation (\S\ref{sec:enrtl-austgen}); parameter set \code{eNRTL/Austgen1989}.
+
+\bibitem{Jou1995} Jou, Mather and Otto, \emph{Can.\ J.\ Chem.\ Eng.}\
+\textbf{73}, 140, 1995.  The solubility of CO$_2$ in a 30 mass percent
+monoethanolamine solution (Table~2), the measurement of
+\S\ref{sec:enrtl-austgen}.
+
+\bibitem{KimSvendsen2007} Kim and Svendsen, \emph{Ind.\ Eng.\ Chem.\ Res.}\
+\textbf{46}, 5803, 2007.  Heat of absorption of carbon dioxide in
+monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
+(Table~1, uncertainty $\pm2.2$\,\% of the molar heat, p.~5806).
 
 \bibitem{Teas1968} Teas, J. P., ``Graphic Analysis of Resin Solubilities'',
 \emph{J. Paint Technol.}, 40 (516), 19--25 (1968).  The origin of the
