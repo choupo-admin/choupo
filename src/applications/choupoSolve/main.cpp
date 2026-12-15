@@ -87,6 +87,7 @@ Description
 #include "postProcessing/PostProcessor.H"
 #include "postProcessing/views/Calibration.H"
 #include "postProcessing/views/RunPublications.H"
+#include "postProcessing/views/HeadlineResolve.H"
 #include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
 #include "reporting/LawVerdicts.H"
@@ -321,7 +322,7 @@ static SimulationResult runSimulation(const DictPtr&     flowsheetDict,
     r.boundaryAliases = flowsheet.boundaryAliases();
     r.boundaryAliasOf  = flowsheet.boundaryAliasOf();
     r.boundaryOutletLabelOf = flowsheet.boundaryOutletLabelOf();
-    r.kpis        = flowsheet.unitKpis();  r.kpiUnits = flowsheet.unitKpiUnits();
+    r.kpis        = flowsheet.unitKpis();  r.kpiUnits = flowsheet.unitKpiUnits();  r.headlinePointers = flowsheet.unitHeadlines();   // C736 S1a
     r.topology    = flowsheet.topology();  r.unitDicts = flowsheet.unitDicts();   // C52
     r.tearStreams = flowsheet.tearStreams();
     r.recycleLoops = flowsheet.recycleLoops();
@@ -1802,6 +1803,27 @@ try
             views::calibration::publish(calibrationRequests, result, runPubs, verbosity);
             views::ternary::publish(ternaryRequests, result, runPubs, verbosity, viewReader.get());
             result.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
+        }
+
+        //  THE UNITS' HEADLINES (C736 S1a): each unit's pointers resolved against
+        //  what the run published.  A pointer to something unpublished is refused
+        //  by name on a converged pass; a failed pass keeps it as "not published".
+        {
+            const auto headPubs = views::publicationsOfRun(result);
+            result.headlines = views::resolveHeadlines(result, headPubs, result.converged);
+            if (verbosity >= 1 && !result.headlines.empty())
+            {
+                std::cout << "\n[headline] the numbers that matter, by unit (pointer -> published value)\n";
+                for (const auto& h : result.headlines)
+                {
+                    std::cout << "  " << h.unit << ": " << h.label << " = ";
+                    if (h.published)
+                        std::cout << h.value << (h.publishedUnit.empty() ? "" : " " + h.publishedUnit)
+                                  << "   <- " << h.source << " " << h.key << "\n";
+                    else
+                        std::cout << "not published (" << h.reason << ")\n";
+                }
+            }
         }
 
         //  solverDict AND outerDict GET THE SAME AUDIT, and the corpus was
