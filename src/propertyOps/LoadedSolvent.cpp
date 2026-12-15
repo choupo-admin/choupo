@@ -156,6 +156,71 @@ int LoadedSolvent::run(const DictPtr& dict, const ThermoPackage& thermo, int ver
         }
     }
 
+    //  TRUE mole fractions of the speciated liquid against a measured
+    //  speciation (C715 E4-Z: Boettinger, Maiwald & Hasse 2008 Table 3).  The
+    //  lumps are the measurement's: NMR sees MEA/MEAH+ as one signal and
+    //  HCO3-/CO3-- as one (fast proton exchange).  x_i = m_i / (r_w 1000/M_w
+    //  + sum_j m_j), molalities per kg APPARENT water, r_w the true/apparent
+    //  water ratio of the solved state (SpeciationResult::waterRatio).
+    if (dict->found("speciesPoints"))
+    {
+        static const std::vector<std::pair<std::string, std::vector<std::string>>> lumps{
+            { "MEAtotal", { "MEA", "HMEA" } }, { "MEACOO", { "MEACOO" } },
+            { "HCO3total", { "HCO3", "CO3" } }, { "CO2", { "CO2aq" } } };
+        struct XAcc { scalar sumAbs = 0.0; int n = 0; };
+        std::map<std::string, XAcc> xgroups;
+        if (verbosity >= 1)
+            std::cout << "\n  [loadedSolvent " << opName << "] true mole fractions of the"
+                         " speciated liquid, model vs measured:\n"
+                      << "    name              group       T[K]  loading   lump        measured     model     model-meas\n";
+        for (const auto& e : dict->lookupDictList("speciesPoints"))
+        {
+            const std::string nm = e->lookupWord("name");
+            const std::string grp = e->lookupWordOrDefault("group", "all");
+            const scalar T = e->lookupScalar("T", Dims::temperature);
+            const scalar L = e->lookupScalar("loading");
+            const sVector n = apparentAmounts(thermo, b, L);
+            scalar N = 0.0; for (scalar v : n) N += v;
+            sVector z(n.size()); for (std::size_t i = 0; i < n.size(); ++i) z[i] = n[i] / N;
+            const auto r = thermo.equilibrate(T, P, 1.0, z, 0, true);
+            const auto& st = r.trueState;
+            scalar Ntrue = st.waterRatio * 1000.0 / 18.01528;
+            for (const auto& row : st.rows) Ntrue += row.molality;
+            for (const auto& lump : lumps)
+            {
+                const std::string key = "x" + lump.first;
+                if (!e->found(key)) continue;
+                const scalar meas = e->lookupScalar(key);
+                scalar m = 0.0;
+                for (const auto& row : st.rows)
+                    for (const auto& s : lump.second)
+                        if (row.name == s) m += row.molality;
+                const scalar xm = m / Ntrue;
+                diag_[nm + "_" + key] = xm;
+                auto& a = xgroups[grp + "_" + lump.first];
+                a.sumAbs += std::fabs(xm - meas); ++a.n;
+                csv << "x," << nm << "," << grp << "," << T << "," << L << ","
+                    << meas << "," << xm << "," << lump.first << "," << xm - meas << "\n";
+                if (verbosity >= 1)
+                    std::cout << "    " << std::left << std::setw(16) << nm << "  "
+                              << std::setw(10) << grp << std::right << std::fixed
+                              << std::setprecision(2) << std::setw(8) << T
+                              << std::setprecision(3) << std::setw(9) << L << "   "
+                              << std::left << std::setw(10) << lump.first << std::right
+                              << std::setprecision(4) << std::setw(10) << meas
+                              << std::setw(10) << xm << std::setw(12) << xm - meas << "\n";
+            }
+        }
+        for (const auto& g : xgroups)
+        {
+            diag_["MADx_" + g.first] = g.second.sumAbs / g.second.n;
+            if (verbosity >= 1)
+                std::cout << "    " << g.first << ": N = " << g.second.n
+                          << ", mean |x_model - x_meas| = " << std::fixed
+                          << std::setprecision(4) << g.second.sumAbs / g.second.n << "\n";
+        }
+    }
+
     if (dict->found("heatPoints"))
     {
         if (verbosity >= 1)
