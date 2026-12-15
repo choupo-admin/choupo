@@ -49,16 +49,19 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
 {
     if (!operDict->found("hydraulics")) return;
 
-    const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"),
-                                                  operDict->found("efficiency"));
+    const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
     if (geo.notRated())
     {
         //  C734 S5: no valve-tray correlation exists; the efficiency alone read this tray.
         //  (A two-pass SIEVE tray is rated since C737 S1.)
+        //  C737 S2a: the valve grammar and Klein's dry head exist in TrayHydraulics; the wet head, the
+        //  backup and the report land in S2b, so the column still says NOT RATED.
         if (verbosity >= 1)
             std::cout << "  [hydraulics] " << unitName << ": NOT RATED: nobody checked this tray's hydraulic"
                          " feasibility (flooding, weeping, pressure drop, downcomer) -- the tray is"
-                         " a valve tray" << (geo.passes > 1 ? " (two-pass)" : "") << " and only the computed efficiency reads it.\n";
+                         " a valve tray" << (geo.passes > 1 ? " (two-pass)" : "")
+                      << (operDict->found("efficiency") ? " and only the computed efficiency reads it.\n"
+                                                        : "; its wet head and downcomer are not yet rated.\n");
         return;
     }
     const auto res =

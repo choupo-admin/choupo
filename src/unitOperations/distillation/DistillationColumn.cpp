@@ -848,7 +848,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const DictPtr& od = spec.operDict;
         const std::string who = "DistillationColumn '" + dict->name() + "' (fullMESH, computed tray efficiency): ";
         const bool hasHydE = od->found("hydraulics");
-        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"), true);
+        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"));
         const scalar A_TE = (effGeo.diameter > 0.0) ? 0.25 * constant::pi * effGeo.diameter * effGeo.diameter : 0.0;
         effSpec = columnTrayEfficiency::readSpec(od, thermo, dict->name(), thermo.n(), hasHydE, effGeo, A_TE, true);
         auto refuseE = [&](bool c, const std::string& what)

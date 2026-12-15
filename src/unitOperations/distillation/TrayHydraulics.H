@@ -143,6 +143,7 @@ Class
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -197,8 +198,65 @@ public:
         scalar centreDowncomerArea = 0.0;
         //  Apron clearance, m; 0 = the rule h_w - 10 mm (Sinnott), as before.
         scalar downcomerClearance  = 0.0;
+        //  C737 S2a: the MOVING-VALVE grammar (Klein's dry head, Perry 9th p. 14-42).  Read only
+        //  on `trayType valve`; every key is optional HERE (the computed efficiency reads a valve
+        //  tray without them) and REQUIRED by `requireValveRating` before the dry head is asked for.
+        bool   holeAreaFracDeclared = false;   // `holeAreaFraction` was written (not the 0.10 default)
+        bool   holeDiameterDeclared = false;   // `holeDiameter` is the valve ORIFICE: no 5 mm default
+        scalar deckThickness   = 0.0;      // t_t, m: K_O of a sharp orifice (NOT the valve thickness)
+        scalar valveThickness  = 0.0;      // t_u, m
+        std::string valveLegs;             // threeLegs | fourLegs | caged ("" = not declared)
+        bool   valveVenturi    = false;    // valveOrifice venturi (sharp when absent, ASSUMED)
+        bool   valveOrificeDeclared = false;
+        std::string valveMaterial;         // Kister Table 6.9 word ("" when a density is declared)
+        scalar valveMetalDensity = 0.0;    // rho_M, kg/m3
+        scalar numberOfValves  = 0.0;      // N; holeAreaFrac is derived from it when declared
+        scalar openSlotAreaFrac = 0.0;     // A_SO/A_a (Perry p. 14-27); 0 = not declared
         bool   notRated() const { return valve; }
     };
+
+    //  ---- KLEIN'S MOVING-VALVE DRY HEAD (C737 S2a) --------------------------
+    //  Perry 9th ed. p. 14-42, Eqs 14-101, 14-104, 14-105 and Table 14-11; the same correlation
+    //  in its primary's English units is Kister, Distillation Design (1992) Eqs 6.42-6.46 and
+    //  Table 6.9 (p. 312), from Klein, Chem. Eng., May 3, 1982, p. 81.  U_h is the gas velocity
+    //  through the TOTAL HOLE area (the orifice in the deck), not the slot area.
+    //      h_d = K (rho_G/rho_L) U_h^2                                  (14-101), mm liquid
+    //      U_CBP = sqrt( C_vw t_u R_vw rho_M / (K_C rho_G) )            (14-104), C_vw = 1.3 (1.14^2)
+    //      U_OBP = U_CBP sqrt( K_C / K_O )                              (14-105)
+    //  Closed below U_CBP (h_d = K_C ...), a constant plateau between the balance points (the
+    //  valve weight per hole area as liquid head, C_vw t_u R_vw rho_M / rho_L), open beyond U_OBP.
+    //  K in s2 mm/m2, t_u in mm.  Kister Table 6.9 (lb/ft3 x 16.0185 for the metal densities;
+    //  K_C 6.154 / 3.077 and K_O 0.821 / 0.931 / 1.104 (t = 3.40 / 2.64 / 1.88 mm) / 0.448 times
+    //  273.4 give Perry's metric 1683 / 841, 254.5 (2.64/t)^0.5, 122).
+    static constexpr scalar kleinCvw = 1.3;
+    static scalar kleinKC(bool venturi) { return venturi ? 841.0 : 1683.0; }
+    static scalar kleinKO(bool venturi, scalar deckThickness_mm)
+    {
+        return venturi ? 122.0 : 254.5 * std::sqrt(2.64 / deckThickness_mm);
+    }
+    //  R_vw, Perry Table 14-11 (Kister Table 6.9).  Throws on an unknown legs word.
+    static scalar kleinRvw(const std::string& legs, bool venturi);
+    //  rho_M, kg/m3, from the Kister Table 6.9 material word.  Throws on an unknown word.
+    static scalar valveMaterialDensity(const std::string& material);
+    //  Kister tabulates K_O only for 14 to 10 gauge decks (1.88 to 3.40 mm); outside, a sharp
+    //  orifice's K_O is the 1/sqrt(t) law EXTRAPOLATED (Eq. 6.45) and the run says so.
+    static bool deckOutsideKisterRange(scalar deckThickness_mm)
+    {
+        return deckThickness_mm < 1.87 || deckThickness_mm > 3.41;
+    }
+    struct ValveDry
+    {
+        scalar K_C = 0, K_O = 0, R_vw = 0, rhoM = 0;
+        scalar U_CBP = 0, U_OBP = 0;       // m/s through the total hole area
+        scalar h_plateau = 0;              // mm liquid, the closed-to-open plateau
+        scalar h_d = 0;                    // mm liquid at the asked U_h
+        int    regime = 0;                 // 0 all closed, 1 partly open (plateau), 2 all open
+        scalar uOverCBP = 0;
+    };
+    //  The dry head of a valve tray at hole velocity `u_h` (m/s), phase densities in kg/m3.
+    static ValveDry kleinDry(const Geometry& g, scalar rhoV, scalar rhoL, scalar u_h);
+    //  Refuse, by name, a valve tray whose Klein inputs are not all declared.
+    static void requireValveRating(const Geometry& g);
 
     //  ---- THE ONE HOME OF THE TRAY AREAS (C737 S1, review S1-2) ------------
     //  Every area the hydraulics and the computed efficiency read is formed HERE, once, at a
@@ -300,6 +358,9 @@ public:
         scalar beta = 0.0;               // aeration factor (Bolles-Fair route only)
         scalar h_dc = 0.0, h_b = 0.0, h_bMax = 0.0;           // mm liquid
         scalar dP = 0.0;                 // Pa
+        //  Valve tray (C737 S2a): Klein's regime (0 closed, 1 partly open, 2 fully open), u_h/U_CBP.
+        int    valveRegime = -1;         // -1 = not a valve tray
+        scalar uOverCBP = 0.0, U_CBP = 0.0, U_OBP = 0.0;
         //  Two pass (C737 S1): the two tray kinds (C-S, S-C), the two downcomers, the one that governs.
         scalar h_tCS = 0.0, h_tSC = 0.0, hb_side = 0.0, hb_centre = 0.0, hda_side = 0.0, hda_centre = 0.0;
         scalar tRes_side = 0.0, tRes_centre = 0.0;
@@ -362,6 +423,9 @@ public:
         //  C574: trays whose liquid was priced as two layers, each at its own
         //  composition (first and last stage number, 1-based; 0 = none).
         std::size_t twoLiquidTrays = 0, twoLiquidFirst = 0, twoLiquidLast = 0;
+        //  Valve tray (C737 S2a): trays in each Klein regime, and the smallest U_CBP.
+        std::size_t valvesClosedStages = 0, valvesPartlyOpenStages = 0, valvesFullyOpenStages = 0;
+        scalar      U_CBPmin = 0.0;
     };
 
     //  A liquid density as the hydraulics ask for it (see the header): the
@@ -391,9 +455,10 @@ public:
     static void noteDropped(const LiquidDensity& d, std::string& names,
                             scalar& maxFraction);
 
-    //  `efficiencyReads` = the caller is the computed tray efficiency (C734 S5): only then are
-    //  `trayType valve` and `passes 2` accepted.
-    static Geometry readGeometry(const DictPtr& hyd, bool efficiencyReads = false);
+    //  `trayType valve` (MOVING valves) and `passes 2` are accepted; bubbleCap and fixedValve are
+    //  refused by name (C737 S2a).  The valve keys are optional here: the computed efficiency
+    //  reads a valve tray without them; `requireValveRating` asks for them.
+    static Geometry readGeometry(const DictPtr& hyd);
 
     //  Fair's flood velocity multiplier for an open area below 10 % of the
     //  active area (Perry 9th ed. p. 14-36): 1 at >= 0.10, 0.9 at 0.08,
@@ -443,5 +508,71 @@ public:
 
     static void report(const Result& r, const Geometry& geo, int verbosity);
 };
+
+//  ---- Klein's moving-valve kernel: inline, so the standalone test needs no thermodynamics ----
+inline scalar TrayHydraulics::kleinRvw(const std::string& legs, bool venturi)
+{
+    //  Perry 9th Table 14-11 (Kister Table 6.9): sharp / venturi.
+    if (legs == "threeLegs") return venturi ? 1.29 : 1.23;
+    if (legs == "fourLegs")  return venturi ? 1.45 : 1.34;
+    if (legs == "caged")     return 1.0;
+    throw std::runtime_error("TrayHydraulics: valveLegs '" + legs + "' is not one of threeLegs, "
+        "fourLegs, caged (Perry 9th ed. Table 14-11, R_vw)");
+}
+
+inline scalar TrayHydraulics::valveMaterialDensity(const std::string& m)
+{
+    //  Kister 1992 Table 6.9, lb/ft3 x 16.0185 (kg/m3).
+    static const struct { const char* name; scalar lbft3; } table[] =
+    {
+        { "carbonSteel", 490.0 }, { "stainless400", 484.0 }, { "stainless304", 501.0 },
+        { "monel400", 551.0 }, { "aluminium", 169.0 }, { "titanium", 282.0 }
+    };
+    for (const auto& t : table)
+        if (m == t.name) return t.lbft3 * 16.0185;
+    throw std::runtime_error("TrayHydraulics: valveMaterial '" + m + "' is not one of carbonSteel, "
+        "stainless400, stainless304, monel400, aluminium, titanium (Kister 1992 Table 6.9); or "
+        "declare `valveMetalDensity` (kg/m3)");
+}
+
+inline void TrayHydraulics::requireValveRating(const Geometry& g)
+{
+    if (!g.holeDiameterDeclared)
+        throw std::runtime_error("TrayHydraulics: a valve tray needs `holeDiameter` (the valve ORIFICE "
+            "in the deck, m): the 5 mm sieve default is not a valve's (Perry 9th p. 14-33: 39 mm common)");
+    if (!(g.valveThickness > 0.0))
+        throw std::runtime_error("TrayHydraulics: a valve tray needs `valveThickness` t_u (m): Klein's "
+            "closed balance point is a force balance on the valve weight (Perry 14-104)");
+    if (g.valveLegs.empty())
+        throw std::runtime_error("TrayHydraulics: a valve tray needs `valveLegs` (threeLegs | fourLegs | "
+            "caged): R_vw of Perry Table 14-11");
+    if (!(g.valveMetalDensity > 0.0))
+        throw std::runtime_error("TrayHydraulics: a valve tray needs `valveMaterial` (Kister Table 6.9 "
+            "word) or `valveMetalDensity` (kg/m3)");
+    if (!g.valveVenturi && !(g.deckThickness > 0.0))
+        throw std::runtime_error("TrayHydraulics: a sharp-orifice valve tray needs `deckThickness` t_t (m): "
+            "K_O = 254.5 (2.64/t_t)^0.5 (Perry p. 14-42; the DECK thickness, not the valve's)");
+    if (!(g.numberOfValves > 0.0) && !g.holeAreaFracDeclared)
+        throw std::runtime_error("TrayHydraulics: a valve tray needs `numberOfValves` or `holeAreaFraction` "
+            "(the total hole area the gas velocity of Klein's equations is based on)");
+}
+
+inline TrayHydraulics::ValveDry TrayHydraulics::kleinDry(const Geometry& g, scalar rhoV, scalar rhoL, scalar u_h)
+{
+    ValveDry v;
+    const scalar tu_mm = g.valveThickness * 1000.0;
+    v.K_C  = kleinKC(g.valveVenturi);
+    v.K_O  = kleinKO(g.valveVenturi, g.deckThickness * 1000.0);
+    v.R_vw = kleinRvw(g.valveLegs, g.valveVenturi);
+    v.rhoM = g.valveMetalDensity;
+    v.U_CBP = std::sqrt(kleinCvw * tu_mm * v.R_vw * v.rhoM / (v.K_C * rhoV));      // (14-104)
+    v.U_OBP = v.U_CBP * std::sqrt(v.K_C / v.K_O);                                  // (14-105)
+    v.h_plateau = kleinCvw * tu_mm * v.R_vw * v.rhoM / rhoL;                       // = K_C (rhoV/rhoL) U_CBP^2
+    v.uOverCBP = u_h / v.U_CBP;
+    if (u_h <= v.U_CBP)      { v.regime = 0; v.h_d = v.K_C * (rhoV / rhoL) * u_h * u_h; }
+    else if (u_h < v.U_OBP)  { v.regime = 1; v.h_d = v.h_plateau; }
+    else                     { v.regime = 2; v.h_d = v.K_O * (rhoV / rhoL) * u_h * u_h; }   // (14-101)
+    return v;
+}
 
 } // namespace Choupo

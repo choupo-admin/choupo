@@ -175,14 +175,38 @@ scalar TrayHydraulics::holeAreaFloodFactor(scalar holeAreaFrac)
     return 1.0 - 5.0 * (0.10 - holeAreaFrac);
 }
 
-TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd, bool efficiencyReads)
+TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd)
 {
     const std::string type = hyd->lookupWordOrDefault("trayType", "sieve");
-    const bool valveOk = efficiencyReads && type == "valve";
-    if (type != "sieve" && !valveOk)
-        throw std::runtime_error("TrayHydraulics: only `trayType sieve` is implemented "
-            "(got '" + type + "') -- valve and bubble-cap trays carry different "
-            "dry-tray and flooding correlations, and Choupo does not fake them");
+    if (type == "bubbleCap")
+        throw std::runtime_error("TrayHydraulics: `trayType bubbleCap` is refused: a rating needs the cap's "
+            "dry drop (riser, reversal, annulus, slot opening), slot seal and hydraulic gradient, and "
+            "Perry 9th ed. prints none of them (p. 14-31 refers to Bolles 1956/1963 and Ludwig)");
+    if (type == "fixedValve")
+        throw std::runtime_error("TrayHydraulics: `trayType fixedValve` is refused: a fixed valve's loss "
+            "coefficient is vendor-specific (Perry 9th ed. Eq. 14-103, Summers & van Sinderen 2001, "
+            "p. 444, for one maker's valves); only MOVING valves are rated, by Klein (Perry p. 14-42)");
+    if (type != "sieve" && type != "valve")
+        throw std::runtime_error("TrayHydraulics: `trayType` '" + type + "' is not implemented "
+            "(accepted: sieve, valve -- moving valves)");
+    const bool valveOk = (type == "valve");
+    {
+        //  Keys of the other tray type are refused by name, not ignored.
+        const char* sieveOnly[] = { "orificeCoefficient", "K2" };
+        const char* valveOnly[] = { "deckThickness", "valveThickness", "valveLegs", "valveOrifice",
+                                    "valveMaterial", "valveMetalDensity", "numberOfValves",
+                                    "openSlotAreaFraction" };
+        if (valveOk)
+            for (const char* k : sieveOnly)
+                if (hyd->found(k))
+                    throw std::runtime_error(std::string("TrayHydraulics: `") + k + "` is a SIEVE-tray key "
+                        "(the discharge-coefficient chart / Eduljee's weep chart) and is refused on `trayType valve`");
+        if (!valveOk)
+            for (const char* k : valveOnly)
+                if (hyd->found(k))
+                    throw std::runtime_error(std::string("TrayHydraulics: `") + k + "` belongs to "
+                        "`trayType valve`; this is a sieve tray");
+    }
     const int passes = static_cast<int>(hyd->lookupScalarOrDefault("passes", 1.0));
     if (passes != 1 && passes != 2)
         throw std::runtime_error("TrayHydraulics: `passes` is 1 or 2 (got " + std::to_string(passes) + ")");
@@ -232,14 +256,83 @@ TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd, bool e
     geo.roundTo        = hyd->lookupScalarOrDefault("roundTo",         0.0);
     if (geo.roundTo < 0.0)
         throw std::runtime_error("TrayHydraulics: roundTo must be positive (a diameter step in m)");
+    geo.holeDiameterDeclared = hyd->found("holeDiameter");
+    geo.holeAreaFracDeclared = hyd->found("holeAreaFraction");
+    if (valveOk)
+    {
+        //  C737 S2a: the moving-valve grammar.  Required keys are asked for by `requireValveRating`.
+        geo.deckThickness    = hyd->lookupScalarOrDefault("deckThickness",  0.0);
+        geo.valveThickness   = hyd->lookupScalarOrDefault("valveThickness", 0.0);
+        geo.valveLegs        = hyd->lookupWordOrDefault("valveLegs", "");
+        geo.numberOfValves   = hyd->lookupScalarOrDefault("numberOfValves", 0.0);
+        geo.openSlotAreaFrac = hyd->lookupScalarOrDefault("openSlotAreaFraction", 0.0);
+        const std::string orf = hyd->lookupWordOrDefault("valveOrifice", "sharp");
+        if (orf != "sharp" && orf != "venturi")
+            throw std::runtime_error("TrayHydraulics: valveOrifice '" + orf + "' is sharp or venturi "
+                "(Perry p. 14-42)");
+        geo.valveVenturi = (orf == "venturi");
+        geo.valveOrificeDeclared = hyd->found("valveOrifice");
+        if (!geo.valveLegs.empty()) (void) kleinRvw(geo.valveLegs, geo.valveVenturi);
+        if (hyd->found("valveMaterial") && hyd->found("valveMetalDensity"))
+            throw std::runtime_error("TrayHydraulics: `valveMaterial` and `valveMetalDensity` both name "
+                "rho_M: declare one");
+        if (hyd->found("valveMaterial"))
+        {
+            geo.valveMaterial = hyd->lookupWordOrDefault("valveMaterial", "");
+            geo.valveMetalDensity = valveMaterialDensity(geo.valveMaterial);
+        }
+        else
+            geo.valveMetalDensity = hyd->lookupScalarOrDefault("valveMetalDensity", 0.0);
+        if ((hyd->found("deckThickness") && !(geo.deckThickness > 0.0))
+            || (hyd->found("valveThickness") && !(geo.valveThickness > 0.0))
+            || (hyd->found("valveMetalDensity") && !(geo.valveMetalDensity > 0.0))
+            || (hyd->found("numberOfValves") && !(geo.numberOfValves > 0.0)))
+            throw std::runtime_error("TrayHydraulics: deckThickness, valveThickness, valveMetalDensity and "
+                "numberOfValves must be positive");
+        if (hyd->found("openSlotAreaFraction") && !(geo.openSlotAreaFrac > 0.0 && geo.openSlotAreaFrac < 1.0))
+            throw std::runtime_error("TrayHydraulics: openSlotAreaFraction (A_SO/A_a) must lie in (0, 1)");
+        //  THE HOLE AREA FROM THE VALVE COUNT, BEFORE Pass 1 reads it for the open-area factor.
+        //  A_a is the declared active area (passes 2) or the layout's at the declared diameter.
+        if (geo.numberOfValves > 0.0)
+        {
+            if (!geo.holeDiameterDeclared)
+                throw std::runtime_error("TrayHydraulics: `numberOfValves` needs `holeDiameter` (the valve "
+                    "orifice, m): the hole area is N pi d^2/4");
+            scalar Aa = geo.activeAreaTotal;
+            if (passes == 1)
+            {
+                if (!(geo.diameter > 0.0))
+                    throw std::runtime_error("TrayHydraulics: `numberOfValves` on a DESIGN tray (no "
+                        "`diameter`) is not implemented: the active area is not known until the diameter "
+                        "is; declare `holeAreaFraction` instead (the valve count is then derived)");
+                Aa = layout(geo, geo.diameter).Aa;       // the one home of the areas
+            }
+            const scalar Ah = geo.numberOfValves * 0.25 * constant::pi
+                            * geo.holeDiameter * geo.holeDiameter;
+            const scalar frac = Ah / Aa;
+            if (geo.holeAreaFracDeclared
+                && std::fabs(geo.holeAreaFrac - frac) > 0.005 * frac)
+                throw std::runtime_error("TrayHydraulics: `numberOfValves` and `holeAreaFraction` disagree "
+                    "(N pi d^2/4 / A_a = " + std::to_string(frac) + " vs " + std::to_string(geo.holeAreaFrac)
+                    + ", tolerance 0.5 %): declare one");
+            geo.holeAreaFrac = frac;
+        }
+    }
     for (const char* k : { "traySpacing", "weirHeight", "holeDiameter", "holeAreaFraction",
                            "downcomerAreaFraction", "weirLengthFraction",
                            "orificeCoefficient", "floodFraction" })
         if (!hyd->found(k))
+        {
+            if (std::string(k) == "holeAreaFraction" && geo.numberOfValves > 0.0) continue;   // derived
+            if (std::string(k) == "orificeCoefficient" && valveOk) continue;                  // not a valve key
             geo.assumed += std::string(geo.assumed.empty() ? "" : ", ") + k;
+        }
     {
-        const std::string dpm = hyd->lookupWordOrDefault("pressureDropModel", "Sinnott");
-        if (dpm != "Sinnott" && dpm != "BollesFair")
+        const std::string dpm = hyd->lookupWordOrDefault("pressureDropModel", valveOk ? "Klein" : "Sinnott");
+        if (valveOk && dpm != "Klein")
+            throw std::runtime_error("TrayHydraulics: pressureDropModel '" + dpm + "' is a SIEVE-tray route "
+                "(Sinnott's h_d, Bolles-Fair's sieve aeration factor 14-107); a valve tray is rated by Klein only");
+        if (!valveOk && dpm != "Sinnott" && dpm != "BollesFair")
             throw std::runtime_error("TrayHydraulics: pressureDropModel '" + dpm
                 + "' is not implemented.  Accepted: Sinnott (the default), BollesFair");
         geo.bollesFair = (dpm == "BollesFair");
@@ -271,6 +364,7 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
     Result res;
     res.designed = (geo.diameter <= 0.0);
     if (N < 3) return res;                      // no trays between the ends
+    if (geo.valve) requireValveRating(geo);
     if (geo.passes > 1)
     {
         if (!(geo.sideDowncomerArea > 0.0) || !(geo.centreDowncomerArea > 0.0))
@@ -406,7 +500,8 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         const scalar sig_dyn = s.sigma * 1000.0;       // N/m -> dyn/cm
         s.uFlood = s.C_SB * std::pow(sig_dyn / 20.0, 0.2)
                           * std::sqrt((s.rhoL - s.rhoV) / s.rhoV)
-                          * holeAreaFloodFactor(geo.holeAreaFrac);
+                          * holeAreaFloodFactor((geo.valve && geo.openSlotAreaFrac > 0.0)
+                                                    ? geo.openSlotAreaFrac : geo.holeAreaFrac);
 
         const scalar Qv = mV / s.rhoV;                 // m^3/s
         // Net area = tower area less ONE downcomer.  Invert for the diameter that
@@ -507,6 +602,27 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         // Dry-tray head: the orifice equation, in mm of clear liquid.
         s.u_h = Qv / Ah;
         s.h_d = 51.0 * std::pow(s.u_h / geo.orificeCoeff, 2.0) * (s.rhoV / s.rhoL);
+
+        if (geo.valve)
+        {
+            //  C737 S2a: a MOVING-valve tray's dry head is Klein's (Perry 14-101, 14-104, 14-105), in
+            //  three regimes.  The wet head, backup and pressure drop of a valve tray are S2b: this
+            //  stage carries the dry head and the regime only.
+            const ValveDry vd = kleinDry(geo, s.rhoV, s.rhoL, s.u_h);
+            s.h_d = vd.h_d;  s.valveRegime = vd.regime;  s.uOverCBP = vd.uOverCBP;
+            s.U_CBP = vd.U_CBP;  s.U_OBP = vd.U_OBP;
+            requireFinite(s.h_d, "the valve dry head h_d", s);
+            if (vd.regime == 0)      ++res.valvesClosedStages;
+            else if (vd.regime == 1) ++res.valvesPartlyOpenStages;
+            else                     ++res.valvesFullyOpenStages;
+            if (res.U_CBPmin == 0.0 || vd.U_CBP < res.U_CBPmin) res.U_CBPmin = vd.U_CBP;
+            if (s.floodApproach > res.floodApproachMax)
+            {
+                res.floodApproachMax = s.floodApproach;
+                res.floodStage       = s.index;
+            }
+            continue;
+        }
 
         //  The tray's heads over ONE kind of outlet weir `lwK` carrying `mLw` kg/s (the whole liquid
         //  of a single-pass tray; q/2 over each weir of a two-pass tray).  Crest over the weir
@@ -632,6 +748,36 @@ static bool isAssumed(const TrayHydraulics::Geometry& g, const std::string& key)
 void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
 {
     if (verbosity < 2 || r.stages.empty()) return;
+
+    if (geo.valve)
+    {
+        //  C737 S2a: the valve tray's DRY HEAD only (the wet head, backup and pressure drop are S2b).
+        const ValveDry v0 = kleinDry(geo, r.stages.front().rhoV, r.stages.front().rhoL, r.stages.front().u_h);
+        std::cout << "\n  --- Valve-tray dry head (Klein; Perry 9th ed. p. 14-42, Eqs 14-101, 14-104, 14-105) ---\n"
+                  << std::fixed << std::setprecision(3)
+                  << "  moving " << (geo.valveVenturi ? "venturi" : "sharp-orifice") << " valves"
+                  << (geo.valveOrificeDeclared ? "" : " (valveOrifice ASSUMED sharp, Perry p. 14-33)")
+                  << ", " << geo.valveLegs << " (R_vw " << v0.R_vw << "), t_u " << geo.valveThickness * 1000.0
+                  << " mm, rho_M " << std::setprecision(0) << v0.rhoM << std::setprecision(3)
+                  << " kg/m3, orifice " << geo.holeDiameter * 1000.0 << " mm at "
+                  << geo.holeAreaFrac * 100.0 << " % of the active area"
+                  << (geo.numberOfValves > 0.0 ? " (derived from numberOfValves)" : "") << "\n"
+                  << "  K_C " << std::setprecision(1) << v0.K_C << ", K_O " << v0.K_O << " s2 mm/m2, C_vw "
+                  << std::setprecision(2) << kleinCvw << "; hole velocity on the TOTAL hole area\n"
+                  << "  trays: " << r.valvesClosedStages << " all closed, " << r.valvesPartlyOpenStages
+                  << " partly open (plateau), " << r.valvesFullyOpenStages << " fully open; smallest U_CBP "
+                  << std::setprecision(3) << r.U_CBPmin << " m/s\n";
+        if (!geo.valveVenturi && deckOutsideKisterRange(geo.deckThickness * 1000.0))
+            std::cout << "  deck thickness " << geo.deckThickness * 1000.0 << " mm is outside Kister's K_O table (1.88 to 3.40 mm,"
+                         " 14 to 10 gauge): K_O is the 1/sqrt(t_t) law EXTRAPOLATED (Kister Eq. 6.45)\n";
+        std::cout << "  Fair's flood reads A_h/A_a = "
+                  << (geo.openSlotAreaFrac > 0.0 ? geo.openSlotAreaFrac : geo.holeAreaFrac)
+                  << (geo.openSlotAreaFrac > 0.0 ? " (the declared open-slot area, A_SO/A_a)"
+                       : " (the HOLE-area fraction: not conservative when the open-slot fraction is 0.06-0.10"
+                         " and the hole fraction >= 0.10; declare openSlotAreaFraction)") << "\n"
+                  << "  wet head, downcomer backup and pressure drop of a valve tray: not yet rated (next slice)\n";
+        return;
+    }
 
     std::cout << "\n  --- Sieve-tray hydraulics ("
               << (r.designed ? "DESIGN: the diameter is the result"

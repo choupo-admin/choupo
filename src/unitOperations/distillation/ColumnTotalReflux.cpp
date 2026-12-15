@@ -170,7 +170,7 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     //  Tray geometry, one home: the hydraulics block.
     const bool hasHyd = operDict->found("hydraulics");
     TrayHydraulics::Geometry geo;
-    if (hasHyd) geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"), operDict->found("efficiency"));
+    if (hasHyd) geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
     const scalar A_T = (geo.diameter > 0.0)
                      ? 0.25 * constant::pi * geo.diameter * geo.diameter : 0.0;
     if (hasF && !(A_T > 0.0))
