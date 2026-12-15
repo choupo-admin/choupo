@@ -339,11 +339,11 @@ describe("step 8: inexact inner solves", () => {
 
   it("cites the engine at lines that say what the card claims", () => {
     const CLAIMS: Record<string, string> = {
-      "RateBasedSegment.cpp:665": "const scalar kInexactFactor = 1.0e-3;",
-      "RateBasedSegment.cpp:666": "const scalar kInexactCap    = 1.0e-6;",
-      "RateBasedSegment.cpp:740": "o.tolerance = std::min(kInexactCap, std::max(newtonTol, kInexactFactor * lastChange));",
-      "RateBasedSegment.cpp:741": "const bool fullTol = (o.tolerance <= newtonTol);",
-      "RateBasedSegment.cpp:792": "if (ch < 1.0e-10 && fullTol) break;",
+      "RateBasedSegment.cpp:669": "const scalar kInexactFactor = 1.0e-3;",
+      "RateBasedSegment.cpp:670": "const scalar kInexactCap    = 1.0e-6;",
+      "RateBasedSegment.cpp:744": "o.tolerance = std::min(kInexactCap, std::max(newtonTol, kInexactFactor * lastChange));",
+      "RateBasedSegment.cpp:745": "const bool fullTol = (o.tolerance <= newtonTol);",
+      "RateBasedSegment.cpp:796": "if (ch < 1.0e-10 && fullTol) break;",
       "NewtonND.cpp:169": "return std::sqrt(std::numeric_limits<scalar>::epsilon())",
       "NewtonND.cpp:688": "Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);",
       "Flowsheet.cpp:4599": "res = solver::newtonND(residual, x0, ndo);",
