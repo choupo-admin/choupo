@@ -155,7 +155,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
     title: "Friction factor",
     body: "\\(f\\) is the Darcy (Moody) friction factor, defined by the wall loss "
       + "\\(f\\,(L/D)\\,\\rho u^2/2\\); the Fanning factor of many texts is one quarter of it, and "
-      + "the friction term then reads \\(4 f_F L/D\\).  The Reynolds number of a gas line is "
+      + "the friction term then reads \\(4 f_F L/D\\).  The {@reynolds-number|Reynolds number} of a gas line is "
       + "\\(\\mathrm{Re} = G D/\\mu\\).  \\(G\\) and \\(D\\) are constant, and the viscosity of a gas "
       + "at moderate pressure depends on temperature only, so in isothermal flow Re is the same at "
       + "every section although the velocity changes, and one friction factor serves the whole "

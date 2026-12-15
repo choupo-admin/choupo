@@ -48,13 +48,14 @@ import {
 } from "../src/ui/methods/DryingCurveTool.js";
 import { CARD_TITLES, handDryingTime } from "../src/ui/methods/DryingCards.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
 const read = (rel: string): string => readFileSync(new URL(`../../${rel}`, import.meta.url), "utf-8");
 const SRC = read("gui/src/ui/methods/DryingCurveTool.tsx");
 const CARDS = read("gui/src/ui/methods/DryingCards.tsx");
 const LESSON = read("gui/src/ui/methods/dryingLesson.ts");
 
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 const step = (n: number) => DRYING_STEPS.find((s) => s.n === n)!;
 const limit = (id: string) => DRYING_LIMITS.find((l) => l.id === id)!;
 

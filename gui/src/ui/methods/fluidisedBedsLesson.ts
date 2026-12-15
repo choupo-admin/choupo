@@ -105,7 +105,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       { sym: "u_\\mathrm{mf}", means: "minimum fluidisation velocity", unit: "m/s" },
       { sym: "d_p", means: "particle diameter (a sphere)", unit: "m" },
       { sym: "\\mathrm{Ar}", means: "Archimedes number: buoyant weight against viscous forces, independent of u" },
-      { sym: "\\mathrm{Re}_\\mathrm{mf}", means: "particle Reynolds number at minimum fluidisation" },
+      { sym: "\\mathrm{Re}_\\mathrm{mf}", means: "particle {@reynolds-number|Reynolds number} at minimum fluidisation" },
       { sym: "C_1", means: "Wen and Yu's first constant" },
       { sym: "C_2", means: "Wen and Yu's second constant" },
     ],

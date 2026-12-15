@@ -110,7 +110,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
     title: "Friction loss in a straight pipe",
     body: "The friction loss of a straight pipe of constant diameter is proportional to its length, "
       + "measured in diameters, and to the kinetic energy of the fluid.  The factor of proportionality is "
-      + "the Darcy friction factor \\(f\\).  It depends on two dimensionless groups: the Reynolds number "
+      + "the Darcy friction factor \\(f\\).  It depends on two dimensionless groups: the {@reynolds-number|Reynolds number} "
       + "\\(\\mathrm{Re}\\), the ratio of inertial to viscous forces, and the relative roughness of the wall, "
       + "\\(\\varepsilon/D\\).  The quantity \\(\\rho v^2/2\\) is the velocity head expressed as a pressure; "
       + "the pipe unit of the engine forms it once and multiplies it by \\(fL/D\\) at Pipe.cpp:588.",

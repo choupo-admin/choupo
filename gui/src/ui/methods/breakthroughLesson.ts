@@ -117,7 +117,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "equations are discretised by conservative finite volumes on a uniform mesh whose "
       + "number of cells the case declares, with a second-order van Leer-limited convection "
       + "scheme by default, and integrated in time by a stiff Rosenbrock method when the case "
-      + "declares adaptive stepping.  The Péclet number of the bed, \\(\\mathrm{Pe}\\), is "
+      + "declares adaptive stepping.  The {@peclet-number|Péclet number} of the bed, \\(\\mathrm{Pe}\\), is "
       + "published as a KPI.",
     formula: String.raw`\begin{aligned}
 \varepsilon \frac{\partial c_i}{\partial t} + \rho_b \frac{\partial q_i}{\partial t}

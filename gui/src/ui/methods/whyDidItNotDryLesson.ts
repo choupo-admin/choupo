@@ -183,7 +183,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "brings the solid to \\(X_\\mathrm{eq}\\); that which the gas can pay for when cooled to "
       + "\\(T_\\mathrm{wb}\\) (heat-bound); and that which leaves the exhaust exactly saturated at its "
       + "own outlet temperature (saturation-bound).  \\(T_\\mathrm{wb}\\) is the root of the "
-      + "adiabatic-saturation equation of the inlet gas at a Lewis number of 1, with the humid heat "
+      + "adiabatic-saturation equation of the inlet gas at a {@lewis-number|Lewis number} of 1, with the humid heat "
       + "taken at the gas temperature.  The evaporative dryer applies the same two bounds to a solid "
       + "carrying free water, with two differences: its exhaust is stopped at a declared water activity "
       + "(operation key maxExhaustHumidity, default 0.95) instead of at saturation, and its energy "
@@ -247,7 +247,7 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
       { sym: "d", means: "Diameter of the droplet: the Sauter mean diameter of the spray.", unit: "m" },
       { sym: "\\mu_g", means: "Viscosity of the gas.", unit: "Pa s" },
     ],
-    note: "Validity of Stokes's law: particle Reynolds number below about 1; the engine applies it without "
+    note: "Validity of Stokes's law: particle {@reynolds-number|Reynolds number} below about 1; the engine applies it without "
       + "a correction at higher values.  The spray dryer publishes its exhaust temperature and the "
       + "wet-bulb temperature of its inlet gas but not the water activity of its exhaust, so for it "
       + "relation (2) is tested on the temperature approach alone.",

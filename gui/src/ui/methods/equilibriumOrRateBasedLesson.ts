@@ -177,7 +177,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "the tray, follows for vapour in plug flow through liquid of uniform composition "
       + "in the vertical. Liquid flowing across the tray changes composition along its "
       + "path; the Murphree efficiency of the tray follows from the point efficiency and "
-      + "the Peclet number of the liquid, the third and fourth relations, and equals the "
+      + "the {@peclet-number|Peclet number} of the liquid, the third and fourth relations, and equals the "
       + "point efficiency for fully mixed liquid. Entrained liquid carried to the tray "
       + "above lowers the result, the fifth relation. As the engine evaluates it "
       + "(TrayEfficiency.H, which gives the source and page of each equation). The chain "

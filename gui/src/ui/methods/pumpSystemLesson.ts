@@ -132,7 +132,7 @@ v &= \frac{Q}{A}
   {
     n: 3,
     title: "Friction factor and fittings",
-    body: "The friction factor is a function of the Reynolds number and the relative roughness.  The pipe "
+    body: "The friction factor is a function of the {@reynolds-number|Reynolds number} and the relative roughness.  The pipe "
       + "unit takes it from the correlation the case declares; the case of the figure declares Churchill's, "
       + "one explicit expression for every Reynolds number and roughness, which contains the laminar law "
       + "\\(f = 64/\\mathrm{Re}\\) as its limit at low Reynolds number and a turbulent rough-pipe form at "

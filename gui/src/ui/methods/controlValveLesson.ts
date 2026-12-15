@@ -328,7 +328,7 @@ Q &= C\,\sqrt{\Delta P_v}\\
       + "figure draws the installed curve over the inherent one for one trim; the marked opening is "
       + "the one below which the installed flow exceeds the inherent curve by more than a tenth.  "
       + "Neither assumption holds exactly for the engine's line: its friction factor varies with the "
-      + "Reynolds number, and its constant-power pump gives a larger rise at smaller flow.  The "
+      + "{@reynolds-number|Reynolds number}, and its constant-power pump gives a larger rise at smaller flow.  The "
       + "second example of this section measures both departures on the run.",
     formula: String.raw`\begin{gathered}q = \frac{f(x)}{\sqrt{a + (1-a)\,f(x)^2}}\\ \Delta P_v(q) = P_t\,\big(1-(1-a)\,q^2\big)\end{gathered}`,
     where: [

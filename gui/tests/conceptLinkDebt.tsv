@@ -38,33 +38,3 @@ heat-between-two-streams	firstSentence:overall-heat-transfer-coefficient	debt	no
 tear-streams	firstSentence:tear-stream	debt	no sentence of the home uses the name or a listed term: opens with the cycle that has no unit with all its feeds known
 optimizers	firstSentence:lagrange-multiplier	debt	no sentence of the home uses the name or a listed term: opens with the shadow price, the multiplier's economic reading
 how-many-phases	firstSentence:tangent-plane-distance	debt	no sentence of the home uses the name or a listed term: opens with the trial-phase construction
-correlation-simplicity	kinematic-viscosity	debt	marked by C721 G2
-psychro	thermal-diffusivity	debt	marked by C721 G2
-correlation-simplicity	thermal-diffusivity	debt	marked by C721 G2
-pump-system	reynolds-number	debt	marked by C721 G2
-control-valve	reynolds-number	debt	marked by C721 G2
-correlation-simplicity	reynolds-number	debt	marked by C721 G2
-why-did-it-not-dry	reynolds-number	debt	marked by C721 G2
-chromatography	reynolds-number	debt	marked by C721 G2
-fluidised-beds	reynolds-number	debt	marked by C721 G2
-gas-line	reynolds-number	debt	marked by C721 G2
-flow-in-a-line	reynolds-number	debt	marked by C721 G2
-correlation-simplicity	prandtl-number	debt	marked by C721 G2
-which-towel-dries-first	lewis-number	debt	marked by C721 G2
-psychro	lewis-number	debt	marked by C721 G2
-one-flux-many-units	lewis-number	debt	marked by C721 G2
-dryer-selection	lewis-number	debt	marked by C721 G2
-why-did-it-not-dry	lewis-number	debt	marked by C721 G2
-drying	lewis-number	debt	marked by C721 G2
-equilibrium-or-rate-based	peclet-number	debt	marked by C721 G2
-correlation-simplicity	peclet-number	debt	marked by C721 G2
-breakthrough	peclet-number	debt	marked by C721 G2
-chromatography	peclet-number	debt	marked by C721 G2
-correlation-simplicity	nusselt-number	debt	marked by C721 G2
-drying	sherwood-number	debt	marked by C721 G2
-batch-adsorption	sherwood-number	debt	marked by C721 G2
-correlation-simplicity	stanton-number	debt	marked by C721 G2
-psychro	chilton-colburn-analogy	debt	marked by C721 G2
-batch-adsorption	biot-number	debt	marked by C721 G2
-reactor-balances	damkohler-number	debt	marked by C721 G2
-levenspiel	damkohler-number	debt	marked by C721 G2

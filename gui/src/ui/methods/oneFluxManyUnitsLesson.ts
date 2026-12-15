@@ -449,7 +449,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
           + "of transfer units, summed with the ratio m G/L; this is the sum of resistances written in transfer units:",
         eq: String.raw`\frac{1}{N_\mathrm{OG}} = \frac{1}{N_G} + \frac{m\,G/L}{N_L}, \qquad E_\mathrm{OG} = 1 - \exp(-N_\mathrm{OG})` },
       { step: "Cooling tower (src/unitOperations/heatTransfer/CoolingTower.cpp): Merkel's enthalpy driving force, "
-          + "with a Lewis number of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
+          + "with a {@lewis-number|Lewis number} of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
           + "intervals along the {@operating-line|operating line} of the air:",
         eq: String.raw`\mathrm{Me} = \frac{K_h\,a\,V_p}{L_w} = c_{pL}\int_{T_\mathrm{out}}^{T_\mathrm{in}} \frac{\mathrm{d}T_w}{h^{*}(T_w) - h(T_w)}` },
       { step: "Spiral-wound membrane, solution-diffusion "

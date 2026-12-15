@@ -232,9 +232,9 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "surface, the wick of a wet-bulb thermometer, in a stream of the gas.  It is fixed by a "
       + "balance of rates, not by an equilibrium: the heat transferred from the gas to the surface "
       + "equals the latent heat of the vapour that diffuses away from it.  The ratio of the two "
-      + "transfer coefficients, \\(h_c/k_Y\\), is the psychrometric ratio; by the Chilton-Colburn "
+      + "transfer coefficients, \\(h_c/k_Y\\), is the psychrometric ratio; by the {@chilton-colburn-analogy|Chilton-Colburn} "
       + "analogy between heat and mass transfer it is \\(c_s\\,\\mathrm{Le}^{2/3}\\), with "
-      + "\\(\\mathrm{Le}\\) the Lewis number.  \\(T_\\mathrm{wb}\\) therefore equals \\(T_\\mathrm{as}\\) only "
+      + "\\(\\mathrm{Le}\\) the {@lewis-number|Lewis number}.  \\(T_\\mathrm{wb}\\) therefore equals \\(T_\\mathrm{as}\\) only "
       + "for \\(\\mathrm{Le} = 1\\): it is the higher for \\(\\mathrm{Le} > 1\\) and the lower for "
       + "\\(\\mathrm{Le} < 1\\).  As the engine evaluates it, \\(T_\\mathrm{wb}\\) of the state point is "
       + "the root of the adiabatic-saturation relation with the humid-heat term multiplied by "
@@ -258,7 +258,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
       { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio driving force.",
         unit: "kg dry gas/(m²·s)" },
-      { sym: "\\mathrm{Le}", means: "Lewis number: thermal diffusivity of the gas over the "
+      { sym: "\\mathrm{Le}", means: "Lewis number: {@thermal-diffusivity|thermal diffusivity} of the gas over the "
         + "diffusivity of the vapour in it.", unit: "dimensionless" },
       { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m²/s" },
       { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m²/s" },

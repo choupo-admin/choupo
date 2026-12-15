@@ -207,7 +207,7 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
       + "the flux is the gas-film coefficient \\(k_Y\\) multiplied by the difference between that "
       + "saturation humidity and the humidity ratio of the bulk gas.  The engine takes the surface "
       + "temperature as the {@wet-bulb-temperature|wet-bulb temperature} \\(T_\\mathrm{wb}\\) of the declared gas and finds it by "
-      + "bisection on the adiabatic-saturation balance below, with the Lewis number taken as 1, the "
+      + "bisection on the adiabatic-saturation balance below, with the {@lewis-number|Lewis number} taken as 1, the "
       + "humid heat evaluated at the gas temperature and at the humidity ratio of the entering gas, and "
       + "the latent heat at \\(T_\\mathrm{wb}\\).  The general wet-bulb relation is a balance of rates in "
       + "which the ratio \\(h_c/k_Y\\) of the heat- and mass-transfer coefficients stands in the place of "
