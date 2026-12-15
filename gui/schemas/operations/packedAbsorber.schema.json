@@ -27,9 +27,11 @@
           "type": "string",
           "enum": [
             "BilletSchultes",
-            "Onda"
+            "Onda",
+            "RochaBravoFair",
+            "Delft"
           ],
-          "description": "Correlation set for the hydraulics and the mass-transfer coefficients."
+          "description": "Correlation set for the hydraulics and the mass-transfer coefficients. RochaBravoFair and Delft are corrugated structured packings (record e.g. Mellapak-250Y)."
         },
         "diameter": {
           "type": [
@@ -94,6 +96,22 @@
           "type": "number",
           "unit": "N/m",
           "description": "Critical surface tension of the packing material (Onda only)."
+        },
+        "effectiveArea": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Tsai"
+          ],
+          "description": "Effective-area law of `model RochaBravoFair;` only: Tsai et al. 2011 Eq 21 replaces Rocha-Bravo-Fair's area (Theory Guide sec:packing-tsai). Refused with the other models."
+        },
+        "filmCoefficients": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Wang"
+          ],
+          "description": "Film-coefficient law: `Wang` (Wang 2015 Eqs 5-16, 5-17) replaces k_L, k_G of `model RochaBravoFair;`, or of `model BilletSchultes;` on a random record that states Wang's mixing-point densities MkL, MkG (Theory Guide sec:packing-wang-films). Refused with Onda and Delft."
         }
       },
       "required": [
