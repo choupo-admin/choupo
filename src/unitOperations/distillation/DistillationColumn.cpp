@@ -56,6 +56,8 @@ License
 #include "ColumnJacobian.H"
 #include "ColumnLadder.H"
 #include "ColumnPublish.H"
+#include "ColumnTrayEfficiency.H"
+#include <chrono>
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
@@ -473,15 +475,25 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     //  IDEAL stages at exit 0 and the only notice was one "[dict] key written
     //  and never read" line mid-log, absent from the caveat block -- a student
     //  who declared a computed efficiency received E_MV = 1.
+    //  C734 S3: `model fullMESH;` reads `efficiency {}` too (the computed tray efficiency,
+    //  binary, by the outer loop of ColumnTrayEfficiency); the constant-molal-overflow MESH
+    //  (`simultaneous`) and Wang-Henke still refuse it -- their flows are section constants.
     if (method != "totalReflux" && method != "rateBased")   // rateBased: RateBasedSegment.cpp
         for (const char* blk : {"efficiency", "packing"})
-            if (operDict->found(blk))
+            if (operDict->found(blk) && !(std::string(blk) == "efficiency"
+                    && (method == "fullMESH" || method == "MESH" || method == "NaphtaliSandholm")))
                 throw std::runtime_error("DistillationColumn '" + dict->name()
-                    + "': `" + blk + " { ... }` is read ONLY by `model totalReflux;`" + (std::string(blk) == "packing" ? " and `model rateBased;`" : "")
-                    + " (binary columns at total reflux, C329) and this column"
+                    + "': `" + blk + " { ... }` is read ONLY by `model totalReflux;`"
+                    + (std::string(blk) == "packing" ? std::string(" and `model rateBased;`")
+                                                     : std::string(" and `model fullMESH;`"))
+                    + " (binary columns, C329/C734) and this column"
                       " runs `model " + method + ";`, which would ignore it and"
-                      " solve on ideal stages.  Select `model totalReflux;` to"
-                      " compute the "
+                      " solve on ideal stages.  Select "
+                    + (std::string(blk) == "efficiency"
+                           ? std::string("`model fullMESH;` (a column with feeds and products,"
+                                         " C734) or `model totalReflux;`")
+                           : std::string("`model totalReflux;`"))
+                    + " to compute the "
                     + (std::string(blk) == "efficiency"
                            ? std::string("tray efficiency (`efficiency { model"
                                          " AIChE|ChanFair|SyedaChuang; }`)")
@@ -826,8 +838,35 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  declaration alone is raised BEFORE the first feed is priced or a line printed.
     spec.rx = readColumnReaction(dict, thermo, spec.fullMeshWord);
     refuseDeclaredColumnKeys(dict, thermo, spec);
+    //  C734 S3: THE COMPUTED TRAY EFFICIENCY on the full MESH (`efficiency {}`), read by the one
+    //  reader the total-reflux path uses (ColumnTrayEfficiency::readSpec), with the tray geometry
+    //  of `hydraulics {}`; refused, before anything is priced, where no model of these trays exists.
+    columnTrayEfficiency::Spec effSpec;
+    TrayHydraulics::Geometry effGeo;
+    if (spec.fullMeshWord && spec.operDict->found("efficiency"))
+    {
+        const DictPtr& od = spec.operDict;
+        const std::string who = "DistillationColumn '" + dict->name() + "' (fullMESH, computed tray efficiency): ";
+        const bool hasHydE = od->found("hydraulics");
+        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"), true);
+        const scalar A_TE = (effGeo.diameter > 0.0) ? 0.25 * constant::pi * effGeo.diameter * effGeo.diameter : 0.0;
+        effSpec = columnTrayEfficiency::readSpec(od, thermo, dict->name(), thermo.n(), hasHydE, effGeo, A_TE, true);
+        auto refuseE = [&](bool c, const std::string& what)
+        {
+            if (c) throw std::runtime_error(who + what + " -- the efficiency kernel has no model"
+                " for these trays; declare `murphreeEfficiency <E>;` instead, or remove the feature.");
+        };
+        refuseE(spec.twoLiq, "`liquidPhases two;` (a tray with two liquids)");
+        refuseE(spec.decant, "a decanter on the condenser");
+        refuseE(spec.rx.reactive, "a reaction on the column's stages");
+        refuseE(!spec.refluxShare.empty(), "reflux or feed shares (`refluxReturn`, split feeds)");
+        refuseE(spec.nDraws > 0, "side draws (the tray hydraulics do not count a draw's flow yet)");
+    }
     const bool&        fullMeshWord = spec.fullMeshWord;
     const scalar&      EmvMesh = spec.EmvMesh;
+    //  C734 S2: one E per stage (today every entry EmvMesh); read by reference by the map,
+    //  the chain-rule Jacobians and the publication, written only between Newtons.
+    const sVector&     EmvStage = spec.EmvStage;
     const bool&        murphreeMesh = spec.murphreeMesh;
     const bool&        multiFeed = spec.multiFeed;
     const DictPtr&     feedDict = spec.feedDict;
@@ -865,14 +904,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const sVector&     z = spec.z;
     const std::size_t& nDraws = spec.nDraws;
 
-    auto applyMurphree = [EmvMesh, murphreeTopIsDevice](std::vector<sVector>& y)
+    auto applyMurphree = [&EmvStage, murphreeTopIsDevice](std::vector<sVector>& y)
     {
-        const std::size_t Ns = y.size();
-        const std::size_t jTop = murphreeTopIsDevice ? 1 : 0;
-        if (Ns < 2) return;
-        for (std::size_t j = Ns - 1; j-- > jTop; )
-            for (std::size_t i = 0; i < y[j].size(); ++i)
-                y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);
+        //  the one map (ColumnMurphreeJacobian.cpp, applyMap), tray by tray
+        columnMurphree::applyMap(y, EmvStage, murphreeTopIsDevice ? 1 : 0);
     };
 
     //  THE ONE ENTHALPY SURFACE of this column (C169): the CMO q below, the
@@ -1901,7 +1936,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     {
         murphreeJacobianRan = "the chain-rule Jacobian (Murphree map in closed form, C603 S3)";
         murphreeChain.N = N;  murphreeChain.bs = nv;  murphreeChain.n = n;
-        murphreeChain.E = EmvMesh;  murphreeChain.jTop = murphreeTopIsDevice ? 1 : 0;
+        murphreeChain.E = EmvStage;  murphreeChain.jTop = murphreeTopIsDevice ? 1 : 0;
         murphreeChain.yStarStage = [&](const sVector& uu, std::size_t k)
         { return columnResidual::stageVapourStar(ev, uu, k); };
         murphreeChain.rowsGivenY = [&](const sVector& uu, const std::vector<sVector>& yy)
@@ -1910,6 +1945,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             murphreeChain.h0 = opts.fdStep;  murphreeChain.typX = &opts.typX;
             murphreeChain.lower = &opts.lower;  murphreeChain.upper = &opts.upper;
+            murphreeChain.E = EmvStage;     // the vector as it stands for this Newton
             columnMurphree::jacobian(murphreeChain, uu, J, murphreeSweeps);
         };
     }
@@ -3434,10 +3470,22 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             phaseHandOffSet = true;
         }
     }
+    //  C734 S3: what the computed efficiency's loop leaves for the publication.
+    columnTrayEfficiency::SettleResult effSettle;
+    std::vector<TrayEfficiency::Result> effRes;
+    std::vector<scalar> effSigma, effPassSeconds;
+    columnTrayEfficiency::NegativeTrace effNeg;
+    bool effRan = false;
     if (fullMeshWord)
     {
         //  C603: the CMO seed ran at R_int; the full MESH's rows take the DECLARED R.
         if (spec.hasRefluxT) R = spec.R;
+        //  C734 S3 (design 2.4, review S2-2): a COMPUTED efficiency runs the Murphree
+        //  configuration from the first full-MESH Newton, map on at E = 1 on every tray, so the
+        //  Jacobian's options (dense, chain rule) never switch mid-run.  The CMO seed above ran
+        //  without the map, as it always has.
+        if (effSpec.computed) { spec.murphreeMesh = true;  ev.murphreeMesh = true; }
+        int effPassNow = 1;                          // the audit phase's pass (1 = E start)
         const std::size_t mv = n + 2;              // x_{0..n-2}, T, V, L per stage
         //  Unknown layout: N stage blocks, then the nRx equilibrium extents
         //  [kmol/s], then (bottomsRate/boilupRatio) the distillate D.
@@ -3701,7 +3749,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (murphreeChainFOn)
         {
             murphreeChainF.N = N;  murphreeChainF.bs = mv;  murphreeChainF.n = n;
-            murphreeChainF.E = EmvMesh;  murphreeChainF.jTop = murphreeTopIsDevice ? 1 : 0;
+            murphreeChainF.E = EmvStage;  murphreeChainF.jTop = murphreeTopIsDevice ? 1 : 0;
             murphreeChainF.yStarStage = [&](const sVector& ww, std::size_t k)
             { return columnResidual::stageVapourStarFull(fullEv, ww, k); };
             murphreeChainF.rowsGivenY = [&](const sVector& ww, const std::vector<sVector>& yy)
@@ -3710,6 +3758,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             {
                 murphreeChainF.h0 = optsF.fdStep;  murphreeChainF.typX = &optsF.typX;
                 murphreeChainF.lower = &optsF.lower;  murphreeChainF.upper = &optsF.upper;
+                murphreeChainF.E = EmvStage;    // the vector as it stands for this Newton
                 columnMurphree::jacobian(murphreeChainF, ww, J, murphreeSweepsF);
                 static std::atomic<int> auditedF{0};
                 if (std::getenv("CHOUPO_MURPHREE_AUDIT") && auditedF.fetch_add(1) == 0)
@@ -3719,7 +3768,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (lnQClosed)
             columnJacobian::install(optsF, lnQPairF);
         optsF.auditLedger = jacobianAuditLedger();
-        optsF.auditPhase  = []() { return std::string("full MESH"); };
+        optsF.auditPhase  = [&effPassNow, computed = effSpec.computed]()
+        {
+            if (!computed) return std::string("full MESH");
+            return std::string(effPassNow <= 1 ? "full MESH, E start" : "full MESH, computed E");
+        };
         if (verbosity >= 3)
             optsF.onIter = [this](const solver::NDTrace& tr){ recordResidual(tr.normF); };
         //  THE FULL MESH PHASES AS ONE CALLABLE (C184 slice 2): the Newton with
@@ -3855,6 +3908,122 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             rr.keepFirst           = keepFirstF;
             { const std::string note = columnLadder::thermodynamicRetry(rr); if (!note.empty()) retryNote = note; }
         }
+        //  C734 S3: THE COMPUTED TRAY EFFICIENCY, BY THE OUTER LOOP (design 2.2).  The profile
+        //  just solved at E = 1 is pass 1; each pass evaluates the kernel on every tray of the
+        //  solved profile (the ONE tray vapour, its flood approach), hands the new E to the next
+        //  full-MESH Newton (warm, from the last profile) and measures the contraction.
+        if (effSpec.computed && resF.converged)
+        {
+            effRan = true;
+            const std::size_t jTopE = murphreeTopIsDevice ? 1 : 0;
+            const std::string who = "DistillationColumn '" + dict->name() + "' (fullMESH, computed tray efficiency): ";
+            auto bubbleE = [&](const sVector& xl, scalar Tg)
+            { return bubbleTWithItsVapour(thermo, xl, P, Tg, 1.0e-12); };
+            auto equilibriumE = [&](const sVector& xl, scalar Tl)
+            { return normalisedVapour(stageVapourK(thermo, Tl, P, xl), xl); };
+            const std::function<void(std::vector<sVector>&)> mapE = applyMurphree;
+            columnTrayEfficiency::ProfilePass lastPass;
+            auto passOn = [&](const sVector& u)
+            {
+                std::vector<scalar> Tp(N), Vp(N), Lp(N);
+                std::vector<sVector> xp(N), ys(N);
+                for (std::size_t j = 0; j < N; ++j)
+                {
+                    unpackF(u, j, xp[j], Tp[j], Vp[j], Lp[j]);
+                    ys[j] = columnResidual::stageVapourStarFull(fullEv, u, j);
+                }
+                const auto yRows = columnTrayEfficiency::trayVapour(ys, xp, &mapE);
+                lastPass = columnTrayEfficiency::evaluateProfile(effSpec, thermo, P, Tp, xp, Vp, Lp,
+                    yRows, jTopE, effGeo, bubbleE, equilibriumE);
+                return lastPass.Phi;
+            };
+            std::vector<scalar> Ework(EmvStage.begin(), EmvStage.end());
+            effRes.assign(N, TrayEfficiency::Result{});
+            auto tPass = std::chrono::steady_clock::now();
+            columnTrayEfficiency::SettlePolicy pol;
+            pol.jTop = jTopE;
+            pol.qMin = -5.0;  pol.qMax = 0.8;
+            pol.innerAt = [&](const std::vector<scalar>& En)
+            {
+                spec.EmvStage.assign(En.begin(), En.end());   // between Newtons only
+                ++effPassNow;
+                auto r2 = newtonF(resF.x);
+                if (!r2.converged) return false;
+                resF = r2;
+                return true;
+            };
+            pol.describeTray = [&](std::size_t j)
+            {
+                std::string d = "stage " + std::to_string(j + 1);
+                if (j < lastPass.eff.size())
+                {
+                    if (lastPass.eff[j].plugFlow) d += " (Chan-Fair plug flow)";
+                    if (lastPass.eff[j].ShOutOfRange) d += " (Syeda-Chuang Sh out of range)";
+                    if (effSpec.model == TrayEfficiency::Model::SyedaChuang && lastPass.eff[j].fj == 0.0)
+                        d += " (Syeda-Chuang f_j = 0)";
+                }
+                return d;
+            };
+            pol.onPass = [&](const columnTrayEfficiency::PassRecord& rec)
+            {
+                const auto t1 = std::chrono::steady_clock::now();
+                effPassSeconds.push_back(std::chrono::duration<double>(t1 - tPass).count());
+                tPass = t1;
+                if (verbosity >= 2)
+                {
+                    std::ostringstream o;
+                    o << "  [efficiency] pass " << rec.pass << ": max |dE_MV| = " << std::scientific
+                      << std::setprecision(3) << rec.dE << " on stage " << rec.jStar + 1;
+                    if (rec.rho >= 0.0) o << ", contraction rho = " << std::setprecision(4) << rec.rho;
+                    o << std::defaultfloat;
+                    if (rec.relaxed)  o << " [Wegstein]";
+                    if (rec.halfStep) o << " [half step: the full step did not converge]";
+                    o << " (" << std::fixed << std::setprecision(2) << effPassSeconds.back() << " s)\n";
+                    std::cout << o.str();
+                }
+            };
+            try
+            {
+                effSettle = columnTrayEfficiency::settle(N, Ework, effRes, 1.0e-8, 30,
+                    [&]() { return passOn(resF.x); },
+                    [&](std::size_t j, scalar) { return lastPass.eff[j]; },
+                    pol);
+            }
+            catch (const std::exception& ex)
+            {
+                throw std::runtime_error(who + ex.what());
+            }
+            effNeg = lastPass.neg;
+            effSigma = lastPass.sigma;
+            //  E is the efficiency the published profile was solved at (Ework == spec.EmvStage)
+            if (effSettle.relaxedFrom > 0 && verbosity >= 1)
+                std::cout << "  [efficiency] Wegstein relaxation ENGAGED at pass " << effSettle.relaxedFrom
+                          << " (measured trigger: contraction > 0.5 twice, or an alternating tray), q in ["
+                          << effSettle.qLo << ", " << effSettle.qHi << "] (bounds -5, 0.8; clamped "
+                          << effSettle.clampsMin << " low, " << effSettle.clampsMax << " high)\n";
+            if (effSettle.halfSteps > 0 && verbosity >= 1)
+                std::cout << "  [efficiency] " << effSettle.halfSteps << " pass(es) re-solved at the half step"
+                             " (the full step's Newton did not converge)\n";
+            if (effNeg.stages > 0 && verbosity >= 1)
+                std::cout << "  [efficiency] " << effNeg.stages << " tray(s) had a negative trace vapour (worst: "
+                          << thermo.comp(effNeg.comp).name() << ", stage " << effNeg.stage + 1 << ", "
+                          << std::scientific << std::setprecision(3) << effNeg.worst << std::defaultfloat
+                          << "); the efficiency and the hydraulics read it as zero\n";
+            if (verbosity >= 1)
+            {
+                double tsum = 0.0;
+                for (double t : effPassSeconds) tsum += t;
+                std::cout << "  [efficiency] " << effSpec.modelName << " tray efficiency computed in "
+                          << effSettle.passes << " pass(es) of the full MESH (" << std::fixed
+                          << std::setprecision(2) << tsum << " s after pass 1); fixed-point residual max |f(u) - E| = "
+                          << std::scientific << std::setprecision(3) << effSettle.dE
+                          << ", last contraction " << std::setprecision(4) << effSettle.rho
+                          << std::defaultfloat << "\n";
+            }
+        }
+        else if (effSpec.computed && verbosity >= 1)
+            std::cout << "  [efficiency] the column at E = 1 did NOT converge: the tray efficiencies were not"
+                         " computed (E_MV = 1 is published, it is not the column's efficiency)\n";
         announceTrialRefusals();
         for (std::size_t j = 0; j < N; ++j) unpackF(resF.x, j, x[j], T[j], V[j], L[j]);
         //  THE PHASE POLICY ON THE FULLMESH (C566 S13a, DESIGN 2.1 and 2.6).  The loop continues on the
@@ -4000,7 +4169,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 //  (ThermoPackage.cpp:1912), so a negative entry here is a kink the energy rows sit on.
                 std::vector<sVector> ysol(N);
                 for (std::size_t k = 0; k < N; ++k) ysol[k] = columnResidual::stageVapourStarFull(fullEv, resF.x, k);
-                columnMurphree::applyMap(ysol, EmvMesh, murphreeTopIsDevice ? 1 : 0);
+                columnMurphree::applyMap(ysol, EmvStage, murphreeTopIsDevice ? 1 : 0);
                 scalar ymin = std::numeric_limits<scalar>::infinity();
                 std::size_t jmin = 0, imin = 0;
                 for (std::size_t k = 0; k < N; ++k)
@@ -4155,7 +4324,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the duties and their closures, the per-tray chemistry, the hydraulics) lives in ColumnPublish.cpp.
     const columnPublish::In pubIn{
         n, N, NF, nDraws, nRx,
-        P, R, D, Bf, EmvMesh, kaTmin, kaTmax, mCatPerStage, bannerResid, splitIsoMax, splitLeverMax, splitBetaMin, splitBetaMax,
+        P, R, D, Bf, EmvMesh, EmvStage, kaTmin, kaTmax, mCatPerStage, bannerResid, splitIsoMax, splitLeverMax, splitBetaMin, splitBetaMax,
         murphreeMesh, partialCond, decant, fullMeshWord, reactive, kinetic, adsorption, kineticExpr, splitRan, bannerFull, evidenceFrozen,
         bannerIters, retryHistoryMark, splitIters,
         condenser, kaForm,
@@ -4167,6 +4336,72 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         applyMurphree, lnKaAt, rateAt, decanterReflux,
         res.converged, res.iterations, res.residual, murphreeJacobianRan};
     const int published = publishSimultaneous(dict, thermo, verbosity, pubIn);
+    //  C734 S3: the computed efficiency's profile columns and KPIs (design 2.2).  E_MV is the
+    //  value the published rows were solved at; E_OG, Pe, F_active and sigma are the kernel's on
+    //  the published profile (the last pass), whose E_MV differs from it by the fixed-point
+    //  residual, printed and published (< 1e-8).
+    if (effRan)
+    {
+        const std::size_t jTopE = murphreeTopIsDevice ? 1 : 0;
+        auto& cols = profile_.columns;
+        cols["E_MV"].assign(N, 1.0);
+        cols["E_OG"].assign(N, 1.0);
+        cols["Pe"].assign(N, 0.0);
+        cols["F_active"].assign(N, 0.0);
+        cols["sigma_efficiency"].assign(N, 0.0);
+        if (effSpec.pseudoBinary) cols["m_pseudoBinary"].assign(N, 0.0);
+        scalar sum = 0.0, lo = 1.0e300, hi = -1.0e300;
+        for (std::size_t j = jTopE; j + 1 < N; ++j)
+        {
+            cols["E_MV"][j] = EmvStage[j];
+            cols["E_OG"][j] = effRes[j].EOG;
+            cols["Pe"][j] = effRes[j].Pe;
+            cols["F_active"][j] = effRes[j].Fa;
+            cols["sigma_efficiency"][j] = effSigma[j];
+            if (effSpec.pseudoBinary) cols["m_pseudoBinary"][j] = effRes[j].m;
+            sum += EmvStage[j];  lo = std::min(lo, EmvStage[j]);  hi = std::max(hi, EmvStage[j]);
+        }
+        const scalar nt = static_cast<scalar>(N - 1 - jTopE);
+        kpis_["E_MV_mean"] = sum / nt;
+        kpis_["E_MV_min"]  = lo;
+        kpis_["E_MV_max"]  = hi;
+        kpis_["efficiencyPasses"] = static_cast<scalar>(effSettle.passes);
+        kpis_["efficiencyContraction"] = effSettle.rho;
+        kpis_["efficiencyFixedPointResidual"] = effSettle.dE;
+        kpis_["efficiencyRelaxedFromPass"] = static_cast<scalar>(effSettle.relaxedFrom);
+        kpis_["negativeTraceVapourTrays"] = static_cast<scalar>(effNeg.stages);
+        if (verbosity >= 1)
+        {
+            std::ostringstream o;
+            o << "\n  Computed tray efficiency (" << effSpec.modelName << ", the full MESH's leaving"
+                 " flows V_j, L_j):\n    stage      E_MV      E_OG        Pe   F_active\n";
+            for (std::size_t j = jTopE; j + 1 < N; ++j)
+                o << "    " << std::setw(4) << j + 1 << std::fixed << std::setprecision(5)
+                  << std::setw(10) << EmvStage[j] << std::setw(10) << effRes[j].EOG
+                  << std::setprecision(3) << std::setw(10) << effRes[j].Pe
+                  << std::setw(11) << effRes[j].Fa << "\n";
+            o << effSpec.note;
+            if (effSpec.pseudoBinary)
+            {
+                o << "\n  Pseudo-binary of the keys " << thermo.comp(effSpec.lk).name() << " / "
+                  << thermo.comp(effSpec.hk).name() << " (Klemola & Ilme 1996 p. 4580; Y = y_LK/(y_LK + y_HK)),"
+                     " local slope m = dY*/dX at the tray's own non-key liquid:\n    stage         m\n";
+                for (std::size_t j = jTopE; j + 1 < N; ++j)
+                    o << "    " << std::setw(4) << j + 1 << std::fixed << std::setprecision(5)
+                      << std::setw(10) << effRes[j].m << "\n";
+            }
+            o << "    pass    max|dE_MV|  stage       rho\n" << std::scientific << std::setprecision(3);
+            for (const auto& h : effSettle.history)
+            {
+                o << "    " << std::setw(4) << h.pass << std::setw(14) << h.dE << std::setw(7) << h.jStar + 1;
+                if (h.rho >= 0.0) o << std::setw(12) << h.rho;
+                else              o << std::setw(12) << "-";
+                o << (h.relaxed ? "  Wegstein" : "") << (h.halfStep ? "  half step" : "") << "\n";
+            }
+            o << std::defaultfloat;
+            std::cout << o.str();
+        }
+    }
     //  C587 S-B3a2: the active stage count N - sum_k k c_k (k 0-based from stage 1, reboiler
     //  included; Kraemer et al. 2009 eq. 12), published ONLY when reflux shares are declared,
     //  so no ordinary column's KPI set moves.

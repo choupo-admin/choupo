@@ -1663,8 +1663,15 @@ dense FD; column14 fullMESH 158.5 s -> 6.51 s single thread, same answer), dense
 with a decanter, reflux shares, reaction or `jacobian fd;`.  `E > 1` is accepted
 (measured on industrial trays) and announced; the smallest tray vapour fraction of the
 answer is printed, never clamped.  On a two-liquid stage `y*` is the vapour in equilibrium with both
-liquids (`K^I x^I = K^II x^II`), printed.  The computed `efficiency { model ...; }` stays
-on `WangHenke` / `totalReflux`.  Witness: `column27_murphree_fullMESH`; gate
+liquids (`K^I x^I = K^II x^II`), printed.  The computed `efficiency { model ...; }` is on
+`WangHenke` / `totalReflux` and, since C734 S3, on `model fullMESH;`: the full MESH is
+re-solved at the efficiencies the kernel computes from its own traffic until they stop
+moving (a fixed point: stop by the a-posteriori bound `dE rho/(1-rho) < 1e-8`, final pass
+at the settled E so the printed residual is below it, Wegstein only if rho > 0.5, refusal
+by name on rho >= 1, 30 passes or Fair psi >= 1; Theory Guide `sec:tray-efficiency-mesh`;
+refused with decanter, two liquids, reaction, shares and side draws).  Witness of the
+computed arm: `column37_yanagi_efficiency_fullMESH` (8 passes, rho 0.07-0.10, E_MV 0.741
+to 0.976).  Witness: `column27_murphree_fullMESH`; gate
 `check_murphree_mesh` (simultaneous vs Wang-Henke at E = 0.7, E = 1 bytes, monotone sweep).
 
 **A column that does not converge says which of four things it is** (C184 slice 1;
@@ -1721,7 +1728,7 @@ stages), and `packing {}` with `efficiency {}` on one column is refused too.
 
 **Computed tray efficiency** (`operation { efficiency { model AIChE; lightKey a;
 entrainment FairMedian|none; } }`, exclusive with
-`murphreeEfficiency`; implemented under `model totalReflux;`, binary only): each tray's
+`murphreeEfficiency`; implemented under `model totalReflux;`, binary only, and under `model fullMESH;` (C734 S3), where a mixture of more than two components takes `efficiency { lightKey a; heavyKey b; }` (or the operation's own pair, refused if they differ; refused if absent or not in the package) and ONE E_MV per tray on the pseudo-binary Y = y_a/(y_a + y_b) with the local slope m printed per tray; Theory Guide `sec:tray-efficiency-pseudobinary`); `hydraulics { trayType valve; }` and `hydraulics { passes 2; flowPathLength; activeArea; sideWeirLength; centreWeirLength; }` are read ONLY by `efficiency { }` (AIChE, `entrainment none;`; hydraulics printed NOT RATED; two-pass z = mean of the two weirs, each pass q/2; every other reader still refuses them; Theory Guide `sec:tray-efficiency-twopass`): each tray's
 E_MV from the `hydraulics` geometry, its own traffic and the package's transport
 (Chung + Fuller in the vapour; in the liquid the viscosity and the EFFECTIVE
 diffusivity the property dictionary declares, see "Liquid properties of a column"

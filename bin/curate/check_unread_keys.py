@@ -278,7 +278,8 @@ if missing:
 # --- 5 + 6. a block ONLY `totalReflux` reads is REFUSED, not announced -------
 #  RB-03 / RB-07 of docs/reviews/2026-11-12-rate-based-columns.  `efficiency {}`
 #  and `packing {}` are read by `model totalReflux;` and by no other column
-#  model.  Declared on a Wang-Henke column they used to leave ONE "[dict] key
+#  model (since C734 S3 `efficiency {}` also by `model fullMESH;`, which the
+#  Wang-Henke refusal now names).  Declared on a Wang-Henke column they used to leave ONE "[dict] key
 #  written and never read" line mid-log and run on ideal stages at exit 0 --
 #  the author received E_MV = 1.  The generic mechanism above announces (and
 #  the measurement in the docstring says ANNOUNCE is right for a hardware key a
@@ -290,7 +291,7 @@ tmp5 = tempfile.mkdtemp(prefix="unreadkeys-rb03-")
 try:
     for blk, text_block, must in (
         ("efficiency", "efficiency { model AIChE; }",
-         ("model totalReflux", "efficiency", "murphreeEfficiency")),
+         ("model totalReflux", "model fullMESH", "efficiency", "murphreeEfficiency")),
         ("packing", "packing { model RochaBravoFair; }",
          ("model totalReflux", "packing")),
     ):

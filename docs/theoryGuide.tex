@@ -31623,7 +31623,7 @@ golden and fails if either part of that statement breaks.
 \paragraph{The condenser duty, split into two parts.}  The condenser removes
 two kinds of heat: it condenses the vapour to a saturated liquid, and it cools
 that liquid down to $T_R$.  The run publishes the two separately, each
-computed from its own terms (\file{ColumnPublish.cpp:614-617}):
+computed from its own terms (\file{ColumnPublish.cpp:633-636}):
 \begin{align}
   Q_{c,\text{cond}} &= -V_1\,\bigl[h_V(\yv_D, T_1) - h_L(\yv_D, T_{\text{bub}})\bigr],\\
   Q_{c,\text{sub}}  &= -(R+1)\,D\,\bigl[h_L(\yv_D, T_{\text{bub}}) - h_L(\yv_D, T_R)\bigr],
@@ -31667,7 +31667,7 @@ starts from the CMO at the external $R$.
 
 \paragraph{What is refused, and why.}  Each by name, with the reason in the
 message (\file{ColumnSpec.cpp:165-189}, \file{:529-532};
-\file{ColumnPublish.cpp:355-371}):
+\file{ColumnPublish.cpp:373-389}):
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
   \item \code{model simultaneous;} --- the CMO rows have no stage energy
         balance to carry $T_R$; the message names \code{fullMESH} and
@@ -45862,16 +45862,20 @@ $K^{\mathrm{eff}}_{j,i} = y_{j,i}/x_{j,i}$ of the converged rows, the same
 fold as Eq.~\eqref{eq:keff}; the light and heavy keys are chosen on the
 equilibrium $K$.
 
-\paragraph{Limits.}  One number for every tray and every component (a
-component-wise efficiency is not declared; in a multicomponent mixture the
-Murphree efficiencies of the components differ and may leave $[0,1]$).  The
-efficiency \emph{computed} from the tray geometry
+\paragraph{Limits.}  A declared \code{murphreeEfficiency} is one number for every
+tray and every component (a component-wise efficiency is not declared; in a
+multicomponent mixture the Murphree efficiencies of the components differ and
+may leave $[0,1]$).  The efficiency \emph{computed} from the tray geometry
 (Section~\ref{sec:tray-efficiency}) is on the bubble-point and total-reflux
-paths only.  A feed's vapour is not part of $y_{j+1}$: the definition is on the
-vapour rising from the tray below.  Evidence: at $E_{MV} = 0.7$ the
-simultaneous column agrees with the bubble-point column as closely as the two
-agree at $E_{MV} = 1$ (gate \code{check\_murphree\_mesh});
-\file{column27\_murphree\_fullMESH} is the witness under the full MESH.
+paths and, with \code{model fullMESH;}, inside the full MESH itself
+(Section~\ref{sec:tray-efficiency-mesh}); under the full MESH it is refused
+together with a decanter, two liquid phases, a reaction, reflux shares and side
+draws, and it needs a binary liquid diffusivity.  A feed's vapour is not part
+of $y_{j+1}$: the definition is on the vapour rising from the tray below.
+Evidence: at $E_{MV} = 0.7$ the simultaneous column agrees with the
+bubble-point column as closely as the two agree at $E_{MV} = 1$ (gate
+\code{check\_murphree\_mesh}); \file{column27\_murphree\_fullMESH} is the
+witness under the full MESH.
 
 \subsubsection{The Murphree Jacobian by the chain rule}\label{sec:murphree-chain-jacobian}
 
@@ -45922,6 +45926,29 @@ and each factor is sparse or known in closed form:
         $k \ge l$, $(1-E)^{N-l}$ for the reboiler $k = N$, and $0$ for $k < l$
         (a tray's vapour never reads the trays above it).
 \end{itemize}
+
+\paragraph{One efficiency per tray.}  The map and its derivative take one
+efficiency per tray, $\yv_j = E_j\,\yv^*_j + (1-E_j)\,\yv_{j+1}$, and then
+\begin{equation}
+  M_{lk} \;=\; c(l,k) \;=\; \Bigl[\,\prod_{m=l}^{k-1} (1-E_m)\Bigr]\,E_k,
+  \qquad k \ge l,
+  \label{eq:murphree-chain-ctray}
+\end{equation}
+with $E_k$ read as 1 on the reboiler (and on a stage above the first tray
+the map covers, which keeps $\yv = \yv^*$).  A tray with $E_m = 1$ makes every
+product through it zero: the trays above it no longer read the stages below
+it.  The code accumulates the bracket \emph{incrementally}, one factor
+$(1-E_{k-1})$ per step of the loop over $k$, starting from 1 at $k = l$
+(\file{ColumnMurphreeJacobian.cpp}, step 5).  With every $E_m$ equal this is
+the same left-to-right product, in the same order, as the powers
+$(1-E)^{k-l}$ of a single declared $E$, so a column that declares one
+\code{murphreeEfficiency} gives the same doubles as before; a product formed
+as a ratio of prefix products, or tabulated in another order, would not.
+\file{test/murphree\_jacobian\_check.cpp} case (5) holds the chain rule to
+the dense differences at a profile with an $E = 1$ tray mid-column, trays
+above 1 and a jump between neighbours (agreement $8\times10^{-9}$ of the
+row on three components; an index slip of one tray in the product gives
+0.5).  The run publishes the profile tray by tray when its entries differ.
 The product is exact in structure: no entry of the dense Jacobian is dropped;
 the two differ by difference error only.  With $E = 1.191$, $1 - E = -0.191$:
 $M_{l,l+1} = 1.191 \times (-0.191) = -0.2275$, and each further tray down
@@ -45929,8 +45956,8 @@ multiplies by $-0.191$, so ten trays down the weight is $7.7\times10^{-8}$,
 alternating in sign.  Implemented in \file{ColumnMurphreeJacobian.cpp}
 (steps 1--5), used by the CMO and the full MESH when the column has a
 Murphree efficiency and no decanter, reflux shares, reaction or
-\code{jacobian fd;} (\file{DistillationColumn.cpp:1892-1893},
-\file{:3685-3686}); announced.
+\code{jacobian fd;} (\file{DistillationColumn.cpp:1894-1895},
+\file{:3692-3693}); announced.
 
 \paragraph{A kink at $y = 0$, and how it is handled.}  The vapour's ideal-gas
 enthalpy is $\sum_i y_i\,h_i^{\text{ig}}(T)$ summed over $y_i > 0$ only (an
@@ -45967,7 +45994,7 @@ that opens in seconds and one that does not.
 the map can give a trace component a vapour fraction just below zero:
 $y_{j,i} < 0$ exactly when $y^*_{j,i} < (1 - 1/E)\,y_{j+1,i}$.  The run
 prints the smallest $y_{j,i}$ of the converged answer (\code{[solver] Murphree
-trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3981-3998}).
+trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3993-4010}).
 Column14: $+9.0\times10^{-25}$ (i-pentane, stage~1); the same column fed a
 saturated liquid at the column pressure: $-7.3\times10^{-17}$ (n-pentane,
 stage~10), round-off below the Newton's tolerance of $10^{-9}$.  A clamp would
@@ -46379,6 +46406,167 @@ beyond at 165~kPa).  Those eight points carry no prediction, so they are
 outside the mean and maximum above, and they are counted here as what they are:
 the model floods the 165~kPa trays too early.  The full tables are in
 \code{docs/design/c329-ratebased-first-delivery.md}.
+
+\subsubsection{The computed efficiency inside the full MESH}\label{sec:tray-efficiency-mesh}
+
+With \code{model fullMESH;} and \code{efficiency \{ model AIChE; ... \}} the
+column is solved at an efficiency profile $E = (E_1,\dots,E_{N-1})$ and the
+profile is then \emph{recomputed} from the converged column:
+$f(u)_j = E_{MV,j}\bigl(V_j, L_j, T_j, x_j, y_j\bigr)$ by the kernel of
+Section~\ref{sec:tray-efficiency}, evaluated on the column's own leaving flows
+and on the vapour of Eq.~\eqref{eq:murphree-mesh}.  The reboiler (and a partial
+condenser) keeps $E = 1$.  The outer loop is a fixed-point iteration
+$E^{k+1} = f\bigl(u(E^k)\bigr)$ started at $E = 1$ on the trays; each pass is
+one warm-started full-MESH Newton solve (chain-rule Jacobian,
+Section~\ref{sec:murphree-chain-jacobian}).
+
+\paragraph{One vapour.}  The tray vapour is built in one place from the rows
+of Eq.~\eqref{eq:murphree-mesh} and used by the efficiency kernel, the flood
+approach and the hydraulics of the published profile, so the efficiency printed
+is the one the column was solved at.  Where the recursion returns a slightly
+negative component (a trace on a tray far from equilibrium) the properties see
+the vapour clipped at zero and renormalised, the rows keep the raw value, and
+the count of such trays is published (\code{negativeTraceVapourTrays}).
+
+\paragraph{The stop and the contraction.}  After pass $k$ let
+$\Delta_k = \max_j |f(u^k)_j - E^k_j|$ and $\rho_k = \Delta_k/\Delta_{k-1}$.  For
+a contraction with ratio $\rho<1$ the distance to the fixed point is bounded by
+$\Delta_k\,\rho/(1-\rho)$, and the loop stops when this is below the
+tolerance $10^{-8}$ (from the third pass; at once if $\rho<0.1$ and
+$\Delta_k<10^{-8}$).  The column is then solved once more at the settled
+$E = f(u^k)$ and the kernel is evaluated on that profile, so the published
+fixed-point residual $\max_j|f(u)_j - E_j|$ is below the tolerance by
+construction, not by estimate.  Every pass prints $\Delta_k$, the tray where it
+occurs and $\rho_k$.
+
+\paragraph{Relaxation and refusals.}  If $\rho > 0.5$ on two consecutive
+passes, or the worst tray's change alternates in sign twice with
+$\rho>0.5$, the loop switches to Wegstein acceleration per tray with the slope
+bounded in $[-5, 0.8]$ and says so.  Three consecutive passes with $\rho\ge1$
+after that, or 30 passes, end in a refusal by name; so does a kernel failure
+(for example Fair's entrainment ratio $\psi\ge1$, a tray past entrainment
+flood), worded as ``on efficiency pass $k$, before the efficiencies settled'':
+the efficiency of a column solved at a trial $E$ is not the column's answer.
+A Newton failure at a trial $E$ is retried from a half step before it is
+refused.
+
+\paragraph{What the efficiency is.}  The tray's leaving flows $V_j,L_j$ are
+those of the full MESH, not the constant molal overflow of the total-reflux
+march.  At total reflux the two agree: the one-home test
+(\code{CHOUPO\_EFFICIENCY\_ONE\_HOME=1}) packs the converged total-reflux state
+of 133 states into a full-MESH vector and the full-MESH adapter returns the
+march's efficiency to $10^{-15}$.  At finite reflux the efficiency profile
+approaches the total-reflux one as the reflux grows at fixed vapour traffic:
+\file{column37\_yanagi\_efficiency\_fullMESH} (Yanagi and Sakata's 14\,\% tray,
+cyclohexane/n-heptane, 34\,kPa, $R=5$) settles in 8 passes with contraction
+$0.07$--$0.10$ and gives $E_{MV}=0.741$ at the top tray to $0.976$ at the
+bottom tray; at $V=113$\,kmol/h and $R=500$ its top tray gives $0.586$ against
+$0.583$ at total reflux (\file{trayEfficiency01\_yanagi14}).  That is a trend,
+not an identity: the feed and the liquid composition differ below the top.
+
+\paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
+system; $\rho$ is measured, not bounded a priori, and a column whose
+efficiencies depend strongly on the flood approach near flood may need the
+relaxation or be refused.  No measured column at finite reflux with these trays
+is in hand: the case is a witness of the loop, and the Yanagi anchors stay on
+total reflux.  A mixture of more than two components is read on a pseudo-binary of two declared keys
+(Section~\ref{sec:tray-efficiency-pseudobinary}).
+
+\subsubsection{More than two components: the pseudo-binary of two keys}\label{sec:tray-efficiency-pseudobinary}
+
+The correlations of Section~\ref{sec:tray-efficiency} are binary: one slope, one
+vapour and one liquid diffusivity.  Under \code{model fullMESH;} a column of $n>2$
+components declares the two keys of its pseudo-binary,
+\code{efficiency \{ lightKey a; heavyKey b; \}} (or the operation's own
+\code{lightKey}/\code{heavyKey}; the two are refused if they differ, and so is a
+missing key or one the column does not carry), and has \emph{one} $E_{MV}$ per
+tray.  This is the reading of Klemola and Ilme \cite{Klemola1996}, p.~4580,
+Eqs.~(1)--(2) and steps~1--6: the pseudo-binary compositions
+$Y = y_a/(y_a+y_b)$, $X = x_a/(x_a+x_b)$ and one apparent Murphree efficiency per
+tray used in the rigorous column.  Their Figs.~6--7 show that the component
+efficiencies of a multicomponent column differ and oscillate from tray to tray;
+one value per tray is therefore the efficiency \emph{of the pair}, not of every
+component.  The route through the binary transfer-unit matrices of Taylor and
+Kooijman (Mass Transfer in Distillation, 2014; p.~135, Eqs.~3.150--3.153) needs a matrix
+mixing model and a Maxwell--Stefan liquid side and is not taken.
+
+What the kernel reads, per tray, with $S = x_a + x_b$ and $X = x_a/S$:
+\begin{center}
+\begin{tabular}{ll}
+quantity & pseudo-binary ($n>2$); the binary path is unchanged ($n=2$)\\\hline
+slope $m$ & $dY^{*}/dX$ at the tray's \emph{own} non-key liquid held fixed:
+$x_a = XS$, $x_b=(1-X)S$, $Y^{*}=y^{*}_a/(y^{*}_a+y^{*}_b)$ at the bubble point of each\\
+gas diffusivity & $D_V(a,b)$\\
+liquid diffusivity & the package's effective $D_L$ of the liquid with \emph{only the two keys}
+non-zero, $(X,1-X)$\\
+$\rho,\mu,\sigma$, flows, $\lambda=mV/L$ & the tray's whole mixture (Klemola Eq.~4)
+\end{tabular}
+\end{center}
+The binary branch is kept literally, so every binary column keeps its bits.  The
+slope is local, not Klemola's chord between adjacent trays: that chord is taken on
+an ideal-tray simulation, where $Y=Y^*$, and on actual trays the same formula on
+the actual $Y$ would not be an equilibrium slope.  For a constant-relative-volatility curve
+the two differ by the curvature $|d^2Y^*/dX^2| = 2\alpha(\alpha-1)/(1+(\alpha-1)X)^3$,
+about $0.6$--$0.9$ for the C$_4$ pair; with $\Delta X\le0.02$ between trays the chord and
+the local slope differ by about 1\,\% in $m$, a fraction of a point in $E$.  The slope used
+is printed for every tray (and published as the profile column \code{m\_pseudoBinary}).
+
+\paragraph{Limit and check.}  With a third component at trace level the pseudo-binary
+tends to the binary: on \file{column37\_yanagi\_efficiency\_fullMESH} with toluene fed at
+$10^{-4}$, $10^{-5}$ and $10^{-6}$ of the feed (the viscosity left to the package's own
+law, since a measured value covers the binary only) the largest per-tray change in
+$E_{MV}$ is $1.1\times10^{-5}$, $1.1\times10^{-6}$ and $1.1\times10^{-7}$: it
+vanishes in proportion to the trace.  What the pseudo-binary does \emph{not} give is a
+per-component efficiency: the other components ride on the pair's $E$, which is the
+approximation Klemola and Ilme themselves state.  Total reflux stays binary (its report
+is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
+
+
+\subsubsection{Valve trays and two-pass trays, for the efficiency only}\label{sec:tray-efficiency-twopass}
+
+\code{hydraulics \{ trayType valve; \}} and \code{hydraulics \{ passes 2; \}} are accepted
+\emph{only} where \code{efficiency \{ \}} reads the tray.  The rating, sizing and hydraulics
+passes keep their refusal of \code{trayType valve} word for word, and refuse \code{passes};
+a run whose efficiency reads such a tray prints
+\emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
+approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
+valve-tray or multi-pass correlation for them.  The efficiency is then reported for a tray
+nobody has verified can operate.
+
+\paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
+hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
+entrainment correction are refused by name, because they read the sieve tray's holes or its
+single-pass flood approach.  The equations are those of Section~\ref{sec:eff-aiche},
+unchanged.  Source for applying them to a valve tray: Treybal \cite{Treybal1980}, p.~182, on
+the AIChE expressions, ``the relatively fewer data together with subsequent information from
+sieve trays indicate that the empirical expressions below represent the performance of sieve
+trays reasonably well and even valve trays as a first approximation''; Perry \cite{Perry9},
+p.~14-27: ``Sieve and valve trays are comparable in capacity, efficiency, entrainment, and
+pressure drop.''  Klemola and Ilme \cite{Klemola1996}, p.~4581, apply the same correlation to
+the valve trays of their column.
+
+\paragraph{Two passes.}  \code{passes 2;} declares \code{flowPathLength} ($Z$ per pass),
+\code{activeArea} (the whole tray, $A_a$), \code{sideWeirLength} and \code{centreWeirLength}.
+Each pass is a single-pass tray carrying $q/2$ with
+\begin{equation}
+  Z = Z_{\text{pass}},\qquad z = l_w = \tfrac12\,(l_{\text{side}} + l_{\text{centre}}),\qquad
+  V_a = \dot V/A_a,
+\end{equation}
+so that Eqs.~(6.38), (6.61), (6.62) and the eddy diffusivity of Section~\ref{sec:eff-aiche}
+read $q/2$, $Z$ and $z$.  The mean of the two weirs is the analogue of Treybal's
+$z=(D+l_w)/2$ (the mean of the widths at the ends of the path, \cite{Treybal1980} p.~172) and
+is Klemola and Ilme's averaged weir (p.~4581): for their tray, $(1.859+2.885)/2 = 2.372$~m.  A
+two-pass tray whose two weirs are equal gives exactly the single-pass arithmetic for that $z$,
+$Z$ and $q/2$.  The run prints $Z$, $z$ and $A_a$ beside the efficiency table.
+
+\paragraph{Limits.}  Perry \cite{Perry9}, p.~14-50: the AIChE model was developed on
+bubble-cap trays, and eddy-diffusivity models from small columns ``severely underestimate
+liquid backmixing'' in columns above 1.2~m; for those, the enhancement $E_{MV}/E_{OG}$ is the
+least trusted part of the result.  Treybal \cite{Treybal1980}, p.~183: in large columns the
+entering vapour may not be mixed.  The number reported for a valve tray is an AIChE estimate
+by analogy, not a valve-tray correlation, and the hydraulic feasibility of the tray is not
+rated.  A two-pass tray with \code{entrainment FairMedian;} is refused (the flood approach is
+a single-pass sieve figure).
 
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 

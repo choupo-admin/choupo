@@ -291,7 +291,7 @@
         "trayType": {
           "type": "string",
           "title": "Tray type",
-          "description": "e.g. sieve."
+          "description": "sieve (default). `valve` is accepted ONLY where `efficiency { }` reads the tray (AIChE, entrainment none; NOT RATED hydraulically, C734 S5); every other reader refuses it."
         },
         "diameter": {
           "type": "number",
@@ -368,6 +368,43 @@
           ],
           "title": "Tray pressure-drop route",
           "description": "Sinnott (default): h_d + h_w + h_ow + h_r. BollesFair: h_d + beta (h_w + h_ow), Perry 9ed Eqs 14-100..14-109, the aeration factor from the hole F-factor and the weir load."
+        },
+        "passes": {
+          "type": "integer",
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Liquid passes",
+          "description": "1 (default) or 2; read ONLY by `efficiency { }` (each pass carries q/2; Z per pass, z = mean of the side and centre weirs; hydraulics NOT RATED; C734 S5). Needs flowPathLength, activeArea, sideWeirLength, centreWeirLength."
+        },
+        "flowPathLength": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Flow path per pass",
+          "unit": "m",
+          "description": "passes 2: Z of one pass."
+        },
+        "activeArea": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Active area, whole tray",
+          "unit": "m2",
+          "description": "passes 2: A_a of the whole tray."
+        },
+        "sideWeirLength": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Side weir length",
+          "unit": "m",
+          "description": "passes 2."
+        },
+        "centreWeirLength": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Centre weir length",
+          "unit": "m",
+          "description": "passes 2."
         }
       }
     },
@@ -410,7 +447,7 @@
     "efficiency": {
       "type": "object",
       "title": "Computed tray efficiency",
-      "description": "Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlations, Treybal 3ed 6.38/6.51-6.64; entrainment by Colburn with Fair's median psi, Perry 9ed 14-98/14-99). Binary only. Exclusive with `murphreeEfficiency`. Implemented under `model totalReflux;`.",
+      "description": "Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlations, Treybal 3ed 6.38/6.51-6.64; entrainment by Colburn with Fair's median psi, Perry 9ed 14-98/14-99). Binary under `model totalReflux;`; under `model fullMESH;` a mixture of more than two components takes ONE E_MV per tray on the pseudo-binary of `lightKey`/`heavyKey` (C734 S4: Klemola & Ilme 1996 p. 4580; keys here or in the operation, else refused). Exclusive with `murphreeEfficiency`. Implemented under `model totalReflux;` and `model fullMESH;` (C734 S3: the full MESH is re-solved at the computed efficiencies until they stop moving; refused with a decanter, two liquids, reaction, reflux shares and side draws).",
       "additionalProperties": false,
       "properties": {
         "model": {
@@ -423,6 +460,10 @@
         },
         "lightKey": {
           "type": "string"
+        },
+        "heavyKey": {
+          "type": "string",
+          "description": "Second key of the pseudo-binary (more than two components, full MESH only); the efficiency is then per tray on Y = y_LK/(y_LK + y_HK)."
         },
         "liquidViscosity": {
           "type": [
