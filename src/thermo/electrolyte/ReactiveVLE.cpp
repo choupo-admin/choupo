@@ -1680,6 +1680,12 @@ ReactiveVLEResult ReactiveVLE::solve(scalar T_K, scalar P_Pa, scalar F,
             const scalar pM = dissolvedActivity(appIdx, sr, ls0) / K;
             pSum += pM;
             res.pEqAtm[appIdx] = pM;
+            if (verbosity >= 2 && n[appIdx] > 0.0)
+                std::cout << "  [reactive] " << cfg_.apparent[appIdx]
+                          << ": equilibrium partial p = a / K = "
+                          << std::setprecision(5) << pM
+                          << " atm  (a = " << dissolvedActivity(appIdx, sr, ls0)
+                          << ", K = " << K << " atm^-1)\n";
             if (verbosity >= 2 && n[appIdx] <= 0.0)
                 std::cout << "  [reactive] " << cfg_.apparent[appIdx]
                           << ": the material carries none of this family --"
