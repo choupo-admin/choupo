@@ -32,7 +32,7 @@ Single-point property evaluation: at a given (T, P, composition) the thermo pack
 
 \begin{tutoriallink}
 \file{tutorials/props/compare/aceticWater01\_txy\_association}
-\quad (and 39 more)
+\quad (and 42 more)
 \end{tutoriallink}
 
 \paragraph{\code{explainProperty}}\label{op:explainProperty}
@@ -907,6 +907,24 @@ The conjugate-phase curve of a ternary liquid-liquid system at one (T, P): the f
 
 \begin{tutoriallink}
 \file{tutorials/props/compare/lle01\_acetic\_mibk\_perry}
+\end{tutoriallink}
+
+\paragraph{\code{loadedSolvent}}\label{op:loadedSolvent}
+A CO2-loaded amine solution on the package's own reactive surface: the equilibrium CO2 partial pressure over a liquid of given temperature and loading (the incipient pressure of the fully speciated liquid, a property of the liquid alone) and the differential heat of absorption (central difference of the package's liquid enthalpy minus the ideal-gas CO2 enthalpy), each beside the measurement the case carries. Nothing is fitted. Diagnostics: <name>\_p\_kPa, \_ratio, \_dlnp, \_q\_kJmol, \_qdev\_kJmol, AADlnp\_<group>, n\_<group>, meanLnRatio\_<group>.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{heatPoints} & Heat-of-absorption points \\
+\code{output}\textbf{*} & CSV output \\
+\code{pPoints} & Partial-pressure points \\
+\code{pressure} & Probe pressure [Pa] \\
+\code{solvent}\textbf{*} & Solvent \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea01\_austgen1989}
 \end{tutoriallink}
 
 \paragraph{\code{membraneShortlist}}\label{op:membraneShortlist}
