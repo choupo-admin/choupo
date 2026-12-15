@@ -35,6 +35,7 @@ Class
 #include "thermo/LiquidPropertyDoor.H"
 #include "thermo/electrolyte/IonTransport.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
+#include "thermo/electrolyte/SpeciationSolver.H"
 #include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
 
@@ -55,7 +56,8 @@ constexpr scalar kAtm = 101325.0;
 
 std::map<std::string, scalar> atomsOf(const std::string& name, const std::string& who)
 {
-    std::string f = name;
+    std::string f = electrolyte::SpeciationSolver::formulaOfSpecies(name);
+    if (f.empty()) f = name;
     if (f.size() > 2 && f.compare(f.size() - 2, 2, "aq") == 0) f.resize(f.size() - 2);
     const FormulaIdentity id = parseFormulaIdentity(f);
     if (!id.parsed)
