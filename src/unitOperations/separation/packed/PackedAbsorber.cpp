@@ -59,6 +59,7 @@ Class
 #include <memory>
 #include <sstream>
 #include <stdexcept>
+#include <map>
 
 namespace Choupo {
 
@@ -585,7 +586,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                         scalar ybar = yv[i], xbar = xl[i];
                         if (pass > 0) { ybar = bed.yBar[idx]; xbar = bed.xBar[idx]; }
                         sVector xc = xl;
-                        const scalar sc = (1.0 - xbar) / std::max(1.0 - xl[i], 1e-300);
+                        const scalar denSc = 1.0 - xl[i];
+                        const scalar sc = (denSc > 0.0) ? (1.0 - xbar) / denSc : 1.0;
                         for (std::size_t j = 0; j < n; ++j) xc[j] = (j == i) ? xbar : xl[j] * sc;
                         //  the gas-side drift of the kernel's row (1 under `limit dilute`)
                         scalar drift = 1.0;
@@ -898,8 +900,10 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             Ha[k] = c.Ha; Da[k] = c.Da_b; E[k] = c.E; kf[k] = c.kf; J0[k] = c.J0; pH[k] = c.pH; Ic[k] = c.I;
             ps[k] = c.pStar_Pa; cS[k] = c.closure.heavy; cHs[k] = c.closure.H; mf[k] = c.mFree;
             const std::size_t q = static_cast<std::size_t>(k) * ns;
-            rConsistency = std::max(rConsistency,
-                std::fabs(bed.W[q] + rArea[q] * c.J0 * 1.0e-3) / std::max(Wmax, 1e-300));
+            {
+                const scalar gapW = std::fabs(bed.W[q] + rArea[q] * c.J0 * 1.0e-3);
+                rConsistency = std::max(rConsistency, (Wmax > 0.0) ? gapW / Wmax : gapW);
+            }
             //  the cell's apparent element balance: gas from below + liquid from above = out
             sVector gIn_k = (k + 1 < M) ? gasFlows(k + 1) : sVector(n, 0.0);
             if (k + 1 == M) for (std::size_t i = 0; i < n; ++i) gIn_k[i] = V_in * y_in[i];
@@ -1102,7 +1106,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             //  no heat crosses the shell: the gap of the four end streams, on the surface
             //  the energy report prices, is the CLOSURE of the bed
             kpis_["energyGap_kW"] = Hout - Hin;
-            kpis_["energyClosure_rel"] = std::fabs(Hout - Hin) / std::max(std::fabs(Hin), 1.0e-300);
+            kpis_["energyClosure_rel"] = (Hin != 0.0) ? std::fabs(Hout - Hin) / std::fabs(Hin)
+                                                      : std::fabs(Hout - Hin);
         }
         else kpis_["Q_kW"] = (Hout - Hin);     // kmol/s x J/mol = kW
         scalar Qh = 0.0;

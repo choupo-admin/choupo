@@ -342,7 +342,7 @@ ElectrolyteFilmSolution solveElectrolyteFilm(
             R[k] = (Fin[k] - Fout[k] + V[p] * src) / scale[k];
         }
         if (p == 0 && dirichlet)
-            R[g] = (nodes[0].aGas - aStar) / std::max(aStar, 1e-300);
+            R[g] = (aStar > 0.0) ? (nodes[0].aGas - aStar) / aStar : (nodes[0].aGas - aStar);
     };
 
     auto evaluateAll = [&](const std::vector<Node>* seeds)
@@ -492,8 +492,9 @@ ElectrolyteFilmSolution solveElectrolyteFilm(
         //  damped update
         const std::vector<std::vector<scalar>> xOld = x;
         const std::vector<Node> nodesOld = nodes;
-        const scalar lam0 = std::min<scalar>({ 1.0, 2.0 / std::max(dmax, 1e-300),
-                                               30.0 / std::max(draw, 1e-300) });
+        const scalar lamMax = (dmax > 0.0) ? 2.0 / dmax : 1.0;
+        const scalar lamRaw = (draw > 0.0) ? 30.0 / draw : 1.0;
+        const scalar lam0 = std::min<scalar>({ 1.0, lamMax, lamRaw });
         scalar lam = lam0;
         bool accepted = false;
         for (int ls = 0; ls < 30 && !accepted; ++ls, lam *= 0.5)

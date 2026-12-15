@@ -39,6 +39,8 @@ Class
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
+#include <map>
+#include <memory>
 
 namespace Choupo {
 namespace packed {
@@ -95,7 +97,8 @@ ElementClosure speciationElementClosure(const ThermoPackage& thermo,
     //  O fixes the water consumed w: (nw - w) + O_sp = nw + O_app  ->  w = O_sp - O_app
     const scalar w = sp["O"] - app["O"];
     const scalar Hres = 2.0 * (nw - w) + sp["H"] - (2.0 * nw + app["H"]);
-    out.H = std::fabs(Hres) / std::max(heavyTotal, 1e-300);
+    //  no heavy atoms: no scale, so the absolute residual (not a ratio on a floor)
+    out.H = (heavyTotal > 0.0) ? std::fabs(Hres) / heavyTotal : std::fabs(Hres);
     out.perElement["H"] = out.H;
     return out;
 }
