@@ -74,14 +74,14 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "\\(-T\\) times the entropy generated, and the entropy generated cannot be negative; so the Gibbs energy "
       + "of a system under these constraints can only decrease, and it stops decreasing when no spontaneous "
       + "change is left.  That state is the equilibrium state of the system at that \\(T\\) and \\(P\\).",
-    formula: String.raw`G = H - T S, \qquad (\mathrm{d}G)_{T,P} = -T\,\mathrm{d}S_\mathrm{gen} \le 0`,
+    formula: String.raw`G = H - T S, \qquad (\mathrm{d}G)_{T,P} = -T\,\delta S_\mathrm{gen} \le 0`,
     derivation: [
-      { step: "The entropy balance of the closed system exchanging heat \\(\\delta Q\\) with the bath at \\(T\\): the entropy change is the heat over \\(T\\) plus the entropy generated.",
-        eq: String.raw`\mathrm{d}S = \frac{\delta Q}{T} + \mathrm{d}S_\mathrm{gen}` },
+      { step: "The entropy balance of the closed system exchanging {@path-quantity|heat} \\(\\delta Q\\) with the bath at \\(T\\): the entropy change is the heat over \\(T\\) plus the entropy generated.",
+        eq: String.raw`\mathrm{d}S = \frac{\delta Q}{T} + \delta S_\mathrm{gen}` },
       { step: "The first law at constant pressure with expansion work only: the heat is the change of enthalpy.",
         eq: String.raw`\delta Q = \mathrm{d}H` },
       { step: "Eliminate the heat and form \\(G = H - TS\\) at constant \\(T\\).",
-        eq: String.raw`(\mathrm{d}G)_{T,P} = \mathrm{d}H - T\,\mathrm{d}S = -T\,\mathrm{d}S_\mathrm{gen}` },
+        eq: String.raw`(\mathrm{d}G)_{T,P} = \mathrm{d}H - T\,\mathrm{d}S = -T\,\delta S_\mathrm{gen}` },
     ],
     where: [
       { sym: "G", means: "Gibbs energy of the system.", unit: "J" },
@@ -89,7 +89,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       { sym: "\\delta Q", means: "Heat received by the system from the bath.", unit: "J" },
       { sym: "H", means: "Enthalpy of the system.", unit: "J" },
       { sym: "S", means: "Entropy of the system.", unit: "J/K" },
-      { sym: "\\mathrm{d}S_\\mathrm{gen}", means: "Entropy generated inside the system by a spontaneous change.", unit: "J/K" },
+      { sym: "\\delta S_\\mathrm{gen}", means: "Entropy generated inside the system by a spontaneous change (a path quantity, hence delta).", unit: "J/K" },
     ],
     note: "The entropy generated is the quantity of the entropy balance of the system and its boundary; the "
       + "balance itself is written in the chapter on the thermodynamic system.  The Gibbs energy is the "
@@ -125,7 +125,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "large negative values and only their differences and weighted sums have a meaning.",
     formula: String.raw`\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \sum_{i} \mu_i\,\mathrm{d}n_i, \qquad \mu_i = \Bigl(\frac{\partial G}{\partial n_i}\Bigr)_{T,P,n_{j\neq i}}`,
     derivation: [
-      { step: "The Gibbs energy is a function of the state variables and of the amounts, \\(G(T,P,n_1,\\ldots,n_{N_c})\\); its total differential at fixed composition is the one of a closed system, \\(-S\\,\\mathrm{d}T + V\\,\\mathrm{d}P\\).",
+      { step: "The Gibbs energy is a {@exact-differential|function of state}, of the state variables and of the amounts, \\(G(T,P,n_1,\\ldots,n_{N_c})\\); its total differential at fixed composition is the one of a closed system, \\(-S\\,\\mathrm{d}T + V\\,\\mathrm{d}P\\).",
         eq: String.raw`\mathrm{d}G = \Bigl(\frac{\partial G}{\partial T}\Bigr)_{P,n}\mathrm{d}T + \Bigl(\frac{\partial G}{\partial P}\Bigr)_{T,n}\mathrm{d}P + \sum_i \Bigl(\frac{\partial G}{\partial n_i}\Bigr)_{T,P,n_{j\neq i}}\mathrm{d}n_i` },
       { step: "At the minimum of \\(G\\) under the {@element-balance|element balances} the Gibbs reactor of the engine has one potential \\(\\lambda_e\\) per element, and the species' potential is the sum over the \\(a_{ie}\\) atoms of element \\(e\\) in one molecule of \\(i\\).",
         eq: String.raw`\mu_i = \sum_{e} a_{ie}\,\lambda_e` },

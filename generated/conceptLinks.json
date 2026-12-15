@@ -1,10 +1,54 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 90,
-  "linkCount": 683,
+  "conceptCount": 92,
+  "linkCount": 686,
   "chapterCount": 122,
   "concepts": [
+    {
+      "id": "exact-differential",
+      "name": "Exact differential",
+      "terms": [
+        "exact differential",
+        "state function",
+        "function of state"
+      ],
+      "not": [],
+      "tool": "thermodynamic-system",
+      "toolLabel": "System, state and balances",
+      "key": "state-functions-and-path-quantities-d-and-δ",
+      "title": "State functions and path quantities: d and δ",
+      "linkedFrom": [
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "path-quantity",
+      "name": "Path quantity",
+      "terms": [
+        "inexact differential",
+        "path function",
+        "path quantity"
+      ],
+      "not": [],
+      "tool": "thermodynamic-system",
+      "toolLabel": "System, state and balances",
+      "key": "state-functions-and-path-quantities-d-and-δ",
+      "title": "State functions and path quantities: d and δ",
+      "linkedFrom": [
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        }
+      ]
+    },
     {
       "id": "vapour-pressure",
       "name": "Vapour pressure",
@@ -4106,8 +4150,8 @@
   "chapters": [
     {
       "tool": "thermodynamic-system",
-      "label": "thermodynamic-system",
-      "homes": 0,
+      "label": "System, state and balances",
+      "homes": 2,
       "marks": [
         {
           "concept": "saturation",
@@ -4901,6 +4945,14 @@
       "label": "Gibbs energy and chemical potential",
       "homes": 5,
       "marks": [
+        {
+          "concept": "path-quantity",
+          "in": "A potential at fixed temperature and pressure"
+        },
+        {
+          "concept": "exact-differential",
+          "in": "Open systems: what a mole of a component adds"
+        },
         {
           "concept": "element-balance",
           "in": "Open systems: what a mole of a component adds"
@@ -6517,6 +6569,10 @@
         {
           "concept": "equation-of-state",
           "in": "Restrictions of a single approach parameter"
+        },
+        {
+          "concept": "exact-differential",
+          "in": "Gibbs beds in series"
         }
       ]
     },

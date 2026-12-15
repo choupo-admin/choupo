@@ -273,7 +273,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "ammonia case of the project (150 bar, SRK, 5 K approach), three adiabatic beds with two waste-heat "
       + "boilers leave at 736.48 K with an ammonia mole fraction of 0.191745443741; one isothermal Gibbs "
       + "reactor at 736.48 K, fed the same gas, gives 0.191745443739.  Its duty, −30 058 kW, equals the two "
-      + "boilers' −30 062 kW to 0.01 %, because enthalpy is a state function and the beds were adiabatic.  "
+      + "boilers' −30 062 kW to 0.01 %, because enthalpy is a {@exact-differential|state function} and the beds were adiabatic.  "
       + "The intermediate temperatures of the three-bed model are artefacts of the assumption that each bed "
       + "reaches equilibrium: bed 1 left at 532 °C, above the catalyst's 520 °C limit, a result of the model "
       + "and not of the plant.  A first-pass model of a converter is therefore one Gibbs reactor at the outlet "
