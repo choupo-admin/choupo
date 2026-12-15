@@ -8,7 +8,7 @@
     "nrtlPairs": 794,
     "wilsonPairs": 790,
     "uniquacPairs": 374,
-    "henryPairs": 486,
+    "henryPairs": 488,
     "pitzerPairs": 177,
     "enrtlPairs": 48,
     "materials": 4,
@@ -21,11 +21,11 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 817,
-    "regressionChecks": 776,
+    "runnableCases": 831,
+    "regressionChecks": 784,
     "byTier": {
-      "witness": 725,
-      "tutorial": 74,
+      "witness": 737,
+      "tutorial": 76,
       "showcase": 18
     }
   },
@@ -41,6 +41,6 @@
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2669
+    "mixtureParameterRecords": 2671
   }
 }
