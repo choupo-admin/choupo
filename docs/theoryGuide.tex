@@ -46653,7 +46653,7 @@ typed in the unit; beyond it the unit refuses by name and directs the case to \c
 element (N, H, O) and charge closure of every cell's speciation is checked, and the unit refuses above $10^{-8}$.
 
 \emph{Refusals, by name}: a package that is not reactive; a solute that is not a declared volatile; an
-\code{interface} word other than \code{molecularHenry} or \code{speciatedBulk}; an ionic strength beyond the
+\code{interface} word other than \code{molecularHenry}, \code{speciatedBulk} or \code{reactiveFilm}; an ionic strength beyond the
 domain; \code{energy adiabatic;} with it.
 
 \emph{Evidence.}  Case \code{packedAbsorber04\_NH3\_water\_speciated} (5~mol\,\% NH$_3$ in N$_2$, 120~kmol/h
@@ -46663,6 +46663,61 @@ interface (same bed), $y_{\mathrm{out}}=6.24\times10^{-6}$ against $1.01\times10
 bottom; maximum $I=4.10\times10^{-3}$~mol/kg; per-cell closure N $4.2\times10^{-15}$, H $1.4\times10^{-10}$,
 charge $1.2\times10^{-15}$.  Identity: on a loaded liquid (free fraction 0.992) the two interfaces agree in $N_{OG}$ to 1.5\,\% (10.909 against 10.746), the ionised remainder.  Refusal case \code{packedAbsorber94\_refusal\_davies\_ionic\_strength} (HCl wash,
 $I=0.93$).  These are closures and what the engine prints; no measured profile is in and the packing constants are in-sample.
+
+\subsubsection{The packed absorber with the electrolyte reactive film (\code{interface reactiveFilm;})}\label{sec:reactiveFilmColumn}
+A liquid that reacts with the solute in the film (CO$_2$ into NaOH) transfers more than the physical film of
+Sec.~\ref{sec:speciatedFilm} says: the enhancement $E\gg1$.  \code{interface reactiveFilm;} replaces, cell by cell, the
+physical secant by the electrolyte film of the properties layer (\code{solveElectrolyteFilm}), and imposes its flux
+on the section kernel.
+
+\emph{Per cell and per outer pass.}  (i) The cell's bulk liquid, at the apparent composition of the kernel's last
+box mean $\bar x$, is speciated at full equilibrium on the package's activity model (\code{ionic pitzerHMW}), pH
+solved; its ionic strength must lie inside the model's declared domain, else the unit refuses by name.  (ii) The film
+between the gas, at $\bar y$ with the gas coefficient $k_G$ (times the drift factor $1/(1-\tilde y)$ unless
+\code{limit dilute}), and that bulk is solved on a exponentially graded grid, $s=\delta(e^{\beta\xi}-1)/(e^\beta-1)$ (\code{filmCells}, default 40, $\beta=$\code{filmGrading},
+default 4) with dilute Nernst--Planck fluxes, electroneutrality per node, and the kinetic step
+\begin{equation}
+\mathrm{CO_2(aq)}+\mathrm{OH^-}\longrightarrow\mathrm{HCO_3^-},\qquad
+\log_{10}k_f=\underbrace{A-\frac{B}{T}}_{\log_{10}k_\infty}+\sum_{\mathrm{ion}} b_{\mathrm{ion}}\,I_{\mathrm{ion}},
+\tag{1}
+\end{equation}
+$k_f$ in m$^3$/(kmol\,s), $I_{\mathrm{ion}}$ in kmol/m$^3$, with $A$, $B$ and the $b_{\mathrm{ion}}$ declared in the
+case's \code{kinetics \{ model PohoreckiMoniuk1988; \}} block (Pohorecki and Moniuk 1988, eq.~33--34, Table 6; the
+$b$ of HCO$_3^-$ is not in their table and is \emph{stated 0}, an assumption of the case, not a datum).  The film
+returns the closed gas-side flux $J_0$ [kmol/(m$^2$\,s)] and the enhancement $E=J_0/J_{\mathrm{phys}}$.  (iii) Both
+phases of the kernel take the same transfer, in apparent (undissociated-total) flows,
+\begin{equation}
+W_k=-A_k\,J_{0,k}\quad[\mathrm{kmol/s}],\qquad A_k=a_e\,A_T\,\Delta z,\tag{2}
+\end{equation}
+($W>0$ liquid to gas), the same $W$ leaving the gas and entering the liquid, so the column conserves mass and every
+element by construction.
+
+\emph{The secant and the outer passes.}  The kernel's row is linear, $W=A\,K_y(m\bar x-\bar y)$,
+$1/K_y=1/(k_y\,\mathrm{drift})+m/k_x$.  Per pass the unit freezes $m=p^*/(P\bar x)$ ($p^*$ of the bulk's free
+species) and chooses $k_x$ so that $A\,K_y(m\bar x-\bar y)=-A\,J_0$ at the \emph{last pass's} box means; the kernel
+then solves its Newton on frozen $(m,k_x)$ and the passes iterate until the transfer moves by less than $10^{-10}$
+of $\sum|W|$.  At the fixed point $W_k=-A_k J_{0,k}$ exactly; the column reports
+$\max|W_k+A_kJ_{0,k}|/\max|W|$ (case 05: $1.5\times10^{-10}$) and refuses above $10^{-6}$, or if any secant hit its floor.
+The secant is not Newton on the film: the film's derivative is not exported (route~2 of the design was not
+needed: six passes at $M=40$).
+
+\emph{Regime, by number.}  Per cell, $Ha=\sqrt{k' D}/k_L$ with $k'=k_f\,c_{\mathrm{OH}}$, and
+$Da_b=k'\,h_L/(k_L a_e)$, the ratio of the reaction rate in the holdup to the film's transfer.  The bulk is taken at
+full equilibrium, which fails when the reaction is too slow to equilibrate it: if $Ha<3$ \emph{and} $Da_b<10$ the unit
+refuses at the first such cell, printing both numbers (the bound 10 is a declared modelling bound).
+
+\emph{Closures and their refusals.}  Every cell: the speciation's element closure (the heavy element, C or Na, and H
+against the O-fixed water consumption) must be $\le10^{-8}$, the apparent element flows of the cell closed to
+$10^{-12}$; the unit refuses by name above either.  Isothermal; one volatile; no heat of absorption or reaction.
+
+\emph{Evidence.}  Case \code{packedAbsorber05\_CO2\_NaOH\_reactive} (0.3~m, 3~m of 25~mm Pall rings, 10~kmol/h N$_2$ with
+1~mol\,\% CO$_2$, 0.5~kg/s of 0.5~mol/kg NaOH with 1\,\% carbonate, 298.15~K, 1~atm): recovery 44.80\,\% against
+5.18\,\% for the same bed at $E=1$ (the physical film of \code{speciatedBulk}); $E$ 11.52--12.20 against $Ha$
+11.59--12.24 (pseudo-first order: $E\approx Ha$); $Da_b\ge1.19\times10^{4}$; bulk pH 13.48--13.53; closures: speciation
+$6.0\times10^{-15}$, H $1.9\times10^{-12}$, apparent flows $1.7\times10^{-16}$; 360 film solves; 4.2~s the run.
+Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-4 mol/kg NaOH: $Ha=0.155$, $Da_b=2.11$).
+\emph{Not a validation}: Tontiwachwuthikul et al.\ (1992) and Pohorecki and Moniuk's Table 5 are slice E2; the packing
+constants are in-sample.
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
