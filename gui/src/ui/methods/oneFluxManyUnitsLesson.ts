@@ -418,8 +418,67 @@ export const OFMU_STEPS: readonly LessonStep[] = [
   },
   {
     n: 8,
+    title: "The reacting film with a finite bulk concentration",
+    body: "The enhancement factor of the previous section holds for a liquid whose bulk carries none of the solute. "
+      + "When the bulk holds the solute at a concentration C_b, the same film, with a first-order reaction at rate k′C, "
+      + "has a general solution with two numbers, a = Ha coth Ha and b = Ha/sinh Ha, both functions of the "
+      + "{@hatta-number|Hatta number} alone. The film of thickness δ = D_A/k_L, on the {@two-film-model|two-film model}, is "
+      + "bounded by the interface concentration C_I on one side and by C_b on the other; the flux J_0 enters at the "
+      + "interface and the flux J_δ leaves at the bulk edge, both counted positive towards the bulk. With a gas film in "
+      + "series, C_I is itself an unknown, fixed by the equality of J_0 and the gas-film flux. The engine solves this "
+      + "closed form in src/unitOperations/separation/packed/LinearReactiveFilm.cpp and prints it through the properties "
+      + "operation reactiveFilm (src/propertyOps/ReactiveFilmBench.cpp); the Theory Guide section \"The linear reactive "
+      + "liquid film\" writes it as implemented. With C_b = 0 the flux J_0 is k_L a C_I, which is the "
+      + "E = Ha/tanh Ha of the previous section. With C_b > 0 the two fluxes differ: J_0 − J_δ = k_L (a − b)(C_I + C_b) "
+      + "is the solute consumed in the film, and it grows with both concentrations. J_δ changes sign where b C_I = a C_b, "
+      + "that is where C_b = C_I/cosh Ha, because b/a = 1/cosh Ha. Beyond that point the film consumes solute entering "
+      + "from the bulk as well as from the interface, and J_δ is negative. At large Ha the ratio 1/cosh Ha is "
+      + "small, so a bulk concentration that is a small fraction of C_I is enough to reverse it. The bench below runs the "
+      + "engine's own case, reactiveFilm01_testB, in the browser: its table is the operation's output, its figures are "
+      + "the sweep file the case writes, and the single control is the rate constant k′. At the case as shipped the "
+      + "table is the case's test B, whose values the engine's golden file pins. The engine prints the two end "
+      + "fluxes and not the concentration profile, so the page draws no profile; the profile follows from the "
+      + "equation of the derivation, whose end gradients are those fluxes.",
+    derivation: [
+      { step: "The balance on a slice of the film, with ζ = z/δ and the two boundary values (Missen's Eq. 9.2-39 with a "
+          + "nonzero far edge; the Theory Guide section gives it with the engine's names):",
+        eq: String.raw`D_\mathrm{A}\,\frac{\mathrm{d}^2 C}{\mathrm{d}z^2} = k'\,C \;\Rightarrow\; \frac{\mathrm{d}^2 C}{\mathrm{d}\zeta^2} = \mathrm{Ha}^2\,C, \qquad C(0)=C_I,\; C(1)=C_b, \qquad \mathrm{Ha}=\frac{\sqrt{k'\,D_\mathrm{A}}}{k_L}` },
+      { step: "Its solution; for C_b = 0 it is the profile of the previous section:",
+        eq: String.raw`C(\zeta) = \frac{C_I\,\sinh\left[\mathrm{Ha}\,(1-\zeta)\right] + C_b\,\sinh\left(\mathrm{Ha}\,\zeta\right)}{\sinh \mathrm{Ha}}` },
+      { step: "The fluxes are the gradients at the two edges, J = −D_A dC/dz, positive towards the bulk (the engine's lines "
+          + "J0 = kL (a CI − b Cb) and Jdelta = kL (b CI − a Cb)):",
+        eq: String.raw`J_0 = k_L\,(a\,C_I - b\,C_b), \qquad J_\delta = k_L\,(b\,C_I - a\,C_b), \qquad a=\frac{\mathrm{Ha}}{\tanh\mathrm{Ha}}, \quad b=\frac{\mathrm{Ha}}{\sinh\mathrm{Ha}}` },
+      { step: "The gas film in series fixes the interface: k_G (C_G,b − m_c C_I) = J_0, with m_c = C_G^I/C_I:",
+        eq: String.raw`C_I = \frac{k_G\,C_{G,b} + k_L\,b\,C_b}{k_G\,m_c + k_L\,a}` },
+      { step: "The flux at the bulk edge vanishes where the film neither gives nor takes solute there; since b/a = 1/cosh Ha:",
+        eq: String.raw`J_\delta = 0 \;\Leftrightarrow\; C_b = \frac{b}{a}\,C_I = \frac{C_I}{\cosh \mathrm{Ha}}, \qquad J_\delta < 0 \;\Leftrightarrow\; C_b > \frac{C_I}{\cosh \mathrm{Ha}}` },
+    ],
+    formula: String.raw`J_0 - J_\delta = k_L\,(a-b)\,(C_I + C_b), \qquad a - b = \mathrm{Ha}\,\tanh\frac{\mathrm{Ha}}{2}`,
+    where: [
+      { sym: "C", means: "concentration of the solute in the film", unit: "mol/m³" },
+      { sym: "\\zeta", means: "distance from the interface over the film thickness" },
+      { sym: "C_I", means: "concentration in the liquid at the interface, solved with the gas film", unit: "mol/m³" },
+      { sym: "C_b", means: "concentration in the bulk liquid, at the far edge of the film", unit: "mol/m³" },
+      { sym: "k'", means: "pseudo-first-order rate constant", unit: "1/s" },
+      { sym: "a", means: "Ha coth Ha, the film number of the interface gradient" },
+      { sym: "b", means: "Ha/sinh Ha, the film number that carries the far edge to the interface" },
+      { sym: "J_0", means: "flux into the film at the interface, positive towards the bulk", unit: "mol/(m² s)" },
+      { sym: "J_\\delta", means: "flux out of the film at its bulk edge, positive towards the bulk", unit: "mol/(m² s)" },
+      { sym: "k_G", means: "gas film coefficient", unit: "m/s" },
+      { sym: "m_c", means: "distribution ratio C_G/C_L at the interface" },
+      { sym: "C_{G,b}", means: "concentration in the bulk gas", unit: "mol/m³" },
+    ],
+    note: "The film has a constant thickness, one reacting solute, a uniform pseudo-first-order rate constant, steady "
+      + "state and an irreversible reaction, as in the previous section. The first sweep value at which J_δ is negative "
+      + "is a grid point of 41 values of Ha for each C_b, not the exact crossing; the crossing satisfies "
+      + "C_b = C_I/cosh Ha, in which C_I itself depends on Ha through the gas film. The knobs of the case are declared "
+      + "bench values and not the properties of any liquid.",
+  },
+  {
+    n: 9,
     title: "Flux laws of the engine's unit operations",
-    body: "The engine computes none of the numbers of this chapter: each is the page's arithmetic on the "
+    body: "The engine computes none of the numbers of this chapter apart from those of the section on the reacting film "
+      + "with a finite bulk concentration: each of the others is the page's arithmetic on the "
       + "relation printed beside it. Several of the engine's unit operations form a transfer rate as a "
       + "coefficient times a driving force, each with its own driving force and basis; the table lists them "
       + "with the source file of each. The rate-based packed segment (model rateBased) is the one that "
@@ -449,7 +508,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
           + "of transfer units, summed with the ratio m G/L; this is the sum of resistances written in transfer units:",
         eq: String.raw`\frac{1}{N_\mathrm{OG}} = \frac{1}{N_G} + \frac{m\,G/L}{N_L}, \qquad E_\mathrm{OG} = 1 - \exp(-N_\mathrm{OG})` },
       { step: "Cooling tower (src/unitOperations/heatTransfer/CoolingTower.cpp): Merkel's enthalpy driving force, "
-          + "with a Lewis number of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
+          + "with a {@lewis-number|Lewis number} of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
           + "intervals along the {@operating-line|operating line} of the air:",
         eq: String.raw`\mathrm{Me} = \frac{K_h\,a\,V_p}{L_w} = c_{pL}\int_{T_\mathrm{out}}^{T_\mathrm{in}} \frac{\mathrm{d}T_w}{h^{*}(T_w) - h(T_w)}` },
       { step: "Spiral-wound membrane, solution-diffusion "
@@ -664,7 +723,9 @@ export const OFMU_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-engine",
     title: "Origin of the numbers",
-    body: "The engine computes no number of this chapter; every number is the page's arithmetic.  The engine's "
+    body: "The engine computes no number of this chapter apart from those of the section on the reacting film with a "
+      + "finite bulk concentration, whose table and curves are a run of its case reactiveFilm01_testB; every other number "
+      + "is the page's arithmetic.  The engine's "
       + "rate-based segment uses the forms of the film coefficients in the files cited; it has no reaction in a film "
       + "and forms no overall coefficient in its solution.  The relations of the other unit operations are quoted "
       + "from their source files and are not evaluated here.",
@@ -720,5 +781,17 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The square of the Hatta number is the ratio of the largest rate of reaction in the film to the largest rate of transport through it.  When it is large the reaction is confined to the film, the gradient at the interface stays steep, and the enhancement factor exceeds 1.",
+  },  {
+    id: "bulk-flux-sign", steps: [8],
+    q: "In a reacting liquid film with a finite bulk concentration, the flux at the bulk edge J_δ is negative.  What does that say?",
+    options: [
+      "The solute crosses the bulk edge into the film, which consumes it as well as the solute entering at the interface",
+      "The solute is produced in the film",
+      "The film is not reacting, since the flux has reversed",
+      "The interface is at equilibrium with the bulk gas",
+    ],
+    correct: 0,
+    feedback: "J_δ is counted positive towards the bulk. A negative value means the bulk concentration exceeds C_I/cosh Ha, so the film's own consumption draws solute from the bulk edge too; the solute consumed in the film is J_0 − J_δ, which is then larger than J_0 alone.",
   },
+
 ];

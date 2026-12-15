@@ -293,7 +293,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "leaves at nearly the same temperature in all three arrangements, and the heat-sensitivity "
       + "argument of the paragraph Choice of arrangement is carried by the gas temperature along "
       + "the dryer, not by the solid's.  The unit's other hypotheses, each announced in the run: a "
-      + "Lewis number of 1 in the wet-bulb equation, one gas-film coefficient over the whole "
+      + "{@lewis-number|Lewis number} of 1 in the wet-bulb equation, one gas-film coefficient over the whole "
       + "area, no axial mixing, an adiabatic shell, no re-wetting (a solid below the local "
       + "equilibrium moisture stops drying and does not sorb back) and bound moisture priced as "
       + "liquid water, with no heat of sorption.",

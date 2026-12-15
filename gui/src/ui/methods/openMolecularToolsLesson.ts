@@ -361,7 +361,7 @@ export const OT_CARDS: readonly OtCard[] = [
       evidence: "no pasteable input was verified: Cassandra's inputs are several files (a control file, molecule files, a force field), and the documentation's own 'Cassandra Basics' and workshop materials are the place to start.  The install line is from its documentation page and was executed.",
     },
     meets: "A coexistence curve from a force field is a number a Choupo vapour-pressure record can be compared with, and the density at coexistence is the liquid density a Choupo unit asks the property kernel for.",
-    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's Antoine and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
+    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's {@antoine-equation|Antoine} and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
   },
   {
     id: "gomc",
@@ -702,7 +702,7 @@ export const OT_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{w'}{w} = \frac{N_{\mathrm{I}}\,V_{\mathrm{II}}}{(N_{\mathrm{II}} + 1)\,V_{\mathrm{I}}}\exp\!\left(-\frac{\Delta U}{k_{\mathrm{B}} T}\right)` },
     ],
     note: "In the engine: nothing in src/ samples a force field.  The meeting points are data/standards/parameters/"
-      + "adsorption (the adsorptionIsotherm record read by the pressure-swing-adsorption unit) and the Antoine "
+      + "adsorption (the adsorptionIsotherm record read by the pressure-swing-adsorption unit) and the {@antoine-equation|Antoine} "
       + "and density records of data/standards/components.",
   },
   {

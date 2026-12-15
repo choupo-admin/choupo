@@ -58,10 +58,11 @@ import { timeToReach } from "../src/ui/methods/dryingBalance.js";
 import { METHOD_TOOLS, familyOf } from "../src/ui/methods/registry.js";
 import { breaks, headingsOf } from "./chapterOrderKit.js";
 import { resolveCite } from "./support/engineCite.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SRC = readFileSync(new URL("../src/ui/methods/WhichTowelTool.tsx", import.meta.url), "utf-8");
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 const step = (n: number) => TOWEL_STEPS.find((s) => s.n === n)!;
 
 const wrap = (n: JSX.Element): string =>

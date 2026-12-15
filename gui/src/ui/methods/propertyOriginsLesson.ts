@@ -91,6 +91,8 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     defines: [
       { id: "vapour-pressure", name: "Vapour pressure",
         terms: ["vapour pressure", "vapor pressure"] },
+      { id: "antoine-equation", name: "Antoine equation",
+        terms: ["Antoine equation", "Antoine"] },
     ],
     body: "The Antoine equation expresses the vapour pressure through three fitted coefficients, valid over the "
       + "temperature range of the data; the engine announces an evaluation outside that range.  The acentric "

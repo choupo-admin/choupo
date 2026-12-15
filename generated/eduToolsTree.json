@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 139,
+      "chapterCount": 140,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -231,6 +231,12 @@
           "label": "Exergy",
           "why": "The work a stream or a heat is worth against the environment, and what an irreversibility destroys.",
           "href": "/app/?workspace=methods&tool=what-is-exergy"
+        },
+        {
+          "tool": "dimensionless-groups",
+          "label": "Dimensionless groups",
+          "why": "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined.",
+          "href": "/app/?workspace=methods&tool=dimensionless-groups"
         },
         {
           "tool": "correlation-simplicity",
@@ -1774,8 +1780,14 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
+        {
+          "tool": "dimensionless-groups",
+          "label": "Dimensionless groups",
+          "why": "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined.",
+          "href": "/app/?workspace=methods&tool=dimensionless-groups"
+        },
         {
           "tool": "correlation-simplicity",
           "label": "Dimensional analysis",
@@ -1792,7 +1804,7 @@
       "toWrite": [
         {
           "id": "local-balance",
-          "title": "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions",
+          "title": "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions (flux laws; nu and alpha are defined in dimensionless-groups)",
           "backlog": null
         }
       ],
@@ -1808,12 +1820,18 @@
       ],
       "line": null,
       "intro": "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
-      "entry": "correlation-simplicity",
+      "entry": "dimensionless-groups",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
+        {
+          "tool": "dimensionless-groups",
+          "label": "Dimensionless groups",
+          "why": "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined.",
+          "href": "/app/?workspace=methods&tool=dimensionless-groups"
+        },
         {
           "tool": "correlation-simplicity",
           "label": "Dimensional analysis",
@@ -4786,6 +4804,12 @@
       "referencedFrom": [
         "control-loops"
       ]
+    },
+    {
+      "id": "dimensionless-groups",
+      "home": "modelling",
+      "family": "modelling",
+      "referencedFrom": []
     },
     {
       "id": "correlation-simplicity",

@@ -38,3 +38,6 @@ heat-between-two-streams	firstSentence:overall-heat-transfer-coefficient	debt	no
 tear-streams	firstSentence:tear-stream	debt	no sentence of the home uses the name or a listed term: opens with the cycle that has no unit with all its feeds known
 optimizers	firstSentence:lagrange-multiplier	debt	no sentence of the home uses the name or a listed term: opens with the shadow price, the multiplier's economic reading
 how-many-phases	firstSentence:tangent-plane-distance	debt	no sentence of the home uses the name or a listed term: opens with the trial-phase construction
+fluidised-beds	firstSentence:archimedes-number	debt	no sentence of the home body uses the name: the number appears only in the symbol table and the derivation, and the body opens with the pressure drop through the resting bed
+thiele	firstSentence:thiele-modulus	debt	no sentence of the home uses the name or a listed term: it says the modulus without the name Thiele
+active-set-qp	firstSentence:kkt-conditions	debt	no sentence of the home body uses the name or a listed term: the step says "the conditions" and the bare KKT; the Karush-Kuhn-Tucker conditions are named only in the chapter opening

@@ -470,6 +470,7 @@
       "light": "#c2570c",
       "dark": "#ff9d5c",
       "tools": [
+        "dimensionless-groups",
         "correlation-simplicity",
         "fast-and-slow"
       ]
@@ -914,6 +915,12 @@
       "intro": "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
       "href": "/app/?workspace=methods&family=modelling",
       "steps": [
+        {
+          "tool": "dimensionless-groups",
+          "label": "Dimensionless groups",
+          "why": "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined.",
+          "href": "/app/?workspace=methods&tool=dimensionless-groups"
+        },
         {
           "tool": "correlation-simplicity",
           "label": "Dimensional analysis",
@@ -1615,8 +1622,8 @@
       ]
     }
   ],
-  "liveTools": 139,
-  "registryTools": 139,
+  "liveTools": 140,
+  "registryTools": 140,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2296,8 +2303,9 @@
       "blurb": "Film coefficients, Henry constants, overall coefficients and reaction in the film.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, and where the engine's unit operations form their own flux.",
+      "teaches": "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, the reacting film with a finite bulk concentration (its two fluxes, from a run of the engine's case, and why the flux at the bulk edge can reverse), and where the engine's unit operations form their own flux.",
       "origins": [
+        "engine",
         "page",
         "reference",
         "assumption"
@@ -2461,6 +2469,16 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=control-valve"
+    },
+    {
+      "id": "dimensionless-groups",
+      "label": "Dimensionless groups: ratios of mechanisms",
+      "blurb": "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.",
+      "level": "intro",
+      "discipline": "Modelling & scale-up",
+      "teaches": "That a dimensionless group is the quotient of two terms of a balance, each term a mechanism: the three diffusivities of momentum, heat and mass; the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis numbers as ratios of properties; the Péclet number as convection against diffusion; the Nusselt, Sherwood and Stanton numbers as a film coefficient made dimensionless; the Chilton-Colburn analogy between heat and mass; the Biot number as the resistance inside a body against the one outside; the Damköhler number as reaction against transport; and which groups keep their home in the chapter of their equipment.",
+      "origins": [],
+      "href": "/app/?workspace=methods&tool=dimensionless-groups"
     },
     {
       "id": "correlation-simplicity",

@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 38,
-  "linkCount": 371,
-  "chapterCount": 108,
+  "conceptCount": 62,
+  "linkCount": 447,
+  "chapterCount": 114,
   "concepts": [
     {
       "id": "vapour-pressure",
@@ -137,6 +137,33 @@
       ]
     },
     {
+      "id": "antoine-equation",
+      "name": "Antoine equation",
+      "terms": [
+        "Antoine equation",
+        "Antoine"
+      ],
+      "not": [],
+      "tool": "property-origins",
+      "toolLabel": "Origin of property data (measurement, correlation, Joback)",
+      "key": "correlated-values-vapour-pressure-and-the-acentric-factor",
+      "title": "Correlated values: vapour pressure and the acentric factor",
+      "linkedFrom": [
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "fugacity",
       "name": "Fugacity",
       "terms": [
@@ -223,6 +250,46 @@
         },
         {
           "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "poynting-factor",
+      "name": "Poynting factor",
+      "terms": [
+        "Poynting factor",
+        "Poynting correction",
+        "Poynting"
+      ],
+      "not": [],
+      "tool": "mixture-equilibrium",
+      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "key": "two-ways-to-write-the-fugacity-of-the-liquid",
+      "title": "Two ways to write the fugacity of the liquid",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "database-to-parameters",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
           "marks": 1
         }
       ]
@@ -1125,7 +1192,7 @@
         },
         {
           "tool": "one-flux-many-units",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -1162,6 +1229,10 @@
         },
         {
           "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
           "marks": 1
         },
         {
@@ -1254,7 +1325,16 @@
       "toolLabel": "Mass-transfer coefficients",
       "key": "reaction-in-the-liquid-film",
       "title": "Reaction in the liquid film",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "enhancement-factor",
@@ -1382,6 +1462,390 @@
       ]
     },
     {
+      "id": "kinematic-viscosity",
+      "name": "Kinematic viscosity",
+      "terms": [
+        "kinematic viscosity",
+        "momentum diffusivity"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "three-diffusivities-with-one-unit",
+      "title": "Three diffusivities with one unit",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "thermal-diffusivity",
+      "name": "Thermal diffusivity",
+      "terms": [
+        "thermal diffusivity"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "three-diffusivities-with-one-unit",
+      "title": "Three diffusivities with one unit",
+      "linkedFrom": [
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reynolds-number",
+      "name": "Reynolds number",
+      "terms": [
+        "Reynolds number",
+        "Reynolds numbers"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "reynolds-number-inertia-against-viscous-diffusion",
+      "title": "Reynolds number: inertia against viscous diffusion",
+      "linkedFrom": [
+        {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "control-valve",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "fluidised-beds",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        },
+        {
+          "tool": "flow-in-a-line",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "prandtl-number",
+      "name": "Prandtl number",
+      "terms": [
+        "Prandtl number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "prandtl-schmidt-and-lewis-numbers-ratios-of-properties",
+      "title": "Prandtl, Schmidt and Lewis numbers: ratios of properties",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "schmidt-number",
+      "name": "Schmidt number",
+      "terms": [
+        "Schmidt number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "prandtl-schmidt-and-lewis-numbers-ratios-of-properties",
+      "title": "Prandtl, Schmidt and Lewis numbers: ratios of properties",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "lewis-number",
+      "name": "Lewis number",
+      "terms": [
+        "Lewis number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "prandtl-schmidt-and-lewis-numbers-ratios-of-properties",
+      "title": "Prandtl, Schmidt and Lewis numbers: ratios of properties",
+      "linkedFrom": [
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "peclet-number",
+      "name": "Péclet number",
+      "terms": [
+        "Péclet number",
+        "Peclet number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "peclet-number-convection-against-diffusion",
+      "title": "Péclet number: convection against diffusion",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "nusselt-number",
+      "name": "Nusselt number",
+      "terms": [
+        "Nusselt number",
+        "Nusselt numbers"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless",
+      "title": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "sherwood-number",
+      "name": "Sherwood number",
+      "terms": [
+        "Sherwood number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless",
+      "title": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "stanton-number",
+      "name": "Stanton number",
+      "terms": [
+        "Stanton number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless",
+      "title": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "chilton-colburn-analogy",
+      "name": "Chilton-Colburn analogy",
+      "terms": [
+        "Chilton-Colburn analogy",
+        "Chilton-Colburn",
+        "j-factor",
+        "j factor"
+      ],
+      "not": [
+        "Colburn's equation",
+        "Colburn's closed form"
+      ],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "the-analogy-between-heat-and-mass-transfer",
+      "title": "The analogy between heat and mass transfer",
+      "linkedFrom": [
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "biot-number",
+      "name": "Biot number",
+      "terms": [
+        "Biot number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "biot-number-resistance-inside-against-resistance-outside",
+      "title": "Biot number: resistance inside against resistance outside",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "damkohler-number",
+      "name": "Damköhler number",
+      "terms": [
+        "Damköhler number",
+        "Damkohler number"
+      ],
+      "not": [],
+      "tool": "dimensionless-groups",
+      "toolLabel": "Dimensionless groups: ratios of mechanisms",
+      "key": "damkohler-number-reaction-against-transport",
+      "title": "Damköhler number: reaction against transport",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "pi-theorem",
+      "name": "Pi theorem",
+      "terms": [
+        "Pi theorem",
+        "Buckingham"
+      ],
+      "not": [],
+      "tool": "correlation-simplicity",
+      "toolLabel": "Dimensional analysis and the form of correlations",
+      "key": "number-of-dimensionless-groups-the-pi-theorem",
+      "title": "Number of dimensionless groups: the Pi theorem",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "arrhenius-law",
       "name": "Arrhenius law",
       "terms": [
@@ -1430,7 +1894,12 @@
       "toolLabel": "Cooling towers (Merkel)",
       "key": "limits/lewis-factor",
       "title": "Lewis factor",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "vant-hoff-equation",
@@ -1631,6 +2100,128 @@
         },
         {
           "tool": "lub-scaleup",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "archimedes-number",
+      "name": "Archimedes number",
+      "terms": [
+        "Archimedes number"
+      ],
+      "not": [
+        "Archimedes' principle"
+      ],
+      "tool": "fluidised-beds",
+      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "key": "minimum-fluidisation-velocity",
+      "title": "Minimum fluidisation velocity",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "ergun-equation",
+      "name": "Ergun equation",
+      "terms": [
+        "Ergun equation",
+        "Ergun"
+      ],
+      "not": [],
+      "tool": "fluidised-beds",
+      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "key": "minimum-fluidisation-velocity",
+      "title": "Minimum fluidisation velocity",
+      "linkedFrom": [
+        {
+          "tool": "glass-adsorber",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "lub-scaleup",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "thiele-modulus",
+      "name": "Thiele modulus",
+      "terms": [
+        "Thiele modulus",
+        "Thiele moduli"
+      ],
+      "not": [
+        "McCabe-Thiele"
+      ],
+      "tool": "thiele",
+      "toolLabel": "Catalyst pellet (Thiele modulus)",
+      "key": "thiele-modulus",
+      "title": "Thiele modulus",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "weisz-modulus",
+      "name": "Weisz modulus",
+      "terms": [
+        "Weisz modulus",
+        "Weisz-Prater"
+      ],
+      "not": [],
+      "tool": "thiele",
+      "toolLabel": "Catalyst pellet (Thiele modulus)",
+      "key": "weisz-modulus",
+      "title": "Weisz modulus",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "time-constant",
+      "name": "Time constant",
+      "terms": [
+        "time constant",
+        "time constants"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "the-first-order-lag-of-a-stirred-tank",
+      "title": "The first-order lag of a stirred tank",
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
           "marks": 1
         }
       ]
@@ -1867,6 +2458,25 @@
       ]
     },
     {
+      "id": "kkt-conditions",
+      "name": "KKT conditions",
+      "terms": [
+        "KKT conditions",
+        "Karush-Kuhn-Tucker conditions",
+        "Karush-Kuhn-Tucker"
+      ],
+      "not": [
+        "KKT system",
+        "KKT multiplier",
+        "KKT multipliers"
+      ],
+      "tool": "active-set-qp",
+      "toolLabel": "Quadratic programming with constraints (active set)",
+      "key": "convex-quadratic-programme-and-its-optimality-conditions",
+      "title": "Convex quadratic programme and its optimality conditions",
+      "linkedFrom": []
+    },
+    {
       "id": "lagrange-multiplier",
       "name": "Lagrange multiplier",
       "terms": [
@@ -1903,6 +2513,64 @@
         },
         {
           "tool": "element-potential",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "friction-factor",
+      "name": "Friction factor",
+      "terms": [
+        "friction factor",
+        "friction factors"
+      ],
+      "not": [],
+      "tool": "flow-in-a-line",
+      "toolLabel": "Flow of a fluid in a line",
+      "key": "friction-factor",
+      "title": "Friction factor",
+      "linkedFrom": [
+        {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "control-valve",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "mach-number",
+      "name": "Mach number",
+      "terms": [
+        "Mach number",
+        "Mach numbers"
+      ],
+      "not": [],
+      "tool": "laval-nozzle",
+      "toolLabel": "Compressible flow in a nozzle and the steam ejector",
+      "key": "sound-the-mach-number",
+      "title": "Sound: the Mach number",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
           "marks": 1
         }
       ]
@@ -2089,6 +2757,10 @@
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Thermal contact and equilibrium"
+        },
+        {
+          "concept": "time-constant",
+          "in": "Thermal contact and equilibrium"
         }
       ]
     },
@@ -2110,7 +2782,7 @@
     {
       "tool": "property-origins",
       "label": "Origin of property data (measurement, correlation, Joback)",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "equation-of-state",
@@ -2153,6 +2825,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Coexistence and adsorption by molecular simulation"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Coexistence and adsorption by molecular simulation"
         }
       ]
     },
@@ -2177,6 +2853,10 @@
           "in": "Normal boiling point and the vapour-pressure record"
         },
         {
+          "concept": "poynting-factor",
+          "in": "Activity coefficients from measured equilibrium"
+        },
+        {
           "concept": "fugacity",
           "in": "Activity coefficients from measured equilibrium"
         },
@@ -2187,6 +2867,10 @@
         {
           "concept": "activity-coefficient",
           "in": "Activity coefficients from measured equilibrium"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Checks applied to the engine's own records"
         }
       ]
     },
@@ -2216,6 +2900,10 @@
           "in": "Bubble-point relation"
         },
         {
+          "concept": "poynting-factor",
+          "in": "Bubble-point relation"
+        },
+        {
           "concept": "raoult-law",
           "in": "Bubble-point relation"
         },
@@ -2239,7 +2927,7 @@
     {
       "tool": "mixture-equilibrium",
       "label": "A liquid mixture and its vapour: fugacity, activity and the models",
-      "homes": 4,
+      "homes": 5,
       "marks": [
         {
           "concept": "degrees-of-freedom",
@@ -2282,6 +2970,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Bubble temperature and vapour composition at fixed pressure"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Bubble temperature and vapour composition at fixed pressure"
         },
         {
@@ -2576,6 +3268,10 @@
         {
           "concept": "breakthrough-curve",
           "in": "What the glass shows"
+        },
+        {
+          "concept": "ergun-equation",
+          "in": "The instruments and where each number comes from"
         }
       ]
     },
@@ -2602,6 +3298,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Thermodynamic consistency of measured data"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Thermodynamic consistency of measured data"
         },
         {
@@ -2858,6 +3558,10 @@
           "in": "Point efficiency of a tray from the two film resistances"
         },
         {
+          "concept": "peclet-number",
+          "in": "Point efficiency of a tray from the two film resistances"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Point efficiency of a tray from the two film resistances"
         },
@@ -2904,7 +3608,15 @@
           "in": "Equilibrium moisture content and the sorption isotherm"
         },
         {
+          "concept": "time-constant",
+          "in": "Free moisture"
+        },
+        {
           "concept": "wet-bulb-temperature",
+          "in": "Gas humidity and the constant drying rate"
+        },
+        {
+          "concept": "lewis-number",
           "in": "Gas humidity and the constant drying rate"
         }
       ]
@@ -2919,11 +3631,27 @@
           "in": "Humidity ratio"
         },
         {
+          "concept": "poynting-factor",
+          "in": "Humidity ratio"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Saturation and relative humidity"
         },
         {
+          "concept": "chilton-colburn-analogy",
+          "in": "Wet-bulb temperature"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "Wet-bulb temperature"
+        },
+        {
           "concept": "mass-transfer-coefficient",
+          "in": "Wet-bulb temperature"
+        },
+        {
+          "concept": "thermal-diffusivity",
           "in": "Wet-bulb temperature"
         }
       ]
@@ -3026,6 +3754,18 @@
           "in": "Reaction in the liquid film"
         },
         {
+          "concept": "hatta-number",
+          "in": "The reacting film with a finite bulk concentration"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "The reacting film with a finite bulk concentration"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "Flux laws of the engine's unit operations"
+        },
+        {
           "concept": "operating-line",
           "in": "Flux laws of the engine's unit operations"
         }
@@ -3097,6 +3837,14 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "friction-factor",
+          "in": "System curve"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Friction factor and fittings"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Net positive suction head"
         },
@@ -3133,6 +3881,10 @@
         {
           "concept": "wet-bulb-temperature",
           "in": "Heat-sensitive materials"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "Balances along the dryer, as the engine solves them"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -3180,8 +3932,150 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "friction-factor",
+          "in": "Pressure balance of a pumped line"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Installed flow characteristic"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Choked flow and cavitation"
+        }
+      ]
+    },
+    {
+      "tool": "dimensionless-groups",
+      "label": "Dimensionless groups: ratios of mechanisms",
+      "homes": 13,
+      "marks": [
+        {
+          "concept": "pi-theorem",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "lewis-factor",
+          "in": "Prandtl, Schmidt and Lewis numbers: ratios of properties"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless"
+        },
+        {
+          "concept": "hatta-number",
+          "in": "Damköhler number: reaction against transport"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "prandtl-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "schmidt-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "peclet-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "sherwood-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "stanton-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "chilton-colburn-analogy",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "biot-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "damkohler-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "thermal-diffusivity",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "thiele-modulus",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "weisz-modulus",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "mach-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "archimedes-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "The family on one page"
+        }
+      ]
+    },
+    {
+      "tool": "correlation-simplicity",
+      "label": "Dimensional analysis and the form of correlations",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "friction-factor",
+          "in": "Dimensionless groups from the null space of the dimensional matrix"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Dimensionless groups from the null space of the dimensional matrix"
+        },
+        {
+          "concept": "peclet-number",
+          "in": "Non-uniqueness of the groups"
+        },
+        {
+          "concept": "stanton-number",
+          "in": "Non-uniqueness of the groups"
+        },
+        {
+          "concept": "prandtl-number",
+          "in": "Non-uniqueness of the groups"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "thermal-diffusivity",
+          "in": "The boundary layer slaved to the outer flow"
         }
       ]
     },
@@ -3190,6 +4084,10 @@
       "label": "fast-and-slow",
       "homes": 0,
       "marks": [
+        {
+          "concept": "time-constant",
+          "in": "Two tanks in series: size of the error"
+        },
         {
           "concept": "equilibrium-constant",
           "in": "Fast equilibrium feeding a slow step"
@@ -3225,6 +4123,10 @@
         {
           "concept": "equation-of-state",
           "in": "Volumetric flow and line velocity at the outlet"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Pressure recovery and the vena contracta"
         }
       ]
     },
@@ -3305,6 +4207,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Equilibrium vapour and bubble temperature"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Equilibrium vapour and bubble temperature"
         },
         {
@@ -3452,6 +4358,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "damkohler-number",
+          "in": "Continuous stirred-tank reactor"
+        },
+        {
           "concept": "arrhenius-law",
           "in": "Example: one reaction in a stirred tank and in a tube"
         }
@@ -3472,6 +4382,10 @@
         },
         {
           "concept": "equation-of-state",
+          "in": "Rate law and concentration basis"
+        },
+        {
+          "concept": "damkohler-number",
           "in": "Rate law and concentration basis"
         },
         {
@@ -3675,6 +4589,10 @@
           "in": "Heat generation and heat removal"
         },
         {
+          "concept": "time-constant",
+          "in": "Static picture"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Hazard assessment"
         }
@@ -3688,6 +4606,14 @@
         {
           "concept": "wet-bulb-temperature",
           "in": "Four dryers and their limits"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "Air-limited operation"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Time-limited operation"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -3705,8 +4631,20 @@
           "in": "Constant-rate period"
         },
         {
+          "concept": "lewis-number",
+          "in": "Constant-rate period"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Constant-rate period"
+        },
+        {
+          "concept": "time-constant",
+          "in": "Falling-rate period"
+        },
+        {
+          "concept": "sherwood-number",
+          "in": "Declared gas-film coefficient k_Y"
         }
       ]
     },
@@ -3749,6 +4687,14 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Uptake rate with external film resistance"
+        },
+        {
+          "concept": "sherwood-number",
+          "in": "Uptake rate with external film resistance"
+        },
+        {
+          "concept": "biot-number",
+          "in": "Intraparticle resistance and the Biot number"
         }
       ]
     },
@@ -3773,12 +4719,20 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "peclet-number",
+          "in": "Bed balance and linear driving force"
+        },
+        {
           "concept": "langmuir-isotherm",
           "in": "Adsorption isotherm"
         },
         {
           "concept": "vant-hoff-equation",
           "in": "Adsorption isotherm"
+        },
+        {
+          "concept": "ergun-equation",
+          "in": "Constant-velocity closure"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -3802,6 +4756,10 @@
         {
           "concept": "langmuir-isotherm",
           "in": "Failure of the method"
+        },
+        {
+          "concept": "ergun-equation",
+          "in": "Constant superficial velocity in a concentrated feed"
         }
       ]
     },
@@ -3811,12 +4769,31 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "peclet-number",
+          "in": "Moments of the peak"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Plate height and velocity: the van Deemter equation"
         },
         {
           "concept": "langmuir-isotherm",
           "in": "Overloading: the nonlinear isotherm"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Sources and conventions behind the numbers"
+        }
+      ]
+    },
+    {
+      "tool": "fluidised-beds",
+      "label": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "reynolds-number",
+          "in": "Minimum fluidisation velocity"
         }
       ]
     },
@@ -3883,8 +4860,8 @@
     },
     {
       "tool": "thiele",
-      "label": "thiele",
-      "homes": 0,
+      "label": "Catalyst pellet (Thiele modulus)",
+      "homes": 2,
       "marks": [
         {
           "concept": "newton-method",
@@ -3918,6 +4895,12 @@
           "in": "Structures of the catalogue"
         }
       ]
+    },
+    {
+      "tool": "bode",
+      "label": "Frequency response (Bode diagram)",
+      "homes": 1,
+      "marks": []
     },
     {
       "tool": "data-reconciliation",
@@ -3997,6 +4980,12 @@
           "in": "Coupling and the cost of Newton's Jacobian"
         }
       ]
+    },
+    {
+      "tool": "active-set-qp",
+      "label": "Quadratic programming with constraints (active set)",
+      "homes": 1,
+      "marks": []
     },
     {
       "tool": "optimizers",
@@ -4237,13 +5226,36 @@
         {
           "concept": "newton-method",
           "in": "Isothermal flow"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "Isothermal flow"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Friction factor"
+        },
+        {
+          "concept": "mach-number",
+          "in": "Mach number and choked flow"
+        }
+      ]
+    },
+    {
+      "tool": "flow-in-a-line",
+      "label": "Flow of a fluid in a line",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "reynolds-number",
+          "in": "Friction loss in a straight pipe"
         }
       ]
     },
     {
       "tool": "laval-nozzle",
-      "label": "laval-nozzle",
-      "homes": 0,
+      "label": "Compressible flow in a nozzle and the steam ejector",
+      "homes": 1,
       "marks": [
         {
           "concept": "vapour-pressure",

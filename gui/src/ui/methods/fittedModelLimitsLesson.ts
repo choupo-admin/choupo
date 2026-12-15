@@ -133,7 +133,7 @@ G_{ij} = \exp\!\left(-\alpha_{ij}\,\tau_{ij}\right)
       + "forms differ in three places. The area integral of Redlich and Kister, and of Herington, runs "
       + "from \\(x_1 = 0\\) to 1, which requires extrapolating the measured curve to both pure ends; "
       + "the engine integrates the measured span only. The rigorous activity coefficient carries the "
-      + "vapour-phase {@fugacity|fugacity} coefficients and the Poynting factor, which modified Raoult's law sets "
+      + "vapour-phase {@fugacity|fugacity} coefficients and the {@poynting-factor|Poynting factor}, which modified Raoult's law sets "
       + "to one. And the Gibbs-Duhem equation at constant pressure has a term in the heat of mixing and "
       + "the slope of temperature with composition, which the isothermal point form omits (the header "
       + "VleConsistency.H states this); the allowance J of the area test stands for that term. A set "

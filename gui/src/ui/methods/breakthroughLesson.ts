@@ -117,7 +117,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "equations are discretised by conservative finite volumes on a uniform mesh whose "
       + "number of cells the case declares, with a second-order van Leer-limited convection "
       + "scheme by default, and integrated in time by a stiff Rosenbrock method when the case "
-      + "declares adaptive stepping.  The Péclet number of the bed, \\(\\mathrm{Pe}\\), is "
+      + "declares adaptive stepping.  The {@peclet-number|Péclet number} of the bed, \\(\\mathrm{Pe}\\), is "
       + "published as a KPI.",
     formula: String.raw`\begin{aligned}
 \varepsilon \frac{\partial c_i}{\partial t} + \rho_b \frac{\partial q_i}{\partial t}
@@ -407,7 +407,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
       + "it as a named inlet stream, carrierMakeUp, so that the mass and element balances of "
       + "the run close.  The balance of the solute itself closes to round-off "
       + "(mass_closure).  The flow model ergun integrates every gas species, with the "
-      + "pressure from the ideal-gas law on their sum and face velocities from the Ergun "
+      + "pressure from the ideal-gas law on their sum and face velocities from the {@ergun-equation|Ergun} "
       + "equation, and books no such stream.",
     formula: String.raw`c_\mathrm{tot} = \frac{P}{R\, T}, \qquad n_\mathrm{fab}(t) = \rho_b\, A\, L \left[ q_\mathrm{av}(t) - q_\mathrm{av}(0) \right]`,
     where: [

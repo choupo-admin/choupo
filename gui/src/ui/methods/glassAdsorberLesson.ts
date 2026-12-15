@@ -44,7 +44,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "The instruments and where each number comes from",
-    body: "The differential pressure is the engine's Ergun pressure drop of the bed, read from its KPI "
+    body: "The differential pressure is the engine's {@ergun-equation|Ergun} pressure drop of the bed, read from its KPI "
       + "(deltaP_first_to_out_Pa); it is measured from the centre of the first cell of the mesh to the outlet, "
       + "half a cell short of the inlet face, and the display says so.  The two pressure displays and the "
       + "analyser are the engine's pressures and outlet CO2 fraction at the instant shown.  The rotameter shows the "

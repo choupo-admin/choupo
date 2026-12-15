@@ -278,7 +278,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "loading of the particle.  The particle is taken as uniformly loaded, with no gradient "
       + "inside it.  The loading follows from the balance at every instant, so the model is one "
       + "ordinary differential equation in \\(c\\).  The film coefficient is entered through "
-      + "the Sherwood number \\(\\mathrm{Sh} = k_L d/D_{AB}\\), and the area follows from the "
+      + "the {@sherwood-number|Sherwood number} \\(\\mathrm{Sh} = k_L d/D_{AB}\\), and the area follows from the "
       + "mass, the particle density and the diameter of spheres.  As the page evaluates it "
       + "(gui/src/case/batchAdsorption.ts): for a linear isotherm the equation is integrated "
       + "in closed form, which is Treybal's Eq. 11.40; for the Langmuir and the Freundlich "
@@ -351,7 +351,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
     title: "Intraparticle resistance and the Biot number",
     body: "An adsorbent particle is porous, and the solute diffuses through its pores to reach "
       + "most of its surface.  This is a second resistance, in series with the film, which the "
-      + "film model sets to zero.  The mass-transfer Biot number "
+      + "film model sets to zero.  The mass-transfer {@biot-number|Biot number} "
       + "\\(\\mathrm{Bi} = k_L R_p/D_e\\) compares the two, with \\(R_p\\) the particle radius "
       + "and \\(D_e\\) the effective diffusivity of the solute in the pores, on the whole "
       + "cross-section of the particle.  Glueckauf's linear-driving-force approximation "
