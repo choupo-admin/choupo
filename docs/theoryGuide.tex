@@ -46297,13 +46297,40 @@ Table~1, a fit of their data, $B$ in m/h), and the effective area $a$ by
 CO$_2$/NaOH chemisorption (their Table~2: 177--243~m$^{-1}$ at $0.63$~m
 of bed, $u_G = 0.5$ and $1.0$~m/s).
 
-The comparison is \emph{not possible} with any of the three models, and the
-reason is the result: Rocha--Bravo--Fair refuses a liquid with
-$\sigma \ge 0.055$~N/m (water is 0.0728; Eq.~28 of the 1993 paper is not
-implemented), Billet--Schultes' Table~2b leaves $C_L$ and $C_V$ blank for
+Rocha--Bravo--Fair is the one model that can answer for this packing and
+liquid, since the contact-angle term of its area group is implemented for an
+aqueous liquid as printed in Rocha, Bravo and Fair (1996, p.~1665):
+\begin{align}
+\cos\gamma &= 0.9 && \sigma < 0.055~\mathrm{N/m}, \tag{11}\\
+\cos\gamma &= 5.211\times10^{-16.835\,\sigma} && \sigma > 0.055~\mathrm{N/m},
+\ \sigma\ \text{in N/m}, \tag{12}
+\end{align}
+(0.31 for water at 20~$^\circ$C), entering
+$a_e/a_p = F_{SE}\,29.12\,(We_L Fr_L)^{0.15} S^{0.359}\big/
+[Re_L^{0.2}\varepsilon^{0.6}(1-0.93\cos\gamma)(\sin\theta)^{0.3}]$
+(their Eq.~10) and $k_L = 2\sqrt{D_L C_E u_{Le}/(\pi S)}$ (their Eq.~9), the
+two branches being discontinuous at 0.055~N/m exactly as printed (0.9 against
+0.62). Organic liquids below 0.055~N/m are untouched. The gate
+\texttt{check\_packing\_anchor} evaluates the model with the water of this
+package (998.2~kg/m$^3$, 1.001~mPa\,s, 72.3~mN/m, $D_{O_2} = 2.01\times10^{-9}$~m$^2$/s)
+and prints the deviation per point and the AAD, and pins the AAD.
+Result: the area $a_e$ is below the measured one at every point, by
+$-62$ to $-84\,\%$ (AAD $74.1\,\%$, ten points of Table~2; $a_e$ = 29.1, 38.4,
+50.7, 66.9, 78.7~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243), and
+$k_La$ is below the published fit by $-41$ to $-54\,\%$ (AAD $49.2\,\%$, eight
+points of the fit, evaluated at the 0.03~m/s nitrogen of the measurement; the
+paper's data points themselves are in a figure, not tabulated). Since
+$k_L$ is the square-root film coefficient of the model, the $k_La$ miss is
+the area miss ($a_e/a_p$ 0.12--0.31 against a measured 0.64--0.97) diluted by
+$k_L$. The model is the one the author printed and the numbers are what it
+returns for water on this packing; the correlation was developed for
+organic distillation systems and this comparison says it does not carry to
+water without correction, which is a finding about the correlation and not a
+fit. Billet--Schultes' Table~2b leaves $C_L$ and $C_V$ blank for
 Mellapak~250Y (no record can carry them), and Delft needs an element
 height that Tsai et al.\ (2011, Table~2) and Rocha et al.\ (1996,
-Table~1) do not print. The record
+Table~1) do not print: those two are not compared.
+The record
 \texttt{Mellapak-250Y} carries what those sources print (Tsai Table~2:
 $a_p = 250$~m$^2$/m$^3$, $45^\circ$, $S = 17$~mm, $B = 24.1$~mm,
 $h = 11.9$~mm; Rocha Table~1: $F_{SE} = 0.350$, $\varepsilon = 0.95$)
@@ -46311,12 +46338,10 @@ and nothing else; the record \texttt{Berl-ceramic-13} carries the
 Billet--Schultes constants $C_h$, $C_L$, $C_V$ of the 13~mm ceramic Berl
 saddle (Table~2a) without $C_S$, $C_{Fl}$, $C_{P,0}$, which are blank, so
 \texttt{model BilletSchultes;} and \texttt{model Onda;} refuse it by name.
-The gate \texttt{check\_packing\_anchor} prints the measured values beside
-the water properties of this package and fails the day a model answers
-without a deviation per point and an AAD being published. Validity: the
+Validity of the comparison: the
 measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
 effective area was measured below the loading point only. Source: Valenz
-et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2.
+et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2; Rocha et al.\ (1996), Eqs.~9--12.
 
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
