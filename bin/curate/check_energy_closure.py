@@ -638,6 +638,19 @@ KNOWN_OPEN = {
     "tutorials/steady/thermo/basis01_two_unit_chain": 9.4490,
 }
 
+#  C736 S0: the engine reads the SAME list (etc/knownOpenEnergyClosure.txt) to write
+#  KNOWN_OPEN in the laws verdict; the two must never differ.
+def _known_open_file_matches():
+    import os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "etc",
+                     "knownOpenEnergyClosure.txt")
+    try:
+        names = {l.strip() for l in open(f) if l.strip() and not l.startswith("#")}
+    except OSError:
+        return True
+    return names == set(KNOWN_OPEN)
+assert _known_open_file_matches(), "etc/knownOpenEnergyClosure.txt != KNOWN_OPEN"
+
 
 #  MEASURED, never typed.  case -> SIGNED residual in kW at the moment of
 #  pinning.  Regenerate with `--seed`.  The sign is kept because it says which
