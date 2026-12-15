@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 63,
-  "linkCount": 453,
+  "conceptCount": 64,
+  "linkCount": 455,
   "chapterCount": 114,
   "concepts": [
     {
@@ -1914,6 +1914,25 @@
         {
           "tool": "dimensionless-groups",
           "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "kirchhoff-relation",
+      "name": "Kirchhoff's relation",
+      "terms": [
+        "Kirchhoff's relation",
+        "Kirchhoff relation"
+      ],
+      "not": [],
+      "tool": "reaction-enthalpy",
+      "toolLabel": "Reaction enthalpy and temperature",
+      "key": "kirchhoff-s-relation",
+      "title": "Kirchhoff's relation",
+      "linkedFrom": [
+        {
+          "tool": "standard-state",
+          "marks": 2
         }
       ]
     },
@@ -4486,8 +4505,8 @@
     },
     {
       "tool": "reaction-enthalpy",
-      "label": "reaction-enthalpy",
-      "homes": 0,
+      "label": "Reaction enthalpy and temperature",
+      "homes": 1,
       "marks": [
         {
           "concept": "vant-hoff-equation",
@@ -4517,8 +4536,16 @@
           "in": "Reference pressure and pressure correction"
         },
         {
+          "concept": "kirchhoff-relation",
+          "in": "Standard reaction enthalpy at 298.15 K and at the process temperature"
+        },
+        {
           "concept": "k-value",
           "in": "Standard reaction enthalpy at 298.15 K and at the process temperature"
+        },
+        {
+          "concept": "kirchhoff-relation",
+          "in": "Temperature dependence of the equilibrium constant"
         },
         {
           "concept": "fugacity",

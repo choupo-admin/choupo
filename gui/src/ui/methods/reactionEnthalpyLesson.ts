@@ -92,7 +92,11 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Kirchhoff's relation",
-    body: "Each species' standard enthalpy changes with temperature by its own heat capacity.  Summed with the "
+    defines: [
+      { id: "kirchhoff-relation", name: "Kirchhoff's relation",
+        terms: ["Kirchhoff's relation", "Kirchhoff relation"] },
+    ],
+    body: "Kirchhoff's relation gives the change of the standard reaction enthalpy.  Each species' standard enthalpy changes with temperature by its own heat capacity.  Summed with the "
       + "stoichiometric coefficients, the reaction enthalpy changes by the heat capacity of the products minus "
       + "that of the reactants.  Products that store more heat than the reactants make the reaction more "
       + "endothermic as the temperature rises; products that store less make it more exothermic.  Integrated "

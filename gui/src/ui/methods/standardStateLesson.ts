@@ -258,7 +258,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     body: "A reactor balance can be organised in two ways, and both are correct when they include the same "
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
-      + "second evaluates the reaction enthalpy at the reactor temperature by Kirchhoff's relation and arranges "
+      + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation} and arranges "
       + "the sensible terms accordingly.  The 298.15 {@k-value|K value} is correct with its sensible terms and "
       + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
       + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
@@ -333,8 +333,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { id: "equilibrium-constant", name: "Equilibrium constant",
         terms: ["equilibrium constant", "equilibrium constants"] },
     ],
-    body: "Three derivatives with respect to temperature belong to three different quantities.  Kirchhoff's "
-      + "relation gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
+    body: "Three derivatives with respect to temperature belong to three different quantities.  {@kirchhoff-relation|Kirchhoff's "
+      + "relation} gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
       + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "
       + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
       + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
