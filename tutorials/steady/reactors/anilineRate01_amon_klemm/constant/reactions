@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  NITROBENZENE HYDROGENATION ON Pd/ALUMINA, gas phase.
+
+      C6H5NO2 + 3 H2  ->  C6H5NH2 + 2 H2O
+      (C 6 = 6; H 5 + 6 = 7 + 4 = 11 ... H: 5 + 6 = 11 = 7 + 4; N 1 = 1; O 2 = 2;
+       mass 123.11 + 6.048 = 129.16 = 93.13 + 36.03)
+
+  Langmuir-Hinshelwood, surface reaction of adsorbed nitrobenzene with ONE
+  adsorbed hydrogen atom rate-determining.  Amon, Schluter, Hoffmann &
+  Kreiter, Chem. Eng. Process. 38 (1999) 395, Eq. 7 and Table 1; identical in
+  Klemm, Bauer, Hoffmann, Guertler & Dittmeyer, Chem. Eng. Sci. 56 (2001)
+  1347, Eq. 1 and Table 1 (read on the page images, 2026-12-15):
+
+      r = k K_NB K_H2 p_NB p_H2^0.5 / (1 + K_NB p_NB + K_H2 p_H2^0.5)^2
+
+  THE LUMPED READING, SAID BECAUSE IT IS A READING.  Table 1 prints
+  k = 1.86e-4 exp(-10 kJ/mol / RT) in "kmol kg-1 s-1".  Taken as the
+  coefficient of the formula above it is 270 to 500 times too small to
+  reproduce the paper's own Figs. 7/8 (reviewer's integration).  Taken as
+  the LUMPED constant k K_NB K_H2, in kmol kg-1 s-1 kPa-1.5, it reproduces
+  them with no rescale on the ambient flow basis (see README).  The numerator
+  is therefore written WITHOUT K_NB K_H2: the printed number is carried
+  unchanged.  p in kPa (the engine's p[i] is in Pa: divided by the declared
+  `kPa` below).  The adsorption constants carry no temperature dependence
+  (the authors: the low 10 kJ/mol absorbs it).
+\*---------------------------------------------------------------------------*/
+
+nitrobenzeneHydrogenation
+{
+    limitingReactant   nitrobenzene;
+
+    stoichiometry
+    (
+        { component nitrobenzene;  nu -1; }
+        { component H2;            nu -3; }
+        { component aniline;       nu  1; }
+        { component water;         nu  2; }
+    );
+
+    kinetics
+    {
+        type     expression;
+        source   "Amon et al., Chem. Eng. Process. 38 (1999) 395, Eq. 7 and Table 1; Klemm et al., Chem. Eng. Sci. 56 (2001) 1347, Eq. 1 and Table 1. k read as the LUMPED k K_NB K_H2 (kmol kg-1 s-1 kPa-1.5); see the header";
+        basis    catalystMass;
+        rateOf   extent;
+
+        parameters
+        {
+            kL0    1.86e-4   -;      // Table 1 (sd 1.27e-5), kmol kg-1 s-1 kPa-1.5 (printed: kmol kg-1 s-1)
+            Ea     10000     J/mol;  // Table 1: 10.0 kJ/mol (sd 0.9)
+            Rgas   8.314462618 J/mol/K;
+            KNB    1.51e-2   -;      // Table 1 (sd 2.98e-3), kPa-1
+            KH2    0.14      -;      // Table 1 (sd 0.02), kPa-0.5
+            kPa    1000      Pa;
+            kunit  1         kmol/kg/s;
+        }
+
+        definitions
+        {
+            pnb   "p[nitrobenzene] / kPa";
+            ph    "p[H2] / kPa";
+            k     "kunit * kL0 * exp(-Ea / (Rgas * T))";
+        }
+
+        rate    "k * pnb * sqrt(ph) / ((1 + KNB * pnb + KH2 * sqrt(ph))^2)";
+
+        rateConstant { name k;  unit kmol/kg/s; }
+
+        validity
+        {
+            T  { min 548 K;  max 698 K;  outside announce;  unit K; }
+        }
+
+        caveats
+        (
+            "The unit of the printed k is Choupo's reading of a printed table (the lumped constant k K_NB K_H2); it reproduces the paper's own nine integral conversions on the ambient flow basis, scale uncertain within a factor of about 1.8 (flow basis, void fraction of Eq. 6)."
+            "Intrinsic law of a ground (<250 um), wall-coated catalyst: no pellet diffusion, no coking (Klemm Eqs. 6-8 not modelled)."
+            "Fitted on INLET states 275-425 C, 1 atm, p_NB 1.7-6.8 kPa, p_H2 10.1-40.4 kPa (local pressures fall below those along the bed as H2 and NB are used: not announced); 698 K is the upper end of the paper's range."
+        );
+    }
+}

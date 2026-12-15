@@ -1,0 +1,139 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Nine isothermal plug-flow reactors, one per inlet state of Amon et al. (1999) Figs. 7/8. See the case header. */
+
+units
+(
+    {
+        name        r_1p7_10p1;
+        type        pfr;
+        in          feed_1p7_10p1;
+        outputs     ( out_1p7_10p1 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_1p7_20p2;
+        type        pfr;
+        in          feed_1p7_20p2;
+        outputs     ( out_1p7_20p2 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_1p7_40p4;
+        type        pfr;
+        in          feed_1p7_40p4;
+        outputs     ( out_1p7_40p4 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_3p4_10p1;
+        type        pfr;
+        in          feed_3p4_10p1;
+        outputs     ( out_3p4_10p1 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_3p4_20p2;
+        type        pfr;
+        in          feed_3p4_20p2;
+        outputs     ( out_3p4_20p2 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_3p4_40p4;
+        type        pfr;
+        in          feed_3p4_40p4;
+        outputs     ( out_3p4_40p4 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_6p8_10p1;
+        type        pfr;
+        in          feed_6p8_10p1;
+        outputs     ( out_6p8_10p1 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_6p8_20p2;
+        type        pfr;
+        in          feed_6p8_20p2;
+        outputs     ( out_6p8_20p2 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+    {
+        name        r_6p8_40p4;
+        type        pfr;
+        in          feed_6p8_40p4;
+        outputs     ( out_6p8_40p4 );
+        operation
+        {
+            V_R              1.5e-7;      // m3; x catalystLoading 1000 kg/m3 = 0.15 g (Amon 1999)
+            catalystLoading  1000;        // kg/m3
+            thermalMode      isothermal;  // T = 548.15 K imposed (the reactor's own thermostat)
+            nSteps           200;
+        }
+        reactions   ( nitrobenzeneHydrogenation );
+    }
+);
