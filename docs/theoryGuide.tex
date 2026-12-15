@@ -10187,10 +10187,21 @@ $C_p$ of HCO$_3^-$ is taken as zero ($-84$~J/mol/K would move $\ln K_3$ at
 mixing of permittivities are assumed.  The paper's mixed-solvent Henry constant
 (its eqs 8--10) is not in the engine: at 40~$^\circ$C and 30~wt\,\% a hand
 estimate puts the paper's $p_{\mathrm{CO_2}}$ at about $0.7$ of the water-referenced one.
-The paper's eNRTL is the refined derivative of Song and Chen (2009); the run
-uses the Chen--Evans derivative of the same $G^{*}$, because the refined switch
-returns $\ln\gamma_{\mathrm{MEAH^+}}\approx-1.65\times10^{6}$ at the speciation first
-guess and the Newton step is singular (open).
+The paper's eNRTL is the refined derivative of Song and Chen (2009), served by
+the kernel's \code{refinedBollas2008} switch.  That derivative exists on
+electroneutral compositions only: differentiating the charge fractions
+$Y_c=X_c/\sum_{c'}X_{c'}$ inside $G_{am}$ and the anion-site weights brings the
+factor $X_a/\sum_{c''}X_{c''}$ (Bollas, Chen and Barton 2008 \cite{BollasChenBarton2008}, eq.~6, p.~1611),
+equal to $Y_a$ when the charges balance and unbounded when one sign is almost
+missing.  The speciation's cold start is such a state (every master free:
+HCO$_3^-$ at 4.97~mol/kg, H$^+$ at $10^{-7}$ the only cation, MEAH$^+$ absent),
+and there $\ln\gamma^{*}_{\mathrm{MEAH^+}}=-3.2\times10^{6}$, scaling as
+$\sum X_a/\sum X_c$ ($\times100$ per decade of H$^+$); at the same state made
+neutral it is $-1.07$, so an absent ion has the right limit.  Where the
+relative charge imbalance $|\sum z_in_i|/\sum|z_i|n_i$ exceeds $10^{-3}$ the kernel
+serves the Chen--Evans derivative of the same $G^{*}$ as the solver's seed, and
+the run announces it; every converged state is neutral (imbalance below
+$10^{-13}$, measured on this case) and is served refined.
 
 \paragraph{What the numbers are.}  Zhang et al.\ regressed Jou et al.\ (1995) and
 Kim and Svendsen (2007): agreement with those is \emph{fit consistency}.
@@ -10201,13 +10212,13 @@ NMR speciation is \emph{independent}.
 \hline
  & Zhang & Austgen \\
 \hline
-AAD $\ln p_{\mathrm{CO_2}}$, 40~$^\circ$C, 9 rows $\le300$~kPa (Jou; fit consistency) & 0.179 & 0.997 \\
-AAD $\ln p_{\mathrm{CO_2}}$, 120~$^\circ$C, 3 rows $\le300$~kPa (Jou; fit consistency) & 0.720 & 0.591 \\
+AAD $\ln p_{\mathrm{CO_2}}$, 40~$^\circ$C, 9 rows $\le300$~kPa (Jou; fit consistency) & 0.167 & 0.997 \\
+AAD $\ln p_{\mathrm{CO_2}}$, 120~$^\circ$C, 3 rows $\le300$~kPa (Jou; fit consistency) & 0.677 & 0.591 \\
 heat of absorption, 40~$^\circ$C, deviations from Kim (kJ/mol; fit consistency) &
-  $+6.3,+10.1,-14.4,-9.4$ & $-0.8,+3.0,-6.0,+1.4$ \\
+  $+6.1,+9.9,-14.6,-8.8$ & $-0.8,+3.0,-6.0,+1.4$ \\
 mean $|\Delta x|$ MEA+MEAH$^+$, 13 points (Boettinger; independent) & 0.0015 & 0.0022 \\
-mean $|\Delta x|$ MEACOO$^-$ & 0.0027 & 0.0024 \\
-mean $|\Delta x|$ HCO$_3^-$+CO$_3^{2-}$ & 0.0021 & 0.0021 \\
+mean $|\Delta x|$ MEACOO$^-$ & 0.0029 & 0.0024 \\
+mean $|\Delta x|$ HCO$_3^-$+CO$_3^{2-}$ & 0.0022 & 0.0021 \\
 \hline
 \end{tabular}
 \end{center}
