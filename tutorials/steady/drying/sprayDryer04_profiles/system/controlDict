@@ -48,8 +48,8 @@
   0.072 N/m constant -- it now comes from the property layer
   (`transport { interface { surfaceTension { } } }`, the record's own law), i.e. sigma(T) of
   the volatile solvent (water) at the feed temperature.  C730: the case first
-  used Brock-Bird, a non-polar correlation that gives 106.5 against water's
-  71.5 mN/m (+49 %); the golden was re-recorded on the record law.
+  used Brock-Bird, a non-polar correlation that overpredicts water's
+  value by about half; the golden was re-recorded on the record law.
   a spray-dryer case WITHOUT a surfaceTension model falls back to 0.072 and
   stays byte-stable.
 \*---------------------------------------------------------------------------*/

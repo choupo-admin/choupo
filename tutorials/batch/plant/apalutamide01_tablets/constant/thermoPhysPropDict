@@ -92,7 +92,7 @@ transport
 
     interface
     {
-        surfaceTension { model StoredCorrelation; }   // record's own law. Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling, 5th ed., p. 12.3; p. 12.8: not satisfactory for H-bonded liquids); on the liquid it gives 106.5 vs 71.5 mN/m (+49 %), so this case uses the record's own sigma(T) law (C730).
+        surfaceTension { model StoredCorrelation; }   // acetone's own record law (C730): Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling p. 12.3, p. 12.8), and water in the feed would be +49 % on it
     }
 }
 

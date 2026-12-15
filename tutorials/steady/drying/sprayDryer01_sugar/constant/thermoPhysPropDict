@@ -27,8 +27,8 @@
   the record's own law) evaluated at the feed temperature, instead of a
   hardcoded 0.072 N/m constant.  C730: this case used Brock-Bird, a
   corresponding-states correlation for NON-POLAR liquids (Poling p. 12.3,
-  p. 12.8), which OVERPREDICTS strongly H-bonding water (106.5 vs 71.5 mN/m
-  at 25 C, +49 %); the record's own law is the right number.
+  p. 12.8), which OVERPREDICTS strongly H-bonding water by about half
+  at 25 C; the record's own law is the right number.
 
   C256 (2026-11-09), MEASURED: N2, O2 and Ar are priced above their critical
   temperatures (Psat continued past Tc), but the dryer carries no gas into the
@@ -85,6 +85,6 @@ transport
 
     interface
     {
-        surfaceTension { model StoredCorrelation; }   // record's own law. Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling, 5th ed., p. 12.3; p. 12.8: not satisfactory for H-bonded liquids); on water it gives 106.5 vs 71.5 mN/m (+49 %), so this case uses the record's own sigma(T) law (C730).
+        surfaceTension { model StoredCorrelation; }   // record's own law. Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling, 5th ed., p. 12.3; p. 12.8: not satisfactory for H-bonded liquids); on water it overpredicts by about half, so this case uses the record's own sigma(T) law (C730).
     }
 }

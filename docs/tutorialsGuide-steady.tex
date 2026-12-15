@@ -2204,7 +2204,7 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 
 \end{tutnarrative}
 \tutreadme{The feed is that of column03\_azeotrope\_mesh: 100 kmol/h of ethanol/water, 30/70, a saturated liquid at 1 atm, NRTL liquid and ideal vapour, on model simultaneous. What changes is the question. column03 fixes the reflux ratio and the distillate rate and reads the purities; here the specification is fixed (ethanol 0.85 in the distillate, water 0.99 in the bottoms, both below the azeotrope at about 0.89) and a designSpec (system/outerDict) finds the reflux ratio \$R and the distillate rate \$D (the case's variables) that put the column exactly on it.}
-\tutreadme{At the written 30 stages with the feed on stage 27 the answer is a reflux of 1.9205 and a reboiler duty of 1165.64 kW; the tray hydraulics design a tower of 0.8054 m and the postDict sizes and costs the shell, trays, condenser, reboiler and reflux drum (Turton). The purities come out at 0.85 and 0.99 by construction.}
+\tutreadme{At the written 30 stages with the feed on stage 27 the answer is a reflux of 1.9205 and a reboiler duty of 1165.64 kW; the tray hydraulics design a tower of 0.8435 m and the postDict sizes and costs the shell, trays, condenser, reboiler and reflux drum (Turton). The purities come out at 0.85 and 0.99 by construction.}
 \tutreadme{1. A design is a point on a curve. Change nStages (and feedStage, at about nine tenths of the column here) and run again: every integer stage count has its own reflux ratio, all of them on the same specification. Plotted, those points are R(N), with the minimum reflux as the floor at many stages and the minimum stages as the wall at a large reflux. 2. Two unknowns, two targets. The designSpec is a 2 x 2 Newton on the case's \$variables; the targets are the unit's own x\_D\_LK and x\_B\_HK. Compare tutorials/steady/optimisation/designSpec01\_triple\_equal\_areas. 3. The whole curve is recorded, not re-run here. The script bin/curate/c501\_column\_design\_table.py runs this case's procedure at every stage count (and on the ideal benzene/toluene control, and the shortcut column on both) and writes the table the EduTool column-design reads. This case is its row for N = 30.}
 \tutreadme{The column is the simultaneous one with constant molar overflow and an ideal-gas vapour; the exchanger areas come from declared U and LMTD; the feed placement is a fixed fraction of the column, not an optimum. Nothing is validated against a measurement.}
 \begin{tutgolden}
@@ -2617,11 +2617,11 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \goldrow{kpi}{column28}{Q\_condenser\_kW}{-224.496299413}
 \goldrow{kpi}{column28}{Q\_reboiler\_kW}{222.109841948}
 \goldrow{kpi}{column28}{Q\_reboiler\_ownEnvelope\_kW}{222.109841948}
-\goldrow{kpi}{column28}{R}{8.95308575116}
+\goldrow{kpi}{column28}{R}{8.95308575117}
 \goldrow{kpi}{column28}{T\_bottom}{351.400120734}
 \goldrow{kpi}{column28}{T\_top}{339.119154759}
-\goldrow{kpi}{column28}{decanterLLclosure}{1.05471187339e-15}
-\goldrow{kpi}{column28}{decanterLeverResidual}{1.31838984174e-16}
+\goldrow{kpi}{column28}{decanterLLclosure}{3.33066907388e-16}
+\goldrow{kpi}{column28}{decanterLeverResidual}{5.20417042793e-17}
 \goldmore{249}
 \end{tutgolden}
 
@@ -4227,16 +4227,16 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{exhaustAir}{F}{0.0148042047738}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
-\goldrow{kpi}{dryer}{d\_droplet}{7.71685816958e-05}
-\goldrow{kpi}{dryer}{d\_droplet\_micron}{77.1685816958}
-\goldrow{kpi}{dryer}{d\_particle}{5.14493173588e-05}
+\goldrow{kpi}{dryer}{d\_droplet}{7.41510133624e-05}
+\goldrow{kpi}{dryer}{d\_droplet\_micron}{74.1510133624}
+\goldrow{kpi}{dryer}{d\_particle}{4.94374645112e-05}
 \goldmore{44}
 \end{tutgolden}
 
@@ -4349,11 +4349,11 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{exhaustAir}{F}{0.0148042047738}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
@@ -4386,19 +4386,19 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.145293931044}
+\goldrow{stream}{exhaustAir}{F}{0.145293932367}
 \goldrow{stream}{feed}{F}{0.00649261111111}
-\goldrow{stream}{powder}{F}{8.75689559798e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38868845463}
+\goldrow{stream}{powder}{F}{8.75676329776e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36611413725}
 \goldrow{kpi}{dryer}{Pr}{0.74523018762}
-\goldrow{kpi}{dryer}{Re}{0.510552595348}
+\goldrow{kpi}{dryer}{Re}{0.452970798088}
 \goldrow{kpi}{dryer}{Sc}{0.602916320626}
-\goldrow{kpi}{dryer}{Sh}{2.3621794803}
-\goldrow{kpi}{dryer}{T\_out}{378.563758618}
+\goldrow{kpi}{dryer}{Sh}{2.34114475586}
+\goldrow{kpi}{dryer}{T\_out}{378.566140653}
 \goldrow{kpi}{dryer}{T\_wetbulb}{315.836268744}
 \goldrow{kpi}{dryer}{X\_critical}{0.5}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0155355539342}
-\goldrow{kpi}{dryer}{X\_final}{0.0155355539342}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0155345240848}
+\goldrow{kpi}{dryer}{X\_final}{0.0155345240848}
 \goldmore{44}
 \end{tutgolden}
 
@@ -4434,19 +4434,19 @@ WHY THIS HARDWARE, AND NOT sprayDryer01's (DEV.md 4c C269 decision (3)). Until 2
 \tutreadme{The REA leaves the powder wetter: its rate falls smoothly from the first second of drying, while the drying curve keeps the full rate down to the critical moisture and then falls steeply. Which one is right for sucrose is not a question this case can answer: the critical moisture and the REA's activationDecay in constant/dryingKinetics are author-set, not fitted to a measured drying curve. Fit both to a measured single-droplet curve before trusting either.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148011721568}
+\goldrow{stream}{exhaustAir}{F}{0.0148028343107}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.53278431835e-05}
-\goldrow{kpi}{dryer}{Nu}{3.34376833991}
+\goldrow{stream}{powder}{F}{4.36656892625e-05}
+\goldrow{kpi}{dryer}{Nu}{3.26572472264}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{6.09267715597}
+\goldrow{kpi}{dryer}{Re}{5.40552503107}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{3.25094619902}
-\goldrow{kpi}{dryer}{T\_out}{366.585128928}
+\goldrow{kpi}{dryer}{Sh}{3.1782935226}
+\goldrow{kpi}{dryer}{T\_out}{366.43185316}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0157668237525}
-\goldrow{kpi}{dryer}{X\_final}{0.020856730669}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0158616268634}
+\goldrow{kpi}{dryer}{X\_final}{0.0181620113414}
 \goldmore{44}
 \end{tutgolden}
 
@@ -4477,11 +4477,11 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{exhaustAir}{F}{0.0148042047738}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
@@ -4523,11 +4523,11 @@ THIS CASE (C512): sprayDryer01 with `carryOver \{ cutDiameter 20e-6 m; \}`. The 
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{powder}{F}{3.86683468687e-05}
 \goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldmore{45}
 \end{tutgolden}
@@ -4737,13 +4737,13 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
 \goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
-\goldmore{303}
+\goldmore{342}
 \end{tutgolden}
 
 \clearpage
