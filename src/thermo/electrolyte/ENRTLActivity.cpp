@@ -36,6 +36,7 @@ License
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/RecordResolver.H"
+#include "thermo/ThermoPackage.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SolventProperties.H"
 
@@ -44,6 +45,9 @@ License
 #include <ostream>
 #include <sstream>
 #include <stdexcept>
+#include <functional>
+#include <map>
+#include <memory>
 
 namespace Choupo {
 namespace electrolyte {
@@ -82,7 +86,7 @@ std::string setLabelSpecies(const std::string& label)
 {
     const std::string b = stripCharge(label);
     if (b == "H3O" || b == "H") return "H";
-    if (b == "H2O" || b == "water") return "H2O";
+    if (b == "H2O" || b == ThermoPackage::defaultAqueousSolvent()) return "H2O";
     if (rawSpeciesRecord(b)) return b;
     //  a component whose aqueousMapping names exactly one species
     {
