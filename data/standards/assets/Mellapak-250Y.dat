@@ -17,6 +17,11 @@
    - Rocha, Bravo & Fair, Ind. Eng. Chem. Res. 35 (1996) 1660-1667, Table 1,
      p. 1661: Mellapak 250Y: surface area 250, void fraction 0.95,
      surface enhancement factor F_SE 0.350, corrugation angle 45 deg.
+   - Perry's Chemical Engineers' Handbook, 9th ed. (2019), Section 14,
+     Table 14-14, p. 14-60: Mellapak 250Y (metal, corrugated sheets),
+     normal packing factor F_P 66 1/m (the table's footnote: from Kister,
+     Distillation Design, 1992, and Kister, Larson & Gill 1995), read by
+     `hydraulics GPDC;` (C715 S4h).
   Two void fractions are printed: 0.95 (Rocha et al. 1996, kept here) and
   0.970 (Billet & Schultes 1999, Table 2b); the packing's own value differs
   by 2 % between sources and the correlations of this record read the first.
@@ -50,6 +55,10 @@ correlations
     {
         surfaceEnhancement 0.350;   // F_SE (Rocha et al. 1996 Table 1)
     }
+    GPDC
+    {
+        packingFactor 66;           // F_P, 1/m (Perry 9th ed. Table 14-14)
+    }
 }
 
 provenance
@@ -63,4 +72,5 @@ provenance
     corrugationHeight { origin literature; method "Tsai 2011 Table 2, h"; }
     surface           { origin literature; method "Mellapak is a corrugated sheet-metal packing (Rocha 1996 Table 1 lists it with the sheet-metal packings; Valenz 2011 p. 12134)"; }
     RochaBravoFair    { origin literature; method "Rocha 1996 Table 1, F_SE"; }
+    GPDC              { origin literature; method "Perry's Chemical Engineers' Handbook 9th ed. (2019) Table 14-14 p. 14-60, normal F_P 66 1/m (20.1 1/ft)"; }
 }

@@ -46785,6 +46785,52 @@ states no measured loading onset); and the dependence on the air temperature (no
 columns).  Source: Wang (2015), Appendix~C Table~C.1 and Sec.~3.1.3 (p.~29); Rocha et al.\ (1993, 1996);
 Billet and Schultes (1999), Table~2a.
 
+\paragraph{The generalised pressure-drop chart as a flood check (\texttt{hydraulics GPDC;}, C715 S4h).}\label{sec:packing-gpdc}
+The packed absorber can take its pressure drop, flooding fraction and flood refusal from the generalised
+pressure-drop correlation (GPDC) instead of the packing model's own laws: \texttt{hydraulics GPDC;} with
+\texttt{packingFactor} ($F_P$, 1/m) in the packing block (the record's \texttt{GPDC} entry otherwise).  Only these
+three outputs change; areas, films and holdup stay with the selected model.  The curve fit is Wang (2015),
+Eqs.~6-22 to 6-25 (printed pp.~96--97), in GPDC units ($C_S$ in ft/s, $F_P$ in 1/ft, $\nu$ in cSt, $\Delta P/Z$ in
+in~H$_2$O/ft $=x$):
+\begin{align}
+C_P &= C_S\,\sqrt{F_P}\,\nu_L^{0.05}, \qquad C_S = u_G\sqrt{\frac{\rho_G}{\rho_L-\rho_G}} \tag{6-23, 6-24}\\
+F_{LV} &= \frac{u_L\rho_L}{u_G\rho_G}\sqrt{\frac{\rho_G}{\rho_L}} \tag{6-25}\\
+C_P &= \frac{3.8617\,x^{0.6609}}{\left(1 + 6.3763\,x^{0.6609/0.7206}F_{LV}^{0.2898}\right)^{0.7206}}
+\left[1-\exp\!\left(-0.9093\,F_{LV}^{-0.6819}\right)\right] \tag{6-22}
+\end{align}
+Given the loads, (6-23)--(6-25) give $C_P$ and $F_{LV}$ and (6-22) is inverted for $x$ by bisection (it is monotone in
+$x$): that is the pressure drop.  The flood is the Kister--Gill drop $\Delta P_{flood}=0.12\,F_P^{0.7}$ in
+H$_2$O/ft with $F_P$ in 1/ft (Perry 9th ed., Eq.~14-142, p.~14-56; 802~Pa/m at $F_P=66$~1/m); the flooding fraction is
+$C_P/C_P(\Delta P_{flood},F_{LV})$, the ratio of the gas velocities at the same $L/G$, and a fraction of 1 or more
+refuses the run by name.  The packing factor of Mellapak 250Y, $F_P=66$~1/m, is Perry 9th Table~14-14, p.~14-60;
+it predates Wang's measurements, so the flood comparison is independent of them, whereas the six fitted constants of
+(6-22) are Wang's own fit of the chart (the thesis does not name the chart's source) and the dP comparison is
+in-sample in kind.
+
+Validity: the chart is drawn for $F_{LV}$ from 0.005 to 5 (Perry Fig.~14-55, p.~14-57); outside it the report
+announces the span as EXTRAPOLATED.  Selectable on the packed absorber only; the packed column segments and the
+total-reflux column refuse it by name.  No dry pressure drop and no holdup.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+quantity vs Wang Table C.1 (Mellapak 250Y) & law & points & AAD (\%) & mean signed (\%)\\
+\hline
+flood $F_G$ at 1630~Pa/m & GPDC & 5 & 6.3 & $+6.3$\\
+flood $F_G$ at the Kister--Gill drop & GPDC & 5 & 5.3 & $-5.3$ (early, safe)\\
+flood $F_G$ at 1630~Pa/m & Rocha--Bravo--Fair & 5 & 61.0 & $+61.0$\\
+irrigated $\Delta P/Z$, $<1630$~Pa/m & GPDC & 48 & 63.6 & $+60.2$\\
+irrigated $\Delta P/Z$, $<1630$~Pa/m & Rocha--Bravo--Fair & 48 & 22.9 & $+2.7$\\
+\hline
+\end{tabular}
+\end{center}
+Advice: use GPDC for the flood check (the Kister--Gill drop floods about 5\,\% early, on the safe side, where
+Rocha--Bravo--Fair floods 61\,\% late) and keep the packing model for the pressure drop (GPDC is $+60$\,\% high
+on the irrigated drop).  Pinned by \code{bin/curate/check\_packing\_hydraulics.py}
+(Sec.~\ref{sec:packing-hydraulics-anchor}).  Source: Wang (2015), Eqs.~6-22 to 6-25, pp.~96--97 and
+Appendix~C Table~C.1; Perry's Chemical Engineers' Handbook, 9th ed., Eq.~14-142 (p.~14-56), Fig.~14-55
+(p.~14-57), Table~14-14 (p.~14-60).
+
 \paragraph{Wang's film coefficients, a selectable law (\texttt{filmCoefficients Wang;}).}\label{sec:packing-wang-films}
 Wang (2015, chapter~5, read on the page images, printed pp.~69--73 and 82) built $k_L$ and $k_G$
 models on the aqueous measurements of the previous paragraph. The mixing-point density is that of

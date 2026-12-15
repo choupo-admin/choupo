@@ -37,6 +37,7 @@ Class
 #include "unitOperations/separation/KremserAcceptance.H"
 #include "unitOperations/distillation/PackingRecord.H"
 #include "unitOperations/distillation/PackingBS.H"
+#include "unitOperations/distillation/PackingGPDC.H"
 #include "unitOperations/distillation/PackingDelft.H"
 #include "unitOperations/distillation/PackingOnda.H"
 #include "unitOperations/distillation/PackingRBF.H"
@@ -253,7 +254,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
 
     // ---- Packing, transport, specification --------------------------------
     auto pk = oper->subDict("packing");
-    const packingRecord::PackingBlock pb = packingRecord::readBlock(*pk, who, true);
+    const packingRecord::PackingBlock pb = packingRecord::readBlock(*pk, who, true, true);
     const bool bs = pb.bs, onda = pb.onda, delft = pb.delft;
     PackingRBF::Geometry pg = pb.pg;
     PackingDelft::Geometry dg = pb.dg;
@@ -404,6 +405,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     // ---- ONE bed solve at M cells (outer passes over frozen coefficients) --
     int bsAbove = 0, bsFloored = 0;
     scalar maxFlood = 0.0;
+    scalar flvMin = 1.0e300, flvMax = 0.0;   // `hydraulics GPDC;`: the flow parameter's span over the bed
     auto solveBed = [&](int M) -> Bed
     {
         Bed bed;
@@ -425,7 +427,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         const int maxPass = 40;
         cellState.assign(M, packed::SpeciatedFilmState());
         if (reactive) { rcell.assign(M, packed::ReactiveCell()); rArea.assign(N, 0.0); }
-        bsAbove = 0; bsFloored = 0; maxFlood = 0.0;
+        bsAbove = 0; bsFloored = 0; maxFlood = 0.0; flvMin = 1.0e300; flvMax = 0.0;
         packed::SectionResult sr;
         for (int pass = 0; pass < maxPass; ++pass)
         {
@@ -528,6 +530,24 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     st.lambda = K[i] * Gt / Lt;
                     PackingBS::Result rb;
                     const PackingRBF::Result r = evalFilm(st, rb);
+                    //  `hydraulics GPDC;` (C715 S4h): the pressure drop, the flood fraction
+                    //  and the flood refusal are the GPDC's with the Kister-Gill flood drop.
+                    PackingGPDC::Result rg;
+                    if (pb.gpdc)
+                    {
+                        rg = PackingGPDC::evaluate(pb.Fp, st.UGs, st.ULs, st.rhoG, st.rhoL, st.muL);
+                        if (rg.flooded)
+                        {
+                            std::ostringstream o;
+                            o << who << "the packed bed FLOODS (GPDC, Kister-Gill: the capacity"
+                                 " parameter C_P = " << rg.CP << " reaches its flood value " << rg.CPflood
+                              << " at the flood pressure drop " << rg.dPflood << " Pa/m, flow parameter F_LV = "
+                              << rg.FLV << ") at F = " << st.UGs * std::sqrt(rhoG) << " (m/s)(kg/m3)^0.5, u_G = "
+                              << st.UGs << " m/s, P = " << Pm * 1.0e-5
+                              << " bar.  Widen the column or lower the gas rate.";
+                            throw std::runtime_error(o.str());
+                        }
+                    }
                     if (r.flooded)
                     {
                         std::ostringstream o;
@@ -542,12 +562,14 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                               << " (m/s)(kg/m3)^0.5, P = " << Pm * 1.0e-5 << " bar.";
                         throw std::runtime_error(o.str());
                     }
-                    const scalar ff = bs ? rb.floodFraction : r.dP / pg.dPflood;
-                    if (s == 0) { ae0 = r.ae; hL0 = r.hL; dP0 = r.dP; ff0 = ff;
+                    const scalar ff = pb.gpdc ? rg.floodFraction : (bs ? rb.floodFraction : r.dP / pg.dPflood);
+                    const scalar dPk = pb.gpdc ? rg.dP : r.dP;
+                    if (pb.gpdc && s == 0) { flvMin = std::min(flvMin, rg.FLV); flvMax = std::max(flvMax, rg.FLV); }
+                    if (s == 0) { ae0 = r.ae; hL0 = r.hL; dP0 = dPk; ff0 = ff;
                                   kG0 = r.kG; kL0 = r.kL; DG0 = st.DG; DL0 = st.DL;
                                   if (bs && rb.aboveLoading) { ++bsAbove; bed.above[k] = 1; }
                                   else bed.above[k] = 0; }
-                    else if (!(r.ae == ae0 && r.hL == hL0 && r.dP == dP0 && ff == ff0))
+                    else if (!(r.ae == ae0 && r.hL == hL0 && dPk == dP0 && ff == ff0))
                         throw std::runtime_error(who + "INTERNAL: the hydraulics (a_e, holdup,"
                             " dP, flood fraction) differ between two solutes' correlation"
                             " evaluations: the correlation leaks a diffusivity into the"
@@ -1153,6 +1175,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                                   : std::string("Rocha-Bravo-Fair")
                                     + (pg.tsaiArea ? ", Tsai effective area" : "")
                                     + (pb.wang ? ", Wang films" : "")))
+                  << (pb.gpdc ? "; pressure drop and flood: GPDC, Kister-Gill flood drop" : "")
                   << ")\n"
                   << "  Gas in  (bottom) V = " << std::scientific << std::setprecision(4) << V_in
                   << " kmol/s, " << std::fixed << std::setprecision(2) << T_gas << " K, "
@@ -1170,7 +1193,15 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                   << "  Gas-side pressure drop " << std::setprecision(1) << (P_gas - Ptop)
                   << " Pa; flood fraction max " << std::setprecision(3) << maxFlood
                   << "; cells above loading " << aboveCells << " of " << M
-                  << (aboveCells > 0 ? "  (REPORTED, not refused)" : "") << "\n"
+                  << (aboveCells > 0 ? "  (REPORTED, not refused)" : "") << "\n";
+        if (pb.gpdc)
+            std::cout << "  GPDC: F_P " << std::setprecision(1) << pb.Fp << " 1/m, Kister-Gill flood drop "
+                      << PackingGPDC::kisterGillFloodDrop(pb.Fp) << " Pa/m; flow parameter F_LV "
+                      << std::setprecision(3) << flvMin << " to " << flvMax
+                      << ((flvMin < 0.005 || flvMax > 5.0)
+                          ? "  OUTSIDE the GPDC chart's 0.005-5 (Perry 9th Fig 14-55): the curve fit is EXTRAPOLATED"
+                          : "  (inside the chart's 0.005-5)") << "\n";
+        std::cout
                   << "  Outer passes " << bed.passes << ", section Newton steps " << bed.newtonIterations
                   << ", discretisation error " << std::scientific << std::setprecision(2) << discErr
                   << (dilute ? "  [limit dilute: the linear check mode]" : "") << "\n";

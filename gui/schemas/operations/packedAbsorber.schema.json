@@ -70,6 +70,21 @@
           ],
           "description": "Correlation set for the hydraulics and the mass-transfer coefficients. RochaBravoFair and Delft are corrugated structured packings (record e.g. Mellapak-250Y)."
         },
+        "hydraulics": {
+          "type": "string",
+          "enum": [
+            "GPDC"
+          ],
+          "description": "GPDC replaces the packing model's pressure drop, flood fraction and flood refusal with the generalised pressure-drop correlation fit of Wang (2015) Eqs. 6-22 to 6-25 and the Kister-Gill flood drop; needs `packingFactor`. Good for the flood check, poor for the pressure drop (+60 % against Wang's Mellapak 250Y); no dry pressure drop, no holdup."
+        },
+        "packingFactor": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "unit": "1/m",
+          "description": "Packing factor F_P for `hydraulics GPDC` (Perry 9th Table 14-14; Mellapak 250Y 66 1/m). Read from the record's GPDC entry when omitted."
+        },
         "diameter": {
           "type": [
             "number",
