@@ -318,6 +318,17 @@ try
     verdict("F_grid", std::fabs(Egrid[0] / Egrid[1] - 1.0) < 5e-3,
             "E(80) " + fmt(Egrid[0]) + ", E(160) " + fmt(Egrid[1]) + ", rel " + fmt(Egrid[0] / Egrid[1] - 1.0));
 
+    //  The element closure reads a species' RECORD formula, never its name (MEA is C2H7NO).
+    {
+        using electrolyte::SpeciationSolver;
+        const bool ok = SpeciationSolver::formulaOfSpecies("MEA") == "C2H7NO"
+            && SpeciationSolver::formulaOfSpecies("MEACOO") == "C3H6NO3-"
+            && SpeciationSolver::formulaOfSpecies("H") == "H+"
+            && SpeciationSolver::formulaOfSpecies("NoSuchSpecies").empty();
+        verdict("G_species_formula", ok, "MEA " + SpeciationSolver::formulaOfSpecies("MEA")
+                + ", MEACOO " + SpeciationSolver::formulaOfSpecies("MEACOO"));
+    }
+
     std::cout << nPass << " PASS, " << nFail << " FAIL\n";
     return nFail ? 1 : 0;
 }
