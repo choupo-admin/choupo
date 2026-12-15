@@ -6318,6 +6318,11 @@ molecules compatible with $U$, $V$ and $N$.  Doubling the volume at constant tem
 $\Omega_2 = 2^N\Omega_1$, so $\Delta S = Nk\ln 2 = nR\ln 2$, the integral of (2) for $V_2 = 2V_1$.  Quantum mechanics enters only through
 the size of the counting cell (Planck's constant) and the factor $N!$ for identical molecules, which give the absolute entropies of the
 tables (third law; Sackur--Tetrode for a monatomic gas); a $\Delta S$ between two states of the same gas needs neither.
+The three-scale figure of the chapter draws the same count with the levels of a particle in a box of length $L$,
+$E_n \propto n^2/L^2$ ($n = 1,2,\dots$): the number of levels below a fixed energy $E$ is $\lfloor L\sqrt{E}\rfloor$ in the units of the first
+level of the first box, so doubling $L$ doubles the places of one molecule and multiplies the count of $N$ molecules by $2^N$; the spacing
+$E_{n+1}-E_n \propto (2n+1)/L^2$ shrinks as $L$ grows, and for a macroscopic box the levels merge into the continuum counted above.  These
+counts and spacings are the page's arithmetic, drawn as an illustration; the entropies and heats beside them are the engine's.
 
 \paragraph{As implemented.}  The page reads the engine's molar enthalpy and entropy of six states of an ideal gas (nitrogen,
 \code{fugacityModel idealGas}) from the case \code{props/thermo/stateFunction01\_two\_paths\_ideal\_gas} (one \code{propertyPoint} per state,
