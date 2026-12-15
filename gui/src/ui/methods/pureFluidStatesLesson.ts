@@ -265,7 +265,7 @@ export const PURE_VARIANTS: readonly PureVariant[] = [
     chapters: ["property-origins"], where: "" },
   { id: "mixture", question: "A second component",
     answer: "The saturation line becomes a bubble point and a dew point and the two-phase region has a width.",
-    chapters: [], where: "Not yet written: the entry chapter on phases in contact." },
+    chapters: ["phases-in-contact"], where: "" },
 ];
 
 export const PURE_LIMITS: readonly { id: string; title: string; body: string }[] = [

@@ -13999,6 +13999,32 @@ else in the case file changes.  Forward compatibility by design.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\subsection{Phases in contact: the phase rule, partial pressure, the K-value, the bubble and the dew point}\label{sec:phases-in-contact}
+
+Two phases that touch share, at equilibrium, the temperature, the pressure and the chemical potential of every component
+(equation~\eqref{eq:gcp-criterion}; for a liquid and its vapour in terms of the fugacity, Section~\ref{ch:fugacity}),
+\begin{equation}\label{eq:pic-equalities}
+T^{\mathrm{L}} = T^{\mathrm{V}}, \qquad P^{\mathrm{L}} = P^{\mathrm{V}}, \qquad \mu_i^{\mathrm{L}} = \mu_i^{\mathrm{V}} \quad (i = 1, \dots, C).
+\end{equation}
+Counting the unknowns, $T$, $P$ and $C-1$ independent mole fractions in each of $\Pi$ phases, against the $C(\Pi-1)$ equalities of the
+chemical potentials gives the \emph{phase rule}, the number of intensive variables that remain free,
+\begin{equation}\label{eq:pic-phase-rule}
+F = 2 + \Pi\,(C-1) - C\,(\Pi-1) = C - \Pi + 2.
+\end{equation}
+It assumes every component in every phase and no reaction or other restriction; a reaction at equilibrium removes one free variable.
+The \emph{partial pressure} of a component of a vapour is $p_i = y_i P$, and $\sum_i p_i = P$; the \emph{K-value} is
+$K_i = y_i/x_i$, which for an ideal liquid and an ideal-gas vapour is $P_i^{\mathrm{sat}}(T)/P$ (Raoult's law,
+Section~\ref{ch:fugacity}).  The \emph{bubble point} of a liquid of composition $x$ at pressure $P$ is the temperature at which
+$\sum_i K_i x_i = 1$, the \emph{dew point} of a vapour $y$ the temperature at which $\sum_i y_i/K_i = 1$, and at a temperature
+between them the liquid $x$ and the vapour $y$ that coexist are the ends of a \emph{tie line}; the vapour fraction of a feed $z$ is
+$\psi = (z - x)/(y - x)$ (the lever rule on the composition axis).  Validity: any pair of phases and any model for the
+equalities~\eqref{eq:pic-equalities}; the numbers of the chapter are an ideal liquid of benzene and toluene on an ideal-gas vapour at
+101\,325~Pa, with the vapour pressure of benzene extrapolated above the range of its record (announced by the engine).  Source: Gibbs
+(1876) for the rule; the K-value and the bubble and dew conditions are definitions with Raoult's law.  Engine:
+\file{src/propertyOps/FlashSpec.cpp} (the flash specified by a pressure and a vapour fraction), \file{src/thermo/ThermoPackage.cpp}
+(\code{K}).  Cases: \code{flashSpec04\_benzene\_toluene\_bubble\_dew}, \code{refEoS02\_water\_saturation\_phases}.  Chapter:
+\code{tool=phases-in-contact} of the EduTools Guide.
+
 \section{The SRK cubic equation of state}\label{ch:cubic-eos}
 
 \begin{whatyoulllearn}

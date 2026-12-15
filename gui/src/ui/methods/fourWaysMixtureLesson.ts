@@ -77,7 +77,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
         + "the liquid, from the activity model at (T, x)" },
       { sym: "P_i^{\\mathrm{sat}}", means: "the vapour pressure of pure "
         + "component i, from its component record", unit: "Pa" },
-      { sym: "T", means: "the bubble temperature", unit: "K" },
+      { sym: "T", means: "the {@bubble-point|bubble temperature}", unit: "K" },
       { sym: "P", means: "the total pressure, 101 325 Pa here", unit: "Pa" },
       { sym: "y_i", means: "the mole fraction of component i in the "
         + "equilibrium vapour" },

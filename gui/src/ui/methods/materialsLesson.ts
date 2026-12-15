@@ -350,7 +350,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       + "and reacts with the carbide of the iron-carbon section to form methane. Methane molecules are too large to diffuse out; they collect at grain boundaries as "
       + "bubbles under high pressure, link into fissures, and leave a steel stripped of carbon and weakened: high temperature hydrogen attack (HTHA). A thickness "
       + "gauge gives no warning of it. Chromium and molybdenum form carbides that hydrogen does not reduce, which is why Cr-Mo steels and stainless steels serve in "
-      + "hot hydrogen. The operating limits for each steel, curves of hydrogen partial pressure against temperature, are published in API RP 941 and are not "
+      + "hot hydrogen. The operating limits for each steel, curves of hydrogen {@partial-pressure|partial pressure} against temperature, are published in API RP 941 and are not "
       + "reproduced here. On 2 April 2010 a heat exchanger of almost forty years failed at the Tesoro refinery in Anacortes, Washington, killing seven employees, "
       + "and the US Chemical Safety Board attributed the failure to HTHA. The green-ammonia base case states that its records carry no hydrogen-service limit and that "
       + "whether carbon steel resists hydrogen at its partial pressures and temperatures is not checked.",

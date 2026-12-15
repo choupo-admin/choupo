@@ -96,7 +96,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Equilibrium line: Henry's law",
-    body: "Over a dilute solution the partial pressure of the solute is proportional to its "
+    body: "Over a dilute solution the {@partial-pressure|partial pressure} of the solute is proportional to its "
       + "mole fraction in the liquid, \\(P y = H x\\).  Divided by the total pressure this is "
       + "a straight line through the origin of the \\(x\\)–\\(y\\) plane, whose slope is the "
       + "equilibrium ratio \\(K\\).  The solubility of a gas falls as the temperature rises: "

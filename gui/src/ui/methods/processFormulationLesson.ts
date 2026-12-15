@@ -170,7 +170,7 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
       + "energy, together with the rules of the unit itself: here the outlet pressure is the lowest inlet "
       + "pressure.  The specifications are the variables that must be given so that the rest follow: the number "
       + "of {@degrees-of-freedom|degrees of freedom} of the problem is the number of variables less the number of "
-      + "independent equations.  This count of specifications is not the count of the phase rule, which gives "
+      + "independent equations.  This count of specifications is not the count of the {@phase-rule|phase rule}, which gives "
       + "the number of intensive variables that can be changed independently while the phases of one "
       + "equilibrium state coexist; the two answer different questions and are never added.  For a "
       + "tank with \\(S\\) feeds the outlet adds \\(N_c + 2\\) unknowns and \\(N_c + 2\\) equations, so the "

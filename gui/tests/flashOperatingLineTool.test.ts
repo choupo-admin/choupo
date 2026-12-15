@@ -177,7 +177,7 @@ describe("the lesson and its placement", () => {
   it("titles each section by its quantity or method", () => {
     expect(FLASH_STEPS.map((s) => s.title)).toEqual([
       "x-y diagram of a binary flash", "Flash balance and operating line", "Vapour fraction",
-      "K-values", "Rachford-Rice equation", "Bubble point and dew point",
+      "K-values of the flash", "Rachford-Rice equation", "Bubble point and dew point",
     ]);
   });
 

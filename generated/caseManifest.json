@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2091,
+  "cases": 2092,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -26580,6 +26580,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/heavyWater01_isotope_effect": {
    "application": "choupoProps",
    "ops": [
@@ -35846,6 +35860,7 @@
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
     "tutorials/props/thermo/piston01_adiabatic_n2",
@@ -39901,6 +39916,7 @@
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
@@ -41299,6 +41315,7 @@
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/piston01_adiabatic_n2"
    ],
    "freezingPoint": [

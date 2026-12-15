@@ -78,7 +78,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     body: "At a given temperature the loading that the solid reaches when the fluid beside it has the "
       + "concentration \\(c\\) is a property of the pair of solute and solid, the adsorption isotherm "
       + "\\(q^{*}(c)\\).  It is measured, not derived: the same solid has a different isotherm for each solute and "
-      + "each temperature, and a gas is described in partial pressure \\(p\\) where a liquid is described in "
+      + "each temperature, and a gas is described in {@partial-pressure|partial pressure} \\(p\\) where a liquid is described in "
       + "concentration.  The slope of the isotherm at low concentration says how strongly the solute is held, and "
       + "its height at high concentration is the saturation capacity of the solid.  The isotherm is the "
       + "equilibrium line of this operation: it plays the role that the equilibrium line plays in "

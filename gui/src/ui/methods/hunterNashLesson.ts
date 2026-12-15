@@ -65,7 +65,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     note: "The engine works in moles: every flow of this chapter is a molar flow and every point "
       + "of the diagram a mole fraction.  Handbook diagrams of extraction are commonly drawn in "
       + "mass fractions with mass flows.  The constructions are the same in either basis, provided "
-      + "the flows and the fractions share it; a tie line or a binodal curve read from a "
+      + "the flows and the fractions share it; a {@tie-line|tie line} or a binodal curve read from a "
       + "mass-fraction chart is a different curve from the one drawn here.",
   },
   {

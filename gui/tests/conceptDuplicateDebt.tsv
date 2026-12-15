@@ -21,3 +21,6 @@ cosmo-sac-theory	combinatorial-part	uniquac	D2	restated	no	the same formula with
 open-molecular-tools	activity-coefficients-from-the-sigma-profile-cosmo-sac	uniquac	D2	restated	yes	row 3 of the derivation, kept because the question l-size computes l from it; marked
 four-ways-mixture	unifac-on-the-pair	cosmo-sac	D2	other-equation	no	UNIFAC's split ln gamma = combinatorial + residual, of the same form as COSMO-SAC's, not COSMO-SAC
 methane-assembly	pressure-dependent-recombination-of-methyl-radicals	fall-off	D2	restated	no	the same blend and Troe broadening as the home; the formula stays because both its equations are the home's and the chapter reads the record of reaction A1 into them; the clause on F_cent is deleted; marked
+ponchon-savarit	tie-lines	tie-line	D1	debt	no	C747 P4: retitle by what is local when the chapter is next edited; the section is the engine's tie lines of the enthalpy-concentration diagram of this chapter (where the two ends are read on the h-x plane), not the definition of the concept
+sour-water	k-values-of-a-reactive-stage	partial-pressure	D2	restated	no	the reactive stage's K-value computes with the partial pressure y_i P of the home (C747 P4)
+sour-water	k-values-of-a-reactive-stage	k-value	D2	restated	no	the reactive stage's K-value is the ratio y_i/x_i of the home (C747 P4, move M4)

@@ -370,7 +370,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
           + "it is zero and the quotient equals K:",
         eq: String.raw`\Delta_r G = \Delta_r G^\circ + R T \ln Q, \qquad Q = \prod_i a_i^{\nu_i}` },
       { step: "For a gas the activity is the fugacity over the standard pressure, "
-          + "and the fugacity is the partial pressure times the fugacity "
+          + "and the fugacity is the {@partial-pressure|partial pressure} times the fugacity "
           + "coefficient that the equation of state evaluates:",
         eq: String.raw`a_i = \frac{f_i}{p^\circ} = \frac{\varphi_i\, y_i\, P}{p^\circ}` },
     ],

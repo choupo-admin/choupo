@@ -50,7 +50,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     body: "The x-y diagram of a binary mixture at one pressure plots the vapour mole fraction \\(y\\) of the "
       + "more volatile component against its liquid mole fraction \\(x\\); a mole fraction is the amount of "
       + "one component divided by the total amount of the phase (mol/mol).  The equilibrium curve "
-      + "\\(y^*(x)\\) joins the pairs \\((x, y)\\) that coexist at the bubble temperature of the liquid; it "
+      + "\\(y^*(x)\\) joins the pairs \\((x, y)\\) that coexist at the {@bubble-point|bubble temperature} of the liquid; it "
       + "depends on the pressure and on the mixture, and is independent of the feed.  The diagonal "
       + "\\(y = x\\) is the locus of equal compositions.  A curve above the diagonal means a vapour richer "
       + "in the more volatile component than its liquid, and the {@relative-volatility|relative volatility} \\(\\alpha\\) measures "
@@ -101,7 +101,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Vapour fraction",
     body: "The vapour fraction \\(\\psi = V/F\\) lies between 0, the feed at its bubble point, and 1, the "
-      + "feed at its dew point.  Solving the component balance for \\(\\psi\\) gives the {@lever-rule|lever rule}: the "
+      + "feed at its {@dew-point|dew point}.  Solving the component balance for \\(\\psi\\) gives the {@lever-rule|lever rule}: the "
       + "feed point divides the segment between the liquid and vapour compositions in the ratio of the two "
       + "products.  On the diagram the two arms are \\(z - x\\) and \\(y - z\\), read on either axis.  The "
       + "relation is the material balance alone and holds for any model of the equilibrium.  The engine "
@@ -119,12 +119,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "K-values",
-    defines: [
-      { id: "k-value", name: "K-value",
-        terms: ["K-value", "K-values"] },
-    ],
-    body: "The K-value of a component is the ratio of its vapour and liquid mole fractions at equilibrium, "
+    title: "K-values of the flash",
+    body: "The {@k-value|K-value} of a component is the ratio of its vapour and liquid mole fractions at equilibrium, "
       + "\\(K_i = y_i/x_i\\).  It follows from the equality of the component's {@fugacity|fugacity} in the two phases.  "
       + "In the engine's gamma-phi formulation (ThermoPackage::K in src/thermo/ThermoPackage.cpp) the "
       + "liquid fugacity is the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) times a pure-liquid reference "
@@ -195,14 +191,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Bubble point and dew point",
-    defines: [
-      { id: "bubble-point", name: "Bubble point",
-        terms: ["bubble point"] },
-      { id: "dew-point", name: "Dew point",
-        terms: ["dew point"] },
-    ],
-    body: "The bubble point of a liquid of composition \\(x\\) at pressure \\(P\\) is the temperature at "
-      + "which the first vapour forms: the vapour mole fractions \\(K_i x_i\\) sum to one.  The dew point "
+    body: "The {@bubble-point|bubble point} of a liquid of composition \\(x\\) at pressure \\(P\\) is the temperature at "
+      + "which the first vapour forms: the vapour mole fractions \\(K_i x_i\\) sum to one.  The {@dew-point|dew point} "
       + "of a vapour of composition \\(y\\) is the temperature at which the first liquid forms: the liquid "
       + "mole fractions \\(y_i/K_i\\) sum to one.  A feed of composition \\(z\\) is two-phase between its "
       + "bubble and dew temperatures, and the two conditions are the limits \\(g(0) = 0\\) and "

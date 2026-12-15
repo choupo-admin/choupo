@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  flashSpec04_benzene_toluene_bubble_dew -- THE FIRST BUBBLE AND THE LAST DROP.
+  A liquid of 50 mol % benzene and 50 mol % toluene at 101 325 Pa, ideal
+  gamma-phi (Raoult's law declared).  The flash specified by the pair (P, vapour
+  fraction) asks for the temperature at which the fraction is 0 (the first
+  bubble of vapour: the bubble point), 1 (the last drop of liquid: the dew
+  point) and 1/2.  Each answer is the state the isothermal flash publishes
+  there: T, the liquid and vapour compositions, and the K-values the flash is
+  built from.  Nothing is fitted.  Hand check at the bubble point: the vapour
+  pressures of the two pure liquids at T_bubble weighted by the liquid
+  composition add up to the pressure (sum x_i Psat_i = P), and y_i = K_i x_i.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name          bubble;
+        type          flashSpec;
+        composition   { benzene 0.5; toluene 0.5; }
+        spec { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name          dew;
+        type          flashSpec;
+        composition   { benzene 0.5; toluene 0.5; }
+        spec { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name          between;
+        type          flashSpec;
+        composition   { benzene 0.5; toluene 0.5; }
+        spec { pair PVF; P 101325 Pa; vaporFraction 0.5; }
+    }
+);

@@ -64,7 +64,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "choupoBatch on a case written by this page.  The injection is the feed composition "
       + "of the bed, set to zero for both solutes at \\(t_\\mathrm{inj}\\) by two recipe "
       + "entries.  Each solute has a linear (Henry) isotherm on a sorbent defined in the "
-      + "case, \\(q^* = H\\,p\\), with \\(p\\) the partial pressure in bar.  Per solute the "
+      + "case, \\(q^* = H\\,p\\), with \\(p\\) the {@partial-pressure|partial pressure} in bar.  Per solute the "
       + "engine integrates a balance over the bed, written on the superficial basis, and an "
       + "uptake equation; the bed is discretised in finite volumes (200 cells here) and the "
       + "inlet face carries the flux \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "

@@ -5905,6 +5905,48 @@
           }
         }
       ]
+    },
+    "phases-in-contact": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "The Gibbs energy as the potential at constant T and P, the chemical potential and the criterion of phase and chemical equilibrium as the textbook states them; the bibliographic record only was verified, the pages were not re-read for this chapter.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+          "note": "Fugacity, activity and the chemical potential of a component of a mixture; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Lewis, G. N. (1901). The Law of Physico-Chemical Change. Proceedings of the American Academy of Arts and Sciences 37(3), 49 ff.",
+          "doi": "10.2307/20021635",
+          "note": "The origin of the fugacity as the pressure scale of the chemical potential; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
+          "doi": "10.1063/1.1461829",
+          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02); the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-12-03"
+          }
+        }
+      ]
     }
   }
 }

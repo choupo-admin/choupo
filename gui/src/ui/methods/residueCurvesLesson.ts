@@ -87,7 +87,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       { sym: "W_0", means: "moles charged at the start", unit: "mol" },
       { sym: "x_i", means: "mole fraction of component i in the pot liquid" },
       { sym: "y_i^{*}", means: "mole fraction of i in the vapour in equilibrium with that liquid, at "
-        + "the bubble temperature and the pressure of the still; the star marks equilibrium" },
+        + "the {@bubble-point|bubble temperature} and the pressure of the still; the star marks equilibrium" },
       { sym: "\\xi", means: "the warped time: the logarithm of the charge over what is left in the pot; "
         + "it starts at 0 and grows as the pot empties" },
       { sym: "x", means: "the whole liquid composition (x_1, x_2, x_3), on which y* depends" },
@@ -231,7 +231,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "region, the glycol its stable node, so no boundary blocks the split.  Whether the entrainer then "
       + "separates the water in a column depends on the {@relative-volatility|relative volatility} it raises, a property "
       + "outside the map.  A heterogeneous entrainer splits into two liquids, and a decanter carries "
-      + "the composition across the boundary along a tie line; that needs the liquid-liquid split "
+      + "the composition across the boundary along a {@tie-line|tie line}; that needs the liquid-liquid split "
       + "inside the map, which the section on the heterogeneous map computes for water, ethanol "
       + "and benzene (the preset maps are one-liquid maps).  Pressure moves azeotropes and can remove "
       + "one, which the pressure control reruns on the engine.  A recycle mixed into the feed moves the "
@@ -289,7 +289,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
           + "phase equilibrium between the three phases (equal fugacity of every component):",
         eq: String.raw`x_i = (1-\beta)\,x_i^{\mathrm{I}} + \beta\,x_i^{\mathrm{II}}, \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}` },
       { step: "The vapour fractions sum to one, which closes the problem and fixes \\(T_\\mathrm{b}\\) "
-          + "(three components, three phases, a fixed pressure: one {@degrees-of-freedom|degree of freedom}, the position "
+          + "(three components, three phases, a fixed pressure: one {@phase-rule|degree of freedom}, the position "
           + "along the family of tie lines):",
         eq: String.raw`\sum_{i=1}^{3} y_i^{*} = 1` },
     ],

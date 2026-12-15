@@ -152,7 +152,7 @@ export const DP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Regression of one data block",
     body: "The figure is a parity plot.  Each point is one measured liquid composition of the block: the "
-      + "abscissa is the measured bubble temperature (K) or bubble pressure (kPa), the ordinate the value the "
+      + "abscissa is the measured {@bubble-point|bubble temperature} (K) or bubble pressure (kPa), the ordinate the value the "
       + "model computes at the regressed parameters, and the dashed line is model = measured.  A cross is a "
       + "point discarded after the first stage.  Beside the figure stand the two parameters, the largest "
       + "residual over the kept points, and the grade.  The data are one block of a ThermoML file: the "
@@ -316,7 +316,7 @@ export const DP_STEPS: readonly LessonStep[] = [
     body: "Each kind of measurement constrains the pair over its own range of composition and temperature.  "
       + "A bubble-point isobar constrains both parameters along x together with the vapour pressures; an "
       + "isotherm constrains the activity coefficients at one temperature and leaves the temperature "
-      + "dependence b/T untested; tie lines fix both interaction terms where the liquid divides; a "
+      + "dependence b/T untested; {@tie-line|tie lines} fix both interaction terms where the liquid divides; a "
       + "solubility or an infinite-dilution coefficient constrains one end of the composition range.  The "
       + "table lists the kinds and where the engine regresses each (src/propertyOps/FitParameters.cpp, "
       + "src/propertyOps/LleResidual.H).",

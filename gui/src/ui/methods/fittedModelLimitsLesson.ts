@@ -215,7 +215,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       + "pair terms: a ternary is assembled from its three binaries on the assumption that the "
       + "interaction of two components is the same whatever the third. For vapour-liquid equilibrium "
       + "of mixtures of moderate non-ideality this assumption is usually adequate; for a liquid-liquid "
-      + "region of a ternary it often is not, and the plait point and the slopes of the tie lines are "
+      + "region of a ternary it often is not, and the plait point and the slopes of the {@tie-line|tie lines} are "
       + "the first to show it. The engine also evaluates an extended form (NRTL.cpp, when a case "
       + "carries a `ternaryTerms` list): each interaction term gains a part linear in the mole "
       + "fraction of the third component, with one energy \\(\\Delta g_{ijk}\\) per ordered triple, "

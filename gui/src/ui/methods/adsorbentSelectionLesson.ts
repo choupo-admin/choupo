@@ -101,7 +101,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Adsorption equilibrium",
     body: "The loading \\(q\\) is the amount adsorbed per mass of adsorbent; at equilibrium it is a "
-      + "function of temperature and partial pressure, the isotherm. The engine holds the "
+      + "function of temperature and {@partial-pressure|partial pressure}, the isotherm. The engine holds the "
       + "isotherm in one pair record per adsorbent and gas. Every pair record of the three "
       + "catalogue adsorbents is a single-site {@langmuir-isotherm|Langmuir} isotherm, evaluated in "
       + "IsothermModel.cpp as written below: the saturation loading \\(q_{\\max}\\) is a constant "

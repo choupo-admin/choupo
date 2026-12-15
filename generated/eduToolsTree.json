@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 143,
+      "chapterCount": 144,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -93,6 +93,12 @@
           "label": "PC-SAFT",
           "why": "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair.",
           "href": "/app/?workspace=methods&tool=pcsaft-theory"
+        },
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
           "tool": "how-many-phases",
@@ -1004,7 +1010,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 36,
+      "chapterCount": 37,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1065,6 +1071,12 @@
           "label": "PC-SAFT",
           "why": "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair.",
           "href": "/app/?workspace=methods&tool=pcsaft-theory"
+        },
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
           "tool": "how-many-phases",
@@ -1328,7 +1340,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 12,
+      "chapterCount": 13,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1341,6 +1353,12 @@
           "label": "PC-SAFT",
           "why": "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair.",
           "href": "/app/?workspace=methods&tool=pcsaft-theory"
+        },
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
           "tool": "how-many-phases",
@@ -1454,13 +1472,19 @@
         "phase-equilibrium"
       ],
       "line": null,
-      "intro": "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+      "intro": "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
+        },
         {
           "tool": "how-many-phases",
           "label": "Stability",
@@ -1474,13 +1498,7 @@
           "href": "/app/?workspace=methods&tool=sle-pair"
         }
       ],
-      "toWrite": [
-        {
-          "id": "phases-in-contact",
-          "title": "Entry: equal chemical potential, the first bubble of an ideal binary",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": [
         {
           "tool": "two-roots",
@@ -4626,6 +4644,12 @@
       "id": "pure-fluid-states",
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
+      "referencedFrom": []
+    },
+    {
+      "id": "phases-in-contact",
+      "home": "phase-equilibrium",
+      "family": "phase-equilibrium",
       "referencedFrom": []
     },
     {

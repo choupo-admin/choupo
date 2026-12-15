@@ -176,7 +176,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "species share one denominator.  The affinity \\(b\\) follows the {@vant-hoff-equation|van't Hoff} relation "
       + "from its value at the reference temperature of the record, with the heat of "
       + "adsorption \\(\\Delta H_\\mathrm{ads}\\), which is negative, so the loading falls as "
-      + "the temperature rises.  The gas enters the isotherm as a partial pressure computed "
+      + "the temperature rises.  The gas enters the isotherm as a {@partial-pressure|partial pressure} computed "
       + "from the concentration by the ideal-gas law, in the pressure unit the record "
       + "declares.  The record of carbon dioxide on zeolite 13X in the chapter case declares "
       + "a saturation loading of 5 mol/kg, an affinity of 9 per bar at 298 K and a heat of "

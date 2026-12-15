@@ -503,6 +503,21 @@ temperatures of water and that the solid lines of the diagram are the case's dec
 chapter, each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:pure-fluid-states}.
 \declaredanchor{sec:pure-fluid-states}
 
+\subsection*{Phases in contact \quad(\code{tool=phases-in-contact})}\label{sec:edu-phases-in-contact}
+The entry chapter of the sub-branch \emph{Phase equilibrium} of \emph{Thermodynamics}, written as a handbook chapter.  It founds what two
+phases in contact share (the temperature, the pressure and the chemical potential of each component), the \emph{phase rule} counted from
+those equalities, the \emph{partial pressure}, the \emph{K-value}, the \emph{bubble point} and the \emph{dew point}, and the \emph{tie
+line}; the last three concepts moved here from the chapter on the flash of Distillation, whose step on K-values is now titled by what it
+keeps.  The criterion of equilibrium for a liquid and its vapour is linked from the chapter on liquid mixtures, not repeated.  Two live
+runs stand under it: the two states of water at 450~K (\code{refEoS02\_water\_saturation\_phases}, read through the same function as the
+chapter on the Gibbs energy) and the first bubble, the last drop and the half-vaporised state of a liquid of 50~mol\,\% benzene at
+101\,325~Pa (\code{flashSpec04\_benzene\_toluene\_bubble\_dew}, the feed and the pressure of \code{column01}).  The partial pressures, the
+K-values formed from two mole fractions and the lever rule are the page's declared arithmetic; no vapour pressure is evaluated by the
+page.  The limits say that the pair is ideal by declaration, that the vapour pressure of benzene is extrapolated, and that the fugacity of
+a component of a mixture is not printed.  Three open problems close the chapter, each with its worked solution folded apart; it has no
+multiple-choice questions.  Theory: Section~\ref{sec:phases-in-contact}.
+\declaredanchor{sec:phases-in-contact}
+
 \subsection*{Process formulation \quad(\code{tool=process-formulation})}\label{sec:edu-process-formulation}
 The entry chapter of the branch \emph{Process formulation and balances}, written as a handbook chapter.  It starts before any equation, at
 a drawing: a closed boundary round one tank with two feeds and one outlet, and the three streams that cross it, each fixed by the flow of
@@ -3183,7 +3198,12 @@ with no section of its own, gets no home until it has one.
   \item[L3] A mark is closed, carries the text it shows, and stands only
         in prose (never inside a formula); a student never sees a brace.
   \item[L4] Every other chapter that mentions a concept by one of its terms
-        links it at or before the first mention.
+        links it at or before the first mention.  The shown text of a mark of
+        \emph{another} concept is not a mention of this one: the words of
+        \code{\{@phase-rule|degrees of freedom\}} do not fire the concept
+        \emph{degrees of freedom}, whose home counts the specifications of a
+        problem (C747 P4; the shown text of a concept's own mark still counts
+        as the link).
   \item[L5] No circle: a step does not link the concepts it declares, and
         links a concept at most once.
   \item[L6] The exceptions are one file, \code{gui/tests/conceptLinkDebt.tsv},
