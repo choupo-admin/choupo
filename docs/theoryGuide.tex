@@ -10026,6 +10026,55 @@ $G^*/RT$ in $T$, and the infinite-dilution excess enthalpy of MEA in water,
 $h^{E,\infty}=-11.994$\,kJ/mol at 25\,$^\circ$C (calorimetry near
 $-12$\,kJ/mol).
 
+\paragraph{Entropy.}
+\label{sec:enrtl-austgen-entropy}
+The liquid's entropy is the partner of its enthalpy on the \emph{same} Gibbs
+energy.  At the speciation the solver finds, every formation satisfies its
+mass action with the served activities, so the Gibbs energy of the liquid is
+the sum over the \emph{apparent} components $i$ (water, MEA, CO$_2$) of the
+chemical potential of each one's reference form in the true solution,
+\begin{equation}
+G=\sum_i n_i\bigl[g_i^{\mathrm{rung}}(T)+RT\ln a_i\bigr],\qquad
+S=\frac{H-G}{T}
+ =\sum_i n_i s_i^{\mathrm{rung}}
+ +\frac{H_{\mathrm{rx}}+H^{\mathrm{ex}}}{T}-R\sum_i n_i\ln a_i ,
+\label{eq:austgen-S}
+\end{equation}
+with $a_i$ on the basis of the rung its enthalpy takes: $a_w=\gamma_w x_w$ on
+true water and $x_{\mathrm{MEA}}\gamma_{\mathrm{MEA}}$ (both pure liquids),
+and $x\gamma^*$ of CO$_2$(aq) on the rational Henry basis.  The CO$_2$ leg is
+\begin{equation}
+s_{\mathrm{CO_2}}=s^{\mathrm{ig}}(T,P^0)+\frac{\Delta H_{\mathrm{diss}}}{T}
+ -R\ln\frac{H(T)}{P^0},\qquad
+\Delta H_{\mathrm{diss}}=-RT^2\frac{\mathrm d\ln H}{\mathrm dT},
+\label{eq:austgen-Sco2}
+\end{equation}
+from the set's own $\ln H(T)$ (pascals, $p=Hx\gamma^*$; $P^0=1$\,bar), the
+same law that gives its enthalpy $h^{\mathrm{ig}}+\Delta H_{\mathrm{diss}}$;
+so $g=h-Ts=g^{\mathrm{ig}}+RT\ln(H/P^0)$ is the rational
+infinite-dilution reference.  No separate reaction entropy is added: the
+reactions' $\Delta S_r=\Delta H_r/T+R\ln K_r$ is carried by the reference
+forms' activities through the same $K(T)$ whose $\Delta H_r$ is in $H$.
+Below the solvent bound (no speciation) the excess part is
+$S^{\mathrm{ex}}=(H^{\mathrm{ex}}-G^{\mathrm{ex}})/T$ of the salt-free $G^*$
+with ideal apparent mixing.  The gate (\file{test/enrtl\_caloric\_check.cpp})
+rebuilds $G$ independently over the \emph{true} species,
+$\sum_j n_j(g^\circ_j+RT\ln x_j)+nG^*$, every $g^\circ_j$ from its masters
+and the set's $K(T)$, and requires $G=H-TS$ to $10^{-8}$ at 40 and
+120\,$^\circ$C, loadings 0.2 and 0.5; the CO$_2$ leg is held to the hand value
+of Eq.~\eqref{eq:austgen-Sco2} to $10^{-9}$.
+
+\emph{Declared loss.}  Because the served $\gamma$ is not the exact
+derivative of $G^*$ (above), the equilibrium is not exactly a stationary
+point of $G$: $\partial G/\partial\xi_r\neq0$ for the reaction extents.
+Hence along a heating at fixed apparent composition,
+$T\,\mathrm dS/\mathrm dT-C_p=-(S+\mathrm dG/\mathrm dT)
+=-\sum_r(\partial G/\partial\xi_r)\,\mathrm d\xi_r/\mathrm dT\neq0$; the
+gate prints its size against $C_p$ (it is the convention's, not a defect,
+and it vanishes where the speciation does not move).  The second-law ledger
+of a unit is computed on this $S$; an entropy generation of the order of
+that residual times the heated amount is inside the model, not physics.
+
 \paragraph{Registration and refusals.}
 The word \code{eNRTL} already means the single-salt model, so the set is
 registered under the key \code{eNRTL/Austgen1989} and declared by
