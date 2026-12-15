@@ -641,6 +641,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "packedAbsorber.operation.energy:adiabatic": { guide: "theory", dest: "sec:packedAbsorberEnergy" },
   //  The packed absorber with a speciated bulk liquid (C715 E0b-1).
   "packedAbsorber.operation.interface:speciatedBulk": { guide: "theory", dest: "sec:speciatedFilm" },
+  //  The packed absorber with a reaction source (C715 R1b).
+  "packedAbsorber.operation.reaction": { guide: "theory", dest: "sec:packedAbsorberReaction" },
+  "packedAbsorber.operation.catalyst": { guide: "theory", dest: "sec:packedAbsorberReaction" },
   "packedAbsorber.operation.interface:reactiveFilm": { guide: "theory", dest: "sec:reactiveFilmColumn" },
   //  The packed absorber on a structured packing and the aqueous laws (C715 S4f).
   "packedAbsorber.operation.packing.effectiveArea:Tsai":     { guide: "theory", dest: "sec:packing-tsai" },
