@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Adiabatic nitrobenzene hydrogenation beds: H2:NB 120 and 200 with the pellet factor, and H2:NB 120 at eta = 1 (comparison). See the case header. */
+
+units
+(
+    {
+        name        bed120;
+        type        pfr;
+        in          feed120;
+        outputs     ( out120 );
+        operation
+        {
+            V_R              1.8;        // m3 of bed; x catalystLoading = mass
+            diameter         1.5 m;      // bed diameter (declared); the length follows
+            catalystLoading  780;        // kg/m3 bulk density (the assets' rho_bulk, a declared choice)
+            catalyst         { particleDiameter 5 mm; }   // Klemm 2001 p. 1348 (the sphere itself: the law's own R_p)
+            pressureDrop     { model Ergun;  voidFraction 0.4; }         // declared choice
+            thermalMode      adiabatic;
+            nSteps           400;
+        }
+        reactions   ( nitrobenzeneHydrogenationPellet );
+    }
+    {
+        name        bed200;
+        type        pfr;
+        in          feed200;
+        outputs     ( out200 );
+        operation
+        {
+            V_R              3.2;        // m3 of bed; x catalystLoading = mass
+            diameter         1.5 m;      // bed diameter (declared); the length follows
+            catalystLoading  780;        // kg/m3 bulk density (the assets' rho_bulk, a declared choice)
+            catalyst         { particleDiameter 5 mm; }   // Klemm 2001 p. 1348 (the sphere itself: the law's own R_p)
+            pressureDrop     { model Ergun;  voidFraction 0.4; }         // declared choice
+            thermalMode      adiabatic;
+            nSteps           400;
+        }
+        reactions   ( nitrobenzeneHydrogenationPellet );
+    }
+    {
+        name        bed120_eta1;
+        type        pfr;
+        in          feed120_eta1;
+        outputs     ( out120_eta1 );
+        operation
+        {
+            V_R              0.3;        // m3 of bed; x catalystLoading = mass
+            diameter         1.5 m;      // bed diameter (declared); the length follows
+            catalystLoading  780;        // kg/m3 bulk density (the assets' rho_bulk, a declared choice)
+            catalyst         { particleDiameter 5 mm; }   // Klemm 2001 p. 1348 (the sphere itself: the law's own R_p)
+            pressureDrop     { model Ergun;  voidFraction 0.4; }         // declared choice
+            thermalMode      adiabatic;
+            nSteps           400;
+        }
+        reactions   ( nitrobenzeneHydrogenationIntrinsic );
+    }
+);

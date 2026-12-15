@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Case-local PARTIAL overlay of the standard nitrobenzene record: the Fuller
+  diffusion volume only, which the pellet bench needs (D of nitrobenzene in
+  hydrogen) and the catalogue record lacks.  Everything else comes from the
+  standard record.  The value is the sum of Fuller's atomic increments
+  (Fuller, Schettler & Giddings, Ind. Eng. Chem. 58(5) (1966) 18-27; table
+  as in Reid, Prausnitz & Poling, 4th ed., Table 11-1):
+      6 C x 15.9 + 5 H x 2.31 + 1 N x 4.54 + 2 O x 6.11 - aromatic ring 18.3
+      = 95.4 + 11.55 + 4.54 + 12.22 - 18.3 = 105.41
+\*---------------------------------------------------------------------------*/
+overlayOf nitrobenzene;
+variationReason "adds the Fuller diffusion volume (sum of atomic increments), which the catalogue record lacks; the pellet bench reads it";
+diffusionVolume  105.41;       // Fuller diffusion volume [-]

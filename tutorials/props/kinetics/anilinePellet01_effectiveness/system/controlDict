@@ -1,0 +1,22 @@
+/*  anilinePellet01_effectiveness -- the engine's pellet bench on the 5 mm Pd/alumina sphere of the nitrobenzene bed.
+
+    The rate law is the lumped Amon/Klemm law of tutorials/steady/reactors/anilineRate01_amon_klemm:
+        r = k p_NB sqrt(p_H2) / (1 + K_NB p_NB + K_H2 sqrt(p_H2))^2   [kmol/kg/s, p in kPa]
+        k = 1.86e-4 exp(-10 kJ/mol / (R T)),  K_NB = 0.0151 /kPa,  K_H2 = 0.14 /kPa^0.5
+    With hydrogen in 120-fold excess and K_NB p_NB < 0.04 (p_NB 2.5 kPa) the law is first
+    order in nitrobenzene within 8 %.  With c = p_NB/(R T) the pseudo-first-order constant per
+    kg of catalyst, and per m3 of pellet, are
+        k_m = k sqrt(p_H2) R T / (1 + K_H2 sqrt(p_H2))^2   [m3 gas/kg/s]   (R in kPa m3/kmol/K)
+        k_v = k_m rho_p                                    [1/s]
+    Evaluated by hand (python, same numbers) with rho_p = 1300 kg/m3 (a CHOICE, see the assets):
+        inlet  573.15 K, 300 kPa, H2:NB 120 : p_H2 = 297.52 kPa, k_v = 209.043 1/s
+        outlet 700 K,    300 kPa, NB ~ 0    : p_H2 = 292.50 kPa, k_v = 374.748 1/s
+    The pellet properties (porosity 0.45, tortuosity 2/3/5, particle density 1300, pore radius
+    100 nm) are DECLARED CHOICES: no paper gives them.  eta scales as sqrt(D_eff); the three
+    tortuosities are the sweep of D_eff.  Isothermal pellet; the Prater check is in the README.
+    The engine uses the BULK molecular diffusivity (Fuller, NB in H2) alone and announces it;
+    the Knudsen correction for a 100 nm pore is done by hand in the README.               */
+
+application   choupoProps;
+description   "Effectiveness factor of the 5 mm Pd/alumina sphere on the nitrobenzene hydrogenation law at the plant inlet and outlet states";
+verbosity     3;
