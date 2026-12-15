@@ -6,7 +6,8 @@
   Build (standalone):
       g++ -std=c++17 -Isrc test/packing_hydraulics_anchor.cpp \
           src/unitOperations/distillation/PackingRBF.cpp \
-          src/unitOperations/distillation/PackingBS.cpp -o packing_hydraulics_anchor
+          src/unitOperations/distillation/PackingBS.cpp \
+          src/unitOperations/distillation/PackingGPDC.cpp -o packing_hydraulics_anchor
   Reads, from stdin, one line per request (SI, L in m3/m2 h):
     H model pack L uG rhoL muL sigma rhoG muG dPflood
         -> "H model pack L uG dPdry dP hL flooded uVS uVFl" (flooded 1: no dP, the model's flood)
@@ -16,11 +17,15 @@
            pressure-drop crossing), and, for BS only, the loading and flooding points (31)-(40).
   model RBF (Rocha-Bravo-Fair 1993, MP250Y geometry of data/standards/assets/Mellapak-250Y.dat),
   BS (Billet-Schultes, d_S 0.428 m, Wang's column; constants of Billet 1999 Table 2a, as in
-  packing_anchor.cpp); pack MP250Y, RSR0.3, RSR0.5.  No engine code is changed.
+  packing_anchor.cpp); GPDC (C715 S4h: Wang 2015 Eq 6-22 with Perry 9th Table 14-14's
+  F_P = 66 1/m for MP250Y; H with the flood criterion dPflood, F: FGcrit at dPcrit and,
+  in the FGflood slot, the F_G of the Kister-Gill flood drop, Perry Eq 14-142);
+  pack MP250Y, RSR0.3, RSR0.5.
   SPDX-License-Identifier: GPL-3.0-or-later
 \*---------------------------------------------------------------------------*/
 
 #include "unitOperations/distillation/PackingBS.H"
+#include "unitOperations/distillation/PackingGPDC.H"
 #include "unitOperations/distillation/PackingRBF.H"
 
 #include <cmath>
@@ -47,6 +52,13 @@ static PackingRBF::Geometry rbfGeometry(scalar dPflood)
     return g;
 }
 
+//  Perry 9th ed. Table 14-14, p. 14-60: Mellapak 250Y, normal F_P 66 1/m.
+static bool gpdcFp(const std::string& pack, double& Fp)
+{
+    if (pack == "MP250Y") { Fp = 66.0; return true; }
+    return false;
+}
+
 static PackingRBF::State state(scalar L, scalar uG, scalar rhoL, scalar muL, scalar sigma, scalar rhoG, scalar muG)
 {
     PackingRBF::State s;
@@ -70,7 +82,15 @@ int main()
                 double L, uG, rhoL, muL, sigma, rhoG, muG, dPf;
                 if (!(is >> L >> uG >> rhoL >> muL >> sigma >> rhoG >> muG >> dPf)) continue;
                 PackingRBF::State s = state(L, uG, rhoL, muL, sigma, rhoG, muG);
-                if (model == "BS")
+                if (model == "GPDC")
+                {
+                    double Fp;
+                    if (!gpdcFp(pack, Fp)) { std::fprintf(stderr, "no packing factor for %s\n", pack.c_str()); return 2; }
+                    PackingGPDC::Result r = PackingGPDC::evaluate(Fp, uG, L / 3600.0, rhoG, rhoL, muL, dPf);
+                    std::printf("H %s %s %g %g %.6g %.6g %.6g %d 0 0\n", model.c_str(), pack.c_str(), L, uG,
+                                L > 0.011 ? r.dP : 0.0, r.dP, 0.0, r.flooded ? 1 : 0);
+                }
+                else if (model == "BS")
                 {
                     PackingBS::Geometry g;
                     if (!bsGeometry(pack, g)) { std::fprintf(stderr, "no Billet-Schultes constants for %s\n", pack.c_str()); return 2; }
@@ -95,7 +115,16 @@ int main()
                 {
                     PackingRBF::State s = state(L, fg / std::sqrt(rhoG), rhoL, muL, sigma, rhoG, muG);
                     double dP; bool fl;
-                    if (model == "BS")
+                    if (model == "GPDC")
+                    {
+                        double Fp;
+                        if (!gpdcFp(pack, Fp)) return 2;
+                        PackingGPDC::Result r = PackingGPDC::evaluate(Fp, s.UGs, s.ULs, rhoG, rhoL, muL, dPc);
+                        if (fgFlood < 0.0 && PackingGPDC::evaluate(Fp, s.UGs, s.ULs, rhoG, rhoL, muL).flooded)
+                            fgFlood = fg;
+                        fl = r.flooded; dP = r.dP;
+                    }
+                    else if (model == "BS")
                     {
                         PackingBS::Geometry g;
                         if (!bsGeometry(pack, g)) return 2;
