@@ -38,6 +38,7 @@ License
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
+#include <map>
 
 namespace Choupo {
 
@@ -85,7 +86,9 @@ int LoadedSolvent::run(const DictPtr& dict, const ThermoPackage& thermo, int ver
     Basis b{};
     b.iA = thermo.indexOf(sd->lookupWord("absorbent"));
     b.iG = thermo.indexOf(sd->lookupWord("gas"));
-    b.iW = thermo.indexOf(sd->lookupWord("water"));
+    // The solvent water is the package's declared aqueous solvent (one home,
+    // check_aqueous_solvent_home); a legacy `water <comp>;` key is not read.
+    b.iW = thermo.aqueousSolventIndex();
     const scalar w = sd->lookupScalar("massFraction");
     if (!(w > 0.0 && w < 1.0))
         throw std::runtime_error("loadedSolvent '" + opName + "': solvent.massFraction"
