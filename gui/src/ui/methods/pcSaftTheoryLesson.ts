@@ -59,7 +59,7 @@ export const PCSAFT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Residual Helmholtz energy",
-    body: "An {@activity-coefficient|activity-coefficient} model (Wilson, {@nrtl|NRTL}, UNIQUAC, {@unifac|UNIFAC}, COSMO-SAC) builds an excess "
+    body: "An {@activity-coefficient|activity-coefficient} model ({@wilson-equation|Wilson}, {@nrtl|NRTL}, {@uniquac|UNIQUAC}, {@unifac|UNIFAC}, COSMO-SAC) builds an excess "
       + "Gibbs energy of the liquid and differentiates it for \\(\\gamma\\); the vapour is priced "
       + "by a separate model, and a dissolved supercritical gas needs a Henry standard state "
       + "within a gamma-phi calculation. An {@equation-of-state|equation of state} is written for the whole fluid. "

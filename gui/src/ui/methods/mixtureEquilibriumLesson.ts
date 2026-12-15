@@ -240,7 +240,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     title: "The map of the family and what lies outside it",
     body: "Every model of the family is an expression for \\(\\gamma_i\\), or an equation of state, and "
       + "they differ in the information they take.  Where measured data of the pair are at hand, the "
-      + "local-composition equations of Wilson, {@nrtl|NRTL} and UNIQUAC are regressed on them and are the most "
+      + "local-composition equations of {@wilson-equation|Wilson}, {@nrtl|NRTL} and {@uniquac|UNIQUAC} are regressed on them and are the most "
       + "accurate for that pair.  Where there are no data of the pair but the molecules are made of known "
       + "groups, {@unifac|UNIFAC} predicts the coefficients from group interactions.  Where only the molecule is "
       + "known, COSMO-SAC predicts them from its screening-charge surface.  And where an equation of "

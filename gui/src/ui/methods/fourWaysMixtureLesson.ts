@@ -144,16 +144,10 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Wilson equation",
-    body: "Two energy constants per pair, A_ij and A_ji (J/mol), and the "
-      + "liquid molar volumes of the pure components "
-      + "(src/thermo/activityCoefficient/Wilson.cpp).  The engine takes the "
-      + "volumes from the component records as volumes at 25 °C and holds "
-      + "their ratio constant in temperature, the convention under which "
-      + "Wilson constants are regressed; the constants themselves are "
-      + "independent of temperature, so the whole temperature dependence is "
-      + "the exponential.  The equation cannot represent two liquid phases, "
-      + "whatever the constants.  The constants this chapter's case reads "
+    title: "Wilson record of the case",
+    body: "{@wilson-equation|Wilson's equation} takes two energy constants per pair, A_ij and A_ji (J/mol), "
+      + "and the liquid molar volumes of the pure components "
+      + "(src/thermo/activityCoefficient/Wilson.cpp).  The constants this chapter's case reads "
       + "are the case's own record "
       + "(constant/parameters/Wilson/ethanol-water.dat), whose provenance "
       + "is declared as assumed: the case names no source for them, and "
@@ -241,7 +235,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     body: "The original {@unifac|UNIFAC} method "
       + "(src/thermo/activityCoefficient/UNIFAC.cpp): the activity "
       + "coefficient is the product of a combinatorial part, in the "
-      + "Staverman-Guggenheim form, computed from the volume and surface "
+      + "{@uniquac|Staverman-Guggenheim form}, computed from the volume and surface "
       + "parameters R_k and Q_k of the groups of each molecule, and a "
       + "residual part computed from the interaction parameters a_mn of "
       + "the main groups.  The information required is the group "

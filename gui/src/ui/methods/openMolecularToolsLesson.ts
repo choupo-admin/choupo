@@ -563,7 +563,7 @@ export const OT_STEPS: readonly LessonStep[] = [
     body: "A COSMO calculation places each molecule in a conductor and records the screening-charge density \\(\\sigma\\) "
       + "on every segment of its cavity surface.  The histogram of the surface area over \\(\\sigma\\) is the "
       + "sigma-profile \\(p_i(\\sigma)\\), with the cavity area \\(A_i\\) and volume.  COSMO-SAC (Lin and Sandler, "
-      + "2002) writes the {@activity-coefficient|activity coefficient} as the sum of a combinatorial part, from the sizes of the "
+      + "2002) writes the {@activity-coefficient|activity coefficient} as the sum of a {@uniquac|combinatorial part}, from the sizes of the "
       + "molecules, and a residual part, from the contact of surface segments: a segment of charge \\(\\sigma_m\\) "
       + "meets segments of charge \\(\\sigma_n\\) with an exchange energy \\(\\Delta W\\), and the probability of "
       + "each meeting is weighted by the Boltzmann factor, which leads to a self-consistent equation for the "

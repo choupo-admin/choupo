@@ -399,7 +399,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "alone and reports the stage count as infinite.  With both products on one side of the "
       + "azeotrope the construction proceeds as usual.",
     note: "The azeotrope appears only if the activity model of the controls represents the "
-      + "pair.  {@nrtl|NRTL} and Wilson need a fitted pair from the catalogue; where the catalogue "
+      + "pair.  {@nrtl|NRTL} and {@wilson-equation|Wilson} need a fitted pair from the catalogue; where the catalogue "
       + "holds none the engine's curve is the ideal one, and the diagram says so above the "
       + "diagram.  {@unifac|UNIFAC} predicts the pair from the groups of the components.  The usual "
       + "process answers are another pressure, which moves the azeotrope, an entrainer, or "

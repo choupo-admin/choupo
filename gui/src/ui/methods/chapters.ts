@@ -698,6 +698,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-ladder-of-information": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
     "unifac": "unifac-on-the-pair",
     "the-question": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
+    "wilson-equation": "wilson-record-of-the-case",
     "the-score-live": "average-absolute-deviation",
     "what-you-see": "average-absolute-deviation",
     "why-it-goes-wrong": "selection-of-a-model",
