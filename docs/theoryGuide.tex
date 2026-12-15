@@ -6419,6 +6419,13 @@ parsed) at $10^{-6}$ and publishes its energy residual without a band
 A reason belongs to its row: a run with no energy balance still shows the
 mass and element verdicts it judged.
 
+\paragraph{The numbers that matter for a unit are pointers.}
+A unit names its own one to four headline numbers after its solve, as
+pointers to what the run published (its own KPI, or a key of one of its
+outlet streams, such as the light key in a column's distillate), never as a
+second copy of the number; the value shown is a copy of the original and
+equals it by construction.  A model that does not publish a number (a CMO
+column's reboiler duty) leaves it out.
 \paragraph{A run that cannot be judged says so.}  The ledger is written
 by the energy balance of one converged pass.  A steady run that has no
 such pass still writes \code{reports/laws/summary.csv}, every law
