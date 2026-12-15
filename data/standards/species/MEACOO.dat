@@ -12,4 +12,4 @@ schemaVersion 1;
 name    MEACOO;
 formula     "C3H6NO3-";
 charge  -1;
-MW { value 104.08; unit g/mol;}
+MW { value 104.085; unit g/mol;}
