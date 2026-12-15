@@ -83,6 +83,8 @@ packing.corrugationAngle n [deg]
 packing.corrugationSide n|s [m]
 packing.surface s {gauze|sheetMetal}
 packing.surfaceEnhancement n
+packing.effectiveArea s {RochaBravoFair|Tsai}
+packing.filmCoefficients s {RochaBravoFair|Wang}
 packing.lightKey s
 packing.liquidViscosity n|s [Pa s]
 packing.segments n
