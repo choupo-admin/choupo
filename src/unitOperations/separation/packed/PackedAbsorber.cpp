@@ -51,6 +51,7 @@ Class
 #include "thermo/henrysLaw/HenrysLawRegistry.H"
 
 #include <algorithm>
+#include "unitOperations/flash/StreamEquilibrium.H"
 #include <chrono>
 #include <cmath>
 #include <functional>
@@ -930,8 +931,23 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         if (x_out[i] > kLiquidDiluteLimit) refuseLiquid(x_out[i], i, "liquid outlet");
 
     produced_.clear();
+    //  THE OUTLETS ARE THE BED'S PHASES, DECLARED (C738).  The kernel carries
+    //  a bulk gas and a bulk liquid joined by a transfer law, not an
+    //  equilibrium: the gas leaving the top has been humidified by a liquid
+    //  that can be warmer than it, so it can leave AT or just past its own
+    //  dew point.  Unpinned, the energy report re-flashed packedAbsorber07's
+    //  gas outlet (323.57 K, y_water 0.0972, methyl acetate 0.0203) to
+    //  V/F = 0.999894 and priced the 1.2e-6 kmol/s of mist it found:
+    //  -0.0521 kW against a bed whose own four streams close to 1e-10 kW --
+    //  one stream, two enthalpies.  The bed's statement is a vapour and a
+    //  liquid; a declaration is never re-solved (as the evaporator's and the
+    //  partial condenser's).  What the package's equilibrium would condense
+    //  is ANNOUNCED below (gasOut_mistFraction, gasOut_mistHeat_kW), not
+    //  priced as a second state of the same stream.
     ProcessStream go; go.name = "gasOut"; go.F = V_out; go.T = adiabatic ? bed.TG[0] : T0; go.P = Ptop; go.z = y_out; go.vf = 1.0;
+    go.phasePinned = true;
     ProcessStream lo; lo.name = "liquidOut"; lo.F = L_out; lo.T = adiabatic ? bed.TL[M - 1] : T0; lo.P = P_gas; lo.z = x_out; lo.vf = 0.0;
+    lo.phasePinned = true;
     produced_.push_back(go); produced_.push_back(lo);
 
     // ---- profile (faces: gas leaving cell k up, liquid leaving cell k down) -
@@ -1277,6 +1293,21 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             kpis_["energyClosure_rel"] = std::fabs(Hout - Hin) / std::max(std::fabs(Hin), 1.0e-300);
         }
         else kpis_["Q_kW"] = (Hout - Hin);     // kmol/s x J/mol = kW
+        //  The mist the package's equilibrium would form in the gas outlet (C738;
+        //  announced, not priced: the outlet's phase is the bed's declaration).
+        kpis_["gasOut_mistFraction"] = 0.0;
+        kpis_["gasOut_mistHeat_kW"] = 0.0;
+        try
+        {
+            if (auto sp = flashState::twoPhaseSplit(TgOut, Ptop, y_out, false, 1.0, thermo,
+                                                    who + "gas outlet", "energyBalance"))
+            {
+                kpis_["gasOut_mistFraction"] = 1.0 - sp->V_over_F;
+                kpis_["gasOut_mistHeat_kW"] = V_out * (flashState::hOfState(*sp, TgOut, Ptop, y_out, thermo)
+                                                      - thermo.H_stream_formation(TgOut, Ptop, 1.0, y_out));
+            }
+        }
+        catch (const std::exception&) {}
         scalar Qh = 0.0;
         for (int s = 0; s < ns; ++s)
             Qh -= kpis_["absorbed_" + thermo.comp(sol[s]).name() + "_kmol_s"]
@@ -1412,6 +1443,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             std::cout << "  Energy closure of the four end streams (elements datum): gap " << std::scientific
                       << std::setprecision(2) << kpis_["energyGap_kW"] << " kW, relative "
                       << kpis_["energyClosure_rel"] << "\n";
+            if (kpis_["gasOut_mistFraction"] > 0.0)
+                std::cout << "  NOTE: the gas leaves at or past its dew point: the package's equilibrium at its"
+                          << " T, P and y would condense a mist of " << std::scientific << std::setprecision(2)
+                          << kpis_["gasOut_mistFraction"] << " of it (" << kpis_["gasOut_mistHeat_kW"]
+                          << " kW at constant T).  The bed's gas is a rate-based bulk phase, published as the"
+                          << " vapour it computed (phase declared); no mist is modelled.\n" << std::defaultfloat;
         }
         if (reactive)
         {
