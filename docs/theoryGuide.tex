@@ -45864,6 +45864,74 @@ Eduljee (1959) as reproduced by Sinnott; no published algebraic fit of it was
 found that could be cited, so none is shipped and a declared $K_2$ is the only
 route.  Entrainment is not checked in this pass either, and the run says so.
 
+\subsection{Two-pass sieve trays: rating by the paired downcomer backup}\label{sec:two-pass-hydraulics}
+
+\code{hydraulics \{ passes 2; \}} on a \emph{sieve} tray is rated by the same pass as a
+single-pass tray, with the changes below (a valve tray stays \emph{NOT RATED}, Section~\ref{sec:tray-efficiency-twopass}).
+It is a rating only: the layout is in metres, so \code{diameter} must be declared and the
+DESIGN of a two-pass tray is refused by name.  The two tray kinds alternate down the column:
+\emph{C--S} (liquid enters at the centre and leaves over the two side weirs) and \emph{S--C}
+(enters at the sides, leaves over the two centre weirs).  Every outlet weir and every apron
+carries $q/2$.
+
+\paragraph{Layout.}  One function (\code{TrayHydraulics::layout}) forms every area, for the
+hydraulics and for the computed efficiency alike.  Single pass: $A_d=f_d A_T$,
+$A_a=A_T-2A_d$.  Two pass: $A_a$ is the declared \code{activeArea} of the whole tray,
+$A_{d,s}$ = \code{sideDowncomerArea} is the \emph{sum} of the two side downcomers,
+$A_{d,c}$ = \code{centreDowncomerArea} the one centre downcomer, \code{sideWeirLength}
+and \code{centreWeirLength} the length of \emph{one} weir of each kind, and the net flooding
+area is $A_T-\max(A_{d,s},A_{d,c})$.  The layout is refused when
+$A_a+A_{d,s}+A_{d,c}>1.02\,A_T$; a smaller sum (calming zones, support rings, sloped
+downcomers) is legitimate.  The apron clearance is $h_{ap}=h_w-10$~mm (Sinnott) or the declared
+\code{downcomerClearance}.
+
+\paragraph{Flooding.}  Fair's entrainment flood (Perry \cite{Perry9}, p.~14-36: for multipass
+trays the ratio $L/G$ ``needs to be divided by the number of passes'') reads
+\begin{equation}
+  F_{LV}=\frac{\dot m_L/N_p}{\dot m_V}\sqrt{\rho_V/\rho_L},\qquad N_p=2 ,
+  \label{eq:flv-pass}
+\end{equation}
+the same value the low-flow-parameter warning ($F_{LV}<0.03$) reads.  The section diameters
+$D_{\mathrm{req}}$ of a rating run are those of a tray of the declared layout's net fraction
+$(A_T-\max A_d)/A_T$ at the declared diameter, printed with that basis.
+
+\paragraph{Heads of the two kinds.}  With $\dot m_w=\dot m_L/2$ over one weir of length $l_k$
+($l_{\text{side}}$ on C--S, $l_{\text{centre}}$ on S--C), the crest is
+$h_{ow,k}=750\,[\dot m_w/(\rho_L l_k)]^{2/3}$~mm (Sinnott's mass form, or Perry's
+Eq.~14-109 constant 664 with the Bolles--Fair route), and $h_{t,k}=h_d+h_w+h_{ow,k}+h_r$
+as for a single pass.  Because the trays alternate, each stage's pressure drop is the
+\emph{mean} of the two kinds (a sum over the trays of the worse kind would overstate it by
+the crest difference); flood approach, backup and residence take the \emph{worse}.
+
+\paragraph{Downcomer backup, paired.}  A downcomer joins a tray to the tray below it, so its
+backup is the head of the tray \emph{above}, the clear liquid on the tray \emph{below}, and its
+own apron (Kister \cite{Kister1992}, Example~6.1, pp.~351--352):
+\begin{align}
+  h_{b,\text{side}}   &= h_t(\text{C--S}) + \bigl[h_w+h_{ow}\bigr](\text{S--C}) + h_{da,\text{side}},\\
+  h_{b,\text{centre}} &= h_t(\text{S--C}) + \bigl[h_w+h_{ow}\bigr](\text{C--S}) + h_{da,\text{centre}},
+\end{align}
+with $h_{da}=166\,[\dot m_L/(\rho_L A_m)]^2$~mm and $A_m=\min(2h_{ap}l_k,A_{d,k})$ (two
+aprons of length $l_k$, each carrying $q/2$).  Each is tested against $\tfrac12(TS+h_w)$ and
+the worse downcomer is kept and named.  Residence is $A_{d,k}h_{b,k}\rho_L/\dot m_L$ for each
+kind (two side downcomers of half the area and $q/2$ give the same ratio).
+
+\paragraph{Check against Kister's worked example.}  \file{test/two\_pass\_sieve.cpp} holds
+Example~6.1 (a two-pass depropanizer, bottom section, 6~ft) to the assembly: $F_{lv}$ per
+pass $0.2618$ against $0.26$ (p.~348); side backup $4.08+3.60+2.29=9.97$~in and centre
+$3.89+3.92+0.97=8.78$~in, reproduced exactly (the printed rounding); the apron loss from his
+clearance areas $2.31$ and $0.98$~in against $2.29$ and $0.97$~in.  Where Choupo's own
+correlation differs from his the test prints the difference: the Sinnott crest is $2.07$ and
+$1.80$~in against his Francis-with-weir-correction $1.92$ and $1.60$~in (8--12~\%), and the
+orifice coefficient $C_o=0.84$ gives a dry head of $1.24$~in where his implied $C_o\approx0.72$
+gives $1.69$~in.  A two-pass tray with equal weirs and aprons reduces to a single-pass tray at
+half the liquid (the crest, the apron loss and $F_{LV}$ coincide).
+
+\paragraph{Limits.}  Sieve trays only; one declared diameter; the two crest constants of the
+section (750 Sinnott, 664 Perry) are one per route, so the 13~\% between them is not a
+defect.  Kister's own heads use correlations (Francis with his weir factor, the Liebson-type
+$C_o$ chart) that Choupo does not carry, so the example is an assembly witness, not a
+number-for-number reproduction.
+
 \subsection{Rounding the diameter, and what the pass assumes}\label{sec:hydraulics-round}
 
 \code{roundTo 0.15;} (metres, optional, DESIGN mode only) rounds the computed
@@ -46240,16 +46308,16 @@ approximation Klemola and Ilme themselves state.  Total reflux stays binary (its
 is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
 
 
-\subsubsection{Valve trays and two-pass trays, for the efficiency only}\label{sec:tray-efficiency-twopass}
+\subsubsection{Valve trays for the efficiency only; two-pass trays}\label{sec:tray-efficiency-twopass}
 
-\code{hydraulics \{ trayType valve; \}} and \code{hydraulics \{ passes 2; \}} are accepted
-\emph{only} where \code{efficiency \{ \}} reads the tray.  The rating, sizing and hydraulics
-passes keep their refusal of \code{trayType valve} word for word, and refuse \code{passes};
-a run whose efficiency reads such a tray prints
+\code{hydraulics \{ trayType valve; \}} is accepted \emph{only} where \code{efficiency \{ \}}
+reads the tray.  The rating, sizing and hydraulics passes keep their refusal of
+\code{trayType valve} word for word; a run whose efficiency reads a valve tray prints
 \emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
 approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
-valve-tray or multi-pass correlation for them.  The efficiency is then reported for a tray
-nobody has verified can operate.
+valve-tray correlation for them.  The efficiency is then reported for a tray
+nobody has verified can operate.  A two-pass \emph{sieve} tray is rated
+(Section~\ref{sec:two-pass-hydraulics}) and every efficiency model reads it.
 
 \paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
 hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
@@ -46283,8 +46351,10 @@ liquid backmixing'' in columns above 1.2~m; for those, the enhancement $E_{MV}/E
 least trusted part of the result.  Treybal \cite{Treybal1980}, p.~183: in large columns the
 entering vapour may not be mixed.  The number reported for a valve tray is an AIChE estimate
 by analogy, not a valve-tray correlation, and the hydraulic feasibility of the tray is not
-rated.  A two-pass tray with \code{entrainment FairMedian;} is refused (the flood approach is
-a single-pass sieve figure).
+rated.  A two-pass sieve tray takes \code{entrainment FairMedian;} (its flood approach is
+the per-pass Fair figure of Section~\ref{sec:two-pass-hydraulics}) and the sieve models
+\code{ChanFair} and \code{SyedaChuang}, which read the per-pass weir load $q/2$ over the mean
+weir; no measured two-pass sieve efficiency is in the tree for those two.
 
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
@@ -49319,6 +49389,9 @@ cannot measure.
 J. A., \emph{Analysis, Synthesis, and Design of Chemical Processes},
 4th ed., Prentice Hall, 2012. Source of the Guthrie-style cost
 correlations and the CEPCI scaling used by \code{CostingPass}.
+
+\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
+1992, Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer).
 
 \bibitem{Perry9} Green, D.~W.\ and Southard, M.~Z.\ (eds.), \emph{Perry's
 Chemical Engineers' Handbook}, 9th ed., McGraw-Hill, 2019.  Section~14:
