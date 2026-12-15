@@ -364,10 +364,20 @@ void announceMurphreeAboveOne(double Emv, int verbosity);
 template <class Kpis>
 void publishKeyKpis(Kpis& kpis, const ThermoPackage& thermo, const DictPtr& operDict,
                     const std::string& unit, const sVector& xD, const sVector& xB,
-                    const std::vector<sVector>& Kst)
+                    const std::vector<sVector>& Kst,
+                    std::pair<std::string, std::string>* keyNames = nullptr)
 {
+    //  `keyNames` (C736 S1a): the two component names the keys resolved to, for
+    //  the unit's headline() -- the SAME decision, never a second one.  Left
+    //  empty when no key pair is published.
+    if (keyNames) *keyNames = {};
     const std::size_t n = xD.size();
-    if (n == 1) { kpis["x_D_LK"] = xD[0]; kpis["x_B_HK"] = 0.0; return; }
+    if (n == 1)
+    {
+        kpis["x_D_LK"] = xD[0]; kpis["x_B_HK"] = 0.0;
+        if (keyNames) *keyNames = { thermo.comp(0).name(), thermo.comp(0).name() };
+        return;
+    }
     const bool hasL = operDict->found("lightKey"), hasH = operDict->found("heavyKey");
     if (hasL != hasH)
         throw std::runtime_error("DistillationColumn '" + unit + "': declare BOTH"
@@ -381,6 +391,7 @@ void publishKeyKpis(Kpis& kpis, const ThermoPackage& thermo, const DictPtr& oper
                 + "': `lightKey` and `heavyKey` name the same component.");
         kpis["x_D_LK"] = xD[lk];
         kpis["x_B_HK"] = xB[hk];
+        if (keyNames) *keyNames = { thermo.comp(lk).name(), thermo.comp(hk).name() };
         return;
     }
     if (n == 2)
@@ -396,6 +407,7 @@ void publishKeyKpis(Kpis& kpis, const ThermoPackage& thermo, const DictPtr& oper
                          "  Declare `lightKey` and `heavyKey` in operation {}.\n";
         kpis["x_D_LK"] = xD[lk];
         kpis["x_B_HK"] = xB[1 - lk];
+        if (keyNames) *keyNames = { thermo.comp(lk).name(), thermo.comp(1 - lk).name() };
         return;
     }
     for (std::size_t i = 0; i < n; ++i)
