@@ -167,7 +167,7 @@ int LoadedSolvent::run(const DictPtr& dict, const ThermoPackage& thermo, int ver
             const std::string nm = e->lookupWord("name");
             const scalar T = e->lookupScalar("T", Dims::temperature);
             const scalar L = e->lookupScalar("loading");
-            const scalar meas = e->lookupScalar("measured", Dims::molarEnergy) / 1e6;  // kJ/mol
+            const scalar meas = e->lookupScalar("measured", Dims::molarEnergy) / 1e3;  // kJ/mol (molarEnergy is J/mol numerically)
             const scalar dn = 1e-3 * b.nA;
             const scalar hig = thermo.comp(b.iG).h_pure_ig(T);
             const scalar dHdn = (liquidH(thermo, T, apparentAmounts(thermo, b, L + 1e-3))
