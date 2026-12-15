@@ -48,7 +48,7 @@ import { CHAPTER_SELECTOR, chapterOf } from "./chapters.js";
 import type { ConceptEntry } from "./conceptIndex.js";
 import {
   METHOD_TOOLS, getActiveMethodTool, openMethodToolAt, openMethodToolWithReturn, popMethodReturn,
-  useMethodReturn, type MethodReturn, type MethodToolId,
+  useMethodReturn, requestConceptBack, setConceptBackHook, type MethodReturn, type MethodToolId,
 } from "./registry.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import { definingSentenceOf } from "./lessonTex.js";
@@ -158,9 +158,19 @@ function restoreWhenReady(r: MethodReturn): void {
 
 /** One "Back to ..." tap: pop the origin, reopen it, restore the scroll. */
 export function goBack(): void {
+  // With a browser entry outstanding, go back THROUGH the history: the popstate
+  // handler then calls `popOrigin`, so the line and the Back button consume the
+  // same entry.  Without one (isolated page, blocked history) pop directly.
+  if (requestConceptBack()) return;
+  popOrigin();
+}
+
+function popOrigin(): void {
   const r = popMethodReturn();
   if (r) restoreWhenReady(r);
 }
+
+setConceptBackHook(popOrigin);
 
 /** Jump to a section of another chapter, remembering where the reader was. */
 export function jumpWithReturn(from: HTMLElement | null, tool: MethodToolId, key: string | null): void {
