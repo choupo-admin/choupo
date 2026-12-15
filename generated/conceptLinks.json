@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 38,
-  "linkCount": 370,
+  "linkCount": 371,
   "chapterCount": 108,
   "concepts": [
     {
@@ -1121,6 +1121,10 @@
         },
         {
           "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
           "marks": 1
         }
       ]
@@ -3016,6 +3020,10 @@
         {
           "concept": "k-value",
           "in": "Henry's law constants"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "Reaction in the liquid film"
         },
         {
           "concept": "operating-line",

@@ -3033,13 +3033,14 @@ the application.
 A click (or Enter, with the keyboard) opens a small card under the word:
 the concept's name and where it is explained, as \emph{chapter
 $>$ section}, with one action, \emph{Open the section}.  Escape closes the
-card.  Under that line the card quotes the \emph{first sentence} of the
-section that explains the concept.  The sentence is not written for the card:
+card.  Under that line the card quotes the first sentence of the
+explaining section that \emph{names} the concept (a section often opens with
+its setting and names the concept a sentence or two later).  The sentence is not written for the card:
 it is cut, when the card opens, from the very text the section prints, so it
 cannot disagree with the section, and a formula in it is drawn as in the
 section (a sentence too long for the card is shortened at a word, never
 inside a formula).  The explanation has one home; the card says where it is
-and how that section begins.  At the foot of the card, \emph{How these links
+and how that section defines it.  At the foot of the card, \emph{How these links
 work} opens this section of the guide.  \emph{Open the section} opens
 that chapter scrolled to the section.  The chapter that was being read is
 remembered, and a line under the title bar of the new chapter reads
@@ -3101,12 +3102,11 @@ with no section of its own, gets no home until it has one.
         link and does not yet, with the reason).
   \item[L7] Every ``continue to'' pointer of a chapter (\code{leadsTo})
         names a live chapter and a section it draws.
-  \item[L8] The first sentence of the declaring section, the one the card
-        quotes, contains the concept's \code{name} or one of its
-        \code{terms} (case ignored).  A section that opens with something
-        else is a \code{debt} row of the same file, with the reason, and
-        leaves it when its definition is moved to the first sentence; the
-        rows only shrink.
+  \item[L8] The declaring section has a sentence that contains the
+        concept's \code{name} or one of its \code{terms} (case ignored); the
+        first such sentence is the one the card quotes.  A section with none
+        is a \code{debt} row of the same file, with the reason, and leaves it
+        when an author names the concept in it; the rows only shrink.
 \end{itemize}
 
 % =====================================================================

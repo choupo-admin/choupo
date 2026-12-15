@@ -38,7 +38,7 @@ vi.mock("../src/ui/methods/methodsChrome.js", async (orig) => ({
 }));
 
 import { guideUrl } from "../src/help/guideLinks.js";
-import { firstSentenceOf, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
+import { definingSentenceOf, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import {
   CONCEPT_GUIDE_ANCHOR, ConceptCardBody, ConceptLink, ReturnLine, conceptHref, nodeAtPath, restoreScrollAt, scrollerPathOf,
   type ScrollNode,
@@ -85,7 +85,7 @@ describe("the link", () => {
 });
 
 describe("the card", () => {
-  it("names the concept, says where it is explained, quotes the section's first sentence, has one action and the guide link", () => {
+  it("names the concept, says where it is explained, quotes the section's sentence that names it, has one action and the guide link", () => {
     const out = html(createElement(ConceptCardBody, { entry: HATTA, onOpen: () => {}, isolated: false }));
     expect(out).toContain(HATTA.name);
     expect(out).toContain(`Explained in ${HATTA.toolLabel} &gt; ${HATTA.title}`);
@@ -94,11 +94,12 @@ describe("the card", () => {
     expect(out.match(/<button/g)).toHaveLength(2);
     expect(out).toContain("data-concept-guide");
     expect(out).toContain("How these links work");
-    // the definition is the FIRST SENTENCE of the home section, cut from its own body (C719 S5)
+    // the definition is the first sentence of the home section that NAMES the concept, cut from its own body (C719 S5)
     expect(out).toContain("data-concept-definition");
-    const sentence = firstSentenceOf(HATTA.body);
+    const sentence = definingSentenceOf(HATTA.body, [HATTA.name, ...HATTA.terms]);
+    expect(sentence).toContain("Hatta number");
     expect(sentence).not.toBe("");
-    expect(stripConceptMarks(HATTA.body).replace(/\s+/g, " ").startsWith(sentence)).toBe(true);
+    expect(stripConceptMarks(HATTA.body).replace(/\s+/g, " ").includes(sentence)).toBe(true);
     const plain = sentence.replace(/\\\(.*?\\\)/g, "").split(/\s+/).filter((w) => w.length > 3)[0]!;
     expect(out).toContain(plain);
     expect(out).not.toContain("{@");

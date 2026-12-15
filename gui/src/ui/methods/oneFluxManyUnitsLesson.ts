@@ -354,7 +354,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     title: "Reaction in the liquid film",
     body: "If A reacts with a reagent B dissolved in the liquid, the reaction consumes A within the liquid "
       + "film, steepens the concentration gradient at the interface, and raises the flux above the physical "
-      + "one. Missen et al. treat it on the two-film model (Sect. 9.2.3, pp. 242-255). The enhancement factor "
+      + "one. Missen et al. treat it on the {@two-film-model|two-film model} (Sect. 9.2.3, pp. 242-255). The enhancement factor "
       + "E is the flux with reaction over the flux the liquid film would carry without it at the same "
       + "interface concentration (Eq. 9.2-26). The Hatta number Ha is defined by Eq. 9.2-40 for a first-order "
       + "reaction and by Eq. 9.2-54 for a second-order one; its square is the ratio of the largest rate of "

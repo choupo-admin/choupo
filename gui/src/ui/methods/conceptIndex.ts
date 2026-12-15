@@ -53,7 +53,7 @@ export interface ConceptEntry {
   readonly title: string;
   readonly module: string;
   /** The raw body of the home section (marks included): the card draws its
-   *  first sentence, taken from this same text and never written apart (C719 S5). */
+   *  first sentence that names the concept, taken from this same text and never written apart (C719 S5). */
   readonly body: string;
 }
 

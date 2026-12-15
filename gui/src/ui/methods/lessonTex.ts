@@ -222,6 +222,38 @@ export function firstSentenceOf(body: string, max = 320): string {
   return cut > 0 ? `${out.slice(0, cut).trim()}\u2026` : sentence;
 }
 
+/** C719 S5: the sentence of a home section that DEFINES its concept: the
+ *  first sentence of `body` that names one of `words` (the concept's name or
+ *  terms; case, hyphens and accents ignored), cut as `firstSentenceOf` cuts.
+ *  A section often opens with its setting and names the concept in its second
+ *  or third sentence; the card then quotes that one.  "" when no sentence
+ *  names the concept: the card shows none rather than a sentence about
+ *  something else.  Pure. */
+export function definingSentenceOf(body: string, words: readonly string[], max = 320): string {
+  const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[-\u2010-\u2015]/g, " ");
+  const keys = words.map((w) => fold(w).trim()).filter(Boolean);
+  const names = (t: string) => {
+    const f = fold(t);
+    return keys.some((k) => {
+      for (let at = f.indexOf(k); at >= 0; at = f.indexOf(k, at + 1)) {
+        const before = at === 0 ? "" : f[at - 1]!;
+        const after = f[at + k.length] ?? "";
+        if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after.replace(/s/, ""))) return true;
+      }
+      return false;
+    });
+  };
+  let rest = stripConceptMarks(body).replace(/\s+/g, " ").trim();
+  while (rest !== "") {
+    const whole = firstSentenceOf(rest, Number.POSITIVE_INFINITY);
+    if (whole === "") break;
+    if (names(whole)) return firstSentenceOf(whole, max);
+    rest = rest.slice(rest.indexOf(whole) + whole.length).trim();
+  }
+  return "";
+}
+
 export function splitInlineTex(text: string): InlinePiece[] {
   const out: InlinePiece[] = [];
   for (const p of splitMath(text)) {

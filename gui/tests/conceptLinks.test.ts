@@ -25,11 +25,11 @@
     L5  a link that opens the paragraph being read;
     L6  the exception file rotting into a waiver (exact in both directions);
     L7  a "continue to" that opens the top of the wrong page;
-    L8  a card whose definition (the first sentence of the home section, C719
-        S5) does not even name the concept: the sentence is read from the
-        section itself, never written apart, so a home that does not open with
-        its concept is pinned (kind debt, row `firstSentence:<id>`) until the
-        definition is moved up by an author; the pins only shrink.
+    L8  a card with no definition: the card quotes the first sentence of the
+        home section that NAMES the concept (C719 S5), read from the section
+        itself and never written apart; a home with no such sentence is
+        pinned (kind debt, row `firstSentence:<id>`) until an author names the
+        concept in it; the pins only shrink.
   S1 draws a mark as its shown text (no link): a test holds that no brace
   reaches the screen.
 \*---------------------------------------------------------------------------*/
@@ -47,7 +47,7 @@ import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { buildConceptIndex, type LessonUnit } from "../src/ui/methods/conceptIndex.js";
 import { eduToolsIndex } from "../src/ui/methods/eduToolsIndex.js";
 import { TexText } from "../src/ui/methods/lessonStep.js";
-import { conceptMarksOf, firstSentenceOf, splitInlineTex, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
+import { conceptMarksOf, definingSentenceOf, firstSentenceOf, splitInlineTex, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { fold } from "../src/search/textSearch.js";
@@ -227,36 +227,33 @@ describe("C719 the marks", () => {
   });
 });
 
-/** `tool\tfirstSentence:<id>` for each home whose first sentence names neither the concept nor one of its terms. */
+/** `tool\tfirstSentence:<id>` for each home with no sentence that names the concept or one of its terms. */
 function firstSentenceFailures(): Set<string> {
   const bad = new Set<string>();
   for (const c of IDX.all) {
-    const sentence = norm(firstSentenceOf(c.body));
-    const words = [c.name, ...c.terms].map((t) => norm(t).trim()).filter(Boolean);
-    const named = words.some((w) => new RegExp(`(?<![a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(sentence));
-    if (!named) bad.add(`${c.tool}\tfirstSentence:${c.id}`);
+    if (definingSentenceOf(c.body, [c.name, ...c.terms]) === "") bad.add(`${c.tool}\tfirstSentence:${c.id}`);
   }
   return bad;
 }
 
 describe("C719 S5 the definition on the card", () => {
-  it("L8 the first sentence of every home names its concept; the exceptions are pinned and only shrink", () => {
+  it("L8 every home has a sentence that names its concept, and the card quotes it; the exceptions are pinned and only shrink", () => {
     const failed = firstSentenceFailures();
     const pinned = new Set(DEBT.filter(([, c]) => c.startsWith("firstSentence:")).map(([t, c]) => `${t}\t${c}`));
     expect([...failed].filter((x) => !pinned.has(x)),
-      "a home whose first sentence does not name the concept: move the definition first, or pin it as debt").toEqual([]);
+      "a home with no sentence naming the concept: name it, or pin it as debt").toEqual([]);
     expect([...pinned].filter((x) => !failed.has(x)), "pinned firstSentence rows that pass now: delete the row").toEqual([]);
     for (const [, c, kind] of DEBT) if (c.startsWith("firstSentence:")) expect(kind).toBe("debt");
   });
 
   it("the sentence is cut from the section's own text: no mark, no broken formula, never written apart", () => {
     for (const c of IDX.all) {
-      const s = firstSentenceOf(c.body);
+      const s = definingSentenceOf(c.body, [c.name, ...c.terms]);
       expect(s, c.id).not.toContain("{@");
       expect(splitInlineTex(s).every((p) => !p.math || renderTexOk(p.s)), c.id).toBe(true);
       // every word of the sentence is a word of the body (the card quotes, it does not paraphrase)
       const flat = stripConceptMarks(c.body).replace(/\s+/g, " ");
-      expect(flat.startsWith(s.replace(/\u2026$/, "")), c.id).toBe(true);
+      expect(flat.includes(s.replace(/\u2026$/, "")), c.id).toBe(true);
     }
   });
 
@@ -265,6 +262,8 @@ describe("C719 S5 the definition on the card", () => {
     expect(firstSentenceOf("Uses e.g. a film. Next.")).toBe("Uses e.g. a film.");
     expect(firstSentenceOf("The {@hatta-number|Hatta number} sets E. Next one.")).toBe("The Hatta number sets E.");
     expect(firstSentenceOf("")).toBe("");
+    expect(definingSentenceOf("A film is thin. The Hatta number sets E. More.", ["Hatta number"])).toBe("The Hatta number sets E.");
+    expect(definingSentenceOf("Nothing here. Nor here.", ["Hatta number"])).toBe("");
     expect(firstSentenceOf("no stop at all")).toBe("no stop at all");
     const long = `${"word ".repeat(100)}end. Next.`;
     const cut = firstSentenceOf(long, 50);

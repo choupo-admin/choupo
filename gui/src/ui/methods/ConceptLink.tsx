@@ -17,15 +17,16 @@
   (C719 S2; docs/design/c719-concept-links.md, decision D3).
 
   C719 S5 (decision of the architect, 2026-12-15, external review adopted): under
-  "Explained in ..." the card shows the FIRST SENTENCE of the home section's body,
-  extracted at run time from the very text the section prints (`firstSentenceOf`),
+  "Explained in ..." the card shows the first sentence of the home section's body
+  that NAMES the concept, extracted at run time from the very text the section
+  prints (`definingSentenceOf`),
   never a text written apart: one explanation, one home.  The footer carries
   "How these links work", which opens the EduTools Guide at its section.
 
   The link is a button with a dotted underline (dotted = "explained in another
   chapter"; solid = leaves the application).  A tap opens a CARD, never the
   jump: the card names the concept, says "explained in <chapter> > <section>"
-  and offers "Open the section".  Its only definition is that first sentence,
+  and offers "Open the section".  Its only definition is that sentence,
   read from the section itself.  Enter opens the card,
   Escape closes it; the card traps focus so a second Enter opens the section.
 
@@ -50,7 +51,7 @@ import {
   useMethodReturn, type MethodReturn, type MethodToolId,
 } from "./registry.js";
 import { useNarrowViewport } from "./methodsChrome.js";
-import { firstSentenceOf } from "./lessonTex.js";
+import { definingSentenceOf } from "./lessonTex.js";
 import { TexText } from "./lessonStep.js";
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
 
@@ -191,7 +192,7 @@ type Resolved = ConceptEntry | "unknown" | null;
 export function ConceptCardBody({ entry, onOpen, isolated }: {
   entry: ConceptEntry; onOpen: () => void; isolated: boolean;
 }): JSX.Element {
-  const sentence = firstSentenceOf(entry.body);
+  const sentence = definingSentenceOf(entry.body, [entry.name, ...entry.terms]);
   return (
     <Box data-concept-card={entry.id}>
       <Text size="sm" fw={700}>{entry.name}</Text>
