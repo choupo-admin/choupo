@@ -1232,6 +1232,14 @@ public:
     //  are the reaction heat and H^ex.  nullptr off a set, for a gas whose K
     //  is a component's psat (`fromComponent`), and with no analytic K(T).
     const electrolyte::GasEntry* setHenryEntry(std::size_t i) const;
+    //  C715 E4-0g: its entropy twin, s_ig(T, P0) + dH_diss/T - R ln(H/P0),
+    //  H [Pa] the set's RATIONAL Henry constant (p = H x gamma*), recovered
+    //  from the same K the speciation solves with (the loader's x-to-m and
+    //  atm shifts undone), so g = h - T s = g_ig + RT ln(H/P0) is the
+    //  rational infinite-dilution reference of CO2aq.
+    scalar setHenryLegEntropy(std::size_t i, scalar T_K) const;
+    //  ln H [Pa, rational] of that entry at T (the witness of E4-0g's test).
+    scalar setHenryLnH(std::size_t i, scalar T_K) const;
     //  The Krichevsky-Kasarnovsky Poynting partner of Kvec (v_inf anchored at
     //  the SOLVENT's Psat(T)): h += v (P - Ps) + T v dPs/dT, s += v dPs/dT.
     //  Zero for a record with no v_inf.
