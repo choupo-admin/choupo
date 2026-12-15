@@ -2160,6 +2160,11 @@
       "exit": 0,
       "claim": "check_concept_links: OK -- generated/conceptLinks.json equals a fresh derivation of the lessons, docs/ai/edutools-concepts.md equals its render, docs/ai/edutools.md points at it (NOT checked: that a mention is linked, which gui/tests/conceptLinks.test.ts holds)",
       "seconds": 14.8
+    },
+    "check_packing_hydraulics": {
+      "exit": 0,
+      "claim": "check_packing_hydraulics: OK -- packed-bed hydraulics against Wang 2015 Table C.1 (214 points), AAD pinned (RBF Mellapak 250Y / BS Super-Ring #0.3, percent): BS RSR#0.3 dP dry 37.3; BS RSR#0.3 dP irr. <300 22.6; BS RSR#0.3 dP irrigated 28.6; BS RSR#0.3 flood F_G 41.5; BS RSR#0.3 holdup 24.9; RBF MP250Y dP dry 11.6; RBF MP250Y dP irr. <300 16.6; RBF MP250Y dP irrigated 22.9; RBF MP250Y flood F_G 61.0; RBF MP250Y holdup 37.0; Delft, Billet-Schultes on Mellapak 250Y and either model on Super-Ring #0.7 are not comparable (no h_pe, no C_L/C_V, no Table 2a row)",
+      "seconds": 1.6
     }
   }
 }
