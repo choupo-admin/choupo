@@ -89,6 +89,7 @@ Description
 #include "postProcessing/views/RunPublications.H"
 #include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
+#include "reporting/LawVerdicts.H"
 #include "reporting/SecondLawLedger.H"
 #include "reporting/UtilityAllocationReport.H"
 #include "thermo/PropertyContext.H"
@@ -1176,7 +1177,18 @@ try
             reason, detail, verbosity);
     };
 
+    //  C736 S0: THE ONE WRITER of the mass / elements / energy rows, called
+    //  after the chain AND after conservationBroken (the decisions it copies
+    //  are the ones the reports and the driver acted on).
+    auto finishLaws = [&]() {
+        reporting::writeLawVerdicts(
+            reporting::lawsDirFor(fs::current_path(),
+                reportsLayout == "postProcessing", solvedInstant()),
+            "NO_REPORT", verbosity);
+    };
+
     auto runReports = [&](SimulationResult& result) {
+        reporting::clearLawDecisions();
         if (!result.converged)
         {
             lawsNotJudged("RUN_NOT_CONVERGED",
@@ -1222,6 +1234,7 @@ try
         const fs::path lawsDir =
             reporting::lawsDirFor(fs::current_path(), postProc, instant);
         { std::error_code ec; fs::remove(lawsDir / "summary.csv", ec); }
+        reporting::clearLawDecisions();
         //  The last four members are the model-boundary auditor's own reach
         //  into the DECLARED thermo (Report.H): the record home, the authored
         //  system a per-unit `thermo {}` fragment merges onto, the active
@@ -1286,11 +1299,22 @@ try
         {
             const bool failed = std::find(reportFailures.begin(),
                 reportFailures.end(), "energyBalance") != reportFailures.end();
-            lawsNotJudged("NO_ENERGY_BALANCE", failed
+            //  C736 S0: the reason belongs to the ENERGY row and to the two
+            //  rows the energy report's ledger writes; a mass or element row
+            //  that was judged stays (the verdicts writer copies it).
+            const std::string why = failed
                 ? "the energyBalance report failed before the second-law ledger"
                   " (its error is in the log)"
                 : "the energyBalance report did not run (`enabled false;` in"
-                  " controlDict reports); the ledger is written by it");
+                  " controlDict reports); the ledger is written by it";
+            for (const char* law : {"energy", "secondLaw", "exergy"})
+            {
+                if (reporting::lawDecisions().count(law)) continue;
+                reporting::LawDecision d;
+                d.law = law; d.binary = "choupoSolve"; d.verdict = "NOT_JUDGED";
+                d.reason = "NO_ENERGY_BALANCE"; d.detail = why;
+                reporting::recordLawDecision(d);
+            }
         }
     };
 
@@ -1581,6 +1605,7 @@ try
                              " layout block is NOT in it\n";
             runReports(r);
             if (conservationBroken(r)) finalRc = 1;
+            finishLaws();
             if (!validate0(r)) finalRc = 1;
             writeConverged(r);
             writeDesignSheets(r);
@@ -1810,6 +1835,7 @@ try
         // Layer 3b: controlDict `reports {... }` chain.
         runReports(result);
         if (conservationBroken(result)) finalRc = 1;
+        finishLaws();
         if (!validate0(result)) finalRc = 1;
         writeConverged(result);
         writeDesignSheets(result);

@@ -119,6 +119,8 @@ Description
 #include <memory>
 #include <stdexcept>
 #include <set>
+#include "reporting/LawVerdicts.H"
+#include "reporting/SecondLawLedger.H"
 #include <string>
 
 using namespace Choupo;
@@ -2983,6 +2985,44 @@ if (flowsheetDict->found("cycle"))
                              " level (Sum(nu*MW) != 0); a curation note, not a"
                              " leak.\n";
             if (leak) result.converged = false;
+            //  C736 S0: the decision JUST ACTED ON, stamped for the one verdict
+            //  writer.  Elements judge when every species parses; mass judges
+            //  only when they cannot; band 1e-6 relative either way.
+            {
+                std::ostringstream sc; sc << std::scientific << std::setprecision(3);
+                reporting::LawDecision dm, de;
+                dm.law = "mass"; de.law = "elements";
+                dm.severity = de.severity = "GROSS";
+                dm.binary = de.binary = "choupoBatch";
+                dm.band = de.band = "1e-6 relative";
+                dm.scope = de.scope = "campaign boundary";
+                if (unparsed.empty())
+                {
+                    sc << elemWorst;
+                    de.value = sc.str();
+                    de.verdict = leak ? "VIOLATES"
+                               : (!partialSpecies.empty() ? "PARTIAL" : "HOLDS");
+                    if (de.verdict == "PARTIAL")
+                    {
+                        de.reason = "PARTIAL-DATA ELEMENT";
+                        de.detail = "declared compositions carry unaccounted mass; the verdict is on the declared atoms";
+                    }
+                    std::ostringstream sm; sm << std::scientific << std::setprecision(3) << rel;
+                    dm.verdict = "NOT_JUDGED"; dm.reason = "JUDGED_BY_ELEMENTS";
+                    dm.value = sm.str();
+                    dm.detail = "the true invariant of a reacting campaign is the elements; total mass is judged only when they cannot be";
+                }
+                else
+                {
+                    sc << rel;
+                    dm.value = sc.str();
+                    dm.verdict = leak ? "VIOLATES" : "HOLDS";
+                    de.verdict = "NOT_JUDGED"; de.reason = "ELEMENTS_UNPARSED";
+                    de.detail = std::to_string(unparsed.size()) + " species without a parsed formula; mass judged instead";
+                }
+                reporting::recordLawDecision(dm);
+                reporting::recordLawDecision(de);
+            }
             if (verbosity >= 2 && (!amendIn.empty() || !amendOut.empty()))
                 std::cout << "\n[campaign] datum amendments (A5 feed"
                              " switching): drawn from the boundary "
@@ -3147,6 +3187,13 @@ if (flowsheetDict->found("cycle"))
                     if (std::find(uniq.begin(), uniq.end(), m2) == uniq.end())
                         uniq.push_back(m2);
                 ek["energy_balance_available"] = 0.0;
+                {
+                    reporting::LawDecision d;
+                    d.law = "energy"; d.severity = "ALARM"; d.binary = "choupoBatch";
+                    d.verdict = "NOT_JUDGED"; d.reason = "ENERGY_BALANCE_UNAVAILABLE";
+                    d.detail = uniq.front() + (uniq.size() > 1 ? " (+" + std::to_string(uniq.size() - 1) + " more)" : "");
+                    reporting::recordLawDecision(d);
+                }
                 if (verbosity >= 1)
                 {
                     std::cout << "[campaign] energy balance UNAVAILABLE --"
@@ -3172,6 +3219,15 @@ if (flowsheetDict->found("cycle"))
                 ek["energy_H_external_kJ"]     = Hext;
                 ek["energy_residual_kJ"]       = std::abs(res);
                 ek["energy_closure_rel"]       = std::abs(res) / scale;
+                {
+                    reporting::LawDecision d;
+                    std::ostringstream sc; sc << std::scientific << std::setprecision(3) << std::abs(res) / scale;
+                    d.law = "energy"; d.severity = "ALARM"; d.binary = "choupoBatch";
+                    d.verdict = "NOT_JUDGED"; d.reason = "NO_BAND_IN_BATCH";
+                    d.value = sc.str(); d.scope = "campaign";
+                    d.detail = "the campaign energy residual is published (energy_closure_rel), no band is applied to it";
+                    reporting::recordLawDecision(d);
+                }
                 if (verbosity >= 2)
                     std::cout << "[campaign] energy balance: dH_vessels = "
                               << dHsum << " kJ + external " << Hext
@@ -3449,6 +3505,8 @@ if (flowsheetDict->found("cycle"))
         result.divergences = ProblemDivergence::instance().entries();
         printProblemDivergence(ProblemDivergence::instance().entries());
         printAdvisorySummary(result.advisories);
+        reporting::writeLawVerdicts(reporting::lawsDirFor(fs::current_path(), false, 0),
+                                    "NO_REPORT", verbosity);
         emitResultJson(std::cout, result);
         // A campaign leak reported non-converged must FAIL the process
         // (forum #99-P1: a LEAK line with exit 0 is not "going red").

@@ -46,6 +46,8 @@ Description
     Usage:   choupoProps [case_dir]
 \*---------------------------------------------------------------------------*/
 
+#include "reporting/LawVerdicts.H"
+#include "reporting/SecondLawLedger.H"
 #include "AadCompare.H"
 #include "core/PropertySourceLog.H"
 #include "core/AdvisorySummary.H"
@@ -1369,6 +1371,24 @@ try
                       << ", \"solved\": "    << jsonEscape(dv[i].solved)
                       << ", \"reason\": "    << jsonEscape(dv[i].reason) << " }";
         std::cout << (dv.empty() ? "]" : "\n  ]");
+    }
+    //  C736 S0: a properties run balances no plant.  Its laws are NOT_APPLICABLE
+    //  by the run's own kind, stated by the binary and copied (an operation's
+    //  own closures, closure_max, are in its headline).
+    {
+        reporting::clearLawDecisions();
+        for (const char* law : {"mass", "elements", "energy", "secondLaw", "exergy"})
+        {
+            reporting::LawDecision d;
+            d.law = law; d.binary = "choupoProps"; d.verdict = "NOT_APPLICABLE";
+            d.reason = "PROPERTIES_RUN";
+            d.detail = "a properties run evaluates operations on one package; it has no plant boundary to balance";
+            reporting::recordLawDecision(d);
+        }
+        reporting::writeLawVerdicts(
+            reporting::lawsDirFor(std::filesystem::current_path(), false, 0),
+            "NO_REPORT", 0);
+        std::cout << ",\n  \"verdicts\": " << reporting::lawVerdictsJson();
     }
     // advisories (forum #75-1/#77-6): the ONE shared emitter.
     std::cout << advisoriesJson(AdvisoryLog::instance().entries());
