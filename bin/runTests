@@ -9730,7 +9730,11 @@ for case_dir in "$1"; do
         if [ "$rrc" -eq 0 ]; then
             printf "FAIL  %-40s  (expected a refusal but the run converged, exit 0)\n" "$name_short"
             fail=$((fail+1))
-        elif [ -z "$want" ] || ! printf '%s' "$rout" | grep -qF -- "$want"; then
+        #  A here-string, not `printf | grep -q`: under `set -o pipefail` grep -q
+        #  exits at the first match and a refusal log over the 64 KB pipe buffer
+        #  (packedAbsorber94: 65 KB) gave printf SIGPIPE, so the pipeline failed
+        #  at random under load and the case read "output lacks" (2026-12-15).
+        elif [ -z "$want" ] || ! grep -qF -- "$want" <<< "$rout"; then
             printf "FAIL  %-40s  (refused with exit %s but the output lacks: %s)\n" "$name_short" "$rrc" "${want:-<empty marker>}"
             fail=$((fail+1))
         else
