@@ -3145,6 +3145,51 @@ with no section of its own, gets no home until it has one.
         when an author names the concept in it; the rows only shrink.
 \end{itemize}
 
+\subsection*{One home for the explanation}
+
+The principle: the section that declares a concept owns its
+\emph{definition}, its \emph{foundation} and its \emph{derivation}; another
+chapter that needs the concept summarises it, links it, and does not write it
+again.  What stays in the other chapter is the \emph{local context}: which
+length is the characteristic length in pipe flow (the inside diameter), which
+balance a given unit writes, which numbers of a record the chapter reads into
+an equation.  Nothing is rewritten for taste, and no home moves.  Two further
+rules hold the principle where a test can read it (design:
+\code{docs/design/c720-fold-duplicate-explanations.md}); both stand beside
+L1--L8 in \code{gui/tests/conceptLinks.test.ts} and share one exception
+file, \code{gui/tests/conceptDuplicateDebt.tsv}, exact in both directions as
+L6 is.
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item[D1] Outside the home's chapter, no step or limit has a title that,
+        folded, equals the concept's name, one of its \code{terms} or the
+        home section's title.  Two sections that both present themselves as
+        the explanation leave the reader unable to tell the explanation from
+        the use; a title says what is local (``Friction factor along a gas
+        line'').  An exception is \code{other-sense} (the word means another
+        quantity there) or \code{debt}, with the reason.
+  \item[D2] A step outside the home's chapter that prints an equation
+        canonically equal to one of the home's (its formula or a derivation
+        row, eight characters or more) is listed with a kind:
+        \code{restated} (permanent: the section computes with it; it must
+        carry the concept's mark in its prose), \code{other-equation}
+        (permanent: an equation of the same form that is not the concept) or
+        \code{debt} (a fold is planned).  A section that is itself the home of
+        another concept is judged as that home, not as a copy.  The
+        canonical form (the \code{canonEquation} function of the test, the one
+        authority) unwraps \verb|\mathrm|, \verb|\text|, \verb|\operatorname|,
+        reads \verb|\dfrac| and \verb|\tfrac| as \verb|\frac|, and removes
+        \verb|\left|, \verb|\right|, the spacing commands and the blanks.
+\end{itemize}
+
+Honest limits: D2 compares strings, so two notations of one relation
+($g^E/RT$ and $G^E/RT$), a renamed index, or an equation written in a
+paragraph escape it; it is a tripwire against copy-and-paste, not a proof of
+absence.  A repeated \emph{definition in prose} has no objective test and is
+not a rule: \code{bin/curate/measure\_duplicate\_explanations.py} prints the
+candidates (read-only, a list to read, never a verdict), from the sections
+that \code{concept\_links.mjs --units} dumps.
+
 % =====================================================================
 \section{Notes for maintainers}\label{sec:edu-maintenance}
 

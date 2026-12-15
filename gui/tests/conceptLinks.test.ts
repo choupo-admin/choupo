@@ -30,6 +30,18 @@
         itself and never written apart; a home with no such sentence is
         pinned (kind debt, row `firstSentence:<id>`) until an author names the
         concept in it; the pins only shrink.
+  C720 F0 adds two rules on the duplicate EXPLANATION
+  (docs/design/c720-fold-duplicate-explanations.md section 4):
+    D1  two sections that both present themselves as THE explanation: outside
+        the home's tool, no step or limit has a title that, folded, equals the
+        concept's name, one of its terms or the home's title;
+    D2  the copy-and-paste of a home's equation with no way back to its
+        derivation: a step outside the home's tool that prints an equation
+        canonically equal to one of the home's is marked and listed.
+  Both read the same index and share gui/tests/conceptDuplicateDebt.tsv, held
+  EQUAL to the failures in both directions (as L6).  The canonical form
+  (`canonEquation`, below) is the ONE authority; bin/curate/
+  measure_duplicate_explanations.py carries a copy for reading only.
   S1 draws a mark as its shown text (no link): a test holds that no brace
   reaches the screen.
 \*---------------------------------------------------------------------------*/
@@ -297,5 +309,117 @@ describe("C719 S1 draws a mark as plain text", () => {
 
   it("the Find index carries the sentence the student sees, and a concept is searchable by its name", () => {
     for (const d of eduToolsIndex()) expect(d.text.includes("{@"), `${d.tool} > ${d.chapter}`).toBe(false);
+  });
+});
+
+/*---------------------------------------------------------------------------*\
+  C720 F0 -- rules D1 and D2.
+\*---------------------------------------------------------------------------*/
+
+const DUP = readFileSync(join(HERE, "conceptDuplicateDebt.tsv"), "utf8")
+  .split("\n").filter((l) => l && !l.startsWith("#"))
+  .map((l) => l.split("\t") as [string, string, string, string, string, string, string]);
+
+/** The canonical form of an equation: the ONE authority (the python script copies it for reading). */
+export function canonEquation(eq: string): string {
+  return eq
+    .replace(/\\(?:mathrm|text|mathit|operatorname)\{([^{}]*)\}/g, "$1")
+    .replace(/\\[dt]frac/g, "\\frac")
+    .replace(/\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle|,|!|;|:|quad|qquad)(?![a-zA-Z])|\\ |[\s~]/g, "")
+    .replace(/^[.,;]+|[.,;]+$/g, "");
+}
+
+/** The equations of a formula: split at \qquad, \quad, \\ and ;; a piece with no `=` or under 8 characters is not one. */
+export function equationsOf(formula: unknown): string[] {
+  if (typeof formula !== "string") return [];
+  return formula.split(/\\qquad|\\quad|\\\\|;\s|,\s*;|\\text\{\s*(?:and|with|where|so|,)\s*\}/)
+    .map(canonEquation).filter((c) => c.includes("=") && c.length >= 8);
+}
+
+/** Every equation a section prints: its formula and its derivation rows. */
+function sectionEquations(row: Record<string, unknown>): string[] {
+  const out = equationsOf(row.formula);
+  if (Array.isArray(row.derivation)) for (const d of row.derivation) {
+    if (typeof d === "object" && d !== null) out.push(...equationsOf((d as { eq?: unknown }).eq));
+  }
+  return out;
+}
+
+const homeUnit = (id: string) => IDX.units.find((u) => u.defines.some((d) => d.id === id))!;
+
+/** `tool\tkey\tconcept\tD1` for each section titled after a concept it does not explain. */
+function d1Failures(): Set<string> {
+  const bad = new Set<string>();
+  for (const c of IDX.all) {
+    const names = new Set([c.name, ...c.terms, c.title].map(norm));
+    for (const u of IDX.units) {
+      if (u.tool === c.tool) continue;
+      let t = norm(u.title);
+      for (const n of c.not) t = t.split(norm(n)).join(" ");
+      if (names.has(t.trim())) bad.add(`${u.tool}\t${u.key}\t${c.id}\tD1`);
+    }
+  }
+  return bad;
+}
+
+/** `tool\tkey\tconcept\tD2` for each section that prints an equation of the concept's home. */
+function d2Failures(): Set<string> {
+  const bad = new Set<string>();
+  for (const c of IDX.all) {
+    const h = homeUnit(c.id);
+    const homeEqs = new Set(sectionEquations(h.row));
+    for (const u of IDX.units) {
+      if (u.tool === c.tool) continue;
+      // a section that is itself the home of another concept is judged as that home, not as a copy
+      if (u.defines.some((d) => d.id !== c.id)) continue;
+      if (sectionEquations(u.row).some((e) => homeEqs.has(e))) bad.add(`${u.tool}\t${u.key}\t${c.id}\tD2`);
+    }
+  }
+  return bad;
+}
+
+describe("C720 F0 duplicate explanations", () => {
+  const rows = (rule: string) => DUP.filter((r) => r[3] === rule);
+  const keyOf = (r: string[]) => `${r[0]}\t${r[1]}\t${r[2]}\t${r[3]}`;
+
+  it("the file is well formed: a known kind, a reason, every row says whether the section derives (yes/no)", () => {
+    for (const r of DUP) {
+      expect(r.length, r.join("|")).toBe(7);
+      expect(["restated", "other-equation", "other-sense", "debt"], keyOf(r)).toContain(r[4]);
+      expect(["D1", "D2"], keyOf(r)).toContain(r[3]);
+      expect(["yes", "no"], keyOf(r)).toContain(r[5]);
+      expect(r[6]!.trim(), keyOf(r)).not.toBe("");
+    }
+  });
+
+  it("D1 no section outside the home's tool is titled after a concept; the failures are exactly the file", () => {
+    const failed = d1Failures();
+    const pinned = new Set(rows("D1").map(keyOf));
+    expect([...failed].filter((x) => !pinned.has(x)), "a section titled after a concept it does not explain: retitle it by what is local, or list it").toEqual([]);
+    expect([...pinned].filter((x) => !failed.has(x)), "listed D1 rows that no longer fail: delete the row").toEqual([]);
+  });
+
+  it("D2 an equation of a home printed again is marked and listed; the failures are exactly the file", () => {
+    const failed = d2Failures();
+    const pinned = new Set(rows("D2").map(keyOf));
+    expect([...failed].filter((x) => !pinned.has(x)), "a home's equation printed again: list it (restated, other-equation) or remove it").toEqual([]);
+    expect([...pinned].filter((x) => !failed.has(x)), "listed D2 rows that no longer fail: delete the row").toEqual([]);
+    // `derives` is read from the section, never trusted
+    for (const r of rows("D2")) {
+      const u = IDX.units.find((x) => x.tool === r[0] && x.key === r[1])!;
+      const derives = Array.isArray(u.row.derivation) && u.row.derivation.length > 0;
+      expect(r[5], `${keyOf(r)}: derives`).toBe(derives ? "yes" : "no");
+    }
+    // a restated row needs the mark of its concept in a prose field of the same step
+    for (const r of rows("D2").filter((x) => x[4] === "restated")) {
+      const u = IDX.units.find((x) => x.tool === r[0] && x.key === r[1]);
+      expect(u, keyOf(r)).toBeDefined();
+      expect(marksIn(u!).some((m) => m.id === r[2]), `${keyOf(r)}: restated but not marked: add {@${r[2]}|...} or list it as debt`).toBe(true);
+    }
+  });
+
+  it("the canonical form reads one equation in two spellings as equal", () => {
+    expect(canonEquation(String.raw`\dfrac{ \mathrm{d} x }{ y }  = \left( a \right)`)).toBe(String.raw`\frac{dx}{y}=(a)`);
+    expect(equationsOf(String.raw`a = b \qquad c = d_{12} \qquad e`)).toEqual(["c=d_{12}"]);
   });
 });
