@@ -46228,6 +46228,61 @@ engine prints, and the law is held to a second transcription of the paper by gat
 present); not entered: the 50~mm ceramic Raschig ring (no $C_h$, no $C_{P,0}$) and the Berl saddles (no
 $C_S$, $C_{Fl}$, $C_{P,0}$), and the paper has no row for metal Raschig rings, Intalox saddles or IMTP.
 
+\subsubsection{Onda, Takeuchi and Okumoto, random packings (\code{model Onda;})}\label{sec:packing-onda}
+The correlation of Onda, Takeuchi and Okumoto \cite{Onda1968} (J.\ Chem.\ Eng.\ Japan \textbf{1} (1968)
+56--62; equation numbers are the paper's) gives the wetted area and the two film coefficients of a
+\emph{random} packing from the properties of the fluids and two numbers of the packing; it is read by
+\code{model rateBased;} only.  SI units (the paper's kg/m$^2$\,h and m/h cancel in every group,
+$g = 9.80665$~m/s$^2$); $L$, $G$ are superficial mass velocities, $a_t$ the packing's total area,
+$d_p$ its nominal size, $\sigma_c$ the critical surface tension of its material:
+\begin{align}
+\frac{a_w}{a_t} &= 1-\exp\!\Bigl[-1.45\Bigl(\frac{\sigma_c}{\sigma}\Bigr)^{0.75}
+  \Bigl(\frac{L}{a_t\mu_L}\Bigr)^{0.1}\Bigl(\frac{L^2a_t}{\rho_L^2g}\Bigr)^{-0.05}
+  \Bigl(\frac{L^2}{\rho_L\sigma a_t}\Bigr)^{0.2}\Bigr] \tag{1}\\
+k_L\Bigl(\frac{\rho_L}{\mu_Lg}\Bigr)^{1/3} &= 0.0051\Bigl(\frac{L}{a_w\mu_L}\Bigr)^{2/3}
+  \Bigl(\frac{\mu_L}{\rho_LD_L}\Bigr)^{-1/2}(a_td_p)^{0.4} \tag{2}\\
+\frac{k_GRT}{a_tD_G} &= C\Bigl(\frac{G}{a_t\mu_G}\Bigr)^{0.7}
+  \Bigl(\frac{\mu_G}{\rho_GD_G}\Bigr)^{1/3}(a_td_p)^{-2.0} \tag{3}
+\end{align}
+with $C = 5.23$, and $C = 2.00$ ``for Raschig rings and Berl saddles smaller than 15~mm'' (p.~58).  The
+engine applies the switch on the record's nominal size alone ($d_p<15$~mm gives 2.00) and says so on the run;
+it does so for any packing, which is the paper's own grouping only for rings and saddles.  The segment takes
+$k_L$, $k_G$ (on a concentration driving force, m/s, as every film coefficient of the engine) and
+$a_e = a_w$.  \emph{What the paper does not give}: hydraulics.  There is no pressure drop, holdup, or
+flooding point in it, so \code{model Onda;} takes them from Billet and Schultes
+(Sec.~\ref{sec:billetSchultes}) on the SAME record and the run says so; a record without the six constants
+$C_S, C_{Fl}, C_h, C_{P,0}, C_L, C_V$ is refused by name.  \emph{The critical surface tension}
+$\sigma_c$ is not tabulated in the 1968 paper (its symbol list names it); the record carries it
+(\code{criticalSurfaceTension}, with \code{nominalSize}) at the values of Bravo and Fair \cite{BravoFair1982}
+(Ind.\ Eng.\ Chem.\ Process Des.\ Dev.\ \textbf{21} (1982) 162, p.~163): ceramic 0.061, steel 0.075,
+polyethylene 0.033~N/m.
+\emph{Validity}: the paper states $\pm20$\,\% on $k_L$ and $\pm30$\,\% on $k_G$ (p.~61), for packings of
+its Table~1 and gas--liquid systems of its data.
+
+\emph{The Table~1 check} (gate \code{check\_onda}, case \code{onda01\_table1\_liquids}).  The paper
+fits its own $k_La = \alpha L^n$ of CO$_2$ absorbed into carbon tetrachloride (25\,$^\circ$C) and methanol
+(20\,$^\circ$C) on four packings (Table~1, p.~57).  The engine's Eqs.~(1)--(2), with the package's liquid
+properties, are compared with $\alpha L^n$ over $L = 2000$--20000~kg/m$^2$\,h (an assumed range: the paper
+prints none).  Worst deviation per row: Berl saddle 1/2~in in CCl$_4$ $+23.5$\,\%, sphere 1/2~in in CCl$_4$
+$-20.5$\,\%, sphere 1/2~in in methanol $-14.5$\,\%, sphere 1~in in methanol $-34.7$\,\%.  The last row
+is OUTSIDE the paper's $\pm20$\,\% on $k_L$ (the gate's limit is 40\,\%, to cover the diffusivity
+estimate); it is reported, not hidden.  Two inputs the paper does not print are estimates: the diffusivity of
+CO$_2$ in the two liquids, Wilke--Chang evaluated by hand with the Le Bas volume
+$V_A = 29.6$~cm$^3$/mol (C 14.8 + 2\,O 7.4 from Poling et al., Table~4-10, p.~4.34), UNVERIFIED for CO$_2$
+(a CO$_2$-specific figure of older tables, about 34~cm$^3$/mol, is not in the tree and would lower $D$ by about
+8\,\%, $k_La$ by 4\,\%), and the material of the spheres (ceramic assumed).  This is a
+\emph{fit-consistency} check: Table~1 is the data to which Eq.~(2) was fitted, so it is not an independent
+anchor.  The engine's Eqs.~(1)--(2) equal a second transcription to $10^{-15}$ (relative).
+
+\emph{Two laws on one bed.}  The witnesses \code{ratebased05\_billetSchultes\_pall25\_c6c7} and
+\code{ratebased06\_onda\_pall25\_c6c7} are the same 25~mm metal Pall-ring bed, cyclohexane/$n$-heptane at
+total reflux, 1~atm, with the two laws: HETP 0.4659~m (Billet--Schultes) against 0.3495~m (Onda).  The cause
+is the interfacial area: the mean $a_e/a_p$ is 0.348 with Billet--Schultes and 0.856 with Onda, a wetted area
+2.5 times larger at the same $a_t$ (Onda's $a_w$ is the area wetted at all; Billet and Schultes' $a_{Ph}$ is
+the phase-contact area, which depends on the flow regime).  Neither is measured here: the difference is the
+spread of two published correlations on one bed, not an error of either.  Both are in-sample for their own
+data; the witnesses pin what the engine prints.
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,
@@ -46292,6 +46347,9 @@ $b$, $h$, $h_{pe}$, $\Omega$ & --- & read (Fair et al.\ 2000 Tables~2, 4) \\
 Billet--Schultes (Sec.~\ref{sec:billetSchultes}) reads $a_p$, $\varepsilon$ and the six constants
 \code{CS}, \code{CFl}, \code{Ch}, \code{CP0}, \code{CL}, \code{CV} stated under
 \code{correlations \{ BilletSchultes \{ \} \}}; no corrugation geometry.
+Onda (Sec.~\ref{sec:packing-onda}) reads the same record's $a_p$, $\varepsilon$ and six Billet--Schultes
+constants (its hydraulics), and in addition \code{nominalSize} $d_p$ and
+\code{criticalSurfaceTension} $\sigma_c$ under \code{correlations \{ Onda \{ \} \}}.
 The catalogue holds two records, each written only from the table it cites:
 \code{SulzerBX} (gauze, $a_p = 492$~m$^2$/m$^3$, $\varepsilon = 0.90$,
 $S = 9$~mm: Rocha, Bravo and Fair 1993 \cite{RochaBravoFair1993}, Table~IV;
@@ -49806,6 +49864,14 @@ evaluation of two predictive models'', \emph{Ind.\ Eng.\ Chem.\ Res.}\
 transfer columns with dumped and arranged packings: updated summary of the
 calculation method of Billet and Schultes'', \emph{Trans.\ IChemE} \textbf{77}
 Part~A (1999) 498--504.  Eqs.~(5)--(16), (23)--(44) and Tables~1--3.
+
+\bibitem{Onda1968} Onda, K., Takeuchi, H.\ and Okumoto, Y., ``Mass transfer
+coefficients between gas and liquid phases in packed columns'', \emph{J.\ Chem.\ Eng.\ Japan}
+\textbf{1} (1968) 56--62.  Eqs.~(1)--(3), Table~1 and Fig.~3.
+
+\bibitem{BravoFair1982} Bravo, J.~L.\ and Fair, J.~R., ``Generalized correlation for
+mass transfer in packed distillation columns'', \emph{Ind.\ Eng.\ Chem.\ Process Des.\ Dev.}\
+\textbf{21} (1982) 162--170.  p.~163: critical surface tensions of packing materials.
 
 \bibitem{Schulz2018} Schulz, R., Rietfort, T., Jansen, H.\ and Olujic, \v{Z}.,
 ``Experimental evidence on performance of an advanced gauze structured packing

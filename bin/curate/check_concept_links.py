@@ -30,6 +30,7 @@ second; the first is a reader's).
 EXIT 0 pass, 1 fail, 2 CANNOT RUN (no gui/node_modules).  2 is not a pass;
 bin/runTests reports it as SKIPPED."""
 import pathlib
+import os
 import subprocess
 import sys
 
@@ -50,6 +51,7 @@ def main():
         return 2
     try:
         r = subprocess.run(["node", str(GENERATOR), "--emit"], cwd=str(ROOT),
+                           env={**os.environ, "CHOKIDAR_USEPOLLING": "1"},  # vite in middleware mode still watches its config deps; on a laptop with many worktrees inotify runs out (EMFILE) -- polling needs none
                            capture_output=True, text=True, timeout=300)
     except (OSError, subprocess.TimeoutExpired) as e:
         print(f"check_concept_links: CANNOT RUN -- node on the generator: {e}")

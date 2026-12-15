@@ -207,6 +207,57 @@ NOTE ON THE WATER LEG. Until 2026-11-16 the curated water record put the normal 
 \end{tutgolden}
 
 \clearpage
+\tutentry{aniline01\_water\_lle}{tutorials/props/compare/aniline01\_water\_lle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_uniquac}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fit\_nrtl}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{tie\_uniquac\_298K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{tie\_nrtl\_298K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{tie\_uniquac\_313K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{tie\_nrtl\_313K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{tie\_uniquac\_333K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{tie\_nrtl\_333K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{tie\_uniquac\_353K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{tie\_nrtl\_353K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{tie\_uniquac\_393K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{tie\_nrtl\_393K}\\[-1pt]{\tiny propertyScanBinary}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{aniline + water LLE: UNIQUAC (a + bT + cT\textasciicircum{}2) and NRTL (a + b/T) fitted to the IUPAC-NIST evaluated curve, 283-373 K}
+\begin{tutnarrative}
+the aniline + water pair, FITTED BY THE ENGINE. README.md has the question, the band and the reading.
+
+FIT-CONSISTENCY ONLY. The targets are the evaluators' curve (Goral et al. 2012, IUPAC-NIST SDS 96-3 sec. 2.1, Eqs. 1-2, p. 043108-4), which already contains the raw points of Grenner 2006 (333.15 K) and Griswold 1940, so nothing here is an independent anchor; the independent check is Griswold's heteroazeotrope VLE, requested, not read.
+
+fit\_uniquac and fit\_nrtl: the same twenty numbers, composite fit with one LLE block; each carries its own `thermo \{\}` start point. `acceptance` is the band declared BEFORE the run. The system (constant/thermoPhysPropDict) reads the fitted UNIQUAC record constant/parameters/UNIQUAC/aniline-water.dat. tie\_$\ast$: the engine's liquid-liquid flash at other temperatures, UNIQUAC and the fitted NRTL (values copied from the fit's printout), 393 and 421 K being OUTSIDE the grid. ginf\_$\ast$: infinite-dilution activity coefficients. tie\_hz\_$\ast$ / hz\_$\ast$: the PREDICTED HETEROAZEOTROPE at 1 atm -- the layers of the UNIQUAC flash (copied from tie\_hz\_$\ast$) priced as bubble points; the same P on both layers is the iso-activity check, the crossing of 101.325 kPa near 372.25 K is the prediction (aniline's Antoine law is read 48 K below its range).
+
+\end{tutnarrative}
+\tutreadme{Status: FIT-CONSISTENCY ONLY. This pair has no independent experimental anchor yet. Every number below reproduces the evaluators' curve the pair was fitted to; none of it is a test against a measurement the fit did not see. The independent check is the heteroazeotrope of aniline + water at 1 atm (Griswold et al. 1940, vapour-liquid data), which is outside the evaluators' regression and tests the pair and both vapour pressures together. That paper has been requested and is not read; until it is, the heteroazeotrope below is a PREDICTION and nothing more.}
+\tutreadme{fitParameters (kind composite, one LLE block, sigmaRelative 0.01) fits two candidate models to the same twenty numbers (ten temperatures, 283.15-373.15 K every 10 K, both liquids), then the case reads the answer back:}
+\tutreadme{Chosen: UNIQUAC. NRTL's misfit is systematic (a different shape in T, not noise) and is the temperature form, not the data. The band was declared in system/propsDict before the run. The UNIQUAC pair is the case's own record, constant/parameters/UNIQUAC/aniline-water.dat; the NRTL result stays in the log and in fit\_nrtl's tables only.}
+\tutreadme{UNIQUAC, chi2 0.0599, 14 degrees of freedom, 60 iterations: a\_ij = -584.399 K, b\_ij = 5.22610, c\_ij = -0.0092075 1/K; a\_ji = -74.4143 K, b\_ji = 0.956439, c\_ji = -0.00112379 1/K (i = aniline, j = water). The six numbers are correlated to 0.999: they are ONE smooth curve, not six physical quantities. NRTL: a\_ij -2.1267, b\_ij 924.576 K, a\_ji 3.14506, b\_ji 332.548 K.}
+\tutreadme{The targets are the evaluators' smoothing curve (Goral et al., J. Phys. Chem. Ref. Data 41 (2012) 043108, section 2.1, Eqs. 1-2 on p. 043108-4: T\_c 439.0 K, x\_c 0.16, a = 2.40, -4.003, -4.63, b = 2.08, -0.573, -6.01), evaluated on the 10 K grid; no table is transcribed. The equations reproduce the printed reference values of Table 2 (p. 043108-5) and Table 3 (p. 043108-6) to the last digit (298.2 K: 7.27e-3 / 0.2205 against 7.26e-3 / 0.220; 333.2 K: 9.30e-3 / 0.2674 against 9.30e-3 / 0.267). The grid is declared in the dataset's header before the run.}
+\tutreadme{Relative error of x\_aniline in each liquid, in per cent of the curve (= the engine's scaled residual, sigma 1 \%). Water-rich liquid = x1 of Eq. 1; aniline-rich liquid = 1 - x2 of Eq. 2.}
+\begin{tutgolden}
+\goldrow{diag}{fit\_uniquac}{chi2}{0.0599071710693}
+\goldrow{diag}{fit\_uniquac}{chi2\_reduced}{0.00427908364781}
+\goldrow{diag}{fit\_uniquac}{cond}{5344688.11823}
+\goldrow{diag}{fit\_uniquac}{converged}{1}
+\goldrow{diag}{fit\_uniquac}{dof}{14}
+\goldrow{diag}{fit\_uniquac}{identifiable}{1}
+\goldrow{diag}{fit\_uniquac}{iter}{60}
+\goldrow{diag}{fit\_uniquac}{maxAbsCorr}{0.998840195197}
+\goldrow{diag}{fit\_uniquac}{n\_blocks}{1}
+\goldrow{diag}{fit\_uniquac}{n\_data}{20}
+\goldrow{diag}{fit\_uniquac}{n\_params}{6}
+\goldrow{diag}{fit\_uniquac}{params\_at\_bound}{0}
+\goldrow{diag}{fit\_uniquac}{penalised\_points}{0}
+\goldrow{diag}{fit\_uniquac}{rms}{0.0547298689334}
+\goldmore{282}
+\end{tutgolden}
+
+\clearpage
 \tutentry{compare\_activity\_etoh\_water}{tutorials/props/compare/compare\_activity\_etoh\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4846,6 +4897,47 @@ The catalyst particle is the law's own parameter (`dp 8 mm;` in constant/reactio
 \end{tutgolden}
 
 \clearpage
+\tutentry{anilinePellet01\_effectiveness}{tutorials/props/kinetics/anilinePellet01\_effectiveness}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{inlet\_tau3}\\[-1pt]{\tiny thielePellet}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{outlet\_tau3}\\[-1pt]{\tiny thielePellet}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{inlet\_tau2}\\[-1pt]{\tiny thielePellet}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{inlet\_tau5}\\[-1pt]{\tiny thielePellet}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Effectiveness factor of the 5 mm Pd/alumina sphere on the nitrobenzene hydrogenation law at the plant inlet and outlet states}
+\begin{tutnarrative}
+the engine's pellet bench on the 5 mm Pd/alumina sphere of the nitrobenzene bed.
+
+The rate law is the lumped Amon/Klemm law of tutorials/steady/reactors/anilineRate01\_amon\_klemm: r = k p\_NB sqrt(p\_H2) / (1 + K\_NB p\_NB + K\_H2 sqrt(p\_H2))\textasciicircum{}2 [kmol/kg/s, p in kPa] k = 1.86e-4 exp(-10 kJ/mol / (R T)), K\_NB = 0.0151 /kPa, K\_H2 = 0.14 /kPa\textasciicircum{}0.5 With hydrogen in 120-fold excess and K\_NB p\_NB < 0.04 (p\_NB 2.5 kPa) the law is first order in nitrobenzene within 8 \%. With c = p\_NB/(R T) the pseudo-first-order constant per kg of catalyst, and per m3 of pellet, are k\_m = k sqrt(p\_H2) R T / (1 + K\_H2 sqrt(p\_H2))\textasciicircum{}2 [m3 gas/kg/s] (R in kPa m3/kmol/K) k\_v = k\_m rho\_p [1/s] Evaluated by hand (python, same numbers) with rho\_p = 1300 kg/m3 (a CHOICE, see the assets): inlet 573.15 K, 300 kPa, H2:NB 120 : p\_H2 = 297.52 kPa, k\_v = 209.043 1/s outlet 700 K, 300 kPa, NB \textasciitilde{} 0 : p\_H2 = 292.50 kPa, k\_v = 374.748 1/s The pellet properties (porosity 0.45, tortuosity 2/3/5, particle density 1300, pore radius 100 nm) are DECLARED CHOICES: no paper gives them. eta scales as sqrt(D\_eff); the three tortuosities are the sweep of D\_eff. Isothermal pellet; the Prater check is in the README. The engine uses the BULK molecular diffusivity (Fuller, NB in H2) alone and announces it; the Knudsen correction for a 100 nm pore is done by hand in the README.
+
+\end{tutnarrative}
+\tutreadme{The engine's thielePellet operation priced on the nitrobenzene hydrogenation law of tutorials/steady/reactors/anilineRate01\_amon\_klemm (Amon et al. 1999; Klemm et al. 2001), at the states the adiabatic bed of tutorials/steady/reactors/anilineReactor01\_adiabatic\_pd sees: inlet 573.15 K and outlet 700 K, 300 kPa, hydrogen:nitrobenzene 120.}
+\tutreadme{The papers give ONE pellet number: the industrial catalyst is a sphere of about 5 mm (Klemm 2001, p. 1348). The rest is a DECLARED CHOICE (the three constant/assets/pdSphere5mmTau$\ast$.dat, origin teachingSurrogate):}
+\tutreadme{Fuller's diffusion volume of nitrobenzene (105.41, sum of atomic increments, Reid et al. Table 11-1) is a case-local overlayOf of the catalogue record, which has none. Palladium may be an eggshell (not stated): uniform activity is assumed, so eta is a LOWER estimate.}
+\tutreadme{With K\_NB p\_NB < 0.04 and hydrogen in 120-fold excess the law is first order in nitrobenzene within 8 \%: k\_v = k sqrt(p\_H2) R T rho\_p / (1 + K\_H2 sqrt(p\_H2))\textasciicircum{}2, R T in kPa m3/kmol. Inlet 209.043 1/s (p\_H2 297.5 kPa), outlet 374.748 1/s (p\_H2 292.5 kPa).}
+\tutreadme{Each against its closed form (relative deviation 4e-5 to 1e-4, order 2.00). eta ranges 0.14-0.22 with the bulk diffusivity. The engine announces that its route is BULK diffusion alone. The Knudsen check, by hand: lambda\_mfp at 573 K, 300 kPa is about 24 nm, so a 100 nm pore is not in the bulk regime; D\_K = (2/3) r\_pore sqrt(8RT/(pi M)) = 2.09e-05 m2/s, Bosanquet 1/(1/D\_m + 1/D\_K) = 1.34e-05 (0.36 x D\_m), D\_eff = 2.01e-06 m2/s, phi = 8.49 and the same closed form gives eta = 0.113 at the inlet: inside the design expectation 0.08-0.14. eta scales as sqrt(D\_eff); the honest band is 0.11-0.18.}
+\tutreadme{beta = (-DeltaH) D\_eff c\_s / (lambda\_eff T\_s) with DeltaH = -464 kJ/mol, c\_s = 0.52 mol/m3, D\_eff = 5.6e-06, lambda\_eff 0.3 W/m/K (ASSUMED): beta = 0.008, maximum temperature excess beta T\_s = 4.5 K, gamma beta = 0.017: the pellet is isothermal to the accuracy of this analysis. Hydrogen's own gradient (120-fold excess, 7x the diffusivity) is neglected.}
+\begin{tutgolden}
+\goldrow{diag}{inlet\_tau3}{D\_eff}{5.61260614608e-06}
+\goldrow{diag}{inlet\_tau3}{D\_molecular}{3.74173743072e-05}
+\goldrow{diag}{inlet\_tau3}{Lambda}{0.000833333333333}
+\goldrow{diag}{inlet\_tau3}{P}{300000}
+\goldrow{diag}{inlet\_tau3}{T}{573.15}
+\goldrow{diag}{inlet\_tau3}{c\_centre}{7.22357762806e-06}
+\goldrow{diag}{inlet\_tau3}{c\_centre\_closedForm}{7.21733859676e-06}
+\goldrow{diag}{inlet\_tau3}{dimension}{0.0025}
+\goldrow{diag}{inlet\_tau3}{epsilon\_p}{0.45}
+\goldrow{diag}{inlet\_tau3}{eta}{0.183750974385}
+\goldrow{diag}{inlet\_tau3}{eta\_closedForm}{0.183740615527}
+\goldrow{diag}{inlet\_tau3}{eta\_flux}{0.183651908546}
+\goldrow{diag}{inlet\_tau3}{eta\_relDeviation}{5.63776159107e-05}
+\goldrow{diag}{inlet\_tau3}{eta\_volumeVsFlux}{0.000539130958717}
+\goldmore{98}
+\end{tutgolden}
+
+\clearpage
 \tutentry{rate01\_arrhenius\_recovery}{tutorials/props/kinetics/rate01\_arrhenius\_recovery}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8173,6 +8265,33 @@ The golden master locks every computed value at reltol 1e-4.
 \goldrow{diag}{sigma\_acetone0500\_moleFractionAverage}{v\_molar}{0.0247895702956}
 \goldrow{diag}{sigma\_acetone0500\_moleFractionAverage}{viscosity}{7.98074944224e-06}
 \goldmore{266}
+\end{tutgolden}
+
+\clearpage
+\tutentry{onda01\_table1\_liquids}{tutorials/props/transport/onda01\_table1\_liquids}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{ccl4\_298K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{methanol\_293K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The liquid properties of the two absorption systems of Onda et al.'s Table 1 (CO2 into carbon tetrachloride at 25 C and into methanol at 20 C) as this package returns them: density, viscosity, surface tension and the infinite-dilution diffusivity of CO2; read by bin/curate/check\_onda.py to evaluate Onda's k\_L correlation at the paper's own conditions}
+\begin{tutgolden}
+\goldrow{diag}{ccl4\_298K}{Cp\_ig}{83.4404866819}
+\goldrow{diag}{ccl4\_298K}{D\_L\_inf\_CO2\_in\_carbonTetrachloride}{3.966e-09}
+\goldrow{diag}{ccl4\_298K}{H\_R}{0}
+\goldrow{diag}{ccl4\_298K}{H\_ig}{-95810}
+\goldrow{diag}{ccl4\_298K}{H\_real}{-95810}
+\goldrow{diag}{ccl4\_298K}{P}{100000}
+\goldrow{diag}{ccl4\_298K}{S\_R}{0}
+\goldrow{diag}{ccl4\_298K}{S\_ig}{309.91}
+\goldrow{diag}{ccl4\_298K}{S\_real}{309.91}
+\goldrow{diag}{ccl4\_298K}{T}{298.15}
+\goldrow{diag}{ccl4\_298K}{Z}{1}
+\goldrow{diag}{ccl4\_298K}{gamma}{1.11067353453}
+\goldrow{diag}{ccl4\_298K}{rho\_liquid\_kernel}{1584.24291985}
+\goldrow{diag}{ccl4\_298K}{surface\_tension}{0.025110186356}
+\goldmore{20}
 \end{tutgolden}
 
 \clearpage

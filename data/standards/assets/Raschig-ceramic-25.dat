@@ -43,6 +43,11 @@ correlations
         CL   1.361;     // liquid film
         CV   0.412;     // gas film
     }
+    Onda
+    {
+        nominalSize             0.025;     // m, the size column of the row (25 mm)
+        criticalSurfaceTension  0.061;     // N/m, ceramic: Bravo & Fair 1982
+    }
 }
 
 provenance
@@ -51,4 +56,5 @@ provenance
     specificArea  { origin literature; method "Table 2a (p. 501), a"; }
     voidFraction  { origin literature; method "Table 2a (p. 501), eps"; }
     BilletSchultes { origin literature; method "Table 2a (p. 501), columns C_S, C_Fl, C_h, C_P,0, C_L, C_V of the row"; }
+    Onda { origin literature; method "nominal size: the size of the Billet-Schultes row; critical surface tension of ceramic: Bravo and Fair, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 162, p. 163 (the 1968 Onda paper names sigma_c and does not tabulate it); the material class is read from the row's packing material"; }
 }

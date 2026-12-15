@@ -1,0 +1,59 @@
+operations
+(
+    {
+        name       inlet_tau3;
+        type       thielePellet;
+        catalyst   pdSphere5mmTau3;
+        species    nitrobenzene;
+        T          573.15 K;
+        P          300 kPa;
+        rateConstant 209.043;   // 1/s per pellet volume: k_m rho_p at 573.15 K, p_H2 297.5 kPa
+        diffusion { medium gas; counterDiffusing H2; }
+        nodes      401;
+        refinement { nodes ( 101 201 401 ); }
+        verification { field 1e-4; eta 1e-4; sweep 5e-3; }
+        output { field inlet_tau3_field.csv; refinement inlet_tau3_refinement.csv; }
+    }
+    {
+        name       outlet_tau3;
+        type       thielePellet;
+        catalyst   pdSphere5mmTau3;
+        species    nitrobenzene;
+        T          700.0 K;
+        P          300 kPa;
+        rateConstant 374.748;   // 1/s per pellet volume: k_m rho_p at 700 K, p_H2 292.5 kPa
+        diffusion { medium gas; counterDiffusing H2; }
+        nodes      401;
+        refinement { nodes ( 101 201 401 ); }
+        verification { field 1e-4; eta 1e-4; sweep 5e-3; }
+        output { field outlet_tau3_field.csv; refinement outlet_tau3_refinement.csv; }
+    }
+    {
+        name       inlet_tau2;
+        type       thielePellet;
+        catalyst   pdSphere5mmTau2;
+        species    nitrobenzene;
+        T          573.15 K;
+        P          300 kPa;
+        rateConstant 209.043;   // 1/s per pellet volume: as inlet_tau3, tau 2
+        diffusion { medium gas; counterDiffusing H2; }
+        nodes      401;
+        refinement { nodes ( 101 201 401 ); }
+        verification { field 1e-4; eta 1e-4; sweep 5e-3; }
+        output { field inlet_tau2_field.csv; refinement inlet_tau2_refinement.csv; }
+    }
+    {
+        name       inlet_tau5;
+        type       thielePellet;
+        catalyst   pdSphere5mmTau5;
+        species    nitrobenzene;
+        T          573.15 K;
+        P          300 kPa;
+        rateConstant 209.043;   // 1/s per pellet volume: as inlet_tau3, tau 5
+        diffusion { medium gas; counterDiffusing H2; }
+        nodes      401;
+        refinement { nodes ( 101 201 401 ); }
+        verification { field 1e-4; eta 1e-4; sweep 5e-3; }
+        output { field inlet_tau5_field.csv; refinement inlet_tau5_refinement.csv; }
+    }
+);

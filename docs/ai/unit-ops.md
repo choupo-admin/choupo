@@ -1769,6 +1769,7 @@ neutral or positive in surface tension (no Marangoni correction).  The published
 paper's Table 2 is in-sample.  Catalogue (random): `PallRing-metal-50`, `PallRing-metal-25`,
 `PallRing-plastic-50`, `PallRing-plastic-25`, `Raschig-ceramic-25`.  Example:
 `ratebased05_billetSchultes_pall25_c6c7`.  Theory Guide: sec:billetSchultes.
+**`model Onda;`** (Onda, Takeuchi & Okumoto, J Chem Eng Japan 1 (1968) 56; `model rateBased;` ONLY) gives `a_w`, `k_L`, `k_G` of a RANDOM packing from its Eqs (1)-(3); needs `nominalSize` and `criticalSurfaceTension` (Bravo & Fair 1982 p. 163) under `correlations { Onda { } }` of the record, and takes hydraulics from Billet-Schultes on the same record (refused by name without its six constants).  `k_G` constant 2.00 below 15 mm, else 5.23, announced.  Stated scatter +-20 % (k_L), +-30 % (k_G); Table 1 check worst -34.7 % (fit-consistency, `check_onda`).  Same bed as ratebased05: HETP 0.3495 m against 0.4659 m (wetted fraction 0.856 against 0.348).  Example `ratebased06_onda_pall25_c6c7`, props `onda01_table1_liquids`.  Theory Guide: sec:packing-onda.
 
 **The packing as a record** (`packing { record <name>; model ...; diameter; height;
 [installed { <field> <v>; source "..."; }] [borrowed { <field> { from <record>;

@@ -1,0 +1,34 @@
+
+/*  pdSphere5mmTau5 -- a 5 mm Pd/alumina sphere, tortuosity 5.0.  EVERY NUMBER BELOW IS A DECLARED CHOICE.
+    Klemm et al., Chem. Eng. Sci. 56 (2001) 1347, p. 1348, gives only the size of
+    the industrial pellet (about 5 mm); NEITHER paper (Amon 1999, Klemm 2001) gives
+    porosity, tortuosity, pore size or particle density.  So:
+      radius       2.5 mm   from Klemm's 5 mm (the one number the papers give)
+      rho_particle 1300     CHOICE: apparent density of a gamma-alumina pellet
+      epsilon_p    0.45     CHOICE: typical intraparticle porosity of such a support
+      tau          5.0       CHOICE: conventional range 2-7; case sweeps 2, 3, 5
+      pore radius  100 nm   CHOICE, not a record field: it sets only the Knudsen
+                            check done by hand in the README (the engine's route is
+                            the BULK diffusivity alone and says so).
+    The palladium may be an eggshell (not stated): uniform activity is assumed.   */
+kind catalyst;
+catalyst
+{
+    name         pdSphere5mmTau5;
+    type         "gamma-alumina supported Pd, 5 mm sphere (declared choices)";
+    geometry     sphere;
+    radius       2.5 mm;
+    rho_particle 1300;
+    rho_bulk      780;
+    epsilon_p    0.45;
+    tau          5.0;
+}
+reviewStatus  interim;
+provenance
+{
+    identity
+    {
+        origin teachingSurrogate;
+        method "Declared choices (radius from Klemm et al. 2001 p. 1348; porosity, tortuosity, particle density chosen, no primary).  D_eff = (epsilon_p/tau) D_molecular moves with 1/tau: eta scales as sqrt(D_eff).  Do not quote.";
+    }
+}

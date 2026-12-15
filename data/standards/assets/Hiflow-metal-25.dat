@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -----------------------*\
+  PACKING: Hiflow ring, metal, 25 mm
+
+  WHAT THIS RECORD IS.  The nominal geometry and the six constants of one
+  packing under the Billet & Schultes correlation, for a column's
+  `packing { record Hiflow-metal-25; model BilletSchultes; ... }` (kind packing, read by
+  src/unitOperations/distillation/PackingRecord.cpp; Theory Guide
+  sec:packing-record and sec:billetSchultes).
+
+  EVERY VALUE, AND WHERE IT WAS READ (primary read 2026-12-15 on the page
+  image of p. 501, and the text layer agrees): Billet & Schultes, Trans IChemE 77
+  Part A (1999) 498-504, Table 2a, row "Hiflow-ring, Metal, size 25 (N = 40790 1/m3)":
+  a 202.9 m2/m3, void fraction 0.962,
+  C_S 2.918, C_Fl 2.177, C_h 0.799, C_P,0 0.689, C_L 1.641, C_V 0.402.
+
+  IN-SAMPLE.  The authors fitted the six constants to their own database
+  (over 3500 points, 70 packings, p. 498): every number here is a value of
+  that fit, so this packing cannot be a held-out test of the law.
+
+  WHAT IT SERVES.  `model BilletSchultes;` only (hydraulics and mass transfer).  Not Onda (no nominal size or critical surface
+  tension is stated) and not Rocha-Bravo-Fair or Delft.
+\*-----------------------------------------------------------------*/
+
+name              Hiflow-metal-25;
+kind              packing;
+arrangement       random;
+
+specificArea      202.9;          // m2/m3 (Table 2a)
+voidFraction      0.962;          // (Table 2a)
+
+correlations
+{
+    BilletSchultes
+    {
+        CS   2.918;     // loading point (Table 2a)
+        CFl  2.177;     // flooding point
+        Ch   0.799;     // hydraulic area, holdup
+        CP0  0.689;     // dry pressure drop
+        CL   1.641;     // liquid film
+        CV   0.402;     // gas film
+    }
+}
+
+provenance
+{
+    source  "R. Billet, M. Schultes, Prediction of mass transfer columns with dumped and arranged packings: updated summary of the calculation method of Billet and Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2a, p. 501, row Hiflow-ring, Metal, size 25 (N = 40790 1/m3)";
+    specificArea  { origin literature; method "Table 2a (p. 501), a"; }
+    voidFraction  { origin literature; method "Table 2a (p. 501), eps"; }
+    BilletSchultes { origin literature; method "Table 2a (p. 501), columns C_S, C_Fl, C_h, C_P,0, C_L, C_V of the row"; }
+}

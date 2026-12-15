@@ -994,6 +994,50 @@ THE DISTILLATE RATE IS HIS, 5.88 kmol/h, and that matters here in a way it did n
 \end{tutgolden}
 
 \clearpage
+\tutentry{anilineDewatering01\_decanter}{tutorials/steady/distillation/anilineDewatering01\_decanter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny flash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (preheat01) at (2.9,-0.0) {\textbf{preheat01}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dewater) at (5.8,-0.0) {\textbf{dewater}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (decanter01) -- (preheat01) node[midway, above, font=\tiny] {organic};
+  \draw[->] (preheat01) -- (dewater) node[midway, above, font=\tiny] {organicHot};
+  \draw[->] ($(decanter01.east)+(0,0.00)$) -- ($(decanter01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wasteWater};
+  \draw[->] ($(dewater.east)+(0,-0.17)$) -- ($(dewater.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {columnAqueous};
+  \draw[->] ($(dewater.east)+(0,0.17)$) -- ($(dewater.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {anilineDry};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aniline plant, separator and dewatering column: LL split at 40 C, feed preheated to 379 K, a 12-stage full-MESH stripper with an overhead decanter on the aniline-water heteroazeotrope; dry aniline at 486 ppm water. See README.}
+\begin{tutnarrative}
+separator and dewatering column of the aniline plant (C723 slice A4). See README.md.
+
+\end{tutnarrative}
+\tutreadme{Item C723, slice A4. The condensed reactor effluent (aniline 134.2, water 268.4, nitrobenzene 0.0134 kmol/h) is split at 40 C (decanter01, the same split as tutorials/steady/flash/anilineDecanter01\_ll); the organic layer (173.57 kmol/h, x\_water 0.2372) is preheated to 379 K (preheat01, just below its 379.98 K bubble point) and dewatered in a 12-stage column (dewater, model fullMESH, 1 atm, feed on stage 2) whose overhead -- the aniline-water heteroazeotrope, about 94 \% water -- is condensed and settled at 40 C: the water layer is drawn, the whole organic layer returns, warmed to 377 K.}
+\tutreadme{The column is a STRIPPER: the liquid fed near the top is the product side, water leaves overhead at the heteroazeotrope, dry aniline at the bottom. The decanter returns the whole organic layer, so the reflux is a RESULT (R = 0.0784) and the one specification is the water-layer draw distillateRate. The draw is fixed by the WATER BALANCE, not chosen freely: the draw's layer is fixed by the tie line at 40 C (x\_water 0.99205), so D\_max = 41.1747 / 0.99205 = 41.506 kmol/h (the bottoms dry to zero water); every draw above it is infeasible. The product specification (water <= 500 ppm by mass in aniline; Ullmann's Encyclopedia, "Aniline", p. 470) gives D = 41.16 kmol/h at the limit; the case declares 41.17 kmol/h. A 1 \% change in D moves the bottoms water by about 120 \%: the draw is hypersensitive, as in any decanter column.}
+\tutreadme{The stripping profile is PINCHED at the feed: stages 2-8 carry the feed's composition (x\_water 0.240). With the draw fixed by the balance the purity does not depend on the stage count; fewer stages would serve.}
+\tutreadme{1. Feed preheated to 379 K. With the organic layer fed at 40 C the subcooled feed condenses the water-rich vapour on the feed stage; the full MESH converges (7 iterations) but stage 2's liquid (x\_water 0.376 at 371.65 K) is unstable as ONE liquid (tm < 0) and the run is refused by name. With liquidPhases two the engine does not initialise the split stages (open engine item). Preheating against the hot bottoms is the plant's practice; here it is a phaseChanger with its duty printed. 2. Organic return warmed to 377 K. Returned at the decanter's 313.15 K, the full MESH stalls at \textasciitilde{} 3e-3 (largest residual on a stripping stage's energy row) from every start (the constant-molal-overflow seed, the thermodynamic profile, a declared converged profile); at 350 K and above it converges in 5-7 iterations, at 330 K it stalls. The return is 3 \% of the column's liquid; warming it costs 9.8 kW. Open engine item.}
+\tutreadme{Mass 100.000 \%, elements 0.0000 \% off, plant first law residual 0.0000 kW; the reboiler duty is verified by its own envelope. The decanter's LL split (the separator and the column's decanter) carries no heat of demixing: the liquid enthalpy has no excess term coherent with UNIQUAC, so the separator's duty is printed UNAVAILABLE. OPEN ENERGY ITEM: H\textasciicircum{}E of the pair in the liquid enthalpy.}
+\tutreadme{UNIQUAC, the case's own aniline-water record (fitted by the engine in tutorials/props/compare/aniline01\_water\_lle, fit-consistency only; its heteroazeotrope 372.25 K, y\_aniline 0.042, not yet held against a measurement). Nitrobenzene pairs declared ideal (ppm level). The aniline Antoine line is fitted above 420.7 K; the top stages (377-382 K) read it CONTINUED in ln P vs 1/T, announced in the run: the top of the column rests on an extrapolated vapour pressure. The column's summary line prints the "Distillate" at the top stage's T and vapour composition (379.69 K, x\_aniline 0.0628); the drawn stream is the water layer at 313.15 K (x\_aniline 0.00795), as the stream table and columnAqueous say.}
+\begin{tutgolden}
+\goldrow{stream}{anilineDry}{F}{0.0367765457395}
+\goldrow{stream}{anilineDry}{T}{455.215739595}
+\goldrow{stream}{columnAqueous}{F}{0.0114361111111}
+\goldrow{stream}{columnAqueous}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.111837055556}
+\goldrow{stream}{feed}{T}{313.15}
+\goldrow{stream}{organic}{F}{0.0482126568506}
+\goldrow{stream}{organic}{T}{313.15}
+\goldrow{stream}{organicHot}{F}{0.0482126568506}
+\goldrow{stream}{organicHot}{T}{379}
+\goldrow{stream}{wasteWater}{F}{0.063624398705}
+\goldrow{stream}{wasteWater}{T}{313.15}
+\goldrow{stream}{boilup}{F}{0.0220089101223}
+\goldrow{stream}{boilup}{T}{455.215739595}
+\goldmore{106}
+\end{tutgolden}
+
+\clearpage
 \tutentry{c3splitter01\_propylene\_propane}{tutorials/steady/distillation/c3splitter01\_propylene\_propane}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3450,6 +3494,44 @@ INPUTS: column diameter and height, the top pressure and the F-factor are chosen
 \goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.03416915699}
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.347940824921}
 \goldrow{kpi}{column}{alpha\_mean}{1.83806261475}
+\goldmore{41}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ratebased06\_onda\_pall25\_c6c7}{tutorials/steady/distillation/ratebased06\_onda\_pall25\_c6c7}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Rate-based packed bed at total reflux on a RANDOM packing: 25 mm metal Pall rings, cyclohexane / n-heptane at 1 atm, Onda (1968) wetted area and film coefficients with Billet-Schultes hydraulics; golden only, no measurement behind it}
+\begin{tutnarrative}
+THE SAME BED AS ratebased05 WITH ONDA'S FILMS: 25 mm metal Pall rings at total reflux, solved as rate-based segments; the wetted area, k\_L and k\_G of Onda, Takeuchi \& Okumoto, J. Chem. Eng. Japan 1 (1968) 56 (`model Onda;`; DEV.md C715 S1b; Theory Guide sec:packing-onda), the hydraulics of Billet \& Schultes (1999).
+
+WHAT THIS CASE IS. ratebased05 with one word changed: the cyclohexane / n-heptane pair, 1 atm at the top, a 0.5 m column with 3 m of packing, the boil-up declared as an F-factor. Onda gives no pressure drop, holdup or flooding point, so those are Billet-Schultes' on the same record PallRing-metal-25 (the run says so); the record adds Onda's nominal size (25 mm) and the critical surface tension of steel (0.075 N/m, Bravo \& Fair 1982; Onda 1968 names it and does not tabulate it).
+
+WHAT IT IS NOT. A VALIDATION: the golden pins what the engine prints. The law is held to Onda's own Table 1 by bin/curate/check\_onda.py. Compare its HETP with ratebased05's: two published correlations, one bed, and no measurement to say which is right.
+
+THE TWO HETPs, same bed, same properties, run 2026-12-15: ratebased05 (Billet-Schultes) 0.4659 m; this case (Onda) 0.3495 m, 25 \% shorter. Onda's wetted area is 0.856 of the packing's a\_t here; Billet-Schultes' 0.348. The gap between the two published laws is the size of the model error the golden does NOT measure.
+
+INPUTS: as ratebased05. MEASURED: nothing. ESTIMATED: every transport property of the package. FITTED: nothing.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{kpi}{column}{HETP}{0.34949395603}
+\goldrow{kpi}{column}{HETP\_halfSegments}{0.349307982331}
+\goldrow{kpi}{column}{P\_bottom\_bar}{0.505444261758}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-107.513017288}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{107.513017288}
+\goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{107.513017288}
+\goldrow{kpi}{column}{TI\_minus\_TV\_maxAbs}{1.58468667796}
+\goldrow{kpi}{column}{TL\_minus\_TI\_maxAbs}{0.175513502689}
+\goldrow{kpi}{column}{T\_bottom}{340.01976399}
+\goldrow{kpi}{column}{T\_top}{332.284295572}
+\goldrow{kpi}{column}{V\_boilup}{0.00332322751842}
+\goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.03384515692}
+\goldrow{kpi}{column}{aeOverAp\_mean}{0.855508553124}
+\goldrow{kpi}{column}{alpha\_mean}{1.83840892709}
 \goldmore{41}
 \end{tutgolden}
 
@@ -6276,6 +6358,48 @@ Contract: docs/design/aqueous-analysis-inlet-scope.md (slice A2). Compare: analy
 \goldrow{stream}{feed}{T}{313.15}
 \goldrow{stream}{liquid}{T}{313.15}
 \goldmore{1}
+\end{tutgolden}
+
+\clearpage
+\tutentry{anilineDecanter01\_ll}{tutorials/steady/flash/anilineDecanter01\_ll}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny flash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {organic};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {wasteWater};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aniline plant separator: liquid-liquid split of aniline + water (+ ppm nitrobenzene) at 40 C, UNIQUAC pair fitted by the engine; aniline lost to the water layer. See README.}
+\begin{tutnarrative}
+the liquid-liquid separator of the aniline plant (item C723, slice A4): the condensed reactor effluent, aniline and water in the 1:2 ratio the hydrogenation makes them (C6H5NO2 + 3 H2 $\to$ C6H5NH2 + 2 H2O) plus the unconverted nitrobenzene, settled at 40 C and 1 atm into an aniline-rich (organic) and a water-rich (aqueous) layer.
+
+THERMODYNAMICS: UNIQUAC, the aniline-water pair the case carries in constant/parameters/UNIQUAC/aniline-water.dat (fitted by the engine to the evaluated mutual-solubility curve of Goral et al. 2012 in tutorials/props/compare/aniline01\_water\_lle; fit-consistency, no independent anchor). The nitrobenzene pairs are DECLARED ideal (constant/ thermoPhysPropDict, `approximations`): nitrobenzene is at ppm level.
+
+WHAT IS OPEN: the flash is isothermal and the LL split carries no duty -- the run prints the split's duty UNAVAILABLE and names it; the energy item is in README.md. No hydrogen: the gas separator is another slice.
+
+\end{tutnarrative}
+\tutreadme{The condensed reactor effluent of the aniline plant (item C723) settles at 40 C and 1 atm into two liquids. Feed (0/feed): aniline 134.2, water 268.4, nitrobenzene 0.0134 kmol/h -- aniline and water in the 1:2 ratio of C6H5NO2 + 3 H2 $\to$ C6H5NH2 + 2 H2O at 99.99 \% conversion. No hydrogen: the gas separator is another slice.}
+\tutreadme{Aniline lost to the water layer: 1.822 kmol/h, 1.36 \% of the feed's aniline (229.05 x 0.007953), 3.98 \% by mass of the water layer -- the reason a plant strips or extracts this water before discharge. The organic layer carries the water the column downstream must remove. Stability: the tangent-plane test on the feed finds tm = -0.193 (two liquids), and the equal-activity Newton closes to 1e-14.}
+\tutreadme{UNIQUAC; the aniline-water pair is the case's own record constant/parameters/UNIQUAC/aniline-water.dat, fitted by the engine to the evaluated mutual-solubility curve of Goral et al. 2012 (tutorials/props/compare/aniline01\_water\_lle): FIT-CONSISTENCY ONLY, no independent anchor. The nitrobenzene pairs are DECLARED ideal (approximations in constant/thermoPhysPropDict; ppm level). The aniline vapour pressure is an Antoine line fitted above 420.7 K; at 313 K it is continued and announced -- it does not enter the LL split.}
+\tutreadme{Mass and element closures: 100.000 \% and 0.0000 \% off (gated). The energy of the split is OPEN: the run prints [duty] LL split: duty UNAVAILABLE -- the liquid enthalpy carries no excess-of-mixing term coherent with the activity model, so a heat of demixing would be a non-conclusion and is not published. OPEN ENERGY ITEM: the excess enthalpy H\textasciicircum{}E = -R T\textasciicircum{}2 d(G\textasciicircum{}E/RT)/dT of the UNIQUAC pair in the liquid enthalpy (it would give the decanter's duty at 40 C).}
+\tutreadme{The case is sealed (constant/propertyManifest, bin/choupo-import --pin).}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.111837055556}
+\goldrow{stream}{feed}{T}{313.15}
+\goldrow{stream}{organic}{F}{0.0482126568506}
+\goldrow{stream}{organic}{T}{313.15}
+\goldrow{stream}{wasteWater}{F}{0.063624398705}
+\goldrow{stream}{wasteWater}{T}{313.15}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0482126568506}
+\goldrow{kpi}{decanter01}{F\_beta}{0.063624398705}
+\goldrow{kpi}{decanter01}{F\_in}{0.111837055556}
+\goldrow{kpi}{decanter01}{P}{101325}
+\goldrow{kpi}{decanter01}{T}{313.15}
+\goldrow{kpi}{decanter01}{betaFraction}{0.568902662797}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-19906.826844}
+\goldmore{3}
 \end{tutgolden}
 
 \clearpage
@@ -14944,6 +15068,112 @@ THE MARGINS ARE IN THE README, NOT IN THE ENGINE. A level-1 margin is arithmetic
 \goldrow{stream}{outCombustion}{F}{0.000833333333333}
 \goldrow{stream}{outCombustion}{T}{298.15}
 \goldmore{93}
+\end{tutgolden}
+
+\clearpage
+\tutentry{anilineRate01\_amon\_klemm}{tutorials/steady/reactors/anilineRate01\_amon\_klemm}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r1p710p1) at (0.0,-0.0) {\textbf{r\_1p7\_10p1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r1p720p2) at (0.0,-1.7) {\textbf{r\_1p7\_20p2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r1p740p4) at (0.0,-3.4) {\textbf{r\_1p7\_40p4}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r3p410p1) at (0.0,-5.1) {\textbf{r\_3p4\_10p1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r3p420p2) at (0.0,-6.8) {\textbf{r\_3p4\_20p2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r3p440p4) at (0.0,-8.5) {\textbf{r\_3p4\_40p4}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r6p810p1) at (0.0,-10.2) {\textbf{r\_6p8\_10p1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r6p820p2) at (0.0,-11.9) {\textbf{r\_6p8\_20p2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r6p840p4) at (0.0,-13.6) {\textbf{r\_6p8\_40p4}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(r1p710p1.west)+(-1.05,0.00)$) -- ($(r1p710p1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_1p7\_10p1};
+  \draw[->] ($(r1p720p2.west)+(-1.05,0.00)$) -- ($(r1p720p2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_1p7\_20p2};
+  \draw[->] ($(r1p740p4.west)+(-1.05,0.00)$) -- ($(r1p740p4.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_1p7\_40p4};
+  \draw[->] ($(r3p410p1.west)+(-1.05,0.00)$) -- ($(r3p410p1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_3p4\_10p1};
+  \draw[->] ($(r3p420p2.west)+(-1.05,0.00)$) -- ($(r3p420p2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_3p4\_20p2};
+  \draw[->] ($(r3p440p4.west)+(-1.05,0.00)$) -- ($(r3p440p4.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_3p4\_40p4};
+  \draw[->] ($(r6p810p1.west)+(-1.05,0.00)$) -- ($(r6p810p1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_6p8\_10p1};
+  \draw[->] ($(r6p820p2.west)+(-1.05,0.00)$) -- ($(r6p820p2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_6p8\_20p2};
+  \draw[->] ($(r6p840p4.west)+(-1.05,0.00)$) -- ($(r6p840p4.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_6p8\_40p4};
+  \draw[->] ($(r1p710p1.east)+(0,0.00)$) -- ($(r1p710p1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_1p7\_10p1};
+  \draw[->] ($(r1p720p2.east)+(0,0.00)$) -- ($(r1p720p2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_1p7\_20p2};
+  \draw[->] ($(r1p740p4.east)+(0,0.00)$) -- ($(r1p740p4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_1p7\_40p4};
+  \draw[->] ($(r3p410p1.east)+(0,0.00)$) -- ($(r3p410p1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_3p4\_10p1};
+  \draw[->] ($(r3p420p2.east)+(0,0.00)$) -- ($(r3p420p2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_3p4\_20p2};
+  \draw[->] ($(r3p440p4.east)+(0,0.00)$) -- ($(r3p440p4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_3p4\_40p4};
+  \draw[->] ($(r6p810p1.east)+(0,0.00)$) -- ($(r6p810p1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_6p8\_10p1};
+  \draw[->] ($(r6p820p2.east)+(0,0.00)$) -- ($(r6p820p2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_6p8\_20p2};
+  \draw[->] ($(r6p840p4.east)+(0,0.00)$) -- ($(r6p840p4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_6p8\_40p4};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Amon et al. nitrobenzene hydrogenation rate law (Pd/alumina) against nine integral runs}
+\begin{tutnarrative}
+Nine isothermal plug-flow reactors, one per inlet state of Amon et al. (1999) Figs. 7/8. See the case header.
+
+\end{tutnarrative}
+\tutreadme{Gas-phase nitrobenzene + 3 H2 $\to$ aniline + 2 H2O on Pd/alumina, the law of Amon et al., Chem. Eng. Process. 38 (1999) 395, Eq. 7 and Table 1 (the same numbers in Klemm et al., Chem. Eng. Sci. 56 (2001) 1347, Eq. 1 and Table 1), integrated in nine isothermal plug-flow reactors (pfr, 548.15 K, 101.325 kPa, 0.15 g of catalyst: V\_R 1.5e-7 m3 x catalystLoading 1000 kg/m3) against the nine integral runs of the paper's Figs. 7/8.}
+\tutreadme{Taken as printed, r = k K\_NB K\_H2 p\_NB p\_H2\textasciicircum{}0.5 / (1 + K\_NB p\_NB + K\_H2 p\_H2\textasciicircum{}0.5)\textasciicircum{}2 with k = 1.86e-4 exp(-10 kJ/mol / RT) under-predicts Figs. 7/8 by a factor of 270 to 500. Read with the printed k as the LUMPED constant k K\_NB K\_H2 (unit kmol kg-1 s-1 kPa-1.5), the numerator carries no K\_NB K\_H2 and the law reproduces the figures with the printed numbers and NO rescale. This is Choupo's reading of a printed table, tested by the nine rows below.}
+\tutreadme{$\ast$ Flow: 1095 ml/min metered at 298.15 K and 101.325 kPa = 2.685425e-03 kmol/h, nitrogen the balance. The paper does not say at which temperature the 1095 ml/min is metered: at 548 K the same comparison needs a multiplier of 0.57 on k; the void fraction of Eq. 6 (eps beside rho) is the second unresolved factor. Together: scale uncertain within a factor of about 1.8. $\ast$ Hydrogen is allowed to deplete: at p\_NB 6.8 / p\_H2 10.1 the feed is at H2:NB = 1.49, below stoichiometric (3), and 79 \% of the hydrogen is used. $\ast$ Validity: T 548-698 K announced (698 K is the end of the paper's range). The inlet pressure plan 1.7-6.8 / 10.1-40.4 kPa is not enforced on LOCAL pressures along the bed, which fall below it by reaction. No pellet, no coking (Klemm Eqs. 6-8); eta = 1 is announced by the run.}
+\tutreadme{dp\_NB = p\_NB,in x X\_NB, the convention of the figures (drop of the nitrobenzene partial pressure). "Read" is Choupo's own reading of the plotted points of Figs. 7/8 (p. 399) on the page image, uncertainty about 0.1 kPa (7 \% at 1.4 kPa, 12 \% at 0.8 kPa).}
+\tutreadme{Deviations -10.2 \% to +6.5 \%. An independent integration at constant total flow gave -10.5 \% / +5.8 \%; the engine keeps the mole change (4 $\to$ 3 per unit extent), and the 3.4 / 10.1 point is 0.7 points above that band, inside the 0.1 kPa reading error.}
+\tutreadme{Not a plant: the intrinsic rate law at 548 K against the integral reactor the authors fitted it on. At 300 kPa and 573 K the same law is an extrapolation in hydrogen pressure. Mass and element balances close to 0.0000 \%.}
+\begin{tutgolden}
+\goldrow{stream}{feed\_1p7\_10p1}{F}{7.45951205556e-07}
+\goldrow{stream}{feed\_1p7\_10p1}{T}{548.15}
+\goldrow{stream}{feed\_1p7\_20p2}{F}{7.45951233333e-07}
+\goldrow{stream}{feed\_1p7\_20p2}{T}{548.15}
+\goldrow{stream}{feed\_1p7\_40p4}{F}{7.45951177778e-07}
+\goldrow{stream}{feed\_1p7\_40p4}{T}{548.15}
+\goldrow{stream}{feed\_3p4\_10p1}{F}{7.45951272222e-07}
+\goldrow{stream}{feed\_3p4\_10p1}{T}{548.15}
+\goldrow{stream}{feed\_3p4\_20p2}{F}{7.459513e-07}
+\goldrow{stream}{feed\_3p4\_20p2}{T}{548.15}
+\goldrow{stream}{feed\_3p4\_40p4}{F}{7.45951244444e-07}
+\goldrow{stream}{feed\_3p4\_40p4}{T}{548.15}
+\goldrow{stream}{feed\_6p8\_10p1}{F}{7.45951416667e-07}
+\goldrow{stream}{feed\_6p8\_10p1}{T}{548.15}
+\goldmore{225}
+\end{tutgolden}
+
+\clearpage
+\tutentry{anilineReactor01\_adiabatic\_pd}{tutorials/steady/reactors/anilineReactor01\_adiabatic\_pd}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed120) at (0.0,-0.0) {\textbf{bed120}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed200) at (0.0,-1.7) {\textbf{bed200}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed120eta1) at (0.0,-3.4) {\textbf{bed120\_eta1}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(bed120.west)+(-1.05,0.00)$) -- ($(bed120.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed120};
+  \draw[->] ($(bed200.west)+(-1.05,0.00)$) -- ($(bed200.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed200};
+  \draw[->] ($(bed120eta1.west)+(-1.05,0.00)$) -- ($(bed120eta1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed120\_eta1};
+  \draw[->] ($(bed120.east)+(0,0.00)$) -- ($(bed120.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out120};
+  \draw[->] ($(bed200.east)+(0,0.00)$) -- ($(bed200.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out200};
+  \draw[->] ($(bed120eta1.east)+(0,0.00)$) -- ($(bed120eta1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out120\_eta1};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic nitrobenzene hydrogenation bed with the 5 mm pellet effectiveness factor in the rate law}
+\begin{tutnarrative}
+Adiabatic nitrobenzene hydrogenation beds: H2:NB 120 and 200 with the pellet factor, and H2:NB 120 at eta = 1 (comparison). See the case header.
+
+\end{tutnarrative}
+\tutreadme{Adiabatic pfr with Ergun on the Amon/Klemm law of anilineRate01\_amon\_klemm, the rate multiplied by the first-order sphere effectiveness factor written in its definitions (constant/reactions): eta = (1/phi)(coth 3 phi - 1/(3 phi)), phi = (R\_p/3) sqrt(k\_v/D\_eff), k\_v at the LOCAL T and p[H2], D\_eff = 5.612606e-06 m2/s x (T/573.15)\textasciicircum{}1.75 -- the value of tutorials/props/kinetics/anilinePellet01\_effectiveness (inlet\_tau3), which names the pellet choices (porosity 0.45, tortuosity 3, particle density 1300 kg/m3: declared, not in the papers; uniform Pd assumed).}
+\tutreadme{Feed 10 kmol/h nitrobenzene, 300 C, 300 kPa, H2:NB 120 and 200 (the third unit is the 120 bed at eta = 1). Bed 1.5 m diameter, 5 mm particles, voidage 0.4, bulk density 780 kg/m3 (declared); volumes sized for X >= 99.99 \%.}
+\tutreadme{WHSV of bed120: 1231 kg NB/h / 1404 kg = 0.88 kg/kg/h. The pellet costs a factor 6.0 in catalyst at 120 (1404 against 234 kg; the factor is 1/eta\_effective, eta 0.18 at the inlet). eta at the bed inlet: rate\_in 0.05415 (pellet) / 0.29468 (eta = 1) kmol/kg/h = 0.1837 = the bench's closed form 0.18374 at the same state (one number, one home). Both outlets stay below Ullmann's 460 C ceiling (427 C at 120, 378 C at 200).}
+\tutreadme{DeltaH\_r(298 K, ideal gas) = 2(-241.826) + 87.1 - 67.5 = -464.05 kJ/mol (dHf\_298 of water, aniline, nitrobenzene records). Per 10 kmol/h: 4.64e6 kJ/h = 1289 kW. The unit's Q = 0 (second-route gap 2.5e-7 kW), so dT = 1289 kW / (sum F cp) = 127.1 K for 1210 kmol/h: the implied mean cp is 30.2 J/mol/K, in line with hydrogen-rich gas (H2 29-30).}
+\tutreadme{$\ast$ [pellet] ... NO pellet is resolved ... eta = 1: the engine applies no effectiveness factor of its own (PFR.cpp:1069-1073); the correction is the formula's, in definitions. Left standing deliberately. $\ast$ T 698.0 K is above the law's 548-698 K window (outlet 700.27 K, 2 K above): extrapolated and ANNOUNCED. 300 kPa is also outside the fitted pressures. $\ast$ eta is a LOWER estimate (uniform Pd); with Knudsen diffusion in a 100 nm pore the bench gives 0.113 instead of 0.184, which would make the bed larger by about 60 \%. The pellet is isothermal (Prater check in the bench case's README) and hydrogen's gradient is neglected.}
+\tutreadme{Closures (every run): mass 100.000 \%, worst element 0.0000 \%, energy verified by a second route in all three units.}
+\begin{tutgolden}
+\goldrow{stream}{feed120}{F}{0.336111111111}
+\goldrow{stream}{feed120}{T}{573.15}
+\goldrow{stream}{feed120\_eta1}{F}{0.336111111111}
+\goldrow{stream}{feed120\_eta1}{T}{573.15}
+\goldrow{stream}{feed200}{F}{0.558333333333}
+\goldrow{stream}{feed200}{T}{573.15}
+\goldrow{stream}{out120}{F}{0.333333475853}
+\goldrow{stream}{out120}{T}{700.27321827}
+\goldrow{stream}{out120\_eta1}{F}{0.333333459642}
+\goldrow{stream}{out120\_eta1}{T}{700.273961172}
+\goldrow{stream}{out200}{F}{0.555555807914}
+\goldrow{stream}{out200}{T}{651.105979845}
+\goldrow{kpi}{bed120}{A\_bed\_m2}{1.76714586764}
+\goldrow{kpi}{bed120}{D\_bed\_declared\_m}{1.5}
+\goldmore{110}
 \end{tutgolden}
 
 \clearpage

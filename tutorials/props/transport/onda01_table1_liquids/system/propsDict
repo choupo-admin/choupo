@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        ccl4_298K;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { carbonTetrachloride 1.0;  CO2 0.0; } }
+        thermo      { transport { interface { surfaceTension { model BrockBird; } } } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_CO2_in_carbonTetrachloride );
+    }
+    {
+        name        methanol_293K;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 1 bar;  composition { methanol 1.0;  CO2 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_CO2_in_methanol );
+    }
+);
