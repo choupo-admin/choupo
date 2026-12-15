@@ -49,6 +49,7 @@ License
 */
 
 #include "core/Types.H"
+#include "result/LawDecisions.H"
 
 #include <filesystem>
 #include <map>
@@ -57,26 +58,6 @@ License
 
 namespace Choupo {
 namespace reporting {
-
-struct LawDecision
-{
-    std::string law;       // mass | elements | energy | secondLaw | exergy
-    std::string verdict;   // the words above
-    std::string severity;  // GROSS | ALARM
-    std::string value;     // the number the decision read, as printed
-    std::string band;      // the band it was held to
-    std::string scope;     // what it was judged over
-    std::string reason;    // NAME of a reason (NOT_JUDGED, NOT_APPLICABLE, PARTIAL ...)
-    std::string detail;    // one sentence
-    std::string ref;       // laws/summary.csv#<law>
-    std::string binary;    // choupoSolve | choupoBatch | DynamicDriver
-    int nHolds = -1, nViolates = -1, nNotJudged = -1;  // per-unit counts, -1 = none
-};
-
-//  The decision registry of THIS run (latest stamp of a law wins).
-void recordLawDecision(LawDecision d);
-void clearLawDecisions();
-const std::map<std::string, LawDecision>& lawDecisions();
 
 //  An energy residual that is a pinned open debt reads KNOWN_OPEN, not a fresh
 //  violation: the list is etc/knownOpenEnergyClosure.txt (CHOUPO_HOME), the
@@ -90,9 +71,6 @@ bool energyClosureKnownOpen(const std::filesystem::path& caseDir);
 void writeLawVerdicts(const std::filesystem::path& lawsDir,
                       const std::string& reasonIfMissing = "NO_REPORT",
                       int verbosity = 2);
-
-//  The registry as a JSON array (the result's `verdicts`), "[]" when empty.
-std::string lawVerdictsJson();
 
 //  CSV helper shared with the ledger: the header every summary.csv carries.
 const char* lawSummaryHeader();
