@@ -1202,9 +1202,15 @@ std::vector<std::string> SpeciationSolver::setSolventComponents(const std::strin
     return Dictionary::fromFile(sp.string())->lookupWordList("solvents");
 }
 
+double SpeciationSolver::oxygenOfSpecies(const std::string& species)
+{
+    return oxygenOf(species);
+}
+
 void SpeciationSolver::setSolventDensity(const std::string& solvent,
                                          std::function<double(double)> rho)
 {
+    solventDensity_[solvent] = rho;
     activity_->setSolventDensity(solvent, std::move(rho));
 }
 
