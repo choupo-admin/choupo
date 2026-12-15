@@ -2,9 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/packedAbsorber.schema.json",
   "title": "packedAbsorber operation",
-  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal, dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
+  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal by default, or `energy adiabatic` (bed energy solved: gas, liquid and interface temperatures per cell, solvent transfer, heat of absorption emerging from the interface enthalpies); dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
   "type": "object",
   "properties": {
+    "energy": {
+      "type": "string",
+      "enum": [
+        "isothermal",
+        "adiabatic"
+      ],
+      "title": "Energy",
+      "description": "`isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solves its own energy (three temperatures per cell, the solvent crossing the gas film); needs a carrier gas, an ideal activity model and the vapour and liquid thermal-conductivity models; refused with `limit dilute`."
+    },
     "packing": {
       "type": "object",
       "title": "Packed bed",
