@@ -92,7 +92,7 @@ transport
 
     interface
     {
-        surfaceTension { model BrockBird; }     // sigma(T) of the solvent
+        surfaceTension { model StoredCorrelation; }   // acetone's own record law (C730): Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling p. 12.3, p. 12.8), and water in the feed would be +49 % on it
     }
 }
 
