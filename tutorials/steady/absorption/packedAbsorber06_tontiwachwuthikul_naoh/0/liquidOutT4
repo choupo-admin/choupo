@@ -1,0 +1,12 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+
+componentMolarFlows
+{
+    water    5.89264 kmol/h;
+    NaOH     0.0424115 kmol/h;
+    CO2      0.020946 kmol/h;
+}
+
+phase           liquid;
+T               294.65 K;
+P               103150 Pa;
