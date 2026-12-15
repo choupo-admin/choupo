@@ -222,6 +222,7 @@ const TABLE: Record<string, UnitSpec> = {
 
   // molar heat capacity → J/(mol.K)  (mirrors src/core/Units.cpp)
   "J/(mol.K)": { factor: 1.0, affine: false },
+  "J/mol/K": { factor: 1.0, affine: false },
   "J/(kmol.K)": { factor: 1.0e-3, affine: false },
   "kJ/(kmol.K)": { factor: 1.0, affine: false },
   "cal/mol/K": { factor: 4.184, affine: false },
