@@ -62,11 +62,14 @@ All from PDFs in `~/Choupo-Literature`:
 * AIChE Bubble-Tray Manual sieve-tray transfer units, SI, Treybal 3ed p. 183
   Eqs 6.61-6.64; clear liquid Treybal Eq 6.38 (p. 172); point efficiency Eqs
   6.51-6.52; eddy diffusion along the liquid path Eqs 6.57-6.59.  Treybal's
-  Illustration 6.4 is reproduced by the equations as printed (N_tG 0.956, N_tL
-  4.70, D_E 0.0101, E_MG 0.716) -- which is how the printed q/Z (Z = length of
-  travel) was checked.  Perry 9ed Eq 13-77 (p. 13-38) prints Q_L/W with W the
-  weir length: an OPEN discrepancy (~20 % in that term on this tray), recorded,
-  not resolved, and not chosen by comparison with data.
+  Illustration 6.4 uses the printed q/Z (Z = length of travel: N_tG 0.956, D_E
+  0.0101).  Perry 9ed Eq 13-77 (p. 13-38) prints Q_L/W with W the weir length,
+  and its worked example (Klemola's tray) gives its printed N_V 2.45 only with
+  W = 4.744 m (twice the mean weir; per travel length 9.0); Klemola & Ilme
+  p. 4581 use the weir length.  DECIDED (C735): the engine uses Perry's
+  q/l_w in N_tG and in sqrt(D_E) (Perry prints no D_E; Treybal 6.63 keeps its
+  form with the same rate); h_L (6.38) and theta_L keep Treybal's z.  Treybal's
+  Illustration 6.4 is therefore not reproduced in N_tG / D_E.
 * Entrainment: Colburn (Perry 9ed Eq 14-98) with Fair's 1996 median psi
   (Eq 14-99) at the tray's approach to flood from the existing Fair/Lygeros
   rating.
@@ -132,15 +135,15 @@ the engine's own hydraulics put it at 102 % of flood (Fs 2.305: 99.5 %).
 ### 34 kPa, 14 % tray: overall tray efficiency vs F-factor (trayEfficiency01_yanagi14)
 | Fs | measured E_o % | predicted E_o % | error (pts) | flood approach | source |
 |---|---|---|---|---|---|
-| 1.007 | 63.3 | 77.6 | +14.3 | 0.43 | Fig. 12, digitised |
-| 1.440 | 71.1 | 74.0 | +2.9 | 0.62 | Fig. 12, digitised |
-| 1.472 | 70.8 | 73.8 | +3.0 | 0.63 | Table III run 628 |
-| 1.825 | 74.3 | 69.6 | -4.7 | 0.78 | Fig. 12, digitised |
-| 2.030 | 67.5 | 65.4 | -2.1 | 0.87 | Fig. 12, digitised |
-| 2.305 | 41.3 | 48.0 | +6.7 | 0.99 | Fig. 12, digitised (run by hand) |
-| 2.356 | 41.1 | 34.8 | -6.3 | 1.02 | Table III run 625, the flooding run (run by hand) |
+| 1.007 | 63.3 | 74.9 | +11.6 | 0.43 | Fig. 12, digitised |
+| 1.440 | 71.1 | 70.1 | -1.0 | 0.62 | Fig. 12, digitised |
+| 1.472 | 70.8 | 69.7 | -1.1 | 0.63 | Table III run 628 |
+| 1.825 | 74.3 | 64.7 | -9.6 | 0.78 | Fig. 12, digitised |
+| 2.030 | 67.5 | 60.3 | -7.2 | 0.87 | Fig. 12, digitised |
+| 2.305 | 41.3 | 44.2 | +2.9 | 0.99 | Fig. 12, digitised (run by hand) |
+| 2.356 | 41.1 | 32.3 | -8.8 | 1.02 | Table III run 625, the flooding run (run by hand) |
 
-max |error| 14.3 pts, mean error +2.0 pts, mean |error| 5.7 pts over 7 points
+max |error| 11.6 pts, mean error -1.9 pts, mean |error| 6.0 pts over 7 points
 (the first version of this record quoted +2.7 / 5.4 over the five points inside
 the sweep and set the two highest loads aside as "out of sweep"; the engine
 runs both).
@@ -148,41 +151,41 @@ runs both).
 ### 34 kPa, 8 % tray (trayEfficiency02_yanagi08)
 | Fs | measured E_o % | predicted E_o % | error (pts) | flood approach | source |
 |---|---|---|---|---|---|
-| 0.477 | 48.5 | 81.3 | +32.8 | 0.23 | Fig. 12, digitised |
-| 0.706 | 68.1 | 79.8 | +11.7 | 0.33 | Fig. 12, digitised |
-| 1.047 | 73.5 | 77.3 | +3.8 | 0.49 | Fig. 12, digitised |
-| 1.430 | 81.8 | 73.9 | -7.9 | 0.68 | Fig. 12, digitised |
-| 1.840 | 78.8 | 66.9 | -11.9 | 0.87 | Fig. 12, digitised |
-| 1.970 | 73.5 | 61.4 | -12.1 | 0.93 | Fig. 12, digitised |
-| 2.100 | 66.6 | 48.1 | -18.5 | 1.00 | Fig. 12, digitised |
+| 0.477 | 48.5 | 80.0 | +31.5 | 0.23 | Fig. 12, digitised |
+| 0.706 | 68.1 | 77.9 | +9.8 | 0.33 | Fig. 12, digitised |
+| 1.047 | 73.5 | 74.4 | +0.9 | 0.49 | Fig. 12, digitised |
+| 1.430 | 81.8 | 69.9 | -11.9 | 0.68 | Fig. 12, digitised |
+| 1.840 | 78.8 | 62.3 | -16.5 | 0.87 | Fig. 12, digitised |
+| 1.970 | 73.5 | 57.0 | -16.5 | 0.93 | Fig. 12, digitised |
+| 2.100 | 66.6 | 43.2 | -23.4 | 1.00 | Fig. 12, digitised |
 | 2.160 | 52.6 | MODEL MISS: refuses (psi >= 1; limit Fs 2.150) | - | - | Fig. 12, digitised |
 
-max |error| 32.8 pts, mean error -0.3 pts, mean |error| 14.1 pts over 7 points.
+max |error| 31.5 pts, mean error -3.7 pts, mean |error| 15.8 pts over 7 points.
 
 ### 165 kPa, 14 % tray (trayEfficiency03_yanagi14_165kPa)
 | Fs | measured E_o % | predicted E_o % | error (pts) | flood approach | source |
 |---|---|---|---|---|---|
 | 0.260 | 29.4 | below sweep | - | - | Fig. 12, digitised |
-| 0.533 | 51.3 | 93.0 | +41.7 | 0.27 | Fig. 12, digitised |
-| 0.814 | 72.9 | 94.5 | +21.6 | 0.42 | Fig. 12, digitised |
-| 1.053 | 82.7 | 95.3 | +12.6 | 0.54 | Fig. 12, digitised |
-| 1.528 | 84.3 | 94.1 | +9.8 | 0.79 | Fig. 12, digitised |
+| 0.533 | 51.3 | 90.1 | +38.8 | 0.27 | Fig. 12, digitised |
+| 0.814 | 72.9 | 90.2 | +17.3 | 0.42 | Fig. 12, digitised |
+| 1.053 | 82.7 | 90.0 | +7.3 | 0.54 | Fig. 12, digitised |
+| 1.528 | 84.3 | 87.5 | +3.2 | 0.79 | Fig. 12, digitised |
 | 2.123 | 84.6 | MODEL MISS: refuses (psi >= 1; limit Fs 1.967) | - | - | Fig. 12, digitised |
 | 2.362 | 74.6 | MODEL MISS: refuses (psi >= 1; limit Fs 1.967) | - | - | Fig. 12, digitised |
 | 2.649 | 58.0 | MODEL MISS: refuses (psi >= 1; limit Fs 1.967) | - | - | Fig. 12, digitised |
 
-max |error| 41.7 pts, mean error +21.4 pts over 4 points.
+max |error| 38.8 pts, mean error +16.7 pts over 4 points.
 
 ### 165 kPa, 8 % tray (trayEfficiency04_yanagi08_165kPa)
 | Fs | measured E_o % | predicted E_o % | error (pts) | flood approach | source |
 |---|---|---|---|---|---|
-| 0.525 | 75.2 | 93.0 | +17.8 | 0.30 | Fig. 12, digitised |
-| 0.734 | 79.4 | 94.1 | +14.7 | 0.42 | Fig. 12, digitised |
-| 1.007 | 84.8 | 95.0 | +10.2 | 0.57 | Fig. 12, digitised |
-| 1.496 | 93.6 | 91.6 | -2.0 | 0.85 | Fig. 12, digitised |
+| 0.525 | 75.2 | 90.2 | +15.0 | 0.30 | Fig. 12, digitised |
+| 0.734 | 79.4 | 90.2 | +10.8 | 0.42 | Fig. 12, digitised |
+| 1.007 | 84.8 | 90.0 | +5.2 | 0.57 | Fig. 12, digitised |
+| 1.496 | 93.6 | 85.2 | -8.4 | 0.85 | Fig. 12, digitised |
 | 1.934-2.416 | 95.6, 91.9, 90.2, 64.5 | MODEL MISS (4 points): refuses (psi >= 1; limit Fs 1.779), 9 / 24 / 29 / 36 % beyond it | - | - | Fig. 12, digitised |
 
-max |error| 17.8 pts, mean error +10.2 pts over 4 points.
+max |error| 15.0 pts, mean error +5.6 pts over 4 points.
 
 ### The open-area prediction: 14 % -> 8 % at equal F-factor, nothing refitted
 | P | Fs | measured E_o(8 %) - E_o(14 %), pts | predicted, pts |
@@ -190,12 +193,12 @@ max |error| 17.8 pts, mean error +10.2 pts over 4 points.
 | 34 kPa | 1.2 | +10.0 | -0.1 |
 | 34 kPa | 1.4 | +10.8 | -0.2 |
 | 34 kPa | 1.6 | +8.1 | -0.6 |
-| 34 kPa | 1.8 | +5.0 | -1.8 |
-| 34 kPa | 2.0 | +3.4 | -6.5 |
+| 34 kPa | 1.8 | +5.0 | -1.7 |
+| 34 kPa | 2.0 | +3.4 | -6.0 |
 | 165 kPa | 0.6 | +20.3 | +0.0 |
 | 165 kPa | 1.0 | +4.1 | -0.1 |
-| 165 kPa | 1.4 | +8.0 | -1.5 |
-| 165 kPa | 1.6 | +9.7 | -6.3 |
+| 165 kPa | 1.4 | +8.0 | -1.4 |
+| 165 kPa | 1.6 | +9.7 | -5.8 |
 | 165 kPa | 1.8-2.0 | +10.6, +10.1 | beyond the model's flood |
 
 **The model gets the SIGN of the open-area effect wrong.**  The AIChE
@@ -271,7 +274,7 @@ the PDFs added): see section 11.
   that fundamental methods give 80-100 % on columns >= 1.2 m where real trays
   run near 60-85 %, which it attributes to under-predicted liquid backmixing.
 * The low-load fall-off (weeping) is not modelled.
-* The Treybal-vs-Perry q/Z vs Q_L/W reading of the AIChE N_G.
+* The Treybal (q/Z) vs Perry (Q_L/W) reading of the AIChE N_G is DECIDED (C735): Perry's, per unit weir length; Treybal's Illustration 6.4 is not reproduced.
 * Pressure profile not fed back into the total-reflux march.
 * `efficiency { model AIChE; }` is implemented only under `model totalReflux;`
   (the Wang-Henke path keeps the declared E_MV).
@@ -320,10 +323,10 @@ each case's sweep -- the points beyond the model's flood have no prediction and 
 misses: 1 at 8 %/34 kPa, 3 at 14 %/165 kPa, 4 at 8 %/165 kPa)
 | tray, P | AIChE | ChanFair | SyedaChuang |
 |---|---|---|---|
-| 14 %, 34 kPa | +2.0 / 14.3 | +17.1 / 22.3 | -6.8 / 12.6 |
-| 8 %, 34 kPa | -0.3 / 32.8 | +8.2 / 18.8 | -12.7 / 17.9 |
-| 14 %, 165 kPa | +21.4 / 41.7 | +29.0 / 36.7 | -10.3 / 17.2 |
-| 8 %, 165 kPa | +10.2 / 17.8 | +18.6 / 24.2 | -19.9 / 26.4 |
+| 14 %, 34 kPa | -1.9 / 11.6 | +17.1 / 22.3 | -6.8 / 12.6 |
+| 8 %, 34 kPa | -3.7 / 31.5 | +8.2 / 18.8 | -12.7 / 17.9 |
+| 14 %, 165 kPa | +16.7 / 38.8 | +29.0 / 36.7 | -10.3 / 17.2 |
+| 8 %, 165 kPa | +5.6 / 15.0 | +18.6 / 24.2 | -19.9 / 26.4 |
 
 ### The open-area effect, 14 % -> 8 % at equal F-factor (pts)
 | P | Fs | measured | AIChE | ChanFair | SyedaChuang |
@@ -331,14 +334,14 @@ misses: 1 at 8 %/34 kPa, 3 at 14 %/165 kPa, 4 at 8 %/165 kPa)
 | 34 kPa | 1.2 | +10.0 | -0.1 | +1.1 | +5.8 |
 | 34 kPa | 1.4 | +10.8 | -0.2 | -0.2 | +6.2 |
 | 34 kPa | 1.6 | +8.1 | -0.6 | -1.0 | +6.2 |
-| 34 kPa | 1.8 | +5.0 | -1.8 | -3.0 | +5.1 |
-| 34 kPa | 2.0 | +3.4 | -6.5 | -10.4 | +0.1 |
+| 34 kPa | 1.8 | +5.0 | -1.7 | -3.0 | +5.1 |
+| 34 kPa | 2.0 | +3.4 | -6.0 | -10.4 | +0.1 |
 | 165 kPa | 0.6 | +20.3 | +0.0 | +3.9 | +2.8 |
 | 165 kPa | 0.8 | +8.9 | -0.0 | +2.9 | +4.2 |
 | 165 kPa | 1.0 | +4.1 | -0.1 | +1.3 | +5.3 |
 | 165 kPa | 1.2 | +5.1 | -0.4 | -0.5 | +5.9 |
-| 165 kPa | 1.4 | +8.0 | -1.5 | -2.0 | +5.7 |
-| 165 kPa | 1.6 | +9.7 | -6.3 | -7.9 | +2.2 |
+| 165 kPa | 1.4 | +8.0 | -1.4 | -2.0 | +5.7 |
+| 165 kPa | 1.6 | +9.7 | -5.8 | -7.9 | +2.2 |
 
 **SyedaChuang predicts the measured SIGN across the range (+2 to +6 pts
 against +3 to +11, smaller in size), ChanFair only at low load (f < ~0.5,

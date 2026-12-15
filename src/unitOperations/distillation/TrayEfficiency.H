@@ -44,9 +44,9 @@ Class
        correlations for sieve trays, SI form, as printed by Treybal, Mass
        Transfer Operations, 3rd ed. (1980), p. 183, Eqs. (6.61)-(6.64):
 
-         N_tG = (0.776 + 4.57 h_w - 0.238 V_a rho_G^0.5 + 104.6 q/Z) / Sc_G^0.5
+         N_tG = (0.776 + 4.57 h_w - 0.238 V_a rho_G^0.5 + 104.6 q/l_w) / Sc_G^0.5
          N_tL = 40000 D_L^0.5 (0.213 V_a rho_G^0.5 + 0.15) theta_L
-         D_E  = (3.93e-3 + 0.0171 V_a + 3.67 q/Z + 0.1800 h_w)^2
+         D_E  = (3.93e-3 + 0.0171 V_a + 3.67 q/l_w + 0.1800 h_w)^2
          theta_L = h_L z Z / q
 
        V_a  vapour velocity on the ACTIVE (bubbling) area [m/s]
@@ -57,16 +57,18 @@ Class
        h_L  clear liquid on the tray, Treybal Eq. (6.38), p. 172:
          h_L = 6.10e-3 + 0.725 h_w - 0.238 h_w V_a rho_G^0.5 + 1.225 q/z
 
-       Treybal's Illustration 6.4 (p. 183-184) is reproduced by these
-       equations as printed (N_tG 0.956, N_tL 4.70, D_E 0.0101 m2/s,
-       theta_L 1.857 s, E_MG 0.716), which is how the reading of the
-       printed q/Z (Z = length of travel) was checked.  NOTE: Perry 9th ed.
-       Eq. (13-77), p. 13-38, prints the same N_V with Q_L/W, W the weir
-       length.  The two readings differ by the ratio of the travel length to
-       the weir length (about 20 % in the q-term on a 1.2 m single-pass
-       tray); this class follows Treybal, whose worked example it
-       reproduces, and the difference is an OPEN uncertainty, not a choice
-       made on any comparison with data.
+       THE LIQUID TERM IS PER UNIT WEIR LENGTH (C735).  Perry 9th ed.
+       Eq. (13-77), p. 13-38, prints N_V with Q_L/W, W the weir length, and
+       its worked example (Klemola & Ilme's two-pass tray) gives the printed
+       N_V = 2.45 only with W = 4.74 m (twice the mean weir; with the travel
+       length 0.967 m it would be 9.0).  Klemola & Ilme 1996, p. 4581, use
+       the weir length.  Treybal prints q/Z in (6.61) and (6.63), Z = length
+       of travel (notation p. 214), and his Illustration 6.4 (N_tG 0.956,
+       D_E 0.0101 m2/s) uses it: the OTHER reading, not followed, so that
+       illustration is not reproduced in N_tG and D_E.  Perry prints no D_E
+       equation; Treybal's (6.63) keeps its form with the same rate q/l_w.
+       h_L (6.38) and theta_L keep Treybal's z, the average flow width
+       (Perry prints neither).
 
     2. Point efficiency, Treybal Eqs. (6.51)-(6.52), p. 180:
          1/N_tOG = 1/N_tG + lambda / N_tL,   lambda = m G / L

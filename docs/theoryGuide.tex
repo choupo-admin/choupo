@@ -46195,17 +46195,25 @@ one), so one $E_{MV}$ per tray is exact.
 The AIChE Bubble-Tray Manual correlations for sieve trays, in the SI form
 printed by Treybal \cite{Treybal1980}, Eqs.~(6.61)--(6.64) and (6.38):
 \begin{align}
-N_G &= \frac{0.776 + 4.57\,h_w - 0.238\,V_a\rho_G^{0.5} + 104.6\,q/Z}{Sc_G^{0.5}},
+N_G &= \frac{0.776 + 4.57\,h_w - 0.238\,V_a\rho_G^{0.5} + 104.6\,q/l_w}{Sc_G^{0.5}},
 &N_L &= 40\,000\,D_L^{0.5}\,(0.213\,V_a\rho_G^{0.5}+0.15)\,t_L, \nonumber\\
-D_E &= \left(3.93\times10^{-3}+0.0171\,V_a+3.67\,q/Z+0.18\,h_w\right)^2,
+D_E &= \left(3.93\times10^{-3}+0.0171\,V_a+3.67\,q/l_w+0.18\,h_w\right)^2,
 &h_L &= 6.1\times10^{-3}+0.725\,h_w-0.238\,h_w V_a\rho_G^{0.5}+1.225\,q/z,
 \label{eq:aiche}
 \end{align}
 with $t_L = h_L z Z/q$, $V_a$ the vapour velocity on the active area, $q$ the
-liquid flow (m$^3$/s), $z$ the average flow width.  Treybal's Illustration
-6.4 is reproduced by these equations as printed.  Perry 9th ed.\ Eq.~(13-77)
-prints $Q_L/W$ (weir length) where Treybal prints $q/Z$ (length of travel); the
-difference is an open uncertainty.  A measured industrial column bears on it: the case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings.  With $q/Z$ (per flow path, the default) the mean gas-phase transfer units are $N_{tG}=5.59$; with $q/W$ (per width) 2.77; Klemola's own AIChE run gives 2.56 and the observed value is 2.22, so the per-width reading is within 8~\% of Klemola and the per-path reading 2.2 times too large.  The liquid-phase $N_{tL}$ (5.54 against 4.20) is not explained.  The default is not changed by this evidence; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
+liquid flow (m$^3$/s), $l_w$ the weir length, $Z$ the length of liquid travel
+and $z$ the average flow width.  The liquid term of $N_G$ and of $D_E$ is the
+rate per unit \emph{weir length}, as Perry 9th ed.\ Eq.~(13-77), p.~13-38,
+prints it ($104.8\,Q_L/W$, $W$ the weir length): its worked example, Klemola
+and Ilme's two-pass tray, gives the printed $N_V=2.45$ only with
+$W=4.744$~m (twice the mean weir), against $9.0$ with the length of travel, and
+Klemola and Ilme themselves use the weir length (for two passes, each pass's
+$q$ over the mean of its weirs).  Treybal prints $q/Z$ (length of travel) in
+Eqs.~(6.61) and (6.63) and uses it in his Illustration~6.4; that is the other
+reading, not followed, so the illustration is not reproduced in $N_G$ and
+$D_E$.  Perry prints no $D_E$ equation, so Treybal's Eq.~(6.63) keeps its form
+with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.59, with the weir length 2.77, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.54 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
 hole area}: open area reaches the efficiency only through the flood approach.
 
 \subsubsection{Chan and Fair (\code{model ChanFair;})}\label{sec:eff-chanfair}
@@ -46271,10 +46279,10 @@ $P$ & $F_s$ & measured & AIChE & ChanFair & SyedaChuang \\
 \hline
 34 kPa & 1.2 & $+10.0$ & $-0.1$ & $+1.1$ & $+5.8$ \\
 34 kPa & 1.6 & $+8.1$ & $-0.6$ & $-1.0$ & $+6.2$ \\
-34 kPa & 2.0 & $+3.4$ & $-6.5$ & $-10.4$ & $+0.1$ \\
+34 kPa & 2.0 & $+3.4$ & $-6.0$ & $-10.4$ & $+0.1$ \\
 165 kPa & 0.8 & $+8.9$ & $-0.0$ & $+2.9$ & $+4.2$ \\
 165 kPa & 1.2 & $+5.1$ & $-0.4$ & $-0.5$ & $+5.9$ \\
-165 kPa & 1.6 & $+9.7$ & $-6.3$ & $-7.9$ & $+2.2$ \\
+165 kPa & 1.6 & $+9.7$ & $-5.8$ & $-7.9$ & $+2.2$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -46282,11 +46290,11 @@ $P$ & $F_s$ & measured & AIChE & ChanFair & SyedaChuang \\
 paper's Fig.~12.)  Only the Syeda--Afacan--Chuang model, which sees the hole
 velocity, gives the measured \emph{sign} across the range --- and it is
 in-sample on these very trays.  AIChE, out of sample, never does.  On the
-absolute level, AIChE is within a mean of $+2.0$ points (mean $|{\rm error}|$ $5.7$,
-maximum $14.3$) at 34~kPa (14\,\%), over seven measured loads including the two
-highest ($F_s=2.305$ and $2.356$, predicted $48.0$ and $34.8$\,\% against $41.3$
+absolute level, AIChE is within a mean of $-1.9$ points (mean $|{\rm error}|$ $6.0$,
+maximum $11.6$) at 34~kPa (14\,\%), over seven measured loads including the two
+highest ($F_s=2.305$ and $2.356$, predicted $44.2$ and $32.3$\,\% against $41.3$
 and $41.1$\,\%; the second is the paper's own flooding run, and the model's
-hydraulics put both at 99.5 and 102\,\% of flood), and $+21$ points high at
+hydraulics put both at 99.5 and 102\,\% of flood), and $+17$ points high at
 165~kPa.  \emph{A measured point the model cannot reach is a miss of the model,
 not a point to set aside}: Fair's entrainment correlation gives $\psi\ge1$ and
 the column refuses beyond $F_s=2.380$ (14\,\%, 34~kPa), $2.150$ (8\,\%, 34~kPa),

@@ -77,14 +77,27 @@ void TrayEfficiency::pointAIChE(const Geometry& g, const State& s, Result& r)
     requirePositiveFinite(r.hL, "the clear liquid height h_L (Treybal 6.38)",
         "the vapour load is beyond the range of the correlation");
     r.thetaL = r.hL * zw * Z / q;
-    r.NG = (0.776 + 4.57 * hw - 0.238 * r.Fa + 104.6 * q / Z) / std::sqrt(s.ScV);
+    // The liquid term of N_tG (6.61) and of sqrt(D_E) (6.63) is the liquid
+    // rate PER UNIT WEIR LENGTH, q/l_w (C735).  Perry 9ed Eq. (13-77),
+    // p. 13-38, prints N_V with 104.8 Q_L/W, W = weir length, and its worked
+    // example (Klemola & Ilme's two-pass tray) gives the printed N_V = 2.45
+    // only with W = 4.744 m, twice the mean weir; with a travel length
+    // Z = 0.967 m it would be 9.0.  Klemola & Ilme 1996, p. 4581, take the
+    // weir length for the AIChE method.  Treybal 3ed p. 183 prints the same
+    // terms as q/Z, Z = length of travel (and his Illustration 6.4 uses it):
+    // the OTHER reading, not followed here.  Perry prints no D_E equation;
+    // Treybal's 6.63 keeps its form with the same weir-length rate as N_tG.
+    // h_L (6.38) and theta_L keep Treybal's z, the average flow width
+    // (Perry prints neither; it sends h_L to Sec. 14).
+    const scalar qw = q / g.weirLength;
+    r.NG = (0.776 + 4.57 * hw - 0.238 * r.Fa + 104.6 * qw) / std::sqrt(s.ScV);
     requirePositiveFinite(r.NG, "N_tG (Treybal 6.61)",
         "the active-area F-factor is beyond the range of the AIChE gas-phase correlation");
     r.NL = 40000.0 * std::sqrt(s.DL) * (0.213 * r.Fa + 0.15) * r.thetaL;
     requirePositiveFinite(r.NL, "N_tL (Treybal 6.62)", "check the liquid diffusivity");
     r.NOG = 1.0 / (1.0 / r.NG + s.lambda / r.NL);
     r.EOG = 1.0 - std::exp(-r.NOG);
-    const scalar sqrtDE = 3.93e-3 + 0.0171 * r.Va + 3.67 * q / Z + 0.1800 * hw;
+    const scalar sqrtDE = 3.93e-3 + 0.0171 * r.Va + 3.67 * qw + 0.1800 * hw;  // per weir length, as N_tG
     r.DE = sqrtDE * sqrtDE;
     r.Pe = Z * Z / (r.DE * r.thetaL);
 }

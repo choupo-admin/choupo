@@ -22,7 +22,7 @@
   THE MODEL.  The stages stay equilibrium stages; each tray's Murphree
   efficiency is computed from its geometry, its own traffic and the transport
   properties of its two phases -- the AIChE Bubble-Tray Manual correlations
-  for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the
+  for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the
   liquid path, and the entrainment loss near flood (Colburn with Fair's median
   entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood
   (Fair / Lygeros, with Perry's open-area correction below 10 %).  The tray
@@ -65,8 +65,8 @@
   and the column refuses), so the two highest measured loads are PREDICTED
   (run by hand, fFactor overridden): Fs 2.305 (Fig. 12, digitised, 41.3 %) and
   Fs 2.356 (Table III run 625, 41.1 %; the paper's own FLOODING run: type A,
-  spray height 610 mm = the tray spacing).  AIChE predicts 48.0 / 34.8 %, i.e.
-  +6.7 / -6.3 points; the model's own hydraulics put these loads at 99.5 % and 102 %
+  spray height 610 mm = the tray spacing).  AIChE predicts both (the
+  errors are tabulated in docs/design/c329-ratebased-first-delivery.md); the model's own hydraulics put these loads at 99.5 % and 102 %
   of flood.  Both are counted in the error statistics of the design record.
 \*---------------------------------------------------------------------------*/
 

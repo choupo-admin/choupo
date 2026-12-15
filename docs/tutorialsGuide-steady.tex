@@ -3946,29 +3946,29 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 14 \% hole-area sieve tray (Table I): 1.2 m column, 610 mm spacing, 12.7 mm holes on 30.2 mm triangular pitch, 1.5 mm plate, outlet weir 50.8 mm x 940 mm, downcomer 0.14 m2, hole area 0.118 m2. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency02\_yanagi08 (8 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.37 mPa s (Table II, 34 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_34kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- Table III runs 628 (F 1.47, E\_o 70.8 \%, dP 0.393 kPa) and 625 (F 2.36, 41.1 \%, 0.858 kPa) -- TABULATED -- and the five 14 \% points at \textasciitilde{}30 kPa of Figure 12 and of Figure 13 (DIGITISED). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
-WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so the open area reaches the efficiency only through the flood approach (entrainment) and the pressure drop. Weeping is not modelled, so the low-load fall-off of the measured efficiency is not predicted. THE TWO HIGHEST MEASURED LOADS ARE NOT SET ASIDE. The sweep stops at Fs 2.3, but the model runs to Fs 2.380 (beyond it Fair's entrainment correlation gives psi >= 1 and the column refuses), so the two highest measured loads are PREDICTED (run by hand, fFactor overridden): Fs 2.305 (Fig. 12, digitised, 41.3 \%) and Fs 2.356 (Table III run 625, 41.1 \%; the paper's own FLOODING run: type A, spray height 610 mm = the tray spacing). AIChE predicts 48.0 / 34.8 \%, i.e. +6.7 / -6.3 points; the model's own hydraulics put these loads at 99.5 \% and 102 \% of flood. Both are counted in the error statistics of the design record.
+WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so the open area reaches the efficiency only through the flood approach (entrainment) and the pressure drop. Weeping is not modelled, so the low-load fall-off of the measured efficiency is not predicted. THE TWO HIGHEST MEASURED LOADS ARE NOT SET ASIDE. The sweep stops at Fs 2.3, but the model runs to Fs 2.380 (beyond it Fair's entrainment correlation gives psi >= 1 and the column refuses), so the two highest measured loads are PREDICTED (run by hand, fFactor overridden): Fs 2.305 (Fig. 12, digitised, 41.3 \%) and Fs 2.356 (Table III run 625, 41.1 \%; the paper's own FLOODING run: type A, spray height 610 mm = the tray spacing). AIChE predicts both (the errors are tabulated in docs/design/c329-ratebased-first-delivery.md); the model's own hydraulics put these loads at 99.5 \% and 102 \% of flood. Both are counted in the error statistics of the design record.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.790600284323}
-\goldrow{kpi}{column}{E\_MV\_max}{0.895948563492}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.784717271544}
-\goldrow{kpi}{column}{E\_MV\_min}{0.742764022887}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.646060816407}
-\goldrow{kpi}{column}{Pe\_mean}{22.4130812152}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00200283256261}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-567.488222754}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{567.488222754}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.758219613551}
+\goldrow{kpi}{column}{E\_MV\_max}{0.854900664659}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.752795945198}
+\goldrow{kpi}{column}{E\_MV\_min}{0.712668078841}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.622324152525}
+\goldrow{kpi}{column}{Pe\_mean}{24.4361171813}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00200428882392}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-567.450181517}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{567.450181517}
 \goldrow{kpi}{column}{T\_bottom}{332.544796542}
-\goldrow{kpi}{column}{T\_reflux}{321.712361478}
-\goldrow{kpi}{column}{T\_top}{321.789768266}
+\goldrow{kpi}{column}{T\_reflux}{321.747233768}
+\goldrow{kpi}{column}{T\_top}{321.837733068}
 \goldrow{kpi}{column}{V\_boilup}{0.0168802390235}
-\goldrow{kpi}{column}{V\_top}{0.0178288853662}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0178235814477}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -3984,7 +3984,7 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 8 \% hole-area sieve tray, the one the paper compares against (Sakata \& Yanagi 1979): IDENTICAL to the 14 \% tray (same column, 12.7 mm holes, weir, downcomers) except the panels -- holes on 38.1 mm pitch, about 8 \% of the bubbling area. ONLY holeAreaFraction and the orifice coefficient that follows from it differ from the 14 \% case. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency01\_yanagi14 (14 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.37 mPa s (Table II, 34 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_34kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- the eight 8 \% points at \textasciitilde{}30 kPa of Figure 12 and the six of Figure 13 (DIGITISED; the 8 \% tray's own tables are in Sakata \& Yanagi 1979, IChemE Symp. Ser. 56, which is not in hand). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
@@ -3992,21 +3992,21 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.797600875592}
-\goldrow{kpi}{column}{E\_MV\_max}{0.904495740825}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.791378213662}
-\goldrow{kpi}{column}{E\_MV\_min}{0.749240919646}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.651165782681}
-\goldrow{kpi}{column}{Pe\_mean}{22.0207883379}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00184851275526}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-523.835282542}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{523.835282542}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.768020316996}
+\goldrow{kpi}{column}{E\_MV\_max}{0.866887031899}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.76223731703}
+\goldrow{kpi}{column}{E\_MV\_min}{0.721778108762}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.629444111884}
+\goldrow{kpi}{column}{Pe\_mean}{23.960599778}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00184967323403}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-523.800167554}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{523.800167554}
 \goldrow{kpi}{column}{T\_bottom}{332.544796542}
-\goldrow{kpi}{column}{T\_reflux}{321.705917061}
-\goldrow{kpi}{column}{T\_top}{321.780804421}
+\goldrow{kpi}{column}{T\_reflux}{321.7361821}
+\goldrow{kpi}{column}{T\_top}{321.822688078}
 \goldrow{kpi}{column}{V\_boilup}{0.0155817590986}
-\goldrow{kpi}{column}{V\_top}{0.0164582770487}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0164539619634}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -4022,7 +4022,7 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 14 \% hole-area sieve tray (Table I): 1.2 m column, 610 mm spacing, 12.7 mm holes on 30.2 mm triangular pitch, 1.5 mm plate, outlet weir 50.8 mm x 940 mm, downcomer 0.14 m2, hole area 0.118 m2. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency04\_yanagi08\_165kPa (8 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.23 mPa s (Table II, 165 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_165kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- the eight 14 \% points at 165 kPa of Figure 12 and the six of Figure 13 (DIGITISED). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
@@ -4030,21 +4030,21 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.960745921348}
-\goldrow{kpi}{column}{E\_MV\_max}{1.08749502988}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.951917466786}
-\goldrow{kpi}{column}{E\_MV\_min}{0.89374360914}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.729402482573}
-\goldrow{kpi}{column}{Pe\_mean}{47.3253943618}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00370037863292}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.913996076393}
+\goldrow{kpi}{column}{E\_MV\_max}{1.02981999974}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.905973881185}
+\goldrow{kpi}{column}{E\_MV\_min}{0.850291800099}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.698933666706}
+\goldrow{kpi}{column}{Pe\_mean}{57.2703114593}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00370504481086}
 \goldrow{kpi}{column}{Q\_condenser\_kW}{-906.011898425}
 \goldrow{kpi}{column}{Q\_reboiler\_kW}{906.011898425}
 \goldrow{kpi}{column}{T\_bottom}{383.05331419}
-\goldrow{kpi}{column}{T\_reflux}{371.367435213}
-\goldrow{kpi}{column}{T\_top}{371.483093099}
+\goldrow{kpi}{column}{T\_reflux}{371.429835126}
+\goldrow{kpi}{column}{T\_top}{371.567301156}
 \goldrow{kpi}{column}{V\_boilup}{0.0292290357746}
-\goldrow{kpi}{column}{V\_top}{0.0307398729056}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0307269761888}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -4060,7 +4060,7 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 8 \% hole-area sieve tray, the one the paper compares against (Sakata \& Yanagi 1979): IDENTICAL to the 14 \% tray (same column, 12.7 mm holes, weir, downcomers) except the panels -- holes on 38.1 mm pitch, about 8 \% of the bubbling area. ONLY holeAreaFraction and the orifice coefficient that follows from it differ from the 14 \% case. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency03\_yanagi14\_165kPa (14 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.23 mPa s (Table II, 165 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_165kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- the eight 8 \% points at 165 kPa of Figure 12 and the six of Figure 13 (DIGITISED; see trayEfficiency02 for where the 8 \% tables are). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
@@ -4068,21 +4068,21 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.957584092923}
-\goldrow{kpi}{column}{E\_MV\_max}{1.08444695035}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.948717297425}
-\goldrow{kpi}{column}{E\_MV\_min}{0.890513088905}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.727439980476}
-\goldrow{kpi}{column}{Pe\_mean}{47.2349330123}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00336424783174}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.914278424313}
+\goldrow{kpi}{column}{E\_MV\_max}{1.03066490776}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.906164922728}
+\goldrow{kpi}{column}{E\_MV\_min}{0.850411755128}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.699145427624}
+\goldrow{kpi}{column}{Pe\_mean}{56.8360953944}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00336820418057}
 \goldrow{kpi}{column}{Q\_condenser\_kW}{-823.647180386}
 \goldrow{kpi}{column}{Q\_reboiler\_kW}{823.647180386}
 \goldrow{kpi}{column}{T\_bottom}{383.05331419}
-\goldrow{kpi}{column}{T\_reflux}{371.371368685}
-\goldrow{kpi}{column}{T\_top}{371.488437183}
+\goldrow{kpi}{column}{T\_reflux}{371.42956343}
+\goldrow{kpi}{column}{T\_top}{371.566927523}
 \goldrow{kpi}{column}{V\_boilup}{0.0265718507042}
-\goldrow{kpi}{column}{V\_top}{0.0279445945615}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0279336666488}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
