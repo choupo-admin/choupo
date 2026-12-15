@@ -41,6 +41,7 @@ License
 #include <map>
 #include <set>
 #include <sstream>
+#include "LawVerdicts.H"
 #include <stdexcept>
 #include <vector>
 
@@ -52,6 +53,12 @@ using reporting::closurePct;
 void MassBalanceReport::run(const DictPtr& /*dict*/, const ReportContext& ctx)
 {
     const auto topo = reporting::readTopology(ctx.flowsheetDict, ctx.result);
+    //  C736 S0: the decision this report ACTED ON, stamped for the one verdict
+    //  writer (LawVerdicts.H); finished after the per-unit loop below.
+    reporting::LawDecision massDec;
+    massDec.law = "mass"; massDec.severity = "GROSS"; massDec.binary = "choupoSolve";
+    massDec.band = "100 +- 0.1 %"; massDec.scope = "process (utility circuits excluded)";
+    massDec.verdict = "NOT_JUDGED"; massDec.reason = "NO_BOUNDARY";
     const auto& comps = ctx.result.componentNames;
     const std::size_t n = comps.size();
 
@@ -280,6 +287,26 @@ void MassBalanceReport::run(const DictPtr& /*dict*/, const ReportContext& ctx)
             //  created 44 % of the mass printed only the element alarm).  The
             //  PROCESS scope -- what the plant processes, utilities
             //  excluded -- against the engine's own band.
+            {
+                std::ostringstream v; v << std::fixed << std::setprecision(4)
+                                        << gm.process_closure_pct << " %";
+                massDec.value = v.str();
+                if (!gm.process_closure_available)
+                {
+                    massDec.verdict = "NOT_APPLICABLE";
+                    massDec.reason  = noBoundary ? "CLOSED_CYCLE" : "NO_PROCESS_BOUNDARY";
+                    massDec.detail  = noBoundary
+                        ? (topo.observedFeeds.empty()
+                           ? "closed cycle; the per-unit balances carry the verification"
+                           : "every feed is a state under observation, not matter being processed")
+                        : "the process scope has no material boundary left";
+                    massDec.value.clear();
+                }
+                else if (std::abs(gm.process_closure_pct - 100.0) > reporting::massBandPct)
+                    massDec.verdict = "VIOLATES", massDec.reason = "";
+                else
+                    massDec.verdict = "HOLDS", massDec.reason = "";
+            }
             if (gm.process_closure_available
                 && std::abs(gm.process_closure_pct - 100.0) > reporting::massBandPct)
                 reporting::balanceAlarm(
@@ -328,6 +355,7 @@ void MassBalanceReport::run(const DictPtr& /*dict*/, const ReportContext& ctx)
             throw std::runtime_error("massBalance: cannot open " + path.string());
         f << "unit,in_kg_per_h,out_kg_per_h,diff_kg_per_h,closure_pct,"
              "byConstruction\n";
+        int unitsOutside = 0; std::string unitsOutsideNames;
         //  `byConstruction` (DEV.md 4c C174): EMPTY unless the unit filled a
         //  term of this balance as its remainder (a membrane's water), then
         //  `verified` | `notVerified` -- reporting/ClosureByConstruction.H.
@@ -382,6 +410,8 @@ void MassBalanceReport::run(const DictPtr& /*dict*/, const ReportContext& ctx)
             //  and stream-file rounding), not a physics judgement.
             if (uin > 0.0 && std::fabs(pct - 100.0) > 0.1)
             {
+                ++unitsOutside;
+                if (unitsOutsideNames.size() < 6) unitsOutsideNames += (unitsOutsideNames.empty() ? "" : " ") + u.name + " (" + std::to_string(pct) + " %)";
                 const std::string msg =
                     "unit '" + u.name + "' does not close on MASS: in "
                     + std::to_string(uin) + " kg/h, out " + std::to_string(uout)
@@ -395,6 +425,14 @@ void MassBalanceReport::run(const DictPtr& /*dict*/, const ReportContext& ctx)
             }
         }
         f.close();
+        if (unitsOutside > 0)
+        {
+            const std::string w = "boundary " + std::string(massDec.verdict == "HOLDS" ? "HOLDS" : massDec.verdict)
+                + "; " + std::to_string(unitsOutside) + " unit(s) outside their 0.1 % band: " + unitsOutsideNames;
+            massDec.detail = w;
+            massDec.nViolates = unitsOutside;
+        }
+        reporting::recordLawDecision(massDec);
         //  CLOSURE BY CONSTRUCTION (C174), said aloud whatever the verbosity.
         reporting::byConstruction::announce(ctx.result, "material", "massBalance");
         if (ctx.verbosity >= 2)
