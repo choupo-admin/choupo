@@ -2346,7 +2346,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             std::cout << "  [decanter] the first Newton did not converge; homotopy of the reflux"
                          " composition from the total condensate to the " << decSpec.word
                       << " layer: " << rungs << " rung(s), " << iters << " Newton iterations, "
-                      << (ok ? "CONVERGED" : "did NOT converge") << "\n";
+                      << (ok ? std::string("CONVERGED")
+                              : "its ladder stopped at s = " + std::to_string(std::max<scalar>(sGood, 0.0))
+                                + " of 1 (the homotopy is a seed, not the verdict: the CMO solve below"
+                                  " decides whether the column converged)") << "\n";
         if (!ok) res.converged = false;
     }
     //  RETRY RUNG 1 (C184 slice 2), the CMO / simultaneous MESH.  Only when the
