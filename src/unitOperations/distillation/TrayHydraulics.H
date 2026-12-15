@@ -181,11 +181,10 @@ public:
         //  9th ed. Eqs. 14-100..14-109, h_d + beta (h_w + h_ow), the aeration
         //  factor beta read from the hole F-factor and the weir load.
         bool   bollesFair    = false;
-        //  C734 S5 / C737 S1.  A VALVE tray is accepted ONLY where the computed tray efficiency
-        //  reads the geometry (`readGeometry(hyd, true)`); the hydraulics have no valve-tray
-        //  correlation and say NOT RATED.  A TWO-PASS SIEVE tray is RATED (C737 S1, Perry p. 14-36,
-        //  Kister 1992 pp. 337-352): per-pass F_LV, each outlet weir and apron carries q/2,
-        //  the downcomer backup pairs the tray above with the tray below.
+        //  C734 S5 / C737 S1-S2.  A MOVING-VALVE tray is rated by Klein (dry head, regime; wet head
+        //  and backup when `aerationFactor` is declared).  A two-pass tray (sieve or valve) is rated
+        //  per pass (C737 S1, Perry p. 14-36, Kister 1992 pp. 337-352): each outlet weir and apron
+        //  carries q/2, the downcomer backup pairs the tray above with the tray below.
         bool   valve         = false;
         int    passes        = 1;
         scalar flowPathPerPass  = 0.0;   // Z per pass, m (passes >= 2)
@@ -212,8 +211,32 @@ public:
         scalar valveMetalDensity = 0.0;    // rho_M, kg/m3
         scalar numberOfValves  = 0.0;      // N; holeAreaFrac is derived from it when declared
         scalar openSlotAreaFrac = 0.0;     // A_SO/A_a (Perry p. 14-27); 0 = not declared
-        bool   notRated() const { return valve; }
+        //  C737 S2b: Klein's aeration factor beta (Perry Fig. 14-38b, UPPER curve), DECLARED, one
+        //  value for the column, no default (the K2 precedent: a chart constant the author reads and
+        //  owns).  0 = not declared: dry head and regime are computed, total dP and downcomer backup
+        //  are NOT COMPUTED.
+        scalar aerationFactor = 0.0;
     };
+
+    //  The Klein keys of a valve tray that the case did not write, ", "-separated ("" = all there):
+    //  what `requireValveRating` would refuse.  A valve tray the case declares for the computed
+    //  efficiency alone (no Klein keys) is not asked to be rated.
+    static std::string valveKeysMissing(const Geometry& g)
+    {
+        std::string m;
+        const auto add = [&](const char* k) { m += (m.empty() ? "" : ", "); m += k; };
+        if (!g.holeDiameterDeclared) add("holeDiameter");
+        if (!(g.valveThickness > 0.0)) add("valveThickness");
+        if (g.valveLegs.empty()) add("valveLegs");
+        if (!(g.valveMetalDensity > 0.0)) add("valveMaterial");
+        if (!g.valveVenturi && !(g.deckThickness > 0.0)) add("deckThickness");
+        if (!(g.numberOfValves > 0.0) && !g.holeAreaFracDeclared) add("numberOfValves");
+        return m;
+    }
+
+    //  Chart units of Klein's F-factor: ft/s (lb/ft3)^0.5 per m/s (kg/m3)^0.5 (3.2808 x 0.062428^0.5).
+    static constexpr scalar fFactorToChart = 0.8197;
+
 
     //  ---- KLEIN'S MOVING-VALVE DRY HEAD (C737 S2a) --------------------------
     //  Perry 9th ed. p. 14-42, Eqs 14-101, 14-104, 14-105 and Table 14-11; the same correlation
@@ -361,6 +384,8 @@ public:
         //  Valve tray (C737 S2a): Klein's regime (0 closed, 1 partly open, 2 fully open), u_h/U_CBP.
         int    valveRegime = -1;         // -1 = not a valve tray
         scalar uOverCBP = 0.0, U_CBP = 0.0, U_OBP = 0.0;
+        scalar F_va = 0.0;               // valve F-factor u_a sqrt(rho_V), u_a on the active area, chart units (Fig. 14-38b)
+        scalar h_wet = 0.0;              // mm liquid, beta (h_w + h_ow), valve tray with `aerationFactor`
         //  Two pass (C737 S1): the two tray kinds (C-S, S-C), the two downcomers, the one that governs.
         scalar h_tCS = 0.0, h_tSC = 0.0, hb_side = 0.0, hb_centre = 0.0, hda_side = 0.0, hda_centre = 0.0;
         scalar tRes_side = 0.0, tRes_centre = 0.0;
@@ -426,6 +451,12 @@ public:
         //  Valve tray (C737 S2a): trays in each Klein regime, and the smallest U_CBP.
         std::size_t valvesClosedStages = 0, valvesPartlyOpenStages = 0, valvesFullyOpenStages = 0;
         scalar      U_CBPmin = 0.0;
+        //  C737 S2b: the wet head ran (`aerationFactor` declared); the trays' F_va range, chart units,
+        //  and how many sit below 0.4 where Klein's beta curve rises steeply.
+        bool        wetComputed = false;
+        scalar      FvaMin = 0.0, FvaMax = 0.0;
+        std::size_t FvaBelow04 = 0;
+        scalar      floodApproachMean = 0.0;   // mean of Fair's approach over the trays (net area)
     };
 
     //  A liquid density as the hydraulics ask for it (see the header): the

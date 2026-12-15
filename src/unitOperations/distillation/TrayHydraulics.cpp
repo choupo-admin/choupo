@@ -195,7 +195,7 @@ TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd)
         const char* sieveOnly[] = { "orificeCoefficient", "K2" };
         const char* valveOnly[] = { "deckThickness", "valveThickness", "valveLegs", "valveOrifice",
                                     "valveMaterial", "valveMetalDensity", "numberOfValves",
-                                    "openSlotAreaFraction" };
+                                    "openSlotAreaFraction", "aerationFactor" };
         if (valveOk)
             for (const char* k : sieveOnly)
                 if (hyd->found(k))
@@ -263,6 +263,10 @@ TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd)
         //  C737 S2a: the moving-valve grammar.  Required keys are asked for by `requireValveRating`.
         geo.deckThickness    = hyd->lookupScalarOrDefault("deckThickness",  0.0);
         geo.valveThickness   = hyd->lookupScalarOrDefault("valveThickness", 0.0);
+        geo.aerationFactor   = hyd->lookupScalarOrDefault("aerationFactor", 0.0);
+        if (hyd->found("aerationFactor") && !(geo.aerationFactor > 0.0 && geo.aerationFactor <= 1.0))
+            throw std::runtime_error("TrayHydraulics: aerationFactor (Klein's beta, Perry Fig. 14-38b upper "
+                "curve) must lie in (0, 1]");
         geo.valveLegs        = hyd->lookupWordOrDefault("valveLegs", "");
         geo.numberOfValves   = hyd->lookupScalarOrDefault("numberOfValves", 0.0);
         geo.openSlotAreaFrac = hyd->lookupScalarOrDefault("openSlotAreaFraction", 0.0);
@@ -605,23 +609,31 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
 
         if (geo.valve)
         {
-            //  C737 S2a: a MOVING-valve tray's dry head is Klein's (Perry 14-101, 14-104, 14-105), in
-            //  three regimes.  The wet head, backup and pressure drop of a valve tray are S2b: this
-            //  stage carries the dry head and the regime only.
+            //  C737 S2a/S2b: a MOVING-valve tray's dry head is Klein's (Perry 14-101, 14-104, 14-105), in
+            //  three regimes; its wet head, backup and stage dP follow below when beta is declared.
             const ValveDry vd = kleinDry(geo, s.rhoV, s.rhoL, s.u_h);
             s.h_d = vd.h_d;  s.valveRegime = vd.regime;  s.uOverCBP = vd.uOverCBP;
             s.U_CBP = vd.U_CBP;  s.U_OBP = vd.U_OBP;
+            s.F_va = (Qv / Aa) * std::sqrt(s.rhoV) * fFactorToChart;   // active-area velocity (Klein's chart basis)
             requireFinite(s.h_d, "the valve dry head h_d", s);
             if (vd.regime == 0)      ++res.valvesClosedStages;
             else if (vd.regime == 1) ++res.valvesPartlyOpenStages;
             else                     ++res.valvesFullyOpenStages;
             if (res.U_CBPmin == 0.0 || vd.U_CBP < res.U_CBPmin) res.U_CBPmin = vd.U_CBP;
+            if (res.FvaMax == 0.0) res.FvaMin = res.FvaMax = s.F_va;
+            res.FvaMin = std::min(res.FvaMin, s.F_va);
+            res.FvaMax = std::max(res.FvaMax, s.F_va);
+            if (s.F_va < 0.4) ++res.FvaBelow04;
             if (s.floodApproach > res.floodApproachMax)
             {
                 res.floodApproachMax = s.floodApproach;
                 res.floodStage       = s.index;
             }
-            continue;
+            res.floodApproachMean += s.floodApproach / static_cast<scalar>(res.stages.size());
+            //  Without `aerationFactor` the wet head, the stage dP and the downcomer backup are NOT
+            //  COMPUTED (never a zero): the dry head and the regime above are the whole answer.
+            if (!(geo.aerationFactor > 0.0)) continue;
+            res.wetComputed = true;
         }
 
         //  The tray's heads over ONE kind of outlet weir `lwK` carrying `mLw` kg/s (the whole liquid
@@ -636,7 +648,18 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
             h.h_r  = 12.5e3 / s.rhoL;
             h.h_t  = s.h_d + hw_mm + h.h_ow + h.h_r;
             h.beta = 0.0;
-            if (geo.bollesFair)
+            if (geo.valve)
+            {
+                //  Perry 9th p. 14-42: h_t = h_d + beta h_ds (14-106), h_ds = h_w + h_ow (14-108, the
+                //  gradient dropped as the text allows), h_ow = 664 (Q/L_w)^(2/3) (14-109), beta DECLARED
+                //  (Klein's curve, Fig. 14-38b).  No residual head: aeration replaces it.
+                const scalar QperLw = (mLw > 0.0) ? mLw / (s.rhoL * lwK) : 0.0;   // m2/s
+                h.h_ow = (QperLw > 0.0) ? 664.0 * std::pow(QperLw, 2.0 / 3.0) : 0.0;
+                h.beta = geo.aerationFactor;
+                h.h_r  = 0.0;
+                h.h_t  = s.h_d + h.beta * (hw_mm + h.h_ow);
+            }
+            else if (geo.bollesFair)
             {
                 //  Perry 9th ed. p. 14-41/42: h_t = h_d + beta h_ds (14-100,
                 //  14-106), h_ds = h_w + h_ow (14-108, gradient dropped as the
@@ -661,6 +684,7 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         {
             const Heads h = heads(mL, lw);
             s.h_ow = h.h_ow;  s.h_r = h.h_r;  s.h_t = h.h_t;  s.beta = h.beta;
+            if (geo.valve) s.h_wet = h.beta * (hw_mm + h.h_ow);
             s.dP   = (s.h_t / 1000.0) * s.rhoL * g_acc;     // Pa
 
             // Downcomer: the liquid backs up until it can push through the apron gap.
@@ -684,6 +708,7 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
             s.h_r  = 0.5 * (hCS.h_r + hSC.h_r);
             s.h_t  = 0.5 * (hCS.h_t + hSC.h_t);
             s.beta = 0.5 * (hCS.beta + hSC.beta);
+            if (geo.valve) s.h_wet = 0.5 * (hCS.beta * (hw_mm + hCS.h_ow) + hSC.beta * (hw_mm + hSC.h_ow));
             s.dP   = (s.h_t / 1000.0) * s.rhoL * g_acc;     // Pa
             //  Apron loss: q/2 under each apron; the clearance area of a downcomer kind is
             //  2 h_ap l (centre: two aprons) or its own area, whichever is smaller (one apron on each
@@ -751,9 +776,10 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
 
     if (geo.valve)
     {
-        //  C737 S2a: the valve tray's DRY HEAD only (the wet head, backup and pressure drop are S2b).
+        //  C737 S2a/S2b: the valve tray's report (dry head, regime, wet head when beta is declared).
         const ValveDry v0 = kleinDry(geo, r.stages.front().rhoV, r.stages.front().rhoL, r.stages.front().u_h);
-        std::cout << "\n  --- Valve-tray dry head (Klein; Perry 9th ed. p. 14-42, Eqs 14-101, 14-104, 14-105) ---\n"
+        std::cout << "\n  --- Tray hydraulics (valve" << (geo.passes > 1 ? ", two-pass" : "")
+                  << "; Klein, Perry 9th ed. p. 14-42, Eqs 14-101, 14-104..14-109) ---\n"
                   << std::fixed << std::setprecision(3)
                   << "  moving " << (geo.valveVenturi ? "venturi" : "sharp-orifice") << " valves"
                   << (geo.valveOrificeDeclared ? "" : " (valveOrifice ASSUMED sharp, Perry p. 14-33)")
@@ -775,7 +801,75 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
                   << (geo.openSlotAreaFrac > 0.0 ? " (the declared open-slot area, A_SO/A_a)"
                        : " (the HOLE-area fraction: not conservative when the open-slot fraction is 0.06-0.10"
                          " and the hole fraction >= 0.10; declare openSlotAreaFraction)") << "\n"
-                  << "  wet head, downcomer backup and pressure drop of a valve tray: not yet rated (next slice)\n";
+                  << "  Fair's flood with F_LV per pass (Perry p. 14-36); no system factor (restriction 1: non-foaming)\n";
+        if (geo.passes > 1)
+        {
+            const Layout lay = layout(geo, r.diameter);
+            std::cout << std::setprecision(3)
+                      << "  TWO PASSES: every outlet weir and apron carries q/2; side weir " << lay.lwSide
+                      << " m, centre weir " << lay.lwCentre << " m, side downcomers (sum of two) " << lay.AdSide
+                      << " m2, centre " << lay.AdCentre << " m2, active " << lay.Aa
+                      << " m2; backup pairs the tray above with the tray below; the stage dP is the MEAN of"
+                         " the two tray kinds, flood and backup the WORSE\n";
+        }
+        std::cout << std::setprecision(2)
+                  << "  F_va (u_a sqrt(rho_V), u_a on the ACTIVE area; chart units ft/s (lb/ft3)^0.5): " << r.FvaMin << " to " << r.FvaMax
+                  << " over " << r.stages.size() << " trays\n";
+        if (!r.wetComputed)
+            std::cout << "  wet head, stage pressure drop and downcomer backup: NOT COMPUTED -- declare `aerationFactor`"
+                         " (Klein's beta, Perry Fig. 14-38b p. 14-43).  Read the UPPER (beta) curve at the F_va range"
+                         " above, NOT the froth-density (phi) curve below it: phi sits near 0.2-0.3 and would halve the"
+                         " wet head.  No pressure-drop or downcomer-backup KPI is published\n";
+        else
+        {
+            std::cout << "  wet head h_t = h_d + beta (h_w + h_ow), beta = " << geo.aerationFactor
+                      << " DECLARED (Klein's UPPER curve, Perry Fig. 14-38b; one value for the column, flat at about"
+                         " 0.68 / 0.61 / 0.57 for F_va 0.5 / 1.0 / 2.5); h_ow = 664 (Q/L_w)^(2/3) (Perry 14-109)\n";
+            if (r.FvaBelow04 > 0)
+                std::cout << "  WARNING: " << r.FvaBelow04 << " tray(s) have F_va below 0.4, where Klein's beta curve"
+                             " rises steeply: one column-wide beta is not safe there; read the beta curve (not the"
+                             " froth-density curve, Perry Fig. 14-38b) at each F_va\n";
+        }
+        std::cout << "  weeping NOT CHECKED (no valve weep correlation).  Reported instead: " << r.valvesClosedStages
+                  << " tray(s) below the closed balance point (u_h <= U_CBP).  Bolles (Perry p. 14-45): in a well-designed"
+                     " valve tray the weep point is below the gas load at which the valves open; a tray above its CBP"
+                     " is clear of weeping only if the tray is well designed in that sense (valve count and weight),"
+                     " which this pass does not check\n"
+                  << "  flood: worst " << std::setprecision(1) << r.floodApproachMax * 100.0 << " % of flood on stage "
+                  << r.floodStage << ", mean " << r.floodApproachMean * 100.0
+                  << " % -- Fair's approach on the NET area (A_T - largest downcomer), the mean over the trays; a"
+                     " published column figure may be a different definition (e.g. a vendor's active-area F-factor"
+                     " approach)\n";
+        if (r.wetComputed)
+            std::cout << std::setprecision(2) << "  column dP = " << r.dPColumn / 1000.0 << " kPa, max downcomer backup "
+                      << std::setprecision(1) << r.backupMax << " mm (limit " << r.stages.front().h_bMax
+                      << " mm = 0.5 (TS + h_w)), " << r.nDcFlood << " tray(s) above it\n";
+        if (r.floodApproachMax >= 1.0)
+            std::cout << "  WARNING: stage " << r.floodStage << " is AT OR ABOVE its flooding velocity\n";
+        if (verbosity >= 3)
+        {
+            std::cout << "\n  stage regime  u_h/U_CBP    h_d    h_wet   F_va   %flood      dP     h_b\n"
+                         "        (0 closed, 1 plateau, 2 open)  (mm)   (mm)                  (Pa)    (mm)\n";
+            for (const auto& s : r.stages)
+            {
+                std::cout << "  " << std::setw(5) << s.index << std::setw(5) << s.valveRegime
+                          << std::setprecision(3) << std::setw(11) << s.uOverCBP
+                          << std::setprecision(1) << std::setw(9) << s.h_d;
+                if (r.wetComputed)
+                    std::cout << std::setw(8) << s.h_wet;
+                else
+                    std::cout << std::setw(8) << "n/c";
+                std::cout << std::setprecision(2) << std::setw(8) << s.F_va
+                          << std::setprecision(1) << std::setw(9) << s.floodApproach * 100.0;
+                if (r.wetComputed)
+                    std::cout << std::setprecision(0) << std::setw(10) << s.dP
+                              << std::setprecision(1) << std::setw(8) << s.h_b;
+                else
+                    std::cout << std::setw(10) << "n/c" << std::setw(8) << "n/c";
+                std::cout << "\n";
+            }
+        }
+        std::cout << "\n";
         return;
     }
 
