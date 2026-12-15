@@ -83,6 +83,6 @@ transport
 
     interface
     {
-        surfaceTension { }
+        surfaceTension { model StoredCorrelation; }   // water's own record law; the solvent alone (dilute liquid)
     }
 }
