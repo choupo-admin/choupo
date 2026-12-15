@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2100,
+  "cases": 2102,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 48
+  "anchored": 49
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24829,6 +24829,23 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/mea01_austgen1989": {
+   "application": "choupoProps",
+   "ops": [
+    "loadedSolvent"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "eNRTL"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/meissner_q_curves": {
    "application": "choupoProps",
    "ops": [
@@ -28278,6 +28295,25 @@
     "distillationColumn"
    ],
    "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "AIChE",
     "fullMESH"
    ],
    "thermo": {
@@ -35887,6 +35923,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
@@ -36156,6 +36193,7 @@
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/column36_glass_pilot",
+    "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -36885,6 +36923,7 @@
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/column36_glass_pilot",
+    "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37558,6 +37597,7 @@
     "tutorials/steady/solids/thickener01_settlingTest_talmageFitch"
    ],
    "total": [
+    "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -38702,6 +38742,7 @@
     "tutorials/steady/thermo/basis01_two_unit_chain"
    ],
    "eNRTL": [
+    "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/steady/crystallisation/crystalliser06_nacl_antisolvent",
     "tutorials/steady/crystallisation/crystalliser07_nacl_antisolvent_cooled",
     "tutorials/steady/crystallisation/crystalliser08_nacl_antisolvent_msmpr",
@@ -40148,6 +40189,7 @@
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/column36_glass_pilot",
+    "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -41554,6 +41596,9 @@
    ],
    "lleTieLines": [
     "tutorials/props/compare/lle01_acetic_mibk_perry"
+   ],
+   "loadedSolvent": [
+    "tutorials/props/electrolyte/mea01_austgen1989"
    ],
    "membraneShortlist": [
     "tutorials/props/membrane/shortlist01_class_to_modules"
