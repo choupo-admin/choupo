@@ -46319,10 +46319,10 @@ $-62$ to $-84\,\%$ (AAD $74.1\,\%$, ten points of Table~2; $a_e$ = 29.1, 38.4,
 50.7, 66.9, 78.7~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243), and
 $k_La$ is below the published fit by $-41$ to $-54\,\%$ (AAD $49.2\,\%$, eight
 points of the fit, evaluated at the 0.03~m/s nitrogen of the measurement; the
-paper's data points themselves are in a figure, not tabulated). Since
-$k_L$ is the square-root film coefficient of the model, the $k_La$ miss is
-the area miss ($a_e/a_p$ 0.12--0.31 against a measured 0.64--0.97) diluted by
-$k_L$. The model is the one the author printed and the numbers are what it
+paper's data points themselves are in a figure, not tabulated). The
+$k_La$ miss is the area miss ($a_e/a_p$ 0.12--0.31 against a measured
+0.64--0.97) partly cancelled by a film coefficient that is too high
+(see the Tsai area below). The model is the one the author printed and the numbers are what it
 returns for water on this packing; the correlation was developed for
 organic distillation systems and this comparison says it does not carry to
 water without correction, which is a finding about the correlation and not a
@@ -46338,6 +46338,48 @@ and nothing else; the record \texttt{Berl-ceramic-13} carries the
 Billet--Schultes constants $C_h$, $C_L$, $C_V$ of the 13~mm ceramic Berl
 saddle (Table~2a) without $C_S$, $C_{Fl}$, $C_{P,0}$, which are blank, so
 \texttt{model BilletSchultes;} and \texttt{model Onda;} refuse it by name.
+\paragraph{The effective area of Tsai et al.\ (2011), a selectable law
+(\texttt{effectiveArea Tsai;}).}\label{sec:packing-tsai}
+Tsai, Seibert, Eldridge and Rochelle (AIChE J.\ 57 (2011) 1173--1184,
+p.~1177, Eqs.~21--23, read on the page image) correlated the effective area
+of nine structured packings measured by CO$_2$/NaOH absorption in water-based
+liquids:
+\begin{align}
+a_e/a_p &= 1.34\Big[\frac{\rho_L}{\sigma}\,g^{1/3}\Big(\frac{Q}{L_p}\Big)^{4/3}\Big]^{0.116}, \tag{21--22}\\
+\frac{Q}{L_p} &= u_{Ls}\,\frac{B\,h}{4S}, \qquad L_p = \frac{4S}{Bh}A, \tag{22--23}
+\end{align}
+with $S$, $B$, $h$ the channel side, base and crimp height of the packing
+(their Fig.~1, Table~2) and $Q/A = u_{Ls}$. The printed fit is
+$\ln(a_e/a_p) = 0.116\ln[We_L Fr_L^{-1/3}] + 0.292$ (Eq.~20a; $1.34 =
+e^{0.292}$), standard error of $\ln a_f$ $0.065$: $\pm13\,\%$ at two standard
+deviations on their data. Printed window: $a_p$ 125--500 m$^2$/m$^3$, liquid
+load 2.5--75 m$^3$/m$^2$h, $\sigma$ 30--72 mN/m, $\mu_L$ 1--15 mPa\,s, gas
+0.6--2.3 m/s (gas velocity and viscosity are not in the law); they state that
+air--water at high pressure would need an effective gravity, which is not
+included. Nothing bounds $a_e/a_p$ by one: the law returns 1.01 for Mellapak
+250Y at 60 m/h, which is inside its printed scatter and is reported as is.
+The engine offers it inside the Rocha--Bravo--Fair block of a structured
+packing as \texttt{effectiveArea Tsai;} (default \texttt{RochaBravoFair});
+the packing then reads $S$, $B$ and $h$ in place of the surface and $F_{SE}$.
+This is a \emph{combination}, not a published model: $k_L$, $k_G$, the
+holdup and the pressure drop remain Rocha--Bravo--Fair's, because Tsai et
+al.\ correlated an area only; it exists so that the area can be changed and
+the film coefficients judged separately.
+Result on the Valenz points (same gate): $a_e$ 171.5, 191.0, 212.6, 236.6,
+251.9~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243: AAD
+$7.5\,\%$ (ten points, maximum $+21\,\%$ at 60~m/h and $u_G = 0.5$), against
+$74.1\,\%$ for the Rocha area. With that area $k_La$ is \emph{above} the
+published fit at every load, by $+309\,\%$ at 2.5~m/h to $+29\,\%$ at
+100~m/h (AAD $125.9\,\%$, against $49.2\,\%$): the film coefficient of
+Eq.~9 is two to four times the measured $k_La/a_e$ at low load
+($1.3\times10^{-4}$ against $3.9\times10^{-5}$~m/s at 5~m/h), and the
+$-49\,\%$ of the Rocha model was an area error cancelling a film error.
+Independence: Tsai's regression contains Mellapak 250Y data from his own rig
+and Valenz et al.\ measured the same packing in another rig and method, so
+Valenz is independent of the correlation's data but not of the packing;
+the $a_e$ result is a check of the law on a second laboratory, not a blind
+prediction, and the $k_La$ result is a statement about $k_L$ alone.
+
 Validity of the comparison: the
 measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
 effective area was measured below the loading point only. Source: Valenz

@@ -65,6 +65,15 @@ Class
     (the paper's Eq 13 prints Re_L with 4d; the area relations use the Re_L
     of part 1, U_Ls S rho_L/mu_L, which is the group Eq 10 copies from Eq 25.)
 
+    OPTIONAL EFFECTIVE-AREA LAW -- Tsai, Seibert, Eldridge & Rochelle, AIChE J.
+    57 (2011) 1173-1184, p. 1177, Eqs (21)-(23), `effectiveArea Tsai;`:
+        a_e/a_p = 1.34 [ (rho_L/sigma) g^(1/3) (Q/L_p)^(4/3) ]^0.116        (21, 22)
+        Q/L_p   = U_Ls B h/(4 S)    (L_p = 4 S A/(B h), Q/A = U_Ls)         (22, 23)
+    fitted to CO2/NaOH areas of nine packings (a_p 125-500 m2/m3, liquid load
+    2.5-75 m3/m2 h, sigma 30-72 mN/m, mu_L 1-15 mPa s, gas 0.6-2.3 m/s; two
+    standard deviations 13 %, p. 1177 and Fig. 2).  k_L, k_G and the
+    hydraulics stay Rocha-Bravo-Fair's: a COMBINATION, not a published model.
+
     THE PACKING'S ONLY DECLARED NUMBERS are the specific area a_p, the void
     fraction eps, the corrugation angle th and side S, and for a sheet
     packing F_SE: the model has no fitted per-packing constant (part 1, p.
@@ -91,6 +100,9 @@ public:
         bool   gauze   = true;    // area by Eq 14 (gauze) or Eq 10 (sheet metal)
         scalar FSE     = 0.0;     // sheet metal only
         scalar CE      = 0.9;
+        bool   tsaiArea = false;  // area by Tsai et al. 2011 Eq 21 (needs S, B, h) instead of Eq 14 / 10
+        scalar B       = 0.0;     // corrugation base, m (Tsai area only)
+        scalar h       = 0.0;     // crimp height, m (Tsai area only)
         scalar dPflood = 1025.0;  // Pa/m
     };
 

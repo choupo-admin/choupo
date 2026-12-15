@@ -515,6 +515,13 @@
         "surfaceEnhancement": {
           "type": "number"
         },
+        "effectiveArea": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Tsai"
+          ]
+        },
         "lightKey": {
           "type": "string"
         },

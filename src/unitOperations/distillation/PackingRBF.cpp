@@ -127,8 +127,18 @@ PackingRBF::Result PackingRBF::evaluate(const Geometry& g, const State& s)
     r.kG = 0.054 * (s.DG / S) * std::pow((Uge + ULe) * s.rhoG * S / s.muG, 0.8)
          * std::pow(s.muG / (s.DG * s.rhoG), 0.33);
     r.kL = 2.0 * std::sqrt(s.DL * g.CE * ULe / (constant::pi * S));
-    const scalar beta = g.gauze ? 1.0 - 1.203 * std::pow(FrL, 0.111)
-                                : g.FSE * areaGroup;
+    scalar beta;
+    if (g.tsaiArea)
+    {
+        //  Tsai et al. 2011 Eqs (21)-(23), p. 1177: Q/L_p = U_Ls B h/(4 S).
+        requirePositive(g.B, "the corrugation base B (Tsai area)");
+        requirePositive(g.h, "the corrugation height h (Tsai area)");
+        const scalar QLp = s.ULs * g.B * g.h / (4.0 * S);
+        const scalar group = (s.rhoL / s.sigma) * std::cbrt(g_acc) * std::pow(QLp, 4.0 / 3.0);
+        beta = 1.34 * std::pow(group, 0.116);
+    }
+    else
+        beta = g.gauze ? 1.0 - 1.203 * std::pow(FrL, 0.111) : g.FSE * areaGroup;
     requirePositive(beta, "the effective-area ratio a_e/a_p");
     r.ae = beta * g.ap;
     r.HG = s.UGs / (r.kG * r.ae);

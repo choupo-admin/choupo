@@ -17,6 +17,12 @@ area or a kLa that silently turns right without the pins being re-read.
   - a_e: 10 points, Table 2 at uG 0.5 and 1.0 m/s (the model's a_e does not depend on the gas).
   - kLa: 8 points of the fit of Table 1 (the paper's data points are in its Figure, not tabulated), said as such;
     the model is evaluated at the 0.03 m/s of the measurement.
+  - C715 S4c: the area of Tsai, Seibert, Eldridge & Rochelle 2011 (AIChE J. 57, 1173, Eq 21, p. 1177) with
+    Rocha-Bravo-Fair's k_L (`effectiveArea Tsai;`) is held to the same points: a_e AAD 7.5 % (Tsai's own
+    fit is 13 % at two sigma), but k_L a is then 125.9 % ABOVE the fit at every B (+29 % at 100 m/h, +309 %
+    at 2.5): the Rocha film coefficient is 2-4 times high on this packing and its -49 % kLa was the area
+    error cancelling it.  Tsai's fit includes Mellapak 250Y data from his own rig: Valenz is independent
+    of the correlation's regression only in the rig, not in the packing.
   - Billet-Schultes: Table 2b of the 1999 paper leaves C_L and C_V blank for Mellapak 250Y (page image, read
     2026-12-15): no record can carry them (data/standards/assets/Mellapak-250Y.dat).
   - Delft: no element height h_pe is printed for the packing in Tsai 2011 or Rocha 1996.
@@ -38,6 +44,7 @@ BS = [2.5, 5.0, 10.0, 20.0, 40.0, 60.0, 80.0, 100.0]
 # Table 2 of Valenz 2011 (0.63 m sampling inside the bed): B, a at uG 0.5, a at uG 1.0 (1/m)
 # pinned AAD (percent) of the engine against the measurements, with its band (percentage points)
 PIN_AAD_A, PIN_AAD_KLA, BAND = 74.1, 49.2, 1.0
+PIN_AAD_A_TSAI, PIN_AAD_KLA_TSAI = 7.5, 125.9   # Tsai 2011 eq 21 area (C715 S4c)
 TABLE2 = [(5, 177, 160), (10, 177, 187), (20, 191, 209), (40, 216, 220), (60, 208, 243)]
 
 
@@ -85,17 +92,23 @@ def main():
                             "-o", str(exe)], capture_output=True, text=True, timeout=600)
         if r.returncode != 0:
             return gatekit.verdict(NAME, ["test/packing_anchor.cpp did not compile: " + r.stderr[-400:]], "")
-        res = {}
-        for uG, bl in ((0.5, [b for b, _, _ in TABLE2]), (1.0, [b for b, _, _ in TABLE2]), (0.03, BS)):
-            r = subprocess.run([str(exe), repr(w["rho"]), repr(w["mu"]), repr(w["sig"]), repr(w["D"]), repr(uG)]
-                               + [repr(float(b)) for b in bl], capture_output=True, text=True, timeout=60)
-            if "PACKING_ANCHOR_OK" not in r.stdout:
-                failures.append("Rocha-Bravo-Fair failed at uG %g: %s" % (uG, r.stderr[-300:]))
+        for tag, flag, pin_a, pin_k, title in (
+                ("RBF", [], PIN_AAD_A, PIN_AAD_KLA,
+                 "Rocha-Bravo-Fair (Rocha 1996 eq 10-12)"),
+                ("Tsai", ["--tsai"], PIN_AAD_A_TSAI, PIN_AAD_KLA_TSAI,
+                 "Tsai 2011 eq 21 area with Rocha-Bravo-Fair k_L (effectiveArea Tsai)")):
+            res = {}
+            for uG, bl in ((0.5, [b for b, _, _ in TABLE2]), (1.0, [b for b, _, _ in TABLE2]), (0.03, BS)):
+                r = subprocess.run([str(exe)] + flag + [repr(w["rho"]), repr(w["mu"]), repr(w["sig"]), repr(w["D"]), repr(uG)]
+                                   + [repr(float(b)) for b in bl], capture_output=True, text=True, timeout=60)
+                if "PACKING_ANCHOR_OK" not in r.stdout:
+                    failures.append("%s failed at uG %g: %s" % (tag, uG, r.stderr[-300:]))
+                    continue
+                res[uG] = {float(m.group(1)): (float(m.group(2)), float(m.group(3))) for m in re.finditer(
+                    r"^B (\S+) ae (\S+) kL \S+ kLa (\S+) flooded 0$", r.stdout, re.M)}
+            if len(res) < 3:
                 continue
-            res[uG] = {float(m.group(1)): (float(m.group(2)), float(m.group(3))) for m in re.finditer(
-                r"^B (\S+) ae (\S+) kL \S+ kLa (\S+) flooded 0$", r.stdout, re.M)}
-        if not failures:
-            lines.append("Rocha-Bravo-Fair (Rocha 1996 eq 10-12), deviation (model - measured)/measured, percent:")
+            lines.append("%s, deviation (model - measured)/measured, percent:" % title)
             da = []
             lines.append("  effective area a_e, Table 2 (0.63 m):   B  uG   model  measured  dev")
             for uG, col in ((0.5, 1), (1.0, 2)):
@@ -115,10 +128,19 @@ def main():
             aad_a = sum(abs(x) for x in da) / len(da)
             aad_k = sum(abs(x) for x in dk) / len(dk)
             lines.append("  AAD a_e %.1f %% (%d points), AAD k_L a %.1f %% (%d points)" % (aad_a, len(da), aad_k, len(dk)))
-            for nm, v, pin in (("a_e", aad_a, PIN_AAD_A), ("k_L a", aad_k, PIN_AAD_KLA)):
+            for nm, v, pin in (("a_e", aad_a, pin_a), ("k_L a", aad_k, pin_k)):
                 if abs(v - pin) > BAND:
-                    failures.append("AAD of %s is %.1f %%, pinned %.1f %% (+-%.1f): the model or its inputs "
-                                    "moved; re-read the deviation before re-pinning" % (nm, v, pin, BAND))
+                    failures.append("%s: AAD of %s is %.1f %%, pinned %.1f %% (+-%.1f): the model or its inputs "
+                                    "moved; re-read the deviation before re-pinning" % (tag, nm, v, pin, BAND))
+            if tag == "Tsai":
+                # the sign is part of the finding: Tsai's area is right, RBF's k_L (film) is high at every B
+                if not all(x > 0 for x in dk):
+                    failures.append("Tsai: k_L a is no longer above the measured fit at every B; the film"
+                                    " coefficient moved, re-read the deviation")
+                # per point: Tsai's area stays inside the +-25 % of the measurement at every Table 2 point
+                if max(abs(x) for x in da) > 25.0:
+                    failures.append("Tsai: an a_e point is more than 25 %% from Table 2 (max %.1f %%)"
+                                    % max(abs(x) for x in da))
     mk = (REPO / "data/standards/assets/Mellapak-250Y.dat").read_text()
     if re.search(r"^\s*(CL|CV|elementHeight)\b", mk, re.M):
         failures.append("Mellapak-250Y.dat carries a constant its sources do not print")
@@ -126,8 +148,10 @@ def main():
     return gatekit.verdict(
         NAME, failures,
         "Rocha-Bravo-Fair on Mellapak 250Y in water at 20 C against Valenz et al. 2011: AAD of a_e %.1f %% "
-        "(10 points, Table 2), of k_L a %.1f %% (8 points of the published fit), both pinned; "
-        "Billet-Schultes has no C_L, C_V for the packing, Delft no element height" % (PIN_AAD_A, PIN_AAD_KLA))
+        "(10 points, Table 2), of k_L a %.1f %% (8 points of the published fit); with the Tsai 2011 area "
+        "a_e %.1f %%, k_L a %.1f %%; all pinned; "
+        "Billet-Schultes has no C_L, C_V for the packing, Delft no element height"
+        % (PIN_AAD_A, PIN_AAD_KLA, PIN_AAD_A_TSAI, PIN_AAD_KLA_TSAI))
 
 
 if __name__ == "__main__":
