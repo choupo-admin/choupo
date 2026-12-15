@@ -32,6 +32,8 @@ Class
 #include "PackedAbsorber.H"
 #include "PackedSection.H"
 #include "InterfaceModel.H"
+#include "ReactiveFilmInterface.H"
+#include "thermo/ElementComposition.H"
 #include "unitOperations/separation/KremserAcceptance.H"
 #include "unitOperations/distillation/PackingRecord.H"
 #include "unitOperations/distillation/PackingBS.H"
@@ -158,11 +160,21 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     //  species (InterfaceModel.H).
     const packed::InterfaceKind ifKind = packed::interfaceKindFromWord(
         oper->lookupWordOrDefault("interface", "molecularHenry"), who);
-    const bool spec = (ifKind == packed::InterfaceKind::SpeciatedBulk);
+    //  `reactiveFilm` (C715 E1b) is the speciated bulk WITH the electrolyte reactive film
+    //  (ReactiveFilmInterface.H): every speciated-bulk path below is shared.
+    const bool reactive = (ifKind == packed::InterfaceKind::ReactiveFilm);
+    const bool spec = (ifKind == packed::InterfaceKind::SpeciatedBulk) || reactive;
+    const std::string ifWord = reactive ? "reactiveFilm" : "speciatedBulk";
     if (!spec && (oper->found("reaction") || thermo.hasReactiveEquilibrium()))
         throw std::runtime_error(who + "a reaction in the bed is not in this model (the"
             " package resolves reactive equilibrium or the case declares `reaction`);"
             " the isothermal physical absorber transfers molecular solutes only.");
+    if (reactive && !oper->found("kinetics"))
+        throw std::runtime_error(who + "`interface reactiveFilm;` needs `kinetics { model"
+            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }`: the rate constant of CO2aq + OH- ->"
+            " HCO3- in the film (declared in the case until the kinetics record of slice E2).");
+    if (!reactive && oper->found("kinetics"))
+        throw std::runtime_error(who + "`kinetics { }` is read by `interface reactiveFilm;` only.");
     if (spec && oper->found("reaction"))
         throw std::runtime_error(who + "`interface speciatedBulk;` takes its chemistry from the"
             " package's network; a `reaction` block in the unit is not read.");
@@ -369,8 +381,25 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     };
 
     std::unique_ptr<packed::SpeciatedBulkInterface> ifc;
-    if (spec) ifc = std::make_unique<packed::SpeciatedBulkInterface>(thermo, sol[0], iSolv, who);
+    if (spec && !reactive) ifc = std::make_unique<packed::SpeciatedBulkInterface>(thermo, sol[0], iSolv, who);
     std::vector<packed::SpeciatedFilmState> cellState;   // the last bed solve's bulk states
+    //  THE REACTIVE FILM (C715 E1b): one film per cell per outer pass, W = -A_k J0 (the kernel's
+    //  sign: W > 0 liquid -> gas), imposed through the kernel's row by a secant frozen per pass.
+    std::unique_ptr<packed::ReactiveFilmInterface> rfi;
+    std::vector<packed::ReactiveCell> rcell;              // the last bed solve's cells
+    std::vector<scalar> rArea;                            // A_k of the last bed solve, m2
+    int rClamped = 0;                                     // cells where the secant hit its floor
+    if (reactive)
+    {
+        packed::ElectrolyteFilmSettings fs;
+        fs.cells   = static_cast<std::size_t>(oper->lookupScalarOrDefault("filmCells", 40.0));
+        fs.grading = oper->lookupScalarOrDefault("filmGrading", 4.0);
+        rfi = std::make_unique<packed::ReactiveFilmInterface>(thermo, sol[0], iSolv,
+            packed::FilmKinetics::read(*oper->subDict("kinetics"), who), fs, who);
+        sVector nIn(n, 0.0);
+        for (std::size_t i = 0; i < n; ++i) nIn[i] = x_in[i];
+        rfi->restrictOn(T0, nIn);
+    }
 
     // ---- ONE bed solve at M cells (outer passes over frozen coefficients) --
     int bsAbove = 0, bsFloored = 0;
@@ -395,13 +424,14 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         std::vector<scalar> TGm(M, T_gas), TLm(M, T_liq);   // cell-mean temperatures (adiabatic)
         const int maxPass = 40;
         cellState.assign(M, packed::SpeciatedFilmState());
+        if (reactive) { rcell.assign(M, packed::ReactiveCell()); rArea.assign(N, 0.0); }
         bsAbove = 0; bsFloored = 0; maxFlood = 0.0;
         packed::SectionResult sr;
         for (int pass = 0; pass < maxPass; ++pass)
         {
             // pressures from the last dP: P(M) = P_gas, going up
             for (int k = M - 1; k >= 0; --k) bed.P[k] = bed.P[k + 1] - bed.dP[k] * dz;
-            bsAbove = 0;
+            bsAbove = 0; rClamped = 0;
             packed::SectionInput in;
             in.nCells = M; in.nSpecies = ns; in.gasInlet = gIn; in.liquidInlet = lIn;
             in.gasInert = gasInert; in.liquidInert = liqInert;
@@ -454,7 +484,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 {
                     const std::size_t i = sol[s];
                     packed::SpeciatedBulkInterface::Effective eff;
-                    if (spec)
+                    if (reactive)
+                    {
+                        //  the secant's m from the cell's last bulk (lambda only; the row is set below)
+                        K[i] = rcell[k].valid ? std::max(rcell[k].pStar_Pa, 1e-300)
+                                                / (Pm * std::max(xl[i], 1.0e-7)) : 1.0e-12;
+                    }
+                    else if (spec)
                     {
                         //  the bulk of the cell, speciated at the last pass's mean liquid; seeded from
                         //  the cell above's answer of this pass (the neighbour), else this cell's last one
@@ -519,7 +555,48 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     const std::size_t idx = static_cast<std::size_t>(k) * ns + s;
                     bed.ae[idx] = r.ae; bed.kG[idx] = r.kG; bed.kL[idx] = r.kL;
                     bed.ky[idx] = cG * r.kG; bed.kx[idx] = cL * r.kL; bed.m[idx] = K[i];
-                    if (spec)
+                    if (reactive)
+                    {
+                        //  THE REACTIVE FILM at the cell's state.  After the first pass the state is
+                        //  the kernel's own box means (yBar, xBar) of the last pass, so at the fixed
+                        //  point W_k = -A_k J0(the kernel's state) exactly.
+                        scalar ybar = yv[i], xbar = xl[i];
+                        if (pass > 0) { ybar = bed.yBar[idx]; xbar = bed.xBar[idx]; }
+                        sVector xc = xl;
+                        const scalar sc = (1.0 - xbar) / std::max(1.0 - xl[i], 1e-300);
+                        for (std::size_t j = 0; j < n; ++j) xc[j] = (j == i) ? xbar : xl[j] * sc;
+                        //  the gas-side drift of the kernel's row (1 under `limit dilute`)
+                        scalar drift = 1.0;
+                        if (!dilute && pass > 0)
+                        {
+                            scalar yb = 0.0, yi = 0.0;
+                            for (int t = 0; t < ns; ++t) { yb += bed.yBar[k * ns + t]; yi += bed.yI[k * ns + t]; }
+                            drift = 1.0 / (1.0 - 0.5 * (yb + yi));
+                        }
+                        packed::ReactiveFilmInterface::CellInput ci;
+                        ci.T = Tlk; ci.xl = xc; ci.ybar = ybar; ci.cG = cG; ci.P = Pm;
+                        ci.kG = r.kG * drift; ci.kL = r.kL; ci.ae = r.ae; ci.hL = r.hL;
+                        ci.rhoL = rhoL; ci.DL = st.DL;
+                        std::ostringstream wh;
+                        wh << "cell " << k + 1 << " of " << M << " (z = " << (k + 0.5) * dz << " m)";
+                        const packed::ReactiveCell* pv = rcell[k].valid ? &rcell[k]
+                            : ((k > 0 && rcell[k - 1].valid) ? &rcell[k - 1] : nullptr);
+                        rcell[k] = rfi->evaluate(ci, pv, wh.str());
+                        const auto& rc = rcell[k];
+                        //  the secant: m xbar = p*/P (the bulk's free species), and Ky such that
+                        //  A Ky (m xbar - ybar) = -A J0 [kmol]; kx from 1/Ky = 1/(ky drift) + m/kx
+                        const scalar xb = std::max(xbar, 1.0e-7);
+                        const scalar mE = std::max(rc.pStar_Pa, 1e-300) / (Pm * xb);
+                        const scalar drive = ybar - mE * xb;
+                        const scalar kyd = bed.ky[idx] * drift;
+                        scalar inv = (std::fabs(rc.J0) > 0.0 && std::fabs(drive) > 0.0)
+                            ? drive / (rc.J0 * 1.0e-3) - 1.0 / kyd : 1.0e30;
+                        if (!(inv > 1.0e-9 / kyd)) { inv = 1.0e-9 / kyd; ++rClamped; }
+                        K[i] = mE; bed.m[idx] = mE;
+                        bed.kx[idx] = mE / inv;
+                        rArea[idx] = r.ae * A_T * dz;
+                    }
+                    else if (spec)
                     {
                         //  the physical film on the FREE species: m/kx = H_c / (P k_L rho_w)
                         const scalar wWater = (1.0 - xl[i]) * MW[iSolv]
@@ -774,7 +851,70 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             for (int s = 0; s < ns; ++s) qs[k] += bed.soluteHeat[static_cast<std::size_t>(k) * ns + s];
         prof.columns["heatOfAbsorption_kW"] = qs;   // solutes only; the solvent's latent heat is in W_solvent
     }
-    if (spec)
+    //  THE REACTIVE FILM, per cell (C715 E1b): the film's numbers, the bookkeeping W = -A J0 and
+    //  the APPARENT element closure of every cell's flows (design 7.3.6).
+    scalar rConsistency = 0.0, rCellClosure = 0.0;
+    std::string rCellClosureElement;
+    if (reactive)
+    {
+        const std::string nm = thermo.comp(sol[0]).name();
+        std::vector<scalar> Ha(M), Da(M), E(M), kf(M), J0(M), pH(M), Ic(M), ps(M), cS(M), cHs(M), cA(M), mf(M);
+        std::vector<std::map<std::string, scalar>> atoms(n);
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            const FormulaIdentity id = parseFormulaIdentity(thermo.comp(i).formula());
+            if (!id.parsed)
+                throw std::runtime_error(who + "the cell element closure cannot read the formula of '"
+                    + thermo.comp(i).name() + "' (" + id.reason + ").");
+            atoms[i] = id.atoms;
+        }
+        scalar Wmax = 0.0;
+        for (int k = 0; k < M; ++k) Wmax = std::max(Wmax, std::fabs(bed.W[static_cast<std::size_t>(k) * ns]));
+        for (int k = 0; k < M; ++k)
+        {
+            const auto& c = rcell[k];
+            Ha[k] = c.Ha; Da[k] = c.Da_b; E[k] = c.E; kf[k] = c.kf; J0[k] = c.J0; pH[k] = c.pH; Ic[k] = c.I;
+            ps[k] = c.pStar_Pa; cS[k] = c.closure.heavy; cHs[k] = c.closure.H; mf[k] = c.mFree;
+            const std::size_t q = static_cast<std::size_t>(k) * ns;
+            rConsistency = std::max(rConsistency,
+                std::fabs(bed.W[q] + rArea[q] * c.J0 * 1.0e-3) / std::max(Wmax, 1e-300));
+            //  the cell's apparent element balance: gas from below + liquid from above = out
+            sVector gIn_k = (k + 1 < M) ? gasFlows(k + 1) : sVector(n, 0.0);
+            if (k + 1 == M) for (std::size_t i = 0; i < n; ++i) gIn_k[i] = V_in * y_in[i];
+            sVector lIn_k = (k > 0) ? liqFlows(k - 1) : sVector(n, 0.0);
+            if (k == 0) for (std::size_t i = 0; i < n; ++i) lIn_k[i] = L_in * x_in[i];
+            const sVector gO = gasFlows(k), lO = liqFlows(k);
+            std::map<std::string, scalar> inE, dE;
+            for (std::size_t i = 0; i < n; ++i)
+                for (const auto& [e, a] : atoms[i])
+                {
+                    inE[e] += a * (gIn_k[i] + lIn_k[i]);
+                    dE[e]  += a * (gIn_k[i] + lIn_k[i] - gO[i] - lO[i]);
+                }
+            scalar worstK = 0.0;
+            for (const auto& [e, t] : inE)
+            {
+                if (!(t > 0.0)) continue;
+                const scalar r = std::fabs(dE[e]) / t;
+                if (r > worstK) worstK = r;
+                if (r >= rCellClosure) { rCellClosure = r; rCellClosureElement = e; }
+            }
+            cA[k] = worstK;
+        }
+        prof.columns["Ha"] = Ha;
+        prof.columns["Da_b"] = Da;
+        prof.columns["E_" + nm] = E;
+        prof.columns["kf_m3_mol_s"] = kf;
+        prof.columns["J0_" + nm + "_mol_m2_s"] = J0;
+        prof.columns["pH_bulk"] = pH;
+        prof.columns["I_bulk_mol_kg"] = Ic;
+        prof.columns["pStar_" + nm + "_Pa"] = ps;
+        prof.columns["m_free_" + nm + "_mol_kg"] = mf;
+        prof.columns["closureSpeciation_cell"] = cS;
+        prof.columns["closureSpeciationH_cell"] = cHs;
+        prof.columns["closureApparent_cell"] = cA;
+    }
+    if (spec && !reactive)
     {
         //  the bulk of every cell, speciated (the last bed solve's states)
         const std::string nm = thermo.comp(sol[0]).name();
@@ -818,7 +958,40 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         worst = std::max(worst, c);
     }
     kpis_["closure_max"] = worst;
-    if (spec)
+    if (reactive)
+    {
+        scalar haMin = 1e300, haMax = 0.0, daMin = 1e300, eMin = 1e300, eMax = 0.0, imax = 0.0, cS = 0.0, cH = 0.0;
+        std::string cSel;
+        for (int k = 0; k < M; ++k)
+        {
+            const auto& c = rcell[k];
+            haMin = std::min(haMin, c.Ha); haMax = std::max(haMax, c.Ha); daMin = std::min(daMin, c.Da_b);
+            eMin = std::min(eMin, c.E); eMax = std::max(eMax, c.E); imax = std::max(imax, c.I);
+            if (c.closure.heavy >= cS) { cS = c.closure.heavy; cSel = c.closure.heavyElement; }
+            cH = std::max(cH, c.closure.H);
+        }
+        kpis_["Ha_min"] = haMin; kpis_["Ha_max"] = haMax; kpis_["Da_b_min"] = daMin;
+        kpis_["E_min"] = eMin; kpis_["E_max"] = eMax; kpis_["I_bulk_max_mol_kg"] = imax;
+        kpis_["elementClosure_speciation_cellMax"] = cS;
+        kpis_["elementClosure_speciationH_cellMax"] = cH;
+        kpis_["elementClosure_apparent_cellMax"] = rCellClosure;
+        kpis_["W_vs_AJ0_max"] = rConsistency;
+        kpis_["secantFloorCells"] = rClamped;
+        constexpr scalar kElementTol = 1.0e-8;
+        if (cS > kElementTol || cH > kElementTol || rCellClosure > 1.0e-12)
+            throw std::runtime_error(who + "the element closure of a cell fails: speciation " + cSel + " "
+                + std::to_string(cS) + ", H " + std::to_string(cH) + "; apparent flows (" + rCellClosureElement
+                + ") " + std::to_string(rCellClosure) + ".");
+        if (rConsistency > 1.0e-6 || rClamped > 0)
+            throw std::runtime_error(who + "the column's transfer is not the film's: max |W_k + A_k J0_k| / max|W| = "
+                + std::to_string(rConsistency) + " (" + std::to_string(rClamped) + " cells at the secant's floor)"
+                " after " + std::to_string(bed.passes) + " outer passes.");
+        kpis_["filmSolves_total"] = static_cast<scalar>(rfi->filmSolves());
+        kpis_["filmColdStarts"] = static_cast<scalar>(rfi->coldStarts());
+        kpis_["speciations_bulk_total"] = static_cast<scalar>(rfi->speciations());
+        kpis_["wall_seconds_bedSolves"] = wallSeconds;
+    }
+    if (spec && !reactive)
     {
         scalar fmin = 1.0, fmax = 0.0, imax = 0.0, cN = 0.0, cH = 0.0, chg = 0.0;
         for (int k = 0; k < M; ++k)
@@ -1037,7 +1210,29 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                       << std::setprecision(2) << kpis_["energyGap_kW"] << " kW, relative "
                       << kpis_["energyClosure_rel"] << "\n";
         }
-        if (spec)
+        if (reactive)
+        {
+            const std::string nm = thermo.comp(sol[0]).name();
+            const auto& kin = rfi->kinetics();
+            std::cout << "  INTERFACE reactiveFilm: each cell's bulk liquid at full equilibrium (pH solved); the liquid film solved"
+                      << " with CO2aq + OH- -> HCO3- KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
+                      << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = k_f c_CO2 c_OH (1 - Q_a/K).  W = A_k J0 in BOTH phases (apparent flows).\n"
+                      << "  k_f: " << kin.model << ", log10 k [m3/(kmol s)] = " << std::setprecision(3) << kin.A << " - " << std::setprecision(0) << kin.B
+                      << "/T + sum b_ion I_ion (declared in the case).\n"
+                      << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
+                      << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
+                      << std::scientific << std::setprecision(3) << kpis_["Da_b_min"] << ".\n"
+                      << "  BULK HYPOTHESIS (design 7.3.1): refused in a cell with Ha < " << packed::ReactiveFilmInterface::kHaBound
+                      << " AND Da_b < " << packed::ReactiveFilmInterface::kDaBound
+                      << " (10: a declared modelling bound; below it unreacted CO2aq would accumulate in the holdup).\n"
+                      << "  Element closure per cell: speciation " << std::setprecision(1) << kpis_["elementClosure_speciation_cellMax"]
+                      << ", H " << kpis_["elementClosure_speciationH_cellMax"] << "; apparent flows " << kpis_["elementClosure_apparent_cellMax"]
+                      << "; max |W_k + A_k J0_k| / max|W| " << kpis_["W_vs_AJ0_max"] << "\n"
+                      << "  Cost: " << rfi->filmSolves() << " film solves (" << rfi->coldStarts() << " cold), "
+                      << rfi->speciations() << " bulk speciations, bed solves (M/2 and M) " << std::fixed << std::setprecision(2)
+                      << wallSeconds << " s wall.\n";
+        }
+        if (spec && !reactive)
         {
             const std::string nm = thermo.comp(sol[0]).name();
             std::cout << "  INTERFACE speciatedBulk: each cell's bulk liquid is speciated (pH solved) and the film runs on the FREE "
@@ -1055,7 +1250,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         }
         std::cout << "  Assumptions: plug flow both phases, " << (adiabatic ? "carrier does not transfer (the solvent evaporates and condenses, gas film only),"
                                                                           : "solvent and carrier do not transfer,")
-                  << " ideal-gas vapour, no reaction,\n               liquid density, viscosity, surface tension and molar mass are the solvent's (dilute),\n               liquid solute < 0.10 mole"
+                  << " ideal-gas vapour, " << (reactive ? "reaction in the liquid film only (bulk at equilibrium)," : "no reaction,") << "\n               liquid density, viscosity, surface tension and molar mass are the solvent's (dilute),\n               liquid solute < 0.10 mole"
                   << " fraction, gas drift 1/(1-y) frozen per pass, K from the package's Henry surface.\n";
         if (verbosity >= 3)
         {
@@ -1063,7 +1258,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             std::cout << "  profile (gas leaving the cell upward / liquid leaving it downward):\n"
                       << "     z_mid[m]   P[bar]    ";
             for (int s = 0; s < ns; ++s) std::cout << "y_" << thermo.comp(sol[s]).name() << "         x_" << thermo.comp(sol[s]).name() << "         ";
-            if (spec) std::cout << "f_free   ";
+            if (spec && !reactive) std::cout << "f_free   ";
+            if (reactive) std::cout << "Ha         Da_b       E          pH";
             std::cout << "\n";
             for (int k = 0; k < M; k += step)
             {
@@ -1073,7 +1269,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     std::cout << std::scientific << std::setprecision(4)
                               << prof.columns["y_" + thermo.comp(sol[s]).name()][k] << "  "
                               << prof.columns["x_" + thermo.comp(sol[s]).name()][k] << "  ";
-                if (spec) std::cout << std::fixed << std::setprecision(4) << cellState[k].freeFraction;
+                if (spec && !reactive) std::cout << std::fixed << std::setprecision(4) << cellState[k].freeFraction;
+                if (reactive) std::cout << std::scientific << std::setprecision(3) << rcell[k].Ha << "  " << rcell[k].Da_b
+                                        << "  " << rcell[k].E << "  " << std::fixed << std::setprecision(3) << rcell[k].pH;
                 std::cout << "\n";
             }
         }

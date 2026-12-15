@@ -70,9 +70,10 @@ class ThermoPackage;
 
 namespace packed {
 
-enum class InterfaceKind { MolecularHenry, SpeciatedBulk };
+enum class InterfaceKind { MolecularHenry, SpeciatedBulk, ReactiveFilm };
 
-//  `molecularHenry` | `speciatedBulk`; anything else is refused by name.
+//  `molecularHenry` | `speciatedBulk` | `reactiveFilm` (C715 E1b,
+//  ReactiveFilmInterface.H); anything else is refused by name.
 InterfaceKind interfaceKindFromWord(const std::string& word, const std::string& who);
 
 //  One cell's bulk, speciated.
@@ -92,6 +93,9 @@ struct SpeciatedFilmState
     scalar pH           = 7.0;
     scalar closureN     = 0.0;   // |N_species - N_apparent| / N_apparent
     scalar closureH     = 0.0;   // water consumed by the H balance vs by the O balance, per apparent N
+    //  A liquid carrying components besides the solute and the solvent (a base,
+    //  a salt): closureN is then the worst element other than H and O, named here.
+    std::string closureElement = "N";
     scalar chargeResidual = 0.0;
     bool   valid        = false;
 };

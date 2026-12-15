@@ -30,6 +30,7 @@ Class
 \*---------------------------------------------------------------------------*/
 
 #include "InterfaceModel.H"
+#include "ReactiveFilmInterface.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 
@@ -69,8 +70,9 @@ InterfaceKind interfaceKindFromWord(const std::string& word, const std::string& 
 {
     if (word == "molecularHenry") return InterfaceKind::MolecularHenry;
     if (word == "speciatedBulk")  return InterfaceKind::SpeciatedBulk;
-    throw std::runtime_error(who + "`interface` is `molecularHenry` (the default) or"
-        " `speciatedBulk`; read '" + word + "'.");
+    if (word == "reactiveFilm")   return InterfaceKind::ReactiveFilm;
+    throw std::runtime_error(who + "`interface` is `molecularHenry` (the default),"
+        " `speciatedBulk` or `reactiveFilm`; read '" + word + "'.");
 }
 
 SpeciatedBulkInterface::SpeciatedBulkInterface(const ThermoPackage& thermo, std::size_t solute,
@@ -126,6 +128,17 @@ SpeciatedFilmState SpeciatedBulkInterface::evaluate(scalar T, const sVector& xl,
     st.freeFraction = st.mFree / st.mApparent;
     st.pStar_Pa = kAtm * st.aFree / st.K;
     st.Hc = kAtm * st.gammaFree / st.K;
+
+    //  A liquid with other apparent components (a base, a salt): the general closure over
+    //  every element (ReactiveFilmInterface.H), the NH3-water table below otherwise.
+    for (std::size_t i = 0; i < n; ++i)
+        if (i != solute_ && i != solvent_ && xl[i] > 0.0)
+        {
+            const ElementClosure ec = speciationElementClosure(thermo_, r, nApp, solvent_, who_);
+            st.closureN = ec.heavy; st.closureH = ec.H; st.closureElement = ec.heavyElement;
+            st.valid = true;
+            return st;
+        }
 
     //  ELEMENT CLOSURE of the speciation against the apparent liquid (per kg water).
     //  N: the species carrying N against the apparent solute.  O fixes the water consumed
