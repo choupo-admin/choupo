@@ -27198,7 +27198,8 @@
    "unitTypes": [
     "decanter",
     "distillationColumn",
-    "flash"
+    "flash",
+    "phaseChanger"
    ],
    "unitModels": [
     "fullMESH"
@@ -27210,7 +27211,7 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/steady/distillation/c3splitter01_propylene_propane": {
    "application": "choupoSolve",
@@ -36848,6 +36849,7 @@
     "tutorials/batch/plant/donepezil02_two_strengths",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/steady/distillation/anilineDewatering01_decanter",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
