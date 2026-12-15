@@ -124,7 +124,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
       toolLabel: "Tear streams",
       stepTitle: "Sequential solution in declared order",
       body: "flash01 holds one unit, so the declared order is trivial here.  In a plant with a "
-        + "recycle that order decides which stream is assumed and iterated; the tear-streams "
+        + "recycle that order decides which stream is assumed and iterated; the {@tear-stream|tear-streams} "
         + "chapter starts from this move.",
     },
   },
@@ -138,7 +138,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
       + "files in 0/, none missing and none extra (" + at("completeness") + ").  An outlet is "
       + "counted as well: 0/liquid and 0/vapor are starting values the flash replaces, and they "
       + "exist all the same (bin/choupo-init0 writes them).  Each file must then fix its stream, "
-      + "which takes as many numbers as the stream has degrees of freedom: one flow per component "
+      + "which takes as many numbers as the stream has {@degrees-of-freedom|degrees of freedom}: one flow per component "
       + "and two intensive variables.",
     derivation: [
       { step: "By Duhem's theorem, a closed system whose masses of every component are given is "

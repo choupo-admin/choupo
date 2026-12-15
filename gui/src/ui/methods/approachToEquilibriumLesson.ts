@@ -62,7 +62,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "unknowns are the M element potentials and the total flow, not the N species flows.  For an ideal-gas "
       + "outlet the equation of species i is ln(y_i P/P0) = Σ_j a_ji π_j − g°_i/RT, with P0 = 1 bar in the "
       + "engine.  With a real-gas package the same equation holds with g°_i/RT replaced by "
-      + "g°_i/RT + ln φ_i, the fugacity coefficients being evaluated at the outlet composition and iterated; "
+      + "g°_i/RT + ln φ_i, the {@fugacity|fugacity} coefficients being evaluated at the outlet composition and iterated; "
       + "for an ideal-gas package φ_i = 1 and one pass suffices.  The species list is the only kinetic "
       + "statement the model admits: a species that is listed is available to the minimisation, and one that "
       + "is not listed cannot form, however favourable its formation.  The element-potential construction is "
@@ -83,7 +83,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
         + "atoms of that element in a molecule of that species (the atoms list of the case)", unit: "atoms per molecule" },
       { sym: "b", means: "atom inventory of the feed, element by element, equal to A n_feed", unit: "mol/s of atoms" },
       { sym: "a_{ji}", means: "number of atoms of element j in a molecule of species i", unit: "atoms per molecule" },
-      { sym: "\\pi_j", means: "element potential of element j (Lagrange multiplier of its balance), in units of RT" },
+      { sym: "\\pi_j", means: "element potential of element j ({@lagrange-multiplier|Lagrange multiplier} of its balance), in units of RT" },
       { sym: "y_i", means: "mole fraction of species i in the outlet gas", unit: "mol/mol" },
       { sym: "P_0", means: "reference pressure of the standard state, 1 bar", unit: "Pa" },
       { sym: "g^\\circ_i", means: "standard Gibbs energy of pure species i as an ideal gas", unit: "J/mol" },
@@ -169,7 +169,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "case gibbs13_adiabatic_approach_direction).  The run prints the direction it took and the enthalpy "
       + "change it read, and writes the same sentence to the advisory log, so that a copied dictionary does "
       + "not carry a direction that nobody was told.  The direction follows from the thermicity through the "
-      + "van 't Hoff equation: an exothermic equilibrium loses conversion on heating, so a higher evaluation "
+      + "{@vant-hoff-equation|van 't Hoff} equation: an exothermic equilibrium loses conversion on heating, so a higher evaluation "
       + "temperature places the outlet short of it (ammonia and methanol synthesis, the water-gas shift), and "
       + "an endothermic equilibrium gains conversion on heating, so a lower evaluation temperature does "
       + "(steam reforming).  A plus sign is conservative for an exothermic reaction only; applied to a "
@@ -195,7 +195,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
         + "equilibrium at the physical T, per mole of feed, (H_eq − H_in)/N_in; negative when heat is released", unit: "J/mol" },
       { sym: "X_\\mathrm{eq}", means: "equilibrium conversion, or a monotone measure of it such as the "
         + "equilibrium mole fraction of the product", unit: "mol/mol" },
-      { sym: "K", means: "equilibrium constant of the reaction whose thermicity is in question; a Gibbs reactor "
+      { sym: "K", means: "{@equilibrium-constant|equilibrium constant} of the reaction whose thermicity is in question; a Gibbs reactor "
         + "forms none, and the van 't Hoff equation serves for the sign alone", unit: "activity based, dimensionless" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
     ],
@@ -227,7 +227,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "identify what the gap is made of.  In a 200 bar ammonia converter the non-ideality is large: the "
       + "case gibbs10_ammonia_fugacity reports an ammonia mole fraction of 32.4 % with the package's SRK "
       + "fugacity coefficients and 30.0 % with an ideal-gas package, from the same minimisation.  A ΔT "
-      + "fitted with the ideal-gas package then represents the equation of state as well as the catalyst, and "
+      + "fitted with the ideal-gas package then represents the {@equation-of-state|equation of state} as well as the catalyst, and "
       + "it carries that error to another pressure.  (The 32.4 % is the recorded golden of the case; the "
       + "30.0 % was obtained by setting the case's fugacityModel to idealGas and running it.)",
   },

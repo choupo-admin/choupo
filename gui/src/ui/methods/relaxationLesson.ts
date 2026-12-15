@@ -72,7 +72,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     formula: String.raw`u_{k+1} = a\,u_{k} \qquad \text{converges} \iff |a| < 1`,
     where: [
       { sym: "u_{k+1}", means: "the error after pass k+1", unit: "-" },
-      { sym: "x", means: "the guess for the tear stream (one number in the figures)" },
+      { sym: "x", means: "the guess for the {@tear-stream|tear stream} (one number in the figures)" },
       { sym: "G", means: "one pass through the plant: the map from the guess to the returned stream" },
       { sym: "x^{*}", means: "the converged state: the guess that G returns unchanged" },
       { sym: "u", means: "the error x - x*" },
@@ -196,6 +196,11 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Newton's method and the line search",
+    defines: [
+      { id: "newton-method", name: "Newton's method",
+        terms: ["Newton's method", "Newton method", "Newton-Raphson", "Newton iteration", "Newton step"],
+        not: ["Gauss-Newton", "quasi-Newton"] },
+    ],
     body: "Newton's method uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
       + "linear loop, and lands on x* in one pass for any a other than 1.  On a nonlinear residual the "
       + "slope is a local model and the full step can overshoot.  A fixed factor would shorten every "
@@ -246,15 +251,15 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "is the inexact-Newton idea: each linear system is solved until its residual is a fraction eta, "
       + "the forcing term, of the outer residual (Dembo, Eisenstat and Steihaug 1982; Eisenstat and "
       + "Walker 1996, who give rules for choosing eta; Nocedal and Wright, section 11.1).  The "
-      + "rate-based packed segment applies the scheme to its outer fixed point, which freezes the film "
-      + "coefficients, solves the segment rows by Newton and re-evaluates the coefficients.  Its inner "
+      + "rate-based packed segment applies the scheme to its outer fixed point, which freezes the {@mass-transfer-coefficient|film "
+      + "coefficients}, solves the segment rows by Newton and re-evaluates the coefficients.  Its inner "
       + "Newton stops at the larger of the full tolerance 1e-11 and 1e-3 times the last coefficient "
       + "change, never looser than 1e-6, and the outer loop ends only on a pass at the full tolerance.  "
       + "Measured (dated, not live): on commit ad528a8c48 the four cases ratebased01 to ratebased04 went "
       + "from 1632 to 1216 inner Newton iterations (321 to 239, 407 to 309, 378 to 278, 526 to 390); the "
       + "printed sweep tables agreed to six digits and the largest relative change of a printed number "
       + "was 1.0e-10 (recorded in that commit's message).  "
-      + "The finite-difference Jacobian limits the looseness: a difference of two residuals divided by a "
+      + "The finite-difference {@jacobian|Jacobian} limits the looseness: a difference of two residuals divided by a "
       + "step h turns residual noise epsilon into a slope error of epsilon over h, so the inner tolerance "
       + "must lie well below h on a step that measures a Jacobian.  The engine's tear Newton builds its "
       + "Jacobian this way, with h of order the square root of machine precision times the unknown's "

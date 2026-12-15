@@ -55,12 +55,12 @@ export const EP_STEPS: readonly LessonStep[] = [
     body: "With the ion pair, the association equilibrium has a constant and the activity "
       + "coefficients of the free ions only carry the long-range part. With complete "
       + "dissociation, the same attraction is a large negative second virial coefficient "
-      + "\\(\\beta^{(2)}\\) in the Pitzer term \\(B_{ca}\\) of the pair. A fit of either "
+      + "\\(\\beta^{(2)}\\) in the {@pitzer-equations|Pitzer} term \\(B_{ca}\\) of the pair. A fit of either "
       + "form reproduces the measured activity of the salt; the two forms cannot be added, "
       + "because each one already accounts for the whole attraction. Harvie, Møller and Weare "
       + "(1984) chose the virial way for every pair of their system except for a few "
       + "pairs the data required, so their coefficients for the sulfates are those of a model without the "
-      + "ion pairs, and the speciation network of the engine, which comes from an ion-pairing "
+      + "ion pairs, and the {@speciation|speciation} network of the engine, which comes from an ion-pairing "
       + "database, holds those pairs.",
     formula: String.raw`K_{\mathrm{A}} = \frac{a_{\mathrm{CaSO_4(aq)}}}{a_{\mathrm{Ca}^{2+}}\,a_{\mathrm{SO_4^{2-}}}}
       \qquad\text{or}\qquad

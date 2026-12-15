@@ -63,6 +63,10 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Breakthrough curve",
+    defines: [
+      { id: "breakthrough-curve", name: "Breakthrough curve",
+        terms: ["breakthrough curve", "breakthrough curves"] },
+    ],
     body: "The breakthrough curve of a solute is its concentration in the fluid leaving the "
       + "bed, divided by its concentration in the feed, as a function of the time since the "
       + "feed was admitted.  For a bed initially free of solute the ratio stays near zero "
@@ -113,7 +117,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "equations are discretised by conservative finite volumes on a uniform mesh whose "
       + "number of cells the case declares, with a second-order van Leer-limited convection "
       + "scheme by default, and integrated in time by a stiff Rosenbrock method when the case "
-      + "declares adaptive stepping.  The Péclet number of the bed, \\(\\mathrm{Pe}\\), is "
+      + "declares adaptive stepping.  The {@peclet-number|Péclet number} of the bed, \\(\\mathrm{Pe}\\), is "
       + "published as a KPI.",
     formula: String.raw`\begin{aligned}
 \varepsilon \frac{\partial c_i}{\partial t} + \rho_b \frac{\partial q_i}{\partial t}
@@ -167,9 +171,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Adsorption isotherm",
     body: "The equilibrium loading comes from the isotherm record of each pair of adsorbate "
-      + "and adsorbent.  The chapter case uses the Langmuir model.  For several adsorbing "
+      + "and adsorbent.  The chapter case uses the {@langmuir-isotherm|Langmuir} model.  For several adsorbing "
       + "species the engine evaluates the extended (competitive) Langmuir form, in which all "
-      + "species share one denominator.  The affinity \\(b\\) follows the van't Hoff relation "
+      + "species share one denominator.  The affinity \\(b\\) follows the {@vant-hoff-equation|van't Hoff} relation "
       + "from its value at the reference temperature of the record, with the heat of "
       + "adsorption \\(\\Delta H_\\mathrm{ads}\\), which is negative, so the loading falls as "
       + "the temperature rises.  The gas enters the isotherm as a partial pressure computed "
@@ -403,7 +407,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
       + "it as a named inlet stream, carrierMakeUp, so that the mass and element balances of "
       + "the run close.  The balance of the solute itself closes to round-off "
       + "(mass_closure).  The flow model ergun integrates every gas species, with the "
-      + "pressure from the ideal-gas law on their sum and face velocities from the Ergun "
+      + "pressure from the ideal-gas law on their sum and face velocities from the {@ergun-equation|Ergun} "
       + "equation, and books no such stream.",
     formula: String.raw`c_\mathrm{tot} = \frac{P}{R\, T}, \qquad n_\mathrm{fab}(t) = \rho_b\, A\, L \left[ q_\mathrm{av}(t) - q_\mathrm{av}(0) \right]`,
     where: [
@@ -425,7 +429,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
       + "particle radius, gives its order of magnitude.  When a case declares the block "
       + "transportCorrelations the engine evaluates, at the feed state, literature "
       + "correlations for the axial dispersion coefficient (Wakao and Funazkri, Edwards and "
-      + "Richardson, Chung and Wen, Gunn), for the external film coefficient (Wakao and "
+      + "Richardson, Chung and Wen, Gunn), for the external {@mass-transfer-coefficient|film coefficient} (Wakao and "
       + "Funazkri, Wilson and Geankoplis) and for the linear-driving-force coefficient from "
       + "the film, macropore and micropore resistances in series, each with its window of "
       + "validity.  A declared value takes precedence; a correlation supplies a value the "

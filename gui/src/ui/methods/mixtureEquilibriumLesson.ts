@@ -87,13 +87,19 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     ],
     note: "Both phases are at the same \\(T\\) and \\(P\\); the two compositions are the unknowns.  For "
       + "\\(N\\) components there are \\(N\\) equations, and with the two sums of mole fractions the "
-      + "phase rule leaves \\(N\\) degrees of freedom: for a binary, fixing \\(T\\) and \\(x_1\\) fixes \\(P\\) and \\(y_1\\).",
+      + "phase rule leaves \\(N\\) {@degrees-of-freedom|degrees of freedom}: for a binary, fixing \\(T\\) and \\(x_1\\) fixes \\(P\\) and \\(y_1\\).",
   },
   {
     n: 2,
     title: "Two ways to write the fugacity of the liquid",
+    defines: [
+      { id: "fugacity", name: "Fugacity",
+        terms: ["fugacity", "fugacities"] },
+      { id: "poynting-factor", name: "Poynting factor",
+        terms: ["Poynting factor", "Poynting correction", "Poynting"] },
+    ],
     body: "In the vapour the fugacity is \\(y_i\\,\\varphi_i^{\\mathrm{V}}\\,P\\), with \\(\\varphi_i^{\\mathrm{V}}\\) "
-      + "the fugacity coefficient of the component in the vapour mixture, from an equation of state.  The liquid "
+      + "the fugacity coefficient of the component in the vapour mixture, from an {@equation-of-state|equation of state}.  The liquid "
       + "admits two writings.  In the gamma-phi route the fugacity is referred to the pure liquid at the same "
       + "temperature: \\(f_i^{\\mathrm{L}} = x_i\\,\\gamma_i\\,f_i^{0}\\), where \\(\\gamma_i\\) is the activity "
       + "coefficient, a function of \\(T\\) and \\(\\mathbf{x}\\) that measures the departure from the ideal "
@@ -126,6 +132,10 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Low pressure: modified Raoult's law and Raoult's law",
+    defines: [
+      { id: "raoult-law", name: "Raoult's law",
+        terms: ["Raoult's law", "Raoult law"] },
+    ],
     body: "At a pressure near atmospheric the vapour is close to an ideal gas, so \\(\\varphi_i^{\\mathrm{V}}\\) "
       + "and \\(\\varphi_i^{\\mathrm{sat}}\\) are one, and the liquid is nearly incompressible, so the Poynting "
       + "factor is one.  The gamma-phi equation then reduces to modified Raoult's law: the partial pressure of "
@@ -133,7 +143,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "pressure.  The bubble pressure of a liquid is the sum of the partial pressures, and the vapour "
       + "composition is each term over that sum.  If in addition the activity coefficients are one, the "
       + "solution is ideal and the law is Raoult's: the partial pressure is \\(x_i P_i^{\\mathrm{sat}}\\), the "
-      + "bubble pressure of a binary is a straight line in \\(x_1\\) between the two vapour pressures, and "
+      + "bubble pressure of a binary is a straight line in \\(x_1\\) between the {@vapour-pressure|two vapour pressures}, and "
       + "no azeotrope is possible.  Raoult's law is the reference against which the deviation of a real "
       + "mixture is measured; modified Raoult's law is what the first activity-coefficient models were "
       + "written to serve.  Neither describes a mixture at several bar, near the critical point of a component, "
@@ -147,6 +157,10 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "The activity coefficient and the excess Gibbs energy",
+    defines: [
+      { id: "activity-coefficient", name: "Activity coefficient",
+        terms: ["activity coefficient"] },
+    ],
     body: "The excess Gibbs energy is the Gibbs energy of the mixture less that of the ideal solution at the "
       + "same \\(T\\), \\(P\\) and composition.  The activity coefficients are its partial molar form: "
       + "\\(\\ln\\gamma_i\\) is the derivative of \\(nG^{\\mathrm{E}}/RT\\) with respect to the moles of "
@@ -186,6 +200,10 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Deviations, azeotropes and two liquids",
+    defines: [
+      { id: "azeotrope", name: "Azeotrope",
+        terms: ["azeotrope", "azeotropes", "azeotropic"] },
+    ],
     body: "A mixture whose components attract each other less than they attract their own kind has "
       + "\\(\\gamma_i > 1\\) and \\(G^{\\mathrm{E}} > 0\\): a positive deviation from Raoult's law.  Its "
       + "bubble pressure lies above the straight line, and its boiling temperature below that of the ideal "
@@ -208,7 +226,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "how-many-phases",
       toolLabel: "How many phases",
-      stepTitle: "The tangent plane",
+      stepTitle: "Tangent-plane distance",
       body: "The chapter How many phases takes the convexity condition of this section to the tangent-plane test "
         + "and the construction of the two liquids.",
     },
@@ -222,16 +240,16 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     title: "The map of the family and what lies outside it",
     body: "Every model of the family is an expression for \\(\\gamma_i\\), or an equation of state, and "
       + "they differ in the information they take.  Where measured data of the pair are at hand, the "
-      + "local-composition equations of Wilson, NRTL and UNIQUAC are regressed on them and are the most "
+      + "local-composition equations of Wilson, {@nrtl|NRTL} and UNIQUAC are regressed on them and are the most "
       + "accurate for that pair.  Where there are no data of the pair but the molecules are made of known "
-      + "groups, UNIFAC predicts the coefficients from group interactions.  Where only the molecule is "
+      + "groups, {@unifac|UNIFAC} predicts the coefficients from group interactions.  Where only the molecule is "
       + "known, COSMO-SAC predicts them from its screening-charge surface.  And where an equation of "
       + "state should describe both phases, as at high pressure or for a polymer or an associating "
       + "fluid, PC-SAFT replaces the gamma-phi route by phi-phi.  The figure sets each against the "
       + "information it needs and the chapter of the family that treats it.  Two matters lie outside the "
       + "family: electrolytes, in which the ions are charged and the activity coefficient has long-range "
       + "terms, have a family of their own; and a gas dissolved in a liquid far above its critical "
-      + "temperature cannot be referred to its own pure liquid, so its fugacity is referred to Henry's law, not to Raoult's.",
+      + "temperature cannot be referred to its own pure liquid, so its fugacity is referred to {@henry-law|Henry's law}, not to Raoult's.",
     note: "The order of the family is that of the information required: more data of the pair first, "
       + "none last.  A model that predicts from less information is not more general, only less "
       + "dependent on measurement, and it is judged by the same comparison with measured data.",

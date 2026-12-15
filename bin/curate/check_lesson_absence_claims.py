@@ -190,7 +190,7 @@ def hits(root):
     out = {}
     for rel in ls.lesson_files(root):
         with open(os.path.join(root, rel), encoding="utf-8", errors="replace") as f:
-            text = ls.strip_comments(f.read())
+            text = ls.strip_comments(ls.strip_concept_marks(f.read()))
         for n, line in enumerate(text.split("\n"), 1):
             if ABSENCE.search(line):
                 out.setdefault(rel, []).append((n, line))

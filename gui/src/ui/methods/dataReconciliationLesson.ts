@@ -276,7 +276,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Closed form and balance multipliers",
     body: "With the bound inactive the problem has a closed form.  With one "
-      + "Lagrange multiplier attached to each balance and the derivative of the "
+      + "{@lagrange-multiplier|Lagrange multiplier} attached to each balance and the derivative of the "
       + "Lagrangian set to zero, the reconciled flows are the readings minus "
       + "a correction that each balance contributes through its multiplier.  "
       + "The multipliers are fixed by the residuals of all the balances "

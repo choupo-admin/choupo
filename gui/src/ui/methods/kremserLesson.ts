@@ -79,14 +79,14 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
         + "gas feed stream (the engine's V_in; the engine works in kmol/s)", unit: "mol/s" },
       { sym: "y_{N+1}", means: "mole fraction of the solute in the gas feed" },
       { sym: "y_1", means: "solute in the gas leaving stage 1, per mole of gas feed (the "
-        + "engine's stage variable; see Operating line)" },
+        + "engine's stage variable; see {@operating-line|Operating line})" },
       { sym: "N", means: "number of ideal stages: the engine's `stages`, an input of the unit" },
     ],
     note: "The unit rates a column: \\(N\\) is declared and \\(\\varphi\\) is computed.  The "
       + "number of stages for a required \\(\\varphi\\) is obtained by a design specification "
       + "on `stages`, or from the Kremser equation where it is valid.  The engine sorts the "
       + "components into three classes.  A solute (declared with the role solute and holding "
-      + "a Henry's-law record against the solvent) transfers between the phases.  The solvent "
+      + "a {@henry-law|Henry's-law} record against the solvent) transfers between the phases.  The solvent "
       + "stays in the liquid: it is taken as non-volatile, and solvent arriving with the gas "
       + "leaves in the rich liquid.  Every other component stays in the phase it arrived in.  "
       + "The engine's \\(\\varphi\\) is referred to the solute of the gas feed alone; where "

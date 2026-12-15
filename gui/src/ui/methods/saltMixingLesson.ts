@@ -137,7 +137,7 @@ K_{\mathrm{sp},M} &= m_M\,(m_M + m_N)\;\gamma_M\,\gamma_X
   {
     n: 3,
     title: "Pitzer mixing terms",
-    body: "Pitzer writes the excess Gibbs energy as a Debye-Hückel term plus "
+    body: "{@pitzer-equations|Pitzer} writes the excess Gibbs energy as a Debye-Hückel term plus "
       + "a virial series in the molalities. For each salt alone, three "
       + "parameters (β⁽⁰⁾, β⁽¹⁾, C^φ) are regressed from that salt's own "
       + "activity and osmotic data and are held in the catalogue. Two new "
@@ -226,7 +226,7 @@ B_{MX} ={}& \beta^{(0)}_{MX} + \beta^{(1)}_{MX}\, g\!\left(\alpha\sqrt{I}\right)
     n: 4,
     title: "Origin of the solubility product",
     body: "Two routes give K_sp(T). A record can carry the mass-action "
-      + "constant at 25 °C and a van't Hoff enthalpy, as the catalogue's "
+      + "constant at 25 °C and a {@vant-hoff-equation|van't Hoff} enthalpy, as the catalogue's "
       + "halite and sylvite records do (the PHREEQC database). Alternatively "
       + "the product is computed from the measured solubility in pure water "
       + "and the single-salt γ± at that molality; the binary solubility is "

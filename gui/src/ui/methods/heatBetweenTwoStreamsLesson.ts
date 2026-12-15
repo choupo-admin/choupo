@@ -126,13 +126,17 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Overall coefficient: resistances in series",
+    defines: [
+      { id: "overall-heat-transfer-coefficient", name: "Overall heat-transfer coefficient",
+        terms: ["overall heat-transfer coefficient", "overall heat-transfer coefficients"] },
+    ],
     body: "The same heat flux crosses each layer between the two fluids, and each layer takes a share of "
       + "the temperature difference in proportion to its resistance.  A fluid film transfers heat by "
       + "convection with a film coefficient \\(h\\); its resistance is \\(1/h\\).  A plane wall of "
       + "thickness \\(\\delta\\) and thermal conductivity \\(k\\) has the conduction resistance "
       + "\\(\\delta/k\\).  A deposit that builds up in service on a face of the wall adds a fouling "
       + "resistance \\(R_f\\), a design allowance taken from experience with the service.  The "
-      + "resistances add, and \\(U\\) is the reciprocal of their sum.  It follows that \\(U\\) is lower "
+      + "resistances add, and the overall heat-transfer coefficient \\(U\\) is the reciprocal of the sum of the resistances.  It follows that \\(U\\) is lower "
       + "than the lowest film coefficient, and that the largest resistance controls: raising the film "
       + "coefficient of the other side changes \\(U\\) little.  The film coefficients of gases are one to "
       + "two orders of magnitude below those of liquids in turbulent flow, and those of condensing steam "
@@ -223,7 +227,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "difference.  For co-current and for counter-current flow that mean is the logarithmic mean of "
       + "the two terminal differences.  The relation serves design: both outlet temperatures are known "
       + "from the balances, and the area follows.  For an arrangement that is neither co-current nor "
-      + "counter-current, such as a shell with two tube passes, the log-mean difference of "
+      + "counter-current, such as a shell with two tube passes, the {@log-mean-difference|log-mean difference} of "
       + "counter-current flow is multiplied by a correction factor \\(F\\) below one.  When the area "
       + "is given and the outlets are unknown (rating), the same integral is written without the "
       + "outlet temperatures: the effectiveness, the duty as a fraction of the duty of an exchanger of "

@@ -96,10 +96,10 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "temperature and pressure, even below its melting point, where this liquid is "
       + "hypothetical (subcooled).  The pressure dependence of the crystal is neglected.  The "
       + "difference of the two pure potentials is the Gibbs energy of fusion, and the condition "
-      + "becomes one line: the activity of the solute equals the ratio of the crystal's fugacity "
+      + "becomes one line: the activity of the solute equals the ratio of the crystal's {@fugacity|fugacity} "
       + "to that of the pure liquid.  The solvent does not appear on the right-hand side; "
       + "whatever it does to the solubility passes through \\(\\gamma_1\\), which is why a "
-      + "solubility measures an activity coefficient.  The treatment is that of the solubility of "
+      + "solubility measures an {@activity-coefficient|activity coefficient}.  The treatment is that of the solubility of "
       + "solids in liquids in Prausnitz, Lichtenthaler and Gomes de Azevedo, Molecular "
       + "Thermodynamics of Fluid-Phase Equilibria (3rd ed.).",
     formula: String.raw`x_1\,\gamma_1 \;=\; \frac{f_1^\mathrm{S}(T)}{f_1^\mathrm{L}(T)} \;=\; \exp\!\left(-\frac{\Delta G_\mathrm{fus}(T)}{R\,T}\right)`,
@@ -209,12 +209,12 @@ export const SLE_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Two NRTL parameters from the activity coefficients",
-    body: "The NRTL model (Renon & Prausnitz 1968) writes \\(\\ln\\gamma_1\\) of a binary as a "
+    body: "The {@nrtl|NRTL} model (Renon & Prausnitz 1968) writes \\(\\ln\\gamma_1\\) of a binary as a "
       + "function of composition and temperature through two interaction energies.  Here the "
       + "non-randomness \\(\\alpha\\) is held at 0.3 and \\(b_{12}\\) and \\(b_{21}\\) are fitted, "
       + "in the form the engine evaluates with \\(a_{ij}\\) set to zero, by least squares on "
       + "\\(\\ln\\gamma_1\\).  The minimisation is Levenberg-Marquardt with a central-difference "
-      + "Jacobian, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
+      + "{@jacobian|Jacobian}, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
       + "of squares is kept.  Every fourth measurement is held out of the fit and only predicted "
       + "afterwards.  The residual on the points the fit saw is in-sample; the residual on the "
       + "points it did not see is held-out, and only the second could contradict the pair.",
@@ -240,7 +240,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the NRTL loop is the one of src/thermo/activityCoefficient/NRTL.cpp, "
       + "transcribed and held to the engine's printed γ.  The pair fitter of src/propertyOps/FitParameters.cpp "
-      + "reads bubble-point and liquid-liquid evidence, so this regression is evaluated in this chapter's arithmetic.",
+      + "reads {@bubble-point|bubble-point} and liquid-liquid evidence, so this regression is evaluated in this chapter's arithmetic.",
   },
   {
     n: 7,

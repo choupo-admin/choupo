@@ -343,7 +343,7 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "R_{\\mathrm{IE}}", means: "the same factor for one implicit Euler step" },
       { sym: "z", means: "step times the size of the eigenvalue, \\(h|\\lambda|\\)", unit: "dimensionless" },
       { sym: "h", means: "step size", unit: "s" },
-      { sym: "\\lambda", means: "an eigenvalue of the Jacobian; chemistry spans about 1e9 1/s for radicals to 1e3 1/s for NOx formation", unit: "1/s" },
+      { sym: "\\lambda", means: "an eigenvalue of the {@jacobian|Jacobian}; chemistry spans about 1e9 1/s for radicals to 1e3 1/s for NOx formation", unit: "1/s" },
       { sym: "|\\lambda|_{\\max}", means: "the largest eigenvalue size of the Jacobian", unit: "1/s" },
       { sym: "y_{n}", means: "the state at the start of the step" },
       { sym: "y_{n+1}", means: "the state at the end of the step" },

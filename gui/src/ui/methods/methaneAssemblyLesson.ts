@@ -104,7 +104,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "journal page.  A case asks for records by set name (reactionSets in constant/reactions, "
       + "read at src/thermo/reaction/KineticsLibrary.cpp:461-462) and lists the reactions it "
       + "integrates.  The engine evaluates \\(k = A\\,T^{b}\\exp(-E_a/RT)\\); a record with "
-      + "\\(b = 0\\) takes the branch that omits the power, so that plain Arrhenius reactions are "
+      + "\\(b = 0\\) takes the branch that omits the power, so that plain {@arrhenius-law|Arrhenius} reactions are "
       + "unchanged (Reaction::modifiedArrheniusRate).  On load the engine converts the printed "
       + "units to SI, kmol, m3 and s: \\(A\\) is multiplied by \\((10^{-3})^{m-1}\\) for a "
       + "reaction of molecularity \\(m\\) and \\(E_a\\) by 4.184 into J/mol (BatchReactor.cpp, "

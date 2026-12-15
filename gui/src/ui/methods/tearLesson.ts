@@ -69,13 +69,17 @@ export const TEAR_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Tear stream and the fixed-point problem",
+    defines: [
+      { id: "tear-stream", name: "Tear stream",
+        terms: ["tear stream", "tear streams"] },
+    ],
     body: "In a cycle every unit needs the output of another, so no unit has all its feeds known.  Cutting "
-      + "one stream of the cycle leaves a chain that can be solved from one end to the other.  The cut "
+      + "one stream of the cycle, the tear stream, leaves a chain that can be solved from one end to the other.  The cut "
       + "stream then has two roles: an assumed input x at the head of the chain and a computed output "
       + "G(x) at its tail, where G is one pass through the flowsheet in declared order.  The recycle is "
       + "converged when the two agree, x = G(x), or equivalently when the tear residual r(x) = G(x) - x "
-      + "vanishes.  The default solver of the engine applies Newton's method to r with a finite-difference "
-      + "Jacobian; Wegstein's method and direct substitution, with or without relaxation, are selected "
+      + "vanishes.  The default solver of the engine applies {@newton-method|Newton's method} to r with a finite-difference "
+      + "{@jacobian|Jacobian}; Wegstein's method and direct substitution, with or without relaxation, are selected "
       + "with `recycleSolver`.  The tear vector is the whole state of the cut stream: its flow, "
       + "composition, temperature and pressure.",
     derivation: [

@@ -142,6 +142,10 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Temperature dependence: the modified Arrhenius law",
+    defines: [
+      { id: "arrhenius-law", name: "Arrhenius law",
+        terms: ["Arrhenius"] },
+    ],
     body: "The engine evaluates a rate constant as \\(A\\,T^b\\exp(-E_a/RT)\\) "
       + "(Reaction.cpp, modifiedArrheniusRate); for \\(b = 0\\) it returns the plain Arrhenius expression "
       + "without a power, so a plain-Arrhenius reaction is unchanged to the last bit.  The record of a "

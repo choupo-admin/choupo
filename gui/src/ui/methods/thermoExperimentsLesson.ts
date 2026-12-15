@@ -172,7 +172,7 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
   {
     id: "equation-of-state",
     title: "Equation of state",
-    body: "The gas is nitrogen on the cubic equation of state of Soave, Redlich and Kwong with the ideal-gas heat "
+    body: "The gas is nitrogen on the cubic {@equation-of-state|equation of state} of Soave, Redlich and Kwong with the ideal-gas heat "
       + "capacity of the catalogue, so the departure from the ideal gas at 1 bar and 300 K is of the order of "
       + "three parts in a hundred thousand in the compressibility factor.  The constant-heat-capacity values "
       + "printed beside the engine's differ from it because the heat capacity of nitrogen rises with temperature.",

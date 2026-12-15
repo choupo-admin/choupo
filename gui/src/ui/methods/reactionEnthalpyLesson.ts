@@ -135,8 +135,8 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       body: "Kirchhoff's relation gives the change of the reaction enthalpy with "
         + "temperature.  The Gibbs–Helmholtz relation connects the reaction enthalpy "
         + "to the change of the reaction Gibbs energy over T with temperature, "
-        + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into van 't Hoff's relation for the equilibrium "
-        + "constant.  The chain has three links:",
+        + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into {@vant-hoff-equation|van 't Hoff}'s relation for the {@equilibrium-constant|equilibrium "
+        + "constant}.  The chain has three links:",
       chain: String.raw`\Delta_r c_p^\circ
 \xrightarrow{\ \text{Kirchhoff}\ }
 \Delta_r H^\circ(T)
@@ -186,7 +186,7 @@ K(T)`,
       + "with \\(\\Delta_r H^\\circ(T_0)\\), and the product is heated to T.  Path 2 reacts at the reactor "
       + "temperature with \\(\\Delta_r H^\\circ(T)\\).  Both give the same duty, because Kirchhoff's relation "
       + "is the statement that the sensible terms of path 1 add up to "
-      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The 298.15 K value is therefore correct "
+      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The 298.15 {@k-value|K value} is therefore correct "
       + "when its sensible terms accompany it, and under-states the heat removal when it is used alone as the "
       + "heat released at T in a balance whose feed and product are both at T.  That error belongs to this "
       + "balance; a balance with a different feed temperature or with steam raising has its own.",
@@ -275,7 +275,7 @@ export const ENTHALPY_LIMITS: readonly LessonLimit[] = [
     body: "The chapter treats the standard reaction enthalpy: each gas ideal, at 1 bar.  At a loop pressure of "
       + "150 bar the real gases depart from that, and the enthalpy of the real mixture carries a residual "
       + "term that the standard one lacks.  A Choupo case at that pressure prices its streams with its "
-      + "declared equation of state; the chapter shows the standard part.",
+      + "declared {@equation-of-state|equation of state}; the chapter shows the standard part.",
   },
   {
     id: "one-phase-path",

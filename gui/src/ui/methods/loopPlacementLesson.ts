@@ -95,7 +95,7 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "N_V", means: "the number of process variables of the model" },
       { sym: "N_E", means: "the number of independent equations of the model" },
-      { sym: "N_F", means: "the model's degrees of freedom, N_V minus N_E" },
+      { sym: "N_F", means: "the model's {@degrees-of-freedom|degrees of freedom}, N_V minus N_E" },
       { sym: "N_D", means: "the number of disturbance variables, inputs that "
           + "cannot be manipulated" },
       { sym: "N_{FC}", means: "the control degrees of freedom: the number of "

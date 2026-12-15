@@ -60,7 +60,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient from surface contacts",
-    body: "The activity coefficient \\(\\gamma_i\\) of component \\(i\\) is the ratio of its activity to its "
+    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) is the ratio of its activity to its "
       + "mole fraction \\(x_i\\) in the liquid (dimensionless); the pure liquid at the same temperature is "
       + "the standard state, so \\(\\gamma_i \\to 1\\) as \\(x_i \\to 1\\).  COSMO-SAC writes its logarithm as "
       + "a combinatorial part and a residual part.  The inputs are the temperature, the composition and, for "

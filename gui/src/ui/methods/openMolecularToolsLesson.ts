@@ -361,7 +361,7 @@ export const OT_CARDS: readonly OtCard[] = [
       evidence: "no pasteable input was verified: Cassandra's inputs are several files (a control file, molecule files, a force field), and the documentation's own 'Cassandra Basics' and workshop materials are the place to start.  The install line is from its documentation page and was executed.",
     },
     meets: "A coexistence curve from a force field is a number a Choupo vapour-pressure record can be compared with, and the density at coexistence is the liquid density a Choupo unit asks the property kernel for.",
-    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's Antoine and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
+    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's {@antoine-equation|Antoine} and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
   },
   {
     id: "gomc",
@@ -563,7 +563,7 @@ export const OT_STEPS: readonly LessonStep[] = [
     body: "A COSMO calculation places each molecule in a conductor and records the screening-charge density \\(\\sigma\\) "
       + "on every segment of its cavity surface.  The histogram of the surface area over \\(\\sigma\\) is the "
       + "sigma-profile \\(p_i(\\sigma)\\), with the cavity area \\(A_i\\) and volume.  COSMO-SAC (Lin and Sandler, "
-      + "2002) writes the activity coefficient as the sum of a combinatorial part, from the sizes of the "
+      + "2002) writes the {@activity-coefficient|activity coefficient} as the sum of a combinatorial part, from the sizes of the "
       + "molecules, and a residual part, from the contact of surface segments: a segment of charge \\(\\sigma_m\\) "
       + "meets segments of charge \\(\\sigma_n\\) with an exchange energy \\(\\Delta W\\), and the probability of "
       + "each meeting is weighted by the Boltzmann factor, which leads to a self-consistent equation for the "
@@ -571,7 +571,7 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "the pure-component profiles and a handful of universal constants.  Choupo evaluates exactly this form "
       + "on a 51-point grid of \\(\\sigma\\), and requires every component of a mixture to carry the same variant "
       + "of constants.  Example 2 sets the prediction for ethanol and water beside measured bubble temperatures "
-      + "and beside a fitted NRTL pair.",
+      + "and beside a fitted {@nrtl|NRTL} pair.",
     formula: String.raw`\ln\gamma_i = \ln\gamma_i^{\mathrm{comb}} + \frac{A_i}{a_{\mathrm{eff}}}\sum_m p_i(\sigma_m)\left[\ln\Gamma_{\mathrm{S}}(\sigma_m) - \ln\Gamma_i(\sigma_m)\right]`,
     where: [
       { sym: "l_{j}", means: "the bulk factor of component j", unit: "–" },
@@ -618,7 +618,7 @@ export const OT_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Activity coefficients from group counts: UNIFAC",
-    body: "UNIFAC (Fredenslund, Jones and Prausnitz, 1975) treats a molecule as a set of functional groups and a "
+    body: "{@unifac|UNIFAC} (Fredenslund, Jones and Prausnitz, 1975) treats a molecule as a set of functional groups and a "
       + "mixture as a solution of groups.  The activity coefficient is the sum of a combinatorial part, from the "
       + "sizes of the molecules, and a residual part, from the group interactions: the residual of component i is "
       + "the sum over the groups k that it contains, \\(\\nu_k^{(i)}\\) times the difference of the group "
@@ -664,7 +664,7 @@ export const OT_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: src/thermo/activityCoefficient/UNIFAC.cpp and UNIFACDortmund.cpp; the Theory Guide "
       + "sections sec:unifac and sec:unifac-dortmund.  PC-SAFT with association (ch:pcsaft) is the "
-      + "molecular equation of state of the same family of predictions; the flash20 case runs it beside a "
+      + "molecular {@equation-of-state|equation of state} of the same family of predictions; the flash20 case runs it beside a "
       + "fitted NRTL pair.  The group assignments read by the open libraries ugropy and thermo are those of the "
       + "catalogue's `groups` block.",
   },
@@ -675,7 +675,7 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "Boltzmann distribution.  Two ensembles serve the properties of a process model.  In the Gibbs ensemble "
       + "two boxes at the same temperature exchange volume and molecules, so that at equilibrium the pressures "
       + "and chemical potentials of the coexisting phases are equal; the densities of the two boxes are the "
-      + "saturated liquid and vapour densities, and the pressure is the vapour pressure (Panagiotopoulos, "
+      + "saturated liquid and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
       + "1987).  In the grand-canonical ensemble a single box exchanges molecules with a reservoir of fixed "
       + "chemical potential; the mean number of molecules in a pore gives one point of an adsorption isotherm.  "
       + "The acceptance rule of a molecule transfer in the Gibbs ensemble follows from the statistical weight "
@@ -702,7 +702,7 @@ export const OT_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{w'}{w} = \frac{N_{\mathrm{I}}\,V_{\mathrm{II}}}{(N_{\mathrm{II}} + 1)\,V_{\mathrm{I}}}\exp\!\left(-\frac{\Delta U}{k_{\mathrm{B}} T}\right)` },
     ],
     note: "In the engine: nothing in src/ samples a force field.  The meeting points are data/standards/parameters/"
-      + "adsorption (the adsorptionIsotherm record read by the pressure-swing-adsorption unit) and the Antoine "
+      + "adsorption (the adsorptionIsotherm record read by the pressure-swing-adsorption unit) and the {@antoine-equation|Antoine} "
       + "and density records of data/standards/components.",
   },
   {

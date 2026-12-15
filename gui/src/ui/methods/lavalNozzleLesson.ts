@@ -84,6 +84,10 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Sound: the Mach number",
+    defines: [
+      { id: "mach-number", name: "Mach number",
+        terms: ["Mach number", "Mach numbers"] },
+    ],
     body: "Third idea: a small pressure disturbance travels through a gas at a definite speed, the "
       + "speed of sound \\(a\\).  It is the speed at which one part of the gas can tell another that "
       + "the pressure has changed.  A gas moving slower than \\(a\\) is warned of what lies "
@@ -317,7 +321,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
       + "the extra steam takes the room of the load.  Wet steam erodes the nozzle and gives an "
       + "unstable vacuum; a separator and a trap ahead of the nozzle, and insulation up to it, are "
       + "part of the ejector.  A condenser between stages works only where the stage's discharge "
-      + "pressure is above the vapour pressure of water at the cooling-water temperature, which "
+      + "pressure is above the {@vapour-pressure|vapour pressure} of water at the cooling-water temperature, which "
       + "is why the first stage of a deep vacuum discharges straight into the second and why warm cooling "
       + "water in summer raises the column pressure.  An ejector below its design load pulls a "
       + "deeper vacuum than asked; the pressure is controlled by bleeding gas or recycled "

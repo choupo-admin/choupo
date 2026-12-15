@@ -208,7 +208,7 @@ Q &= \varepsilon\, C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})
     formula: String.raw`\mathrm{NTU} = \frac{U A}{C_\mathrm{min}}`,
     where: [
       { sym: "\\mathrm{NTU}", means: "Number of transfer units; the engine reports it as NTU." },
-      { sym: "U", means: "Overall heat-transfer coefficient, from the hot fluid to the cold "
+      { sym: "U", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient}, from the hot fluid to the cold "
         + "fluid through the wall.", unit: "W/(m²·K)" },
       { sym: "A", means: "Heat-transfer area, on the basis to which U is referred.", unit: "m²" },
     ],
@@ -294,6 +294,10 @@ C_r = 0 \text{, any arrangement} & \varepsilon = 1 - \exp(-\mathrm{NTU})
   {
     n: 7,
     title: "Log-mean temperature difference",
+    defines: [
+      { id: "log-mean-difference", name: "Log-mean temperature difference",
+        terms: ["log-mean temperature difference", "LMTD", "log-mean difference"] },
+    ],
     body: "For a counter-current or a co-current exchanger with constant \\(U\\) and constant "
       + "heat capacity rates, the local temperature difference between the streams varies "
       + "exponentially with the area traversed, and the duty equals \\(UA\\) times the log-mean "

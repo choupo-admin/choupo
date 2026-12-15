@@ -73,7 +73,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: Bromley's equation (4) is evaluated in src/thermo/electrolyte/Bromley.cpp "
       + "(A = 0.511 at line 55, the equation as checked by the self-test at lines 567 and 568), "
-      + "through the same per-ion interface the speciation kernel calls, so the curve here is the "
+      + "through the same per-ion interface the {@speciation|speciation} kernel calls, so the curve here is the "
       + "surface a flowsheet uses. The note of the run under each figure states B for the pair "
       + "and whether it is a fitted salt value or an estimate.",
   },
@@ -109,7 +109,7 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "returns the mean absolute deviation, in per cent, as the diagnostic "
       + "gamma_AAD_pct of each run. Bromley's parameter was fitted to activity data of the "
       + "same salts at 25 °C, so for Bromley the table measures how well one number "
-      + "fits, and for Pitzer, whose records were fitted to the same salts, likewise: neither "
+      + "fits, and for {@pitzer-equations|Pitzer}, whose records were fitted to the same salts, likewise: neither "
       + "number is a prediction. Meissner's q is one number per salt, and the table shows "
       + "what that single number costs for each salt.",
   },

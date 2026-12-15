@@ -62,7 +62,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "the coordinates of the point and the coefficients \\(p\\).  The residual \\(r_i\\) is that "
       + "value minus the measured one.  For the case of this chapter the quantity is the bubble "
       + "temperature at the measured liquid composition and pressure, each value being the root of "
-      + "a bubble-point calculation over the thermodynamic package built for the current "
+      + "a {@bubble-point|bubble-point} calculation over the thermodynamic package built for the current "
       + "coefficients.  The estimate is the \\(p\\) that makes the sum of the squared residuals "
       + "smallest.  The measurements outnumber the coefficients, so no \\(p\\) reduces every "
       + "residual to zero, and the minimum is a property of one model, one dataset and one range of "
@@ -77,7 +77,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     formula: String.raw`\chi^2(p) = \sum_{i=1}^{N} r_i(p)^2
 \qquad r_i(p) = T_i^{\mathrm{model}}(p) - T_i^{\mathrm{exp}}`,
     where: [
-      { sym: "p", means: "the parameter vector: the adjustable coefficients of the model.  Here the two NRTL coefficients b_ij and b_ji of one binary pair" },
+      { sym: "p", means: "the parameter vector: the adjustable coefficients of the model.  Here the two {@nrtl|NRTL} coefficients b_ij and b_ji of one binary pair" },
       { sym: "r_i", means: "the residual at measurement i: the model's value minus the measured one", unit: "K here" },
       { sym: "T_i", means: "the bubble temperature at measurement i, as the model computes it or as the laboratory reported it", unit: "K" },
       { sym: "i", means: "the index over the measurements handed to the fit, from 1 to N" },
@@ -127,7 +127,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     title: "Normal equations of the Gauss-Newton step",
     body: "The residuals depend on the coefficients through a bubble-point calculation, so "
       + "\\(\\chi^2\\) is not quadratic in \\(p\\) and lacks a closed-form minimum.  About the current "
-      + "coefficients each residual is replaced by its linearisation, with the Jacobian \\(J\\) of "
+      + "coefficients each residual is replaced by its linearisation, with the {@jacobian|Jacobian} \\(J\\) of "
       + "first derivatives; the sum of squares of the linearised residuals is quadratic in the step "
       + "\\(\\delta\\), has one minimum when \\(J\\) has full column rank, and that minimum is the "
       + "solution of one linear system.  The matrix \\(J'J\\) is the Hessian of \\(\\tfrac12\\chi^2\\) "
@@ -233,7 +233,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "residual: one iteration costs one sweep of the residuals per coefficient, plus one for the "
       + "trial step, each sweep being a bubble-point calculation at every measured composition over a "
       + "package rebuilt for the perturbed coefficients.  An analytic Jacobian would require the "
-      + "activity model, the vapour pressure and the bubble-point iteration to be differentiated "
+      + "activity model, the {@vapour-pressure|vapour pressure} and the bubble-point iteration to be differentiated "
       + "with respect to every fitted coefficient, a second implementation of the thermodynamics to "
       + "keep consistent with the first.  The engine takes the forward difference below, with a step "
       + "relative to the coefficient where it is large and absolute where it is small, so that one "
@@ -471,7 +471,7 @@ export const LS_LIMITS: readonly LessonLimit[] = [
     body: "The plain sum of squares is the maximum-likelihood estimate for independent, normally "
       + "distributed errors of zero mean and equal size.  The run tests none of these.  The dataset "
       + "states an uncertainty per point and the case declares equal weights, so a point near the "
-      + "azeotrope and one in the dilute corner count equally.  The intervals of the chapter inherit "
+      + "{@azeotrope|azeotrope} and one in the dilute corner count equally.  The intervals of the chapter inherit "
       + "the assumption and hold to the extent it holds.",
   },
   {

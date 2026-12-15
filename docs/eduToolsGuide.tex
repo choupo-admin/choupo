@@ -363,12 +363,27 @@ does not bubble), no U-tube manometer (water at a typed density would be a const
 does not move one) and no thermometer (the bed is isothermal by declaration) are drawn.
 \emph{What is the engine's:} the breakthrough and stoichiometric times, the pressure drop of the Ergun equation (measured from the centre of
 the first cell, half a cell short of the inlet face, and the gauge says so), the pressures and the outlet fraction against time.
-\emph{What is the page's arithmetic on those:} the capacity used $t_5/t_{st}$ and the length of unused bed $L(1 - t_5/t_{st})$.
+\emph{What is the page's arithmetic on those:} the capacity used $t_5/t_{st}$, the length of unused bed $L(1 - t_5/t_{st})$, the
+feed flow $u \times$ area, the bed-loaded fraction (the mean loading over the loading in equilibrium with the feed, recovered from the
+engine's retention factor), the straight line between two engine instants and the ratio column of the comparison.
 \emph{What is assumed:} the particle diameters, the voidage of the extrudates and the three isotherms (quality \code{teachingOnly}), printed
-as assumed sample data.  \emph{What is illustrative:} the colour of the adsorbent, the arrangement of the particles, the float of the
-rotameter and the room; the extrudate is drawn as a cylinder 1.6 by 3.2~mm while the engine integrates its volume-equivalent sphere.  The
-adsorbent does not change colour as it loads, so the real-glass view shows only the instruments moving; the augmented and schematic views,
-the time cursor and the comparison of two beds are later slices of the same item.  Without WebGL2 the instruments are printed as a table.
+as assumed sample data.  \emph{What is illustrative:} the colour and surface of the adsorbent, the arrangement of the particles, the height
+of the float in the rotameter, the tubing, the room, the choice of downflow (the engine has no gravity) and the timbre of the sound; the extrudate is drawn as a cylinder 1.6 by 3.2~mm while the engine integrates its volume-equivalent sphere.  The
+adsorbent does not change colour as it loads, so the real-glass view shows only the instruments moving.
+\emph{Time:} a cursor runs over the engine's instants (slider, Play at a declared rate of 100 model seconds per second, Pause; with
+reduced motion a still picture and the slider); the analyser, the bed-loaded counter and the chart recorder follow it, by the straight
+line between two engine instants.  \emph{Two beds on one clock:} two packings are chosen, a prediction is asked first (which bed breaks
+through first, which costs more pressure), the engine runs both, and the page draws the two columns in one scene with a table of the
+two beds and the ratio of the second to the first, both curves on one chart and the verdict on the prediction; the default pair is 13X
+in beads of 4 and 1~mm (the particle alone), the second 13X against activated carbon (the material alone).  \emph{Problems:} three open
+problems whose worked solutions are written from the engine's runs of the 4~mm beads, the 1~mm beads and the powder.  \emph{Sound:} off
+until its button is pressed; a hiss whose level is the feed velocity over the full scale of the rotameter and one blip when the cursor
+passes the engine's breakthrough time.  One quantity has one home (\file{gui/src/case/glassBed.ts}): the breakthrough time on the chart
+mark, the readings and the table, the pressure drop on the gauge, the readings and the table, and the loading on the counter are the
+same value printed by the same function.  \emph{Not built yet:} the augmented view (particles coloured by the loading of their cell, the
+mass-transfer zone) and the schematic view need the profile along the bed at every instant, which the engine does not yet keep for
+$t > 0$; knobs for the feed velocity and the feed fraction, and picking a particle, are not on the page.  Without WebGL2 the
+instruments are printed as a table.
 Theory: Section~\ref{sec:packing-of-a-fixed-bed}.
 \declaredanchor{sec:packing-of-a-fixed-bed}
 
@@ -540,9 +555,11 @@ from Colburn's equation and the Kremser count, for two straight lines.}
 \declaredanchor{sec:rateBasedSegment}
 
 \noindent\textit{\small Tool:} \code{tool=one-flux-many-units}.  \textit{\small
-Case it starts from:} none --- every number of the chapter is the page's own
-arithmetic on the relation printed beside it; the engine is cited by source
-file where it forms one of the relations, never run.
+Case it starts from:} \code{props/reactor/reactiveFilm01\_testB} for the section
+on the reacting film with a finite bulk concentration, run in the browser;
+every other number of the chapter is the page's own arithmetic on the relation
+printed beside it, and the engine is cited by source file where it forms one of
+the relations.
 
 The flux of a solute across a gas--liquid interface is a coefficient times a
 driving force, and the coefficient takes the units of the driving force:
@@ -566,8 +583,18 @@ share of each film.  \emph{Overall coefficient on a curved equilibrium line}:
 three slope choices against the exact interface; a straight Henry line misses
 the flux by more than 80\,\%.  \emph{Reaction in the liquid film}: the Hatta
 number, $E = \mathrm{Ha}/\tanh\mathrm{Ha}$, the instantaneous limit and van
-Krevelen and Hoftijzer's approximation, drawn as $E$ against Ha.  Six worked
-examples stand where their quantity is defined; four optional problems close
+Krevelen and Hoftijzer's approximation, drawn as $E$ against Ha.  \emph{The reacting film with a finite bulk
+concentration}: the general solution of the film with a first-order reaction
+when the bulk holds the solute, the two film numbers $a = \mathrm{Ha}\coth\mathrm{Ha}$ and
+$b = \mathrm{Ha}/\sinh\mathrm{Ha}$, the flux at the interface $J_0$ and at the
+bulk edge $J_\delta$, and why $J_\delta$ changes sign where
+$C_b = C_I/\cosh\mathrm{Ha}$.  The section is a run of the engine's case
+\code{reactiveFilm01\_testB} (Theory Guide section
+\ref{sec:linear-reactive-film}): its table is the operation's output, its
+figures are the sweep file the case writes for $C_b = 0$ and $C_b = 1$, and the
+reader's one control is the rate constant $k'$.  The engine prints the two end
+fluxes and not the concentration profile, so no profile is drawn.  Six worked
+examples stand where their quantity is defined; five optional problems close
 the chapter.
 
 \subsubsection*{The engine and the textbook}
@@ -1474,6 +1501,27 @@ input alone.  The area is the report's hand design for the time budget (declared
 tells whether the budget is met.  The $1.8\,\%$ step in volume between the two cases (backlog C708) is shown with its name.  The total-time
 curve against $C_D$ stays a hand check (it would take seventy runs).
 
+\subsection*{Dimensionless groups: ratios of mechanisms \quad(\code{tool=dimensionless-groups})}\label{sec:edu-dimensionless-groups}
+A handbook chapter (C721, slice G1) in the Modelling and scale-up family, and the one home of the dimensionless groups of transport.  Nine steps
+read a balance as a sum of mechanisms and divide two of them: the three diffusivities of momentum, heat and mass (kinematic viscosity, thermal
+diffusivity and the diffusion coefficient, one unit); the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis
+numbers as ratios of properties that carry no velocity and no length; the P\'eclet number as convection against diffusion; the Nusselt,
+Sherwood and Stanton numbers as a film coefficient made dimensionless; the Chilton--Colburn analogy between the heat and the mass form; the Biot
+number as the resistance inside a body against the one outside it; the Damk\"ohler number as reaction against transport; and a last step that
+lists the groups which keep their home in the chapter of their equipment (the Thiele and Weisz moduli, the Mach, Archimedes numbers and the
+friction factor).  Each step states a formula with its symbols and units and declares the concepts it is the home of, so that the other
+chapters of the tree link here for the meaning of a group, while the characteristic length, the velocity and the correlation of each piece of
+equipment stay in the chapter of that equipment.  This first part is text and formulas only: no number of the engine is shown, and the values
+of the property groups of real fluids, with the engine's own uncertainty, come with a later part of the chapter.  The Lewis number defined
+here is a ratio of diffusivities and is not the Lewis factor of a cooling tower, and the Pi theorem, which counts the groups of a problem,
+stays in the chapter on dimensional analysis.  The limits state that a group is a ratio of estimates, that it belongs to one state of the
+properties, that a value is meaningful with the length it was built on, and that the values wait for the live part.  The references (Reynolds
+1883, Chilton and Colburn 1934, Buckingham 1914 and Bird, Stewart and Lightfoot 2002) were checked against Crossref or a catalogue record on
+2026-12-15.  The engine forms Re, Pr and Sc in one helper that only four correlations call; the other units write the same quotients inline,
+as the Theory Guide section says.  There are no multiple-choice questions and no case: the Tutorials Guide is untouched.
+Theory: Section~\ref{sec:dimensionless-groups}.
+\declaredanchor{sec:dimensionless-groups}
+
 \subsection*{Dimensional analysis and the form of engineering correlations \quad(\code{tool=correlation-simplicity})}\label{sec:edu-correlation-simplicity}
 A handbook chapter on why engineering correlations are simple.  The Buckingham Pi theorem reduces $n$ variables of rank $r$ to $n-r$
 groups and leaves the function unspecified; the chapter derives the count, then the laminar law $f=64/\mathrm{Re}$ (Hagen--Poiseuille),
@@ -1934,6 +1982,18 @@ eutonic point, other second salts (Farelo et al.\ 2005), and a cooling crystalli
 $K_\mathrm{sp}(T)$ is anchored on the measured binary instead of the catalogue's.  Nine worked examples and eight problems with answers.
 \declaredanchor{ch:pitzer-hmw}
 
+\subsection*{Electrolyte activity models: the node of five chapters \quad(node \code{electrolyte-model-choice})}\label{sec:edu-electrolyte-model-choice}
+The node answers one question in five chapters read in order: which activity model a solution needs, where each model holds, and how wrong
+it is outside its data.  Chapter~1, \emph{Equations and the 25~\textdegree C tables} (\code{tool=electrolyte-models}), asks what each model
+adds to the limiting law.  Chapter~2, \emph{Engineering family} (\code{tool=electrolyte-engineering}), asks how far one parameter per salt
+goes.  Chapter~3, \emph{Parameter sets and solubility} (\code{tool=electrolyte-parameter-sets}), asks why the activity coefficients, the ion
+pairs and the solubility constant are one set.  Chapter~4, \emph{Temperature} (\code{tool=electrolyte-temperature}), asks where a model's
+temperature dependence comes from, and shows that a model is precise where its data are.  Chapter~5, \emph{Two models side by side}
+(\code{tool=electrolyte-side-by-side}), asks how wrong: the disagreement of two models as an error bar, and its limit.  A number shown in
+more than one chapter (the Pitzer coefficient, the differences between families, the solubility of the shipped gypsum set, the pair counts of
+the catalogue, the recoveries of the two reverse-osmosis twins) comes from one source and is held equal by a test.  Helgeson's B-dot model
+for high temperature is named in chapter~4 and not built.
+
 \subsection*{Activity models for aqueous electrolytes \quad(\code{tool=electrolyte-models})}\label{sec:edu-electrolyte-models}
 The Debye--H\"uckel limiting law is derived and set beside Davies, Pitzer and eNRTL for NaCl, KCl, CaCl$_2$ and Na$_2$SO$_4$ at
 25~\textdegree C.  Each model is run by \code{choupoProps} (Pitzer and eNRTL through the package a unit declares, Davies through the
@@ -1996,6 +2056,25 @@ each on a state that appears nowhere else on the page, the worked solution apart
 the recorded native runs.  The limits are stated: three molalities per temperature anchor one 1-1 salt only, no measured solubility curve is in the
 tree, the engine has no model above 100 to 150~\textdegree C (a third family is the usual choice there), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
+
+\subsection*{Two electrolyte models side by side \quad(\code{tool=electrolyte-side-by-side})}\label{sec:edu-electrolyte-side-by-side}
+The fifth chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: when no measurement exists at
+the state of interest, two activity models built from different data are run on that state and their difference is read as an error bar, a lower
+bound on the uncertainty of the answer and never an upper one.  The chapter shows five things.  The table the engine prints for
+\code{compareWith bromley;} on a \code{speciate} operation (the $\gamma_\pm$ of each family on the same speciated state, the difference
+$100(\gamma^{\mathrm{Bromley}}_\pm/\gamma^{\mathrm{Pitzer}}_\pm-1)$, the water activity of each, the warning at $25$\,\% and the temperature sentence): the
+three states of the published case \code{pitzer\_vs\_bromley\_side\_by\_side}, whose recorded rows equal the values on the page, and a state set by the reader
+(NaCl, CaCl$_2$ or MgCl$_2$).  A map of the difference over molality at three temperatures, from the same \code{ionActivity} grid that the temperature chapter
+draws against temperature, so that a value shown in both chapters has one origin.  What the disagreement is worth in a unit: the two published
+reverse-osmosis twins \code{membrane30\_ro\_ion\_basis\_\{pitzer,bromley\}}, read from their \code{expected} files and marked as recorded runs, where a
+difference of several per cent in the activity coefficient of the dominant pair moves the recovery of the vessel by less than a tenth of a percentage point,
+because the membrane reads the water activity.  Sodium sulfate to $6$\,mol/kg on three families, above its solubility, where every family returns a number and
+none can be right.  A selection table generated from the runs: for each salt and temperature, the largest molality of the grid up to which the two families
+stay within $5$\,\% and within $25$\,\% of each other.  Two open problems close the chapter, each on a state that appears nowhere else on the page, the worked
+solution apart from the statement; their numbers are held by a test against the recorded native runs.  The limits are stated: a difference between two models is
+not an error, since both can share a source; the comparison is printed only on Pitzer-HMW and only with Bromley values; calcium sulfate is not shown beside Bromley
+(backlog C710) and potassium chloride is left out (backlog C711); the unit is a recorded run.
+\declaredanchor{sec:electrolyte-side-by-side}
 
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
 The residue curve map of a three-component mixture, written as a handbook chapter with a live engine.
@@ -2974,7 +3053,104 @@ what happens on the day it stops being true.
 \end{keyidea}
 
 % =====================================================================
+\section{Links between chapters}\label{sec:edu-concept-links}
+
+A word in one chapter that another chapter explains --- the Hatta number in
+a gas absorber, the two-film model behind a mass-transfer coefficient --- is
+drawn with a dotted underline in the accent colour.  The dotted line means
+``explained in another chapter''; a solid underline means a link that leaves
+the application.
+
+\subsection*{Reading}
+
+A click (or Enter, with the keyboard) opens a small card under the word:
+the concept's name and where it is explained, as \emph{chapter
+$>$ section}, with one action, \emph{Open the section}.  Escape closes the
+card.  Under that line the card quotes the first sentence of the
+explaining section that \emph{names} the concept (a section often opens with
+its setting and names the concept a sentence or two later).  The sentence is not written for the card:
+it is cut, when the card opens, from the very text the section prints, so it
+cannot disagree with the section, and a formula in it is drawn as in the
+section (a sentence too long for the card is shortened at a word, never
+inside a formula).  The explanation has one home; the card says where it is
+and how that section defines it.  At the foot of the card, \emph{How these links
+work} opens this section of the guide.  \emph{Open the section} opens
+that chapter scrolled to the section.  The chapter that was being read is
+remembered, and a line under the title bar of the new chapter reads
+\emph{Back to $\langle$chapter$\rangle$ $>$ $\langle$section$\rangle$}; it
+reopens the origin at the same scroll position.  Up to eight detours are
+remembered; choosing a tool from the menu, the home or the Find starts a
+new reading and forgets them.  The browser's own Back button follows the
+same detours: each jump adds one entry to the browser history, and Back
+returns to the origin chapter and scroll position, one detour per press, as
+the line does; the line and the button consume the same entry, and neither
+touches the position of the case navigator.  In a chapter opened in its own tab the card's action opens
+the destination in a new tab and adds nothing to the history.  Print shows the word only.
+
+\subsection*{The list of concepts}
+
+The EduTools home ends with a list headed \emph{Concepts}: every concept the
+lessons declare, by name, with the chapter and section that explain it; a tap
+opens that section, as a hit of the Find does, and the same \emph{How these
+links work} link stands beside the heading.  The list is built when the home
+opens, from the concepts the lessons declare, and the Find reaches a concept
+by its name or any of its \code{terms}: typing \emph{Hatta} puts the
+section that explains the Hatta number first.  The same list, with the
+number of concepts and of links, is written for assistants in
+\code{docs/ai/edutools-concepts.md}; both it and
+\code{generated/conceptLinks.json} are derived from the lessons by
+\code{bin/curate/concept\_links.mjs} and \code{bin/curate/gen\_ai\_concepts.py}
+and held fresh by the gate \code{check\_concept\_links}, so no count is
+written in this guide.
+
+\subsection*{Writing}
+
+The section that explains a concept \emph{declares} it: its lesson step
+carries \code{defines}, a list of \code{\{ id, name, terms \}}, where
+\code{id} is a kebab-case name (\code{hatta-number}), \code{name} the
+concept as printed on the card, and \code{terms} the words by which other
+chapters mention it.  Any other chapter marks a mention by wrapping the
+words already in its prose: \code{\{@hatta-number|Hatta number\}} in a
+lesson string, \code{<ConceptLink id="hatta-number">} around inline text in
+a chapter's own component.  No address is stored: the destination is
+derived from the declaring step's title, so renaming a section moves every
+link with it.  A concept explained only by a sentence inside another topic,
+with no section of its own, gets no home until it has one.
+
+\subsection*{The rules the tests hold}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item[L1] One home: a concept is declared by exactly one step.
+  \item[L2] Every mark names a declared concept whose chapter is live and
+        whose section that chapter draws.
+  \item[L3] A mark is closed, carries the text it shows, and stands only
+        in prose (never inside a formula); a student never sees a brace.
+  \item[L4] Every other chapter that mentions a concept by one of its terms
+        links it at or before the first mention.
+  \item[L5] No circle: a step does not link the concepts it declares, and
+        links a concept at most once.
+  \item[L6] The exceptions are one file, \code{gui/tests/conceptLinkDebt.tsv},
+        and it is exact in both directions: a listed exception that no
+        longer fails is itself a failure.  An exception is either
+        \code{other-sense} (the word means something else there, permanent:
+        the vapour-pressure enhancement factor of water in air is not the
+        enhancement factor of a reacting film) or \code{debt} (it should
+        link and does not yet, with the reason).
+  \item[L7] Every ``continue to'' pointer of a chapter (\code{leadsTo})
+        names a live chapter and a section it draws.
+  \item[L8] The declaring section has a sentence that contains the
+        concept's \code{name} or one of its \code{terms} (case ignored); the
+        first such sentence is the one the card quotes.  A section with none
+        is a \code{debt} row of the same file, with the reason, and leaves it
+        when an author names the concept in it; the rows only shrink.
+\end{itemize}
+
+% =====================================================================
 \section{Notes for maintainers}\label{sec:edu-maintenance}
+
+The links between chapters, and the rules that keep them from breaking
+when a section is renamed or folded, are described in
+Section~\ref{sec:edu-concept-links}.
 
 \subsection*{One anchor, and it must resolve}
 
