@@ -6279,6 +6279,53 @@ THE PAPER'S Py AND THIS CASE'S. Mohylyuk et al. 2024 analyse the F 0-100 formula
 \subsection{reactor}
 \grouptheory{reactor}
 \clearpage
+\tutentry{reactiveFilm01\_testB}{tutorials/props/reactor/reactiveFilm01\_testB}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{testB}\\[-1pt]{\tiny reactiveFilm}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{limits}\\[-1pt]{\tiny reactiveFilm}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{zeroBulk}\\[-1pt]{\tiny reactiveFilm}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Linear reactive liquid film (Danckwerts film theory), test B: Ha = 2, closed-form interface concentration and fluxes, with the gas film in series}
+\begin{tutnarrative}
+linear reactive film, test B plus limits. Concentrations in mol/m3 by convention; the film is linear, so the bench is scale-free in concentration. Declared bench knobs, not liquid properties.
+
+\end{tutnarrative}
+\tutreadme{The linear reactive liquid film in closed form (props operation reactiveFilm). A solute diffuses through a liquid film of thickness delta = D/kL and reacts there at pseudo-first-order rate k' C; a gas film (kG, mc) is in series.}
+\tutreadme{CI = (kG CG + kL b Cb) / (kG mc + kL a) J0 = kL (a CI - b Cb), J\_delta = kL (b CI - a Cb), J0 - J\_delta = kL (a - b)(CI + Cb)}
+\tutreadme{Test B (D 2e-9, kL 2e-4, kG 1e-2, k' 80, mc 0.02, CG 0.1, Cb 1.0) gives Ha = 2, a = 2.07462944146, b = 0.551441129544, CI = 1.80556429165, J0 = 6.38887141670e-4, J\_delta = -2.15793405801e-4, consumed = 8.54680547471e-4, and the gas-side flux kG (CG - mc CI) equals J0.}
+\tutreadme{Ops limits (k' = 0: both fluxes kL (CI - Cb)) and zeroBulk (Cb = 0: E = Ha / tanh Ha) pin the limits; continuity yes prints the jumps of the series (Ha < 1e-3) and large-Ha (Ha > 20) branches against the direct forms. kL = 0 is refused by name (see reactiveFilm02\_noLiquidFilm\_refused).}
+\tutreadme{What the golden pins is what the run prints. The numbers are identities of the closed form, checked against an independent Python evaluation. The inputs are declared bench knobs, not properties of any liquid.}
+\begin{tutgolden}
+\goldrow{diag}{testB}{CI}{1.80556429165}
+\goldrow{diag}{testB}{E}{3.96546339189}
+\goldrow{diag}{testB}{E\_defined}{1}
+\goldrow{diag}{testB}{E\_zeroBulk}{2.07462944146}
+\goldrow{diag}{testB}{Ha}{2}
+\goldrow{diag}{testB}{J0}{0.00063888714167}
+\goldrow{diag}{testB}{J\_delta}{-0.000215793405801}
+\goldrow{diag}{testB}{a}{2.07462944146}
+\goldrow{diag}{testB}{aMinusB}{1.52318831191}
+\goldrow{diag}{testB}{b}{0.551441129544}
+\goldrow{diag}{testB}{closureResidual}{-1.08420217249e-19}
+\goldrow{diag}{testB}{consumed}{0.000854680547471}
+\goldrow{diag}{testB}{delta}{1e-05}
+\goldrow{diag}{testB}{gasSideFlux}{0.00063888714167}
+\goldmore{38}
+\end{tutgolden}
+
+\clearpage
+\tutentry{reactiveFilm02\_noLiquidFilm\_refused}{tutorials/props/reactor/reactiveFilm02\_noLiquidFilm\_refused}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{noFilm}\\[-1pt]{\tiny reactiveFilm}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Linear reactive film with kL = 0: refused by name (an EXPECTED-FAIL lesson), because Ha = sqrt(k D)/kL is undefined without a liquid film}
+\tutreadme{kL = 0 has no liquid film; the Hatta number is undefined. The engine refuses by name ("no liquid film: kL <= 0 ...") before forming Ha. Companion of reactiveFilm01\_testB.}
+
+\clearpage
 \tutentry{thiele01\_sphere\_first\_order}{tutorials/props/reactor/thiele01\_sphere\_first\_order}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

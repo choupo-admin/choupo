@@ -94,6 +94,7 @@ vapour, the boiling envelope and tie lines published).  Grammar and how to read 
 | friction factor, Nusselt, Bell-Delaware | `frictionBench`, `heatTransferBench`, `bellDelawareBench` | `hydraulics/moody02_correlation_sweeps`, `heat/bellDelaware01_hewitt_example62` |
 | transport properties | `transportBench` | `transport/transport02_chapman_enskog` |
 | a rate law, a Thiele modulus, a reaction curve | `rateLawBench`, `thielePellet`, `reactionCurve`, `kinetics1D` | `kinetics/ammoniaRate01_dyson_simon`, `reactor/thiele01_sphere_first_order`, `compare/compare_kinetics_order` |
+| a reactive liquid film, Hatta number, enhancement factor | `reactiveFilm` | `reactor/reactiveFilm01_testB` |
 | adsorption isotherm | `isothermEval` | `adsorption/isotherm01_eval_13x_co2` |
 | Gibbs of reaction, a Gibbs-energy map | `reactionGibbs`, `gibbsMap` | `gibbs/thermoTable01_propane_radicals`, `gibbs/landscape04_methane_combustion` |
 | electrolyte activity, speciation, scaling | see pack `electrolytes` | `electrolyte/` |
