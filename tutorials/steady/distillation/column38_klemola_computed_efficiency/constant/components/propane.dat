@@ -1,0 +1,40 @@
+/*---------------------------------------------------------------------------*\
+  cyclohexane -- case-local PARTIAL overlay of the standard record: the Fuller
+  diffusion volume, which the catalogue record does not carry.
+  `overlayOf cyclohexane;` declares this a DELTA: everything else (critical
+  constants, vapour pressure, heat capacities, liquid viscosity, ...) is the
+  catalogue's.  This file used to be a full copy of an older import snapshot
+  of the record plus this one value (DEV.md 4c C421: one home per fact).
+
+  Source of the value: Fuller: 6 C x 15.9 + 12 H x 2.31 (Poling, Prausnitz & O'Connell 5ed Table 11-1, p. 11.11; no ring increment -- the table gives one for aromatic and heterocyclic rings only).  Added by the case (C329).
+\*---------------------------------------------------------------------------*/
+overlayOf propane;
+variationReason "adds liquidViscosity (below) and diffusionVolume 66.18 (Fuller): 3 C x 15.9 + 8 H x 2.31 (Poling, Prausnitz & O'Connell 5ed Table 11-1, p. 11.11); the catalogue record carries none.  Added by the case (C734 S6)";
+
+diffusionVolume 66.18;
+
+//  Liquid viscosity: the n-butane saturated-liquid law, stood over this component as a
+//  STATED HYPOTHESIS of the case (the paper prints none; the catalogue's C3-C4 records
+//  carry no law).  The liquid is 98 pct C4 isomers; propane (1.5 pct of the feed, 5 wt pct
+//  of the distillate) and the pentanes are minor.
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     37.37482602;
+        B     -1387.83999725;
+        C     -7.27748212;
+        D     0;
+        E     0;
+        Tmin  300;
+        Tmax  360;
+    }
+}
+provenance
+{
+    liquidViscosity
+    {
+        origin        fitted;
+        method        "least squares on ln(mu/Pa.s) = A + B/T + C ln T, 3 parameters, over seven points 300-360 K of the saturated liquid n-butane, max relative error 0.13 pct; the points are NIST Chemistry WebBook (SRD 69) fluid values of the Younglove-Ely 1987 correlation (J. Phys. Chem. Ref. Data 16, 577), retrieved 2026-12-15; stood over this component by hypothesis";
+    }
+}

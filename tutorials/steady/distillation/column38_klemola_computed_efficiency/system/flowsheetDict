@@ -1,0 +1,126 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column38_klemola_computed_efficiency -- Klemola and Ilme's industrial
+  i-butane/n-butane fractionator with its Murphree efficiency COMPUTED, tray
+  by tray, inside the full MESH, instead of declared.
+
+  PRIMARY (the only source of any measured number here):
+      Klemola, K. T.; Ilme, J. K.  Distillation Efficiencies of an
+      Industrial-Scale i-Butane/n-Butane Fractionator.
+      Ind. Eng. Chem. Res. 1996, 35 (12), 4579-4586.  IE960390R.
+  Transcription record: docs/design/klemola-c4-splitter-reference-case.md.
+
+  THE SPECIFICATION IS column14's, VERBATIM: the feed (0/feed, assumption A1
+  of column14: saturated liquid at the 892.67 kPa line pressure, flashed to
+  the column pressure), 74 trays + reboiler, feed on stage 37, 658.6 kPa on
+  every stage (column14's A2), D = 142.023556 kmol/h, R = 11.440296, reflux at
+  18.5 degC, UNIFAC + SRK.  ONE thing differs: column14 DECLARES the measured
+  E_MV = 1.191 (p. 4580); this case writes
+
+      efficiency { model AIChE; lightKey isoButane; heavyKey nButane;
+                   entrainment none; }
+
+  and the engine computes E_MV per tray from the geometry of Table 1 and each
+  tray's own traffic, re-solving the full MESH until the efficiencies stop
+  moving.  Pseudo-binary: i-butane against n-butane (Klemola's keys, eq 2).
+
+  GEOMETRY (Table 1, p. 4580), every number as printed:
+      diameter 2.900 m; two-pass Ballast V-1 valve trays; weirs 1.859 m (side)
+      and 2.885 m (centre); liquid flow path 0.967 m PER PASS; active area
+      4.9 m2; outlet weir 51 mm; tray spacing 0.600 m.
+  The engine uses the valve tray ONLY for the efficiency: rating its pressure
+  drop and flooding is refused (the run announces NOT RATED); the pressure is
+  one value, column14's A2.
+
+  WHAT THE COMPARISON CAN AND CANNOT SHOW.  The measured plant gives two
+  purities that column14 matches within 1 % at E = 1.191.  E = 1 lands within
+  the same band (C329 record, section 6): THE PURITIES CANNOT DISCRIMINATE THE
+  EFFICIENCY.  What the case compares is the DRY point quantities -- mean NTU_V,
+  NTU_L, NTU_OV and E_OV over the trays -- against Klemola's Table 4 AIChE row
+  (their correlation on their properties) and against the row they observed
+  (scale-down, p. 4580).  The Murphree E_MV is secondary: it differs from
+  Klemola's 114 % (AIChE) by two NAMED offsets, entrainment (Colburn, which
+  this case switches off: about -3 points at psi 0.024) and the eddy
+  diffusivity (Molnar in the paper, AIChE here: +3 points, Table 3).
+
+  THE LIQUID TERM, TWO READINGS.  AIChE's liquid-phase transfer number carries
+  the liquid load per unit of flow-path width.  The engine takes it per flow
+  PATH (q per pass over Z = 0.967 m, Treybal Eq 6.61); Klemola read it per
+  tray WIDTH (W = 2 x 2.372 = 4.744 m, p. 4581).  The postDict prints N_tG
+  under both readings, tray by tray.
+
+  Transport (constant/thermoPhysPropDict, `transport`): every property of the
+  efficiency is a declared model, none fitted to the paper (sources there).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        splitter;
+        type        distillationColumn;
+        model       fullMESH;                   // see 10
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            //  Keys (C504): the paper's two keys, i-butane in the distillate and n-butane in the bottoms (Klemola & Ilme 1996, Table 2)
+            lightKey isoButane;  heavyKey nButane;
+            nStages        75;                  // 74 real trays + reboiler (2)
+            feedStage      37;                  // Table 2, from the top (A0)
+            P              658.6 kPa;           // Table 2 top pressure (A2)
+
+            distillateRate 142.023556 kmol/h;   // 8115 kg/h / 57.13841 (4)
+            refluxRatio    11.440296;           // 92838 / 8115 (5)
+            refluxTemperature 18.5 degC;        // Table 2 (7): subcooled reflux
+            //  feedQuality 0.9070666555 REMOVED (C235): a derived cross-check of the
+            //  engine's own A1 flash, not Klemola's number (the paper gives no feed T).
+            //  The stream's resolved state decides; 0/feed T is the old derivation.
+
+            //  column14 declares murphreeEfficiency 1.191 (MEASURED, p.4580); here it is COMPUTED
+            efficiency
+            {
+                model        AIChE;
+                lightKey     isoButane;
+                heavyKey     nButane;
+                entrainment  none;      // Colburn is about -3 points at psi 0.024: named, not applied
+            }
+            hydraulics
+            {
+                trayType         valve;     // Ballast V-1, two-pass; for the efficiency only (not rated)
+                passes           2;         // Table 1
+                diameter         2.900;     // m, Table 1
+                activeArea       4.9;       // m2, Table 1
+                flowPathLength   0.967;     // m per pass, Table 1
+                sideWeirLength   1.859;     // m, Table 1
+                centreWeirLength 2.885;     // m, Table 1
+                weirHeight       0.051;     // m, Table 1
+                traySpacing      0.600;     // m, Table 1
+            }
+        }
+
+        compositionTol  1e-7;
+        maxOuterIter    2000;                   // 74 trays is a long cascade (10)
+    }
+);
+
+/*---------------------------------------------------------------------------*\
+  ASSUMPTION A2 -- THE COLUMN PRESSURE.  Table 2 gives ONLY the column TOP
+  pressure, 658.6 kPa; record Section 5.3 names the gap (there is no
+  tray-by-tray profile, and the 892.67 kPa feed pressure is a LINE pressure,
+  not a tray pressure).  A real 74-tray valve column carries a measurable
+  pressure drop from bottom to top.  This case declares ONE pressure, the
+  measured top pressure, applied to every stage -- because the case's `P` is one number and because inventing a drop would mean inventing
+  a per-tray dry-plate and froth model that no number in the paper constrains.
+
+  The consequence, stated: the stripping section is modelled at a LOWER
+  pressure than it runs at, so the bottom temperatures this case reports are
+  below the plant's.  That is a declared approximation, not a fitted one.
+\*---------------------------------------------------------------------------*/

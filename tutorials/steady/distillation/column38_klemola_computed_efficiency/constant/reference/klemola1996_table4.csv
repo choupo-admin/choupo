@@ -1,0 +1,10 @@
+# Table 4 ("Results from Different Efficiency Prediction Methods") of K. T. Klemola and J. K. Ilme,
+#   Ind. Eng. Chem. Res. 35 (1996) 4579-4586, p. 4584, read from the page image, and the
+#   OBSERVED averages of the text (p. 4580: NTU_ov 1.71, E_ov 81.6 %, E_mv 119.1 %; p. 4581:
+#   NTU_v 2.22, NTU_l 7.39, LPR 23.46 %), which are Table 4's "scale-down based on dispersion
+#   theory" row.  Only the columns this case compares.  Units: NTU dimensionless, E_ov in %.
+#   The AIChE row is Klemola's own run of the AIChE correlation on THEIR properties and a
+#   per-width liquid load: a comparison, not an anchor.
+item,NTU_v,NTU_l,NTU_ov,E_ov_pct
+AIChE,2.56,4.20,1.57,79
+observed,2.22,7.39,1.71,81.6
