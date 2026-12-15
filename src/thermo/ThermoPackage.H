@@ -789,6 +789,7 @@ public:
     {
         bool                     declared = false;
         std::string              activityModel;   // davies | Pitzer | eNRTL
+        std::string              activitySet;     // C715 E4-0d: a set-owned model's set ("" = tree)
         std::vector<std::string> masters;         // the speciation network
         std::vector<std::string> solidPhases;     // admitted (constant/chemistryDict)
         DictPtr                  speciationBlock; // the case's raw speciation{}
