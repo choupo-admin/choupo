@@ -46238,6 +46238,52 @@ approximation Klemola and Ilme themselves state.  Total reflux stays binary (its
 is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
 
 
+\subsubsection{Valve trays and two-pass trays, for the efficiency only}\label{sec:tray-efficiency-twopass}
+
+\code{hydraulics \{ trayType valve; \}} and \code{hydraulics \{ passes 2; \}} are accepted
+\emph{only} where \code{efficiency \{ \}} reads the tray.  The rating, sizing and hydraulics
+passes keep their refusal of \code{trayType valve} word for word, and refuse \code{passes};
+a run whose efficiency reads such a tray prints
+\emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
+approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
+valve-tray or multi-pass correlation for them.  The efficiency is then reported for a tray
+nobody has verified can operate.
+
+\paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
+hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
+entrainment correction are refused by name, because they read the sieve tray's holes or its
+single-pass flood approach.  The equations are those of Section~\ref{sec:eff-aiche},
+unchanged.  Source for applying them to a valve tray: Treybal \cite{Treybal1980}, p.~182, on
+the AIChE expressions, ``the relatively fewer data together with subsequent information from
+sieve trays indicate that the empirical expressions below represent the performance of sieve
+trays reasonably well and even valve trays as a first approximation''; Perry \cite{Perry9},
+p.~14-27: ``Sieve and valve trays are comparable in capacity, efficiency, entrainment, and
+pressure drop.''  Klemola and Ilme \cite{Klemola1996}, p.~4581, apply the same correlation to
+the valve trays of their column.
+
+\paragraph{Two passes.}  \code{passes 2;} declares \code{flowPathLength} ($Z$ per pass),
+\code{activeArea} (the whole tray, $A_a$), \code{sideWeirLength} and \code{centreWeirLength}.
+Each pass is a single-pass tray carrying $q/2$ with
+\begin{equation}
+  Z = Z_{\text{pass}},\qquad z = l_w = \tfrac12\,(l_{\text{side}} + l_{\text{centre}}),\qquad
+  V_a = \dot V/A_a,
+\end{equation}
+so that Eqs.~(6.38), (6.61), (6.62) and the eddy diffusivity of Section~\ref{sec:eff-aiche}
+read $q/2$, $Z$ and $z$.  The mean of the two weirs is the analogue of Treybal's
+$z=(D+l_w)/2$ (the mean of the widths at the ends of the path, \cite{Treybal1980} p.~172) and
+is Klemola and Ilme's averaged weir (p.~4581): for their tray, $(1.859+2.885)/2 = 2.372$~m.  A
+two-pass tray whose two weirs are equal gives exactly the single-pass arithmetic for that $z$,
+$Z$ and $q/2$.  The run prints $Z$, $z$ and $A_a$ beside the efficiency table.
+
+\paragraph{Limits.}  Perry \cite{Perry9}, p.~14-50: the AIChE model was developed on
+bubble-cap trays, and eddy-diffusivity models from small columns ``severely underestimate
+liquid backmixing'' in columns above 1.2~m; for those, the enhancement $E_{MV}/E_{OG}$ is the
+least trusted part of the result.  Treybal \cite{Treybal1980}, p.~183: in large columns the
+entering vapour may not be mixed.  The number reported for a valve tray is an AIChE estimate
+by analogy, not a valve-tray correlation, and the hydraulic feasibility of the tray is not
+rated.  A two-pass tray with \code{entrainment FairMedian;} is refused (the flood approach is
+a single-pass sieve figure).
+
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
 \code{hydraulics \{ pressureDropModel BollesFair; \}} replaces the default
