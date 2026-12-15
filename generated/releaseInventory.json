@@ -4,7 +4,7 @@
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
     "components": 657,
-    "aqueousSpecies": 250,
+    "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
     "uniquacPairs": 374,
@@ -21,10 +21,10 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 831,
-    "regressionChecks": 784,
+    "runnableCases": 833,
+    "regressionChecks": 786,
     "byTier": {
-      "witness": 737,
+      "witness": 739,
       "tutorial": 76,
       "showcase": 18
     }
