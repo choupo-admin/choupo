@@ -136,9 +136,12 @@ Class
 
 #pragma once
 
+#include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "core/Types.H"
 
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -177,18 +180,112 @@ public:
         //  9th ed. Eqs. 14-100..14-109, h_d + beta (h_w + h_ow), the aeration
         //  factor beta read from the hole F-factor and the weir load.
         bool   bollesFair    = false;
-        //  C734 S5: a VALVE tray and/or a TWO-PASS tray, accepted ONLY where the computed
-        //  tray efficiency reads the geometry (`readGeometry(hyd, true)`).  The hydraulics
-        //  (flooding, weeping, pressure drop, downcomer) have no correlation for either and
-        //  are NOT RATED; every other reader refuses both, as before.
+        //  C734 S5 / C737 S1.  A VALVE tray is accepted ONLY where the computed tray efficiency
+        //  reads the geometry (`readGeometry(hyd, true)`); the hydraulics have no valve-tray
+        //  correlation and say NOT RATED.  A TWO-PASS SIEVE tray is RATED (C737 S1, Perry p. 14-36,
+        //  Kister 1992 pp. 337-352): per-pass F_LV, each outlet weir and apron carries q/2,
+        //  the downcomer backup pairs the tray above with the tray below.
         bool   valve         = false;
         int    passes        = 1;
         scalar flowPathPerPass  = 0.0;   // Z per pass, m (passes >= 2)
         scalar activeAreaTotal  = 0.0;   // A_a of the whole tray, m2 (passes >= 2)
-        scalar sideWeirLength   = 0.0;   // m (passes >= 2)
-        scalar centreWeirLength = 0.0;   // m (passes >= 2)
-        bool   notRated() const { return valve || passes > 1; }
+        scalar sideWeirLength   = 0.0;   // ONE side weir, m (passes >= 2)
+        scalar centreWeirLength = 0.0;   // ONE centre weir, m (passes >= 2)
+        //  The SUM of the TWO side downcomers' areas, and the one centre downcomer's, m2.  Zero when
+        //  not declared: the efficiency does not need them, the hydraulics refuse without them.
+        scalar sideDowncomerArea   = 0.0;
+        scalar centreDowncomerArea = 0.0;
+        //  Apron clearance, m; 0 = the rule h_w - 10 mm (Sinnott), as before.
+        scalar downcomerClearance  = 0.0;
+        bool   notRated() const { return valve; }
     };
+
+    //  ---- THE ONE HOME OF THE TRAY AREAS (C737 S1, review S1-2) ------------
+    //  Every area the hydraulics and the computed efficiency read is formed HERE, once, at a
+    //  diameter.  Single pass: the expressions the hydraulics always used (`Aa = At - 2 Ad`).
+    //  Two pass: A_a, the two weirs and the two downcomers are the declared layout.
+    struct Layout
+    {
+        bool   twoPass = false;
+        scalar At = 0.0;          // tower cross-section, m2
+        scalar Ad = 0.0;          // one downcomer (single pass); the LARGER of the two kinds (two pass)
+        scalar Anet = 0.0;        // At - Ad
+        scalar Aa = 0.0;          // active (bubbling) area
+        scalar Ah = 0.0;          // hole area
+        scalar lw = 0.0;          // the weir (single pass); the mean of the two kinds (two pass)
+        scalar AdSide = 0.0, AdCentre = 0.0;     // two pass: SUM of the two side downcomers; the centre one
+        scalar lwSide = 0.0, lwCentre = 0.0;     // two pass: ONE weir of each kind
+        scalar hap = 0.0;         // apron clearance, m
+    };
+
+    static Layout layout(const Geometry& g, scalar D)
+    {
+        Layout l;
+        l.twoPass = g.passes > 1;
+        l.At = 0.25 * constant::pi * D * D;
+        if (!l.twoPass)
+        {
+            l.Ad   = g.downcomerFrac * l.At;
+            l.Anet = l.At - l.Ad;
+            l.Aa   = l.At - 2.0 * l.Ad;
+            l.lw   = g.weirLengthFrac * D;
+        }
+        else
+        {
+            l.AdSide = g.sideDowncomerArea;  l.AdCentre = g.centreDowncomerArea;
+            l.Ad   = std::max(l.AdSide, l.AdCentre);
+            l.Anet = l.At - l.Ad;
+            l.Aa   = g.activeAreaTotal;
+            l.lwSide = g.sideWeirLength;  l.lwCentre = g.centreWeirLength;
+            l.lw   = 0.5 * (l.lwSide + l.lwCentre);
+        }
+        l.Ah  = g.holeAreaFrac * l.Aa;
+        l.hap = (g.downcomerClearance > 0.0) ? g.downcomerClearance
+                                              : std::max(g.weirHeight - 0.010, 0.005);
+        return l;
+    }
+
+    //  The net fraction DESIGN inverts (Pass 1: At = Anet / netFraction): single pass 1 - A_d/A_T as
+    //  declared; two pass the declared layout's (A_T - max downcomer)/A_T at the declared diameter.
+    static scalar netFraction(const Geometry& g)
+    {
+        if (g.passes > 1)
+        {
+            const scalar At = 0.25 * constant::pi * g.diameter * g.diameter;
+            return 1.0 - std::max(g.sideDowncomerArea, g.centreDowncomerArea) / At;
+        }
+        return 1.0 - g.downcomerFrac;
+    }
+
+    //  The flow parameter F_LV = (L/V) sqrt(rho_V/rho_L), L per PASS (Perry 9th p. 14-36; Kister 1992
+    //  p. 347-348).  `passes 1` divides by 1.0, exact.
+    static scalar floodParameter(scalar mL, scalar mV, scalar rhoL, scalar rhoV, int passes)
+    {
+        return (mL / static_cast<scalar>(passes) / mV) * std::sqrt(rhoV / rhoL);
+    }
+
+    //  Weir crest, mm, for a liquid mass flow `mLweir` (kg/s) over ONE weir of length lw (Sinnott's
+    //  mass form, 750).  Zero liquid, zero crest.
+    static scalar crestSinnott(scalar mLweir, scalar rhoL, scalar lw)
+    {
+        return (mLweir > 0.0) ? 750.0 * std::pow(mLweir / (rhoL * lw), 2.0 / 3.0) : 0.0;
+    }
+    //  Loss under the apron, mm (Sinnott: 166 (q/(rho A_m))^2), q = the tray's whole liquid and A_m
+    //  the clearance area of every apron of the downcomer kind.
+    static scalar apronLoss(scalar mL, scalar rhoL, scalar Am)
+    {
+        return (mL > 0.0) ? 166.0 * std::pow(mL / (rhoL * Am), 2.0) : 0.0;
+    }
+    //  Downcomer backup of a TWO-PASS tray, mm, PAIRED (Kister 1992 pp. 351-352): each downcomer
+    //  carries the head of the tray ABOVE it, the clear liquid on the tray BELOW it, and its apron.
+    //    side   : h_t(C-S) + h_c(S-C) + h_da,side
+    //    centre : h_t(S-C) + h_c(C-S) + h_da,centre
+    struct Backup { scalar side, centre; };
+    static Backup pairedBackup(scalar htCS, scalar hcCS, scalar htSC, scalar hcSC,
+                               scalar hdaSide, scalar hdaCentre)
+    {
+        return { htCS + hcSC + hdaSide, htSC + hcCS + hdaCentre };
+    }
 
     // One tray's verdict.
     struct Stage
@@ -203,6 +300,10 @@ public:
         scalar beta = 0.0;               // aeration factor (Bolles-Fair route only)
         scalar h_dc = 0.0, h_b = 0.0, h_bMax = 0.0;           // mm liquid
         scalar dP = 0.0;                 // Pa
+        //  Two pass (C737 S1): the two tray kinds (C-S, S-C), the two downcomers, the one that governs.
+        scalar h_tCS = 0.0, h_tSC = 0.0, hb_side = 0.0, hb_centre = 0.0, hda_side = 0.0, hda_centre = 0.0;
+        scalar tRes_side = 0.0, tRes_centre = 0.0;
+        bool   governsCentre = false;
         scalar u_h = 0.0, u_hMin = 0.0;  // m/s
         scalar tResidence = 0.0;         // s, downcomer
         bool   weeps = false, downcomerFloods = false;
