@@ -118,7 +118,7 @@ number comes from:
 
 ### 1.2 Requests to Main (engine lane; none built by this design, none faked on the page)
 
-* **R1  Valve trays and two-pass trays in `TrayHydraulics`.**  Evidence:
+* **R1  Valve trays and two-pass trays in `TrayHydraulics`.**  Evidence: (Vítor, 2026-12-15: the Main session is already working on valve trays; step 8 reads them when they land, and keeps the sieve wording until then.)
   TrayHydraulics.cpp:180-182 refuses; the plant's geometry is transcribed and
   "used by nothing" (record :170-172).  Until then step 8 shows a sieve tray
   and says so.
