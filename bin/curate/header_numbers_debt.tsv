@@ -84,6 +84,7 @@ tutorials/props/electrolyte/pitzer02_nacl_package	1
 tutorials/props/heat/psychro01_n2_water	1
 tutorials/props/heat/psychro02_air_water	1
 tutorials/props/kinetics/ammoniaRate01_dyson_simon	1
+tutorials/props/kinetics/anilinePellet01_effectiveness	4
 tutorials/props/kinetics/rate01_arrhenius_recovery	4
 tutorials/props/molecular/pcsaft01_pure_nhexane	1
 tutorials/props/molecular/pcsaft02_states_crosscheck	1
@@ -124,6 +125,7 @@ tutorials/steady/distillation/column28_young_benzene_dehydration	2
 tutorials/steady/distillation/column31_heteroazeo_muller_marquardt	3
 tutorials/steady/distillation/packing03_schulz_delft_0p10bar	1
 tutorials/steady/distillation/packing04_schulz_delft_0p02bar	1
+tutorials/steady/distillation/ratebased06_onda_pall25_c6c7	1
 tutorials/steady/distillation/stripper01_sour_water	4
 tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628	12
 tutorials/steady/distillation/trayEfficiency01_yanagi14	9
