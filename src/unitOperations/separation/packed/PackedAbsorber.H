@@ -59,8 +59,16 @@ Description
 
     Assumptions announced in every run (isothermal): isothermal at the mean of the two
     inlet temperatures; the solvent and the carrier gas do not transfer;
-    ideal-gas vapour; no chemical reaction; liquid-side solute mole fraction
+    ideal-gas vapour; no chemical reaction in the default interface (see below); liquid-side solute mole fraction
     below 0.10; gas-side drift factor 1/(1 - ytilde) frozen per pass.
+
+    `interface molecularHenry;` (default) or `interface speciatedBulk; solutes
+    ( NH3 );` (C715 E0b-1, InterfaceModel.H): the bulk liquid of every cell is
+    speciated on the package's reactive network (isothermal, Davies, I < 0.5
+    mol/kg) and the physical film carries the FREE species, p* = 101325 a/K,
+    enhancement 1 (a lower bound for a reacting liquid).  Theory Guide
+    sec:speciatedFilm.  Under it a reactive package is accepted for the volatile
+    declared; the default interface still refuses a reaction.
 
     What is refused, by name: a reaction, a reactive package, a non-ideal
     vapour, no transferring solute, a liquid solute above 0.10, a gas whose
