@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -----------------------*\
+  FILM KINETICS: CO2 + 2 MEA -> MEACOO- + MEAH+, the termolecular law of Aboudheir et al. 2003
+
+  WHAT THIS RECORD IS.  The forward rate of CO2(aq) with monoethanolamine (MEA, RNH2) in
+  loaded, concentrated aqueous MEA, for a column's `kinetics { record Aboudheir2003-CO2-MEA; }`
+  under `interface reactiveFilm;` on the Austgen 1989 set
+  (src/unitOperations/separation/packed/ReactiveFilmInterface.cpp; Theory Guide
+  sec:reactiveFilmColumn).  The film's rate is
+      r = (k_RNH2 c_MEA + k_H2O c_H2O) c_MEA c_CO2 (1 - Q_a/K)
+  with the forward leg AS PUBLISHED, on CONCENTRATIONS (mol/dm3 in the paper), and the reverse
+  leg the activity factor (1 - Q_a/K) whose K is the SET's own (K_f(MEACOO) K_f(MEAH)/K_f(CO2)
+  from the Austgen 1989 records), NOT the paper's eq (44), whose K_RNH2 belongs to the authors'
+  own equilibrium model (Barth et al. 1986, not in hand).
+
+  SOURCE, read on the page images 2026-12-15: A. Aboudheir, P. Tontiwachwuthikul, A. Chakma and
+  R. Idem, Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded,
+  concentrated aqueous monoethanolamine solutions, Chem. Eng. Sci. 58 (2003) 5195-5210:
+    eq (41), p. 5204   k_app = k_RNH2 [RNH2]^2 + k_H2O [H2O][RNH2]          (r = k_app [CO2])
+    eq (42), p. 5204   k_RNH2 = 4.61e9 exp(-4412/T)    dm6/(mol2 s), T in K
+    eq (43), p. 5205   k_H2O  = 4.55e6 exp(-3287/T)    dm6/(mol2 s)
+  Experiments (abstract, p. 5195): laminar jet, 293-333 K, 3-9 M MEA, loading about 0.1 to
+  0.49 mol CO2/mol MEA.  The CO2 + OH- and CO2 + H2O paths are separate rates in the paper
+  (p. 5199, Pinsent et al. 1956), NOT in k_app: this record carries the amine path only.
+
+  CHECK ROWS.  `identity`: Table 5 (p. 5205) prints eqs (42)-(43) EVALUATED at 298 K by the
+  authors (1713.2 and 73.7): the engine reproduces them to the transcription tolerance (half a
+  unit of the last printed digit).  `fitted`: Table 4 (p. 5205), the per-temperature constants
+  the authors fitted to their jet data before regressing eqs (42)-(43) on them; the engine prints
+  eq (42)/(43) against them (k_RNH2 -6.8 to +8.2 %, k_H2O -18.6 to +41.8 %): the scatter of the
+  regression, not a test of the physics.  `uncertainty`: Table 4's AAD of k_app at each
+  temperature, 9.4-22.3 %, the record's stated uncertainty of the rate.
+
+  WINDOW.  The data stop at 333 K.  A cell outside 293-333 K (a regenerator at about 393 K) is an
+  EXTRAPOLATION of eqs (42)-(43): the unit announces it per cell, never refuses or clips.
+\*-----------------------------------------------------------------*/
+
+name              Aboudheir2003-CO2-MEA;
+kind              filmKinetics;
+model             termolecularAmine;
+reaction          "CO2aq + 2 MEA -> MEACOO- + MEAH+";
+
+kAmine            { A 4.61e9; E 4412; }   // eq (42): k = A exp(-E/T), dm6/(mol2 s), E in K
+kWater            { A 4.55e6; E 3287; }   // eq (43): k = A exp(-E/T), dm6/(mol2 s), E in K
+kUnit             "dm6/(mol2 s)";
+
+validity          { T (293 333); note "laminar jet, 3-9 M MEA, loading about 0.1-0.49 (abstract, p. 5195)"; }
+
+checks
+{
+    identity        // Table 5, p. 5205: eqs (42)-(43) at 298 K as the authors printed them
+    (
+        { T 298; kAmine 1713.2; kWater 73.7; }
+    );
+    fitted          // Table 4, p. 5205: the per-T fitted constants (dm6/(mol2 s))
+    (
+        { T 293; kAmine 1372.0; kWater  56.3; }
+        { T 303; kAmine 2021.7; kWater 108.7; }
+        { T 313; kAmine 3541.8; kWater 129.7; }
+        { T 323; kAmine 5784.2; kWater 122.1; }
+        { T 333; kAmine 7766.9; kWater 287.1; }
+    );
+}
+
+uncertainty       // Table 4, p. 5205: AAD % of k_app between the jet data and the fitted law
+{
+    T            (293 303 313 323 333);
+    AADpercent   (16.8 9.4 12.6 22.3 15.5);
+}
+
+provenance
+{
+    source  "A. Aboudheir, P. Tontiwachwuthikul, A. Chakma, R. Idem, Chem. Eng. Sci. 58 (2003) 5195-5210, eq (41)-(43) p. 5204-5205, Tables 4 and 5 p. 5205";
+    kAmine  { origin literature; method "eq (42), p. 5204, read on the page image"; }
+    kWater  { origin literature; method "eq (43), p. 5205, read on the page image"; }
+    checks  { origin literature; method "Tables 4 and 5, p. 5205, read on the page image 2026-12-15"; }
+    uncertainty { origin literature; method "Table 4, row AAD% in k_app, p. 5205"; }
+}
