@@ -112,6 +112,7 @@ struct ReactiveVLEConfig;
 struct SpeciationInput;
 struct SpeciationResult;
 struct DoseToPHResult;
+struct GasEntry;
 }
 
 // Which bulk phase a density() request refers to.  The caller knows the phase
@@ -1185,6 +1186,15 @@ public:
     void    henryRungGuard(std::size_t i) const;
     scalar henryLegEnthalpy(std::size_t i, scalar T_K) const;
     scalar henryLegEntropy(std::size_t i, scalar T_K) const;
+    //  C715 E4-0e: the Henry rung of a SET-owned gas (the Austgen 1989 eNRTL
+    //  set's gasLiquidEquilibrium entry, its own ln H(T)).  On a set package a
+    //  gas the set dissolves (CO2 -> CO2aq) is priced as that dissolved
+    //  species at infinite dilution in water, h_ig(T) + dH_diss(T) with
+    //  dH_diss = R T^2 d ln K_gas/dT of the K the speciation solves with (one
+    //  surface with K, SpeciationSolver::dH_T); the ionic and non-ideal parts
+    //  are the reaction heat and H^ex.  nullptr off a set, for a gas whose K
+    //  is a component's psat (`fromComponent`), and with no analytic K(T).
+    const electrolyte::GasEntry* setHenryEntry(std::size_t i) const;
     //  The Krichevsky-Kasarnovsky Poynting partner of Kvec (v_inf anchored at
     //  the SOLVENT's Psat(T)): h += v (P - Ps) + T v dPs/dT, s += v dPs/dT.
     //  Zero for a record with no v_inf.

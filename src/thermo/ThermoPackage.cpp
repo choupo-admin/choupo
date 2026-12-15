@@ -515,13 +515,19 @@ std::string ThermoPackage::reactionHeatsReport() const
     out += "[reaction heats] in the liquid enthalpy and entropy of this"
            " package: H_rx = sum of (reaction progress x dH_r) counted from"
            " the reference forms; the entropy carries H_rx/T\n";
-    out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
-           " included (valid at low molality)\n";
+    if (reactive_->carriesExcessEnthalpy())
+        out += "[reaction heats] the activity coefficients' own enthalpy IS"
+               " included: H^ex = -R T^2 d(nG*/RT)/dT of set "
+             + reactiveConfig()->activitySet + " at the solved true state\n";
+    else
+        out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
+               " included (valid at low molality)\n";
     std::string vol;
     for (std::size_t i = 0; i < n(); ++i)
     {
         const EnthalpyRung rr = enthalpyRung(i);
         if (!rr.wantsNeutralSpecies || rr.neutralSpecies.empty()) continue;
+        if (rr.rung.rfind("set Henry", 0) == 0) continue;   // dHdiss is in its leg
         const std::string datum =
             rr.rung.rfind("molecular liquid", 0) == 0 ? "liquid datum"
           : rr.rung.rfind("ideal-gas", 0) == 0        ? "ideal-gas datum"
@@ -1166,6 +1172,16 @@ scalar ThermoPackage::henryLegEnthalpy(std::size_t i, scalar T) const
     henryRungGuard(i);
     const auto& hl = HenrysLawRegistry::byPair(components_[i].name(), solventName_);
     return components_[i].h_pure_ig(T) + hl.dissolutionEnthalpy(T);
+}
+
+const electrolyte::GasEntry* ThermoPackage::setHenryEntry(std::size_t i) const
+{
+    if (!reactive_ || i >= n() || !reactive_->carriesExcessEnthalpy()) return nullptr;
+    for (const auto& g : reactive_->speciation().gases())
+        if (g.gas == components_[i].name() && g.fromComponent.empty()
+            && g.kt.hasAnalytic && g.source.rfind("set ", 0) == 0)
+            return &g;
+    return nullptr;
 }
 
 scalar ThermoPackage::henryLegEntropy(std::size_t i, scalar T) const
@@ -2410,6 +2426,14 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
     //  the K-value's own H(T) carries).  Before the ion and liquid-Cp rungs: a
     //  Henry solute with a liquid Cp (NH3, acetone, CO2) must take this one.
     if (isHenrySolute(i)) return henryLegEnthalpy(i, T);
+    //  SET HENRY rung (C715 E4-0e): a gas the package's eNRTL set dissolves
+    //  is priced as its dissolved species at infinite dilution, from the
+    //  set's own ln H(T) (the K the speciation solves with), never from a
+    //  hypothetical pure-liquid datum.  Its reference form (CO2aq) is the
+    //  same dissolved species, so the reaction heat counts on from here.
+    if (const auto* g = setHenryEntry(i))
+        return c.h_pure_ig(T)
+             + electrolyte::SpeciationSolver::dH_T(false, 0.0, g->kt, T);
     //  ION-DERIVED rung (C631 S3a): a strong electrolyte on the reactive
     //  package is the sum of its bridge species at infinite dilution.  It
     //  comes BEFORE a component liquid Cp on purpose: a nonvolatile's
@@ -2543,6 +2567,13 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
         r.rung = "Henry infinite dilution in " + solventName_ + ", h_ig + dHdiss (Henry/"
                + c.name() + "-" + solventName_ + ".dat)";
         r.referenceForm = "itself, the ideal gas at the same T (dHdiss from the record's H(T))";
+        return r;
+    }
+    if (const auto* g = setHenryEntry(i))
+    {
+        r.rung = "set Henry infinite dilution as " + g->species
+               + ", h_ig + dHdiss (dHdiss = R T^2 dlnK/dT of " + g->source + ")";
+        r.referenceForm = neutral();
         return r;
     }
     if (onIonDerivedLeg(i))
