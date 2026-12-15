@@ -47535,6 +47535,56 @@ a reaction in the holdup, design stage R (section~7b), which is not built.  T7, 
 139) stop in the film's Newton iteration at cell~1 (scaled residual $5$ to $9\times10^{-6}$), a separate limit of the film solver,
 named by the unit.  The nine refusals and stops are shipped as expected refusals; none produces a number.
 
+\paragraph{The amine film: CO$_2$ into aqueous MEA (\code{kinetics \{ record Aboudheir2003-CO2-MEA; \}}).}\label{sec:reactiveFilmAmine}
+The same unit takes a primary amine when the case names a kinetics \emph{record} whose \code{model} word is
+\code{termolecularAmine}.  The step held kinetic in the film is
+\begin{equation}
+\mathrm{CO_2(aq)}+2\,\mathrm{MEA}\longrightarrow\mathrm{MEACOO^-}+\mathrm{MEAH^+},\qquad
+r=\bigl(k_{\mathrm{RNH_2}}\,c_{\mathrm{MEA}}+k_{\mathrm{H_2O}}\,c_{\mathrm{H_2O}}\bigr)\,c_{\mathrm{MEA}}\,c_{\mathrm{CO_2}}
+\Bigl(1-\frac{Q_a}{K}\Bigr),\tag{3}
+\end{equation}
+with the two rate constants of Aboudheir, Tontiwachwuthikul, Chakma and Idem (Chem.\ Eng.\ Sci.\ 58 (2003) 5195, eq.~41--43)
+\begin{equation}
+k_{\mathrm{RNH_2}}=4.61\times10^{9}\,e^{-4412/T},\qquad
+k_{\mathrm{H_2O}}=4.55\times10^{6}\,e^{-3287/T}\quad[\mathrm{dm^6/(mol^2\,s)}],\tag{4}
+\end{equation}
+$T$ in K.  $Q_a$ is the activity quotient of the reaction and $K$ the \emph{package set's own} equilibrium constant
+(the Austgen set of \code{mea01\_austgen1989}), not the paper's eq.~(44), so the reversal is consistent with the bulk's
+equilibrium by construction ($\Omega-1=-3\times10^{-13}$ at the bulk).  Validity: the paper's window 293--333 K; the unit
+counts the cells outside it and prints them (\emph{0 of 20 extrapolate} in the absorber below).  Uncertainty: the record
+carries Table~4's AAD of $k_{\mathrm{app}}$ at the nearest tabulated temperature (12.6\,\%), and its Table~5 values
+at 298~K are reproduced to the printed last digit (0.22 and 0.64 of the half-digit band); the per-temperature constants of
+Table~4 that eqs.~(42)--(43) regress are printed as scatter, not as a test ($k_{\mathrm{H_2O}}$ from $-18.6$ to $+41.8$\,\%).
+
+\emph{Two held steps and two announced hypotheses.}  The film carries \emph{two} kinetic steps, CO$_2$(aq) and MEACOO$^-$,
+solved by Newton on the nodes; every other species is at equilibrium per node.  (i) The carbamate reversion
+$\mathrm{MEACOO^-}+\mathrm{H_2O}\rightarrow\mathrm{MEA}+\mathrm{HCO_3^-}$ is \emph{frozen} inside the film ($k_f=0$) and at
+equilibrium in the bulk: a hypothesis, announced in the run, not a measured rate.  (ii) MEA, MEAH$^+$ and MEACOO$^-$ take \emph{the amine's} diffusivity
+from the liquid door (no measured $D$ of the two ions): announced as a hypothesis (design 7.6.4).  CO$_2$ + OH$^-$ and CO$_2$ + H$_2$O are not in the film (their rates are separate in the source and not in $k_{\mathrm{app}}$).
+
+\emph{The oxygen basis of the film nodes.}  A true-water speciation closes the water balance on oxygen,
+$w=O_{\mathrm{sp}}-O_{\mathrm{app}}$.  Across a film node the transported totals carry their own oxygen, and the solvent is
+\emph{not} transported; the node therefore takes water's O as a \emph{film constant}, $O_{\mathrm{node}}=O_{\mathrm{water}}
+-\sum_{\mathrm{masters}}n_m\,O_m-\sum_{\mathrm{held}}n_k\,O_k$, and the species' oxygen counts are read from each species' record
+formula (\code{SpeciationSolver::oxygenOfSpecies}; the element closure likewise reads the record formula, MEA being C$_2$H$_7$NO,
+never the species name).  The twin and restricted solvers of the film are built on the master's set and solvent densities, so
+the activity in the film is the bulk's.
+
+\emph{Numbers (bench, \code{test/mea\_film\_check}, 14 tests PASS).}  30~wt\,\% MEA, loading 0.3, 313.15~K, $k_L=10^{-4}$~m/s,
+$D_{\mathrm{CO_2}}=1.4\times10^{-9}$, $D_{\mathrm{amine}}=10^{-9}$~m$^2$/s: $c_{\mathrm{MEA}}=1975$ mol/m$^3$, $k'=2.328\times10^{4}$~s$^{-1}$,
+$Ha=57.08$, $E=52.95$ at $N=80$ film cells (grading 6) and 52.93 at $N=160$ (relative difference $3.2\times10^{-4}$), $E/Ha=0.928$
+(the pseudo-first-order limit, $E_\infty=567$, is far above).  Closures: film element closure $2\times10^{-10}J_0$, charge
+flux $1.3\times10^{-9}J_0$, amine nitrogen flux $1.3\times10^{-9}J_0$ ($N=80$) and $8.6\times10^{-9}J_0$ ($N=160$); cost 10 passes, 4081
+speciations, 1.04~s ($N=80$); 8161 speciations, 1.06~s ($N=160$).
+
+\emph{The absorber (scratch run, not a shipped case).}  0.3~m, 3~m of 25~mm Pall rings (Billet--Schultes), 20 cells; gas 10~kmol/h
+(3~mol\,\% CO$_2$ in N$_2$), liquid 30~wt\,\% MEA at loading 0.2 (50 water, 6.32 MEA, 1.264 CO$_2$ kmol/h), 313.15~K, isothermal:
+CO$_2$ recovery 43.99\,\% ($y$ 0.0300 to 0.0170), $N_{OG}=0.569$, $H_{OG}=5.27$~m; per cell $E$ 35.2--37.7 and $Ha$ 35.8--38.1 ($E<Ha$),
+$Da_b\ge7.6\times10^{4}$, pH 9.72--9.78; 0 of 20 cells outside 293--333~K; 7 outer passes; closures: speciation $3.5\times10^{-13}$,
+H $3.2\times10^{-13}$, apparent flows $1.4\times10^{-17}$, $\max|W_k+A_kJ_{0,k}|/\max|W|=8.4\times10^{-11}$; 210 film solves (2 cold) and
+211 bulk speciations, 14.3~s wall for the column.  The absorber's physical inputs of this run (amine $D$, packing) are declared in the
+case; the first shipped amine case is slice E4c.
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,
