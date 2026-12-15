@@ -7,6 +7,7 @@
 
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/ENRTLActivity.H"
 #include "thermo/PropertyDomainError.H"
 #include "solver/NewtonND.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
@@ -362,8 +363,56 @@ scalar ReactiveVLE::speciesFormationHeat(const std::string& species,
 
 scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
 {
+    return aqueousHeat(T_K, nApp).reaction;
+}
+
+bool ReactiveVLE::carriesExcessEnthalpy() const
+{
+    return !cfg_.activitySet.empty()
+        && dynamic_cast<const ENRTLActivity*>(&spec_->activity()) != nullptr;
+}
+
+//  C715 E4-0e [S2-8]: the salt-free G* on the apparent MOLECULAR composition
+//  (water and each family's neutral master; an ionic master is not carried:
+//  below the bound nothing speciates), in mol.  No water at all is a valid
+//  state (n_w = 0); a single species alone is exactly 0 by the reference.
+scalar ReactiveVLE::saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) const
+{
+    if (!carriesExcessEnthalpy()) return 0.0;
+    const auto& model = dynamic_cast<const ENRTLActivity&>(spec_->activity());
+    std::vector<std::string> species{ "H2O" };
+    std::vector<int> charge{ 0 };
+    std::vector<double> n{ (cfg_.solventIdx < nApp.size())
+                           ? std::max(nApp[cfg_.solventIdx], 0.0) : 0.0 };
+    std::size_t present = (n[0] > 0.0) ? 1 : 0;
+    for (const auto& fam : cfg_.families)
+    {
+        const scalar q = (fam.apparentIdx < nApp.size())
+                       ? std::max(nApp[fam.apparentIdx], 0.0) : 0.0;
+        if (!(q > 0.0)) continue;
+        for (const auto& [masterId, nu] : fam.mapping)
+        {
+            const std::string& master = masterId.key;
+            if (spec_->chargeOf(master) != 0.0) continue;
+            auto it = std::find(species.begin(), species.end(), master);
+            if (it == species.end())
+            {
+                species.push_back(master); charge.push_back(0); n.push_back(nu * q);
+                ++present;
+            }
+            else n[static_cast<std::size_t>(it - species.begin())] += nu * q;
+        }
+    }
+    if (present < 2) return 0.0;
+    return model.excessEnthalpy(T_K, species, charge, n);
+}
+
+ReactiveVLE::AqueousHeat
+ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
+{
+    AqueousHeat out;
     //  (6) no bridged component: nothing can react.  Exactly 0, no solve.
-    if (!carriesBridgedComponent(nApp)) return 0.0;
+    if (!carriesBridgedComponent(nApp)) return out;
 
     //  (8) a declared organic liquid.
     if (!cfg_.organic.members.empty())
@@ -375,7 +424,7 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
                          " declared organic liquid: the two liquids leave as"
                          " one apparent liquid, so the term is 0 on this"
                          " package\n";
-        return 0.0;
+        return out;
     }
 
     //  (7) the solvent bound.
@@ -393,7 +442,11 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
     //  No water at all (a neat reagent, the unit vector a solid correction
     //  prices a dissolved leg on): no aqueous phase, nothing reacts, and
     //  nothing is said, as for (6).
-    if (!(nW > 0.0)) return 0.0;
+    if (!(nW > 0.0))
+    {
+        out.excess = saltFreeExcessEnthalpy(T_K, nApp);
+        return out;
+    }
     if (nW < num::reactionHeatSolventBound * nTot)
     {
         if (AdvisoryLog::instance().add("thermo", "info",
@@ -403,7 +456,20 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
                          " (x_solvent < " << num::reactionHeatSolventBound
                       << ") is not this package's aqueous phase: its reaction"
                          " heat is 0 (first met at " << locus() << ")\n";
-        return 0.0;
+        if (carriesExcessEnthalpy())
+        {
+            if (AdvisoryLog::instance().add("thermo", "info",
+                    "excess enthalpy: solvent bound",
+                    "below the solvent bound H^ex is the salt-free G* on the"
+                    " apparent composition"))
+                std::cerr << "[reaction heats] below the solvent bound the"
+                             " excess enthalpy of set " << cfg_.activitySet
+                          << " is its SALT-FREE G* on the apparent molecular"
+                             " composition (continuous to x_w -> 0); its ionic"
+                             " part steps at the bound with the reaction heat\n";
+            out.excess = saltFreeExcessEnthalpy(T_K, nApp);
+        }
+        return out;
     }
 
     if (refForms_.size() != cfg_.apparent.size())
@@ -435,7 +501,29 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
     if (!std::isfinite(h))
         throw std::runtime_error("reactionEnthalpy: the speciation did not"
             " converge at " + locus() + " (non-finite reaction heat)");
-    return h;
+    out.reaction = h;
+
+    //  C715 E4-0e: H^ex of the ONE G* at the SAME solved state (one solve,
+    //  two outputs [S3-11]); per kg apparent water, times kg_w.
+    if (carriesExcessEnthalpy())
+    {
+        const auto& model = dynamic_cast<const ENRTLActivity&>(spec_->activity());
+        IonState st;
+        st.T = T_K;
+        st.I = res.I;
+        st.waterRatio = res.waterRatio;
+        for (const auto& row : res.rows)
+        {
+            if (row.name == "H2O") continue;
+            st.name.push_back(row.name);
+            st.charge.push_back(row.z);
+            st.molality.push_back(std::max(row.molality, 0.0));
+        }
+        out.excess = kgw * model.excessEnthalpy(st, T_K);
+        if (!std::isfinite(out.excess))
+            throw std::runtime_error("excess enthalpy: non-finite H^ex at " + locus());
+    }
+    return out;
 }
 
 DoseToPHResult

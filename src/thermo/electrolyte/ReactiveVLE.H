@@ -515,6 +515,26 @@ public:
     //    * a speciation that does not converge is a NAMED THROW, never a zero.
     scalar reactionEnthalpy(scalar T_K, const sVector& nApp) const;
 
+    //  C715 E4-0e: ONE speciation solve, TWO outputs [J, extensive in nApp]:
+    //    reaction -- reactionEnthalpy above, unchanged;
+    //    excess   -- on a SET-owned activity model (activityModel { ionic
+    //                eNRTL; set Austgen1989; }) the excess enthalpy of the ONE
+    //                G* the speciation equilibrates with,
+    //                  H^ex = -R T^2 d(n G*/RT)/dT  at fixed TRUE n,
+    //                at the solved state (true water r_w, every species).
+    //                Below the solvent bound, and with no water at all, it is
+    //                the SALT-FREE G* (no ions) on the apparent molecular
+    //                composition: continuous as x_w -> 0 and never 0 by a step
+    //                at a pure-water or pure-amine trial state (review S2-8);
+    //                at the bound the ionic part steps together with the
+    //                reaction heat (the C631 step), announced.  0 off a set.
+    struct AqueousHeat { scalar reaction = 0.0; scalar excess = 0.0; };
+    AqueousHeat aqueousHeat(scalar T_K, const sVector& nApp) const;
+    //  The salt-free branch alone (the continuity witness of E4-0e).
+    scalar saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) const;
+    //  True when the package's aqueous model is a set-owned eNRTL (H^ex on).
+    bool carriesExcessEnthalpy() const;
+
     //  True when `nApp` carries, above zero, a component with a bridge to
     //  aqueous species.  The gate of reactionEnthalpy, exposed so the package
     //  does not call it at all for a water or water-organic liquid.
