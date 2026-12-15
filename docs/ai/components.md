@@ -1446,12 +1446,22 @@ Named by a column's `packing { record <name>; model RochaBravoFair|Delft|BilletS
 
 | Name |
 |---|
+| `Hiflow-metal-25` |
+| `Hiflow-metal-50` |
+| `MontzB1-200` |
 | `MontzB1-250` |
+| `MontzB2-300` |
+| `NORPAC-plastic-35` |
+| `NORPAC-plastic-50` |
 | `PallRing-metal-25` |
+| `PallRing-metal-35` |
 | `PallRing-metal-50` |
 | `PallRing-plastic-25` |
+| `PallRing-plastic-35` |
 | `PallRing-plastic-50` |
 | `Raschig-ceramic-25` |
+| `RaschigSuperRing-metal-No1` |
+| `RaschigSuperRing-metal-No2` |
 | `SulzerBX` |
 ## Adsorbents and resins
 

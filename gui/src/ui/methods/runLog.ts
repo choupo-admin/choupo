@@ -717,11 +717,10 @@ export const MARKERS: readonly LogMarker[] = [
       + "record's sources." },
   { id: "lawsNotJudged", kind: "advisory", stream: "out",
     startsWith: "[laws] NOT JUDGED for this run", cite: "lawsNotJudged",
-    means: "A run that ended before any judged pass (here a refusal) still "
-      + "writes its laws verdict file, with every law marked NOT_JUDGED and "
-      + "the reason. This line says so and names the file: absence of a "
-      + "verdict is stated, never read as a pass.",
-    act: "Fix the refusal above it; the laws are judged on the next run that "
+    means: "A run that ended before any judged pass (here at an ERROR) still "
+      + "writes its laws verdict file, every law marked NOT_JUDGED with the "
+      + "reason; this line names that file.",
+    act: "Fix the ERROR above it; the laws are judged on the next run that "
       + "completes a pass." },
   // ---- refusal ------------------------------------------------------------------
   { id: "error", kind: "refusal", stream: "err", startsWith: "ERROR: ",
