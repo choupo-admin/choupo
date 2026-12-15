@@ -151,9 +151,49 @@ export function texParses(source: string): boolean {
 export interface InlinePiece {
   readonly math: boolean;
   readonly s: string;
+  /** C719: the id of the concept this text mentions, when the piece is the
+   *  shown text of a `{@id|text}` mark (never set on a math piece). */
+  readonly concept?: string;
+}
+
+/** C719: a concept mark `{@hatta-number|Hatta number}` in lesson prose.  The
+ *  id is kebab-case; `{@id}` without a shown text is accepted by the parser
+ *  but refused by the checks until a screen can resolve the concept's name. */
+const CONCEPT_MARK = /\{@([a-z0-9]+(?:-[a-z0-9]+)*)(?:\|([^{}|]*))?\}/g;
+
+/** The sentence the reader sees: every concept mark replaced by its shown
+ *  text.  ONE function for the Find index and the text gates (the Python
+ *  twin is `strip_concept_marks` in bin/curate/lesson_scan.py). */
+export function stripConceptMarks(text: string): string {
+  return text.replace(CONCEPT_MARK, (_m, id: string, shown?: string) =>
+    shown ?? id.replace(/-/g, " "));
+}
+
+/** The concept marks of a string, in order. */
+export function conceptMarksOf(text: string): { id: string; shown: string | null }[] {
+  return [...text.matchAll(CONCEPT_MARK)].map((m) => ({ id: m[1]!, shown: m[2] ?? null }));
+}
+
+function splitConcepts(piece: InlinePiece, out: InlinePiece[]): void {
+  let i = 0;
+  for (const m of piece.s.matchAll(CONCEPT_MARK)) {
+    const at = m.index ?? 0;
+    if (at > i) out.push({ math: false, s: piece.s.slice(i, at) });
+    out.push({ math: false, s: m[2] ?? "", concept: m[1]! });
+    i = at + m[0].length;
+  }
+  if (i < piece.s.length || i === 0) out.push(i === 0 ? piece : { math: false, s: piece.s.slice(i) });
 }
 
 export function splitInlineTex(text: string): InlinePiece[] {
+  const out: InlinePiece[] = [];
+  for (const p of splitMath(text)) {
+    if (p.math) out.push(p); else splitConcepts(p, out);
+  }
+  return out;
+}
+
+function splitMath(text: string): InlinePiece[] {
   const out: InlinePiece[] = [];
   let i = 0;
   while (i < text.length) {

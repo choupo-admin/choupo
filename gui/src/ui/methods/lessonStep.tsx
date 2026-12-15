@@ -102,6 +102,20 @@ export interface SymbolGloss {
   unit?: string;
 }
 
+/** C719: a concept whose explanation IS the step (or limit) that declares it.
+ *  One home per concept in the whole tree; the checks are in
+ *  gui/tests/conceptLinks.test.ts and the design in docs/design/c719-concept-links.md. */
+export interface ConceptDef {
+  /** kebab-case, unique in the tree: "hatta-number". */
+  readonly id: string;
+  /** How the concept is named in a list: "Hatta number". */
+  readonly name: string;
+  /** The words that mention it elsewhere: ["Hatta number", "Hatta"]. */
+  readonly terms: readonly string[];
+  /** Contexts that are another sense of a term. */
+  readonly not?: readonly string[];
+}
+
 export interface LessonStep {
   n: number;
   title: string;
@@ -129,6 +143,8 @@ export interface LessonStep {
    *  substitution being made, or the assumption being spent. */
   derivation?: readonly { readonly step: string; readonly eq?: string }[];
   note?: string;
+  /** Concepts this step is the home of (C719). */
+  defines?: readonly ConceptDef[];
   /** WHERE THIS STEP LEADS, in ANOTHER EduTool (DEV.md 4c C43).
    *
    *  Vítor, 2026-10-07: a student who learns Kirchhoff in Reaction Enthalpy
@@ -147,7 +163,7 @@ export interface LessonStep {
 }
 
 /** A limit: something the construction cannot show, named rather than implied. */
-export interface LessonLimit { id: string; title: string; body: string; }
+export interface LessonLimit { id: string; title: string; body: string; defines?: readonly ConceptDef[]; }
 
 const BORDER = "var(--mantine-color-default-border)";
 const FAIL = "var(--mantine-color-red-6)";
@@ -197,7 +213,8 @@ export function TexText({ text }: { text: string }): JSX.Element {
     <>
       {splitInlineTex(text).map((p, i) => (p.math
         ? <Tex key={i} src={p.s} mode="inline" />
-        : <span key={i}>{p.s}</span>))}
+        // C719 S1: a concept mark is drawn as its shown text, no link yet.
+        : <span key={i}>{p.concept && p.s === "" ? p.concept.replace(/-/g, " ") : p.s}</span>))}
     </>
   );
 }

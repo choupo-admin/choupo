@@ -77,6 +77,10 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "x_b", means: "mole fraction of A in the bulk liquid" },
       { sym: "y^\\mathrm{eq}", means: "equilibrium gas mole fraction over a liquid of given composition: the equilibrium curve" },
     ],
+    defines: [
+      { id: "two-film-model", name: "Two-film model",
+        terms: ["two-film model", "two film model"] },
+    ],
     note: "The interface is found by bisection on the two film equations and the fitted curve. The figure uses "
       + "the low-flux coefficients, as parts (a) and (b) of Seader's example do.",
   },
@@ -394,6 +398,10 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "D_\\mathrm{B}", means: "diffusivity of B in the liquid", unit: "m²/s" },
       { sym: "b", means: "moles of B consumed per mole of A" },
       { sym: "\\psi", means: "van Krevelen and Hoftijzer's modified Hatta number" },
+    ],
+    defines: [
+      { id: "hatta-number", name: "Hatta number", terms: ["Hatta number", "Hatta"] },
+      { id: "enhancement-factor", name: "Enhancement factor", terms: ["enhancement factor"] },
     ],
     note: "The film thickness δ_L is a model length and is not measured; k_L = D_A/δ_L is. The penetration and "
       + "surface-renewal models give other E(Ha) curves; the sources this chapter was written from do not "

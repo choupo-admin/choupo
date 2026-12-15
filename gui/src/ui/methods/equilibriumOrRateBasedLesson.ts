@@ -169,7 +169,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Point efficiency of a tray from the two film resistances",
-    body: "Two-film model on a tray. The vapour passing through the liquid on a tray meets "
+    body: "{@two-film-model|Two-film model} on a tray. The vapour passing through the liquid on a tray meets "
       + "a gas-film and a liquid-film resistance in series. Each is written as a number of "
       + "transfer units, \\(N_G\\) and \\(N_L\\); the liquid-film term is weighted by the "
       + "stripping factor, the first relation below, and the point efficiency "
@@ -260,7 +260,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Rate-based model of a packed segment",
-    body: "Two-film model of a segment. The vapour and the liquid of a segment of packing "
+    body: "{@two-film-model|Two-film model} of a segment. The vapour and the liquid of a segment of packing "
       + "are separate control volumes that meet at an interface. Each component crosses a "
       + "vapour film and a liquid film in series; the interface itself is at equilibrium; "
       + "the phases leaving the segment are in general away from equilibrium with each "

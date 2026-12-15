@@ -127,7 +127,7 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
   {
     n: 2,
     title: "Film coefficients and the overall coefficient",
-    body: "The two-film model places the whole resistance in a gas film and a liquid "
+    body: "The {@two-film-model|two-film model} places the whole resistance in a gas film and a liquid "
       + "film in series, with equilibrium at the interface.  The flux is the same "
       + "through both films; where the equilibrium line has the local slope \\(m\\) the "
       + "two resistances add, the liquid one multiplied by \\(m\\).  Dividing by the gas "

@@ -51,6 +51,7 @@ import { TOOL_HEADINGS, TOOL_LESSONS } from "virtual:edutool-lessons";
 
 import { excerptAround, fold, parseQuery, termMatches, type Term } from "../../search/textSearch.js";
 import { chapterSlug, isSourcesHeading } from "./chapters.js";
+import { stripConceptMarks } from "./lessonTex.js";
 import { METHOD_TOOLS, familyOf, treePathOf, type MethodToolId } from "./registry.js";
 
 export type EduDocKind = "tool" | "step" | "limit" | "source" | "heading";
@@ -90,14 +91,18 @@ function symbolWords(sym: string): string {
 
 function glossaryOf(o: Record<string, unknown>): string {
   const where = Array.isArray(o.where) ? o.where : [];
-  return where.filter(isObj)
-    .map((g) => `${symbolWords(str(g.sym))} ${str(g.means)} ${str(g.unit)}`).join(" · ");
+  const glossary = where.filter(isObj)
+    .map((g) => `${symbolWords(str(g.sym))} ${stripConceptMarks(str(g.means))} ${str(g.unit)}`).join(" · ");
+  // C719: the concepts this step is the home of are searchable by name and terms.
+  const defined = Array.isArray(o.defines) ? o.defines.filter(isObj)
+    .map((c) => [str(c.name), ...(Array.isArray(c.terms) ? c.terms.map(str) : [])].join(" ")) : [];
+  return [glossary, ...defined].filter(Boolean).join(" · ");
 }
 
 function stepText(o: Record<string, unknown>): string {
   const deriv = Array.isArray(o.derivation)
     ? o.derivation.filter(isObj).map((d) => str(d.step)).join(" ") : "";
-  return [str(o.body), deriv, str(o.note)].filter(Boolean).join(" ");
+  return stripConceptMarks([str(o.body), deriv, str(o.note)].filter(Boolean).join(" "));
 }
 
 /** Classify one export of a lesson module by its shape. */
@@ -113,7 +118,7 @@ function docsOfExport(value: unknown): { kind: EduDocKind; title: string; key: s
         kind: steps ? "step" as const : "limit" as const,
         title,
         key: steps ? chapterSlug(title) : `limits/${chapterSlug(title)}`,
-        text: steps ? stepText(r) : str(r.body),
+        text: steps ? stepText(r) : stripConceptMarks(str(r.body)),
         glossary: glossaryOf(r),
       };
     });
