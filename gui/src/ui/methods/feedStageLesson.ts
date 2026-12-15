@@ -66,7 +66,7 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
       + "bottoms. Under constant molar overflow the liquid and vapour flows are constant within "
       + "each section, so the compositions of the streams passing between two stages, the liquid "
       + "\\(x_j\\) leaving stage \\(j\\) and the vapour \\(y_{j+1}\\) rising to it, lie on a "
-      + "straight operating line: the rectifying line above the feed and the stripping line below "
+      + "straight {@operating-line|operating line}: the rectifying line above the feed and the stripping line below "
       + "it. The streams leaving one stage, \\(x_j\\) and \\(y_j\\), lie on the equilibrium curve. "
       + "A column is the staircase between the curve and the lines. The two lines meet at one "
       + "point, of abscissa \\(x_I\\). A step taken on the rectifying line past that point, or on "
@@ -135,7 +135,7 @@ x_{N_F} &\le x_I < x_{N_F - 1}
       + "optimum feed stage: a colder feed moves it up the column, a more vaporised feed down. "
       + "The engine takes \\(q\\) from the feed stream and from no declared number "
       + "(DistillationColumn.cpp). For a single-phase feed it evaluates the enthalpic definition "
-      + "below, with the saturated liquid at the bubble point and the saturated vapour at the dew "
+      + "below, with the saturated liquid at the {@bubble-point|bubble point} and the saturated vapour at the dew "
       + "point of the feed composition, both at the column pressure, and the feed enthalpy at the "
       + "feed's own pressure. For a feed that arrives in two phases it uses the molar liquid "
       + "fraction of the feed's flash, \\(q = 1 - \\psi\\). The textbook applies the enthalpic "
@@ -150,7 +150,7 @@ y &= \frac{q}{q-1}\,x - \frac{z}{q-1}\\[6pt]
 q &= \frac{V' + B - R\,D}{F}
 \end{aligned}`,
     where: [
-      { sym: "H_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its dew point, at the column pressure.",
+      { sym: "H_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its {@dew-point|dew point}, at the column pressure.",
         unit: "J/mol" },
       { sym: "H_F", means: "Molar enthalpy of the feed as it arrives.", unit: "J/mol" },
       { sym: "H_{L}", means: "Molar enthalpy of the feed composition as saturated liquid at its bubble point, at the column pressure.",
@@ -242,7 +242,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "The balance of the feed stage shows why. The feed joins the liquid from the stage above "
       + "and the vapour from the stage below; when its composition differs from theirs, it is "
       + "mixed with streams the stages above or below had already separated, and that separation "
-      + "is made again at the cost of reflux. The profile also shows the pinch. With the feed "
+      + "is made again at the cost of reflux. The profile also shows the {@composition-pinch|pinch}. With the feed "
       + "too high, the liquid on the stages below it changes very little from one stage to the "
       + "next, and with the feed too low the same block appears above it. The page reads both "
       + "quantities from the engine's stage profile of each recorded column: the gap between the "
@@ -284,7 +284,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "feed, and carried that fraction onto the column of \\(N\\) stages, rounded to a stage. "
       + "On a nearly ideal mixture the estimate falls within a stage or two of the optimum of the "
       + "sweep, and the duty of feeding there is a small fraction above the minimum. On ethanol "
-      + "and water, whose relative volatility falls towards the azeotrope, the estimate puts the "
+      + "and water, whose {@relative-volatility|relative volatility} falls towards the {@azeotrope|azeotrope}, the estimate puts the "
       + "feed in the upper part of the column while the rigorous optimum lies near the reboiler, "
       + "and the duty of feeding at the estimate is a multiple of the least duty.",
     formula: String.raw`\frac{N_R}{N_S} = \left[\frac{z_{HK}}{z_{LK}}\left(\frac{x_{LK,B}}{x_{HK,D}}\right)^{2}\frac{B}{D}\right]^{0.206},
@@ -307,7 +307,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       tool: "fug",
       toolLabel: "Shortcut column design (FUG)",
       stepTitle: "Feed stage: the Kirkbride equation",
-      body: "The shortcut chapter runs the Fenske, Underwood, Gilliland and Kirkbride chain "
+      body: "The shortcut chapter runs the {@fenske-equation|Fenske}, Underwood, Gilliland and Kirkbride chain "
         + "on an equimolar benzene and toluene feed and states the range of the feed-stage estimate.",
     },
   },

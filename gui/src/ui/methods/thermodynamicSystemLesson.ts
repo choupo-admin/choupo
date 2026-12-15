@@ -133,7 +133,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "state for the pairs named PH, PS, TVF and PVF.",
     formula: String.raw`F = C - \pi + 2`,
     where: [
-      { sym: "F", means: "Number of intensive variables that may be set independently (degrees of freedom).", unit: "–" },
+      { sym: "F", means: "Number of intensive variables that may be set independently ({@degrees-of-freedom|degrees of freedom}).", unit: "–" },
       { sym: "C", means: "Number of components.", unit: "–" },
       { sym: "\\pi", means: "Number of phases in equilibrium.", unit: "–" },
     ],
@@ -202,7 +202,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "entropy of each stream as functions of temperature, pressure and composition, and they need the "
       + "state the matter settles in: which phases, of what composition, and how far a reaction has "
       + "gone.  Thermodynamics supplies these in four parts, in this order.  For one substance, \\(h\\), "
-      + "\\(s\\) and \\(v\\) come from tables or from one equation of state, and the cycles are built "
+      + "\\(s\\) and \\(v\\) come from tables or from one {@equation-of-state|equation of state}, and the cycles are built "
       + "from the four devices of section 4.  For several components in more than one phase, the "
       + "question is which phases form and what each contains; the condition is the equality of the "
       + "chemical potential of each component in all phases.  For species that react, the question is "

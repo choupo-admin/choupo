@@ -79,8 +79,8 @@ export const TRANSFER_UNIT_STEPS: readonly LessonStep[] = [
       + "balance and integrating over the bed gives the packed height as the product of "
       + "a length and a dimensionless integral.  The integral, the number of overall "
       + "gas-phase transfer units \\(N_{OG}\\), is the change of gas composition divided "
-      + "by the mean driving force; it is fixed by the equilibrium line and the operating "
-      + "line.  The length, the height of an overall gas-phase transfer unit "
+      + "by the mean driving force; it is fixed by the equilibrium line and the {@operating-line|operating "
+      + "line}.  The length, the height of an overall gas-phase transfer unit "
       + "\\(H_{OG} = G/(K_y a)\\), is the packed height over which the gas composition "
       + "changes by one mean driving force; it is fixed by the packing, the flows and the "
       + "physical properties.  Validity: dilute solute (the factor \\((1 - y)_M\\) of the "
@@ -140,10 +140,10 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       + "interfacial area \\(a_e\\), smaller than the packing's geometric area; the heights "
       + "are \\(H_G = u_{Gs}/(k_G a_e)\\) and \\(H_L = u_{Ls}/(k_L a_e)\\) on the superficial "
       + "velocities.  With \\(k_y = c_G k_G\\) and \\(G = c_G u_{Gs}\\) these are the "
-      + "textbook's \\(G/(k_y a)\\) and \\(L/(k_x a)\\).  The slope \\(m\\) is not a Henry "
-      + "constant: RateBasedSegment.cpp takes it at each segment as the derivative of "
+      + "textbook's \\(G/(k_y a)\\) and \\(L/(k_x a)\\).  The slope \\(m\\) is not a {@henry-law|Henry "
+      + "constant}: RateBasedSegment.cpp takes it at each segment as the derivative of "
       + "\\(y^*(x)\\) at the segment's bulk liquid, by a central difference along the "
-      + "bubble-point curve, so \\(\\lambda\\) changes along the bed.",
+      + "{@bubble-point|bubble-point} curve, so \\(\\lambda\\) changes along the bed.",
     derivation: [
       { step: "The same flux crosses the gas film and the liquid film; the interface "
           + "is at equilibrium.",
@@ -289,7 +289,7 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
       + "point value \\(H_{OG}\\ln\\lambda/(\\lambda - 1)\\) at the local \\(\\lambda\\); the "
       + "transfer-unit bed averages it along the bed as the KPI HETP_local_mean.  The "
       + "KPI named HETP, of both packed-bed models, is the definition of a "
-      + "total-reflux test report: the bed height divided by the Fenske number of "
+      + "total-reflux test report: the bed height divided by the {@fenske-equation|Fenske} number of "
       + "stages between the liquid at the top of the bed and the liquid leaving it, "
       + "with \\(\\alpha\\) the geometric mean of the relative volatilities at the two "
       + "ends.  The two coincide for straight lines and differ where the equilibrium "
@@ -315,7 +315,7 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
       { sym: "x_T, x_B", means: "mole fraction of the light key in the liquid at "
         + "the top of the bed (the reflux) and in the liquid leaving the bed",
         unit: "mol/mol" },
-      { sym: "\\alpha", means: "relative volatility, geometric mean of its values "
+      { sym: "\\alpha", means: "{@relative-volatility|relative volatility}, geometric mean of its values "
         + "at the two ends of the bed", unit: "dimensionless" },
     ],
     note: "The relation for straight lines is derived here from Treybal Eq. (8.50) "

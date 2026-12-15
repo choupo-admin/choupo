@@ -71,7 +71,7 @@ export const MERKEL_STEPS: readonly LessonStep[] = [
       + "cold-water outlet to the hot-water inlet.  Ordinate: the enthalpy of humid air, in kJ per kg "
       + "of dry air, from a datum of dry gas and liquid water at 0 °C.  Upper curve: the saturation "
       + "curve \\(h^*(T)\\), the enthalpy of air saturated at the water temperature.  Lower line: the "
-      + "operating line \\(h(T)\\), the enthalpy of the bulk air at the section of the packing where "
+      + "{@operating-line|operating line} \\(h(T)\\), the enthalpy of the bulk air at the section of the packing where "
       + "the water is at \\(T\\).  The shaded band between them is the driving force \\(h^* - h\\) "
       + "whose reciprocal Merkel's integral sums over the range.  The two vertical markers are the "
       + "water outlet and the water inlet as the engine publishes them.  The dashed line at the left "

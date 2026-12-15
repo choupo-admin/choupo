@@ -76,7 +76,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "\\(c_0\\); a mass \\(M\\) of adsorbent carrying the loading \\(q_0\\) (zero when "
       + "fresh) is added and the tank is stirred to equilibrium.  The solute lost by the liquid "
       + "is gained by the solid.  In the plane of \\(c\\) and \\(q\\) this balance is a straight "
-      + "line, the operating line, through the initial state \\((c_0, q_0)\\) with slope "
+      + "line, the {@operating-line|operating line}, through the initial state \\((c_0, q_0)\\) with slope "
       + "\\(-V/M\\).  The final state lies on the operating line and on the isotherm, at their "
       + "intersection.  The intersection has a closed form for the linear isotherm and for the "
       + "Langmuir isotherm (a quadratic with one positive root); the Freundlich isotherm has "

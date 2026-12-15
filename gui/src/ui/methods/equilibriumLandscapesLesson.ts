@@ -134,11 +134,11 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         unit: "—" },
     ],
     note: "The engine differs from this textbook picture in one visible respect.  The kernel compares every "
-      + "condensable species with its vapour pressure at the physical temperature (ElementPotential.cpp) "
+      + "condensable species with its {@vapour-pressure|vapour pressure} at the physical temperature (ElementPotential.cpp) "
       + "and, where one is supersaturated, condenses it and reports the gas that remains.  On the ammonia "
       + "witness this occurs on the highest-pressure curve at its cold end: the mole fraction reported there "
-      + "is the vapour pressure of ammonia divided by the pressure, rising with temperature up to the dew "
-      + "point, and only above it is the curve the chemical equilibrium.  The cold end of that curve is a "
+      + "is the vapour pressure of ammonia divided by the pressure, rising with temperature up to the {@dew-point|dew "
+      + "point}, and only above it is the curve the chemical equilibrium.  The cold end of that curve is a "
       + "vapour pressure, not a conversion.",
   },
   {
@@ -308,7 +308,7 @@ export const LANDSCAPE_LIMITS: readonly LessonLimit[] = [
     body: "The map kernel builds its standard-state term from the ideal-gas Gibbs energy alone "
       + "(ElementPotential.cpp) and the five witnesses declare fugacityModel idealGas.  At the lowest "
       + "pressure of a grid that is the physics; at the highest it gives the trend.  The comparison of "
-      + "Example 3 sets the equation-of-state answer of the corpus beside the ideal one at converter "
+      + "Example 3 sets the {@equation-of-state|equation-of-state} answer of the corpus beside the ideal one at converter "
       + "conditions for one system; for the other four the size of the omitted correction is not computed.",
   },
   {

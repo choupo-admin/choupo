@@ -58,7 +58,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "statements.  The pot is vaporised at a constant molar rate \\(F_v\\) (the key F_vap, kmol/s in "
       + "the case).  The vapour leaving is in equilibrium with the boiling liquid, at the bubble "
       + "temperature of the pot liquid, and is removed at once.  The pressure is constant.  The "
-      + "temperature is not integrated: it is the algebraic function of composition given by the bubble-point "
+      + "temperature is not integrated: it is the algebraic function of composition given by the {@bubble-point|bubble-point} "
       + "equation, evaluated by BubblePoint::compute at every stage of the fourth-order Runge-Kutta "
       + "step, which also returns \\(y_i^{*} = K_i x_i\\).  The vessel volume is carried for bookkeeping and "
       + "has no part in the balance.  Since the vapour mole fractions sum to one at the bubble point, the "
@@ -89,7 +89,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "any model of the equilibrium, since \\(y^{*}(x)\\) enters as a function; it is the engine's own "
       + "balance, \\(\\mathrm{d}n_i/\\mathrm{d}t = -F_v y_i^{*}\\), summed over the components and divided "
       + "out, so the integral and the engine's integration describe one still.  Where \\(y^{*} = x\\), at a "
-      + "pure component or an azeotrope, the integrand diverges and the pot cannot be carried past that "
+      + "pure component or an {@azeotrope|azeotrope}, the integrand diverges and the pot cannot be carried past that "
       + "composition.",
     derivation: [
       { step: "Total balance over the interval; the vapour leaves the pot.", eq: String.raw`\mathrm{d}W = -\mathrm{d}D` },
@@ -140,10 +140,10 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Constant relative volatility",
-    body: "The relative volatility of the more volatile component is "
+    body: "The {@relative-volatility|relative volatility} of the more volatile component is "
       + "\\(\\alpha = (y/x)/((1-y)/(1-x))\\).  If it is constant over the composition range, "
       + "\\(y^{*} = \\alpha x/(1 + (\\alpha - 1)x)\\) and the integral has a closed form, the textbook "
-      + "relation for an ideal binary.  The engine does not assume a constant \\(\\alpha\\): its K-values "
+      + "relation for an ideal binary.  The engine does not assume a constant \\(\\alpha\\): its {@k-value|K-values} "
       + "come from the declared model at the bubble temperature, and for an ideal solution "
       + "\\(\\alpha\\) is the ratio of the two vapour pressures, which varies with temperature as the pot "
       + "heats.  The closed form is therefore evaluated with a mean \\(\\alpha\\) over the window, and its "
@@ -162,7 +162,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Batch rectification",
     body: "A rectifying column on the pot adds stages above the vapour.  The construction is the "
-      + "McCabe-Thiele walk of a continuous column with one operating line anchored on the diagonal at the "
+      + "McCabe-Thiele walk of a continuous column with one {@operating-line|operating line} anchored on the diagonal at the "
       + "distillate composition \\(x_D\\); there is no stripping section, the pot being the reboiler.  The pot is an "
       + "equilibrium stage, so the walk from \\(x_D\\) down to the pot takes the number of trays plus one "
       + "steps.  The distillate composition is not fixed: as the pot depletes, the same column delivers a "

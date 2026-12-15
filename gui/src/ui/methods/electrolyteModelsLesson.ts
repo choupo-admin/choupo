@@ -219,7 +219,7 @@ export const EM_STEPS: readonly LessonStep[] = [
     title: "eNRTL",
     body: "eNRTL treats the water and the ion pair as species with interaction "
       + "energies between them: a Pitzer-Debye-Hückel long-range term plus an "
-      + "NRTL local-composition term for each ion, averaged like the limit "
+      + "{@nrtl|NRTL} local-composition term for each ion, averaged like the limit "
       + "in step 1, on the mole-fraction scale. The local term holds two "
       + "interaction parameters between water and the salt, "
       + "\\(\\tau_{m,ca}\\) and \\(\\tau_{ca,m}\\), at a non-randomness of "

@@ -58,12 +58,12 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient and excess Gibbs energy",
-    body: "The activity coefficient \\(\\gamma_i\\) of component \\(i\\) in a liquid is the ratio of its fugacity "
+    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) in a liquid is the ratio of its {@fugacity|fugacity} "
       + "to the fugacity of an ideal solution of the same composition, \\(f_i = x_i\\,\\gamma_i\\,f_i^\\circ\\), "
       + "with \\(f_i^\\circ\\) the fugacity of the pure liquid at the same temperature and pressure (the engine's "
       + "standard state pureLiquid).  It is dimensionless and tends to 1 as \\(x_i \\to 1\\).  At low pressure, "
-      + "with an ideal-gas vapour, equilibrium reads \\(y_i P = x_i\\,\\gamma_i\\,P_i^{sat}\\) (modified Raoult's "
-      + "law).  The activity coefficients of a mixture are the partial molar properties of one function, the "
+      + "with an ideal-gas vapour, equilibrium reads \\(y_i P = x_i\\,\\gamma_i\\,P_i^{sat}\\) (modified {@raoult-law|Raoult's "
+      + "law}).  The activity coefficients of a mixture are the partial molar properties of one function, the "
       + "molar excess Gibbs energy \\(g^E\\) (J/mol): a model of the liquid is an expression for "
       + "\\(g^E(T, x)\\), and its \\(\\gamma_i\\) follow by differentiation, which makes them satisfy the "
       + "Gibbs-Duhem equation \\(\\sum_i x_i\\,d\\ln\\gamma_i = 0\\) at constant temperature and pressure.  In "
@@ -141,6 +141,10 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "NRTL equation",
+    defines: [
+      { id: "nrtl", name: "NRTL equation",
+        terms: ["NRTL"] },
+    ],
     body: "The non-random two-liquid equation has \\(g^E/RT = \\sum_i x_i\\,(\\sum_j \\tau_{ji} G_{ji} x_j) / "
       + "(\\sum_k G_{ki} x_k)\\).  Each ordered pair has a dimensionless energy \\(\\tau_{ij}\\) and a weight "
       + "\\(G_{ij} = \\exp(-\\alpha_{ij}\\tau_{ij})\\); \\(\\tau_{ii} = 0\\) and \\(G_{ii} = 1\\).  The textbook "
@@ -190,7 +194,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "with both zero the two forms are the same.  The engine reads \\(r_i\\) and \\(q_i\\) from the "
       + "uniquac block of the component record.  A binary pair has two adjustable parameters; because "
       + "\\(r\\) and \\(q\\) belong to the molecule and the energies to pairs of surfaces, the same "
-      + "expression written for functional groups is UNIFAC.  UNIQUAC represents one or two liquid phases.",
+      + "expression written for functional groups is {@unifac|UNIFAC}.  UNIQUAC represents one or two liquid phases.",
     derivation: [
       { step: "Segment and area fractions of component i.",
         eq: String.raw`\phi_i = \frac{r_i x_i}{\sum_j r_j x_j} \qquad \theta_i = \frac{q_i x_i}{\sum_j q_j x_j}` },
@@ -282,7 +286,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "property other than the one fitted (a heat of mixing computed from parameters fitted to bubble "
       + "temperatures is an extrapolation).  For a pair with parameters in none of the three, the fitted "
       + "models give the neutral value of the preceding section; a group-contribution model (UNIFAC), a "
-      + "surface-charge model (COSMO-SAC) or an equation of state with a predictive mixing rule then "
+      + "surface-charge model (COSMO-SAC) or an {@equation-of-state|equation of state} with a predictive mixing rule then "
       + "supplies an estimate, at an accuracy below that of a fitted pair.",
   },
 ];

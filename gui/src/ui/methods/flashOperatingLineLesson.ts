@@ -53,12 +53,12 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "\\(y^*(x)\\) joins the pairs \\((x, y)\\) that coexist at the bubble temperature of the liquid; it "
       + "depends on the pressure and on the mixture, and is independent of the feed.  The diagonal "
       + "\\(y = x\\) is the locus of equal compositions.  A curve above the diagonal means a vapour richer "
-      + "in the more volatile component than its liquid, and the relative volatility \\(\\alpha\\) measures "
+      + "in the more volatile component than its liquid, and the {@relative-volatility|relative volatility} \\(\\alpha\\) measures "
       + "the distance; at \\(\\alpha = 1\\) the curve lies on the diagonal and a flash leaves the "
       + "composition unchanged.  The engine computes the curve as a scan of the bubble temperature and the "
       + "equilibrium vapour over 51 liquid compositions (operation propertyScan1D, properties T_bubble and "
-      + "y_eq); the page draws the operating line on it.  A binary flash at fixed pressure has one degree "
-      + "of freedom left once the feed is given: the temperature or the vapour fraction.  The page takes "
+      + "y_eq); the page draws the {@operating-line|operating line} on it.  A binary flash at fixed pressure has one {@degrees-of-freedom|degree "
+      + "of freedom} left once the feed is given: the temperature or the vapour fraction.  The page takes "
       + "the vapour fraction and reads the temperature; the engine's isothermal flash takes the "
       + "temperature and solves for the vapour fraction.  The pressure control re-runs the engine, since "
       + "it moves the curve; the feed and vapour-fraction controls redraw the line on the curve in hand.",
@@ -120,16 +120,20 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "K-values",
+    defines: [
+      { id: "k-value", name: "K-value",
+        terms: ["K-value", "K-values"] },
+    ],
     body: "The K-value of a component is the ratio of its vapour and liquid mole fractions at equilibrium, "
-      + "\\(K_i = y_i/x_i\\).  It follows from the equality of the component's fugacity in the two phases.  "
+      + "\\(K_i = y_i/x_i\\).  It follows from the equality of the component's {@fugacity|fugacity} in the two phases.  "
       + "In the engine's gamma-phi formulation (ThermoPackage::K in src/thermo/ThermoPackage.cpp) the "
-      + "liquid fugacity is the activity coefficient \\(\\gamma_i\\) times a pure-liquid reference "
+      + "liquid fugacity is the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) times a pure-liquid reference "
       + "fugacity \\(f_i^{0}\\), and the vapour fugacity is \\(\\phi_i\\,y_i\\,P\\).  The reference "
-      + "fugacity is the vapour pressure \\(P_i^{sat}(T)\\); with a real-gas equation of state for the "
+      + "fugacity is the {@vapour-pressure|vapour pressure} \\(P_i^{sat}(T)\\); with a real-gas {@equation-of-state|equation of state} for the "
       + "vapour the engine multiplies it by a reference factor (liquidReferenceFugacity).  In the phi-phi "
       + "formulation both phases come from one equation of state and "
       + "\\(K_i = \\phi_i^{L}(x)/\\phi_i^{V}(y)\\).  The textbook form for an ideal solution and an ideal "
-      + "gas is Raoult's law, \\(K_i = P_i^{sat}(T)/P\\); it is the engine's relation with "
+      + "gas is {@raoult-law|Raoult's law}, \\(K_i = P_i^{sat}(T)/P\\); it is the engine's relation with "
       + "\\(\\gamma_i = 1\\) and \\(\\phi_i = 1\\), and it is the one this chapter's case declares "
       + "(activity model ideal, fugacity model idealGas).  A Raoult K-value depends on temperature and "
       + "pressure only; in general \\(K_i\\) depends on both compositions, and a flash must iterate on it.  "
@@ -191,6 +195,12 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Bubble point and dew point",
+    defines: [
+      { id: "bubble-point", name: "Bubble point",
+        terms: ["bubble point"] },
+      { id: "dew-point", name: "Dew point",
+        terms: ["dew point"] },
+    ],
     body: "The bubble point of a liquid of composition \\(x\\) at pressure \\(P\\) is the temperature at "
       + "which the first vapour forms: the vapour mole fractions \\(K_i x_i\\) sum to one.  The dew point "
       + "of a vapour of composition \\(y\\) is the temperature at which the first liquid forms: the liquid "
@@ -230,7 +240,7 @@ export const FLASH_LIMITS: readonly LessonLimit[] = [
   {
     id: "ideal",
     title: "Ideal, zeotropic pair",
-    body: "Benzene and toluene form no azeotrope: y*(x) stays above the diagonal over the whole range, and "
+    body: "Benzene and toluene form no {@azeotrope|azeotrope}: y*(x) stays above the diagonal over the whole range, and "
       + "the case declares an ideal solution and an ideal gas.  With a non-ideal pair the curve may cross "
       + "the diagonal; the construction holds on either side of the crossing and the K-values depend on "
       + "composition.  The corpus carries such a pair at props/compare/acetone01_ipa_water_azeotrope, "

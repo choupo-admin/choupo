@@ -424,7 +424,7 @@ Q &= C\,\sqrt{\Delta P_v}\\
       + "The liquid sizing procedure gives the choked drop from the inlet pressure, the vapour "
       + "pressure, the critical pressure and the valve's liquid pressure recovery factor "
       + "\\(F_L\\); without attached fittings it is the first two relations below.  A drop above it "
-      + "means flashing when the outlet pressure is below the vapour pressure and cavitation when "
+      + "means flashing when the outlet pressure is below the {@vapour-pressure|vapour pressure} and cavitation when "
       + "it is above.  The page evaluates the choked drop with the functions of the letdown "
       + "chapter, and takes its regime from them too.  That regime is a different test from the "
       + "sizing procedure's: it reports cavitation as soon as the single-phase vena-contracta "

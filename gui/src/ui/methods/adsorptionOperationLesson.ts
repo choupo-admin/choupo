@@ -151,7 +151,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     body: "A stirred tank, or any closed contact of a fluid with a solid, is the system of the first section "
       + "with the loading as the unknown.  Solved for the loading of the solid, the balance is a straight line "
       + "in the plane of \\(c\\) and \\(q\\), of slope \\(-V/m\\) and passing through the initial state.  It is "
-      + "the operating line of the contact.  The isotherm is the second line.  The contact ends where they "
+      + "the {@operating-line|operating line} of the contact.  The isotherm is the second line.  The contact ends where they "
       + "cross: the fluid left over and the solid left with it are in equilibrium and the balance holds.  More "
       + "solid, a larger \\(m\\), lowers the slope of the line and the fluid ends at a lower concentration; "
       + "the dose that brings a fluid to a given concentration is read at the point of the isotherm that "
