@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 287 records already exist
+## 1. Why an index, when 288 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 287 design records, **207 state a rejected alternative and 80 do not** —
+- Of 288 design records, **208 state a rejected alternative and 80 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -389,6 +389,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c705-glass-adsorption-column.md`](../design/c705-glass-adsorption-column.md) | DESIGN | yes | **2026-12-13, C705 DESIGNED, not built** -- a laboratory glass adsorption column on the glass lab kit (50 mm bore, 0.5 m bed, 15 % CO2 in N2), seven packings that are each a set of keys the engine reads (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A, activated carbon), the engine's time integration replayed with a cursor, two beds side by side. Measured: 4 mm to 1 mm beads raise the pressure drop 13 times (28.5 to 381 Pa) for 8 % more breakthrough time; the per-instant profile file is lost for every t > 0 (engine slice E1). Rejected: a liquid-phase bed (the engine's bed is a gas bed); rings and structured packings (the engine knows an equivalent sphere and a sphericity only); a bed that changes colour in real glass; Ergun evaluated by the page; a water manometer at a typed density; Ergun on 100 cells in the browser (46 s native). |
 | [`c674-thermodynamics-family.md`](../design/c674-thermodynamics-family.md) | DESIGN | yes | **2026-12-12, C674 DECIDED (independent review taken)** -- a Thermodynamics family of EduTools in four shelves (Balances, Temperature, Entropy, Experiments), entry chapter `thermodynamic-system` built; families stay flat (no parent field); first equation written in kg; Gibbs and the chemical potential as the trunk chapter; S_gen with heat priced at the stream temperature; Rankine waits on C675. Rejected: a nested family tree; opening on molar quantities. |
 | [`c674-edutools-home-tree.md`](../design/c674-edutools-home-tree.md) | DESIGN | yes | **DESIGNED 2026-12-12 (C674), revised the same day, not built** -- the EduTools index becomes the curricular tree of the owner's synthesis: nine branches in its order, each development a node, in a RECURSIVE tree of nodes of arbitrary depth drawn before the inventory (63 nodes, 12 of them and 13 chapters to write, kept in the file and hidden from the published interface, each a BACKLOG item); every one of the 128 live tools has ONE home node and `seeAlso` references; the reference shelf holds look-up pages only (three); the flat family view (`familyOf`, `?family=`) is derived from the tree; the interface shows the path and one level of children, with search as the main access and a test on the depth shown; a section on scale (1000 chapters). Supersedes, for the index, the flat-families decision of `c674-thermodynamics-family.md`. Rejected: two fixed levels, a `parent` field, the whole tree on one page, a discipline filter, shelving a tool that fits no node, a tree built from the inventory. |
+| [`c719-concept-links.md`](../design/c719-concept-links.md) | DESIGN | yes | **2026-12-15, C719 DESIGNED, not built** -- links between EduTools chapters (Vítor 12-15): a concept's home is declared ON the lesson step that explains it (`defines`), a mention links only where an author marked it (`{@id|text}`; detection by the home's terms is used by the check, never to draw a link: `Thiele` matches 10 modules and 9 mean the McCabe-Thiele diagram), the link opens a card and then the section, with a visible return line (the browser's Back is a later slice: the one `popstate` listener belongs to the case navigator); seven rules in one vitest with an exception file that only shrinks; measured 12-15 on 137 lesson modules: 79 of 97 candidate concepts occur in three or more modules, 49 of them titled in two or more; a first set of 36 with proposed homes; the Hatta number's home exists (`one-flux-many-units`, step 7), C714's card goes in that chapter; six slices |
 
 ### Historical
 
@@ -441,7 +442,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**80 of 287 records state no rejected alternative.**  For a FORUM or a STUDY
+**80 of 288 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
