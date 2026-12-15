@@ -618,6 +618,16 @@
     }
    ]
   },
+  "reactiveFilm": {
+   "reads": [],
+   "writes": [
+    {
+     "key": "output.sweep",
+     "kind": "file",
+     "default": ""
+    }
+   ]
+  },
   "referenceEoS": {
    "reads": [],
    "writes": [

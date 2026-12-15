@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  reactiveFilm01_testB -- THE LINEAR REACTIVE LIQUID FILM, closed form.
+
+    What the student SEES: a solute A absorbed from a gas into a liquid film
+    where it reacts at pseudo-first-order rate k' C.  With Ha = sqrt(k' D)/kL
+    the film gives a = Ha coth Ha and b = Ha/sinh Ha; the interface
+    concentration CI, the flux into the film J0, the flux out of it into the
+    bulk J_delta and the amount consumed in the film (J0 - J_delta) follow in
+    closed form, and the gas-film flux kG (CG - mc CI) equals J0.
+
+    Test B: D 2e-9 m2/s, kL 2e-4 m/s, kG 1e-2 m/s, k' 80 1/s, mc 0.02,
+    CG 0.1, Cb 1.0 mol/m3 gives Ha = 2 exactly.  Op `limits` has k' = 0 (the
+    Ha -> 0 limit, both fluxes kL (CI - Cb)); op `zeroBulk` has Cb = 0
+    (E = Ha / tanh Ha); op `continuity` prints the jump of the small-u series
+    (u = 1e-3) and the large-u form (u = 20) against the direct forms.
+    Source: Danckwerts, Gas-Liquid Reactions (1970), film theory; the
+    derivation in the C715 design note.  The knobs are declared bench values,
+    not the property of any liquid.                                         */
