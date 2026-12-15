@@ -109,7 +109,22 @@ struct FilmKinetics
     std::string model;                // PohoreckiMoniuk1988
     scalar A = 0.0, B = 0.0;          // log10 k_inf = A - B/T, k in m3/(kmol s)
     std::map<std::string, scalar> b;  // m3/kmol per ion
+    //  `kinetics { record <name>; }` reads the constants from a `kind filmKinetics;` record
+    //  (data/standards/assets/ or the case's constant/assets/); `A`, `B`, `b` written beside a
+    //  record are refused (one home).  Without `record` the three are the case's own.
     static FilmKinetics read(const Dictionary& d, const std::string& who);
+
+    std::string recordName, recordPath;     // empty when the case declares the constants itself
+    std::vector<std::string> statedB;       // ions whose b the CASE states beside the record
+    std::string source;                     // the record's citation
+    std::map<std::string, scalar> z;        // |valence| per ion (the record's)
+    struct CheckRow { scalar k_kmol = 0.0; std::map<std::string, scalar> ions; };   // k in m3/(kmol s), c in kmol/m3
+    scalar checkT = 0.0, checkTol = 0.0;
+    std::vector<CheckRow> checks;
+    //  k_OH, m3/(kmol s), eq (33)-(34) at T for ions in kmol/m3 (I_ion = c z^2 / 2)
+    scalar kOH(scalar T, const std::map<std::string, scalar>& ions) const;
+    //  The record's Table 5 rows, evaluated: one line per row and the AAD (empty without checks).
+    std::string checkReport(scalar* aadPercent = nullptr) const;
 };
 
 struct ReactiveCell

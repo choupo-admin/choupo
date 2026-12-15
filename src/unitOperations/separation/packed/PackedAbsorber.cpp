@@ -172,8 +172,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             " the isothermal physical absorber transfers molecular solutes only.");
     if (reactive && !oper->found("kinetics"))
         throw std::runtime_error(who + "`interface reactiveFilm;` needs `kinetics { model"
-            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }`: the rate constant of CO2aq + OH- ->"
-            " HCO3- in the film (declared in the case until the kinetics record of slice E2).");
+            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }` or `kinetics { record <name>; }`: the rate"
+            " constant of CO2aq + OH- -> HCO3- in the film.");
     if (!reactive && oper->found("kinetics"))
         throw std::runtime_error(who + "`kinetics { }` is read by `interface reactiveFilm;` only.");
     if (spec && oper->found("reaction"))
@@ -1249,7 +1249,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                       << " with CO2aq + OH- -> HCO3- KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
                       << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = k_f c_CO2 c_OH (1 - Q_a/K).  W = A_k J0 in BOTH phases (apparent flows).\n"
                       << "  k_f: " << kin.model << ", log10 k [m3/(kmol s)] = " << std::setprecision(3) << kin.A << " - " << std::setprecision(0) << kin.B
-                      << "/T + sum b_ion I_ion (declared in the case).\n"
+                      << "/T + sum b_ion I_ion ("
+                      << (kin.recordName.empty() ? std::string("declared in the case")
+                                                 : "record " + kin.recordName + ", " + kin.source) << ").\n"
+                      << [&]{ std::string t; for (const auto& i : kin.statedB)
+                                  t += "  b of " + i + " = " + std::to_string(kin.b.at(i)) + " m3/kmol is STATED BY THE CASE (the record has none): a hypothesis.\n";
+                              return t; }()
+                      << kin.checkReport()
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
                       << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
                       << std::scientific << std::setprecision(3) << kpis_["Da_b_min"] << ".\n"
