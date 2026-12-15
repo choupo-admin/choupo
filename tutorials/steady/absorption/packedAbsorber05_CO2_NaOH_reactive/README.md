@@ -16,7 +16,7 @@ kinetic (k_f of Pohorecki and Moniuk 1988, eq 33-34, declared in the case), and 
 | N_OG / H_OG | 0.590 / 5.09 m | 0.053 / 56.9 m |
 
 The E = 1 column is the same bed on `interface speciatedBulk;` (physical film on the free CO2aq), a hand run in scratch
-with the liquid-film coefficient of that interface in kmol (see "Open" below); it is not a shipped case.
+on the corrected liquid-film coefficient of that interface (kmol/(m2 s), fixed 2026-12-15); it is not a shipped case.
 
 Per cell: E 11.52 to 12.20, Ha 11.59 to 12.24 (pseudo-first order, E close to Ha), Da_b at least 1.19e4, bulk pH
 13.48 to 13.53.  Element closure of every cell: bulk speciation 6.0e-15 (C, Na), H 1.9e-12; apparent flows of the cell
@@ -32,8 +32,3 @@ Per cell: E 11.52 to 12.20, Ha 11.59 to 12.24 (pseudo-first order, E close to Ha
 * Isothermal: no heat of absorption or reaction.
 
 Refusal beside it: `packedAbsorber95_refusal_reactive_film_slow_regime` (Ha < 3 and Da_b < 10).
-
-## Open
-
-The `speciatedBulk` interface's liquid coefficient (`InterfaceModel.cpp:185`) is in mol/(m2 s), the kernel's in
-kmol/(m2 s); the E = 1 column above was run with the factor 1e-3 applied (in scratch).
