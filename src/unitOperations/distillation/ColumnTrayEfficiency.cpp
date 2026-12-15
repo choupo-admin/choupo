@@ -155,12 +155,12 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                 + registryRefusal::message("entrainment correction", ent,
                     {"FairMedian", "none"}, "Accepted"));
         entrainment = (ent == "FairMedian");
-        if (geo.notRated())
+        if (geo.valve)
         {
-            //  C734 S5 (design 4.3): a valve tray is read by the AIChE efficiency alone, without the
-            //  entrainment correction (it reads Fair's flood approach, a SIEVE correlation).  A
-            //  two-pass SIEVE tray is rated (C737 S1): every model is legal there, the weir load
-            //  and flood approach read per pass.
+            //  C734 S5 / C737 S2b: a valve tray is read by the AIChE efficiency alone, without the
+            //  entrainment correction: Perry's Eq. 14-99 (the Fair-median Phi) "has been tested with
+            //  sieve trays" (p. 14-41), and the other models read the sieve hole area or weir load.
+            //  A two-pass SIEVE tray: every model is legal, the weir load and flood approach per pass.
             const std::string what = geo.passes > 1 ? "a valve, two-pass tray" : "a valve tray";
             if (effModel != TrayEfficiency::Model::AIChE)
                 throw std::runtime_error("DistillationColumn '" + unit + "': " + what + " is read by `model AIChE;`"
@@ -168,8 +168,9 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                     " tray's hole area, weir load or flood approach and has no valve or two-pass form.");
             if (entrainment)
                 throw std::runtime_error("DistillationColumn '" + unit + "': " + what + " needs `entrainment none;`"
-                    " in `efficiency { }` -- the Fair-median entrainment correction reads the single-pass sieve"
-                    " hydraulics' flood approach, which this tray does not have.");
+                    " in `efficiency { }` -- the Fair-median entrainment correction (Perry Eq. 14-99) has been"
+                    " tested with sieve trays only (Perry 9th ed. p. 14-41); this valve tray's flood approach"
+                    " is rated, but no valve test of the correction exists.");
         }
         //  C737 S1: the areas come from the ONE layout (TrayHydraulics::layout), not a second
         //  expression.  Single pass: the weir is l_w and the flow width the mean of D and l_w.
@@ -193,10 +194,9 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
         {
             std::ostringstream o;
             if (geo.valve)
-                o << "  NOT RATED: nobody checked this tray's hydraulic feasibility -- no valve-tray flooding,"
-                     " weeping, pressure-drop or downcomer correlation is in the tree; the efficiency is"
-                     " reported for a valve tray (AIChE applied to it as a first approximation, Treybal 3rd ed."
-                     " p. 182; Perry 9th ed. p. 14-27), without the entrainment correction.\n";
+                o << "  Valve tray: AIChE applied as a first approximation (Treybal 3rd ed. p. 182; Perry 9th ed."
+                     " p. 14-27), without the entrainment correction (Perry Eq. 14-99 was tested with sieve trays"
+                     " only, p. 14-41).  The hydraulic rating (Klein) is the hydraulics block's.\n";
             if (geo.passes > 1)
             {
                 o << "  Two liquid passes: each carries q/" << geo.passes << "; Z = " << std::setprecision(4)
