@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column37_yanagi_efficiency_fullMESH -- the figure the case's own question needs.
+
+  The lesson: every tray's Murphree vapour efficiency is COMPUTED (AIChE) from its own
+  geometry, traffic and liquid, inside the full MESH, so it differs from tray to tray.
+  The plot: E_MV and E_OG by stage, and the composition by stage.
+
+  This declares how the run is DRAWN, over what the run already publishes; it computes
+  nothing and changes no number.  Grammar: docs/design/a-post-processing-dictionary.md.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    efficiency_by_stage;
+        type    profile;
+        title   "Computed tray efficiency by stage (full MESH, R = 5)";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "efficiency"; unit "-"; scale linear; }
+        note    "Stages 1 to 10 are the sieve trays; stage 11 is the reboiler (an equilibrium device, no efficiency is drawn there). Read it: E_MV rises from 0.74 at the top to 0.98 at the bottom tray, because the traffic changes along the column (the liquid load jumps at the feed, stage 6) and the AIChE point efficiency follows the local liquid and vapour. E_OG is the point efficiency before the mixing and entrainment corrections.";
+        series
+        (
+            { name E_MV; label "Murphree vapour efficiency"; unitOp column37; table profile; x stage; y E_MV; style linesMarkers; }
+            { name E_OG; label "point efficiency"; unitOp column37; table profile; x stage; y E_OG; style linesMarkers; }
+        );
+    }
+    {
+        name    composition_by_stage;
+        type    profile;
+        title   "Cyclohexane by stage: liquid and leaving vapour";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "cyclohexane mole fraction"; unit "-"; scale linear; }
+        note    "Stage 1 is the top tray, 6 the feed. Read it: the vapour leaving a tray sits between the vapour that rose into it and the equilibrium vapour of its liquid, by the computed E_MV of the previous plot.";
+        series
+        (
+            { name x_cyclohexane; label "liquid on the stage"; unitOp column37; table profile; x stage; y x_cyclohexane; style linesMarkers; }
+            { name y_cyclohexane; label "vapour leaving the stage"; unitOp column37; table profile; x stage; y y_cyclohexane; style linesMarkers; }
+        );
+    }
+);
