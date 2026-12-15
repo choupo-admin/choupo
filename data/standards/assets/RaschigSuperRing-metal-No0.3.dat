@@ -18,7 +18,13 @@
   (over 3500 points, 70 packings, p. 498): every number here is a value of
   that fit, so this packing cannot be a held-out test of the law.
 
-  WHAT IT SERVES.  `model BilletSchultes;` only (hydraulics and mass transfer).  Not Onda (no nominal size or critical surface
+  WANG'S MIXING-POINT DENSITIES.  Wang, PhD dissertation, UT Austin (2015), Table 5.3,
+  p. 82: M_kL and M_kG of this packing (1/m3), for `filmCoefficients Wang;` under
+  `model BilletSchultes;` (Theory Guide sec:packing-wang-films).  Wang back-calculated them
+  from her own k_L and k_G measurements of this packing, so they are in-sample for those data.
+
+  WHAT IT SERVES.  `model BilletSchultes;` (hydraulics and mass transfer), and with
+  `filmCoefficients Wang;` Wang's films on Billet-Schultes' hydraulics and area.  Not Onda (no nominal size or critical surface
   tension is stated) and not Rocha-Bravo-Fair or Delft.
 \*-----------------------------------------------------------------*/
 
@@ -40,6 +46,11 @@ correlations
         CL   1.5;     // liquid film
         CV   0.45;     // gas film
     }
+    Wang
+    {
+        MkL  2.44e6;     // 1/m3, mixing-point density for k_L (Wang 2015 Table 5.3, p. 82)
+        MkG  4.33e6;     // 1/m3, mixing-point density for k_G (Wang 2015 Table 5.3, p. 82)
+    }
 }
 
 provenance
@@ -47,5 +58,6 @@ provenance
     source  "R. Billet, M. Schultes, Prediction of mass transfer columns with dumped and arranged packings: updated summary of the calculation method of Billet and Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2a, p. 501, row Raschig Super-Ring, Metal, size 0.3";
     specificArea  { origin literature; method "Table 2a (p. 501), a"; }
     voidFraction  { origin literature; method "Table 2a (p. 501), eps"; }
+    Wang { origin literature; method "Wang 2015 Table 5.3 (p. 82), M_kL and M_kG of the packing, back-calculated by Wang from her own k_L and k_G data (in-sample for them)"; }
     BilletSchultes { origin literature; method "Table 2a (p. 501), columns C_S, C_Fl, C_h, C_P,0, C_L, C_V of the row"; }
 }
