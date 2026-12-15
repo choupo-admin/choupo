@@ -164,7 +164,7 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
     body: "At total reflux the operating lines coincide with the diagonal, the composition of "
       + "the vapour rising from a stage equals that of the liquid descending to it, and each "
       + "equilibrium stage multiplies the ratio of the two key mole fractions by "
-      + "\\(\\alpha_\\mathrm{LK}\\).  The product of the two key ratios between distillate "
+      + "\\(\\alpha_\\mathrm{LK}\\).  In the Fenske equation the product of the two key ratios between distillate "
       + "and bottoms is the separation factor \\(S\\), and the number of stages that gives it "
       + "is \\(N_\\mathrm{min}\\).  The engine evaluates \\(S\\) from the two recoveries, "
       + "which is the same quantity as the mole-fraction form a handbook prints, because the "

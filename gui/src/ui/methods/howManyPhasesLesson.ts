@@ -207,7 +207,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
     ],
     body: "A small amount of a trial phase of composition \\(y\\) is removed from a large amount of the "
       + "feed.  Per mole of trial phase the Gibbs energy changes by "
-      + "\\(RT\\,\\mathrm{tm}(y)\\), where \\(\\mathrm{tm}\\) is the height of the curve "
+      + "\\(RT\\,\\mathrm{tm}(y)\\), where \\(\\mathrm{tm}\\), the tangent-plane distance, is the height of the curve "
       + "\\(g\\) above the tangent drawn at the feed.  The feed is stable as one liquid if, and "
       + "only if, \\(\\mathrm{tm}(y) \\ge 0\\) at every \\(y\\).  One composition with "
       + "\\(\\mathrm{tm} < 0\\) proves instability, and that composition is an estimate of the "

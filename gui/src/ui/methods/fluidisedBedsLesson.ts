@@ -76,7 +76,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       + "on a bracket that always holds (the difference is negative at \\(u = 0\\) and grows "
       + "without limit), and prints the root of the quadratic formula beside it.  Wen and Yu's "
       + "correlation replaces the voidage terms by two fitted constants, so that \\(u_\\mathrm{mf}\\) "
-      + "can be estimated when the voidage is unknown; it is given beside both.  The engine's "
+      + "can be estimated when the voidage is unknown; it is given beside both.  Written dimensionless, \\(u_\\mathrm{mf}\\) depends on the particle and the fluid through the Archimedes number \\(\\mathrm{Ar}\\), the buoyant weight of a particle against viscous forces, which is independent of \\(u\\).  The engine's "
       + "Ergun equation (src/unitOperations/hydraulics/packedBed/ErgunEquation.H, used by the "
       + "plug-flow reactor and the fixed-bed adsorber) has the same coefficients 150 and 1.75 and "
       + "takes the equivalent sphere diameter; the chapter's bisection and its Wen-Yu comparison "

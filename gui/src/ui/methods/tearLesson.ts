@@ -74,7 +74,7 @@ export const TEAR_STEPS: readonly LessonStep[] = [
         terms: ["tear stream", "tear streams"] },
     ],
     body: "In a cycle every unit needs the output of another, so no unit has all its feeds known.  Cutting "
-      + "one stream of the cycle leaves a chain that can be solved from one end to the other.  The cut "
+      + "one stream of the cycle, the tear stream, leaves a chain that can be solved from one end to the other.  The cut "
       + "stream then has two roles: an assumed input x at the head of the chain and a computed output "
       + "G(x) at its tail, where G is one pass through the flowsheet in declared order.  The recycle is "
       + "converged when the two agree, x = G(x), or equivalently when the tear residual r(x) = G(x) - x "
