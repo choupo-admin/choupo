@@ -150,6 +150,8 @@ const std::map<std::string, OpSlots>& table()
         //  ThielePellet.cpp: three CSVs.
         m["thielePellet"] = { {},
             { F("output.field"), F("output.sweep"), F("output.refinement") } };
+        //  ReactiveFilmBench.cpp: the optional sweep CSV.
+        m["reactiveFilm"] = { {}, { F("output.sweep") } };
         return m;
     }();
     return t;

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/reactiveFilm.schema.json",
+  "title": "reactiveFilm operation",
+  "x-choupo": {
+    "discipline": "Kinetics",
+    "activity": "evaluate",
+    "models": [
+      {
+        "fixed": "Danckwerts film",
+        "role": "linear reactive liquid film"
+      }
+    ],
+    "data": []
+  },
+  "description": "The PROPS BENCH for the linear reactive liquid film (Danckwerts film theory): one solute diffuses through a liquid film of thickness D/kL and reacts there at pseudo-first-order rate k' C, with a gas film in series. Publishes the Hatta number, a = Ha coth Ha, b = Ha/sinh Ha, the interface concentration, the fluxes at the interface and at the bulk edge of the film, the amount consumed in the film and the enhancement factor, all in closed form. The physics is NOT here: it is in unitOperations/separation/packed/LinearReactiveFilm. The knobs are declared bench values, not properties of any liquid; concentrations are in mol/m3 by convention. kL = 0 is refused by name.",
+  "type": "object",
+  "properties": {
+    "D_A": {
+      "type": "number",
+      "title": "Liquid diffusivity of A",
+      "description": "Must be positive.",
+      "unit": "m2/s",
+      "exclusiveMinimum": 0
+    },
+    "kL": {
+      "type": "number",
+      "title": "Physical liquid coefficient",
+      "description": "Must be positive: kL = 0 leaves no film and refuses by name.",
+      "unit": "m/s",
+      "exclusiveMinimum": 0
+    },
+    "kG": {
+      "type": "number",
+      "title": "Gas-film coefficient",
+      "description": "On concentration; zero means no supply from the gas. Omit when `gasResistance none`.",
+      "unit": "m/s",
+      "minimum": 0
+    },
+    "gasResistance": {
+      "type": "string",
+      "enum": [
+        "none"
+      ],
+      "title": "No gas resistance",
+      "description": "`none` takes kG as infinite: the interface sits at CGb/mc."
+    },
+    "kprime": {
+      "type": "number",
+      "title": "Pseudo-first-order constant",
+      "description": "Zero gives the Ha -> 0 limit.",
+      "unit": "1/s",
+      "minimum": 0
+    },
+    "mc": {
+      "type": "number",
+      "title": "Interface distribution",
+      "description": "C_G^I / C_I on the concentration basis; positive.",
+      "unit": "-",
+      "exclusiveMinimum": 0
+    },
+    "CGb": {
+      "type": "number",
+      "title": "Gas bulk concentration",
+      "description": "Bench units (mol/m3 by convention).",
+      "unit": "mol/m3"
+    },
+    "Cb": {
+      "type": "number",
+      "title": "Liquid bulk concentration",
+      "description": "Bench units (mol/m3 by convention).",
+      "unit": "mol/m3"
+    },
+    "continuity": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "title": "Print branch continuity",
+      "description": "With `yes` publishes the relative jump of the small-Ha series (Ha = 1e-3) and the large-Ha form (Ha = 20) against the direct forms."
+    },
+    "sweep": {
+      "type": "object",
+      "title": "Ha sweep",
+      "description": "Log-spaced Ha over (low high), `points` per Cb in the `Cb` list, with D_A, kL, kG, mc, CGb held and k' = (Ha kL)^2/D_A; written to output.sweep.",
+      "properties": {
+        "Ha": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "Cb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "Ha"
+      ]
+    },
+    "output": {
+      "type": "object",
+      "title": "Output files",
+      "description": "CSV written by the sweep.",
+      "properties": {
+        "sweep": {
+          "type": "string",
+          "title": "Sweep CSV",
+          "description": "Columns Cb, Ha, a, b, aMinusB, E_zeroBulk, J0, J_delta, CI."
+        }
+      }
+    }
+  },
+  "required": [
+    "D_A",
+    "kL",
+    "kprime",
+    "mc",
+    "CGb",
+    "Cb"
+  ]
+}

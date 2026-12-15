@@ -1,0 +1,2 @@
+# C715 S0a: kL <= 0 has no liquid film; the engine must refuse by name.
+no liquid film: kL <= 0, so Ha = sqrt(k' D)/kL is undefined

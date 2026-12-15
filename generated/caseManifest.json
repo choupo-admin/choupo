@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2070,
+  "cases": 2072,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -26103,6 +26103,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/reactor/reactiveFilm01_testB": {
+   "application": "choupoProps",
+   "ops": [
+    "reactiveFilm"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused": {
+   "application": "choupoProps",
+   "ops": [
+    "reactiveFilm"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/props/reactor/thiele01_sphere_first_order": {
    "application": "choupoProps",
    "ops": [
@@ -35503,6 +35531,8 @@
     "tutorials/props/molecular/zRoots01_propane_pr",
     "tutorials/props/powder/compaction01_mcc",
     "tutorials/props/powder/compaction02_dcpd_brittle",
+    "tutorials/props/reactor/reactiveFilm01_testB",
+    "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused",
     "tutorials/props/reactor/thiele01_sphere_first_order",
     "tutorials/props/reactor/thiele02_prater_temperature",
     "tutorials/props/reconciliation/reconcile01_recycle_loop",
@@ -39524,6 +39554,8 @@
     "tutorials/props/molecular/solubility01_hildebrand_ladder",
     "tutorials/props/powder/compaction01_mcc",
     "tutorials/props/powder/compaction02_dcpd_brittle",
+    "tutorials/props/reactor/reactiveFilm01_testB",
+    "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused",
     "tutorials/props/reactor/thiele01_sphere_first_order",
     "tutorials/props/reactor/thiele02_prater_temperature",
     "tutorials/props/reconciliation/reconcile01_recycle_loop",
@@ -42258,6 +42290,10 @@
     "tutorials/props/gibbs/landscape06_nitrogen_fixation_routes",
     "tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff",
     "tutorials/props/gibbs/thermoTable01_propane_radicals"
+   ],
+   "reactiveFilm": [
+    "tutorials/props/reactor/reactiveFilm01_testB",
+    "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused"
    ],
    "referenceEoS": [
     "tutorials/props/thermo/refEoS01_iapws95_verification"

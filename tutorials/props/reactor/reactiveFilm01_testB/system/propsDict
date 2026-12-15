@@ -1,0 +1,44 @@
+/*---------------------------------------------------------------------------*\
+  reactiveFilm01_testB --- linear reactive film, test B plus limits.
+  Concentrations in mol/m3 by convention; the film is linear, so the bench is
+  scale-free in concentration.  Declared bench knobs, not liquid properties.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name   testB;
+        type   reactiveFilm;
+        D_A    2e-9;
+        kL     2e-4;
+        kG     1e-2;
+        kprime 80;
+        mc     0.02;
+        CGb    0.10;
+        Cb     1.00;
+        continuity yes;
+        sweep  { Ha ( 0.01 100 ); points 41; Cb ( 0 1.0 ); }
+        output { sweep reactiveFilmSweep.csv; }
+    }
+    {
+        name   limits;
+        type   reactiveFilm;
+        D_A    2e-9;
+        kL     2e-4;
+        kG     1e-2;
+        kprime 0;
+        mc     0.02;
+        CGb    0.10;
+        Cb     1.00;
+    }
+    {
+        name   zeroBulk;
+        type   reactiveFilm;
+        D_A    2e-9;
+        kL     2e-4;
+        kG     1e-2;
+        kprime 80;
+        mc     0.02;
+        CGb    0.10;
+        Cb     0;
+    }
+);

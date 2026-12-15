@@ -41,6 +41,10 @@ import { scalarToSI } from "../dict/scalarSI.js";
 import { useStore } from "../state/store.js";
 import { dutyText } from "../case/resultUnits.js";
 import { inkFor, phaseColor as phaseColorFor } from "./plotting/palette.js";
+import { ink } from "../theme/inks.js";
+
+/** One home for the stub card background (duty and energy stubs share it). */
+const STUB_BACKGROUND = "light-dark(var(--mantine-color-white), rgba(0,0,0,0.35))";
 import { terminalCardStyle, TERMINAL_BORDER } from "./nodeCard.js";
 import {
   formatFlow,
@@ -117,6 +121,11 @@ interface StreamTerminalData {
    *  for `steamLP`. */
   dutyAlloc?: DutyAllocationFacts;
   dutyEurH?: number;
+  /** An UNPAIRED energy port of ownerUnit (an energyOutputs entry no unit
+   *  consumes, or an energyInputs entry with no producer unit): drawn as a stub
+   *  on an energy wire.  `energyKW` is the run's own kpi, never computed. */
+  energyStub?: { dir: "out" | "in"; kind: "work" | "heat"; quantity?: string };
+  energyKW?: number;
   /** Before a run, a PRODUCT terminal's values are its 0/ file -- the
    *  solver's SEED for a stream a unit produces, not a result -- and are
    *  marked as such (DEV.md 4c C168). */
@@ -127,10 +136,47 @@ interface StreamTerminalData {
 export function StreamTerminal({ data, selected }: NodeProps) {
   const { name, role, stream, phaseColor, phaseLabel, phaseGlyph, utilityCategory, resolved,
           streamNumber, showNumbers, streamOrigin, feedDrivenTag,
-          dutyPort, tier, dockSide, dutyKW, utilityName, dutyAlloc, dutyEurH, seed } =
+          dutyPort, tier, dockSide, dutyKW, utilityName, dutyAlloc, dutyEurH, seed,
+          energyStub, energyKW } =
     data as StreamTerminalData;
   const prefs = useStore((s) => s.displayPrefs);
   const ui = useComputedColorScheme("light");
+
+  //  An unpaired energy port: work/heat that crosses the boundary with no
+  //  partner unit.  Dashed like the energy wire it sits on; the value is the
+  //  run's own kpi (the same number the unit report prints).
+  if (energyStub) {
+    const isWork = energyStub.kind === "work";
+    const color = isWork ? ink("work") : ink("heat");   // semantic tokens, per mode
+    const word = `${isWork ? "POWER" : "HEAT"} ${energyStub.dir}`;
+    const sym = energyStub.quantity ? (isWork && energyStub.quantity === "W_shaft" ? "W" : energyStub.quantity) : (isWork ? "W" : "Q");
+    return (
+      <div
+        data-testid="energy-stub"
+        style={{
+          background: STUB_BACKGROUND,
+          border: `1.5px dashed ${color}`, borderRadius: 8, padding: "5px 9px", minWidth: 96,
+          fontFamily: "Inter, sans-serif",
+          boxShadow: selected ? `0 0 0 2px ${color}` : "none",
+        }}
+      >
+        {energyStub.dir === "out"
+          ? <Handle type="target" position={Position.Top} style={{ background: color, width: 8, height: 8 }} />
+          : <Handle type="source" position={Position.Top} style={{ background: color, width: 8, height: 8 }} />}
+        <Group gap={5} wrap="nowrap">
+          <Text size="13px" data-legible-primary="" aria-label={word}>{isWork ? "⚡" : "♨"}</Text>
+          <Text size="11px" fw={700} ff="monospace" tt="uppercase"
+                style={{ color, letterSpacing: 0.4 }}>{word}</Text>
+          <Text size="11px" fw={600} ff="monospace" c="dimmed">{name}</Text>
+        </Group>
+        <Text size="xs" c="dimmed" ff="monospace">
+          {energyKW !== undefined && Number.isFinite(energyKW)
+            ? `${sym} = ${energyKW > 0 ? "+" : ""}${dutyText(energyKW, 1, prefs)}`
+            : "value after run"}
+        </Text>
+      </div>
+    );
+  }
 
   // Distillation duty stub (reboiler / condenser): a compact tier-coloured
   // marker docked to the column's base / top, with its source handle
@@ -155,7 +201,7 @@ export function StreamTerminal({ data, selected }: NodeProps) {
         style={{
           //  its OWN surface (an indicator over the canvas carries one,
           //  gui-credo): a dark tint on the dark canvas, white on the light
-          background: "light-dark(var(--mantine-color-white), rgba(0,0,0,0.35))",
+          background: STUB_BACKGROUND,
           border: `1.5px dashed ${color}`,
           borderRadius: 8,
           padding: "5px 9px",

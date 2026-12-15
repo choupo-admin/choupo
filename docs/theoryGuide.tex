@@ -26731,6 +26731,70 @@ verifies is the numerics against the closed form, not the catalyst.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\section{The linear reactive liquid film}\label{sec:linear-reactive-film}
+
+\begin{whatyoulllearn}
+A solute that reacts as it diffuses through the liquid film is absorbed faster
+than the physical coefficient says.  You will learn the film Hatta number as a
+ratio of two rates, the closed-form interface concentration and the two film
+fluxes when a gas film is in series, the three numbers $a$, $b$ and $a-b$ that
+carry the whole solution, and how they are evaluated without cancellation.
+\end{whatyoulllearn}
+
+\subsection{The film and its closed form}
+
+One solute A diffuses across a stagnant liquid film of thickness
+$\delta = D_A/k_L$ and is consumed there at the pseudo-first-order rate
+$k'C$.  The steady balance $D_A\,C''=k'C$ on $0\le z\le\delta$, with
+$C(0)=C_I$ at the interface and $C(\delta)=C_b$ at the bulk edge, has the
+solution in terms of the Hatta number
+\begin{equation}
+  \mathrm{Ha}=\frac{\sqrt{k' D_A}}{k_L},\qquad
+  a=\mathrm{Ha}\coth\mathrm{Ha},\qquad
+  b=\frac{\mathrm{Ha}}{\sinh\mathrm{Ha}},
+\end{equation}
+and the fluxes (positive from the interface towards the bulk)
+\begin{equation}
+  J_0 = k_L\,(a\,C_I - b\,C_b),\qquad
+  J_\delta = k_L\,(b\,C_I - a\,C_b),
+\end{equation}
+\begin{equation}
+  J_0 - J_\delta = k_L\,(a-b)\,(C_I + C_b),\qquad
+  a-b=\mathrm{Ha}\tanh\frac{\mathrm{Ha}}{2}.
+\end{equation}
+With a gas film in series, $k_G(C_{G,b}-m_c C_I)=J_0$ with $m_c=C_G^I/C_I$, so
+\begin{equation}
+  C_I=\frac{k_G\,C_{G,b}+k_L\,b\,C_b}{k_G\,m_c+k_L\,a}.
+\end{equation}
+The enhancement is $E=J_0/[k_L(C_I-C_b)]$; for $C_b=0$ it is
+$E=a=\mathrm{Ha}/\tanh\mathrm{Ha}$.  For $\mathrm{Ha}\to0$ both fluxes tend
+to $k_L(C_I-C_b)$.
+
+\subsection{As implemented}
+
+The function \texttt{packed::linearReactiveFilm} is pure mathematics (no
+thermodynamic input).  $a$, $b$ and $a-b$ are evaluated by the series
+$a=1+u^2/3-u^4/45$, $b=1-u^2/6+7u^4/360$, $a-b=u^2/2-u^4/24$ for
+$u=\mathrm{Ha}<10^{-3}$; by the direct forms (with $a-b$ as
+$u\tanh(u/2)$, never a difference of two close numbers) up to $u=20$; and
+above, with $b=2ue^{-u}/(1-e^{-2u})$ so that $\sinh$ cannot overflow.  The
+operation \texttt{reactiveFilm} prints the relative jump of each branch against
+the direct form (below $10^{-12}$) when asked.  $k_L=0$ is refused by name:
+without a film, $\mathrm{Ha}$ is undefined.
+
+\subsection{Validity and source}
+
+Linear (pseudo-first-order) kinetics, a film of constant thickness, steady
+state, a reactant in large excess so $k'$ is uniform; the solute is the only
+species whose profile is solved.  The film theory is Danckwerts' (\emph{Gas--Liquid
+Reactions}, 1970)~\cite{Danckwerts1970}; the form above with the gas film in series follows the C715
+design note.  Test B ($D_A=2\cdot10^{-9}$ m$^2$/s, $k_L=2\cdot10^{-4}$ m/s,
+$k_G=10^{-2}$ m/s, $k'=80$ s$^{-1}$, $m_c=0.02$, $C_{G,b}=0.1$,
+$C_b=1$ mol/m$^3$) gives $\mathrm{Ha}=2$, $C_I=1.80556429165$ mol/m$^3$ and
+$J_0=6.38887141670\cdot10^{-4}$ mol/(m$^2$ s); it is reproduced by the case
+\texttt{reactiveFilm01\_testB}.  The inputs of that case are declared bench
+values, not properties of any liquid.
+
 \section{The ammonia converter: beds sized on a kinetic rate, one pressure shell}\label{sec:converter-shell}
 
 \begin{whatyoulllearn}
@@ -48803,6 +48867,8 @@ measurements in experimental catalysis'', \emph{Advances in Catalysis}
 \textbf{6} (1954) 143.  The observable criterion Eq.~\eqref{eq:weisz-prater},
 which removes the intrinsic rate constant that a diffusion-limited experiment
 cannot measure.
+
+\bibitem{Danckwerts1970} Danckwerts, P. V., \emph{Gas--Liquid Reactions}, McGraw-Hill, New York, 1970.
 
 \bibitem{DysonSimon1968} Dyson, D. C., \& Simon, J. M., ``A Kinetic Expression with Diffusion
   Correction for Ammonia Synthesis on Industrial Catalyst,'' \emph{Ind. Eng.

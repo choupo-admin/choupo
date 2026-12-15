@@ -1,0 +1,14 @@
+operations
+(
+    {
+        name   noFilm;
+        type   reactiveFilm;
+        D_A    2e-9;
+        kL     0;
+        kG     1e-2;
+        kprime 80;
+        mc     0.02;
+        CGb    0.10;
+        Cb     1.00;
+    }
+);

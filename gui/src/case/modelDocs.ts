@@ -317,6 +317,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   stabilityCertificate: { pdf: "theoryGuide.pdf", dest: "sec:stability-certificate" }, // proven liquid stability (C550 S2b2)
   isothermEval:       { pdf: "theoryGuide.pdf", dest: "ch:adsorption" },      // the curated isotherm
   thielePellet:       { pdf: "theoryGuide.pdf", dest: "ch:thiele" },          // Thiele modulus, effectiveness
+  reactiveFilm:       { pdf: "theoryGuide.pdf", dest: "sec:linear-reactive-film" }, // linear reactive liquid film
   reactionCurve:      { pdf: "theoryGuide.pdf", dest: "sec:reactioncurve" },  // open-loop identification
   hansenMixture:      { pdf: "theoryGuide.pdf", dest: "ch:hansen-mixture" },
   solubilityParameter: { pdf: "theoryGuide.pdf", dest: "ch:solubility-parameter" },

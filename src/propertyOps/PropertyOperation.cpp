@@ -87,6 +87,7 @@ License
 #include "SteamTables.H"
 #include "ReferenceEoSOp.H"
 #include "ThielePellet.H"
+#include "ReactiveFilmBench.H"
 #include "VaporPressureFit.H"
 #include "VleConsistency.H"
 #include "thermo/Database.H"
@@ -277,6 +278,7 @@ void PropertyOperation::registerBuiltins()
     //  unitOperations/reactor/pellet/ -- this op is a bench over it, and the
     //  four reactors that assume eta = 1 are the intended second caller.
     reg("thielePellet",   []{ return std::make_unique<ThielePellet>();   });
+    reg("reactiveFilm",   []{ return std::make_unique<ReactiveFilmBench>(); });
     reg("reactionCurve",  []{ return std::make_unique<ReactionCurve>();  });
     reg("vleConsistency", []{ return std::make_unique<VleConsistency>(); });
     reg("vaporPressureFit", []{ return std::make_unique<VaporPressureFit>(); });

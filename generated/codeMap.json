@@ -1134,6 +1134,9 @@
   "File": [
    "src/thermo/liquidProperty/ExperimentsFile.H"
   ],
+  "FilmCoefficients": [
+   "src/unitOperations/separation/packed/LinearReactiveFilm.H"
+  ],
   "FilterGlobalization": [
    "src/solver/ip/Globalization.H"
   ],
@@ -1652,6 +1655,12 @@
   ],
   "LineSheet": [
    "src/core/ResultRecords.H"
+  ],
+  "LinearFilmInput": [
+   "src/unitOperations/separation/packed/LinearReactiveFilm.H"
+  ],
+  "LinearFilmResult": [
+   "src/unitOperations/separation/packed/LinearReactiveFilm.H"
   ],
   "Link": [
    "src/postProcessing/sizing/StorageLink.H"
@@ -2439,6 +2448,9 @@
   "ReactionSpec": [
    "src/unitOperations/batch/BatchReactor.H",
    "src/unitOperations/dynamic/DynamicCSTR.H"
+  ],
+  "ReactiveFilmBench": [
+   "src/propertyOps/ReactiveFilmBench.H"
   ],
   "ReactiveFlash": [
    "src/unitOperations/reactor/gibbsMethod/ReactiveFlash.H"
@@ -3702,6 +3714,10 @@
    {
     "key": "thielePellet",
     "type": "ThielePellet"
+   },
+   {
+    "key": "reactiveFilm",
+    "type": "ReactiveFilmBench"
    },
    {
     "key": "reactionCurve",
@@ -9890,6 +9906,7 @@
    "src/propertyOps/RateLawBench.H",
    "src/propertyOps/ReactionCurve.H",
    "src/propertyOps/ReactionGibbs.H",
+   "src/propertyOps/ReactiveFilmBench.H",
    "src/propertyOps/ReferenceEoSOp.H",
    "src/propertyOps/ScalingScan.H",
    "src/propertyOps/SolubilityParameter.H",
@@ -10246,6 +10263,24 @@
    "src/thermo/transport/FlowCurve.H",
    "src/thermo/transport/LiquidTransportDeclarations.H",
    "src/thermo/transport/WilkeReduction.H"
+  ],
+  "src/propertyOps/ReactiveFilmBench.cpp": [
+   "src/core/CacheGuard.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/PublishedTable.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/propertyOps/PropertyOperation.H",
+   "src/propertyOps/ReactiveFilmBench.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/unitOperations/separation/packed/LinearReactiveFilm.H"
   ],
   "src/propertyOps/ReferenceEoSOp.cpp": [
    "src/core/CacheGuard.H",
@@ -20686,6 +20721,10 @@
    "src/unitOperations/separation/cycloneModel/CycloneModel.H",
    "src/unitOperations/separation/cycloneModel/Muschelknautz.H"
   ],
+  "src/unitOperations/separation/packed/LinearReactiveFilm.cpp": [
+   "src/core/Types.H",
+   "src/unitOperations/separation/packed/LinearReactiveFilm.H"
+  ],
   "src/unitOperations/solids/CakeFilter.cpp": [
    "src/core/Advisory.H",
    "src/core/CacheGuard.H",
@@ -21880,6 +21919,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -22669,6 +22709,7 @@
    "src/propertyOps/RateLawBench.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -23153,6 +23194,7 @@
    "src/propertyOps/RateLawBench.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -23743,6 +23785,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -24318,6 +24361,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -24971,6 +25015,7 @@
    "src/propertyOps/RateLawBench.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -25109,6 +25154,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -25863,6 +25909,7 @@
    "src/propertyOps/RateLawBench.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -26226,6 +26273,7 @@
    "src/unitOperations/separation/cycloneModel/Lapple.cpp",
    "src/unitOperations/separation/cycloneModel/LeithLicht.cpp",
    "src/unitOperations/separation/cycloneModel/Muschelknautz.cpp",
+   "src/unitOperations/separation/packed/LinearReactiveFilm.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -27112,6 +27160,7 @@
    "src/propertyOps/RateLawBench.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -27167,6 +27216,10 @@
   "src/propertyOps/ReactionGibbs.H": [
    "src/propertyOps/PropertyOperation.cpp",
    "src/propertyOps/ReactionGibbs.cpp"
+  ],
+  "src/propertyOps/ReactiveFilmBench.H": [
+   "src/propertyOps/PropertyOperation.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp"
   ],
   "src/propertyOps/ReferenceEoSOp.H": [
    "src/propertyOps/PropertyOperation.cpp",
@@ -29992,6 +30045,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -30373,6 +30427,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -31220,6 +31275,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -31714,6 +31770,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -32104,6 +32161,7 @@
    "src/propertyOps/PurePhaseDiagram.cpp",
    "src/propertyOps/ReactionCurve.cpp",
    "src/propertyOps/ReactionGibbs.cpp",
+   "src/propertyOps/ReactiveFilmBench.cpp",
    "src/propertyOps/ReferenceEoSOp.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/SolubilityParameter.cpp",
@@ -37797,6 +37855,10 @@
   "src/unitOperations/separation/cycloneModel/Muschelknautz.H": [
    "src/unitOperations/separation/cycloneModel/CycloneModel.cpp",
    "src/unitOperations/separation/cycloneModel/Muschelknautz.cpp"
+  ],
+  "src/unitOperations/separation/packed/LinearReactiveFilm.H": [
+   "src/propertyOps/ReactiveFilmBench.cpp",
+   "src/unitOperations/separation/packed/LinearReactiveFilm.cpp"
   ],
   "src/unitOperations/solids/CakeFilter.H": [
    "src/unitOperations/UnitOperation.cpp",
