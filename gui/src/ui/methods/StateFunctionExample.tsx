@@ -27,6 +27,7 @@ import { Box, Group, Loader, Table, Text, Title } from "@mantine/core";
 
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { OriginMark } from "./origin.js";
+import { StateFunctionScales } from "./StateFunctionScales.js";
 import {
   STATE_FUNCTION_CASE, STATE_NAMES, arrangements, gasStates, twoPaths, type Leg,
 } from "./stateFunctionFacts.js";
@@ -174,6 +175,7 @@ export function StateFunctionExample({ run, busy, err }: { run: RunResult | null
       </Table>
       <OriginMark of="page" arithmetic="Δs = s(D) − s(A); ratio = Δs / ln 2"
         note="the doubling of the volume and the count 2^N are the page's argument; the ratio is the gas constant of the engine's own property package, recovered from two of its entropies" />
+      <StateFunctionScales run={run} />
     </Box>
   );
 }
