@@ -240,6 +240,10 @@ DOMAINS = [
     (M + "WhatIsExergyTool.tsx", "pDraft", 0.0, None,
      "a stream pressure is positive (the slider runs 0.5 to 20 bar, where the case's SRK package treats air above "
      "250 K as one gas phase; C535 Heat)", False),
+    (M + "ReactiveFilmCard.tsx", "logK", None, None,
+     "the slider is log10 of the first-order rate constant k'; every real value is a positive k', and the engine "
+     "accepts any k' >= 0 (src/unitOperations/separation/packed/LinearReactiveFilm.cpp, its input checks); the page "
+     "offers 0.01 to 1e6 1/s, Ha from about 0.02 to 220 at the case's D_A 2e-9 m2/s and kL 2e-4 m/s (C714)", False),
     (M + "PumpSystemTool.tsx", "flow_kmolh", 553.5, 3874.0,
      "the feed flow must lie inside the rows of pump04's curve record, 10 to 70 m3/h of water (v = 1.8068e-5 m3/mol "
      "in the case's golden: 553 to 3874 kmol/h); outside them the engine refuses the run; the page's 600 to 3800 lies "
