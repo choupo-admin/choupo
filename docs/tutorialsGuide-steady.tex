@@ -393,6 +393,41 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber03\_CO2\_water\_mellapak250Y}{tutorials/steady/absorption/packedAbsorber03\_CO2\_water\_mellapak250Y}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Mellapak 250Y, Tsai area, Wang films (C715 S4f)}
+\tutreadme{The tower of packedAbsorber01 (36 kmol/h of 10 mol \% CO2 in N2 at 298.15 K and 30 bar, 2160 kmol/h of water at the top) on a 1.0 m diameter, 4 m bed of Mellapak 250Y, with the effective area of Tsai et al. (2011) (effectiveArea Tsai;) and the film coefficients of Wang (2015) (filmCoefficients Wang;). Hydraulics (pressure drop, holdup, flooding) are Rocha-Bravo-Fair's; the bed is solved in space (two films, box scheme, 40 cells), isothermal.}
+\tutreadme{The contrast run is this case with the two law lines deleted (the record's sheet-metal F\_SE 0.350 then sets the area). It is a hand run, not a shipped case; the unit's other numbers are the same function of the same state. N\_OG x H\_OG = 4 m in both.}
+\tutreadme{$\ast$ On measured WATER data the two sets of laws are not equal. Against Wang (2015, Appendix D, CO2 into NaOH and the water tables of Mellapak 250Y): Rocha-Bravo-Fair's k\_L is about 2.6 times the measured value and its effective area is about 75 \% off; Tsai's area is within 6-7 \% and Wang's films are 2-19 \% off IN-SAMPLE (her own data). On the independent Valenz et al. (2011) k\_L a for Mellapak 250Y, Tsai x Wang has an AAD of 25 \%: -55 \% at 2.5 m3/(m2 h) rising to +3 \% at 100 m3/(m2 h). (Props cases packingAnchor01, packingAnchor02, packingAnchor03; Theory Guide sec:packing-tsai, sec:packing-wang, sec:packing-wang-films.) $\ast$ So the Tsai + Wang recovery is the better-founded of the two numbers for water, with that spread and no better: the case is NOT a validation of this column. The Henry constant and the diffusivity of CO2 are those of packedAbsorber01. $\ast$ Out of the laws' sample here: Tsai's area is fitted to 2.5-75 m3/(m2 h) of liquid (this bed: 49.7) and Wang's k\_G to gas velocities of 0.6-2.3 m/s; at 30 bar and this gas rate the superficial velocity is 0.01 m/s. CO2 in water is liquid-film controlled, so k\_G moves the answer little, but the extrapolation is real. $\ast$ Gas pressure drop is a Rocha-Bravo-Fair value at a gas load far below its data: read it as "negligible", not as 1.1 Pa. $\ast$ filmCoefficients Wang; also works under model BilletSchultes; on the Raschig Super-Ring records \#0.3 and \#0.5 (Wang's mixing-point densities of Table 5.3 are in the records); Billet-Schultes' area and hydraulics stay. Other combinations (Tsai under Billet-Schultes, Wang under Delft or Onda, a random record without the densities) are refused by name.}
+\tutreadme{$\ast$ Mellapak-250Y record: Tsai et al., AIChE J. 57 (2011) 1173-1184, Table 2 (geometry); Rocha et al., Ind. Eng. Chem. Res. 35 (1996) 1660, Table 1 (void fraction, F\_SE). $\ast$ Tsai area: Eq. 21 of the same paper. Wang films: C. Wang, PhD dissertation, UT Austin (2015), Eqs 5-16, 5-17. Valenz et al., Ind. Eng. Chem. Res. 50 (2011) 12134. $\ast$ D of CO2 in water: Versteeg and van Swaaij (1988), as packedAbsorber01. Henry constant: the catalogue's pair (Sander 2015). Surface tension: water's record law.}
+\tutreadme{Isothermal; dilute; no reaction in the film; the liquid's properties are the solvent's. See packedAbsorber01 and the Theory Guide sec:packedAbsorber.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.00906406432959}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.6}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.60093593567}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00906406432959}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.60093593567}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.508039529602}
+\goldrow{kpi}{scrubber}{L\_in}{0.6}
+\goldrow{kpi}{scrubber}{L\_over\_V}{60}
+\goldrow{kpi}{scrubber}{N\_OG\_CO2}{7.87340308566}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
