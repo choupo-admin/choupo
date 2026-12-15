@@ -1628,7 +1628,7 @@ Read the printed table. The feed enters two-phase (370 K, 1 atm, 70 \% vapour), 
 \goldrow{kpi}{column09}{T\_top}{355.689111404}
 \goldrow{kpi}{column09}{V\_rect}{0.0416666666667}
 \goldrow{kpi}{column09}{V\_strip}{0.022298836509}
-\goldmore{101}
+\goldmore{102}
 \end{tutgolden}
 
 \clearpage
@@ -2222,7 +2222,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1315.0926919}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{679.407968963}
 \goldrow{kpi}{column17}{R}{2}
-\goldmore{201}
+\goldmore{202}
 \end{tutgolden}
 
 \clearpage
@@ -2404,7 +2404,7 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 \goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1187.8974541}
 \goldrow{kpi}{column}{R}{1.92046650924}
 \goldrow{kpi}{column}{T\_bottom}{370.607770697}
-\goldmore{113}
+\goldmore{114}
 \end{tutgolden}
 
 \clearpage
@@ -2804,7 +2804,7 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \goldrow{kpi}{column28}{T\_top}{339.119154759}
 \goldrow{kpi}{column28}{decanterLLclosure}{3.33066907388e-16}
 \goldrow{kpi}{column28}{decanterLeverResidual}{5.20417042793e-17}
-\goldmore{249}
+\goldmore{251}
 \end{tutgolden}
 
 \clearpage
@@ -3007,7 +3007,7 @@ and the kettle's SHELL is sized for the vapour to leave the liquid without carry
 \goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{215}
+\goldmore{216}
 \end{tutgolden}
 
 \clearpage
@@ -3048,7 +3048,7 @@ and two limits are held: Fair's mist-flow mass flux and Palen's critical heat fl
 \goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{259}
+\goldmore{260}
 \end{tutgolden}
 
 \clearpage
@@ -3255,24 +3255,24 @@ STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (co
 \tutreadme{The FRI 14 \% hole-area sieve tray of trayEfficiency01\_yanagi14 (Yanagi and Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712-717, Table I: diameter 1.2 m, spacing 0.610 m, weir 0.0508 m, holes 12.7 mm, 13.87 \% hole area, weir 0.940 m, downcomer 0.14 m2) on a column with a feed and two products at FINITE reflux: cyclohexane / n-heptane, 34 kPa, 10 trays and the reboiler, feed 25 kmol/h of an equimolar liquid at 320 K on stage 6, R = 5, D = 12.5 kmol/h. The feed, R and D are this case's assumptions (no source); no measured column at finite reflux with these trays is in hand, so this is a witness of the loop, not a validation. Nothing is fitted.}
 \tutreadme{efficiency \{ model AIChE; lightKey cyclohexane; entrainment FairMedian; \} on model fullMESH. Each tray's Murphree vapour efficiency is computed from its geometry, its OWN leaving traffic (V\_j, L\_j) and the transport properties of its phases; the full MESH is re-solved at those efficiencies until they stop moving. Pass 1 starts at E = 1. The efficiency is not stored: a restart from converged/ re-derives it (proof T6).}
 \tutreadme{The efficiency rises down the column because the traffic changes along it and the liquid load jumps at the feed stage.}
-\tutreadme{$\ast$ One home: the efficiency this loop prints equals the one the total-reflux march computes for the same state, to 9.99e-16 over 133 states of trayEfficiency01-07 and two condenser layouts (CHOUPO\_EFFICIENCY\_ONE\_HOME=1, totalReflux01). $\ast$ Jacobian: CHOUPO\_MURPHREE\_AUDIT=1 on this non-uniform map: chain rule against dense finite differences, worst row 2.9e-9 (relative to the row's largest entry). $\ast$ Reflux trend, at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch runs): E\_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100, 200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821; 6 passes for R >= 10. Raising R at the SAME D = 12.5 raises the vapour past entrainment flood and the run is refused by name on pass 1 (Fair's psi >= 1: the tray has no Murphree efficiency to report), not answered. At V = 113 kmol/h and R = 500 the top tray gives E\_MV 0.586 against 0.583 on the total-reflux case trayEfficiency01 (different composition profile, so only the top tray is comparable; the lower trays differ with the liquid composition). $\ast$ Balances: mass, element and energy closure are gated as for every column.}
+\tutreadme{$\ast$ One home: the efficiency this loop prints equals the one the total-reflux march computes for the same state, to 9.99e-16 over 133 states of trayEfficiency01-07 and two condenser layouts (CHOUPO\_EFFICIENCY\_ONE\_HOME=1, totalReflux01). $\ast$ Jacobian: CHOUPO\_MURPHREE\_AUDIT=1 on this non-uniform map: chain rule against dense finite differences, worst row 2.9e-9 (relative to the row's largest entry). $\ast$ Reflux trend (scratch runs recorded BEFORE C735, the weir-length liquid term; the shape holds, the digits are about 0.03-0.07 lower now), at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch runs): E\_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100, 200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821; 6 passes for R >= 10. Raising R at the SAME D = 12.5 raises the vapour past entrainment flood and the run is refused by name on pass 1 (Fair's psi >= 1: the tray has no Murphree efficiency to report), not answered. At V = 113 kmol/h and R = 500 the top tray gives E\_MV 0.586 against 0.583 on the total-reflux case trayEfficiency01 (different composition profile, so only the top tray is comparable; the lower trays differ with the liquid composition). $\ast$ Balances: mass, element and energy closure are gated as for every column.}
 \tutreadme{The liquid diffusivity rule in use is binary: three or more components are refused under it (the pseudo-binary extension is not built). A feed with a negative trace of vapour on a tray (the vapour is clipped and renormalised and the count is published as negativeTraceVapourTrays) is announced, not hidden. Side draws, two liquid phases, decanters, reactions and shared streams are refused with the efficiency. Weeping is not modelled.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.00347222222222}
-\goldrow{stream}{bottoms}{T}{336.379131859}
+\goldrow{stream}{bottoms}{T}{336.19473776}
 \goldrow{stream}{distillate}{F}{0.00347222222222}
-\goldrow{stream}{distillate}{T}{322.831826562}
+\goldrow{stream}{distillate}{T}{322.950911915}
 \goldrow{stream}{feed}{F}{0.00694444444444}
 \goldrow{stream}{feed}{T}{320}
-\goldrow{stream}{boilup}{F}{0.0200859691497}
-\goldrow{stream}{boilup}{T}{336.379131859}
+\goldrow{stream}{boilup}{F}{0.0201066676692}
+\goldrow{stream}{boilup}{T}{336.19473776}
 \goldrow{stream}{condensate}{F}{0.0208333333333}
-\goldrow{stream}{condensate}{T}{322.831826562}
+\goldrow{stream}{condensate}{T}{322.950911915}
 \goldrow{stream}{overhead}{F}{0.0208333333333}
-\goldrow{stream}{overhead}{T}{323.5049976}
+\goldrow{stream}{overhead}{T}{323.637982856}
 \goldrow{stream}{reflux}{F}{0.0173611111111}
-\goldrow{stream}{reflux}{T}{322.831826562}
-\goldmore{61}
+\goldrow{stream}{reflux}{T}{322.950911915}
+\goldmore{68}
 \end{tutgolden}
 
 \clearpage
@@ -3328,6 +3328,52 @@ Transport (constant/thermoPhysPropDict, `transport`): every property of the effi
 \goldrow{stream}{reflux}{F}{0.45133097767}
 \goldrow{stream}{reflux}{T}{291.65}
 \goldmore{74}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column39\_valve\_trays\_design}{tutorials/steady/distillation/column39\_valve\_trays\_design}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column39) at (0.0,-0.0) {\textbf{column39}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column39.west)+(-1.05,0.00)$) -- ($(column39.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column39.east)+(0,-0.17)$) -- ($(column39.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column39.east)+(0,0.17)$) -- ($(column39.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Moving valve trays in design mode: the same tower as column09, 75 valves per tray, a stack priced at 2.19 times the sieve stack}
+\begin{tutnarrative}
+column09's column on MOVING VALVE trays, in DESIGN mode, and what the change does to the tower and to its price.
+
+Same feed, same MESH solution and same 80 \% flood target as column09 (tray\_hydraulics). Only the tray changes: 39 mm moving valves (Klein's valve hydraulics, Perry 9th ed. p. 14-42; Fair's flood with the valve orifices as the hole area) instead of a 5 mm sieve deck. `diameter` is omitted, so the block DESIGNS the tower: D = 1.222 m<!--golden: kpi column39 diameter-$\to$, equal to the sieve tower's by construction (Fair's flood does not see the tray type and the hole-area fraction, 0.10, is the same), with 75<!--golden: kpi column39 valvesPerTray-$\to$ valves of 39 mm on each tray (the count is DERIVED: hole area over one orifice). The widest tray is stage 7 at 80.0 \%<!--golden: kpi column39 floodApproach\_max $\ast$100-$\to$ of flood.
+
+What moves is what the tray is made of. The tray stack is priced on Turton et al., Table A.1 p. 851, row "Valve" (K1 3.3322, K2 0.4838, K3 0.3434, 0.70-10.50 m2): Cp 61 980 EUR, C\_BM 81 422 EUR, C\_TM 96 078 EUR, against the sieve stack's Cp 28 355 EUR (column09): a ratio of 2.19 for the same tower. The sheet design/column39/trays says `valveTrays`.
+
+What the valve pass reads: the aeration factor (Klein's beta) is DECLARED, 0.6, the UPPER curve of Perry Fig. 14-38b (p. 14-43) at F\_va of about 1.15 ft/s (lb/ft3)\textasciicircum{}0.5 -- a chart read, not a measurement. The valve thickness (1.88 mm, 14 gauge), three legs and carbon steel are hypotheses of this case. WEEPING IS NOT CHECKED: there is no valve weep correlation; the run says so and reports only how many trays sit below the closed balance point (0 here; all 14 trays run with the valves fully open).
+
+What the design does NOT guarantee: D comes from entrainment flooding alone. At that diameter the run reports a downcomer backup of up to 308.2 mm<!--golden: kpi column39 downcomerBackup\_max\_mm-$\to$ against its limit of 275 mm on 7<!--golden: kpi column39 downcomerFloodStages-$\to$ trays, and a column pressure drop of 18.28 kPa<!--golden: kpi column39 dP\_column\_kPa-$\to$ (the sieve tower: 12.59 kPa). The valve tray's wet head h\_t = h\_d + beta (h\_w + h\_ow) is larger than the sieve deck's and the downcomer backs up with it: the two towers have the same diameter and not the same margin.
+
+\end{tutnarrative}
+\tutreadme{The column of column09 (benzene/toluene, 15 stages, feed 370 K at 70 \% vapour, R = 2, D = 50 kmol/h) with the 5 mm sieve deck replaced by 39 mm moving valves and diameter left out, so the hydraulics block DESIGNS the tower at 80 \% of flood.}
+\tutreadme{$\ast$ Diameter 1.2219 m, equal to the sieve tower's by construction: Fair's flood does not see the tray type and the orifice fraction (0.10) is the same. $\ast$ 75 valves of 39 mm per tray, derived (orifice area over one orifice), on 14 trays, all with the valves fully open (u\_h above the closed balance point). $\ast$ Tray stack priced on Turton et al., Table A.1 p. 851, row "Valve" (K1 3.3322, K2 0.4838, K3 0.3434; 0.70-10.50 m2): Cp 61 980 EUR, C\_BM 81 422 EUR, C\_TM 96 078 EUR, against the sieve stack's Cp 28 355 EUR (column09): ratio 2.19. Both stacks carry F\_BM 1 (carbon steel) and F\_q 1.314 (14 trays). $\ast$ Column pressure drop 18.28 kPa (sieve tower 12.59 kPa).}
+\tutreadme{$\ast$ D comes from entrainment flooding only. At that diameter the downcomer backup reaches 308.2 mm against a limit of 275 mm on 7 trays: the valve tray's wet head is larger than the sieve deck's. Equal diameter, not equal margin; a real design would raise the spacing or the downcomer area. $\ast$ Weeping is NOT CHECKED (no valve weep correlation); the run reports only the count of trays below the closed balance point (0).}
+\tutreadme{$\ast$ aerationFactor 0.6: Klein's beta, UPPER curve of Perry 9th ed. Fig. 14-38b (p. 14-43), read at F\_va of about 1.15 ft/s (lb/ft3)\textasciicircum{}0.5 (the run's F\_va spans 1.04-1.93). A chart read, one value for the column. $\ast$ valveThickness 1.88 mm (14 gauge), valveLegs threeLegs (Perry Table 14-11), carbon steel, sharp orifice (the engine's announced default): hypotheses of this case, as in column38. $\ast$ traySpacing 0.50 in the hydraulics block is the one home; designRules carries the same value and the sizing refuses by name if they disagree (probe in bin/curate/check\_costing\_refusals.py).}
+\tutreadme{A comparison of designs, not an anchor: no measured tower is reproduced.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{stream}{boilup}{F}{0.0222988362448}
+\goldrow{stream}{boilup}{T}{381.514100302}
+\goldrow{stream}{condensate}{F}{0.0416666666667}
+\goldrow{stream}{condensate}{T}{354.247899371}
+\goldrow{stream}{overhead}{F}{0.0416666666667}
+\goldrow{stream}{overhead}{T}{355.689111449}
+\goldrow{stream}{reflux}{F}{0.0277777777778}
+\goldrow{stream}{reflux}{T}{354.247899371}
+\goldmore{119}
 \end{tutgolden}
 
 \clearpage
@@ -11068,7 +11114,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{207}
+\goldmore{208}
 \end{tutgolden}
 
 \clearpage
