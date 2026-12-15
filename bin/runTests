@@ -8159,6 +8159,20 @@ PYEOF
     fi
     rm -f /tmp/hstat.$$
 
+    # C729 S1: the mixed-solvent Henry kernel is the derivative of ONE Gibbs
+    # function.  Catches a wrong sign of g^E in ln H_mix and a missing
+    # Gibbs-Duhem partner term in the solvents' gamma; neither moves a closure.
+    if gate_exec "$ROOT/bin/curate/check_henry_mixture.py" > /tmp/hmix.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_henry_mixture" "$(tail -1 /tmp/hmix.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (the mixed-solvent Henry kernel left its Gibbs function)\n" \
+            "check_henry_mixture"
+        cat /tmp/hmix.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/hmix.$$
+
     if gate_exec "$ROOT/bin/curate/check_kremser_inventory.py" > /tmp/kri.$$ 2>&1; then
         printf "PASS  %-40s  (%s)\n" "check_kremser_inventory" \
             "$(gate_claim check_kremser_inventory /tmp/kri.$$)"

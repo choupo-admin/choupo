@@ -2145,6 +2145,11 @@
       "exit": 0,
       "claim": "check_kremser_stage_energy: OK -- the three Kremser cases close the first law on H_stream_formation (|raw_imbalance| absorber01 0.0020, stripper01 0.0017, acetone05 0.0002, zeroHeat 0.0000 kW), no lumped-Cp confession, and a zero heat of absorption does not make the column isothermal.  NOT checked: acetone05's second law.",
       "seconds": 0.7
+    },
+    "check_henry_mixture": {
+      "exit": 0,
+      "claim": "check_henry_mixture: OK -- 30 rows: mu = dG/dn of solutes and solvents within 1.9e-14 (limit 1e-9) and Euler within 1.1e-16 on a Margules pair inside its LL region, three solvents, and three solvents + a spectator; Margules closed form; one solvent bit-equal to the single-solvent formula; domain finite on x_S+ in [0, 1] and refused by name; partner term 0.06-0.08 at 5 % solute.  NOT checked: any measured solubility; no package reads the kernel yet.",
+      "seconds": 1.3
     }
   }
 }
