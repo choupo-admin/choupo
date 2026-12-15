@@ -68,9 +68,13 @@ AAD of ln p over the 3 rows within 300 kPa: **0.591**<!--golden: diag jou120 AAD
 | 0.494 | 1 | 84.07 | 78.12 | -5.95<!--golden: diag heat40 kim_run1_L0p494_qdev_kJmol-->|
 | 0.507 | 2 | 73.57 | 74.93 | +1.37<!--golden: diag heat40 kim_run2_L0p507_qdev_kJmol-->|
 
-The four `expected` rows of the heat are `anchor` rows: the measured value with a band, in
-which the prediction lands (2, 5, 8, 3 %).  The Jou rows are NOT anchored, because the
-model does not agree with them (below); they are pinned as what the run prints.
+The four measured values are judged against ONE band, Kim & Svendsen's own stated
+uncertainty of the molar heat of absorption, +-2.2 % (p. 5806: 1.9 % in the heat released,
+1.2 % in the CO2 added).  The band was not chosen from the deviations.  Two rows agree
+(loading 0.211 run 1, -0.9 %; 0.507 run 2, +1.9 %) and are `anchor` rows.  Two do NOT
+(0.494 run 1, -7.1 %; 0.210 run 2, +3.7 %): they are pinned as the model's own value
+(a self-recorded row, like the Jou rows), not as anchors, because the model misses the
+measurement beyond its uncertainty.  The Jou rows are not anchored either (below).
 
 ## The two findings, in plain words
 
@@ -83,8 +87,8 @@ model does not agree with them (below); they are pinned as what the run prints.
    discrepancy is stated, not tuned away.  Rows with a model p_CO2 above 300 kPa (loading
    0.646 and above at 40 C) are beyond the ideal-vapour package's own limit and
    weigh little.
-2. **The heat of absorption is predicted within the scatter of Kim's two runs, except at
-   loading 0.49.**  At 0.21 the model (84.5) is 0.8 kJ/mol below run 1 (85.3) and
+2. **The heat of absorption agrees with Kim's measurement within its 2.2 % uncertainty at 2
+   of 4 points; the other two miss (-7.1 %, +3.7 %), though inside the scatter of Kim's two runs.**  At 0.21 the model (84.5) is 0.8 kJ/mol below run 1 (85.3) and
    3.0 kJ/mol above run 2 (81.5); at 0.507 it is 1.4 above run 2 (73.6); at 0.494 it is 6.0 kJ/mol below
    run 1 (84.1), a point where Kim's own two runs differ by about 10 kJ/mol between
    neighbouring loadings.  The set was fitted to VLE only: this heat is a PREDICTION from

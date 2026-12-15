@@ -2,9 +2,12 @@
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
 # ANCHOR rows below (heat40): the MEASURED differential heat of CO2 absorption at 40 C,
-# 30 wt % MEA (Kim & Svendsen 2007, Table 1), with the band the engine's PREDICTION
-# lands in (set fitted to VLE, never to heats): within 2 / 5 / 8 / 3 % of the
-# four measured points; the two runs of Kim scatter by 3.7 % at 0.21 and 13 % at ~0.5.
+# 30 wt % MEA (Kim & Svendsen 2007, Table 1), with ONE band for all four: their stated
+# uncertainty of the molar heat of absorption, +-2.2 % (p. 5806).  The band was NOT
+# chosen from the deviations.  Two rows pass (loading 0.211 run 1, 0.507 run 2); two
+# MISS the measurement (0.494 run 1: -7.1 %; 0.210 run 2: +3.7 %) and are therefore
+# SELF-RECORDED rows (the model's own value, pinned as moved/not moved), not anchors,
+# as for the Jou rows.  The measured values stay in heat40.csv and the README.
 # The Jou p_CO2 rows are NOT anchored: the model runs 1.2-7x above them (README).
 diag    jou40                  AADlnp_above40   0.960956410879   1e-4
 diag    jou40                  AADlnp_within40  0.997119517592   1e-4
@@ -78,11 +81,11 @@ diag    jou120                 j120_P400_a0p444_ratio 1.70613050281    1e-4
 diag    jou120                 j120_P600_a0p473_dlnp 0.305029212854   1e-4
 diag    jou120                 j120_P600_a0p473_p_kPa 572.512475748    1e-4
 diag    jou120                 j120_P600_a0p473_ratio 1.35666463447    1e-4
-diag    heat40                 kim_run1_L0p211_q_kJmol 85.312           2e-2     anchor
+diag    heat40                 kim_run1_L0p211_q_kJmol 85.312           2.2e-2     anchor
 diag    heat40                 kim_run1_L0p211_qdev_kJmol -0.774736094057  1e-4
-diag    heat40                 kim_run1_L0p494_q_kJmol 84.074           8e-2     anchor
+diag    heat40                 kim_run1_L0p494_q_kJmol 78.1217615391   1e-4
 diag    heat40                 kim_run1_L0p494_qdev_kJmol -5.9522384609    1e-4
-diag    heat40                 kim_run2_L0p210_q_kJmol 81.533           5e-2     anchor
+diag    heat40                 kim_run2_L0p210_q_kJmol 84.5223939168   1e-4
 diag    heat40                 kim_run2_L0p210_qdev_kJmol 2.98939391681    1e-4
-diag    heat40                 kim_run2_L0p507_q_kJmol 73.567           3e-2     anchor
+diag    heat40                 kim_run2_L0p507_q_kJmol 73.567           2.2e-2     anchor
 diag    heat40                 kim_run2_L0p507_qdev_kJmol 1.36642973207    1e-4
