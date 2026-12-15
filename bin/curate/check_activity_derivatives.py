@@ -30,6 +30,17 @@ mkdtemp, run from the repository root so the catalogue pairs resolve):
     symmetry M_ik = M_ki below 1e-10;
   * the base-class DEFAULT (finite differences inside the model, what every
     other model gets) agrees with the analytic derivatives below 1e-4.
+
+ARM enrtl-caloric (C715 E4-0e, test/enrtl_caloric_check.cpp): the enthalpy side
+of the Austgen 1989 set.  The defect it would have caught: a d/dT of the set's
+G* that drops the solvents' permittivity or density slope (or a sign) prices
+H^ex wrong with every run still converging, and the heat of absorption of an
+amine column moves by tens of kJ/mol with nothing failing.  Judged: H^ex
+against a central FD of n G* / RT on T (1e-7), Gibbs-Helmholtz on every K the
+set solves with (1e-7), the CO2 leg's dHdiss = R (C2 - C3 T - C4 T^2) of the
+set's ln H, continuity to x_w -> 0, h^E,inf of MEA, the kernel cache.  PRINTED,
+not judged (a prediction, nothing tuned): the differential heat of CO2
+absorption at 40 C, 30 wt % MEA, beside Kim & Svendsen (2007) Table 1.
 """
 import re
 import shutil
@@ -44,7 +55,7 @@ import gatekit  # noqa: E402
 SCAN_ROOTS = ("src/thermo/activityCoefficient", "test/nrtl_derivatives_check.cpp",
               "src/thermo/electrolyte/ENRTLMixedAqueous.H", "src/thermo/electrolyte/ENRTLMixedAqueous.cpp",
               "test/enrtl_mixed_aqueous_check.cpp", "test/scratch/enrtl_eq9.py",
-              "test/enrtl_speciation_check.cpp")
+              "test/enrtl_speciation_check.cpp", "test/enrtl_caloric_check.cpp")
 SYSTEMS = [
     ("binary", ["ethanol", "water"]),
     ("ternary", ["ethanol", "benzene", "water"]),
@@ -136,6 +147,27 @@ def main():
                 failures.append("enrtl-speciation: " + ("; ".join(bad) or (r.stdout + r.stderr)[-400:]))
             lines.append("eNRTL Austgen speciation: "
                          + str(sum(ln.startswith("PASS ") for ln in r.stdout.splitlines())) + " checks")
+        # ARM enrtl-caloric (C715 E4-0e): the identities of the set's enthalpy side; the heat of
+        # absorption against Kim & Svendsen 2007 is read back into the summary, not judged.
+        exe4 = work / "enrtlcal"
+        r = subprocess.run([cxx, "-std=c++17", "-O1", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
+                            "-I", str(root / "src"), "-I", str(root),
+                            str(root / "test/enrtl_caloric_check.cpp"), "-L", str(lib.parent), "-lchoupo",
+                            "-Wl,-rpath," + str(lib.parent), "-o", str(exe4)],
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            failures.append("enrtl-caloric: test/enrtl_caloric_check.cpp did not compile: " + r.stderr[-800:])
+        else:
+            r = subprocess.run([str(exe4)], capture_output=True, text=True, timeout=600, cwd=str(root))
+            bad = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
+            if r.returncode != 0 or bad or "RESULT pass=" not in r.stdout:
+                failures.append("enrtl-caloric: " + ("; ".join(bad) or (r.stdout + r.stderr)[-400:]))
+            q = re.findall(r"DHABS_L([0-9.]+)\s+-dH_abs ([0-9.]+) kJ/mol CO2.*Kim & Svendsen 2007: ([0-9.]+)",
+                           r.stdout)
+            lines.append("eNRTL Austgen caloric: "
+                         + str(sum(ln.startswith("PASS ") for ln in r.stdout.splitlines())) + " checks; "
+                         "-dH_abs 40 C 30 wt % (prediction vs Kim & Svendsen 2007) "
+                         + ", ".join(f"L {a}: {b} vs {c}" for a, b, c in q))
         solve = sorted((root / "build").glob("*/choupoSolve"))
         if solve:
             probes = [("R-A4", "monoethanolamine CO2 water NaOH", "ionic eNRTL; set Austgen1989;", False),
