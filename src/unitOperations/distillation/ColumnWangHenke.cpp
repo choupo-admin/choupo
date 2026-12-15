@@ -623,19 +623,7 @@ int DistillationColumn::solveWangHenke(const DictPtr& dict,
         if (j+1 == N)  std::cout << "  (reboiler)";
         std::cout << "\n";
     }
-    std::cout << "\n  Products:\n"
-              << "    Distillate  D = " << std::fixed << std::setprecision(4)
-              << (D * 3600.0) << " kmol/h  T = " << T[0] << " K\n"
-              << "      x_D = ";
-    for (std::size_t i = 0; i < n; ++i)
-        std::cout << thermo.comp(i).name() << "=" << std::setprecision(5)
-                  << xD[i] << "  ";
-    std::cout << "\n    Bottoms     B = " << (B * 3600.0) << " kmol/h  T = "
-              << T[N-1] << " K\n"
-              << "      x_B = ";
-    for (std::size_t i = 0; i < n; ++i)
-        std::cout << thermo.comp(i).name() << "=" << x[N-1][i] << "  ";
-    std::cout << "\n=====================================================================\n\n";
+    std::cout << "\n";
 
     // ---- Produced streams (order: distillate, bottoms) ----------------
     produced_.clear();
@@ -683,6 +671,20 @@ int DistillationColumn::solveWangHenke(const DictPtr& dict,
         //  sensible heat as well.
         dStream.T = T_reflux;
     }
+    //  C726: the summary prints the DRAWN distillate (dStream), the stream-table row.
+    std::cout << "  Products:\n"
+              << "    Distillate  D = " << std::fixed << std::setprecision(4)
+              << (D * 3600.0) << " kmol/h  T = " << std::setprecision(2) << dStream.T << " K\n"
+              << "      x_D = ";
+    for (std::size_t i = 0; i < n; ++i)
+        std::cout << thermo.comp(i).name() << "=" << std::setprecision(5)
+                  << dStream.z[i] << "  ";
+    std::cout << "\n    Bottoms     B = " << (B * 3600.0) << " kmol/h  T = "
+              << T[N-1] << " K\n"
+              << "      x_B = ";
+    for (std::size_t i = 0; i < n; ++i)
+        std::cout << thermo.comp(i).name() << "=" << x[N-1][i] << "  ";
+    std::cout << "\n=====================================================================\n\n";
     produced_.push_back(dStream);
 
     ProcessStream bStream;

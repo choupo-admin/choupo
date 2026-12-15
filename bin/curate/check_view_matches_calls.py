@@ -98,7 +98,10 @@ WITNESSES = [
     ("tutorials/props/compare/compare_psat_ambrose_walton", 1, ["built-in (type AmbroseWalton)"], []),
     ("tutorials/steady/distillation/acetone06_luyben_column_C1", 1,
      ["built-in (type RowlinsonBondi): Tr 0.25-0.85", "[liquidHeatCapacity.idealGas]"], []),
-    ("tutorials/steady/drying/sprayDryer01_sugar", 1, ["(BrockBird)"], []),
+    #  C730a: the spray dryer's water left Brock-Bird for its record's law;
+    #  the predictive witness is now hexane/heptane, a liquid it fits.
+    ("tutorials/steady/drying/sprayDryer01_sugar", 1, ["(StoredCorrelation)"], ["(BrockBird)"]),
+    ("tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7", 1, ["(BrockBird)"], []),
     ("tutorials/props/transport/mixing01_water_acetone", 1, ["[vapourViscosity]: law none (model) (Chung)"], []),
     ("tutorials/batch/reactor/batch01_first_order", 0, ["RESOLVED PROPERTIES: system"], []),
     ("tutorials/ctrl/ctrl01_cstr_temp_control", 0, ["RESOLVED PROPERTIES: system"], []),
@@ -149,7 +152,7 @@ SABOTAGE = [
      lambda v: re.sub(r"^(\S+ \[\w+\]: law .*?\(.*?\)), (.*?); window:", r"\1, the record's preferred law; window:", v)),
     ("mixing rule GrunbergNissan -> Li", "purelaws01_methanol_isopropanol_water",
      lambda v: v.replace("(GrunbergNissan)", "(Li)")),
-    ("predictive surface tension BrockBird -> SatoRiedel", "sprayDryer01_sugar",
+    ("predictive surface tension BrockBird -> SatoRiedel", "ratebased05_billetSchultes_pall25_c6c7",
      lambda v: v.replace("(BrockBird)", "(SatoRiedel)")),
     ("vapour viscosity Chung -> ChapmanEnskog", "mixing01_water_acetone",
      lambda v: v.replace("(Chung)", "(ChapmanEnskog)")),

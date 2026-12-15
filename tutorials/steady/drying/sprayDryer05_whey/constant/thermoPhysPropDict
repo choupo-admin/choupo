@@ -22,16 +22,13 @@
   sucrose stays out of the gas (y = 0) so its missing critical data are
   never touched by the mixing rules.
 
-  interface surfaceTension { model BrockBird; } supplies the atomisation
+  interface surfaceTension { model StoredCorrelation; } supplies the atomisation
   sigma from the property layer -- sigma(T) of the volatile solvent (water,
-  Brock-Bird from its Tc/Pc/Tb) evaluated at the feed temperature, instead
-  of a hardcoded 0.072 N/m constant.  Brock-Bird is a corresponding-states
-  estimate that OVERPREDICTS strongly H-bonding water (~0.107 vs the real
-  ~0.072 N/m at 25 C -- exactly the deviation compare_transport_water
-  teaches for the generic correlations); the droplet d32 shifts only
-  slightly because sigma enters the Friedman correlation to the 0.1 power
-  (60.4 vs 58.1 um).  For an accurate water sigma(T), flag water IF97 in a
-  pureFluids block and the accessor routes to IAPWS R1-76 instead.
+  the record's own law) evaluated at the feed temperature, instead of a
+  hardcoded 0.072 N/m constant.  C730: this case used Brock-Bird, a
+  corresponding-states correlation for NON-POLAR liquids (Poling p. 12.3,
+  p. 12.8), which OVERPREDICTS strongly H-bonding water by about half
+  at 25 C; the record's own law is the right number.
 
   C256 (2026-11-09), MEASURED: N2, O2 and Ar are priced above their critical
   temperatures somewhere in this run (Psat continued past Tc), but no stream
@@ -88,6 +85,6 @@ transport
 
     interface
     {
-        surfaceTension { model BrockBird; }     // real sigma(T) of water (slice 4)
+        surfaceTension { model StoredCorrelation; }   // record's own law. Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling, 5th ed., p. 12.3; p. 12.8: not satisfactory for H-bonded liquids); on water it overpredicts by about half, so this case uses the record's own sigma(T) law (C730).
     }
 }

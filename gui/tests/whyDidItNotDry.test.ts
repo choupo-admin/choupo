@@ -355,9 +355,9 @@ describe("the lesson and its claims", () => {
     //  dryer pages on these lines.
     const ANCHORS: [string, number, string][] = [
       ["src/unitOperations/heatTransfer/SolidDryer.cpp", 268, "T_floor = psychrometry::gasWetBulb"],
-      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 665, "const scalar d   = (d32 > 0.0)"],
-      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 772, "Residence time = chamber height"],
-      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 921, "Tpz = T_wb + (Tgz - T_wb)"],
+      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 666, "const scalar d   = (d32 > 0.0)"],
+      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 773, "Residence time = chamber height"],
+      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 922, "Tpz = T_wb + (Tgz - T_wb)"],
     ];
     for (const [file, line, text] of ANCHORS)
       expect(read(file).split("\n")[line - 1], `${file}:${line}`).toContain(text);

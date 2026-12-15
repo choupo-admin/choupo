@@ -104,6 +104,7 @@
             "distillationColumn",
             "column",
             "absorber",
+            "packedAbsorber",
             "stripper",
             "cyclone",
             "bagFilter",

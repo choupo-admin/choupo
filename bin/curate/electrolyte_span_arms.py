@@ -17,10 +17,10 @@ ARM (m)  AN eNRTL PAIR OFF ITS SPAN IS ANNOUNCED.  Every record under
          the 298.15/T scaling as the engine's own and not a fitted law, and
          lands in the result JSON's advisories (category validity); asked at
          298.15 K it prints none.
-ARM (n)  THREE PITZER ROUTES, ONE LINE.  Na-SO4 (a pair with no temperature
+ARM (n)  THREE PITZER ROUTES, ONE LINE.  K-Br (a pair with no temperature
          dependence) at 373.15 K through the pitzerActivity op, the package
          route (electrolyteActivity) and the pitzerHMW speciation route: each
-         prints exactly one `[pair-span] Pitzer pair Na-SO4:` line, the three
+         prints exactly one `[pair-span] Pitzer pair K-Br:` line, the three
          lines are IDENTICAL, each is in the advisories, and at 298.15 K none
          prints.
 ARM (o)  THE FIT-GRADE SENTENCE READS THE RECORD.  A capped record that holds
@@ -137,18 +137,18 @@ def arm_m(tmp, fails):
 
 
 def arm_n(tmp, fails):
-    tag = "Pitzer pair Na-SO4:"
+    tag = "Pitzer pair K-Br:"
     hot, cold = 373.15, 298.15
     routes = {
-        "pitzerActivity": (_thermo("Pitzer", "water Na2SO4"),
-            "    { name r; type pitzerActivity; cation Na; anion SO4;"
+        "pitzerActivity": (_thermo("Pitzer", "water KBr"),
+            "    { name r; type pitzerActivity; cation K; anion Br;"
             " temperature {T}; molality { from 1.0; to 1.0; n 1; }"
             " output { file r.csv; } }\n"),
-        "package": (_thermo("Pitzer", "water Na2SO4"), "PKG"),
+        "package": (_thermo("Pitzer", "water KBr"), "PKG"),
         "pitzerHMW": (_thermo(None, None, hmw=True),
             "    { name r; type speciate; temperature {T};"
-            " analyticalTotals { Na 2.0 mol/kg; SO4 1.0 mol/kg; }"
-            " pH 7.0; diagSpecies ( Na SO4 ); output { file r.csv; } }\n"),
+            " analyticalTotals { K 1.0 mol/kg; Br 1.0 mol/kg; }"
+            " pH 7.0; diagSpecies ( K Br ); output { file r.csv; } }\n"),
     }
     texts = {}
     for route, (thermo, ops) in routes.items():
@@ -171,7 +171,7 @@ def arm_n(tmp, fails):
                 continue
             texts[route] = lines[0]
             adv = advisories(out)
-            if adv is None or not any(a.get("locus") == "Pitzer pair 'Na-SO4'"
+            if adv is None or not any(a.get("locus") == "Pitzer pair 'K-Br'"
                                       and a.get("category") == "validity"
                                       for a in adv):
                 fails.append(f"arm (n) {route}: the announcement is not in "

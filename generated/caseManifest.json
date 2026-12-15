@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2085,
+  "cases": 2091,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -27029,6 +27029,76 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/absorption/stripper01_NH3_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -27308,6 +27378,23 @@
     "distillationColumn",
     "flash",
     "phaseChanger"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/anilineRectification01": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
    ],
    "unitModels": [
     "fullMESH"
@@ -35824,6 +35911,11 @@
     "tutorials/steady/absorption/extract02_declared_interior",
     "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry",
     "tutorials/steady/absorption/extraction01_waterButanol",
+    "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
+    "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
+    "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
+    "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
+    "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed",
     "tutorials/steady/absorption/stripper01_NH3_water",
     "tutorials/steady/crystallisation/crystalliser01_sugar",
     "tutorials/steady/crystallisation/crystalliser02_msmpr",
@@ -35842,6 +35934,7 @@
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/column01_benzene_toluene",
@@ -36566,6 +36659,7 @@
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/column01_benzene_toluene",
@@ -36999,6 +37093,13 @@
    ],
    "multiStreamHX": [
     "tutorials/steady/heat/mheatx01_two_hot_one_cold"
+   ],
+   "packedAbsorber": [
+    "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
+    "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
+    "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
+    "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
+    "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed"
    ],
    "partial": [
     "tutorials/steady/distillation/column18_partial_condenser",
@@ -38312,6 +38413,7 @@
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",

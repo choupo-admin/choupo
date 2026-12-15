@@ -333,14 +333,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             if (j+1 == N)  std::cout << "  (reboiler)";
             std::cout << "\n";
         }
-        std::cout << "\n  Products:\n"
-                  << "    Distillate  D = " << std::fixed << std::setprecision(4) << (D*3600.0)
-                  << " kmol/h  T = " << std::setprecision(2) << T[0] << " K   x_D("
-                  << thermo.comp(0).name() << ") = " << std::setprecision(5) << xD[0] << "\n"
-                  << "    Bottoms     B = " << std::setprecision(4) << (Bf*3600.0)
-                  << " kmol/h  T = " << std::setprecision(2) << T[N-1] << " K   x_B("
-                  << thermo.comp(n-1).name() << ") = " << std::setprecision(5) << x[N-1][n-1] << "\n"
-                  << "==================================================================\n\n";
+        std::cout << "\n";
     }
 
     produced_.clear();
@@ -436,6 +429,22 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         dStream.phasePinned = true;
         if (verbosity >= 1)
             columnDecanter::print(thermo, decSpec, P, decRes, decC, R * D, D, xDist);
+    }
+    if (verbosity >= 2)
+    {
+        //  C726: the summary prints the DRAWN streams, the rows of the stream table; the
+        //  overhead vapour (top tray, T[0], xD) is named as such when it is not the product.
+        std::cout << "  Products:\n"
+                  << "    Distillate  D = " << std::fixed << std::setprecision(4) << (D*3600.0)
+                  << " kmol/h  T = " << std::setprecision(2) << dStream.T << " K   x_D("
+                  << thermo.comp(0).name() << ") = " << std::setprecision(5) << dStream.z[0] << "\n";
+        if (decant || std::abs(dStream.T - T[0]) > 0.005 || std::abs(dStream.z[0] - xD[0]) > 5.0e-6)
+            std::cout << "      (overhead vapour of the top tray: T = " << std::setprecision(2) << T[0]
+                      << " K, y_1(" << thermo.comp(0).name() << ") = " << std::setprecision(5) << xD[0] << ")\n";
+        std::cout << "    Bottoms     B = " << std::setprecision(4) << (Bf*3600.0)
+                  << " kmol/h  T = " << std::setprecision(2) << T[N-1] << " K   x_B("
+                  << thermo.comp(n-1).name() << ") = " << std::setprecision(5) << x[N-1][n-1] << "\n"
+                  << "==================================================================\n\n";
     }
     produced_.push_back(dStream);
     ProcessStream bStream;

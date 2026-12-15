@@ -2046,6 +2046,9 @@
   "PackageTagScope": [
    "src/thermo/RecordLaws.H"
   ],
+  "PackedAbsorber": [
+   "src/unitOperations/separation/packed/PackedAbsorber.H"
+  ],
   "PackingBS": [
    "src/unitOperations/distillation/PackingBS.H"
   ],
@@ -2701,6 +2704,12 @@
   ],
   "SecondLawUnit": [
    "src/reporting/SecondLawLedger.H"
+  ],
+  "SectionInput": [
+   "src/unitOperations/separation/packed/PackedSection.H"
+  ],
+  "SectionResult": [
+   "src/unitOperations/separation/packed/PackedSection.H"
   ],
   "SedimentingCentrifuge": [
    "src/unitOperations/solids/SedimentingCentrifuge.H"
@@ -4266,6 +4275,10 @@
    {
     "key": "stripper",
     "type": "Stripper"
+   },
+   {
+    "key": "packedAbsorber",
+    "type": "PackedAbsorber"
    },
    {
     "key": "cyclone",
@@ -14985,6 +14998,7 @@
    "src/unitOperations/separation/PSA.H",
    "src/unitOperations/separation/Stripper.H",
    "src/unitOperations/separation/TSATwinBed.H",
+   "src/unitOperations/separation/packed/PackedAbsorber.H",
    "src/unitOperations/solids/CakeFilter.H",
    "src/unitOperations/solids/Classifier.H",
    "src/unitOperations/solids/Hydrocyclone.H",
@@ -20771,6 +20785,58 @@
    "src/core/Types.H",
    "src/unitOperations/separation/packed/LinearReactiveFilm.H"
   ],
+  "src/unitOperations/separation/packed/PackedAbsorber.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/PropertySourceLog.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/result/ClosureVariable.H",
+   "src/result/ColumnParts.H",
+   "src/result/UnitProfile.H",
+   "src/solver/Convergence.H",
+   "src/solver/NewtonRaphson.H",
+   "src/streams/Carried.H",
+   "src/streams/ProcessStream.H",
+   "src/thermo/AqueousCaloric.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/LiquidPropertyDoor.H",
+   "src/thermo/PackageAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/ThermoPackage.H",
+   "src/thermo/VapourAssociation.H",
+   "src/thermo/equationOfState/EquationOfState.H",
+   "src/thermo/henrysLaw/HenrysLaw.H",
+   "src/thermo/henrysLaw/HenrysLawRegistry.H",
+   "src/thermo/transport/FlowCurve.H",
+   "src/thermo/transport/LiquidTransportDeclarations.H",
+   "src/thermo/transport/StokesEinstein.H",
+   "src/thermo/transport/WilkeReduction.H",
+   "src/unitOperations/UnitAcceptance.H",
+   "src/unitOperations/UnitOperation.H",
+   "src/unitOperations/distillation/PackingBS.H",
+   "src/unitOperations/distillation/PackingDelft.H",
+   "src/unitOperations/distillation/PackingOnda.H",
+   "src/unitOperations/distillation/PackingRBF.H",
+   "src/unitOperations/distillation/PackingRecord.H",
+   "src/unitOperations/distillation/RateBasedSegment.H",
+   "src/unitOperations/distillation/TrayHydraulics.H",
+   "src/unitOperations/separation/KremserAcceptance.H",
+   "src/unitOperations/separation/packed/PackedAbsorber.H",
+   "src/unitOperations/separation/packed/PackedSection.H"
+  ],
+  "src/unitOperations/separation/packed/PackedSection.cpp": [
+   "src/unitOperations/separation/packed/PackedSection.H"
+  ],
   "src/unitOperations/solids/CakeFilter.cpp": [
    "src/core/Advisory.H",
    "src/core/CacheGuard.H",
@@ -21617,6 +21683,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -22214,6 +22281,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -22553,6 +22621,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -23071,6 +23140,7 @@
    "src/unitOperations/separation/cycloneModel/Lapple.cpp",
    "src/unitOperations/separation/cycloneModel/LeithLicht.cpp",
    "src/unitOperations/separation/cycloneModel/Muschelknautz.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -23556,6 +23626,7 @@
    "src/unitOperations/separation/cycloneModel/Lapple.cpp",
    "src/unitOperations/separation/cycloneModel/LeithLicht.cpp",
    "src/unitOperations/separation/cycloneModel/Muschelknautz.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -24078,6 +24149,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -24661,6 +24733,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -24986,6 +25059,7 @@
    "src/unitOperations/reactor/pellet/EffectiveDiffusivity.cpp",
    "src/unitOperations/rotating/PressureExchanger.cpp",
    "src/unitOperations/rotating/Pump.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
    "src/unitOperations/solids/SolidLiquidCore.cpp",
    "src/unitOperations/storage/StorageTank.cpp",
@@ -25409,6 +25483,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -26321,6 +26396,7 @@
    "src/unitOperations/separation/cycloneModel/LeithLicht.cpp",
    "src/unitOperations/separation/cycloneModel/Muschelknautz.cpp",
    "src/unitOperations/separation/packed/LinearReactiveFilm.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -27617,6 +27693,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
@@ -27806,6 +27883,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
@@ -28137,6 +28215,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -28466,6 +28545,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -28877,6 +28957,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -29345,6 +29426,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -29558,6 +29640,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -29934,6 +30017,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -30337,6 +30421,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -30686,6 +30771,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -30847,6 +30933,7 @@
    "src/unitOperations/reactor/pellet/EffectiveDiffusivity.cpp",
    "src/unitOperations/rotating/PressureExchanger.cpp",
    "src/unitOperations/rotating/Pump.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
    "src/unitOperations/solids/SolidLiquidCore.cpp",
    "src/unitOperations/storage/StorageTank.cpp",
@@ -31133,6 +31220,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -31531,6 +31619,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -32072,6 +32161,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -32417,6 +32507,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -32983,6 +33074,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -33281,6 +33373,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -33599,6 +33692,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -34334,6 +34428,7 @@
    "src/unitOperations/rotating/PressureExchanger.cpp",
    "src/unitOperations/rotating/Pump.cpp",
    "src/unitOperations/saturation/SaturationLine.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/Mill.cpp",
    "src/unitOperations/storage/StorageTank.cpp",
    "src/unitOperations/valve/Valve.cpp"
@@ -34457,7 +34552,8 @@
    "src/unitOperations/flowsheet/Flowsheet.cpp",
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/KremserAcceptance.cpp",
-   "src/unitOperations/separation/Stripper.cpp"
+   "src/unitOperations/separation/Stripper.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/thermo/henrysLaw/HenrysLawRegistry.H": [
    "src/applications/choupoBatch/main.cpp",
@@ -34469,7 +34565,8 @@
    "src/unitOperations/flowsheet/Flowsheet.cpp",
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/KremserAcceptance.cpp",
-   "src/unitOperations/separation/Stripper.cpp"
+   "src/unitOperations/separation/Stripper.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/thermo/iapws/IAPWSTransport.H": [
    "src/thermo/iapws/IAPWSTransport.cpp",
@@ -35328,6 +35425,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -35677,6 +35775,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -35800,6 +35899,7 @@
    "src/unitOperations/reactor/pellet/EffectiveDiffusivity.cpp",
    "src/unitOperations/rotating/PressureExchanger.cpp",
    "src/unitOperations/rotating/Pump.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
    "src/unitOperations/solids/SolidLiquidCore.cpp",
    "src/unitOperations/storage/StorageTank.cpp",
@@ -36129,6 +36229,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/ClassifierCore.cpp",
@@ -36347,6 +36448,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
@@ -36460,6 +36562,7 @@
    "src/unitOperations/separation/PSA.cpp",
    "src/unitOperations/separation/Stripper.cpp",
    "src/unitOperations/separation/TSATwinBed.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/solids/CakeFilter.cpp",
    "src/unitOperations/solids/Classifier.cpp",
    "src/unitOperations/solids/Hydrocyclone.cpp",
@@ -36801,7 +36904,8 @@
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingBS.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
-   "src/unitOperations/distillation/RateBasedSegment.cpp"
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/PackingDelft.H": [
    "src/unitOperations/UnitOperation.cpp",
@@ -36819,7 +36923,8 @@
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingDelft.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
-   "src/unitOperations/distillation/RateBasedSegment.cpp"
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/PackingOnda.H": [
    "src/unitOperations/UnitOperation.cpp",
@@ -36837,7 +36942,8 @@
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingOnda.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
-   "src/unitOperations/distillation/RateBasedSegment.cpp"
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/PackingRBF.H": [
    "src/unitOperations/UnitOperation.cpp",
@@ -36858,7 +36964,8 @@
    "src/unitOperations/distillation/PackingOnda.cpp",
    "src/unitOperations/distillation/PackingRBF.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
-   "src/unitOperations/distillation/RateBasedSegment.cpp"
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/PackingRecord.H": [
    "src/unitOperations/UnitOperation.cpp",
@@ -36875,10 +36982,12 @@
    "src/unitOperations/distillation/ColumnWangHenke.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
-   "src/unitOperations/distillation/RateBasedSegment.cpp"
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/RateBasedSegment.H": [
-   "src/unitOperations/distillation/RateBasedSegment.cpp"
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/ShortcutColumn.H": [
    "src/unitOperations/UnitOperation.cpp",
@@ -36914,7 +37023,8 @@
    "src/unitOperations/distillation/ColumnWangHenke.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
-   "src/unitOperations/distillation/TrayHydraulics.cpp"
+   "src/unitOperations/distillation/TrayHydraulics.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/dynamic/BalanceSnapshot.H": [
    "src/applications/choupoCtrl/main.cpp",
@@ -37891,7 +38001,8 @@
   "src/unitOperations/separation/KremserAcceptance.H": [
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/KremserAcceptance.cpp",
-   "src/unitOperations/separation/Stripper.cpp"
+   "src/unitOperations/separation/Stripper.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/separation/KremserStageEnergy.H": [
    "src/unitOperations/separation/Absorber.cpp",
@@ -37943,6 +38054,14 @@
   "src/unitOperations/separation/packed/LinearReactiveFilm.H": [
    "src/propertyOps/ReactiveFilmBench.cpp",
    "src/unitOperations/separation/packed/LinearReactiveFilm.cpp"
+  ],
+  "src/unitOperations/separation/packed/PackedAbsorber.H": [
+   "src/unitOperations/UnitOperation.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
+  ],
+  "src/unitOperations/separation/packed/PackedSection.H": [
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp",
+   "src/unitOperations/separation/packed/PackedSection.cpp"
   ],
   "src/unitOperations/solids/CakeFilter.H": [
    "src/unitOperations/UnitOperation.cpp",

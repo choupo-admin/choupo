@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/packedAbsorber.schema.json",
+  "title": "packedAbsorber operation",
+  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal, dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
+  "type": "object",
+  "properties": {
+    "packing": {
+      "type": "object",
+      "title": "Packed bed",
+      "description": "A packing record (`record`) or the geometry and constants written out. The column diameter and bed height are the case's.",
+      "properties": {
+        "record": {
+          "type": "string",
+          "description": "A packing record of data/standards/assets (e.g. PallRing-metal-50)."
+        },
+        "model": {
+          "type": "string",
+          "enum": [
+            "BilletSchultes",
+            "Onda"
+          ],
+          "description": "Correlation set for the hydraulics and the mass-transfer coefficients."
+        },
+        "diameter": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "unit": "m",
+          "description": "Bed diameter."
+        },
+        "height": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "unit": "m",
+          "description": "Packed height."
+        },
+        "segments": {
+          "type": "number",
+          "minimum": 10,
+          "title": "Cells",
+          "description": "Number of cells of the bed; an even whole number of at least 10 (the bed is solved on M/2 and M to estimate the discretisation error). Default 40.",
+          "unit": "-"
+        },
+        "specificArea": {
+          "type": "number",
+          "unit": "m2/m3"
+        },
+        "voidFraction": {
+          "type": "number"
+        },
+        "CS": {
+          "type": "number",
+          "description": "Billet-Schultes constant CS of the packing (Billet & Schultes 1999, Table 2); never defaulted."
+        },
+        "CFl": {
+          "type": "number",
+          "description": "Billet-Schultes constant CFl of the packing (Billet & Schultes 1999, Table 2); never defaulted."
+        },
+        "Ch": {
+          "type": "number",
+          "description": "Billet-Schultes constant Ch of the packing (Billet & Schultes 1999, Table 2); never defaulted."
+        },
+        "CP0": {
+          "type": "number",
+          "description": "Billet-Schultes constant CP0 of the packing (Billet & Schultes 1999, Table 2); never defaulted."
+        },
+        "CL": {
+          "type": "number",
+          "description": "Billet-Schultes constant CL of the packing (Billet & Schultes 1999, Table 2); never defaulted."
+        },
+        "CV": {
+          "type": "number",
+          "description": "Billet-Schultes constant CV of the packing (Billet & Schultes 1999, Table 2); never defaulted."
+        },
+        "nominalSize": {
+          "type": "number",
+          "unit": "m",
+          "description": "Nominal size d_p (Onda only)."
+        },
+        "criticalSurfaceTension": {
+          "type": "number",
+          "unit": "N/m",
+          "description": "Critical surface tension of the packing material (Onda only)."
+        }
+      },
+      "required": [
+        "diameter",
+        "height"
+      ],
+      "additionalProperties": true
+    },
+    "limit": {
+      "type": "string",
+      "enum": [
+        "dilute"
+      ],
+      "title": "Limit",
+      "description": "`dilute` is the check mode; absent means none."
+    }
+  },
+  "required": [
+    "packing"
+  ],
+  "additionalProperties": false
+}
