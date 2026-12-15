@@ -7,7 +7,7 @@ MESH, subcooled reflux) with the Murphree efficiency of column14 (the measured
 E_MV is computed from the two-pass valve-tray geometry of Table 1, its own
 traffic and the transport properties of its phases, and the MESH is re-solved
 until the efficiencies stop moving (7 passes, residual 1.1e-9).  The run
-announces NOT RATED (no hydraulic rating is asked for).
+says the hydraulics are not run (no Klein valve keys are declared).
 
 ## Sources and pages
 

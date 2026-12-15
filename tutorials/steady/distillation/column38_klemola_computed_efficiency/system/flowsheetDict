@@ -35,9 +35,9 @@
       diameter 2.900 m; two-pass Ballast V-1 valve trays; weirs 1.859 m (side)
       and 2.885 m (centre); liquid flow path 0.967 m PER PASS; active area
       4.9 m2; outlet weir 51 mm; tray spacing 0.600 m.
-  The engine uses the valve tray ONLY for the efficiency: rating its pressure
-  drop and flooding is refused (the run announces NOT RATED); the pressure is
-  one value, column14's A2.
+  The case declares no Klein valve keys, so the engine uses the valve tray ONLY
+  for the efficiency (the hydraulics pass does not run and names the keys it
+  would need); the pressure is one value, column14's A2.
 
   WHAT THE COMPARISON CAN AND CANNOT SHOW.  The measured plant gives two
   purities that column14 matches within 1 % at E = 1.191.  E = 1 lands within
