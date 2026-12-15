@@ -240,6 +240,15 @@ DOMAINS = [
     (M + "WhatIsExergyTool.tsx", "pDraft", 0.0, None,
      "a stream pressure is positive (the slider runs 0.5 to 20 bar, where the case's SRK package treats air above "
      "250 K as one gas phase; C535 Heat)", False),
+    (M + "StateFunctionScales.tsx", "u", 0.0, 1.0,
+     "the fraction of the way along a leg of a path (0 at its first state, 1 at its last); the page interpolates "
+     "between two engine states and never leaves them (C751b)", False),
+    (M + "StateFunctionScales.tsx", "N", 1.0, None,
+     "the number of molecules drawn in the classical count, at least one; the page offers 1 to 4 so that the 2^N "
+     "arrangements can be shown one by one (C751b)", False),
+    (M + "StateFunctionScales.tsx", "zoomExp", None, None,
+     "the exponent of a drawing zoom of the quantum box (length 2^zoomExp in units of the first box); it scales the "
+     "picture and computes no property (C751b)", False),
     (M + "ReactiveFilmCard.tsx", "logK", None, None,
      "the slider is log10 of the first-order rate constant k'; every real value is a positive k', and the engine "
      "accepts any k' >= 0 (src/unitOperations/separation/packed/LinearReactiveFilm.cpp, its input checks); the page "
