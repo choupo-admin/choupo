@@ -2198,6 +2198,32 @@ WHAT TO LOOK FOR. (this run's numbers, Davies, 25 C) 1. The acid alone (Na = 0):
 \end{tutgolden}
 
 \clearpage
+\tutentry{composition02\_nacl\_dilute}{tutorials/props/electrolyte/composition02\_nacl\_dilute}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{naclDilute}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A DILUTE apparent-salt analysis (NaCl 0.05 mol/kg) with the pH SOLVED: electroneutrality closes the system, the ionic strength is 0.05 mol/kg, inside the Davies activity model's range, and nothing is raised on the advisory log.}
+\tutreadme{The same analysis input as composition01\_nacl, composition \{ NaCl 0.05 mol/kg; \}, at a concentration where the engine's default activity model (Davies) is inside its stated range. composition01\_nacl is at 2.0 mol/kg, where the log says Davies is beyond its \textasciitilde{}0.5 mol/kg trust range and the result is indicative; this one raises nothing on the advisory log.}
+\tutreadme{The golden: the solved pH is 7.003, the ionic strength 0.0500 mol/kg, the water activity 0.99820, and the single-ion activity coefficient of Na+ and Cl- 0.8212.}
+\tutreadme{1. Unknowns, equations, closure. The log states the system: "2 master total(s) + pH SOLVED (H+ joins the unknowns; electroneutrality sum z\_i m\_i = 0 closes the system)". Na and Cl totals are given (0.05 mol/kg each); H+ is the one extra unknown and charge balance is the one extra equation. 2. The balance closes, and says how well. The charge residual is -4.7e-15 (a rounding error): "electroneutrality IMPOSED -- this is the residual of the row". 3. Activities are not molalities. gamma = 0.8212 at I = 0.05 mol/kg (Davies), so the activity of Na+ is 0.0411, not 0.05. 4. pH 7.003, not 7.000. Pure NaCl does not change the pH of water; the small offset comes from the activity coefficient of H+ and OH- in the ionic atmosphere (pH is -log10 of an ACTIVITY).}
+\tutreadme{$\ast$ 298.15 K, Davies with the charge-symmetric single-ion convention; pH scale = free H+ activity. $\ast$ Five species (Na+, Cl-, H+, OH-, HCl(aq)); halite is only a saturation index (-4.34), no solid is formed.}
+\begin{tutgolden}
+\goldrow{diag}{naclDilute}{I}{0.0500001209579}
+\goldrow{diag}{naclDilute}{SI\_halite}{-4.34315902844}
+\goldrow{diag}{naclDilute}{T\_K}{298.15}
+\goldrow{diag}{naclDilute}{aw}{0.998200117351}
+\goldrow{diag}{naclDilute}{chargeImposed}{1}
+\goldrow{diag}{naclDilute}{chargeResidual}{-4.67876415971e-15}
+\goldrow{diag}{naclDilute}{gamma\_Cl}{0.821202924984}
+\goldrow{diag}{naclDilute}{gamma\_Na}{0.821202924984}
+\goldrow{diag}{naclDilute}{m\_Cl}{0.0499999985858}
+\goldrow{diag}{naclDilute}{m\_Na}{0.05}
+\goldrow{diag}{naclDilute}{pH}{7.00291524636}
+\end{tutgolden}
+
+\clearpage
 \tutentry{davies01\_band\_edge}{tutorials/props/electrolyte/davies01\_band\_edge}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -7719,6 +7745,49 @@ The SAME kernel then carries three more fluids whose records are generated from 
 \goldrow{diag}{liquid300}{T}{300}
 \goldrow{diag}{liquid300}{checkValues}{81}
 \goldmore{166}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refEoS02\_water\_saturation\_phases}{tutorials/props/thermo/refEoS02\_water\_saturation\_phases}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{liquid450}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{vapour450}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water on the saturation line at 450 K from IAPWS-95: the liquid and the vapour state at the same T and p on declared branches, with the Gibbs energy g and the fugacity coefficient phi of each phase: equal in the two phases -- the equilibrium criterion on engine numbers.}
+\begin{tutnarrative}
+the two phases of water on the saturation line at 450 K, each as its own state of IAPWS-95.
+
+refEoS01 finds the saturation state by the Maxwell criterion (`saturation`). Here the saturation pressure it found (932 203.563628 Pa at 450 K) is GIVEN as an ordinary (T, p) state twice, once on the declared liquid branch and once on the declared vapour branch. At that one (T, p) the equation of state has two stable roots, the liquid and the vapour, and each state publishes its specific Gibbs energy g and its fugacity coefficient phi:
+
+g\_liquid = g\_vapour and phi\_liquid = phi\_vapour,
+
+to the digits of the saturation solve: equal chemical potential in the two phases is what "on the saturation line" means. refEoS01 and its golden are not touched; this case only reads the same equation through two states.
+
+\end{tutnarrative}
+\tutreadme{Water at 450 K from the reference equation IAPWS-95, at the saturation pressure of 932 203.563628 Pa that refEoS01\_iapws95\_verification solves by the Maxwell criterion. The pressure is given here as an ordinary (T, p) state, twice: branch liquid; and branch vapour;. The equation of state has two roots at that (T, p), and each state publishes its density, enthalpy, entropy, Gibbs energy g and fugacity coefficient phi.}
+\tutreadme{The golden: the liquid is 890.34 kg/m3 and the vapour 4.812 kg/m3, the enthalpy of vaporisation is the difference of their enthalpies; and the two phases share}
+\tutreadme{$\ast$ g = -199 734.7 J/kg in the liquid and -199 734.7 J/kg in the vapour; $\ast$ phi = 0.93939 in the liquid and 0.93939 in the vapour.}
+\tutreadme{The saturation line is where the chemical potential of a pure substance is the same in both phases (g equal), equivalently where its fugacity is: phi p is equal, and since p is equal, phi is equal. Here that is read on engine numbers, not asserted: g agrees to 13 digits and phi to 12 (the difference is the tolerance of the saturation solve, not physics). The states also show the sizes: the density differs by a factor of 185, the enthalpy by 2.03 MJ/kg and the entropy by 4.5 kJ/(kg K), while g does not move.}
+\tutreadme{$\ast$ IAPWS-95 is a reference equation, valid 251 K to 1273 K, up to 1000 MPa; 450 K is well inside, and the run raises no advisory. $\ast$ g is on the equation's own datum (the IAPWS convention: zero internal energy and entropy of the liquid at the triple point); a difference of g is meaningful, its absolute value is not comparable with the formation-datum Gibbs energy of the thermodynamic package. $\ast$ phi is the ratio f/p of the pure fluid, from the same equation.}
+\tutreadme{refEoS01\_iapws95\_verification and its golden are not edited by this case.}
+\begin{tutgolden}
+\goldrow{diag}{liquid450}{T}{450}
+\goldrow{diag}{liquid450}{checkValues}{81}
+\goldrow{diag}{liquid450}{checksReproduced}{81}
+\goldrow{diag}{liquid450}{cp}{4392.72623929}
+\goldrow{diag}{liquid450}{cv}{3407.67749764}
+\goldrow{diag}{liquid450}{g}{-199734.716086}
+\goldrow{diag}{liquid450}{h}{749161.585012}
+\goldrow{diag}{liquid450}{nRoots}{2}
+\goldrow{diag}{liquid450}{p}{932203.563628}
+\goldrow{diag}{liquid450}{phi}{0.939388980131}
+\goldrow{diag}{liquid450}{rho}{890.341249762}
+\goldrow{diag}{liquid450}{s}{2108.65844688}
+\goldrow{diag}{liquid450}{u}{748114.566733}
+\goldrow{diag}{liquid450}{w}{1400.3716679}
+\goldmore{16}
 \end{tutgolden}
 
 \clearpage

@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*----------------------------------*\
+  0/feed -- the state of stream 'feed' at t = 0: ONE file per stream.
+  The two feeds of tank01_two_feeds summed: the converged outlet of tank01
+  (ethanol 0.6, water 1.4 kmol/h; T 322.55 K).  The Signal FeedEthanol drives
+  its ethanol flow at t = 600 s.
+\*-----------------------------------------------------------------------------*/
+
+componentMolarFlows
+{
+    ethanol    1.6666667e-4 kmol/s;
+    water      3.8888889e-4 kmol/s;
+}
+
+T               322.550745 K;
+P               101325 Pa;
