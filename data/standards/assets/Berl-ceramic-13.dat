@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -----------------------*\
+  PACKING: Berl saddle, ceramic, 13 mm (1/2 in), a RANDOM (dumped) packing
+
+  WHAT THIS RECORD IS.  The nominal geometry and the constants the sources
+  PRINT for one random packing, for a column's `packing { record
+  Berl-ceramic-13; ... }` (kind packing, read by
+  src/unitOperations/distillation/PackingRecord.cpp; Theory Guide
+  sec:packing-record, sec:packing-anchor).  It is the packing of Onda et al.'s
+  Table 1 (1/2-in Berl saddles) and the size class of the 12.7 mm ceramic
+  Berl saddles of Tontiwachwuthikul's column.
+
+  EVERY VALUE, AND WHERE IT WAS READ (primary read 2026-12-15 on the page
+  image): Billet & Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2a,
+  p. 501 (PDF p. 4), row "Berl saddle", "Ceramic", size 13:
+  a 545.0 m2/m3, void fraction 0.650, C_h 0.833, C_L 1.364, C_V 0.232.
+  The same row of Billet & Schultes, Chem. Eng. Technol. 16 (1993) 1-9,
+  Table 2a gives a 545.0, eps 0.650, C_L 1.364, C_V 0.232.
+
+  MISSING, ON PURPOSE.  The row has NO C_S, C_Fl and C_P,0 (the loading
+  point, the flooding point and the dry pressure drop): the table leaves
+  them blank for both Berl saddle rows, and the 1993 paper and Billet's book
+  (VCH 1995) print none either.  They are not typed.  `model BilletSchultes;`
+  and `model Onda;` (whose hydraulics are Billet-Schultes') therefore refuse
+  this record by naming CS, CFl and CP0; what the record serves is the
+  comparison of its printed mass-transfer constants and the Onda block in
+  bin/curate/check_packing_anchor.py.
+
+  Onda block: nominalSize 0.0127 m (the 1/2-in of Onda et al. 1968, Table 1,
+  p. 57); criticalSurfaceTension 0.061 N/m, ceramic, Bravo & Fair 1982
+  (the 1968 paper names sigma_c and does not tabulate it).
+
+  IN-SAMPLE for Billet-Schultes (their own fit, p. 498).
+\*-----------------------------------------------------------------*/
+
+name              Berl-ceramic-13;
+kind              packing;
+arrangement       random;
+
+specificArea      545.0;          // m2/m3 (Table 2a)
+voidFraction      0.650;          // (Table 2a)
+
+correlations
+{
+    BilletSchultes
+    {
+        Ch   0.833;     // hydraulic area, holdup (Table 2a)
+        CL   1.364;     // liquid film
+        CV   0.232;     // gas film
+        // CS, CFl, CP0: not printed for this packing (see above)
+    }
+    Onda
+    {
+        nominalSize             0.0127;    // m, 1/2 in (Onda et al. 1968, Table 1)
+        criticalSurfaceTension  0.061;     // N/m, ceramic: Bravo & Fair 1982
+    }
+}
+
+provenance
+{
+    source  "R. Billet, M. Schultes, Prediction of mass transfer columns with dumped and arranged packings: updated summary of the calculation method of Billet and Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2a, p. 501, row Berl saddle Ceramic 13 mm";
+    specificArea  { origin literature; method "Table 2a (p. 501), a"; }
+    voidFraction  { origin literature; method "Table 2a (p. 501), eps"; }
+    BilletSchultes { origin literature; method "Table 2a (p. 501), columns C_h, C_L, C_V of the row; C_S, C_Fl, C_P,0 are blank in the table and absent here"; }
+    Onda { origin literature; method "nominal size: Onda, Takeuchi and Okumoto, J. Chem. Eng. Japan 1 (1968) 56, Table 1, p. 57 (1/2-in Berl saddles); critical surface tension of ceramic: Bravo and Fair, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 162, p. 163"; }
+}
