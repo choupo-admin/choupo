@@ -69,7 +69,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "the logarithm of the constant at 25 degrees C and the enthalpy of reaction taken from the PHREEQC "
       + "database; the profile of the case carries \\(\\mathrm{H_2S(aq)}\\) and \\(\\mathrm{HS^-}\\) and no "
       + "\\(\\mathrm{S^{2-}}\\) column.  The constant at the stage temperature follows from the record by "
-      + "van't Hoff's relation with a constant enthalpy of reaction (SpeciationSolver.cpp).  Every stream of "
+      + "{@vant-hoff-equation|van't Hoff}'s relation with a constant enthalpy of reaction (SpeciationSolver.cpp).  Every stream of "
       + "a package that declares speciation carries both descriptions: the apparent components (state of the "
       + "flowsheet) and a speciation block, tied by the declared bridge of each component, the master-species "
       + "totals being \\(m = A\\,n\\).  The engine stops on a component without a declared bridge and names "
@@ -95,11 +95,15 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Speciation equations and electroneutrality",
+    defines: [
+      { id: "speciation", name: "Speciation",
+        terms: ["speciation"] },
+    ],
     body: "At every point where the engine needs a liquid composition (a flash, a stage, a report) the "
       + "speciation is the solution of a small nonlinear system: one mass-action law per curated reaction, one "
       + "mole balance per master species, and, where the pH is solved and not given, the electroneutrality "
-      + "condition as one more equation.  The engine (SpeciationSolver.cpp) solves the system by Newton's method.  "
-      + "The equilibrium constants are evaluated at the temperature of the point, by van't Hoff's relation on "
+      + "condition as one more equation.  The engine (SpeciationSolver.cpp) solves the system by {@newton-method|Newton's method}.  "
+      + "The {@equilibrium-constant|equilibrium constants} are evaluated at the temperature of the point, by van't Hoff's relation on "
       + "the enthalpy of reaction of each record, or by the analytic form of the PHREEQC database where a "
       + "record carries one, and the run announces which.  The activity coefficients are those of the "
       + "model declared by the case, Davies in this case.  A reaction whose master species are absent from the "
@@ -121,15 +125,15 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "K-values of a reactive stage",
-    body: "The MESH equations of a column need one thermodynamic quantity per stage and component, the K-value, "
+    body: "The MESH equations of a column need one thermodynamic quantity per stage and component, the {@k-value|K-value}, "
       + "and the engine obtains it through a single entry point (ThermoPackage.cpp, stageK).  For a molecular "
       + "package the call returns the ordinary K.  For a package with reactive equilibrium it solves the "
       + "equilibrium of the stage at its own temperature, pressure and overall composition, and returns an "
       + "effective K of every apparent component: the ratio of apparent vapour to apparent liquid mole fraction "
       + "where the trial state is two-phase, and the equilibrium partial pressure over the speciated liquid "
-      + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its bubble "
-      + "point.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
-      + "stage, the unknowns of the column are the apparent components alone, and the dimension of the Jacobian "
+      + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its {@bubble-point|bubble "
+      + "point}.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
+      + "stage, the unknowns of the column are the apparent components alone, and the dimension of the {@jacobian|Jacobian} "
       + "does not depend on the chemistry declared; the cost is one reactive flash per stage per residual "
       + "evaluation, for which the case selects the simultaneous model (the legacy Newton, declared in the case "
       + "dictionary).  The vapour of the case is an ideal gas and its volatile components are the list "
@@ -178,7 +182,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
     body: "The chemistry under the column is held by two property cases that reproduce Edwards, Maurer, Newman "
       + "and Prausnitz, AIChE Journal 24(6):966-976 (1978), Table 7 for the system NH3-CO2-water and Table 8 "
       + "for NH3-H2S-water (tutorials/props/electrolyte/edwards02_table7_vle and edwards03_table8_vle), with the "
-      + "paper's truncated Pitzer expansion and its own parameters, compared with the values the paper's model "
+      + "paper's truncated {@pitzer-equations|Pitzer} expansion and its own parameters, compared with the values the paper's model "
       + "predicts; the measurements of the paper are quoted there as context.  The bands are sized to the "
       + "residual measured between the two and not chosen to pass.  That is a verification of a transcription "
       + "of a published model against that model's own predictions, and not a validation against measured "

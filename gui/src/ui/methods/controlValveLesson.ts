@@ -186,7 +186,7 @@ export const CV_STEPS: readonly LessonStep[] = [
       + "swept over thirteen feed flows and solved in the browser.  The engine's pump accepts exactly "
       + "one of three specifications (shaft power, outlet pressure, pressure rise) or a tested curve; "
       + "this case gives the shaft power, so the rise is the hydraulic power over the volumetric flow "
-      + "and falls as the flow grows.  The engine's pipe takes its friction factor from the Churchill "
+      + "and falls as the flow grows.  The engine's pipe takes its {@friction-factor|friction factor} from the Churchill "
       + "correlation, sums the declared resistance coefficients of its fittings, and adds the static "
       + "head of its rise; friction and fittings are both multiples of the velocity head.  The valve "
       + "of this chapter is placed in that line by the page: at each flow it takes what the pump "
@@ -328,7 +328,7 @@ Q &= C\,\sqrt{\Delta P_v}\\
       + "figure draws the installed curve over the inherent one for one trim; the marked opening is "
       + "the one below which the installed flow exceeds the inherent curve by more than a tenth.  "
       + "Neither assumption holds exactly for the engine's line: its friction factor varies with the "
-      + "Reynolds number, and its constant-power pump gives a larger rise at smaller flow.  The "
+      + "{@reynolds-number|Reynolds number}, and its constant-power pump gives a larger rise at smaller flow.  The "
       + "second example of this section measures both departures on the run.",
     formula: String.raw`\begin{gathered}q = \frac{f(x)}{\sqrt{a + (1-a)\,f(x)^2}}\\ \Delta P_v(q) = P_t\,\big(1-(1-a)\,q^2\big)\end{gathered}`,
     where: [
@@ -424,7 +424,7 @@ Q &= C\,\sqrt{\Delta P_v}\\
       + "The liquid sizing procedure gives the choked drop from the inlet pressure, the vapour "
       + "pressure, the critical pressure and the valve's liquid pressure recovery factor "
       + "\\(F_L\\); without attached fittings it is the first two relations below.  A drop above it "
-      + "means flashing when the outlet pressure is below the vapour pressure and cavitation when "
+      + "means flashing when the outlet pressure is below the {@vapour-pressure|vapour pressure} and cavitation when "
       + "it is above.  The page evaluates the choked drop with the functions of the letdown "
       + "chapter, and takes its regime from them too.  That regime is a different test from the "
       + "sizing procedure's: it reports cavitation as soon as the single-phase vena-contracta "

@@ -97,7 +97,7 @@ describe("one-flux-many-units: registry", () => {
     expect(t.discipline).toBe("Separations & phase equilibria");
     expect(t.theory).toBe("sec:rateBasedSegment");
     expect(THEORY_ANCHOR).toBe(t.theory);
-    expect(t.origins).toEqual(["page", "reference", "assumption"]);
+    expect(t.origins).toEqual(["engine", "page", "reference", "assumption"]);
     expect(t.blurb.split(/\s+/).length).toBeLessThanOrEqual(12);
     expect(tree("docs/theoryGuide.tex")).toContain("\\label{sec:rateBasedSegment}");
     expect(tree("docs/eduToolsGuide.tex")).toContain("\\label{sec:edu-one-flux-many-units}");
@@ -422,6 +422,16 @@ describe("one-flux-many-units: the lesson", () => {
         "const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;",
         "profile_.columns[\"HOG\"].push_back(HOGk);",
       ],
+      "src/unitOperations/separation/packed/LinearReactiveFilm.cpp": [
+        "r.Ha    = std::sqrt(in.kprime * in.D_A) / in.kL;",
+        "r.J0       = in.kL * (r.a * r.CI - r.b * in.Cb);",
+        "r.Jdelta   = in.kL * (r.b * r.CI - r.a * in.Cb);",
+        "r.consumed = in.kL * r.aMinusB * (r.CI + in.Cb);",
+        "c.a       = u / std::tanh(u);", "c.b       = u / std::sinh(u);",
+      ],
+      "src/propertyOps/ReactiveFilmBench.cpp": [
+        "diag_[\"J_delta\"]    = r.Jdelta;", "Cb,Ha,a,b,aMinusB,E_zeroBulk,J0,J_delta,CI",
+      ],
       "src/thermo/henrysLaw/HenrysLaw.cpp": [
         "H_ref_   = d->lookupScalar(\"H_ref\",   Dims::pressure);",
         "return H_ref_ * std::exp(dHdiss_ / constant::R * (1.0/T - 1.0/T_ref_));",
@@ -486,7 +496,7 @@ describe("one-flux-many-units: the lesson", () => {
       "Two-film model of the interfacial flux", "Film coefficients and their driving forces",
       "Diffusion through a stagnant component", "Henry's law constants", "Overall coefficients",
       "Overall coefficient on a curved equilibrium line", "Reaction in the liquid film",
-      "Flux laws of the engine's unit operations",
+      "The reacting film with a finite bulk concentration", "Flux laws of the engine's unit operations",
     ]);
     //  the key of every heading is its whole title
     for (const s of OFMU_STEPS) expect(chapterSlug(s.title).length).toBeLessThan(80);
@@ -576,9 +586,9 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   });
 
   it("the engine's beta is k a times the segment's volume over V_ref, and the limit mode is linearised (MT-04)", () => {
-    expect(body(8)).toContain("made dimensionless by V_ref");
+    expect(body(9)).toContain("made dimensionless by V_ref");
     expect(body(5)).toContain("linearised about the bulk liquid");
-    expect(body(8)).toContain("only its limit mode linearises the interface about the bulk liquid");
+    expect(body(9)).toContain("only its limit mode linearises the interface about the bulk liquid");
     const src = tree("src/unitOperations/distillation/RateBasedSegment.cpp").split("\n");
     //  line 596 sits inside the `if (!limitMode)` branch; 601 is the other branch
     expect(src.slice(594, 598).join("\n")).toContain("if (!limitMode)");
@@ -611,7 +621,7 @@ describe("one-flux-many-units: the page", () => {
     expect(html).not.toContain("data-waits-for-prediction");
     const sections = [...html.matchAll(/data-handbook-section="([^"]+)"/g)].map((m) => m[1]);
     expect(sections).toEqual(["two-film", "film-coefficients", "stagnant-component", "henry", "overall", "curved-line",
-      "film-reaction", "engine-units"]);
+      "film-reaction", "film-reaction-bulk", "engine-units"]);
     for (const s of OFMU_STEPS) expect(html).toContain(s.title.replace(/'/g, "&#x27;"));
     //  the figure stands before its own text, right after the opening paragraph
     const fig = html.indexOf("the two films on the x-y diagram");
@@ -641,7 +651,7 @@ describe("one-flux-many-units: the page", () => {
       "two-film-model-of-the-interfacial-flux", "film-coefficients-and-their-driving-forces",
       "diffusion-through-a-stagnant-component", "henry-s-law-constants", "overall-coefficients",
       "overall-coefficient-on-a-curved-equilibrium-line", "reaction-in-the-liquid-film",
-      "flux-laws-of-the-engine-s-unit-operations",
+      "the-reacting-film-with-a-finite-bulk-concentration", "flux-laws-of-the-engine-s-unit-operations",
     ]);
   });
 });

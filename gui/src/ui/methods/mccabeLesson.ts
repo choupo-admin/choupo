@@ -81,13 +81,13 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
     body: "\\(x\\) is the mole fraction of the more volatile component in the liquid and "
       + "\\(y\\) its mole fraction in the vapour.  The equilibrium curve \\(y^*(x)\\) at a fixed "
       + "pressure \\(P\\) is the composition of the vapour in equilibrium with a liquid of "
-      + "composition \\(x\\) at its bubble point; the temperature varies along the curve, from "
+      + "composition \\(x\\) at its {@bubble-point|bubble point}; the temperature varies along the curve, from "
       + "the boiling point of the less volatile component at \\(x = 0\\) to that of the more "
       + "volatile at \\(x = 1\\).  The curve is computed by the engine: one choupoProps run "
       + "sweeps \\(x\\) from 0 to 1 in the set number of points and solves a bubble point at "
       + "each (property y_eq, BubblePoint::compute called from "
       + "src/propertyOps/PropertyEvaluator.cpp), with the activity model and the vapour "
-      + "equation of state of the controls.  Across a liquid-liquid gap the engine returns the "
+      + "{@equation-of-state|equation of state} of the controls.  Across a liquid-liquid gap the engine returns the "
       + "one vapour composition of the heteroazeotrope.  The construction reads the curve by "
       + "linear interpolation between the engine's points (yStar and its inverse xForY in "
       + "gui/src/case/mccabeThiele.ts), so the number of points is the resolution of every "
@@ -98,7 +98,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       { sym: "y", means: "mole fraction of the same component in the vapour" },
       { sym: "y^*", means: "vapour mole fraction in equilibrium with a liquid of composition x "
         + "at its bubble point at the pressure of the diagram" },
-      { sym: "\\alpha", means: "relative volatility, the ratio of the K-values (y/x) of the "
+      { sym: "\\alpha", means: "{@relative-volatility|relative volatility}, the ratio of the {@k-value|K-values} (y/x) of the "
         + "more volatile and the less volatile component" },
     ],
     note: "The textbook curve of constant relative volatility is the second expression.  The "
@@ -130,7 +130,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Rectifying and stripping operating lines",
-    body: "An operating line relates the compositions of the two streams that pass each other "
+    body: "An {@operating-line|operating line} relates the compositions of the two streams that pass each other "
       + "between adjacent stages: the liquid leaving stage \\(n\\) and the vapour rising to it "
       + "from stage \\(n+1\\), stages counted from the top.  The section above the feed is the "
       + "rectifying section and the section below it the stripping section; the feed changes "
@@ -218,7 +218,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
           + "(cmoFeedQuality in src/unitOperations/distillation/DistillationColumn.cpp): "
           + "the feed's enthalpy at its own pressure, and the enthalpies of the feed "
           + "composition as saturated liquid at its bubble point and as saturated vapour at "
-          + "its dew point, both at the column pressure.  A two-phase feed keeps its liquid "
+          + "its {@dew-point|dew point}, both at the column pressure.  A two-phase feed keeps its liquid "
           + "fraction.",
         eq: String.raw`q = \frac{H_{V,\mathrm{sat}} - H_F}{H_{V,\mathrm{sat}} - H_{L,\mathrm{sat}}}`},
     ],
@@ -297,7 +297,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "from \\(x_D\\) to \\(x_B\\) is the minimum number of stages \\(N_\\mathrm{min}\\).  The "
       + "page obtains it by stepping on the engine's curve (minimumStages in "
       + "gui/src/case/mccabeThiele.ts) and reports the whole number of steps.  Where the "
-      + "relative volatility is constant the steps sum to the Fenske equation below, which "
+      + "relative volatility is constant the steps sum to the {@fenske-equation|Fenske} equation below, which "
       + "gives a fractional value.",
     formula: String.raw`N_\mathrm{min} = \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\,\dfrac{1-x_B}{x_B}\right]}{\ln\alpha}`,
     where: [
@@ -316,7 +316,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     title: "Minimum reflux and the pinch",
     body: "As \\(R\\) is reduced the rectifying line rotates about \\((x_D, x_D)\\) towards the "
       + "equilibrium curve.  At the minimum reflux ratio \\(R_\\mathrm{min}\\) an operating "
-      + "line touches the curve at a point called the pinch: the steps shorten without limit "
+      + "line touches the curve at a point called the {@composition-pinch|pinch}: the steps shorten without limit "
       + "as they approach it and the number of stages is infinite.  On a curve with no "
       + "inflection the pinch is the point \\((x_p, y_p)\\) where the q-line meets the curve, "
       + "and the slope of the line from \\((x_D, x_D)\\) to it gives the relation below.  On a "
@@ -389,7 +389,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
   {
     n: 11,
     title: "Azeotropes",
-    body: "At an azeotrope the equilibrium curve meets the diagonal: \\(y^* = x\\), a vapour of "
+    body: "At an {@azeotrope|azeotrope} the equilibrium curve meets the diagonal: \\(y^* = x\\), a vapour of "
       + "the composition of its liquid.  A step between the curve and an operating line has "
       + "zero length there, at any reflux ratio, so a column fed on one side of the azeotrope "
       + "delivers products on that side only.  This is a property of the equilibrium at the "
@@ -399,9 +399,9 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "alone and reports the stage count as infinite.  With both products on one side of the "
       + "azeotrope the construction proceeds as usual.",
     note: "The azeotrope appears only if the activity model of the controls represents the "
-      + "pair.  NRTL and Wilson need a fitted pair from the catalogue; where the catalogue "
+      + "pair.  {@nrtl|NRTL} and Wilson need a fitted pair from the catalogue; where the catalogue "
       + "holds none the engine's curve is the ideal one, and the diagram says so above the "
-      + "diagram.  UNIFAC predicts the pair from the groups of the components.  The usual "
+      + "diagram.  {@unifac|UNIFAC} predicts the pair from the groups of the components.  The usual "
       + "process answers are another pressure, which moves the azeotrope, an entrainer, or "
       + "another separation.",
   },

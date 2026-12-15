@@ -654,7 +654,11 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
       + "the plateau it started on, and MADS ends on 13 stages, where 14 is cheaper, for most seeds (the table under "
       + "the MADS plot counts them); where a method ends depends on the start." },
   { id: "multiplier", title: "Local meaning of a multiplier",
-    body: "The shadow price is the slope of the optimal cost against the limit at the optimum found, for a small "
+    defines: [
+      { id: "lagrange-multiplier", name: "Lagrange multiplier",
+        terms: ["Lagrange multiplier", "Lagrange multipliers", "KKT multiplier", "KKT multipliers"] },
+    ],
+    body: "The Lagrange multiplier, the shadow price, is the slope of the optimal cost against the limit at the optimum found, for a small "
       + "move: when the limit moves a lot, the active set or the curvature changes and the price with it.  It is "
       + "meaningful only at an answer that converged." },
   { id: "parallel-record", title: "The parallel timings are one recorded laptop",

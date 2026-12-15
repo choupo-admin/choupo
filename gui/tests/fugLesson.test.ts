@@ -38,12 +38,13 @@ import {
   FUG_FORMER_TITLES, FUG_LIMITS, FUG_OPENING, FUG_QUIZ, FUG_STEPS,
 } from "../src/ui/methods/fugLesson.js";
 import { chapterSlug } from "../src/ui/methods/chapters.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
 const read = (rel: string): string =>
   readFileSync(new URL(`../../${rel}`, import.meta.url), "utf-8");
 const SRC = read("gui/src/ui/methods/FugShortcutTool.tsx");
 const ENGINE = read("src/unitOperations/distillation/ShortcutColumn.cpp");
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 
 const step = (n: number) => {
   const st = FUG_STEPS.find((s) => s.n === n);

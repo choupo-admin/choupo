@@ -121,7 +121,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "rotary dryer and a belt dryer, 1 to 6 h in a batch tray dryer, and Towler gives 3 to 12 h "
       + "for the cycle of a double-cone vacuum dryer (his Table 10.7 prints it '3.12 h'); van 't Land gives 10 to 20 h for a 1 cm layer of "
       + "a simple material in a freeze dryer (p.236).  While the surface is wet the solid sits "
-      + "at the wet-bulb temperature of the gas, below the gas's dry-bulb temperature (defined in "
+      + "at the {@wet-bulb-temperature|wet-bulb temperature} of the gas, below the gas's dry-bulb temperature (defined in "
       + "the chapter on psychrometrics), and only in the falling-rate period "
       + "(defined in the chapter on the drying curve) "
       + "does it approach the gas's dry-bulb temperature (Mujumdar p.21-22), a fact the book asks "
@@ -264,7 +264,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       { sym: "A", means: "The whole gas-solid contact area of the dryer.", unit: "m2" },
       { sym: "R", means: "The drying flux: water leaving the solid per unit contact area.",
         unit: "kg/(m2 s)" },
-      { sym: "k_Y", means: "The gas-film mass-transfer coefficient: flux per unit of humidity "
+      { sym: "k_Y", means: "The gas-film {@mass-transfer-coefficient|mass-transfer coefficient}: flux per unit of humidity "
         + "difference.", unit: "kg/(m2 s)" },
       { sym: "Y", means: "The humidity of the gas at the place considered, kg of water per kg "
         + "of dry gas.", unit: "kg/kg" },
@@ -293,7 +293,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "leaves at nearly the same temperature in all three arrangements, and the heat-sensitivity "
       + "argument of the paragraph Choice of arrangement is carried by the gas temperature along "
       + "the dryer, not by the solid's.  The unit's other hypotheses, each announced in the run: a "
-      + "Lewis number of 1 in the wet-bulb equation, one gas-film coefficient over the whole "
+      + "{@lewis-number|Lewis number} of 1 in the wet-bulb equation, one gas-film coefficient over the whole "
       + "area, no axial mixing, an adiabatic shell, no re-wetting (a solid below the local "
       + "equilibrium moisture stops drying and does not sorb back) and bound moisture priced as "
       + "liquid water, with no heat of sorption.",
@@ -413,7 +413,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "centrifuge and filter cakes; powder, granule, fragile crystal, pellet, fibre; "
       + "formed solids), which is finer than the five feed forms of the tree.  His Table 1.5 "
       + "(p.27) gives, for a very rough sizing, the volumetric coefficient ha of the "
-      + "convection dryers in kcal/(h degC m3), the log-mean temperature difference and the "
+      + "convection dryers in kcal/(h degC m3), the {@log-mean-difference|log-mean temperature difference} and the "
       + "inlet gas temperature, co-current against counter-current for the rotary, spray and "
       + "tunnel dryers, and U and t_k - t_m for the drum and the agitated contact dryers.  "
       + "Towler's Table 10.7 (printed p.571) lists some twenty specific dryers with whether "

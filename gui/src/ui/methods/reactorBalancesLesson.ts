@@ -161,7 +161,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "once to the outlet concentration: for a rate that falls as the reactant is consumed, the tank "
       + "works at the lowest rate of the whole conversion range, and it needs the largest volume of the "
       + "three ideal reactors.  The ratio of the volume to the volumetric flow of the feed is the space "
-      + "time \\(\\tau\\); its product with a first-order rate constant is the Damköhler number.",
+      + "time \\(\\tau\\); its product with a first-order rate constant is the {@damkohler-number|Damköhler number}.",
     formula: String.raw`V = \frac{F_{A0}\,X}{(-r_A)_\mathrm{out}}`,
     derivation: [
       { step: "The balance of the first section at steady state with a uniform rate.",
@@ -209,7 +209,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "levenspiel",
       toolLabel: "Reactor sizing: the Levenspiel plot",
-      stepTitle: "Design equations",
+      stepTitle: "Reactor volume as an area",
       body: "The chapter Sizing draws the two design equations on one plot of the reciprocal rate against "
         + "conversion: the area under the curve is the volume of the tube, the rectangle that of the tank.",
     },
@@ -281,7 +281,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     body: "Three shipped cases of the engine carry one liquid reaction, the esterification of acetic acid "
       + "with ethanol to ethyl acetate and water, through a stirred tank and a tube of the same volume, "
       + "at the same feed and temperature, and then through the same tube without heat exchange.  The "
-      + "rate law of the cases is first order in ethanol with an illustrative Arrhenius constant; it is a "
+      + "rate law of the cases is first order in ethanol with an illustrative {@arrhenius-law|Arrhenius} constant; it is a "
       + "test reaction and not a fitted esterification rate.  The first two tables are the isothermal "
       + "runs.  The engine reports the conversion, the rate constant, the space time and the duty; the "
       + "page reads the molar flow of each species from the feed and outlet streams and closes the mole "

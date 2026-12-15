@@ -195,7 +195,7 @@ def evaluate(root):
     texts = {}
     for rel in ls.lesson_files(root):
         with open(os.path.join(root, rel), encoding="utf-8", errors="replace") as f:
-            texts[rel] = f.read()
+            texts[rel] = ls.strip_concept_marks(f.read())
 
     registered = set()
     for ent in TYPED:

@@ -55,7 +55,7 @@ export const SIMPLICITY_OPENING =
   + "\\(f=\\Phi(\\mathrm{Re},\\varepsilon/D)\\) is still an arbitrary function.  The simple "
   + "forms of engineering correlations arise elsewhere: from asymptotic regimes in which a "
   + "group drops out or enters as a power (\\(f=64/\\mathrm{Re}\\) in laminar flow, a "
-  + "friction factor independent of \\(\\mathrm{Re}\\) in a fully rough pipe), from the "
+  + "{@friction-factor|friction factor} independent of \\(\\mathrm{Re}\\) in a fully rough pipe), from the "
   + "separation of time scales in which a fast variable follows a slow one, and from the "
   + "narrow range and the generous tolerance over which a correlation is fitted.  The curves "
   + "below are the friction-factor correlations the engine evaluates for a pipe.  They stand "
@@ -66,6 +66,9 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Number of dimensionless groups: the Pi theorem",
+    defines: [
+      { id: "pi-theorem", name: "Pi theorem", terms: ["Pi theorem", "Buckingham"] },
+    ],
     body: "A problem depends on a list of variables: for the pressure drop in a "
       + "straight pipe, the pressure gradient, the density, the viscosity, the mean "
       + "velocity, the diameter and the wall roughness.  The dimensions of each are "
@@ -119,8 +122,8 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "rational arithmetic, so an exponent is 2 and never 1.9999999999999998; the "
       + "denominators are cleared so that no group has a fractional power, and the "
       + "dimensions of every group are checked to sum to zero.  With density, velocity "
-      + "and diameter as the core, the pipe gives the friction factor's group (without "
-      + "its conventional 2), the inverse of the Reynolds number and the relative "
+      + "and diameter as the core, the pipe gives the {@friction-factor|friction factor}'s group (without "
+      + "its conventional 2), the inverse of the {@reynolds-number|Reynolds number} and the relative "
       + "roughness.  For convection in a pipe, the core of conductivity, density, "
       + "viscosity and diameter gives the Nusselt, Reynolds and Prandtl numbers.",
     formula: String.raw`A\,k = 0, \qquad \Pi = \prod_j x_j^{\,k_j}`,
@@ -152,11 +155,11 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "the Darcy friction factor is a convention that makes \\(f\\) a pressure drop per "
       + "dynamic head per diameter of pipe, and a group multiplied by a constant is "
       + "still a group.  For convection, exchanging viscosity for velocity in the core "
-      + "gives the Peclet number \\(\\mathrm{Re}\\,\\mathrm{Pr}\\) in place of Pr; "
-      + "density, heat capacity, velocity and conductivity give the Stanton number "
+      + "gives the {@peclet-number|Peclet number} \\(\\mathrm{Re}\\,\\mathrm{Pr}\\) in place of Pr; "
+      + "density, heat capacity, velocity and conductivity give the {@stanton-number|Stanton number} "
       + "\\(\\mathrm{Nu}/(\\mathrm{Re}\\,\\mathrm{Pr})\\) in place of Nu; and the core of "
       + "conductivity, viscosity, heat capacity and diameter is refused, because the "
-      + "Prandtl number can be built from those four alone, so their columns are "
+      + "{@prandtl-number|Prandtl number} can be built from those four alone, so their columns are "
       + "dependent.",
     formula: String.raw`\Pi_1' = \Pi_1\,\Pi_2^{\,m}, \qquad f = \frac{(\Delta p/L)\,D}{\rho u^2/2}, \qquad \mathrm{Re} = \frac{\rho u D}{\mu}`,
     where: [
@@ -380,7 +383,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "are set, point by point, by the slow outer flow.  Balancing inertia against "
       + "viscosity across the layer gives its thickness; balancing convection against "
       + "conduction in the thinner thermal layer inside it, for Prandtl numbers of "
-      + "order one and above, gives \\(\\mathrm{Pr}^{1/3}\\); and the Nusselt number is "
+      + "order one and above, gives \\(\\mathrm{Pr}^{1/3}\\); and the {@nusselt-number|Nusselt number} is "
       + "the length over the thermal-layer thickness.  The exponent 1/2 is exact.  The "
       + "1/3 is the exponent of the large-Pr limit, the regime this scaling argument "
       + "describes; at Pr of order one the similarity solution of the layer equations "
@@ -406,10 +409,10 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Pr}", means: "the Prandtl number, c_p mu/k", unit: "-" },
       { sym: "\\mathrm{Nu}", means: "the Nusselt number of a pipe, h D/k", unit: "-" },
       { sym: "U", means: "the outer-flow velocity", unit: "m/s" },
-      { sym: "\\nu", means: "the kinematic viscosity, mu/rho", unit: "m²/s" },
+      { sym: "\\nu", means: "the {@kinematic-viscosity|kinematic viscosity}, mu/rho", unit: "m²/s" },
       { sym: "\\delta", means: "the velocity boundary-layer thickness", unit: "m" },
       { sym: "\\delta_T", means: "the thermal boundary-layer thickness", unit: "m" },
-      { sym: "\\alpha", means: "the thermal diffusivity, k/(rho c_p)", unit: "m²/s" },
+      { sym: "\\alpha", means: "the {@thermal-diffusivity|thermal diffusivity}, k/(rho c_p)", unit: "m²/s" },
     ],
     derivation: [
       { step: "Inertia against viscosity across a layer of thickness delta:",

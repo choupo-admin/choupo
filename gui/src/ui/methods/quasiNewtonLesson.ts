@@ -173,7 +173,7 @@ export const QN_STEPS: readonly LessonStep[] = [
     body: "A walker in thick fog who wants the lowest point of a valley can feel the shape of the ground by walking it: "
       + "the slope at one look, the slope again a step further, and the change of slope over the distance walked.  "
       + "Nothing is bought; the steps taken anyway are the measurements.  After steps in several directions the walker "
-      + "has a fair picture of the whole valley.  That is a quasi-Newton method: it does not compute the curvature, it "
+      + "has a fair picture of the whole valley.  That is a quasi-{@newton-method|Newton method}: it does not compute the curvature, it "
       + "learns it from the steps already taken.  The chapter follows the walker from one variable to many, states the "
       + "two rules by which the picture is updated, works one example by hand, and then reads what the engine does.",
   },

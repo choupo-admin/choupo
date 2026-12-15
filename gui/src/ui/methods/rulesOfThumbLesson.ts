@@ -250,7 +250,7 @@ export const RT_LIMITS: readonly LessonLimit[] = [
     id: "approximate-rules",
     title: "Approximate character of a heuristic",
     body: "A heuristic is stated as a range for conceptual design and for teaching.  Its validity is the "
-      + "premise of its reason; a case outside the premise (a feed with an azeotrope, a pressure level beyond "
+      + "premise of its reason; a case outside the premise (a feed with an {@azeotrope|azeotrope}, a pressure level beyond "
       + "the rule's) is passed to simulation.  The guide's opening disclaimer states that values are unvalidated "
       + "for any specific service.",
   },

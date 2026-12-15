@@ -136,6 +136,10 @@ export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The first-order lag of a stirred tank",
+    defines: [
+      { id: "time-constant", name: "Time constant",
+        terms: ["time constant", "time constants"] },
+    ],
     body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
       + "measures, and its lag follows from the engine's own balance.  The unit integrates "
       + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "

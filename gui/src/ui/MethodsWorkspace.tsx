@@ -126,6 +126,7 @@ import {
 } from "@mantine/core";
 import { IconBook, IconSearch } from "@tabler/icons-react";
 import { ChapterIndex } from "./methods/ChapterIndex.js";
+import { ReturnLine } from "./methods/ConceptLink.js";
 import { OriginLegend, OriginWordsProvider } from "./methods/origin.js";
 import { originWordsMode } from "./methods/originKinds.js";
 import { EngineCaveats } from "./methods/EngineCaveats.js";
@@ -353,6 +354,9 @@ const OverpressureTool = lazy(() =>
 const StackDispersionTool = lazy(() =>
   import("./methods/StackDispersionTool.js")
     .then((m) => ({ default: m.StackDispersionTool })));
+const ElectrolyteSideBySideTool = lazy(() =>
+  import("./methods/ElectrolyteSideBySideTool.js")
+    .then((m) => ({ default: m.ElectrolyteSideBySideTool })));
 const ElectrolyteTemperatureTool = lazy(() =>
   import("./methods/ElectrolyteTemperatureTool.js")
     .then((m) => ({ default: m.ElectrolyteTemperatureTool })));
@@ -503,6 +507,9 @@ const ThermoExperimentsTool = lazy(() =>
 const RankineCycleTool = lazy(() =>
   import("./methods/RankineCycleTool.js")
     .then((m) => ({ default: m.RankineCycleTool })));
+const DimensionlessGroupsTool = lazy(() =>
+  import("./methods/DimensionlessGroupsTool.js")
+    .then((m) => ({ default: m.DimensionlessGroupsTool })));
 const ThermodynamicSystemTool = lazy(() =>
   import("./methods/ThermodynamicSystemTool.js")
     .then((m) => ({ default: m.ThermodynamicSystemTool })));
@@ -631,6 +638,8 @@ export function MethodsWorkspace() {
             caption sits OUTSIDE that last child, which is the one control the
             other ten pages have always rested on (exposure.mjs: reach 1). */}
         <TeachesLine tool={active} pageRef={pageRef} />
+        {/* C719 S2: "Back to ..." while a concept link or a "continue to" has left a chapter. */}
+        <ReturnLine />
         {/* THE ORIGIN LEGEND (DEV.md 4c C112, points 15 and 18), drawn here
             once for every tool: which of the four origins this page's numbers
             have -- read from the tool's own registry entry -- and what each
@@ -755,6 +764,7 @@ export function MethodsWorkspace() {
               : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
               : tool === "electrolyte-parameter-sets" ? <ElectrolyteParameterSetsTool />
               : tool === "electrolyte-temperature" ? <ElectrolyteTemperatureTool />
+              : tool === "electrolyte-side-by-side" ? <ElectrolyteSideBySideTool />
               : tool === "batch-adsorption" ? <BatchAdsorptionTool />
               : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
               : tool === "chromatography" ? <ChromatographyTool />
@@ -794,6 +804,7 @@ export function MethodsWorkspace() {
               : tool === "reactor-balances" ? <ReactorBalancesTool />
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
               : tool === "rankine-cycle" ? <RankineCycleTool />
+              : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />

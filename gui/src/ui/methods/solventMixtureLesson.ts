@@ -239,7 +239,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
     title: "Phase check of the blend",
     body: "The mixture rule describes one liquid.  At every blend point the engine asks the activity model of the "
       + "case whether the solvent pair is stable as one liquid, through the tangent-plane test of Michelsen "
-      + "(1982), the test that the flash with automatic phase set also runs.  A smallest tangent-plane distance "
+      + "(1982), the test that the flash with automatic phase set also runs.  A smallest {@tangent-plane-distance|tangent-plane distance} "
       + "below the tolerance of −1e-3 means a second liquid.  The word of the point is then one of three.  "
       + "Homogeneous: one liquid, and the rule applies with its assumptions.  Two-phase: a second liquid, and the "
       + "engine declines to represent the pair as one solvent at that point; no averaged triple, distance or RED is "
@@ -252,7 +252,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
       { sym: "y", means: "a trial composition the test probes, y = Y / sum of Y", unit: "-" },
       { sym: "Y", means: "the trial as a vector of unnormalised mole numbers, the variable tm is minimised over", unit: "-" },
       { sym: "Y_i", means: "the unnormalised mole number of the trial, component i", unit: "-" },
-      { sym: "\\gamma_i(y)", means: "the activity coefficient of component i at the trial composition y, the term that lets a non-ideal liquid fail the test", unit: "-" },
+      { sym: "\\gamma_i(y)", means: "the {@activity-coefficient|activity coefficient} of component i at the trial composition y, the term that lets a non-ideal liquid fail the test", unit: "-" },
       { sym: "h_i", means: "the logarithm of the activity of component i at the composition of the blend, the reference from which the plane is drawn", unit: "-" },
       { sym: "\\mathrm{tm}_{\\min}", means: "the smallest tangent-plane distance found over the probes", unit: "-" },
     ],
@@ -315,7 +315,7 @@ export const SOLVENT_LIMITS: readonly LessonLimit[] = [
     id: "phase-check-is-the-model",
     title: "Activity model of the phase check",
     body: "Homogeneous or two-phase is the statement of the activity model of the case about the pair, through "
-      + "the tangent-plane test.  UNIFAC predicts from groups and no parameter of the witnesses was fitted to "
+      + "the tangent-plane test.  {@unifac|UNIFAC} predicts from groups and no parameter of the witnesses was fitted to "
       + "these pairs; an ideal liquid cannot decide, and the word notVerified marks the point.",
   },
   {

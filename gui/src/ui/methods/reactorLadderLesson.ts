@@ -90,7 +90,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       + "two parts, the reaction at the outlet temperature and the sensible heating of the feed to it.  The model "
       + "serves a first mass balance, and any case where \\(X\\) is known from a running plant.  A declared "
       + "\\(X\\) above the equilibrium conversion of the same feed, temperature and pressure is accepted and runs "
-      + "to exit 0; the unit holds no equilibrium constant to compare it with.  Example 1 compares the declared "
+      + "to exit 0; the unit holds no {@equilibrium-constant|equilibrium constant} to compare it with.  Example 1 compares the declared "
       + "conversion with the equilibrium reactor's published conversion.",
     formula: String.raw`\xi = \frac{X\,n_{\mathrm{CO},0}}{-\nu_{\mathrm{CO}}}
 \qquad n_i = n_{i,0} + \nu_i\,\xi`,
@@ -110,15 +110,15 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     body: "The equilibrium reactor is given the same reaction and no conversion.  It computes the equilibrium "
       + "constant from the standard Gibbs energies of the species as ideal gases at the reactor temperature "
       + "(Reaction::equilibrium, from the formation data of the catalogue), with the standard pressure "
-      + "\\(P_0 = 1\\) bar, and solves for the extents at which the reaction quotient equals \\(K\\).  The Newton "
-      + "iteration is carried on the logarithm of the amounts, and its iteration count is published.  For an "
-      + "ideal-gas package the quotient is \\(\\prod_i (y_i P/P_0)^{\\nu_i}\\); for a real-gas package the fugacity "
+      + "\\(P_0 = 1\\) bar, and solves for the extents at which the reaction quotient equals \\(K\\).  The {@newton-method|Newton "
+      + "iteration} is carried on the logarithm of the amounts, and its iteration count is published.  For an "
+      + "ideal-gas package the quotient is \\(\\prod_i (y_i P/P_0)^{\\nu_i}\\); for a real-gas package the {@fugacity|fugacity} "
       + "coefficients of the outlet composition enter the quotient as well, which the textbook ideal-gas form "
       + "omits.  The conversion published by the unit is the extent divided by the extent at which the first "
       + "reactant is exhausted, \\(\\xi/\\xi_{\\max}\\).  For the shift \\(\\Delta\\nu = 0\\), so the pressure "
       + "factor of the quotient is 1 and \\(K\\) is the same on a pressure, a concentration and a mole-fraction "
       + "basis.  On an equimolar feed the whole solution reduces to one line, given in the derivation.  \\(K\\) "
-      + "falls with temperature because the shift is exothermic, by the van 't Hoff relation "
+      + "falls with temperature because the shift is exothermic, by the {@vant-hoff-equation|van 't Hoff} relation "
       + "\\(\\mathrm{d}\\ln K/\\mathrm{d}T = \\Delta H/(R T^2)\\).  The model contains no rate and no volume: "
       + "it states the conversion that no reactor can exceed at these conditions, however large.",
     formula: String.raw`K(T) = \exp\!\left(-\frac{\Delta G^\circ(T)}{R\,T}\right) = \prod_i \left(\frac{y_i\,P}{P_0}\right)^{\nu_i}
@@ -221,11 +221,11 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     title: "Plug-flow reactor",
     body: "The plug-flow reactor integrates the rate along the bed volume.  The single-reaction path of the engine "
       + "(PFR.cpp, solve) holds the temperature and the pressure of the feed along the bed, takes the forward rate "
-      + "from the orders declared in the reaction and an Arrhenius constant, and marches the molar flows of the "
+      + "from the orders declared in the reaction and an {@arrhenius-law|Arrhenius} constant, and marches the molar flows of the "
       + "species with a fourth-order Runge-Kutta method in a fixed number of equal volume steps.  A concentration "
       + "is a molar flow divided by the local volumetric flow.  For a vapour feed the local volumetric flow is "
       + "recomputed at every stage from the outlet composition of that stage and the vapour density of the case's "
-      + "equation of state, \\(Q = F_t \\bar{M}/\\rho_v\\); a liquid feed keeps its feed flow.  The textbook "
+      + "{@equation-of-state|equation of state}, \\(Q = F_t \\bar{M}/\\rho_v\\); a liquid feed keeps its feed flow.  The textbook "
       + "ideal-gas form instead fixes the flow from the expansion factor of the reaction; for the shift, "
       + "\\(\\Delta\\nu = 0\\), the two agree.  The reverse term is built from the equilibrium constant of the "
       + "equilibrium reactor, \\(k_r = k_f/K_c\\), where \\(K_c = K_p\\,(P_0/R T)^{\\Delta\\nu}\\) is the ideal-gas "

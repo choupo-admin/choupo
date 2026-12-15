@@ -100,7 +100,7 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
       + "in the colour of each tray: its equilibrium moisture content \\(X_\\mathrm{eq}\\), reported by the "
       + "engine.  Dashed grey line: the critical moisture \\(X_c\\) declared by the case, above which the "
       + "surface of the solid is wet.  The two gases have the same temperature and pressure and the same "
-      + "gas-film coefficient; they differ in humidity ratio \\(Y\\), in kg of water vapour per kg of dry "
+      + "gas-{@mass-transfer-coefficient|film coefficient}; they differ in humidity ratio \\(Y\\), in kg of water vapour per kg of dry "
       + "carrier gas.  The humidity ratio of gas A is fixed; that of gas B is the control of the figure, and "
       + "both runs are repeated when it is moved.  Each curve has a straight part, down to \\(X_c\\), and a "
       + "tail that approaches its own dotted line.",
@@ -111,7 +111,7 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Equilibrium moisture content and the sorption isotherm",
-    body: "A hygroscopic solid holds moisture whose vapour pressure is lower than that of the pure liquid "
+    body: "A hygroscopic solid holds moisture whose {@vapour-pressure|vapour pressure} is lower than that of the pure liquid "
       + "at the same temperature; the ratio of the two is the water activity of the moisture in the solid, "
       + "and it rises with the moisture content.  In a gas in which the vapour has the partial pressure "
       + "\\(p_v\\), the solid loses moisture while its vapour pressure exceeds \\(p_v\\) and takes moisture "
@@ -194,7 +194,7 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
         unit: "dimensionless" },
       { sym: "t", means: "Time.", unit: "s" },
       { sym: "t_c", means: "Time at which the solid reaches the critical moisture.", unit: "s" },
-      { sym: "\\tau", means: "Time constant of the falling-rate period for n = 1.", unit: "s" },
+      { sym: "\\tau", means: "{@time-constant|Time constant} of the falling-rate period for n = 1.", unit: "s" },
       { sym: "m_s", means: "Mass of dry solid on the tray.", unit: "kg" },
       { sym: "A", means: "Exposed area of the tray.", unit: "m2" },
     ],
@@ -206,8 +206,8 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
       + "free liquid surface.  The gas in contact with it is saturated at the surface temperature, and "
       + "the flux is the gas-film coefficient \\(k_Y\\) multiplied by the difference between that "
       + "saturation humidity and the humidity ratio of the bulk gas.  The engine takes the surface "
-      + "temperature as the wet-bulb temperature \\(T_\\mathrm{wb}\\) of the declared gas and finds it by "
-      + "bisection on the adiabatic-saturation balance below, with the Lewis number taken as 1, the "
+      + "temperature as the {@wet-bulb-temperature|wet-bulb temperature} \\(T_\\mathrm{wb}\\) of the declared gas and finds it by "
+      + "bisection on the adiabatic-saturation balance below, with the {@lewis-number|Lewis number} taken as 1, the "
       + "humid heat evaluated at the gas temperature and at the humidity ratio of the entering gas, and "
       + "the latent heat at \\(T_\\mathrm{wb}\\).  The general wet-bulb relation is a balance of rates in "
       + "which the ratio \\(h_c/k_Y\\) of the heat- and mass-transfer coefficients stands in the place of "

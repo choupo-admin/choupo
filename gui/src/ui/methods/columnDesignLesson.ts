@@ -69,9 +69,9 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
       + "heavy key, the other. The overall and the light-key balances fix the amount of "
       + "each product: feed, distillate and bottoms lie on one straight line in composition, "
       + "and the amounts follow the lever rule. Whether the two products are reachable is a "
-      + "property of the mixture. For two components the only barrier is an azeotrope, a "
+      + "property of the mixture. For two components the only barrier is an {@azeotrope|azeotrope}, a "
       + "composition at which the equilibrium vapour has the composition of the liquid "
-      + "(relative volatility of one), so a further stage changes nothing: at fixed pressure "
+      + "({@relative-volatility|relative volatility} of one), so a further stage changes nothing: at fixed pressure "
       + "the distillate of a minimum-boiling azeotropic pair is bounded by the azeotrope for "
       + "any number of stages and any reflux. A zeotropic pair is free of that bound, and "
       + "every purity is reachable at a price in stages and reflux. The figure draws the "
@@ -117,12 +117,12 @@ F\,z &= D\,x_D + B\,x_B\\
       + "rate D) and two are specified (the light key in the distillate, the heavy key in "
       + "the bottoms), so the engine's designSpec, the outer driver that adjusts declared "
       + "variables until named results reach their targets, solves two equations in two "
-      + "unknowns by a Newton iteration around the whole column, once per N "
+      + "unknowns by a {@newton-method|Newton iteration} around the whole column, once per N "
       + "(DesignSpec.cpp). The purities it matches are the column's own published x_D_LK "
       + "and x_B_HK (DistillationColumn.cpp). Every point of the curve is therefore on "
       + "specification, and moving along it trades stages against reflux and nothing else. "
       + "The curve has two asymptotes. With very many stages the reflux falls to the "
-      + "minimum reflux R_min, at which a pinch forms: a zone where the composition stops "
+      + "minimum reflux R_min, at which a {@composition-pinch|pinch} forms: a zone where the composition stops "
       + "changing from stage to stage, so added stages give nothing. With a very large "
       + "reflux the stage count falls to the minimum number of stages N_min, the column at "
       + "total reflux, which makes a vanishing product. The column of the record is the "
@@ -162,13 +162,13 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
     n: 3,
     title: "Minimum reflux and minimum stages by the shortcut",
     body: "Three classical relations give the two limits and the curve between them in "
-      + "closed form. Fenske's equation gives N_min at total reflux from the split of the "
+      + "closed form. {@fenske-equation|Fenske}'s equation gives N_min at total reflux from the split of the "
       + "two keys; Underwood's two equations give R_min, the first solved for a root "
       + "between the volatilities of the keys and the second evaluated at that root; "
       + "Gilliland's correlation, in Molokanov's algebraic form, gives N at a reflux above "
       + "the minimum. The engine's shortcut column evaluates all three with one set of "
-      + "relative volatilities, the ratios of the K-values to the heavy key's, computed "
-      + "once at the bubble point of the feed (ShortcutColumn.cpp). Textbooks commonly take "
+      + "relative volatilities, the ratios of the {@k-value|K-values} to the heavy key's, computed "
+      + "once at the {@bubble-point|bubble point} of the feed (ShortcutColumn.cpp). Textbooks commonly take "
       + "the geometric mean of the volatilities at the top and at the bottom in Fenske's "
       + "equation; the engine uses the feed value throughout and says so in its run. On the "
       + "ideal benzene/toluene pair, whose volatility changes little down the column, the "
@@ -266,7 +266,7 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       { sym: "A_\\mathrm{r}", means: "Heat-transfer area of the reboiler.", unit: "m2" },
       { sym: "Q_\\mathrm{c}", means: "Condenser duty the column publishes.", unit: "W" },
       { sym: "Q_\\mathrm{r}", means: "Reboiler duty the column publishes.", unit: "W" },
-      { sym: "U_\\mathrm{c}", means: "Overall heat-transfer coefficient of the condenser, "
+      { sym: "U_\\mathrm{c}", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient} of the condenser, "
           + "declared in the case.", unit: "W/(m2 K)" },
       { sym: "U_\\mathrm{r}", means: "Overall heat-transfer coefficient of the reboiler, "
           + "declared in the case.", unit: "W/(m2 K)" },
@@ -583,7 +583,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
     id: "cost-model",
     title: "Cost model",
     body: "Capital is the engine's Turton total-module cost of the equipment the "
-      + "hydraulics sized, with the exchanger areas from declared U and LMTD; the "
+      + "hydraulics sized, with the exchanger areas from declared U and {@log-mean-difference|LMTD}; the "
       + "capital charge, the heat price and the operating hours are assumptions "
       + "stated where they are used. The trays are equilibrium trays. The cost in euros "
       + "is a study estimate.",

@@ -110,11 +110,15 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
   {
     n: 2,
     title: "Relative volatility",
+    defines: [
+      { id: "relative-volatility", name: "Relative volatility",
+        terms: ["relative volatility"] },
+    ],
     body: "The relative volatility of component i is the ratio of its equilibrium ratio "
       + "\\(K_i = y_i/x_i\\) to that of the heavy key, so the heavy key has "
       + "\\(\\alpha = 1\\) and every lighter component a larger value.  The engine computes "
-      + "the bubble point of the feed composition at the column pressure, with the "
-      + "thermodynamic models the case declares, takes the K-values of every component at "
+      + "the {@bubble-point|bubble point} of the feed composition at the column pressure, with the "
+      + "thermodynamic models the case declares, takes the {@k-value|K-values} of every component at "
       + "that temperature and composition, and holds the resulting \\(\\alpha_i\\) constant "
       + "in Fenske, Underwood and Kirkbride.  The run publishes \\(\\alpha_\\mathrm{LK}\\) "
       + "and the temperature at which it was evaluated.  The feed temperature the case "
@@ -146,17 +150,21 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
         + "bottom (bottoms) temperature", unit: "dimensionless" },
     ],
     note: "A constant \\(\\alpha_\\mathrm{LK}\\) stays on one side of 1 at every composition.  "
-      + "At an azeotrope the relative volatility equals 1, so an azeotropic pair of keys lies "
+      + "At an {@azeotrope|azeotrope} the relative volatility equals 1, so an azeotropic pair of keys lies "
       + "outside the method: the engine returns a stage count for the constant value it "
       + "evaluated at the feed, and records every shortcut run as a declared approximation.",
   },
   {
     n: 3,
     title: "Minimum number of stages: the Fenske equation",
+    defines: [
+      { id: "fenske-equation", name: "Fenske equation",
+        terms: ["Fenske"] },
+    ],
     body: "At total reflux the operating lines coincide with the diagonal, the composition of "
       + "the vapour rising from a stage equals that of the liquid descending to it, and each "
       + "equilibrium stage multiplies the ratio of the two key mole fractions by "
-      + "\\(\\alpha_\\mathrm{LK}\\).  The product of the two key ratios between distillate "
+      + "\\(\\alpha_\\mathrm{LK}\\).  In the Fenske equation the product of the two key ratios between distillate "
       + "and bottoms is the separation factor \\(S\\), and the number of stages that gives it "
       + "is \\(N_\\mathrm{min}\\).  The engine evaluates \\(S\\) from the two recoveries, "
       + "which is the same quantity as the mole-fraction form a handbook prints, because the "
@@ -211,6 +219,10 @@ d_i &= F z_i\,\frac{d_i/b_i}{1 + d_i/b_i} &\qquad b_i &= F z_i - d_i
   {
     n: 5,
     title: "Minimum reflux ratio: the Underwood equations",
+    defines: [
+      { id: "composition-pinch", name: "Composition pinch",
+        terms: ["pinch"] },
+    ],
     body: "As the reflux ratio is reduced a pinch forms, a zone of the column in which "
       + "successive stages have the same composition, and the number of stages required "
       + "grows without bound; the reflux ratio at which this occurs is \\(R_\\mathrm{min}\\).  "
@@ -331,8 +343,8 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
       + "of the enthalpy balance over the column, with the feed at its declared state.  "
       + "Where the distillate contains a component whose critical temperature is below the "
       + "distillate's bubble point, a liquid distillate is unphysical; the engine then "
-      + "reports a partial condenser, the distillate leaving as saturated vapour at its dew "
-      + "point and the condenser duty being that of the reflux \\(R D\\) alone, and "
+      + "reports a partial condenser, the distillate leaving as saturated vapour at its {@dew-point|dew "
+      + "point} and the condenser duty being that of the reflux \\(R D\\) alone, and "
       + "announces the change in the run's report.",
     formula: String.raw`\begin{aligned}
 Q_\mathrm{C} &= -(R + 1)\,D\,\lambda_D\\[6pt]

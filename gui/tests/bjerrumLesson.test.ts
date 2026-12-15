@@ -38,6 +38,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
+
 import {
   BJERRUM_SPECIES, BJERRUM_SWEEP_T, BJERRUM_WITNESS, bjerrumOverrides, crossover, readBjerrum,
   type BjerrumPoint,
@@ -57,7 +59,7 @@ const M = join(__dirname, "..", "src", "ui", "methods");
 const TOOL = readFileSync(join(M, "BjerrumTool.tsx"), "utf8");
 const LESSON = readFileSync(join(M, "bjerrumLesson.ts"), "utf8");
 const BENCH = readFileSync(join(M, "bjerrumBench.ts"), "utf8");
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 
 /** The golden of the case, one diagnostics record per operation, as the engine's own keys. */
 function golden(): { name: string; diagnostics: Record<string, number> }[] {

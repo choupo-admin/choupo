@@ -151,9 +151,118 @@ export function texParses(source: string): boolean {
 export interface InlinePiece {
   readonly math: boolean;
   readonly s: string;
+  /** C719: the id of the concept this text mentions, when the piece is the
+   *  shown text of a `{@id|text}` mark (never set on a math piece). */
+  readonly concept?: string;
+}
+
+/** C719: a concept mark `{@hatta-number|Hatta number}` in lesson prose.  The
+ *  id is kebab-case; `{@id}` without a shown text is accepted by the parser
+ *  but refused by the checks until a screen can resolve the concept's name. */
+const CONCEPT_MARK = /\{@([a-z0-9]+(?:-[a-z0-9]+)*)(?:\|([^{}|]*))?\}/g;
+
+/** The sentence the reader sees: every concept mark replaced by its shown
+ *  text.  ONE function for the Find index and the text gates (the Python
+ *  twin is `strip_concept_marks` in bin/curate/lesson_scan.py). */
+export function stripConceptMarks(text: string): string {
+  return text.replace(CONCEPT_MARK, (_m, id: string, shown?: string) =>
+    shown ?? id.replace(/-/g, " "));
+}
+
+/** The concept marks of a string, in order. */
+export function conceptMarksOf(text: string): { id: string; shown: string | null }[] {
+  return [...text.matchAll(CONCEPT_MARK)].map((m) => ({ id: m[1]!, shown: m[2] ?? null }));
+}
+
+function splitConcepts(piece: InlinePiece, out: InlinePiece[]): void {
+  let i = 0;
+  for (const m of piece.s.matchAll(CONCEPT_MARK)) {
+    const at = m.index ?? 0;
+    if (at > i) out.push({ math: false, s: piece.s.slice(i, at) });
+    out.push({ math: false, s: m[2] ?? "", concept: m[1]! });
+    i = at + m[0].length;
+  }
+  if (i < piece.s.length || i === 0) out.push(i === 0 ? piece : { math: false, s: piece.s.slice(i) });
+}
+
+/** Abbreviations whose full stop does not end a sentence. */
+const NOT_A_STOP = /(?:^|[\s(])(?:e\.g|i\.e|cf|vs|etc|approx|ca|Fig|Figs|Eq|Eqs|Sec|No|Ref|Refs|et al|al)$/;
+
+/** C719 S5: the FIRST SENTENCE of a lesson body, for the card of a concept.
+ *  Taken from the text the lesson prints, never written apart: concept marks
+ *  show as their text, a full stop inside `\( \)` does not end it, a stop after
+ *  an abbreviation or a single capital does not end it, and a sentence longer
+ *  than `max` characters is cut at a word boundary OUTSIDE any formula and
+ *  closed with an ellipsis, so the string always holds balanced math.
+ *  Pure; "" for an empty body. */
+export function firstSentenceOf(body: string, max = 320): string {
+  const text = stripConceptMarks(body).replace(/\s+/g, " ").trim();
+  let out = "";
+  let cut = -1;                       // last word boundary outside math within max
+  let i = 0;
+  while (i < text.length) {
+    if (text.startsWith("\\(", i)) {
+      const close = text.indexOf("\\)", i + 2);
+      const end = close < 0 ? text.length : close + 2;
+      out += text.slice(i, end);
+      i = end;
+      continue;
+    }
+    const ch = text[i]!;
+    out += ch;
+    i += 1;
+    if (ch === " " && out.length <= max) cut = out.length - 1;
+    if (/[.!?]/.test(ch) && (i >= text.length || text[i] === " ")
+      && !NOT_A_STOP.test(out.slice(0, -1))) {
+      break;
+    }
+  }
+  const sentence = out.trim();
+  if (sentence.length <= max) return sentence;
+  return cut > 0 ? `${out.slice(0, cut).trim()}\u2026` : sentence;
+}
+
+/** C719 S5: the sentence of a home section that DEFINES its concept: the
+ *  first sentence of `body` that names one of `words` (the concept's name or
+ *  terms; case, hyphens and accents ignored), cut as `firstSentenceOf` cuts.
+ *  A section often opens with its setting and names the concept in its second
+ *  or third sentence; the card then quotes that one.  "" when no sentence
+ *  names the concept: the card shows none rather than a sentence about
+ *  something else.  Pure. */
+export function definingSentenceOf(body: string, words: readonly string[], max = 320): string {
+  const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[-\u2010-\u2015]/g, " ");
+  const keys = words.map((w) => fold(w).trim()).filter(Boolean);
+  const names = (t: string) => {
+    const f = fold(t);
+    return keys.some((k) => {
+      for (let at = f.indexOf(k); at >= 0; at = f.indexOf(k, at + 1)) {
+        const before = at === 0 ? "" : f[at - 1]!;
+        const after = f[at + k.length] ?? "";
+        if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after.replace(/s/, ""))) return true;
+      }
+      return false;
+    });
+  };
+  let rest = stripConceptMarks(body).replace(/\s+/g, " ").trim();
+  while (rest !== "") {
+    const whole = firstSentenceOf(rest, Number.POSITIVE_INFINITY);
+    if (whole === "") break;
+    if (names(whole)) return firstSentenceOf(whole, max);
+    rest = rest.slice(rest.indexOf(whole) + whole.length).trim();
+  }
+  return "";
 }
 
 export function splitInlineTex(text: string): InlinePiece[] {
+  const out: InlinePiece[] = [];
+  for (const p of splitMath(text)) {
+    if (p.math) out.push(p); else splitConcepts(p, out);
+  }
+  return out;
+}
+
+function splitMath(text: string): InlinePiece[] {
   const out: InlinePiece[] = [];
   let i = 0;
   while (i < text.length) {

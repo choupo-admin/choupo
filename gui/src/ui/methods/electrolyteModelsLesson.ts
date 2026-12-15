@@ -160,7 +160,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "who attribute it to Davies (1962); the engine uses 0.3. The engine "
       + "declares its band as I of about 0.5 mol/kg, with Davies (1962) as "
       + "the source. Davies gives no expression for the water: the "
-      + "speciation solver takes the water activity at \\(\\phi = 1\\) on "
+      + "{@speciation|speciation} solver takes the water activity at \\(\\phi = 1\\) on "
       + "the species it carries, so an osmotic coefficient computed from it "
       + "describes ion pairing, not the water.",
     formula: String.raw`\ln\gamma_i = -\ln(10)\,A\,z_i^2\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right), \qquad \log_{10}\gamma_\pm = -A\,\lvert z_+ z_-\rvert\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
@@ -175,6 +175,10 @@ export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Pitzer equations",
+    defines: [
+      { id: "pitzer-equations", name: "Pitzer equations",
+        terms: ["Pitzer"] },
+    ],
     body: "Pitzer writes the excess Gibbs energy as the Debye-Hückel term in an "
       + "extended form plus a virial expansion in the molality. For one salt "
       + "the activity coefficient contains the extended limit \\(f^\\gamma\\), a "
@@ -212,14 +216,14 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "from fGamma and bGammaSingleSalt of src/thermo/electrolyte/PitzerForm.H; the "
       + "parameters are read from data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat. "
       + "Of the catalogue's 177 Pitzer pair records, 15 carry a temperature dependence; "
-      + "the other 162 hold parameters at 25 °C only (the Temperature limit below).",
+      + "the other 162 hold parameters at 25 °C only (the chapter \"Temperature\" of this section).",
   },
   {
     n: 4,
     title: "eNRTL",
     body: "eNRTL treats the water and the ion pair as species with interaction "
       + "energies between them: a Pitzer-Debye-Hückel long-range term plus an "
-      + "NRTL local-composition term for each ion, averaged like the limit "
+      + "{@nrtl|NRTL} local-composition term for each ion, averaged like the limit "
       + "in step 1, on the mole-fraction scale. The local term holds two "
       + "interaction parameters between water and the salt, "
       + "\\(\\tau_{m,ca}\\) and \\(\\tau_{ca,m}\\), at a non-randomness of "
@@ -318,7 +322,9 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "(pitzerHMW); a single salt in water calls for Davies where the ionic "
       + "strength stays below about 0.1 mol/kg and for Pitzer above it. The "
       + "threshold is the deviation of Davies on the measured tables, shown "
-      + "beside the selection.",
+      + "beside the selection. How far two models disagree on a given solution, "
+      + "and where that disagreement is an honest error bar, is the last chapter "
+      + "of this section, \"Two models side by side\".",
     note: "In the engine: the declarations are activityModel edwardsPitzer, eNRTL, "
       + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter on "
       + "salt mixtures, the acid-gas route in the sour-water chapter.",
@@ -344,18 +350,12 @@ export const EM_LIMITS: readonly LessonLimit[] = [
   {
     id: "25C",
     title: "Temperature",
-    body: "The tables, the runs and the comparison on this page are at 298.15 K. "
-      + "Away from 25 °C the models are not equally prepared. Of the "
-      + "catalogue's 177 Pitzer pair records, 15 carry a temperature "
-      + "dependence (slopes of beta and Cphi in T, or a series in temperature, "
-      + "each record naming the range of its source); the other 162 hold their "
-      + "parameters at 25 °C only. The single-salt eNRTL scales its two "
-      + "energies as tau(25 °C) x 298.15/T and nothing else, which is the "
-      + "engine's own simplification and not the form of Chen and Evans "
-      + "(1986, eq 45). Bromley's B carries a temperature function and is "
-      + "held to measured activity coefficients of KCl at 40, 60 and 80 °C "
-      + "(case bromley_kcl_temperature_anchor, a 6 % band); the eNRTL and the "
-      + "25 °C Pitzer pairs are not tested here away from 25 °C.",
+    body: "The tables, the runs and the comparison on this page are at 298.15 K, "
+      + "and nothing here says how a model behaves away from it. Where a "
+      + "temperature dependence comes from, which records carry one, and what "
+      + "happens outside it, is the question of the chapter \"Temperature\" "
+      + "of this section, with the counts of the catalogue and a model held "
+      + "to measured KCl at 40, 60 and 80 °C.",
   },
   {
     id: "in-sample",
