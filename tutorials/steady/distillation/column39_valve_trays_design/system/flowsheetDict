@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column39_valve_trays_design  --  column09's column on MOVING VALVE trays,
+  in DESIGN mode, and what the change does to the tower and to its price.
+
+  Same feed, same MESH solution and same 80 % flood target as column09
+  (tray_hydraulics).  Only the tray changes: 39 mm moving valves (Klein's
+  valve hydraulics, Perry 9th ed. p. 14-42; Fair's flood with the valve
+  orifices as the hole area) instead of a 5 mm sieve deck.  `diameter` is
+  omitted, so the block DESIGNS the tower: D = 1.222 m<!--golden: kpi column39 diameter-->, equal to
+  the sieve tower's by construction (Fair's flood does not see the tray type
+  and the hole-area fraction, 0.10, is the same), with 75<!--golden: kpi column39 valvesPerTray--> valves of 39 mm
+  on each tray (the count is DERIVED: hole area over one orifice).  The
+  widest tray is stage 7 at 80.0 %<!--golden: kpi column39 floodApproach_max *100--> of flood.
+
+  What moves is what the tray is made of.  The tray stack is priced on Turton
+  et al., Table A.1 p. 851, row "Valve" (K1 3.3322, K2 0.4838, K3 0.3434,
+  0.70-10.50 m2): Cp 61 980 EUR, C_BM 81 422 EUR, C_TM 96 078 EUR, against
+  the sieve stack's Cp 28 355 EUR (column09): a ratio of 2.19 for the same
+  tower.  The sheet design/column39/trays says `valveTrays`.
+
+  What the valve pass reads: the aeration factor (Klein's beta) is DECLARED,
+  0.6, the UPPER curve of Perry Fig. 14-38b (p. 14-43) at F_va of about 1.15
+  ft/s (lb/ft3)^0.5 -- a chart read, not a measurement.  The valve thickness
+  (1.88 mm, 14 gauge), three legs and carbon steel are hypotheses of this
+  case.  WEEPING IS NOT CHECKED: there is no valve weep correlation; the run
+  says so and reports only how many trays sit below the closed balance point
+  (0 here; all 14 trays run with the valves fully open).
+
+  What the design does NOT guarantee: D comes from entrainment flooding
+  alone.  At that diameter the run reports a downcomer backup of up to
+  308.2 mm<!--golden: kpi column39 downcomerBackup_max_mm--> against its limit of 275 mm on 7<!--golden: kpi column39 downcomerFloodStages--> trays, and a column
+  pressure drop of 18.28 kPa<!--golden: kpi column39 dP_column_kPa--> (the sieve tower: 12.59 kPa).  The valve tray's wet
+  head h_t = h_d + beta (h_w + h_ow) is larger than the sieve deck's and the
+  downcomer backs up with it: the two towers have the same diameter and not
+  the same margin.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column39;
+        type        distillationColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+
+            hydraulics
+            {
+                trayType               valve;    // moving valves (Perry 14-11 .. 14-43), not a sieve deck
+                // diameter            1.2;      // uncomment -> RATING mode
+                traySpacing            0.50;     // m -- the ONE home of the spacing (sizing reads it)
+                weirHeight             0.050;    // m
+                holeDiameter           0.039;    // m -- the valve orifice in the deck (39 mm)
+                holeAreaFraction       0.10;     // A_orifices / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                floodFraction          0.80;     // design target
+                valveThickness         0.00188;  // m, t_u: 14 gauge (a hypothesis; dry head scales with it)
+                deckThickness          0.002;    // m
+                valveLegs              threeLegs; // R_vw, Perry Table 14-11
+                valveMaterial          carbonSteel;
+                aerationFactor         0.6;      // Klein beta, Perry Fig. 14-38b UPPER curve (p. 14-43), F_va ~1.15 ft/s (lb/ft3)^0.5
+                //  No K2: the weep point is NOT CHECKED here (the run says so).
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);
