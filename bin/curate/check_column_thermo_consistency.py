@@ -329,6 +329,11 @@ def check_column(case, name, block, d, info, log=""):
                              block, re.S))
     murphree = re.search(r"\bmurphreeEfficiency\s+([0-9.eE+-]+)\s*;", block)
     murphree = murphree is not None and float(murphree.group(1)) != 1.0
+    #  C734 S3: a COMPUTED tray efficiency (`efficiency { ... }`, the AIChE
+    #  E_MV per tray inside the full MESH) is a Murphree efficiency too: the
+    #  published y is not the equilibrium vapour of the published x.
+    if re.search(r"(?<![\w.])efficiency\s*\{", block):
+        murphree = True
     xD = y[0]
     #  TWO LIQUIDS ON A STAGE (C538 P3): a column with `liquidPhases two;`
     #  publishes beta (the lever fraction of liquid II, 0 where the stage is
