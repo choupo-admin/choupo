@@ -428,7 +428,7 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
       + "supplies the corresponding carrier as a named inlet stream of the run "
       + "(KPIs carrier_fabricated_mol, carrier_makeup_rel).  The balance of the "
       + "page is consistent with that model; a measured curve at this concentration "
-      + "must be integrated on molar flows.  The engine's flowModel ergun removes "
+      + "must be integrated on molar flows.  The engine's flowModel {@ergun-equation|ergun} removes "
       + "the assumption.",
   },
   {

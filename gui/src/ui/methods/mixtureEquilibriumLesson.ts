@@ -95,6 +95,8 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "fugacity", name: "Fugacity",
         terms: ["fugacity", "fugacities"] },
+      { id: "poynting-factor", name: "Poynting factor",
+        terms: ["Poynting factor", "Poynting correction", "Poynting"] },
     ],
     body: "In the vapour the fugacity is \\(y_i\\,\\varphi_i^{\\mathrm{V}}\\,P\\), with \\(\\varphi_i^{\\mathrm{V}}\\) "
       + "the fugacity coefficient of the component in the vapour mixture, from an {@equation-of-state|equation of state}.  The liquid "

@@ -256,12 +256,13 @@ export const CURRICULUM_TREE: TreeNode =
       line: "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
       accent: "Heat transfer & energy",
       children: [
-        { toWrite: "local-balance", title: "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions" },
+        { toWrite: "local-balance", title: "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions (flux laws; nu and alpha are defined in dimensionless-groups)" },
         {
           id: "modelling", title: "Dimensional analysis and scales",
           intro: "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
-          entry: "correlation-simplicity",
+          entry: "dimensionless-groups",
           children: [
+            { tool: "dimensionless-groups", label: "Dimensionless groups", why: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined." },
             { tool: "correlation-simplicity", label: "Dimensional analysis", why: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple." },
             { tool: "fast-and-slow", label: "Time scales", why: "Reduced models from fast and slow variables, with error and window." },
           ],

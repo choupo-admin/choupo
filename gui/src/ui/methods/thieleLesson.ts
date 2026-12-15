@@ -46,6 +46,10 @@ export const THIELE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Thiele modulus",
+    defines: [
+      { id: "thiele-modulus", name: "Thiele modulus",
+        terms: ["Thiele modulus", "Thiele moduli"], not: ["McCabe-Thiele"] },
+    ],
     body: "The reaction proceeds on the pore walls throughout the pellet, and the reactant reaches them by "
       + "diffusion in the pores.  The two processes have the characteristic rates \\(k\\) and "
       + "\\(D_\\mathrm{eff}/L^2\\), and the modulus is the square root of their ratio, so the pellet depends on "
@@ -184,6 +188,10 @@ export const THIELE_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Weisz modulus",
+    defines: [
+      { id: "weisz-modulus", name: "Weisz modulus",
+        terms: ["Weisz modulus", "Weisz-Prater"] },
+    ],
     body: "The Thiele modulus contains \\(k\\), the quantity an experiment sets out to establish.  The "
       + "Weisz-Prater criterion replaces \\(k\\) by the observed rate: \\(\\eta\\,\\phi^2\\) equals the observed "
       + "rate per unit pellet volume multiplied by \\(\\Lambda^2\\) and divided by \\(D_\\mathrm{eff}\\,c_s\\), "

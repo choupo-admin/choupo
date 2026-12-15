@@ -204,7 +204,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       + "formulation is \\(K_i = \\gamma_i P_i^{\\mathrm{sat}} \\varphi_i^{\\mathrm{sat}} "
       + "\\exp[v_i^{L}(P - P_i^{\\mathrm{sat}})/RT] / (\\varphi_i^{V} P)\\).  The case of this chapter declares an "
       + "ideal-gas vapour, and with that declaration the engine sets the saturation {@fugacity|fugacity} coefficient and "
-      + "the Poynting factor to 1 with the vapour fugacity coefficient (src/thermo/ThermoPackage.cpp), which "
+      + "the {@poynting-factor|Poynting factor} to 1 with the vapour fugacity coefficient (src/thermo/ThermoPackage.cpp), which "
       + "leaves the modified {@raoult-law|Raoult law} below.  The vapour pressures are the catalogue's correlations.",
     formula: String.raw`\sum_i K_i\,x_i = 1, \qquad K_i = \frac{\gamma_i(T, x)\,P_i^{\mathrm{sat}}(T)}{P}`,
     where: [

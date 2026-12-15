@@ -62,6 +62,7 @@ import {
   type FilmState, type FormId, type HenryForm, type ReactiveInput,
 } from "../../case/oneFluxManyUnits.js";
 import { Panel, Wide, XYPlot } from "./AdsorptionIsothermsTool.js";
+import { ReactiveFilmCard } from "./ReactiveFilmCard.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import {
@@ -626,7 +627,12 @@ export function OneFluxManyUnitsTool(): JSX.Element {
     section("overall", 5, bench(<OverallPanel />), bench(<WorkedExample n={3} />), bench(<WorkedExample n={4} />)),
     section("curved-line", 6, bench(<SlopeTable logScale={logScale} />)),
     section("film-reaction", 7, bench(<ReactionPanel />), bench(<WorkedExample n={5} />), bench(<WorkedExample n={6} />)),
-    section("engine-units", 8, bench(<EngineHomes />)),
+    section("film-reaction-bulk", 8, bench(
+      <Panel title="the reacting film at a finite bulk concentration" origin={["engine", "page", "assumption"]}
+        originNote="the table is a live run of the engine's props case reactiveFilm01_testB and the figures are its sweep file; the page's own steps are written under each mark; the control sets k′, the only input changed">
+        <ReactiveFilmCard />
+      </Panel>)),
+    section("engine-units", 9, bench(<EngineHomes />)),
   ];
   const doc: LessonDoc = {
     form: "handbook",

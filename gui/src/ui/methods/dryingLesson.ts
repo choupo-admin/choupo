@@ -192,7 +192,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
       + "therefore stays cool through this period, whatever the gas temperature.  The engine finds "
       + "\\(T_\\mathrm{wb}\\) from the first relation below by bisection between 273.65 K and \\(T\\), to "
       + "1e-7 K.  That relation is the adiabatic-saturation balance, which is the wet-bulb balance when "
-      + "the Lewis number of the pair is 1; the humid heat is evaluated at the gas temperature and the "
+      + "the {@lewis-number|Lewis number} of the pair is 1; the humid heat is evaluated at the gas temperature and the "
       + "latent heat at \\(T_\\mathrm{wb}\\).  The psychrometric wet bulb of the Psychrometrics chapter "
       + "multiplies the right-hand side by \\(\\mathrm{Le}^{2/3}\\); the two coincide closely for water "
       + "in air and differ for other pairs.  The saturation humidity is Dalton's relation on the "
@@ -271,7 +271,7 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
       + "case of this chapter declares the power law with \\(n = 1\\), a hypothetical teaching curve, "
       + "so that the control \"drying-curve exponent\" has a number to move.  The curve is a property "
       + "of the material's internal transport, so it does not change with the gas.  With \\(n = 1\\) the "
-      + "free moisture content decays exponentially with the time constant \\(\\tau\\) and never "
+      + "free moisture content decays exponentially with the {@time-constant|time constant} \\(\\tau\\) and never "
       + "reaches \\(X_\\mathrm{eq}\\); with \\(n < 1\\) it reaches \\(X_\\mathrm{eq}\\) at the finite time "
       + "\\(\\tau/(1 - n)\\) after the break, a property of the curve chosen; with \\(n > 1\\) the tail "
       + "is algebraic and slower than the exponential.  The linear law is the textbook's "
@@ -471,8 +471,8 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
     id: "declared-transfer-coefficient",
     title: "Declared gas-film coefficient k_Y",
     body: "The gas-film coefficient is sample and equipment data (gas velocity, tray geometry), and "
-      + "the engine rejects a case that omits it.  It is not computed from a Reynolds or Sherwood "
-      + "number, so the gas-temperature control changes the wet bulb and the driving force but never "
+      + "the engine rejects a case that omits it.  It is not computed from a Reynolds or "
+      + "{@sherwood-number|Sherwood number}, so the gas-temperature control changes the wet bulb and the driving force but never "
       + "k_Y itself.  The wet-bulb equation also assumes Lewis = 1.",
   },
   {

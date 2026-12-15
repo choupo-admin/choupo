@@ -109,7 +109,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "\\(\\rho_\\mathrm{cat}\\) (kg/m³), a rate constant per mass of catalyst is multiplied by "
       + "\\(1000\\,\\rho_\\mathrm{cat}\\) and the effectiveness factor of the pellet is taken as 1 and "
       + "announced.  For the pseudo-first-order case of the chapter, \\(r = k\\,C_A\\), the two designs have "
-      + "closed forms in the Damköhler number \\(\\mathrm{Da} = k\\tau\\), with \\(\\tau = V/Q\\) the space "
+      + "closed forms in the {@damkohler-number|Damköhler number} \\(\\mathrm{Da} = k\\tau\\), with \\(\\tau = V/Q\\) the space "
       + "time: \\(X_\\mathrm{PFR} = 1 - e^{-\\mathrm{Da}}\\) and \\(X_\\mathrm{CSTR} = \\mathrm{Da}/(1 + \\mathrm{Da})\\).",
     formula: String.raw`r = k \prod_j C_j^{n_j} \qquad k = A \exp\!\left(-\frac{E_a}{R\,T}\right) \qquad C_j = \frac{F_j}{Q} \qquad -r_A = -\nu_A\, r`,
     where: [

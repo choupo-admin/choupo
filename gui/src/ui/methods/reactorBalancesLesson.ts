@@ -161,7 +161,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "once to the outlet concentration: for a rate that falls as the reactant is consumed, the tank "
       + "works at the lowest rate of the whole conversion range, and it needs the largest volume of the "
       + "three ideal reactors.  The ratio of the volume to the volumetric flow of the feed is the space "
-      + "time \\(\\tau\\); its product with a first-order rate constant is the Damköhler number.",
+      + "time \\(\\tau\\); its product with a first-order rate constant is the {@damkohler-number|Damköhler number}.",
     formula: String.raw`V = \frac{F_{A0}\,X}{(-r_A)_\mathrm{out}}`,
     derivation: [
       { step: "The balance of the first section at steady state with a uniform rate.",

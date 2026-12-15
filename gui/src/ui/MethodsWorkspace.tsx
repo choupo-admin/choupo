@@ -507,6 +507,9 @@ const ThermoExperimentsTool = lazy(() =>
 const RankineCycleTool = lazy(() =>
   import("./methods/RankineCycleTool.js")
     .then((m) => ({ default: m.RankineCycleTool })));
+const DimensionlessGroupsTool = lazy(() =>
+  import("./methods/DimensionlessGroupsTool.js")
+    .then((m) => ({ default: m.DimensionlessGroupsTool })));
 const ThermodynamicSystemTool = lazy(() =>
   import("./methods/ThermodynamicSystemTool.js")
     .then((m) => ({ default: m.ThermodynamicSystemTool })));
@@ -801,6 +804,7 @@ export function MethodsWorkspace() {
               : tool === "reactor-balances" ? <ReactorBalancesTool />
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
               : tool === "rankine-cycle" ? <RankineCycleTool />
+              : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />

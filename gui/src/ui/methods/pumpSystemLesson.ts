@@ -111,7 +111,7 @@ v &= \frac{Q}{A}
     where: [
       { sym: "\\Delta p_\\mathrm{sys}", means: "Pressure drop from the inlet to the outlet of the line "
         + "(the pipe unit's deltaP).", unit: "Pa" },
-      { sym: "f", means: "Darcy friction factor (four times the Fanning factor).", unit: "dimensionless" },
+      { sym: "f", means: "Darcy {@friction-factor|friction factor} (four times the Fanning factor).", unit: "dimensionless" },
       { sym: "L", means: "Length of straight pipe.", unit: "m" },
       { sym: "D", means: "Internal diameter.", unit: "m" },
       { sym: "v", means: "Mean velocity in the pipe.", unit: "m/s" },
@@ -132,7 +132,7 @@ v &= \frac{Q}{A}
   {
     n: 3,
     title: "Friction factor and fittings",
-    body: "The friction factor is a function of the Reynolds number and the relative roughness.  The pipe "
+    body: "The friction factor is a function of the {@reynolds-number|Reynolds number} and the relative roughness.  The pipe "
       + "unit takes it from the correlation the case declares; the case of the figure declares Churchill's, "
       + "one explicit expression for every Reynolds number and roughness, which contains the laminar law "
       + "\\(f = 64/\\mathrm{Re}\\) as its limit at low Reynolds number and a turbulent rough-pipe form at "

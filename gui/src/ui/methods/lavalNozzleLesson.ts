@@ -84,6 +84,10 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Sound: the Mach number",
+    defines: [
+      { id: "mach-number", name: "Mach number",
+        terms: ["Mach number", "Mach numbers"] },
+    ],
     body: "Third idea: a small pressure disturbance travels through a gas at a definite speed, the "
       + "speed of sound \\(a\\).  It is the speed at which one part of the gas can tell another that "
       + "the pressure has changed.  A gas moving slower than \\(a\\) is warned of what lies "
