@@ -32,6 +32,7 @@
   equipment, which links here.
 \*---------------------------------------------------------------------------*/
 
+import type { QuizQuestion } from "./lessonQuiz.js";
 import type { LessonStep } from "./lessonStep.js";
 export type { LessonStep };
 
@@ -362,5 +363,85 @@ export const DIMENSIONLESS_LIMITS: readonly { id: string; title: string; body: s
     body: "The chapter states the definitions and what each group compares.  The values of the property groups "
       + "of real fluids are estimates from the property models and the records of the engine, each with its own "
       + "uncertainty, and they come with the live case of a later part of this chapter, not from the text.",
+  },
+];
+
+/** Questions on the reading of the groups.  No value: the numbers of the
+ *  properties come with the engine's keys (design slices G4-G5). */
+export const DIMENSIONLESS_QUIZ: readonly QuizQuestion[] = [
+  {
+    id: "prandtl-reading", steps: [1, 3],
+    q: "A liquid has a Prandtl number much larger than one.  Which statement follows from the "
+      + "definition alone?",
+    options: [
+      "Momentum diffuses faster than heat: the thermal boundary layer is thinner than the "
+        + "velocity boundary layer",
+      "Heat diffuses faster than momentum: the thermal boundary layer is the thicker one",
+      "The flow is turbulent",
+    ],
+    correct: 0,
+    feedback: "The Prandtl number is the kinematic viscosity over the thermal diffusivity, the ratio "
+      + "of two diffusivities with one unit (sections Three diffusivities with one unit and Prandtl, "
+      + "Schmidt and Lewis numbers).  It is a property of the fluid at one state and says nothing "
+      + "about the flow: the regime is read from the Reynolds number.",
+  },
+  {
+    id: "reynolds-reading", steps: [2],
+    q: "Two flows have the same Reynolds number: water in a narrow tube and air in a wide duct.  "
+      + "What do they share?",
+    options: [
+      "The same velocity",
+      "The same ratio of inertia to viscous diffusion, and so the same regime of a geometrically "
+        + "similar flow",
+      "The same pressure drop per unit length",
+    ],
+    correct: 1,
+    feedback: "The Reynolds number is a velocity times a length over the kinematic viscosity: the "
+      + "ratio of the transport of momentum by the flow to its viscous diffusion (section Reynolds "
+      + "number).  Equal values with similar geometry mean similar flows; the velocity, the size and "
+      + "the pressure drop each differ with the fluid.",
+  },
+  {
+    id: "analogy-reading", steps: [6],
+    q: "The analogy between heat and mass transfer is used to obtain a mass-transfer coefficient "
+      + "from a heat-transfer correlation.  What is exchanged for what?",
+    options: [
+      "The Nusselt number for the Sherwood number and the Prandtl number for the Schmidt number",
+      "The Reynolds number for the Péclet number",
+      "The conductivity for the viscosity",
+    ],
+    correct: 0,
+    feedback: "In a correlation of the same form, the Sherwood number takes the place of the Nusselt "
+      + "number and the Schmidt number that of the Prandtl number, at the same Reynolds number "
+      + "(section The analogy between heat and mass transfer); the analogy holds where the two "
+      + "transports share the mechanism and the boundary conditions.",
+  },
+  {
+    id: "nusselt-not-biot", steps: [5, 7],
+    q: "The Nusselt and the Biot numbers are both a film coefficient times a length over a "
+      + "conductivity.  What tells them apart?",
+    options: [
+      "Nothing: they are two names of one group",
+      "The conductivity: the fluid's in the Nusselt number, the solid's in the Biot number",
+      "The length: the Biot number always uses the diameter",
+    ],
+    correct: 1,
+    feedback: "The Nusselt number makes the coefficient dimensionless with the conductivity of the "
+      + "fluid that carries the heat; the Biot number compares the resistance inside a solid, with "
+      + "the solid's conductivity, to the resistance of the film outside it (sections Nusselt, "
+      + "Sherwood and Stanton numbers and Biot number).",
+  },
+  {
+    id: "damkohler-reading", steps: [8],
+    q: "In a reactor the Damköhler number is much larger than one.  Which rate sets the conversion?",
+    options: [
+      "The reaction: the reaction is the slow step",
+      "The transport (or the residence time): the reaction is fast against it",
+      "Neither: the Damköhler number does not compare rates",
+    ],
+    correct: 1,
+    feedback: "The Damköhler number is the rate of reaction over the rate of transport (section "
+      + "Damköhler number); far above one the reaction is fast and the transport, or the time the "
+      + "fluid spends in the vessel, is the step that limits.",
   },
 ];

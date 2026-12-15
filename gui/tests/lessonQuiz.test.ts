@@ -83,6 +83,7 @@ import { STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS } from "../src/ui/methods/sta
 import { MCCABE_QUIZ, MCCABE_STEPS } from "../src/ui/methods/mccabeLesson.js";
 import { DR_QUIZ, DR_STEPS } from "../src/ui/methods/dataReconciliationLesson.js";
 import { SIMPLICITY_QUIZ, SIMPLICITY_STEPS } from "../src/ui/methods/correlationSimplicityLesson.js";
+import { DIMENSIONLESS_QUIZ, DIMENSIONLESS_STEPS } from "../src/ui/methods/dimensionlessGroupsLesson.js";
 import { BUND_QUIZ, BUND_STEPS } from "../src/ui/methods/bundLesson.js";
 import { LADDER_QUIZ, LADDER_STEPS } from "../src/ui/methods/reactorLadderLesson.js";
 import { FEL_QUIZ, FEL_STEPS } from "../src/ui/methods/frontEndLoadingLesson.js";
@@ -90,6 +91,7 @@ import { IP_QUIZ, IP_STEPS } from "../src/ui/methods/ipStrategyLesson.js";
 import { StandardStateTool } from "../src/ui/methods/StandardStateTool.js";
 import { DataReconciliationTool } from "../src/ui/methods/DataReconciliationTool.js";
 import { CorrelationSimplicityTool } from "../src/ui/methods/CorrelationSimplicityTool.js";
+import { DimensionlessGroupsTool } from "../src/ui/methods/DimensionlessGroupsTool.js";
 import { BundTool } from "../src/ui/methods/BundTool.js";
 import { ReactorLadderTool } from "../src/ui/methods/ReactorLadderTool.js";
 import { FrontEndLoadingTool } from "../src/ui/methods/FrontEndLoadingTool.js";
@@ -412,6 +414,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "data-reconciliation": {
     quiz: DR_QUIZ, quizName: "DR_QUIZ", lesson: DR_STEPS, lessonName: "DR_STEPS",
     file: "src/ui/methods/DataReconciliationTool.tsx", tool: DataReconciliationTool,
+  },
+  "dimensionless-groups": {
+    quiz: DIMENSIONLESS_QUIZ, quizName: "DIMENSIONLESS_QUIZ",
+    lesson: DIMENSIONLESS_STEPS, lessonName: "DIMENSIONLESS_STEPS",
+    file: "src/ui/methods/DimensionlessGroupsTool.tsx", tool: DimensionlessGroupsTool,
   },
   "correlation-simplicity": {
     quiz: SIMPLICITY_QUIZ, quizName: "SIMPLICITY_QUIZ",

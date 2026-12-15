@@ -31,7 +31,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { LessonDocument, type LessonBlock, type LessonDoc } from "./lessonDocument.js";
-import { DIMENSIONLESS_LIMITS, DIMENSIONLESS_OPENING, DIMENSIONLESS_STEPS } from "./dimensionlessGroupsLesson.js";
+import { DIMENSIONLESS_LIMITS, DIMENSIONLESS_OPENING, DIMENSIONLESS_QUIZ, DIMENSIONLESS_STEPS } from "./dimensionlessGroupsLesson.js";
 
 /** One section per step, in the order of the steps: the step's own title heads it. */
 export function dimensionlessBlocks(): LessonBlock[] {
@@ -46,7 +46,7 @@ export function DimensionlessGroupsTool(): JSX.Element {
     title: "Dimensionless groups: ratios of mechanisms",
     question: DIMENSIONLESS_OPENING,
     steps: DIMENSIONLESS_STEPS,
-    quiz: [],
+    quiz: DIMENSIONLESS_QUIZ,
     limits: DIMENSIONLESS_LIMITS,
     blocks: dimensionlessBlocks(),
   };
