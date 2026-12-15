@@ -1182,17 +1182,23 @@ void ThermoPackage::refuseMixedHenryGroup(const std::string& who,
         + hm->solventList() + "); " + why);
 }
 
-void ThermoPackage::refuseMixedHenryCaloric(std::size_t i,
-                                            const std::string& where) const
+scalar ThermoPackage::mixedHenryLegEnthalpy(std::size_t i, scalar T) const
 {
-    throw std::runtime_error(where + ": component '" + components_[i].name()
-        + "' is a solute of the liquid's mixed-solvent Henry group (over "
-        + mixedHenry()->solventList() + ").  Its phase equilibrium is served"
-          " (K from H_mix); its liquid enthalpy and entropy (the leg at"
-          " infinite dilution in the reference solvent plus the measured"
-          " heat of the solvent change, Theory Guide sec:henry-mixed) are not"
-          " implemented yet, and no other rung is its own -- refused rather"
-          " than priced as something else.");
+    const HenrysLaw& hl = mixedHenry()->record(i, 0);      // r
+    return components_[i].h_pure_ig(T) + hl.dissolutionEnthalpy(T);
+}
+
+scalar ThermoPackage::mixedHenryLegEntropy(std::size_t i, scalar T) const
+{
+    const HenrysLaw& hl = mixedHenry()->record(i, 0);      // r
+    return components_[i].s_pure_ig(T) + hl.dissolutionEnthalpy(T) / T
+         - constant::R * (hl.lnH(T) - std::log(constant::Pref));
+}
+
+scalar ThermoPackage::mixedHenryHeat(scalar T, const sVector& x) const
+{
+    const HenryMixedSolventActivity* hm = mixedHenry();
+    return hm ? hm->hHenry(T, x) : 0.0;
 }
 
 void ThermoPackage::henryRungGuard(std::size_t i) const
@@ -2416,6 +2422,11 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
     // pair is genuinely refit.
     if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())
         h += activity_->excessEnthalpy(T, x);
+    //  C729 S3: the measured heat of moving each mixed-group solute from the
+    //  reference solvent to the mixed solvent (the records' dissolution
+    //  enthalpies; sec:henry-mixed).  OUTSIDE the calorimetric gate: it is
+    //  data, not an unfitted h^E.  Exactly 0 without a group.
+    if (hasMixedHenryGroup()) h += mixedHenryHeat(T, x);
     //  C631 S3b-2: the heat of the aqueous reactions, the solved speciation
     //  measured from each component's reference form (sec:reactive-reaction-
     //  heat).  Exactly 0, and no speciation, off the reactive package and for
@@ -2481,9 +2492,12 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
     //  infinite dilution in the solvent, h_ig + dHdiss (the heat of solution
     //  the K-value's own H(T) carries).  Before the ion and liquid-Cp rungs: a
     //  Henry solute with a liquid Cp (NH3, acetone, CO2) must take this one.
-    //  C729 S2: a mixed-group solute has its own leg (next slice); refused
-    //  here by name, before the Henry guard whose sentence is not true of it.
-    if (isMixedHenrySolute(i)) refuseMixedHenryCaloric(i, "liquid enthalpy");
+    //  C729 S3: a mixed-group solute's leg is the one at infinite dilution
+    //  in the reference solvent r (composition-free, so the CSTR datum and
+    //  reactionHeat read a defined state); the solvent change is hHenry, a
+    //  mixture term of H_liquid_formation.  Before the C707 guard, whose
+    //  sentence is not true of it.
+    if (isMixedHenrySolute(i)) return mixedHenryLegEnthalpy(i, T);
     if (isHenrySolute(i)) return henryLegEnthalpy(i, T);
     //  ION-DERIVED rung (C631 S3a): a strong electrolyte on the reactive
     //  package is the sum of its bridge species at infinite dilution.  It
@@ -2616,9 +2630,11 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
     if (isMixedHenrySolute(i))                 // C729 S2
     {
         r.rung = "mixed-solvent Henry group over " + mixedHenry()->solventList()
-               + ": equilibrium served (K from H_mix); the liquid caloric leg is"
-                 " not implemented yet and is refused by name";
-        r.referenceForm = "none yet";
+               + ": infinite dilution in " + mixedHenry()->solventNames().front()
+               + " (the reference solvent), h_ig + dHdiss (Henry/" + c.name() + "-"
+               + mixedHenry()->solventNames().front() + ".dat); the solvent change"
+                 " is the mixture's hHenry";
+        r.referenceForm = "itself, the ideal gas at the same T (dHdiss from the record's H(T))";
         return r;
     }
     if (isHenrySolute(i))
@@ -2927,9 +2943,9 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                 " carries no entropy of solution, so its liquid entropy is not"
                 " defined on this surface.");
         }
-        if (isMixedHenrySolute(i))                         // C729 S2: named refusal
-            refuseMixedHenryCaloric(i, "S_liquid_formation");
-        if (isHenrySolute(i))                              // C707 S1, FIRST arm
+        if (isMixedHenrySolute(i))                         // C729 S3: r-leg
+            s += x[i] * mixedHenryLegEntropy(i, T);
+        else if (isHenrySolute(i))                         // C707 S1, FIRST arm
             s += x[i] * henryLegEntropy(i, T);
         else if (c.hasCpLiquid())
             s += x[i] * c.s_formation(T, "liquid");
@@ -2969,6 +2985,9 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                         ? activity_->excessEnthalpy(T, x) : 0.0;
         s += hE / T - constant::R * gE_RT;
     }
+    //  C729 S3: the partner of hHenry in H_liquid_formation (a MEASURED heat,
+    //  outside the calorimetric gate); exactly 0 without a group.
+    if (hasMixedHenryGroup()) s += mixedHenryHeat(T, x) / T;
     //  C631 S3b-2: the exact partner of the reaction term of
     //  H_liquid_formation.  At equilibrium sum nu mu = 0 for every reaction,
     //  so G is that of the reference forms and S = (H - G)/T gains H_rx/T.

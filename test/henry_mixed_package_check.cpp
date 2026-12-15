@@ -35,6 +35,7 @@ Description
 \*---------------------------------------------------------------------------*/
 
 #include "core/Constants.H"
+#include "thermo/Component.H"
 #include "core/Dictionary.H"
 #include "materials/MaterialRegistry.H"
 #include "solver/StabilityTest.H"
@@ -169,8 +170,8 @@ try
     }
 
     //  ---- hand value of H_mix, K and the partner at one liquid -------------
-    const HenrysLaw& hB = HenrysLawRegistry::byPair("H2", "benzene");
-    const HenrysLaw& hW = HenrysLawRegistry::byPair("H2", "water");
+    const HenrysLaw hB = HenrysLawRegistry::byPair("H2", "benzene");
+    const HenrysLaw hW = HenrysLawRegistry::byPair("H2", "water");
     struct Hand { scalar lnHmix, KH, partnerB, partnerW, gE; };
     auto hand = [&](const sVector& x) -> Hand
     {
@@ -291,10 +292,109 @@ try
     refused("a solute that is also a solvent", "dict.refuse.soluteIsSolvent", "both a solute and");
     refused("a key outside the grammar", "dict.refuse.unknownKey", "not part of the grammar");
     refused("a solvents list under diluteSolution", "dict.refuse.diluteSolvents", "mixed-solvent Henry group");
-    throws("liquid enthalpy of a group solute (next slice)",
-        [&] { (void)vl.H_stream_formation(T, P, 0.0, xOrg); }, "mixed-solvent Henry group");
-    throws("liquid entropy of a group solute (next slice)",
-        [&] { (void)vl.S_stream_formation(T, P, 0.0, xOrg); }, "mixed-solvent Henry group");
+
+    //  ---- C729 S3: the caloric side, served ---------------------------------
+    //  Hand values from the records and the solvents-alone package:
+    //    H(x) - x_S H_bare(x'') = x_H (h_ig + dH_r) + hHenry
+    //    S(x) - x_S S_bare(x'') = x_H (s_ig + dH_r/T - R ln(H_r/P0))
+    //        - R (x_H ln x_H + x_S ln x_S) - R x_H ln(H_mix/H_r) + hHenry/T
+    //  (NRTL of the fixture is not calorimetric, so no h^E on either side.)
+    {
+        const Component& cH = vl.components()[iH];
+        for (const auto* which : { &xOrg, &xAq })
+        {
+            const sVector& x = *which;
+            const bool org = (which == &xOrg);
+            const scalar xS = x[iB] + x[iW];
+            sVector xr(2);
+            xr[bare.indexOf("benzene")] = x[iB] / xS;
+            xr[bare.indexOf("water")]   = x[iW] / xS;
+            const Hand h = hand(x);
+            const scalar dHr = hB.dissolutionEnthalpy(T), dHw = hW.dissolutionEnthalpy(T);
+            const scalar hHenry = x[iH] * ((x[iB] / xS) * dHr + (x[iW] / xS) * dHw - dHr);
+            const scalar Hh = xS * bare.H_stream_formation(T, P, 0.0, xr)
+                            + x[iH] * (cH.h_pure_ig(T) + dHr) + hHenry;
+            const scalar Sh = xS * bare.S_stream_formation(T, P, 0.0, xr)
+                            + x[iH] * (cH.s_pure_ig(T) + dHr / T
+                                       - constant::R * (hB.lnH(T) - std::log(constant::Pref)))
+                            - constant::R * (x[iH] * std::log(x[iH]) + xS * std::log(xS))
+                            - constant::R * x[iH] * (h.lnHmix - hB.lnH(T)) + hHenry / T;
+            const scalar Hv = vl.H_stream_formation(T, P, 0.0, x);
+            const scalar Sv = vl.S_stream_formation(T, P, 0.0, x);
+            const std::string tag = org ? "benzene-rich" : "water-rich";
+            row("liquid enthalpy of a group solute: served (r-leg + hHenry), " + tag,
+                std::abs(Hv - Hh) < 1.0e-9 * std::abs(Hh),
+                num(std::abs(Hv - Hh)) + " J/mol H=" + num(Hv) + " hHenry=" + num(hHenry));
+            row("liquid entropy of a group solute: served (r-leg + hHenry/T), " + tag,
+                std::abs(Sv - Sh) < 1.0e-9 * std::abs(Sh),
+                num(std::abs(Sv - Sh)) + " J/mol/K S=" + num(Sv));
+        }
+    }
+
+    //  ---- C729 S3: PACKAGE-LEVEL Gibbs-Helmholtz ---------------------------
+    //  H = -T^2 d(G/T)/dT and S = -dG/dT of the mixed liquid, G = H - T S at
+    //  fixed x, by central difference (Richardson, dT = 0.2 and 0.1 K).  Two
+    //  solvents of OPPOSITE dissolution enthalpy (benzene +6000, water -4659
+    //  J/mol) at x_H = 0.02.  It is the gate that SEES a wrong H/S split (a
+    //  dG/dn gate cannot): with hHenry dropped from H and S, H misses by
+    //  hHenry and the row fails.  The non-calorimetric NRTL liquid misses by
+    //  exactly the UNFITTED (x_S+ - x_H) h^E -- the announced omission of
+    //  every molecular liquid -- and that gap is asserted, not hidden.
+    {
+        const ThermoPackage cal = build("dict.calorimetric");
+        const ThermoPackage idp = build("dict.idealInner");
+        const sVector x = liquid(0.02, 0.49);
+        const scalar xS = x[iB] + x[iW];
+        auto gh = [&](const ThermoPackage& p, scalar& Hfd, scalar& Sfd)
+        {
+            auto G = [&](scalar t) { return p.H_liquid_formation(t, x) - t * p.S_liquid_formation(t, x); };
+            auto dGT = [&](scalar d) { return (G(T + d) / (T + d) - G(T - d) / (T - d)) / (2.0 * d); };
+            auto dG  = [&](scalar d) { return (G(T + d) - G(T - d)) / (2.0 * d); };
+            Hfd = -T * T * (4.0 * dGT(0.1) - dGT(0.2)) / 3.0;
+            Sfd = -(4.0 * dG(0.1) - dG(0.2)) / 3.0;
+        };
+        struct Case { const char* name; const ThermoPackage* p; bool gapIsHE; };
+        for (const Case& c : { Case{ "ideal inner", &idp, false },
+                               Case{ "calorimetric NRTL inner", &cal, false },
+                               Case{ "uncalorimetric NRTL inner", &vl, true } })
+        {
+            scalar Hfd, Sfd;
+            gh(*c.p, Hfd, Sfd);
+            const scalar H = c.p->H_liquid_formation(T, x), S = c.p->S_liquid_formation(T, x);
+            scalar gap = 0.0;
+            if (c.gapIsHE)
+            {
+                sVector xr(2);
+                xr[bare.indexOf("benzene")] = x[iB] / xS;
+                xr[bare.indexOf("water")]   = x[iW] / xS;
+                gap = (xS - x[iH]) * bare.activity().excessEnthalpy(T, xr);
+            }
+            const scalar eH = std::abs(Hfd - H - gap) / std::abs(H);
+            const scalar eS = std::abs(Sfd - S - gap / T) / std::abs(S);
+            row(std::string("Gibbs-Helmholtz H = -T^2 d(G/T)/dT, ") + c.name, eH < 1.0e-7,
+                num(eH) + " rel  H=" + num(H) + " (gap " + num(gap) + " J/mol)");
+            row(std::string("Gibbs-Helmholtz S = -dG/dT, ") + c.name, eS < 1.0e-7,
+                num(eS) + " rel  S=" + num(S));
+        }
+        //  G = sum x mu, the mu K was built from (identity (3) of the design):
+        //  solute mu_ig + RT ln(x H_mix/P0), solvent g_pure + RT ln(x gamma^eff).
+        const Component& cH = vl.components()[iH];
+        const scalar RT = constant::R * T;
+        const sVector g = cal.activity().gamma(T, x);
+        scalar mu = x[iH] * (cH.h_pure_ig(T) - T * cH.s_pure_ig(T)
+                             + RT * std::log(x[iH] * std::exp(std::log(g[iH]) + hB.lnH(T)) / constant::Pref));
+        for (std::size_t k : { iB, iW })
+        {
+            sVector e(2, 0.0);
+            e[bare.indexOf(vl.components()[k].name())] = 1.0;
+            const scalar gPure = bare.H_liquid_formation(T, e) - T * bare.S_liquid_formation(T, e);
+            mu += x[k] * (gPure + RT * std::log(x[k] * g[k]));
+        }
+        const scalar Gv = cal.H_liquid_formation(T, x) - T * cal.S_liquid_formation(T, x);
+        row("h - T s = sum x mu (the mu K was built from), calorimetric NRTL inner",
+            std::abs(Gv - mu) < 1.0e-9 * std::abs(Gv), num(std::abs(Gv - mu)) + " J/mol");
+    }
+
     throws("a one-solvent unit (Kremser absorber / stripper sentence)",
         [&] { vl.refuseMixedHenryGroup("Absorber", "the Kremser cascade assumes ONE Henry solvent"); },
         "assumes ONE Henry solvent");

@@ -196,10 +196,41 @@ HenryMixture::Result HenryMixedSolventActivity::evaluate(scalar T,
     sVector lnGammaInner(gIn.size());
     for (std::size_t k = 0; k < gIn.size(); ++k)
         lnGammaInner[k] = std::log(std::max<scalar>(gIn[k], 1.0e-300));
-    std::vector<sVector> lnH(records_.size());
+    std::vector<sVector> lnH(records_.size()), dH(records_.size());
     for (std::size_t a = 0; a < records_.size(); ++a)
-        for (const auto& hl : records_[a]) lnH[a].push_back(hl.lnH(T));
-    return HenryMixture::evaluate(x, roles_, b, lnH, {}, lnGammaInner, 0);
+        for (const auto& hl : records_[a])
+        {
+            lnH[a].push_back(hl.lnH(T));
+            dH[a].push_back(hl.dissolutionEnthalpy(T));   // C729 S3: hHenry
+        }
+    return HenryMixture::evaluate(x, roles_, b, lnH, dH, lnGammaInner, 0);
+}
+
+scalar HenryMixedSolventActivity::hHenry(scalar T, const sVector& x) const
+{
+    scalar sum = 0.0;
+    for (std::size_t i = 0; i < n_ && i < x.size(); ++i)
+        if (x[i] > 0.0) sum += x[i];
+    if (!(sum > 0.0)) return 0.0;
+    return evaluate(T, x).hHenry;
+}
+
+scalar HenryMixedSolventActivity::excessEnthalpy(scalar T,
+                                                 const sVector& xIn) const
+{
+    sVector x(n_, 0.0);
+    scalar sum = 0.0;
+    for (std::size_t i = 0; i < n_ && i < xIn.size(); ++i)
+    {
+        x[i] = xIn[i] > 0.0 ? xIn[i] : 0.0;
+        sum += x[i];
+    }
+    if (!(sum > 0.0)) return 0.0;
+    //  The weight the kernel derives (x_S+ - x_H): Gibbs-Helmholtz on the
+    //  n_S+ g^E(x'') of G and on the -g^E(x'')/RT inside each solute's
+    //  ln H_mix.  Formed from the basis alone (no second inner gamma call).
+    const HenryMixture::Basis b = HenryMixture::basis(x, roles_);
+    return (b.xSplus - b.xH) * inner_->excessEnthalpy(T, b.xReduced);
 }
 
 sVector HenryMixedSolventActivity::gamma(scalar T, const sVector& x) const

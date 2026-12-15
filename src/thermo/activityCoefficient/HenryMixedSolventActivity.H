@@ -62,9 +62,14 @@ Description
     component, a solvent that is also a solute, a missing (solute, solvent)
     record, a record with v_inf or margulesA (no mixing rule for either).
 
-    S2 serves the EQUILIBRIUM side.  The caloric partner (hHenry, the weight
-    of the inner h^E) is slice S3: calorimetricFit() is false here, so no
-    excess enthalpy of this decorator enters a balance.
+    Caloric partner (C729 S3, design sec. 1.5): hHenry(T, x) is the MEASURED
+    heat of moving each solute from the reference solvent r to the mixed
+    solvent, sum_i x_i (sum_j x'_j DeltaH_i,j - DeltaH_i,r), from the
+    records' dissolution enthalpies; the package adds it OUTSIDE the
+    calorimetric gate.  excessEnthalpy(T, x) is the UNFITTED part,
+    (x_S+ - x_H) h^E_inner(T, x''), and calorimetricFit() forwards the inner
+    model's, so that part enters a balance exactly when the inner model's
+    own h^E would.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -90,6 +95,13 @@ public:
     const std::string& modelName() const override { return modelName_; }
 
     std::string notCertifiableReason() const override;
+    //  The inner model's gate (C729 S3): the unfitted h^E rides on it.
+    bool calorimetricFit() const override { return inner_->calorimetricFit(); }
+    //  (x_S+ - x_H) h^E_inner(T, x''), J/mol of liquid.
+    scalar excessEnthalpy(scalar T_K, const sVector& x) const override;
+    //  The measured heat of the solvent change, J/mol of liquid (0 with one
+    //  declared solvent and no spectator, bitwise).
+    scalar hHenry(scalar T_K, const sVector& x) const;
     std::vector<std::string> requiredComponentProperties() const override
     { return inner_->requiredComponentProperties(); }
     const HenryMixedSolventActivity* asHenryMixedSolvent() const override

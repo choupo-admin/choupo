@@ -14,16 +14,24 @@ partner rows failed, 4.6e-3 and 2.2e-4, then restored by edit and rebuilt):
     the Gibbs-Duhem partner dropped on the K path (the partner rows fail);
   * the named liquid phases pricing the solute on the 1 Pa reference while
     the VL path uses H_mix (the named-phase rows fail);
-  * a group read under a formulation that ignores it, a missing record, a
-    record with v_inf, or a caloric leg priced on a rung that is not the
-    solute's (the refusal rows fail).
+  * a group read under a formulation that ignores it, a missing record or a
+    record with v_inf (the refusal rows fail);
+  * C729 S3: the caloric split of sec:henry-mixed broken -- the solute's leg
+    not referenced to r, hHenry (the measured heat of the solvent change)
+    dropped or put behind the calorimetric gate, the inner h^E weighted
+    other than (x_S+ - x_H).  The served-value rows fail, and the PACKAGE-
+    LEVEL Gibbs-Helmholtz rows (H = -T^2 d(G/T)/dT, S = -dG/dT by central
+    difference at x_H = 0.02 over benzene (+6000 J/mol) and water (-4659))
+    fail: run once as a sabotage with hHenry removed from H and S, restored
+    by edit, rebuilt.  The uncalorimetric NRTL row asserts its gap IS the
+    unfitted (x_S+ - x_H) h^E, the announced omission, and nothing else.
 None of these moves a closure.  test/henry_mixed_package_check.cpp builds
 the packages of test/fixtures/henry_mixed and forms every hand value from
 the records and from a second package holding the solvents alone.
 
 NOT checked: any measured solubility (the H2-benzene record is a fixture,
-not data); the flash and the units end to end (a group solute's liquid
-enthalpy is refused until the caloric slice lands).
+not data); the flash and the units end to end (a scratch VLLE flash closed
+mass, element and energy when S3 landed; the witness case is S5).
 """
 import re
 import shutil
@@ -57,8 +65,17 @@ REQUIRED = (
     "refusal: a solute that is also a solvent",
     "refusal: a key outside the grammar",
     "refusal: a solvents list under diluteSolution",
-    "refusal: liquid enthalpy of a group solute",
-    "refusal: liquid entropy of a group solute",
+    "liquid enthalpy of a group solute: served (r-leg + hHenry), benzene-rich",
+    "liquid enthalpy of a group solute: served (r-leg + hHenry), water-rich",
+    "liquid entropy of a group solute: served (r-leg + hHenry/T), benzene-rich",
+    "liquid entropy of a group solute: served (r-leg + hHenry/T), water-rich",
+    "Gibbs-Helmholtz H = -T^2 d(G/T)/dT, ideal inner",
+    "Gibbs-Helmholtz S = -dG/dT, ideal inner",
+    "Gibbs-Helmholtz H = -T^2 d(G/T)/dT, calorimetric NRTL inner",
+    "Gibbs-Helmholtz S = -dG/dT, calorimetric NRTL inner",
+    "Gibbs-Helmholtz H = -T^2 d(G/T)/dT, uncalorimetric NRTL inner",
+    "Gibbs-Helmholtz S = -dG/dT, uncalorimetric NRTL inner",
+    "h - T s = sum x mu",
     "refusal: a one-solvent unit",
     "refusal: ion diffusivity factor with no composition",
 )

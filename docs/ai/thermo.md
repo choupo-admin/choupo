@@ -333,9 +333,13 @@ Refused by name: the group under `phiPhi` / `electrolyteGammaPhi`; a missing
 `<solute>-<solvent>` record; a record with `v_inf` or `margulesA`; a
 component both solute and solvent; a `solvents` list under `diluteSolution`;
 the Kremser absorber / stripper and the rate-based packed section on such a
-package.  NOT YET SERVED: the liquid enthalpy and entropy of a group solute
-(refused by name), so a unit that needs a liquid energy balance with one
-stops there.  One solvent and an ideal liquid: use `diluteSolution`.
+package.  Caloric (Theory Guide `sec:henry-mixed-caloric`): a group solute's
+leg is infinite dilution in the FIRST declared solvent (h_ig + dHdiss_r,
+s_ig + dHdiss_r/T - R ln(H_r/P0)); the liquid adds the measured heat of the
+solvent change `hHenry = sum_i x_i (sum_j x'_j dHdiss_ij - dHdiss_ir)` to H
+(and hHenry/T to S) ALWAYS, and the solvents' model's h^E weighted
+(x_S+ - x_H) only when that model is calorimetric.  No pressure leg for a
+group solute.  One solvent and an ideal liquid: use `diluteSolution`.
 
 Caloric rung (C707): a Henry solute's stream enthalpy and entropy are the
 infinite-dilution ones, `h_inf = h_ig + dHdiss`, `s_inf = s_ig(P0) - R ln(H/P0) + dHdiss/T`

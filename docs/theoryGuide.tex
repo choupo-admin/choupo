@@ -13947,15 +13947,59 @@ measured mixed-solvent solubility anchors the implementation yet.
 
 \paragraph{What refuses.}  The Kremser absorber and stripper, the
 rate-based packed section and the ion-diffusivity factor are written
-for one Henry solvent and refuse a package with a group by name.  The
-\emph{liquid enthalpy and entropy} of a group solute are not
-implemented yet and refuse by name too, so a unit that needs a liquid
-energy balance with such a solute stops with that sentence: the leg is
-the solute at infinite dilution in $r$ (Section~\ref{sec:henry-caloric},
-with $r$), plus the measured heat $\sum_i x_i(\sum_j x'_j\Delta
-H_{i,j}-\Delta H_{i,r})$ of changing the solvent, which is a heat of
-solution from the records and not an excess enthalpy of the activity
-model.
+for one Henry solvent and refuse a package with a group by name.
+
+\paragraph{Enthalpy and entropy (as implemented).}\label{sec:henry-mixed-caloric}
+Gibbs--Helmholtz on the $G$ above, with $\Delta H_{i,j}=-RT^2\,\mathrm{d}\ln
+H_{i,j}/\mathrm{d}T$ the record's dissolution enthalpy, gives the partial
+molar enthalpy of a group solute
+\begin{equation}\label{eq:henry-mixed-hbar}
+  \bar h_i = h_i^{\mathrm{ig}}(T) + \sum_{j\in S} x'_j\,\Delta H_{i,j}
+            - h^E(T,\mathbf{x}'') ,
+\end{equation}
+and the liquid of the package is priced term by term so that no term is
+counted twice (the liquid entropy already carries $-R\sum_k x_k\ln\gamma_k$
+from the activity model, and with the decorator that sum holds
+$x_i\ln(H_{i,\mathrm{mix}}/H_{i,r})$):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item the solute's \emph{leg}, composition-free, at infinite dilution in
+        the reference solvent $r$ (the bodies of
+        Section~\ref{sec:henry-caloric} called with $r$'s record):
+        $h_i = h_i^{\mathrm{ig}} + \Delta H_{i,r}$,
+        $s_i = s_i^{\mathrm{ig}}(P_0) + \Delta H_{i,r}/T - R\ln(H_{i,r}/P_0)$.
+        It is a defined state, so a reactor's datum check and a reaction
+        heat read it for a dissolved-gas reactant;
+  \item the mixing term of the activity model, $-R\sum_k x_k\ln\gamma_k$,
+        unchanged (the decorator's $\gamma$);
+  \item the \emph{measured} heat of changing the solvent,
+        \begin{equation}\label{eq:henry-mixed-hhenry}
+          h_{\mathrm{Henry}} = \sum_{i\in H} x_i\Big(\sum_{j\in S} x'_j\,
+              \Delta H_{i,j} - \Delta H_{i,r}\Big) ,
+        \end{equation}
+        added to $H$ and $h_{\mathrm{Henry}}/T$ to $S$ \emph{always}: it is
+        the records' heat of solution, not a fitted excess enthalpy, so it
+        is outside the calorimetric gate of the molecular liquid;
+  \item the excess enthalpy of the solvents' model with the weight
+        Gibbs--Helmholtz gives it, $(x_{S+}-x_H)\,h^E(T,\mathbf{x}'')$, and
+        its $/T$ partner in $S$, \emph{inside} that gate: it enters exactly
+        when the solvents' own model is calorimetric, as for any molecular
+        liquid, and is otherwise the announced omission of the heats of
+        mixing.
+\end{enumerate}
+Then $h-Ts=\sum_k x_k\mu_k$ with the $\mu_k$ the $K$-values were built from,
+whatever the gate does: $\Delta H_{i,r}$, $h_{\mathrm{Henry}}$ and $h^E$
+cancel.  The pressure leg of a group solute is zero (no $v^\infty$ is
+admitted in a group).  The leg of item~1 is \emph{not} the partial molar
+enthalpy of Eq.~\eqref{eq:henry-mixed-hbar}; that one is the derivative of
+the mixture's $H$.  With one declared solvent and no spectator
+$h_{\mathrm{Henry}}=0$ and $h^E=0$, and the rung is that of
+Section~\ref{sec:henry-caloric}.
+
+A gate that reads only $\partial G/\partial n$ cannot see a wrong split
+(a term moved between $H$ and $TS$ leaves $G$ alone).  The package-level
+Gibbs--Helmholtz test can: $-T^2\,\partial(G/T)/\partial T$ by central
+difference must equal $H$, and $-\partial G/\partial T$ must equal $S$, on
+a liquid over two solvents of opposite $\Delta H$.
 
 \emph{Verified by} \texttt{check\_henry\_mixture} (the kernel is the
 derivative of the Gibbs function above, by central difference in long
@@ -13963,7 +14007,14 @@ double) and \texttt{check\_henry\_mixed\_package} (a package built from
 the grammar returns $K_i = H_{i,\mathrm{mix}}/\varphi_i P$ and the
 partner of Eq.~\eqref{eq:henry-mixed-partner} against values formed
 from the records and from the solvents' model alone; each refusal
-above trips).
+above trips; the liquid $H$ and $S$ against the four items above; the
+Gibbs--Helmholtz identities to $10^{-7}$ relative with an ideal and a
+calorimetric inner model, and, for an uncalorimetric one, a gap equal
+to the unfitted $(x_{S+}-x_H)h^E$ and nothing else) and
+\texttt{check\_henry\_stationarity} (at 373.15\,K and 30\,bar with a real
+vapour, every species stationary, $|\partial G/\partial n|/RT<10^{-6}$,
+between the liquid and the vapour and across the three phases of a VLLE
+flash; the solvent rows fail when the partner term is dropped).
 
 \subsection{Why the simulator uses two solver layers, not one}
 

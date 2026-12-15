@@ -1,0 +1,29 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S3): the gammaPhi liquid
+  of dict.gammaPhi with an INLINE benzene-water NRTL pair marked
+  `calorimetricFit true`, so the decorator's unfitted h^E term enters H and
+  S.  The numbers are a fixture (temperature-dependent tau so h^E is not
+  zero), NOT a regression and never a value's origin; the gate reads only
+  the Gibbs-Helmholtz identity on them.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 benzene water );
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                benzene-water { i benzene; j water; a_ij 0; b_ij 1500; a_ji 0; b_ji 1200; alpha 0.20; calorimetricFit true; }
+            }
+        }
+        solutes { components ( H2 ); solvents ( benzene water ); }
+    }
+    vapour { fugacityModel idealGas; }
+}

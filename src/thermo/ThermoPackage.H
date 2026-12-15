@@ -1189,10 +1189,16 @@ public:
     const std::string& henryMixedLiquidSolvent(const sVector& x) const;
     //  A unit that assumes ONE Henry solvent refuses a package with the group.
     void refuseMixedHenryGroup(const std::string& who, const std::string& why) const;
-    //  S2 serves the equilibrium side; the caloric legs of a group solute
-    //  (the r-referenced leg and hHenry) are the next slice and REFUSE here
-    //  by name instead of pricing the gas on a rung that is not its own.
-    [[noreturn]] void refuseMixedHenryCaloric(std::size_t i, const std::string& where) const;
+    //  C729 S3: the composition-free caloric leg of a group solute is the
+    //  one at infinite dilution in the REFERENCE solvent r (the first
+    //  declared), the same bodies as C707 called with r's record:
+    //    h = h_ig + DeltaH_i,r,   s = s_ig + DeltaH_i,r/T - R ln(H_i,r/P0).
+    //  The solvent change (hHenry) and the unfitted h^E are MIXTURE terms of
+    //  H_ / S_liquid_formation, never of this leg (Theory Guide sec:henry-mixed).
+    scalar mixedHenryLegEnthalpy(std::size_t i, scalar T_K) const;
+    scalar mixedHenryLegEntropy(std::size_t i, scalar T_K) const;
+    //  hHenry of the group, J/mol of liquid; 0 without a group.
+    scalar mixedHenryHeat(scalar T_K, const sVector& x) const;
 
     //  C707 S1: the caloric rung of a Henry solute (infinite dilution in the
     //  declared solvent, mole-fraction basis, H in Pa).  One surface with K:
