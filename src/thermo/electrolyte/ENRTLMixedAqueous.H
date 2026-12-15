@@ -64,7 +64,7 @@ License
   Physical choices the paper leaves open (design note section 3, declared):
     * D_s = sum_s w_s D_s over the SOLVENTS (mass fractions on the solvent-only
       basis; p. 1063 cites Scauflaire et al. 1989 for the mass-fraction rule);
-      the MEA in it is the free molecular MEA, a true species;
+      the MEA in it is the free molecular MEA, a molecular species of the speciated liquid;
     * 1/d_s = sum_s w_s / d_s;  M_s = sum_s x'_s M_s (solvent-only mole
       fractions);
     * A_phi = (1/3)(2 pi N_A d_s)^(1/2) (e^2 / (4 pi eps0 D_s k T))^(3/2).
