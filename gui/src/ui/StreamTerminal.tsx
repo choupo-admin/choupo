@@ -41,6 +41,10 @@ import { scalarToSI } from "../dict/scalarSI.js";
 import { useStore } from "../state/store.js";
 import { dutyText } from "../case/resultUnits.js";
 import { inkFor, phaseColor as phaseColorFor } from "./plotting/palette.js";
+import { ink } from "../theme/inks.js";
+
+/** One home for the stub card background (duty and energy stubs share it). */
+const STUB_BACKGROUND = "light-dark(var(--mantine-color-white), rgba(0,0,0,0.35))";
 import { terminalCardStyle, TERMINAL_BORDER } from "./nodeCard.js";
 import {
   formatFlow,
@@ -143,14 +147,14 @@ export function StreamTerminal({ data, selected }: NodeProps) {
   //  run's own kpi (the same number the unit report prints).
   if (energyStub) {
     const isWork = energyStub.kind === "work";
-    const color = inkFor(isWork ? "#fab005" : "#fd7e14", ui);
+    const color = isWork ? ink("work") : ink("heat");   // semantic tokens, per mode
     const word = `${isWork ? "POWER" : "HEAT"} ${energyStub.dir}`;
     const sym = energyStub.quantity ? (isWork && energyStub.quantity === "W_shaft" ? "W" : energyStub.quantity) : (isWork ? "W" : "Q");
     return (
       <div
         data-testid="energy-stub"
         style={{
-          background: "light-dark(var(--mantine-color-white), rgba(0,0,0,0.35))",
+          background: STUB_BACKGROUND,
           border: `1.5px dashed ${color}`, borderRadius: 8, padding: "5px 9px", minWidth: 96,
           fontFamily: "Inter, sans-serif",
           boxShadow: selected ? `0 0 0 2px ${color}` : "none",
@@ -197,7 +201,7 @@ export function StreamTerminal({ data, selected }: NodeProps) {
         style={{
           //  its OWN surface (an indicator over the canvas carries one,
           //  gui-credo): a dark tint on the dark canvas, white on the light
-          background: "light-dark(var(--mantine-color-white), rgba(0,0,0,0.35))",
+          background: STUB_BACKGROUND,
           border: `1.5px dashed ${color}`,
           borderRadius: 8,
           padding: "5px 9px",
