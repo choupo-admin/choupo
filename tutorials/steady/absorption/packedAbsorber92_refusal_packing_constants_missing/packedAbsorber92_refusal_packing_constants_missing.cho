@@ -6,6 +6,14 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber92_refusal_packing_constants_missing
+
+  WHAT IT IS.  A REFUSAL case of the packedAbsorber unit (packing constants missing):
+  the packing dictionary gives only specificArea and voidFraction, not the Billet-Schultes constants; the unit refuses rather than default them.
+  Everything else is packedAbsorber01.  TARGET: the run exits 2 and prints the
+  sentence in .expect-refusal; no number is produced.  Not a validation.
+\*---------------------------------------------------------------------------*/
 application   choupoSolve;
 description   "Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)";
 verbosity     3;
