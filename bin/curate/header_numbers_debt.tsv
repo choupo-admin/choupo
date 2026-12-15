@@ -128,7 +128,7 @@ tutorials/steady/distillation/packing04_schulz_delft_0p02bar	1
 tutorials/steady/distillation/ratebased06_onda_pall25_c6c7	1
 tutorials/steady/distillation/stripper01_sour_water	4
 tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628	12
-tutorials/steady/distillation/trayEfficiency01_yanagi14	9
+tutorials/steady/distillation/trayEfficiency01_yanagi14	8
 tutorials/steady/distillation/trayEfficiency02_yanagi08	4
 tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa	7
 tutorials/steady/distillation/trayEfficiency04_yanagi08_165kPa	5
