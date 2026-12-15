@@ -31,3 +31,25 @@ merkel	composition-pinch	other-sense	the heat-integration pinch (closest approac
 adsorption-operation	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
 adsorption-isotherms	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
 chromatography	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
+# C719 S5 rule L8 (kind debt only): the first sentence of the home section does not name the concept or one of its terms, so the card's definition does not open with it.  Move the definition to the first sentence (an author's edit, no word changed) and delete the row.
+mixture-equilibrium	firstSentence:raoult-law	debt	opens with the conditions (ideal vapour, incompressible liquid) of the simplification, then names the law
+mixture-equilibrium	firstSentence:activity-coefficient	debt	opens with the excess Gibbs energy; the coefficient is defined in the next sentences
+mixture-equilibrium	firstSentence:azeotrope	debt	opens with the positive deviation from Raoult's law; the azeotrope is named later
+local-composition	firstSentence:nrtl	debt	opens with the spelled-out name (non-random two-liquid equation), not the acronym the terms list
+unifac-theory	firstSentence:unifac	debt	opens with the definition of the activity coefficient; the group method is named later
+flash-operating-line	firstSentence:dew-point	debt	opens with the bubble point; the dew point is defined next to it
+column-system	firstSentence:degrees-of-freedom	debt	opens with what the column balances leave open; the count is named later
+fug	firstSentence:fenske-equation	debt	opens with the total-reflux condition the equation follows from; the equation is named later
+phase-contact	firstSentence:operating-line	debt	opens with the balance written for any part of the equipment; the line is named later
+one-flux-many-units	firstSentence:mass-transfer-coefficient	debt	opens with the flux, the quantity the coefficient is defined from
+one-flux-many-units	firstSentence:hatta-number	debt	opens with the film reaction that raises the flux; the Hatta number is named later
+one-flux-many-units	firstSentence:enhancement-factor	debt	opens with the film reaction that raises the flux; the factor is named later
+pinch-composite	firstSentence:heat-pinch	debt	opens with 'The pinch', which is the concept without the qualifier the terms carry
+heat-between-two-streams	firstSentence:overall-heat-transfer-coefficient	debt	opens with the shared heat flux through the layers; the coefficient is named later
+entu	firstSentence:log-mean-difference	debt	opens with the exchanger conditions; the mean difference is named later
+standard-state	firstSentence:vant-hoff-equation	debt	opens with the three temperature derivatives the equation distinguishes
+standard-state	firstSentence:equilibrium-constant	debt	opens with the three temperature derivatives; the constant is named later
+tear-streams	firstSentence:tear-stream	debt	opens with the cycle that has no unit with all its feeds known; the tear stream is named later
+linear-algebra-without-pain	firstSentence:jacobian	debt	opens with the n equations in n unknowns; the Jacobian is named later
+optimizers	firstSentence:lagrange-multiplier	debt	opens with the shadow price, the multiplier's economic reading
+how-many-phases	firstSentence:tangent-plane-distance	debt	opens with the trial-phase construction; the distance is named later

@@ -119,6 +119,17 @@ ENTRIES = [
        [PY, "bin/curate/check_method_tools.py"], "node",
        note="its check re-derives the registry through gui/node_modules, so "
             "bin/integrate runs it only when gui/ moved or it conflicted"),
+    _e("conceptLinks", ["generated/conceptLinks.json"],
+       ["node", "bin/curate/concept_links.mjs"],
+       [PY, "bin/curate/check_concept_links.py"], "node",
+       note="C719 S5: the concepts the EduTool lessons declare and the links to "
+            "them, derived through the project's Vite; its check also holds "
+            "docs/ai/edutools-concepts.md fresh"),
+    _e("aiEduToolsConcepts", ["docs/ai/edutools-concepts.md"],
+       [PY, "bin/curate/gen_ai_concepts.py"],
+       [PY, "bin/curate/gen_ai_concepts.py", "--check"], "pre",
+       note="C719 S5: the served list of concepts and their home sections, "
+            "from generated/conceptLinks.json"),
     _e("interimReviewDossier", ["generated/interimReviewDossier.md"],
        [PY, "bin/curate/interim_review_dossier.py", "--write"],
        None, "pre",

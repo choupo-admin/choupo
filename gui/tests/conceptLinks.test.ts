@@ -24,7 +24,12 @@
     L4  a concept explained once and reachable from nowhere (the request);
     L5  a link that opens the paragraph being read;
     L6  the exception file rotting into a waiver (exact in both directions);
-    L7  a "continue to" that opens the top of the wrong page.
+    L7  a "continue to" that opens the top of the wrong page;
+    L8  a card whose definition (the first sentence of the home section, C719
+        S5) does not even name the concept: the sentence is read from the
+        section itself, never written apart, so a home that does not open with
+        its concept is pinned (kind debt, row `firstSentence:<id>`) until the
+        definition is moved up by an author; the pins only shrink.
   S1 draws a mark as its shown text (no link): a test holds that no brace
   reaches the screen.
 \*---------------------------------------------------------------------------*/
@@ -42,7 +47,8 @@ import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { buildConceptIndex, type LessonUnit } from "../src/ui/methods/conceptIndex.js";
 import { eduToolsIndex } from "../src/ui/methods/eduToolsIndex.js";
 import { TexText } from "../src/ui/methods/lessonStep.js";
-import { conceptMarksOf, splitInlineTex, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
+import { conceptMarksOf, firstSentenceOf, splitInlineTex, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
+import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { fold } from "../src/search/textSearch.js";
 
@@ -70,6 +76,7 @@ function strings(x: unknown, path: string[] = []): { path: string; s: string }[]
 
 /** Text as the matcher reads it: marks stripped, folded, hyphens as spaces. */
 const norm = (s: string) => fold(stripConceptMarks(s)).replace(/[-‐-―]/g, " ");
+const renderTexOk = (src: string): boolean => texParses(src);
 const marksIn = (u: LessonUnit) => u.prose.flatMap((p) => conceptMarksOf(p));
 
 function leadsToCount(): number {
@@ -204,7 +211,7 @@ describe("C719 the marks", () => {
       }
     }
     for (const [, , kind, reason] of DEBT) { expect(["other-sense", "debt"]).toContain(kind); expect(reason.trim()).not.toBe(""); }
-    const pinned = new Set(DEBT.filter(([, c]) => !c.startsWith("leadsTo:")).map(([t, c]) => `${t}\t${c}`));
+    const pinned = new Set(DEBT.filter(([, c]) => !c.startsWith("leadsTo:") && !c.startsWith("firstSentence:")).map(([t, c]) => `${t}\t${c}`));
     expect([...failures].filter((x) => !pinned.has(x)),
       "chapters that mention a concept and do not link it: mark the mention or pin it in conceptLinkDebt.tsv").toEqual([]);
     expect([...pinned].filter((x) => !failures.has(x)),
@@ -217,6 +224,54 @@ describe("C719 the marks", () => {
     const pinned = new Set(DEBT.filter(([, c]) => c.startsWith("leadsTo:")).map(([t, c]) => `${t}\t${c}`));
     expect([...failed].filter((x) => !pinned.has(x)), "a leadsTo that opens the top of the wrong page").toEqual([]);
     expect([...pinned].filter((x) => !failed.has(x)), "pinned leadsTo rows that resolve now: delete the row").toEqual([]);
+  });
+});
+
+/** `tool\tfirstSentence:<id>` for each home whose first sentence names neither the concept nor one of its terms. */
+function firstSentenceFailures(): Set<string> {
+  const bad = new Set<string>();
+  for (const c of IDX.all) {
+    const sentence = norm(firstSentenceOf(c.body));
+    const words = [c.name, ...c.terms].map((t) => norm(t).trim()).filter(Boolean);
+    const named = words.some((w) => new RegExp(`(?<![a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(sentence));
+    if (!named) bad.add(`${c.tool}\tfirstSentence:${c.id}`);
+  }
+  return bad;
+}
+
+describe("C719 S5 the definition on the card", () => {
+  it("L8 the first sentence of every home names its concept; the exceptions are pinned and only shrink", () => {
+    const failed = firstSentenceFailures();
+    const pinned = new Set(DEBT.filter(([, c]) => c.startsWith("firstSentence:")).map(([t, c]) => `${t}\t${c}`));
+    expect([...failed].filter((x) => !pinned.has(x)),
+      "a home whose first sentence does not name the concept: move the definition first, or pin it as debt").toEqual([]);
+    expect([...pinned].filter((x) => !failed.has(x)), "pinned firstSentence rows that pass now: delete the row").toEqual([]);
+    for (const [, c, kind] of DEBT) if (c.startsWith("firstSentence:")) expect(kind).toBe("debt");
+  });
+
+  it("the sentence is cut from the section's own text: no mark, no broken formula, never written apart", () => {
+    for (const c of IDX.all) {
+      const s = firstSentenceOf(c.body);
+      expect(s, c.id).not.toContain("{@");
+      expect(splitInlineTex(s).every((p) => !p.math || renderTexOk(p.s)), c.id).toBe(true);
+      // every word of the sentence is a word of the body (the card quotes, it does not paraphrase)
+      const flat = stripConceptMarks(c.body).replace(/\s+/g, " ");
+      expect(flat.startsWith(s.replace(/\u2026$/, "")), c.id).toBe(true);
+    }
+  });
+
+  it("stops at the first full stop outside a formula and after an abbreviation", () => {
+    expect(firstSentenceOf("A is the ratio \\(a.b\\) of two. Then more.")).toBe("A is the ratio \\(a.b\\) of two.");
+    expect(firstSentenceOf("Uses e.g. a film. Next.")).toBe("Uses e.g. a film.");
+    expect(firstSentenceOf("The {@hatta-number|Hatta number} sets E. Next one.")).toBe("The Hatta number sets E.");
+    expect(firstSentenceOf("")).toBe("");
+    expect(firstSentenceOf("no stop at all")).toBe("no stop at all");
+    const long = `${"word ".repeat(100)}end. Next.`;
+    const cut = firstSentenceOf(long, 50);
+    expect(cut.length).toBeLessThanOrEqual(51);
+    expect(cut.endsWith("\u2026")).toBe(true);
+    const cutMath = firstSentenceOf("Start \\(x_{1} + y_{2} + z_{3} + w\\) end of it all here and more.", 14);
+    expect(cutMath.includes("\\(") ? cutMath.includes("\\)") : true).toBe(true);
   });
 });
 

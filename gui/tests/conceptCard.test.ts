@@ -37,8 +37,10 @@ vi.mock("../src/ui/methods/methodsChrome.js", async (orig) => ({
   ...(await orig<Record<string, unknown>>()), useNarrowViewport: () => narrowNow,
 }));
 
+import { guideUrl } from "../src/help/guideLinks.js";
+import { firstSentenceOf, stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import {
-  ConceptCardBody, ConceptLink, ReturnLine, conceptHref, nodeAtPath, restoreScrollAt, scrollerPathOf,
+  CONCEPT_GUIDE_ANCHOR, ConceptCardBody, ConceptLink, ReturnLine, conceptHref, nodeAtPath, restoreScrollAt, scrollerPathOf,
   type ScrollNode,
 } from "../src/ui/methods/ConceptLink.js";
 import { buildConceptIndex } from "../src/ui/methods/conceptIndex.js";
@@ -83,15 +85,31 @@ describe("the link", () => {
 });
 
 describe("the card", () => {
-  it("names the concept, says where it is explained, and has one action and no definition", () => {
+  it("names the concept, says where it is explained, quotes the section's first sentence, has one action and the guide link", () => {
     const out = html(createElement(ConceptCardBody, { entry: HATTA, onOpen: () => {}, isolated: false }));
     expect(out).toContain(HATTA.name);
     expect(out).toContain(`Explained in ${HATTA.toolLabel} &gt; ${HATTA.title}`);
     expect(out.match(/Open the section/g)).toHaveLength(1);
-    expect(out.match(/<button/g)).toHaveLength(1);
-    // the visible text is the three lines and nothing else: no second home of the explanation
-    const text = out.replace(/<[^>]*>/g, "|").split("|").filter(Boolean);
-    expect(text).toEqual([HATTA.name, `Explained in ${HATTA.toolLabel} > ${HATTA.title}`.replace(">", "&gt;"), "Open the section"]);
+    // the one action is a button; the guide link is a second, quieter one
+    expect(out.match(/<button/g)).toHaveLength(2);
+    expect(out).toContain("data-concept-guide");
+    expect(out).toContain("How these links work");
+    // the definition is the FIRST SENTENCE of the home section, cut from its own body (C719 S5)
+    expect(out).toContain("data-concept-definition");
+    const sentence = firstSentenceOf(HATTA.body);
+    expect(sentence).not.toBe("");
+    expect(stripConceptMarks(HATTA.body).replace(/\s+/g, " ").startsWith(sentence)).toBe(true);
+    const plain = sentence.replace(/\\\(.*?\\\)/g, "").split(/\s+/).filter((w) => w.length > 3)[0]!;
+    expect(out).toContain(plain);
+    expect(out).not.toContain("{@");
+  });
+
+  it("the guide link opens the EduTools Guide at the section that explains the links", async () => {
+    expect(CONCEPT_GUIDE_ANCHOR).toBe("sec:edu-concept-links");
+    expect(guideUrl("eduToolsGuide", CONCEPT_GUIDE_ANCHOR)).toContain("nameddest=sec%3Aedu-concept-links");
+    const { readFileSync } = await import("node:fs");
+    const tex = readFileSync(new URL("../../docs/eduToolsGuide.tex", import.meta.url), "utf8");
+    expect(tex).toContain("\\label{sec:edu-concept-links}");
   });
 
   it("an isolated page (pop-out, frame) gets a plain anchor to the full address in a new tab", () => {
@@ -109,6 +127,23 @@ describe("the card", () => {
     expect(src).toContain("trapFocus");
     expect(src).toContain("returnFocus");
     expect(src).toContain('type="button"');
+  });
+});
+
+describe("the Concepts list of the EduTools home", () => {
+  it("lists every declared concept, by name, with chapter > section, and the guide link", async () => {
+    const mod = await import("../src/ui/methods/EduToolsHome.js");
+    const out = html(createElement(mod.ConceptsList, { coarse: false }));
+    // the list loads the index after the first paint: nothing yet in static markup
+    expect(out).toBe("");
+    const names = mod.sortedConcepts(IDX.all).map((c) => c.name);
+    expect(names).toHaveLength(IDX.all.length);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    expect(names).toContain("Hatta number");
+    const src = (await import("node:fs")).readFileSync(new URL("../src/ui/methods/EduToolsHome.tsx", import.meta.url), "utf8");
+    expect(src).toContain("data-method-concepts");
+    expect(src).toContain("<ConceptGuideLink />");
+    expect(src).toContain("openMethodToolAt(c.tool, c.key)");
   });
 });
 

@@ -52,6 +52,9 @@ export interface ConceptEntry {
   readonly key: string;
   readonly title: string;
   readonly module: string;
+  /** The raw body of the home section (marks included): the card draws its
+   *  first sentence, taken from this same text and never written apart (C719 S5). */
+  readonly body: string;
 }
 
 /** One step or limit, in the reading order of its tool. */
@@ -117,7 +120,7 @@ export function buildConceptIndex(): ConceptIndex {
           for (const c of unit.defines) {
             all.push({
               id: c.id, name: c.name, terms: c.terms, not: c.not ?? [], tool: tool.id,
-              toolLabel: tool.label, key: unit.key, title, module: modName,
+              toolLabel: tool.label, key: unit.key, title, module: modName, body: str(r.body),
             });
           }
         }

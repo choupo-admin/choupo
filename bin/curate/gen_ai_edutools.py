@@ -39,7 +39,9 @@ def render():
          "beside the engine's.  You explain; the tool computes: quote no number of your "
          "own.  The student opens a tool in the app's EduTools tab, or from "
          "`%s/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the "
-         "browsable list is %s/edutools/.  There are %d live tools." % (SITE, SITE, len(tools)), ""]
+         "browsable list is %s/edutools/.  There are %d live tools.  To send a student to the "
+         "ONE section that explains a concept (the Hatta number, an activity coefficient...) "
+         "read `edutools-concepts.md`." % (SITE, SITE, len(tools)), ""]
     #  C674 S3: by the curricular tree (the artefact's `shelves`: one per
     #  branch of the synthesis, each in teaching order), no longer by discipline.
     #  The level is one letter (the page must stay under the free-assistant
