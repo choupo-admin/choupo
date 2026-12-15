@@ -246,6 +246,8 @@ void AqueousActivity::registerBuiltins()
                  []{ return std::make_unique<ENRTLActivity>("Austgen1989"); });
     registerType("eNRTL/Hessen2010",
                  []{ return std::make_unique<ENRTLActivity>("Hessen2010"); });
+    registerType("eNRTL/Zhang2011",
+                 []{ return std::make_unique<ENRTLActivity>("Zhang2011"); });
 }
 
 } // namespace electrolyte
