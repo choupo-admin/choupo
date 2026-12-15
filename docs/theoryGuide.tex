@@ -46345,6 +46345,63 @@ in-sample for their own data.  \emph{No measured packed-absorber anchor is in ye
 case \code{packedAbsorber01\_CO2\_N2\_water\_isothermal} pins what the engine prints, not what a rig
 measured.  Gate \code{check\_packed\_section}.
 
+\subsubsection{The packed absorber with its energy solved (\code{energy adiabatic;})}\label{sec:packedAbsorberEnergy}
+By default the bed is isothermal and the heat that would hold it so is reported as a duty.
+\code{energy adiabatic;} instead solves the bed's energy in space.  Per cell $k$ three temperatures are
+added to the unknowns of Sec.~\ref{sec:packedAbsorber}: that of the gas leaving upward $T_{G,k}$, of the
+liquid leaving downward $T_{L,k}$ and of the interface $T_{I,k}$; with them the solvent's transfer $W_{w,k}$
+and its gas flow $G_{w,k}$ (the solvent is no longer inert: it evaporates or condenses across the gas film).
+The block has $3(n_s+1)+3$ unknowns for $n_s$ transferring solutes, as many rows:
+\begin{align}
+G_{w,k}-G_{w,k+1}-W_{w,k} &= 0, \qquad L_{w,k}-L_{w,k-1}+W_{w,k}=0, \tag{1}\\
+W_{w,k} - A_k k_{y,w}\,(K_w(T_{I,k})\,\bar x_w-\bar y_w) &= 0, \tag{2}\\
+G_k h_V(y_k,T_{G,k}) - G_{k+1}h_V(y_{k+1},T_{G,k+1}) - e_{V,k} &= 0, \tag{3}\\
+L_k h_L(x_k,T_{L,k}) - L_{k-1}h_L(x_{k-1},T_{L,k-1}) + e_{L,k} &= 0, \tag{4}\\
+e_{V,k} - e_{L,k} &= 0, \tag{5}
+\end{align}
+together with the solute rows of Sec.~\ref{sec:packedAbsorber} evaluated at the interface temperature,
+$m_s=m_s(T_{I,k})$.  Row (2) is the gas film only: the liquid is nearly pure solvent, so $x_{w,I}=\bar x_w$.
+The energy carried across the interface is
+\begin{equation}
+e_{V} = \Gamma_V\,(T_I-\bar T_G)+\sum_i W_i\,\bar H^V_i(T_I),\qquad
+e_{L} = \Gamma_L\,(\bar T_L-T_I)+\sum_i W_i\,\bar H^L_i(T_I),\tag{6}
+\end{equation}
+with $\Gamma=h\,a_e A_T\,\Delta z$ and $h$ the film heat coefficients of the packing record from the
+heat/mass analogy (vapour conductivity by Eucken, liquid conductivity by Sato--Riedel, both declared in the
+case's \code{transport} block).  $h_V,h_L$ are the package's stream enthalpy on the elements datum, the
+same surface the staged absorber closes on and the energy report prices; for a Henry solute it already
+carries the heat of solution (Sec.~\ref{sec:henry-caloric}).  $\bar H^V_i$ is the ideal-gas enthalpy at
+$T_I$; $\bar H^L_i=\partial(n h_L)/\partial n_i$ at $(T_I,P,x_I)$ on that same surface by central
+differences of step $10^{-5}$, so the interface row cannot drift from the surface the bulk rows close on.
+
+\emph{Single reference, single count.}  The heat of absorption is \emph{never added} as a source term.
+It emerges from $W_s(\bar H^V_s-\bar H^L_s)$ at the interface, and adding $-\Delta H_{abs}W$ anywhere
+would count it twice.  At infinite dilution $\bar H^L_s$ equals the Henry rung $h_{ig}-RT^2\,d\ln H/dT$
+(the check), and $\sum_i x_i\bar H^L_i=h_L$ holds on the converged states.
+
+\emph{Tolerance.}  The kernel's Newton tolerance is $10^{-10}$ on the scaled residual, not the default:
+the finite-difference surface noise floors the scaled residual at about $2\times10^{-12}$, so a tighter
+target cannot be met and a looser one leaves an energy gap that shows in the closure.
+
+\emph{Validity.}  Everything of Sec.~\ref{sec:packedAbsorber} except the isothermal hypothesis: ideal-gas
+vapour, no reaction, dilute liquid, a liquid solvent-dominated enough for the solvent's properties to stand.
+The film heat coefficients are the analogy, not a measured quantity.
+
+\emph{Refusals, by name}: \code{limit dilute;} together with \code{energy adiabatic;} (a frozen total does
+not close the energy); a non-ideal activity model (the Henry caloric rung requires an ideal liquid);
+the vapour or liquid thermal-conductivity model not declared; no carrier gas (a gas component that is neither
+a transferring solute nor the solvent) to carry the heat; an \code{energy} word other than
+\code{isothermal} or \code{adiabatic}.
+
+\emph{Evidence.}  Case \code{packedAbsorber02\_NH3\_air\_water\_adiabatic} (5~mol\,\% NH$_3$ in N$_2$ with
+water vapour, 1.3~bar, 120~kmol/h water, 4~m of 50~mm Pall rings): the four end streams close the first law
+to $1.9\times10^{-16}$ relative; the heat of solution per mole absorbed is $33700.0$~J/mol, equal to the
+staged absorber's $\Delta H_{diss,298}$ of NH$_3$ on the same package; recovery 99.970\,\%; the gas
+temperature peaks at 303.38~K at $z=3.4$~m from the top, the liquid leaves at its maximum, 305.38~K (no
+interior bulge: the liquid is the larger heat capacity).  These are identities and what the engine prints;
+no measured temperature profile of a packed absorber is in, and the packing constants are in-sample.
+Gate \code{check\_packed\_section}.
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,
