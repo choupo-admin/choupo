@@ -58,7 +58,7 @@ export const QP_STEPS: readonly LessonStep[] = [
       + "equalities and inequalities. All constraints are written with the constant on the left, so that "
       + "an inequality is satisfied when its left-hand side is at most zero. With \\(B\\) symmetric and "
       + "positive definite the objective is strictly convex: the minimum is unique, and a local minimum "
-      + "is the global one. The Lagrangian of the problem gives the conditions that characterise it. "
+      + "is the global one. The Lagrangian of the problem gives the Karush-Kuhn-Tucker (KKT) conditions that characterise it. "
       + "Because the problem is convex, the conditions are necessary and sufficient, and the active-set "
       + "method is a procedure for finding a point that satisfies them (Nocedal and Wright, Chapter 16, "
       + "section 16.1 for the problem and Chapter 12 for the conditions). A floating-point "

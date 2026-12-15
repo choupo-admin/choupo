@@ -658,7 +658,7 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
       { id: "lagrange-multiplier", name: "Lagrange multiplier",
         terms: ["Lagrange multiplier", "Lagrange multipliers", "KKT multiplier", "KKT multipliers"] },
     ],
-    body: "The shadow price is the slope of the optimal cost against the limit at the optimum found, for a small "
+    body: "The Lagrange multiplier, the shadow price, is the slope of the optimal cost against the limit at the optimum found, for a small "
       + "move: when the limit moves a lot, the active set or the curvature changes and the price with it.  It is "
       + "meaningful only at an answer that converged." },
   { id: "parallel-record", title: "The parallel timings are one recorded laptop",

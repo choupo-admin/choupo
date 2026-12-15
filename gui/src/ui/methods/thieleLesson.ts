@@ -52,7 +52,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     ],
     body: "The reaction proceeds on the pore walls throughout the pellet, and the reactant reaches them by "
       + "diffusion in the pores.  The two processes have the characteristic rates \\(k\\) and "
-      + "\\(D_\\mathrm{eff}/L^2\\), and the modulus is the square root of their ratio, so the pellet depends on "
+      + "\\(D_\\mathrm{eff}/L^2\\), and the Thiele modulus is the square root of their ratio, so the pellet depends on "
       + "\\(k\\) and \\(D_\\mathrm{eff}\\) only through that ratio: doubling both leaves the profile unchanged.  "
       + "Two moduli are in use and the engine publishes both.  \\(\\phi_c\\) is built on the characteristic "
       + "dimension \\(L_c\\) of the pellet, the half-thickness of the slab or the radius of the cylinder or sphere, "

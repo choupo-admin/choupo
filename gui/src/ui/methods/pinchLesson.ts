@@ -375,7 +375,7 @@ Q_\mathrm{H,min} - Q_\mathrm{C,min} &= \sum \Delta H_\mathrm{cold} - \sum \Delta
       { id: "heat-pinch", name: "Pinch (heat integration)",
         terms: ["pinch analysis", "pinch temperature", "heat pinch"] },
     ],
-    body: "The pinch is a temperature at which the corrected cascade is zero: no heat passes it, and the "
+    body: "The heat pinch is a temperature at which the corrected cascade is zero: no heat passes it, and the "
       + "composite curves are \\(\\Delta T_\\mathrm{min}\\) apart there.  It divides the process in two "
       + "regions in separate enthalpy balance.  Above the pinch the process is a net heat sink: it takes "
       + "\\(Q_\\mathrm{H,min}\\) and rejects nothing.  Below the pinch it is a net heat source: it rejects "
