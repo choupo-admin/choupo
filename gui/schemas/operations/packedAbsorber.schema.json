@@ -2,9 +2,24 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/packedAbsorber.schema.json",
   "title": "packedAbsorber operation",
-  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal by default, or `energy adiabatic` (bed energy solved: gas, liquid and interface temperatures per cell, solvent transfer, heat of absorption emerging from the interface enthalpies); dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
+  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal by default, or `energy adiabatic` (bed energy solved: gas, liquid and interface temperatures per cell, solvent transfer, heat of absorption emerging from the interface enthalpies); dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction in the default interface (`interface speciatedBulk` speciates the bulk liquid of each cell, isothermal, physical film on the free species); the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
   "type": "object",
   "properties": {
+    "interface": {
+      "type": "string",
+      "enum": [
+        "molecularHenry",
+        "speciatedBulk"
+      ],
+      "title": "Interface model",
+      "description": "`molecularHenry` (default): the film law reads the package's Henry surface. `speciatedBulk`: the bulk liquid of every cell is speciated on the package's reactive network (pH solved, Davies, ionic strength below 0.5 mol/kg) and the physical film carries the FREE species of the declared volatile (enhancement 1, a lower bound). Isothermal only; needs a reactive package."
+    },
+    "solutes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "title": "Transferring solutes",
+      "description": "With `interface speciatedBulk`: the declared volatile(s) that cross the films, by component name (one in this slice). Ignored by `molecularHenry`, which takes the `role solute` components."
+    },
     "energy": {
       "type": "string",
       "enum": [
