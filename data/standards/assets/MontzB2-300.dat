@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -----------------------*\
+  PACKING: Montz B2-300, metal, a REGULAR (structured) packing
+
+  WHAT THIS RECORD IS.  The nominal geometry and the six constants of one
+  packing under the Billet & Schultes correlation, for a column's
+  `packing { record MontzB2-300; model BilletSchultes; ... }` (kind packing, read by
+  src/unitOperations/distillation/PackingRecord.cpp; Theory Guide
+  sec:packing-record and sec:billetSchultes).
+
+  EVERY VALUE, AND WHERE IT WAS READ (primary read 2026-12-15 on the page
+  image of p. 502, and the text layer agrees): Billet & Schultes, Trans IChemE 77
+  Part A (1999) 498-504, Table 2b, row "Montz packing, Metal, B2-300":
+  a 300.0 m2/m3, void fraction 0.93,
+  C_S 3.098, C_Fl 2.464, C_h 0.482, C_P,0 0.295, C_L 1.165, C_V 0.422.
+
+  IN-SAMPLE.  The authors fitted the six constants to their own database
+  (over 3500 points, 70 packings, p. 498): every number here is a value of
+  that fit, so this packing cannot be a held-out test of the law.
+
+  WHAT IT SERVES.  `model BilletSchultes;` only (hydraulics and mass transfer).  Not Onda (no nominal size or critical surface
+  tension is stated) and not Rocha-Bravo-Fair or Delft.
+\*-----------------------------------------------------------------*/
+
+name              MontzB2-300;
+kind              packing;
+arrangement       structured;
+
+specificArea      300.0;          // m2/m3 (Table 2b)
+voidFraction      0.93;          // (Table 2b)
+
+correlations
+{
+    BilletSchultes
+    {
+        CS   3.098;     // loading point (Table 2b)
+        CFl  2.464;     // flooding point
+        Ch   0.482;     // hydraulic area, holdup
+        CP0  0.295;     // dry pressure drop
+        CL   1.165;     // liquid film
+        CV   0.422;     // gas film
+    }
+}
+
+provenance
+{
+    source  "R. Billet, M. Schultes, Prediction of mass transfer columns with dumped and arranged packings: updated summary of the calculation method of Billet and Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2b, p. 502, row Montz packing, Metal, B2-300";
+    specificArea  { origin literature; method "Table 2b (p. 502), a"; }
+    voidFraction  { origin literature; method "Table 2b (p. 502), eps"; }
+    BilletSchultes { origin literature; method "Table 2b (p. 502), columns C_S, C_Fl, C_h, C_P,0, C_L, C_V of the row"; }
+}

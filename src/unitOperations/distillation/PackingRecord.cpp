@@ -64,6 +64,11 @@ const std::map<std::string, std::vector<std::string>>& correlationConstants()
         { "Delft",          { } },
         //  Billet & Schultes 1999, Table 2: the six constants of the packing.
         { "BilletSchultes", { "CS", "CFl", "Ch", "CP0", "CL", "CV" } },
+        //  Onda, Takeuchi & Okumoto 1968: the packing's nominal size d_p (m) and
+        //  the critical surface tension sigma_c (N/m) of its material.  Onda has
+        //  no hydraulics: the record serves `model Onda;` with its six
+        //  Billet-Schultes constants beside these two.
+        { "Onda", { "nominalSize", "criticalSurfaceTension" } },
     };
     return c;
 }
@@ -71,7 +76,7 @@ const std::map<std::string, std::vector<std::string>>& correlationConstants()
 //  The packing correlations the engine knows, for every refusal that lists them.
 const std::vector<std::string>& modelNames()
 {
-    static const std::vector<std::string> n = { "RochaBravoFair", "Delft", "BilletSchultes" };
+    static const std::vector<std::string> n = { "RochaBravoFair", "Delft", "BilletSchultes", "Onda" };
     return n;
 }
 
@@ -107,6 +112,8 @@ std::string meaning(const std::string& f)
     if (f == "CP0") return "Billet-Schultes' dry pressure-drop constant C_P,0 (1999 Table 2)";
     if (f == "CL")  return "Billet-Schultes' liquid-film constant C_L (1999 Table 2)";
     if (f == "CV")  return "Billet-Schultes' gas-film constant C_V (1999 Table 2)";
+    if (f == "nominalSize") return "Onda's nominal packing size d_p, m (1968 Eqs 2 and 3)";
+    if (f == "criticalSurfaceTension") return "Onda's critical surface tension sigma_c of the packing material, N/m (1968 Eq 1)";
     if (f == "surfaceEnhancement") return "Rocha-Bravo-Fair's surface-enhancement factor F_SE of a"
                                           " sheet-metal packing (1996 Eq 10 and Table 1), a constant of"
                                           " the packing under that correlation";
@@ -148,8 +155,8 @@ std::vector<std::string> fieldsRead(const std::string& model)
     if (model == "Delft")
         return { "specificArea", "voidFraction", "corrugationAngle", "corrugationBase",
                  "corrugationHeight", "elementHeight", "holeFraction" };
-    if (model == "BilletSchultes")
-        return { "specificArea", "voidFraction" };       // + the six constants
+    if (model == "BilletSchultes" || model == "Onda")
+        return { "specificArea", "voidFraction" };       // + the six constants (+ Onda's two)
     return {};
 }
 
@@ -465,11 +472,12 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     if (std::find(modelNames().begin(), modelNames().end(), model) == modelNames().end())
         throw std::runtime_error("DistillationColumn '" + unit + "': "
             + registryRefusal::message("packing model", model, modelNames(), "Accepted"));
-    if (rec.arrangement() != "structured" && model != "BilletSchultes")
+    if (rec.arrangement() != "structured" && model != "BilletSchultes" && model != "Onda")
         throw std::runtime_error(locus + " " + recAt + " is a RANDOM packing; `model "
             + model + ";` is a model of a corrugated STRUCTURED packing.  Select `model"
-            " BilletSchultes;` (Billet & Schultes 1999: random and structured packings),"
-            " the correlation the engine has for a random one.");
+            " BilletSchultes;` (Billet & Schultes 1999: random and structured packings) or"
+            " `model Onda;` (Onda 1968: random packings), the correlations the engine has"
+            " for a random one.");
 
     //  ---- installed: measured on THIS bed, the case's ------------------------
     std::map<std::string, scalar> installed;
@@ -566,10 +574,14 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     std::vector<std::string> missing;
     for (const auto& f : need)
         if (!installed.count(f) && !borrowed.count(f) && !rec.has(f)) missing.push_back(f);
-    const bool bs = (model == "BilletSchultes");
+    const bool onda = (model == "Onda");
+    const bool bs = (model == "BilletSchultes") || onda;   // Onda's hydraulics are Billet-Schultes'
     if (bs)
         for (const auto& c : correlationConstants().at("BilletSchultes"))
             if (!rec.hasConstant("BilletSchultes", c)) missing.push_back(c);
+    if (onda)
+        for (const auto& c : correlationConstants().at("Onda"))
+            if (!rec.hasConstant("Onda", c)) missing.push_back(c);
     if (rbf && rec.surface().empty()) missing.push_back("surface");
     const bool sheet = rbf && rec.surface() == "sheetMetal";
     if (sheet && !borrowed.count("surfaceEnhancement")
@@ -594,6 +606,8 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
                                    ? "correlations { RochaBravoFair { surfaceEnhancement } }"
                                    : (bs && f.size() <= 3 && f[0] == 'C')
                                    ? "correlations { BilletSchultes { " + f + " } }"
+                                   : (f == "nominalSize" || f == "criticalSurfaceTension")
+                                   ? "correlations { Onda { " + f + " } }"
                                    : f)
               << "` -- " << meaning(f);
         o << "\n  The record states only what its source printed.  Add the value to"
@@ -664,6 +678,21 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
             wpk->insert(c, EntryValue(v));
             line(c, fmt(v), how);
         }
+    if (onda)
+    {
+        rep << "    (Onda has no hydraulics: holdup, pressure drop and flooding are"
+               " Billet-Schultes' on this record's six constants above)\n";
+        for (const auto& c : correlationConstants().at("Onda"))
+        {
+            const scalar v = rec.constant("Onda", c);
+            std::string how = "record, a constant of this packing under Onda (1968)";
+            if (const auto* pv = rec.provenanceOf("Onda"))
+                if (pv->origin == "estimated")
+                    how += ", an ESTIMATE (" + pv->reviewStatus + "): " + pv->notes;
+            wpk->insert(c, EntryValue(v));
+            line(c, fmt(v), how);
+        }
+    }
     if (rbf)
     {
         wpk->insert("surface", EntryValue(rec.surface()));
@@ -745,20 +774,21 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
     b.modelDeclared = pk.found("model");
     b.model = pk.lookupWordOrDefault("model", "RochaBravoFair");
     const bool ok = (b.model == "RochaBravoFair" || b.model == "Delft"
-                     || (allowBilletSchultes && b.model == "BilletSchultes"));
+                     || (allowBilletSchultes && (b.model == "BilletSchultes" || b.model == "Onda")));
     if (!ok)
     {
         if (allowBilletSchultes)
             throw std::runtime_error(who + "no mass-transfer correlation for this"
                 " packing: " + registryRefusal::message("packing model", b.model,
-                    {"RochaBravoFair", "Delft", "BilletSchultes"}, "Accepted")
+                    {"RochaBravoFair", "Delft", "BilletSchultes", "Onda"}, "Accepted")
                 + "  Rocha-Bravo-Fair and Delft are corrugated STRUCTURED packings;"
-                  " Billet-Schultes serves random and structured ones.");
+                  " Billet-Schultes serves random and structured ones; Onda serves random ones.");
         throw std::runtime_error(who + registryRefusal::message("packing model",
             b.model, {"RochaBravoFair", "Delft"}, "Accepted"));
     }
     b.delft = (b.model == "Delft");
-    b.bs = (b.model == "BilletSchultes");
+    b.onda = (b.model == "Onda");
+    b.bs = (b.model == "BilletSchultes") || b.onda;     // Onda's hydraulics are Billet-Schultes'
     b.Dcol = pk.lookupScalar("diameter", Dims::length);
     b.Hbed = pk.lookupScalar("height", Dims::length);
     if (!(b.Dcol > 0.0) || !std::isfinite(b.Dcol))
@@ -785,6 +815,18 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
                     " blank cell of that table is a constant the authors did not publish, and"
                     " the engine does not default it).");
             *slots[i] = pk.lookupScalar(names[i]);
+        }
+        if (b.onda)
+        {
+            for (const char* k : {"nominalSize", "criticalSurfaceTension"})
+                if (!pk.found(k))
+                    throw std::runtime_error(who + "`packing {}` lacks `" + k + "`, a constant of the"
+                        " packing under Onda (1968): the nominal size d_p, m, and the critical surface"
+                        " tension sigma_c of its material, N/m.  The 1968 paper does not tabulate"
+                        " sigma_c; a record states it with its source.");
+            b.og.ap = pg.ap;
+            b.og.dp = pk.lookupScalar("nominalSize");
+            b.og.sigmaC = pk.lookupScalar("criticalSurfaceTension");
         }
     }
     else if (b.delft)

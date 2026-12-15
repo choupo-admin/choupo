@@ -90,6 +90,7 @@ Description
 #include "core/Types.H"
 #include "PackingBS.H"
 #include "PackingDelft.H"
+#include "PackingOnda.H"
 #include "PackingRBF.H"
 
 #include <map>
@@ -198,13 +199,15 @@ void transferReads(const Dictionary& from, const Dictionary& to);
 //  (the total-reflux reader) refuses that word with the two-model list.
 struct PackingBlock
 {
-    std::string model;              // RochaBravoFair | Delft | BilletSchultes
+    std::string model;              // RochaBravoFair | Delft | BilletSchultes | Onda
     bool modelDeclared = false;
-    bool delft = false, bs = false;
+    bool delft = false, bs = false;   // bs: Billet-Schultes OR Onda (hydraulics)
+    bool onda = false;
     scalar Dcol = 0.0, Hbed = 0.0;  // m
     PackingRBF::Geometry pg;        // ap, eps (+ theta, S, gauze, FSE unless bs)
     PackingDelft::Geometry dg;      // filled when delft
     PackingBS::Geometry bg;         // filled when bs
+    PackingOnda::Geometry og;       // filled when onda
 };
 PackingBlock readBlock(const Dictionary& pk, const std::string& who,
                        bool allowBilletSchultes);

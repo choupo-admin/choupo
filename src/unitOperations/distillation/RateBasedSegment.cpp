@@ -47,6 +47,7 @@ Description
 #include "PackingRBF.H"
 #include "PackingDelft.H"
 #include "PackingBS.H"
+#include "PackingOnda.H"
 #include "TrayHydraulics.H"
 #include "core/Constants.H"
 #include "core/PropertySourceLog.H"
@@ -232,6 +233,8 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
     PackingRBF::Geometry pg = pb.pg;
     PackingDelft::Geometry dg = pb.dg;
     PackingBS::Geometry bg = pb.bg;
+    const bool onda = pb.onda;
+    const PackingOnda::Geometry og = pb.og;
     const std::size_t lk = pk->found("lightKey") ? thermo.indexOf(pk->lookupWord("lightKey")) : 0;
     const std::size_t hk = 1 - lk;
     //  EVERY LIQUID PROPERTY FROM THE PACKAGE (C398, A4): a value typed in a
@@ -434,6 +437,16 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         PackingBS::Result rb;
         PackingRBF::Result r;
         if (bs) { rb = PackingBS::evaluate(bg, st); r = rb; }
+        if (onda)
+        {
+            //  Onda 1968: a_w, k_L, k_G; the hydraulics (holdup, dP, flooding) stay
+            //  Billet-Schultes'.  The transfer units are rebuilt on Onda's films.
+            const PackingOnda::Result ro = PackingOnda::evaluate(og, st);
+            r.ae = ro.aw; r.kL = ro.kL; r.kG = ro.kG;
+            r.HG = st.UGs / (r.kG * r.ae);
+            r.HL = st.ULs / (r.kL * r.ae);
+            r.HOG = r.HG + st.lambda * r.HL;
+        }
         else r = delft ? PackingDelft::evaluate(dg, st) : PackingRBF::evaluate(pg, st);
         if (r.flooded)
         {
@@ -940,7 +953,8 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
                                 " the transfer-unit bed, solved as segments (a check mode)"
                               : "two films, interface equilibrium, interface energy balance:"
                                 " the fluxes are NOT assumed equimolar") << "\n"
-        << "  correlation: " << (bs ? "Billet-Schultes (Trans IChemE 77A (1999) 498, Table 2 constants of the packing)"
+        << "  correlation: " << (onda ? "Onda, Takeuchi & Okumoto (J. Chem. Eng. Japan 1 (1968) 56: a_w, k_L, k_G); hydraulics: Billet-Schultes (Trans IChemE 77A (1999) 498, Table 2 constants of the packing)"
+                                   : bs ? "Billet-Schultes (Trans IChemE 77A (1999) 498, Table 2 constants of the packing)"
                                    : delft ? "Delft (Olujic et al. 1999; Fair et al. 2000 Tables 2, 4)"
                                        : "Rocha-Bravo-Fair (IECR 32 (1993) 641; 35 (1996) 1660)")
         << (modelDeclared ? " (declared)" : " (the default for a structured packing; `packing { model ...; }` selects)") << "\n"
