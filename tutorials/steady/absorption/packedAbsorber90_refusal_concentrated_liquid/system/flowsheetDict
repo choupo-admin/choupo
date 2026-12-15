@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber90_refusal_concentrated_liquid  --  topology only; the stream states are in 0/.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        scrubber;
+        type        packedAbsorber;
+        inputs      ( gasIn  liquidIn );     // gas (bottom) + liquid (top)
+        outputs     ( gasOut  liquidOut );
+
+        operation
+        {
+            packing
+            {
+                record     PallRing-metal-50;    // data/standards/assets (Billet & Schultes 1999, Table 2a)
+                model      BilletSchultes;
+                diameter   0.6 m;
+                height     8.0 m;
+                segments   40;
+            }
+        }
+    }
+);

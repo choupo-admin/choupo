@@ -1,0 +1,95 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+-------------------------------------------------------------------------------
+Class
+    Choupo::PackedAbsorber
+
+Description
+    The packed gas-liquid contactor (C715 slice S2b, design Revision 1.2
+    sections 1-2): a plug-flow packed bed in which the transferring solutes
+    cross two films, isothermal, low flux, molecular package.  ONE unit for
+    absorption and stripping: the direction is the sign of each solute's
+    flux and is a RESULT, reported per solute.
+
+        inputs  ( gasIn liquidIn );  outputs ( gasOut liquidOut );
+
+    The gas enters the bottom (face M), the liquid the top (face 0).  The
+    hardware is the `packing {}` block (a catalogue record or inline), the
+    diameter and the bed height; the outlets and the recovery are results.
+
+    Per cell: kG, kL and the effective area from the packing correlation at
+    the cell's mean state, ONE evaluation per transferring solute (its own
+    gas and liquid diffusivities; the hydraulics are asserted bit-equal across
+    the solutes), the interfacial slope m = K from the package's Henry
+    surface, then packed::solveSection.  Coefficients and pressures are frozen
+    inside each Newton solve and refreshed by outer passes.
+
+    Assumptions announced in every run: isothermal at the mean of the two
+    inlet temperatures; the solvent and the carrier gas do not transfer;
+    ideal-gas vapour; no chemical reaction; liquid-side solute mole fraction
+    below 0.10; gas-side drift factor 1/(1 - ytilde) frozen per pass.
+
+    What is refused, by name: a reaction, a reactive package, a non-ideal
+    vapour, no transferring solute, a liquid solute above 0.10, a gas whose
+    transferring fraction exceeds 0.5, a flooded bed, a liquid inlet below
+    the bed's top pressure, a missing transport property, a non-finite or
+    non-positive K, segments below 10 or odd, a discretisation error above 1 %.
+\*---------------------------------------------------------------------------*/
+
+#pragma once
+
+#include "unitOperations/UnitOperation.H"
+
+#include <map>
+
+namespace Choupo {
+
+class PackedAbsorber : public UnitOperation
+{
+public:
+    const std::string& type() const override { return type_; }
+
+    int solve(const DictPtr& dict,
+              const ThermoPackage& thermo,
+              int verbosity) override;
+
+    std::vector<ProcessStream>    producedStreams() const override { return produced_; }
+    std::map<std::string, scalar> kpis()            const override { return kpis_; }
+    std::optional<UnitProfile>    profile()         const override { return profile_; }
+
+    UnitAcceptance acceptance() const override;
+
+private:
+    int solveResolved(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
+
+    inline static const std::string type_ = "packedAbsorber";
+    std::vector<ProcessStream>       produced_;
+    std::map<std::string, scalar>    kpis_;
+    std::optional<UnitProfile>       profile_;
+};
+
+} // namespace Choupo

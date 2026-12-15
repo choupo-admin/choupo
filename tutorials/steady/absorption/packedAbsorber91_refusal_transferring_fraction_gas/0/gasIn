@@ -1,0 +1,8 @@
+componentMolarFlows
+{
+    CO2    21.6 kmol/h;
+    N2    14.4 kmol/h;
+}
+
+T               298.15 K;
+P               3000000 Pa;
