@@ -116,7 +116,7 @@ std::string setLabelSpecies(const std::string& label)
 
 ENRTLActivity::ENRTLActivity(const std::string& set)
     : set_(set), name_("eNRTL/" + set),
-      pHScale_("Austgen 1989 rational, converted to molal on true water: pH = -log10(m_H gamma'_H)"
+      pHScale_("set " + set + " rational, converted to molal on true water: pH = -log10(m_H gamma'_H)"
                " = -log10(a_H3O,m) + log10 a_w")
 {
     DictPtr s = setRecord(set, "set.dat");
@@ -125,6 +125,14 @@ ENRTLActivity::ENRTLActivity(const std::string& set)
             + s->lookupWordOrDefault("model", "") + "', not eNRTL.");
     for (const auto& w : s->lookupWordList("solvents"))
         solventSpecies_.push_back(setLabelSpecies(w));
+    {
+        //  which derivative of the one G* the set was regressed with (C715 E4-H)
+        const std::string d = s->lookupWordOrDefault("derivative", "chenEvans1986");
+        if (d == "chenEvans1986") derivative_ = ENRTLDerivative::chenEvans1986;
+        else if (d == "refinedBollas2008") derivative_ = ENRTLDerivative::refinedBollas2008;
+        else throw std::runtime_error("eNRTL set '" + set + "': derivative '" + d + "' is not one"
+                                      " of chenEvans1986, refinedBollas2008.");
+    }
     if (solventSpecies_.empty() || solventSpecies_[0] != "H2O")
         throw std::runtime_error("eNRTL set '" + set + "': the first solvent must be water.");
     {
@@ -258,15 +266,12 @@ ENRTLSolventState ENRTLActivity::solventState(double T, const std::vector<std::s
     return s;
 }
 
-const ENRTLMixedAqueous& ENRTLActivity::kernelFor(const std::vector<std::string>& species,
-                                                  const std::vector<int>& charge) const
+ENRTLMixedAqueousParameters ENRTLActivity::parametersFor(const std::vector<std::string>& species,
+                                                         const std::vector<int>& charge) const
 {
-    std::string key;
-    for (std::size_t i = 0; i < species.size(); ++i)
-        key += species[i] + ":" + std::to_string(charge[i]) + ";";
-    if (kernel_ && key == kernelKey_) return *kernel_;
     ENRTLMixedAqueousParameters p;
     p.rho = rho_;
+    p.derivative = derivative_;
     for (std::size_t i = 0; i < species.size(); ++i)
     {
         ENRTLMixedAqueousSpecies s;
@@ -318,9 +323,32 @@ const ENRTLMixedAqueous& ENRTLActivity::kernelFor(const std::vector<std::string>
             }
         }
     }
+    return p;
+}
+
+const ENRTLMixedAqueous& ENRTLActivity::kernelFor(const std::vector<std::string>& species,
+                                                  const std::vector<int>& charge) const
+{
+    std::string key;
+    for (std::size_t i = 0; i < species.size(); ++i)
+        key += species[i] + ":" + std::to_string(charge[i]) + ";";
+    if (kernel_ && key == kernelKey_) return *kernel_;
+    ENRTLMixedAqueousParameters p = parametersFor(species, charge);
     kernel_ = std::make_unique<ENRTLMixedAqueous>(std::move(p));
     kernelKey_ = key;
     return *kernel_;
+}
+
+double ENRTLActivity::lnGammaInfiniteDilution(const std::string& label, double T) const
+{
+    const std::string sp = setLabelSpecies(label);
+    //  Water and the molecule alone: no ion, so PDH and Born vanish and both
+    //  derivative conventions coincide; the kernel's short-range derivative at
+    //  n_w = 1, n_sp = 0 IS ln gamma_sp at infinite dilution (pure-liquid scale).
+    const ENRTLMixedAqueous K(parametersFor({ "H2O", sp }, { 0, 0 }));   // not the cached kernel
+    std::vector<double> d, inf;
+    K.refinedPieces(T, { 1.0, 0.0 }, d, inf);
+    return d[1];
 }
 
 ActivityResult ENRTLActivity::evaluate(const IonState& st, double T) const
@@ -423,7 +451,7 @@ std::string ENRTLActivity::domainNote(const IonState& st) const
     if (ThiReg_ > 0.0 && (st.T < TloReg_ || st.T > ThiReg_))
         os << name_ << ": T = " << std::fixed << std::setprecision(1) << st.T - 273.15
            << " C is beyond the set's regressed window " << TloReg_ - 273.15 << "-"
-           << ThiReg_ - 273.15 << " C (Austgen 1989 Table III).  ";
+           << ThiReg_ - 273.15 << " C (the set's regressed window).  ";
     if (amine > 0.0 && loadHi_ > 0.0)
     {
         const double L = carbon / amine;
