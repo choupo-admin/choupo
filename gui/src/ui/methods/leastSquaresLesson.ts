@@ -253,7 +253,7 @@ export const LS_STEPS: readonly LessonStep[] = [
         eq: String.raw`E(h) \approx \frac{h}{2}\,\lvert r'' \rvert + \frac{2\epsilon}{h}` },
       { step: "Setting the derivative of the bound to zero gives the best step.",
         eq: String.raw`h_{\mathrm{best}} = 2\sqrt{\frac{\epsilon}{\lvert r'' \rvert}}` },
-      { step: "When round-off is the only uncertainty, \\(\\epsilon = \\varepsilon_{\\mathrm{mach}}\\lvert r \\rvert\\); with \\(\\lvert r \\rvert / \\lvert r'' \\rvert\\) of the order of \\(p_j^2\\) the best step is proportional to the size of the unknown.  A page that counts the round-off of one evaluation instead of two, as an order estimate, finds \\(\\sqrt{2}\\) in place of 2 in front of the root: the two forms agree well inside the uncertainty of \\(\\lvert r'' \\rvert\\).",
+      { step: "When round-off is the only uncertainty, \\(\\epsilon = \\varepsilon_{\\mathrm{mach}}\\lvert r \\rvert\\); with \\(\\lvert r \\rvert / \\lvert r'' \\rvert\\) of the order of \\(p_j^2\\) the best step is proportional to the size of the unknown.  Counting the round-off of one evaluation instead of two, as an order estimate, gives \\(\\sqrt{2}\\) in place of 2 in front of the root: the two forms agree well inside the uncertainty of \\(\\lvert r'' \\rvert\\).",
         eq: String.raw`h_{\mathrm{best}} = 2\sqrt{\frac{\varepsilon_{\mathrm{mach}}\,\lvert r \rvert}{\lvert r'' \rvert}} \sim \sqrt{\varepsilon_{\mathrm{mach}}}\,\lvert p_j \rvert` },
     ],
     formula: String.raw`J_{ij} \approx \frac{r_i(p + h\,e_j) - r_i(p)}{h}
