@@ -22,6 +22,7 @@
 
 #include "thermo/ElementComposition.H"
 #include "thermo/SystemClassifier.H"
+#include "thermo/LiquidPropertyDoor.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "thermo/liquidProperty/Measured.H"   // the case's marked measurements (C378 pilot)
 #include "thermo/PropertyVariants.H"   // named variants of the case system (C398 slice (a))
@@ -239,6 +240,7 @@ struct AqueousActivityDeclaration
     bool        declared = false;   // the slot is present at all
     std::string ionic;              // "" = none named (reader decides)
     std::string molecular;          // "" = no backbone declared
+    std::string set;                // C715 E4-0d: a set-owned model's set ("" = none)
 };
 
 AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
@@ -267,6 +269,7 @@ AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
     if      (hasModel) d.ionic = am->lookupWord("model");
     else if (hasIonic) d.ionic = am->lookupWord("ionic");
     if (am->found("molecular")) d.molecular = am->lookupWord("molecular");
+    if (am->found("set"))       d.set       = am->lookupWord("set");
     return d;
 }
 
@@ -1113,7 +1116,36 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
             " block (see edwards02_table7_vle); for this path declare"
             " `ionic davies;` or `ionic pitzerHMW;` IN PLACE OF the"
             " edwardsPitzer word.");
-    if (actModel != "davies" && actModel != "pitzerHMW"
+    //  C715 E4-0d: a SET-OWNED model -- `activityModel { ionic eNRTL; set
+    //  Austgen1989; }`.  The solver owns R-A1 (eNRTL with no set) and R-A7 (a
+    //  set under another model's word); stated here too so the reactive
+    //  shape's refusal names the grammar.
+    const std::string actSet = aqDecl.set;
+    if (actModel == "eNRTL" && actSet.empty())
+        throw std::runtime_error("thermophysicalPropertySystem [R-A1]: the"
+            " reactive shape serves ionic eNRTL only with its parameter SET --"
+            " declare `activityModel { ionic eNRTL; set Austgen1989; }`.  The"
+            " multi-ion eNRTL has no default set: every parameter, every K and"
+            " every reference state belongs to one paper.");
+    if (!actSet.empty())
+    {
+        //  R-A5: the set owns the whole liquid -- a molecular backbone, a
+        //  second liquid or an admitted solid would price part of it on
+        //  another model, a hybrid nobody published.
+        std::string extra;
+        if (!molecularModel.empty()) extra = "a molecular backbone (`molecular "
+                                             + molecularModel + ";`)";
+        else if (eq->found("organic")) extra = "a second liquid (`organic {}`)";
+        else if (chem && !chem->solidPhases.empty())
+            extra = "admitted solid phases (constant/chemistryDict)";
+        if (!extra.empty())
+            throw std::runtime_error("thermophysicalPropertySystem [R-A5]: the set "
+                + actSet + " owns the whole liquid (eNRTL on its own solvents),"
+                " and the case also declares " + extra + ", which would price"
+                " part of the liquid on another model.  Remove it, or drop the"
+                " set and use a tree activity model.");
+    }
+    if (actSet.empty() && actModel != "davies" && actModel != "pitzerHMW"
         && actModel != "bromley")
         throw std::runtime_error("thermophysicalPropertySystem: the REACTIVE"
             " electrolyteGammaPhi slice serves ionic davies, ionic"
@@ -1189,8 +1221,27 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
     //      ThermoResolver contract, ratified 2026-07-26): every conclusion
     //      announced, an UNKNOWN molecular component refused with the
     //      curation remedy.  No name is special-cased anywhere below.
+    const std::vector<std::string> setSolvents = actSet.empty()
+        ? std::vector<std::string>{}
+        : electrolyte::SpeciationSolver::setSolventComponents(actSet);
     const SystemClassification sysc =
-        classifySystem(comps, names, solventName);
+        classifySystem(comps, names, solventName, actSet, setSolvents);
+    //  C715 E4-0d, R-A6: a case-declared Henry pair beside the set would give
+    //  the gas a second reference state; the set carries its own Henry
+    //  constant (Austgen 1989 Table I).
+    if (!actSet.empty())
+        for (std::size_t i = 0; i < names.size(); ++i)
+            for (const std::string& key : { names[i], comps[i].formula() })
+            {
+                if (key.empty()) continue;
+                const std::string sub = "parameters/Henry/" + key + "-" + solventName + ".dat";
+                if (!records::localRecord(sub).empty())
+                    throw std::runtime_error("thermophysicalPropertySystem [R-A6]: the"
+                        " case declares the Henry pair " + sub + " beside the set "
+                        + actSet + ", which carries its own gas-liquid constant on its"
+                        " own reference state.  Delete the case-local pair; the set's"
+                        " record is the one home of this gas's solubility.");
+            }
     if (!sysc.refusals.empty())
     {
         std::string msg = "ThermoResolver refused the system:";
@@ -1294,6 +1345,7 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
     cfg.solventIdx = solventIdx;
     cfg.solventMW  = comps[solventIdx].MW() * 1.0e-3;   // g/mol -> kg/mol
     cfg.activityModel = actModel;
+    cfg.activitySet   = actSet;
     //  ---- THE MASTERS ARE DERIVED, NOT DECLARED (2026-07-27) --------------
     //  A master is the species that anchors a family's total.  WHICH species
     //  that is was already decided, twice over, before any case is written:
@@ -2113,6 +2165,43 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
     auto eosDict = std::make_shared<Dictionary>("equationOfState");
     eosDict->insert("model", std::string("idealGas"));
     out.assembleTwoPhase(names, idealAct, eosDict, "gammaPhi", db);
+    //  C715 E4-0d: what a set-owned true-water model needs from the
+    //  components: O per formula (true water by an O balance), and each
+    //  non-water set solvent's own vapour-pressure law and pure-liquid
+    //  density -- the latter through liquidProperty::evaluate on a
+    //  one-component package of that solvent (the one door; the outer
+    //  package is moved on return and cannot be captured).
+    if (!actSet.empty())
+    {
+        cfg.oxygenOf.assign(names.size(), 0.0);
+        for (std::size_t i = 0; i < names.size(); ++i)
+        {
+            const auto ec = parseElementalFormula(comps[i].formula());
+            if (!ec.available)
+                throw std::runtime_error("reactive electrolyteGammaPhi: the set "
+                    + actSet + " solves on TRUE water by an oxygen balance, and"
+                    " component '" + names[i] + "' has no parseable formula ("
+                    + ec.reason + ").");
+            auto it = ec.atoms.find("O");
+            cfg.oxygenOf[i] = it == ec.atoms.end() ? 0.0 : it->second;
+        }
+        for (const auto& sv : setSolvents)
+        {
+            if (sv == solventName) continue;
+            const auto pos = std::find(names.begin(), names.end(), sv);
+            if (pos == names.end()) continue;
+            auto cp = std::make_shared<Component>(db.loadComponent(sv));
+            cfg.componentPsat[sv] = [cp](scalar T) { return cp->vp().Psat_Pa(T); };
+            auto pure = std::make_shared<ThermoPackage>();
+            pure->assembleTwoPhase({ sv }, idealAct, eosDict, "gammaPhi", db);
+            cfg.solventDensity[sv] = [pure](double T)
+            {
+                return double(liquidProperty::evaluateUnrecorded(
+                    *pure, liquidProperty::Property::density, T, 101325.0,
+                    sVector{ 1.0 }).value);
+            };
+        }
+    }
     out.adoptReactiveEngine(
         std::make_unique<electrolyte::ReactiveVLE>(std::move(cfg)));
     return out;
@@ -2186,6 +2275,7 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
             if (decl.declared)
                 aq.activityModel =
                     decl.ionic.empty() ? std::string("davies") : decl.ionic;
+            aq.activitySet = decl.set;
             if (a->found("speciation"))
             {
                 auto sp = a->subDict("speciation");
