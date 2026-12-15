@@ -2160,6 +2160,11 @@
       "exit": 0,
       "claim": "check_concept_links: OK -- generated/conceptLinks.json equals a fresh derivation of the lessons, docs/ai/edutools-concepts.md equals its render, docs/ai/edutools.md points at it (NOT checked: that a mention is linked, which gui/tests/conceptLinks.test.ts holds)",
       "seconds": 14.8
+    },
+    "check_packing_anchor": {
+      "exit": 0,
+      "claim": "check_packing_anchor: OK -- Rocha-Bravo-Fair on Mellapak 250Y in water at 20 C against Valenz et al. 2011: AAD of a_e 74.1 % (10 points, Table 2), of k_L a 49.2 % (8 points of the published fit); with the Tsai 2011 area a_e 7.5 %, k_L a 125.9 %; all pinned; Billet-Schultes has no C_L, C_V for the packing, Delft no element height; Wang 2015 Appendix D (19 model/packing/quantity AADs pinned: Mellapak 250Y a_e 75.1 % RBF, 7.3 % Tsai; k_L 157.9 %, k_G 27.2 % RBF; Super-Ring #0.3 Billet-Schultes a_e 63.0 %, k_L 215.8 %, k_G 27.3 %; #0.7 has no constants in Billet 1999 Table 2a)",
+      "seconds": 2.3
     }
   }
 }
