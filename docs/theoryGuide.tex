@@ -13847,6 +13847,290 @@ one; the difference of the two conventions is not removed here).  The
 anchor certifies the sign and size of $\Delta H_{\mathrm{diss}}$, not
 the stationarity, which the gate does.
 
+\subsection{A Henry solute in a mixed solvent}\label{sec:henry-mixed}
+
+Section~\ref{sec:henry} prices a dissolved gas against \emph{one}
+solvent, on an ideal liquid.  A gas dissolved in a liquid of several
+solvents (hydrogen in an organic phase that carries water, the same
+hydrogen in the aqueous phase beside it) is declared as a
+\texttt{solutes} \emph{group} inside a \texttt{gammaPhi} or
+\texttt{gammaGamma} liquid:
+\begin{verbatim}
+liquid
+{
+    activityModel { model NRTL; binaryParameters { benzene-water { } } }
+    solutes { components ( H2 ); solvents ( benzene water ); }
+}
+\end{verbatim}
+Only the components listed join the group.  Each (solute, declared
+solvent) pair is a Henry record found by name.  A component that is
+neither a solute nor a declared solvent is a \emph{spectator}: inside
+the activity model, outside the weights below.
+
+\paragraph{The rule.}  With $S$ the declared solvents, $x'_j = x_j /
+\sum_{k\in S} x_k$ and $x''$ the liquid with the group's solutes
+removed and renormalised (spectators kept),
+\begin{equation}\label{eq:henry-mixed}
+  \ln H_{i,\mathrm{mix}}(T,x) \;=\; \sum_{j\in S} x'_j \,\ln H_{i,j}(T)
+      \;-\; \frac{g^E(T,x'')}{RT},
+  \qquad f_i^L = x_i\,H_{i,\mathrm{mix}} ,
+\end{equation}
+with $g^E/RT = \sum_k x''_k \ln\gamma_k(T,x'')$ from the liquid's own
+activity model.  This is the next-order estimate of Poling, Prausnitz
+and O'Connell, \emph{The Properties of Gases and Liquids}, 5th ed.
+(2001), Sec.~8-11, Eq.~(8-11.8), p.~8.117, which they attribute to
+Prausnitz, Lichtenthaler and de Azevedo and, for two solvents, to
+O'Connell and Prausnitz (1964); the page read here is Poling's.  The
+printed equation omits the logarithm in front of $H$; the form above is
+the one that reduces correctly: for a two-suffix Margules liquid with
+all three pairs, $\ln\gamma_2^{\infty,\mathrm{mix}} = a_{12}x_1 +
+a_{23}x_3 - a_{13}x_1x_3$ and $\ln\gamma_2^{\infty,j} = a_{2j}$, so
+$\ln H_{2,\mathrm{mix}} = x_1\ln H_{2,1} + x_3\ln H_{2,3} -
+g^E_{13}/RT$ exactly.  The rule is the symmetric model with the
+solute--solvent interactions replaced by the \emph{measured} Henry
+constants; it needs only the solvent--solvent model the case already
+has.
+
+\paragraph{As implemented.}  The group installs a decorator around the
+liquid's activity model (one declared solvent included).  The inner
+model is built on the component list \emph{without} the group's
+solutes and is evaluated once, at $x''$.  With $r$ the first declared
+solvent (a normalisation, never a key), the solute is an ordinary
+$\gamma$--$\varphi$ component with
+\begin{equation}\label{eq:henry-mixed-gamma}
+  f^{\mathrm{ref}}_i = H_{i,r}(T), \qquad
+  \gamma_i = \frac{H_{i,\mathrm{mix}}(T,x)}{H_{i,r}(T)}, \qquad
+  K_i = \frac{\gamma_i\,H_{i,r}(T)}{\varphi_i^V P},
+\end{equation}
+so the vapour--liquid K-value, the fugacity of a named liquid phase and
+the two-liquid Gibbs search all read the same product.  Between two
+liquids $\alpha$, $\beta$ the gas partitions as
+$x_i^\alpha/x_i^\beta = H_{i,\mathrm{mix}}(x^\beta)/H_{i,\mathrm{mix}}(x^\alpha)$.
+
+\paragraph{One Gibbs surface: the solvents' partner term.}
+Eq.~\eqref{eq:henry-mixed} fixes the solute's chemical potential, and
+Gibbs--Duhem then fixes a term in every other component's.  Both are
+derivatives of one postulated function,
+\[
+  \frac{G^L}{RT} = \sum_{k\notin H} n_k\Bigl[\frac{\mu_k^0}{RT}+\ln x_k\Bigr]
+   + n_{S^+}\frac{g^E(x'')}{RT}
+   + \sum_{i\in H} n_i\Bigl[\frac{\mu_i^{ig}}{RT}
+        + \ln\frac{H_{i,\mathrm{mix}}}{P^0} + \ln x_i\Bigr],
+\]
+($H$ the group's solutes, $S^+$ every other component), which gives
+\begin{equation}\label{eq:henry-mixed-partner}
+  \ln\gamma_k^{\mathrm{eff}} = \ln\gamma_k(x'')
+   + \sum_{i\in H} x_i\Bigl[\frac{g^E/RT-\ln\gamma_k(x'')}{x_{S^+}}
+   + \mathbf{1}_{k\in S}\,\frac{\ln H_{i,k}-\sum_{j\in S}x'_j\ln H_{i,j}}{x_S}\Bigr].
+\end{equation}
+With no spectator the bracket is $(\ln H_{i,k}-\ln H_{i,\mathrm{mix}}
+-\ln\gamma_k)/x_S$.  The partner adds exactly zero to
+$\sum_k x_k\ln\gamma_k^{\mathrm{eff}}$, so a direct Gibbs minimisation
+does not see it; a K-value built from each solvent's own $\gamma$ does,
+and without it the two would stand on two surfaces.  Its size is
+$0.06$--$0.08$ in $\ln\gamma$ at 5\,\% of solute and about $10^{-3}$ at
+a solute fraction of $10^{-3}$.
+
+\paragraph{Domain and validity.}  The convention is a dilute one
+($\gamma^*_i = 1$ with respect to the mixed solvent).  The kernel
+returns finite numbers over the whole simplex so that a search can
+cross it, flags a liquid with more than half of its moles in the
+group's solutes, and a \emph{converged} liquid in that state is refused
+by name.  A group solute seeds no stability probe of its own and is
+never the default rich component of a two-liquid search.  A record
+that carries $v^\infty$ or a Margules $A$
+(Section~\ref{sec:henry}) is refused in a group: no mixing rule for
+either is implemented.  Poling's stated limit of the rule: it ``usually
+gives the proper correction \ldots{} except aqueous alcohols''; an
+aqueous--organic solvent is therefore the case to distrust, and no
+measured mixed-solvent solubility anchors the implementation yet.
+
+\paragraph{What refuses.}  The Kremser absorber and stripper, the
+rate-based packed section and the ion-diffusivity factor are written
+for one Henry solvent and refuse a package with a group by name.
+
+\paragraph{Enthalpy and entropy (as implemented).}\label{sec:henry-mixed-caloric}
+Gibbs--Helmholtz on the $G$ above, with $\Delta H_{i,j}=-RT^2\,\mathrm{d}\ln
+H_{i,j}/\mathrm{d}T$ the record's dissolution enthalpy, gives the partial
+molar enthalpy of a group solute
+\begin{equation}\label{eq:henry-mixed-hbar}
+  \bar h_i = h_i^{\mathrm{ig}}(T) + \sum_{j\in S} x'_j\,\Delta H_{i,j}
+            - h^E(T,\mathbf{x}'') ,
+\end{equation}
+and the liquid of the package is priced term by term so that no term is
+counted twice (the liquid entropy already carries $-R\sum_k x_k\ln\gamma_k$
+from the activity model, and with the decorator that sum holds
+$x_i\ln(H_{i,\mathrm{mix}}/H_{i,r})$):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item the solute's \emph{leg}, composition-free, at infinite dilution in
+        the reference solvent $r$ (the bodies of
+        Section~\ref{sec:henry-caloric} called with $r$'s record):
+        $h_i = h_i^{\mathrm{ig}} + \Delta H_{i,r}$,
+        $s_i = s_i^{\mathrm{ig}}(P_0) + \Delta H_{i,r}/T - R\ln(H_{i,r}/P_0)$.
+        It is a defined state, so a reactor's datum check and a reaction
+        heat read it for a dissolved-gas reactant;
+  \item the mixing term of the activity model, $-R\sum_k x_k\ln\gamma_k$,
+        unchanged (the decorator's $\gamma$);
+  \item the \emph{measured} heat of changing the solvent,
+        \begin{equation}\label{eq:henry-mixed-hhenry}
+          h_{\mathrm{Henry}} = \sum_{i\in H} x_i\Big(\sum_{j\in S} x'_j\,
+              \Delta H_{i,j} - \Delta H_{i,r}\Big) ,
+        \end{equation}
+        added to $H$ and $h_{\mathrm{Henry}}/T$ to $S$ \emph{always}: it is
+        the records' heat of solution, not a fitted excess enthalpy, so it
+        is outside the calorimetric gate of the molecular liquid;
+  \item the excess enthalpy of the solvents' model with the weight
+        Gibbs--Helmholtz gives it, $(x_{S+}-x_H)\,h^E(T,\mathbf{x}'')$, and
+        its $/T$ partner in $S$, \emph{inside} that gate: it enters exactly
+        when the solvents' own model is calorimetric, as for any molecular
+        liquid, and is otherwise the announced omission of the heats of
+        mixing.
+\end{enumerate}
+Then $h-Ts=\sum_k x_k\mu_k$ with the $\mu_k$ the $K$-values were built from,
+whatever the gate does: $\Delta H_{i,r}$, $h_{\mathrm{Henry}}$ and $h^E$
+cancel.  The pressure leg of a group solute is zero (no $v^\infty$ is
+admitted in a group).  The leg of item~1 is \emph{not} the partial molar
+enthalpy of Eq.~\eqref{eq:henry-mixed-hbar}; that one is the derivative of
+the mixture's $H$.  With one declared solvent and no spectator
+$h_{\mathrm{Henry}}=0$ and $h^E=0$, and the rung is that of
+Section~\ref{sec:henry-caloric}.
+
+A gate that reads only $\partial G/\partial n$ cannot see a wrong split
+(a term moved between $H$ and $TS$ leaves $G$ alone).  The package-level
+Gibbs--Helmholtz test can: $-T^2\,\partial(G/T)/\partial T$ by central
+difference must equal $H$, and $-\partial G/\partial T$ must equal $S$, on
+a liquid over two solvents of opposite $\Delta H$.
+
+\emph{Verified by} \texttt{check\_henry\_mixture} (the kernel is the
+derivative of the Gibbs function above, by central difference in long
+double) and \texttt{check\_henry\_mixed\_package} (a package built from
+the grammar returns $K_i = H_{i,\mathrm{mix}}/\varphi_i P$ and the
+partner of Eq.~\eqref{eq:henry-mixed-partner} against values formed
+from the records and from the solvents' model alone; each refusal
+above trips; the liquid $H$ and $S$ against the four items above; the
+Gibbs--Helmholtz identities to $10^{-7}$ relative with an ideal and a
+calorimetric inner model, and, for an uncalorimetric one, a gap equal
+to the unfitted $(x_{S+}-x_H)h^E$ and nothing else) and
+\texttt{check\_henry\_stationarity} (at 373.15\,K and 30\,bar with a real
+vapour, every species stationary, $|\partial G/\partial n|/RT<10^{-6}$,
+between the liquid and the vapour and across the three phases of a VLLE
+flash; the solvent rows fail when the partner term is dropped).
+
+\paragraph{Two witnesses, and what they do not prove.}
+\texttt{vlle12\_h2\_aniline\_water\_separator} puts hydrogen in a
+three-phase drum (5 H$_2$ / 10 aniline / 20 water kmol/h, 313.15\,K,
+10\,bar; aniline--water on UNIQUAC, ideal-gas vapour): $V/F=0.1436$,
+$y_{\mathrm{H_2}}=0.9924$; the aniline-rich liquid (12.943 kmol/h) carries
+$x_{\mathrm{H_2}}=8.34\times10^{-4}$ and the water-rich one (17.032 kmol/h)
+$1.35\times10^{-4}$; duty $-43.015$\,kW; mass, element and energy closures
+hold.  \texttt{henry\_mixed02\_h2\_aniline\_nitrobenzene} (a
+\texttt{choupoProps} case, the pair aniline--nitrobenzene ideal by name)
+gives $H_{\mathrm{mix}}=897.07$, $947.09$, $996.92$, $1046.48$ and
+$1095.72$\,MPa at $x'_{\mathrm{aniline}}=0$, $0.2713$, $0.5276$, $0.7701$
+and $1$ (313.15\,K).  Against Fig.~9 of Srebniak et al.~\cite{Srebniak2017}
+(read from the plot) the model is $+9.2$, $+13.7$ and $+23.4\,\%$ high at
+the three mixtures; this comparison \emph{cannot discriminate mixing
+rules}, because the paper's mixtures (867, 877, 848\,MPa) lie below both
+of its own pure constants, while any mean of two constants lies between
+them.  There is no independent anchor: the measurements of Radhakrishnan
+et al.\ (1983) are not in hand.  The records H2-aniline and H2-nitrobenzene
+come from Srebniak et al.\ (their Eqs.~4 and 5, converted from the
+concentration basis to mole fraction by the catalogue's molar volume at
+$T$; $\pm16\,\%$ against the paper's own points).  A \texttt{choupoProps}
+run now arms the Henry registry before building its package, which it did
+not before (a mixed-solvent case there was refused for a missing record).
+
+\subsection{The gas-phase aniline plant: a hydrogen loop and two columns}\label{sec:aniline-hydrogenation}
+
+\texttt{tutorials/plant/aniline01\_gas\_phase} assembles five cases
+into the vapour-phase route of Ullmann's encyclopedia~\cite{Kahl2011}
+(p.~468--470, Fig.~3).  Nitrobenzene (NB) is sprayed into a hydrogen recycle
+(H$_2$:NB about 120 at the bed inlet, the low end of the printed 120--200), and
+the mixture is heated to 300\,$^\circ$C and passed at 3\,bar through an adiabatic
+Pd/alumina bed.  The effluent raises steam down to 160\,$^\circ$C, is cooled to
+40\,$^\circ$C and is split under pressure into recycle gas (0.1\,\% purged),
+crude aniline and crude waste water.  The crude aniline is degassed at 1\,atm,
+dewatered in a column whose overhead decanter draws the water layer, and
+finished at 0.4\,bar.
+
+\paragraph{Reaction and its heat.}
+\begin{equation}
+\mathrm{C_6H_5NO_2 + 3\,H_2 \longrightarrow C_6H_5NH_2 + 2\,H_2O}
+\qquad (\mathrm{C}\ 6{=}6,\ \mathrm{H}\ 11{=}11,\ \mathrm{N}\ 1{=}1,\ \mathrm{O}\ 2{=}2).
+\end{equation}
+From the records' ideal-gas formation enthalpies,
+$\Delta_r H^\circ(298\,\mathrm{K, ideal\ gas}) = 2(-241.826) + 87.1 - 67.5
+= -464.05$~kJ\,mol$^{-1}$.  With the two waters condensed (latent heat of water
+44.0~kJ\,mol$^{-1}$ at 298\,K) the value is $-552.1$~kJ\,mol$^{-1}$.  Ullmann
+prints $-544$~kJ\,mol$^{-1}$ ``at 200\,$^\circ$C'' without naming the phase of
+the water.  Its number lies near the condensed-water value, and the engine's
+balance uses the phase each stream is in.  The bed is adiabatic: the energy
+released raises the gas from 573.15 to 695.30\,K, below the printed 460\,$^\circ$C
+ceiling.
+
+\paragraph{Rate law and the pellet factor.}
+The law is that of Amon et al.~\cite{Amon1999} and Klemm et
+al.~\cite{Klemm2001}, written in the case's \texttt{constant/reactions}:
+\begin{equation}
+r = \eta\,\frac{k\,p_{\mathrm{NB}}\,p_{\mathrm{H_2}}^{1/2}}
+{\left(1 + K_{\mathrm{NB}}\,p_{\mathrm{NB}} + K_{\mathrm{H_2}}\,p_{\mathrm{H_2}}^{1/2}\right)^2},
+\qquad k = 1.86\times10^{-4}\,e^{-10\,000/RT}\ \mathrm{kmol\,kg^{-1}s^{-1}kPa^{-1.5}},
+\end{equation}
+with $K_{\mathrm{NB}} = 1.51\times10^{-2}$~kPa$^{-1}$ and
+$K_{\mathrm{H_2}} = 0.14$~kPa$^{-1/2}$.  The printed $k$ is read as the
+LUMPED constant $k\,K_{\mathrm{NB}}\,K_{\mathrm{H_2}}$.  Taken literally, with
+$K_{\mathrm{NB}}K_{\mathrm{H_2}}$ in the numerator, the law under-predicts the
+paper's Figs.~7--8 by a factor of 270--500.  The lumped reading reproduces them
+with no rescale (\texttt{anilineRate01\_amon\_klemm}).  The intrinsic law is for a
+ground wall-coated catalyst at 1\,atm and 548--698\,K.  Its use at 3\,bar is an
+announced extrapolation.  The 5\,mm sphere is a first-order effectiveness factor
+evaluated in the law's own definitions, $\eta = \phi^{-1}(\coth 3\phi -
+1/(3\phi))$ with $\phi = (R_p/3)\sqrt{k_v/D_{\mathrm{eff}}}$.  Here $k_v$ is
+the pseudo-first-order constant at the local $T$ and $p_{\mathrm{H_2}}$, and
+$D_{\mathrm{eff}}$ is the bench value of \texttt{anilinePellet01\_effectiveness}
+scaled as $T^{1.75}$.  The porosity, tortuosity, particle density and uniform
+Pd activity are declared choices, not printed by any paper; $\eta \approx 0.18$
+at the inlet.  The engine applies no factor of its own, and the run announces
+this.
+
+\paragraph{The separation and the mixed-solvent Henry group.}
+One package serves the whole plant: aniline + water on UNIQUAC (two liquids),
+the pair fitted by the engine to the evaluated mutual solubilities of
+G\'oral et al.~\cite{Goral2012} (\texttt{aniline01\_water\_lle},
+fit-consistency only).  Hydrogen is a mixed-solvent Henry solute over aniline,
+water and nitrobenzene (Section~\ref{sec:henry-mixed}).  Its records H$_2$--aniline
+and H$_2$--nitrobenzene come from Srebniak et al.~\cite{Srebniak2017}, and
+H$_2$--water from the Sander compilation.  This is what puts the dissolved hydrogen
+where it goes: 0.045~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
+the degasser vents 0.032.  The rest (0.014) rides the dewatering column overhead
+and leaves in the decanter's water draw, since the decanter has no vent.  The
+separator is a VL drum and an LL boot at the same $T$ and $P$.  The one-step
+VLLE flash on a 95\,\% hydrogen feed did not verify, and the run announces it.
+The dewatering column's draw is set by the water balance.  The finishing
+column, at 0.4\,bar the lowest pressure whose whole profile lies inside
+aniline's fitted Antoine window, sends the aniline overhead and the
+nitrobenzene to a 0.5~kmol\,h$^{-1}$ bottoms.
+
+\paragraph{What the plant prints, and what rests on no measurement.}
+The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 423~ppm water
+and 0.7~ppm nitrobenzene by mass, against the specification's 99.9\,\%,
+500~ppm and 2~ppm.  The run also prints the H$_2$ make-up (418.56~kmol\,h$^{-1}$),
+the aniline lost to the waste water (1.60\,\% of the make, not recovered) and
+the closures: elements exact, and energy $-0.07$~kW on 151\,836~kW exchanged.
+Several inputs are announced rather than measured:
+(i)~the nitrobenzene pairs are IDEAL (no primary pair in hand), so the 2~ppm
+comparison is not a prediction;
+(ii)~aniline's vapour pressure is CONTINUED below 420.7\,K, the foot of its
+fitted Antoine window, at every cold unit;
+(iii)~Srebniak's mixture solubilities lie below both pure-solvent constants,
+which no mixing rule reproduces;
+(iv)~the aniline--water pair has no independent anchor until Griswold et al.\
+(1940) is read;
+(v)~the feed is preheated by a utility while the effluent exports steam:
+no feed--effluent exchange is modelled yet.
+Validity: the window of each piece above; outside it the run announces the
+extrapolation.
+
 \subsection{Why the simulator uses two solver layers, not one}
 
 In code, Eq.~\eqref{eq:modified-raoult} is a strong coupling between
@@ -48640,6 +48924,31 @@ hydrogen in water at high pressures'', \emph{J.\ Am.\ Chem.\ Soc.},
 \textbf{57}(11), 2168--2171 (1935), DOI \texttt{10.1021/ja01314a036}.
 The Poynting correction of the Henry fugacity
 (Eq.~\ref{eq:henry-K-highP}).
+
+\bibitem{Kahl2011} Kahl, T., Schr\"oder, K.-W., Lawrence, F.~R., Marshall,
+W.~J., H\"oke, H., \& J\"ackh, R., Aniline, in \emph{Ullmann's Encyclopedia
+of Industrial Chemistry}, Wiley-VCH, Weinheim (2011), vol.~3, the article from p.~465.
+doi:10.1002/14356007.a02\_303.pub2
+
+\bibitem{Amon1999} Amon, B., Redlingsh\"ofer, H., Klemm, E., Dieterich, E.,
+\& Emig, G., Kinetic investigations of the deactivation by coking of a noble
+metal catalyst in the catalytic hydrogenation of nitrobenzene using a
+catalytic wall reactor, \emph{Chem.\ Eng.\ Process.}\ \textbf{38}, 395--404
+(1999). doi:10.1016/S0255-2701(99)00037-9
+
+\bibitem{Klemm2001} Klemm, E., Amon, B., Redlingsh\"ofer, H., Dieterich, E.,
+\& Emig, G., Deactivation kinetics in the hydrogenation of nitrobenzene to
+aniline on the basis of a coke formation kinetics, \emph{Chem.\ Eng.\ Sci.}\
+\textbf{56}, 1347--1353 (2001). doi:10.1016/S0009-2509(00)00357-2
+
+\bibitem{Goral2012} G\'oral, M., et al., IUPAC-NIST Solubility Data
+Series 96.  Amines with water, Part 3: non-aliphatic amines, \emph{J.\ Phys.\
+Chem.\ Ref.\ Data} \textbf{41} (2012). doi:10.1063/1.4756039
+
+\bibitem{Srebniak2017} Srebniak, A., Kraut, M., Goerke, O., \&
+Sobieszuk, P., Measurements of hydrogen solubility in
+nitrobenzene/aniline mixtures, \emph{Chem.\ Process Eng.}\ \textbf{38}(2),
+241--248 (2017). doi:10.1515/cpe-2017-0018
 
 \bibitem{GraboskiDaubert1978} Graboski, M. S., \& Daubert, T. E., ``A
 Modified Soave Equation of State for Phase Equilibrium Calculations.

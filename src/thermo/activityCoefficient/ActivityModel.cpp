@@ -29,6 +29,7 @@ License
 #include "ActivityModel.H"
 #include "core/RegistryRefusal.H"
 #include "IdealSolution.H"
+#include "HenryMixedSolventActivity.H"
 #include "NRTL.H"
 #include "UNIFAC.H"
 #include "UNIFACDortmund.H"
@@ -129,6 +130,12 @@ ActivityModel::New(const DictPtr& dict,
                      const std::vector<Component>& components)
 {
     const std::string modelName = dict->lookupWord("model");
+    //  The Henry-aware decorator of a liquid's `solutes` group (C729 S2).
+    //  It is WRITTEN BY THE BUILDER around the liquid's own model and is not
+    //  a model a case selects, so it is not in the registry (the registry is
+    //  what a case may write, and what the schema and the reference list).
+    if (modelName == "henryMixedSolvent" && dict->found("inner"))
+        return std::make_unique<HenryMixedSolventActivity>(dict, components);
     auto it = registry().find(modelName);
     if (it == registry().end())
         throw std::runtime_error(registryRefusal::message(

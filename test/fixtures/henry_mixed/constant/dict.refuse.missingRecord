@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): REFUSED: no H2-methanol record.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 methanol water );
+equilibrium { formulation gammaPhi; liquid { activityModel { model NRTL; binaryParameters { methanol-water { } } } solutes { components ( H2 ); solvents ( methanol water ); } } vapour { fugacityModel idealGas; } }

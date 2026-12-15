@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The hydrogen loop is torn at the compressor discharge (recycleGas).  With
+  a 0.1 % purge the loop gain is 0.999: successive substitution would need
+  thousands of passes, so the tear is solved by Newton on its variables.
+\*---------------------------------------------------------------------------*/
+tearStreams        ( recycleGas );
+recycleSolver       Newton;
+recycleTol          1e-7;
+recycleMaxIter      100;

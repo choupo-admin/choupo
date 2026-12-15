@@ -1,0 +1,14 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  henry_mixed02_h2_aniline_nitrobenzene: H_mix of hydrogen across
+    aniline + nitrobenzene at 313.15 K by the mixed-solvent Henry rule, beside
+    Srebniak et al. 2017 Fig. 9.  A COMPARISON, not an anchor (README.md).  */
+application  choupoProps;
+description  "H2 in aniline + nitrobenzene at 313.15 K: H_mix by the mixed-solvent Henry rule (Srebniak 2017 pure-solvent records, ideal solvent pair announced) across x'_aniline 0..1, beside the three 313 K points of Srebniak's Fig. 9 (read from a figure; a comparison that cannot discriminate rules)";
+verbosity    2;

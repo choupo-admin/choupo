@@ -101,6 +101,10 @@ int Stripper::solve(const DictPtr& dict,
     const scalar P = P_liq;
 
     // ---- Classify components (same as the absorber) --------------------
+    thermo.refuseMixedHenryGroup("Stripper",                       // C729 S2
+        "the Kremser cascade assumes ONE Henry solvent (`formulation"
+        " diluteSolution`: the solvent stays in the liquid, each solute moves by"
+        " its H against that solvent); it does not read a mixed-solvent group.");
     const std::string& solv = thermo.solventName();
     const std::size_t iSolv = solv.empty() ? n : thermo.indexOf(solv);
     std::vector<bool> isSolute(n, false);

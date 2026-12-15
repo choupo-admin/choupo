@@ -217,7 +217,13 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     }
     sVector xD(n);
     { scalar s = 0.0;
-      for (std::size_t i = 0; i < n; ++i) { xD[i] = yPub[0][i]; s += xD[i]; }
+      for (std::size_t i = 0; i < n; ++i)
+      {
+          //  C732: a component no feed carries is published as exactly zero, never as the
+          //  Newton's +-1e-16 round-off (a negative fraction a bubble point refuses).
+          xD[i] = (decant && decSpec.isAbsent(i)) ? 0.0 : yPub[0][i];
+          s += xD[i];
+      }
       if (s > 0.0) for (auto& v : xD) v /= s; }
 
     // Profile.
@@ -422,7 +428,8 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         decanterRnew_ = (decSpec.word == "organic") ? decRes.wOrg / decRes.wAq
                                                     : decRes.wAq / decRes.wOrg;
         for (std::size_t i = 0; i < n; ++i)
-            xDist[i] = (decC * xD[i] - R * D * decRes.xReflux[i]) / D;
+            xDist[i] = decSpec.isAbsent(i) ? 0.0                        // C732
+                     : (decC * xD[i] - R * D * decRes.xReflux[i]) / D;
         dStream.z           = xDist;
         dStream.T           = decSpec.T;
         dStream.vf          = 0.0;

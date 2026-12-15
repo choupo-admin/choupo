@@ -941,6 +941,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         sVector zAll(n, 0.0);
         for (std::size_t j = 0; j < N; ++j)
             for (std::size_t i = 0; i < n; ++i) zAll[i] += Ffeed[j] * zfeed[j][i];
+        //  C732: a component no feed carries has the identity decanter row (ColumnDecanter.H).
+        decSpec.absent.assign(n, false);
+        for (std::size_t i = 0; i < n; ++i) decSpec.absent[i] = !(zAll[i] > 0.0);
         decSeed = columnDecanter::heterogeneousSeed(thermo, decSpec, P, zAll);
         if (!decSeed.ok)
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': decanter: no"

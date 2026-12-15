@@ -314,6 +314,15 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
             {
                 auto cit = carrier.find(unit);     if (cit != carrier.end()) carriedBy = cit->second;
                 auto hit = heatLinkUnit.find(unit); if (hit != heatLinkUnit.end()) carriedBy = "heat-link " + hit->second;
+                //  The SOURCE end of a heat wire on a unit with one duty and
+                //  no named port (a phaseChanger exporting `-Q` on an
+                //  energyOutput, C723 A6): its duty is the wire's, never a
+                //  second utility (it was billed as cooling water beside the
+                //  steam it raised).
+                if (carriedBy.empty())
+                    for (const auto& [key, consumer] : heatLinkPort)
+                        if (key.compare(0, unit.size() + 1, unit + "/") == 0)
+                        { carriedBy = "heat-link -> " + consumer; break; }
             }
             else
             {

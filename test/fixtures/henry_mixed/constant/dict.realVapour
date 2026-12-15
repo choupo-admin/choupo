@@ -1,0 +1,11 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_stationarity (C729 S3): the liquid of
+  dict.gammaPhi under an SRK vapour, so the solvents' phiSat and Poynting
+  reference is in K and in the liquid pressure leg alike.  Probe state fixed
+  in the gate: 373.15 K, 30 bar.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 benzene water );
+equilibrium { formulation gammaPhi; liquid { activityModel { model NRTL; binaryParameters { benzene-water { } } } solutes { components ( H2 ); solvents ( benzene water ); } } vapour { fugacityModel SRK; } }

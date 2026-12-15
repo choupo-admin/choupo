@@ -586,6 +586,45 @@ Source: Perry's Chemical Engineers' Handbook, 9th ed., Examples 15-1 to 15-3, re
 \end{tutgolden}
 
 \clearpage
+\tutentry{henry\_mixed02\_h2\_aniline\_nitrobenzene}{tutorials/props/compare/henry\_mixed02\_h2\_aniline\_nitrobenzene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{xAN\_000}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{xAN\_027}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{xAN\_053}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{xAN\_077}\\[-1pt]{\tiny activityCoefficients}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{xAN\_100}\\[-1pt]{\tiny activityCoefficients}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{H2 in aniline + nitrobenzene at 313.15 K: H\_mix by the mixed-solvent Henry rule (Srebniak 2017 pure-solvent records, ideal solvent pair announced) across x'\_aniline 0..1, beside the three 313 K points of Srebniak's Fig. 9 (read from a figure; a comparison that cannot discriminate rules)}
+\begin{tutnarrative}
+the operations. One activityCoefficients point per solvent composition at 313.15 K with H2 at infinite dilution (x\_H2 = 0): the op prints gamma and, for the group, H\_mix, each solvent's own H and the log-linear value. x'\_aniline 0 and 1 are the two records themselves; 0.271261, 0.527566 and 0.770120 are the 25, 50 and 75 volume \% of Srebniak's Fig. 9 converted by bin/curate/convert\_srebniak2017\_fig9.py (the points and their reading are in README.md).
+
+\end{tutnarrative}
+\tutreadme{Hydrogen is a mixed-solvent Henry solute over aniline + nitrobenzene (313.15 K, infinite dilution). The solvent pair has no activity record in the catalogue, so it is authorised ideal BY NAME (idealBinaryPair): g\textasciicircum{}E = 0 and the rule reduces to the log-linear mean ln H\_mix = x'\_AN ln H\_AN + x'\_NB ln H\_NB. Theory Guide sec:henry-mixed.}
+\tutreadme{The figure values are READ from the plot and converted from volume \% by bin/curate/convert\_srebniak2017\_fig9.py; their reading error is not zero.}
+\tutreadme{It cannot discriminate mixing rules. The paper's mixtures lie BELOW both of its own pure constants (897 and 1096 MPa) and fall as aniline is added, while its pure-solvent correlations give H\_aniline > H\_nitrobenzene. A mean of the two constants, log-linear or any other, lies between them, so no rule of this family can follow that curve. The gap is a property of the figure against the paper's own pure data, not evidence for or against the rule.}
+\tutreadme{$\ast$ No independent anchor: Radhakrishnan et al. 1983 is not in hand. $\ast$ The liquids are not certifiable: the decorator over the activity surface has no interval enclosure, and the run says so. $\ast$ The pair aniline-nitrobenzene is ideal by declaration, not by measurement.}
+\tutreadme{Companion: tutorials/steady/flash/vlle12\_h2\_aniline\_water\_separator uses the same rule inside a three-phase drum.}
+\begin{tutgolden}
+\goldrow{diag}{xAN\_000}{H\_H2\_aniline}{1095723960.01}
+\goldrow{diag}{xAN\_000}{H\_H2\_nitrobenzene}{897068445.317}
+\goldrow{diag}{xAN\_000}{HmixLogLinear\_H2}{897068445.317}
+\goldrow{diag}{xAN\_000}{Hmix\_H2}{897068445.317}
+\goldrow{diag}{xAN\_000}{gE\_over\_RT}{0}
+\goldrow{diag}{xAN\_000}{gamma\_H2}{0.818699305718}
+\goldrow{diag}{xAN\_000}{gamma\_aniline}{1}
+\goldrow{diag}{xAN\_000}{gamma\_nitrobenzene}{1}
+\goldrow{diag}{xAN\_027}{H\_H2\_aniline}{1095723960.01}
+\goldrow{diag}{xAN\_027}{H\_H2\_nitrobenzene}{897068445.317}
+\goldrow{diag}{xAN\_027}{HmixLogLinear\_H2}{947090622.736}
+\goldrow{diag}{xAN\_027}{Hmix\_H2}{947090622.736}
+\goldrow{diag}{xAN\_027}{gE\_over\_RT}{0}
+\goldrow{diag}{xAN\_027}{gamma\_H2}{0.864351476561}
+\goldmore{26}
+\end{tutgolden}
+
+\clearpage
 \tutentry{lkp02\_n2\_ch4\_ar\_112K}{tutorials/props/compare/lkp02\_n2\_ch4\_ar\_112K}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

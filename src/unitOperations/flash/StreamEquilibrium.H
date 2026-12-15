@@ -530,6 +530,7 @@ pureSaturationProximity(scalar               T,
     if (nPresent != 1)                        return std::nullopt;
     if (thermo.phasesOfType("vapor").empty()) return std::nullopt;
     if (thermo.isHenrySolute(idx))            return std::nullopt;
+    if (thermo.isMixedHenrySolute(idx))       return std::nullopt;   // C729 S2
     if (aboveEveryCriticalT(T, z, thermo))    return std::nullopt;
 
     const scalar NaN = std::numeric_limits<scalar>::quiet_NaN();
@@ -875,7 +876,7 @@ declaredPhaseVerdict(const std::string&   name,
             //  NAMED LIMIT (C559 S2): where the package yields no K for a
             //  pure fluid below its critical T (electrolyteGammaPhi), the
             //  declared phase cannot be judged -- say so, once.
-            if (!thermo.isHenrySolute(*sole)
+            if (!thermo.isHenrySolute(*sole) && !thermo.isMixedHenrySolute(*sole)
                 && !aboveEveryCriticalT(s.T, s.z, thermo))
                 AdvisoryLog::instance().add("model", "info",
                     "stream '" + name + "'",

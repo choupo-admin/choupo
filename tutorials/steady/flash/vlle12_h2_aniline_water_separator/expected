@@ -1,0 +1,37 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  anilineRich            F                0.00359534644092 1e-4
+stream  anilineRich            T                313.15           1e-4
+stream  feed                   F                0.00972222222222 1e-4
+stream  feed                   T                353.15           1e-4
+stream  vapour                 F                0.00139585988949 1e-4
+stream  vapour                 T                313.15           1e-4
+stream  waterRich              F                0.00473101589181 1e-4
+stream  waterRich              T                313.15           1e-4
+kpi     separator01            F_alpha          0.00359534644092 1e-4
+kpi     separator01            F_beta           0.00473101589181 1e-4
+kpi     separator01            F_in             0.00972222222222 1e-4
+kpi     separator01            F_vapor          0.00139585988949 1e-4
+kpi     separator01            K_vapor_alpha_H2 1189.87617465    1e-4
+kpi     separator01            K_vapor_alpha_aniline 0.000349632115534 1e-4
+kpi     separator01            K_vapor_alpha_water 0.0309187733877  1e-4
+kpi     separator01            K_vapor_beta_H2  7378.38942815    1e-4
+kpi     separator01            K_vapor_beta_aniline 0.033506806104   1e-4
+kpi     separator01            K_vapor_beta_water 0.00739150738675 1e-4
+kpi     separator01            P                1000000          1e-4
+kpi     separator01            Q                -43015.0407793   1e-4
+kpi     separator01            Q_kW             -43.0150407793   1e-4
+kpi     separator01            T                313.15           1e-4
+kpi     separator01            V_over_F         0.143574160062   1e-4
+kpi     separator01            beta_vapor       0.143574160062   1e-4
+kpi     separator01            phaseSet         2                1e-4
+boundary global                 H_feeds_kW       -1439.02182399   1e-4
+boundary global                 Q_boundary_kW    -43.0150407793   1e-4
+boundary global                 H_products_kW    -1482.03686477   1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 43.0150407793    1e-4
+utility separator01            cooling.coolingWater.duty_kW -43.0150407793   1e-4
+utility separator01            cooling.coolingWater.T 313.15           1e-4
+utility separator01            cooling.coolingWater.kg_s 1.02906796123    1e-4
+utility separator01            cooling.coolingWater.eur_h 0.0619416587223  1e-4

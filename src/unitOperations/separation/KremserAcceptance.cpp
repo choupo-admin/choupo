@@ -121,6 +121,12 @@ UnitAcceptance kremserAcceptance(bool absorber)
         c.test = [](const AcceptanceInlet& in, const ThermoPackage& th)
             -> std::optional<std::string>
         {
+            //  C729 S2: a mixed-solvent Henry group is refused BY NAME before
+            //  its empty solvent name is read as "no Henry convention".
+            th.refuseMixedHenryGroup("absorber / stripper (Kremser)",
+        "the Kremser cascade assumes ONE Henry solvent (`formulation"
+        " diluteSolution`: the solvent stays in the liquid, each solute moves by"
+        " its H against that solvent); it does not read a mixed-solvent group.");
             if (in.port > 0 || !th.solventName().empty()) return std::nullopt;
             return std::string("is handed to a package that names no SOLVENT");
         };

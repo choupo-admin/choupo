@@ -1,0 +1,14 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI.
+     componentMolarFlows is the OVERALL material (all phases); a phases{} block, when present,
+     is a decomposition that sums back to it exactly. ---*/
+
+componentMolarFlows
+{
+    nitrobenzene    0.00918192508 kmol/h;
+    H2    0.01367918397 kmol/h;
+    aniline    132.436731 kmol/h;
+    water    41.19675685 kmol/h;
+}
+
+T               379 K;
+P               101325 Pa;
