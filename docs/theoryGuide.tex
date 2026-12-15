@@ -46088,6 +46088,68 @@ the phase-contact area, which depends on the flow regime).  Neither is measured 
 spread of two published correlations on one bed, not an error of either.  Both are in-sample for their own
 data; the witnesses pin what the engine prints.
 
+\subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
+The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
+stages: gas rising, liquid falling, both in plug flow, with the transferring solutes crossing two films.
+It is one unit for absorption and stripping; the direction is the sign of each solute's flux, a result
+reported per solute.  Hydraulics ($a_e$, $k_G$, $k_L$, pressure drop, flooding) come from the packing
+record (Billet--Schultes, Sec.~\ref{sec:billetSchultes}, or Onda, Sec.~\ref{sec:packing-onda}); the
+interfacial slope $m$ from the package's Henry surface (Sec.~\ref{sec:henry}).
+
+\emph{Equations as implemented.}  Cell $k=0$ is the top (liquid inlet), cell $M-1$ the bottom (gas
+inlet).  Per cell and transferring solute the unknowns are the gas component flow $G_k$ leaving upward,
+the liquid component flow $L_k$ leaving downward and the cell transfer $W_k$ (kmol/s), \emph{positive
+from liquid to gas}, so absorption has $W<0$.  The box scheme uses the mean of a cell's inlet and
+outlet mole fractions:
+\begin{align}
+G_k - G_{k+1} - W_k &= 0, \tag{1}\\
+L_k - L_{k-1} + W_k &= 0, \tag{2}\\
+W_k - A_k K_y\,(m\,\bar x_k - \bar y_k) &= 0, \qquad A_k = a_e A_T\,\Delta z, \tag{3}\\
+\frac{1}{K_y} &= \frac{1}{k_y\,\phi} + \frac{m}{k_x}. \tag{4}
+\end{align}
+Two films at low flux: the solute flux $N = k_y(y-y^I) = k_x(x^I-x)$ at each side, with $y^I = m\,x^I$
+(linear equilibrium at fixed $T$).  The interface composition is eliminated in closed form, which gives
+Eq.~(4); there is no inner iteration.  $\phi = 1/(1-\tilde y)$ is the gas-side drift (bulk-flow) factor
+of the solvent and carrier that do not transfer, $\tilde y$ the log-mean solute fraction of the cell;
+it is frozen per outer pass, equal to 1 in the dilute limit and refused above $\tilde y = 0.5$.  Stripping
+is the same equations with the opposite sign of $m\bar x-\bar y$.  The system is nonlinear through the
+running totals in $\bar x,\bar y$; it is solved by Newton with the analytic block-tridiagonal Jacobian
+(the \code{PackedSection} kernel: pure numerics on per-cell coefficient arrays).  Coefficients and
+pressures are frozen inside each Newton solve and refreshed by outer passes.  The bed is solved on $M/2$
+and $M$ cells; the Richardson estimate $|y_{out}(M)-y_{out}(M/2)|/3$ relative to the transferred amount
+is the discretisation error of the order-2 scheme, and the unit refuses above 1\,\%, naming the
+\code{segments} that would meet it.  Reported: $N_{OG}$, $H_{OG}$, recovery, the pressure drop, the
+flooding fraction at the worst cell, the cells above the loading point (reported, not refused), the closure
+per species, and the heat that must be removed to hold the bed isothermal (the heat of absorption is
+priced as a duty, not as a temperature profile).
+
+\emph{Validity.}  Isothermal at the mean of the two inlet temperatures; the solvent and the carrier gas do
+not transfer; ideal-gas vapour; no chemical reaction (no enhancement factor); the liquid's density,
+viscosity, surface tension and molar mass are the solvent's, which is the dilute-liquid hypothesis,
+liquid solute mole fraction below 0.10.  The liquid diffusivity of each solute is its own; for
+CO$_2$ in water the case uses Versteeg and van Swaaij \cite{VersteegVanSwaaij1988}, Eq.~8:
+$D = 2.35\times10^{-6}\exp(-2119/T)$ m$^2$/s, $1.925\times10^{-9}$ at 298.15~K.  The surface tension of
+an aqueous liquid is the record's law (71.5~mN/m for water); the predictive Brock--Bird model gives
+106.5~mN/m for water, which moves $N_{OG}$ from 8.5 to 6.3, and is not to be used for associating liquids.
+
+\emph{Refusals, by name}: a reaction or reactive package; a non-ideal vapour; no transferring solute; a
+liquid solute above 0.10 mole fraction (case \code{packedAbsorber90}); a gas whose transferring fraction
+exceeds 0.5 (\code{packedAbsorber91}); packing constants missing (\code{packedAbsorber92}); a flooded bed
+(\code{packedAbsorber93}); a liquid inlet pressure below the pressure at the top of the bed; a missing
+transport property; a non-finite or non-positive $K$; \code{segments} odd or below 10; a discretisation
+error above 1\,\%.
+
+\emph{Evidence: identities and an in-sample correlation.}  (i) The kernel reproduces the external note's
+test A, a synthetic linear problem (it checks the discretisation, not any measurement), to $10^{-15}$
+absolute at $M = 10$--80, with observed order 2.00.  (ii) The Kremser limit: with $N=3$ stages' worth of
+equilibrium contacts the cascade and the continuous section agree to $10^{-14}$.  (iii) Geankoplis
+\cite{Geankoplis2018}, Example 22.5-3 (dilute absorber height from $H_{OG}N_{OG}$): $z = 1.938$~m
+against the book's 1.939~m.  The dilution defect of the closed form is $2.8\times10^{-4}$ at $y=0.003$,
+$O(y)$.  The film coefficients are the packing record's correlation (Billet--Schultes or Onda), which are
+in-sample for their own data.  \emph{No measured packed-absorber anchor is in yet} (slice S4 of C715): the
+case \code{packedAbsorber01\_CO2\_N2\_water\_isothermal} pins what the engine prints, not what a rig
+measured.  Gate \code{check\_packed\_section}.
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,
@@ -49675,6 +49737,10 @@ coefficients between gas and liquid phases in packed columns'', \emph{J.\ Chem.\
 \bibitem{BravoFair1982} Bravo, J.~L.\ and Fair, J.~R., ``Generalized correlation for
 mass transfer in packed distillation columns'', \emph{Ind.\ Eng.\ Chem.\ Process Des.\ Dev.}\
 \textbf{21} (1982) 162--170.  p.~163: critical surface tensions of packing materials.
+
+\bibitem{VersteegVanSwaaij1988} Versteeg, G.~F.\ and van Swaaij, W.~P.~M., ``Solubility and
+diffusivity of acid gases (CO$_2$, N$_2$O) in aqueous alkanolamine solutions'', \emph{J.\ Chem.\ Eng.\ Data}
+\textbf{33} (1988) 29--34.  Eq.~8, p.~31: $D_{CO_2}$ in water.
 
 \bibitem{Schulz2018} Schulz, R., Rietfort, T., Jansen, H.\ and Olujic, \v{Z}.,
 ``Experimental evidence on performance of an advanced gauze structured packing

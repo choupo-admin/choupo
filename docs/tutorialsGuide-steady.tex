@@ -323,6 +323,105 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber01\_CO2\_N2\_water\_isothermal}{tutorials/steady/absorption/packedAbsorber01\_CO2\_N2\_water\_isothermal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{A 0.6 m diameter, 8 m bed of 50 mm metal Pall rings; 36 kmol/h of 10 mol \% CO2 in N2 enters at the bottom (298.15 K, 30 bar), 2160 kmol/h of water at the top. The bed is solved in space (two films, box scheme, 40 cells), with the Billet-Schultes hydraulics and mass transfer of the packing record.}
+\tutreadme{1. Where the transfer happens. The profile table: y\_CO2 falls from 0.1 to 6.3e-3 over the bed; the liquid leaves with x\_CO2 = 1.57e-3. 2. H\_OG against the bed. N\_OG x H\_OG is the height the bed needs; 8.485 x 0.943 = 8.0 m. 3. The hydraulic margin. Flooding fraction 0.475 at the worst cell: the bed is at about half its flood.}
+\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). Billet-Schultes is IN-SAMPLE here: no measured anchor. The kernel is checked against Kremser and Geankoplis 22.5-3 (gate check\_packed\_section). $\ast$ D of CO2 in water: Versteeg and van Swaaij (1988), J. Chem. Eng. Data 33, 29, Eq. 8 (p. 31), D = 2.35e-6 exp(-2119/T) m2/s = 1.925e-9 m2/s at 298.15 K. $\ast$ Henry constant of CO2 in water: the catalogue's pair (Sander 2015). $\ast$ Surface tension: water's record law, 71.5 mN/m. (The predictive Brock-Bird gives 106.5 mN/m for water and moves N\_OG from 8.5 to 6.3; do not use it for aqueous liquids.)}
+\tutreadme{$\ast$ Isothermal. No heat balance in the bed; the heat of absorption is reported as a duty that is removed, not priced into a temperature profile. $\ast$ Dilute. The solute stays below 0.5 mole fraction in the gas and 0.10 in the liquid; beyond that the unit refuses (cases 90, 91). $\ast$ No chemical reaction in the film (no enhancement factor). $\ast$ The liquid's properties are the solvent's (density, viscosity, surface tension, molar mass). $\ast$ Solvent and carrier do not transfer; ideal-gas vapour.}
+\tutreadme{Refusal cases beside it: packedAbsorber90 (concentrated liquid), 91 (gas with a large transferring fraction), 92 (packing constants missing), 93 (flooded bed).}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.00905690901134}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.6}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.600943090989}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00905690901134}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.600943090989}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.942891513734}
+\goldrow{kpi}{scrubber}{L\_in}{0.6}
+\goldrow{kpi}{scrubber}{L\_over\_V}{60}
+\goldrow{kpi}{scrubber}{N\_OG\_CO2}{8.4845391898}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The liquid inlet is a 15 mol \% CO2 solution held liquid by a phase pin. The unit assumes a dilute liquid (solute below 0.10 mole fraction) and refuses. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "concentrated liquid: the solute CO2 reaches the liquid mole fraction". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber91\_refusal\_transferring\_fraction\_gas}{tutorials/steady/absorption/packedAbsorber91\_refusal\_transferring\_fraction\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The gas carries 60 mol \% CO2, above the 0.5 bound of the dilute-gas assumption (the gas drift 1/(1-y) is frozen per pass). The unit refuses. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "of the gas inlet, above 0.5". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber92\_refusal\_packing\_constants\_missing}{tutorials/steady/absorption/packedAbsorber92\_refusal\_packing\_constants\_missing}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The packing dictionary gives specificArea and voidFraction but not the Billet-Schultes constants. The unit refuses rather than default them. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "BilletSchultes". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber93\_refusal\_flooded\_bed}{tutorials/steady/absorption/packedAbsorber93\_refusal\_flooded\_bed}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The bed diameter is 0.12 m instead of 0.6 m, so the gas velocity floods the packing. The unit refuses; a flooded bed has no pressure drop to report. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "the packed bed FLOODS". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
 \tutentry{stripper01\_NH3\_water}{tutorials/steady/absorption/stripper01\_NH3\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2072,
+  "cases": 2077,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -26919,6 +26919,76 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/absorption/stripper01_NH3_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35627,6 +35697,11 @@
     "tutorials/steady/absorption/extract02_declared_interior",
     "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry",
     "tutorials/steady/absorption/extraction01_waterButanol",
+    "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
+    "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
+    "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
+    "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
+    "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed",
     "tutorials/steady/absorption/stripper01_NH3_water",
     "tutorials/steady/crystallisation/crystalliser01_sugar",
     "tutorials/steady/crystallisation/crystalliser02_msmpr",
@@ -36788,6 +36863,13 @@
    ],
    "multiStreamHX": [
     "tutorials/steady/heat/mheatx01_two_hot_one_cold"
+   ],
+   "packedAbsorber": [
+    "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
+    "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
+    "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
+    "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
+    "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed"
    ],
    "partial": [
     "tutorials/steady/distillation/column18_partial_condenser",
