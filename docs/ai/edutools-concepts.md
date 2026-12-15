@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 67 concepts, each with one home section, and 473 links to them from the prose of 114 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 69 concepts, each with one home section, and 480 links to them from the prose of 114 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -53,6 +53,7 @@ There are 67 concepts, each with one home section, and 473 links to them from th
 | Damköhler number (`damkohler-number`) | Damkohler number | `dimensionless-groups`: Damköhler number: reaction against transport (`step=damkohler-number-reaction-against-transport`) | 3 chapters |
 | Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 1 chapters |
 | Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 6 chapters |
+| Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |
 | Lewis factor (`lewis-factor`) | - | `merkel`: Lewis factor (`step=limits/lewis-factor`) | 1 chapters |
 | Kirchhoff's relation (`kirchhoff-relation`) | Kirchhoff relation | `reaction-enthalpy`: Kirchhoff's relation (`step=kirchhoff-s-relation`) | 1 chapters |
 | van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 15 chapters |
@@ -69,6 +70,7 @@ There are 67 concepts, each with one home section, and 473 links to them from th
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `relaxation`: Newton's method and the line search (`step=newton-s-method-and-the-line-search`) | 26 chapters |
 | KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
 | Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 6 chapters |
+| Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 5 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 2 chapters |

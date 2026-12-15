@@ -161,7 +161,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Newton iteration and line search",
     body: "The engine solves \\(F(x)=0\\) with its general {@newton-method|Newton method} (solver/NewtonND.cpp): a "
-      + "finite-difference Jacobian, one Gauss elimination for the step, and a line search that halves the step "
+      + "{@finite-difference-jacobian|finite-difference Jacobian}, one Gauss elimination for the step, and a line search that halves the step "
       + "until \\(|F|\\) falls.  The iteration stops when \\(|F|\\) is below \\(10^{-8}\\) of the feed's total moles "
       + "(a relative residual) within 80 iterations.  The start is a least-squares fit of the potentials that takes "
       + "the feed as if it were already the answer.  For the shift reactor at 800 K that seed puts CO at "

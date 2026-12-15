@@ -20,3 +20,4 @@ unifac-theory	combinatorial-part	uniquac	D2	restated	no	the hand calculation of 
 cosmo-sac-theory	combinatorial-part	uniquac	D2	restated	no	the same formula with r and q taken from the cavity; the chapter keeps it for its own sources of r and q; marked
 open-molecular-tools	activity-coefficients-from-the-sigma-profile-cosmo-sac	uniquac	D2	restated	yes	row 3 of the derivation, kept because the question l-size computes l from it; marked
 four-ways-mixture	unifac-on-the-pair	cosmo-sac	D2	other-equation	no	UNIFAC's split ln gamma = combinatorial + residual, of the same form as COSMO-SAC's, not COSMO-SAC
+methane-assembly	pressure-dependent-recombination-of-methyl-radicals	fall-off	D2	restated	no	the same blend and Troe broadening as the home; the formula stays because both its equations are the home's and the chapter reads the record of reaction A1 into them; the clause on F_cent is deleted; marked

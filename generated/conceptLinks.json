@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 67,
-  "linkCount": 473,
+  "conceptCount": 69,
+  "linkCount": 480,
   "chapterCount": 114,
   "concepts": [
     {
@@ -2025,6 +2025,26 @@
       ]
     },
     {
+      "id": "fall-off",
+      "name": "Fall-off of a rate constant",
+      "terms": [
+        "fall-off",
+        "Lindemann",
+        "Troe"
+      ],
+      "not": [],
+      "tool": "how-do-we-know-k",
+      "toolLabel": "Measurement of rate constants",
+      "key": "pressure-dependence-lindemann-and-troe-fall-off",
+      "title": "Pressure dependence: Lindemann and Troe fall-off",
+      "linkedFrom": [
+        {
+          "tool": "methane-assembly",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "lewis-factor",
       "name": "Lewis factor",
       "terms": [
@@ -2678,6 +2698,46 @@
       ]
     },
     {
+      "id": "finite-difference-jacobian",
+      "name": "Finite-difference Jacobian",
+      "terms": [
+        "finite-difference Jacobian",
+        "finite-difference step",
+        "forward difference"
+      ],
+      "not": [],
+      "tool": "least-squares",
+      "toolLabel": "Least squares: what a fitted parameter is worth",
+      "key": "finite-difference-jacobian",
+      "title": "Finite-difference Jacobian",
+      "linkedFrom": [
+        {
+          "tool": "stiff-chemistry",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "tear-streams",
+          "marks": 1
+        },
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "friction-factor",
       "name": "Friction factor",
       "terms": [
@@ -3004,6 +3064,10 @@
         {
           "concept": "jacobian",
           "in": "Stiffness and the stability function"
+        },
+        {
+          "concept": "finite-difference-jacobian",
+          "in": "Jacobian of the rate equations"
         }
       ]
     },
@@ -3344,6 +3408,10 @@
         },
         {
           "concept": "newton-method",
+          "in": "Element potentials"
+        },
+        {
+          "concept": "finite-difference-jacobian",
           "in": "Element potentials"
         },
         {
@@ -4333,7 +4401,7 @@
     {
       "tool": "how-do-we-know-k",
       "label": "Measurement of rate constants",
-      "homes": 1,
+      "homes": 2,
       "marks": []
     },
     {
@@ -4344,6 +4412,10 @@
         {
           "concept": "arrhenius-law",
           "in": "Rate constant of an elementary reaction"
+        },
+        {
+          "concept": "fall-off",
+          "in": "Pressure-dependent recombination of methyl radicals"
         }
       ]
     },
@@ -5124,6 +5196,10 @@
           "in": "Concentration profile"
         },
         {
+          "concept": "finite-difference-jacobian",
+          "in": "Concentration profile"
+        },
+        {
           "concept": "jacobian",
           "in": "Concentration profile"
         },
@@ -5179,6 +5255,10 @@
           "in": "Tear stream and the fixed-point problem"
         },
         {
+          "concept": "finite-difference-jacobian",
+          "in": "Tear stream and the fixed-point problem"
+        },
+        {
           "concept": "jacobian",
           "in": "Tear stream and the fixed-point problem"
         }
@@ -5210,6 +5290,10 @@
         },
         {
           "concept": "mass-transfer-coefficient",
+          "in": "Inexact inner solves"
+        },
+        {
+          "concept": "finite-difference-jacobian",
           "in": "Inexact inner solves"
         },
         {
@@ -5277,8 +5361,8 @@
     },
     {
       "tool": "least-squares",
-      "label": "least-squares",
-      "homes": 0,
+      "label": "Least squares: what a fitted parameter is worth",
+      "homes": 1,
       "marks": [
         {
           "concept": "bubble-point",
@@ -5317,6 +5401,10 @@
         },
         {
           "concept": "newton-method",
+          "in": "Newton iteration and line search"
+        },
+        {
+          "concept": "finite-difference-jacobian",
           "in": "Newton iteration and line search"
         },
         {

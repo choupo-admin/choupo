@@ -229,7 +229,10 @@ export const LS_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Finite-difference Jacobian",
-    body: "Each column of \\(J\\) is built by moving one coefficient and recomputing every "
+    defines: [
+      { id: "finite-difference-jacobian", name: "Finite-difference Jacobian", terms: ["finite-difference Jacobian", "finite-difference step", "forward difference"] },
+    ],
+    body: "In a finite-difference Jacobian each column of \\(J\\) is built by moving one coefficient and recomputing every "
       + "residual: one iteration costs one sweep of the residuals per coefficient, plus one for the "
       + "trial step, each sweep being a bubble-point calculation at every measured composition over a "
       + "package rebuilt for the perturbed coefficients.  An analytic Jacobian would require the "
@@ -250,6 +253,8 @@ export const LS_STEPS: readonly LessonStep[] = [
         eq: String.raw`E(h) \approx \frac{h}{2}\,\lvert r'' \rvert + \frac{2\epsilon}{h}` },
       { step: "Setting the derivative of the bound to zero gives the best step.",
         eq: String.raw`h_{\mathrm{best}} = 2\sqrt{\frac{\epsilon}{\lvert r'' \rvert}}` },
+      { step: "When round-off is the only uncertainty, \\(\\epsilon = \\varepsilon_{\\mathrm{mach}}\\lvert r \\rvert\\); with \\(\\lvert r \\rvert / \\lvert r'' \\rvert\\) of the order of \\(p_j^2\\) the best step is proportional to the size of the unknown.  A page that counts the round-off of one evaluation instead of two, as an order estimate, finds \\(\\sqrt{2}\\) in place of 2 in front of the root: the two forms agree well inside the uncertainty of \\(\\lvert r'' \\rvert\\).",
+        eq: String.raw`h_{\mathrm{best}} = 2\sqrt{\frac{\varepsilon_{\mathrm{mach}}\,\lvert r \rvert}{\lvert r'' \rvert}} \sim \sqrt{\varepsilon_{\mathrm{mach}}}\,\lvert p_j \rvert` },
     ],
     formula: String.raw`J_{ij} \approx \frac{r_i(p + h\,e_j) - r_i(p)}{h}
 \qquad h = \mathrm{fdStep} \cdot \max\left( \lvert p_j \rvert, 1 \right)`,
@@ -261,6 +266,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "r''", means: "the second derivative of the residual with respect to the parameter" },
       { sym: "\\epsilon", means: "the repeatability of the forward model: here the convergence tolerance of the bubble-point solver, not machine precision" },
       { sym: "h_{\\mathrm{best}}", means: "the step that minimises the bound E" },
+      { sym: "\\varepsilon_{\\mathrm{mach}}", means: "double-precision machine epsilon, 2.2e-16" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the Jacobian of the iteration loop).",
   },

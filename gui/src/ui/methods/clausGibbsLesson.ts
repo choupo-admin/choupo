@@ -118,7 +118,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(N\\) unknown amounts reduce to \\(M + 1\\) unknowns, the \\(M\\) potentials and \\(\\ln n_t\\), "
       + "where \\(M\\) is the number of elements.  Substitution into the \\(M\\) element balances and into "
       + "\\(\\sum_i n_i = n_t\\) leaves \\(M + 1\\) equations.  The engine (GibbsMethod.cpp) solves them by a "
-      + "{@newton-method|Newton iteration} with a finite-difference {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
+      + "{@newton-method|Newton iteration} with a {@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
       + "to the feed composition, with a residual tolerance of \\(10^{-8}\\) of the feed's moles; the "
       + "exponent of every amount is limited to \\(\\pm 50\\) inside the residual so that a trial point "
       + "cannot overflow.  The reactor publishes \\(\\lambda_j = \\pi_j RT\\) among its "

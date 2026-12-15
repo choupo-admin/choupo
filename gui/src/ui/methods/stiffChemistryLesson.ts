@@ -358,11 +358,9 @@ export const SC_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Jacobian of the rate equations",
-    body: "A stiff method needs \\(J_{ij} = \\partial f_i/\\partial y_j\\). A finite difference perturbs one unknown at a time; its truncation error grows with \\(\\delta\\) and its round-off error falls with it, so the sum has a minimum near \\(\\delta = \\sqrt{\\varepsilon_{\\mathrm{mach}}}\\,|y_j|\\), which leaves a relative error of about 1.5e-8. The analytic Jacobian writes every rate-law derivative out and removes both errors; it is audited against a central difference.",
+    body: "A stiff method needs \\(J_{ij} = \\partial f_i/\\partial y_j\\). A {@finite-difference-jacobian|finite difference} perturbs one unknown at a time; the best step is proportional to the unknown, \\(\\delta \\approx \\sqrt{\\varepsilon_{\\mathrm{mach}}}\\,|y_j|\\), which leaves a relative error of the order of \\(\\sqrt{\\varepsilon_{\\mathrm{mach}}}\\), 1.5e-8. The analytic Jacobian writes every rate-law derivative out and removes the error of the difference; it is audited against a central difference.",
     formula: String.raw`J_{ij} \approx \frac{f_i(y + \delta\,e_j) - f_i(y)}{\delta}, \qquad \delta \approx \sqrt{\varepsilon_{\mathrm{mach}}}\,|y_j|`,
     where: [
-      { sym: "E", means: "the total error of the finite-difference derivative, truncation plus round-off", unit: "-" },
-      { sym: "\\delta_{\\mathrm{opt}}", means: "the perturbation that minimises E", unit: "-" },
       { sym: "J_{ij}", means: "derivative of the rate of change of unknown i with respect to unknown j", unit: "1/s" },
       { sym: "f_i", means: "right-hand side: the rate of change of unknown i" },
       { sym: "y", means: "the whole state vector: species amounts and the temperature" },
@@ -370,10 +368,6 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "\\delta", means: "perturbation of one unknown in the difference" },
       { sym: "e_j", means: "unit vector that is 1 in position j and 0 elsewhere" },
       { sym: "\\varepsilon_{\\mathrm{mach}}", means: "double-precision machine epsilon, 2.2e-16" },
-    ],
-    derivation: [
-      { step: "The forward difference carries a truncation error proportional to the second derivative and a round-off error proportional to \\(\\varepsilon_{\\mathrm{mach}}|f|\\) divided by the perturbation.", eq: String.raw`E(\delta) \approx \frac{\delta}{2}\,\left|\frac{\partial^{2} f_i}{\partial y_j^{2}}\right| + \frac{\varepsilon_{\mathrm{mach}}\,|f_i|}{\delta}` },
-      { step: "Setting \\(\\mathrm{d}E/\\mathrm{d}\\delta = 0\\); with \\(|f_i|/|\\partial^2 f_i/\\partial y_j^2|\\) of the order of \\(y_j^2\\) the optimum is proportional to \\(|y_j|\\).", eq: String.raw`\delta_{\mathrm{opt}} = \sqrt{\frac{2\,\varepsilon_{\mathrm{mach}}\,|f_i|}{|\partial^{2} f_i/\partial y_j^{2}|}} \sim \sqrt{\varepsilon_{\mathrm{mach}}}\,|y_j|` },
     ],
     note: "In the engine: Jacobian.cpp (kSqrtEps), BatchReactor.cpp (analytic by default where every law has a derivative), ODEJacobianAudit.H (central-difference audit at the 1st, 2nd, 4th, ... build; the run stops on disagreement).",
   },
