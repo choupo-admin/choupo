@@ -358,6 +358,11 @@ const std::map<std::string, UnitSpec>& table()
         //  (`closureTolerance 0.5 percent;`); same factor, same dimensions,
         //  so the two can never mean different things.
         { "percent", UnitSpec{ 1.0e-2,      Dims::dimensionless } },
+        //  THE BASIS BELONGS TO THE WORD (C736 S2a): a summary prints a product's
+        //  purity as `wt%` or `mol%`; the factor is the one of `%`, the word
+        //  says which fraction (mass or mole) the author asked to read.
+        { "wt%",     UnitSpec{ 1.0e-2,      Dims::dimensionless } },
+        { "mol%",    UnitSpec{ 1.0e-2,      Dims::dimensionless } },
         //  THE PERCENTAGE POINT (DEV.md 4c C172).  The unit of a difference
         //  of two percentages: a membrane fit scores |R_model - R_measured|
         //  x 100 in rejection POINTS, never a per cent of the measured R
