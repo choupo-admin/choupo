@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber05_CO2_NaOH_reactive  --  topology only; the stream states are in 0/.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        scrubber;
+        type        packedAbsorber;
+        inputs      ( gasIn  liquidIn );     // gas (bottom) + liquid (top)
+        outputs     ( gasOut  liquidOut );
+        operation
+        {
+            interface  reactiveFilm;         // speciated bulk + the electrolyte reactive film; `speciatedBulk` is E = 1
+            solutes    ( CO2 );              // the volatile that crosses the films
+            //  The rate constant of CO2aq + OH- -> HCO3- in the film, declared here until the
+            //  kinetics record of slice E2: Pohorecki, R. and Moniuk, W. (1988), Chem. Eng. Sci.
+            //  43, 1677-1684, eq (34) log10 k_inf = 11.916 - 2382/T [m3/(kmol s)] and eq (33)
+            //  log10 (k/k_inf) = sum b_ion I_ion with Table 6 (p. 1682), b in m3/kmol.
+            kinetics
+            {
+                model   PohoreckiMoniuk1988;
+                A       11.916;
+                B       2382;                // K
+                b
+                {
+                    Na      0.120;           // Table 6
+                    OH      0.220;           // Table 6
+                    CO3     0.085;           // Table 6
+                    HCO3    0.0;             // NOT in Table 6: stated 0 (an assumption of this case, not a datum)
+                }
+            }
+            packing
+            {
+                record     PallRing-metal-25;    // data/standards/assets (Billet & Schultes 1999)
+                model      BilletSchultes;
+                diameter   0.3 m;
+                height     3.0 m;
+                segments   40;
+            }
+        }
+    }
+);

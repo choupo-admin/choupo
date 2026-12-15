@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- the REACTIVE package of the speciated packed absorber
+  (C715 E0b-1): ammonia and water as an aqueous network (NH3 + H2O = NH4+ + OH-,
+  water dissociation) on DAVIES activity coefficients, ideal-gas vapour, N2 the
+  carrier gas.  Davies is dilute-only (I < 0.5 mol/kg, checked per cell by the
+  unit and refused beyond it); NH3 ionises weakly (about 1 % at the loadings of
+  this case) so I stays far below it.  N2 is a permanent gas on the molecular
+  backbone's authorised ideal; it never transfers (the unit confines it).
+  The transport block is the one of packedAbsorber02 (same packing correlation,
+  same measured NH3 diffusivity in water).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( NH3  N2  water );
+
+equilibrium
+{
+    formulation electrolyteGammaPhi;
+
+    aqueous
+    {
+        activityModel { model davies; }
+    }
+
+    vapour    { fugacityModel idealGas; }
+
+    volatiles ( NH3  N2  water );
+}
+
+approximations
+{
+    idealMolecularVLE
+    {
+        components ( N2 );
+        reason "N2 is the carrier gas; it never transfers in the packed absorber (the unit confines it), so its molecular activity is not exercised";
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity           { model Chung; }
+        diffusivity         { model Fuller; }
+        thermalConductivity { model Eucken; }
+    }
+
+    liquid
+    {
+        viscosity           { model Vogel; }
+        thermalConductivity { model SatoRiedel; }
+
+        diffusivity
+        {
+            returns          infiniteDilution;
+            infiniteDilution
+            {
+                default { model WilkeChang; }
+                entries
+                (
+                    { solute NH3; solvent water; kind infiniteDilution;
+                      value 1.77e-09 m2/s;  T 288.15 K;  box { T (278.15 308.15); }
+                      reason "the engine's Wilke-Chang cannot take V_A for NH3: a Henry solute has no pure-liquid density at its normal boiling point in this package, so the door refuses the correlation; the measured datum below stands instead (a finite-concentration value, used as the dilute limit: the liquid here is at most 0.8 kmol/m3)";
+                      source "Treybal, R. E., Mass-Transfer Operations, 3rd ed. (1980), Table 2.4 (Liquid diffusivities), ammonia in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s; read on the page image (PDF page 51 of the scan), 2026-12-15."; }
+                );
+            }
+        }
+    }
+
+    interface
+    {
+        surfaceTension { model StoredCorrelation; }
+    }
+}

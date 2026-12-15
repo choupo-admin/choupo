@@ -108,6 +108,7 @@ namespace electrolyte {
 class  ReactiveVLE;
 class  SpeciationSolver;
 struct ReactiveVLEResult;
+struct VolatileEquilibrium;
 struct ReactiveVLEConfig;
 struct SpeciationInput;
 struct SpeciationResult;
@@ -877,6 +878,11 @@ public:
     //  door reads the solved speciation, the network and the activity model
     //  through it).  Null when the package is not reactive.
     const electrolyte::ReactiveVLE* reactiveEngine() const { return reactive_.get(); }
+    //  The gas-liquid K(T) of a declared volatile, read-only (C715 E0a; see
+    //  ReactiveVLE::volatileEquilibrium).  Empty when not reactive or appIdx
+    //  is not a declared volatile.
+    std::optional<electrolyte::VolatileEquilibrium>
+        volatileEquilibrium(std::size_t appIdx, scalar T_K) const;   // .cpp
 
     //  A species' composition in MASTERS, from the reactive engine's network
     //  (see ReactiveVLE::masterComposition).  Empty when not reactive or the
@@ -893,7 +899,8 @@ public:
     //  It is the speciation the membrane module and a properties run solve,
     //  and the one the report pass uses on a stream that carries no solid.
     electrolyte::SpeciationResult
-    speciateReactivePlain(scalar T_K, const sVector& nApp) const;     // .cpp
+    speciateReactivePlain(scalar T_K, const sVector& nApp,
+                          const electrolyte::SpeciationResult* seed = nullptr) const;  // .cpp
 
     //  The dose-to-pH law on a material of this package (C629): the
     //  multiple of `nTitrant` that brings the liquid `nApp` to `pHtarget`

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -----------------------*\
+  PACKING: Raschig Super-Ring, metal, No. 0.3
+
+  WHAT THIS RECORD IS.  The nominal geometry and the six constants of one
+  packing under the Billet & Schultes correlation, for a column's
+  `packing { record RaschigSuperRing-metal-No0.3; model BilletSchultes; ... }` (kind packing, read by
+  src/unitOperations/distillation/PackingRecord.cpp; Theory Guide
+  sec:packing-record and sec:billetSchultes).
+
+  EVERY VALUE, AND WHERE IT WAS READ (primary read 2026-12-15 on the page
+  image of p. 501, and the text layer agrees): Billet & Schultes, Trans IChemE 77
+  Part A (1999) 498-504, Table 2a, row "Raschig Super-Ring, Metal, size 0.3":
+  a 315 m2/m3, void fraction 0.96,
+  C_S 3.56, C_Fl 2.34, C_h 0.75, C_P,0 0.76, C_L 1.5, C_V 0.45.
+  This is the size Wang (2015, Table 5.2) calls RSR#0.3: 15 mm, 96 %, 315 m2/m3.
+
+  IN-SAMPLE.  The authors fitted the six constants to their own database
+  (over 3500 points, 70 packings, p. 498): every number here is a value of
+  that fit, so this packing cannot be a held-out test of the law.
+
+  WANG'S MIXING-POINT DENSITIES.  Wang, PhD dissertation, UT Austin (2015), Table 5.3,
+  p. 82: M_kL and M_kG of this packing (1/m3), for `filmCoefficients Wang;` under
+  `model BilletSchultes;` (Theory Guide sec:packing-wang-films).  Wang back-calculated them
+  from her own k_L and k_G measurements of this packing, so they are in-sample for those data.
+
+  WHAT IT SERVES.  `model BilletSchultes;` (hydraulics and mass transfer), and with
+  `filmCoefficients Wang;` Wang's films on Billet-Schultes' hydraulics and area.  Not Onda (no nominal size or critical surface
+  tension is stated) and not Rocha-Bravo-Fair or Delft.
+\*-----------------------------------------------------------------*/
+
+name              RaschigSuperRing-metal-No0.3;
+kind              packing;
+arrangement       random;
+
+specificArea      315;          // m2/m3 (Table 2a)
+voidFraction      0.96;          // (Table 2a)
+
+correlations
+{
+    BilletSchultes
+    {
+        CS   3.56;     // loading point (Table 2a)
+        CFl  2.34;     // flooding point
+        Ch   0.75;     // hydraulic area, holdup
+        CP0  0.76;     // dry pressure drop
+        CL   1.5;     // liquid film
+        CV   0.45;     // gas film
+    }
+    Wang
+    {
+        MkL  2.44e6;     // 1/m3, mixing-point density for k_L (Wang 2015 Table 5.3, p. 82)
+        MkG  4.33e6;     // 1/m3, mixing-point density for k_G (Wang 2015 Table 5.3, p. 82)
+    }
+}
+
+provenance
+{
+    source  "R. Billet, M. Schultes, Prediction of mass transfer columns with dumped and arranged packings: updated summary of the calculation method of Billet and Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2a, p. 501, row Raschig Super-Ring, Metal, size 0.3";
+    specificArea  { origin literature; method "Table 2a (p. 501), a"; }
+    voidFraction  { origin literature; method "Table 2a (p. 501), eps"; }
+    Wang { origin literature; method "Wang 2015 Table 5.3 (p. 82), M_kL and M_kG of the packing, back-calculated by Wang from her own k_L and k_G data (in-sample for them)"; }
+    BilletSchultes { origin literature; method "Table 2a (p. 501), columns C_S, C_Fl, C_h, C_P,0, C_L, C_V of the row"; }
+}

@@ -249,7 +249,8 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
 }
 
 SpeciationResult
-ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp) const
+ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp,
+                           const SpeciationResult* seed) const
 {
     const scalar nW = (cfg_.solventIdx < nApp.size())
                     ? nApp[cfg_.solventIdx] : 0.0;
@@ -258,7 +259,9 @@ ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp) const
         throw std::runtime_error("ReactiveVLE::speciatePlain: the material"
             " carries no solvent water -- there is no aqueous phase to"
             " speciate.");
-    return spec_->solve(liquidInput(T_K, nApp, kgw), 0);
+    SpeciationInput in = liquidInput(T_K, nApp, kgw);
+    in.seed = seed;
+    return spec_->solve(in, 0);
 }
 
 SpeciationInput
@@ -614,6 +617,14 @@ const GasEntry* ReactiveVLE::gasFor(std::size_t appIdx) const
     for (const auto& g : spec_->gases())
         if (g.gas == it->second) return &g;
     return nullptr;
+}
+
+std::optional<VolatileEquilibrium>
+ReactiveVLE::volatileEquilibrium(std::size_t appIdx, scalar T_K) const
+{
+    const GasEntry* g = gasFor(appIdx);
+    if (!g) return std::nullopt;
+    return VolatileEquilibrium{ g->gas, g->species, gasLogK(*g, T_K) };
 }
 
 // K(T) of a gas-liquid record: the SAME anchored doctrine as the speciation

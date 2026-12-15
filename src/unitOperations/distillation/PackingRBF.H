@@ -43,7 +43,7 @@ Class
         F_t     = 29.12 (We_L Fr_L)^0.15 S^0.359
                   / (Re_L^0.2 eps^0.6 (1 - 0.93 cos g)(sin th)^0.3) (25)
         g_eff   = g [(rho_L - rho_g)/rho_L][1 - (dP/dZ)/(dP/dZ)_flood]  (26)
-        cos g   = 0.9 (sigma < 0.055 N/m), 5.211e-16.835 sigma above (27-28)
+        cos g   = 0.9 (sigma < 0.055 N/m), 5.211e-16.835 sigma above (27-28; 1996 eq 11-12, p. 1665)
         K2      = 0.614 + 71.35 S                                  (29)
         (dP/dZ)_flood = 1025 Pa/m (p. 649, "all calculations")
         Re_L = U_Ls S rho_L/mu_L, We_L = U_Ls^2 rho_L S/sigma, Fr_L =
@@ -64,6 +64,25 @@ Class
         HETP = H_OG ln(lambda)/(lambda - 1)                         (17)
     (the paper's Eq 13 prints Re_L with 4d; the area relations use the Re_L
     of part 1, U_Ls S rho_L/mu_L, which is the group Eq 10 copies from Eq 25.)
+
+    OPTIONAL EFFECTIVE-AREA LAW -- Tsai, Seibert, Eldridge & Rochelle, AIChE J.
+    57 (2011) 1173-1184, p. 1177, Eqs (21)-(23), `effectiveArea Tsai;`:
+        a_e/a_p = 1.34 [ (rho_L/sigma) g^(1/3) (Q/L_p)^(4/3) ]^0.116        (21, 22)
+        Q/L_p   = U_Ls B h/(4 S)    (L_p = 4 S A/(B h), Q/A = U_Ls)         (22, 23)
+    fitted to CO2/NaOH areas of nine packings (a_p 125-500 m2/m3, liquid load
+    2.5-75 m3/m2 h, sigma 30-72 mN/m, mu_L 1-15 mPa s, gas 0.6-2.3 m/s; two
+    standard deviations 13 %, p. 1177 and Fig. 2).  k_L, k_G and the
+    hydraulics stay Rocha-Bravo-Fair's: a COMBINATION, not a published model.
+
+    OPTIONAL FILM LAWS -- Wang, PhD dissertation, UT Austin (2015), ch. 5,
+    `filmCoefficients Wang;` (built on aqueous absorption, 11 structured packings
+    a_p 125-500 m2/m3, corrugation 45-70 deg, p. 87 conclusions):
+        Mi  = M / a_p^3,  M = 6/(B^2 h tan th)                          (5-10, 5-18, p. 69, 72)
+        Sh_L = 1.79 Re_L^0.74 Mi^0.42 Sc_L^0.5,  k_L = Sh_L a_p D_L     (5-16, p. 72)
+        Sh_G = 0.83 Re_G^0.58 Mi^0.30 Sc_G^0.5,  k_G = Sh_G a_p D_G     (5-17, p. 72)
+        Re = rho u/(mu a_p), Sc = mu/(rho D), Sh = k/(D a_p)           (5-20..22, p. 73)
+    u superficial; a_p, B, h, th the packing's.  The area, the hydraulics and the
+    holdup stay as declared (`effectiveArea`).
 
     THE PACKING'S ONLY DECLARED NUMBERS are the specific area a_p, the void
     fraction eps, the corrugation angle th and side S, and for a sheet
@@ -91,6 +110,12 @@ public:
         bool   gauze   = true;    // area by Eq 14 (gauze) or Eq 10 (sheet metal)
         scalar FSE     = 0.0;     // sheet metal only
         scalar CE      = 0.9;
+        bool   tsaiArea = false;  // area by Tsai et al. 2011 Eq 21 (needs S, B, h) instead of Eq 14 / 10
+        scalar B       = 0.0;     // corrugation base, m (Tsai area only)
+        scalar h       = 0.0;     // crimp height, m (Tsai area only)
+        bool   wangFilms = false; // k_L, k_G by Wang 2015 Eqs 5-16, 5-17 (needs B, h; B, h declared with tsaiArea or alone)
+        scalar MiL     = 0.0;     // mixing number M/a_p^3 for k_L (0 = from B, h, theta, Eq 5-18)
+        scalar MiG     = 0.0;     // mixing number for k_G (0 = from B, h, theta, Eq 5-18)
         scalar dPflood = 1025.0;  // Pa/m
     };
 
@@ -114,6 +139,12 @@ public:
     };
 
     static Result evaluate(const Geometry& g, const State& s);
+
+    //  Wang 2015, Eq 5-10 and 5-18: mixing number Mi = M/a_p^3, M = 6/(B^2 h tan th)
+    static scalar wangMixingNumber(scalar ap, scalar B, scalar h, scalar theta);
+    //  Wang 2015, Eqs 5-16, 5-17, 5-20 .. 5-22 (film coefficients, m/s)
+    static scalar wangKL(scalar ap, scalar Mi, scalar rhoL, scalar muL, scalar DL, scalar ULs);
+    static scalar wangKG(scalar ap, scalar Mi, scalar rhoG, scalar muG, scalar DG, scalar UGs);
 };
 
 } // namespace Choupo

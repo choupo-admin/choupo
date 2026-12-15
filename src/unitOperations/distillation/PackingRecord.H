@@ -203,6 +203,8 @@ struct PackingBlock
     bool modelDeclared = false;
     bool delft = false, bs = false;   // bs: Billet-Schultes OR Onda (hydraulics)
     bool onda = false;
+    bool wang = false;              // `filmCoefficients Wang;` (structured: pg.wangFilms; random: MiL, MiG)
+    scalar MiL = 0.0, MiG = 0.0;    // random + Wang: M/a_p^3 of k_L and k_G (Wang 2015 Table 5.3)
     scalar Dcol = 0.0, Hbed = 0.0;  // m
     PackingRBF::Geometry pg;        // ap, eps (+ theta, S, gauze, FSE unless bs)
     PackingDelft::Geometry dg;      // filled when delft

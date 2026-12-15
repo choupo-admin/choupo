@@ -46567,6 +46567,210 @@ the phase-contact area, which depends on the flow regime).  Neither is measured 
 spread of two published correlations on one bed, not an error of either.  Both are in-sample for their own
 data; the witnesses pin what the engine prints.
 
+\subsubsection{Packing correlations against measured data: what can be compared}
+\label{sec:packing-anchor}
+The packing correlations of this chapter are held against their own fits
+(Billet--Schultes, Onda's Table~1: sections~\ref{sec:billetSchultes} and
+\ref{sec:packing-onda}) and against no measurement. The one measured set
+in hand with tabulated numbers on a packing the engine carries is that of
+Valenz, Rejl, \v{S}\'{\i}ma and Linek (Ind.\ Eng.\ Chem.\ Res.\ 50 (2011)
+12134): Mellapak~250Y, water at 20~$^\circ$C, $B = 2.5$--$100$~m/h. They
+measured $k_La$ by oxygen desorption, correlated as $k_La = a_1 B^{\alpha}$
+with $a_1 = 2.37\times10^{-3}$~s$^{-1}$ and $\alpha = 0.668$ (their
+Table~1, a fit of their data, $B$ in m/h), and the effective area $a$ by
+CO$_2$/NaOH chemisorption (their Table~2: 177--243~m$^{-1}$ at $0.63$~m
+of bed, $u_G = 0.5$ and $1.0$~m/s).
+
+Rocha--Bravo--Fair is the one model that can answer for this packing and
+liquid, since the contact-angle term of its area group is implemented for an
+aqueous liquid as printed in Rocha, Bravo and Fair (1996, p.~1665):
+\begin{align}
+\cos\gamma &= 0.9 && \sigma < 0.055~\mathrm{N/m}, \tag{11}\\
+\cos\gamma &= 5.211\times10^{-16.835\,\sigma} && \sigma > 0.055~\mathrm{N/m},
+\ \sigma\ \text{in N/m}, \tag{12}
+\end{align}
+(0.31 for water at 20~$^\circ$C), entering
+$a_e/a_p = F_{SE}\,29.12\,(We_L Fr_L)^{0.15} S^{0.359}\big/
+[Re_L^{0.2}\varepsilon^{0.6}(1-0.93\cos\gamma)(\sin\theta)^{0.3}]$
+(their Eq.~10) and $k_L = 2\sqrt{D_L C_E u_{Le}/(\pi S)}$ (their Eq.~9), the
+two branches being discontinuous at 0.055~N/m exactly as printed (0.9 against
+0.62). Organic liquids below 0.055~N/m are untouched. The gate
+\texttt{check\_packing\_anchor} evaluates the model with the water of this
+package (998.2~kg/m$^3$, 1.001~mPa\,s, 72.3~mN/m, $D_{O_2} = 2.01\times10^{-9}$~m$^2$/s)
+and prints the deviation per point and the AAD, and pins the AAD.
+Result: the area $a_e$ is below the measured one at every point, by
+$-62$ to $-84\,\%$ (AAD $74.1\,\%$, ten points of Table~2; $a_e$ = 29.1, 38.4,
+50.7, 66.9, 78.7~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243), and
+$k_La$ is below the published fit by $-41$ to $-54\,\%$ (AAD $49.2\,\%$, eight
+points of the fit, evaluated at the 0.03~m/s nitrogen of the measurement; the
+paper's data points themselves are in a figure, not tabulated). The
+$k_La$ miss is the area miss ($a_e/a_p$ 0.12--0.31 against a measured
+0.64--0.97) partly cancelled by a film coefficient that is too high
+(see the Tsai area below). The model is the one the author printed and the numbers are what it
+returns for water on this packing; the correlation was developed for
+organic distillation systems and this comparison says it does not carry to
+water without correction, which is a finding about the correlation and not a
+fit. Billet--Schultes' Table~2b leaves $C_L$ and $C_V$ blank for
+Mellapak~250Y (no record can carry them), and Delft needs an element
+height that Tsai et al.\ (2011, Table~2) and Rocha et al.\ (1996,
+Table~1) do not print: those two are not compared.
+The record
+\texttt{Mellapak-250Y} carries what those sources print (Tsai Table~2:
+$a_p = 250$~m$^2$/m$^3$, $45^\circ$, $S = 17$~mm, $B = 24.1$~mm,
+$h = 11.9$~mm; Rocha Table~1: $F_{SE} = 0.350$, $\varepsilon = 0.95$)
+and nothing else; the record \texttt{Berl-ceramic-13} carries the
+Billet--Schultes constants $C_h$, $C_L$, $C_V$ of the 13~mm ceramic Berl
+saddle (Table~2a) without $C_S$, $C_{Fl}$, $C_{P,0}$, which are blank, so
+\texttt{model BilletSchultes;} and \texttt{model Onda;} refuse it by name.
+\paragraph{The effective area of Tsai et al.\ (2011), a selectable law
+(\texttt{effectiveArea Tsai;}).}\label{sec:packing-tsai}
+Tsai, Seibert, Eldridge and Rochelle (AIChE J.\ 57 (2011) 1173--1184,
+p.~1177, Eqs.~21--23, read on the page image) correlated the effective area
+of nine structured packings measured by CO$_2$/NaOH absorption in water-based
+liquids:
+\begin{align}
+a_e/a_p &= 1.34\Big[\frac{\rho_L}{\sigma}\,g^{1/3}\Big(\frac{Q}{L_p}\Big)^{4/3}\Big]^{0.116}, \tag{21--22}\\
+\frac{Q}{L_p} &= u_{Ls}\,\frac{B\,h}{4S}, \qquad L_p = \frac{4S}{Bh}A, \tag{22--23}
+\end{align}
+with $S$, $B$, $h$ the channel side, base and crimp height of the packing
+(their Fig.~1, Table~2) and $Q/A = u_{Ls}$. The printed fit is
+$\ln(a_e/a_p) = 0.116\ln[We_L Fr_L^{-1/3}] + 0.292$ (Eq.~20a; $1.34 =
+e^{0.292}$), standard error of $\ln a_f$ $0.065$: $\pm13\,\%$ at two standard
+deviations on their data. Printed window: $a_p$ 125--500 m$^2$/m$^3$, liquid
+load 2.5--75 m$^3$/m$^2$h, $\sigma$ 30--72 mN/m, $\mu_L$ 1--15 mPa\,s, gas
+0.6--2.3 m/s (gas velocity and viscosity are not in the law); they state that
+air--water at high pressure would need an effective gravity, which is not
+included. Nothing bounds $a_e/a_p$ by one: the law returns 1.01 for Mellapak
+250Y at 60 m/h, which is inside its printed scatter and is reported as is.
+The engine offers it inside the Rocha--Bravo--Fair block of a structured
+packing as \texttt{effectiveArea Tsai;} (default \texttt{RochaBravoFair});
+the packing then reads $S$, $B$ and $h$ in place of the surface and $F_{SE}$.
+This is a \emph{combination}, not a published model: $k_L$, $k_G$, the
+holdup and the pressure drop remain Rocha--Bravo--Fair's, because Tsai et
+al.\ correlated an area only; it exists so that the area can be changed and
+the film coefficients judged separately.
+Result on the Valenz points (same gate): $a_e$ 171.5, 191.0, 212.6, 236.6,
+251.9~m$^{-1}$ at $B$ = 5, 10, 20, 40, 60~m/h against 160--243: AAD
+$7.5\,\%$ (ten points, maximum $+21\,\%$ at 60~m/h and $u_G = 0.5$), against
+$74.1\,\%$ for the Rocha area. With that area $k_La$ is \emph{above} the
+published fit at every load, by $+309\,\%$ at 2.5~m/h to $+29\,\%$ at
+100~m/h (AAD $125.9\,\%$, against $49.2\,\%$): the film coefficient of
+Eq.~9 is two to four times the measured $k_La/a_e$ at low load
+($1.3\times10^{-4}$ against $3.9\times10^{-5}$~m/s at 5~m/h), and the
+$-49\,\%$ of the Rocha model was an area error cancelling a film error.
+Independence: Tsai's regression contains Mellapak 250Y data from his own rig
+and Valenz et al.\ measured the same packing in another rig and method, so
+Valenz is independent of the correlation's data but not of the packing;
+the $a_e$ result is a check of the law on a second laboratory, not a blind
+prediction, and the $k_La$ result is a statement about $k_L$ alone.
+
+\paragraph{Wang (2015): measured $a_e$, $k_L$ and $k_G$, point by point.}\label{sec:packing-wang}
+Wang (PhD dissertation, The University of Texas at Austin, 2015, supervisor
+G.~T.~Rochelle, Appendix~D, printed pp.~145--159) tabulates every measured point:
+the effective area by CO$_2$ absorbed from air into $0.1$~kmol/m$^3$ NaOH
+(Table~D.1, $a_e = a_f a_p$), $k_L$ by toluene stripped from water by air
+(Table~D.2, $k_L = k_La/a_e$ with the area of the same run) and $k_G$ by SO$_2$
+absorbed from air into the same NaOH (Table~D.3), each with its own $L$, $u_G$
+and temperature. The gate \texttt{check\_packing\_anchor} reads the transcription
+(\texttt{tutorials/props/transport/packingAnchor02\_wang2015/constant/wang2015\_appendixD.dat},
+Mellapak~250Y: 22, 7 and 6 points of D.1, D.2, D.3 on pp.~150--151, 155, 158;
+Super-Ring \#0.3: 17, 10, 4 on pp.~152, 156--157, 159; \#0.5: 18 of D.1, p.~147;
+\#0.7: 23, 7, 6, pp.~148, 154, 157--158; the pages 150, 151, 155 and 158 were
+checked on the page image, the others by the text layer, which agreed with every
+image read; the point of Mellapak~250Y at 36.7~m/h and 2.31~m/s prints
+$25.0\,^\circ$C among neighbours at $12\,^\circ$C and is kept as printed), and evaluates
+the engine at each point's $L$, $u_G$ and $T$ with the liquid and gas properties of the
+packages \texttt{packingAnchor02\_wang2015} (water through the liquid-property
+door; toluene in water by Wilke--Chang) and \texttt{packingAnchor03\_wang2015\_gas}
+(air with 0.1~mol\,\% SO$_2$ at 1 atm, Chung viscosity). Two substitutions are declared: the
+NaOH solution of D.1 and D.3 is dilute and is priced as water (density and
+viscosity differ by a few percent; surface tension by under 1\,\%), and the
+SO$_2$-in-air diffusivity is computed in the gate by the equation of Fuller,
+Schettler and Giddings (1966; diffusion volumes 41.1 for SO$_2$ and 20.1 for air
+as printed in Geankoplis, 5th ed., Table~18.2-2) because the engine's SO$_2$ record
+carries no diffusion volume. Wang's channel base and crimp height for Mellapak~250Y
+(Table~5.1: $B = 30.16$~mm, $h = 11.1$~mm) differ from those Tsai et al.\ print
+(24.1 and 11.9~mm, the record); both are evaluated (\textsc{TSAI}: the record;
+\textsc{TSAI-W}: Wang's). Billet--Schultes constants exist in a primary (Billet and
+Schultes 1999, Table~2a, page image read) for the Super-Ring sizes 0.3 and 0.5 mm
+(records \texttt{RaschigSuperRing-metal-No0.3} and \texttt{-No0.5}; $d_S = 0.428$~m,
+Wang's column) but not for Wang's \#0.7 (25~mm, 180~m$^2$/m$^3$; Table~2a
+lists only 0.3, 0.5, 1, 2, 3), and Onda needs a nominal size and a critical surface
+tension that no source in hand gives for it; Rocha--Bravo--Fair and Tsai are structured-packing
+models. Result, average absolute deviation (AAD) of the engine against the measured value, number of points $n$:
+\begin{center}
+\begin{tabular}{llrrrr}
+\hline
+packing & model & $a_e$ & $k_L$ & $k_G$ & $n$ (D.1/D.2/D.3)\\
+\hline
+Mellapak 250Y & Rocha--Bravo--Fair & 75.1\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Mellapak 250Y & Tsai area (record $B,h$) & 7.3\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Mellapak 250Y & Tsai area (Wang $B,h$) & 6.4\,\% & 157.9\,\% & 27.2\,\% & 22/7/6\\
+Super-Ring \#0.3 & Billet--Schultes & 63.0\,\% & 215.8\,\% & 27.3\,\% & 17/10/4\\
+Super-Ring \#0.5 & Billet--Schultes & 57.9\,\% & -- & -- & 18/0/0\\
+Super-Ring \#0.7 & (no constants) & -- & -- & -- & 23/7/6\\
+Mellapak 250Y & Wang films (Eqs.~5-16, 5-17), in-sample & -- & 16.5\,\% & 2.5\,\% & 0/7/6\\
+Super-Ring \#0.3 & Wang films, $M_{kL}$, $M_{kG}$ of Table~5.3, in-sample & -- & 7.9\,\% & 7.3\,\% & 0/10/4\\
+Super-Ring \#0.7 & Wang films, Table~5.3, in-sample & -- & 18.7\,\% & 11.2\,\% & 0/7/6\\
+\hline
+\end{tabular}
+\end{center}
+Signs: every area is below the measured one (Rocha $-75\,\%$, Billet--Schultes
+$-63\,\%$ and $-58\,\%$; the Tsai area $-6.6\,\%$ on average), every $k_L$ is above
+it (Rocha and Tsai-area runs share Rocha's film coefficient), and the Rocha gas film
+$k_G$ is $27\,\%$ below the measured one while Billet--Schultes' is $27\,\%$ above.
+The film coefficient of Rocha's Eq.~9 is thus 2.6 times the measured one on
+Mellapak~250Y in water on a second laboratory, in agreement with the Valenz result above.
+Independence: Tsai's area fit and Wang's area data come from the same
+UT Austin rig, so for the area the independent set remains Valenz; for $k_L$ and $k_G$
+Wang's is a measured set that none of the engine's models was fitted on (the Billet--Schultes
+constants are fitted to their own database, in-sample by construction). Wang's $k_L$
+is $k_La/a_e$ with his own measured area, so a $k_L$ comparison inherits his area error;
+the gas phase in the $k_L$ runs and the liquid in the $k_G$ runs (water at the gas
+temperature) only enter the hydraulics.
+
+Validity of the comparison: the
+measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
+effective area was measured below the loading point only. Source: Valenz
+et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2; Rocha et al.\ (1996), Eqs.~9--12; Wang (2015), Appendix~D, Tables~5.1--5.2; Billet and Schultes (1999), Table~2a.
+
+\paragraph{Wang's film coefficients, a selectable law (\texttt{filmCoefficients Wang;}).}\label{sec:packing-wang-films}
+Wang (2015, chapter~5, read on the page images, printed pp.~69--73 and 82) built $k_L$ and $k_G$
+models on the aqueous measurements of the previous paragraph. The mixing-point density is that of
+the crossed corrugations, pyramids of base $B\,h$ and height $(B/2)\tan\theta$ with five shared
+vertices (Eqs.~5-8 to 5-10, p.~69), made dimensionless with the packing length $l_{eq}=1/a_p$ (Eqs.~5-18, 5-19, p.~72):
+\begin{align}
+M &= \frac{6}{B^{2}\,h\,\tan\theta}, \qquad Mi = \frac{M}{a_p^{3}} \tag{1}\\
+Sh_L &= 1.79\,Re_L^{0.74}\,Mi^{0.42}\,Sc_L^{0.5}, \qquad k_L = Sh_L\,a_p\,D_L \tag{2}\\
+Sh_G &= 0.83\,Re_G^{0.58}\,Mi^{0.30}\,Sc_G^{0.5}, \qquad k_G = Sh_G\,a_p\,D_G \tag{3}
+\end{align}
+(Eqs.~5-16, 5-17, p.~72), with $Re=\rho u/(\mu a_p)$ on the \emph{superficial} velocity, $Sc=\mu/(\rho D)$ and
+$Sh = k/(D a_p)$ (Eqs.~5-20 to 5-22, p.~73). For the random Super-Rings the mixing-point density is not geometric:
+$M_{kL}$ and $M_{kG}$ are back-fitted to the data of each packing (Table~5.3, p.~82: $M_{kL}/M_{kG}$ in $10^6$
+m$^{-3}$ = 2.44/4.33 for \#0.3, 0.47/0.56 for \#0.5, 0.73/0.39 for \#0.7) and enter $Mi = M_k/a_p^3$.
+The thesis states the deviation of the dimensionless forms as 22\,\% ($k_L$) and 12\,\% ($k_G$) on its structured database
+(pp.~71, 73), and 3--12\,\% on the random packings in Table~5.3's back-fit.
+The engine takes the structured form (1)--(3): \texttt{filmCoefficients Wang;} in the packing block of
+\texttt{model RochaBravoFair;} replaces $k_L$ and $k_G$ and leaves the area (\texttt{effectiveArea}) and the hydraulics
+as declared; it reads $a_p$, $\theta$, \texttt{corrugationBase} $B$ and \texttt{corrugationHeight} $h$ of the record or the block,
+and the default (\texttt{RochaBravoFair}) is unchanged. On a \emph{random} packing the law is selectable under
+\texttt{model BilletSchultes;} in the packed absorber (Sec.~\ref{sec:packedAbsorber}): the record states
+$M_{kL}$ and $M_{kG}$ under \texttt{correlations \{ Wang \{ MkL; MkG; \} \}} (Table~5.3; the Super-Ring \#0.3 and \#0.5 records
+carry them, \#0.7 has no Billet--Schultes constants and no record), $Mi = M_k/a_p^3$ replaces the geometric form (1) and the area and
+hydraulics stay Billet--Schultes'; a record without the densities, and Onda or Delft, are refused by name.
+\emph{Validity as printed}: aqueous systems with liquid properties close to those of water, eleven structured packings of
+$a_p$ 125--500~m$^2$/m$^3$ and corrugation $45$--$70^\circ$ (p.~87); a non-aqueous organic or vacuum service is
+outside it (a total-reflux xylene bed of the tutorials returns an HETP three times its Rocha--Bravo--Fair value:
+the law is not for that service, and no measurement of it is held).
+\emph{Held to}: (a) IN-SAMPLE, Wang's own Appendix~D points (a fit-consistency check, not a validation): average absolute
+deviation of $k_L$ 16.5\,\% (Mellapak 250Y, $-11.6\,\%$ mean, 7 points), 7.9\,\% (\#0.3, 10), 18.7\,\% (\#0.7, 7); of $k_G$ 2.5\,\%,
+7.3\,\%, 11.2\,\% (6, 4, 6 points), against 158\,\% and 27\,\% of Rocha--Bravo--Fair on Mellapak 250Y; (b) INDEPENDENT, the
+Valenz et al.\ (2011) fit $k_La = 2.37\times10^{-3}B^{0.668}$ at the Tsai area and Wang's $k_L$ (the record's $B$, $h$):
+AAD 25.0\,\% over the eight loads, signed $-55\,\%$ at $B = 2.5$~m/h, $-39\,\%$ at 10, $-8\,\%$ at 60, $+3\,\%$ at 100 (Rocha--Bravo--Fair's
+product: AAD 125.9\,\%, every point above). The deviation is a film coefficient too low at small load
+(or the area of Tsai's fit too low there), and the law is not conservative at low load. Source: Wang (2015), Eqs.~5-8 to 5-10, 5-16 to 5-22,
+Table~5.3; Valenz et al.\ (2011); Tsai et al.\ (2011), Eq.~21.
+
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
 stages: gas rising, liquid falling, both in plug flow, with the transferring solutes crossing two films.
@@ -46611,6 +46815,22 @@ $D = 2.35\times10^{-6}\exp(-2119/T)$ m$^2$/s, $1.925\times10^{-9}$ at 298.15~K. 
 an aqueous liquid is the record's law (71.5~mN/m for water); the predictive Brock--Bird model gives
 106.5~mN/m for water, which moves $N_{OG}$ from 8.5 to 6.3, and is not to be used for associating liquids.
 
+\emph{A structured packing and the aqueous laws} (C715 S4f).  The same unit takes \code{model RochaBravoFair;}
+(record \code{Mellapak-250Y} or the geometry written out) with \code{effectiveArea Tsai;} (Sec.~\ref{sec:packing-tsai})
+and \code{filmCoefficients Wang;} (Sec.~\ref{sec:packing-wang-films}); \code{filmCoefficients Wang;} also on a
+random record that states Wang's mixing-point densities, under \code{model BilletSchultes;}.  The kernel is
+unchanged: only $a_e$, $k_G$, $k_L$ of the cell differ.  Evidence, from the packing sections and measured on
+water: Rocha--Bravo--Fair's $k_L$ is about 2.6 times Wang's measured value and its area about 75\,\% low;
+Tsai's area is within 6--7\,\% of the measured $a_e$; Wang's films are 2--19\,\% off on her own data
+(in-sample); the independent Valenz et al.\ (2011) $k_La$ of Mellapak 250Y with Tsai $\times$ Wang has an
+AAD of 25\,\% ($-55\,\%$ at 2.5~m/h to $+3\,\%$ at 100~m/h).  The case
+\code{packedAbsorber03\_CO2\_water\_mellapak250Y} (30 bar, 49.7~m/h of water, gas load 0.01~m/s, far below
+the 0.6--2.3~m/s of Wang's gas data; CO$_2$ in water is liquid-film controlled) recovers 93.6\,\% of the CO$_2$ in
+4~m with these laws, 86.7\,\% with the default ones ($H_{OG}$ 0.508 against 0.878~m): the spread between the two
+sets is the evidence's spread, not a validation of this bed.  Refused by name: \code{effectiveArea Tsai;} with
+any model but Rocha--Bravo--Fair; \code{filmCoefficients Wang;} with Onda or Delft, or on a random record without
+the densities.
+
 \emph{Refusals, by name}: a reaction or reactive package; a non-ideal vapour; no transferring solute; a
 liquid solute above 0.10 mole fraction (case \code{packedAbsorber90}); a gas whose transferring fraction
 exceeds 0.5 (\code{packedAbsorber91}); packing constants missing (\code{packedAbsorber92}); a flooded bed
@@ -46628,6 +46848,160 @@ $O(y)$.  The film coefficients are the packing record's correlation (Billet--Sch
 in-sample for their own data.  \emph{No measured packed-absorber anchor is in yet} (slice S4 of C715): the
 case \code{packedAbsorber01\_CO2\_N2\_water\_isothermal} pins what the engine prints, not what a rig
 measured.  Gate \code{check\_packed\_section}.
+
+\subsubsection{The packed absorber with its energy solved (\code{energy adiabatic;})}\label{sec:packedAbsorberEnergy}
+By default the bed is isothermal and the heat that would hold it so is reported as a duty.
+\code{energy adiabatic;} instead solves the bed's energy in space.  Per cell $k$ three temperatures are
+added to the unknowns of Sec.~\ref{sec:packedAbsorber}: that of the gas leaving upward $T_{G,k}$, of the
+liquid leaving downward $T_{L,k}$ and of the interface $T_{I,k}$; with them the solvent's transfer $W_{w,k}$
+and its gas flow $G_{w,k}$ (the solvent is no longer inert: it evaporates or condenses across the gas film).
+The block has $3(n_s+1)+3$ unknowns for $n_s$ transferring solutes, as many rows:
+\begin{align}
+G_{w,k}-G_{w,k+1}-W_{w,k} &= 0, \qquad L_{w,k}-L_{w,k-1}+W_{w,k}=0, \tag{1}\\
+W_{w,k} - A_k k_{y,w}\,(K_w(T_{I,k})\,\bar x_w-\bar y_w) &= 0, \tag{2}\\
+G_k h_V(y_k,T_{G,k}) - G_{k+1}h_V(y_{k+1},T_{G,k+1}) - e_{V,k} &= 0, \tag{3}\\
+L_k h_L(x_k,T_{L,k}) - L_{k-1}h_L(x_{k-1},T_{L,k-1}) + e_{L,k} &= 0, \tag{4}\\
+e_{V,k} - e_{L,k} &= 0, \tag{5}
+\end{align}
+together with the solute rows of Sec.~\ref{sec:packedAbsorber} evaluated at the interface temperature,
+$m_s=m_s(T_{I,k})$.  Row (2) is the gas film only: the liquid is nearly pure solvent, so $x_{w,I}=\bar x_w$.
+The energy carried across the interface is
+\begin{equation}
+e_{V} = \Gamma_V\,(T_I-\bar T_G)+\sum_i W_i\,\bar H^V_i(T_I),\qquad
+e_{L} = \Gamma_L\,(\bar T_L-T_I)+\sum_i W_i\,\bar H^L_i(T_I),\tag{6}
+\end{equation}
+with $\Gamma=h\,a_e A_T\,\Delta z$ and $h$ the film heat coefficients of the packing record from the
+heat/mass analogy (vapour conductivity by Eucken, liquid conductivity by Sato--Riedel, both declared in the
+case's \code{transport} block).  $h_V,h_L$ are the package's stream enthalpy on the elements datum, the
+same surface the staged absorber closes on and the energy report prices; for a Henry solute it already
+carries the heat of solution (Sec.~\ref{sec:henry-caloric}).  $\bar H^V_i$ is the ideal-gas enthalpy at
+$T_I$; $\bar H^L_i=\partial(n h_L)/\partial n_i$ at $(T_I,P,x_I)$ on that same surface by central
+differences of step $10^{-5}$, so the interface row cannot drift from the surface the bulk rows close on.
+
+\emph{Single reference, single count.}  The heat of absorption is \emph{never added} as a source term.
+It emerges from $W_s(\bar H^V_s-\bar H^L_s)$ at the interface, and adding $-\Delta H_{abs}W$ anywhere
+would count it twice.  At infinite dilution $\bar H^L_s$ equals the Henry rung $h_{ig}-RT^2\,d\ln H/dT$
+(the check), and $\sum_i x_i\bar H^L_i=h_L$ holds on the converged states.
+
+\emph{Tolerance.}  The kernel's Newton tolerance is $10^{-10}$ on the scaled residual, not the default:
+the finite-difference surface noise floors the scaled residual at about $2\times10^{-12}$, so a tighter
+target cannot be met and a looser one leaves an energy gap that shows in the closure.
+
+\emph{Validity.}  Everything of Sec.~\ref{sec:packedAbsorber} except the isothermal hypothesis: ideal-gas
+vapour, no reaction, dilute liquid, a liquid solvent-dominated enough for the solvent's properties to stand.
+The film heat coefficients are the analogy, not a measured quantity.
+
+\emph{Refusals, by name}: \code{limit dilute;} together with \code{energy adiabatic;} (a frozen total does
+not close the energy); a non-ideal activity model (the Henry caloric rung requires an ideal liquid);
+the vapour or liquid thermal-conductivity model not declared; no carrier gas (a gas component that is neither
+a transferring solute nor the solvent) to carry the heat; an \code{energy} word other than
+\code{isothermal} or \code{adiabatic}.
+
+\emph{Evidence.}  Case \code{packedAbsorber02\_NH3\_air\_water\_adiabatic} (5~mol\,\% NH$_3$ in N$_2$ with
+water vapour, 1.3~bar, 120~kmol/h water, 4~m of 50~mm Pall rings): the four end streams close the first law
+to $1.9\times10^{-16}$ relative; the heat of solution per mole absorbed is $33700.0$~J/mol, equal to the
+staged absorber's $\Delta H_{diss,298}$ of NH$_3$ on the same package; recovery 99.970\,\%; the gas
+temperature peaks at 303.38~K at $z=3.4$~m from the top, the liquid leaves at its maximum, 305.38~K (no
+interior bulge: the liquid is the larger heat capacity).  These are identities and what the engine prints;
+no measured temperature profile of a packed absorber is in, and the packing constants are in-sample.
+Gate \code{check\_packed\_section}.
+
+\subsubsection{The packed absorber with a speciated bulk liquid (\code{interface speciatedBulk;})}\label{sec:speciatedFilm}
+By default the film law reads the package's Henry surface for a molecular solute.  A volatile that reacts in
+the liquid (NH$_3$ + H$_2$O $\rightleftharpoons$ NH$_4^+$ + OH$^-$) is held in the bulk partly as ions, which
+the gas does not see.  \code{interface speciatedBulk; solutes ( NH3 );} speciates the bulk liquid of every cell
+on the package's reactive network (pH solved, Davies activity coefficients) and puts the \emph{free}
+species at the interface:
+\begin{align}
+p^* &= 101325\,\frac{a_{\mathrm{free}}}{K_v(T)}, \qquad a_{\mathrm{free}}=\gamma_{\mathrm{free}}\,m_{\mathrm{free}}=K_v\,p^*/101325, \tag{1}\\
+H_c &= \frac{\partial p^*}{\partial m_{\mathrm{free}}} = 101325\,\frac{\gamma_{\mathrm{free}}}{K_v}\ \ [\mathrm{Pa\,kg/mol}], \tag{2}\\
+N &= \frac{p^*-p}{R T_G/k_G + H_c/(k_L\,\rho_w)}\ \ [\mathrm{mol/(m^2\,s)}], \tag{3}
+\end{align}
+with $K_v(T)$ the volatile's record ($a=K\,p$ in atm) and $\rho_w$ the kg of water per m$^3$ of liquid.  The
+section kernel (Sec.~\ref{sec:packedAbsorber}) keeps its linear row $W=A\,K_y(m\bar x-\bar y)$, $1/K_y=1/(k_y\,\text{drift})+m/k_x$; the
+interface model supplies the two numbers that put (1)--(3) in that form at the cell's bulk state:
+\begin{equation}
+m_{\mathrm{eff}}=\frac{p^*}{P\,\bar x},\qquad k_{x,\mathrm{eff}}=10^{-3}\,\frac{m_{\mathrm{eff}}\,P\,k_L\,\rho_w}{H_c},\tag{4}
+\end{equation}
+a secant at the apparent mole fraction $\bar x$ (the $10^{-3}$ takes the mol/(m$^2$\,s) of (3) to the kernel's kmol/(m$^2$\,s); without it the liquid film resists 1000 times too little, the defect the identity arm of \code{check\_packed\_section} names), so $m_{\mathrm{eff}}/k_{x,\mathrm{eff}}=H_c/(P k_L\rho_w)$ is the
+liquid-film resistance of (3).  Both are frozen inside each Newton solve and refreshed by the outer passes (one
+speciation per cell per pass), which iterate the secant to a fixed point; the gas-side drift factor
+$1/(1-\tilde y)$ is frozen per pass as in the molecular unit.
+
+\emph{Enhancement.}  The film is physical, $E=1$, on the free species.  A liquid that reacts in the film has
+$E\ge1$, so the recovery is a \emph{lower bound}; the run states it.
+
+\emph{Validity.}  Isothermal; one volatile; ideal-gas vapour; the activity model inside its declared domain in
+every cell, Davies $I<0.5$~mol/kg.  The check reads the solver's own \code{activityBeyondDomain}, not a number
+typed in the unit; beyond it the unit refuses by name and directs the case to \code{ionic pitzerHMW}.  The
+element (N, H, O) and charge closure of every cell's speciation is checked, and the unit refuses above $10^{-8}$.
+
+\emph{Refusals, by name}: a package that is not reactive; a solute that is not a declared volatile; an
+\code{interface} word other than \code{molecularHenry}, \code{speciatedBulk} or \code{reactiveFilm}; an ionic strength beyond the
+domain; \code{energy adiabatic;} with it.
+
+\emph{Evidence.}  Case \code{packedAbsorber04\_NH3\_water\_speciated} (5~mol\,\% NH$_3$ in N$_2$, 120~kmol/h
+water, 4~m of 50~mm Pall rings, 1.3~bar, 298.15~K): recovery 99.9882\,\% against 99.9808\,\% on the molecular
+interface (same bed), $y_{\mathrm{out}}=6.24\times10^{-6}$ against $1.01\times10^{-5}$, $N_{OG}$ 10.99 against
+10.83, $H_{OG}$ 0.364 against 0.369~m; free fraction of the dissolved NH$_3$ 0.375 at the top to 0.995 at the
+bottom; maximum $I=4.10\times10^{-3}$~mol/kg; per-cell closure N $4.2\times10^{-15}$, H $1.4\times10^{-10}$,
+charge $1.2\times10^{-15}$.  Identity: on a loaded liquid (free fraction 0.992) the two interfaces agree in $N_{OG}$ to 1.5\,\% (10.909 against 10.746), the ionised remainder.  Refusal case \code{packedAbsorber94\_refusal\_davies\_ionic\_strength} (HCl wash,
+$I=0.93$).  These are closures and what the engine prints; no measured profile is in and the packing constants are in-sample.
+
+\subsubsection{The packed absorber with the electrolyte reactive film (\code{interface reactiveFilm;})}\label{sec:reactiveFilmColumn}
+A liquid that reacts with the solute in the film (CO$_2$ into NaOH) transfers more than the physical film of
+Sec.~\ref{sec:speciatedFilm} says: the enhancement $E\gg1$.  \code{interface reactiveFilm;} replaces, cell by cell, the
+physical secant by the electrolyte film of the properties layer (\code{solveElectrolyteFilm}), and imposes its flux
+on the section kernel.
+
+\emph{Per cell and per outer pass.}  (i) The cell's bulk liquid, at the apparent composition of the kernel's last
+box mean $\bar x$, is speciated at full equilibrium on the package's activity model (\code{ionic pitzerHMW}), pH
+solved; its ionic strength must lie inside the model's declared domain, else the unit refuses by name.  (ii) The film
+between the gas, at $\bar y$ with the gas coefficient $k_G$ (times the drift factor $1/(1-\tilde y)$ unless
+\code{limit dilute}), and that bulk is solved on a exponentially graded grid, $s=\delta(e^{\beta\xi}-1)/(e^\beta-1)$ (\code{filmCells}, default 40, $\beta=$\code{filmGrading},
+default 4) with dilute Nernst--Planck fluxes, electroneutrality per node, and the kinetic step
+\begin{equation}
+\mathrm{CO_2(aq)}+\mathrm{OH^-}\longrightarrow\mathrm{HCO_3^-},\qquad
+\log_{10}k_f=\underbrace{A-\frac{B}{T}}_{\log_{10}k_\infty}+\sum_{\mathrm{ion}} b_{\mathrm{ion}}\,I_{\mathrm{ion}},
+\tag{1}
+\end{equation}
+$k_f$ in m$^3$/(kmol\,s), $I_{\mathrm{ion}}$ in kmol/m$^3$, with $A$, $B$ and the $b_{\mathrm{ion}}$ declared in the
+case's \code{kinetics \{ model PohoreckiMoniuk1988; \}} block (Pohorecki and Moniuk 1988, eq.~33--34, Table 6; the
+$b$ of HCO$_3^-$ is not in their table and is \emph{stated 0}, an assumption of the case, not a datum).  The film
+returns the closed gas-side flux $J_0$ [kmol/(m$^2$\,s)] and the enhancement $E=J_0/J_{\mathrm{phys}}$.  (iii) Both
+phases of the kernel take the same transfer, in apparent (undissociated-total) flows,
+\begin{equation}
+W_k=-A_k\,J_{0,k}\quad[\mathrm{kmol/s}],\qquad A_k=a_e\,A_T\,\Delta z,\tag{2}
+\end{equation}
+($W>0$ liquid to gas), the same $W$ leaving the gas and entering the liquid, so the column conserves mass and every
+element by construction.
+
+\emph{The secant and the outer passes.}  The kernel's row is linear, $W=A\,K_y(m\bar x-\bar y)$,
+$1/K_y=1/(k_y\,\mathrm{drift})+m/k_x$.  Per pass the unit freezes $m=p^*/(P\bar x)$ ($p^*$ of the bulk's free
+species) and chooses $k_x$ so that $A\,K_y(m\bar x-\bar y)=-A\,J_0$ at the \emph{last pass's} box means; the kernel
+then solves its Newton on frozen $(m,k_x)$ and the passes iterate until the transfer moves by less than $10^{-10}$
+of $\sum|W|$.  At the fixed point $W_k=-A_k J_{0,k}$ exactly; the column reports
+$\max|W_k+A_kJ_{0,k}|/\max|W|$ (case 05: $1.5\times10^{-10}$) and refuses above $10^{-6}$, or if any secant hit its floor.
+The secant is not Newton on the film: the film's derivative is not exported (route~2 of the design was not
+needed: six passes at $M=40$).
+
+\emph{Regime, by number.}  Per cell, $Ha=\sqrt{k' D}/k_L$ with $k'=k_f\,c_{\mathrm{OH}}$, and
+$Da_b=k'\,h_L/(k_L a_e)$, the ratio of the reaction rate in the holdup to the film's transfer.  The bulk is taken at
+full equilibrium, which fails when the reaction is too slow to equilibrate it: if $Ha<3$ \emph{and} $Da_b<10$ the unit
+refuses at the first such cell, printing both numbers (the bound 10 is a declared modelling bound).
+
+\emph{Closures and their refusals.}  Every cell: the speciation's element closure (the heavy element, C or Na, and H
+against the O-fixed water consumption) must be $\le10^{-8}$, the apparent element flows of the cell closed to
+$10^{-12}$; the unit refuses by name above either.  Isothermal; one volatile; no heat of absorption or reaction.
+
+\emph{Evidence.}  Case \code{packedAbsorber05\_CO2\_NaOH\_reactive} (0.3~m, 3~m of 25~mm Pall rings, 10~kmol/h N$_2$ with
+1~mol\,\% CO$_2$, 0.5~kg/s of 0.5~mol/kg NaOH with 1\,\% carbonate, 298.15~K, 1~atm): recovery 44.80\,\% against
+5.18\,\% for the same bed at $E=1$ (the physical film of \code{speciatedBulk}); $E$ 11.52--12.20 against $Ha$
+11.59--12.24 (pseudo-first order: $E\approx Ha$); $Da_b\ge1.19\times10^{4}$; bulk pH 13.48--13.53; closures: speciation
+$6.0\times10^{-15}$, H $1.9\times10^{-12}$, apparent flows $1.7\times10^{-16}$; 360 film solves; 4.2~s the run.
+Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-4 mol/kg NaOH: $Ha=0.155$, $Da_b=2.11$).
+\emph{Not a validation}: Tontiwachwuthikul et al.\ (1992) and Pohorecki and Moniuk's Table 5 are slice E2; the packing
+constants are in-sample.
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two

@@ -543,6 +543,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.operation.hydraulics.pressureDropModel:BollesFair": { guide: "theory", dest: "sec:bolles-fair" },
   "distillationColumn.operation.hydraulics.pressureDropModel:Sinnott": { guide: "theory", dest: "ch:hydraulics" },
   "distillationColumn.operation.packing.model:RochaBravoFair":     { guide: "theory", dest: "sec:packing-rbf" },
+  "distillationColumn.operation.packing.effectiveArea:Tsai": { guide: "theory", dest: "sec:packing-tsai" },
+  "distillationColumn.operation.packing.filmCoefficients:Wang": { guide: "theory", dest: "sec:packing-wang-films" },
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
   "distillationColumn.operation.packing.model:Onda":             { guide: "theory", dest: "sec:packing-onda" },
@@ -572,6 +574,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "column.operation.hydraulics.pressureDropModel:BollesFair":      { guide: "theory", dest: "sec:bolles-fair" },
   "column.operation.hydraulics.pressureDropModel:Sinnott":         { guide: "theory", dest: "ch:hydraulics" },
   "column.operation.packing.model:RochaBravoFair":                 { guide: "theory", dest: "sec:packing-rbf" },
+  "column.operation.packing.effectiveArea:Tsai": { guide: "theory", dest: "sec:packing-tsai" },
+  "column.operation.packing.filmCoefficients:Wang": { guide: "theory", dest: "sec:packing-wang-films" },
   "column.operation.packing.model:Delft":                          { guide: "theory", dest: "sec:packing-delft" },
   "column.operation.packing.model:BilletSchultes":                 { guide: "theory", dest: "sec:billetSchultes" },
   "column.operation.packing.model:Onda":                         { guide: "theory", dest: "sec:packing-onda" },
@@ -614,6 +618,14 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "hydrocyclone.operation.partition.model:whiten":           { guide: "theory", dest: "sec:partition-whiten" },
   "hydrocyclone.operation.partition.model:rosinRammler":     { guide: "theory", dest: "sec:partition-rr" },
   "hydrocyclone.operation.partition.model:tabulated":        { guide: "theory", dest: "sec:partition-tab" },
+  //  The packed absorber's `energy adiabatic;` (C715 S3b).
+  "packedAbsorber.operation.energy:adiabatic": { guide: "theory", dest: "sec:packedAbsorberEnergy" },
+  //  The packed absorber with a speciated bulk liquid (C715 E0b-1).
+  "packedAbsorber.operation.interface:speciatedBulk": { guide: "theory", dest: "sec:speciatedFilm" },
+  "packedAbsorber.operation.interface:reactiveFilm": { guide: "theory", dest: "sec:reactiveFilmColumn" },
+  //  The packed absorber on a structured packing and the aqueous laws (C715 S4f).
+  "packedAbsorber.operation.packing.effectiveArea:Tsai":     { guide: "theory", dest: "sec:packing-tsai" },
+  "packedAbsorber.operation.packing.filmCoefficients:Wang":  { guide: "theory", dest: "sec:packing-wang-films" },
   //  Solid-liquid separation (DEV.md 4c C361 slice 4): the unit's `model` word
   //  and the washing law of a cake filter.
   "cakeFilter.model:rotaryDrum":            { guide: "theory", dest: "sec:cakeFilter-rotaryDrum" },

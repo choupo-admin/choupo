@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber05_CO2_NaOH_reactive
+  WHAT IT IS.  A small packed scrubber (0.3 m, 3 m of 25 mm metal Pall rings)
+  taking 1 mol % CO2 out of 10 kmol/h of N2 at 1 atm with 0.5 mol/kg aqueous
+  NaOH, ISOTHERMAL at 298.15 K.  Every cell's bulk liquid is speciated at full
+  equilibrium on Pitzer (HMW); the liquid film between the gas and that bulk is
+  the ELECTROLYTE REACTIVE FILM (CO2aq + OH- -> HCO3- kinetic, Pohorecki and
+  Moniuk 1988), and both phases take W = A J0.
+  TARGET.  The enhancement E, Ha and Da_b in every cell, the recovery beside
+  the same column at E = 1 (`interface speciatedBulk;`), the per-cell element
+  closure, and the wall time.
+  NOT A VALIDATION.  Not yet held to Tontiwachwuthikul et al. (1992) or
+  Pohorecki and Moniuk (1988): slice E2 does that.  See README.md.
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Packed absorber, CO2 from N2 into 0.5 M aqueous NaOH: speciated bulk (pitzerHMW) and the electrolyte reactive film, isothermal (C715 E1b)";
+verbosity     3;

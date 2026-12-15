@@ -1,0 +1,15 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+/*  0.5 kg/s of water with 1e-4 mol/kg NaOH (0.00018 kmol/h) and a carbonate
+    impurity of 1 % of the sodium: a liquor so dilute that the film reaction
+    is slow (Ha about 0.15).                                             */
+
+componentMolarFlows
+{
+    water    99.92 kmol/h;
+    NaOH     0.00018 kmol/h;
+    CO2      0.0000018 kmol/h;
+}
+
+phase           liquid;
+T               298.15 K;
+P               101325 Pa;

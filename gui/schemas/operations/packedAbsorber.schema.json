@@ -2,9 +2,55 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/packedAbsorber.schema.json",
   "title": "packedAbsorber operation",
-  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal, dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
+  "description": "Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal by default, or `energy adiabatic` (bed energy solved: gas, liquid and interface temperatures per cell, solvent transfer, heat of absorption emerging from the interface enthalpies); dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction in the default interface (`interface speciatedBulk` speciates the bulk liquid of each cell, isothermal, physical film on the free species); the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.",
   "type": "object",
   "properties": {
+    "interface": {
+      "type": "string",
+      "enum": [
+        "molecularHenry",
+        "speciatedBulk",
+        "reactiveFilm"
+      ],
+      "title": "Interface model",
+      "description": "`molecularHenry` (default): the film law reads the package's Henry surface. `speciatedBulk`: the bulk liquid of every cell is speciated on the package's reactive network (pH solved, Davies, ionic strength below 0.5 mol/kg) and the physical film carries the FREE species of the declared volatile (enhancement 1, a lower bound). Isothermal only; needs a reactive package. `reactiveFilm`: as `speciatedBulk` for the bulk (full equilibrium, Pitzer), but the film is the electrolyte film with the CO2aq + OH- -> HCO3- kinetic step (`kinetics` block): the enhancement is solved per cell and the transfer W = -A J0 is imposed on both phases; refused in the slow regime (Ha < 3 and Da_b < 10)."
+    },
+    "solutes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "title": "Transferring solutes",
+      "description": "With `interface speciatedBulk`: the declared volatile(s) that cross the films, by component name (one in this slice). Ignored by `molecularHenry`, which takes the `role solute` components."
+    },
+    "kinetics": {
+      "type": "object",
+      "title": "Film kinetics (interface reactiveFilm)",
+      "description": "The rate constant of the film reaction CO2aq + OH- -> HCO3-: `model PohoreckiMoniuk1988; A; B (K); b { <ion> <m3/kmol>; }` with log10 k = A - B/T + sum b_ion I_ion, k in m3/(kmol s), I in kmol/m3 (Pohorecki and Moniuk 1988, eq 33-34, Table 6). An ion in the bulk with no declared b is refused; state 0 as an assumption where the source has none.",
+      "properties": {
+        "model": { "type": "string", "enum": ["PohoreckiMoniuk1988"] },
+        "A": { "type": "number" },
+        "B": { "type": "number", "unit": "K" },
+        "b": { "type": "object", "description": "b_ion in m3/kmol, one entry per ion name." }
+      }
+    },
+    "filmCells": {
+      "type": "number",
+      "title": "Film cells (interface reactiveFilm)",
+      "description": "Number of cells of the graded film grid of the electrolyte film (default 40)."
+    },
+    "filmGrading": {
+      "type": "number",
+      "title": "Film grading (interface reactiveFilm)",
+      "description": "Exponential grading beta of the film grid, s = delta (e^(beta xi) - 1)/(e^beta - 1), refined towards the gas-liquid interface (default 4)."
+    },
+    "energy": {
+      "type": "string",
+      "enum": [
+        "isothermal",
+        "adiabatic"
+      ],
+      "title": "Energy",
+      "description": "`isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solves its own energy (three temperatures per cell, the solvent crossing the gas film); needs a carrier gas, an ideal activity model and the vapour and liquid thermal-conductivity models; refused with `limit dilute`."
+    },
     "packing": {
       "type": "object",
       "title": "Packed bed",
@@ -18,9 +64,11 @@
           "type": "string",
           "enum": [
             "BilletSchultes",
-            "Onda"
+            "Onda",
+            "RochaBravoFair",
+            "Delft"
           ],
-          "description": "Correlation set for the hydraulics and the mass-transfer coefficients."
+          "description": "Correlation set for the hydraulics and the mass-transfer coefficients. RochaBravoFair and Delft are corrugated structured packings (record e.g. Mellapak-250Y)."
         },
         "diameter": {
           "type": [
@@ -85,6 +133,22 @@
           "type": "number",
           "unit": "N/m",
           "description": "Critical surface tension of the packing material (Onda only)."
+        },
+        "effectiveArea": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Tsai"
+          ],
+          "description": "Effective-area law of `model RochaBravoFair;` only: Tsai et al. 2011 Eq 21 replaces Rocha-Bravo-Fair's area (Theory Guide sec:packing-tsai). Refused with the other models."
+        },
+        "filmCoefficients": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Wang"
+          ],
+          "description": "Film-coefficient law: `Wang` (Wang 2015 Eqs 5-16, 5-17) replaces k_L, k_G of `model RochaBravoFair;`, or of `model BilletSchultes;` on a random record that states Wang's mixing-point densities MkL, MkG (Theory Guide sec:packing-wang-films). Refused with Onda and Delft."
         }
       },
       "required": [
