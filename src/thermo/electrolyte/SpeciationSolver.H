@@ -528,6 +528,14 @@ public:
     //  Forwarded to the activity model (liquidProperty::evaluate's density of
     //  a pure solvent, kg/m3, as a function of T in K).
     void setSolventDensity(const std::string& solvent, std::function<double(double)> rho);
+    //  The densities this solver was given (C715 E4a: a twin built from it
+    //  receives the same ones, so its activity is the master's).
+    const std::map<std::string, std::function<double(double)>>& solventDensities() const
+    { return solventDensity_; }
+    //  Oxygen atoms of a species from its record's formula (H 0, H2O 1): the
+    //  true-water oxygen balance's own count, for a caller that builds
+    //  SpeciationInput::apparentOxygen on another basis (C715 E4a, the film).
+    static double oxygenOfSpecies(const std::string& species);
 
     ~SpeciationSolver();
 
@@ -656,6 +664,7 @@ private:
     std::shared_ptr<AqueousActivity> activity_;  // per-ion aqueous gamma model
     std::string                     activityName_;  // its registered name (announce)
     std::string                     set_;           // C715 E4-0d: set-owned network ("" = tree)
+    std::map<std::string, std::function<double(double)>> solventDensity_;   // as forwarded
 };
 
 } // namespace electrolyte
