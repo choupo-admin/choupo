@@ -21,6 +21,13 @@ being re-read.
   - Rocha-Bravo-Fair on Mellapak 250Y (record geometry, d flood criterion 1630 Pa/m as the thesis' own).
   - Billet-Schultes on Raschig Super-Ring #0.3 (Billet 1999 Table 2a constants, d_S 0.428 m; in-sample by the
     paper's own fit).  #0.7 has no row in Table 2a and Table C.1 has no #0.5 block: nothing is borrowed.
+  - The GPDC (C715 S4h, `hydraulics GPDC;`, PackingGPDC.H) on Mellapak 250Y: Wang 2015 Eq 6-22 (the
+    thesis' curve fit of the GPDC chart) with F_P = 66 1/m from Perry 9th ed. Table 14-14 (p. 14-60), NOT
+    Wang's back-calculated 20.1 1/ft (the same number, but in-sample); two flood rows: F_G at 1630 Pa/m (the
+    thesis' criterion, comparable point for point) and F_G at the Kister-Gill flood drop 0.12 F_P^0.7 in
+    H2O/ft (Perry Eq 14-142, p. 14-56: the handbook's flood, what the absorber refuses on).  The GPDC gives no
+    dry drop and no holdup; its irrigated drop is compared below 1630 Pa/m.  Super-Ring #0.3 has no F_P in
+    Perry Table 14-13 (blank): not evaluated, nothing back-calculated.
   - Not comparable: Delft on Mellapak 250Y (no element height h_pe in any source of the record), Billet-
     Schultes on Mellapak 250Y (Table 2b leaves C_L, C_V blank), either model on #0.7, the loading point
     (the thesis states no loading onset; only flood), the holdup of runs where it prints 0.0x at two decimals
@@ -44,13 +51,17 @@ DAT = REPO / CASE / "constant/wang2015_appendixC.dat"
 FLOOD = 1630.0            # Pa/m, the thesis' own flood criterion (p. 29)
 LOW = 300.0               # Pa/m: a fixed cut for the pre-loading part of the irrigated drop (not an identified loading point)
 BAND = 1.0                # percentage points
-PACKS = {"MP250Y": ("RBF", "MP250Y"), "RSR#0.3": ("BS", "RSR0.3")}
+PACKS = [("MP250Y", "RBF", "MP250Y"), ("RSR#0.3", "BS", "RSR0.3"), ("MP250Y", "GPDC", "MP250Y")]
 # (model, packing, quantity) -> pinned AAD, percent (C715 S4g, run 2026-12-15); band +-1 point
 PIN = {
     ("RBF", "MP250Y", "dP dry"): 11.6, ("RBF", "MP250Y", "dP irrigated"): 22.9, ("RBF", "MP250Y", "holdup"): 37.0,
     ("RBF", "MP250Y", "flood F_G"): 61.0, ("RBF", "MP250Y", "dP irr. <300"): 16.6,
     ("BS", "RSR#0.3", "dP dry"): 37.3, ("BS", "RSR#0.3", "dP irrigated"): 28.6, ("BS", "RSR#0.3", "holdup"): 24.9,
     ("BS", "RSR#0.3", "flood F_G"): 41.5, ("BS", "RSR#0.3", "dP irr. <300"): 22.6,
+    # C715 S4h, run 2026-12-15: the GPDC (Wang 2015 Eq 6-22) on Perry's F_P 66 1/m; the flood rows are
+    # independent of Wang's data (F_P from Perry Table 14-14, the Kister-Gill drop from Perry Eq 14-142)
+    ("GPDC", "MP250Y", "flood F_G"): 6.3, ("GPDC", "MP250Y", "flood KisterGill"): 5.3,
+    ("GPDC", "MP250Y", "dP irrigated"): 63.6, ("GPDC", "MP250Y", "dP irr. <300"): 72.1,
 }
 
 
@@ -97,18 +108,19 @@ def main():
             pts.append(dict(pack=f[1], page=int(f[2]), L=float(f[4]), FG=float(f[5]), Tl=float(f[7]),
                             dp=float(f[9]), hL=float(f[10])))
     lines.append("MEASURED, Wang 2015 Table C.1 (%d points: %s); air/water, 0.428 m column; flood criterion %g Pa/m"
-                 % (len(pts), ", ".join("%s %d" % (p, sum(1 for x in pts if x["pack"] == p)) for p in PACKS), FLOOD))
+                 % (len(pts), ", ".join("%s %d" % (p, sum(1 for x in pts if x["pack"] == p)) for p in sorted({k[0] for k in PACKS})), FLOOD))
     with tempfile.TemporaryDirectory(prefix="packing_hyd_") as td:
         exe = Path(td) / "packing_hydraulics_anchor"
         r = subprocess.run([cxx, "-std=c++17", "-O2", "-I", str(REPO / "src"),
                             str(REPO / "test/packing_hydraulics_anchor.cpp"),
                             str(REPO / "src/unitOperations/distillation/PackingRBF.cpp"),
                             str(REPO / "src/unitOperations/distillation/PackingBS.cpp"),
+                            str(REPO / "src/unitOperations/distillation/PackingGPDC.cpp"),
                             "-o", str(exe)], capture_output=True, text=True, timeout=600)
         if r.returncode != 0:
             return gatekit.verdict(NAME, ["test/packing_hydraulics_anchor.cpp did not compile: " + r.stderr[-400:]], "")
         res = {}
-        for pack, (model, code) in PACKS.items():
+        for pack, model, code in PACKS:
             sel = [p for p in pts if p["pack"] == pack]
             req, meta = [], []
             for p in sel:
@@ -141,6 +153,8 @@ def main():
                     continue
                 dpdry, dp, hl, fl = float(a[5]), float(a[6]), float(a[7]), a[8] == "1"
                 if p["L"] == 0:
+                    if model == "GPDC":          # the GPDC is a chart of irrigated beds: no dry drop
+                        continue
                     dv = 100.0 * (dpdry - p["dp"]) / p["dp"]
                     dd.append(dv)
                     lines.append("    p.%d DRY    FG %4.2f T %4.1f  dP model %8.2f measured %8.2f dev %+7.1f %%" % (p["page"], p["FG"], p["Tl"], dpdry, p["dp"], dv))
@@ -160,7 +174,7 @@ def main():
                 if p["dp"] < LOW:
                     dl.append(dv)
                 hs = ""
-                if p["hL"] > 0:
+                if p["hL"] > 0 and model != "GPDC":     # the GPDC gives no holdup
                     dhv = 100.0 * (hl - p["hL"]) / p["hL"]
                     dh.append(dhv)
                     hs = "  hL model %.3f measured %.2f dev %+7.1f %%" % (hl, p["hL"], dhv)
@@ -170,7 +184,7 @@ def main():
                 if dv:
                     res[(model, pack, q)] = dv
             # flood: measured FG at FLOOD per L series (log-log interpolation) against the model's
-            floods = []
+            floods, kg = [], []
             lines.append("%s on %s, the FLOOD (F_G at P/Z = %g Pa/m), per liquid load:" % (model, pack, FLOOD))
             series = sorted({round(p["L"] / 12.22) * 12.22 for p in sel if p["L"] > 0})
             for L0 in series:
@@ -194,9 +208,16 @@ def main():
                 dv = 100.0 * (fm - meas) / meas
                 floods.append(dv)
                 extra = ("  [BS loading F_G %.2f, flooding F_G %.2f]" % (float(m.group(2)), float(m.group(3)))) if model == "BS" else ""
+                if model == "GPDC" and float(m.group(3)) > 0:
+                    # the handbook's flood: F_G at the Kister-Gill flood drop 0.12 F_P^0.7 in H2O/ft (Perry Eq 14-142)
+                    dkg = 100.0 * (float(m.group(3)) - meas) / meas
+                    kg.append(dkg)
+                    extra = "  [Kister-Gill flood drop: F_G %.2f, dev %+6.1f %%]" % (float(m.group(3)), dkg)
                 lines.append("    L %5.1f: measured F_G %.2f, model %.2f, dev %+6.1f %%%s" % (L0, meas, fm, dv, extra))
             if floods:
                 res[(model, pack, "flood F_G")] = floods
+            if kg:
+                res[(model, pack, "flood KisterGill")] = kg
             lines.append("  %s %s: %d points above the flood criterion (measured), %d the model floods early or refuses" % (
                 model, pack, nflood_meas, nflood_model))
     lines.append("AAD (percent) and mean signed deviation per model, packing and quantity:")
@@ -214,7 +235,7 @@ def main():
     print("\n".join(lines))
     return gatekit.verdict(
         NAME, failures,
-        "packed-bed hydraulics against Wang 2015 Table C.1 (%d points), AAD pinned (RBF Mellapak 250Y / BS Super-Ring #0.3, percent): %s; Delft, Billet-Schultes on Mellapak 250Y "
+        "packed-bed hydraulics against Wang 2015 Table C.1 (%d points), AAD pinned (RBF and GPDC Mellapak 250Y / BS Super-Ring #0.3, percent): %s; Delft, Billet-Schultes on Mellapak 250Y "
         "and either model on Super-Ring #0.7 are not comparable (no h_pe, no C_L/C_V, no Table 2a row)" % (
             len(pts), "; ".join("%s %s %s %.1f" % (k + (PIN[k],)) for k in sorted(PIN))))
 
