@@ -1,0 +1,15 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    naclDilute             I                0.0500001209579    1e-4
+diag    naclDilute             SI_halite        -4.34315902844     abs:0.0004343
+diag    naclDilute             T_K              298.15             1e-4
+diag    naclDilute             aw               0.998200117351     1e-4
+diag    naclDilute             chargeImposed    1                  1e-4
+diag    naclDilute             chargeResidual   -4.67876415971e-15 abs:1e-12
+diag    naclDilute             gamma_Cl         0.821202924984     1e-4
+diag    naclDilute             gamma_Na         0.821202924984     1e-4
+diag    naclDilute             m_Cl             0.0499999985858    1e-4
+diag    naclDilute             m_Na             0.05               1e-4
+diag    naclDilute             pH               7.00291524636      1e-4

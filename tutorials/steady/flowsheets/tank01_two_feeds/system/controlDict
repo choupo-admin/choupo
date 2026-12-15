@@ -1,0 +1,9 @@
+/*---------------------------------------------------------------------------*\
+  tank01_two_feeds -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoSolve;
+description   "Mixer of two feeds (water; ethanol + water): mass, element and energy balances";
+
+verbosity     3;

@@ -1,0 +1,9 @@
+/*---------------------------------------------------------------------------*\
+  tank01_two_feeds -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoSolve;
+description   "A tank with two feeds and one outlet: the balances and the degrees of freedom of one mixer (water + ethanol, ideal)";
+
+verbosity     3;

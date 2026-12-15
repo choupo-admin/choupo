@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  tank01_two_feeds -- one boundary around one mixer.
+
+      feedA ──┐
+              ├──► [ tank ] ──► outlet
+      feedB ──┘
+
+  Two feeds in, one outlet out: this is the smallest posed process problem.
+  Feeds are fixed by their component flows and two variables (T, P); the
+  outlet's 0/ file is the initial state the solver overwrites (the engine
+  refuses a case whose 0/outlet is absent).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        tank;
+        type        mixer;
+        inputs      ( feedA  feedB );
+        outputs     ( outlet );
+    }
+);
