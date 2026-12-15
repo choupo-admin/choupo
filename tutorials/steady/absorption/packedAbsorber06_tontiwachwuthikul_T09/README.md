@@ -22,15 +22,16 @@ not Onda's area and film coefficients.  Liquid density 1000 + 41.5 c kg/m3 and t
 | T4 | 13.5 | 21.5 | 0.8 (1.2) | 89.4 (1.0) | +3.06 | 96.6 % | 0.33 % | +7.2 |
 | T5 | 13.5 | 22.4 | 0.86 (1.2) | 78.4 (2.9) | -1.24 | slow-regime bound refused at cell 15 of 15 (z 4.21 m): Ha 0.756, Da_b 9.00 | - | - |
 | T6 | 13.5 | 21.7 | 1.03 (1.2) | 86.8 (1.9) | -3.76 | outer iteration (W = A J0) stopped at 2e-6 after 40 passes, no film refusal | - | - |
-| T7 | 9.5 | 25.3 | 2.0 (2.0) | 93.0 (1.25) | -1.78 | film Newton did not converge at cell 1 (Ha 113, residual 6e-6) | - | - |
-| T8 | 9.5 | 27.1 | 2.5 (2.5) | 92.5 (1.7) | -2.23 | film Newton did not converge at cell 1 (Ha 139, residual 7e-6) | - | - |
+| T7 | 9.5 | 25.3 | 2.0 (2.0) | 93.0 (1.25) | -1.78 | 97.9 % | 0.39 % | +4.9 |
+| T8 | 9.5 | 27.1 | 2.5 (2.5) | 92.5 (1.7) | -2.23 | 98.0 % | 0.45 % | +5.5 |
 | T9 | 13.5 | 23.6 | 2.0 (2.0) | 95.5 (1.0) | -5.69 | 99.2 % | 0.18 % | +3.7 |
-| T10 | 13.5 | 21.6 | 1.5 (2.0) | 90.0 (1.75) | +1.50 | film Newton did not converge at cell 1 (Ha 74, residual 5e-6) | - | - |
-| T11 | 13.5 | 26.4 | 1.53 (2.0) | 100.0 (0.0) | +1.20 | film Newton did not converge at cell 1 (Ha 80, residual 6e-6) | - | - |
-| T12 | 13.5 | 26.4 | 1.9 (2.0) | 100.0 (0.0) | +1.42 | film Newton did not converge at cell 1 (Ha 94, residual 9e-6) | - | - |
+| T10 | 13.5 | 21.6 | 1.5 (2.0) | 90.0 (1.75) | +1.50 | 98.5 % | 0.26 % | +8.5 |
+| T11 | 13.5 | 26.4 | 1.53 (2.0) | 100.0 (0.0) | +1.20 | 99.94 % | 0.012 % | -0.06 |
+| T12 | 13.5 | 26.4 | 1.9 (2.0) | 100.0 (0.0) | +1.42 | 99.97 % | 0.005 % | -0.03 |
 
-AAD 8.4 points over 3 runs
+AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 % (by 3.7 to 14.2 points); T11 and T12 are measured at 100 % and the model is within 0.06 point of it
 
 Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the
-same profile).  The bulk-reaction regime is design stage R (section 7b), not built.  Five high-Ha runs (T7, T8, T10, T11, T12)
-stop in the film's Newton, a separate limit.  Theory Guide `sec:reactiveFilmColumn`.
+same profile).  The bulk-reaction regime is design stage R (section 7b), not built.  The five high-Ha runs (T7, T8, T10, T11, T12) converge
+since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at
+the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run.  Theory Guide `sec:reactiveFilmColumn`.
