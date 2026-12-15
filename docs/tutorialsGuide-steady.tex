@@ -428,6 +428,41 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber04\_NH3\_water\_speciated}{tutorials/steady/absorption/packedAbsorber04\_NH3\_water\_speciated}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, NH3 from N2 into water: two films, isothermal, speciated bulk (Davies), Billet-Schultes packing (C715 E0b-1)}
+\tutreadme{The tower of packedAbsorber02 (0.6 m diameter, 4 m of 50 mm metal Pall rings, 40 kmol/h of gas with 5 mol \% NH3 in N2, 120 kmol/h of water, 1.3 bar, 298.15 K) run isothermal with interface speciatedBulk; solutes ( NH3 );. In every cell the bulk liquid is speciated on the package's reactive network (NH3 + H2O = NH4+ + OH-, Davies activity, pH solved) and the physical liquid film carries the FREE ammonia: p$\ast$ = 101325 a / K, with the film resistance H\_c / (k\_L rho\_w) (Theory Guide sec:speciatedFilm).}
+\tutreadme{The twin is the same bed on the molecular Henry interface (the packedAbsorber02 package with its adiabatic line removed); it is a hand run in scratch, not a shipped case.}
+\tutreadme{Free NH3 fraction of the dissolved ammonia: 0.199 in the top cell (clean water, the base takes up the ammonia) to 0.995 in the bottom cell. Maximum ionic strength 4.06e-3 mol/kg (far inside the Davies window, I < 0.5). Element closure of every cell's speciation: N 1.9e-13, H 3.7e-10, charge 2.1e-14 (the unit refuses above 1e-8). 420 speciations (one per cell per outer pass), 0.20 s.}
+\tutreadme{$\ast$ The ionisation holds ammonia in the liquid as NH4+, so the free-species activity at the top is lower and the driving force at the dilute end is larger: the gas leaves with about nine times less NH3 than the molecular run, and fewer transfer units are needed per metre. At the bottom the liquid is nearly all molecular (0.995) and both laws agree. $\ast$ The liquid film is PHYSICAL (enhancement E = 1) on the free species. For a liquid that reacts in the film E >= 1, so the speciated recovery is a LOWER BOUND; the run says so. NH3 + H2O is a fast, reversible, buffered reaction, but no film-reaction (Hatta) model is in this slice. $\ast$ Isothermal only: no heat of reaction, no enthalpy of speciation (the adiabatic speciated bed is the next slice). $\ast$ Sources: the dissociation constant and the NH3 Henry K(T) are the package's own records; Davies is the activity model; Billet-Schultes constants for the Pall ring are in-sample. Not a validation: no measured profile of a packed ammonia absorber is in the repository; the check is the element and charge closure of every speciation and the limit that the two interfaces agree where the liquid is molecular.}
+\tutreadme{Refusal beside it: packedAbsorber94\_refusal\_davies\_ionic\_strength.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.0111111111111}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.0105555673749}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.0338888770696}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.0105555673749}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338888770696}
+\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.308243152279}
+\goldrow{kpi}{scrubber}{I\_bulk\_max\_mol\_kg}{0.00405933726539}
+\goldrow{kpi}{scrubber}{L\_in}{0.0333333333333}
+\goldrow{kpi}{scrubber}{L\_over\_V}{3}
+\goldmore{41}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -490,6 +525,22 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{The bed diameter is 0.12 m instead of 0.6 m, so the gas velocity floods the packing. The unit refuses; a flooded bed has no pressure drop to report. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
 \tutreadme{The run exits 2 and prints a sentence containing: "the packed bed FLOODS". No number is produced.}
 \tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber94\_refusal\_davies\_ionic\_strength}{tutorials/steady/absorption/packedAbsorber94\_refusal\_davies\_ionic\_strength}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, NH3 from N2 into water: two films, isothermal, speciated bulk (Davies), Billet-Schultes packing (C715 E0b-1)}
+\tutreadme{The wash water of packedAbsorber04\_NH3\_water\_speciated is replaced by 1.1 mol/kg hydrochloric acid (HCl, a declared component of the package, not a volatile). The first cell's bulk liquid then has an ionic strength of about 0.93 mol/kg, beyond the Davies trust range (about 0.5 mol/kg, the activity model's own declared domain). The free-species activity the film needs would be an extrapolation, so the unit refuses.}
+\tutreadme{The run exits 2 and prints a sentence containing "interface speciatedBulk; refused at cell" and "lies beyond the activity model's declared domain", with the cell and the ionic strength. No number is produced.}
+\tutreadme{The check I < 0.5 is made in EVERY cell, on the solver's own activityBeyondDomain flag (the model's declared domain, never a number typed in the unit); a concentrated case is directed to ionic pitzerHMW.}
 
 \clearpage
 \tutentry{stripper01\_NH3\_water}{tutorials/steady/absorption/stripper01\_NH3\_water}
