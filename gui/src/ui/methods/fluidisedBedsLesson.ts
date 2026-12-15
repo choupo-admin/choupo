@@ -58,6 +58,12 @@ export const FLUID_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Minimum fluidisation velocity",
+    defines: [
+      { id: "archimedes-number", name: "Archimedes number",
+        terms: ["Archimedes number"], not: ["Archimedes' principle"] },
+      { id: "ergun-equation", name: "Ergun equation",
+        terms: ["Ergun equation", "Ergun"] },
+    ],
     body: "At low superficial velocity the bed rests on the distributor and the gas loses pressure "
       + "in the gaps between the particles.  Ergun's equation gives that pressure gradient as a "
       + "viscous term proportional to \\(u\\) and an inertial term proportional to \\(u^2\\).  The "

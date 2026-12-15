@@ -55,7 +55,7 @@ export const SIMPLICITY_OPENING =
   + "\\(f=\\Phi(\\mathrm{Re},\\varepsilon/D)\\) is still an arbitrary function.  The simple "
   + "forms of engineering correlations arise elsewhere: from asymptotic regimes in which a "
   + "group drops out or enters as a power (\\(f=64/\\mathrm{Re}\\) in laminar flow, a "
-  + "friction factor independent of \\(\\mathrm{Re}\\) in a fully rough pipe), from the "
+  + "{@friction-factor|friction factor} independent of \\(\\mathrm{Re}\\) in a fully rough pipe), from the "
   + "separation of time scales in which a fast variable follows a slow one, and from the "
   + "narrow range and the generous tolerance over which a correlation is fitted.  The curves "
   + "below are the friction-factor correlations the engine evaluates for a pipe.  They stand "
@@ -122,7 +122,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "rational arithmetic, so an exponent is 2 and never 1.9999999999999998; the "
       + "denominators are cleared so that no group has a fractional power, and the "
       + "dimensions of every group are checked to sum to zero.  With density, velocity "
-      + "and diameter as the core, the pipe gives the friction factor's group (without "
+      + "and diameter as the core, the pipe gives the {@friction-factor|friction factor}'s group (without "
       + "its conventional 2), the inverse of the {@reynolds-number|Reynolds number} and the relative "
       + "roughness.  For convection in a pipe, the core of conductivity, density, "
       + "viscosity and diameter gives the Nusselt, Reynolds and Prandtl numbers.",

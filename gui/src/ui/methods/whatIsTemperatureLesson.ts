@@ -102,7 +102,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
         + "coefficient} and the contact area.", unit: "W/K" },
       { sym: "T_1", means: "Temperature of body 1 at the time considered.", unit: "°C or K" },
       { sym: "T_2", means: "Temperature of body 2 at the time considered.", unit: "°C or K" },
-      { sym: "\\tau", means: "Time constant of the approach to equilibrium.", unit: "s" },
+      { sym: "\\tau", means: "{@time-constant|Time constant} of the approach to equilibrium.", unit: "s" },
       { sym: "\\theta", means: "Time in units of the time constant.", unit: "dimensionless" },
       { sym: "t", means: "Time since the contact was made.", unit: "s" },
       { sym: "\\mathrm{e}", means: "Base of the natural logarithm.", unit: "dimensionless" },

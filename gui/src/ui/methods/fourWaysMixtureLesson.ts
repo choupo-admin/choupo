@@ -61,7 +61,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "standard state, so the K-value is K_i = γ_i P_i^sat/P and the "
       + "relation below is the one evaluated.  The general textbook form "
       + "carries the vapour {@fugacity|fugacity} coefficient, the saturation fugacity "
-      + "coefficient and the Poynting factor; the engine applies the last "
+      + "coefficient and the {@poynting-factor|Poynting factor}; the engine applies the last "
       + "two only when the case declares a non-ideal {@equation-of-state|equation of state} for "
       + "the vapour (src/thermo/ThermoPackage.cpp), which this case leaves "
       + "ideal.  Each curve of the figure is 51 such solutions, at "

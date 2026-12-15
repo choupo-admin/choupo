@@ -211,7 +211,7 @@ export const VAN_HEERDEN_LIMITS: readonly LessonLimit[] = [
     id: "steady-state-only",
     title: "Static picture",
     body: "The diagram lists the steady states and says nothing of how the reactor reaches one.  Thermal inertia, "
-      + "time constants, ignition delay, overshoot past the hot intersection and the duration of any transition "
+      + "{@time-constant|time constants}, ignition delay, overshoot past the hot intersection and the duration of any transition "
       + "belong to the transient calculation, which is the subject of choupoCtrl through the dynamicCSTR unit.",
   },
   {

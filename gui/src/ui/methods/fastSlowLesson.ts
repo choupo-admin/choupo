@@ -54,7 +54,7 @@ export const FAST_SLOW_OPENING = "A model with two parts that change at differen
   + "rate is zero (Tikhonov; Fenichel; Segel and Slemrod).  The reduced model has fewer variables and fewer "
   + "constants, and its error falls with \\(\\varepsilon\\): for two linear first-order parts the largest error "
   + "is \\(\\varepsilon^{1/(1-\\varepsilon)}\\), close to \\(\\varepsilon\\).  The figure is the engine's own run "
-  + "of the full and of the reduced model of two mixing tanks in series, with the ratio of their time constants "
+  + "of the full and of the reduced model of two mixing tanks in series, with the ratio of their {@time-constant|time constants} "
   + "set by the slider.  Two reactor cases follow on the same arithmetic: a fast equilibrium feeding a slow step, "
   + "and a fast-consumed intermediate.  The reduced law that remains is what an engineering correlation is: an "
   + "algebraic relation that holds inside a window of \\(\\varepsilon\\).";
@@ -97,7 +97,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
     title: "Two tanks in series: size of the error",
     body: "A feed of 1 mol/s runs through a mixing tank holding 1000 mol and then through one holding 50 mol, "
       + "both of constant holdup and well mixed.  Both start full of A; from t = 0 the feed is the tracer B.  "
-      + "The time constant of a tank is its holdup over the flow through it: \\(\\tau_s\\) = 1000 s and "
+      + "The {@time-constant|time constant} of a tank is its holdup over the flow through it: \\(\\tau_s\\) = 1000 s and "
       + "\\(\\tau_f\\) = 50 s, so \\(\\varepsilon\\) = 0.05.  The reduction replaces the small tank by its "
       + "quasi-steady relation, outlet equal to inlet.  Because both parts are linear and first order, the error "
       + "can be derived in closed form.  With the time made dimensionless on the slow clock, "

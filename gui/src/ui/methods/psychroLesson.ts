@@ -109,7 +109,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "relation below; the second is its inverse, used by the engine when a state is given by "
       + "\\(Y\\).  The molar masses are those of the two component records, so the chart of water in "
       + "nitrogen is not the chart of water in air.  Validity: both species ideal gases.  No "
-      + "enhancement factor, {@fugacity|fugacity} coefficient or Poynting correction is applied; the error is "
+      + "enhancement factor, {@fugacity|fugacity} coefficient or {@poynting-factor|Poynting correction} is applied; the error is "
       + "small at ambient pressure and grows with \\(P\\).",
     formula: String.raw`\begin{aligned}
 Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]\\[4pt]

@@ -441,7 +441,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
     note: "The relation is the definition of F_L, written as the fluids library writes the "
       + "vena-contracta pressure; the default F_L = 0.9 is the keyword default of that library.  "
       + "The vapour pressure it is compared with is the engine's: Psat of NH3 at the inlet "
-      + "temperature of the second throttle (src/propertyOps/PropertyEvaluator.cpp, the Antoine "
+      + "temperature of the second throttle (src/propertyOps/PropertyEvaluator.cpp, the {@antoine-equation|Antoine} "
       + "curve of the record), from the letdown02 case.  A vena contracta is outside the engine's "
       + "valve: this is page arithmetic.",
   },

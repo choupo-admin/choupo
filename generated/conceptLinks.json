@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 52,
-  "linkCount": 418,
-  "chapterCount": 112,
+  "conceptCount": 62,
+  "linkCount": 445,
+  "chapterCount": 114,
   "concepts": [
     {
       "id": "vapour-pressure",
@@ -137,6 +137,33 @@
       ]
     },
     {
+      "id": "antoine-equation",
+      "name": "Antoine equation",
+      "terms": [
+        "Antoine equation",
+        "Antoine"
+      ],
+      "not": [],
+      "tool": "property-origins",
+      "toolLabel": "Origin of property data (measurement, correlation, Joback)",
+      "key": "correlated-values-vapour-pressure-and-the-acentric-factor",
+      "title": "Correlated values: vapour pressure and the acentric factor",
+      "linkedFrom": [
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "fugacity",
       "name": "Fugacity",
       "terms": [
@@ -223,6 +250,46 @@
         },
         {
           "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "poynting-factor",
+      "name": "Poynting factor",
+      "terms": [
+        "Poynting factor",
+        "Poynting correction",
+        "Poynting"
+      ],
+      "not": [],
+      "tool": "mixture-equilibrium",
+      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "key": "two-ways-to-write-the-fugacity-of-the-liquid",
+      "title": "Two ways to write the fugacity of the liquid",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "database-to-parameters",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
           "marks": 1
         }
       ]
@@ -2034,6 +2101,128 @@
       ]
     },
     {
+      "id": "archimedes-number",
+      "name": "Archimedes number",
+      "terms": [
+        "Archimedes number"
+      ],
+      "not": [
+        "Archimedes' principle"
+      ],
+      "tool": "fluidised-beds",
+      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "key": "minimum-fluidisation-velocity",
+      "title": "Minimum fluidisation velocity",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "ergun-equation",
+      "name": "Ergun equation",
+      "terms": [
+        "Ergun equation",
+        "Ergun"
+      ],
+      "not": [],
+      "tool": "fluidised-beds",
+      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "key": "minimum-fluidisation-velocity",
+      "title": "Minimum fluidisation velocity",
+      "linkedFrom": [
+        {
+          "tool": "glass-adsorber",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "lub-scaleup",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "thiele-modulus",
+      "name": "Thiele modulus",
+      "terms": [
+        "Thiele modulus",
+        "Thiele moduli"
+      ],
+      "not": [
+        "McCabe-Thiele"
+      ],
+      "tool": "thiele",
+      "toolLabel": "Catalyst pellet (Thiele modulus)",
+      "key": "thiele-modulus",
+      "title": "Thiele modulus",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "weisz-modulus",
+      "name": "Weisz modulus",
+      "terms": [
+        "Weisz modulus",
+        "Weisz-Prater"
+      ],
+      "not": [],
+      "tool": "thiele",
+      "toolLabel": "Catalyst pellet (Thiele modulus)",
+      "key": "weisz-modulus",
+      "title": "Weisz modulus",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "time-constant",
+      "name": "Time constant",
+      "terms": [
+        "time constant",
+        "time constants"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "the-first-order-lag-of-a-stirred-tank",
+      "title": "The first-order lag of a stirred tank",
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "tear-stream",
       "name": "Tear stream",
       "terms": [
@@ -2265,6 +2454,25 @@
       ]
     },
     {
+      "id": "kkt-conditions",
+      "name": "KKT conditions",
+      "terms": [
+        "KKT conditions",
+        "Karush-Kuhn-Tucker conditions",
+        "Karush-Kuhn-Tucker"
+      ],
+      "not": [
+        "KKT system",
+        "KKT multiplier",
+        "KKT multipliers"
+      ],
+      "tool": "active-set-qp",
+      "toolLabel": "Quadratic programming with constraints (active set)",
+      "key": "convex-quadratic-programme-and-its-optimality-conditions",
+      "title": "Convex quadratic programme and its optimality conditions",
+      "linkedFrom": []
+    },
+    {
       "id": "lagrange-multiplier",
       "name": "Lagrange multiplier",
       "terms": [
@@ -2301,6 +2509,64 @@
         },
         {
           "tool": "element-potential",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "friction-factor",
+      "name": "Friction factor",
+      "terms": [
+        "friction factor",
+        "friction factors"
+      ],
+      "not": [],
+      "tool": "flow-in-a-line",
+      "toolLabel": "Flow of a fluid in a line",
+      "key": "friction-factor",
+      "title": "Friction factor",
+      "linkedFrom": [
+        {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "control-valve",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "mach-number",
+      "name": "Mach number",
+      "terms": [
+        "Mach number",
+        "Mach numbers"
+      ],
+      "not": [],
+      "tool": "laval-nozzle",
+      "toolLabel": "Compressible flow in a nozzle and the steam ejector",
+      "key": "sound-the-mach-number",
+      "title": "Sound: the Mach number",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
           "marks": 1
         }
       ]
@@ -2487,6 +2753,10 @@
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Thermal contact and equilibrium"
+        },
+        {
+          "concept": "time-constant",
+          "in": "Thermal contact and equilibrium"
         }
       ]
     },
@@ -2508,7 +2778,7 @@
     {
       "tool": "property-origins",
       "label": "Origin of property data (measurement, correlation, Joback)",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "equation-of-state",
@@ -2551,6 +2821,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Coexistence and adsorption by molecular simulation"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Coexistence and adsorption by molecular simulation"
         }
       ]
     },
@@ -2575,6 +2849,10 @@
           "in": "Normal boiling point and the vapour-pressure record"
         },
         {
+          "concept": "poynting-factor",
+          "in": "Activity coefficients from measured equilibrium"
+        },
+        {
           "concept": "fugacity",
           "in": "Activity coefficients from measured equilibrium"
         },
@@ -2585,6 +2863,10 @@
         {
           "concept": "activity-coefficient",
           "in": "Activity coefficients from measured equilibrium"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Checks applied to the engine's own records"
         }
       ]
     },
@@ -2614,6 +2896,10 @@
           "in": "Bubble-point relation"
         },
         {
+          "concept": "poynting-factor",
+          "in": "Bubble-point relation"
+        },
+        {
           "concept": "raoult-law",
           "in": "Bubble-point relation"
         },
@@ -2637,7 +2923,7 @@
     {
       "tool": "mixture-equilibrium",
       "label": "A liquid mixture and its vapour: fugacity, activity and the models",
-      "homes": 4,
+      "homes": 5,
       "marks": [
         {
           "concept": "degrees-of-freedom",
@@ -2680,6 +2966,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Bubble temperature and vapour composition at fixed pressure"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Bubble temperature and vapour composition at fixed pressure"
         },
         {
@@ -2974,6 +3264,10 @@
         {
           "concept": "breakthrough-curve",
           "in": "What the glass shows"
+        },
+        {
+          "concept": "ergun-equation",
+          "in": "The instruments and where each number comes from"
         }
       ]
     },
@@ -3000,6 +3294,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Thermodynamic consistency of measured data"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Thermodynamic consistency of measured data"
         },
         {
@@ -3306,6 +3604,10 @@
           "in": "Equilibrium moisture content and the sorption isotherm"
         },
         {
+          "concept": "time-constant",
+          "in": "Free moisture"
+        },
+        {
           "concept": "wet-bulb-temperature",
           "in": "Gas humidity and the constant drying rate"
         },
@@ -3322,6 +3624,10 @@
       "marks": [
         {
           "concept": "fugacity",
+          "in": "Humidity ratio"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Humidity ratio"
         },
         {
@@ -3519,6 +3825,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "friction-factor",
+          "in": "System curve"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Friction factor and fittings"
         },
@@ -3610,6 +3920,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "friction-factor",
+          "in": "Pressure balance of a pumped line"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Installed flow characteristic"
         },
@@ -3691,6 +4005,26 @@
         {
           "concept": "thermal-diffusivity",
           "in": "The family on one page"
+        },
+        {
+          "concept": "thiele-modulus",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "weisz-modulus",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "mach-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "archimedes-number",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "The family on one page"
         }
       ]
     },
@@ -3699,6 +4033,10 @@
       "label": "Dimensional analysis and the form of correlations",
       "homes": 1,
       "marks": [
+        {
+          "concept": "friction-factor",
+          "in": "Dimensionless groups from the null space of the dimensional matrix"
+        },
         {
           "concept": "reynolds-number",
           "in": "Dimensionless groups from the null space of the dimensional matrix"
@@ -3735,6 +4073,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "time-constant",
+          "in": "Two tanks in series: size of the error"
+        },
+        {
           "concept": "equilibrium-constant",
           "in": "Fast equilibrium feeding a slow step"
         }
@@ -3769,6 +4111,10 @@
         {
           "concept": "equation-of-state",
           "in": "Volumetric flow and line velocity at the outlet"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Pressure recovery and the vena contracta"
         }
       ]
     },
@@ -3849,6 +4195,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Equilibrium vapour and bubble temperature"
+        },
+        {
+          "concept": "poynting-factor",
           "in": "Equilibrium vapour and bubble temperature"
         },
         {
@@ -4227,6 +4577,10 @@
           "in": "Heat generation and heat removal"
         },
         {
+          "concept": "time-constant",
+          "in": "Static picture"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Hazard assessment"
         }
@@ -4271,6 +4625,10 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Constant-rate period"
+        },
+        {
+          "concept": "time-constant",
+          "in": "Falling-rate period"
         },
         {
           "concept": "sherwood-number",
@@ -4361,6 +4719,10 @@
           "in": "Adsorption isotherm"
         },
         {
+          "concept": "ergun-equation",
+          "in": "Constant-velocity closure"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Transport coefficients"
         }
@@ -4382,6 +4744,10 @@
         {
           "concept": "langmuir-isotherm",
           "in": "Failure of the method"
+        },
+        {
+          "concept": "ergun-equation",
+          "in": "Constant superficial velocity in a concentrated feed"
         }
       ]
     },
@@ -4410,8 +4776,8 @@
     },
     {
       "tool": "fluidised-beds",
-      "label": "fluidised-beds",
-      "homes": 0,
+      "label": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "homes": 2,
       "marks": [
         {
           "concept": "reynolds-number",
@@ -4482,8 +4848,8 @@
     },
     {
       "tool": "thiele",
-      "label": "thiele",
-      "homes": 0,
+      "label": "Catalyst pellet (Thiele modulus)",
+      "homes": 2,
       "marks": [
         {
           "concept": "newton-method",
@@ -4517,6 +4883,12 @@
           "in": "Structures of the catalogue"
         }
       ]
+    },
+    {
+      "tool": "bode",
+      "label": "Frequency response (Bode diagram)",
+      "homes": 1,
+      "marks": []
     },
     {
       "tool": "data-reconciliation",
@@ -4596,6 +4968,12 @@
           "in": "Coupling and the cost of Newton's Jacobian"
         }
       ]
+    },
+    {
+      "tool": "active-set-qp",
+      "label": "Quadratic programming with constraints (active set)",
+      "homes": 1,
+      "marks": []
     },
     {
       "tool": "optimizers",
@@ -4838,15 +5216,23 @@
           "in": "Isothermal flow"
         },
         {
+          "concept": "friction-factor",
+          "in": "Isothermal flow"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Friction factor"
+        },
+        {
+          "concept": "mach-number",
+          "in": "Mach number and choked flow"
         }
       ]
     },
     {
       "tool": "flow-in-a-line",
-      "label": "flow-in-a-line",
-      "homes": 0,
+      "label": "Flow of a fluid in a line",
+      "homes": 1,
       "marks": [
         {
           "concept": "reynolds-number",
@@ -4856,8 +5242,8 @@
     },
     {
       "tool": "laval-nozzle",
-      "label": "laval-nozzle",
-      "homes": 0,
+      "label": "Compressible flow in a nozzle and the steam ejector",
+      "homes": 1,
       "marks": [
         {
           "concept": "vapour-pressure",

@@ -271,7 +271,7 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
       + "case of this chapter declares the power law with \\(n = 1\\), a hypothetical teaching curve, "
       + "so that the control \"drying-curve exponent\" has a number to move.  The curve is a property "
       + "of the material's internal transport, so it does not change with the gas.  With \\(n = 1\\) the "
-      + "free moisture content decays exponentially with the time constant \\(\\tau\\) and never "
+      + "free moisture content decays exponentially with the {@time-constant|time constant} \\(\\tau\\) and never "
       + "reaches \\(X_\\mathrm{eq}\\); with \\(n < 1\\) it reaches \\(X_\\mathrm{eq}\\) at the finite time "
       + "\\(\\tau/(1 - n)\\) after the break, a property of the curve chosen; with \\(n > 1\\) the tail "
       + "is algebraic and slower than the exponential.  The linear law is the textbook's "

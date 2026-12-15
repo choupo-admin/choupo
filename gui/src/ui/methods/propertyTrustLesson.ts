@@ -145,7 +145,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     title: "Activity coefficients from measured equilibrium",
     body: "For a binary at constant pressure \\(P\\), a measured set gives, at each point, the liquid mole fraction "
       + "\\(x_1\\), the vapour mole fraction \\(y_1\\) and the temperature \\(T\\).  With the vapour taken as an "
-      + "ideal gas and the Poynting factor and the {@fugacity|fugacity} coefficients of the textbook equation of "
+      + "ideal gas and the {@poynting-factor|Poynting factor} and the {@fugacity|fugacity} coefficients of the textbook equation of "
       + "equilibrium set to 1 (modified {@raoult-law|Raoult's law}), each {@activity-coefficient|activity coefficient} follows directly from the data "
       + "without a model of the liquid.  The textbook relation retains the fugacity coefficients of the "
       + "vapour and of the saturated liquid and a Poynting correction; the engine's leg omits them, and the "
@@ -238,7 +238,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     body: "The engine applies the two ideas of this chapter to the records it ships.  A correlation declares "
       + "its validity window, and a value outside it is returned with an announcement.  An estimate is "
       + "labelled at the value (origin predictive, the estimate and unreviewed marks), so that provenance "
-      + "travels with the number.  The test suite checks that an Antoine record that declares both a "
+      + "travels with the number.  The test suite checks that an {@antoine-equation|Antoine} record that declares both a "
       + "boiling point and its coefficients closes the identity of section 1 within 3 per cent, and the "
       + "records that do not are pinned by name so that the list cannot grow unseen.  That check reads "
       + "Antoine records only, and it passes a record whose residual lies inside the 3 per cent band: the "

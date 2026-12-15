@@ -186,7 +186,7 @@ export const CV_STEPS: readonly LessonStep[] = [
       + "swept over thirteen feed flows and solved in the browser.  The engine's pump accepts exactly "
       + "one of three specifications (shaft power, outlet pressure, pressure rise) or a tested curve; "
       + "this case gives the shaft power, so the rise is the hydraulic power over the volumetric flow "
-      + "and falls as the flow grows.  The engine's pipe takes its friction factor from the Churchill "
+      + "and falls as the flow grows.  The engine's pipe takes its {@friction-factor|friction factor} from the Churchill "
       + "correlation, sums the declared resistance coefficients of its fittings, and adds the static "
       + "head of its rise; friction and fittings are both multiples of the velocity head.  The valve "
       + "of this chapter is placed in that line by the page: at each flow it takes what the pump "

@@ -117,7 +117,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "{@nrtl|NRTL} liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL pair parameters, "
       + "\\(P_i^\\mathrm{sat}\\) from the component's {@vapour-pressure|vapour-pressure} correlation (ThermoPackage::Kvec, "
       + "ThermoPackage::liquidReferenceFugacity in src/thermo/ThermoPackage.cpp; the liquid reference "
-      + "carries a saturation {@fugacity|fugacity} coefficient and a Poynting factor only where the package declares "
+      + "carries a saturation {@fugacity|fugacity} coefficient and a {@poynting-factor|Poynting factor} only where the package declares "
       + "a non-ideal vapour, which it does not here).  Validity: one liquid phase at every composition; "
       + "an ideal vapour, adequate at the pressures of the controls only as far as the engine's own "
       + "advisories allow.  A composition for which the iteration does not converge, or returns the "

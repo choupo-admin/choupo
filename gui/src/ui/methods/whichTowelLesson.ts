@@ -194,7 +194,7 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
         unit: "dimensionless" },
       { sym: "t", means: "Time.", unit: "s" },
       { sym: "t_c", means: "Time at which the solid reaches the critical moisture.", unit: "s" },
-      { sym: "\\tau", means: "Time constant of the falling-rate period for n = 1.", unit: "s" },
+      { sym: "\\tau", means: "{@time-constant|Time constant} of the falling-rate period for n = 1.", unit: "s" },
       { sym: "m_s", means: "Mass of dry solid on the tray.", unit: "kg" },
       { sym: "A", means: "Exposed area of the tray.", unit: "m2" },
     ],

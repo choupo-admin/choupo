@@ -50,6 +50,10 @@ export const QP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Convex quadratic programme and its optimality conditions",
+    defines: [
+      { id: "kkt-conditions", name: "KKT conditions",
+        terms: ["KKT conditions", "Karush-Kuhn-Tucker conditions", "Karush-Kuhn-Tucker"], not: ["KKT system", "KKT multiplier", "KKT multipliers"] },
+    ],
     body: "The problem is the minimisation of a quadratic function of the vector \\(d\\) subject to linear "
       + "equalities and inequalities. All constraints are written with the constant on the left, so that "
       + "an inequality is satisfied when its left-hand side is at most zero. With \\(B\\) symmetric and "

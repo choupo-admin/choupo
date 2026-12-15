@@ -138,6 +138,10 @@ export const LINE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Friction factor",
+    defines: [
+      { id: "friction-factor", name: "Friction factor",
+        terms: ["friction factor", "friction factors"] },
+    ],
     body: "In laminar flow the velocity profile is a parabola and the friction factor follows from the "
       + "equation of motion without any measurement: \\(f = 64/\\mathrm{Re}\\), independent of the "
       + "roughness.  In turbulent flow the factor is correlated from measurements; it falls slowly with "
