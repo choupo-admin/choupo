@@ -246,7 +246,7 @@ A &= \frac{Q}{U \cdot \Delta T_\mathrm{lm}}
         + "T_hot − T_cold = ΔT_min.", unit: "K" },
       { sym: "A", means: "Heat-transfer area of an exchanger.", unit: "m²" },
       { sym: "Q", means: "Duty of the exchanger, in W when U is in W/(m² K).", unit: "W" },
-      { sym: "U", means: "Overall heat-transfer coefficient.  The pinch pass evaluates none.",
+      { sym: "U", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient}.  The pinch pass evaluates none.",
         unit: "W/(m² K)" },
       { sym: "\\Delta T_\\mathrm{lm}", means: "Logarithmic-mean temperature difference of the exchanger.",
         unit: "K" },
@@ -371,7 +371,11 @@ Q_\mathrm{H,min} - Q_\mathrm{C,min} &= \sum \Delta H_\mathrm{cold} - \sum \Delta
   {
     n: 8,
     title: "The pinch",
-    body: "The pinch is a temperature at which the corrected cascade is zero: no heat passes it, and the "
+    defines: [
+      { id: "heat-pinch", name: "Pinch (heat integration)",
+        terms: ["pinch analysis", "pinch temperature", "heat pinch"] },
+    ],
+    body: "The heat pinch is a temperature at which the corrected cascade is zero: no heat passes it, and the "
       + "composite curves are \\(\\Delta T_\\mathrm{min}\\) apart there.  It divides the process in two "
       + "regions in separate enthalpy balance.  Above the pinch the process is a net heat sink: it takes "
       + "\\(Q_\\mathrm{H,min}\\) and rejects nothing.  Below the pinch it is a net heat source: it rejects "

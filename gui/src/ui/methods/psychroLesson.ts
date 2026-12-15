@@ -109,7 +109,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "relation below; the second is its inverse, used by the engine when a state is given by "
       + "\\(Y\\).  The molar masses are those of the two component records, so the chart of water in "
       + "nitrogen is not the chart of water in air.  Validity: both species ideal gases.  No "
-      + "enhancement factor, fugacity coefficient or Poynting correction is applied; the error is "
+      + "enhancement factor, {@fugacity|fugacity} coefficient or {@poynting-factor|Poynting correction} is applied; the error is "
       + "small at ambient pressure and grows with \\(P\\).",
     formula: String.raw`\begin{aligned}
 Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]\\[4pt]
@@ -137,7 +137,7 @@ p_v &= \frac{Y\, P}{M_v / M_c + Y}
       + "saturation pressure at the same temperature.  It is a ratio of pressures, not of humidity "
       + "ratios: \\(Y/Y_\\mathrm{sat} = \\varphi\\,(P - P_\\mathrm{sat})/(P - \\varphi P_\\mathrm{sat})\\), "
       + "which is smaller than \\(\\varphi\\).  The engine takes \\(P_\\mathrm{sat}(T)\\) from the "
-      + "vapour-pressure model of the condensable's component record, the function a flash of that "
+      + "{@vapour-pressure|vapour-pressure} model of the condensable's component record, the function a flash of that "
       + "component uses, and draws each line of constant \\(\\varphi\\) as \\(Y(\\varphi, T)\\).  "
       + "Validity: the liquid is the pure condensable; a solution, or moisture bound in a solid, "
       + "is in equilibrium with a lower vapour pressure (see Limits).",
@@ -224,13 +224,17 @@ Y_\mathrm{sat}(T) &= Y(1, T)
   {
     n: 6,
     title: "Wet-bulb temperature",
+    defines: [
+      { id: "wet-bulb-temperature", name: "Wet-bulb temperature",
+        terms: ["wet-bulb temperature", "wet-bulb temperatures", "wet-bulb"] },
+    ],
     body: "The wet-bulb temperature \\(T_\\mathrm{wb}\\) is the steady temperature of a small wetted "
       + "surface, the wick of a wet-bulb thermometer, in a stream of the gas.  It is fixed by a "
       + "balance of rates, not by an equilibrium: the heat transferred from the gas to the surface "
       + "equals the latent heat of the vapour that diffuses away from it.  The ratio of the two "
-      + "transfer coefficients, \\(h_c/k_Y\\), is the psychrometric ratio; by the Chilton-Colburn "
+      + "transfer coefficients, \\(h_c/k_Y\\), is the psychrometric ratio; by the {@chilton-colburn-analogy|Chilton-Colburn} "
       + "analogy between heat and mass transfer it is \\(c_s\\,\\mathrm{Le}^{2/3}\\), with "
-      + "\\(\\mathrm{Le}\\) the Lewis number.  \\(T_\\mathrm{wb}\\) therefore equals \\(T_\\mathrm{as}\\) only "
+      + "\\(\\mathrm{Le}\\) the {@lewis-number|Lewis number}.  \\(T_\\mathrm{wb}\\) therefore equals \\(T_\\mathrm{as}\\) only "
       + "for \\(\\mathrm{Le} = 1\\): it is the higher for \\(\\mathrm{Le} > 1\\) and the lower for "
       + "\\(\\mathrm{Le} < 1\\).  As the engine evaluates it, \\(T_\\mathrm{wb}\\) of the state point is "
       + "the root of the adiabatic-saturation relation with the humid-heat term multiplied by "
@@ -252,9 +256,9 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "h_c", means: "Heat-transfer coefficient from the gas to the wetted surface.",
         unit: "W/(m²·K)" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
-      { sym: "k_Y", means: "Mass-transfer coefficient on a humidity-ratio driving force.",
+      { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio driving force.",
         unit: "kg dry gas/(m²·s)" },
-      { sym: "\\mathrm{Le}", means: "Lewis number: thermal diffusivity of the gas over the "
+      { sym: "\\mathrm{Le}", means: "Lewis number: {@thermal-diffusivity|thermal diffusivity} of the gas over the "
         + "diffusivity of the vapour in it.", unit: "dimensionless" },
       { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m²/s" },
       { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m²/s" },

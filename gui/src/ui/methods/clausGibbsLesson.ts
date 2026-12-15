@@ -85,14 +85,14 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "minimum over the compositions that conserve every element.  The elements are declared in the case "
       + "(C, H, N, O and S, in that order) and each candidate species carries its atoms per molecule in an "
       + "atom matrix \\(A\\); the feed fixes the element totals \\(b_j\\).  No reaction, stoichiometric "
-      + "coefficient or conversion appears.  The gas is ideal in this case (fugacity coefficients equal to 1), "
+      + "coefficient or conversion appears.  The gas is ideal in this case ({@fugacity|fugacity} coefficients equal to 1), "
       + "so the chemical potential of species \\(i\\) is its standard-state Gibbs energy at \\(T\\) plus "
       + "\\(RT\\ln(y_iP/P^\\circ)\\) with \\(P^\\circ = 10^5\\) Pa.  The engine (GibbsReactor.cpp, "
       + "GibbsMethod.cpp) takes \\(\\ln(P/P^\\circ)\\) with the standard pressure of 1 bar, not the pressure "
       + "in pascal.  The result depends on the list of species: a species left out cannot form, however "
       + "favourable its Gibbs energy, and every species on the list needs a standard-state Gibbs energy "
       + "(section 4).  The engine also tests the gas for supersaturation with a pure liquid for species that "
-      + "have a vapour pressure; the sulfur species of this case are declared nonvolatile, so the gas is the "
+      + "have a {@vapour-pressure|vapour pressure}; the sulfur species of this case are declared nonvolatile, so the gas is the "
       + "only phase.",
     formula: String.raw`\min_{n}\; G = \sum_i n_i\,\mu_i \quad \text{subject to} \quad \sum_i A_{ji}\,n_i = b_j,\; n_i \ge 0 \qquad \mu_i = g^{\circ}_i(T) + RT\ln\frac{y_i\,P}{P^{\circ}}`,
     where: [
@@ -118,7 +118,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(N\\) unknown amounts reduce to \\(M + 1\\) unknowns, the \\(M\\) potentials and \\(\\ln n_t\\), "
       + "where \\(M\\) is the number of elements.  Substitution into the \\(M\\) element balances and into "
       + "\\(\\sum_i n_i = n_t\\) leaves \\(M + 1\\) equations.  The engine (GibbsMethod.cpp) solves them by a "
-      + "Newton iteration with a finite-difference Jacobian, seeded by a least-squares fit of the potentials "
+      + "{@newton-method|Newton iteration} with a finite-difference {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
       + "to the feed composition, with a residual tolerance of \\(10^{-8}\\) of the feed's moles; the "
       + "exponent of every amount is limited to \\(\\pm 50\\) inside the residual so that a trial point "
       + "cannot overflow.  The reactor publishes \\(\\lambda_j = \\pi_j RT\\) among its "
@@ -135,7 +135,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     formula: String.raw`n_i = \exp\!\left(\ln n_t - \ln\frac{P}{P^{\circ}} - \frac{g^{\circ}_i}{RT} + \sum_j \pi_j\,A_{ji}\right) \qquad \pi_j = \frac{\lambda_j}{RT}`,
     where: [
       { sym: "L", means: "Lagrangian of the constrained minimisation", unit: "J" },
-      { sym: "\\lambda_j", means: "Lagrange multiplier of the balance of element j (element potential)", unit: "J/mol" },
+      { sym: "\\lambda_j", means: "{@lagrange-multiplier|Lagrange multiplier} of the balance of element j (element potential)", unit: "J/mol" },
       { sym: "\\pi_j", means: "element potential in units of RT, dimensionless" },
       { sym: "n_t", means: "total amount of gas at equilibrium", unit: "mol" },
     ],
@@ -155,7 +155,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "its equilibrium relates the two mole fractions to \\(\\Delta g^\\circ = g^\\circ_8 - 4\\,g^\\circ_2\\) "
       + "alone.  The relation shows that the larger molecule is favoured by high pressure, through the cube "
       + "of \\(P/P^\\circ\\), and by low temperature, through \\(\\Delta g^\\circ\\).  The textbook form "
-      + "uses tabulated equilibrium constants of chosen reactions; the engine obtains the same "
+      + "uses tabulated {@equilibrium-constant|equilibrium constants} of chosen reactions; the engine obtains the same "
       + "\\(\\Delta g^\\circ\\) from the two records and does not need the reaction to be chosen.",
     derivation: [
       { step: "Enthalpy and entropy of species i at T from its record.",
@@ -363,8 +363,8 @@ export const CLAUS_LIMITS: readonly LessonLimit[] = [
     id: "ideal-gas",
     title: "Ideal gas at 1.4 to 1.5 bar",
     body: "The case declares an ideal-gas vapour with fugacity coefficients of 1.  At the pressures of the "
-      + "case and at furnace temperatures this is a good approximation; the engine supports an equation of "
-      + "state in the same minimisation, which the case does not use.",
+      + "case and at furnace temperatures this is a good approximation; the engine supports an {@equation-of-state|equation of "
+      + "state} in the same minimisation, which the case does not use.",
   },
   {
     id: "heat-capacity-windows",

@@ -81,6 +81,7 @@ import { Anchor, Box, Text, Title } from "@mantine/core";
 
 import { renderTex, splitInlineTex } from "./lessonTex.js";
 import { chapterSlug } from "./chapters.js";
+import { ConceptLink, jumpWithReturn } from "./ConceptLink.js";
 import { lessonReferences } from "./lessonReferences.js";
 import { openMethodToolAt, type MethodToolId } from "./registry.js";
 
@@ -100,6 +101,20 @@ export interface SymbolGloss {
   sym: string;
   means: string;
   unit?: string;
+}
+
+/** C719: a concept whose explanation IS the step (or limit) that declares it.
+ *  One home per concept in the whole tree; the checks are in
+ *  gui/tests/conceptLinks.test.ts and the design in docs/design/c719-concept-links.md. */
+export interface ConceptDef {
+  /** kebab-case, unique in the tree: "hatta-number". */
+  readonly id: string;
+  /** How the concept is named in a list: "Hatta number". */
+  readonly name: string;
+  /** The words that mention it elsewhere: ["Hatta number", "Hatta"]. */
+  readonly terms: readonly string[];
+  /** Contexts that are another sense of a term. */
+  readonly not?: readonly string[];
 }
 
 export interface LessonStep {
@@ -129,6 +144,8 @@ export interface LessonStep {
    *  substitution being made, or the assumption being spent. */
   derivation?: readonly { readonly step: string; readonly eq?: string }[];
   note?: string;
+  /** Concepts this step is the home of (C719). */
+  defines?: readonly ConceptDef[];
   /** WHERE THIS STEP LEADS, in ANOTHER EduTool (DEV.md 4c C43).
    *
    *  Vítor, 2026-10-07: a student who learns Kirchhoff in Reaction Enthalpy
@@ -147,7 +164,7 @@ export interface LessonStep {
 }
 
 /** A limit: something the construction cannot show, named rather than implied. */
-export interface LessonLimit { id: string; title: string; body: string; }
+export interface LessonLimit { id: string; title: string; body: string; defines?: readonly ConceptDef[]; }
 
 const BORDER = "var(--mantine-color-default-border)";
 const FAIL = "var(--mantine-color-red-6)";
@@ -197,7 +214,10 @@ export function TexText({ text }: { text: string }): JSX.Element {
     <>
       {splitInlineTex(text).map((p, i) => (p.math
         ? <Tex key={i} src={p.s} mode="inline" />
-        : <span key={i}>{p.s}</span>))}
+        // C719 S2: a concept mark is a link to the section that explains it.
+        : p.concept
+          ? <ConceptLink key={i} id={p.concept}>{p.s === "" ? undefined : p.s}</ConceptLink>
+          : <span key={i}>{p.s}</span>))}
     </>
   );
 }
@@ -290,7 +310,7 @@ export function LessonStepView(
                 e.preventDefault();
                 const lt = step.leadsTo;
                 // AT the step it names (DEV.md 4c C113), not at the top.
-                if (lt) openMethodToolAt(lt.tool, chapterSlug(lt.stepTitle));
+                if (lt) jumpWithReturn(e.currentTarget as HTMLElement, lt.tool, chapterSlug(lt.stepTitle));
               }}>
               {step.leadsTo.toolLabel} — “{step.leadsTo.stepTitle}”
             </Text>

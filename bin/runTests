@@ -3266,6 +3266,24 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/mtools.$$
 
+    #  EDUTOOL CONCEPT LINKS (C719 S5): the list of concepts the lessons
+    #  declare, the AI page and the pointer to it, all derived; the gate
+    #  re-derives the first through the GUI's own Vite (exit 2 = CANNOT RUN,
+    #  counted as neither pass nor fail).
+    gate_exec "$ROOT/bin/curate/check_concept_links.py" > /tmp/cnclinks.$$ 2>&1
+    cl_rc=$?
+    if [ "$cl_rc" = 0 ]; then
+        printf "PASS  %-40s  (%s)\n" "concept-links-gate" "$(head -1 /tmp/cnclinks.$$)"
+        pass=$((pass+1))
+    elif [ "$cl_rc" = 2 ]; then
+        printf "SKIP  %-40s  (%s; NOT counted as a pass)\n" "concept-links-gate" "$(head -1 /tmp/cnclinks.$$)"
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_concept_links.py)\n" "concept-links-gate"
+        cat /tmp/cnclinks.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cnclinks.$$
+
     #  EduTool FORM gate: a tool in EduTools is a page you SCROLL, carrying
     #  the explanation and the equations; the Explorer is the surface for
     #  studies that need compounds and compositions CHOSEN first.  Pure file

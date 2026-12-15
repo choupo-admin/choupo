@@ -57,7 +57,11 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient by group contributions",
-    body: "The activity coefficient \\(\\gamma_i\\) of component \\(i\\) is the ratio of its activity to its "
+    defines: [
+      { id: "unifac", name: "UNIFAC",
+        terms: ["UNIFAC"] },
+    ],
+    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) is the ratio of its activity to its "
       + "mole fraction \\(x_i\\) in the liquid (dimensionless); it is 1 in an ideal solution and tends to 1 "
       + "as \\(x_i \\to 1\\), the pure liquid at the same temperature being the standard state.  UNIFAC "
       + "writes its logarithm as the sum of a combinatorial part \\(\\ln\\gamma_i^{C}\\) and a residual part "
@@ -192,7 +196,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
     body: "The activity coefficient at infinite dilution \\(\\gamma_i^{\\infty}\\) is the limit of "
       + "\\(\\gamma_i\\) as \\(x_i \\to 0\\): one molecule of \\(i\\) surrounded by the other component.  "
       + "It is the largest departure from ideality of the pair for a system with positive deviations, and "
-      + "the quantity that sets the relative volatility at the ends of a column and the Henry constant of "
+      + "the quantity that sets the {@relative-volatility|relative volatility} at the ends of a column and the {@henry-law|Henry constant} of "
       + "a dilute solute.  The engine evaluates the model at \\(x_i = 0\\) itself; the two ends of the "
       + "scan are the two values of the pair.",
     formula: String.raw`\gamma_i^{\infty} = \lim_{x_i \to 0} \gamma_i`,

@@ -251,6 +251,9 @@ export const CITES = {
     contains: "std::cerr << \"[unmarked] component '\" << name" },
   unmarkedOnce: { file: "src/thermo/Database.cpp", symbol: "Database::componentDict",
     contains: 'if (announceOnce("unmarked:" + name))' },
+  lawsNotJudged: { file: "src/reporting/SecondLawLedger.cpp",
+    symbol: "writeLawsNotJudged",
+    contains: 'std::cout << "  [laws] NOT JUDGED for this run (" << reason << "): "' },
   // -- a refusal, and the exit codes ---------------------------------------------------
   error: { file: MAIN,
     contains: 'std::cerr << "\\nERROR: " << e.what() << "\\n";' },
@@ -712,6 +715,13 @@ export const MARKERS: readonly LogMarker[] = [
     act: "Nothing in the case is wrong.  The record's numbers carry no "
       + "review claim; an answer that depends on them is qualified by the "
       + "record's sources." },
+  { id: "lawsNotJudged", kind: "advisory", stream: "out",
+    startsWith: "[laws] NOT JUDGED for this run", cite: "lawsNotJudged",
+    means: "A run that ended before any judged pass (here at an ERROR) still "
+      + "writes its laws verdict file, every law marked NOT_JUDGED with the "
+      + "reason; this line names that file.",
+    act: "Fix the ERROR above it; the laws are judged on the next run that "
+      + "completes a pass." },
   // ---- refusal ------------------------------------------------------------------
   { id: "error", kind: "refusal", stream: "err", startsWith: "ERROR: ",
     opens: "region", cite: "error",
@@ -1026,7 +1036,7 @@ export const RUNS: readonly RunWitness[] = [
     label: "flash01, misspelt model · exit 2",
     shows: "a refusal: the engine stops, and says why",
     breakId: "misspell-model",
-    prints: ["error"] },
+    prints: ["error", "lawsNotJudged"] },
 ];
 
 export const VERBOSITY_LEVELS = [0, 1, 2, 3, 4] as const;

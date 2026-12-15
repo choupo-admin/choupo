@@ -80,11 +80,11 @@ export type MethodToolId =
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
   | "front-end-loading" | "process-safety" | "overpressure" | "letdown"
   | "plant-layout" | "gmp-layout" | "pool-fire" | "bund" | "materials" | "syngas"
-  | "correlation-simplicity" | "data-reconciliation" | "solvent-mixture"
+  | "dimensionless-groups" | "correlation-simplicity" | "data-reconciliation" | "solvent-mixture"
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -882,7 +882,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The glass adsorption column",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, three open problems with the worked solution apart, and an optional synthesised sound; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
     theory: "sec:packing-of-a-fixed-bed",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
@@ -983,6 +983,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
     theory: "sec:pitzer-temperature-forms",
+  },
+  //  C704 chapter 5 (docs/design/c704-electrolyte-models-section.md): two models side by side.
+  //  ENGINE: speciate runs with compareWith bromley, the ionActivity grid of chapter 4, Na2SO4 on three
+  //  families.  REFERENCE: the published expected files of the reverse-osmosis twins (recorded runs).
+  //  PAGE: a per-cent difference, a difference in points, a largest molality over a grid.
+  {
+    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the disagreement as an error bar.",
+    label: "Two electrolyte models side by side",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
+    theory: "sec:electrolyte-side-by-side",
   },
   //  C704 chapter 3 (docs/design/c704-electrolyte-models-section.md): parameter sets and the
   //  history of gypsum.  ENGINE: `speciate` with equilibrate, four runs (three Pitzer sets, Davies).
@@ -1147,8 +1159,8 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "one-flux-many-units", level: "core", blurb: "Film coefficients, Henry constants, overall coefficients and reaction in the film.",
     label: "Mass-transfer coefficients",
     discipline: "Separations & phase equilibria", kind: "notes", status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, and where the engine's unit operations form their own flux.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, the reacting film with a finite bulk concentration (its two fluxes, from a run of the engine's case, and why the flux at the bulk edge can reverse), and where the engine's unit operations form their own flux.",
     theory: "sec:rateBasedSegment",
   },
   {
@@ -1295,6 +1307,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The flow coefficient and the liquid sizing equation; the three inherent characteristics; the authority of a valve that shares a pump's pressure rise with its line, formed from the engine's pump-and-pipe sweep; the installed characteristic q = f/sqrt(a + (1-a) f^2) and its derivation; the installed valve gain, its largest-to-smallest ratio over the travel and the gain margin it leaves; rangeability against installed turndown; the choked pressure drop and cavitation at minimum flow; and, as authored text, the fail position.",
     theory: "sec:control-valve",
+  },
+  //  C721 (2026-12-15, slice G1a; docs/design/c721-dimensionless-groups.md): the home of the
+  //  dimensionless groups of transport, text and formulas only (no number of the engine yet, so
+  //  no origin is drawn).  `theory` is the Theory Guide subsection of slice G1b.
+  {
+    id: "dimensionless-groups", level: "intro", blurb: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.",
+    label: "Dimensionless groups: ratios of mechanisms",
+    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    origins: [],
+    teaches: "That a dimensionless group is the quotient of two terms of a balance, each term a mechanism: the three diffusivities of momentum, heat and mass; the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis numbers as ratios of properties; the Péclet number as convection against diffusion; the Nusselt, Sherwood and Stanton numbers as a film coefficient made dimensionless; the Chilton-Colburn analogy between heat and mass; the Biot number as the resistance inside a body against the one outside; the Damköhler number as reaction against transport; and which groups keep their home in the chapter of their equipment.",
+    theory: "sec:dimensionless-groups",
   },
   //  COMMISSIONED 2026-10-20 (DEV.md 4c C119), Vitor: the Pi theorem only
   //  reduces the number of variables, and the real gain -- few groups AND a
@@ -2656,14 +2679,146 @@ export function setMethodChapterInUrl(key: string | null): void {
   } catch { /* opaque URL / blocked history */ }
 }
 
-/** Open a tool AT a chapter (the Find, a deep link, a "continue to"). */
+/** Open a tool AT a chapter (the Find, a deep link, a "continue to").  A new
+ *  reading: the return stack of the concept links is cleared. */
 export function openMethodToolAt(id: MethodToolId, chapterKey: string | null): void {
-  setActiveMethodTool(id);
+  returnStack = [];
+  openKeepingReturn(id, chapterKey);
+}
+
+function openKeepingReturn(id: MethodToolId, chapterKey: string | null): void {
+  activate(id);
   if (chapterKey) {
     chapterRequest = { tool: id, key: chapterKey, seq: ++chapterSeq };
     setMethodChapterInUrl(chapterKey);
     for (const fn of listeners) fn();
   }
+}
+
+// ---- The return stack of the concept links (C719 S2) -----------------------
+// A jump from a concept link (or a "continue to") remembers where it left: the
+// tool, the chapter in view and the scroll offsets, so the destination page can
+// offer one line "Back to ...".  Module state beside `chapterRequest`, capped at
+// eight; cleared by anything that is a NEW reading (the menu, the home, the
+// Find: every path through `setActiveMethodTool` / `openMethodToolAt`).
+// The browser's Back button is wired below (C746 = C719 S6; design D3.4).
+
+export interface MethodReturn {
+  readonly tool: MethodToolId;
+  readonly toolLabel: string;
+  /** The chapter key in view at the origin, or null (top of the page). */
+  readonly key: string | null;
+  readonly title: string;
+  /** Scroll offset of the page's scroller, and where to find it again: child indices from the page root. */
+  readonly scrollTop: number;
+  readonly scrollerPath: readonly number[];
+}
+
+export const RETURN_STACK_CAP = 8;
+let returnStack: MethodReturn[] = [];
+
+/** Jump to a section and remember the origin. */
+export function openMethodToolWithReturn(
+  origin: MethodReturn, id: MethodToolId, chapterKey: string | null,
+): void {
+  returnStack = [...returnStack, origin].slice(-RETURN_STACK_CAP);
+  openKeepingReturn(id, chapterKey);
+  pushConceptEntry();
+  for (const fn of listeners) fn();
+}
+
+// ---- The browser's Back button (C746 = C719 S6) ----------------------------
+// A concept jump pushes ONE history entry tagged `choupoConceptJump` (with its
+// depth: how many jumps deep).  The application's single `popstate` listener
+// (state/store.ts) hands every event to `handleConceptPopstate` first: an entry
+// tagged, or any event while a jump is outstanding, is consumed here and never
+// reaches the case navigator.  The "Back to ..." line calls `requestConceptBack`,
+// which asks the browser to go back, so the line and the Back button consume
+// the same entry.  In an isolated tab (pop-out, embed, iframe) nothing is pushed.
+
+export const CONCEPT_JUMP_TAG = "choupoConceptJump";
+let conceptDepth = 0;
+let conceptBackHook: (() => void) | null = null;
+
+/** The page registers how to go back one origin (pop the stack, restore the scroll). */
+export function setConceptBackHook(fn: (() => void) | null): void {
+  conceptBackHook = fn;
+}
+
+function isolatedForHistory(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.has("case") || q.has("focus") || q.has("internals") || q.has("layout")
+      || q.has("panel") || q.has("key") || (q.has("step") && q.has("id"))) return true;
+    return window.self !== window.top;
+  } catch { return true; }
+}
+
+function pushConceptEntry(): void {
+  if (isolatedForHistory() || typeof window.history?.pushState !== "function") return;
+  try {
+    window.history.pushState({ [CONCEPT_JUMP_TAG]: true, depth: conceptDepth + 1 }, "");
+    conceptDepth += 1;
+  } catch { /* blocked history: the "Back to" line still works */ }
+}
+
+function isConceptState(state: unknown): state is { depth: number } {
+  return typeof state === "object" && state !== null
+    && (state as Record<string, unknown>)[CONCEPT_JUMP_TAG] === true
+    && typeof (state as { depth?: unknown }).depth === "number";
+}
+
+/** The "Back to ..." line: one step back in the browser history when a jump
+ *  entry is outstanding (the popstate then pops the stack); false = no entry,
+ *  the caller pops the stack itself. */
+export function requestConceptBack(): boolean {
+  if (conceptDepth <= 0 || typeof window === "undefined"
+    || typeof window.history?.back !== "function") return false;
+  try { window.history.back(); return true; } catch { return false; }
+}
+
+/** First look at every popstate.  Returns true when the event belongs to a
+ *  concept jump (consumed: the case navigator must not see it). */
+export function handleConceptPopstate(state: unknown): boolean {
+  const tagged = isConceptState(state);
+  if (!tagged && conceptDepth === 0) return false;
+  const dest = tagged ? state.depth : 0;
+  const steps = conceptDepth - dest;
+  conceptDepth = dest;
+  for (let i = 0; i < steps; i++) {
+    if (conceptBackHook) conceptBackHook();
+    else popMethodReturn();
+  }
+  return true;
+}
+
+/** The origin the "Back to ..." line leads to, or null. */
+export function getMethodReturn(): MethodReturn | null {
+  return returnStack.length ? returnStack[returnStack.length - 1]! : null;
+}
+
+/** Take the top origin off and reopen its tool (no chapter request: the
+ *  caller restores the scroll offset itself).  Returns it, or null. */
+export function popMethodReturn(): MethodReturn | null {
+  const r = returnStack[returnStack.length - 1];
+  if (!r) return null;
+  returnStack = returnStack.slice(0, -1);
+  activate(r.tool);
+  chapterRequest = null;
+  setMethodChapterInUrl(r.key);
+  for (const fn of listeners) fn();
+  return r;
+}
+
+export function clearMethodReturns(): void {
+  if (!returnStack.length) return;
+  returnStack = [];
+  for (const fn of listeners) fn();
+}
+
+export function useMethodReturn(): MethodReturn | null {
+  return useSyncExternalStore(subscribe, getMethodReturn, getMethodReturn);
 }
 
 /** The pending chapter request as React state. */
@@ -2686,6 +2841,11 @@ function subscribe(fn: () => void): () => void {
  *  legacy `?explore=mccabe` param is dropped on the way (it would otherwise
  *  out-vote `tool=` on the next boot). */
 export function setActiveMethodTool(id: MethodToolId | null): void {
+  returnStack = [];
+  activate(id);
+}
+
+function activate(id: MethodToolId | null): void {
   activeTool = id;
   // A plain tool switch carries no chapter: a pending request for another
   // tool is dropped, and so is a `&step=` that described the previous page.

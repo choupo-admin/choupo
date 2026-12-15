@@ -22562,6 +22562,137 @@ the form Nu $= a$ Re$^b$ Pr$^c$ or Sh $= a$ Re$^b$ Sc$^c$, so
 of design equations downstream.
 \end{intuition}
 
+% ---------------------------------------------------------------------
+\subsection{Dimensionless groups: ratios of mechanisms}\label{sec:dimensionless-groups}
+
+A dimensionless group is the quotient of two terms of a balance, each
+term a mechanism.  Three of the groups below compare two diffusivities;
+the others compare a flux with a flux, a time with a time or a
+resistance with a resistance.  The definitions are stated here as the
+engine reads them; the correlations that use them keep their own
+sections, and the Pi theorem, which counts how many groups a problem
+has, is treated in the chapter on dimensional analysis of the
+EduTools Guide.
+
+\paragraph{The three diffusivities.}  Momentum, energy and a dissolved
+species are spread by molecular motion, and the three laws share one
+shape: a flux is a diffusivity times the gradient of the quantity per
+unit volume (Newton, Fourier and Fick).  The diffusivities are the
+kinematic viscosity, the thermal diffusivity and the diffusion
+coefficient $D$ of the species, all in m$^2$/s:
+\begin{equation}
+  \nu = \frac{\mu}{\rho}, \qquad
+  \alpha = \frac{k}{\rho\,c_p}.
+  \label{eq:dimless-diffusivities}
+\end{equation}
+Here $c_p$ is the heat capacity per unit \emph{mass}; a molar $c_p$
+changes the group by the molar mass.
+
+\paragraph{Groups of the flow and of the properties.}
+\begin{equation}
+  \mathrm{Re} = \frac{\rho\,U\,L}{\mu}, \qquad
+  \mathrm{Pr} = \frac{\nu}{\alpha} = \frac{c_p\,\mu}{k}, \qquad
+  \mathrm{Sc} = \frac{\nu}{D} = \frac{\mu}{\rho\,D}, \qquad
+  \mathrm{Le} = \frac{\alpha}{D} = \frac{\mathrm{Sc}}{\mathrm{Pr}}.
+  \label{eq:dimless-re-pr-sc}
+\end{equation}
+$\mathrm{Re}$ is inertia over viscous diffusion of momentum, with the
+velocity $U$ and the length $L$ chosen by the equipment (a tube
+diameter, a particle diameter, a plate length); $\mathrm{Pr}$,
+$\mathrm{Sc}$ and $\mathrm{Le}$ carry no velocity and no length and
+belong to the fluid at one state.  The Lewis number defined here is a
+ratio of diffusivities; the Lewis factor of a cooling tower is a ratio
+of coefficients and is derived with the tower.  The P\'eclet numbers
+are products of the groups above built on the same $U$ and $L$:
+\begin{equation}
+  \mathrm{Pe}_h = \frac{U\,L}{\alpha} = \mathrm{Re}\,\mathrm{Pr},
+  \qquad
+  \mathrm{Pe}_m = \frac{U\,L}{D} = \mathrm{Re}\,\mathrm{Sc}.
+  \label{eq:dimless-peclet}
+\end{equation}
+
+\paragraph{Groups of a film.}
+\begin{equation}
+  \mathrm{Nu} = \frac{h\,L}{k}, \qquad
+  \mathrm{Sh} = \frac{k_c\,L}{D}, \qquad
+  \mathrm{St} = \frac{\mathrm{Nu}}{\mathrm{Re}\,\mathrm{Pr}}.
+  \label{eq:dimless-nu-sh-st}
+\end{equation}
+$\mathrm{Nu}$ and $\mathrm{Sh}$ compare the transfer through a film
+with the transfer by conduction or diffusion alone through a layer of
+fluid of thickness $L$; both use the property of the fluid.  The
+Biot numbers use the same letters with the property of the \emph{body}
+and ask which resistance controls:
+\begin{equation}
+  \mathrm{Bi}_h = \frac{h\,L}{k_s}, \qquad
+  \mathrm{Bi}_m = \frac{k_c\,L}{D_{\mathrm{eff}}}.
+  \label{eq:dimless-biot}
+\end{equation}
+A small $\mathrm{Bi}$ means a nearly uniform body with the film in
+control; a large one means gradients inside the body.
+
+\paragraph{The Chilton--Colburn analogy.}  The scaled energy equation
+and the scaled equation of a dilute species have the same form, with
+$\mathrm{Pr}$ in one and $\mathrm{Sc}$ in the other.  Chilton and
+Colburn (1934) turned that identity into the j-factors
+\begin{equation}
+  j_H = \frac{\mathrm{Nu}}{\mathrm{Re}\,\mathrm{Pr}^{1/3}}, \qquad
+  j_M = \frac{\mathrm{Sh}}{\mathrm{Re}\,\mathrm{Sc}^{1/3}}, \qquad
+  j_H \approx j_M,
+  \label{eq:dimless-chilton-colburn}
+\end{equation}
+so that a heat-transfer correlation becomes a mass-transfer correlation
+by replacing $\mathrm{Pr}$ with $\mathrm{Sc}$.  The analogy fails where
+the two transports stop sharing a mechanism (form drag, a large flux
+through the film) and outside the range of properties in which the
+correlation was fitted.
+
+\paragraph{Reaction against transport.}  The Damk\"ohler number is the
+time of the transport divided by the time the reaction needs,
+$\mathrm{Da} = t_{\mathrm{transport}}/t_{\mathrm{reaction}}$; for a
+first-order reaction in a vessel it is $\mathrm{Da} = k\,\tau$, the
+rate constant times the residence time.  A reaction of another order
+has the concentration in the group.
+
+\paragraph{How the engine implements them.}  The header
+\file{src/thermo/Dimensionless.H} holds three stateless functions:
+\code{reynolds(rho, u, d\_h, mu)} (line 56), \code{prandtl(cp, mu,
+lambda)} (line 63) and \code{schmidt(mu, rho, D)} (line 69), exactly
+the forms of Eqs.~\eqref{eq:dimless-re-pr-sc}; the header's basis note
+(lines 42--45) fixes that $c_p$ is mass-specific, in J/(kg\,K).  Only
+four correlations call them: the tube-side heat-transfer coefficients
+of Dittus--Boelter, Gnielinski and Kern
+(\file{src/unitOperations/heatTransfer/htc/}) for $\mathrm{Re}$ and
+$\mathrm{Pr}$, and the Schock--Miquel mass-transfer coefficient of a
+spacer-filled membrane channel
+(\file{src/unitOperations/membrane/massTransfer/SchockMiquel.H}) for
+$\mathrm{Re}$ and $\mathrm{Sc}$.  The other units that need a group
+(packed beds, dryers, the psychrometric chart, pipe friction, and so
+on) write the same quotient inline from their own properties; the
+definitions agree, the code is not shared, and no single function
+produces every Reynolds number of a run.  The thermal diffusivity, the
+Lewis number and the P\'eclet, Nusselt, Sherwood, Stanton, Biot and
+Damk\"ohler numbers have no function of their own: where they appear
+they are written at the place of use.
+
+\paragraph{Validity and limits.}  A group compares the order of
+magnitude of two terms scaled with a velocity and a length that the
+author chooses; a group of order one means both mechanisms matter and
+decides nothing else, and the value at which a regime changes belongs
+to the geometry and is stated with the equipment.  A group built on
+properties belongs to one temperature, pressure and composition, so
+the state at which the properties are evaluated is part of the
+correlation that uses it.  A value of $\mathrm{Re}$, $\mathrm{Pe}$,
+$\mathrm{Nu}$, $\mathrm{Sh}$ or $\mathrm{Bi}$ is meaningful only with
+the length it was built on.  No numerical value of a property group
+is given in this section; the values come from the engine's property
+models with their own uncertainty, in the live chapter of the
+EduTools Guide.  Sources: Reynolds (1883) for the group of the flow;
+Chilton and Colburn (1934) for the analogy; Bird, Stewart and
+Lightfoot (2002) for the laws of Newton, Fourier and Fick and the
+scaled balances; the correlations that use the groups are cited in
+the sections of their own equipment.
+
 \subsection{Status note}
 
 None of this is implemented yet.  Pressure drops in the simulator are

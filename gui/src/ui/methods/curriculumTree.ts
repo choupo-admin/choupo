@@ -235,7 +235,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "electrolyte-engineering", label: "Engineering family", why: "Bromley and Meissner: one parameter per salt, and where the families part." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
-                { toWrite: "electrolyte-side-by-side", title: "Two models side by side", backlog: "C704 S4" },
+                { tool: "electrolyte-side-by-side", label: "Two models side by side", why: "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which." },
               ],
             },
             { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
@@ -256,12 +256,13 @@ export const CURRICULUM_TREE: TreeNode =
       line: "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
       accent: "Heat transfer & energy",
       children: [
-        { toWrite: "local-balance", title: "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions" },
+        { toWrite: "local-balance", title: "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions (flux laws; nu and alpha are defined in dimensionless-groups)" },
         {
           id: "modelling", title: "Dimensional analysis and scales",
           intro: "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
-          entry: "correlation-simplicity",
+          entry: "dimensionless-groups",
           children: [
+            { tool: "dimensionless-groups", label: "Dimensionless groups", why: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined." },
             { tool: "correlation-simplicity", label: "Dimensional analysis", why: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple." },
             { tool: "fast-and-slow", label: "Time scales", why: "Reduced models from fast and slow variables, with error and window." },
           ],

@@ -78,7 +78,7 @@ export const COLUMN_NETWORK_STEPS: readonly LessonStep[] = [
       + "first throughout, heaviest as bottoms first throughout) and the other sequences "
       + "are mixed. The count holds for sharp splits of a mixture with one volatility "
       + "order and simple columns; it leaves out columns with side draws, thermally "
-      + "coupled arrangements, and any mixture whose azeotrope makes a product "
+      + "coupled arrangements, and any mixture whose {@azeotrope|azeotrope} makes a product "
       + "unreachable by one column. The two plants of this chapter are of that last kind: "
       + "each makes two products from a binary feed, which the count would give one "
       + "column, and each needs two columns and a recycle.",
@@ -108,7 +108,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "or corrosive component first, so that the rest of the train is built of ordinary "
       + "materials. Remove the most plentiful component first (largest flow first), so "
       + "that later columns carry less. Make the difficult separation last, the one whose "
-      + "relative volatility is nearest to one or whose product purity is highest, so that "
+      + "{@relative-volatility|relative volatility} is nearest to one or whose product purity is highest, so that "
       + "its many stages and its high reflux act on the smallest flow. Favour splits that "
       + "divide the feed into two nearly equimolar parts, so that neither section of the "
       + "column is oversized for its traffic. With nothing else to choose between them, "
@@ -181,7 +181,7 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
       + "of the balance written around the whole network, so the design starts outside "
       + "and works inwards: the product specifications of the plant, then the material "
       + "balance of the network with every recycle as an unknown, then the count of "
-      + "degrees of freedom, and only then the columns. The two plants show the two ways "
+      + "{@degrees-of-freedom|degrees of freedom}, and only then the columns. The two plants show the two ways "
       + "the count can end. In the pressure-swing pair (acetone and methanol, two "
       + "azeotropes at two pressures) the balance around the high-pressure column is a "
       + "lever rule between three compositions, the low-pressure distillate, the "
@@ -203,7 +203,7 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
 \end{aligned}`,
     where: [
       { sym: "S", means: "Circulating solvent flow entering the extractive column's mixer "
-          + "(the tear stream's flow).", unit: "kmol/h" },
+          + "(the {@tear-stream|tear stream}'s flow).", unit: "kmol/h" },
       { sym: "S^{+}", means: "The same flow one pass of the loop later, the tear's new value; "
           + "a steady state is a flow with S^{+} = S.", unit: "kmol/h" },
       { sym: "F", means: "Fresh ethanol-water feed to the extractive plant.", unit: "kmol/h" },
@@ -260,12 +260,12 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
     n: 6,
     title: "Shortcut sizing",
     body: "With each column's job fixed by the balance, the column is sized. Where the "
-      + "mixture is nearly ideal the classical shortcut is the first tool: Fenske's "
+      + "mixture is nearly ideal the classical shortcut is the first tool: {@fenske-equation|Fenske}'s "
       + "equation gives the minimum stages at total reflux, Underwood's the minimum "
       + "reflux, the reflux is chosen as a multiple f of that minimum (capital against "
       + "energy), and Gilliland's correlation gives the stage count for it. The engine's "
       + "shortcut column (ShortcutColumn.cpp) evaluates the relations below. Every "
-      + "relative volatility is K_i over K_HK at one state, the feed's bubble point at "
+      + "relative volatility is K_i over K_HK at one state, the feed's {@bubble-point|bubble point} at "
       + "the column pressure, and is held constant; the textbook's usual choice is a "
       + "geometric mean of the top and bottom values. Underwood's root is searched "
       + "between the volatilities of the two keys, and a negative minimum reflux is "
@@ -408,7 +408,7 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
     body: "A recycle is closed by tearing it: the stream is guessed, the units are run once "
       + "round the loop, the stream that comes back is compared with the guess, and the "
       + "guess is updated. Wegstein's method accelerates the substitution with a secant "
-      + "slope per component; Newton on the tear streams uses the loop's Jacobian. Both "
+      + "slope per component; Newton on the tear streams uses the loop's {@jacobian|Jacobian}. Both "
       + "plants here are closed by Wegstein, and the example prints the recorded history "
       + "of each tear (the change of the tear stream per iteration, and the tear flow). "
       + "Convergence in a few iterations proves that the loop's map is contracting from "

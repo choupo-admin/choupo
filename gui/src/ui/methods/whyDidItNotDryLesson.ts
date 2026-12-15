@@ -97,7 +97,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "moisture of the feed and of the product on the dry basis, in kg of water per kg of dry solid; the "
       + "equilibrium moisture \\(X_\\mathrm{eq}\\) the unit reports; the water activity of the exhaust "
       + "\\(a_{w,\\mathrm{out}}\\) (its relative humidity as a fraction); the difference between the outlet "
-      + "temperature and the wet-bulb temperature of the gas, in K; the residence time, in s.  A cell reads "
+      + "temperature and the {@wet-bulb-temperature|wet-bulb temperature} of the gas, in K; the residence time, in s.  A cell reads "
       + "\"no isotherm\", \"not published\" or \"none\" where the unit's model lacks the quantity.  "
       + "The last column, the limit, is not an output of the engine.  The page assigns it by comparing the "
       + "numbers of the row, in the order of the relations below, and the first that holds is taken: "
@@ -183,7 +183,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "brings the solid to \\(X_\\mathrm{eq}\\); that which the gas can pay for when cooled to "
       + "\\(T_\\mathrm{wb}\\) (heat-bound); and that which leaves the exhaust exactly saturated at its "
       + "own outlet temperature (saturation-bound).  \\(T_\\mathrm{wb}\\) is the root of the "
-      + "adiabatic-saturation equation of the inlet gas at a Lewis number of 1, with the humid heat "
+      + "adiabatic-saturation equation of the inlet gas at a {@lewis-number|Lewis number} of 1, with the humid heat "
       + "taken at the gas temperature.  The evaporative dryer applies the same two bounds to a solid "
       + "carrying free water, with two differences: its exhaust is stopped at a declared water activity "
       + "(operation key maxExhaustHumidity, default 0.95) instead of at saturation, and its energy "
@@ -247,7 +247,7 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
       { sym: "d", means: "Diameter of the droplet: the Sauter mean diameter of the spray.", unit: "m" },
       { sym: "\\mu_g", means: "Viscosity of the gas.", unit: "Pa s" },
     ],
-    note: "Validity of Stokes's law: particle Reynolds number below about 1; the engine applies it without "
+    note: "Validity of Stokes's law: particle {@reynolds-number|Reynolds number} below about 1; the engine applies it without "
       + "a correction at higher values.  The spray dryer publishes its exhaust temperature and the "
       + "wet-bulb temperature of its inlet gas but not the water activity of its exhaust, so for it "
       + "relation (2) is tested on the temperature approach alone.",
@@ -310,7 +310,7 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "area and solid.  Where a rate governs, the effect of each remedy follows from the rate "
       + "equation.  The convective dryer of the engine, used in Example 5, integrates the moisture of "
       + "the solid along a declared gas-solid contact area: the local rate is the constant rate "
-      + "\\(R_c\\), a gas-film coefficient times the difference between the saturation humidity at the "
+      + "\\(R_c\\), a gas-{@mass-transfer-coefficient|film coefficient} times the difference between the saturation humidity at the "
       + "local wet bulb and the local humidity, multiplied by the characteristic drying curve "
       + "\\(f(\\Phi)\\) of the material, with \\(f = 1\\) above the critical moisture.  The gas cools "
       + "and humidifies along the area, so \\(T_\\mathrm{wb}\\), \\(Y\\) and \\(X_\\mathrm{eq}\\) are local.  "

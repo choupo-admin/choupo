@@ -87,7 +87,7 @@ export const GAS_OPENING = "A gas flowing in a pipe of constant area expands as 
   + "\\(P_1^2 - P_2^2 = c\\,G^2\\,[f L/D + 2\\ln(P_1/P_2)]\\); the logarithm is the acceleration of the "
   + "gas, and the formula written with the mean density is the same equation without it.  The gradient "
   + "becomes infinite where the velocity reaches \\(\\sqrt{c}\\), the isothermal speed of sound: the "
-  + "flow is choked, at a Mach number \\(1/\\sqrt{k}\\) on the adiabatic scale (\\(k\\) the "
+  + "flow is choked, at a {@mach-number|Mach number} \\(1/\\sqrt{k}\\) on the adiabatic scale (\\(k\\) the "
   + "heat-capacity ratio), and a given inlet state can feed a line only up to a length "
   + "\\(L_\\mathrm{max}\\).  Adiabatic flow obeys a different relation and chokes at Mach 1.  The figure "
   + "is the engine's isothermal gas line for nitrogen at 8 bar and 300 K in a 50 mm steel pipe, "
@@ -107,9 +107,9 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "As the engine evaluates it (Pipe::solveGasLine, src/unitOperations/hydraulics/Pipe.cpp): "
       + "\\(c\\) is the inlet pressure divided by the vapour density that the case's property "
       + "package returns at the inlet, so the compressibility factor \\(Z\\) is that of the package's "
-      + "equation of state at the inlet and is held there; the loss coefficients of the fittings "
+      + "{@equation-of-state|equation of state} at the inlet and is held there; the loss coefficients of the fittings "
       + "\\(\\sum K\\) are added to \\(f L/D\\) inside the bracket; the equation is solved for "
-      + "\\(P_2\\) by Newton's method started from the mean-density value and kept between the "
+      + "\\(P_2\\) by {@newton-method|Newton's method} started from the mean-density value and kept between the "
       + "choking pressure and \\(P_1\\), with a bisection step whenever an iterate leaves that "
       + "interval.  The textbook form usually writes \\(c = R T/M\\) for an ideal gas and carries no "
       + "fittings; with \\(Z = 1\\) and \\(\\sum K = 0\\), as on this page, the two coincide.",
@@ -121,7 +121,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
         + "its square root is the isothermal speed of sound.", unit: "m2/s2" },
       { sym: "G", means: "Mass flux, the mass flow over the cross-section; constant along a "
         + "pipe of constant area.", unit: "kg/(m2 s)" },
-      { sym: "f", means: "Darcy friction factor, one value for the whole line.", unit: "-" },
+      { sym: "f", means: "Darcy {@friction-factor|friction factor}, one value for the whole line.", unit: "-" },
       { sym: "L", means: "Length of the line.", unit: "m" },
       { sym: "D", means: "Internal diameter of the pipe.", unit: "m" },
       { sym: "K", means: "Loss coefficient of a fitting, in velocity heads; zero on this page.",
@@ -155,7 +155,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
     title: "Friction factor",
     body: "\\(f\\) is the Darcy (Moody) friction factor, defined by the wall loss "
       + "\\(f\\,(L/D)\\,\\rho u^2/2\\); the Fanning factor of many texts is one quarter of it, and "
-      + "the friction term then reads \\(4 f_F L/D\\).  The Reynolds number of a gas line is "
+      + "the friction term then reads \\(4 f_F L/D\\).  The {@reynolds-number|Reynolds number} of a gas line is "
       + "\\(\\mathrm{Re} = G D/\\mu\\).  \\(G\\) and \\(D\\) are constant, and the viscosity of a gas "
       + "at moderate pressure depends on temperature only, so in isothermal flow Re is the same at "
       + "every section although the velocity changes, and one friction factor serves the whole "
@@ -214,7 +214,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
     body: "Solved for the gradient, the differential balance reads "
       + "\\(\\mathrm{d}P/\\mathrm{d}x = -(f G^2/2D)/(P/c - G^2/P)\\).  The denominator vanishes at "
       + "\\(P_\\mathrm{ch} = G\\sqrt{c}\\), where the velocity equals \\(\\sqrt{c}\\).  The isothermal "
-      + "Mach number \\(\\mathrm{Ma}_T = u/\\sqrt{c}\\) is 1 there; along the line it equals "
+      + "{@mach-number|Mach number} \\(\\mathrm{Ma}_T = u/\\sqrt{c}\\) is 1 there; along the line it equals "
       + "\\(P_\\mathrm{ch}/P\\).  A subsonic isothermal flow cannot pass below that pressure inside "
       + "the pipe, so the outlet pressure is bounded below by \\(P_\\mathrm{ch}\\) and the "
       + "resistance of the line by the value that brings the outlet to it.  That bound depends on "

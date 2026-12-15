@@ -174,7 +174,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "\\sigma_t", means: "standard deviation of the peak in time; its square is "
         + "the second central moment", unit: "s" },
       { sym: "t_\\mathrm{inj}", means: "length of the injection", unit: "s" },
-      { sym: "\\mathrm{Pe}", means: "Péclet number of the bed.  The engine publishes "
+      { sym: "\\mathrm{Pe}", means: "{@peclet-number|Péclet number} of the bed.  The engine publishes "
         + "u L/D_ax as the KPI `Pe`" },
       { sym: "e", means: "base of the natural logarithm" },
       { sym: "D_L", means: "axial dispersion coefficient on the interstitial basis, "
@@ -268,7 +268,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "d_p", means: "particle diameter", unit: "m" },
       { sym: "A", means: "eddy-dispersion term", unit: "m" },
       { sym: "B", means: "axial-diffusion coefficient", unit: "m²/s" },
-      { sym: "C", means: "mass-transfer coefficient", unit: "s" },
+      { sym: "C", means: "{@mass-transfer-coefficient|mass-transfer coefficient}", unit: "s" },
       { sym: "v_\\mathrm{opt}", means: "interstitial velocity of the minimum plate height",
         unit: "m/s" },
       { sym: "H_\\mathrm{min}", means: "minimum plate height", unit: "m" },
@@ -350,7 +350,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     body: "The preceding relations assume a linear isotherm, on which the shape of a peak "
       + "is independent of the amount injected (analytical conditions).  A preparative "
       + "column is loaded until the isotherm curves (concentration overload).  On a "
-      + "Langmuir isotherm the slope \\(\\mathrm{d}q^*/\\mathrm{d}c\\) falls with "
+      + "{@langmuir-isotherm|Langmuir} isotherm the slope \\(\\mathrm{d}q^*/\\mathrm{d}c\\) falls with "
       + "concentration, so the concentrated part of a band is retained less and travels "
       + "faster than the dilute part: the front steepens into a shock layer, the rear "
       + "spreads into a tail, and the first moment decreases as the load increases.  "
@@ -515,8 +515,8 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
       + "and 1 (p. 281) and whose fitted eddy factors run from 0 to 8 "
       + "(p. 282); Nicoud puts the plate height of a well-packed column "
       + "near two particle diameters (λ ≈ 1), and Wankat's correlation "
-      + "(Eq. 17-61) gives λ between about 1 and 2 at liquid Reynolds "
-      + "numbers, so the page's λ = 0.5 is on the low side.  Porosity: the "
+      + "(Eq. 17-61) gives λ between about 1 and 2 at liquid "
+      + "{@reynolds-number|Reynolds numbers}, so the page's λ = 0.5 is on the low side.  Porosity: the "
       + "engine counts the particles' pores with the solid, as Ruthven does "
       + "(K = ε_p + (1−ε_p) K_c, Eq. 8.36); Wankat (Eq. 17-15a) lists the "
       + "pore fluid as a third term; liquid chromatography takes t_0 from "

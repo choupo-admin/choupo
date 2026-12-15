@@ -43,7 +43,7 @@
   the arithmetic of one percentage.
 \*---------------------------------------------------------------------------*/
 
-import type { LessonStep, SymbolGloss } from "./lessonStep.js";
+import type { LessonLimit, LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
@@ -71,11 +71,11 @@ export const MERKEL_STEPS: readonly LessonStep[] = [
       + "cold-water outlet to the hot-water inlet.  Ordinate: the enthalpy of humid air, in kJ per kg "
       + "of dry air, from a datum of dry gas and liquid water at 0 °C.  Upper curve: the saturation "
       + "curve \\(h^*(T)\\), the enthalpy of air saturated at the water temperature.  Lower line: the "
-      + "operating line \\(h(T)\\), the enthalpy of the bulk air at the section of the packing where "
+      + "{@operating-line|operating line} \\(h(T)\\), the enthalpy of the bulk air at the section of the packing where "
       + "the water is at \\(T\\).  The shaded band between them is the driving force \\(h^* - h\\) "
       + "whose reciprocal Merkel's integral sums over the range.  The two vertical markers are the "
       + "water outlet and the water inlet as the engine publishes them.  The dashed line at the left "
-      + "is the wet-bulb temperature of the inlet air; the distance from it to the water-outlet "
+      + "is the {@wet-bulb-temperature|wet-bulb temperature} of the inlet air; the distance from it to the water-outlet "
       + "marker is the approach.  Both curves are the 41 points of the profile the coolingTower unit "
       + "publishes with every solution, and the line under the figure lists the results of the same "
       + "solution.  The controls write six declared values of the case (the temperature and flow of "
@@ -132,7 +132,7 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
     body: "Two temperatures are defined for a humid gas and they are not the same quantity.  The "
       + "wet-bulb temperature is the steady temperature of a small wetted surface in a large stream "
       + "of the gas, where the heat transferred to the surface equals the latent heat of the vapour "
-      + "leaving it; it depends on the ratio of the heat-transfer to the mass-transfer coefficient.  "
+      + "leaving it; it depends on the ratio of the heat-transfer to the {@mass-transfer-coefficient|mass-transfer coefficient}.  "
       + "The adiabatic-saturation temperature is the temperature the gas reaches when it is brought "
       + "to saturation adiabatically by liquid supplied at that temperature; it is a thermodynamic "
       + "property of the state.  For air and water the two nearly coincide, because the Lewis factor "
@@ -429,10 +429,14 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
   },
 ];
 
-export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }[] = [
+export const MERKEL_LIMITS: readonly LessonLimit[] = [
   {
     id: "lewis-one",
     title: "Lewis factor",
+    defines: [
+      { id: "lewis-factor", name: "Lewis factor",
+        terms: ["Lewis factor"] },
+    ],
     body: "Heat and mass transfer are lumped into a single coefficient acting on a single enthalpy "
       + "potential, which is exact only at a Lewis factor of one. The unit's own header puts it near "
       + "0.87–1 for air–water, which is why the method serves this pair and should not be assumed to "

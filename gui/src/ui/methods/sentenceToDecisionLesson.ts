@@ -57,7 +57,7 @@ export const SD_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Specification of the request",
     body: "A request in plain language is a specification only when each part names a model, a pair, a "
-      + "measured property, a criterion and a range.  \"Fit NRTL for methanol-water at 1 atm\" names the "
+      + "measured property, a criterion and a range.  \"Fit {@nrtl|NRTL} for methanol-water at 1 atm\" names the "
       + "model, the pair and a property that was measured: the temperature at which a liquid of known "
       + "composition boils at a held pressure.  \"Tell me if it can be used\" is a test, and a test needs "
       + "data that took no part in the fit and a criterion written before the fit.  \"For a column at "

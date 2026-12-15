@@ -227,8 +227,8 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       + "because it never perturbs the handle.  A handle that shifts the whole profile "
       + "(the distillate handle of the chart) need not change sign, and the run reports "
       + "where the sign changes, if it does.  Temperature stands for composition exactly "
-      + "only for a zeotropic binary at fixed pressure; an azeotropic binary gives two "
-      + "compositions one bubble point.",
+      + "only for a zeotropic binary at fixed pressure; an {@azeotrope|azeotropic} binary gives two "
+      + "compositions one {@bubble-point|bubble point}.",
   },
   {
     n: 5,
@@ -303,7 +303,7 @@ export const COLUMN_CONTROL_LIMITS: readonly {
     title: "Structures of the catalogue",
     body: "Every structure of the selector, and every claim of the Cited heuristics view, "
       + "is read from a record under data/standards/heuristics/; the chapter states the "
-      + "degrees-of-freedom count and the naming convention, and no rule of thumb of its "
+      + "{@degrees-of-freedom|degrees-of-freedom} count and the naming convention, and no rule of thumb of its "
       + "own.  A record the catalogue reader rejects is named on screen, so an absent structure is "
       + "visibly absent.",
   },

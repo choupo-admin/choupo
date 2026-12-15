@@ -47,6 +47,7 @@ import { applyDrillFeeds } from "../case/drillSeed.js";
 import { IDLE_RUN_PROGRESS, progressOnChunk, type RunProgress } from "../case/runProgress.js";
 // RESULT_WORKSPACES: the ONE list of workspaces that draw a run (ui/workspaces.ts).
 // That module imports from here TYPE-ONLY, so this is not a runtime cycle.
+import { handleConceptPopstate } from "../ui/methods/registry.js";
 import { RESULT_WORKSPACES } from "../ui/workspaces.js";
 import {
   DEFAULT_PREFS,
@@ -154,7 +155,7 @@ interface LegacySessionPrefs {
 function isolatedTab(): boolean {
   if (typeof window === "undefined") return false;
   const q = new URLSearchParams(window.location.search);
-  return q.has("case") || q.has("focus") || q.has("internals") || q.has("layout") || q.has("step") || q.has("panel");
+  return q.has("case") || q.has("focus") || q.has("internals") || q.has("layout") || (q.has("step") && q.has("id")) || q.has("panel");
 }
 
 /** Public face of the isolated-tab test (gui-credo §4 "Tab citizenship"): a
@@ -491,7 +492,8 @@ function bootCase(): {
     //  and its properties run, stashed by the parent (ui/stepTab.ts), opened
     //  as a finished run so the step's page draws without a re-run.  Gone ->
     //  the tab's own refusal (ui/StepTab.tsx), never the welcome screen.
-    const stepStashKey = q.get("step");
+    // `&step=` alone is an EduTool chapter address (C113): a workflow step tab also carries `&id=`.
+    const stepStashKey = q.has("id") ? q.get("step") : null;
     if (stepStashKey) {
       try {
         const raw = window.localStorage.getItem(stepStashKey);
@@ -1090,6 +1092,9 @@ if (typeof window !== "undefined" && !isolatedTab()) {
   // Native back/forward -> apply the snapshot at the history entry's position.
   if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !isolatedTab()) {
     window.addEventListener("popstate", (e) => {
+      // A concept jump's entry (EduTools, C746) is not a case snapshot: the
+      // registry consumes it and the case navigator's position stays as it was.
+      if (handleConceptPopstate(e.state)) return;
       const pos = e.state && typeof (e.state as { pos?: unknown }).pos === "number"
         ? (e.state as { pos: number }).pos : 0;
       const s = useStore.getState();

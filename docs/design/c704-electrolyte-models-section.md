@@ -215,8 +215,11 @@ the differential heat of solution.
 
 `tutorials/steady/membranes/membrane30_ro_ion_basis_{pitzer,bromley}`:
 `kpi RO1 water_recovery` 0.447162967514 vs 0.446457798447 (44.716 vs
-44.646 %); seven elements, the difference grows from 0.05 to 0.07 points
-along the vessel (`recovery_elem1..7` rows of both `expected` files).  The
+44.646 %); seven elements, the recovery difference (Bromley minus Pitzer,
+points) is -0.055, -0.079, -0.084, -0.082, -0.077, -0.074, -0.071 along the
+vessel, largest in magnitude at element 3 and then easing (`recovery_elem1..7`
+rows of both `expected` files; element 5 is -0.0775, which rounds to -0.077;
+corrected 2026-12-15, S5, the first draft said "grows from 0.05 to 0.07").  The
 page reads the two `expected` files as raw text (as
 `electrolyteModelsData.ts` reads records); it does not rerun the flowsheet.
 

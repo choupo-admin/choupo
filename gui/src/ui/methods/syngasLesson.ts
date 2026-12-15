@@ -157,7 +157,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
         + "the engine solves for", unit: "K" },
     ],
     note: "The adiabatic mode word and its residual, the enthalpy out less the enthalpy in, driven to zero by a "
-      + "Newton iteration on T, are in GibbsReactor.cpp (solve).  An adiabatic reactor publishes no duty, so "
+      + "{@newton-method|Newton iteration} on T, are in GibbsReactor.cpp (solve).  An adiabatic reactor publishes no duty, so "
       + "the Q column is blank for it.",
   },
 
@@ -166,7 +166,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Equilibrium of steam reforming: effect of temperature and pressure",
     body: "Two signs read from the reforming reaction fix its conditions.  The reaction absorbs heat, so by "
-      + "van 't Hoff its equilibrium constant grows with temperature and a hotter reactor converts more "
+      + "{@vant-hoff-equation|van 't Hoff} its {@equilibrium-constant|equilibrium constant} grows with temperature and a hotter reactor converts more "
       + "methane.  It turns two moles of gas into four, so pressure works against it: at a fixed constant, "
       + "raising the pressure P multiplies the pressure factor by P squared, and the mole fractions of the "
       + "products must fall to keep the equality.  Both statements read from the equilibrium condition in mole "
@@ -404,7 +404,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
         + "the low", unit: "mol/kg" },
       { sym: "\\eta", means: "the utilisation of the equilibrium capacity (the "
         + "case declares 0.80)" },
-      { sym: "q_i", means: "the competitive Langmuir loading of species i at "
+      { sym: "q_i", means: "the competitive {@langmuir-isotherm|Langmuir} loading of species i at "
         + "the feed composition", unit: "mol/kg" },
       { sym: "P_\\mathrm{high}", means: "the adsorption pressure", unit: "bar" },
       { sym: "P_\\mathrm{low}", means: "the regeneration (blowdown) pressure",
@@ -524,10 +524,10 @@ export const SYNGAS_LIMITS: readonly LessonLimit[] = [
       + "equilibrium.  Char, tar, ash and slag, the devolatilisation of the fuel and the behaviour of a real "
       + "gasifier are outside the model." },
   { id: "ideal", title: "Ideal-gas thermodynamics",
-    body: "The benches use ideal-gas thermodynamics at every pressure, and no fugacity correction is applied.  "
+    body: "The benches use ideal-gas thermodynamics at every pressure, and no {@fugacity|fugacity} correction is applied.  "
       + "The size of that correction at tens of bar depends on the composition and the temperature: modest "
       + "for hot hydrogen and carbon monoxide, larger for a cooler gas rich in steam, carbon dioxide or "
-      + "methane.  It has been evaluated against no equation of state on these benches." },
+      + "methane.  It has been evaluated against no {@equation-of-state|equation of state} on these benches." },
   { id: "cleaning", title: "Gas cleaning and the adsorber model",
     body: "CO2 removal by a solvent and sulfur removal are described and not run.  The PSA is an equilibrium "
       + "shortcut: it carries no breakthrough, cycle schedule or thermal swing, and its purge can only cost "

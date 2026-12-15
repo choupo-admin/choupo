@@ -145,7 +145,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "of the membrane and of the layer deposited on it.  In gas separation the driving force of each "
       + "species is its partial-pressure difference.  In pervaporation the feed is liquid and the "
       + "permeate leaves as vapour under vacuum, so the driving force is the difference of the activity "
-      + "of the species, expressed as a vapour pressure.  In electrodialysis the membrane is charged and "
+      + "of the species, expressed as a {@vapour-pressure|vapour pressure}.  In electrodialysis the membrane is charged and "
       + "the driving force is an electric potential: the current carries the ions, and Faraday's law, "
       + "with a current efficiency below one, gives the moles of salt moved.",
     formula: String.raw`J_i = L_i\,\Delta\phi_i`,
@@ -189,7 +189,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { sym: "p_P", means: "Total pressure on the permeate side.", unit: "Pa" },
       { sym: "x_i", means: "Mole fraction of \\(i\\) in the feed liquid or gas.", unit: "mol/mol" },
       { sym: "y_i", means: "Mole fraction of \\(i\\) in the permeate.", unit: "mol/mol" },
-      { sym: "\\gamma_i", means: "Activity coefficient of \\(i\\) in the feed liquid.", unit: "dimensionless" },
+      { sym: "\\gamma_i", means: "{@activity-coefficient|Activity coefficient} of \\(i\\) in the feed liquid.", unit: "dimensionless" },
       { sym: "p_i^{\\mathrm{sat}}", means: "Saturation pressure of pure \\(i\\) at the feed temperature.", unit: "Pa" },
       { sym: "n_\\mathrm{ion}", means: "Molar flow of ion pairs moved from diluate to concentrate.", unit: "mol/s" },
       { sym: "\\xi", means: "Current efficiency: the fraction of the current carried by the ion considered.",
@@ -211,7 +211,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "accumulate in a thin layer next to the wall, until the diffusion back into the bulk balances the "
       + "convection toward the wall.  At steady state the concentration at the wall \\(c_m\\) exceeds the "
       + "concentration in the bulk \\(c_b\\), and the film model of mass transfer gives the ratio from "
-      + "the flux and the mass-transfer coefficient \\(k\\) of the channel.  The consequences are the same "
+      + "the flux and the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) of the channel.  The consequences are the same "
       + "in every variant that retains a solute: the osmotic pressure is that of the wall, so the net "
       + "driving force of reverse osmosis is smaller than the bulk value predicts; the solute flux "
       + "through the barrier, driven by \\(c_m\\), is larger, so the observed rejection is below the "
@@ -288,7 +288,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     title: "Osmotic pressure by the van 't Hoff relation",
     body: "The page computes the osmotic pressure as \\(\\nu c R T\\), which is the engine's default model and "
       + "sets the osmotic coefficient to one.  Concentrated brines depart from it; the engine offers a "
-      + "Pitzer model for them, declared by the case.  The flux of the example reproduces the "
+      + "{@pitzer-equations|Pitzer} model for them, declared by the case.  The flux of the example reproduces the "
       + "membrane record's permeability within one per cent on the van 't Hoff pressure, a "
       + "check of the model on this one case and not a proof of it at other concentrations.",
   },

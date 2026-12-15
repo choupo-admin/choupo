@@ -14,7 +14,8 @@
 
 /*---------------------------------------------------------------------------*\
   GlassAdsorberTool -- "The glass adsorption column" (tool id `glass-adsorber`;
-  BACKLOG C705 slice A2, real mode), in the handbook form (lessonDocument.tsx).
+  BACKLOG C705 slices A2, A3 and A5, real mode; the augmented mode, slice A4, waits for the
+  per-instant profile of C706), in the handbook form (lessonDocument.tsx).
   The page runs batch/adsorber/batch31_glass_bed_packings LIVE with the chosen
   packing written as dictionary overrides (case/glassBed.ts), draws the bed in
   3D (glassBed3d/GlassBed3D) and prints the engine's readings with their
@@ -354,7 +355,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
           {packingById(which).label}: breakthrough at {model.run ? fmtSeconds(model.run.readout.tBreakthrough_s) : "—"},
-          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} over 0.50 m.
+          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} from the first cell centre to the outlet.
         </Text>
         <OriginMark of={["engine"]} run={liveRun(busy, `open:${which}`)} />
       </Group>

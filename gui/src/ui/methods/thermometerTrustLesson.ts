@@ -86,7 +86,7 @@ export const THERMOMETER_STEPS: readonly LessonStep[] = [
       + "the model's second virial coefficient divided by \\(R T\\).  A measured second virial "
       + "coefficient belongs to the real gas thermometer; the engine's is a model value, not a "
       + "measurement, and fixes the size of the departure rather than its third decimal.  Validity: "
-      + "a single gas phase of nitrogen, the vapour root of a cubic equation of state.",
+      + "a single gas phase of nitrogen, the vapour root of a cubic {@equation-of-state|equation of state}.",
     formula: String.raw`\begin{aligned}
 T &= \frac{P\,v}{R} \quad (P \to 0), \qquad P\,v = Z\,R\,T\\[4pt]
 T_{\mathrm{reading}} &= \frac{P\,v}{R} = Z\,T, \qquad \Delta T = T_{\mathrm{reading}} - T = (Z - 1)\,T\\[4pt]
@@ -146,7 +146,7 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
     title: "Realisation of ITS-90",
     body: "The practical scale ITS-90 covers essentially all of practical thermometry from 0.65 K "
       + "upwards, and is not defined by one instrument.  Four instruments define it, each "
-      + "interpolating between fixed points, and their ranges overlap: helium vapour pressure, "
+      + "interpolating between fixed points, and their ranges overlap: helium {@vapour-pressure|vapour pressure}, "
       + "0.65 K to 5 K; an interpolating constant-volume gas thermometer, 3 K to 24.5561 K, the "
       + "same physics as the previous sections used as a defining interpolating instrument over a "
       + "narrow cryogenic band; the platinum resistance thermometer, from 13.8033 K (the triple "

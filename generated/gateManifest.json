@@ -2155,6 +2155,11 @@
       "exit": 0,
       "claim": "check_onda: OK -- Onda Eqs (1)-(2) equal a second transcription (worst 6.1e-16) and reproduce Table 1's alpha L^n over L = 2000-20000 kg/m2 hr with a worst deviation of 34.7 % on 4 rows -- a fit-consistency check of the correlation against its own source data, NOT an independent anchor; the paper prints no L range (assumed) and the CO2 diffusivity is an estimate",
       "seconds": 0.5
+    },
+    "check_concept_links": {
+      "exit": 0,
+      "claim": "check_concept_links: OK -- generated/conceptLinks.json equals a fresh derivation of the lessons, docs/ai/edutools-concepts.md equals its render, docs/ai/edutools.md points at it (NOT checked: that a mention is linked, which gui/tests/conceptLinks.test.ts holds)",
+      "seconds": 14.8
     }
   }
 }

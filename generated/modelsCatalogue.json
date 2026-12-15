@@ -1447,7 +1447,7 @@
         "key": "assets",
         "name": "Plant assets, flat with a `kind` field: construction materials, membranes, membrane classes, membrane modules, feed spacers, electrodialysis stacks, adsorbents, ion-exchange media, column packings",
         "source": "data/standards/assets/",
-        "count": 40,
+        "count": 50,
         "since": "Choupo-2612"
       },
       {

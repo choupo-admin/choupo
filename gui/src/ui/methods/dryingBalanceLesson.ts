@@ -99,7 +99,7 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       + "the least heat that any dryer delivers to the solid for this duty, whatever its type: the energy "
       + "floor.  The latent term dominates; for water it is 2 257 kJ/kg at 100 °C and rises as the "
       + "evaporation temperature falls.  The temperature \\(T_e\\) is set by the vapour destination, treated "
-      + "in the sections below: the wet-bulb temperature of the gas, the saturation temperature at the "
+      + "in the sections below: the {@wet-bulb-temperature|wet-bulb temperature} of the gas, the saturation temperature at the "
       + "chamber pressure, or the saturation temperature at the steam pressure.  A real dryer supplies more "
       + "than the floor: the product leaves hotter than \\(T_e\\), the vapour leaves superheated, a carrier "
       + "gas leaves warm, and the casing loses heat.  The ratio of the floor to the heat supplied is the "

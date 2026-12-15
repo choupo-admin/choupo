@@ -104,14 +104,14 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
   {
     n: 2,
     title: "Electroneutrality and the pH",
-    body: "A speciation operation takes the totals of the master species and either a given pH or the request to "
+    body: "A {@speciation|speciation} operation takes the totals of the master species and either a given pH or the request to "
       + "solve it (Speciate.cpp: \"pH 7.8;\" or \"pH solve;\").  With a given pH the activity of the hydrogen ion is "
       + "fixed and its mole balance is dropped, so the solution is neutral only through a strong acid or base that "
       + "no total declares, and the run reports the net charge the composition carries instead of forcing it to zero "
       + "(diagnostics chargeResidual, with chargeImposed = 0).  An imposed-pH diagram is a valid specification; it "
       + "describes a real solution once the amount of acid or base that holds the pH is named.  The witness of this "
-      + "chapter declares \"pH solve;\" on every operation: the hydrogen-ion molality joins the unknowns of the Newton "
-      + "iteration and the electroneutrality condition closes the system.  The totals are then those of a real "
+      + "chapter declares \"pH solve;\" on every operation: the hydrogen-ion molality joins the unknowns of the {@newton-method|Newton "
+      + "iteration} and the electroneutrality condition closes the system.  The totals are then those of a real "
       + "solution, the pH is the result, and the reported residual is the convergence residual of the charge balance "
       + "(chargeImposed = 1: the electroneutrality condition is imposed).",
     formula: String.raw`\sum_i z_i\,m_i = 0 \quad\longrightarrow\quad a_{\mathrm{H}} = 10^{-\mathrm{pH}}`,
@@ -208,7 +208,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
     title: "Temperature and ionic strength",
     body: "The diagram moves in two ways of different origin.  A change of temperature moves the constants: the records "
       + "of both steps carry the PHREEQC analytic expression, and the engine takes log K(T) as the value at 298.15 K "
-      + "plus the change of that expression between 298.15 K and T, with the constant-enthalpy van't Hoff relation as "
+      + "plus the change of that expression between 298.15 K and T, with the constant-enthalpy {@vant-hoff-equation|van't Hoff} relation as "
       + "the fallback for a record without an analytic form (SpeciationSolver.cpp, K(T) priority).  The textbook "
       + "relation with a constant enthalpy is therefore not the one evaluated for these two records, and the two "
       + "crossings move by different amounts.  A change of ionic strength leaves the constants unchanged and lowers "
