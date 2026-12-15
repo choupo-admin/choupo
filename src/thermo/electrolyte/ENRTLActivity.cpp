@@ -33,6 +33,7 @@ License
 
 #include "thermo/electrolyte/ENRTLActivity.H"
 
+#include "core/Advisory.H"
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/RecordResolver.H"
@@ -41,6 +42,7 @@ License
 
 #include <cmath>
 #include <iomanip>
+#include <iostream>
 #include <ostream>
 #include <sstream>
 #include <stdexcept>
@@ -377,6 +379,18 @@ ActivityResult ENRTLActivity::evaluate(const IonState& st, double T) const
     const ENRTLSolventState s = solventState(T, species);
     std::vector<double> lnG;
     K.lnGammaServed(T, n, s, lnG);
+    //  The refined ln gamma is defined on neutral compositions only; at a
+    //  speciation cold start (every master free, H+ 1e-7) the kernel serves the
+    //  Chen-Evans derivative of the same G as a seed (ENRTLMixedAqueous.H).
+    if (derivative_ == ENRTLDerivative::refinedBollas2008 && !K.servesRefined(n))
+    {
+        const std::string msg = name_ + ": refined eNRTL asked at a composition that is not"
+            " electroneutral (relative charge imbalance above 1e-3, a solver's cold start);"
+            " the Chen-Evans 1986 derivative of the same G served that call as a seed."
+            " The converged state is neutral and is served refined.";
+        if (AdvisoryLog::instance().add("model", "info", "eNRTL refined", msg))
+            std::cout << "  [advisory] " << msg << "\n";
+    }
     lastSpecies_ = species;
     lastLnGamma_ = lnG;
 
