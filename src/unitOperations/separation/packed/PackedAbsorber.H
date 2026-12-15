@@ -48,7 +48,16 @@ Description
     surface, then packed::solveSection.  Coefficients and pressures are frozen
     inside each Newton solve and refreshed by outer passes.
 
-    Assumptions announced in every run: isothermal at the mean of the two
+    `energy isothermal;` (the default) or `energy adiabatic;` (C715 S3b).
+    Adiabatic adds per cell the gas, liquid and interface temperatures and the
+    solvent transfer (the packed::solveSection thermal block), on the package's
+    H_stream_formation surface; the heat of absorption EMERGES from
+    W (Hbar^V - Hbar^L) at the interface and is never added as a source.  It
+    is refused with `limit dilute;`, a non-ideal activity model, missing film
+    heat-conductivity models, or no carrier gas.  Theory Guide
+    sec:packedAbsorberEnergy.
+
+    Assumptions announced in every run (isothermal): isothermal at the mean of the two
     inlet temperatures; the solvent and the carrier gas do not transfer;
     ideal-gas vapour; no chemical reaction; liquid-side solute mole fraction
     below 0.10; gas-side drift factor 1/(1 - ytilde) frozen per pass.
