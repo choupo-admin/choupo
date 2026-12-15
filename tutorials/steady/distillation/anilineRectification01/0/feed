@@ -1,0 +1,13 @@
+/*--- The dry aniline leaving anilineDewatering01_decanter (stream anilineDry of that case's
+     converged run: 132.3956 kmol/h at 455.22 K, 1 atm; aniline 0.997397, water 0.0025085,
+     nitrobenzene 9.448e-5 mole fraction), here let down to the column's 0.4 bar and brought
+     to 422 K (a declared state just below the 422.37 K bubble point at 0.4 bar: a plant takes this by
+     heat exchange with the products; no heat-exchange unit is modelled between the two cases). ---*/
+componentMolarFlows
+{
+    aniline       132.05097 kmol/h;
+    water         0.33212 kmol/h;
+    nitrobenzene  0.012509 kmol/h;
+}
+T               422 K;
+P               40000 Pa;
