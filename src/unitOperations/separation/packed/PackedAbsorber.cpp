@@ -172,8 +172,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             " the isothermal physical absorber transfers molecular solutes only.");
     if (reactive && !oper->found("kinetics"))
         throw std::runtime_error(who + "`interface reactiveFilm;` needs `kinetics { model"
-            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }`: the rate constant of CO2aq + OH- ->"
-            " HCO3- in the film (declared in the case until the kinetics record of slice E2).");
+            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }` (CO2aq + OH- -> HCO3-, declared in the"
+            " case) or `kinetics { record <name>; }` (a `kind filmKinetics;` record, e.g. Aboudheir2003-CO2-MEA).");
     if (!reactive && oper->found("kinetics"))
         throw std::runtime_error(who + "`kinetics { }` is read by `interface reactiveFilm;` only.");
     if (spec && oper->found("reaction"))
@@ -1008,6 +1008,14 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             throw std::runtime_error(who + "the column's transfer is not the film's: max |W_k + A_k J0_k| / max|W| = "
                 + std::to_string(rConsistency) + " (" + std::to_string(rClamped) + " cells at the secant's floor)"
                 " after " + std::to_string(bed.passes) + " outer passes.");
+        if (rfi->kinetics().termolecular())
+        {
+            int nx = 0;
+            for (int k = 0; k < M; ++k) if (rcell[k].extrapolated) ++nx;
+            kpis_["kinetics_extrapolatedCells"] = nx;
+            kpis_["kinetics_uncertainty_percent"] = rfi->kinetics().uncertaintyPercent(T0);
+            kpis_["D_amine_m2_s"] = rcell[M - 1].Damine;
+        }
         kpis_["filmSolves_total"] = static_cast<scalar>(rfi->filmSolves());
         kpis_["filmColdStarts"] = static_cast<scalar>(rfi->coldStarts());
         kpis_["speciations_bulk_total"] = static_cast<scalar>(rfi->speciations());
@@ -1245,11 +1253,32 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         {
             const std::string nm = thermo.comp(sol[0]).name();
             const auto& kin = rfi->kinetics();
+            if (kin.termolecular())
+            {
+                std::cout << "  INTERFACE reactiveFilm: each cell's bulk liquid at full equilibrium (pH solved); the liquid film solved"
+                          << " with CO2aq + 2 MEA -> MEACOO- + MEAH+ KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
+                          << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = (k_RNH2 c_MEA + k_H2O c_H2O) c_MEA c_CO2 (1 - Q_a/K),"
+                             " K the package set's own.  W = A_k J0 in BOTH phases (apparent flows).\n"
+                          << "  Held kinetic in the film: CO2aq and MEACOO-; the carbamate reversion MEACOO- + H2O -> MEA + HCO3- is FROZEN inside the film"
+                             " (a hypothesis), at equilibrium in the bulk.\n  NOT in the film: CO2 + OH- and CO2 + H2O (separate rates in the source, not in k_app).\n"
+                          << "  k: record " << kin.recordName << " (" << kin.source << "):\n     k_RNH2 = "
+                          << std::scientific << std::setprecision(3) << kin.aAmine << " exp(-" << std::fixed << std::setprecision(0) << kin.eAmine
+                          << "/T), k_H2O = " << std::scientific << std::setprecision(3) << kin.aWater << " exp(-" << std::fixed << std::setprecision(0)
+                          << kin.eWater << "/T) dm6/(mol2 s); stated uncertainty (AAD of k_app) "
+                          << std::setprecision(1) << kpis_["kinetics_uncertainty_percent"] << " % at the nearest tabulated T.\n"
+                          << kin.checkReport()
+                          << "  Data window " << std::setprecision(0) << kin.Tmin << "-" << kin.Tmax << " K: "
+                          << static_cast<int>(kpis_["kinetics_extrapolatedCells"]) << " of " << M << " cells EXTRAPOLATE the law.\n"
+                          << "  Diffusivity of MEA, MEAH+ and MEACOO-: the amine's, from the liquid door, " << std::scientific << std::setprecision(3)
+                          << kpis_["D_amine_m2_s"] << " m2/s at the inlet (no measured D of the two ions: ANNOUNCED, design 7.6.4).\n";
+            }
+            else
             std::cout << "  INTERFACE reactiveFilm: each cell's bulk liquid at full equilibrium (pH solved); the liquid film solved"
                       << " with CO2aq + OH- -> HCO3- KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
                       << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = k_f c_CO2 c_OH (1 - Q_a/K).  W = A_k J0 in BOTH phases (apparent flows).\n"
                       << "  k_f: " << kin.model << ", log10 k [m3/(kmol s)] = " << std::setprecision(3) << kin.A << " - " << std::setprecision(0) << kin.B
-                      << "/T + sum b_ion I_ion (declared in the case).\n"
+                      << "/T + sum b_ion I_ion (declared in the case).\n";
+            std::cout
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
                       << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
                       << std::scientific << std::setprecision(3) << kpis_["Da_b_min"] << ".\n"
