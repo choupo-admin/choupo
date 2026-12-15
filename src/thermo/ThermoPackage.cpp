@@ -409,6 +409,16 @@ scalar ThermoPackage::reactionEnthalpy(scalar T, const sVector& nApp) const
     //  Refusal 6 of the design: with no bridged component present the engine
     //  is not even asked (exactly 0, no speciation).
     if (!reactive_ || !reactive_->carriesBridgedComponent(nApp)) return 0.0;
+    //  C715 E4-0e: on a set-owned eNRTL the SAME solve returns the excess
+    //  enthalpy of its G* too; the package's liquid H carries both (the S
+    //  side is E4-0g: the entropy reads aqueousReactionHeat alone).
+    const auto q = reactive_->aqueousHeat(T, nApp);
+    return q.reaction + q.excess;
+}
+
+scalar ThermoPackage::aqueousReactionHeat(scalar T, const sVector& nApp) const
+{
+    if (!reactive_ || !reactive_->carriesBridgedComponent(nApp)) return 0.0;
     return reactive_->reactionEnthalpy(T, nApp);
 }
 
@@ -2878,7 +2888,7 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
     //  H_liquid_formation.  At equilibrium sum nu mu = 0 for every reaction,
     //  so G is that of the reference forms and S = (H - G)/T gains H_rx/T.
     //  The mixing term above still uses the APPARENT mole fractions (C612).
-    s += reactionEnthalpy(T, x) / T;
+    s += aqueousReactionHeat(T, x) / T;
     return s;
 }
 

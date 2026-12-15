@@ -730,8 +730,13 @@ public:
     //  electrolyte::ReactiveVLE::reactionEnthalpy.  It is PART of
     //  H_liquid_formation (and, over T, of S_liquid_formation); exposed so a
     //  unit can show it apart.  Exactly 0, with no speciation, off the
-    //  reactive package and when no bridged component is present.
+    //  reactive package and when no bridged component is present.  On a
+    //  set-owned eNRTL (C715 E4-0e) it also carries H^ex of the set's G*,
+    //  from the same solve (ReactiveVLE::aqueousHeat).
     scalar reactionEnthalpy(scalar T, const sVector& nApp) const;
+    //  C715 E4-0e: the reaction heat ALONE (no H^ex of a set-owned eNRTL):
+    //  the entropy's exact partner (S = (H - G)/T at sum nu mu = 0).
+    scalar aqueousReactionHeat(scalar T, const sVector& nApp) const;
 
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute
