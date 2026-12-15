@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 138,
+      "chapterCount": 139,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -207,6 +207,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "salt-mixing",
@@ -973,7 +979,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 33,
+      "chapterCount": 34,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1154,6 +1160,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "salt-mixing",
@@ -1612,7 +1624,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "bjerrum",
@@ -1643,6 +1655,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "salt-mixing",
@@ -1681,7 +1699,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "electrolyte-models",
@@ -1706,15 +1724,15 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        }
-      ],
-      "toWrite": [
+        },
         {
-          "id": "electrolyte-side-by-side",
-          "title": "Two models side by side",
-          "backlog": "C704 S4"
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4603,6 +4621,12 @@
     },
     {
       "id": "electrolyte-temperature",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-side-by-side",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []

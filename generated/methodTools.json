@@ -457,6 +457,7 @@
         "electrolyte-engineering",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
+        "electrolyte-side-by-side",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -898,6 +899,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ]
     },
@@ -1608,8 +1615,8 @@
       ]
     }
   ],
-  "liveTools": 138,
-  "registryTools": 138,
+  "liveTools": 139,
+  "registryTools": 139,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2108,6 +2115,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+    },
+    {
+      "id": "electrolyte-side-by-side",
+      "label": "Two electrolyte models side by side",
+      "blurb": "Two electrolyte models on one state: the disagreement as an error bar.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
     },
     {
       "id": "electrolyte-parameter-sets",

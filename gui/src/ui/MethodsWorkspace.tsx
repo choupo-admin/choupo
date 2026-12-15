@@ -353,6 +353,9 @@ const OverpressureTool = lazy(() =>
 const StackDispersionTool = lazy(() =>
   import("./methods/StackDispersionTool.js")
     .then((m) => ({ default: m.StackDispersionTool })));
+const ElectrolyteSideBySideTool = lazy(() =>
+  import("./methods/ElectrolyteSideBySideTool.js")
+    .then((m) => ({ default: m.ElectrolyteSideBySideTool })));
 const ElectrolyteTemperatureTool = lazy(() =>
   import("./methods/ElectrolyteTemperatureTool.js")
     .then((m) => ({ default: m.ElectrolyteTemperatureTool })));
@@ -755,6 +758,7 @@ export function MethodsWorkspace() {
               : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
               : tool === "electrolyte-parameter-sets" ? <ElectrolyteParameterSetsTool />
               : tool === "electrolyte-temperature" ? <ElectrolyteTemperatureTool />
+              : tool === "electrolyte-side-by-side" ? <ElectrolyteSideBySideTool />
               : tool === "batch-adsorption" ? <BatchAdsorptionTool />
               : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
               : tool === "chromatography" ? <ChromatographyTool />

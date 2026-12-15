@@ -1997,6 +1997,25 @@ the recorded native runs.  The limits are stated: three molalities per temperatu
 tree, the engine has no model above 100 to 150~\textdegree C (a third family is the usual choice there), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
 
+\subsection*{Two electrolyte models side by side \quad(\code{tool=electrolyte-side-by-side})}\label{sec:edu-electrolyte-side-by-side}
+The fifth chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: when no measurement exists at
+the state of interest, two activity models built from different data are run on that state and their difference is read as an error bar, a lower
+bound on the uncertainty of the answer and never an upper one.  The chapter shows five things.  The table the engine prints for
+\code{compareWith bromley;} on a \code{speciate} operation (the $\gamma_\pm$ of each family on the same speciated state, the difference
+$100(\gamma^{\mathrm{Bromley}}_\pm/\gamma^{\mathrm{Pitzer}}_\pm-1)$, the water activity of each, the warning at $25$\,\% and the temperature sentence): the
+three states of the published case \code{pitzer\_vs\_bromley\_side\_by\_side}, whose recorded rows equal the values on the page, and a state set by the reader
+(NaCl, CaCl$_2$ or MgCl$_2$).  A map of the difference over molality at three temperatures, from the same \code{ionActivity} grid that the temperature chapter
+draws against temperature, so that a value shown in both chapters has one origin.  What the disagreement is worth in a unit: the two published
+reverse-osmosis twins \code{membrane30\_ro\_ion\_basis\_\{pitzer,bromley\}}, read from their \code{expected} files and marked as recorded runs, where a
+difference of several per cent in the activity coefficient of the dominant pair moves the recovery of the vessel by less than a tenth of a percentage point,
+because the membrane reads the water activity.  Sodium sulfate to $6$\,mol/kg on three families, above its solubility, where every family returns a number and
+none can be right.  A selection table generated from the runs: for each salt and temperature, the largest molality of the grid up to which the two families
+stay within $5$\,\% and within $25$\,\% of each other.  Two open problems close the chapter, each on a state that appears nowhere else on the page, the worked
+solution apart from the statement; their numbers are held by a test against the recorded native runs.  The limits are stated: a difference between two models is
+not an error, since both can share a source; the comparison is printed only on Pitzer-HMW and only with Bromley values; calcium sulfate is not shown beside Bromley
+(backlog C710) and potassium chloride is left out (backlog C711); the unit is a recorded run.
+\declaredanchor{sec:electrolyte-side-by-side}
+
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
 The residue curve map of a three-component mixture, written as a handbook chapter with a live engine.
 Its opening paragraph is the chapter's summary: a residue curve is the path of the liquid left in the pot of a simple still on the composition triangle,
