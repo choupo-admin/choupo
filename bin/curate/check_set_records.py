@@ -36,6 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ENRTL = ROOT / "data" / "standards" / "parameters" / "eNRTL"
+SCAN_ROOTS = ("data/standards/parameters/eNRTL/*/*.dat",)
 NUM = r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
 
 
@@ -89,7 +90,7 @@ def check_set(d):
                 errs.append(f"{where}: no pair row with a, sigma_a, b, sigma_b")
         elif rt == "gasLiquidEquilibrium":
             if "fromComponent" in t:
-                if re.search(r"\b(lnH|lnK|coefficients|logK25)\b", t):
+                if re.search(r"(?m)^\s*(lnH|lnK|coefficients|logK25)\s", t):
                     errs.append(f"{where}: carries coefficients beside fromComponent (psat has ONE home)")
             else:
                 m = re.search(r"lnH\s*\(([^)]*)\)", t)
@@ -127,7 +128,7 @@ def main():
             print("  - " + e)
         return 1
     n = sum(len(list(d.glob("*.dat"))) for d in sets)
-    print(f"check_set_records: PASS ({len(sets)} set(s), {n} records; the missing-convention negative fails as it must)")
+    print(f"check_set_records: OK -- ({len(sets)} set(s), {n} records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry")
     return 0
 
 

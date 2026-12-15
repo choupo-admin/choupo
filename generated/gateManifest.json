@@ -2160,6 +2160,11 @@
       "exit": 0,
       "claim": "check_concept_links: OK -- generated/conceptLinks.json equals a fresh derivation of the lessons, docs/ai/edutools-concepts.md equals its render, docs/ai/edutools.md points at it (NOT checked: that a mention is linked, which gui/tests/conceptLinks.test.ts holds)",
       "seconds": 14.8
+    },
+    "check_set_records": {
+      "exit": 0,
+      "claim": "check_set_records: OK -- (1 set(s), 9 records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry",
+      "seconds": 0.0
     }
   }
 }
