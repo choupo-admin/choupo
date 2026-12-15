@@ -1202,6 +1202,15 @@ std::vector<std::string> SpeciationSolver::setSolventComponents(const std::strin
     return Dictionary::fromFile(sp.string())->lookupWordList("solvents");
 }
 
+std::string SpeciationSolver::formulaOfSpecies(const std::string& species)
+{
+    if (species == "H") return "H+";
+    if (species == "H2O") return "H2O";
+    DictPtr r = rawSpeciesRecord(species);
+    if (!r || !r->found("formula")) return "";
+    return r->lookupWord("formula");
+}
+
 double SpeciationSolver::oxygenOfSpecies(const std::string& species)
 {
     return oxygenOf(species);
