@@ -133,6 +133,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     const auto& D = in.D;
     const auto& Bf = in.Bf;
     const auto& EmvMesh = in.EmvMesh;
+    const auto& EmvStage = in.EmvStage;
     const auto& kaTmin = in.kaTmin;
     const auto& kaTmax = in.kaTmax;
     const auto& mCatPerStage = in.mCatPerStage;
@@ -194,13 +195,30 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     if (!pv.allOk) announceUnconvergedVapour(dict->name());
     const std::vector<sVector>& Keq = pv.Keq;      // THE EQUILIBRIUM K (what the key choice reads)
     const std::vector<sVector>& yPub = pv.y;       // the vapour the trays send up, as published
+    //  C734 S2: E_MV per tray.  The trays the map covers are stages jTop..N-1 (1-based);
+    //  a vector equal on all of them is published as today's one number, word for word.
+    const std::size_t trayFirst = partialCond ? 1 : 0;      // 0-based first tray of the map
+    bool EmvUniform = true;
+    scalar EmvMax = 0.0;                                     // read only when not uniform
+    for (std::size_t j = trayFirst; j + 1 < N && j < EmvStage.size(); ++j)
+    {
+        EmvUniform = EmvUniform && EmvStage[j] == EmvMesh;
+        EmvMax = std::max(EmvMax, EmvStage[j]);
+    }
     if (murphreeMesh)
     {
         if (verbosity >= 1)
         {
             const std::size_t jTop = partialCond ? 2 : 1;
-            std::cout << "  [column] Murphree vapour efficiency E_MV = " << EmvMesh
-                      << " in the MESH rows: y_j = y_{j+1} + E_MV (K_j x_j - y_{j+1})"
+            std::cout << "  [column] Murphree vapour efficiency E_MV = ";
+            if (EmvUniform) std::cout << EmvMesh;
+            else
+            {
+                std::cout << "per tray (stage:E)";
+                for (std::size_t j = trayFirst; j + 1 < N; ++j)
+                    std::cout << (j == trayFirst ? " " : ", ") << (j + 1) << ":" << EmvStage[j];
+            }
+            std::cout << " in the MESH rows: y_j = y_{j+1} + E_MV (K_j x_j - y_{j+1})"
                          " on stages " << jTop << " to " << (N - 1) << " (REAL trays,"
                          " counted from the top); the reboiler (stage " << N << ")"
                       << (partialCond ? " and the partial condenser (stage 1) are"
@@ -212,7 +230,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                              " vapour in equilibrium with BOTH liquids (equal activities,"
                              " K^I x^I = K^II x^II); the overall liquid has no K of its"
                              " own and is not used (a modelling choice).\n";
-            announceMurphreeAboveOne(EmvMesh, verbosity);
+            announceMurphreeAboveOne(EmvUniform ? EmvMesh : EmvMax, verbosity);
         }
     }
     sVector xD(n);
@@ -474,7 +492,8 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     }
 
     kpis_.clear();
-    if (murphreeMesh) kpis_["murphreeEfficiency"] = EmvMesh;
+    //  one number when the trays share it; a profile is not one number (C734 S2)
+    if (murphreeMesh && EmvUniform) kpis_["murphreeEfficiency"] = EmvMesh;
     for (const auto& pf : feedQualityPublished)
     {
         kpis_["feed_" + pf.first + "_q"]          = pf.second.q;

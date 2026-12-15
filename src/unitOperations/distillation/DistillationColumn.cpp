@@ -828,6 +828,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     refuseDeclaredColumnKeys(dict, thermo, spec);
     const bool&        fullMeshWord = spec.fullMeshWord;
     const scalar&      EmvMesh = spec.EmvMesh;
+    //  C734 S2: one E per stage (today every entry EmvMesh); read by reference by the map,
+    //  the chain-rule Jacobians and the publication, written only between Newtons.
+    const sVector&     EmvStage = spec.EmvStage;
     const bool&        murphreeMesh = spec.murphreeMesh;
     const bool&        multiFeed = spec.multiFeed;
     const DictPtr&     feedDict = spec.feedDict;
@@ -865,14 +868,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const sVector&     z = spec.z;
     const std::size_t& nDraws = spec.nDraws;
 
-    auto applyMurphree = [EmvMesh, murphreeTopIsDevice](std::vector<sVector>& y)
+    auto applyMurphree = [&EmvStage, murphreeTopIsDevice](std::vector<sVector>& y)
     {
-        const std::size_t Ns = y.size();
-        const std::size_t jTop = murphreeTopIsDevice ? 1 : 0;
-        if (Ns < 2) return;
-        for (std::size_t j = Ns - 1; j-- > jTop; )
-            for (std::size_t i = 0; i < y[j].size(); ++i)
-                y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);
+        //  the one map (ColumnMurphreeJacobian.cpp, applyMap), tray by tray
+        columnMurphree::applyMap(y, EmvStage, murphreeTopIsDevice ? 1 : 0);
     };
 
     //  THE ONE ENTHALPY SURFACE of this column (C169): the CMO q below, the
@@ -1898,7 +1897,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     {
         murphreeJacobianRan = "the chain-rule Jacobian (Murphree map in closed form, C603 S3)";
         murphreeChain.N = N;  murphreeChain.bs = nv;  murphreeChain.n = n;
-        murphreeChain.E = EmvMesh;  murphreeChain.jTop = murphreeTopIsDevice ? 1 : 0;
+        murphreeChain.E = EmvStage;  murphreeChain.jTop = murphreeTopIsDevice ? 1 : 0;
         murphreeChain.yStarStage = [&](const sVector& uu, std::size_t k)
         { return columnResidual::stageVapourStar(ev, uu, k); };
         murphreeChain.rowsGivenY = [&](const sVector& uu, const std::vector<sVector>& yy)
@@ -1907,6 +1906,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             murphreeChain.h0 = opts.fdStep;  murphreeChain.typX = &opts.typX;
             murphreeChain.lower = &opts.lower;  murphreeChain.upper = &opts.upper;
+            murphreeChain.E = EmvStage;     // the vector as it stands for this Newton
             columnMurphree::jacobian(murphreeChain, uu, J, murphreeSweeps);
         };
     }
@@ -3698,7 +3698,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (murphreeChainFOn)
         {
             murphreeChainF.N = N;  murphreeChainF.bs = mv;  murphreeChainF.n = n;
-            murphreeChainF.E = EmvMesh;  murphreeChainF.jTop = murphreeTopIsDevice ? 1 : 0;
+            murphreeChainF.E = EmvStage;  murphreeChainF.jTop = murphreeTopIsDevice ? 1 : 0;
             murphreeChainF.yStarStage = [&](const sVector& ww, std::size_t k)
             { return columnResidual::stageVapourStarFull(fullEv, ww, k); };
             murphreeChainF.rowsGivenY = [&](const sVector& ww, const std::vector<sVector>& yy)
@@ -3707,6 +3707,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             {
                 murphreeChainF.h0 = optsF.fdStep;  murphreeChainF.typX = &optsF.typX;
                 murphreeChainF.lower = &optsF.lower;  murphreeChainF.upper = &optsF.upper;
+                murphreeChainF.E = EmvStage;    // the vector as it stands for this Newton
                 columnMurphree::jacobian(murphreeChainF, ww, J, murphreeSweepsF);
                 static std::atomic<int> auditedF{0};
                 if (std::getenv("CHOUPO_MURPHREE_AUDIT") && auditedF.fetch_add(1) == 0)
@@ -3997,7 +3998,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 //  (ThermoPackage.cpp:1912), so a negative entry here is a kink the energy rows sit on.
                 std::vector<sVector> ysol(N);
                 for (std::size_t k = 0; k < N; ++k) ysol[k] = columnResidual::stageVapourStarFull(fullEv, resF.x, k);
-                columnMurphree::applyMap(ysol, EmvMesh, murphreeTopIsDevice ? 1 : 0);
+                columnMurphree::applyMap(ysol, EmvStage, murphreeTopIsDevice ? 1 : 0);
                 scalar ymin = std::numeric_limits<scalar>::infinity();
                 std::size_t jmin = 0, imin = 0;
                 for (std::size_t k = 0; k < N; ++k)
@@ -4152,7 +4153,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the duties and their closures, the per-tray chemistry, the hydraulics) lives in ColumnPublish.cpp.
     const columnPublish::In pubIn{
         n, N, NF, nDraws, nRx,
-        P, R, D, Bf, EmvMesh, kaTmin, kaTmax, mCatPerStage, bannerResid, splitIsoMax, splitLeverMax, splitBetaMin, splitBetaMax,
+        P, R, D, Bf, EmvMesh, EmvStage, kaTmin, kaTmax, mCatPerStage, bannerResid, splitIsoMax, splitLeverMax, splitBetaMin, splitBetaMax,
         murphreeMesh, partialCond, decant, fullMeshWord, reactive, kinetic, adsorption, kineticExpr, splitRan, bannerFull, evidenceFrozen,
         bannerIters, retryHistoryMark, splitIters,
         condenser, kaForm,

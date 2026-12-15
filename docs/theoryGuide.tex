@@ -31339,7 +31339,7 @@ golden and fails if either part of that statement breaks.
 \paragraph{The condenser duty, split into two parts.}  The condenser removes
 two kinds of heat: it condenses the vapour to a saturated liquid, and it cools
 that liquid down to $T_R$.  The run publishes the two separately, each
-computed from its own terms (\file{ColumnPublish.cpp:614-617}):
+computed from its own terms (\file{ColumnPublish.cpp:633-636}):
 \begin{align}
   Q_{c,\text{cond}} &= -V_1\,\bigl[h_V(\yv_D, T_1) - h_L(\yv_D, T_{\text{bub}})\bigr],\\
   Q_{c,\text{sub}}  &= -(R+1)\,D\,\bigl[h_L(\yv_D, T_{\text{bub}}) - h_L(\yv_D, T_R)\bigr],
@@ -31383,7 +31383,7 @@ starts from the CMO at the external $R$.
 
 \paragraph{What is refused, and why.}  Each by name, with the reason in the
 message (\file{ColumnSpec.cpp:165-189}, \file{:529-532};
-\file{ColumnPublish.cpp:355-371}):
+\file{ColumnPublish.cpp:373-389}):
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
   \item \code{model simultaneous;} --- the CMO rows have no stage energy
         balance to carry $T_R$; the message names \code{fullMESH} and
@@ -45638,6 +45638,29 @@ and each factor is sparse or known in closed form:
         $k \ge l$, $(1-E)^{N-l}$ for the reboiler $k = N$, and $0$ for $k < l$
         (a tray's vapour never reads the trays above it).
 \end{itemize}
+
+\paragraph{One efficiency per tray.}  The map and its derivative take one
+efficiency per tray, $\yv_j = E_j\,\yv^*_j + (1-E_j)\,\yv_{j+1}$, and then
+\begin{equation}
+  M_{lk} \;=\; c(l,k) \;=\; \Bigl[\,\prod_{m=l}^{k-1} (1-E_m)\Bigr]\,E_k,
+  \qquad k \ge l,
+  \label{eq:murphree-chain-ctray}
+\end{equation}
+with $E_k$ read as 1 on the reboiler (and on a stage above the first tray
+the map covers, which keeps $\yv = \yv^*$).  A tray with $E_m = 1$ makes every
+product through it zero: the trays above it no longer read the stages below
+it.  The code accumulates the bracket \emph{incrementally}, one factor
+$(1-E_{k-1})$ per step of the loop over $k$, starting from 1 at $k = l$
+(\file{ColumnMurphreeJacobian.cpp}, step 5).  With every $E_m$ equal this is
+the same left-to-right product, in the same order, as the powers
+$(1-E)^{k-l}$ of a single declared $E$, so a column that declares one
+\code{murphreeEfficiency} gives the same doubles as before; a product formed
+as a ratio of prefix products, or tabulated in another order, would not.
+\file{test/murphree\_jacobian\_check.cpp} case (5) holds the chain rule to
+the dense differences at a profile with an $E = 1$ tray mid-column, trays
+above 1 and a jump between neighbours (agreement $8\times10^{-9}$ of the
+row on three components; an index slip of one tray in the product gives
+0.5).  The run publishes the profile tray by tray when its entries differ.
 The product is exact in structure: no entry of the dense Jacobian is dropped;
 the two differ by difference error only.  With $E = 1.191$, $1 - E = -0.191$:
 $M_{l,l+1} = 1.191 \times (-0.191) = -0.2275$, and each further tray down
@@ -45645,8 +45668,8 @@ multiplies by $-0.191$, so ten trays down the weight is $7.7\times10^{-8}$,
 alternating in sign.  Implemented in \file{ColumnMurphreeJacobian.cpp}
 (steps 1--5), used by the CMO and the full MESH when the column has a
 Murphree efficiency and no decanter, reflux shares, reaction or
-\code{jacobian fd;} (\file{DistillationColumn.cpp:1892-1893},
-\file{:3685-3686}); announced.
+\code{jacobian fd;} (\file{DistillationColumn.cpp:1894-1895},
+\file{:3692-3693}); announced.
 
 \paragraph{A kink at $y = 0$, and how it is handled.}  The vapour's ideal-gas
 enthalpy is $\sum_i y_i\,h_i^{\text{ig}}(T)$ summed over $y_i > 0$ only (an
@@ -45683,7 +45706,7 @@ that opens in seconds and one that does not.
 the map can give a trace component a vapour fraction just below zero:
 $y_{j,i} < 0$ exactly when $y^*_{j,i} < (1 - 1/E)\,y_{j+1,i}$.  The run
 prints the smallest $y_{j,i}$ of the converged answer (\code{[solver] Murphree
-trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3981-3998}).
+trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3993-4010}).
 Column14: $+9.0\times10^{-25}$ (i-pentane, stage~1); the same column fed a
 saturated liquid at the column pressure: $-7.3\times10^{-17}$ (n-pentane,
 stage~10), round-off below the Newton's tolerance of $10^{-9}$.  A clamp would

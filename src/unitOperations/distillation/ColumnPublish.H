@@ -87,6 +87,7 @@ struct In
     const scalar& D;
     const scalar& Bf;
     const scalar& EmvMesh;
+    const sVector& EmvStage;      // C734 S2: E_MV per stage (size N)
     const scalar& kaTmin;
     const scalar& kaTmax;
     const scalar& mCatPerStage;
