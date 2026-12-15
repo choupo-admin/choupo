@@ -142,6 +142,8 @@ Description
 
 #include "core/Identifiers.H"
 #include <array>
+#include <limits>
+#include <functional>
 #include <map>
 #include <memory>
 #include <set>
@@ -211,6 +213,11 @@ struct GasEntry
     DatumMark   dHmark;                               // its provenance (ES-01)
     KTcorrection kt;                                  // analytic K(T) (optional)
     std::string source;
+    //  C715 E4-0d: a set's gas entry whose K is 1/psat of a COMPONENT at run
+    //  time (`fromComponent monoethanolamine;`, the set's symmetric solvent:
+    //  a = p/psat).  logK25/kt are NOT set; the reactive flash evaluates the
+    //  component's own law (one home of psat).  Empty: an ordinary record.
+    std::string fromComponent;
     // Optional VAPOUR DIMERISATION of the gas (carboxylic acids):
     //   2 A(g) = A2(g),   K_dim = p_dim / p_mono^2   [atm^-1]
     // read from the record's `vapourDimerisation { logK25; dH; source; }`.
@@ -369,6 +376,13 @@ struct SpeciationInput
     //  must outlive the call.  Ignored with solids, an exchanger or an
     //  atmosphere, and when it does not carry every master of this state.
     const SpeciationResult* seed = nullptr;
+    //  C715 E4-0d: moles of OXYGEN in the APPARENT material per kg of
+    //  apparent water (water's own 1000/M_w included).  Read only when the
+    //  activity model wants TRUE water (a set-owned eNRTL): r_w comes from
+    //  n_w,true = apparentOxygen - sum_j m_j O_j over the non-water species,
+    //  O_j from each species record's formula.  NaN: not given (refused
+    //  by such a model, ignored by every other).
+    double apparentOxygen = std::numeric_limits<double>::quiet_NaN();
 };
 
 struct SpeciesRow
@@ -386,6 +400,7 @@ struct SpeciationResult
     std::vector<SpeciesRow>       rows;     // masters + H + OH + complexes
     double                        I  = 0.0; // ionic strength [mol/kg]
     double                        aw = 1.0; // water activity (phi = 1 approx.)
+    double                        waterRatio = 1.0; // r_w = n_w,true/n_w,app (true-water models; else 1)
     double                        A  = 0.51;// Davies A at the run T
     double                        pH = 7.0; // echoed (given) or SOLVED (electroneutrality)
     //  WHICH pH.  A pH is -log10(gamma_H * m_H), so it is only defined once
@@ -496,7 +511,19 @@ public:
     // `activityModel` selects the aqueous per-ion gamma model (AqueousActivity);
     // it defaults to "davies" (the only builtin in S1) and refuses an unknown
     // name listing the available ones.  Pitzer joins the registry in slice S2.
-    explicit SpeciationSolver(const std::string& activityModel = "davies");
+    //  C715 E4-0d: `set` names a SET-OWNED model's parameter set; the model is
+    //  then built from the key `<activityModel>/<set>` and the network is the
+    //  set's own records plus the tree records its set.dat admits by stem
+    //  (`admitsTreeRecords`).  Refusals, one home: R-A1 eNRTL with no set;
+    //  R-A7 a set with another model's word; R-A2 a hybrid record; R-A3 a
+    //  record without the set's `convention` (and the tree loader refuses an
+    //  Austgen1989-x record).  Empty set: today's path, byte-identical.
+    explicit SpeciationSolver(const std::string& activityModel = "davies",
+                              const std::string& set = "");
+    const std::string& set() const { return set_; }
+    //  Forwarded to the activity model (liquidProperty::evaluate's density of
+    //  a pure solvent, kg/m3, as a function of T in K).
+    void setSolventDensity(const std::string& solvent, std::function<double(double)> rho);
 
     ~SpeciationSolver();
 
@@ -624,6 +651,7 @@ private:
     mutable std::set<std::set<std::string>> pitzerVerified_;
     std::shared_ptr<AqueousActivity> activity_;  // per-ion aqueous gamma model
     std::string                     activityName_;  // its registered name (announce)
+    std::string                     set_;           // C715 E4-0d: set-owned network ("" = tree)
 };
 
 } // namespace electrolyte
