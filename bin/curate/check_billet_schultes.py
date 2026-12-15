@@ -63,10 +63,12 @@ RECORDS = {"PallRing-metal-50", "PallRing-metal-25", "PallRing-plastic-50", "Pal
            "Raschig-ceramic-25", "Hiflow-metal-25", "Hiflow-metal-50", "NORPAC-plastic-35",
            "NORPAC-plastic-50", "PallRing-metal-35", "PallRing-plastic-35",
            "RaschigSuperRing-metal-No1", "RaschigSuperRing-metal-No2",
-           "RaschigSuperRing-metal-No0.3", "RaschigSuperRing-metal-No0.5"}
+           "RaschigSuperRing-metal-No0.3", "RaschigSuperRing-metal-No0.5",
+           "Berl-ceramic-13"}   # Berl: Table 2a prints no C_S, C_Fl, C_P0 (refused by name, arm 4)
 STRUCTURED = {"MontzB1-200", "MontzB2-300"}        # carry the six constants (Table 2b)
 ONDA = {"PallRing-metal-25": (0.025, 0.075), "PallRing-metal-50": (0.050, 0.075),
-        "Raschig-ceramic-25": (0.025, 0.061)}     # records that also carry an Onda block
+        "Raschig-ceramic-25": (0.025, 0.061),
+        "Berl-ceramic-13": (0.0127, 0.061)}     # records that also carry an Onda block
 
 
 def law_arm(failures, notes):
@@ -202,6 +204,8 @@ def case_arm(failures, notes):
 
     probe("structured_record", lambda c: e(c, "record            PallRing-metal-25;", "record            MontzB1-250;"),
           ["lacks", "BilletSchultes", "CS", "CV"])
+    probe("berl_without_hydraulics", lambda c: e(c, "record            PallRing-metal-25;", "record            Berl-ceramic-13;"),
+          ["lacks", "BilletSchultes", "CS", "CFl", "CP0"])
     probe("rbf_on_random", lambda c: e(c, "model             BilletSchultes;", "model             RochaBravoFair;"),
           ["RANDOM packing", "PallRing-metal-25", "BilletSchultes"])
 
@@ -229,7 +233,7 @@ def case_arm(failures, notes):
                             + " | ".join(out.strip().splitlines()[-2:])[:300])
         elif "outside the paper's range" not in out or "u_L" not in out:
             failures.append("(4) a liquid load below Table 1 was not announced")
-    notes.append("6 refusals by name and the window announced")
+    notes.append("7 refusals by name and the window announced")
 
 
 def main():
