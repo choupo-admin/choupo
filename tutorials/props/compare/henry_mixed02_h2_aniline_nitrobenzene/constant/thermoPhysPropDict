@@ -14,6 +14,18 @@
   activity record exists in the catalogue (design sec. 4.2).  With g^E = 0
   the rule is the log-linear mean ln H_mix = x'_AN ln H_AN + x'_NB ln H_NB,
   and the case prints it as such.
+  WHAT THE CASE SHOWS (313.15 K, H2 at infinite dilution).  H_NB 897.07 MPa and
+  H_AN 1095.72 MPa (the two records); H_mix at x'_AN 0.2713 / 0.5276 / 0.7701 =
+  947.09 / 996.92 / 1046.48 MPa.  Srebniak et al. 2017 Fig. 9, read from the
+  figure at 25/50/75 vol % (bin/curate/convert_srebniak2017_fig9.py):
+  866.94 / 877.19 / 847.98 MPa, so the model is +9.2 / +13.7 / +23.4 % ABOVE it.
+  THIS COMPARISON CANNOT DISCRIMINATE MIXING RULES: the paper's mixtures lie
+  BELOW both of its own pure constants and fall as aniline is added, while its
+  pure correlations give H_AN > H_NB; no mean of the two constants, log-linear
+  or otherwise, can sit below both.  It is a comparison, not an anchor.  The
+  independent anchor of the family (Radhakrishnan et al. 1983) is NOT in hand.
+  The liquids are NOT certifiable (the decorator over the activity surface has
+  no interval enclosure); the run announces it.
 \*---------------------------------------------------------------------------*/
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;
