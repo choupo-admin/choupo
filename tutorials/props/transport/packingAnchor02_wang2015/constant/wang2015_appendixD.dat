@@ -1,15 +1,15 @@
-# Wang, C. (2015) "Mass transfer coefficients and effective area of packing", PhD dissertation,
-# The University of Texas at Austin (supervisor G. T. Rochelle), Appendix D, MEASURED data, point by point,
-# transcribed from `pdftotext -layout` of the thesis and checked against the page images (printed pages
-# 150, 151, 155, 158 read on the image; the rest by the text layer, whose rows agree with the images read).
-# Packing codes as printed: MP250Y = Sulzer Mellapak 250Y; RSR#0.3 / #0.5 / #0.7 = Raschig Super-Ring.
-# Geometry (Wang Table 5.1 p. 62, Table 5.2): MP250Y a_p 250 m2/m3, 45 deg, channel base B 0.03016 m, crimp height h 0.0111 m;
-# RSR#0.3 15 mm 96 % 315 m2/m3; RSR#0.5 20 mm 97 % 250; RSR#0.7 25 mm 98 % 180.
-# One line per measured point:  <table> <packing> <printed page> <packed height m> <the table's columns, as printed>
-# D1 (Table D.1, effective area, CO2 into 0.1 kmol/m3 NaOH):  L[m3/m2h] uG[m/s] Tcorr[C] kOH[x1e-3 m3/kmol s] DCO2[x1e-9 m2/s] HCO2[x1e-5 m3 Pa/kmol] [OH-][kmol/m3] CO2in[ppm] CO2out[ppm] af[=a_e/a_p]
-# D2 (Table D.2, k_L, toluene stripped from water by air):    L uG Twater[C] Tol_in[ppm] Tol_out[ppm] NTU HTU[m] a_e[m2/m3] kL[x1e-5 m/s]
-# D3 (Table D.3, k_G, SO2 from air into 0.1 kmol/m3 NaOH):    L uG Tair[C] SO2in[ppm] SO2out[ppb] NTU HTU[x1e-1 m] a_e[m2/m3] kG[x1e-2 m/s]
-# Note: the point D1 MP250Y 36.7 m/h, 2.31 m/s prints Tcorr 25.0 C (its neighbours 12 C) with a kOH and D_CO2 consistent with 25 C: kept as printed.
+// Wang, C. (2015) "Mass transfer coefficients and effective area of packing", PhD dissertation,
+// The University of Texas at Austin (supervisor G. T. Rochelle), Appendix D, MEASURED data, point by point,
+// transcribed from `pdftotext -layout` of the thesis and checked against the page images (printed pages
+// 150, 151, 155, 158 read on the image; the rest by the text layer, whose rows agree with the images read).
+// Packing codes as printed: MP250Y = Sulzer Mellapak 250Y; RSR#0.3 / #0.5 / #0.7 = Raschig Super-Ring.
+// Geometry (Wang Table 5.1 p. 62, Table 5.2): MP250Y a_p 250 m2/m3, 45 deg, channel base B 0.03016 m, crimp height h 0.0111 m;
+// RSR#0.3 15 mm 96 % 315 m2/m3; RSR#0.5 20 mm 97 % 250; RSR#0.7 25 mm 98 % 180.
+// One line per measured point:  <table> <packing> <printed page> <packed height m> <the table's columns, as printed>
+// D1 (Table D.1, effective area, CO2 into 0.1 kmol/m3 NaOH):  L[m3/m2h] uG[m/s] Tcorr[C] kOH[x1e-3 m3/kmol s] DCO2[x1e-9 m2/s] HCO2[x1e-5 m3 Pa/kmol] [OH-][kmol/m3] CO2in[ppm] CO2out[ppm] af[=a_e/a_p]
+// D2 (Table D.2, k_L, toluene stripped from water by air):    L uG Twater[C] Tol_in[ppm] Tol_out[ppm] NTU HTU[m] a_e[m2/m3] kL[x1e-5 m/s]
+// D3 (Table D.3, k_G, SO2 from air into 0.1 kmol/m3 NaOH):    L uG Tair[C] SO2in[ppm] SO2out[ppb] NTU HTU[x1e-1 m] a_e[m2/m3] kG[x1e-2 m/s]
+// Note: the point D1 MP250Y 36.7 m/h, 2.31 m/s prints Tcorr 25.0 C (its neighbours 12 C) with a kOH and D_CO2 consistent with 25 C: kept as printed.
 D1 RSR#0.5 147 2.79 6.1 0.59 18.7 5.71 1.75 25.6 0.11 404 191 0.61
 D1 RSR#0.5 147 2.79 12.2 0.59 18.6 5.67 1.74 25.5 0.11 404 160 0.76
 D1 RSR#0.5 147 2.79 24.5 0.59 18.9 5.8 1.76 25.7 0.11 404 142 0.85
