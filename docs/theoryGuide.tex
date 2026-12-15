@@ -46622,6 +46622,48 @@ interior bulge: the liquid is the larger heat capacity).  These are identities a
 no measured temperature profile of a packed absorber is in, and the packing constants are in-sample.
 Gate \code{check\_packed\_section}.
 
+\subsubsection{The packed absorber with a speciated bulk liquid (\code{interface speciatedBulk;})}\label{sec:speciatedFilm}
+By default the film law reads the package's Henry surface for a molecular solute.  A volatile that reacts in
+the liquid (NH$_3$ + H$_2$O $\rightleftharpoons$ NH$_4^+$ + OH$^-$) is held in the bulk partly as ions, which
+the gas does not see.  \code{interface speciatedBulk; solutes ( NH3 );} speciates the bulk liquid of every cell
+on the package's reactive network (pH solved, Davies activity coefficients) and puts the \emph{free}
+species at the interface:
+\begin{align}
+p^* &= 101325\,\frac{a_{\mathrm{free}}}{K_v(T)}, \qquad a_{\mathrm{free}}=\gamma_{\mathrm{free}}\,m_{\mathrm{free}}=K_v\,p^*/101325, \tag{1}\\
+H_c &= \frac{\partial p^*}{\partial m_{\mathrm{free}}} = 101325\,\frac{\gamma_{\mathrm{free}}}{K_v}\ \ [\mathrm{Pa\,kg/mol}], \tag{2}\\
+N &= \frac{p^*-p}{R T_G/k_G + H_c/(k_L\,\rho_w)}\ \ [\mathrm{mol/(m^2\,s)}], \tag{3}
+\end{align}
+with $K_v(T)$ the volatile's record ($a=K\,p$ in atm) and $\rho_w$ the kg of water per m$^3$ of liquid.  The
+section kernel (Sec.~\ref{sec:packedAbsorber}) keeps its linear row $W=A\,K_y(m\bar x-\bar y)$, $1/K_y=1/(k_y\,\text{drift})+m/k_x$; the
+interface model supplies the two numbers that put (1)--(3) in that form at the cell's bulk state:
+\begin{equation}
+m_{\mathrm{eff}}=\frac{p^*}{P\,\bar x},\qquad k_{x,\mathrm{eff}}=\frac{m_{\mathrm{eff}}\,P\,k_L\,\rho_w}{H_c},\tag{4}
+\end{equation}
+a secant at the apparent mole fraction $\bar x$, so $m_{\mathrm{eff}}/k_{x,\mathrm{eff}}=H_c/(P k_L\rho_w)$ is the
+liquid-film resistance of (3).  Both are frozen inside each Newton solve and refreshed by the outer passes (one
+speciation per cell per pass), which iterate the secant to a fixed point; the gas-side drift factor
+$1/(1-\tilde y)$ is frozen per pass as in the molecular unit.
+
+\emph{Enhancement.}  The film is physical, $E=1$, on the free species.  A liquid that reacts in the film has
+$E\ge1$, so the recovery is a \emph{lower bound}; the run states it.
+
+\emph{Validity.}  Isothermal; one volatile; ideal-gas vapour; the activity model inside its declared domain in
+every cell, Davies $I<0.5$~mol/kg.  The check reads the solver's own \code{activityBeyondDomain}, not a number
+typed in the unit; beyond it the unit refuses by name and directs the case to \code{ionic pitzerHMW}.  The
+element (N, H, O) and charge closure of every cell's speciation is checked, and the unit refuses above $10^{-8}$.
+
+\emph{Refusals, by name}: a package that is not reactive; a solute that is not a declared volatile; an
+\code{interface} word other than \code{molecularHenry} or \code{speciatedBulk}; an ionic strength beyond the
+domain; \code{energy adiabatic;} with it.
+
+\emph{Evidence.}  Case \code{packedAbsorber04\_NH3\_water\_speciated} (5~mol\,\% NH$_3$ in N$_2$, 120~kmol/h
+water, 4~m of 50~mm Pall rings, 1.3~bar, 298.15~K): recovery 99.9979\,\% against 99.9808\,\% on the molecular
+interface (same bed), $y_{\mathrm{out}}=1.12\times10^{-6}$ against $1.01\times10^{-5}$, $N_{OG}$ 12.98 against
+10.83, $H_{OG}$ 0.308 against 0.369~m; free fraction of the dissolved NH$_3$ 0.199 at the top to 0.995 at the
+bottom; maximum $I=4.06\times10^{-3}$~mol/kg; per-cell closure N $1.9\times10^{-13}$, H $3.7\times10^{-10}$,
+charge $2.1\times10^{-14}$.  Refusal case \code{packedAbsorber94\_refusal\_davies\_ionic\_strength} (HCl wash,
+$I=0.93$).  These are closures and what the engine prints; no measured profile is in and the packing constants are in-sample.
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,

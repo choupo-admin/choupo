@@ -619,6 +619,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "hydrocyclone.operation.partition.model:tabulated":        { guide: "theory", dest: "sec:partition-tab" },
   //  The packed absorber's `energy adiabatic;` (C715 S3b).
   "packedAbsorber.operation.energy:adiabatic": { guide: "theory", dest: "sec:packedAbsorberEnergy" },
+  //  The packed absorber with a speciated bulk liquid (C715 E0b-1).
+  "packedAbsorber.operation.interface:speciatedBulk": { guide: "theory", dest: "sec:speciatedFilm" },
   //  The packed absorber on a structured packing and the aqueous laws (C715 S4f).
   "packedAbsorber.operation.packing.effectiveArea:Tsai":     { guide: "theory", dest: "sec:packing-tsai" },
   "packedAbsorber.operation.packing.filmCoefficients:Wang":  { guide: "theory", dest: "sec:packing-wang-films" },
