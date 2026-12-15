@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2074,
+  "cases": 2080,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -23682,6 +23682,33 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/plant/aniline01_gas_phase": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "decanter",
+    "distillationColumn",
+    "flash",
+    "heater",
+    "isothermalFlash",
+    "mixer",
+    "pfr",
+    "phaseChanger",
+    "splitter"
+   ],
+   "unitModels": [
+    "Ergun",
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/plant/hda": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -27236,6 +27263,26 @@
    "hasGolden": true
   },
   "tutorials/steady/distillation/anilineDewatering01_decanter": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn",
+    "flash",
+    "phaseChanger"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/anilineDewatering02_henryGroupInert": {
    "application": "choupoSolve",
    "unitTypes": [
     "decanter",
@@ -35710,6 +35757,7 @@
     "tutorials/plant/ammoniaPEQ02_feasibility50bar",
     "tutorials/plant/ammoniaPEQ03_basicDesign",
     "tutorials/plant/ammoniaPEQ_baseCase",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/plant/hda",
     "tutorials/plant/line01_pumped_drum",
     "tutorials/plant/lithiumBrinePlant",
@@ -35741,6 +35789,7 @@
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
@@ -36351,6 +36400,7 @@
    "compressor": [
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/power/brayton01_gas_turbine",
@@ -36445,7 +36495,9 @@
     "tutorials/steady/gas-solid/cyclone06_barth"
    ],
    "decanter": [
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
@@ -36458,10 +36510,12 @@
    "distillationColumn": [
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/crystallisation/crystalliser09_KHT_KCl_series",
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
@@ -36657,7 +36711,9 @@
     "tutorials/batch/adsorber/batch31_glass_bed_packings"
    ],
    "flash": [
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/flash/anilineDecanter01_ll"
    ],
    "gasSolidSplitter": [
@@ -36721,6 +36777,7 @@
     "tutorials/steady/utilities/utility03_glycol_brine_chiller"
    ],
    "heater": [
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -36757,6 +36814,7 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
     "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/plant/hda",
     "tutorials/plant/line01_pumped_drum",
     "tutorials/plant/polycaprolactonePlant",
@@ -36857,6 +36915,7 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
     "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/plant/hda",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/swro01_campoDalias",
@@ -36903,6 +36962,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt"
    ],
    "pfr": [
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
     "tutorials/steady/reactors/cracking01_ethane_sundaram_froment",
@@ -36932,7 +36992,9 @@
     "tutorials/batch/plant/donepezil02_two_strengths",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
@@ -37084,6 +37146,7 @@
     "tutorials/batch/plant/tabletPress01_dwell_and_force",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/plant/hda",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/swro01_campoDalias",
@@ -38200,10 +38263,12 @@
    ],
    "UNIQUAC": [
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
+    "tutorials/plant/aniline01_gas_phase",
     "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",

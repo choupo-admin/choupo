@@ -419,6 +419,16 @@ void cmoBalanceTerms(const CmoTerms& ctx, const sVector& u, std::size_t bs,
         const std::size_t cO = off + 2, cA = off + 2 + (n - 1);
         for (std::size_t i = 0; i < n; ++i)
         {
+            if (decSpec.isAbsent(i))             // C732: the identity row x_org,i - x_aq,i
+            {
+                for (std::size_t m = 0; m + 1 < n; ++m)
+                {
+                    const scalar e = (i == m ? 1.0 : 0.0) - (i == n - 1 ? 1.0 : 0.0);
+                    J[off + i][cO + m] +=  sc * e;
+                    J[off + i][cA + m] += -sc * e;
+                }
+                continue;
+            }
             if (!(xO[i] > 0.0) || !(xA[i] > 0.0))
                 throw InfeasibleTrial("decanter: a layer trial has a component <= 0 (infeasible trial)");
             for (std::size_t m = 0; m + 1 < n; ++m)

@@ -512,6 +512,69 @@ The stream names are the plant's, unchanged: the sector's inlet is the FEHE's pr
 \tutentry{WaterCooler}{tutorials/plant/ammoniaPEQ\_baseCase/WaterCooler}
 
 \clearpage
+\tutentry{aniline01\_gas\_phase}{tutorials/plant/aniline01\_gas\_phase}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (feedMix) at (374.1,-0.0) {\textbf{feedMix}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (preheat) at (377.0,-0.0) {\textbf{preheat}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reactor) at (379.9,-0.0) {\textbf{reactor}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (steamGen) at (382.8,-0.0) {\textbf{steamGen}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (boiler) at (0.0,-0.0) {\textbf{boiler}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (cooler) at (385.7,-0.0) {\textbf{cooler}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (separator) at (388.6,-0.0) {\textbf{separator}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (settler) at (391.5,-0.0) {\textbf{settler}\\[-1pt]{\tiny flash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (purgeSplit) at (391.5,-1.7) {\textbf{purgeSplit}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recycleComp) at (394.4,-0.0) {\textbf{recycleComp}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (preheatOrg) at (394.4,-1.7) {\textbf{preheatOrg}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (degasser) at (397.3,-0.0) {\textbf{degasser}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dewater) at (400.2,-0.0) {\textbf{dewater}\\[-1pt]{\tiny distillationColumn}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (wasteMix) at (403.1,-0.0) {\textbf{wasteMix}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (letdown) at (403.1,-1.7) {\textbf{letdown}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (rectify) at (406.0,-0.0) {\textbf{rectify}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(feedMix.west)+(-1.05,-0.17)$) -- ($(feedMix.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {nbFeed};
+  \draw[->] ($(feedMix.west)+(-1.05,0.17)$) -- ($(feedMix.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {h2Makeup};
+  \draw[->, dashed] (recycleComp.south) .. controls +(0,-1.0) and +(0,-1.0) .. (feedMix.south) node[midway, below, font=\tiny] {recycleGas};
+  \draw[->] (feedMix) -- (preheat) node[midway, above, font=\tiny] {mixed};
+  \draw[->] (preheat) -- (reactor) node[midway, above, font=\tiny] {reactorIn};
+  \draw[->] (reactor) -- (steamGen) node[midway, above, font=\tiny] {effluent};
+  \draw[->] ($(boiler.west)+(-1.05,0.00)$) -- ($(boiler.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {bfw};
+  \draw[->] (steamGen) -- (cooler) node[midway, above, font=\tiny] {effluent160};
+  \draw[->] (cooler) -- (separator) node[midway, above, font=\tiny] {effluent40};
+  \draw[->] (separator) -- (settler) node[midway, above, font=\tiny] {condensate};
+  \draw[->] (separator) -- (purgeSplit) node[midway, above, font=\tiny] {gas};
+  \draw[->] (purgeSplit) -- (recycleComp) node[midway, above, font=\tiny] {recycle};
+  \draw[->] (settler) -- (preheatOrg) node[midway, above, font=\tiny] {organic};
+  \draw[->] (preheatOrg) -- (degasser) node[midway, above, font=\tiny] {organicHot};
+  \draw[->] (degasser) -- (dewater) node[midway, above, font=\tiny] {degassedOrganic};
+  \draw[->] (settler) -- (wasteMix) node[midway, above, font=\tiny] {waterLayer};
+  \draw[->] (dewater) -- (wasteMix) node[midway, above, font=\tiny] {columnAqueous};
+  \draw[->] (dewater) -- (letdown) node[midway, above, font=\tiny] {anilineDry};
+  \draw[->] (letdown) -- (rectify) node[midway, above, font=\tiny] {rectFeed};
+  \draw[->] ($(boiler.east)+(0,0.00)$) -- ($(boiler.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {steam};
+  \draw[->] ($(purgeSplit.east)+(0,0.00)$) -- ($(purgeSplit.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {purge};
+  \draw[->] ($(degasser.east)+(0,0.00)$) -- ($(degasser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {vent};
+  \draw[->] ($(wasteMix.east)+(0,0.00)$) -- ($(wasteMix.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wasteWater};
+  \draw[->] ($(rectify.east)+(0,-0.17)$) -- ($(rectify.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {anilineProduct};
+  \draw[->] ($(rectify.east)+(0,0.17)$) -- ($(rectify.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {heavies};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aniline plant, gas phase: nitrobenzene hydrogenated on Pd/alumina in an adiabatic bed in a 120-fold hydrogen recycle (300 C, 3 bar), steam raised from the effluent, a three-phase separator at 40 C, purge and recycle compressor, dewatering column with decanter and vacuum finishing column; five validated pieces assembled. See README.}
+\begin{tutnarrative}
+the gas-phase aniline plant (C723 A6). C6H5NO2 + 3 H2 $\to$ C6H5NH2 + 2 H2O (C 6=6, H 5+6=11=7+4, N 1=1, O 2=2) Ullmann (Kahl et al. 2011, p. 468-470, Fig. 3): nitrobenzene sprayed into a large hot hydrogen recycle, an ADIABATIC Pd/alumina bed, the heat raising steam, the effluent cooled and split under pressure into recycle gas, crude aniline and crude waste water; the crude aniline dewatered and distilled.
+
+nbFeed --+ h2Makeup +$\to$ feedMix $\to$ preheat $\to$ reactor $\to$ steamGen $\to$ cooler $\to$ separator recycleGas --+ (heat wire $\to$ boiler: bfw $\to$ steam) | \textasciicircum{} | recycleComp <- recycle <- purgeSplit <- gas (purge: named) | organic $\to$ degasser $\to$ preheatOrg $\to$ dewater waterLayer + columnAqueous $\to$ wasteMix $\to$ wasteWater (named) anilineDry $\to$ letdown $\to$ rectify $\to$ anilineProduct / heavies
+
+DECLARED CHOICES (each inside Ullmann's window, p. 468): capacity 0.0373 kmol/s nitrobenzene (134.28 kmol/h, about 100 kt/y of aniline at 8000 h); bed inlet 300 C (250-350 C); loop about 3 bar (100-700 kPa); hydrogen make-up sized for H2:NB about 120 at the bed inlet (1:120 to 1:200: the low end, least dilution, hottest bed); effluent to 160 C in the steam generator (140-180 C); separator at 40 C and 2.9 bar ("under pressure"); purge 0.1 \% of the separator gas (the make-up is pure hydrogen: the purge only guards against inerts and is a named loss). PIECES REUSED (copied with their provenance, one number one home): reactor = anilineReactor01\_adiabatic\_pd bed120 (same law, pellet factor, catalyst loading, length; diameter scaled to the plant's 13.4-fold flow); separator = vlle12\_h2\_aniline\_water\_separator (H2 as a C729 solute); dewatering column = anilineDewatering01\_decanter; finishing column = anilineRectification01.
+
+\end{tutnarrative}
+\tutreadme{State (2026-12-15): NOT CONVERGED; no golden; not in the guides. The case is committed as a state note for the next slice. Read "Blocker" first.}
+\tutreadme{Ullmann (Kahl et al. 2011, p. 468-470, Fig. 3): nitrobenzene sprayed into a 120-fold hydrogen recycle, an adiabatic Pd/alumina bed (300 C, 3 bar), the effluent raising steam to 160 C, cooled to 40 C and separated under pressure into recycle gas, crude aniline and crude waste water; the crude aniline dewatered (column with an overhead decanter) and finished under vacuum. Pieces reused, copied with their provenance: the rate law with the pellet factor (anilineReactor01\_adiabatic\_pd, constant/reactions), the aniline-water UNIQUAC pair (aniline01\_water\_lle), hydrogen as a mixed-solvent Henry solute (vlle12\_h2\_aniline\_water\_separator, C729), the dewatering column (anilineDewatering01\_decanter) and the finishing column (anilineRectification01). Flowsheet and declared choices: header of system/flowsheetDict.}
+\tutreadme{Tear recycleGas, Newton on 6 variables, 4 iterations (relative residual 4.0e-2, 4.3e-3, 2.9e-5, 1.8e-9), about 8 s from the init0 seeds. With the make-up at 419 kmol/h and BFW 3100 kmol/h (the files now hold 418.56 and 3180, re-sized from that run and not yet re-run to the end):}
+\tutreadme{The bed runs 8 K cooler than the stand-alone bed because its gas is not dry hydrogen: the recycle carries the separator's water and aniline vapour (a higher heat capacity per mole) and the ratio was 123, not 120. Closures of the loop-only run: mass 100.000 \% (process scope 99.9993 \%, residual 0.12 kg/h on 17 376 kg/h), worst element 0.0000 \%, energy residual -0.069 kW on 138 657 kW exchanged.}
+\tutreadme{The separator is a drum and its boot: VL at 40 C / 2.9 bar, then the condensate split LL at the same T and P. The one-step VLLE flash on this 95 \% hydrogen feed did not verify (tpdNewton and the Gibbs multi-start both refused, announced), while the same flash converges on vlle12's 14 \% hydrogen feed.}
+\tutreadme{The dewatering column (distillationColumn, fullMESH, condenser \{ type decanter; \}) refuses with decanter: a layer trial has gamma x <= 0 for 'nitrobenzene' (infeasible trial). Attempts: (1) a 40 C degasser at 1.05 bar ahead of the column (residual x\_H2 8e-5); (2) a 379 K, 1 atm degasser (residual x\_H2 5e-6). Diagnosis, measured on a scratch copy of anilineDewatering01\_decanter (no hydrogen in its feed): $\ast$ as shipped: converges; heterogeneous start "the three-phase (VLLE) flash at 372.46 K", condensate seed nitrobenzene 0.002373; $\ast$ the same case with H2 added to the package as a solutes component (solvents aniline water nitrobenzene, or aniline water): FAILS with the same message; the start falls back to "the edge of the two-liquid region at 373.15 K" with nitrobenzene 0 in the seed. So the presence of a mixed-solvent Henry solute group in the package (not the hydrogen in the feed) breaks the decanter column's heterogeneous start. Needs an engine slice (ColumnDecanter seed with a Henry-solute package); the finishing column has not been reached yet.}
+
+\clearpage
 \tutentry{hda}{tutorials/plant/hda}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

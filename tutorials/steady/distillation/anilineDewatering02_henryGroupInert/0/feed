@@ -1,0 +1,12 @@
+/*--- The LIQUID leaving the plant's separator at 40 C (aniline plant, hydrogen:nitrobenzene 120,
+     99.99 % conversion, 0.0373 kmol/s nitrobenzene fed): aniline and water as the reaction
+     makes them (1 and 2 per nitrobenzene) plus the unconverted nitrobenzene.  No hydrogen:
+     the gas separator is another slice (README).  Overall material, both layers. ---*/
+componentMolarFlows
+{
+    aniline       134.2 kmol/h;
+    water         268.4 kmol/h;
+    nitrobenzene  0.0134 kmol/h;
+}
+T               313.15 K;
+P               101325 Pa;

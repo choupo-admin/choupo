@@ -379,6 +379,7 @@ sVector rows(const ThermoPackage& column, const Spec& spec, const Trial& t, cons
     sVector g(2 * n, 0.0);
     for (std::size_t i = 0; i < n; ++i)
     {
+        if (spec.isAbsent(i)) { g[i] = t.xOrg[i] - t.xAq[i];  continue; }   // C732
         const scalar ao = gO[i] * t.xOrg[i], aa = gA[i] * t.xAq[i];
         if (!(ao > 0.0) || !(aa > 0.0))
             throw InfeasibleTrial("decanter: a layer trial has gamma x <= 0 for '"
@@ -435,16 +436,31 @@ Seed heterogeneousSeed(const ThermoPackage& column, const Spec& spec, scalar P_P
     //  triangle, so a handful of overall compositions are tried (the feed, the equimolar
     //  mixture, each pair's midpoint) and the first that shows three phases while heated
     //  from the decanter T gives the condensate.
-    std::vector<sVector> cands{ z, sVector(z.size(), 1.0 / static_cast<scalar>(z.size())) };
+    //  C732: the SYNTHETIC candidates (equimolar, pairs, blends) are built over the components
+    //  that can form a layer: a solute of a mixed-solvent Henry group (a dissolved gas, C729)
+    //  is never a rich end, and a blend that hands it 1/n of the moles makes every candidate a
+    //  vapour at the decanter T, so no candidate is "two liquids" until the pure pairs, and the
+    //  start then drops every third component (the nitrobenzene of anilineDewatering01 went to
+    //  0 and its decanter rows had gamma x = 0 at the seed).  With no group `formers` is every
+    //  component and the candidates are the ones built before, number for number.  The feed
+    //  candidate keeps its solutes as they are.
+    std::vector<std::size_t> formers;
+    for (std::size_t i = 0; i < z.size(); ++i)
+        if (!column.isMixedHenrySolute(i) && !decanter.isMixedHenrySolute(i)) formers.push_back(i);
+    if (formers.empty()) for (std::size_t i = 0; i < z.size(); ++i) formers.push_back(i);
+    const scalar nf = static_cast<scalar>(formers.size());
+    sVector equi(z.size(), 0.0);
+    for (std::size_t i : formers) equi[i] = 1.0 / nf;
+    std::vector<sVector> cands{ z, equi };
     //  pair mixtures lightly blended with the equimolar one first (they keep every component
     //  in the seed, which a ternary needs), then the pure pairs.
     for (scalar blend : {0.3, 0.0})
-        for (std::size_t a = 0; a < z.size(); ++a)
-            for (std::size_t b = a + 1; b < z.size(); ++b)
+        for (std::size_t ia = 0; ia < formers.size(); ++ia)
+            for (std::size_t ib = ia + 1; ib < formers.size(); ++ib)
                 for (scalar f : {0.5, 0.75, 0.25, 0.9, 0.1})
                 {
-                    sVector c(z.size(), 0.0);  c[a] = f;  c[b] = 1.0 - f;
-                    for (auto& v : c) v = (1.0 - blend) * v + blend / static_cast<scalar>(z.size());
+                    sVector c(z.size(), 0.0);  c[formers[ia]] = f;  c[formers[ib]] = 1.0 - f;
+                    for (std::size_t i : formers) c[i] = (1.0 - blend) * c[i] + blend / nf;
                     cands.push_back(c);
                 }
     //  One flash of the candidate at T: 0 = two liquids, 1 = three phases (vapour in `v`),
@@ -494,6 +510,23 @@ Seed heterogeneousSeed(const ThermoPackage& column, const Spec& spec, scalar P_P
             if (km == 0) Tlo = Tm;
             else if (km == 1 || km == 2) { Thi = Tm; v = vm; kind = km; }
             else break;
+        }
+        //  C732: a group solute the column is fed but this candidate did not carry (a
+        //  synthetic one) is put back in the condensate at its feed fraction: it leaves
+        //  overhead, so the feed fraction is a lower bound of its share, and a layer start
+        //  without it has gamma x = 0 in the decanter rows (an infeasible seed).  A start only.
+        {
+            bool added = false;
+            for (std::size_t i = 0; i < z.size() && i < v.size(); ++i)
+                if (z[i] > 0.0 && !(v[i] > 0.0)
+                    && (column.isMixedHenrySolute(i) || decanter.isMixedHenrySolute(i)))
+                { v[i] = z[i];  added = true; }
+            if (added)
+            {
+                scalar sv = 0.0;
+                for (auto q : v) sv += q;
+                for (auto& q : v) q /= sv;
+            }
         }
         sd.yCond = v;  sd.Tvlle = Thi;
         sd.layers = split(column, spec, P_Pa, sd.yCond, 1.0, 1.0);
