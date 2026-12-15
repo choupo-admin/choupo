@@ -8467,6 +8467,17 @@ PYEOF
     fi
     rm -f /tmp/henryrec.$$
 
+    # henry-srebniak gate (C729 S4).  The H2-aniline and H2-nitrobenzene records re-evaluated from Eq. 4/5 of Srebniak et al. (2017), typed again, at 5 temperatures: a dropped sign or a unit slip fails.
+    if gate_exec "$ROOT/bin/curate/check_henry_srebniak.py" > /tmp/henrysreb.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "henry-srebniak-gate" "$(head -1 /tmp/henrysreb.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_henry_srebniak.py)\n" "henry-srebniak-gate"
+        cat /tmp/henrysreb.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/henrysreb.$$
+
     # species-records gate (2026-11-12, DEV.md 4c C320).  The aqueous-species records made from the NBS tables (Wagman 1982) and CODATA (Cox 1989) reproduce byte for byte from species.tsv; the two readings agree, the NBS row obeys the Gibbs identity, charge and elements balance, MW is the sum of the engine's atomic weights.
     if gate_exec "$ROOT/bin/curate/check_species_records.py" > /tmp/speciesrec.$$ 2>&1; then
         printf "PASS  %-40s  (%s)\n" "species-records-gate" "$(head -1 /tmp/speciesrec.$$)"

@@ -2155,6 +2155,11 @@
       "exit": 0,
       "claim": "check_henry_mixed_package: OK -- 27 rows on H2 + benzene + water (NRTL): K of the solute equals H_mix/(phi P) within 8.9e-16 and the solvents' partner term within 6.7e-16 in a benzene-rich and a water-rich liquid, against values formed from the records and the solvents' model alone; the named liquid phases and the LL partition on the same fugacity; an ideal inner model is not 'ideal'; 11 refusals trip by name.  NOT checked: any measured solubility (the H2-benzene record is a fixture); a flash end to end (the caloric leg of a group solute is refused).",
       "seconds": 6.0
+    },
+    "check_henry_srebniak": {
+      "exit": 0,
+      "claim": "check_henry_srebniak: OK -- H2-aniline and H2-nitrobenzene re-evaluated from Eq. 4/5 of Srebniak et al. 2017 (typed again, own molar volume) at 5 temperatures each: nitrobenzene 2.83 % (record fit 2.83 %); aniline 0.72 % (record fit 0.71 %)",
+      "seconds": 0.0
     }
   }
 }
