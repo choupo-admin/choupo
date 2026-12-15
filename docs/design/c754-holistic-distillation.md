@@ -413,3 +413,78 @@ A hydraulics chapter (weeping, downcomer backup, valve trays); a MESH
 chapter; a dynamic column; a heat-pumped column; the reflux cost curve of
 this column; a second case study (reactive or azeotropic).  Each is a
 candidate backlog item named in the report, not part of C754.
+
+## 8. Independent review (2026-12-15) and the architect's decisions
+
+An independent reviewer read this design against the code (read-only; every
+file:line above re-checked; the golden numbers match).  Verdict: proceed with
+changes.  The decisions below SUPERSEDE sections 2-6 where they disagree.
+
+S1, fixed before any slice:
+
+1. **The shortcut refuses this feed.**  ShortcutColumn.cpp:198-220 refuses a
+   non-key whose volatility lies between the keys; 1-butene (Tb 266.84 K) and
+   isobutene (266.15 K) sit between i-butane (261.40 K) and n-butane
+   (272.65 K).  Decision: S0b runs shortcut02 on the full feed first; if it is
+   refused, step 4 shows the engine's refusal verbatim (it is a lesson in its
+   own right) and the numbers come from a second witness whose feed lists the
+   two butenes as removed, a named change the page states.  `refluxRatio
+   11.440296`, not `refluxFactor`, and a test holds it equal to column14's.
+   Recoveries are read from column14's engine products (the measured products
+   do not close: 98.4 % against 99.3 %).
+2. **The subcooled reflux is priced on cooling water that cannot reach it.**
+   The reflux leaves at 291.65 K; the cooling water is supplied at 298.15 K
+   (coolingWater.dat:21); the cross check of C539 reads only `decanterT_K`
+   (UtilityAllocationReport.cpp:324-332).  New engine request **R8** for the
+   Main session: extend the cross check to a subcooled reflux (or split the
+   condenser into zones).  Until it lands, steps 2, 6 and 9 show condensing
+   (about 8.33 MW near 320 K) and subcooling (1 821 kW) apart and say the
+   subcooling needs a coolant colder than 18.5 C.
+3. **Plant geometry and efficiencies are in no file the page may read.**  S0a
+   adds `constant/reference/klemola1996_geometry_efficiency.csv` (diameter,
+   spacing, trays, height, ideal trays, overall and point efficiency), cited,
+   with its `references` entry in postDict.
+
+S2 and S3, accepted:
+
+4. **The sizing goes to a sibling, `column14b_klemola_sizing`**, by default:
+   column14 stays the measured specification untouched.  The rows 14b shares
+   with column14 are held equal by the one-number test.
+5. Step 8 shows the diameter, the section diameters and the flood approach
+   only, never the downcomer backup, weeping or pressure drop of the sieve
+   stand-in, and says three things: a sieve tray in place of the built valve
+   tray, one pass in place of two, a flood fraction chosen by the case.
+   `downcomerAreaFraction` from the plant (0.86/6.61 m2).  Valve trays are
+   with the Main session (R1); step 8 reads them when they land.
+6. S0a reports every `[validity]` line; step 6 shows an EXTRAPOLATED cost
+   as such.
+7. R3 is answered from the code (ReliefValveSize.cpp:47, :58-60: only
+   blockedOutlet and fire; coolingFailure refused by name).  Step 11 shows the
+   overhead flow and the condensing duty as the load; R3 becomes "the
+   coolingFailure scenario in ReliefValveSize".
+8. No `exergy` mark (its chapter is not a *Lesson.ts); step 12 hands to the
+   `data-reconciliation` chapter as well as fault-diagnosis.
+9. **The new homes are split out** of C754 into their own item (homes of the
+   Distillation branch, H1/H2).  C754 ships with marks to the homes that
+   exist; rule L4 then marks the case study for free as each home lands.
+   This removes the chain C753 part 2 -> H1 -> H2 -> K1.
+10. **Step 13 is dropped** (one sentence hands back to column-system step 7).
+   Steps 4, 6 and 8 become "engine against the built column", with no rule
+   restated from column-design; step 7 is retitled.  The words freed go to
+   what column-design lacks: plant data, an efficiency above 1, the subcooled
+   reflux, heat integration, control, relief, diagnosis.
+11. S0 is split: **S0a** = column14b + the reference CSV + golden + docs;
+   **S0b** = shortcut02 (refusal and witness), WASM timings, damaged copies
+   that refuse at the specification check (instant), a D > F copy recorded,
+   not run live.
+12. Feed condition and preheat, why two passes (the liquid load at R = 11.4),
+   the pressure drop's effect on the bottom temperature, and turndown are
+   named in their steps; startup in limit 5.
+13. The 11.7 K is wrong (11.25 K by the records) and typed: read it from a
+   property run or drop it.  Counts in the text are corrected to twelve
+   steps.  Step 2 carries only the marks needed at first mention.  Step 11
+   shows the overhead flow, not a latent heat computed in TypeScript.  K1
+   registers the tool as not live.
+
+Lane after the review: **S0a -> S0b -> K1 -> K2**, then the homes item.
+Engine requests to the Main session: R1 (valve trays, in hand), R2, R4-R8.
