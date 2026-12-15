@@ -44,9 +44,9 @@ Class
        correlations for sieve trays, SI form, as printed by Treybal, Mass
        Transfer Operations, 3rd ed. (1980), p. 183, Eqs. (6.61)-(6.64):
 
-         N_tG = (0.776 + 4.57 h_w - 0.238 V_a rho_G^0.5 + 104.6 q/z) / Sc_G^0.5
+         N_tG = (0.776 + 4.57 h_w - 0.238 V_a rho_G^0.5 + 104.6 q/l_w) / Sc_G^0.5
          N_tL = 40000 D_L^0.5 (0.213 V_a rho_G^0.5 + 0.15) theta_L
-         D_E  = (3.93e-3 + 0.0171 V_a + 3.67 q/z + 0.1800 h_w)^2
+         D_E  = (3.93e-3 + 0.0171 V_a + 3.67 q/l_w + 0.1800 h_w)^2
          theta_L = h_L z Z / q
 
        V_a  vapour velocity on the ACTIVE (bubbling) area [m/s]
@@ -57,19 +57,18 @@ Class
        h_L  clear liquid on the tray, Treybal Eq. (6.38), p. 172:
          h_L = 6.10e-3 + 0.725 h_w - 0.238 h_w V_a rho_G^0.5 + 1.225 q/z
 
-       THE LIQUID TERM IS PER UNIT WIDTH (C735).  Treybal prints q/Z in
-       (6.61) and (6.63), Z = "length of travel on a tray" (notation,
-       p. 214), and his Illustration 6.4 (p. 183-184) uses it (N_tG 0.956,
-       D_E 0.0101 m2/s; per width these would be 0.802 and 0.0091).  Perry
-       9th ed. Eq. (13-77), p. 13-38, prints the same N_V with Q_L/W, W the
-       weir length, and its worked example (Klemola & Ilme's two-pass tray)
-       gives the printed N_V = 2.45 only per width (W = 4.74 m; per travel
-       length 9.0).  Klemola & Ilme 1996, p. 4581, apply the AIChE method
-       with the weir length; per width their column gives mean N_tG 2.77
-       against their 2.56 (Table 4), per travel length 5.59.  This class
-       divides by z, the average flow width of Treybal's own (6.38): two
-       printed sources and one measured column against one printing, so
-       Treybal's Illustration 6.4 is NOT reproduced in N_tG and D_E.
+       THE LIQUID TERM IS PER UNIT WEIR LENGTH (C735).  Perry 9th ed.
+       Eq. (13-77), p. 13-38, prints N_V with Q_L/W, W the weir length, and
+       its worked example (Klemola & Ilme's two-pass tray) gives the printed
+       N_V = 2.45 only with W = 4.74 m (twice the mean weir; with the travel
+       length 0.967 m it would be 9.0).  Klemola & Ilme 1996, p. 4581, use
+       the weir length.  Treybal prints q/Z in (6.61) and (6.63), Z = length
+       of travel (notation p. 214), and his Illustration 6.4 (N_tG 0.956,
+       D_E 0.0101 m2/s) uses it: the OTHER reading, not followed, so that
+       illustration is not reproduced in N_tG and D_E.  Perry prints no D_E
+       equation; Treybal's (6.63) keeps its form with the same rate q/l_w.
+       h_L (6.38) and theta_L keep Treybal's z, the average flow width
+       (Perry prints neither).
 
     2. Point efficiency, Treybal Eqs. (6.51)-(6.52), p. 180:
          1/N_tOG = 1/N_tG + lambda / N_tL,   lambda = m G / L
