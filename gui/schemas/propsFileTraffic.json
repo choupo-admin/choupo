@@ -387,6 +387,16 @@
     }
    ]
   },
+  "loadedSolvent": {
+   "reads": [],
+   "writes": [
+    {
+     "key": "output.file",
+     "kind": "file",
+     "default": ""
+    }
+   ]
+  },
   "membraneShortlist": {
    "reads": [],
    "writes": [

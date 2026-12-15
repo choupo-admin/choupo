@@ -64,7 +64,7 @@ const std::map<std::string, OpSlots>& table()
         for (const char* ty : { "activityCoefficients", "electrolyteActivity",
                                 "enrtlMixedSolvent", "enrtlMultiSalt",
                                 "enthalpyConcentration", "exchange", "gibbsMap",
-                                "hansenMixture", "isothermEval", "membraneShortlist",
+                                "hansenMixture", "isothermEval", "loadedSolvent", "membraneShortlist",
                                 "phaseEnvelope",
                                 "lleTieLines", "phaseSplitScan", "propertyScan1D",
                                 "propertyScan2D", "propertyScanBinary",

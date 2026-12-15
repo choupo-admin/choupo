@@ -5,13 +5,17 @@
 \*---------------------------------------------------------------------------*/
 
 #include "thermo/SystemClassifier.H"
+
+#include <algorithm>
 #include "thermo/Component.H"
 
 namespace Choupo {
 
 SystemClassification classifySystem(const std::vector<Component>& comps,
                                     const std::vector<std::string>& names,
-                                    const std::string& declaredSolvent)
+                                    const std::string& declaredSolvent,
+                                    const std::string& activitySet,
+                                    const std::vector<std::string>& setSolvents)
 {
     using Kind = ComponentClassification::Kind;
     SystemClassification sc;
@@ -34,9 +38,16 @@ SystemClassification classifySystem(const std::vector<Component>& comps,
         {
             cc.kind = Kind::MolecularReactive;
             cc.speciationSet = c.aqueousSpeciation();
+            const bool setSolvent = !activitySet.empty()
+                && std::find(setSolvents.begin(), setSolvents.end(), names[i])
+                   != setSolvents.end();
             cc.note = names[i] + ": molecular reactive (aqueousSpeciation "
-                      + cc.speciationSet + ") -- Henry convention, molal,"
-                      " tied to the network";
+                      + cc.speciationSet + ") -- "
+                      + (setSolvent
+                         ? "symmetric solvent, pure-liquid reference, set "
+                           + activitySet + ", tied to the network"
+                         : std::string("Henry convention, molal,"
+                           " tied to the network"));
         }
         else if (c.aqueousSpeciationDeclared() && c.role() == "solute")
         {

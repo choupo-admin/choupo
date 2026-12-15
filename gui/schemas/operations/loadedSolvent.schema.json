@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/loadedSolvent.schema.json",
+  "title": "CO2-loaded reactive solvent (partial pressure and heat of absorption)",
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "scan",
+    "models": [
+      {
+        "fixed": "eNRTL",
+        "role": "reactive-package liquid (Austgen 1989 set)"
+      }
+    ]
+  },
+  "description": "A CO2-loaded amine solution on the package's own reactive surface: the equilibrium CO2 partial pressure over a liquid of given temperature and loading (the incipient pressure of the fully speciated liquid, a property of the liquid alone) and the differential heat of absorption (central difference of the package's liquid enthalpy minus the ideal-gas CO2 enthalpy), each beside the measurement the case carries. Nothing is fitted. Diagnostics: <name>_p_kPa, _ratio, _dlnp, _q_kJmol, _qdev_kJmol, AADlnp_<group>, n_<group>, meanLnRatio_<group>.",
+  "type": "object",
+  "properties": {
+    "solvent": {
+      "type": "object",
+      "title": "Solvent",
+      "description": "`{ absorbent <comp>; gas <comp>; water <comp>; massFraction <w>; }` -- the unloaded solvent, w the mass fraction of absorbent in absorbent + water.",
+      "properties": {
+        "absorbent": {
+          "type": "string",
+          "title": "Absorbent component"
+        },
+        "gas": {
+          "type": "string",
+          "title": "Absorbed gas component"
+        },
+        "water": {
+          "type": "string",
+          "title": "Water component"
+        },
+        "massFraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "title": "Absorbent mass fraction",
+          "unit": "-"
+        }
+      },
+      "required": [
+        "absorbent",
+        "gas",
+        "water",
+        "massFraction"
+      ]
+    },
+    "pressure": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Probe pressure",
+      "description": "Defaults to 1 atm; the partial pressure published does not depend on it.",
+      "unit": "Pa"
+    },
+    "pPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Point name"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group (AAD is per group)"
+          },
+          "T": {
+            "type": "number",
+            "title": "Temperature",
+            "unit": "K",
+            "exclusiveMinimum": 0
+          },
+          "loading": {
+            "type": "number",
+            "title": "Loading (mol gas / mol absorbent)",
+            "unit": "-",
+            "minimum": 0
+          },
+          "measured": {
+            "type": "number",
+            "title": "Measured CO2 partial pressure",
+            "unit": "Pa",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "T",
+          "loading",
+          "measured"
+        ]
+      },
+      "title": "Partial-pressure points"
+    },
+    "heatPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Point name"
+          },
+          "T": {
+            "type": "number",
+            "title": "Temperature",
+            "unit": "K",
+            "exclusiveMinimum": 0
+          },
+          "loading": {
+            "type": "number",
+            "title": "Loading (mol gas / mol absorbent)",
+            "unit": "-",
+            "minimum": 0
+          },
+          "measured": {
+            "type": "number",
+            "title": "Measured differential heat of absorption",
+            "unit": "J/mol"
+          }
+        },
+        "required": [
+          "name",
+          "T",
+          "loading",
+          "measured"
+        ]
+      },
+      "title": "Heat-of-absorption points"
+    },
+    "output": {
+      "type": "object",
+      "title": "CSV output",
+      "description": "`{ file <name>.csv; }` -- per-point results, relative to the case directory.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "title": "CSV file name"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  "required": [
+    "solvent",
+    "output"
+  ],
+  "additionalProperties": false
+}

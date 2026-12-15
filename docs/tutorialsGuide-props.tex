@@ -2905,6 +2905,46 @@ Sources: Cheng, Li \& Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, Table 5; W
 \end{tutgolden}
 
 \clearpage
+\tutentry{mea01\_austgen1989}{tutorials/props/electrolyte/mea01\_austgen1989}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{jou40}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{jou120}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{heat40}\\[-1pt]{\tiny loadedSolvent}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Austgen (1989) eNRTL for MEA-CO2-H2O held to independent measurements: CO2 partial pressure against Jou et al. (1995), the differential heat of absorption against Kim \& Svendsen (2007).}
+\begin{tutnarrative}
+see README.md. Two operations on the same package:
+
+jou40 CO2 partial pressure over 30 wt \% MEA at 40 C against Jou, Mather \& Otto (1995) Table 2 (GC loading, p\_CO2 column), total pressure <= 300 kPa (the ideal-vapour limit of the package) in group within40, rows above in above40 (printed, not in the AAD). jou120 the same at 120 C. heat40 the differential heat of CO2 absorption at 40 C against Kim \& Svendsen (2007) Table 1: a PREDICTION, the set was fitted to VLE.
+
+\end{tutnarrative}
+\tutreadme{What it is. The reactive package of 30 wt \% monoethanolamine (MEA) + CO2 + water on the parameter SET of Austgen, Rochelle, Peng \& Chen (1989), data/standards/parameters/eNRTL/Austgen1989/ (true species MEA, MEAH+, MEACOO-, HCO3-, CO3--, CO2, water; the set's own K(T), Henry constant for CO2 and vapour pressure of MEA), run through the loadedSolvent operation of choupoProps. The operation takes the solvent at a CO2 loading (mol CO2 per mol MEA), speciates it, and returns (a) the CO2 partial pressure of the incipient vapour and (b) the differential heat of absorption, the central difference of the package's liquid enthalpy at constant T and P minus the ideal-gas enthalpy of CO2. Nothing is fitted here: the set is the paper's, the measurements are not in its regression (Austgen fitted Lee et al. 1976; Jou et al. 1995 and Kim \& Svendsen 2007 came later).}
+\tutreadme{CO2 partial pressure against Jou et al. 1995, Table 2 (model/measured; the ideal-vapour package is trusted to 300 kPa total, so the rows with a total pressure up to 300 kPa form the group of the AAD, the rows above are printed beside it and not counted).}
+\tutreadme{AAD of ln p over the 9 rows within 300 kPa: 0.997 (all rows the same sign: the model is HIGH, a factor e\textasciicircum{}0.997 = 2.7 on the geometric mean); the 2 rows above 300 kPa: 0.961.}
+\tutreadme{AAD of ln p over the 3 rows within 300 kPa: 0.591; the 6 rows above 300 kPa: 0.526. Only three rows of Jou's 120 C isotherm lie within the package's ideal-vapour limit, so this AAD is thin.}
+\tutreadme{Differential heat of absorption at 40 C against Kim \& Svendsen 2007 (kJ per mol CO2):}
+\tutreadme{The four measured values are judged against ONE band, Kim \& Svendsen's own stated uncertainty of the molar heat of absorption, +-2.2 \% (p. 5806: 1.9 \% in the heat released, 1.2 \% in the CO2 added). The band was not chosen from the deviations. Two rows agree (loading 0.211 run 1, -0.9 \%; 0.507 run 2, +1.9 \%) and are anchor rows. Two do NOT (0.494 run 1, -7.1 \%; 0.210 run 2, +3.7 \%): they are pinned as the model's own value (a self-recorded row, like the Jou rows), not as anchors, because the model misses the measurement beyond its uncertainty. The Jou rows are not anchored either (below).}
+\begin{tutgolden}
+\goldrow{diag}{jou40}{AADlnp\_above40}{0.960956410879}
+\goldrow{diag}{jou40}{AADlnp\_within40}{0.997119517592}
+\goldrow{diag}{jou40}{meanLnRatio\_above40}{0.960956410879}
+\goldrow{diag}{jou40}{meanLnRatio\_within40}{0.997119517592}
+\goldrow{diag}{jou40}{n\_above40}{2}
+\goldrow{diag}{jou40}{n\_within40}{9}
+\goldrow{diag}{jou120}{AADlnp\_above120}{0.52563416724}
+\goldrow{diag}{jou120}{AADlnp\_within120}{0.591149481621}
+\goldrow{diag}{jou120}{meanLnRatio\_above120}{0.52563416724}
+\goldrow{diag}{jou120}{meanLnRatio\_within120}{0.591149481621}
+\goldrow{diag}{jou120}{n\_above120}{6}
+\goldrow{diag}{jou120}{n\_within120}{3}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_dlnp}{0.886384371208}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_p\_kPa}{2409.35663702}
+\goldmore{66}
+\end{tutgolden}
+
+\clearpage
 \tutentry{meissner\_q\_curves}{tutorials/props/electrolyte/meissner\_q\_curves}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

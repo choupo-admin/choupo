@@ -38,6 +38,7 @@ License
 #include "thermo/RecordResolver.H"
 #include "thermo/ThermoAnnounce.H"
 #include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/ENRTLActivity.H"
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SolventProperties.H"
@@ -204,7 +205,245 @@ KTcorrection readKT(const DictPtr& e)
 
 } // namespace
 
-SpeciationSolver::SpeciationSolver(const std::string& activityModel)
+// ---- C715 E4-0d: the SET-OWNED network (design note E4-0a 2.2, 2.3, 4) -----
+namespace {
+
+const char* const kTreeConvention = "PHREEQC-molal-v1";   // an aqueousSpeciation
+                                                          // record with NO convention
+
+//  THE x -> m SHIFT, ONE FUNCTION.  A set row's ln K on the mole-fraction
+//  basis of the paper (ln K = C1 + C2/T + C3 ln T + C4 T), taken with the
+//  sign `s` (+1 as printed, -1 reversed), becomes the engine's analytic
+//  log10 K (A1 + A2 T + A3/T + A4 log10 T) plus `shiftLog10`, a constant
+//  in log10: dnu_unsym log10(1000/M_w) for a formation (each unsymmetric
+//  species' rational activity is its molal one over 1000/M_w), and
+//  log10(1000/M_w) + log10(101325) for a Henry constant in Pa (design 2.2).
+//  logK25 is the curve's own value at 298.15 K, so the anchored form
+//  (logK25 + ana(T) - ana(298.15)) IS the paper's curve.
+void setAnalyticK(const std::vector<double>& C, double s, double shiftLog10,
+                  const std::vector<double>& TrangeK, KTcorrection& kt, double& logK25)
+{
+    if (C.size() != 4)
+        throw std::runtime_error("set record: ln K needs four coefficients (C1 C2 C3 C4)");
+    const double l10 = std::log(10.0);
+    kt.hasAnalytic = true;
+    kt.a = { s * C[0] / l10 + shiftLog10, s * C[3] / l10, s * C[1] / l10, s * C[2], 0.0, 0.0 };
+    if (TrangeK.size() == 2)
+    {
+        kt.hasRange = true;
+        kt.Tlo_C = TrangeK[0] - 273.15;
+        kt.Thi_C = TrangeK[1] - 273.15;
+    }
+    logK25 = SpeciationSolver::analyticLogK(kt.a, 298.15);
+}
+
+//  "6a: MEAH+ + H2O = MEA + H3O+" -> species -> net nu (products +).
+//  H3O+ is the engine's bare H plus one H2O (design 2.2).
+std::map<std::string, double> parseSetReaction(const std::string& text)
+{
+    std::string r = text;
+    const auto colon = r.find(':');
+    if (colon != std::string::npos) r = r.substr(colon + 1);
+    const auto eq = r.find('=');
+    if (eq == std::string::npos)
+        throw std::runtime_error("set record: reaction '" + text + "' has no '='");
+    std::map<std::string, double> nu;
+    auto side = [&](const std::string& part, double sign)
+    {
+        std::istringstream is(part);
+        std::string tok;
+        double coef = 1.0;
+        while (is >> tok)
+        {
+            if (tok == "+") continue;
+            if (std::isdigit(static_cast<unsigned char>(tok[0])))
+            { coef = std::stod(tok); continue; }
+            std::string bare = tok;
+            while (!bare.empty() && (bare.back() == '+' || bare.back() == '-'))
+                bare.pop_back();
+            const std::string sp = setLabelSpecies(tok);
+            nu[sp] += sign * coef;
+            if (bare == "H3O") nu["H2O"] += sign * coef;
+            coef = 1.0;
+        }
+    };
+    side(r.substr(0, eq), -1.0);
+    side(r.substr(eq + 1), +1.0);
+    for (auto it = nu.begin(); it != nu.end();)
+        it = (it->second == 0.0) ? nu.erase(it) : std::next(it);
+    return nu;
+}
+
+struct SetNetwork
+{
+    std::vector<SpeciationReaction> reactions;
+    std::vector<GasEntry>           gases;
+    std::vector<std::string>        admits;
+    std::vector<std::string>        serves;
+    std::string                     convention;
+};
+
+double speciesCharge(const std::string& sp)
+{
+    if (sp == "H") return 1.0;
+    if (sp == "H2O") return 0.0;
+    DictPtr r = rawSpeciesRecord(sp);
+    if (!r) throw std::runtime_error("set network: species '" + sp + "' owns no species record");
+    return r->lookupScalar("charge");
+}
+
+SetNetwork loadSetNetwork(const std::string& set)
+{
+    SetNetwork net;
+    const std::string dir = "parameters/eNRTL/" + set;
+    const fs::path sp = records::resolveRecord(dir + "/set.dat");
+    if (sp.empty() || !fs::exists(sp))
+        throw std::runtime_error("speciation: set '" + set + "' -- " + dir
+                                 + "/set.dat not found.");
+    DictPtr sd = Dictionary::fromFile(sp.string());
+    net.convention = sd->lookupWord("convention");
+    net.admits = sd->lookupWordList("admitsTreeRecords");
+    net.serves = sd->lookupWordList("serves");
+    std::set<std::string> solvents;
+    for (const auto& w : sd->lookupWordList("solvents")) solvents.insert(setLabelSpecies(w));
+    auto unsym = [&](const std::string& s) { return !solvents.count(s); };   // H counts (as H3O+)
+
+    struct Row { std::string stem, text; std::map<std::string, double> nu;
+                 std::vector<double> C, Tr; std::string source; };
+    std::vector<Row> rows;
+    for (const auto& f : records::scanRecordDir(dir))
+    {
+        DictPtr e = Dictionary::fromFile(f.string());
+        //  R-A3: every record the set loader reads carries the set's convention,
+        //  a case-local file shadowing a set file by name included.
+        const std::string conv = e->lookupWordOrDefault("convention", "");
+        if (conv != net.convention)
+            throw std::runtime_error("speciation [R-A3]: " + f.string() + " is read as part of"
+                " the set " + set + " but carries convention '"
+                + (conv.empty() ? std::string("(none: ") + kTreeConvention + ")" : conv)
+                + "', not '" + net.convention + "'.  A set is ONE regression: a record of"
+                  " another convention (a case-local shadow included) would mix two"
+                  " reference states.  Remedy: delete the shadow, or give it `convention "
+                + net.convention + ";` if it is a transcription of the same paper.");
+        const std::string type = e->lookupWordOrDefault("recordType", "");
+        const std::string stem = f.stem().string();
+        if (type == "aqueousSpeciation")
+        {
+            Row r;
+            r.stem = stem;
+            r.text = e->lookupWord("reaction");
+            r.nu = parseSetReaction(r.text);
+            r.C = e->lookupList("lnK");
+            if (e->found("Trange")) r.Tr = e->lookupList("Trange");
+            r.source = "Austgen et al. 1989 Table I, " + r.text + " (" + set + ")";
+            rows.push_back(std::move(r));
+        }
+        else if (type == "gasLiquidEquilibrium")
+        {
+            GasEntry g;
+            g.gas = e->lookupWord("gasSpecies");
+            g.species = setLabelSpecies(e->lookupWord("dissolvedSpecies"));
+            g.source = "set " + set + ", " + stem;
+            if (e->found("fromComponent"))
+                g.fromComponent = e->lookupWord("fromComponent");
+            else
+            {
+                std::vector<double> Tr;
+                if (e->found("Trange")) Tr = e->lookupList("Trange");
+                //  a = K p[atm]: x gamma* H[Pa] = p[Pa]  =>  a_m = (1000/M_w) p[Pa]/H
+                setAnalyticK(e->lookupList("lnH"), -1.0,
+                             std::log10(1000.0 / ENRTLActivity::Mw) + std::log10(101325.0),
+                             Tr, g.kt, g.logK25);
+            }
+            net.gases.push_back(std::move(g));
+        }
+    }
+    //  The species a row FORMS is the one (water aside) no other row names;
+    //  the others are the network's masters.  Exactly one per row, or refuse.
+    std::map<std::string, int> seen;
+    for (const auto& r : rows) for (const auto& [s, v] : r.nu) { (void)v; ++seen[s]; }
+    for (const auto& r : rows)
+    {
+        std::string formed;
+        for (const auto& [s, v] : r.nu)
+        {
+            (void)v;
+            if (s == "H2O" || s == "H" || seen[s] != 1) continue;
+            if (!formed.empty())
+                throw std::runtime_error("set " + set + ": row '" + r.text + "' forms two species ("
+                                         + formed + ", " + s + ")");
+            formed = s;
+        }
+        if (formed.empty())
+            throw std::runtime_error("set " + set + ": row '" + r.text + "' forms no species of its own");
+        const double cf = r.nu.at(formed);
+        SpeciationReaction x;
+        x.species = formed;
+        x.record  = r.stem;
+        x.source  = r.source;
+        x.z = speciesCharge(formed);
+        double dnu = unsym(formed) ? 1.0 : 0.0, zSum = 0.0;
+        for (const auto& [s, v] : r.nu)
+        {
+            if (s == formed) continue;
+            const double nuF = -v / cf;
+            if (s == "H2O") { x.nuWater = nuF; continue; }
+            x.masters.emplace_back(s, nuF);
+            if (unsym(s)) dnu -= nuF;
+            zSum += nuF * speciesCharge(s);
+        }
+        if (std::fabs(zSum - x.z) > 1e-12)
+            throw std::runtime_error("set " + set + ": row '" + r.text + "' is not charge-balanced");
+        setAnalyticK(r.C, 1.0 / cf, dnu * std::log10(1000.0 / ENRTLActivity::Mw), r.Tr,
+                     x.kt, x.logK25);
+        net.reactions.push_back(std::move(x));
+    }
+    return net;
+}
+
+//  Oxygen atoms in a species, from its record's formula (one home of
+//  identity); H and H2O are known.  Cached.
+double oxygenOf(const std::string& sp)
+{
+    static std::map<std::string, double> cache;
+    auto it = cache.find(sp);
+    if (it != cache.end()) return it->second;
+    double o = 0.0;
+    if (sp == "H") o = 0.0;
+    else if (sp == "H2O") o = 1.0;
+    else
+    {
+        DictPtr r = rawSpeciesRecord(sp);
+        if (!r || !r->found("formula"))
+            throw std::runtime_error("speciation: species '" + sp + "' has no formula in"
+                " species/" + sp + ".dat -- the true-water oxygen balance needs it.");
+        const std::string f = r->lookupWord("formula");
+        for (std::size_t i = 0; i < f.size(); ++i)
+        {
+            if (f[i] != 'O' || (i + 1 < f.size() && std::islower(static_cast<unsigned char>(f[i + 1]))))
+                continue;
+            std::size_t j = i + 1;
+            double c = 1.0;
+            if (j < f.size() && std::isdigit(static_cast<unsigned char>(f[j])))
+            { c = 0.0; while (j < f.size() && std::isdigit(static_cast<unsigned char>(f[j]))) c = 10 * c + (f[j++] - '0'); }
+            o += c;
+        }
+    }
+    cache[sp] = o;
+    return o;
+}
+
+bool isStandardsFile(const fs::path& f, const std::string& sub)
+{
+    const fs::path root = records::standardsRecord(sub);
+    return !root.empty() && f.parent_path() == root;
+}
+
+} // namespace
+
+SpeciationSolver::SpeciationSolver(const std::string& activityModel,
+                                   const std::string& set)
+    : set_(set)
 {
     // The aqueous per-ion gamma model.  Selected by name (default "davies",
     // the only S1 builtin); AqueousActivity::New refuses an unknown name with
@@ -214,7 +453,37 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
     // that forgot it) still finds Davies (idempotent: re-registering "davies"
     // just rebinds the same factory).
     AqueousActivity::registerBuiltins();
-    activity_     = AqueousActivity::New(activityModel);
+    //  C715 E4-0d: the model key.  A set-owned model exists only under
+    //  `<model>/<set>`; the bare word is never composed into a set key here.
+    std::string modelKey = activityModel;
+    if (set_.empty())
+    {
+        if (activityModel == "eNRTL")
+            throw std::runtime_error("speciation [R-A1]: activity model eNRTL with no `set` --"
+                " there is no default eNRTL set.  The multicomponent eNRTL is a set-owned"
+                " model: declare `activityModel { ionic eNRTL; set Austgen1989; }`.  (The"
+                " single-salt `model eNRTL;` package is a different adapter and does not"
+                " reach the speciation solver.)");
+    }
+    else
+    {
+        modelKey = activityModel + "/" + set_;
+        const auto avail = AqueousActivity::availableTypes();
+        if (std::find(avail.begin(), avail.end(), modelKey) == avail.end())
+        {
+            for (const auto& k : avail)
+                if (k.size() > set_.size() + 1
+                    && k.compare(k.size() - set_.size() - 1, std::string::npos, "/" + set_) == 0)
+                    throw std::runtime_error("speciation [R-A7]: set " + set_ + " is a parameter"
+                        " set of the model '" + k.substr(0, k.size() - set_.size() - 1)
+                        + "', not of '" + activityModel + "'.  A set's parameters were"
+                          " regressed with its own model; declare `ionic "
+                        + k.substr(0, k.size() - set_.size() - 1) + "; set " + set_ + ";`.");
+            throw std::runtime_error("speciation: no parameter set '" + set_ + "' is registered"
+                " for the activity model '" + activityModel + "'.");
+        }
+    }
+    activity_     = AqueousActivity::New(modelKey);
     activityName_ = activity_->modelName();
 
     // Pitzer HMW: run the TIER-1 self-check ONCE (mirrors IF97::verify() in the
@@ -238,6 +507,62 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
     //   replace          -- the case network ECLIPSES the tree entirely (a self-
     //           contained coherent model, e.g. the HMW verification's restricted set).
     // The `gases` sidecar rides on the case file either way.
+    //  C715 E4-0d: a set-owned network is loaded from the set's directory;
+    //  the tree contributes ONLY the stems set.dat admits (design 2.3).
+    SetNetwork setNet;
+    std::set<std::string> setSpecies;
+    if (!set_.empty())
+    {
+        setNet = loadSetNetwork(set_);
+        for (const auto& r : setNet.reactions) setSpecies.insert(r.species);
+    }
+    //  Whether a TREE record enters this network.  Tree path (no set): every
+    //  record, except one of a set's convention (R-A3, the other side).
+    //  Set path: only an admitted stem, and never a hybrid (R-A2 a-d).
+    auto admitTreeRecord = [&](const fs::path& f, const Dictionary& e) -> bool
+    {
+        const std::string conv = e.lookupWordOrDefault("convention", "");
+        const std::string stem = f.stem().string();
+        if (conv.find("Austgen1989") != std::string::npos)
+            throw std::runtime_error("speciation [R-A3]: " + f.string() + " carries convention "
+                + conv + " (a mole-fraction set record) and is read by the molal tree"
+                  " loader.  A set's records are read only through their set"
+                  " (`activityModel { ionic eNRTL; set Austgen1989; }`); move the file to"
+                  " constant/parameters/eNRTL/<set>/ or delete it.");
+        if (set_.empty()) return true;
+        const bool admitted = std::find(setNet.admits.begin(), setNet.admits.end(), stem)
+                              != setNet.admits.end();
+        if (!admitted)
+        {
+            if (isStandardsFile(f, "chemistry")) return false;   // not in this network
+            throw std::runtime_error("speciation [R-A2 d]: " + f.string() + " is a case-local"
+                " record beside the set " + set_ + ", which admits only ( "
+                + [&]{ std::string l; for (const auto& a : setNet.admits) l += a + " "; return l; }()
+                + ").  Mixing a record of another reference state into a set's regression"
+                  " is a hybrid; remove the record or run without the set.");
+        }
+        //  an admitted stem must still not be a hybrid
+        std::vector<std::string> named;
+        if (e.found("species")) named.push_back(e.lookupWord("species"));
+        if (e.found("masters"))
+            for (const auto& m : e.lookupDictList("masters")) named.push_back(m->lookupWord("ion"));
+        for (const char* k : { "gasSpecies", "dissolvedSpecies", "gas", "dissolved" })
+            if (e.found(k)) named.push_back(e.lookupWord(k));
+        for (const auto& n : named)
+        {
+            std::string why;
+            if (setSpecies.count(n)) why = "(a) it names the set species " + n;
+            else if (n == "MEA" || n == "HMEA" || n == "monoethanolamine")
+                why = "(b) it names the amine " + n + " on the molal reference";
+            else if (n == "CO2" && (e.found("gasSpecies") || e.found("gas")))
+                why = "(c) it is a gas record for CO2 from outside the set";
+            if (!why.empty())
+                throw std::runtime_error("speciation [R-A2]: " + f.string() + " is admitted by"
+                    " the set " + set_ + " but is a hybrid: " + why + ".  The set carries its"
+                    " own; remove the stem from admitsTreeRecords.");
+        }
+        return true;
+    };
     {
         std::vector<DictPtr> records;
         // Where each record came from, index-parallel to `records` -- a
@@ -299,6 +624,7 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                     auto rec = Dictionary::fromFile(f.string());
                     if (rec->lookupWordOrDefault("recordType", "")
                         != "aqueousSpeciation") continue;
+                    if (!admitTreeRecord(f, *rec)) continue;
                     records.push_back(std::move(rec));
                     recordSource.push_back(f.string());
                 }
@@ -380,6 +706,16 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
             refuseUnlessChargeBalanced("speciation: formation reaction",
                                        r.species, r.masters, r.z, reactions_);
             reactions_.push_back(std::move(r));
+        }
+        //  C715 E4-0d: the set's own formations, converted in setAnalyticK.
+        for (auto& r : setNet.reactions)
+        {
+            for (const auto& t : reactions_)
+                if (t.species == r.species)
+                    throw std::runtime_error("speciation [R-A2 a]: " + r.species
+                        + " is formed by the set " + set_ + " and by the tree record "
+                        + t.record + ".");
+            reactions_.push_back(r);
         }
         //  ONE ASSOCIATION, ONE HOME (C697).  A virial parameter set fitted
         //  on complete dissociation holds a cation-anion pair's association in
@@ -485,7 +821,9 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                 {
                     auto e = Dictionary::fromFile(f.string());
                     if (e->lookupWordOrDefault("recordType", "")
-                        != "gasLiquidEquilibrium" || !checkHenryStamp(*e, f.string())) continue;
+                        != "gasLiquidEquilibrium") continue;
+                    if (!admitTreeRecord(f, *e)) continue;
+                    if (!checkHenryStamp(*e, f.string())) continue;
                     GasEntry g;
                     //  Canonical schema (D2 identity wave, 2026-07-26):
                     //  gasSpecies / dissolvedSpecies / solvent / convention.
@@ -551,6 +889,7 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                     gases_.push_back(std::move(g));
                 }
             }
+            for (auto& g : setNet.gases) gases_.push_back(std::move(g));   // C715 E4-0d
         }
     }
 
@@ -853,6 +1192,22 @@ double SpeciationSolver::chargeOf(const std::string& master) const
     return z;
 }
 
+std::vector<std::string> SpeciationSolver::setSolventComponents(const std::string& set)
+{
+    const std::string dir = "parameters/eNRTL/" + set;
+    const fs::path sp = records::resolveRecord(dir + "/set.dat");
+    if (sp.empty() || !fs::exists(sp))
+        throw std::runtime_error("speciation: set '" + set + "' -- " + dir
+                                 + "/set.dat not found.");
+    return Dictionary::fromFile(sp.string())->lookupWordList("solvents");
+}
+
+void SpeciationSolver::setSolventDensity(const std::string& solvent,
+                                         std::function<double(double)> rho)
+{
+    activity_->setSolventDensity(solvent, std::move(rho));
+}
+
 // ---- the three small model functions (each one teachable line) --------------
 
 double SpeciationSolver::daviesA(double T)
@@ -995,7 +1350,20 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             {
                 const double TC = T - 273.15;
                 if (TC < kt.Tlo_C - 1e-9 || TC > kt.Thi_C + 1e-9)
+                {
                     out.extrapolated.push_back(name);
+                    //  C715 E4-0d: a SET's windows reach the user at every
+                    //  verbosity (design 5); the tree path is unchanged.
+                    if (!set_.empty())
+                    {
+                        std::ostringstream w;
+                        w << "set " << set_ << ": " << (record.empty() ? name : record)
+                          << " evaluated at " << std::fixed << std::setprecision(1) << TC
+                          << " C, beyond its window " << kt.Tlo_C << "-" << kt.Thi_C
+                          << " C (Austgen 1989 Table I) -- extrapolated";
+                        AdvisoryLog::instance().add("model", "warning", "speciation", w.str());
+                    }
+                }
             }
         }
         else if (hasDH) out.vantHoffK.push_back(name);
@@ -1796,6 +2164,17 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                          "of the same surface (NOT phi = 1); B per pair is "
                          "announced with its origin\n"
                       << std::defaultfloat;
+        else if (!set_.empty())
+            //  C715 E4-0d: a set-owned model (eNRTL/<set>) works on the
+            //  MOLE-FRACTION basis over TRUE water; its water activity is
+            //  gamma_w x_w of that same surface, never Davies' phi = 1.
+            std::cout << "  aqueous activity: " << activityName_
+                      << " (mole-fraction basis; solvents on the pure-liquid"
+                         " reference, solutes unsymmetric at infinite dilution"
+                         " in water) -- "
+                      << activity_->validityDomain().bannerPhrase()
+                      << "; a_w = gamma_w x_w on TRUE water (NOT phi = 1)\n"
+                      << std::defaultfloat;
         else
             std::cout << "  aqueous activity: " << actDisp << " (A = "
                       << std::setprecision(4) << A
@@ -1938,10 +2317,42 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     // excluded from I / a_w.  At 25 C with Davies this returns the SAME gamma
     // closure as the old IonState{I,T} call (Davies ignores name/molality), so
     // the Davies path is byte-identical.
+    //  C715 E4-0d: TRUE water for a model that asks (design 2.1 [S1-1]).
+    const bool trueWater = activity_->wantsTrueWater();
+    double rwLast = 1.0;
+    if (trueWater)
+    {
+        if (!std::isfinite(in.apparentOxygen))
+            throw std::runtime_error("speciation: the activity model " + activityName_
+                + " is on TRUE water and needs the oxygen content of the apparent"
+                  " material (SpeciationInput::apparentOxygen, mol O per kg apparent"
+                  " water); the caller did not give it.");
+        if (T > 373.15)
+            AdvisoryLog::instance().add("model", "warning", "speciation",
+                "set " + set_ + ": water's permittivity and density laws (Malmberg &"
+                " Maryott; Kell) are evaluated above their 0-100 C window, inside the"
+                " PDH and Born terms -- extrapolated");
+    }
     auto freezeActivity = [&](const std::function<double(std::size_t)>& masterM)
         -> ActivityResult
     {
         IonState st; st.I = I; st.T = T;
+        if (trueWater)
+        {
+            //  n_w,true = n_O(apparent) - sum_j m_j O_j over the non-water
+            //  species; H+ carries no O (design 2.1).
+            double nO = 0.0;
+            for (std::size_t j = 0; j < n; ++j) nO += masterM(j) * oxygenOf(mast[j]);
+            for (const auto& a : act)
+                if (!a.isExch) nO += a.m * oxygenOf(a.species());
+            const double nwTrue = in.apparentOxygen - nO;
+            if (!(nwTrue > 0.0))
+                throw std::runtime_error("speciation: the oxygen balance leaves no true"
+                    " water (n_w,true = " + std::to_string(nwTrue) + " mol per kg apparent"
+                    " water) -- the apparent material given is inconsistent.");
+            st.waterRatio = nwTrue / (1000.0 / ENRTLActivity::Mw);
+            rwLast = st.waterRatio;
+        }
         for (std::size_t j = 0; j < n; ++j)
         {
             st.name.push_back(mast[j]);
@@ -2042,6 +2453,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             u.push_back(m_H); u.push_back(Ix); u.push_back(awx);
             return u;
         };
+        std::vector<double> gPrev;   // C715 E4-0d: last pass's gammas (true water)
         for (int g = 0; g < maxGamma && !converged; ++g)
         {
             out.gammaIters = g + 1;
@@ -2347,8 +2759,22 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 std::cout << "    gamma pass " << g + 1 << ":  I = " << std::scientific
                           << std::setprecision(6) << Inew << std::defaultfloat
                           << " mol/kg\n";
+            //  C715 E4-0d: on true water the frozen gammas depend on x_w,true
+            //  and r_w, not on I and a_w alone; the pass is converged only when
+            //  they have settled too (gated: every other model unchanged).
+            bool gammaSettled = true;
+            if (trueWater)
+            {
+                std::vector<double> gv(gM);
+                for (const auto& a : act) gv.push_back(a.gamma);
+                gv.push_back(gH);
+                gammaSettled = gPrev.size() == gv.size();
+                for (std::size_t k = 0; gammaSettled && k < gv.size(); ++k)
+                    if (std::fabs(std::log(gv[k] / gPrev[k])) > 1.0e-13) gammaSettled = false;
+                gPrev = std::move(gv);
+            }
             if (std::fabs(Inew - I) <= 1.0e-12 + 1.0e-9 * Inew
-                && std::fabs(awNew - aw) <= 1.0e-12) converged = true;
+                && std::fabs(awNew - aw) <= 1.0e-12 && gammaSettled) converged = true;
             //  OSCILLATION GUARD (first exercised by marcilla01, 2026-08-10).
             //  Out of its validity band Davies' gamma rises so steeply with I
             //  that the plain substitution I <- I(solve(gamma(I))) has a map
@@ -2819,6 +3245,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     }
     out.I  = I;
     out.aw = aw;
+    out.waterRatio = rwLast;
 
     // -- assemble the table ------------------------------------------------------
     // One final activity freeze on the converged composition (the report's

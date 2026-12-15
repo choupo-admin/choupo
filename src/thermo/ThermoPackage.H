@@ -113,6 +113,7 @@ struct ReactiveVLEConfig;
 struct SpeciationInput;
 struct SpeciationResult;
 struct DoseToPHResult;
+struct GasEntry;
 }
 
 // Which bulk phase a density() request refers to.  The caller knows the phase
@@ -731,8 +732,13 @@ public:
     //  electrolyte::ReactiveVLE::reactionEnthalpy.  It is PART of
     //  H_liquid_formation (and, over T, of S_liquid_formation); exposed so a
     //  unit can show it apart.  Exactly 0, with no speciation, off the
-    //  reactive package and when no bridged component is present.
+    //  reactive package and when no bridged component is present.  On a
+    //  set-owned eNRTL (C715 E4-0e) it also carries H^ex of the set's G*,
+    //  from the same solve (ReactiveVLE::aqueousHeat).
     scalar reactionEnthalpy(scalar T, const sVector& nApp) const;
+    //  C715 E4-0e: the reaction heat ALONE (no H^ex of a set-owned eNRTL):
+    //  the entropy's exact partner (S = (H - G)/T at sum nu mu = 0).
+    scalar aqueousReactionHeat(scalar T, const sVector& nApp) const;
 
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute
@@ -790,6 +796,7 @@ public:
     {
         bool                     declared = false;
         std::string              activityModel;   // davies | Pitzer | eNRTL
+        std::string              activitySet;     // C715 E4-0d: a set-owned model's set ("" = tree)
         std::vector<std::string> masters;         // the speciation network
         std::vector<std::string> solidPhases;     // admitted (constant/chemistryDict)
         DictPtr                  speciationBlock; // the case's raw speciation{}
@@ -1216,6 +1223,15 @@ public:
     void    henryRungGuard(std::size_t i) const;
     scalar henryLegEnthalpy(std::size_t i, scalar T_K) const;
     scalar henryLegEntropy(std::size_t i, scalar T_K) const;
+    //  C715 E4-0e: the Henry rung of a SET-owned gas (the Austgen 1989 eNRTL
+    //  set's gasLiquidEquilibrium entry, its own ln H(T)).  On a set package a
+    //  gas the set dissolves (CO2 -> CO2aq) is priced as that dissolved
+    //  species at infinite dilution in water, h_ig(T) + dH_diss(T) with
+    //  dH_diss = R T^2 d ln K_gas/dT of the K the speciation solves with (one
+    //  surface with K, SpeciationSolver::dH_T); the ionic and non-ideal parts
+    //  are the reaction heat and H^ex.  nullptr off a set, for a gas whose K
+    //  is a component's psat (`fromComponent`), and with no analytic K(T).
+    const electrolyte::GasEntry* setHenryEntry(std::size_t i) const;
     //  The Krichevsky-Kasarnovsky Poynting partner of Kvec (v_inf anchored at
     //  the SOLVENT's Psat(T)): h += v (P - Ps) + T v dPs/dT, s += v dPs/dT.
     //  Zero for a record with no v_inf.

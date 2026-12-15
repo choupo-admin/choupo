@@ -452,7 +452,15 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             //  what the case declares is printed, verbatim.
             if (const DictPtr aq = sub(eq, "aqueous"))
                 if (const DictPtr am = sub(aq, "activityModel"))
-                    d.push_back("aqueous activity model declared: " + word(am, "model"));
+                {
+                    //  Both grammars: `model X;` and `{ ionic X; molecular Y;
+                    //  set S; }` (the second printed an empty word before).
+                    std::string w = word(am, "model");
+                    for (const char* k : { "ionic", "molecular", "set" })
+                        if (!word(am, k).empty())
+                            w += (w.empty() ? "" : ", ") + std::string(k) + " " + word(am, k);
+                    d.push_back("aqueous activity model declared: " + w);
+                }
             if (const DictPtr vp = sub(eq, "vapour"))
                 if (!word(vp, "fugacityModel").empty())
                     d.push_back("vapour fugacity model declared: " + word(vp, "fugacityModel"));
