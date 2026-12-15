@@ -5401,6 +5401,34 @@ compute it) is shown as \emph{not published}, and on a run that did not
 converge the same rule holds for every line; a pointer to something the
 unit should have published on a converged run is refused by name.
 
+\paragraph{The case summary.}\label{par:caseSummary}  Every converged run
+ends by publishing a \code{summary} block (the result JSON, and
+\code{reports/summary/summary.json}; at \code{verbosity 1} the log prints it as
+\code{[summary]}).  It holds one sentence, one to four \emph{headline} numbers,
+the rest as \code{more}, the verdicts of the balances (copied from
+\code{laws/summary.csv}, never judged again), and the flags, bad news first
+(refusals, \code{VIOLATES}, units outside their own band, advisories folded by
+category, laws not judged).  Nothing in it is computed: each number is a
+\emph{copy} of the published original its \code{ref} names, shown once by the
+engine in the author's unit (\code{display.text}), so the log and the screen
+print the same string.  Which numbers: the case's own block, a list of
+\emph{pointers} in the words of \code{views} (at most four),
+\begin{verbatim}
+summary
+{
+    headline ( { name product; label "aniline product"; stream anilineProduct;
+                 key F_mass; unit "t/h"; } );
+    sentence "Nitrobenzene to aniline: {product} of product.";
+}
+\end{verbatim}
+else the units' own headlines (above), else fixed rules (each product's mass
+flow and dominant mass fraction, then the boundary heat and work).  The
+sentence has slots \code{\{name\}}; a number typed outside a slot (``stage 37'',
+``7 bar'', ``-0.5'') is refused, because it would stop agreeing with the run;
+names such as CO$_2$ or C4 are fine.  A pointer a failed run did not publish
+reads \emph{not published}; on a converged run it is refused by name.  A
+\code{run id} in the header identifies the run that wrote the summary.
+
 An excerpt of the part that matters, from the first tutorial:
 
 \begin{lstlisting}
