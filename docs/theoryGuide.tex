@@ -47450,6 +47450,67 @@ Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-
 \emph{Not a validation}: Tontiwachwuthikul et al.\ (1992) and Pohorecki and Moniuk's Table 5 are slice E2; the packing
 constants are in-sample.
 
+\subsubsection{The packed absorber with a reaction source (\code{reaction}, \code{catalyst})}\label{sec:packedAbsorberReaction}
+
+A liquid that reacts inside the bed changes what leaves it.  The packed section of
+Sec.~\ref{sec:packedAbsorber} takes a reaction as a \emph{source} in the liquid row of each cell $k$ (of $M$),
+\[
+  L_k-L_{k-1}+W_k-\nu\,\xi_k = 0,\qquad
+  \xi_k=\begin{cases} r(\bar x_k,\bar T_{L,k})\,V_{L,b,k} & \text{\code{locus bulk;}}\\[2pt]
+                      r(\bar x_k,\bar T_{L,k})\,m_{\mathrm{cat}}\,\mathrm{d}z/Z & \text{\code{locus catalyst;}}\end{cases}
+\]
+with $r$ evaluated at the cell's box-mean liquid, $\nu$ the stoichiometric vector of the record, $W_k$ the
+interphase transfer and $m_{\mathrm{cat}}$ the \code{catalyst \{ mass \}} of the bed, spread evenly over the cells.
+There is no extent unknown: $\xi_k$ is a function of the cell's own state.  The bulk volume is the holdup less the
+film, $V_{L,b,k}=h_L A_T\,\mathrm{d}z-a_e A_T\,\mathrm{d}z\,\delta_L$ with $\delta_L=D/k_L$; it is refused where it is not positive.
+The film share $a_e\,\mathrm{d}z\,\delta_L/(h_L\,\mathrm{d}z)$ is printed in every case; a catalyst law does not read it.
+
+\emph{One locus, one law.}  A reaction record has ONE \code{locus} (\code{bulk}, \code{catalyst} or \code{film});
+a list is refused, because a reaction acting in two places is two records.  It carries a rate (\code{kinetics}) or a
+$K_a$ (\code{equilibrium}), never both (cases \code{packedAbsorber96\_refusal\_two\_loci} and
+\code{packedAbsorber97\_refusal\_ka\_and\_rate}).
+
+\emph{Energy.}  No $-\Delta H_r\,r$ term is added.  With \code{energy adiabatic;} the cell's energy rows price the
+streams on the elements datum (formation enthalpies), which already carries the heat of reaction; adding it again
+would count it twice.  The activity model is ideal there, so $a_i=x_i$ in the rate.
+
+\emph{Absent species.}  A species present in neither inlet (a product) has flows of round-off size, $\sim10^{-20}$
+of the total.  The step's fraction to the boundary treats a flow below $10^{-15}$ of the flow scale that the step
+would make negative as a step to zero, instead of limiting the whole step by $0.995\,x/(-\Delta x)\sim10^{-14}$ (the
+stall, measured, that this rule removed).  The isothermal kernel carries no source and is unchanged.
+
+\emph{Evidence} (\code{test/c715\_packed\_reaction\_source\_check.cpp}, a synthetic system, all pass):
+the Newton converges in 36 steps; $k=0$ and $m_{\mathrm{cat}}\to0$ reproduce the no-reaction solution bit for bit;
+the conversion of the first-order bed converges in the cell number, $0.58487$, $0.58440$, $0.58428$, $0.58424$ for
+$M=20,40,80,160$ (observed order $1.87\to1.96$); the energy closure is $2.6\times10^{-16}$ relative; an adiabatic
+liquid-phase reaction ($k=5\times10^{-4}$, extent $7.44\times10^{-4}$ of $2\times10^{-3}$ fed) leaves at
+$324.922453744$~K, the temperature of an adiabatic reactor to $10^{-10}$~K; element closure $2.3\times10^{-16}$ per cell,
+$2.2\times10^{-16}$ at the boundary; for an equilibrium law $\ln(Q/K_a)$ goes $3.32\to0.285\to3.3\times10^{-3}$ with the
+catalyst mass.
+
+\emph{Case} \code{packedAbsorber07\_catalytic}: 1~kmol/h methyl acetate in 36~kmol/h N$_2$ washed with 120~kmol/h
+water in an adiabatic 0.6~m, 4~m bed of 50~mm Pall rings holding 150~kg of Amberlyst~15 (an illustrative
+loading).  The law is the pseudohomogeneous model of P\"opken, G\"otze and Gmehling, Ind.\ Eng.\ Chem.\ Res.\ 39 (2000)
+2601--2611, Table~11 (ideal liquid, Eq.~10, Amberlyst~15, 303--333~K, mean relative error 14.6\,\% of the paper):
+$r=k_1x_{\mathrm{HOAc}}x_{\mathrm{MeOH}}-k_{-1}x_{\mathrm{MeOAc}}x_{\mathrm{H_2O}}$ in kmol/(kg\,s),
+$k_1=1.648\times10^{4}e^{-47980/RT}$, $k_{-1}=1.161\times10^{5}e^{-58600/RT}$; here it runs backwards.  The extent is
+$-5.905\times10^{-6}$~kmol/s ($12.5\,\%$ of the ester absorbed, $17.0\,\%$ of the feed); the catalyst sums to the
+declared mass over the 40 cells; the liquid peaks at 323.73~K (inside the validity); the film share is at most
+$4.6\,\%$; element closures $1.9\times10^{-15}$ per cell and $3.9\times10^{-16}$ at the boundary.  The global
+first-law residual is 0.052~kW on 9824~kW of feed enthalpy, present without the reaction and only when the ester is
+absorbed (the stream-level and the packed section's pricing of the dissolved ester differ by about 1.1~kJ/mol).
+
+\emph{Diffusivities.}  Methanol ($1.26\times10^{-9}$~m$^2$/s at 288~K) and acetic acid ($1.19\times10^{-9}$ at 293~K) are
+measured, Poling, Prausnitz and O'Connell, 5th~ed., Table~11-5 (p.~11.31).  Methyl acetate, $9.7\times10^{-10}$~m$^2$/s
+at 293~K, is an \emph{estimate}, announced as one: Wilke--Chang (Treybal, Eq.~2.44) with the Le Bas volume
+83.1~cm$^3$/mol; the same arithmetic against measured neighbours is $-16\,\%$ (ethyl acetate), $-8\,\%$ (acetic acid),
+$+9\,\%$ (methanol).  The engine carries each declared $D$ to $T$ by Stokes--Einstein, announced.
+
+\emph{Validity and limits.}  Plug flow in both phases, ideal liquid for the rate, dilute liquid, catalyst inside the
+packing without changing its hydraulics. 
+\emph{Not a validation}: the loading is invented and the law's own scatter is 14.6\,\%.
+
+
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
 correlations read can live in an asset record of the flat catalogue,
