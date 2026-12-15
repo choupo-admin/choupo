@@ -5386,6 +5386,21 @@ A typical steady run with \code{verbosity 3} prints, in order:
         raised, never that the block did not run.
 \end{enumerate}
 
+\paragraph{Headline lines.}  At \code{verbosity 1} or more a converged
+steady run prints a \code{[headline]} block after the post-processing:
+for each unit that names them, one to four lines (never more) of the
+numbers that matter for that unit, such as the two key compositions and
+the two duties of a column, the vapour fraction and temperature of a
+flash, or the recovery and transfer-unit height of a packed absorber.
+Each line ends with a pointer (\code{unit:<name> <kpi>} or
+\code{stream:<outlet> <key>}) to the published value it copies, so the
+number is equal to the one in the stream table or KPI block by
+construction, never a second computation.  A number the run did not
+publish (a duty a shortcut model does not have, a variant that does not
+compute it) is shown as \emph{not published}, and on a run that did not
+converge the same rule holds for every line; a pointer to something the
+unit should have published on a converged run is refused by name.
+
 An excerpt of the part that matters, from the first tutorial:
 
 \begin{lstlisting}
