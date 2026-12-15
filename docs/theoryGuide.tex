@@ -46450,6 +46450,57 @@ measured fit holds for $B$ in $\langle 2.5, 100\rangle$~m/h; the
 effective area was measured below the loading point only. Source: Valenz
 et al.\ (2011), Tables~1--2; Tsai et al.\ (2011), Table~2; Rocha et al.\ (1996), Eqs.~9--12; Wang (2015), Appendix~D, Tables~5.1--5.2; Billet and Schultes (1999), Table~2a.
 
+\paragraph{Hydraulics held to measured pressure drop, holdup and flood (C715 S4g).}\label{sec:packing-hydraulics-anchor}
+The mass-transfer anchor above reads areas and films; the hydraulics that every packed unit also reads
+(the pressure drop of the profile, the holdup inside the film model, the flooding fraction of the report)
+had no measurement behind them.  Wang (2015), Appendix~C, Table~C.1, measured $\Delta P/Z$ and the fractional
+holdup $h_L$ point by point in air and water at atmospheric pressure in a 0.428~m column, each point at its own
+liquid load $L$ (0 and 12--73~m$^3$/m$^2$h) and gas F-factor $F_G=u_G\sqrt{\rho_G}$ (Pa$^{0.5}$).  The case
+\code{tutorials/props/transport/packingHydraulics01\_wang2015} carries the 130 Mellapak~250Y and Super-Ring
+\#0.3 rows used and the 84 Super-Ring \#0.7 rows (printed pp.~129--130, 137--139, 142--144; blocks checked on the
+page images); \code{bin/curate/check\_packing\_hydraulics.py} evaluates the engine at each point (water and air
+properties from the case through the liquid-property door, air density ideal gas, both fluids at the printed
+$T_{liq,in}$ because the printed $T_{air,in}$ is erratic, 13--60~$^\circ$C on one packing), prints every point and pins
+the AADs (band $\pm1$ point).  Flood: the thesis identifies it by $\Delta P/Z\ge1630$~Pa/m (p.~29); the measured
+flood $F_G$ of a series is the log-log interpolation to 1630~Pa/m, the model's is its own $F_G$ at that drop
+(Rocha--Bravo--Fair with \code{dPflood} 1630, Billet--Schultes by its pressure-drop crossing or its flooding point
+(36)--(40), whichever comes first).
+
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+quantity (AAD, \%) & model on packing & points & AAD & mean signed\\
+\hline
+dry $\Delta P/Z$ & Rocha--Bravo--Fair, Mellapak 250Y & 14 & 11.6 & $+11.6$\\
+irrigated, measured $<300$~Pa/m & same & 38 & 16.6 & $+15.7$\\
+irrigated, measured $<1630$~Pa/m & same & 48 & 22.9 & $+2.7$\\
+holdup $h_L$ & same & 48 & 37.0 & $-37.0$\\
+flood $F_G$ (1630~Pa/m) & same & 5 & 61.0 & $+61.0$\\
+dry $\Delta P/Z$ & Billet--Schultes, Super-Ring \#0.3 & 13 & 37.3 & $+37.3$\\
+irrigated, measured $<300$~Pa/m & same & 17 & 22.6 & $-22.6$\\
+irrigated, measured $<1630$~Pa/m & same & 43 & 28.6 & $-28.6$\\
+holdup $h_L$ & same & 43 & 24.9 & $-24.9$\\
+flood $F_G$ (1630~Pa/m) & same & 6 & 41.5 & $+41.5$\\
+\hline
+\end{tabular}
+\end{center}
+Reading it.  Rocha--Bravo--Fair has no loading region: its irrigated drop grows smoothly and stays about
+$+10$ to $+30$\,\% above the measurement below loading, then misses the measured rise by $-35$ to $-80$\,\% once the
+measured drop climbs (the mean $+2.7$\,\% of the irrigated set is cancellation of the two), and it reaches
+1630~Pa/m at an $F_G$ 51--66\,\% above the measured one.  Its holdup is low by 30--60\,\% at every point (the
+measured $h_L$ is printed to two decimals, a resolution of 12--25\,\% at $L=12$~m/h).  Billet--Schultes on
+Super-Ring \#0.3 has a loading point inside the measured series (its loading $F_G$ 2.69 at 12~m/h) and its flood
+comes 11\,\% late at 12~m/h and 82\,\% late at 73~m/h; its dry drop is 37\,\% high and its irrigated drop below
+the flood 29\,\% low.  Neither model is held by these data to better than tens of percent; the Super-Ring
+constants of Table~2a are in-sample by the paper's own fit, the Mellapak geometry is the record's.
+
+Not comparable, and why: Delft on Mellapak 250Y (no element height $h_{pe}$ in the sources of the record);
+Billet--Schultes on Mellapak 250Y (Table~2b leaves $C_L$, $C_V$ blank) and on Super-Ring \#0.7 (no row in
+Table~2a); Table~C.1 has no Super-Ring \#0.5 block, though Table~2a has its constants; the loading point (the thesis
+states no measured loading onset); and the dependence on the air temperature (not recoverable from the printed
+columns).  Source: Wang (2015), Appendix~C Table~C.1 and Sec.~3.1.3 (p.~29); Rocha et al.\ (1993, 1996);
+Billet and Schultes (1999), Table~2a.
+
 \paragraph{Wang's film coefficients, a selectable law (\texttt{filmCoefficients Wang;}).}\label{sec:packing-wang-films}
 Wang (2015, chapter~5, read on the page images, printed pp.~69--73 and 82) built $k_L$ and $k_G$
 models on the aqueous measurements of the previous paragraph. The mixing-point density is that of
