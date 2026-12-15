@@ -1,0 +1,233 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        water_10C;
+        type        propertyPoint;
+        state       { T 283.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_11C;
+        type        propertyPoint;
+        state       { T 284.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_12C;
+        type        propertyPoint;
+        state       { T 285.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_13C;
+        type        propertyPoint;
+        state       { T 286.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_14C;
+        type        propertyPoint;
+        state       { T 287.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_15C;
+        type        propertyPoint;
+        state       { T 288.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_16C;
+        type        propertyPoint;
+        state       { T 289.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_17C;
+        type        propertyPoint;
+        state       { T 290.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_18C;
+        type        propertyPoint;
+        state       { T 291.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_19C;
+        type        propertyPoint;
+        state       { T 292.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_20C;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_21C;
+        type        propertyPoint;
+        state       { T 294.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_22C;
+        type        propertyPoint;
+        state       { T 295.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_23C;
+        type        propertyPoint;
+        state       { T 296.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_24C;
+        type        propertyPoint;
+        state       { T 297.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_25C;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_26C;
+        type        propertyPoint;
+        state       { T 299.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_27C;
+        type        propertyPoint;
+        state       { T 300.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_28C;
+        type        propertyPoint;
+        state       { T 301.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_29C;
+        type        propertyPoint;
+        state       { T 302.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_30C;
+        type        propertyPoint;
+        state       { T 303.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_31C;
+        type        propertyPoint;
+        state       { T 304.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_32C;
+        type        propertyPoint;
+        state       { T 305.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_33C;
+        type        propertyPoint;
+        state       { T 306.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_34C;
+        type        propertyPoint;
+        state       { T 307.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_35C;
+        type        propertyPoint;
+        state       { T 308.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_36C;
+        type        propertyPoint;
+        state       { T 309.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_37C;
+        type        propertyPoint;
+        state       { T 310.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_38C;
+        type        propertyPoint;
+        state       { T 311.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_39C;
+        type        propertyPoint;
+        state       { T 312.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_40C;
+        type        propertyPoint;
+        state       { T 313.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_41C;
+        type        propertyPoint;
+        state       { T 314.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_42C;
+        type        propertyPoint;
+        state       { T 315.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_43C;
+        type        propertyPoint;
+        state       { T 316.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_44C;
+        type        propertyPoint;
+        state       { T 317.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_45C;
+        type        propertyPoint;
+        state       { T 318.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+    {
+        name        water_46C;
+        type        propertyPoint;
+        state       { T 319.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
+    }
+);

@@ -505,6 +505,20 @@
         "surfaceEnhancement": {
           "type": "number"
         },
+        "effectiveArea": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Tsai"
+          ]
+        },
+        "filmCoefficients": {
+          "type": "string",
+          "enum": [
+            "RochaBravoFair",
+            "Wang"
+          ]
+        },
         "lightKey": {
           "type": "string"
         },

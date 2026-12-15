@@ -569,8 +569,31 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
 
     //  ---- the fields the chosen correlation reads -----------------------------
     //  (The model word is a known one here: an unknown word was refused above.)
-    const std::vector<std::string> need = fieldsRead(model);
+    std::vector<std::string> need = fieldsRead(model);
     const bool rbf = (model == "RochaBravoFair");
+    const std::string areaLaw = pk->lookupWordOrDefault("effectiveArea", "RochaBravoFair");
+    if (areaLaw != "RochaBravoFair" && areaLaw != "Tsai")
+        throw std::runtime_error(locus + ": " + registryRefusal::message("effective-area law",
+            areaLaw, {"RochaBravoFair", "Tsai"}, "Accepted"));
+    if (areaLaw == "Tsai" && !rbf)
+        throw std::runtime_error(locus + ": `effectiveArea Tsai;` replaces the area law of `model"
+            " RochaBravoFair;` (Tsai et al. 2011 Eq 21 with Rocha-Bravo-Fair's k_L, k_G); `model "
+            + model + ";` has its own area.");
+    const bool tsai = rbf && areaLaw == "Tsai";
+    const std::string filmLaw = pk->lookupWordOrDefault("filmCoefficients", "RochaBravoFair");
+    if (filmLaw != "RochaBravoFair" && filmLaw != "Wang")
+        throw std::runtime_error(locus + ": " + registryRefusal::message("film-coefficient law",
+            filmLaw, {"RochaBravoFair", "Wang"}, "Accepted"));
+    if (filmLaw == "Wang" && !rbf)
+        throw std::runtime_error(locus + ": `filmCoefficients Wang;` replaces k_L and k_G of `model"
+            " RochaBravoFair;` (Wang 2015 Eqs 5-16, 5-17, structured packings); `model "
+            + model + ";` has its own films.");
+    const bool wangf = rbf && filmLaw == "Wang";
+    if (tsai || wangf)
+    {
+        need.push_back("corrugationBase");
+        need.push_back("corrugationHeight");
+    }
     std::vector<std::string> missing;
     for (const auto& f : need)
         if (!installed.count(f) && !borrowed.count(f) && !rec.has(f)) missing.push_back(f);
@@ -582,8 +605,8 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     if (onda)
         for (const auto& c : correlationConstants().at("Onda"))
             if (!rec.hasConstant("Onda", c)) missing.push_back(c);
-    if (rbf && rec.surface().empty()) missing.push_back("surface");
-    const bool sheet = rbf && rec.surface() == "sheetMetal";
+    if (rbf && !tsai && rec.surface().empty()) missing.push_back("surface");
+    const bool sheet = rbf && !tsai && rec.surface() == "sheetMetal";
     if (sheet && !borrowed.count("surfaceEnhancement")
               && !rec.hasConstant("RochaBravoFair", "surfaceEnhancement"))
         missing.push_back("surfaceEnhancement");
@@ -693,7 +716,13 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
             line(c, fmt(v), how);
         }
     }
-    if (rbf)
+    if (tsai)
+        rep << "    effectiveArea      Tsai  (Tsai et al. 2011 Eq 21; k_L, k_G, hydraulics: Rocha-Bravo-Fair;"
+               " no surface, no F_SE)\n";
+    if (wangf)
+        rep << "    filmCoefficients   Wang  (Wang 2015 Eqs 5-16, 5-17: Sh_L = 1.79 Re^0.74 Mi^0.42 Sc^0.5,"
+               " Sh_G = 0.83 Re^0.58 Mi^0.30 Sc^0.5, Mi = 6/(a_p^3 B^2 h tan th); aqueous data)\n";
+    if (rbf && !tsai)
     {
         wpk->insert("surface", EntryValue(rec.surface()));
         line("surface", rec.surface(), "record");
@@ -842,12 +871,36 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
     else
     {
         pg.S = pk.lookupScalar("corrugationSide", Dims::length);
-        const std::string surf = pk.lookupWordOrDefault("surface", "gauze");
-        if (surf != "gauze" && surf != "sheetMetal")
-            throw std::runtime_error(who + registryRefusal::message("packing surface",
-                surf, {"gauze", "sheetMetal"}, "Accepted"));
-        pg.gauze = (surf == "gauze");
-        if (!pg.gauze) pg.FSE = pk.lookupScalar("surfaceEnhancement");
+        const std::string law = pk.lookupWordOrDefault("effectiveArea", "RochaBravoFair");
+        if (law != "RochaBravoFair" && law != "Tsai")
+            throw std::runtime_error(who + registryRefusal::message("effective-area law",
+                law, {"RochaBravoFair", "Tsai"}, "Accepted"));
+        const std::string flaw = pk.lookupWordOrDefault("filmCoefficients", "RochaBravoFair");
+        if (flaw != "RochaBravoFair" && flaw != "Wang")
+            throw std::runtime_error(who + registryRefusal::message("film-coefficient law",
+                flaw, {"RochaBravoFair", "Wang"}, "Accepted"));
+        if (flaw == "Wang")
+        {
+            pg.wangFilms = true;
+            pg.B = pk.lookupScalar("corrugationBase", Dims::length);
+            pg.h = pk.lookupScalar("corrugationHeight", Dims::length);
+        }
+        if (law == "Tsai")
+        {
+            //  Tsai et al. 2011 Eq 21: geometry S, B, h; no surface, no F_SE.
+            pg.tsaiArea = true;
+            pg.B = pk.lookupScalar("corrugationBase", Dims::length);
+            pg.h = pk.lookupScalar("corrugationHeight", Dims::length);
+        }
+        else
+        {
+            const std::string surf = pk.lookupWordOrDefault("surface", "gauze");
+            if (surf != "gauze" && surf != "sheetMetal")
+                throw std::runtime_error(who + registryRefusal::message("packing surface",
+                    surf, {"gauze", "sheetMetal"}, "Accepted"));
+            pg.gauze = (surf == "gauze");
+            if (!pg.gauze) pg.FSE = pk.lookupScalar("surfaceEnhancement");
+        }
     }
     return b;
 }

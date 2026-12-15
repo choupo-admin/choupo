@@ -1462,6 +1462,8 @@ Named by a column's `packing { record <name>; model RochaBravoFair|Delft|BilletS
 | `Raschig-ceramic-25` |
 | `RaschigSuperRing-metal-No1` |
 | `RaschigSuperRing-metal-No2` |
+| `RaschigSuperRing-metal-No0.3` |
+| `RaschigSuperRing-metal-No0.5` |
 | `SulzerBX` |
 ## Adsorbents and resins
 
