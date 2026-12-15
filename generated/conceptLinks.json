@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 62,
-  "linkCount": 445,
+  "linkCount": 447,
   "chapterCount": 114,
   "concepts": [
     {
@@ -1192,7 +1192,7 @@
         },
         {
           "tool": "one-flux-many-units",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -1326,6 +1326,10 @@
       "key": "reaction-in-the-liquid-film",
       "title": "Reaction in the liquid film",
       "linkedFrom": [
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -3748,6 +3752,14 @@
         {
           "concept": "two-film-model",
           "in": "Reaction in the liquid film"
+        },
+        {
+          "concept": "hatta-number",
+          "in": "The reacting film with a finite bulk concentration"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "The reacting film with a finite bulk concentration"
         },
         {
           "concept": "lewis-number",
