@@ -30,6 +30,9 @@ License
 
 #include "unitOperations/distillation/ColumnInternal.H"
 #include "unitOperations/distillation/ColumnTrayEfficiency.H"
+#include "unitOperations/distillation/ColumnLayout.H"
+#include "unitOperations/distillation/ColumnMurphreeJacobian.H"
+#include <cstdlib>
 #include <sstream>
 #include <stdexcept>
 #include <iomanip>
@@ -288,6 +291,74 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
         if (verbosity >= 2)
             std::cout << "  [totalReflux] efficiency from the internals: " << passes
                       << " march(es) until every tray's E_MV moved by < 1e-10.\n";
+    }
+    //  C734 S3, EVIDENCE E3 (review S2-5): ONE HOME THROUGH THE FULL-MESH SIDE.  With
+    //  CHOUPO_EFFICIENCY_ONE_HOME set, the converged march is PACKED into a full-MESH unknown
+    //  vector (x_0..x_{n-2}, T, V, L per stage) in two layouts -- total condenser (stage 0 = the
+    //  top tray) and partial condenser (a condenser stage prepended, V = 0, jTop = 1) -- and the
+    //  full MESH's adapter is run from it: unpack, y* = K x, the ONE tray vapour with the
+    //  march's E (applyMap), the flood approach and the kernel (evaluateProfile).  Each tray's
+    //  E_MV must equal the march's to round-off; the largest departure is printed.  Not bits:
+    //  the march renormalises each mapped y in its own order.
+    if (computedE && std::getenv("CHOUPO_EFFICIENCY_ONE_HOME"))
+    {
+        const bool bubbleOkRun = bubbleOk;          // the audit's bubble points are not the run's
+        //  The march's own kernel on its FINAL state (the march's vapour, Phi and flows): the
+        //  settled E was taken one march earlier, within the 1e-10 stop, so the comparison is
+        //  of the two builders on ONE state.
+        std::vector<scalar> Emarch(N, 1.0);
+        {
+            const auto PhiM = columnTrayEfficiency::floodApproach(effSpec, thermo, P, T, x, y, V, L, geo);
+            std::vector<scalar> sg(N, 0.0);
+            for (std::size_t j = 0; j + 1 < N; ++j)
+                Emarch[j] = columnTrayEfficiency::evaluateTray(effSpec, thermo, P, T[j], x[j], y[j],
+                    V[j], L[j], PhiM[j], bubble, equilibriumVapour, sg[j]).EMV;
+        }
+        for (int layout = 0; layout < 2; ++layout)
+        {
+            const std::size_t off = (layout == 1) ? 1 : 0;
+            const std::size_t Nf = N + off;
+            columnLayout::Layout lay;
+            lay.kind = columnLayout::Layout::Kind::full;
+            lay.N = Nf;  lay.n = n;  lay.blockSize = n + 2;  lay.partialCondenser = (layout == 1);
+            sVector u(lay.size(), 0.0);
+            auto packF = [&](std::size_t jf, const sVector& xj, scalar Tj, scalar Vj, scalar Lj)
+            {
+                for (std::size_t i = 0; i + 1 < n; ++i) u[lay.col(jf, i)] = xj[i];
+                u[lay.col(jf, n - 1)] = Tj;  u[lay.col(jf, n)] = Vj;  u[lay.col(jf, n + 1)] = Lj;
+            };
+            if (layout == 1) packF(0, xD, TD, 0.0, Lreflux);        // the condenser: no vapour leaves it upward
+            for (std::size_t j = 0; j < N; ++j) packF(j + off, x[j], T[j], V[j], L[j]);
+            std::vector<scalar> Tf(Nf), Vf(Nf), Lf(Nf);
+            std::vector<sVector> xf(Nf), ysf(Nf);
+            for (std::size_t j = 0; j < Nf; ++j)
+            {
+                lay.unpackStage(u, j, xf[j], Tf[j], Vf[j], Lf[j]);
+                const sVector K = stageVapourK(thermo, Tf[j], P, xf[j]);
+                ysf[j].assign(n, 0.0);
+                for (std::size_t i = 0; i < n; ++i) ysf[j][i] = K[i] * xf[j][i];
+            }
+            sVector Ef(Nf, 1.0);
+            for (std::size_t j = 0; j < N; ++j) Ef[j + off] = E[j];
+            const std::function<void(std::vector<sVector>&)> mapF =
+                [&](std::vector<sVector>& yy) { columnMurphree::applyMap(yy, Ef, off); };
+            const auto yRows = columnTrayEfficiency::trayVapour(ysf, xf, &mapF);
+            const auto pp = columnTrayEfficiency::evaluateProfile(effSpec, thermo, P, Tf, xf, Vf, Lf,
+                yRows, off, geo, bubble, equilibriumVapour);
+            scalar worst = 0.0;
+            std::size_t jw = 0;
+            for (std::size_t j = 0; j + 1 < N; ++j)
+            {
+                const scalar d = std::abs(pp.eff[j + off].EMV - Emarch[j]);
+                if (d > worst) { worst = d; jw = j; }
+            }
+            std::cout << "  [one home] " << unit << ": the march's converged state through the full-MESH"
+                         " adapter (" << (layout == 1 ? "partial" : "total") << " condenser layout): max |E_MV"
+                         " - march| = " << std::scientific << std::setprecision(3) << worst
+                      << std::defaultfloat << " (tray " << jw + 1 << ") -- "
+                      << (worst <= 1.0e-12 ? "PASS" : "FAIL") << " at 1e-12\n";
+        }
+        bubbleOk = bubbleOkRun;
     }
     if (!bubbleOk)
         std::cout << "  [totalReflux] " << unit << ": WARNING -- a bubble point"
