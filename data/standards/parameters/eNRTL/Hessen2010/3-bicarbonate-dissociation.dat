@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Hessen, Haug-Warberg & Svendsen, Chem. Eng. Sci. 65 (2010) 3638-3648,
+  Table 1 (p. 3640), reaction (3), as PRINTED: ln K = a + b/T + c ln T + d T,
+  T in K, MOLE-FRACTION basis (the table's own title), d = (10^4 d)/10^4.
+  The paper's numbering is kept (eqs 1-5, p. 3639).  The conversion to the
+  engine's molal frame is the set loader's, never written here.
+\*-----------------------------------------------------------------------------*/
+recordType aqueousSpeciation;
+schemaVersion 1;
+convention  Hessen2010-x;
+basis       moleFraction;
+set         Hessen2010;
+reaction    "3: HCO3- + H2O = H3O+ + CO3--";
+// Table 1 row (3): a b c d
+lnK         ( 216.049 -12431.7 -35.4819 0.0 );
+// The paper prints no temperature range; the window is the set's own (set.dat,
+// stated): announced beyond it, never refused.
+Trange      ( 298.15 393.15 );
+provenance
+{
+    lnK
+    {
+        origin        literature;
+        source        "Hessen, Haug-Warberg & Svendsen, Chem. Eng. Sci. 65 (2010) 3638-3648, Table 1 (p. 3640), reaction (3), columns a, b, c, 10^4 d; the table's source column: Edwards et al. (1978)";
+        page          3640;
+        table         1;
+        reviewStatus  interim;
+        method        "transcribed from the 300 dpi page image (2026-12-15); signs read on the image, the text layer drops them";
+    }
+}
