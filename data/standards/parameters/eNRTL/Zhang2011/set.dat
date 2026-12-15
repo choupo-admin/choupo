@@ -18,13 +18,10 @@ convention  Zhang2011-x;
 // the short-range term differentiated with its charge fractions and Y-weighted
 // G, alpha (the refinement of Bollas, Chen & Barton 2008), normalised to
 // infinite dilution in water.  The other value, chenEvans1986, is Austgen 1989's.
-// DECLARED DEVIATION: the paper's eNRTL is the Song & Chen 2009 version (refined
-// derivative, p. 67).  The kernel's `refinedBollas2008` switch returns
-// ln gamma(MEAH+) ~ -1.65e6 at the solver's first guess (MEAH+ at 0 beside HCO3-,
-// H+ 1e-7; value unchanged at n = 1e-12) and the speciation Newton is singular at
-// every point (ENRTLMixedAqueous.cpp:420/544 path; not located).  The run uses
-// the Chen-Evans 1986 derivative of the same G*.  Open: the refined switch.
-derivative  chenEvans1986;
+// The refined ln gamma is defined on neutral compositions only; at the
+// speciation's cold start (not neutral) the kernel serves the Chen-Evans
+// derivative as a seed, announced (ENRTLMixedAqueous.H; C715 2026-12-15).
+derivative  refinedBollas2008;
 
 serves      ( carbonate alkanolamine );
 
