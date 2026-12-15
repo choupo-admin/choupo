@@ -21,14 +21,13 @@
   widest tray is stage 7 at 80.0 %<!--golden: kpi column39 floodApproach_max *100--> of flood.
 
   What moves is what the tray is made of.  The tray stack is priced on Turton
-  et al., Table A.1 p. 851, row "Valve" (K1 3.3322, K2 0.4838, K3 0.3434,
-  0.70-10.50 m2): Cp 61 980 EUR, C_BM 81 422 EUR, C_TM 96 078 EUR, against
+  et al., Table A.1 p. 851, row "Valve": Cp 61980<!--golden: equipment column39/trays cost.purchased--> EUR, C_BM 81422<!--golden: equipment column39/trays cost.bareModule--> EUR, C_TM 96078<!--golden: equipment column39/trays cost.totalModule--> EUR, against
   the sieve stack's Cp 28 355 EUR (column09): a ratio of 2.19 for the same
   tower.  The sheet design/column39/trays says `valveTrays`.
 
   What the valve pass reads: the aeration factor (Klein's beta) is DECLARED,
-  0.6, the UPPER curve of Perry Fig. 14-38b (p. 14-43) at F_va of about 1.15
-  ft/s (lb/ft3)^0.5 -- a chart read, not a measurement.  The valve thickness
+  0.6, the UPPER curve of Perry Fig. 14-38b (p. 14-43) at the run's F_va
+  (the README gives the range) -- a chart read, not a measurement.  The valve thickness
   (1.88 mm, 14 gauge), three legs and carbon steel are hypotheses of this
   case.  WEEPING IS NOT CHECKED: there is no valve weep correlation; the run
   says so and reports only how many trays sit below the closed balance point
@@ -37,7 +36,7 @@
   What the design does NOT guarantee: D comes from entrainment flooding
   alone.  At that diameter the run reports a downcomer backup of up to
   308.2 mm<!--golden: kpi column39 downcomerBackup_max_mm--> against its limit of 275 mm on 7<!--golden: kpi column39 downcomerFloodStages--> trays, and a column
-  pressure drop of 18.28 kPa<!--golden: kpi column39 dP_column_kPa--> (the sieve tower: 12.59 kPa).  The valve tray's wet
+  pressure drop of 18.28 kPa<!--golden: kpi column39 dP_column_kPa--> (column09, the sieve tower, is lower).  The valve tray's wet
   head h_t = h_d + beta (h_w + h_ow) is larger than the sieve deck's and the
   downcomer backs up with it: the two towers have the same diameter and not
   the same margin.
