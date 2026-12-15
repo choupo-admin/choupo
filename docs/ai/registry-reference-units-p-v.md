@@ -27,6 +27,8 @@ energy s {isothermal|adiabatic}
 packing* o
 packing.record s
 packing.model s {BilletSchultes|Onda|RochaBravoFair|Delft}
+packing.hydraulics s {GPDC}
+packing.packingFactor n|s [1/m]
 packing.diameter* n|s [m]
 packing.height* n|s [m]
 packing.segments n >=10
