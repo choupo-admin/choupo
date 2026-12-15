@@ -2735,7 +2735,7 @@ DATA. The case's own constant/ (the same public records as column06). Theory Gui
 \tutreadme{Neither MESH Newton carries the vapour as an unknown; it is eliminated. With an efficiency the elimination is a recursion from the reboiler upwards (stages count from the top; total condenser, so stage 1 is the top tray):}
 \tutreadme{Every component and enthalpy balance reads this y\_j. The summation row sum\_i y\_j,i = 1 still puts each tray's liquid at its bubble point. Under a partial condenser stage 1 would be the condenser and stay at equilibrium too.}
 \tutreadme{$\ast$ x\_D(benzene): 0.9459 here against 0.9776 on ideal stages (column06). $\ast$ The run line [column] Murphree vapour efficiency E\_MV = 0.7 in the MESH rows: it names the trays, the equilibrium devices and the Jacobian used (dense finite differences: a tray's vapour depends on every stage below it). $\ast$ column11\_murphree: the same efficiency on the bubble-point method.}
-\tutreadme{One declared number for every tray and component. The efficiency computed from tray geometry (efficiency \{ model ...; \}) is on the bubble-point and total-reflux paths. Nothing measured stands behind this case: it is the witness of the equations, held by check\_murphree\_mesh against the bubble-point method at the same efficiency.}
+\tutreadme{One declared number for every tray and component. The efficiency computed from tray geometry (efficiency \{ model ...; \}) is on the bubble-point, total-reflux and full-MESH paths (column37\_yanagi\_efficiency\_fullMESH). Nothing measured stands behind this case: it is the witness of the equations, held by check\_murphree\_mesh against the bubble-point method at the same efficiency.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{bottoms}{T}{381.286281678}
@@ -3233,6 +3233,46 @@ The rating runs AFTER the solution and its pressure drop is not fed back.
 \goldrow{stream}{reflux}{F}{0.000342944444444}
 \goldrow{stream}{reflux}{T}{354.482082313}
 \goldmore{52}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column37\_yanagi\_efficiency\_fullMESH}{tutorials/steady/distillation/column37\_yanagi\_efficiency\_fullMESH}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column37) at (0.0,-0.0) {\textbf{column37}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column37.west)+(-1.05,0.00)$) -- ($(column37.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column37.east)+(0,-0.17)$) -- ($(column37.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column37.east)+(0,0.17)$) -- ($(column37.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The tray efficiency computed inside the full MESH (C734): the FRI 14 \% sieve tray of Yanagi \& Sakata on a cyclohexane/n-heptane column at finite reflux, 34 kPa}
+\begin{tutnarrative}
+THE TRAY EFFICIENCY COMPUTED INSIDE THE FULL MESH (C734 S3): the FRI 14 \% sieve tray of trayEfficiency01\_yanagi14 (Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table I), now on a column with a feed and two products at FINITE reflux. Each tray's Murphree efficiency is computed from its geometry, its own leaving traffic (V\_j, L\_j) and the transport properties of its phases (AIChE, Fair's median entrainment) and the full MESH is re-solved at those efficiencies until they stop moving (the outer loop of ColumnTrayEfficiency).
+
+STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (constant/experiments, as trayEfficiency01), the pressure 34 kPa. ASSUMED (this case, no source): the feed (25 kmol/h equimolar liquid at 320 K, stage 6), the reflux ratio 5 and the distillate 12.5 kmol/h -- chosen so the vapour traffic (about 75 kmol/h) is near run 628's F-factor 1.47. FITTED PARAMETERS: NONE. This is a WITNESS of the loop, not a validation: no measured column at finite reflux with these trays is in hand (the Yanagi anchors stay on the total-reflux cases, trayEfficiency01-07).
+
+\end{tutnarrative}
+\tutreadme{The FRI 14 \% hole-area sieve tray of trayEfficiency01\_yanagi14 (Yanagi and Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712-717, Table I: diameter 1.2 m, spacing 0.610 m, weir 0.0508 m, holes 12.7 mm, 13.87 \% hole area, weir 0.940 m, downcomer 0.14 m2) on a column with a feed and two products at FINITE reflux: cyclohexane / n-heptane, 34 kPa, 10 trays and the reboiler, feed 25 kmol/h of an equimolar liquid at 320 K on stage 6, R = 5, D = 12.5 kmol/h. The feed, R and D are this case's assumptions (no source); no measured column at finite reflux with these trays is in hand, so this is a witness of the loop, not a validation. Nothing is fitted.}
+\tutreadme{efficiency \{ model AIChE; lightKey cyclohexane; entrainment FairMedian; \} on model fullMESH. Each tray's Murphree vapour efficiency is computed from its geometry, its OWN leaving traffic (V\_j, L\_j) and the transport properties of its phases; the full MESH is re-solved at those efficiencies until they stop moving. Pass 1 starts at E = 1. The efficiency is not stored: a restart from converged/ re-derives it (proof T6).}
+\tutreadme{The efficiency rises down the column because the traffic changes along it and the liquid load jumps at the feed stage.}
+\tutreadme{$\ast$ One home: the efficiency this loop prints equals the one the total-reflux march computes for the same state, to 9.99e-16 over 133 states of trayEfficiency01-07 and two condenser layouts (CHOUPO\_EFFICIENCY\_ONE\_HOME=1, totalReflux01). $\ast$ Jacobian: CHOUPO\_MURPHREE\_AUDIT=1 on this non-uniform map: chain rule against dense finite differences, worst row 2.9e-9 (relative to the row's largest entry). $\ast$ Reflux trend, at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch runs): E\_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100, 200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821; 6 passes for R >= 10. Raising R at the SAME D = 12.5 raises the vapour past entrainment flood and the run is refused by name on pass 1 (Fair's psi >= 1: the tray has no Murphree efficiency to report), not answered. At V = 113 kmol/h and R = 500 the top tray gives E\_MV 0.586 against 0.583 on the total-reflux case trayEfficiency01 (different composition profile, so only the top tray is comparable; the lower trays differ with the liquid composition). $\ast$ Balances: mass, element and energy closure are gated as for every column.}
+\tutreadme{The liquid diffusivity rule in use is binary: three or more components are refused under it (the pseudo-binary extension is not built). A feed with a negative trace of vapour on a tray (the vapour is clipped and renormalised and the count is published as negativeTraceVapourTrays) is announced, not hidden. Side draws, two liquid phases, decanters, reactions and shared streams are refused with the efficiency. Weeping is not modelled.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00347222222222}
+\goldrow{stream}{bottoms}{T}{336.379131859}
+\goldrow{stream}{distillate}{F}{0.00347222222222}
+\goldrow{stream}{distillate}{T}{322.831826562}
+\goldrow{stream}{feed}{F}{0.00694444444444}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{boilup}{F}{0.0200859691497}
+\goldrow{stream}{boilup}{T}{336.379131859}
+\goldrow{stream}{condensate}{F}{0.0208333333333}
+\goldrow{stream}{condensate}{T}{322.831826562}
+\goldrow{stream}{overhead}{F}{0.0208333333333}
+\goldrow{stream}{overhead}{T}{323.5049976}
+\goldrow{stream}{reflux}{F}{0.0173611111111}
+\goldrow{stream}{reflux}{T}{322.831826562}
+\goldmore{61}
 \end{tutgolden}
 
 \clearpage
