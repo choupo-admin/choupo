@@ -413,7 +413,7 @@ try
                 " below 1 %):" + seq + " worst rel " + fmt(worst));
     }
 
-    // ---- the fast-reaction limit: kf x1 .. x1e4, cold starts -------------
+    // ---- the fast-reaction limit: kf x1 .. x1e4, each warm from the last ---
     {
         Bench b = bench(pitzer, "pitzerHMW", 0.1, 0.05);
         setGasDirichlet(b.pb, KH * 1.0);       // pure CO2 at 1 atm
@@ -430,10 +430,12 @@ try
             std::snprintf(tg, sizeof tg, "FAST_kf_x%g", fct);
             try
             {
-                //  COLD at every kf: a warm start from the converged film at kf/10
-                //  does NOT converge at Ha 123 on this grid (60 passes,
-                //  residual 3e-4; reported, E1a-2), while the cold guess does.
-                const auto s = packed::solveElectrolyteFilm(b.pb, st);
+                //  WARM from the converged film at kf/10 (the first cold).  Until
+                //  C715 E1c this did NOT converge at Ha 123 (60 passes, residual
+                //  3e-4): the held CO2aq deep in the film had to fall by orders
+                //  of magnitude through ln steps of -1 per pass; a decrease now
+                //  moves in molality (ElectrolyteFilm.cpp, stepOf).
+                const auto s = packed::solveElectrolyteFilm(b.pb, st, have ? &prev : nullptr);
                 double cOH = 0.0;
                 for (const auto& r : b.eq.rows) if (r.name == "OH") cOH = r.molality * b.pb.kgwPerM3;
                 const double DOH = b.pb.D.at("OH"), DNa = b.pb.D.at("Na"), DC = b.pb.D.at("CO2aq");
