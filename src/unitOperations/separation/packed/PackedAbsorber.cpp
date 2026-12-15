@@ -301,6 +301,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         PackingRBF::Result r;
         if (bs) { rb = PackingBS::evaluate(bg, st); r = rb; }
         else r = delft ? PackingDelft::evaluate(dg, st) : PackingRBF::evaluate(pg, st);
+        if (pb.wang && bs)
+        {
+            //  Wang 2015 Eqs 5-16, 5-17 with the packing's mixing-point densities (Table 5.3);
+            //  the area stays Billet-Schultes' hydraulic area.
+            r.kL = PackingRBF::wangKL(pg.ap, pb.MiL, st.rhoL, st.muL, st.DL, st.ULs);
+            r.kG = PackingRBF::wangKG(pg.ap, pb.MiG, st.rhoG, st.muG, st.DG, st.UGs);
+        }
         if (onda)
         {
             const PackingOnda::Result ro = PackingOnda::evaluate(og, st);
@@ -836,8 +843,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                                 : "\n=====================  Packed absorber (two films, isothermal)  ====================\n")
                   << std::fixed << std::setprecision(3)
                   << "  Bed: D = " << Dcol << " m, Z = " << Hbed << " m, " << M << " cells ("
-                  << (bs ? (onda ? "Billet-Schultes hydraulics, Onda films" : "Billet-Schultes")
-                         : (delft ? "Delft" : "Rocha-Bravo-Fair")) << ")\n"
+                  << (bs ? (onda ? "Billet-Schultes hydraulics, Onda films"
+                                     : (pb.wang ? "Billet-Schultes hydraulics and area, Wang films" : "Billet-Schultes"))
+                         : (delft ? "Delft"
+                                  : std::string("Rocha-Bravo-Fair")
+                                    + (pg.tsaiArea ? ", Tsai effective area" : "")
+                                    + (pb.wang ? ", Wang films" : "")))
+                  << ")\n"
                   << "  Gas in  (bottom) V = " << std::scientific << std::setprecision(4) << V_in
                   << " kmol/s, " << std::fixed << std::setprecision(2) << T_gas << " K, "
                   << P_gas * 1e-5 << " bar\n"

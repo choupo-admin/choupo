@@ -69,6 +69,10 @@ const std::map<std::string, std::vector<std::string>>& correlationConstants()
         //  no hydraulics: the record serves `model Onda;` with its six
         //  Billet-Schultes constants beside these two.
         { "Onda", { "nominalSize", "criticalSurfaceTension" } },
+        //  Wang 2015 (Table 5.3, p. 82): the calculated mixing-point densities of a
+        //  RANDOM packing, 1/m3, for k_L and k_G (`filmCoefficients Wang;`, Eq 5-13,
+        //  Mi = M/a_p^3).  Back-calculated from the packing's own k_L, k_G data.
+        { "Wang", { "MkL", "MkG" } },
     };
     return c;
 }
@@ -114,6 +118,8 @@ std::string meaning(const std::string& f)
     if (f == "CV")  return "Billet-Schultes' gas-film constant C_V (1999 Table 2)";
     if (f == "nominalSize") return "Onda's nominal packing size d_p, m (1968 Eqs 2 and 3)";
     if (f == "criticalSurfaceTension") return "Onda's critical surface tension sigma_c of the packing material, N/m (1968 Eq 1)";
+    if (f == "MkL") return "Wang's mixing-point density M_kL of a random packing, 1/m3 (2015 Table 5.3), for k_L";
+    if (f == "MkG") return "Wang's mixing-point density M_kG of a random packing, 1/m3 (2015 Table 5.3), for k_G";
     if (f == "surfaceEnhancement") return "Rocha-Bravo-Fair's surface-enhancement factor F_SE of a"
                                           " sheet-metal packing (1996 Eq 10 and Table 1), a constant of"
                                           " the packing under that correlation";
@@ -236,7 +242,7 @@ void PackingRecord::read(const DictPtr& d, const std::string& sourcePath)
             if (it == correlationConstants().end())
                 throw std::runtime_error(locus + ": `correlations { " + model + " }`: "
                     + registryRefusal::message("packing correlation", model,
-                        modelNames(), "Accepted"));
+                        {"RochaBravoFair", "Delft", "BilletSchultes", "Onda", "Wang"}, "Accepted"));
             auto m = c->subDict(model);
             for (const auto& k : m->keys())
             {
@@ -584,11 +590,13 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     if (filmLaw != "RochaBravoFair" && filmLaw != "Wang")
         throw std::runtime_error(locus + ": " + registryRefusal::message("film-coefficient law",
             filmLaw, {"RochaBravoFair", "Wang"}, "Accepted"));
-    if (filmLaw == "Wang" && !rbf)
+    if (filmLaw == "Wang" && !rbf && model != "BilletSchultes")
         throw std::runtime_error(locus + ": `filmCoefficients Wang;` replaces k_L and k_G of `model"
-            " RochaBravoFair;` (Wang 2015 Eqs 5-16, 5-17, structured packings); `model "
-            + model + ";` has its own films.");
+            " RochaBravoFair;` (Wang 2015 Eqs 5-16, 5-17, structured packings) or of `model"
+            " BilletSchultes;` on a random packing that states Wang's mixing-point densities;"
+            " `model " + model + ";` has its own films.");
     const bool wangf = rbf && filmLaw == "Wang";
+    const bool wangRandom = (model == "BilletSchultes") && filmLaw == "Wang";
     if (tsai || wangf)
     {
         need.push_back("corrugationBase");
@@ -605,6 +613,9 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     if (onda)
         for (const auto& c : correlationConstants().at("Onda"))
             if (!rec.hasConstant("Onda", c)) missing.push_back(c);
+    if (wangRandom)
+        for (const auto& c : correlationConstants().at("Wang"))
+            if (!rec.hasConstant("Wang", c)) missing.push_back(c);
     if (rbf && !tsai && rec.surface().empty()) missing.push_back("surface");
     const bool sheet = rbf && !tsai && rec.surface() == "sheetMetal";
     if (sheet && !borrowed.count("surfaceEnhancement")
@@ -631,6 +642,8 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
                                    ? "correlations { BilletSchultes { " + f + " } }"
                                    : (f == "nominalSize" || f == "criticalSurfaceTension")
                                    ? "correlations { Onda { " + f + " } }"
+                                   : (f == "MkL" || f == "MkG")
+                                   ? "correlations { Wang { " + f + " } }"
                                    : f)
               << "` -- " << meaning(f);
         o << "\n  The record states only what its source printed.  Add the value to"
@@ -710,6 +723,21 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
             const scalar v = rec.constant("Onda", c);
             std::string how = "record, a constant of this packing under Onda (1968)";
             if (const auto* pv = rec.provenanceOf("Onda"))
+                if (pv->origin == "estimated")
+                    how += ", an ESTIMATE (" + pv->reviewStatus + "): " + pv->notes;
+            wpk->insert(c, EntryValue(v));
+            line(c, fmt(v), how);
+        }
+    }
+    if (wangRandom)
+    {
+        rep << "    filmCoefficients   Wang  (Wang 2015 Eqs 5-16, 5-17 with the packing's mixing-point densities;"
+               " area and hydraulics stay Billet-Schultes')\n";
+        for (const auto& c : correlationConstants().at("Wang"))
+        {
+            const scalar v = rec.constant("Wang", c);
+            std::string how = "record, a constant of this packing under Wang (2015 Table 5.3), 1/m3";
+            if (const auto* pv = rec.provenanceOf("Wang"))
                 if (pv->origin == "estimated")
                     how += ", an ESTIMATE (" + pv->reviewStatus + "): " + pv->notes;
             wpk->insert(c, EntryValue(v));
@@ -815,8 +843,17 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
         throw std::runtime_error(who + registryRefusal::message("packing model",
             b.model, {"RochaBravoFair", "Delft"}, "Accepted"));
     }
+    if (b.model != "RochaBravoFair" && pk.lookupWordOrDefault("effectiveArea", "RochaBravoFair") == "Tsai")
+        throw std::runtime_error(who + "`effectiveArea Tsai;` is not implemented with `model "
+            + b.model + ";`: Tsai's area replaces the area of `model RochaBravoFair;`.");
     b.delft = (b.model == "Delft");
     b.onda = (b.model == "Onda");
+    b.wang = (pk.lookupWordOrDefault("filmCoefficients", "RochaBravoFair") == "Wang");
+    if (b.wang && (b.model == "Onda" || b.model == "Delft"))
+        throw std::runtime_error(who + "`filmCoefficients Wang;` is not implemented with `model "
+            + b.model + ";`: it replaces the films of `model RochaBravoFair;` (structured) or of"
+            " `model BilletSchultes;` (random, with Wang's mixing-point densities); " + b.model
+            + " has its own films.");
     b.bs = (b.model == "BilletSchultes") || b.onda;     // Onda's hydraulics are Billet-Schultes'
     b.Dcol = pk.lookupScalar("diameter", Dims::length);
     b.Hbed = pk.lookupScalar("height", Dims::length);
@@ -844,6 +881,17 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
                     " blank cell of that table is a constant the authors did not publish, and"
                     " the engine does not default it).");
             *slots[i] = pk.lookupScalar(names[i]);
+        }
+        if (b.wang)
+        {
+            for (const char* k : {"MkL", "MkG"})
+                if (!pk.found(k))
+                    throw std::runtime_error(who + "`packing {}` lacks `" + k + "`, Wang's"
+                        " mixing-point density of the packing (2015 Table 5.3, 1/m3) that"
+                        " `filmCoefficients Wang;` reads under BilletSchultes; the packing"
+                        " record states it under `correlations { Wang { MkL; MkG; } }`.");
+            b.MiL = pk.lookupScalar("MkL") / (pg.ap * pg.ap * pg.ap);
+            b.MiG = pk.lookupScalar("MkG") / (pg.ap * pg.ap * pg.ap);
         }
         if (b.onda)
         {
