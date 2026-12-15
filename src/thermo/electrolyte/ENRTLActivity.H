@@ -35,7 +35,7 @@ License
 
   The framework speaks molality per kg of APPARENT water and the mass action
   m_s gamma_s = K_s prod a_j^nu a_w^nuWater.  Austgen speaks eq 2 on the
-  mole-fraction basis over TRUE species, TRUE water included.  The adapter
+  mole-fraction basis over every species (molecular and ionic), the water of the speciated liquid included.  The adapter
   serves, per kg of apparent water, with r_w = n_w,true / n_w,app handed in
   IonState::waterRatio and N = r_w 1000/M_w + sum_j m_j (design 2.1 [S1-1]):
 
