@@ -2164,6 +2164,17 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                          "of the same surface (NOT phi = 1); B per pair is "
                          "announced with its origin\n"
                       << std::defaultfloat;
+        else if (!set_.empty())
+            //  C715 E4-0d: a set-owned model (eNRTL/<set>) works on the
+            //  MOLE-FRACTION basis over TRUE water; its water activity is
+            //  gamma_w x_w of that same surface, never Davies' phi = 1.
+            std::cout << "  aqueous activity: " << activityName_
+                      << " (mole-fraction basis; solvents on the pure-liquid"
+                         " reference, solutes unsymmetric at infinite dilution"
+                         " in water) -- "
+                      << activity_->validityDomain().bannerPhrase()
+                      << "; a_w = gamma_w x_w on TRUE water (NOT phi = 1)\n"
+                      << std::defaultfloat;
         else
             std::cout << "  aqueous activity: " << actDisp << " (A = "
                       << std::setprecision(4) << A
