@@ -89,6 +89,10 @@ struct ColumnSpec
     DictPtr operDict;
     bool    fullMeshWord = false;
     scalar  EmvMesh = 1.0;
+    //  C734 S2: the Murphree efficiency PER STAGE (size N, every entry EmvMesh as declared);
+    //  the residual's map, the chain-rule Jacobian and the publication read it.  Written only
+    //  between Newtons (the coloured probes read it concurrently), never during one.
+    sVector EmvStage;
     bool    murphreeMesh = false;
     bool    multiFeed = false;
     DictPtr feedDict, compDict;            // null for a multi-feed column
