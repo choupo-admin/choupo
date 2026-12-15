@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Hessen2010/pairs.dat -- the interaction parameters of the Hessen2010 set for
+  MEA-CO2-H2O: Table 2 (p. 3641), tau = a + b/T (T in K, p. 3643: "All
+  interaction parameters are on the form tau = a + b/T").  The LABEL is
+  tau_{first,second}, the printed order ("H2O-MEA" = tau_{water,MEA}), the
+  convention Austgen's Table V pins and the paper shares (its source
+  convention for both).  Ion rows: "H2O-MEAH+-MEACOO-" = tau_{m,ca},
+  "MEAH+-MEACOO--H2O" = tau_{ca,m}.
+  The printed table repeats H2O-MEAH+-MEACOO- three times, H2O-MEAH+-HCO3- twice
+  and their ca,m rows likewise, with identical numbers: one row each here.
+  MDEA rows are not carried.  The paper prints no standard deviations:
+  sigma `none`.  MEA-CO2 and CO2-MEA were NOT regressed by the authors: their
+  source column names a commercial simulator's default; carried as printed.
+  Nothing here is fitted by Choupo.
+\*-----------------------------------------------------------------------------*/
+recordType eNRTLSetPairs;
+schemaVersion 1;
+
+set         Hessen2010;
+convention  Hessen2010-x;
+model       eNRTL;
+
+moleculePairs
+(
+    { first water;            second monoethanolamine; a -0.5897; sigma_a none; b 250.6;  sigma_b none; alpha 0.2; row "H2O-MEA"; }
+    { first monoethanolamine; second water;            a 1.998;   sigma_a none; b -1030;  sigma_b none; alpha 0.2; row "MEA-H2O"; }
+    { first water;            second CO2;              a -2.929;  sigma_a none; b 1080;   sigma_b none; alpha 0.2; row "H2O-CO2"; }
+    { first CO2;              second water;            a 25.34;   sigma_a none; b -8429;  sigma_b none; alpha 0.2; row "CO2-H2O"; }
+    { first monoethanolamine; second CO2;              a 8.22;    sigma_a none; b 0.0;    sigma_b none; alpha 0.2; row "MEA-CO2 (not regressed)"; }
+    { first CO2;              second monoethanolamine; a 0.756;   sigma_a none; b 181.0;  sigma_b none; alpha 0.2; row "CO2-MEA (not regressed)"; }
+);
+
+ionPairs
+(
+    { molecule water; cation MEAH; anion MEACOO; alpha 0.2;
+      tau_m_ca { a 8.563;   sigma_a none; b 31.08;  sigma_b none; row "H2O-MEAH+-MEACOO-"; }
+      tau_ca_m { a -4.350;  sigma_a none; b 0.0;    sigma_b none; row "MEAH+-MEACOO--H2O"; } }
+    { molecule water; cation MEAH; anion HCO3;   alpha 0.2;
+      tau_m_ca { a 2.430;   sigma_a none; b -4659;  sigma_b none; row "H2O-MEAH+-HCO3-"; }
+      tau_ca_m { a -11.35;  sigma_a none; b -2175;  sigma_b none; row "MEAH+-HCO3--H2O"; } }
+);
+
+provenance
+{
+    pairs
+    {
+        origin        literature;
+        source        "Hessen, Haug-Warberg & Svendsen, Chem. Eng. Sci. 65 (2010) 3638-3648, Table 2 (p. 3641): rows H2O-MEA, MEA-H2O, H2O-CO2, CO2-H2O (regressed), MEA-CO2, CO2-MEA (a simulator default, not regressed), H2O-MEAH+-MEACOO-, MEAH+-MEACOO--H2O, H2O-MEAH+-HCO3-, MEAH+-HCO3--H2O (regressed); alphas p. 3643";
+        page          3641;
+        table         2;
+        reviewStatus  interim;
+        method        "transcribed from the 300 dpi page image (2026-12-15); the text layer drops every minus sign, the image was read for each";
+    }
+}
