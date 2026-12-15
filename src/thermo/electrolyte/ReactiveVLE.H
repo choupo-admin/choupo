@@ -156,6 +156,21 @@ struct ReactiveVLEConfig
     std::map<std::size_t, std::string> gasOf;
 
     std::string activityModel = "davies";       // spike rung (announced)
+    //  C715 E4-0d: a SET-OWNED activity model's parameter set
+    //  (`activityModel { ionic eNRTL; set Austgen1989; }`); "" = the tree
+    //  path, byte-identical.  With a set the builder also fills:
+    //   * oxygenOf: O atoms per apparent component (index-aligned, from each
+    //     component's formula) -- the solver's true water is an O balance on
+    //     the apparent liquid (SpeciationInput::apparentOxygen);
+    //   * componentPsat: Pa(T) of a component a set gas names by
+    //     `fromComponent` (MEA: a = p/psat, K = 1/psat[atm]) -- the
+    //     component's own law, the one home of its vapour pressure;
+    //   * solventDensity: kg/m3(T) of each set solvent other than water, from
+    //     liquidProperty::evaluate on the pure component.
+    std::string activitySet;
+    std::vector<scalar> oxygenOf;
+    std::map<std::string, std::function<scalar(scalar)>> componentPsat;
+    std::map<std::string, std::function<double(double)>> solventDensity;
     scalar      solventMW     = 18.015e-3;      // kg/mol (for the kgw basis)
 
     // NONREACTIVE MOLECULAR components (classifier: MolecularNonionising):
@@ -565,6 +580,7 @@ private:
     // Gas-liquid K(T) per volatile (anchored analytic > van't Hoff > flat --
     // the same K(T) doctrine as the speciation records, mirrored here).
     scalar gasLogK(const GasEntry& g, scalar T_K) const;
+    void stampOxygen(SpeciationInput& in, const sVector& nLiq, scalar kgw) const;
     const GasEntry* gasFor(std::size_t appIdx) const;
 
     //  Announces, ONCE per instance, every component declared a permanent gas
