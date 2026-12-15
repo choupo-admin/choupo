@@ -323,6 +323,105 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber01\_CO2\_N2\_water\_isothermal}{tutorials/steady/absorption/packedAbsorber01\_CO2\_N2\_water\_isothermal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{A 0.6 m diameter, 8 m bed of 50 mm metal Pall rings; 36 kmol/h of 10 mol \% CO2 in N2 enters at the bottom (298.15 K, 30 bar), 2160 kmol/h of water at the top. The bed is solved in space (two films, box scheme, 40 cells), with the Billet-Schultes hydraulics and mass transfer of the packing record.}
+\tutreadme{1. Where the transfer happens. The profile table: y\_CO2 falls from 0.1 to 6.3e-3 over the bed; the liquid leaves with x\_CO2 = 1.57e-3. 2. H\_OG against the bed. N\_OG x H\_OG is the height the bed needs; 8.485 x 0.943 = 8.0 m. 3. The hydraulic margin. Flooding fraction 0.475 at the worst cell: the bed is at about half its flood.}
+\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). Billet-Schultes is IN-SAMPLE here: no measured anchor. The kernel is checked against Kremser and Geankoplis 22.5-3 (gate check\_packed\_section). $\ast$ D of CO2 in water: Versteeg and van Swaaij (1988), J. Chem. Eng. Data 33, 29, Eq. 8 (p. 31), D = 2.35e-6 exp(-2119/T) m2/s = 1.925e-9 m2/s at 298.15 K. $\ast$ Henry constant of CO2 in water: the catalogue's pair (Sander 2015). $\ast$ Surface tension: water's record law, 71.5 mN/m. (The predictive Brock-Bird gives 106.5 mN/m for water and moves N\_OG from 8.5 to 6.3; do not use it for aqueous liquids.)}
+\tutreadme{$\ast$ Isothermal. No heat balance in the bed; the heat of absorption is reported as a duty that is removed, not priced into a temperature profile. $\ast$ Dilute. The solute stays below 0.5 mole fraction in the gas and 0.10 in the liquid; beyond that the unit refuses (cases 90, 91). $\ast$ No chemical reaction in the film (no enhancement factor). $\ast$ The liquid's properties are the solvent's (density, viscosity, surface tension, molar mass). $\ast$ Solvent and carrier do not transfer; ideal-gas vapour.}
+\tutreadme{Refusal cases beside it: packedAbsorber90 (concentrated liquid), 91 (gas with a large transferring fraction), 92 (packing constants missing), 93 (flooded bed).}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.00905690901134}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.6}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.600943090989}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00905690901134}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.600943090989}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.942891513734}
+\goldrow{kpi}{scrubber}{L\_in}{0.6}
+\goldrow{kpi}{scrubber}{L\_over\_V}{60}
+\goldrow{kpi}{scrubber}{N\_OG\_CO2}{8.4845391898}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The liquid inlet is a 15 mol \% CO2 solution held liquid by a phase pin. The unit assumes a dilute liquid (solute below 0.10 mole fraction) and refuses. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "concentrated liquid: the solute CO2 reaches the liquid mole fraction". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber91\_refusal\_transferring\_fraction\_gas}{tutorials/steady/absorption/packedAbsorber91\_refusal\_transferring\_fraction\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The gas carries 60 mol \% CO2, above the 0.5 bound of the dilute-gas assumption (the gas drift 1/(1-y) is frozen per pass). The unit refuses. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "of the gas inlet, above 0.5". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber92\_refusal\_packing\_constants\_missing}{tutorials/steady/absorption/packedAbsorber92\_refusal\_packing\_constants\_missing}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The packing dictionary gives specificArea and voidFraction but not the Billet-Schultes constants. The unit refuses rather than default them. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "BilletSchultes". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber93\_refusal\_flooded\_bed}{tutorials/steady/absorption/packedAbsorber93\_refusal\_flooded\_bed}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)}
+\tutreadme{The bed diameter is 0.12 m instead of 0.6 m, so the gas velocity floods the packing. The unit refuses; a flooded bed has no pressure drop to report. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
+\tutreadme{The run exits 2 and prints a sentence containing: "the packed bed FLOODS". No number is produced.}
+\tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
 \tutentry{stripper01\_NH3\_water}{tutorials/steady/absorption/stripper01\_NH3\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -1035,6 +1134,45 @@ separator and dewatering column of the aniline plant (C723 slice A4). See README
 \goldrow{stream}{boilup}{F}{0.0220089101223}
 \goldrow{stream}{boilup}{T}{455.215739595}
 \goldmore{106}
+\end{tutgolden}
+
+\clearpage
+\tutentry{anilineRectification01}{tutorials/steady/distillation/anilineRectification01}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (rectify) at (0.0,-0.0) {\textbf{rectify}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(rectify.west)+(-1.05,0.00)$) -- ($(rectify.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(rectify.east)+(0,-0.17)$) -- ($(rectify.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(rectify.east)+(0,0.17)$) -- ($(rectify.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aniline plant, finishing column: the dewatering column bottoms rectified at 0.4 bar in a 20-stage full-MESH column, aniline overhead, nitrobenzene to the bottoms. See README.}
+\begin{tutnarrative}
+finishing column of the aniline plant (C723 A5). See README.md.
+
+\end{tutnarrative}
+\tutreadme{Item C723, slice A5. The dry aniline of anilineDewatering01\_decanter (its stream anilineDry: 132.3956 kmol/h at 455.22 K, 1 atm; aniline 0.997397, water 0.0025085, nitrobenzene 9.448e-5 mole fraction, from that case's converged run) is rectified in a 20-stage full-MESH column at 0.4 bar: aniline overhead as the product, the nitrobenzene to the bottoms as in Ullmann's Encyclopedia ("Aniline", Fig. 3 d and p. 470). The two columns are two cases, not one flowsheet: the feed here is the other case's result, let down to 0.4 bar and brought to 422 K (a declared state, 0.4 K below the 422.37 K bubble point the run prints). A plant makes that state by heat exchange with the hot products; no exchanger is modelled between the cases.}
+\tutreadme{refluxRatio 3.0 and distillateRate 131.90 kmol/h (of 132.3956 fed). Reflux ratio 3 is a declared choice: with it the nitrobenzene requirement is met with margin and the profile is pinched only at the ends.}
+\tutreadme{Mass, element and energy closures: mass 100.000 \%, worst element 0.0000 \%, plant first-law residual 0.0000 kW. The bottoms stream is a 0.5 kmol/h purge (0.38 \% of the feed) that carries the nitrobenzene and about 45 kg/h of aniline; the aniline recovered in the product is 99.6 \%.}
+\tutreadme{The column is a VACUUM column to keep the bottoms below aniline's 1 atm boiling point (457.5 K; the dewatering bottoms of the feed are at 455.22 K): at 0.4 bar the bottoms are at 425.4 K, 32 K cooler, which is what a vacuum column buys against thermal degradation of the amine. 0.4 bar is also the LOWEST pressure at which the whole column stays inside the window where aniline's Antoine line is fitted (420.7 K and above): the top is at 424.89 K, the bottom at 425.36 K. At 0.3 bar the column ran too (top 415.97 K) but entirely on the CONTINUED vapour pressure, 4.7 K below the fitted window, which the run announces; that run is not the case. The only extrapolated evaluation left in this run is the 298.15 K enthalpy datum ([psatContinued]), not a column state.}
+\tutreadme{1. Nitrobenzene pairs are IDEAL (gamma = 1), declared in approximations of thermoPhysPropDict. No primary pair record is in hand for aniline-nitrobenzene or water-nitrobenzene. The 2 ppm figure is therefore a COMPARISON of an ideal-pair result with a specification, not a prediction. The relative volatility is set by the two vapour pressures (the nitrobenzene Antoine line is inside its range here); a real pair could move the result. Margin: 1.22 against 2 ppm, a factor 1.6. 2. The aniline-water pair is the case's own UNIQUAC record, fitted by the engine to mutual-solubility data (fit-consistency only). The water goes overhead with the aniline: the column cannot lower it below the feed's 486 ppm, so the 500 ppm specification is met by the dewatering column, not by this one. A purer product needs a water vent; none is modelled.}
+\tutreadme{The column summary line prints "Distillate ... T = 424.89 K", the top stage's vapour (dew point); the drawn stream distillate is the condensed liquid at its bubble point, 422.35 K. Both are right and they are two states; the stream table is the product's. certifyLiquids is not set: no second liquid phase exists in this column (water at 0.0025 mole fraction overhead, none below stage 1).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.000137666388889}
+\goldrow{stream}{bottoms}{T}{425.359040824}
+\goldrow{stream}{distillate}{F}{0.0366388888889}
+\goldrow{stream}{distillate}{T}{422.354308421}
+\goldrow{stream}{feed}{F}{0.0367765552778}
+\goldrow{stream}{feed}{T}{422}
+\goldrow{stream}{boilup}{F}{0.148167756549}
+\goldrow{stream}{boilup}{T}{425.359040824}
+\goldrow{stream}{condensate}{F}{0.146555555556}
+\goldrow{stream}{condensate}{T}{422.354308421}
+\goldrow{stream}{overhead}{F}{0.146555555556}
+\goldrow{stream}{overhead}{T}{424.88784388}
+\goldrow{stream}{reflux}{F}{0.109916666667}
+\goldrow{stream}{reflux}{T}{422.354308421}
+\goldmore{42}
 \end{tutgolden}
 
 \clearpage
@@ -2248,7 +2386,7 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 
 \end{tutnarrative}
 \tutreadme{The feed is that of column03\_azeotrope\_mesh: 100 kmol/h of ethanol/water, 30/70, a saturated liquid at 1 atm, NRTL liquid and ideal vapour, on model simultaneous. What changes is the question. column03 fixes the reflux ratio and the distillate rate and reads the purities; here the specification is fixed (ethanol 0.85 in the distillate, water 0.99 in the bottoms, both below the azeotrope at about 0.89) and a designSpec (system/outerDict) finds the reflux ratio \$R and the distillate rate \$D (the case's variables) that put the column exactly on it.}
-\tutreadme{At the written 30 stages with the feed on stage 27 the answer is a reflux of 1.9205 and a reboiler duty of 1165.64 kW; the tray hydraulics design a tower of 0.8054 m and the postDict sizes and costs the shell, trays, condenser, reboiler and reflux drum (Turton). The purities come out at 0.85 and 0.99 by construction.}
+\tutreadme{At the written 30 stages with the feed on stage 27 the answer is a reflux of 1.9205 and a reboiler duty of 1165.64 kW; the tray hydraulics design a tower of 0.8435 m and the postDict sizes and costs the shell, trays, condenser, reboiler and reflux drum (Turton). The purities come out at 0.85 and 0.99 by construction.}
 \tutreadme{1. A design is a point on a curve. Change nStages (and feedStage, at about nine tenths of the column here) and run again: every integer stage count has its own reflux ratio, all of them on the same specification. Plotted, those points are R(N), with the minimum reflux as the floor at many stages and the minimum stages as the wall at a large reflux. 2. Two unknowns, two targets. The designSpec is a 2 x 2 Newton on the case's \$variables; the targets are the unit's own x\_D\_LK and x\_B\_HK. Compare tutorials/steady/optimisation/designSpec01\_triple\_equal\_areas. 3. The whole curve is recorded, not re-run here. The script bin/curate/c501\_column\_design\_table.py runs this case's procedure at every stage count (and on the ideal benzene/toluene control, and the shortcut column on both) and writes the table the EduTool column-design reads. This case is its row for N = 30.}
 \tutreadme{The column is the simultaneous one with constant molar overflow and an ideal-gas vapour; the exchanger areas come from declared U and LMTD; the feed placement is a fixed fraction of the column, not an optimum. Nothing is validated against a measurement.}
 \begin{tutgolden}
@@ -2661,11 +2799,11 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \goldrow{kpi}{column28}{Q\_condenser\_kW}{-224.496299413}
 \goldrow{kpi}{column28}{Q\_reboiler\_kW}{222.109841948}
 \goldrow{kpi}{column28}{Q\_reboiler\_ownEnvelope\_kW}{222.109841948}
-\goldrow{kpi}{column28}{R}{8.95308575116}
+\goldrow{kpi}{column28}{R}{8.95308575117}
 \goldrow{kpi}{column28}{T\_bottom}{351.400120734}
 \goldrow{kpi}{column28}{T\_top}{339.119154759}
-\goldrow{kpi}{column28}{decanterLLclosure}{1.05471187339e-15}
-\goldrow{kpi}{column28}{decanterLeverResidual}{1.31838984174e-16}
+\goldrow{kpi}{column28}{decanterLLclosure}{3.33066907388e-16}
+\goldrow{kpi}{column28}{decanterLeverResidual}{5.20417042793e-17}
 \goldmore{249}
 \end{tutgolden}
 
@@ -4309,16 +4447,16 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{exhaustAir}{F}{0.0148042047738}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
-\goldrow{kpi}{dryer}{d\_droplet}{7.71685816958e-05}
-\goldrow{kpi}{dryer}{d\_droplet\_micron}{77.1685816958}
-\goldrow{kpi}{dryer}{d\_particle}{5.14493173588e-05}
+\goldrow{kpi}{dryer}{d\_droplet}{7.41510133624e-05}
+\goldrow{kpi}{dryer}{d\_droplet\_micron}{74.1510133624}
+\goldrow{kpi}{dryer}{d\_particle}{4.94374645112e-05}
 \goldmore{44}
 \end{tutgolden}
 
@@ -4431,11 +4569,11 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{exhaustAir}{F}{0.0148042047738}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
@@ -4468,19 +4606,19 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.145293931044}
+\goldrow{stream}{exhaustAir}{F}{0.145293932367}
 \goldrow{stream}{feed}{F}{0.00649261111111}
-\goldrow{stream}{powder}{F}{8.75689559798e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38868845463}
+\goldrow{stream}{powder}{F}{8.75676329776e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36611413725}
 \goldrow{kpi}{dryer}{Pr}{0.74523018762}
-\goldrow{kpi}{dryer}{Re}{0.510552595348}
+\goldrow{kpi}{dryer}{Re}{0.452970798088}
 \goldrow{kpi}{dryer}{Sc}{0.602916320626}
-\goldrow{kpi}{dryer}{Sh}{2.3621794803}
-\goldrow{kpi}{dryer}{T\_out}{378.563758618}
+\goldrow{kpi}{dryer}{Sh}{2.34114475586}
+\goldrow{kpi}{dryer}{T\_out}{378.566140653}
 \goldrow{kpi}{dryer}{T\_wetbulb}{315.836268744}
 \goldrow{kpi}{dryer}{X\_critical}{0.5}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0155355539342}
-\goldrow{kpi}{dryer}{X\_final}{0.0155355539342}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0155345240848}
+\goldrow{kpi}{dryer}{X\_final}{0.0155345240848}
 \goldmore{44}
 \end{tutgolden}
 
@@ -4516,19 +4654,19 @@ WHY THIS HARDWARE, AND NOT sprayDryer01's (DEV.md 4c C269 decision (3)). Until 2
 \tutreadme{The REA leaves the powder wetter: its rate falls smoothly from the first second of drying, while the drying curve keeps the full rate down to the critical moisture and then falls steeply. Which one is right for sucrose is not a question this case can answer: the critical moisture and the REA's activationDecay in constant/dryingKinetics are author-set, not fitted to a measured drying curve. Fit both to a measured single-droplet curve before trusting either.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148011721568}
+\goldrow{stream}{exhaustAir}{F}{0.0148028343107}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.53278431835e-05}
-\goldrow{kpi}{dryer}{Nu}{3.34376833991}
+\goldrow{stream}{powder}{F}{4.36656892625e-05}
+\goldrow{kpi}{dryer}{Nu}{3.26572472264}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{6.09267715597}
+\goldrow{kpi}{dryer}{Re}{5.40552503107}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{3.25094619902}
-\goldrow{kpi}{dryer}{T\_out}{366.585128928}
+\goldrow{kpi}{dryer}{Sh}{3.1782935226}
+\goldrow{kpi}{dryer}{T\_out}{366.43185316}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0157668237525}
-\goldrow{kpi}{dryer}{X\_final}{0.020856730669}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0158616268634}
+\goldrow{kpi}{dryer}{X\_final}{0.0181620113414}
 \goldmore{44}
 \end{tutgolden}
 
@@ -4559,11 +4697,11 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{exhaustAir}{F}{0.0148042047738}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
@@ -4605,11 +4743,11 @@ THIS CASE (C512): sprayDryer01 with `carryOver \{ cutDiameter 20e-6 m; \}`. The 
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{powder}{F}{3.86683468687e-05}
 \goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
 \goldmore{45}
 \end{tutgolden}
@@ -4819,13 +4957,13 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{powder}{F}{4.22952262066e-05}
 \goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{dryer}{Nu}{2.38589612039}
+\goldrow{kpi}{dryer}{Nu}{2.36348397669}
 \goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.502458481568}
+\goldrow{kpi}{dryer}{Re}{0.445789565024}
 \goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.35923996025}
+\goldrow{kpi}{dryer}{Sh}{2.33837595778}
 \goldrow{kpi}{dryer}{T\_out}{366.305438879}
-\goldmore{303}
+\goldmore{342}
 \end{tutgolden}
 
 \clearpage

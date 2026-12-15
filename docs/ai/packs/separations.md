@@ -2,7 +2,7 @@
 
 > A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
-budget: 2830 words (~4528 tokens)
+budget: 2990 words (~4784 tokens)
 Companion to the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) · `distillationColumn` · `absorber` · `stripper` · `extractor` · `isothermalFlash` as drum or decanter.
 
 ## 1. Which unit
@@ -13,7 +13,7 @@ Companion to the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) 
 | azeotrope, strongly non-ideal, side draws, several feeds | `distillationColumn` `model simultaneous;` (stable through an azeotrope); `fullMESH` to quote a duty (no FUG: §7b) |
 | one equilibrium split, no stages | `isothermalFlash` (VL drum) |
 | two liquids from one mixture, no stages | `isothermalFlash` `phaseSet LL;` (decanter) |
-| gas washed by a liquid, solute obeys Henry | `absorber`; reverse: `stripper` |
+| gas washed by a liquid, solute obeys Henry | `absorber`; reverse: `stripper` (stages); a packed bed of given height and diameter solved in space: `packedAbsorber` |
 | solute moved between two immiscible liquids | `extractor` (`gammaGamma` package) |
 
 Absorber and stripper are Kremser/Henry units, NOT rigorous VL: strong liquid chemistry or a volatile solvent is wrong there: use `distillationColumn`.
@@ -103,6 +103,9 @@ Refusals the engine raises:
 - `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a miscibility gap on a stage (tm < -1e-3); exit 1.   Witness `column29_refused_two_liquids`.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
 - unknown `model` word → lists the accepted words; typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.
+
+## 4a. packedAbsorber  (packed bed in space, isothermal, dilute)
+`{ name T1; type packedAbsorber; inputs (gasIn liquidIn); outputs (gasOut liquidOut); operation { packing { record PallRing-metal-50; model BilletSchultes; diameter 0.6 m; height 8 m; segments 40; } } }` -- two films, box scheme, `segments` even and >= 10 (a discretisation error above 1 % is refused naming the count needed); hardware from the packing record (Billet-Schultes or Onda), K from the Henry surface; the liquid's properties are the solvent's (liquid solute < 0.10 mole fraction, gas transferring fraction <= 0.5, ideal vapour, no reaction, flooded bed refused).  Results: recovery, `N_OG`, `H_OG`, pressure drop, flood fraction, heat removed to stay isothermal.  Case `packedAbsorber01_CO2_N2_water_isothermal`, refusals `packedAbsorber90`-`93`; Theory Guide `sec:packedAbsorber`.  Evidence: identities plus an in-sample correlation; no measured anchor yet.
 
 ## 4. absorber / stripper  (Kremser, Henry's law)
 

@@ -1,0 +1,19 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber91_refusal_transferring_fraction_gas
+
+  WHAT IT IS.  A REFUSAL case of the packedAbsorber unit (gas with a large transferring fraction):
+  the gas carries 60 mol % CO2, above the 0.5 bound of the dilute-gas assumption; the unit refuses.
+  Everything else is packedAbsorber01.  TARGET: the run exits 2 and prints the
+  sentence in .expect-refusal; no number is produced.  Not a validation.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)";
+verbosity     3;

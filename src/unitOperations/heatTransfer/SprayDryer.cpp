@@ -392,7 +392,8 @@ int SprayDryer::solve(const DictPtr& dict,
                 + " (" + (thermo.surfaceTensionMethod().empty() ? std::string("the pure-fluid formulation")
                                                                 : thermo.surfaceTensionMethod())
                 + (thermo.surfaceTensionMethod().rfind("BrockBird", 0) == 0
-                       ? "; Brock-Bird OVERPREDICTS hydrogen-bonded liquids, +49 % on water at 25 C"
+                       ? "; Brock-Bird is a non-polar correlation (Poling p. 12.3) and OVERPREDICTS hydrogen-bonded liquids (+49 % on water at 25 C) -- check it against the record law of "
+                             + (multiSolvent ? solventNames : solv.name())
                        : "")
                 + "; the dissolved solid is NOT counted -- an announced approximation; d32 varies with sigma^0.6)";
         }

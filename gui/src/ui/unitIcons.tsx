@@ -74,6 +74,7 @@ export function unitIconFor(type: string | undefined, size = 18): ReactNode {
       case "distillationColumn":
       case "shortcutColumn":
       case "absorber":
+      case "packedAbsorber":
       case "stripper":         return IconColumns;
       case "cyclone":          return IconTornado;
       case "bagFilter":        return IconFilter;
@@ -106,6 +107,7 @@ export const UNIT_LABEL: Record<string, string> = {
   distillationColumn: "Distillation Column",
   shortcutColumn: "Shortcut Column (FUG)",
   absorber: "Absorber",
+  packedAbsorber: "Packed Absorber",
   stripper: "Stripper",
   cyclone: "Cyclone",
   bagFilter: "Bag filter",

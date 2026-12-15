@@ -312,6 +312,26 @@
    "refuses": [],
    "needs": []
   },
+  "packedAbsorber": {
+   "binary": "choupoSolve",
+   "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",
+   "rule": "everyComponent",
+   "models": [
+    "The declared solvent (held in the liquid, never evaporated), every `role solute` component that has a Henry pair against it (moved between the phases by the Kremser cascade), and every other gas component as an insoluble carrier that leaves in the gas."
+   ],
+   "mayPass": [
+    "Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused."
+   ],
+   "refuses": [
+    "The gas feed inlet carrying something that is not a vapour -- The Kremser cascade carries the gas as a vapour and takes its flow and heat capacity as such; a liquid fed to this port would be counted as gas.",
+    "The liquid wash inlet carrying something that is not a liquid -- The Kremser cascade holds the solvent in the liquid (it never evaporates) and takes this stream's flow and heat capacity as a liquid's; a vapour fed to this port would be counted as liquid.",
+    "A feed failing `noSolvent` -- The Kremser method here reads HENRY'S LAW, not the activity model -- a `gammaPhi` package with UNIFAC or NRTL carries no answer it can use -- and it needs a package that names a SOLVENT to tell which component washes and which is washed out.  With no solvent every component is inert, so the gas would leave unchanged and the liquid stream would vanish.",
+    "A feed failing `noSolute` -- A component transfers only when its record declares `role solute;` AND a Henry pair <component>-<solvent> exists.  With no such component there is nothing to transfer: the gas would leave unchanged and the liquid stream would vanish, which is an answer only in the sense that it is a number.",
+    "A feed failing `soluteWithoutHenryPair` -- A component is transferred only when its record declares `role solute;` AND a Henry pair against the solvent exists.  A solute with no pair is not transferred -- the cascade would carry it through as an inert, in silence, and report a gas it never washed (or a liquid it never stripped) at exit 0.",
+    "A feed failing `nonSoluteInTheLiquid` -- The cascade moves SOLUTES (`role solute;` with a Henry pair against the solvent) between the phases, holds the solvent in the liquid and every other component in the gas.  It has no rule for a non-solute that arrives in the LIQUID (absorbed, stripped or carried through are three different answers, and Kremser makes none of them), so that component would leave in neither outlet.  A TRACE (below 1e-12 of the stream) is carried through."
+   ],
+   "needs": []
+  },
   "pressureExchanger": {
    "binary": "choupoSolve",
    "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",

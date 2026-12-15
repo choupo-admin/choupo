@@ -46,11 +46,10 @@
 
   NOTE (slice 4): the atomiser surface tension is NO LONGER a hardcoded
   0.072 N/m constant -- it now comes from the property layer
-  (`transport { surfaceTension { model BrockBird; } }`), i.e. sigma(T) of
-  the volatile solvent (water) at the feed temperature.  Brock-Bird is a
-  generic corresponding-states estimate (it overpredicts H-bonding water,
-  ~0.107 vs the hardcoded 0.072 N/m -> d32 60.4 vs 58.1 um).  The golden
-  master was deliberately re-recorded against this property-layer sigma(T);
+  (`transport { interface { surfaceTension { } } }`, the record's own law), i.e. sigma(T) of
+  the volatile solvent (water) at the feed temperature.  C730: the case first
+  used Brock-Bird, a non-polar correlation that overpredicts water's
+  value by about half; the golden was re-recorded on the record law.
   a spray-dryer case WITHOUT a surfaceTension model falls back to 0.072 and
   stays byte-stable.
 \*---------------------------------------------------------------------------*/

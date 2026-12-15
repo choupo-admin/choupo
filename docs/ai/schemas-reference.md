@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*132 of 132 registered operations carry a schema and are documented below.*
+*133 of 133 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1048,6 +1048,15 @@ Multi-stream heat exchanger: several hot and cold streams exchanging in one bloc
 |---|:-:|---|---|---|
 | `outlet` | ✓ | object | — | One sub-dict per stream NAME, each `{ T ...; vf ...; }`. The vapour fraction defaults to the inlet's, so a sensible-only stream needs onl… |
 | `tolerance` |   | number | - | Fractional imbalance allowed between the total hot and cold duties; defaults to 0.01. Exceeding it REFUSES the run rather than reporting … |
+
+## `packedAbsorber`  (packedAbsorber operation)
+
+Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the packing's hydraulics and mass-transfer correlations (Billet-Schultes or Onda). Isothermal, dilute (solute below 0.5 mole fraction in the gas, 0.10 in the liquid), no chemical reaction; the liquid's properties are the solvent's. Solutes are the `role solute` components with a Henry pair against the declared solvent. Inputs: gas, liquid; outputs: gas, liquid.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `packing` | ✓ | object | — | A packing record (`record`) or the geometry and constants written out. The column diameter and bed height are the case's. |
+| `limit` |   | string | — | `dilute` is the check mode; absent means none. |
 
 ## `pairLookup`  (pairLookup operation)
 
