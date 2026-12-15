@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber02_NH3_air_water_adiabatic
+
+  WHAT IT IS.  A packed tower (0.6 m diameter, 4 m of 50 mm metal Pall rings)
+  that scrubs ammonia out of a 5 mol % NH3 / N2 gas, saturated with water
+  vapour, with water, both inlets at 298.15 K and 1.3 bar, ADIABATIC: nothing
+  holds the bed isothermal.  The heat of solution of NH3 warms the liquid and
+  evaporates some water; the liquid temperature passes through a maximum
+  (the bulge) inside the bed.  Solved in space by the packed-section kernel
+  with its thermal block: three temperatures per cell (gas, liquid, interface),
+  the solvent crossing the gas film, and the film heat conductances from the
+  heat/mass analogy on the packing record's films.
+
+  TARGET.  The liquid temperature bulge and its position, the recovery of
+  NH3, the heat of solution per mole absorbed (equal to the staged absorber's
+  dHdiss298 on the same package), and the energy closure of the four end
+  streams.  The heat of absorption is NOT a source term anywhere: it is
+  W (Hbar^V - Hbar^L) at the interface, on the package's own liquid surface.
+
+  NOT A VALIDATION.  Billet-Schultes constants are in-sample; the Henry
+  constant and the caloric rung of NH3 are the catalogue's; the film heat
+  coefficients are the analogy, not a measured quantity.  See README.md.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)";
+verbosity     3;

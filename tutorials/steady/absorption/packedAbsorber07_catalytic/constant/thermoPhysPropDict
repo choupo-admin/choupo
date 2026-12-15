@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- the package of the adiabatic packed absorber: water
+  the solvent on the pure-liquid (Raoult) rung, ammonia on the Henry rung (the
+  catalogue's NH3-water pair), N2 the carrier gas (not a solute: the unit
+  confines it to the gas).  Ideal activity model and ideal-gas vapour, as the
+  energy keyword requires (the C707 caloric rung of a Henry solute is refused
+  on a non-ideal liquid).  The transport block gives every property the
+  packing correlation and the heat/mass analogy read: gas viscosity (Chung),
+  gas diffusivity (Fuller), gas thermal conductivity (Eucken), the liquid's
+  viscosity (the record's Vogel law), liquid thermal conductivity
+  (Sato-Riedel), surface tension (the record), and the liquid diffusivity of
+  NH3 in water (Wilke-Chang).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( methylAcetate  methanol  aceticAcid  N2  water );
+
+equilibrium
+{
+    formulation diluteSolution;
+
+    liquid
+    {
+        solvent
+        {
+            component     water;
+            standardState pureLiquid;
+        }
+        solutes
+        {
+            components    ( methylAcetate  methanol  aceticAcid  N2 );
+            standardState infiniteDilution;
+            solutionModel henryDilute;
+            binaryParameters
+            {
+                methylAcetate-water { }
+                methanol-water { }
+                aceticAcid-water { }
+                N2-water  { }
+            }
+        }
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity           { model Chung; }
+        diffusivity         { model Fuller; }
+        thermalConductivity { model Eucken; }
+    }
+
+    liquid
+    {
+        viscosity           { model Vogel; }
+        thermalConductivity { model SatoRiedel; }
+
+        diffusivity
+        {
+            returns          infiniteDilution;
+            infiniteDilution { default { model WilkeChang; } }
+        }
+    }
+    interface
+    {
+        surfaceTension { model StoredCorrelation; }
+    }
+}
