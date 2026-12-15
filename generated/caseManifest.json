@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2073,
+  "cases": 2074,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -27213,6 +27213,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/anilineRectification01": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/c3splitter01_propylene_propane": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35662,6 +35679,7 @@
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/column01_benzene_toluene",
@@ -36381,6 +36399,7 @@
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/column01_benzene_toluene",
@@ -38120,6 +38139,7 @@
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/distillation/anilineRectification01",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",

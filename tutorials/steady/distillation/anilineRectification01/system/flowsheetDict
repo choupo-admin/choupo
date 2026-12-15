@@ -1,0 +1,27 @@
+/*---------------------------------------------------------------------------*\
+  anilineRectification01 -- finishing column of the aniline plant (C723 A5).
+  See README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        rectify;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        20;
+            feedStage      10;
+            refluxRatio    3.0;
+            distillateRate 131.90 kmol/h;
+            P              0.4 bar;
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

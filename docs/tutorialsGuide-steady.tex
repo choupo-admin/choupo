@@ -1038,6 +1038,45 @@ separator and dewatering column of the aniline plant (C723 slice A4). See README
 \end{tutgolden}
 
 \clearpage
+\tutentry{anilineRectification01}{tutorials/steady/distillation/anilineRectification01}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (rectify) at (0.0,-0.0) {\textbf{rectify}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(rectify.west)+(-1.05,0.00)$) -- ($(rectify.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(rectify.east)+(0,-0.17)$) -- ($(rectify.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(rectify.east)+(0,0.17)$) -- ($(rectify.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aniline plant, finishing column: the dewatering column bottoms rectified at 0.4 bar in a 20-stage full-MESH column, aniline overhead, nitrobenzene to the bottoms. See README.}
+\begin{tutnarrative}
+finishing column of the aniline plant (C723 A5). See README.md.
+
+\end{tutnarrative}
+\tutreadme{Item C723, slice A5. The dry aniline of anilineDewatering01\_decanter (its stream anilineDry: 132.3956 kmol/h at 455.22 K, 1 atm; aniline 0.997397, water 0.0025085, nitrobenzene 9.448e-5 mole fraction, from that case's converged run) is rectified in a 20-stage full-MESH column at 0.4 bar: aniline overhead as the product, the nitrobenzene to the bottoms as in Ullmann's Encyclopedia ("Aniline", Fig. 3 d and p. 470). The two columns are two cases, not one flowsheet: the feed here is the other case's result, let down to 0.4 bar and brought to 422 K (a declared state, 0.4 K below the 422.37 K bubble point the run prints). A plant makes that state by heat exchange with the hot products; no exchanger is modelled between the cases.}
+\tutreadme{refluxRatio 3.0 and distillateRate 131.90 kmol/h (of 132.3956 fed). Reflux ratio 3 is a declared choice: with it the nitrobenzene requirement is met with margin and the profile is pinched only at the ends.}
+\tutreadme{Mass, element and energy closures: mass 100.000 \%, worst element 0.0000 \%, plant first-law residual 0.0000 kW. The bottoms stream is a 0.5 kmol/h purge (0.38 \% of the feed) that carries the nitrobenzene and about 45 kg/h of aniline; the aniline recovered in the product is 99.6 \%.}
+\tutreadme{The column is a VACUUM column to keep the bottoms below aniline's 1 atm boiling point (457.5 K; the dewatering bottoms of the feed are at 455.22 K): at 0.4 bar the bottoms are at 425.4 K, 32 K cooler, which is what a vacuum column buys against thermal degradation of the amine. 0.4 bar is also the LOWEST pressure at which the whole column stays inside the window where aniline's Antoine line is fitted (420.7 K and above): the top is at 424.89 K, the bottom at 425.36 K. At 0.3 bar the column ran too (top 415.97 K) but entirely on the CONTINUED vapour pressure, 4.7 K below the fitted window, which the run announces; that run is not the case. The only extrapolated evaluation left in this run is the 298.15 K enthalpy datum ([psatContinued]), not a column state.}
+\tutreadme{1. Nitrobenzene pairs are IDEAL (gamma = 1), declared in approximations of thermoPhysPropDict. No primary pair record is in hand for aniline-nitrobenzene or water-nitrobenzene. The 2 ppm figure is therefore a COMPARISON of an ideal-pair result with a specification, not a prediction. The relative volatility is set by the two vapour pressures (the nitrobenzene Antoine line is inside its range here); a real pair could move the result. Margin: 1.22 against 2 ppm, a factor 1.6. 2. The aniline-water pair is the case's own UNIQUAC record, fitted by the engine to mutual-solubility data (fit-consistency only). The water goes overhead with the aniline: the column cannot lower it below the feed's 486 ppm, so the 500 ppm specification is met by the dewatering column, not by this one. A purer product needs a water vent; none is modelled.}
+\tutreadme{The column summary line prints "Distillate ... T = 424.89 K", the top stage's vapour (dew point); the drawn stream distillate is the condensed liquid at its bubble point, 422.35 K. Both are right and they are two states; the stream table is the product's. certifyLiquids is not set: no second liquid phase exists in this column (water at 0.0025 mole fraction overhead, none below stage 1).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.000137666388889}
+\goldrow{stream}{bottoms}{T}{425.359040824}
+\goldrow{stream}{distillate}{F}{0.0366388888889}
+\goldrow{stream}{distillate}{T}{422.354308421}
+\goldrow{stream}{feed}{F}{0.0367765552778}
+\goldrow{stream}{feed}{T}{422}
+\goldrow{stream}{boilup}{F}{0.148167756549}
+\goldrow{stream}{boilup}{T}{425.359040824}
+\goldrow{stream}{condensate}{F}{0.146555555556}
+\goldrow{stream}{condensate}{T}{422.354308421}
+\goldrow{stream}{overhead}{F}{0.146555555556}
+\goldrow{stream}{overhead}{T}{424.88784388}
+\goldrow{stream}{reflux}{F}{0.109916666667}
+\goldrow{stream}{reflux}{T}{422.354308421}
+\goldmore{42}
+\end{tutgolden}
+
+\clearpage
 \tutentry{c3splitter01\_propylene\_propane}{tutorials/steady/distillation/c3splitter01\_propylene\_propane}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
