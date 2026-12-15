@@ -384,6 +384,13 @@ JSON carries a `verdicts` array).  Verdicts: HOLDS, VIOLATES (GROSS fails the
 run, ALARM does not), NOT_JUDGED (reason per row), NOT_APPLICABLE, PARTIAL,
 CREDITED, KNOWN_OPEN (`etc/knownOpenEnergyClosure.txt`).  A reason is per row:
 `NO_ENERGY_BALANCE` no longer erases a judged mass row.
+A unit's `headline()` (C736 S1a, `src/unitOperations/UnitOperation.H`) returns
+POINTERS (`result/HeadlinePointer.H`: its own KPI, or a key of its own outlet
+stream by position in `outputs`), built after the solve from what the path
+published, at most 4; `views::resolveHeadlines` copies the published value
+(`result.headlines`, the `[headline]` log lines).  Columns, flashes and the
+packed absorber have one; an unpublished pointer is refused by name on a
+converged pass and reads "not published" on a failed one.
 A run with no judged pass still writes
 `reports/laws/summary.csv`, every law `NOT_JUDGED` with a run-level `reason`:
 `NO_REPRESENTATIVE_PASS` (sweep, grid, Pareto, fit: no point is judged, run
