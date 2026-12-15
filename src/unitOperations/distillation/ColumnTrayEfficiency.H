@@ -141,7 +141,7 @@ struct PassRecord
     int pass = 0;
     scalar dE = 0.0;                 // max_j |G_j - E_j| on this pass
     std::size_t jStar = 0;           // its tray (0-based stage)
-    scalar rho = -1.0;               // dE_k / dE_{k-1} (-1 on pass 1)
+    scalar ratio = -1.0;               // dE_k / dE_{k-1} (-1 on pass 1)
     bool relaxed = false;            // the E handed on was Wegstein's
     bool halfStep = false;           // the inner solve needed the half step
 };
@@ -153,7 +153,7 @@ struct SettleResult
     bool converged = false;
     //  C734 S3 (the contracting policy only)
     std::vector<PassRecord> history;
-    scalar rho = -1.0;               // the last contraction ratio
+    scalar ratio = -1.0;               // the last contraction ratio
     int relaxedFrom = 0;             // pass Wegstein engaged at (0 never)
     scalar qLo = 0.0, qHi = 0.0;     // q range taken once engaged
     int clampsMin = 0, clampsMax = 0;

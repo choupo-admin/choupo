@@ -3974,7 +3974,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     std::ostringstream o;
                     o << "  [efficiency] pass " << rec.pass << ": max |dE_MV| = " << std::scientific
                       << std::setprecision(3) << rec.dE << " on stage " << rec.jStar + 1;
-                    if (rec.rho >= 0.0) o << ", contraction rho = " << std::setprecision(4) << rec.rho;
+                    if (rec.ratio >= 0.0) o << ", contraction rho = " << std::setprecision(4) << rec.ratio;
                     o << std::defaultfloat;
                     if (rec.relaxed)  o << " [Wegstein]";
                     if (rec.halfStep) o << " [half step: the full step did not converge]";
@@ -4017,7 +4017,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                           << effSettle.passes << " pass(es) of the full MESH (" << std::fixed
                           << std::setprecision(2) << tsum << " s after pass 1); fixed-point residual max |f(u) - E| = "
                           << std::scientific << std::setprecision(3) << effSettle.dE
-                          << ", last contraction " << std::setprecision(4) << effSettle.rho
+                          << ", last contraction " << std::setprecision(4) << effSettle.ratio
                           << std::defaultfloat << "\n";
             }
         }
@@ -4366,7 +4366,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         kpis_["E_MV_min"]  = lo;
         kpis_["E_MV_max"]  = hi;
         kpis_["efficiencyPasses"] = static_cast<scalar>(effSettle.passes);
-        kpis_["efficiencyContraction"] = effSettle.rho;
+        kpis_["efficiencyContraction"] = effSettle.ratio;
         kpis_["efficiencyFixedPointResidual"] = effSettle.dE;
         kpis_["efficiencyRelaxedFromPass"] = static_cast<scalar>(effSettle.relaxedFrom);
         kpis_["negativeTraceVapourTrays"] = static_cast<scalar>(effNeg.stages);
@@ -4394,7 +4394,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             for (const auto& h : effSettle.history)
             {
                 o << "    " << std::setw(4) << h.pass << std::setw(14) << h.dE << std::setw(7) << h.jStar + 1;
-                if (h.rho >= 0.0) o << std::setw(12) << h.rho;
+                if (h.ratio >= 0.0) o << std::setw(12) << h.ratio;
                 else              o << std::setw(12) << "-";
                 o << (h.relaxed ? "  Wegstein" : "") << (h.halfStep ? "  half step" : "") << "\n";
             }

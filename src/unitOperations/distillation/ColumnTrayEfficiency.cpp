@@ -463,12 +463,12 @@ SettleResult settle(std::size_t N, std::vector<scalar>& E,
             flips[j] = (sg != 0 && signPrev[j] != 0 && sg != signPrev[j]) ? flips[j] + 1 : 0;
             signPrev[j] = sg;
         }
-        rec.rho = (dEprev > 0.0) ? rec.dE / dEprev : -1.0;
+        rec.ratio = (dEprev > 0.0) ? rec.dE / dEprev : -1.0;
         r.history.push_back(rec);
         r.passes = k;
         r.dE = rec.dE;
-        r.rho = rec.rho;
-        const scalar dE = rec.dE, rho = rec.rho;
+        r.ratio = rec.ratio;
+        const scalar dE = rec.dE, rho = rec.ratio;
         //  THE STOP (design 2.2): the a-posteriori bound of a contraction once two ratios
         //  exist; plain dE on a fast contraction; dE_1 below 1e-10 on pass 1.
         const bool stop = (k >= 3 && rho >= 0.0 && rho < 1.0 && dE * rho / (1.0 - rho) < tol)
@@ -497,12 +497,12 @@ SettleResult settle(std::size_t N, std::vector<scalar>& E,
                 const scalar d = std::abs(effF[j].EMV - E[j]);
                 if (d > fin.dE) { fin.dE = d; fin.jStar = j; }
             }
-            fin.rho = (dE > 0.0) ? fin.dE / dE : -1.0;
+            fin.ratio = (dE > 0.0) ? fin.dE / dE : -1.0;
             eff = effF;
             r.history.push_back(fin);
             r.passes = k + 1;
             r.dE = fin.dE;
-            r.rho = fin.rho;
+            r.ratio = fin.ratio;
             if (pol.onPass) pol.onPass(fin);
             return r;
         }
