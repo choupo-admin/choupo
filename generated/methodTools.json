@@ -457,6 +457,7 @@
         "electrolyte-engineering",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
+        "electrolyte-side-by-side",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -898,6 +899,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ]
     },
@@ -1608,8 +1615,8 @@
       ]
     }
   ],
-  "liveTools": 138,
-  "registryTools": 138,
+  "liveTools": 139,
+  "registryTools": 139,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1997,7 +2004,7 @@
       "blurb": "A glass adsorption column with seven packings, drawn at true scale.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+      "teaches": "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, three open problems with the worked solution apart, and an optional synthesised sound; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
       "origins": [
         "engine",
         "page",
@@ -2108,6 +2115,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+    },
+    {
+      "id": "electrolyte-side-by-side",
+      "label": "Two electrolyte models side by side",
+      "blurb": "Two electrolyte models on one state: the disagreement as an error bar.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
     },
     {
       "id": "electrolyte-parameter-sets",

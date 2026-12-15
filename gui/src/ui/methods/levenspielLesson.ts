@@ -79,7 +79,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "for the ideal tank and not an approximation: on the Levenspiel plot it is the rectangle of width "
       + "\\(X_\\mathrm{exit}\\) and height \\(1/(-r_A)_\\mathrm{exit}\\).  The engine's CSTR unit solves the "
       + "same balance for the extent of reaction \\(\\xi\\) (mol/s) of the declared volume, \\(\\xi = r(\\xi)\\,V\\), "
-      + "by a bracketed one-dimensional Newton iteration (CSTR.cpp), and publishes \\(X\\) as the KPI "
+      + "by a bracketed one-dimensional {@newton-method|Newton iteration} (CSTR.cpp), and publishes \\(X\\) as the KPI "
       + "X_limiting, the rate \\(-r_A = |\\nu_A|\\,\\xi/V\\) as minus_r_<limiting>, and the volume as V_R.  "
       + "The volume is therefore an input of the engine and the conversion a result; the chart reads the "
       + "same equation in the other direction, as the volume that a conversion requires.",
@@ -95,7 +95,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
     title: "Rate law and concentration basis",
     body: "The rate that the two units evaluate is the single-reaction mass-action law of the reaction "
       + "dictionary: \\(r = k\\prod_j C_j^{n_j}\\), with the orders \\(n_j\\) declared in the stoichiometry "
-      + "list (a species of order 0 does not enter) and the rate constant of the Arrhenius form "
+      + "list (a species of order 0 does not enter) and the rate constant of the {@arrhenius-law|Arrhenius} form "
       + "\\(k = A\\exp[-E_a/(RT)]\\) at the feed temperature, which both units hold for the whole reactor "
       + "(isothermal).  The rate of consumption of the limiting reactant is \\(-r_A = -\\nu_A\\,r\\) and "
       + "\\(\\mathrm{d}F_j/\\mathrm{d}V = \\nu_j\\,r\\) in the PFR.  The concentration is a molar flow divided by "
@@ -103,7 +103,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "and holds it through the reactor, \\(Q = F\\,\\bar M/\\rho_L\\), with \\(\\rho_L\\) from the property "
       + "kernel's liquid density (a feed with a small vapour fraction keeps the liquid basis and is announced; "
       + "the textbook liquid-phase reactor also holds \\(Q\\) constant).  A vapour feed is priced from the "
-      + "equation of state; the CSTR holds the feed value, and the PFR re-evaluates \\(Q\\) at the local molar "
+      + "{@equation-of-state|equation of state}; the CSTR holds the feed value, and the PFR re-evaluates \\(Q\\) at the local molar "
       + "flow (PFR.cpp, localVolumetricFlow), which differs from the constant-flow reading of the textbook for a gas that changes its "
       + "number of moles.  The two cases of this chapter are liquid.  When the case declares a catalyst loading "
       + "\\(\\rho_\\mathrm{cat}\\) (kg/m³), a rate constant per mass of catalyst is multiplied by "
@@ -220,7 +220,7 @@ export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
       + "conversion only if a given conversion implies a given rate in both reactors.  An adiabatic pair nearly "
       + "satisfies that, because the energy balance ties the temperature to the conversion in the same way; a "
       + "cooled reactor or an imposed temperature profile along a tube does not.  The temperature control stops "
-      + "at 351 K, near the normal boiling point of ethanol: above the bubble point of the feed the reactors "
+      + "at 351 K, near the normal boiling point of ethanol: above the {@bubble-point|bubble point} of the feed the reactors "
       + "switch to vapour concentrations and the conversion changes by phase change as well as by kinetics.",
   },
   {

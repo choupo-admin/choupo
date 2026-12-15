@@ -73,7 +73,7 @@ export const LUB_SCALEUP_STEPS: readonly LessonStep[] = [
     title: "Breakthrough curve and breakthrough time",
     body: "A breakthrough experiment feeds a packed column at constant superficial "
       + "velocity and composition and records the outlet concentration until it "
-      + "equals the feed. The record is the breakthrough curve, "
+      + "equals the feed. The record is the {@breakthrough-curve|breakthrough curve}, "
       + "\\(f(t) = c_\\mathrm{out}/c_\\mathrm{in}\\), valid for the column length, "
       + "velocity, feed concentration, temperature, pressure, adsorbent and particle "
       + "size of the run. The curve drawn here is computed: the engine's fixed bed "
@@ -273,7 +273,7 @@ t_b &= \frac{L_\mathrm{lab} - \mathrm{LUB}}{u_\mathrm{sh}}
     n: 6,
     title: "Scale-up at constant superficial velocity",
     body: "The plant bed is run at the superficial velocity of the laboratory "
-      + "column, because LUB was measured at that velocity: the film coefficient, "
+      + "column, because LUB was measured at that velocity: the {@mass-transfer-coefficient|film coefficient}, "
       + "the axial dispersion and therefore the zone width depend on it. At fixed "
       + "\\(u\\) the stoichiometric time is proportional to the bed length, so the "
       + "equilibrium section whose stoichiometric front arrives at the required "
@@ -356,7 +356,7 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
     note: "None of these is detected by the arithmetic: a curve from a spreading "
       + "front has two times and an area like any other, and the page sizes from "
       + "it without a warning. The capacity check of the loading section detects an "
-      + "incomplete curve only. The witness has a Langmuir isotherm, which is "
+      + "incomplete curve only. The witness has a {@langmuir-isotherm|Langmuir} isotherm, which is "
       + "favourable, at a declared constant temperature.",
   },
 ];

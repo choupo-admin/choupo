@@ -87,7 +87,7 @@ R(T) &= H\bigl(T, x(T)\bigr) - H\bigl(T_\mathrm{in}, x(T)\bigr) - Q_\mathrm{ext}
   {
     n: 2,
     title: "Heat generation and heat removal",
-    body: "Heat generated rises steeply with temperature because the rate constant does (Arrhenius), then levels off "
+    body: "Heat generated rises steeply with temperature because the rate constant does ({@arrhenius-law|Arrhenius}), then levels off "
       + "because the limiting reactant is exhausted and no chemical energy remains to release.  That sigmoid is the "
       + "shape of one irreversible exothermic reaction.  A reversible exotherm gives a generation curve that falls at "
       + "high temperature as the equilibrium recedes, and several reactions or an inhibited rate give other shapes "
@@ -110,7 +110,7 @@ R(T) &= F\, c_p\,(T - T_\mathrm{in}) + \mathrm{UA}\,(T - T_\mathrm{coolant})
       { sym: "\\xi_j", means: "extent of reaction j when several reactions run together", unit: "mol/s" },
       { sym: "F", means: "total molar flow; the engine prices the outlet on its own total flow, equal to the feed's only for a stoichiometry that conserves moles", unit: "mol/s" },
       { sym: "c_p", means: "molar heat capacity, constant in the textbook line and not used by the engine here", unit: "J/(mol K)" },
-      { sym: "\\mathrm{UA}", means: "overall heat-transfer coefficient times exchange area, one lumped conductance", unit: "W/K" },
+      { sym: "\\mathrm{UA}", means: "{@overall-heat-transfer-coefficient|overall heat-transfer coefficient} times exchange area, one lumped conductance", unit: "W/K" },
       { sym: "T_\\mathrm{coolant}", means: "temperature of the medium in the exchanger; read only when a heat-exchange mode is declared", unit: "K" },
       { sym: "T", means: "reactor temperature", unit: "K" },
     ],
@@ -261,7 +261,7 @@ export const VAN_HEERDEN_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-a-safety-analysis",
     title: "Hazard assessment",
-    body: "Loss of coolant, loss of agitation, a blocked vent, external fire, the vapour pressure at the hot "
+    body: "Loss of coolant, loss of agitation, a blocked vent, external fire, the {@vapour-pressure|vapour pressure} at the hot "
       + "intersection, relief sizing and the path of the reactor between states are outside these axes and are "
       + "computed nowhere in this chapter.  The diagram motivates those analyses and does not replace any of them.",
   },

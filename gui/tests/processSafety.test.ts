@@ -83,13 +83,13 @@ import {
   SAFETY_LIMITS, SAFETY_OPENING, SAFETY_QUIZ, SAFETY_QUOTES, SAFETY_STEPS,
   SAFETY_TECH_NOTES,
 } from "../src/ui/methods/processSafetyLesson.js";
-import { texParses } from "../src/ui/methods/lessonTex.js";
+import { stripConceptMarks, texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_DISCIPLINES, METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { witnessOutput } from "./witnessRead.js";
 
 const tree = (rel: string): string =>
   readFileSync(new URL(`../../${rel}`, import.meta.url), "utf-8");
-const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ").trim();
 const FLOW = "system/flowsheetDict";
 const R = 8.314462618;
 

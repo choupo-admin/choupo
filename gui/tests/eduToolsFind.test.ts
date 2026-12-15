@@ -241,3 +241,11 @@ describe("Portuguese bridge (C616): destilação finds what distillation finds",
     expect(searchEduTools(idx, "zzxq").length).toBe(0);
   });
 });
+
+describe("C719 a declared concept is found by its name", () => {
+  it("'Hatta' ranks the step that defines it first", () => {
+    const hits = searchEduTools(eduToolsIndex(), "Hatta");
+    expect(hits[0]?.doc.tool).toBe("one-flux-many-units");
+    expect(hits[0]?.doc.chapter).toBe("Reaction in the liquid film");
+  });
+});

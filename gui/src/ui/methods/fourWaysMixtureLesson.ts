@@ -52,28 +52,28 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Bubble temperature and vapour composition at fixed pressure",
     body: "At a set pressure P and liquid composition x, the bubble "
-      + "temperature is the temperature at which the K-values satisfy "
+      + "temperature is the temperature at which the {@k-value|K-values} satisfy "
       + "Σ K_i x_i = 1; the engine solves this single equation in T by "
-      + "Newton iteration with a bisection fall-back, the activity "
+      + "{@newton-method|Newton iteration} with a bisection fall-back, the activity "
       + "coefficients being evaluated at the given x "
       + "(src/unitOperations/saturation/BubblePoint.cpp).  The case declares "
       + "the γ-φ formulation with an ideal-gas vapour and the pure liquid as "
       + "standard state, so the K-value is K_i = γ_i P_i^sat/P and the "
       + "relation below is the one evaluated.  The general textbook form "
-      + "carries the vapour fugacity coefficient, the saturation fugacity "
+      + "carries the vapour {@fugacity|fugacity} coefficient, the saturation fugacity "
       + "coefficient and the Poynting factor; the engine applies the last "
-      + "two only when the case declares a non-ideal equation of state for "
+      + "two only when the case declares a non-ideal {@equation-of-state|equation of state} for "
       + "the vapour (src/thermo/ThermoPackage.cpp), which this case leaves "
       + "ideal.  Each curve of the figure is 51 such solutions, at "
       + "x_ethanol from 0 to 1 in steps of 0.02; all four models share the "
-      + "vapour-pressure records, so the curves coincide at the two pure "
+      + "{@vapour-pressure|vapour-pressure} records, so the curves coincide at the two pure "
       + "ends and differ only through γ.",
     formula: String.raw`\sum_i x_i\,\gamma_i\,P_i^{\mathrm{sat}}(T) = P,
       \qquad y_i = \frac{x_i\,\gamma_i\,P_i^{\mathrm{sat}}(T)}{P}`,
     where: [
       { sym: "i", means: "the index of a component" },
       { sym: "x_i", means: "the liquid mole fraction of component i" },
-      { sym: "\\gamma_i", means: "the activity coefficient of component i in "
+      { sym: "\\gamma_i", means: "the {@activity-coefficient|activity coefficient} of component i in "
         + "the liquid, from the activity model at (T, x)" },
       { sym: "P_i^{\\mathrm{sat}}", means: "the vapour pressure of pure "
         + "component i, from its component record", unit: "Pa" },
@@ -131,10 +131,10 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Ideal solution",
     body: "With γ_i = 1 the relation of the first section reduces to "
-      + "Raoult's law.  The model requires the vapour pressure of each pure "
+      + "{@raoult-law|Raoult's law}.  The model requires the vapour pressure of each pure "
       + "component and nothing about the pair.  For a binary at fixed "
       + "pressure the ideal bubble curve is monotone between the two pure "
-      + "boiling points, so the model yields an azeotrope only where the "
+      + "boiling points, so the model yields an {@azeotrope|azeotrope} only where the "
       + "two vapour pressures cross; a minimum-boiling azeotrope between "
       + "components of different volatility, as in ethanol and water, is "
       + "a consequence of γ_i > 1 and lies outside what the model can "
@@ -238,7 +238,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "UNIFAC",
-    body: "The original UNIFAC method "
+    body: "The original {@unifac|UNIFAC} method "
       + "(src/thermo/activityCoefficient/UNIFAC.cpp): the activity "
       + "coefficient is the product of a combinatorial part, in the "
       + "Staverman-Guggenheim form, computed from the volume and surface "

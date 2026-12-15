@@ -59,10 +59,10 @@ export const PCSAFT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Residual Helmholtz energy",
-    body: "An activity-coefficient model (Wilson, NRTL, UNIQUAC, UNIFAC, COSMO-SAC) builds an excess "
+    body: "An {@activity-coefficient|activity-coefficient} model (Wilson, {@nrtl|NRTL}, UNIQUAC, {@unifac|UNIFAC}, COSMO-SAC) builds an excess "
       + "Gibbs energy of the liquid and differentiates it for \\(\\gamma\\); the vapour is priced "
       + "by a separate model, and a dissolved supercritical gas needs a Henry standard state "
-      + "within a gamma-phi calculation. An equation of state is written for the whole fluid. "
+      + "within a gamma-phi calculation. An {@equation-of-state|equation of state} is written for the whole fluid. "
       + "PC-SAFT takes the residual Helmholtz energy \\(A^{\\mathrm{res}}\\) of \\(N\\) molecules, the "
       + "difference from the ideal gas at the same \\(T\\), \\(V\\) and composition, in the reduced "
       + "form \\(\\tilde{a} = A^{\\mathrm{res}}/(NkT)\\), a function of the number density "
@@ -227,7 +227,7 @@ X^{A}_{i} &= \frac{1}{1 + \rho\sum_{j} x_{j}\sum_{B} X^{B}_{j}\,\Delta_{ij}}\\[6
     title: "Pressure, density roots and fugacity coefficient",
     body: "The properties are derivatives of \\(\\tilde{a}\\). The compressibility factor and the "
       + "pressure follow from the derivative with respect to density at fixed temperature and "
-      + "composition. The residual chemical potential of component \\(i\\), and with it its fugacity "
+      + "composition. The residual chemical potential of component \\(i\\), and with it its {@fugacity|fugacity} "
       + "coefficient, follows from the derivative of \\(N\\tilde{a}\\) with respect to the amount of "
       + "\\(i\\) at fixed \\(T\\) and \\(V\\). The engine takes both derivatives numerically, by central "
       + "differences of the analytic \\(\\tilde{a}\\) (PCSAFT.cpp, daRes_dRho and the chemical-potential "
@@ -275,7 +275,7 @@ Z &= 1 + \rho\left(\frac{\partial\tilde{a}}{\partial\rho}\right)_{T,x},\qquad P 
       + "not say under which scheme its numbers were regressed, so a known scheme paired with "
       + "the wrong numbers runs. The repository's own history holds the case: water curated as "
       + "4C reproduced a pure-fluid density, because a pure fluid can absorb the error into "
-      + "its other parameters, while the ethanol-water flash returned a water K-value of "
+      + "its other parameters, while the ethanol-water flash returned a water {@k-value|K-value} of "
       + "0.0044. A mixture witness, here the flash20 case, is the test that reaches the "
       + "scheme; a pure-fluid density is not. The same case measures the distance between a "
       + "prediction with all \\(k_{ij}\\) at zero and a fitted activity model, with the reference "
@@ -299,7 +299,7 @@ export const PCSAFT_LIMITS: readonly { id: string; title: string; body: string }
     title: "Dispersion series",
     body: "The universal constants of the two integrals were fitted to n-alkane data and the "
       + "engine applies them to every component. The component parameters were fitted to pure "
-      + "vapour pressure and liquid density, so a component far from that evidence is an "
+      + "{@vapour-pressure|vapour pressure} and liquid density, so a component far from that evidence is an "
       + "extrapolation.",
   },
   {

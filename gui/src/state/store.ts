@@ -154,7 +154,7 @@ interface LegacySessionPrefs {
 function isolatedTab(): boolean {
   if (typeof window === "undefined") return false;
   const q = new URLSearchParams(window.location.search);
-  return q.has("case") || q.has("focus") || q.has("internals") || q.has("layout") || q.has("step") || q.has("panel");
+  return q.has("case") || q.has("focus") || q.has("internals") || q.has("layout") || (q.has("step") && q.has("id")) || q.has("panel");
 }
 
 /** Public face of the isolated-tab test (gui-credo §4 "Tab citizenship"): a
@@ -491,7 +491,8 @@ function bootCase(): {
     //  and its properties run, stashed by the parent (ui/stepTab.ts), opened
     //  as a finished run so the step's page draws without a re-run.  Gone ->
     //  the tab's own refusal (ui/StepTab.tsx), never the welcome screen.
-    const stepStashKey = q.get("step");
+    // `&step=` alone is an EduTool chapter address (C113): a workflow step tab also carries `&id=`.
+    const stepStashKey = q.has("id") ? q.get("step") : null;
     if (stepStashKey) {
       try {
         const raw = window.localStorage.getItem(stepStashKey);

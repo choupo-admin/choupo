@@ -107,9 +107,9 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "As the engine evaluates it (Pipe::solveGasLine, src/unitOperations/hydraulics/Pipe.cpp): "
       + "\\(c\\) is the inlet pressure divided by the vapour density that the case's property "
       + "package returns at the inlet, so the compressibility factor \\(Z\\) is that of the package's "
-      + "equation of state at the inlet and is held there; the loss coefficients of the fittings "
+      + "{@equation-of-state|equation of state} at the inlet and is held there; the loss coefficients of the fittings "
       + "\\(\\sum K\\) are added to \\(f L/D\\) inside the bracket; the equation is solved for "
-      + "\\(P_2\\) by Newton's method started from the mean-density value and kept between the "
+      + "\\(P_2\\) by {@newton-method|Newton's method} started from the mean-density value and kept between the "
       + "choking pressure and \\(P_1\\), with a bisection step whenever an iterate leaves that "
       + "interval.  The textbook form usually writes \\(c = R T/M\\) for an ideal gas and carries no "
       + "fittings; with \\(Z = 1\\) and \\(\\sum K = 0\\), as on this page, the two coincide.",

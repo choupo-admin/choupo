@@ -126,7 +126,7 @@ export const BANNER = "The engine integrated this bed in time.  The picture repl
 export const REAL_GLASS_NOTE = "This adsorbent does not change colour as it loads.  What moves in the picture is the instruments.";
 /** Narrow viewport: the card goes below the canvas under this width, px. */
 export const NARROW_PX = 600;
-export const NOT_YET_NOTE = "Augmented and schematic views of the bed arrive with the next slice; this picture is the real glass in every mode.";
+export const NOT_YET_NOTE = "Augmented and schematic views of the bed wait for the profile along the bed at every instant; this picture is the real glass in every mode.";
 
 // ---- Two columns in one scene (C705 A3) -----------------------------------
 

@@ -268,7 +268,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "d_p", means: "particle diameter", unit: "m" },
       { sym: "A", means: "eddy-dispersion term", unit: "m" },
       { sym: "B", means: "axial-diffusion coefficient", unit: "m²/s" },
-      { sym: "C", means: "mass-transfer coefficient", unit: "s" },
+      { sym: "C", means: "{@mass-transfer-coefficient|mass-transfer coefficient}", unit: "s" },
       { sym: "v_\\mathrm{opt}", means: "interstitial velocity of the minimum plate height",
         unit: "m/s" },
       { sym: "H_\\mathrm{min}", means: "minimum plate height", unit: "m" },
@@ -350,7 +350,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     body: "The preceding relations assume a linear isotherm, on which the shape of a peak "
       + "is independent of the amount injected (analytical conditions).  A preparative "
       + "column is loaded until the isotherm curves (concentration overload).  On a "
-      + "Langmuir isotherm the slope \\(\\mathrm{d}q^*/\\mathrm{d}c\\) falls with "
+      + "{@langmuir-isotherm|Langmuir} isotherm the slope \\(\\mathrm{d}q^*/\\mathrm{d}c\\) falls with "
       + "concentration, so the concentrated part of a band is retained less and travels "
       + "faster than the dilute part: the front steepens into a shock layer, the rear "
       + "spreads into a tail, and the first moment decreases as the load increases.  "

@@ -299,8 +299,8 @@ export const IPM_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Inertia of the step system and the stiffness correction",
-    body: "A Newton step for the barrier problem solves a symmetric indefinite system whose matrix has the "
-      + "curvature \\(H = W + \\Sigma\\) of the barrier objective in the upper left block and the Jacobian of the "
+    body: "A {@newton-method|Newton step} for the barrier problem solves a symmetric indefinite system whose matrix has the "
+      + "curvature \\(H = W + \\Sigma\\) of the barrier objective in the upper left block and the {@jacobian|Jacobian} of the "
       + "n unknowns' m equalities beside it.  The step is a descent direction for \\(\\varphi_{\\mu}\\) when the "
       + "curvature is positive on the null space of the Jacobian, and that is equivalent to the matrix having "
       + "exactly n positive, m negative and no zero eigenvalues: its inertia is (n, m, 0) (Nocedal and Wright, "

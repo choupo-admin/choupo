@@ -98,7 +98,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "reflux ratio \\(R\\).  For a total condenser, in which all the vapour is condensed, the vapour "
       + "leaving the top stage is the sum of the two outflows, and the heat removed is the enthalpy the "
       + "vapour loses in becoming a liquid at the temperature of the condensate.  That temperature is the "
-      + "bubble point of the distillate, or lower where the condensate is subcooled.",
+      + "{@bubble-point|bubble point} of the distillate, or lower where the condensate is subcooled.",
     formula: String.raw`L_0 = R\,D, \qquad V_1 = (R + 1)\,D, \qquad Q_C = V_1\,h_{V,1} - (L_0 + D)\,h_{L,D}`,
     where: [
       { sym: "L_0", means: "Molar flow of reflux returned to the top stage.", unit: "kmol/h" },
@@ -173,7 +173,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "is the reflux and the net flow \\(D\\) that leaves above it, and the component balance gives the "
       + "composition of that vapour from the liquid on stage \\(j\\).  Below the feed the envelope that "
       + "includes the reboiler does the same.  Written for the light component the balance is the equation "
-      + "of the operating line, which relates the composition of the vapour leaving a stage to that of the "
+      + "of the {@operating-line|operating line}, which relates the composition of the vapour leaving a stage to that of the "
       + "liquid arriving from above it.  Where the molar flows of a section are constant, because the "
       + "latent heats of the components are equal and the shell is adiabatic, the line is straight with "
       + "slope \\(R/(R+1)\\) above the feed.  The flows of the engine's column are not assumed constant: "
@@ -198,11 +198,11 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     ],
     note: "The line is a balance and holds for any column.  Its use in a graphical construction, with the "
       + "equilibrium curve, is the subject of the chapter McCabe-Thiele.  Where a cut finds \\(y_{j+1} = x_j\\) "
-      + "the section does nothing there, a pinch, and the flows cannot be recovered from the balance.",
+      + "the section does nothing there, a {@composition-pinch|pinch}, and the flows cannot be recovered from the balance.",
     leadsTo: {
       tool: "mccabe",
       toolLabel: "McCabe-Thiele",
-      stepTitle: "Operating lines",
+      stepTitle: "Rectifying and stripping operating lines",
       body: "The chapter McCabe-Thiele draws the two operating lines of a binary column with the equilibrium "
         + "curve and steps off the stages between them; the line of this step is its rectifying line.",
     },
@@ -210,6 +210,10 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Degrees of freedom and the specifications",
+    defines: [
+      { id: "degrees-of-freedom", name: "Degrees of freedom",
+        terms: ["degrees of freedom", "degree of freedom"] },
+    ],
     body: "The balances of the preceding steps do not determine a column: the number of stages, the stage "
       + "of the feed and the flows of the products remain open, and each stage adds equations that "
       + "couple them.  Counting the independent specifications is the first check of a problem statement.  "

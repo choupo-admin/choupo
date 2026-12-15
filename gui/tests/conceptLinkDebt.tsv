@@ -1,0 +1,40 @@
+# C719 S1: the L4 failures of today (docs/design/c719-concept-links.md section 4).
+# tool\tconcept\tkind\treason   (kind: other-sense = permanent, the word means something else there; debt = should link, does not yet; concept "leadsTo:<step title>" = a leadsTo pointer that resolves to no chapter, rule L7)
+psychro	enhancement-factor	other-sense	the vapour-pressure enhancement factor of water in air (a fugacity correction), not the reaction factor of a film
+merkel	enhancement-factor	other-sense	the vapour-pressure enhancement factor of water in air (a fugacity correction), not the reaction factor of a film
+property-origins	pitzer-equations	other-sense	Pitzer's name on the acentric factor (Pitzer and co-workers, 1955), not the electrolyte equations
+membrane-separation	vant-hoff-equation	other-sense	the osmotic-pressure relation of van 't Hoff, not the temperature law of an equilibrium constant
+electrolyte-models	vant-hoff-equation	other-sense	the osmotic-pressure relation of van 't Hoff (the ideal-solution limit of the osmotic coefficient), not the temperature law of an equilibrium constant
+heat-between-two-streams	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer (h), not a mass-transfer coefficient
+entu	mass-transfer-coefficient	other-sense	the film coefficients of the two fluids of an exchanger (heat), not a mass-transfer coefficient
+calculated-to-bought	mass-transfer-coefficient	other-sense	the film coefficients of an exchanger's overall coefficient (heat), not a mass-transfer coefficient
+pinch-composite	mass-transfer-coefficient	other-sense	the film coefficients per stream of a heat exchanger (heat), not a mass-transfer coefficient
+sour-water	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+bjerrum	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+salt-mixing	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+electrolyte-models	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+electrolyte-engineering	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+electrolyte-temperature	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+electrolyte-side-by-side	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
+property-data-sources	nrtl	debt	the first mention is a data path (data/standards/parameters/NRTL/...) and a table label, where a mark would break the path; the chapter's prose mention follows
+four-ways-mixture	nrtl	debt	the first mention is the source-file path src/thermo/activityCoefficient/nrtl.cpp in a code citation, where a mark would break the path
+psychro	dew-point	other-sense	the dew point of humid air (saturation of the water vapour at constant humidity), not the dew point of a liquid mixture
+sentence-to-decision	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
+fault-diagnosis	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
+adsorption-isotherms	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
+data-reconciliation	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
+least-squares	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
+demand-forecast	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
+utilities-heat-quality	composition-pinch	other-sense	the heat-integration pinch (closest approach of composite curves) or the approach of a cooling tower, not the composition pinch of a column
+pinch-composite	composition-pinch	other-sense	the heat-integration pinch (closest approach of composite curves) or the approach of a cooling tower, not the composition pinch of a column
+merkel	composition-pinch	other-sense	the heat-integration pinch (closest approach of composite curves) or the approach of a cooling tower, not the composition pinch of a column
+adsorption-operation	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
+adsorption-isotherms	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
+chromatography	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
+# C719 S5 rule L8 (kind debt only): the first sentence of the home section does not name the concept or one of its terms, so the card's definition does not open with it.  Move the definition to the first sentence (an author's edit, no word changed) and delete the row.
+fug	firstSentence:fenske-equation	debt	no sentence of the home uses the name or a listed term: opens with the total-reflux condition the equation follows from
+pinch-composite	firstSentence:heat-pinch	debt	no sentence of the home uses the name or a listed term: opens with 'The pinch', which is the concept without the qualifier the terms carry
+heat-between-two-streams	firstSentence:overall-heat-transfer-coefficient	debt	no sentence of the home uses the name or a listed term: opens with the shared heat flux through the layers
+tear-streams	firstSentence:tear-stream	debt	no sentence of the home uses the name or a listed term: opens with the cycle that has no unit with all its feeds known
+optimizers	firstSentence:lagrange-multiplier	debt	no sentence of the home uses the name or a listed term: opens with the shadow price, the multiplier's economic reading
+how-many-phases	firstSentence:tangent-plane-distance	debt	no sentence of the home uses the name or a listed term: opens with the trial-phase construction

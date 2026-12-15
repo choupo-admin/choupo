@@ -45,7 +45,7 @@ export const UF_STEPS: readonly LessonStep[] = [
     body: "Below the knee the membrane alone decides the flux, which is proportional to the transmembrane pressure "
       + "\\(\\Delta p\\) through the permeance \\(L_p\\) of the clean membrane (the line through the origin of "
       + "Table 3).  Above the knee the retained solute has reached the gel concentration \\(c_g\\) at the wall; "
-      + "the film model then fixes the flux whatever the pressure, through the mass-transfer coefficient \\(k\\) "
+      + "the film model then fixes the flux whatever the pressure, through the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) "
       + "and the bulk concentration \\(C\\).  The knee pressure is where the two laws meet.  A more concentrated "
       + "solution reaches its plateau at a lower pressure and plateaus at a lower flux.",
     formula: String.raw`J_v = \min\!\left(L_p\,\Delta p,\; k \ln\frac{c_g}{C}\right)`,

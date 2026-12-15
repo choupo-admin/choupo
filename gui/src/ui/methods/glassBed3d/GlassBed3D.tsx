@@ -62,7 +62,7 @@ export default function GlassBed3D(p: GlassBed3DProps) {
       <Text size="xs" fw={600}>Differential pressure {dp}</Text>
       <Text size="xs" c="dimmed">{DP_NOTE}</Text>
       {packingNotes(p.run.packing, drawing).map((n) => <Text size="xs" key={n}>{n}</Text>)}
-      <Text size="xs" c="dimmed">Grey in the picture: the colour of the adsorbent, the arrangement of the particles, the float of the rotameter.</Text>
+      <Text size="xs" c="dimmed">Illustrative, drawn for the eye: the colour and surface of the adsorbent, the arrangement of the particles, the height of the float in the rotameter, the tubing and the room.</Text>
     </Paper>
   );
   const view = (

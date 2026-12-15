@@ -63,6 +63,10 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Breakthrough curve",
+    defines: [
+      { id: "breakthrough-curve", name: "Breakthrough curve",
+        terms: ["breakthrough curve", "breakthrough curves"] },
+    ],
     body: "The breakthrough curve of a solute is its concentration in the fluid leaving the "
       + "bed, divided by its concentration in the feed, as a function of the time since the "
       + "feed was admitted.  For a bed initially free of solute the ratio stays near zero "
@@ -167,9 +171,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Adsorption isotherm",
     body: "The equilibrium loading comes from the isotherm record of each pair of adsorbate "
-      + "and adsorbent.  The chapter case uses the Langmuir model.  For several adsorbing "
+      + "and adsorbent.  The chapter case uses the {@langmuir-isotherm|Langmuir} model.  For several adsorbing "
       + "species the engine evaluates the extended (competitive) Langmuir form, in which all "
-      + "species share one denominator.  The affinity \\(b\\) follows the van't Hoff relation "
+      + "species share one denominator.  The affinity \\(b\\) follows the {@vant-hoff-equation|van't Hoff} relation "
       + "from its value at the reference temperature of the record, with the heat of "
       + "adsorption \\(\\Delta H_\\mathrm{ads}\\), which is negative, so the loading falls as "
       + "the temperature rises.  The gas enters the isotherm as a partial pressure computed "
@@ -425,7 +429,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
       + "particle radius, gives its order of magnitude.  When a case declares the block "
       + "transportCorrelations the engine evaluates, at the feed state, literature "
       + "correlations for the axial dispersion coefficient (Wakao and Funazkri, Edwards and "
-      + "Richardson, Chung and Wen, Gunn), for the external film coefficient (Wakao and "
+      + "Richardson, Chung and Wen, Gunn), for the external {@mass-transfer-coefficient|film coefficient} (Wakao and "
       + "Funazkri, Wilson and Geankoplis) and for the linear-driving-force coefficient from "
       + "the film, macropore and micropore resistances in series, each with its window of "
       + "validity.  A declared value takes precedence; a correlation supplies a value the "

@@ -529,7 +529,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "The lowest pressure in a liquid valve is not at its outlet but at "
       + "the vena contracta, the narrowest section of the jet, below the "
       + "outlet pressure (the letdown chapter, Pressure recovery and the vena contracta), so a liquid can reach "
-      + "its vapour pressure there while the outlet is above it.  Four "
+      + "its {@vapour-pressure|vapour pressure} there while the outlet is above it.  Four "
       + "cases follow, the same four the letdown chapter draws for a control valve.  Single-phase liquid: the vena contracta stays above the "
       + "vapour pressure, and the equation applies.  Cavitation with "
       + "recovery: the vena contracta falls below the vapour pressure and "

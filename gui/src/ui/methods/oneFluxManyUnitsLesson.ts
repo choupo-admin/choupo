@@ -77,12 +77,20 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "x_b", means: "mole fraction of A in the bulk liquid" },
       { sym: "y^\\mathrm{eq}", means: "equilibrium gas mole fraction over a liquid of given composition: the equilibrium curve" },
     ],
+    defines: [
+      { id: "two-film-model", name: "Two-film model",
+        terms: ["two-film model", "two film model"] },
+    ],
     note: "The interface is found by bisection on the two film equations and the fitted curve. The figure uses "
       + "the low-flux coefficients, as parts (a) and (b) of Seader's example do.",
   },
   {
     n: 2,
     title: "Film coefficients and their driving forces",
+    defines: [
+      { id: "mass-transfer-coefficient", name: "Mass-transfer coefficient",
+        terms: ["mass-transfer coefficient", "mass-transfer coefficients", "film coefficient", "film coefficients"] },
+    ],
     body: "The flux N_A, in moles per unit interfacial area and per unit time, is one quantity. A film "
       + "coefficient is that flux divided by a driving force, and the driving force is written as a "
       + "difference of mole fractions, of molar concentrations or of partial pressures. In the gas, N_A = k_y "
@@ -187,6 +195,10 @@ export const OFMU_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Henry's law constants",
+    defines: [
+      { id: "henry-law", name: "Henry's law",
+        terms: ["Henry's law", "Henry constant", "Henry's constant"] },
+    ],
     body: "A Henry's-law constant relates the amounts of a dissolved gas in the gas phase and in the aqueous "
       + "phase at equilibrium, at infinite dilution. Sander's compilation sorts the variants into two types: "
       + "a solubility, aqueous over gas (H), and a volatility, gas over aqueous (K_H), its inverse; "
@@ -199,8 +211,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "(Eq. 6-128, p. 181); Missen's H_A is a volatility p/c (Eq. 9.2-8, p. 241). The engine's Henry "
       + "records store p/x in Pa under the name H_xp (data/standards/parameters/Henry/README.md); in Sander's "
       + "notation that quantity is K_H^px, and Sander's own H^xp is its inverse, x/p. The engine reads the "
-      + "stored value as a pressure and carries it in temperature with van 't Hoff's form "
-      + "(src/thermo/henrysLaw/HenrysLaw.cpp), and divides it by the total pressure to obtain the K-value of "
+      + "stored value as a pressure and carries it in temperature with {@vant-hoff-equation|van 't Hoff}'s form "
+      + "(src/thermo/henrysLaw/HenrysLaw.cpp), and divides it by the total pressure to obtain the {@k-value|K-value} of "
       + "the solute (src/thermo/ThermoPackage.cpp). The converter is preset to Sander's value for oxygen and "
       + "sets it beside the engine's oxygen record.",
     derivation: [
@@ -342,7 +354,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     title: "Reaction in the liquid film",
     body: "If A reacts with a reagent B dissolved in the liquid, the reaction consumes A within the liquid "
       + "film, steepens the concentration gradient at the interface, and raises the flux above the physical "
-      + "one. Missen et al. treat it on the two-film model (Sect. 9.2.3, pp. 242-255). The enhancement factor "
+      + "one. Missen et al. treat it on the {@two-film-model|two-film model} (Sect. 9.2.3, pp. 242-255). The enhancement factor "
       + "E is the flux with reaction over the flux the liquid film would carry without it at the same "
       + "interface concentration (Eq. 9.2-26). The Hatta number Ha is defined by Eq. 9.2-40 for a first-order "
       + "reaction and by Eq. 9.2-54 for a second-order one; its square is the ratio of the largest rate of "
@@ -395,6 +407,10 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "b", means: "moles of B consumed per mole of A" },
       { sym: "\\psi", means: "van Krevelen and Hoftijzer's modified Hatta number" },
     ],
+    defines: [
+      { id: "hatta-number", name: "Hatta number", terms: ["Hatta number", "Hatta"] },
+      { id: "enhancement-factor", name: "Enhancement factor", terms: ["enhancement factor"] },
+    ],
     note: "The film thickness δ_L is a model length and is not measured; k_L = D_A/δ_L is. The penetration and "
       + "surface-renewal models give other E(Ha) curves; the sources this chapter was written from do not "
       + "print them for a reacting film, so they are not drawn. Examples 5 and 6 are Missen's Example 9-6 "
@@ -434,7 +450,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{1}{N_\mathrm{OG}} = \frac{1}{N_G} + \frac{m\,G/L}{N_L}, \qquad E_\mathrm{OG} = 1 - \exp(-N_\mathrm{OG})` },
       { step: "Cooling tower (src/unitOperations/heatTransfer/CoolingTower.cpp): Merkel's enthalpy driving force, "
           + "with a Lewis number of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
-          + "intervals along the operating line of the air:",
+          + "intervals along the {@operating-line|operating line} of the air:",
         eq: String.raw`\mathrm{Me} = \frac{K_h\,a\,V_p}{L_w} = c_{pL}\int_{T_\mathrm{out}}^{T_\mathrm{in}} \frac{\mathrm{d}T_w}{h^{*}(T_w) - h(T_w)}` },
       { step: "Spiral-wound membrane, solution-diffusion "
           + "(src/unitOperations/membrane/transport/SolutionDiffusion.cpp): water on a pressure driving force, "

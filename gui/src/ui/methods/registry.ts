@@ -84,7 +84,7 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -882,7 +882,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The glass adsorption column",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, three open problems with the worked solution apart, and an optional synthesised sound; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
     theory: "sec:packing-of-a-fixed-bed",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
@@ -983,6 +983,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
     theory: "sec:pitzer-temperature-forms",
+  },
+  //  C704 chapter 5 (docs/design/c704-electrolyte-models-section.md): two models side by side.
+  //  ENGINE: speciate runs with compareWith bromley, the ionActivity grid of chapter 4, Na2SO4 on three
+  //  families.  REFERENCE: the published expected files of the reverse-osmosis twins (recorded runs).
+  //  PAGE: a per-cent difference, a difference in points, a largest molality over a grid.
+  {
+    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the disagreement as an error bar.",
+    label: "Two electrolyte models side by side",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
+    theory: "sec:electrolyte-side-by-side",
   },
   //  C704 chapter 3 (docs/design/c704-electrolyte-models-section.md): parameter sets and the
   //  history of gypsum.  ENGINE: `speciate` with equilibrate, four runs (three Pitzer sets, Davies).
@@ -2656,14 +2668,79 @@ export function setMethodChapterInUrl(key: string | null): void {
   } catch { /* opaque URL / blocked history */ }
 }
 
-/** Open a tool AT a chapter (the Find, a deep link, a "continue to"). */
+/** Open a tool AT a chapter (the Find, a deep link, a "continue to").  A new
+ *  reading: the return stack of the concept links is cleared. */
 export function openMethodToolAt(id: MethodToolId, chapterKey: string | null): void {
-  setActiveMethodTool(id);
+  returnStack = [];
+  openKeepingReturn(id, chapterKey);
+}
+
+function openKeepingReturn(id: MethodToolId, chapterKey: string | null): void {
+  activate(id);
   if (chapterKey) {
     chapterRequest = { tool: id, key: chapterKey, seq: ++chapterSeq };
     setMethodChapterInUrl(chapterKey);
     for (const fn of listeners) fn();
   }
+}
+
+// ---- The return stack of the concept links (C719 S2) -----------------------
+// A jump from a concept link (or a "continue to") remembers where it left: the
+// tool, the chapter in view and the scroll offsets, so the destination page can
+// offer one line "Back to ...".  Module state beside `chapterRequest`, capped at
+// eight; cleared by anything that is a NEW reading (the menu, the home, the
+// Find: every path through `setActiveMethodTool` / `openMethodToolAt`).
+// The browser's Back button is NOT wired (slice S6; design D3.4).
+
+export interface MethodReturn {
+  readonly tool: MethodToolId;
+  readonly toolLabel: string;
+  /** The chapter key in view at the origin, or null (top of the page). */
+  readonly key: string | null;
+  readonly title: string;
+  /** Scroll offset of the page's scroller, and where to find it again: child indices from the page root. */
+  readonly scrollTop: number;
+  readonly scrollerPath: readonly number[];
+}
+
+export const RETURN_STACK_CAP = 8;
+let returnStack: MethodReturn[] = [];
+
+/** Jump to a section and remember the origin. */
+export function openMethodToolWithReturn(
+  origin: MethodReturn, id: MethodToolId, chapterKey: string | null,
+): void {
+  returnStack = [...returnStack, origin].slice(-RETURN_STACK_CAP);
+  openKeepingReturn(id, chapterKey);
+  for (const fn of listeners) fn();
+}
+
+/** The origin the "Back to ..." line leads to, or null. */
+export function getMethodReturn(): MethodReturn | null {
+  return returnStack.length ? returnStack[returnStack.length - 1]! : null;
+}
+
+/** Take the top origin off and reopen its tool (no chapter request: the
+ *  caller restores the scroll offset itself).  Returns it, or null. */
+export function popMethodReturn(): MethodReturn | null {
+  const r = returnStack[returnStack.length - 1];
+  if (!r) return null;
+  returnStack = returnStack.slice(0, -1);
+  activate(r.tool);
+  chapterRequest = null;
+  setMethodChapterInUrl(r.key);
+  for (const fn of listeners) fn();
+  return r;
+}
+
+export function clearMethodReturns(): void {
+  if (!returnStack.length) return;
+  returnStack = [];
+  for (const fn of listeners) fn();
+}
+
+export function useMethodReturn(): MethodReturn | null {
+  return useSyncExternalStore(subscribe, getMethodReturn, getMethodReturn);
 }
 
 /** The pending chapter request as React state. */
@@ -2686,6 +2763,11 @@ function subscribe(fn: () => void): () => void {
  *  legacy `?explore=mccabe` param is dropped on the way (it would otherwise
  *  out-vote `tool=` on the next boot). */
 export function setActiveMethodTool(id: MethodToolId | null): void {
+  returnStack = [];
+  activate(id);
+}
+
+function activate(id: MethodToolId | null): void {
   activeTool = id;
   // A plain tool switch carries no chapter: a pending request for another
   // tool is dropped, and so is a `&step=` that described the previous page.

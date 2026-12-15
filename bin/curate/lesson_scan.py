@@ -5,6 +5,7 @@
 for the three C455 gates (absence phrases, typed numbers, knob ranges).
 
   lesson_files(root)         the gui/src/ui/methods/**/*.ts(x) files, relative
+  strip_concept_marks(text)  a concept mark {@id|shown} replaced by its shown text (C719)
   strip_comments(text)       the source with // lines and /* */ blocks blanked
                              (line numbers preserved): a comment is for the
                              developer, only STRINGS and JSX reach a student
@@ -47,6 +48,16 @@ def strip_comments(text):
             continue
         out.append(line)
     return "\n".join(out)
+
+
+CONCEPT_MARK = re.compile(r"\{@([a-z0-9]+(?:-[a-z0-9]+)*)(?:\|([^{}|]*))?\}")
+
+
+def strip_concept_marks(text):
+    """C719: the sentence the reader sees -- every `{@id|shown}` concept mark
+    replaced by its shown text (twin of stripConceptMarks in lessonTex.ts)."""
+    return CONCEPT_MARK.sub(
+        lambda m: m.group(2) if m.group(2) is not None else m.group(1).replace("-", " "), text)
 
 
 def probe(root, kind, glob, rx):

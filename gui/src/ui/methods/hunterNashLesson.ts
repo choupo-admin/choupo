@@ -110,8 +110,8 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       { sym: "x_i^{\\alpha}", means: "mole fraction of component i in the liquid named by the "
         + "superscript: the two liquids α and β of the equilibrium, or the extract E and the "
         + "raffinate R once they are named", unit: "mol/mol" },
-      { sym: "\\gamma_i^{\\alpha}", means: "activity coefficient of component i in that liquid, here "
-        + "from UNIFAC at the temperature of the diagram", unit: "dimensionless" },
+      { sym: "\\gamma_i^{\\alpha}", means: "{@activity-coefficient|activity coefficient} of component i in that liquid, here "
+        + "from {@unifac|UNIFAC} at the temperature of the diagram", unit: "dimensionless" },
       { sym: "z_i", means: "overall mole fraction of component i in the mixture that separates",
         unit: "mol/mol" },
       { sym: "\\beta", means: "fraction of the mixture, in moles, that forms liquid β",
@@ -122,7 +122,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     note: "The engine solves the two-liquid equilibrium by minimising the Gibbs energy of mixing "
       + "of the two liquids, per mole of mixture and divided by RT, "
       + "(1 − β) Σ x_i^α (ln x_i^α + ln γ_i^α) + β Σ x_i^β (ln x_i^β + ln γ_i^β), by a simplex "
-      + "search from several starting points, and then finishes with a Newton iteration on the "
+      + "search from several starting points, and then finishes with a {@newton-method|Newton iteration} on the "
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
       + "distinct and the Gibbs energy is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
       + "A direct minimisation is used because successive substitution on the equal-activity "
@@ -227,7 +227,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "\\(R_j - E_{j+1}\\) is therefore the same at every section of the cascade: it is the net "
       + "flow \\(\\Delta\\) toward the raffinate end.  On the diagram a difference of two streams lies "
       + "on the line through them, outside the segment, so \\(\\Delta\\), \\(R_j\\) and \\(E_{j+1}\\) are "
-      + "collinear for every \\(j\\): every operating line passes through the one point \\(\\Delta\\), "
+      + "collinear for every \\(j\\): every {@operating-line|operating line} passes through the one point \\(\\Delta\\), "
       + "which is found as the crossing of the line through \\(F\\) and \\(E_1\\) with the line through "
       + "\\(R_N\\) and \\(S\\).",
     formula: String.raw`\Delta = F - E_1 = R_j - E_{j+1} = R_N - S \qquad x_{i,\Delta} = \frac{F\,x_{i,F} - E_1\,x_{i,E_1}}{F - E_1}`,
@@ -272,7 +272,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     title: "Minimum solvent-to-feed ratio",
     body: "For a specified raffinate, reducing the solvent rate moves \\(M\\) toward \\(F\\) and the "
       + "difference point with it, until an operating line coincides with a tie line.  At that "
-      + "pinch the composition stops changing from stage to stage and the required number of "
+      + "{@composition-pinch|pinch} the composition stops changing from stage to stage and the required number of "
       + "stages is infinite: the solvent rate is the minimum.  Each tie line extended to the line "
       + "through \\(S\\) and \\(R_N\\) gives a candidate difference point, and the one that requires "
       + "the largest solvent rate governs.  Commonly it is the tie line that, extended, passes "
