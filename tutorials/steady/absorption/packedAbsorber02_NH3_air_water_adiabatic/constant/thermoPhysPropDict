@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- the package of the adiabatic packed absorber: water
+  the solvent on the pure-liquid (Raoult) rung, ammonia on the Henry rung (the
+  catalogue's NH3-water pair), N2 the carrier gas (not a solute: the unit
+  confines it to the gas).  Ideal activity model and ideal-gas vapour, as the
+  energy keyword requires (the C707 caloric rung of a Henry solute is refused
+  on a non-ideal liquid).  The transport block gives every property the
+  packing correlation and the heat/mass analogy read: gas viscosity (Chung),
+  gas diffusivity (Fuller), gas thermal conductivity (Eucken), the liquid's
+  viscosity (the record's Vogel law), liquid thermal conductivity
+  (Sato-Riedel), surface tension (the record), and the liquid diffusivity of
+  NH3 in water (Wilke-Chang).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( NH3  N2  water );
+
+equilibrium
+{
+    formulation diluteSolution;
+
+    liquid
+    {
+        solvent
+        {
+            component     water;
+            standardState pureLiquid;
+        }
+        solutes
+        {
+            components    ( NH3  N2 );
+            standardState infiniteDilution;
+            solutionModel henryDilute;
+            binaryParameters
+            {
+                NH3-water { }
+                N2-water  { }
+            }
+        }
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity           { model Chung; }
+        diffusivity         { model Fuller; }
+        thermalConductivity { model Eucken; }
+    }
+
+    liquid
+    {
+        viscosity           { model Vogel; }
+        thermalConductivity { model SatoRiedel; }
+
+        diffusivity
+        {
+            returns          infiniteDilution;
+            infiniteDilution
+            {
+                default { model WilkeChang; }
+                entries
+                (
+                    { solute NH3; solvent water; kind infiniteDilution;
+                      value 1.64e-09 m2/s;  T 285.15 K;  box { T (278.15 308.15); }
+                      reason "the engine's Wilke-Chang cannot take V_A for NH3 (no liquid density at its normal boiling point in the Henry package)";
+                      source "Treybal, R. E., Mass-Transfer Operations, 3rd ed. (1980), Table 2.4, ammonia in water at 285 K: 1.64e-9 m2/s.  VALUE NOT RE-READ in this session (the local scan of the table is illegible): to be verified against the primary before the case is cited."; }
+                );
+            }
+        }
+    }
+
+    interface
+    {
+        surfaceTension { model StoredCorrelation; }
+    }
+}
