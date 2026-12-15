@@ -58,6 +58,8 @@ kpi     hydrolyser             elementClosure_cellMax 1.85566803771e-15  1e-4
 kpi     hydrolyser             energyClosure_rel 1.22208409681e-14  1e-4
 kpi     hydrolyser             energyGap_kW     1.20053300634e-10  1e-4
 kpi     hydrolyser             filmShare_max    0.0456367898085    1e-4
+kpi     hydrolyser             gasOut_mistFraction 0.000105678291995  1e-4
+kpi     hydrolyser             gasOut_mistHeat_kW -0.0521101475662   1e-4
 kpi     hydrolyser             floodFraction_max 0.245191316207     1e-4
 kpi     hydrolyser             heatOfAbsorption_kW 2.19885629268      1e-4
 kpi     hydrolyser             heatOfSolution_aceticAcid_J_mol 23020.7485671      1e-4
@@ -82,8 +84,8 @@ kpi     hydrolyser             z_T_gas_max_m    0.3                1e-4
 kpi     hydrolyser             z_T_liquid_max_m 0.6                1e-4
 boundary global               H_feeds_kW       -9823.65296686     1e-4
 boundary global               Q_boundary_kW    0                  1e-4
-boundary global               H_products_kW    -9823.705077       1e-4
-boundary global               residual_kW      0.052110147446     abs:0.001
+boundary global               H_products_kW    -9823.65296686     1e-4
+boundary global               residual_kW      -1.20053300634e-10 abs:0.001
 boundary global               noBoundary       false              exact
 source  hydrolyser             liquidDensity    referenceEquation.IAPWS95 exact
 source  hydrolyser             liquidThermalConductivity SatoRiedel/Li      exact
