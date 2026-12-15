@@ -887,6 +887,21 @@
   "EDStackRegistry": [
    "src/thermo/electrochem/EDStackRegistry.H"
   ],
+  "ENRTLActivity": [
+   "src/thermo/electrolyte/ENRTLActivity.H"
+  ],
+  "ENRTLMixedAqueous": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
+  ],
+  "ENRTLMixedAqueousParameters": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
+  ],
+  "ENRTLMixedAqueousSpecies": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
+  ],
+  "ENRTLMixedAqueousTerms": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
+  ],
   "ENRTLMixedSolvent": [
    "src/thermo/electrolyte/ENRTLMixedSolvent.H"
   ],
@@ -901,6 +916,12 @@
   ],
   "ENRTLSingleSalt": [
    "src/thermo/electrolyte/ENRTLSingleSalt.H"
+  ],
+  "ENRTLSolventState": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
+  ],
+  "ENRTLTau": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
   ],
   "EconomicBreakEvenPrice": [
    "src/core/ResultRecords.H"
@@ -1756,6 +1777,9 @@
   "LnQProblem": [
    "src/unitOperations/distillation/ColumnJacobian.H"
   ],
+  "LoadedSolvent": [
+   "src/propertyOps/LoadedSolvent.H"
+  ],
   "LoanYear": [
    "src/core/ResultRecords.H"
   ],
@@ -1960,6 +1984,9 @@
   "Need": [
    "src/unitOperations/UnitAcceptance.H"
   ],
+  "NegativeTrace": [
+   "src/unitOperations/distillation/ColumnTrayEfficiency.H"
+  ],
   "Node": [
    "src/core/Formula.H"
   ],
@@ -2135,6 +2162,9 @@
   ],
   "PartitionCurve": [
    "src/unitOperations/solids/classifierModel/PartitionCurves.H"
+  ],
+  "PassRecord": [
+   "src/unitOperations/distillation/ColumnTrayEfficiency.H"
   ],
   "PassThroughDeclaration": [
    "src/unitOperations/UnitAcceptance.H"
@@ -2334,6 +2364,9 @@
   ],
   "ProfileMarker": [
    "src/result/UnitProfile.H"
+  ],
+  "ProfilePass": [
+   "src/unitOperations/distillation/ColumnTrayEfficiency.H"
   ],
   "ProfilesReport": [
    "src/reporting/ProfilesReport.H"
@@ -2609,6 +2642,7 @@
    "src/unitOperations/distillation/ColumnDecanter.H",
    "src/unitOperations/distillation/MinimumReflux.H",
    "src/unitOperations/distillation/PackingBS.H",
+   "src/unitOperations/distillation/PackingGPDC.H",
    "src/unitOperations/distillation/PackingOnda.H",
    "src/unitOperations/distillation/PackingRBF.H",
    "src/unitOperations/distillation/TrayEfficiency.H",
@@ -2783,6 +2817,9 @@
   ],
   "SetConstant": [
    "src/thermo/electrolyte/SpeciationSolver.H"
+  ],
+  "SettlePolicy": [
+   "src/unitOperations/distillation/ColumnTrayEfficiency.H"
   ],
   "SettleResult": [
    "src/unitOperations/distillation/ColumnTrayEfficiency.H"
@@ -3715,6 +3752,10 @@
     "type": "FreezingPoint"
    },
    {
+    "key": "loadedSolvent",
+    "type": "LoadedSolvent"
+   },
+   {
     "key": "hConsistency",
     "type": "HConsistency"
    },
@@ -4023,6 +4064,10 @@
    {
     "key": "meissner",
     "type": "Meissner"
+   },
+   {
+    "key": "eNRTL/Austgen1989",
+    "type": "ENRTLActivity"
    }
   ],
   "src/thermo/electrolyte/AqueousVolumetric.cpp": [
@@ -9485,6 +9530,38 @@
    "src/unitOperations/flash/IsothermalFlash.H",
    "src/unitOperations/flash/SaturationVerdict.H"
   ],
+  "src/propertyOps/LoadedSolvent.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/PublishedTable.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/propertyOps/LoadedSolvent.H",
+   "src/propertyOps/PropertyOperation.H",
+   "src/solver/Convergence.H",
+   "src/solver/NewtonRaphson.H",
+   "src/thermo/AqueousCaloric.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PackageAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/ThermoPackage.H",
+   "src/thermo/VapourAssociation.H",
+   "src/thermo/electrolyte/DoseToPH.H",
+   "src/thermo/electrolyte/ReactiveVLE.H",
+   "src/thermo/electrolyte/SpeciationSolver.H",
+   "src/thermo/transport/FlowCurve.H",
+   "src/thermo/transport/LiquidTransportDeclarations.H",
+   "src/thermo/transport/WilkeReduction.H"
+  ],
   "src/propertyOps/MembraneShortlist.cpp": [
    "src/core/Advisory.H",
    "src/core/CacheGuard.H",
@@ -9972,6 +10049,7 @@
    "src/propertyOps/Kinetics1D.H",
    "src/propertyOps/LleResidual.H",
    "src/propertyOps/LleTieLines.H",
+   "src/propertyOps/LoadedSolvent.H",
    "src/propertyOps/MembraneShortlist.H",
    "src/propertyOps/MinimumRefluxOp.H",
    "src/propertyOps/MixingRules.H",
@@ -13106,6 +13184,8 @@
   "src/thermo/electrolyte/AqueousActivity.cpp": [
    "src/thermo/electrolyte/AqueousActivity.H",
    "src/thermo/electrolyte/Bromley.H",
+   "src/thermo/electrolyte/ENRTLActivity.H",
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H",
    "src/thermo/electrolyte/EdwardsCatalogue.H",
    "src/thermo/electrolyte/EdwardsPitzer.H",
    "src/thermo/electrolyte/Meissner.H",
@@ -13173,6 +13253,40 @@
    "src/core/Identifiers.H",
    "src/thermo/electrolyte/DoseToPH.H",
    "src/thermo/electrolyte/SpeciationSolver.H"
+  ],
+  "src/thermo/electrolyte/ENRTLActivity.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/ReadLog.H",
+   "src/core/ThermoResolution.H",
+   "src/core/Types.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/FitGrade.H",
+   "src/thermo/PairAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ReviewRecord.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/electrolyte/AqueousActivity.H",
+   "src/thermo/electrolyte/ENRTLActivity.H",
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H",
+   "src/thermo/electrolyte/ENRTLSingleSalt.H",
+   "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
+   "src/thermo/electrolyte/PitzerForm.H",
+   "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
+   "src/thermo/electrolyte/SaltFromCatalogue.H",
+   "src/thermo/electrolyte/SolventProperties.H"
+  ],
+  "src/thermo/electrolyte/ENRTLMixedAqueous.cpp": [
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H"
   ],
   "src/thermo/electrolyte/EdwardsCatalogue.cpp": [
    "src/core/Advisory.H",
@@ -13317,7 +13431,10 @@
    "src/thermo/ReviewRecord.H",
    "src/thermo/ThermoAnnounce.H",
    "src/thermo/VapourAssociation.H",
+   "src/thermo/electrolyte/AqueousActivity.H",
    "src/thermo/electrolyte/DoseToPH.H",
+   "src/thermo/electrolyte/ENRTLActivity.H",
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H",
    "src/thermo/electrolyte/ENRTLSingleSalt.H",
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
@@ -13387,6 +13504,8 @@
    "src/thermo/ThermoAnnounce.H",
    "src/thermo/VapourAssociation.H",
    "src/thermo/electrolyte/AqueousActivity.H",
+   "src/thermo/electrolyte/ENRTLActivity.H",
+   "src/thermo/electrolyte/ENRTLMixedAqueous.H",
    "src/thermo/electrolyte/ENRTLSingleSalt.H",
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
@@ -16625,6 +16744,7 @@
    "src/unitOperations/distillation/ColumnSpec.H",
    "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/distillation/ColumnState.H",
+   "src/unitOperations/distillation/ColumnTrayEfficiency.H",
    "src/unitOperations/distillation/ColumnTypedProperties.H",
    "src/unitOperations/distillation/ColumnWork.H",
    "src/unitOperations/distillation/DistillationColumn.H",
@@ -16888,6 +17008,7 @@
    "src/unitOperations/distillation/ColumnInternal.H",
    "src/unitOperations/distillation/ColumnLayout.H",
    "src/unitOperations/distillation/ColumnLiquidStability.H",
+   "src/unitOperations/distillation/ColumnMurphreeJacobian.H",
    "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/distillation/ColumnTrayEfficiency.H",
    "src/unitOperations/distillation/ColumnTypedProperties.H",
@@ -16936,6 +17057,7 @@
    "src/solver/NewtonRaphson.H",
    "src/solver/PseudoTransient.H",
    "src/solver/StabilityTest.H",
+   "src/solver/Wegstein.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
    "src/thermo/AqueousCaloric.H",
@@ -17157,6 +17279,7 @@
    "src/unitOperations/distillation/ColumnSpec.H",
    "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/distillation/ColumnState.H",
+   "src/unitOperations/distillation/ColumnTrayEfficiency.H",
    "src/unitOperations/distillation/ColumnTypedProperties.H",
    "src/unitOperations/distillation/ColumnWork.H",
    "src/unitOperations/distillation/DistillationColumn.H",
@@ -17225,6 +17348,10 @@
    "src/core/Types.H",
    "src/unitOperations/distillation/PackingDelft.H",
    "src/unitOperations/distillation/PackingRBF.H"
+  ],
+  "src/unitOperations/distillation/PackingGPDC.cpp": [
+   "src/core/Types.H",
+   "src/unitOperations/distillation/PackingGPDC.H"
   ],
   "src/unitOperations/distillation/PackingOnda.cpp": [
    "src/core/Types.H",
@@ -21101,6 +21228,7 @@
    "src/unitOperations/UnitOperation.H",
    "src/unitOperations/distillation/PackingBS.H",
    "src/unitOperations/distillation/PackingDelft.H",
+   "src/unitOperations/distillation/PackingGPDC.H",
    "src/unitOperations/distillation/PackingOnda.H",
    "src/unitOperations/distillation/PackingRBF.H",
    "src/unitOperations/distillation/PackingRecord.H",
@@ -21761,6 +21889,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -21840,6 +21969,7 @@
    "src/thermo/adsorbent/IsothermModel.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -22342,6 +22472,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -22431,6 +22562,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -22731,6 +22863,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -22802,6 +22935,7 @@
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/adsorbent/IsothermModel.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
@@ -23140,6 +23274,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -23246,6 +23381,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -23632,6 +23768,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -23738,6 +23875,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -24233,6 +24371,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -24323,6 +24462,7 @@
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/DoseToPH.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -24820,6 +24960,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -24916,6 +25057,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -25484,6 +25626,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -25623,6 +25766,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -25705,6 +25849,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -26189,6 +26334,7 @@
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -26386,6 +26532,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -26524,6 +26671,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -26666,6 +26814,7 @@
    "src/unitOperations/distillation/MinimumReflux.cpp",
    "src/unitOperations/distillation/PackingBS.cpp",
    "src/unitOperations/distillation/PackingDelft.cpp",
+   "src/unitOperations/distillation/PackingGPDC.cpp",
    "src/unitOperations/distillation/PackingOnda.cpp",
    "src/unitOperations/distillation/PackingRBF.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
@@ -27564,6 +27713,10 @@
    "src/propertyOps/LleTieLines.cpp",
    "src/propertyOps/PropertyOperation.cpp"
   ],
+  "src/propertyOps/LoadedSolvent.H": [
+   "src/propertyOps/LoadedSolvent.cpp",
+   "src/propertyOps/PropertyOperation.cpp"
+  ],
   "src/propertyOps/MembraneShortlist.H": [
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/PropertyOperation.cpp"
@@ -27648,6 +27801,7 @@
    "src/propertyOps/IsothermEval.cpp",
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -28741,6 +28895,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -29157,6 +29312,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -29563,6 +29719,7 @@
   ],
   "src/solver/Wegstein.H": [
    "src/solver/Wegstein.cpp",
+   "src/unitOperations/distillation/ColumnTrayEfficiency.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
    "src/unitOperations/flowsheet/Flowsheet.cpp"
   ],
@@ -30227,6 +30384,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -30562,6 +30720,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -30651,6 +30810,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -30949,6 +31109,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -31034,6 +31195,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -31264,6 +31426,7 @@
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -31447,6 +31610,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -31682,6 +31846,7 @@
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -31816,6 +31981,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -31898,6 +32064,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -32317,6 +32484,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -32412,6 +32580,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -32713,6 +32882,7 @@
    "src/propertyOps/Kinetics1D.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -32795,6 +32965,7 @@
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -32996,6 +33167,7 @@
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -33303,6 +33475,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -33373,6 +33546,7 @@
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -33627,6 +33801,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -33947,6 +34122,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -34344,10 +34520,12 @@
    "src/thermo/AqueousCaloric.cpp",
    "src/thermo/electrolyte/AqueousActivity.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/EdwardsPitzer.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
+   "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SideBySide.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
    "src/unitOperations/batch/BatchElectrodialysis.cpp",
@@ -34375,6 +34553,7 @@
    "src/thermo/electrolyte/SideBySide.cpp"
   ],
   "src/thermo/electrolyte/DoseToPH.H": [
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/PhaseSplitScan.cpp",
    "src/propertyOps/Speciate.cpp",
    "src/streams/StreamStateIO.cpp",
@@ -34403,6 +34582,19 @@
    "src/unitOperations/separation/packed/PackedAbsorber.cpp",
    "src/unitOperations/separation/packed/ReactiveFilmInterface.cpp"
   ],
+  "src/thermo/electrolyte/ENRTLActivity.H": [
+   "src/thermo/electrolyte/AqueousActivity.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
+   "src/thermo/electrolyte/ReactiveVLE.cpp",
+   "src/thermo/electrolyte/SpeciationSolver.cpp"
+  ],
+  "src/thermo/electrolyte/ENRTLMixedAqueous.H": [
+   "src/thermo/electrolyte/AqueousActivity.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
+   "src/thermo/electrolyte/ENRTLMixedAqueous.cpp",
+   "src/thermo/electrolyte/ReactiveVLE.cpp",
+   "src/thermo/electrolyte/SpeciationSolver.cpp"
+  ],
   "src/thermo/electrolyte/ENRTLMixedSolvent.H": [
    "src/propertyOps/ENRTLMixedSolventOp.cpp"
   ],
@@ -34427,6 +34619,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -34490,6 +34683,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -34552,6 +34746,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -34598,6 +34793,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -34636,6 +34832,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -34657,6 +34854,7 @@
    "src/unitOperations/separation/packed/ReactiveFilmInterface.cpp"
   ],
   "src/thermo/electrolyte/ReactiveVLE.H": [
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/PhaseSplitScan.cpp",
    "src/streams/StreamStateIO.cpp",
    "src/thermo/AqueousCaloric.cpp",
@@ -34700,6 +34898,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -34749,6 +34948,7 @@
    "src/thermo/electrolyte/AqueousActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
    "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ENRTLActivity.cpp",
    "src/thermo/electrolyte/EdwardsPitzer.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/Meissner.cpp",
@@ -34773,6 +34973,7 @@
   "src/thermo/electrolyte/SpeciationSolver.H": [
    "src/propertyOps/ElectrolyteMixingFit.cpp",
    "src/propertyOps/Exchange.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/PhaseSplitScan.cpp",
    "src/propertyOps/PropertyOperation.cpp",
    "src/propertyOps/ScalingScan.cpp",
@@ -35750,6 +35951,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -36106,6 +36308,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -36567,6 +36770,7 @@
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",
+   "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/MembraneShortlist.cpp",
    "src/propertyOps/MinimumRefluxOp.cpp",
    "src/propertyOps/MixingRules.cpp",
@@ -37339,6 +37543,7 @@
   ],
   "src/unitOperations/distillation/ColumnMurphreeJacobian.H": [
    "src/unitOperations/distillation/ColumnMurphreeJacobian.cpp",
+   "src/unitOperations/distillation/ColumnTotalReflux.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnPhasePolicy.H": [
@@ -37385,8 +37590,10 @@
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnTrayEfficiency.H": [
+   "src/unitOperations/distillation/ColumnPublish.cpp",
    "src/unitOperations/distillation/ColumnTotalReflux.cpp",
-   "src/unitOperations/distillation/ColumnTrayEfficiency.cpp"
+   "src/unitOperations/distillation/ColumnTrayEfficiency.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnTypedProperties.H": [
    "src/unitOperations/analytic/ColumnAnalytic.cpp",
@@ -37478,6 +37685,10 @@
    "src/unitOperations/distillation/PackingDelft.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
+  ],
+  "src/unitOperations/distillation/PackingGPDC.H": [
+   "src/unitOperations/distillation/PackingGPDC.cpp",
    "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/distillation/PackingOnda.H": [
