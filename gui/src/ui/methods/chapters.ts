@@ -416,12 +416,14 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-you-see": "lever-rule-and-the-mixing-point",
   },
   kremser: {
+    // 2026-12-15 (C720 F3): the section named after the concept now says which line it is.
+    "operating-line": "operating-line-of-the-absorber",
     // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
     "and-then-the-staircase-collapses-into-a-formula": "kremser-equation-fraction-absorbed",
     "check-your-understanding": "problems",
     "compare-the-formula-with-a-solved-column": "counter-current-absorber",
     "one-number-decides-almost-everything-the-absorption-factor": "absorption-factor-and-stripping-factor",
-    "same-construction-different-axes": "operating-line",
+    "same-construction-different-axes": "operating-line-of-the-absorber",
     "the-question": "counter-current-absorber",
     "try-it-with-the-engine": "counter-current-absorber",
     "what-you-see": "absorption-factor-and-stripping-factor",
@@ -626,7 +628,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "mccabe": {
     // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
-    "and-what-stops-it-working": "azeotropes",
+    "and-what-stops-it-working": "azeotrope-on-the-x-y-diagram",
+    // 2026-12-15 (C720 F3): the section named after the concept now names what it shows.
+    "azeotropes": "azeotrope-on-the-x-y-diagram",
     "check-yourself": "problems",
     "decide": "problems",
     "now-walk-it": "equilibrium-curve",
@@ -637,7 +641,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "two-limits-bracket-every-real-column": "total-reflux-and-the-minimum-number-of-stages",
     "two-operating-lines-because-the-column-has-two-halves": "rectifying-and-stripping-operating-lines",
     "what-you-see": "rectifying-and-stripping-operating-lines",
-    "why-it-goes-wrong": "azeotropes",
+    "why-it-goes-wrong": "azeotrope-on-the-x-y-diagram",
     "you-have-already-drawn-one-of-these": "stepping-off-stages",
   },
   "flash-operating-line": {

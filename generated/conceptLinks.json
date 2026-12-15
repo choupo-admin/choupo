@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 62,
-  "linkCount": 451,
+  "conceptCount": 63,
+  "linkCount": 453,
   "chapterCount": 114,
   "concepts": [
     {
@@ -1301,6 +1301,30 @@
         },
         {
           "tool": "transfer-unit",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "overall-mass-transfer-coefficient",
+      "name": "Overall mass-transfer coefficient",
+      "terms": [
+        "overall mass-transfer coefficient",
+        "overall mass-transfer coefficients",
+        "overall mass transfer coefficient"
+      ],
+      "not": [],
+      "tool": "one-flux-many-units",
+      "toolLabel": "Mass-transfer coefficients",
+      "key": "overall-coefficients",
+      "title": "Overall coefficients",
+      "linkedFrom": [
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
           "marks": 1
         }
       ]
@@ -3477,15 +3501,15 @@
         },
         {
           "concept": "azeotrope",
-          "in": "Azeotropes"
+          "in": "Azeotrope on the x-y diagram"
         },
         {
           "concept": "nrtl",
-          "in": "Azeotropes"
+          "in": "Azeotrope on the x-y diagram"
         },
         {
           "concept": "unifac",
-          "in": "Azeotropes"
+          "in": "Azeotrope on the x-y diagram"
         }
       ]
     },
@@ -3707,6 +3731,10 @@
           "in": "Film coefficients and the overall coefficient"
         },
         {
+          "concept": "overall-mass-transfer-coefficient",
+          "in": "Film coefficients and the overall coefficient"
+        },
+        {
           "concept": "henry-law",
           "in": "Film coefficients and the overall coefficient"
         },
@@ -3727,7 +3755,7 @@
     {
       "tool": "one-flux-many-units",
       "label": "Mass-transfer coefficients",
-      "homes": 5,
+      "homes": 6,
       "marks": [
         {
           "concept": "vant-hoff-equation",
@@ -4146,6 +4174,10 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Wet-bulb temperature of the inlet air"
+        },
+        {
+          "concept": "overall-mass-transfer-coefficient",
+          "in": "Enthalpy driving force"
         }
       ]
     },
@@ -4972,11 +5004,11 @@
       "homes": 0,
       "marks": [
         {
-          "concept": "newton-method",
+          "concept": "tear-stream",
           "in": "Fixed-point form of a recycle"
         },
         {
-          "concept": "tear-stream",
+          "concept": "newton-method",
           "in": "Fixed-point form of a recycle"
         },
         {

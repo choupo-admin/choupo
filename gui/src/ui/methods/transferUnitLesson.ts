@@ -128,9 +128,9 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
     n: 2,
     title: "Film coefficients and the overall coefficient",
     body: "The {@two-film-model|two-film model} places the whole resistance in a gas film and a liquid "
-      + "film in series, with equilibrium at the interface.  The flux is the same "
-      + "through both films; where the equilibrium line has the local slope \\(m\\) the "
-      + "two resistances add, the liquid one multiplied by \\(m\\).  Dividing by the gas "
+      + "film in series, with equilibrium at the interface.  The "
+      + "{@overall-mass-transfer-coefficient|overall coefficient} adds the two resistances, the liquid "
+      + "one multiplied by the local slope \\(m\\) of the equilibrium line.  Dividing by the gas "
       + "flux turns the sum of resistances into a sum of heights, "
       + "\\(H_{OG} = H_G + \\lambda H_L\\), with \\(\\lambda = mG/L\\) the ratio of the slope "
       + "of the equilibrium line to that of the operating line.  The liquid film's share "
@@ -145,13 +145,8 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       + "\\(y^*(x)\\) at the segment's bulk liquid, by a central difference along the "
       + "{@bubble-point|bubble-point} curve, so \\(\\lambda\\) changes along the bed.",
     derivation: [
-      { step: "The same flux crosses the gas film and the liquid film; the interface "
-          + "is at equilibrium.",
-        eq: String.raw`N_A = k_y\,(y - y_i) = k_x\,(x_i - x)` },
-      { step: "With the equilibrium line of local slope m between the interface and "
-          + "the bulk liquid, y_i - y* = m (x_i - x), so the driving forces add.",
-        eq: String.raw`y - y^* = (y - y_i) + m\,(x_i - x) = N_A\left(\frac{1}{k_y} + \frac{m}{k_x}\right)` },
-      { step: "The bracket is the overall resistance 1/K_y.  Multiply by G/a.",
+      { step: "The bracket of the sum of resistances is the overall resistance 1/K_y (derived in the "
+          + "overall coefficients of the film-model chapter).  Multiply by G/a.",
         eq: String.raw`\frac{G}{K_y a} = \frac{G}{k_y a} + \frac{mG}{L}\,\frac{L}{k_x a}` },
     ],
     formula: String.raw`\frac{1}{K_y} = \frac{1}{k_y} + \frac{m}{k_x},\qquad

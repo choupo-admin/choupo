@@ -1,9 +1,7 @@
 # C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
 # tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
-# D1 (3)
-mccabe	azeotropes	azeotrope	D1	debt	no	case 23 (F3): retitled "Azeotrope on the x-y diagram", with its alias
-kremser	operating-line	operating-line	D1	debt	no	case 25 (F3): retitled "Operating line of the absorber"
+# D1 (1)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
 # D2 (12)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
@@ -15,6 +13,7 @@ bjerrum	electroneutrality-and-the-ph	speciation	D2	other-equation	no	electroneut
 methane-assembly	rate-constant-of-an-elementary-reaction	arrhenius-law	D2	debt	no	case 18 (F4): the chapter reads the three numbers of a library record into k = A T^b exp(-Ea/RT); becomes restated when it carries the mark
 reaction-enthalpy	kirchhoff-s-relation	vant-hoff-equation	D2	debt	yes	case 12 (F4): this step becomes the home of kirchhoff-relation and is then ignored by the rule
 reaction-enthalpy	kirchhoff-s-relation	equilibrium-constant	D2	debt	yes	case 12 (F4): this step becomes the home of kirchhoff-relation and is then ignored by the rule
-wegstein	fixed-point-form-of-a-recycle	tear-stream	D2	debt	yes	case 11 (F3): the derivation rows are deleted, the formula stays as a restatement (every later step is written on G and r)
 correlation-simplicity	laminar-flow-a-group-drops-out-the-other-enters-as-a-power	friction-factor	D2	restated	yes	another argument for f = 64/Re (a group drops out of the dimensional analysis), derived from the momentum balance; marked
 thermometer-trust	gas-thermometer-and-compressibility-factor	equation-of-state	D2	other-equation	yes	B = bP/RT is an auxiliary of the cubic, not the concept
+transfer-unit	film-coefficients-and-the-overall-coefficient	overall-mass-transfer-coefficient	D2	restated	yes	the chapter keeps 1/K_y = 1/k_y + m/k_x as the restatement it divides by G/a into the heights H_OG = H_G + lambda H_L; marked, derived in the home
+wegstein	fixed-point-form-of-a-recycle	tear-stream	D2	restated	no	the formula x = G(x), r(x) = G(x) - x stays: every later step is written on G and r; the derivation rows are deleted and the body marks the home

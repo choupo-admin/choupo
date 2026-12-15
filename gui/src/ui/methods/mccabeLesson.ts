@@ -65,12 +65,12 @@ export const MCCABE_RENAMED: Readonly<Record<string, string>> = {
   "Two operating lines, because the column has two halves": "Rectifying and stripping operating lines",
   "The q-line: what the feed's condition does to the column": "q-line and feed condition",
   "Two limits bracket every real column": "Total reflux and the minimum number of stages",
-  "And what stops it working": "Azeotropes",
+  "And what stops it working": "Azeotrope on the x-y diagram",
   "Now walk it": "Equilibrium curve",
   "The question": "Equilibrium curve",
   "Try it with the engine": "Equilibrium curve",
   "What you see": "Rectifying and stripping operating lines",
-  "Why it goes wrong": "Azeotropes",
+  "Why it goes wrong": "Azeotrope on the x-y diagram",
   "Check yourself": "Problems",
 };
 
@@ -388,7 +388,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
   },
   {
     n: 11,
-    title: "Azeotropes",
+    title: "Azeotrope on the x-y diagram",
     body: "At an {@azeotrope|azeotrope} the equilibrium curve meets the diagonal: \\(y^* = x\\), a vapour of "
       + "the composition of its liquid.  A step between the curve and an operating line has "
       + "zero length there, at any reflux ratio, so a column fed on one side of the azeotrope "

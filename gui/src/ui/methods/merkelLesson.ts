@@ -237,7 +237,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
     where: [
       { sym: "G", means: "Mass flow of dry gas: every component of the air stream but the "
         + "condensable.  It is the same at every section of the tower.", unit: "kg/s dry air" },
-      { sym: "K", means: "Overall mass-transfer coefficient on the enthalpy driving force.  It never "
+      { sym: "K", means: "{@overall-mass-transfer-coefficient|Overall mass-transfer coefficient} on the enthalpy driving force.  It never "
         + "appears alone in the engine.", unit: "kg/(m²·s)" },
       { sym: "a", means: "Interfacial area per unit volume of packing.", unit: "m²/m³" },
       { sym: "V", means: "Volume of packing.", unit: "m³" },

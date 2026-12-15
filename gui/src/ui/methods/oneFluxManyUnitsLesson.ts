@@ -260,8 +260,13 @@ export const OFMU_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Overall coefficients",
+    defines: [
+      { id: "overall-mass-transfer-coefficient", name: "Overall mass-transfer coefficient",
+        terms: ["overall mass-transfer coefficient", "overall mass-transfer coefficients",
+          "overall mass transfer coefficient"] },
+    ],
     body: "The interface compositions are not measurable, so a measured or designed flux is written on the bulk "
-      + "compositions with an overall coefficient. The overall driving force uses a fictitious composition: "
+      + "compositions with an overall mass-transfer coefficient. The overall driving force uses a fictitious composition: "
       + "y*, the gas in equilibrium with the bulk liquid, or x*, the liquid in equilibrium with the bulk gas. "
       + "Treybal writes y_b − y* as the drop across the gas film plus the drop across the liquid film mapped "
       + "onto gas mole fractions by the slope of the equilibrium line; dividing by the flux gives resistances "

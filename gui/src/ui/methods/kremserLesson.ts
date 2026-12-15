@@ -129,7 +129,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Operating line",
+    title: "Operating line of the absorber",
     body: "A solute balance over the top of the column, from above stage 1 to below stage "
       + "\\(j\\), relates the gas rising from stage \\(j+1\\) to the liquid leaving stage "
       + "\\(j\\).  These two streams pass each other between stages, and the line through "
