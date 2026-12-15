@@ -206,7 +206,7 @@ views
         name    table_dry_efficiency;
         type    table;
         title   "Dry point quantities N_tG, N_tL, N_tOG, E_OG: Klemola and Ilme, Table 4, against Choupo";
-        note    "Means over the 74 trays (E_OG as a fraction). Klemola's AIChE row is their own run of the AIChE correlation on their properties; the observed row is the scale-down row of Table 4. Choupo's row reads the liquid load per unit weir length (q/l_w, Perry 9th ed. Eq 13-77, C735): N_tG lands within 8 % of Klemola's AIChE value; the liquid-phase N_tL (5.55) is not explained and rests on the liquid viscosity and diffusivity hypotheses stated in the README. The comparison is not an anchor.";
+        note    "Means over the 74 trays (E_OG as a fraction). Klemola's AIChE row is their own run of the AIChE correlation on their properties; the observed row is the scale-down row of Table 4. Choupo's row reads the liquid load per unit weir length (q/l_w, Perry 9th ed. Eq 13-77, C735): N_tG lands within 8 % of Klemola's AIChE value; the liquid-phase N_tL (5.55) is not explained and rests on the liquid viscosity and diffusivity hypotheses stated in the README. The comparison is not an anchor. The last row shows the other reading of the same liquid term (q/Z, the length of travel), which overshoots Klemola's AIChE N_tG.";
         columns
         (
             { name NTU_v;  label "N_tG";  unit "-"; }
@@ -247,6 +247,17 @@ views
                     NTU_l  { unitOp splitter; key N_tL_mean; }
                     NTU_ov { unitOp splitter; key N_tOG_mean; }
                     E_OG   { unitOp splitter; key E_OG_mean; }
+                }
+            }
+            {
+                name    perPath;
+                label   "Choupo, other reading: liquid load per flow path (Treybal 6.61, q/Z)";
+                cells
+                {
+                    NTU_v  { unitOp splitter; key N_tG_perPath_mean; }
+                    NTU_l  { unitOp splitter; key N_tL_mean; }
+                    NTU_ov { unitOp splitter; key N_tOG_perPath_mean; }
+                    E_OG   { unitOp splitter; key E_OG_perPath_mean; }
                 }
             }
         );

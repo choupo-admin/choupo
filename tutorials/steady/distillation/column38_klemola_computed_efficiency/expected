@@ -23,12 +23,9 @@ kpi     splitter               E_MV_max         1.36382238413    1e-4
 kpi     splitter               E_MV_mean        1.27665770372    1e-4
 kpi     splitter               E_MV_min         1.15887469125    1e-4
 kpi     splitter               E_OG_mean        0.847043833288   1e-4
-kpi     splitter               E_OG_perWidth_mean 0.670477429472   1e-4
 kpi     splitter               N_tG_mean        2.76508867149    1e-4
-kpi     splitter               N_tG_perWidth_mean 1.37064268459    1e-4
 kpi     splitter               N_tL_mean        5.55319572377    1e-4
 kpi     splitter               N_tOG_mean       1.87891998581    1e-4
-kpi     splitter               N_tOG_perWidth_mean 1.11046949747    1e-4
 kpi     splitter               Q_condenserCondensing_kW -8330.85293876   1e-4
 kpi     splitter               Q_condenserSubcooling_kW -1820.9055683    1e-4
 kpi     splitter               Q_condenser_kW   -10151.7585071   1e-4
@@ -89,3 +86,6 @@ kpi     splitter               nTrays           74               1e-4
 kpi     splitter               trayTypeValve    1                1e-4
 kpi     splitter               valvesClosedStages 0                1e-4
 kpi     splitter               valvesFullyOpenStages 28               1e-4
+kpi     splitter               E_OG_perPath_mean 0.942491277153   1e-4
+kpi     splitter               N_tG_perPath_mean 5.57856523772    1e-4
+kpi     splitter               N_tOG_perPath_mean 2.86380611816    1e-4

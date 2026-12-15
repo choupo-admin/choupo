@@ -88,6 +88,7 @@ stays at one pressure (the paper gives no profile to put a drop on).
 | Klemola, AIChE row | 2.56 | 4.20 | 1.57 | 79 % |
 | Klemola, observed | 2.22 | 7.39 | 1.71 | 81.6 % |
 | Choupo, liquid load per weir length (Perry 13-77) | 2.765 | 5.553 | 1.879 | 84.7 % |
+| Choupo, other reading: liquid load per flow path (Treybal 6.61, q/Z) | 5.579 | 5.553 | 2.864 | 94.2 % |
 
 * Since C735 the AIChE liquid term takes the load per unit weir length
   (Perry 13-77), not per flow path.  The gas transfer number moves from 5.586
