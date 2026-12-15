@@ -1,0 +1,30 @@
+/*  packingHydraulics01_wang2015 -- the properties behind the packed-bed HYDRAULICS comparison
+    of bin/curate/check_packing_hydraulics.py.
+
+    Wang, C., PhD dissertation, The University of Texas at Austin (2015), Appendix C, Table C.1
+    (printed pp. 129-130 Mellapak 250Y, 137-139 Raschig Super-Ring #0.3, 142-144 #0.7), MEASURED the
+    pressure drop per metre (Pa/m) and the fractional liquid holdup of each packing in AIR AND WATER at
+    atmospheric pressure, in a 0.428 m column, point by point, each at its own temperature
+    (constant/wang2015_appendixC.dat).  The thesis prints neither the density, viscosity nor surface
+    tension of the water, nor those of the air: this package supplies them, ONE point per degree from 5 to
+    46 C: the liquid density, viscosity and surface tension of water (through the liquid-property door)
+    and the viscosity of air (N2 0.79, O2 0.21, Chung) at 1.01325 bar.  The air density is the ideal-gas
+    one, computed in the gate.  Nothing flashes.  Not sealed.  */
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water N2 O2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid { activityModel { model ideal; } }
+    vapour { fugacityModel idealGas; }
+}
+
+transport
+{
+    vapour { viscosity { model Chung; } }
+    interface { surfaceTension { } }
+    liquid { viscosity { } }
+}
