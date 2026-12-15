@@ -26,7 +26,9 @@ propertyManifest
         "components/aniline.dat"  "856db33434214348e51f240a711fb87413f71c251d97ac972e5d55fd73092f5f";
         "components/nitrobenzene.dat"  "656e7e869fd050a91f7c4e3fcc16a6a06dd9e201b1222af21a9b203499caaa82";
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
-        "parameters/Henry/"  "relevant:7667cdb715dc8d7594c5ffc60164a9367487070460ecb1e6302b3d1721ae7b4f";
+        "parameters/Henry/"  "relevant:dfa7ba8b1ab440ca3117134307158aa4a54d0b562c0b42605b1e46f9589059f5";
+        "parameters/Henry/H2-aniline.dat"  "c8bea8f7c83e096e236c708e6446620812212691a022a79e9cc523e75b309f85";
+        "parameters/Henry/H2-nitrobenzene.dat"  "50b08808e20f3af1681a5a8feaab7ce792dac1e6fe73dca57076f6a263da3bbf";
         "parameters/Henry/H2-water.dat"  "4a3629c5a88f40b2e55f52bf4da05cff92e0c966331cc39b95712c2744fa8c7b";
         "parameters/Henry/N2-water.dat"  "6e597edbafb3f88076dac89a14cfa53d85b9bc2df19cc088d9b8171fdc5fd765";
         "parameters/Henry/aniline-water.dat"  "23baebc948ed94b2709e1270a0ad0126601ef14fe2d466723758649ff339186d";
