@@ -231,7 +231,7 @@ std::optional<scalar> pureSaturationT(const ThermoPackage& thermo,
                                       const sVector& z, std::size_t i,
                                       scalar P, scalar Tmin, scalar Tmax)
 {
-    if (thermo.isHenrySolute(i)) return std::nullopt;
+    if (thermo.isHenrySolute(i) || thermo.isMixedHenrySolute(i)) return std::nullopt;
     auto f = [&](scalar T) { return lnKpure(thermo, z, i, T, P); };
     auto df = [&](scalar T) { const scalar h = 1.0e-4;
                               return (f(T + h) - f(T - h)) / (2.0 * h); };
@@ -260,7 +260,7 @@ std::optional<scalar> pureSaturationP(const ThermoPackage& thermo,
                                       const sVector& z, std::size_t i,
                                       scalar T, scalar Pmin, scalar Pmax)
 {
-    if (thermo.isHenrySolute(i)) return std::nullopt;
+    if (thermo.isHenrySolute(i) || thermo.isMixedHenrySolute(i)) return std::nullopt;
     const scalar Tc = thermo.comp(i).Tc();
     if (Tc > 0.0 && T >= Tc) return std::nullopt;
     auto f = [&](scalar u) { return lnKpure(thermo, z, i, T, std::exp(u)); };

@@ -8173,6 +8173,22 @@ PYEOF
     fi
     rm -f /tmp/hmix.$$
 
+    # C729 S2: a package built from the `solutes` group grammar serves the
+    # mixed-solvent Henry rule (K of the solute, the solvents' partner term,
+    # the named liquid phases) and every consumer that cannot serve it refuses
+    # by name.  Catches a solute K formed from a Psat, a dropped partner term
+    # on the K path and a caloric leg priced on a rung that is not its own.
+    if gate_exec "$ROOT/bin/curate/check_henry_mixed_package.py" > /tmp/hmpk.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_henry_mixed_package" "$(tail -1 /tmp/hmpk.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (a package does not serve or refuse the mixed-solvent Henry group as stated)\n" \
+            "check_henry_mixed_package"
+        cat /tmp/hmpk.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/hmpk.$$
+
     if gate_exec "$ROOT/bin/curate/check_kremser_inventory.py" > /tmp/kri.$$ 2>&1; then
         printf "PASS  %-40s  (%s)\n" "check_kremser_inventory" \
             "$(gate_claim check_kremser_inventory /tmp/kri.$$)"

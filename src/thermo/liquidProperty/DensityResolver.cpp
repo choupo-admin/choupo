@@ -83,7 +83,7 @@ std::string packageIdentity(const ThermoPackage& thermo)
     std::string s;
     for (std::size_t i = 0; i < thermo.n(); ++i)
         s += thermo.comp(i).name() + "/" + thermo.pureFluidMethod(i)
-           + "/" + (thermo.isHenrySolute(i) ? "henry" : "-")
+           + "/" + (thermo.isHenrySolute(i) ? "henry" : thermo.isMixedHenrySolute(i) ? "henryMixed" : "-")
            + "/" + std::to_string(static_cast<int>(thermo.liquidVolumeRouteOf(i))) + ";";
     return s;
 }
@@ -257,6 +257,14 @@ std::string leafFor(const ThermoPackage& thermo, std::size_t i,
                 " pureFluids selection pins the component's method");
         return "pureFluid";
     }
+    if (thermo.isMixedHenrySolute(i))                  // C729 S2: the same route
+    {
+        passed.push_back("recordVolume (" + c + "): a mixed-solvent Henry solute has no pure-liquid leaf");
+        why = "'" + c + "' is a solute of the liquid's mixed-solvent Henry group: its volume"
+              " in the liquid is a partial molar volume, which this kernel does not read, so no"
+              " pure-liquid volume stands for it, and no `massWithoutVolume` covers it";
+        return "";
+    }
     if (thermo.isHenrySolute(i))
     {
         passed.push_back("recordVolume (" + c + "): a declared Henry solute has no pure-liquid leaf");
@@ -302,7 +310,8 @@ DensityResolution resolveCatalogue(const ThermoPackage& thermo, const std::vecto
     //  (2b) ONE constituent: the case's own pure-fluid selection pins it;
     //  else a reference equation that names it -- the order a leaf follows,
     //  so the set {i} and the leaf i inside a mixture agree as x_i -> 1.
-    if (set.size() == 1 && !thermo.isHenrySolute(set.front()))
+    if (set.size() == 1 && !thermo.isHenrySolute(set.front())
+        && !thermo.isMixedHenrySolute(set.front()))
     {
         std::string record, why;
         std::vector<std::string> passed;

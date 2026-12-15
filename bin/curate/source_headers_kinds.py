@@ -163,6 +163,11 @@ EXCLUSIONS = [
                  "bin/curate/svehla1962/*.txt", "bin/curate/fixtures/*",
                  "bin/curate/carried_kinds/*", "bin/curate/*.expected",
                  "gui/tests/fixtures/*.csv", "site/fonts/*.woff2"]),
+    _e("test-fixture-case",
+       "case dictionaries and records a test probe builds a package from: "
+       "case files, the kind tutorials/ holds (outside this slice); each "
+       "carries its own fixture header",
+       patterns=["test/fixtures/*"]),
     _e("not-a-code-kind-prose",
        "prose documentation (README, notes) inside a code root: not a code "
        "kind; the root NOTICE covers it",

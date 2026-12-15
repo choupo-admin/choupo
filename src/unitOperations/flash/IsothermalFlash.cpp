@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "IsothermalFlash.H"
+#include "thermo/activityCoefficient/HenryMixedSolventActivity.H"
 #include <algorithm>
 #include "thermo/PropertyDomainError.H"
 #include "core/Advisory.H"
@@ -61,6 +62,24 @@ License
 #include "thermo/vaporPressure/VaporPressureModel.H"
 
 namespace Choupo {
+
+namespace {
+//  C729 S2: the default rich-end component of an LL / VLLE search, stepped
+//  past the solutes of a mixed-solvent Henry group.  With no group these
+//  return their argument.
+std::size_t firstNotMixedHenry(const ThermoPackage& thermo, std::size_t i, std::size_t n)
+{
+    for (std::size_t k = i; k < n; ++k)
+        if (!thermo.isMixedHenrySolute(k)) return k;
+    return i;
+}
+std::size_t lastNotMixedHenry(const ThermoPackage& thermo, std::size_t i)
+{
+    for (std::size_t k = i + 1; k-- > 0;)
+        if (!thermo.isMixedHenrySolute(k)) return k;
+    return i;
+}
+} // namespace
 
 namespace {
 
@@ -850,12 +869,15 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             return sol;
         }
 
+        //  C729 S2: a mixed-group Henry solute is never a DEFAULT rich end (a
+        //  liquid rich in the dissolved gas is outside the dilute convention);
+        //  with no group the defaults are 0 and n-1 as before.
         const std::size_t iA =
             (opts.llAlphaRichComp == static_cast<std::size_t>(-1))
-            ? 0     : opts.llAlphaRichComp;
+            ? firstNotMixedHenry(thermo, 0, n)     : opts.llAlphaRichComp;
         const std::size_t iB =
             (opts.llBetaRichComp == static_cast<std::size_t>(-1))
-            ? n - 1 : opts.llBetaRichComp;
+            ? lastNotMixedHenry(thermo, n - 1)     : opts.llBetaRichComp;
 
         // ACTIVE components: restrict the Gibbs minimisation to species actually
         // present in the feed (z > 0).  A stream in a large flowsheet carries
@@ -1919,8 +1941,10 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         //  present condensable)
         const bool dfA = (opts.llAlphaRichComp == static_cast<std::size_t>(-1));
         const bool dfB = (opts.llBetaRichComp == static_cast<std::size_t>(-1));
-        const std::size_t iA = dfA ? (gasAct.empty() ? 0 : act.front()) : opts.llAlphaRichComp;
-        const std::size_t iB = dfB ? (gasAct.empty() ? n - 1 : act.back()) : opts.llBetaRichComp;
+        const std::size_t iA = dfA ? firstNotMixedHenry(thermo, gasAct.empty() ? 0 : act.front(), n)
+                                   : opts.llAlphaRichComp;
+        const std::size_t iB = dfB ? lastNotMixedHenry(thermo, gasAct.empty() ? n - 1 : act.back())
+                                   : opts.llBetaRichComp;
 
         // Mass-balance-derived multi-start.  For each candidate
         // (β_V, β_α, x_α, x_β) we solve for y by overall mass balance:
@@ -3154,7 +3178,13 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             {
                 std::cout << "  " << std::left << std::setw(12)
                           << thermo.comp(i).name();
-                if (thermo.isHenrySolute(i))
+                if (thermo.isMixedHenrySolute(i))          // C729 S2
+                {
+                    std::cout << "  K from H_mix over "
+                              << thermo.mixedHenry()->solventList()
+                              << " (mixed-solvent Henry group)";
+                }
+                else if (thermo.isHenrySolute(i))
                 {
                     std::cout << "  K from Henry pair parameters/Henry/"
                               << thermo.comp(i).name() << "-"

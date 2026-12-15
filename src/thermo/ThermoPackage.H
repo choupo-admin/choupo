@@ -1170,6 +1170,30 @@ public:
     // "K from Henry pair ..." instead of showing a Psat the K never touched.
     bool isHenrySolute(std::size_t i) const;
 
+    //  C729 S2: THE MIXED-SOLVENT HENRY GROUP (Theory Guide sec:henry-mixed).
+    //  A `solutes` group declared inside a gammaPhi / gammaGamma liquid puts
+    //  its components on  f_i = x_i H_i,mix(T, x)  through the Henry-aware
+    //  decorator of the liquid's activity model.  This is a population
+    //  DISJOINT from isHenrySolute above (that one needs the diluteSolution
+    //  solvent, which is empty here): no component answers true to both, and
+    //  isHenrySolute is not widened.  A consumer of either predicate decides
+    //  for the other BY NAME (serve or refuse), never by falling through.
+    bool hasMixedHenryGroup() const;
+    bool isMixedHenrySolute(std::size_t i) const;
+    //  The group's decorator (null: no group).
+    const class HenryMixedSolventActivity* mixedHenry() const;
+    //  The declared solvents of the group (empty: no group).
+    const std::vector<std::string>& henrySolvents() const;
+    //  Where ONE solvent name is needed (a liquid diffusivity's medium): the
+    //  declared solvent with the largest mole fraction in the liquid x.
+    const std::string& henryMixedLiquidSolvent(const sVector& x) const;
+    //  A unit that assumes ONE Henry solvent refuses a package with the group.
+    void refuseMixedHenryGroup(const std::string& who, const std::string& why) const;
+    //  S2 serves the equilibrium side; the caloric legs of a group solute
+    //  (the r-referenced leg and hHenry) are the next slice and REFUSE here
+    //  by name instead of pricing the gas on a rung that is not its own.
+    [[noreturn]] void refuseMixedHenryCaloric(std::size_t i, const std::string& where) const;
+
     //  C707 S1: the caloric rung of a Henry solute (infinite dilution in the
     //  declared solvent, mole-fraction basis, H in Pa).  One surface with K:
     //    h_inf = h_ig(T) - R T^2 dlnH/dT              (= h_ig + dHdiss)

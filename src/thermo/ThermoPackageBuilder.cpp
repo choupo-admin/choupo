@@ -2695,6 +2695,134 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
     // copied verbatim (entry values, full precision; nested provenance
     // sub-blocks skipped).
     const fs::path repoRoot = fs::path(Database::currentRoot()).parent_path();
+
+    //  THE MIXED-SOLVENT HENRY GROUP (C729 S2; Theory Guide sec:henry-mixed):
+    //      liquid { activityModel { ... }
+    //               solutes { components ( H2 ); solvents ( aniline water );
+    //                         binaryParameters { H2-aniline { } ... } } }
+    //  inside a gammaPhi or gammaGamma liquid.  ONLY the components listed
+    //  join the group (a catalogue `role solute` enrols nothing here); each
+    //  (solute, solvent) pair is a RECORD found by name, as diluteSolution's
+    //  are; every non-solute not listed in `solvents` is a SPECTATOR (inside
+    //  the activity model, outside the ln H weights).  The group ALWAYS
+    //  installs the Henry-aware decorator around the liquid's own model, one
+    //  declared solvent included; the diluteSolution solvent name stays empty.
+    const bool henryGroupDeclared = eq->found("liquid")
+        && std::holds_alternative<DictPtr>(eq->entryValue("liquid"))
+        && eq->subDict("liquid")->found("solutes");
+    if (henryGroupDeclared && form != "gammaPhi" && form != "gammaGamma"
+        && form != "diluteSolution")
+        throw std::runtime_error("thermophysicalPropertySystem: a `solutes`"
+            " group inside `equilibrium.liquid` is read under `formulation"
+            " gammaPhi` or `gammaGamma` (the mixed-solvent Henry group) and"
+            " under `diluteSolution` (one solvent); formulation '" + form
+            + "' carries its own solute reference and does not read it.");
+    auto wrapHenryGroup = [&](const DictPtr& inner) -> DictPtr
+    {
+        if (!henryGroupDeclared || form == "diluteSolution") return inner;
+        auto grp = eq->subDict("liquid")->subDict("solutes");
+        for (const auto& k : grp->keys())
+            if (k != "components" && k != "solvents" && k != "binaryParameters")
+                throw std::runtime_error("thermophysicalPropertySystem: liquid"
+                    " `solutes` group key '" + k + "' is not part of the grammar"
+                    " (have: components / solvents / binaryParameters).  The"
+                    " group has ONE convention (infinite dilution, the"
+                    " mixed-solvent rule): nothing else is declared.");
+        if (!grp->found("components") || !grp->found("solvents"))
+            throw std::runtime_error("thermophysicalPropertySystem: liquid"
+                " `solutes` group needs `components ( <dissolved gases> );`"
+                " and `solvents ( <the solvents each has a Henry record in> );`"
+                " (one solvent only, with an ideal liquid: `formulation"
+                " diluteSolution`).");
+        const auto solutes  = grp->lookupWordList("components");
+        const auto solvents = grp->lookupWordList("solvents");
+        if (solutes.empty() || solvents.empty())
+            throw std::runtime_error("thermophysicalPropertySystem: liquid"
+                " `solutes` group: `components` and `solvents` must each name"
+                " at least one component.");
+        const auto all = v2->lookupWordList("components");
+        auto isComp = [&](const std::string& w)
+        { return std::find(all.begin(), all.end(), w) != all.end(); };
+        for (const auto& w : solutes)
+            if (!isComp(w))
+                throw std::runtime_error("thermophysicalPropertySystem: liquid"
+                    " `solutes` group: solute '" + w + "' is not in the system's"
+                    " `components`.");
+        for (const auto& w : solvents)
+        {
+            if (!isComp(w))
+                throw std::runtime_error("thermophysicalPropertySystem: liquid"
+                    " `solutes` group: solvent '" + w + "' is not in the"
+                    " system's `components`.");
+            if (std::find(solutes.begin(), solutes.end(), w) != solutes.end())
+                throw std::runtime_error("thermophysicalPropertySystem: liquid"
+                    " `solutes` group: '" + w + "' is declared both a solute and"
+                    " a solvent -- a component is one or the other.");
+        }
+        DictPtr bp = grp->found("binaryParameters")
+                   ? grp->subDict("binaryParameters") : nullptr;
+        if (bp)
+            for (const auto& k : bp->keys())
+            {
+                bool known = false;
+                for (const auto& su : solutes)
+                    for (const auto& sv : solvents)
+                        if (k == su + "-" + sv) known = true;
+                if (!known)
+                    throw std::runtime_error("thermophysicalPropertySystem:"
+                        " liquid `solutes` group: binaryParameters entry '" + k
+                        + "' is not a <solute>-<solvent> pair of the group.");
+            }
+        for (const auto& su : solutes)
+            for (const auto& sv : solvents)
+            {
+                const std::string key = su + "-" + sv;
+                DictPtr pd = (bp && bp->found(key)) ? bp->subDict(key) : nullptr;
+                if (pd && !pd->found("source") && !pairIsByName(pd))
+                    throw std::runtime_error("thermophysicalPropertySystem: Henry"
+                        " pair '" + key + "' carries values in the case -- a Henry"
+                        " pair is a RECORD found by name; write `" + key
+                        + " { }` and put the record in the case's own"
+                          " constant/parameters/Henry/" + key + ".dat.");
+                if (pd && pd->found("set"))
+                    throw std::runtime_error("thermophysicalPropertySystem: Henry"
+                        " pair '" + key + "' names `set`; a Henry record holds ONE"
+                        " set of constants.");
+                if (!pd) pd = std::make_shared<Dictionary>(key);
+                const pairname::Hit hit = resolvePairDecl(
+                    "thermophysicalPropertySystem: liquid solutes group",
+                    "Henry", key, pd,
+                    v2->lookupWordOrDefault("binaryPairsBase", ""), repoRoot);
+                (void)loadRec(hit.file, "Henry pair " + key);
+                if (thermoAnnounce())
+                    std::cout << "[builder] Henry pair " << key << "  --- "
+                              << hit.shown << "  [" << hit.level << "]\n";
+            }
+        if (thermoAnnounce() && announceOnce("henryMixedGroup"))
+        {
+            auto join = [](const std::vector<std::string>& v)
+            { std::string o; for (const auto& w : v) o += (o.empty() ? "" : ", ") + w; return o; };
+            std::vector<std::string> spect;
+            for (const auto& w : all)
+                if (std::find(solutes.begin(), solutes.end(), w) == solutes.end()
+                    && std::find(solvents.begin(), solvents.end(), w) == solvents.end())
+                    spect.push_back(w);
+            std::cout << "[v2 native] liquid `solutes` group: " << join(solutes)
+                      << " on the mixed-solvent Henry rule over (" << join(solvents)
+                      << "), ln H_mix = sum x'_j ln H_j - g^E/RT with g^E from the"
+                         " liquid's own activity model on the solute-free liquid"
+                      << (spect.empty() ? std::string()
+                          : "; spectators (inside the activity model, outside the"
+                            " ln H weights): " + join(spect))
+                      << ".\n";
+        }
+        auto outer = std::make_shared<Dictionary>(inner->name());
+        outer->insert("model", std::string("henryMixedSolvent"));
+        outer->insert("solutes",  grp->entryValue("components"));
+        outer->insert("solvents", grp->entryValue("solvents"));
+        outer->insert("inner", EntryValue(inner));
+        return outer;
+    };
     auto resolveActivity = [&](const DictPtr& am) -> DictPtr
     {
         auto activityDict = std::make_shared<Dictionary>("activity");
@@ -2817,7 +2945,7 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                     if (v2->found("binaryPairsBase"))
                         act->insert("binaryPairsBase",
                                     v2->entryValue("binaryPairsBase"));
-                    pc->insert("activity", EntryValue(act));
+                    pc->insert("activity", EntryValue(wrapHenryGroup(act)));
                 }
                 else if (ptype == "vapor" || ptype == "vapour")
                 {
@@ -2880,7 +3008,7 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
             if (v2->found("binaryPairsBase"))
                 act->insert("binaryPairsBase",
                             v2->entryValue("binaryPairsBase"));
-            pc->insert("activity", EntryValue(act));
+            pc->insert("activity", EntryValue(wrapHenryGroup(act)));
             phaseConfigs.push_back(pc);
         }
         if (eq->found("vapour"))
@@ -3077,6 +3205,12 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
             throw std::runtime_error("thermophysicalPropertySystem: solutes"
                 " solutionModel implemented: henryDilute.");
         const std::string solvent = sol->lookupWord("component");
+        if (sus->found("solvents"))
+            throw std::runtime_error("thermophysicalPropertySystem:"
+                " diluteSolution has ONE solvent (`liquid { solvent { component"
+                " <name>; } }`); a `solvents ( ... )` list inside `solutes` is the"
+                " mixed-solvent Henry group, declared inside a `formulation"
+                " gammaPhi` or `gammaGamma` liquid.");
         const auto solutes = sus->lookupWordList("components");
         if (solutes.empty())
             throw std::runtime_error("thermophysicalPropertySystem:"
@@ -3182,7 +3316,7 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
         // self-contained cases); a cosmoSAC parameter-SET selector
         // (`source <setName>`) rides along verbatim.
         std::string model;
-        DictPtr activityDict = readActivityConfig(v2, liq, model);
+        DictPtr activityDict = wrapHenryGroup(readActivityConfig(v2, liq, model));
 
         const std::string vap = eq->subDict("vapour")->lookupWord("fugacityModel");
         //  A volume translation is a declared choice of the phiPhi cubic; a

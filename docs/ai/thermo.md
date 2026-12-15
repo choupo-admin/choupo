@@ -299,6 +299,44 @@ equilibrium
 Used by absorbers/strippers and aqueous gas absorption (CO2, NH3, O2, H2S,
 SO2, CH4, Cl2, HCl in water all ship as Henry pairs).
 
+### A `solutes` group in a `gammaPhi` / `gammaGamma` liquid: Henry in a MIXED solvent
+
+A gas dissolved in a liquid of several solvents (or in each liquid of a
+two-liquid system) is a GROUP inside the liquid, beside its activity model
+(Theory Guide `sec:henry-mixed`):
+
+```
+equilibrium
+{
+    formulation gammaGamma;            // or gammaPhi
+    liquid
+    {
+        activityModel { model NRTL; binaryParameters { benzene-water { } } }
+        solutes
+        {
+            components ( H2 );               // ONLY these join the group
+            solvents   ( benzene water );    // one Henry record per (solute, solvent)
+            binaryParameters { H2-benzene { }  H2-water { } }   // optional, found by name
+        }
+    }
+    liquidPhases ( { name organic; } { name aqueous; } );
+    vapour { fugacityModel idealGas; }
+}
+```
+
+`ln H_mix = sum x'_j ln H_j - g^E(x'')/RT` (x' over the declared solvents,
+g^E from the liquid's own model on the solute-free liquid); `K = H_mix /
+(phi P)`, per liquid.  A non-solute not listed in `solvents` is a spectator
+(inside the activity model, outside the weights).  No other key exists in the
+group (no `standardState`, no `solutionModel`, no reference solvent).
+Refused by name: the group under `phiPhi` / `electrolyteGammaPhi`; a missing
+`<solute>-<solvent>` record; a record with `v_inf` or `margulesA`; a
+component both solute and solvent; a `solvents` list under `diluteSolution`;
+the Kremser absorber / stripper and the rate-based packed section on such a
+package.  NOT YET SERVED: the liquid enthalpy and entropy of a group solute
+(refused by name), so a unit that needs a liquid energy balance with one
+stops there.  One solvent and an ideal liquid: use `diluteSolution`.
+
 Caloric rung (C707): a Henry solute's stream enthalpy and entropy are the
 infinite-dilution ones, `h_inf = h_ig + dHdiss`, `s_inf = s_ig(P0) - R ln(H/P0) + dHdiss/T`
 with `dHdiss = -R T^2 dlnH/dT`, plus the Poynting partner anchored at the solvent's Psat

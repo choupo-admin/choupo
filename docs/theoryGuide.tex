@@ -13847,6 +13847,124 @@ one; the difference of the two conventions is not removed here).  The
 anchor certifies the sign and size of $\Delta H_{\mathrm{diss}}$, not
 the stationarity, which the gate does.
 
+\subsection{A Henry solute in a mixed solvent}\label{sec:henry-mixed}
+
+Section~\ref{sec:henry} prices a dissolved gas against \emph{one}
+solvent, on an ideal liquid.  A gas dissolved in a liquid of several
+solvents (hydrogen in an organic phase that carries water, the same
+hydrogen in the aqueous phase beside it) is declared as a
+\texttt{solutes} \emph{group} inside a \texttt{gammaPhi} or
+\texttt{gammaGamma} liquid:
+\begin{verbatim}
+liquid
+{
+    activityModel { model NRTL; binaryParameters { benzene-water { } } }
+    solutes { components ( H2 ); solvents ( benzene water ); }
+}
+\end{verbatim}
+Only the components listed join the group.  Each (solute, declared
+solvent) pair is a Henry record found by name.  A component that is
+neither a solute nor a declared solvent is a \emph{spectator}: inside
+the activity model, outside the weights below.
+
+\paragraph{The rule.}  With $S$ the declared solvents, $x'_j = x_j /
+\sum_{k\in S} x_k$ and $x''$ the liquid with the group's solutes
+removed and renormalised (spectators kept),
+\begin{equation}\label{eq:henry-mixed}
+  \ln H_{i,\mathrm{mix}}(T,x) \;=\; \sum_{j\in S} x'_j \,\ln H_{i,j}(T)
+      \;-\; \frac{g^E(T,x'')}{RT},
+  \qquad f_i^L = x_i\,H_{i,\mathrm{mix}} ,
+\end{equation}
+with $g^E/RT = \sum_k x''_k \ln\gamma_k(T,x'')$ from the liquid's own
+activity model.  This is the next-order estimate of Poling, Prausnitz
+and O'Connell, \emph{The Properties of Gases and Liquids}, 5th ed.
+(2001), Sec.~8-11, Eq.~(8-11.8), p.~8.117, which they attribute to
+Prausnitz, Lichtenthaler and de Azevedo and, for two solvents, to
+O'Connell and Prausnitz (1964); the page read here is Poling's.  The
+printed equation omits the logarithm in front of $H$; the form above is
+the one that reduces correctly: for a two-suffix Margules liquid with
+all three pairs, $\ln\gamma_2^{\infty,\mathrm{mix}} = a_{12}x_1 +
+a_{23}x_3 - a_{13}x_1x_3$ and $\ln\gamma_2^{\infty,j} = a_{2j}$, so
+$\ln H_{2,\mathrm{mix}} = x_1\ln H_{2,1} + x_3\ln H_{2,3} -
+g^E_{13}/RT$ exactly.  The rule is the symmetric model with the
+solute--solvent interactions replaced by the \emph{measured} Henry
+constants; it needs only the solvent--solvent model the case already
+has.
+
+\paragraph{As implemented.}  The group installs a decorator around the
+liquid's activity model (one declared solvent included).  The inner
+model is built on the component list \emph{without} the group's
+solutes and is evaluated once, at $x''$.  With $r$ the first declared
+solvent (a normalisation, never a key), the solute is an ordinary
+$\gamma$--$\varphi$ component with
+\begin{equation}\label{eq:henry-mixed-gamma}
+  f^{\mathrm{ref}}_i = H_{i,r}(T), \qquad
+  \gamma_i = \frac{H_{i,\mathrm{mix}}(T,x)}{H_{i,r}(T)}, \qquad
+  K_i = \frac{\gamma_i\,H_{i,r}(T)}{\varphi_i^V P},
+\end{equation}
+so the vapour--liquid K-value, the fugacity of a named liquid phase and
+the two-liquid Gibbs search all read the same product.  Between two
+liquids $\alpha$, $\beta$ the gas partitions as
+$x_i^\alpha/x_i^\beta = H_{i,\mathrm{mix}}(x^\beta)/H_{i,\mathrm{mix}}(x^\alpha)$.
+
+\paragraph{One Gibbs surface: the solvents' partner term.}
+Eq.~\eqref{eq:henry-mixed} fixes the solute's chemical potential, and
+Gibbs--Duhem then fixes a term in every other component's.  Both are
+derivatives of one postulated function,
+\[
+  \frac{G^L}{RT} = \sum_{k\notin H} n_k\Bigl[\frac{\mu_k^0}{RT}+\ln x_k\Bigr]
+   + n_{S^+}\frac{g^E(x'')}{RT}
+   + \sum_{i\in H} n_i\Bigl[\frac{\mu_i^{ig}}{RT}
+        + \ln\frac{H_{i,\mathrm{mix}}}{P^0} + \ln x_i\Bigr],
+\]
+($H$ the group's solutes, $S^+$ every other component), which gives
+\begin{equation}\label{eq:henry-mixed-partner}
+  \ln\gamma_k^{\mathrm{eff}} = \ln\gamma_k(x'')
+   + \sum_{i\in H} x_i\Bigl[\frac{g^E/RT-\ln\gamma_k(x'')}{x_{S^+}}
+   + \mathbf{1}_{k\in S}\,\frac{\ln H_{i,k}-\sum_{j\in S}x'_j\ln H_{i,j}}{x_S}\Bigr].
+\end{equation}
+With no spectator the bracket is $(\ln H_{i,k}-\ln H_{i,\mathrm{mix}}
+-\ln\gamma_k)/x_S$.  The partner adds exactly zero to
+$\sum_k x_k\ln\gamma_k^{\mathrm{eff}}$, so a direct Gibbs minimisation
+does not see it; a K-value built from each solvent's own $\gamma$ does,
+and without it the two would stand on two surfaces.  Its size is
+$0.06$--$0.08$ in $\ln\gamma$ at 5\,\% of solute and about $10^{-3}$ at
+a solute fraction of $10^{-3}$.
+
+\paragraph{Domain and validity.}  The convention is a dilute one
+($\gamma^*_i = 1$ with respect to the mixed solvent).  The kernel
+returns finite numbers over the whole simplex so that a search can
+cross it, flags a liquid with more than half of its moles in the
+group's solutes, and a \emph{converged} liquid in that state is refused
+by name.  A group solute seeds no stability probe of its own and is
+never the default rich component of a two-liquid search.  A record
+that carries $v^\infty$ or a Margules $A$
+(Section~\ref{sec:henry}) is refused in a group: no mixing rule for
+either is implemented.  Poling's stated limit of the rule: it ``usually
+gives the proper correction \ldots{} except aqueous alcohols''; an
+aqueous--organic solvent is therefore the case to distrust, and no
+measured mixed-solvent solubility anchors the implementation yet.
+
+\paragraph{What refuses.}  The Kremser absorber and stripper, the
+rate-based packed section and the ion-diffusivity factor are written
+for one Henry solvent and refuse a package with a group by name.  The
+\emph{liquid enthalpy and entropy} of a group solute are not
+implemented yet and refuse by name too, so a unit that needs a liquid
+energy balance with such a solute stops with that sentence: the leg is
+the solute at infinite dilution in $r$ (Section~\ref{sec:henry-caloric},
+with $r$), plus the measured heat $\sum_i x_i(\sum_j x'_j\Delta
+H_{i,j}-\Delta H_{i,r})$ of changing the solvent, which is a heat of
+solution from the records and not an excess enthalpy of the activity
+model.
+
+\emph{Verified by} \texttt{check\_henry\_mixture} (the kernel is the
+derivative of the Gibbs function above, by central difference in long
+double) and \texttt{check\_henry\_mixed\_package} (a package built from
+the grammar returns $K_i = H_{i,\mathrm{mix}}/\varphi_i P$ and the
+partner of Eq.~\eqref{eq:henry-mixed-partner} against values formed
+from the records and from the solvents' model alone; each refusal
+above trips).
+
 \subsection{Why the simulator uses two solver layers, not one}
 
 In code, Eq.~\eqref{eq:modified-raoult} is a strong coupling between

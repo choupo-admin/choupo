@@ -2150,6 +2150,11 @@
       "exit": 0,
       "claim": "check_henry_mixture: OK -- 30 rows: mu = dG/dn of solutes and solvents within 1.9e-14 (limit 1e-9) and Euler within 1.1e-16 on a Margules pair inside its LL region, three solvents, and three solvents + a spectator; Margules closed form; one solvent bit-equal to the single-solvent formula; domain finite on x_S+ in [0, 1] and refused by name; partner term 0.06-0.08 at 5 % solute.  NOT checked: any measured solubility; no package reads the kernel yet.",
       "seconds": 1.3
+    },
+    "check_henry_mixed_package": {
+      "exit": 0,
+      "claim": "check_henry_mixed_package: OK -- 27 rows on H2 + benzene + water (NRTL): K of the solute equals H_mix/(phi P) within 8.9e-16 and the solvents' partner term within 6.7e-16 in a benzene-rich and a water-rich liquid, against values formed from the records and the solvents' model alone; the named liquid phases and the LL partition on the same fugacity; an ideal inner model is not 'ideal'; 11 refusals trip by name.  NOT checked: any measured solubility (the H2-benzene record is a fixture); a flash end to end (the caloric leg of a group solute is refused).",
+      "seconds": 6.0
     }
   }
 }

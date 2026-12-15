@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): one declared solvent; benzene is then a spectator.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 benzene water );
+equilibrium { formulation gammaPhi; liquid { activityModel { model NRTL; binaryParameters { benzene-water { } } } solutes { components ( H2 ); solvents ( water ); } } vapour { fugacityModel idealGas; } }
