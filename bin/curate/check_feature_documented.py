@@ -136,7 +136,12 @@ def remove_paths(t):
 
 
 def tokens_in(text):
-    return set(re.findall(r'[A-Za-z][\w\-]*', text.replace('\\_', '_').replace('\\-', '-')))
+    t = text.replace('\\_', '_').replace('\\-', '-')
+    #  A registered name may hold ONE slash (a parameter set, `eNRTL/Austgen1989`):
+    #  keep the two-part identifier whole beside its parts.  A path (a second
+    #  slash, or a dot in a part) is not such a name.
+    whole = set(re.findall(r'(?<![\w./-])([A-Za-z]\w*/[A-Za-z]\w*)(?![\w./-])', t))
+    return set(re.findall(r'[A-Za-z][\w\-]*', t)) | whole
 
 
 def guide_mentions():
@@ -193,6 +198,7 @@ def catalogue_mentions():
                 continue
             chunks = [line] if infence else re.findall(r'`([^`]+)`', line)
             for c in chunks:
+                toks |= {w for w in tokens_in(c) if '/' in w}   # a set name, before the path strip
                 c = re.sub(r'[\w\-.]*/[\w\-./]*', ' ', c)
                 toks |= tokens_in(c)
     return toks
