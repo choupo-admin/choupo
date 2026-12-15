@@ -226,7 +226,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "the lower heating value, the one used in fire work, because the water leaves a flame as "
       + "steam.  The catalogue's formation enthalpies are those of the ideal gas, so the sum is the heat "
       + "of burning the fuel's vapour.  A pool burns a liquid, which must first be vaporised, so the "
-      + "latent heat at 25 °C is subtracted, by Watson's rule from the record's boiling point, "
+      + "{@latent-heat|latent heat} at 25 °C is subtracted, by Watson's rule from the record's boiling point, "
       + "critical temperature and latent heat at the boiling point: the crossing the engine takes when "
       + "it prices a gas-datum species as a liquid.  The textbook route reads a tabulated heat of "
       + "combustion; the chapter evaluates the engine's route and compares it, for methanol, with the "

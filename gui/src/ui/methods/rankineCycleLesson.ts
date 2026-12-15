@@ -50,10 +50,10 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The plant in four devices",
     body: "A heat source (a flame, a reactor, a field of mirrors) lies outside the boundary of the cycle.  "
-      + "In the BOILER the water receives that heat at high pressure until it is superheated steam.  The "
+      + "In the BOILER the water receives that heat at high pressure until it is {@superheat|superheated} steam.  The "
       + "steam expands in the TURBINE: it pushes the blades, its pressure and enthalpy fall, and the shaft "
       + "turns a GENERATOR.  The exhausted steam enters the CONDENSER, where cooling water from a river or a "
-      + "cooling tower takes the heat that is left and turns the steam back to saturated liquid.  The PUMP "
+      + "cooling tower takes the heat that is left and turns the steam back to {@saturation|saturated liquid}.  The PUMP "
       + "raises that liquid to the boiler pressure and the cycle closes.  The liquid is pumped and not the "
       + "vapour compressed because the work of raising the pressure of a flowing liquid is its specific "
       + "volume times the pressure rise, and a liquid has a small specific volume; the compression of a "
@@ -145,7 +145,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "The cycle on the temperature-entropy diagram",
-    body: "The diagram plots temperature against specific entropy.  The bell is the saturation dome, with "
+    body: "The diagram plots temperature against specific entropy.  The bell is the {@saturation|saturation dome}, with "
       + "saturated liquid on its left edge and saturated vapour on its right edge; inside it water is wet "
       + "steam.  The heat received at constant pressure, 2 to 3, rises along the left of the dome, runs "
       + "flat across it while the water boils, and rises again as the steam superheats.  The area under that "
@@ -201,7 +201,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "The exhaust: quality and moisture",
-    body: "The quality x of the exhaust is the vapour fraction of the turbine's outlet stream; for a pure fluid the mole "
+    body: "The {@vapour-quality|quality} x of the exhaust is the vapour fraction of the turbine's outlet stream; for a pure fluid the mole "
       + "fraction of vapour is the mass fraction.  The rest, 1 - x, is liquid: droplets that strike the last rows of "
       + "blades at tip speed and erode them.  Designs therefore keep the moisture of the exhaust low, and the "
       + "engine raises an advisory when the moisture exceeds the limit declared for the turbine (the case can set it; "

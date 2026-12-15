@@ -118,7 +118,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
       { step: "Vaporization to an ideal gas removes the pair interactions and performs the work R T on the surroundings, so the energy removed is the enthalpy of vaporization less R T.", eq: String.raw`E_{\mathrm{coh}} = \Delta H_{\mathrm{vap}} - R\,T` },
       { step: "Hansen divides the energy into three additive parts and each part, divided by V, is the square of one parameter.", eq: String.raw`E_{\mathrm{coh}} = E_d + E_p + E_h \;\Rightarrow\; \delta^2 = \delta_d^2 + \delta_p^2 + \delta_h^2` },
     ],
-    note: "In the engine: SolubilityParameter.cpp derives the Hildebrand parameter from the latent heat and the "
+    note: "In the engine: SolubilityParameter.cpp derives the Hildebrand parameter from the {@latent-heat|latent heat} and the "
       + "molar volume (the cohesive energy as the latent heat less R T); Component.cpp reads the hansen block and "
       + "refuses a triple without its Tref; HansenMixture.cpp holds the triple constant at that temperature.",
   },

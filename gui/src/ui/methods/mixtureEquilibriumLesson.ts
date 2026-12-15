@@ -103,15 +103,15 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "admits two writings.  In the gamma-phi route the fugacity is referred to the pure liquid at the same "
       + "temperature: \\(f_i^{\\mathrm{L}} = x_i\\,\\gamma_i\\,f_i^{0}\\), where \\(\\gamma_i\\) is the activity "
       + "coefficient, a function of \\(T\\) and \\(\\mathbf{x}\\) that measures the departure from the ideal "
-      + "solution, and \\(f_i^{0}\\) is the fugacity of the pure liquid.  That reference is the saturated "
-      + "liquid, whose fugacity equals that of its saturated vapour, \\(P_i^{\\mathrm{sat}}\\varphi_i^{\\mathrm{sat}}\\), "
+      + "solution, and \\(f_i^{0}\\) is the fugacity of the pure liquid.  That reference is the {@saturation|saturated "
+      + "liquid}, whose fugacity equals that of its saturated vapour, \\(P_i^{\\mathrm{sat}}\\varphi_i^{\\mathrm{sat}}\\), "
       + "taken from the saturation pressure to the pressure of the system by the Poynting factor.  In the "
       + "phi-phi route the liquid is described by the same equation of state as the vapour, "
       + "\\(f_i^{\\mathrm{L}} = x_i\\,\\varphi_i^{\\mathrm{L}}\\,P\\), with the liquid root of the equation, and "
       + "no activity coefficient is introduced.  The engine writes both: gamma-phi is its default for "
       + "activity models, with the saturated-vapour coefficient and the Poynting factor in the reference "
       + "whenever the vapour is not an ideal gas, and phi-phi is the choice for a mixture that an equation of "
-      + "state describes in both phases, such as a hydrocarbon mixture near its critical point, or PC-SAFT.  "
+      + "state describes in both phases, such as a hydrocarbon mixture near its {@critical-point|critical point}, or PC-SAFT.  "
       + "The equilibrium ratio \\(K_i = y_i/x_i\\) of each route follows by equating the two fugacities.",
     formula: String.raw`\text{gamma-phi:}\;\; K_i = \frac{\gamma_i\,P_i^{\mathrm{sat}}\,\varphi_i^{\mathrm{sat}}\,\exp\!\left[\dfrac{v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})}{RT}\right]}{\varphi_i^{\mathrm{V}}\,P}, \qquad \text{phi-phi:}\;\; K_i = \frac{\varphi_i^{\mathrm{L}}}{\varphi_i^{\mathrm{V}}}`,
     where: [

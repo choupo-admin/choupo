@@ -123,7 +123,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "enthalpy, composition) and extensive when it is proportional to it (mass, internal energy, "
       + "entropy).  The phase rule counts the intensive variables that may be set independently in a "
       + "system of several phases in equilibrium.  One phase of one component has two: temperature and "
-      + "pressure fix its state.  Two phases of one component have one: on the saturation line the "
+      + "pressure fix its state.  Two phases of one component have one: on the {@saturation|saturation line} the "
       + "temperature follows from the pressure, and the pair temperature and pressure no longer says how "
       + "much of the stream is vapour.  When the amount of each component is known, two independent "
       + "variables fix the whole state, the split between the phases included, but they must be a pair "
@@ -165,7 +165,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     ],
     note: "Enthalpy and entropy enter the balances as differences between states of the same matter, so "
       + "their zero does not affect a device without reaction.  The engine prices pure water from the "
-      + "IAPWS-IF97 formulation on its triple-point reference state, and a mixture on the elements.",
+      + "IAPWS-IF97 formulation on its {@triple-point|triple-point} reference state, and a mixture on the elements.",
   },
   {
     n: 5,

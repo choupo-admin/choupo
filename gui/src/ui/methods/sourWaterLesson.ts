@@ -267,7 +267,7 @@ export const SOURWATER_LIMITS: readonly LessonLimit[] = [
   {
     id: "feed-state",
     title: "Declared feed state",
-    body: "The feed stream declares a saturated liquid at 360 K and 1 atm.  The equilibrium of that composition at "
+    body: "The feed stream declares a {@saturation|saturated liquid} at 360 K and 1 atm.  The equilibrium of that composition at "
       + "those conditions is two-phase, as the case README records, so the declared state is the author's charge and "
       + "not the flash of the feed.  Deleting the declaration lets the engine resolve the feed and moves the answer.",
   },

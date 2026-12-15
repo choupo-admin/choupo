@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 142,
+      "chapterCount": 143,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -69,6 +69,12 @@
           "label": "Gibbs energy",
           "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
           "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+        },
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
         },
         {
           "tool": "rankine-cycle",
@@ -998,7 +1004,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 35,
+      "chapterCount": 36,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1035,6 +1041,12 @@
           "label": "Gibbs energy",
           "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
           "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+        },
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
         },
         {
           "tool": "rankine-cycle",
@@ -1279,13 +1291,19 @@
         "pure-fluids-cycles"
       ],
       "line": null,
-      "intro": null,
+      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 1,
+      "chapterCount": 2,
       "chapters": [
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
+        },
         {
           "tool": "rankine-cycle",
           "label": "Steam cycle",
@@ -1293,13 +1311,7 @@
           "href": "/app/?workspace=methods&tool=rankine-cycle"
         }
       ],
-      "toWrite": [
-        {
-          "id": "pure-fluid-states",
-          "title": "Entry: the P-v-T surface, saturation, quality",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4440,7 +4452,7 @@
     {
       "id": "rankine-cycle",
       "home": "pure-fluids-cycles",
-      "family": null,
+      "family": "pure-fluids-cycles",
       "referencedFrom": []
     },
     {
@@ -4608,6 +4620,12 @@
       "id": "gibbs-chemical-potential",
       "home": "thermodynamics",
       "family": "thermodynamics",
+      "referencedFrom": []
+    },
+    {
+      "id": "pure-fluid-states",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
       "referencedFrom": []
     },
     {

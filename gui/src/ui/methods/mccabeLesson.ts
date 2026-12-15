@@ -116,7 +116,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "same on every stage of a section: \\(L\\) and \\(V\\) above the feed, \\(\\bar L\\) and "
       + "\\(\\bar V\\) below it.  It follows from the energy balance of a stage when the two "
       + "components have equal molar latent heats, the sensible-heat changes and the heat of "
-      + "mixing are negligible beside the latent heat, and the column is adiabatic: each mole of "
+      + "mixing are negligible beside the {@latent-heat|latent heat}, and the column is adiabatic: each mole of "
       + "vapour condensed on a stage then vaporises one mole of liquid.  With it the energy "
       + "balances leave the calculation and each section is described by one material balance, "
       + "a straight line in the \\(x\\)-\\(y\\) plane.",
@@ -195,10 +195,10 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     n: 4,
     title: "q-line and feed condition",
     body: "The thermal condition of the feed is the number \\(q\\): the heat required to bring "
-      + "one mole of feed to saturated vapour, divided by the molar heat of vaporisation.  A "
+      + "one mole of feed to {@saturation|saturated vapour}, divided by the molar heat of vaporisation.  A "
       + "saturated liquid has \\(q = 1\\), a saturated vapour \\(q = 0\\), a partly vaporised "
-      + "feed a value between the two equal to its liquid fraction, a subcooled liquid "
-      + "\\(q > 1\\) and a superheated vapour \\(q < 0\\).  The feed adds \\(qF\\) to the liquid "
+      + "feed a value between the two equal to its liquid fraction, a {@subcooling|subcooled} liquid "
+      + "\\(q > 1\\) and a {@superheat|superheated} vapour \\(q < 0\\).  The feed adds \\(qF\\) to the liquid "
       + "flow and \\((1-q)F\\) to the vapour flow; a subcooled feed also condenses vapour on "
       + "the feed stage and a superheated one evaporates liquid there.  The two operating lines "
       + "intersect on the q-line, which passes through \\((z_F, z_F)\\) with slope "

@@ -32,6 +32,7 @@ import {
 import { applyScalarOverride } from "../src/case/methodRun.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import {
   ENGINE_CHECK, FLASH_CSV, FLASH_LIMITS, FLASH_OPENING, FLASH_QUIZ, FLASH_STEPS, FLASH_WITNESS,
 } from "../src/ui/methods/FlashOperatingLineTool.js";
@@ -199,7 +200,7 @@ describe("the lesson and its placement", () => {
   });
 
   it("states each relation as the engine evaluates it, with its file", () => {
-    const text = (n: number): string => FLASH_STEPS.find((s) => s.n === n)!.body;
+    const text = (n: number): string => stripConceptMarks(FLASH_STEPS.find((s) => s.n === n)!.body);
     expect(text(1)).toContain("propertyScan1D");
     expect(text(1)).toContain("The pressure control re-runs the engine");
     for (const w of ["ThermoPackage::K", "Raoult", "liquidReferenceFugacity"]) expect(text(4)).toContain(w);

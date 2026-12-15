@@ -261,7 +261,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         unit: "–" },
       { sym: "A_\\mathrm{wet}", means: "the wetted surface the fire can "
         + "reach", unit: "m2" },
-      { sym: "\\lambda", means: "the latent heat of the liquid at the "
+      { sym: "\\lambda", means: "the {@latent-heat|latent heat} of the liquid at the "
         + "relieving temperature", unit: "J/kg" },
     ],
     note: "The latent heat of Example 3 is the engine's: the acetone "
@@ -788,7 +788,7 @@ export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
     title: "Ratio of specific heats",
     body: "The gas equation is derived for an ideal gas with Z as a "
       + "correction, and the engine's k is Cp_ig/(Cp_ig - R).  Near the "
-      + "critical point the real isentropic exponent departs from it and the "
+      + "{@critical-point|critical point} the real isentropic exponent departs from it and the "
       + "simple equation is no longer adequate; the chapter's arithmetic does not detect "
       + "that." },
   { id: "two-phase",

@@ -237,8 +237,8 @@ d_i &= F z_i\,\frac{d_i/b_i}{1 + d_i/b_i} &\qquad b_i &= F z_i - d_i
       + "residual of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
       + "v_\\mathrm{f}\\), with the vapour fraction of the feed resolved by a flash at the "
       + "feed's declared temperature and pressure unless the feed stream carries one; \\(q\\) "
-      + "therefore lies between 0 and 1, and a subcooled feed is treated as \\(q = 1\\), a "
-      + "superheated one as \\(q = 0\\).  The distillate composition in the second equation is "
+      + "therefore lies between 0 and 1, and a {@subcooling|subcooled} feed is treated as \\(q = 1\\), a "
+      + "{@superheat|superheated} one as \\(q = 0\\).  The distillate composition in the second equation is "
       + "that of the Fenske distribution.  A negative sum is published as "
       + "\\(R_\\mathrm{min} = 0\\).",
     formula: String.raw`\begin{aligned}
@@ -250,7 +250,7 @@ q &= 1 - v_\mathrm{f}
       { sym: "\\theta", means: "root of the first Underwood equation between the volatilities "
         + "of the two keys", unit: "dimensionless" },
       { sym: "q", means: "liquid fraction of the feed as the engine takes it; in a handbook, "
-        + "the heat to vaporise one mole of feed divided by the molar heat of vaporisation, "
+        + "the heat to vaporise one mole of feed divided by the molar {@latent-heat|heat of vaporisation}, "
         + "which exceeds 1 for a subcooled feed and is negative for a superheated one",
         unit: "dimensionless" },
       { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "dimensionless" },
@@ -337,7 +337,7 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
     title: "Product temperatures and duties",
     body: "The shortcut relations give flows and compositions only.  To close the energy "
       + "balance the engine places each product at its own bubble point at the column "
-      + "pressure, as saturated liquid: a total condenser and a partial reboiler.  The "
+      + "pressure, as {@saturation|saturated liquid}: a total condenser and a partial reboiler.  The "
       + "condenser duty is the heat of condensation of the overhead vapour, \\((R + 1) D\\), "
       + "at the distillate composition and bubble point; the reboiler duty is the remainder "
       + "of the enthalpy balance over the column, with the feed at its declared state.  "

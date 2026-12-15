@@ -101,7 +101,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Vapour fraction",
     body: "The vapour fraction \\(\\psi = V/F\\) lies between 0, the feed at its bubble point, and 1, the "
-      + "feed at its dew point.  Solving the component balance for \\(\\psi\\) gives the lever rule: the "
+      + "feed at its dew point.  Solving the component balance for \\(\\psi\\) gives the {@lever-rule|lever rule}: the "
       + "feed point divides the segment between the liquid and vapour compositions in the ratio of the two "
       + "products.  On the diagram the two arms are \\(z - x\\) and \\(y - z\\), read on either axis.  The "
       + "relation is the material balance alone and holds for any model of the equilibrium.  The engine "
@@ -163,9 +163,9 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "monotonically in \\(\\psi\\), so a root in \\([0, 1]\\) is unique.  The engine's isothermal flash "
       + "(src/unitOperations/flash/IsothermalFlash.cpp) evaluates it in this order.  It computes the "
       + "K-values at the current compositions.  It tests the phase: \\(g(0) = \\sum_i z_i (K_i - 1) \\le 0\\) "
-      + "is a liquid at or below its bubble point (regime subcooled liquid, \\(\\psi = 0\\)); otherwise "
+      + "is a liquid at or below its bubble point (regime {@subcooling|subcooled} liquid, \\(\\psi = 0\\)); otherwise "
       + "\\(g(1) = \\sum_i z_i (K_i - 1)/K_i \\ge 0\\) is a vapour at or above its dew point (regime "
-      + "superheated vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by {@newton-method|Newton's "
+      + "{@superheat|superheated} vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by {@newton-method|Newton's "
       + "method} bracketed in \\([0, 1]\\), starting at 0.5, to \\(|g| < 10^{-8}\\) in at most 50 "
       + "iterations.  Where the Newton step \\(|g/g'|\\) at the accepted root exceeds \\(10^{-10}\\), the "
       + "function is nearly flat and the residual alone leaves \\(\\psi\\) loose; the engine then locates "

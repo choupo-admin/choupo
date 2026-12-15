@@ -104,7 +104,7 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       + "\\(\\Delta_r H^\\circ(T_0)\\) and the reaction heat capacity.  Holding \\(\\Delta_r c_p^\\circ\\) "
       + "constant gives a straight line in T; the heat capacities themselves depend on temperature, so the line "
       + "is an approximation whose error grows with the distance from \\(T_0\\).  The relation holds along one "
-      + "phase of every species.  A species that changes phase between \\(T_0\\) and T adds its latent heat "
+      + "phase of every species.  A species that changes phase between \\(T_0\\) and T adds its {@latent-heat|latent heat} "
       + "at the transition, which the integral does not contain.",
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ
 \qquad

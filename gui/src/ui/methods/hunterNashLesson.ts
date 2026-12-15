@@ -92,8 +92,8 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
         + "proportional to", unit: "a length on the triangle" },
     ],
     note: "The extractor of the engine takes exactly two inlets, the feed and then the solvent "
-      + "(src/unitOperations/separation/Extractor.cpp).  The page locates M twice: by the lever "
-      + "rule from the two inlet flows and compositions, and as the crossing of the line FS with "
+      + "(src/unitOperations/separation/Extractor.cpp).  The page locates M twice: by the {@lever-rule|lever "
+      + "rule} from the two inlet flows and compositions, and as the crossing of the line FS with "
       + "the line that joins the two products.  The two agree to the overall balance of the run.",
   },
   {
@@ -147,7 +147,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "curve allows, and near the plait point the two liquids differ too little to be separated "
       + "by settling.",
     note: "The engine locates no plait point: the scan classifies grid nodes and the flash solves "
-      + "tie lines, and neither solves the critical-point conditions.  Close to it the Newton "
+      + "tie lines, and neither solves the {@critical-point|critical-point} conditions.  Close to it the Newton "
       + "iteration of the flash returns the trivial root, which the engine recognises by a "
       + "composition difference below 1e-6 between the two liquids and discards "
       + "(LiquidLiquidSplit.H).  The page reports the shortest tie line the scan published, which "

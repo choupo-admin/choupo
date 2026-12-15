@@ -34,3 +34,11 @@ chromatography	henry-law	other-sense	the Henry constant of an adsorption isother
 thermodynamic-system	degrees-of-freedom	other-sense	the degrees of freedom of the Gibbs phase rule (intensive variables of a system at equilibrium), not the count of specifications of a process unit; it links to phase-rule when C747 gives that concept a home
 fast-and-slow	steady-state	other-sense	the quasi-steady state of a fast intermediate (Bodenstein, Segel and Slemrod): a reduced-model assumption, not the steady state of a process boundary
 element-potential	gibbs-duhem	other-sense	the parenthesis cites the partial molar definition of mu_i (the derivative of G with respect to n_i), not the Gibbs-Duhem relation between the potentials
+two-roots	superheat	other-sense	a superheated LIQUID is the metastable liquid root above its saturation temperature, not a vapour above it
+two-roots	subcooling	other-sense	a subcooled VAPOUR is the metastable vapour root below its saturation temperature, not a liquid below it
+sle-pair	subcooling	other-sense	the subcooled liquid is the hypothetical liquid below the melting point of a crystal, not a liquid below its boiling temperature
+sle-pair	saturation	other-sense	the saturated liquid is a liquid saturated with a dissolved solid (the solubility), not a liquid at its bubble point
+psychro	subcooling	other-sense	the subcooled liquid is water below its freezing point in a dew-point convention, not a liquid below its boiling temperature
+psychro	saturation	other-sense	the saturation curve is the humidity of air saturated with vapour, the line of 100 % relative humidity of the chart
+merkel	saturation	other-sense	the saturation curve is the enthalpy of air saturated with vapour at the water temperature, not the line of liquid and vapour of one substance
+which-towel-dries-first	critical-point	other-sense	the critical point of a drying curve is the critical moisture content, not the end of the saturation line
