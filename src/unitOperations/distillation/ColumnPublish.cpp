@@ -31,6 +31,7 @@ License
 //  below is the old text with the stage vapour read from `stageVapours`.
 
 #include "unitOperations/distillation/ColumnPublish.H"
+#include "unitOperations/distillation/ColumnTrayEfficiency.H"
 #include "unitOperations/distillation/DistillationColumn.H"
 #include "unitOperations/distillation/ColumnInternal.H"
 #include "unitOperations/distillation/ColumnDiagnosis.H"
@@ -103,10 +104,10 @@ Vapours stageVapours(const ThermoPackage& thermo, scalar P, const sVector& T,
     //  Under a Murphree efficiency: the EFFECTIVE vapour of the trays (the same fold the
     //  Wang-Henke path publishes).  A component absent from a stage's liquid keeps its
     //  equilibrium K and y there (y ~ 0 either way).
+    //  C734 S3: the fold is the ONE tray-vapour builder's (ColumnTrayEfficiency, trayVapour).
     if (murphreeMesh)
     {
-        std::vector<sVector> yM = v.y;
-        applyMurphree(yM);
+        const std::vector<sVector> yM = columnTrayEfficiency::trayVapour(v.y, x, &applyMurphree);
         for (std::size_t j = 0; j < N; ++j)
             for (std::size_t i = 0; i < n; ++i)
                 if (x[j][i] > 1.0e-12)
@@ -985,14 +986,16 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     //  Wang-Henke path.  The reboiler is the last stage.  The non-trays drop
     //  out of the tray list on their own.
     {
-        std::vector<sVector> yAll(N, sVector(n, 0.0));
-        for (std::size_t j = 0; j < N; ++j)
-        {
-            const auto& yK = yPub[j];
-            scalar sy = 0.0;
-            for (std::size_t i = 0; i < n; ++i) { yAll[j][i] = yK[i]; sy += yAll[j][i]; }
-            if (sy > 0.0) for (auto& v : yAll[j]) v /= sy;
-        }
+        //  C734 S3: the PROPERTY vapour of the one builder (clipped at zero, renormalised), the
+        //  vector a computed efficiency's kernel and flood approach read: one Phi, one value.
+        columnTrayEfficiency::NegativeTrace negHyd;
+        const std::vector<sVector> yAll = columnTrayEfficiency::propertyVapour(yPub, &negHyd);
+        if (negHyd.stages > 0 && verbosity >= 1)
+            std::cout << "  [column] " << negHyd.stages << " stage(s) had a negative trace vapour"
+                         " (worst: " << thermo.comp(negHyd.comp).name() << ", stage "
+                      << negHyd.stage + 1 << ", " << std::scientific << std::setprecision(3)
+                      << negHyd.worst << std::defaultfloat << "); the hydraulics read it as zero"
+                         " (the MESH rows are not clipped).\n";
         std::vector<scalar> Vs = V, Ls = L;
         Vs[N-1] = 0.0;                     // the reboiler is not a tray
         //  C574: the split stages hand their two liquids to the rating pass.
