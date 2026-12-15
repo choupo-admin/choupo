@@ -583,8 +583,10 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     return s;
 }
 
-ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& thermo,
-                                  bool fullMeshWord)
+//  The ONE parse of a `reaction {}` block; `packed` selects the packed-bed grammar (C715 R1a),
+//  false is the column's, byte-for-byte as before.
+static ColumnReaction readReactionImpl(const DictPtr& dict, const ThermoPackage& thermo,
+                                       bool fullMeshWord, bool packed, const std::string& who0)
 {
     const std::size_t n = thermo.n();
     sVector nu(n, 0.0);
@@ -602,10 +604,55 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
     scalar kfA = 0.0, kfEa = 0.0, krA = 0.0, krEa = 0.0, mCatPerStage = 0.0;
     sVector Kads(n, 0.0);                           // adsorption equilibrium constants
     sVector order(n, 0.0);                          // FORWARD order (kinetic mode only)
-    const bool reactive = dict->found("reaction"); if (reactive) announceDeclaredHeatDivergence(*dict->subDict("reaction"), "DistillationColumn '" + dict->name() + "'");
+    const bool reactive = dict->found("reaction"); if (reactive) announceDeclaredHeatDivergence(*dict->subDict("reaction"), packed ? who0 : "DistillationColumn '" + dict->name() + "'");
+    ReactionLocus locus = ReactionLocus::none;
+    scalar bedCatalystMass = 0.0;
     if (reactive)
     {
         auto rx = dict->subDict("reaction");
+        if (packed)
+        {
+            if (!rx->found("locus"))
+                throw std::runtime_error(who0 + ": a packed-bed reaction declares WHERE it acts:"
+                    " `locus bulk;` (the liquid between the film and the bulk), `locus catalyst;`"
+                    " (a solid, with the bed's `catalyst { mass <kg>; }`) or `locus film;`."
+                    "  There is no default.");
+            //  ONE locus per reaction record (C715 7b.3): a list, or a second key, is two bookkeepings.
+            bool locusIsList = false;
+            try { rx->lookupWordList("locus"); locusIsList = true; } catch (const std::exception&) {}
+            if (rx->found("loci") || locusIsList)
+                throw std::runtime_error(who0 + ": a reaction record has ONE `locus` (bulk, catalyst"
+                    " or film); a reaction acting in two places is two records, each with its own"
+                    " law, never an excess-over-bulk form.");
+            const std::string lw = rx->lookupWord("locus");
+            if (lw == "bulk") locus = ReactionLocus::bulk;
+            else if (lw == "catalyst") locus = ReactionLocus::catalyst;
+            else if (lw == "film") locus = ReactionLocus::film;
+            else
+                throw std::runtime_error(who0 + ": " + registryRefusal::message("reaction locus",
+                    lw, {"bulk", "catalyst", "film"}, "Accepted"));
+            if (rx->found("kinetics") && rx->found("equilibrium"))
+                throw std::runtime_error(who0 + ": the reaction declares BOTH `kinetics` (a rate)"
+                    " and `equilibrium` (K_a): one transformation has one law.  Keep the rate"
+                    " or the equilibrium, not both (one locus and one law per reaction record).");
+            if (rx->found("kinetics") && rx->subDict("kinetics")->found("catalystMass"))
+                throw std::runtime_error(who0 + ": `kinetics.catalystMass` is the column's key;"
+                    " a packed bed carries its catalyst once, in the bed-level"
+                    " `catalyst { mass <kg>; }`.");
+            if (locus == ReactionLocus::catalyst)
+            {
+                if (!dict->found("catalyst"))
+                    throw std::runtime_error(who0 + ": `locus catalyst;` needs the bed's"
+                        " `catalyst { mass <kg>; }` block (beside `reaction`); none is assumed.");
+                bedCatalystMass = dict->subDict("catalyst")->lookupScalar("mass", Dims::mass);
+                if (!(bedCatalystMass > 0.0))
+                    throw std::runtime_error(who0 + ": `catalyst.mass` must be > 0 kg.");
+            }
+            else if (dict->found("catalyst"))
+                throw std::runtime_error(who0 + ": a bed-level `catalyst {}` block belongs to"
+                    " `locus catalyst;`; this reaction acts in the " + lw
+                    + ", so the block would be dead input.");
+        }
         for (const auto& s : rx->lookupDictList("stoichiometry"))
             nu[thermo.indexOf(s->lookupWord("component"))] = s->lookupScalar("nu");
         scalar sumNu = 0.0; for (auto v : nu) sumNu += v;
@@ -618,12 +665,18 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
                 " (-Sum nu xi) and its energy rows price the heat of reaction"
                 " on the elements datum.  Sum nu = 0 reactions (esterification)"
                 " run under either model.");
+        if (!packed)
         for (auto v : rx->lookupList("reactiveStages"))
             rxStages.push_back(static_cast<std::size_t>(v) - 1);
         if (rx->found("kinetics"))                 // KINETIC (rate-limited) reactive distillation
         {
             kinetic = true;
             auto kin = rx->subDict("kinetics");
+            if (packed && locus != ReactionLocus::catalyst && (kin->found("forward")
+                || (kin->found("model") && kin->lookupWord("model") != "expression")))
+                throw std::runtime_error(who0 + ": the native kinetics words are per catalyst mass;"
+                    " a `locus " + rx->lookupWord("locus") + ";` reaction writes `kinetics { model"
+                    " expression; basis reactorVolume; ... }`.");
             //  A declared word the site dispatches on refuses a word it does
             //  not know (the 2026-09-07 rule): this was `== "adsorption"` with
             //  every other word -- a typo included -- silently running the
@@ -642,8 +695,8 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
                 //  The law is read by the reaction FACTORY from a copy of the
                 //  block that holds only what the law reads: `model` and
                 //  `catalystMass` are the COLUMN's keys.
-                const std::string who = "DistillationColumn '" + dict->name()
-                    + "' (kinetics model expression)";
+                const std::string who = packed ? who0 + " (kinetics model expression)"
+                    : "DistillationColumn '" + dict->name() + "' (kinetics model expression)";
                 if (kin->found("forward") || kin->found("reverse") || kin->found("adsorption"))
                     throw std::runtime_error(who + ": `forward`, `reverse` and"
                         " `adsorption` belong to the native kinetics words; an"
@@ -665,6 +718,21 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
                 for (const auto& key : kin->keys())
                     if (key != "model" && key != "catalystMass")
                         kin->noteForeignBlock(key);
+                if (packed)
+                {
+                    const std::string want = (locus == ReactionLocus::catalyst)
+                        ? "catalystMass" : "reactorVolume";
+                    if (exprLaw->declaredBasis() != want)
+                        throw std::runtime_error(who + ": `locus " + rx->lookupWord("locus")
+                            + ";` needs a law with `basis " + want + ";` (got `basis "
+                            + exprLaw->declaredBasis() + ";`)"
+                            + (locus == ReactionLocus::catalyst
+                               ? ": a rate per reactor volume has no catalyst mass to multiply;"
+                                 " declare the volume law with `locus bulk;`."
+                               : ": a rate per catalyst mass acts on the bed's catalyst, which is"
+                                 " `locus catalyst;`."));
+                }
+                else
                 if (exprLaw->declaredBasis() != "catalystMass")
                     throw std::runtime_error(who + ": the column's kinetic stage"
                         " carries a CATALYST MASS (`catalystMass` on the"
@@ -727,8 +795,11 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
                             " (an explicit `K 0;` is honoured as a claim).");
             }
             }   // native words
+            if (!packed)
+            {
             const scalar mCatTot = kin->lookupScalar("catalystMass", Dims::mass);   // kg total
             mCatPerStage = (!rxStages.empty()) ? mCatTot * 1000.0 / rxStages.size() : 0.0;  // g/stage
+            }
         }
         else                                       // EQUILIBRIUM reactive distillation
         {
@@ -810,7 +881,20 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
     r.exprLaw = std::move(exprLaw);
     r.kfA = kfA;  r.kfEa = kfEa;  r.krA = krA;  r.krEa = krEa;  r.mCatPerStage = mCatPerStage;
     r.Kads = Kads;  r.order = order;
+    r.locus = locus;  r.bedCatalystMass = bedCatalystMass;
     return r;
+}
+
+ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& thermo,
+                                  bool fullMeshWord)
+{
+    return readReactionImpl(dict, thermo, fullMeshWord, false, "");
+}
+
+ColumnReaction readPackedReaction(const DictPtr& dict, const ThermoPackage& thermo,
+                                  const std::string& who)
+{
+    return readReactionImpl(dict, thermo, true, true, who);
 }
 
 void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,
