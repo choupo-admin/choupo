@@ -41,7 +41,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
-SCAN_ROOTS = ("src/thermo/activityCoefficient", "test/nrtl_derivatives_check.cpp")
+SCAN_ROOTS = ("src/thermo/activityCoefficient", "test/nrtl_derivatives_check.cpp",
+              "src/thermo/electrolyte/ENRTLMixedAqueous.H", "src/thermo/electrolyte/ENRTLMixedAqueous.cpp",
+              "test/enrtl_mixed_aqueous_check.cpp", "test/scratch/enrtl_eq9.py")
 SYSTEMS = [
     ("binary", ["ethanol", "water"]),
     ("ternary", ["ethanol", "benzene", "water"]),
@@ -89,6 +91,30 @@ def main():
                 failures.append(f"{label}: " + "; ".join(bad))
             lines.append(f"{label}: dx {vals['dx_rel']:.1e}, dT {vals['dT_rel']:.1e}, "
                          f"Gibbs-Duhem {vals['gibbsDuhem']:.1e}")
+        # ARM enrtl-mixed-aqueous (C715 E4-0c).
+        exe2, states = work / "enrtlmixed", work / "states.json"
+        r = subprocess.run([cxx, "-std=c++17", "-O1", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
+                            "-I", str(root / "src"), "-I", str(root),
+                            str(root / "test/enrtl_mixed_aqueous_check.cpp"), "-L", str(lib.parent), "-lchoupo",
+                            "-Wl,-rpath," + str(lib.parent), "-o", str(exe2)],
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            failures.append("enrtl-mixed-aqueous: test/enrtl_mixed_aqueous_check.cpp did not compile: "
+                            + r.stderr[-800:])
+        else:
+            r = subprocess.run([str(exe2), str(states)], capture_output=True, text=True, timeout=300,
+                               cwd=str(root))
+            bad = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
+            if r.returncode != 0 or bad or "PASS: 0 failure(s)" not in r.stdout:
+                failures.append("enrtl-mixed-aqueous: " + ("; ".join(bad) or (r.stdout + r.stderr)[-400:]))
+            r2 = subprocess.run([sys.executable, str(root / "test/scratch/enrtl_eq9.py"), str(states)],
+                                capture_output=True, text=True, timeout=300, cwd=str(root))
+            if r2.returncode != 0:
+                failures.append("enrtl-mixed-aqueous: numpy eq 9 oracle: " + (r2.stdout + r2.stderr)[-400:])
+            m = re.search(r"worst ([0-9.eE+-]+)", r2.stdout)
+            lines.append("eNRTL Austgen kernel: "
+                         + str(sum(ln.startswith("PASS ") for ln in r.stdout.splitlines()))
+                         + " checks, numpy served " + (m.group(1) if m else "?"))
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_activity_derivatives", failures,
