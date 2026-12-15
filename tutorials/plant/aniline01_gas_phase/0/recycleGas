@@ -1,19 +1,15 @@
-/*--------------------------------*- Choupo -*--------------------------------*\
-|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
-|     \\\|///  O perations    |  Website:  https://choupo.org                 |
-|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
-|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
-|        |     O ptimization  |                                               |
-\*-----------------------------------------------------------------------------*/
-/*  TEAR GUESS (the solver overwrites it): recycle hydrogen with the water and aniline vapour of the 40 C separator. */
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI.
+     componentMolarFlows is the OVERALL material (all phases); a phases{} block, when present,
+     is a decomposition that sums back to it exactly. ---*/
 
 componentMolarFlows
 {
-    H2       15695 kmol/h;
-    water    400 kmol/h;
-    aniline  6 kmol/h;
+    nitrobenzene    0.0001172021935 kmol/h;
+    H2    15678.8309 kmol/h;
+    aniline    14.73285325 kmol/h;
+    water    488.9384191 kmol/h;
 }
-T               330 K;
-P               300 kPa;
-vf              1;
+
+T               317.2701872 K;
+P               300159.8549 Pa;
+phase           gas;

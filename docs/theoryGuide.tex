@@ -14040,6 +14040,97 @@ $T$; $\pm16\,\%$ against the paper's own points).  A \texttt{choupoProps}
 run now arms the Henry registry before building its package, which it did
 not before (a mixed-solvent case there was refused for a missing record).
 
+\subsection{The gas-phase aniline plant: a hydrogen loop and two columns}\label{sec:aniline-hydrogenation}
+
+\texttt{tutorials/plant/aniline01\_gas\_phase} assembles five cases
+into the vapour-phase route of Ullmann's encyclopedia~\cite{Kahl2011}
+(p.~468--470, Fig.~3).  Nitrobenzene (NB) is sprayed into a hydrogen recycle
+(H$_2$:NB about 120 at the bed inlet, the low end of the printed 120--200), and
+the mixture is heated to 300\,$^\circ$C and passed at 3\,bar through an adiabatic
+Pd/alumina bed.  The effluent raises steam down to 160\,$^\circ$C, is cooled to
+40\,$^\circ$C and is split under pressure into recycle gas (0.1\,\% purged),
+crude aniline and crude waste water.  The crude aniline is degassed at 1\,atm,
+dewatered in a column whose overhead decanter draws the water layer, and
+finished at 0.4\,bar.
+
+\paragraph{Reaction and its heat.}
+\begin{equation}
+\mathrm{C_6H_5NO_2 + 3\,H_2 \longrightarrow C_6H_5NH_2 + 2\,H_2O}
+\qquad (\mathrm{C}\ 6{=}6,\ \mathrm{H}\ 11{=}11,\ \mathrm{N}\ 1{=}1,\ \mathrm{O}\ 2{=}2).
+\end{equation}
+From the records' ideal-gas formation enthalpies,
+$\Delta_r H^\circ(298\,\mathrm{K, ideal\ gas}) = 2(-241.826) + 87.1 - 67.5
+= -464.05$~kJ\,mol$^{-1}$.  With the two waters condensed (latent heat of water
+44.0~kJ\,mol$^{-1}$ at 298\,K) the value is $-552.1$~kJ\,mol$^{-1}$.  Ullmann
+prints $-544$~kJ\,mol$^{-1}$ ``at 200\,$^\circ$C'' without naming the phase of
+the water.  Its number lies near the condensed-water value, and the engine's
+balance uses the phase each stream is in.  The bed is adiabatic: the energy
+released raises the gas from 573.15 to 695.30\,K, below the printed 460\,$^\circ$C
+ceiling.
+
+\paragraph{Rate law and the pellet factor.}
+The law is that of Amon et al.~\cite{Amon1999} and Klemm et
+al.~\cite{Klemm2001}, written in the case's \texttt{constant/reactions}:
+\begin{equation}
+r = \eta\,\frac{k\,p_{\mathrm{NB}}\,p_{\mathrm{H_2}}^{1/2}}
+{\left(1 + K_{\mathrm{NB}}\,p_{\mathrm{NB}} + K_{\mathrm{H_2}}\,p_{\mathrm{H_2}}^{1/2}\right)^2},
+\qquad k = 1.86\times10^{-4}\,e^{-10\,000/RT}\ \mathrm{kmol\,kg^{-1}s^{-1}kPa^{-1.5}},
+\end{equation}
+with $K_{\mathrm{NB}} = 1.51\times10^{-2}$~kPa$^{-1}$ and
+$K_{\mathrm{H_2}} = 0.14$~kPa$^{-1/2}$.  The printed $k$ is read as the
+LUMPED constant $k\,K_{\mathrm{NB}}\,K_{\mathrm{H_2}}$.  Taken literally, with
+$K_{\mathrm{NB}}K_{\mathrm{H_2}}$ in the numerator, the law under-predicts the
+paper's Figs.~7--8 by a factor of 270--500.  The lumped reading reproduces them
+with no rescale (\texttt{anilineRate01\_amon\_klemm}).  The intrinsic law is for a
+ground wall-coated catalyst at 1\,atm and 548--698\,K.  Its use at 3\,bar is an
+announced extrapolation.  The 5\,mm sphere is a first-order effectiveness factor
+evaluated in the law's own definitions, $\eta = \phi^{-1}(\coth 3\phi -
+1/(3\phi))$ with $\phi = (R_p/3)\sqrt{k_v/D_{\mathrm{eff}}}$.  Here $k_v$ is
+the pseudo-first-order constant at the local $T$ and $p_{\mathrm{H_2}}$, and
+$D_{\mathrm{eff}}$ is the bench value of \texttt{anilinePellet01\_effectiveness}
+scaled as $T^{1.75}$.  The porosity, tortuosity, particle density and uniform
+Pd activity are declared choices, not printed by any paper; $\eta \approx 0.18$
+at the inlet.  The engine applies no factor of its own, and the run announces
+this.
+
+\paragraph{The separation and the mixed-solvent Henry group.}
+One package serves the whole plant: aniline + water on UNIQUAC (two liquids),
+the pair fitted by the engine to the evaluated mutual solubilities of
+G\'oral et al.~\cite{Goral2012} (\texttt{aniline01\_water\_lle},
+fit-consistency only).  Hydrogen is a mixed-solvent Henry solute over aniline,
+water and nitrobenzene (Section~\ref{sec:henry-mixed}).  Its records H$_2$--aniline
+and H$_2$--nitrobenzene come from Srebniak et al.~\cite{Srebniak2017}, and
+H$_2$--water from the Sander compilation.  This is what puts the dissolved hydrogen
+where it goes: 0.045~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
+the degasser vents 0.032.  The rest (0.014) rides the dewatering column overhead
+and leaves in the decanter's water draw, since the decanter has no vent.  The
+separator is a VL drum and an LL boot at the same $T$ and $P$.  The one-step
+VLLE flash on a 95\,\% hydrogen feed did not verify, and the run announces it.
+The dewatering column's draw is set by the water balance.  The finishing
+column, at 0.4\,bar the lowest pressure whose whole profile lies inside
+aniline's fitted Antoine window, sends the aniline overhead and the
+nitrobenzene to a 0.5~kmol\,h$^{-1}$ bottoms.
+
+\paragraph{What the plant prints, and what rests on no measurement.}
+The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 423~ppm water
+and 0.7~ppm nitrobenzene by mass, against the specification's 99.9\,\%,
+500~ppm and 2~ppm.  The run also prints the H$_2$ make-up (418.56~kmol\,h$^{-1}$),
+the aniline lost to the waste water (1.60\,\% of the make, not recovered) and
+the closures: elements exact, and energy $-0.07$~kW on 151\,836~kW exchanged.
+Several inputs are announced rather than measured:
+(i)~the nitrobenzene pairs are IDEAL (no primary pair in hand), so the 2~ppm
+comparison is not a prediction;
+(ii)~aniline's vapour pressure is CONTINUED below 420.7\,K, the foot of its
+fitted Antoine window, at every cold unit;
+(iii)~Srebniak's mixture solubilities lie below both pure-solvent constants,
+which no mixing rule reproduces;
+(iv)~the aniline--water pair has no independent anchor until Griswold et al.\
+(1940) is read;
+(v)~the feed is preheated by a utility while the effluent exports steam:
+no feed--effluent exchange is modelled yet.
+Validity: the window of each piece above; outside it the run announces the
+extrapolation.
+
 \subsection{Why the simulator uses two solver layers, not one}
 
 In code, Eq.~\eqref{eq:modified-raoult} is a strong coupling between
@@ -48582,6 +48673,26 @@ hydrogen in water at high pressures'', \emph{J.\ Am.\ Chem.\ Soc.},
 \textbf{57}(11), 2168--2171 (1935), DOI \texttt{10.1021/ja01314a036}.
 The Poynting correction of the Henry fugacity
 (Eq.~\ref{eq:henry-K-highP}).
+
+\bibitem{Kahl2011} Kahl, T., Schr\"oder, K.-W., Lawrence, F.~R., Marshall,
+W.~J., H\"oke, H., \& J\"ackh, R., Aniline, in \emph{Ullmann's Encyclopedia
+of Industrial Chemistry}, Wiley-VCH, Weinheim (2011), vol.~3, the article from p.~465.
+doi:10.1002/14356007.a02\_303.pub2
+
+\bibitem{Amon1999} Amon, B., Redlingsh\"ofer, H., Klemm, E., Dieterich, E.,
+\& Emig, G., Kinetic investigations of the deactivation by coking of a noble
+metal catalyst in the catalytic hydrogenation of nitrobenzene using a
+catalytic wall reactor, \emph{Chem.\ Eng.\ Process.}\ \textbf{38}, 395--404
+(1999). doi:10.1016/S0255-2701(99)00037-9
+
+\bibitem{Klemm2001} Klemm, E., Amon, B., Redlingsh\"ofer, H., Dieterich, E.,
+\& Emig, G., Deactivation kinetics in the hydrogenation of nitrobenzene to
+aniline on the basis of a coke formation kinetics, \emph{Chem.\ Eng.\ Sci.}\
+\textbf{56}, 1347--1353 (2001). doi:10.1016/S0009-2509(00)00357-2
+
+\bibitem{Goral2012} G\'oral, M., et al., IUPAC-NIST Solubility Data
+Series 96.  Amines with water, Part 3: non-aliphatic amines, \emph{J.\ Phys.\
+Chem.\ Ref.\ Data} \textbf{41} (2012). doi:10.1063/1.4756039
 
 \bibitem{Srebniak2017} Srebniak, A., Kraut, M., Goerke, O., \&
 Sobieszuk, P., Measurements of hydrogen solubility in

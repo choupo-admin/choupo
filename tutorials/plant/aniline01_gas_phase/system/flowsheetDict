@@ -19,7 +19,7 @@
   recycleGas --+                           (heat wire -> boiler: bfw -> steam)  |
       ^                                                                       |
       recycleComp <- recycle <- purgeSplit <- gas  (purge: named)            |
-                                         organic -> degasser -> preheatOrg -> dewater
+                                         organic -> degasser (vent) -> preheatOrg -> dewater
                         waterLayer + columnAqueous -> wasteMix -> wasteWater (named)
                          anilineDry -> letdown -> rectify -> anilineProduct / heavies
 
@@ -30,7 +30,17 @@
   least dilution, hottest bed); effluent to 160 C in the steam generator
   (140-180 C); separator at 40 C and 2.9 bar ("under pressure"); purge 0.1 %
   of the separator gas (the make-up is pure hydrogen: the purge only guards
-  against inerts and is a named loss).
+  against inerts and is a named loss); recycle compressor 600 kW at eta 0.75
+  (enough to lift the 2.9 bar separator gas over the bed's 0.106 bar, so no
+  unit downstream of the bed raises the pressure); steam raised at the 11 bar
+  MEDIUM-pressure header (steamMP: the highest catalogue level the 160 C
+  effluent outlet allows -- Ullmann says "high pressure steam", but the 41 bar
+  steamHP boils at 252 C and would cross the effluent; at 11 bar the water
+  starts boiling where the effluent is near 196 C, about 12 K above its
+  184 C), boiler feed water 3073 kmol/h at 105 C, sized so the steam leaves
+  saturated (vf 0.9997), not superheated; dewatering distillate 41.25 kmol/h
+  (the stand-alone 41.17 left 540 ppm water in the product; 41.25 gives 423).
+  The 0/ seeds of the loop are a converged loop-only run (README).
   PIECES REUSED (copied with their provenance, one number one home):
   reactor = anilineReactor01_adiabatic_pd bed120 (same law, pellet factor,
   catalyst loading, length; diameter scaled to the plant's 13.4-fold flow);
@@ -67,7 +77,7 @@ units
 
     //  STEAM GENERATOR: the effluent gives its heat to boiler feed water.  Heat is a
     //  STREAM: the duty leaves steamGen on a heat wire and enters `boiler`, whose
-    //  outlet state (steam at 4 bar) is the result.
+    //  outlet state (saturated steam at 11 bar, the steamMP header) is the result.
     { name steamGen;  type phaseChanger;  in effluent;  outputs ( effluent160 );
       operation { outletT 433.15 K; }
       energyOutputs ( { name heat;  kind heat;  expression "-Q";  unit W; } ); }
@@ -121,39 +131,42 @@ units
 
     //  Shaft work and efficiency are the hardware; the discharge pressure is a result.
     { name recycleComp;  type compressor;  in recycle;  outputs ( recycleGas );
-      operation { W_shaft 540 kW;  eta 0.75; } }
+      operation { W_shaft 600 kW;  eta 0.75; } }   // 2.90 -> 3.01 bar (result)
 
-    //  DEGASSER: the crude aniline let down to 1 atm and heated to 379 K (the
-    //  dewatering column's feed temperature, anilineDewatering01_decanter); the
-    //  hydrogen it dissolved under 2.9 bar leaves in the flash vapour, a named vent.
-    { name preheatOrg;  type phaseChanger;  in organic;  outputs ( organicHot );
-      operation { outletT 379 K;  P 1.01325 bar; } }
+    //  DEGASSER: the crude aniline let down from 2.9 bar to 1 atm at the
+    //  separator's 40 C; the hydrogen it dissolved under pressure leaves in the
+    //  flash gas, a named vent.  Cold, so the vent carries little water or
+    //  aniline (a 379 K flash vented 1.06 kmol/h, 90 % water: measured, refused).
     {
         name        degasser;
         type        isothermalFlash;
-        in          organicHot;
+        in          organic;
         outputs     ( degassedOrganic  vent );
         operation
         {
-            T          379 K;
+            T          313.15 K;
             P          1.01325 bar;
             phaseSet   VL;
         }
         compositionTol   1e-9;
         maxOuterIter     200;
     }
+    //  The degassed crude aniline brought to 379 K, the dewatering column's feed
+    //  temperature in anilineDewatering01_decanter.
+    { name preheatOrg;  type phaseChanger;  in degassedOrganic;  outputs ( organicHot );
+      operation { outletT 379 K; } }
 
     {
         name        dewater;
         type        distillationColumn;
         model       fullMESH;
-        in          degassedOrganic;
+        in          organicHot;
         outputs     ( columnAqueous  anilineDry );
         operation
         {
             nStages        12;
             feedStage      2;
-            distillateRate 41.17 kmol/h;
+            distillateRate 41.25 kmol/h;   // the stand-alone case's 41.17 + 0.08: product water 540 -> 423 ppm
             P              1.01325 bar;
             condenser
             {
@@ -198,10 +211,10 @@ units
 utilities
 (
     {
-        name     steam4bar;
-        service  steamLP;
+        name     steamMP;
+        service  steamMP;
         supply   bfw;
         return   steam;
-        note     "boiler feed water at 105 C raised to 4 bar steam by the reactor effluent (steamGen -> boiler heat wire)";
+        note     "boiler feed water at 105 C and 11 bar raised to saturated steam at 11 bar (the catalogue's medium-pressure header) by the reactor effluent (steamGen -> boiler heat wire)";
     }
 );

@@ -23707,7 +23707,7 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/plant/hda": {
    "application": "choupoSolve",

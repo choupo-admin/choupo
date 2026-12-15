@@ -2146,7 +2146,13 @@ auto_generate_raw() {
     local block kpis_sec streams_sec opres_sec valid_sec closure_sec util_sec
     block=$(printf '%s\n' "$out" | sed -n '/result-begin/,/result-end/p')
     [ -z "$block" ] && return 1
-    streams_sec=$(printf '%s\n' "$block" | sed -n '/"streams": {/,/^  },\?$/p')
+    #  The TOP-LEVEL stream table only (two-space indent).  Unanchored, the
+    #  range re-opened on every column's `columnParts.<unit>.streams` and
+    #  pinned its internal streams (overhead, condensate, reflux, boilup,
+    #  sumpLiquid) under BARE names: two columns, or a plant stream named
+    #  `condensate`, gave one name two rows and the checker read the first
+    #  (C723 A6, aniline01_gas_phase: a fresh record failed its own check).
+    streams_sec=$(printf '%s\n' "$block" | sed -n '/^  "streams": {/,/^  },\?$/p')
     kpis_sec=$(printf '%s\n'    "$block" | sed -n '/"kpis": {/,/^  },\?$/p')
     opres_sec=$(printf '%s\n'   "$block" | sed -n '/"operationResults": \[/,/^  \],\?$/p')
     valid_sec=$(printf '%s\n'   "$block" | sed -n '/"validation": \[/,/^  \],\?$/p')
