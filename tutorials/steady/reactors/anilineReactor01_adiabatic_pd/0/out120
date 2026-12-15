@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Seed of the outlet (overwritten by the run); plant inlet was: nitrobenzene 10 kmol/h, hydrogen:nitrobenzene = 120, 300 C, 300 kPa (design basis of A3b). */
+
+componentMolarFlows
+{
+    nitrobenzene 10 kmol/h;
+    H2           1200 kmol/h;
+}
+
+T               573.15 K;       // 300 C
+P               300 kPa;
