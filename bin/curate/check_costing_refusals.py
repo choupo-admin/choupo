@@ -96,7 +96,7 @@ column09 = repo / "tutorials/steady/distillation/column09_tray_hydraulics"
 def spacing_disagrees(case):
     pd = case / "system/postDict"
     t = pd.read_text()
-    t2 = re.sub(r'(designRules\s*\{\s*traySpacing\s+)[0-9.]+;', r'\g<1>0.60;', t, count=1)
+    t2 = re.sub(r'(designRules\s*\{(?:\s*//[^\n]*)*\s*traySpacing\s+)[0-9.]+;', r'\g<1>0.60;', t, count=1)
     assert t2 != t, "no designRules traySpacing line found to change"
     pd.write_text(t2)
 
