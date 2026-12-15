@@ -1310,13 +1310,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   //  C721 (2026-12-15, slice G1a; docs/design/c721-dimensionless-groups.md): the home of the
   //  dimensionless groups of transport, text and formulas only (no number of the engine yet, so
-  //  no origin is drawn).  `theory` waits for the Theory Guide subsection (slice G1b).
+  //  no origin is drawn).  `theory` is the Theory Guide subsection of slice G1b.
   {
     id: "dimensionless-groups", level: "intro", blurb: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.",
     label: "Dimensionless groups: ratios of mechanisms",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
     origins: [],
     teaches: "That a dimensionless group is the quotient of two terms of a balance, each term a mechanism: the three diffusivities of momentum, heat and mass; the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis numbers as ratios of properties; the Péclet number as convection against diffusion; the Nusselt, Sherwood and Stanton numbers as a film coefficient made dimensionless; the Chilton-Colburn analogy between heat and mass; the Biot number as the resistance inside a body against the one outside; the Damköhler number as reaction against transport; and which groups keep their home in the chapter of their equipment.",
+    theory: "sec:dimensionless-groups",
   },
   //  COMMISSIONED 2026-10-20 (DEV.md 4c C119), Vitor: the Pi theorem only
   //  reduces the number of variables, and the real gain -- few groups AND a

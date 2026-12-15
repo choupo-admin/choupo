@@ -581,6 +581,26 @@
             "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Reynolds, O. (1883). An experimental investigation of the circumstances which determine whether the motion of water shall be direct or sinuous, and of the law of resistance in parallel channels. Philosophical Transactions of the Royal Society of London 174, 935–982.",
+          "doi": "10.1098/rstl.1883.0029",
+          "note": "The experiment from which the group of inertia over viscous diffusion takes its name.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1098/rstl.1883.0029: author, title, container, volume 174, pages 935-982 and year 1883 matched; text not read",
+            "date": "2026-12-15"
+          }
+        },
+        {
+          "text": "Chilton, T. H.; Colburn, A. P. (1934). Mass Transfer (Absorption) Coefficients: Prediction from Data on Heat Transfer and Fluid Friction. Industrial & Engineering Chemistry 26(11), 1183–1187.",
+          "doi": "10.1021/ie50299a012",
+          "note": "The j-factors and the analogy between the heat and the mass form of a film correlation (step 6); not the transfer-unit paper of 1935.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a012: authors, title, container, volume 26, issue 11, pages 1183-1187 and year 1934 matched; text not read",
+            "date": "2026-12-15"
+          }
         }
       ]
     },
