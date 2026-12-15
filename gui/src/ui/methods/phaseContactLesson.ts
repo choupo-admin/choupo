@@ -230,7 +230,7 @@ export const CONTACT_LIMITS: readonly { id: string; title: string; body: string 
     title: "The equilibrium line is for ideal stages",
     body: "The engine's stage compositions are those of ideal stages, in which the two streams leaving a "
       + "stage are in equilibrium.  A real plate or a height of packing approaches this with an efficiency "
-      + "or an HETP, the subjects of the chapters Stages and Height.",
+      + "or an {@hetp|HETP}, the subjects of the chapters Stages and Height.",
   },
   {
     id: "engine-energy",

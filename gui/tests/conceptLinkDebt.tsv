@@ -41,3 +41,4 @@ psychro	subcooling	other-sense	the subcooled liquid is water below its freezing 
 psychro	saturation	other-sense	the saturation curve is the humidity of air saturated with vapour, the line of 100 % relative humidity of the chart
 merkel	saturation	other-sense	the saturation curve is the enthalpy of air saturated with vapour at the water temperature, not the line of liquid and vapour of one substance
 which-towel-dries-first	critical-point	other-sense	the critical point of a drying curve is the critical moisture content, not the end of the saturation line
+chromatography	hetp	other-sense	the plate height of a chromatographic column (van Deemter, from the peak moments), not the height of packing equivalent to one equilibrium stage

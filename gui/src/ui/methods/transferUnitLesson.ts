@@ -273,8 +273,9 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
   {
     n: 6,
     title: "HETP and its relation to the height of a transfer unit",
-    body: "The height equivalent to a theoretical plate, HETP, is the packed height "
-      + "divided by the number of equilibrium stages that perform the same separation.  "
+    body: "The {@hetp|HETP}, defined in the chapter of the same name of the lesson on equilibrium or "
+      + "rate-based models, is the packed height divided by the number of equilibrium stages.  "
+      + "Here it is derived from the transfer unit.  "
       + "For two straight lines the Kremser stage count and Colburn's \\(N_{OG}\\) carry "
       + "the same logarithm, so their ratio depends on \\(\\lambda\\) alone and "
       + "\\(\\mathrm{HETP} = H_{OG}\\ln\\lambda/(\\lambda - 1)\\).  At \\(\\lambda = 1\\) the two "

@@ -286,7 +286,7 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       + "capacity relation. Trays hold the liquid on a plate and pass the vapour through it; "
       + "a stage is then a tray corrected by an efficiency. Packing spreads the liquid over "
       + "a surface; a stage is then a height of packing, the height equivalent to a "
-      + "theoretical plate (HETP). Handbooks give trays to large diameters, high liquid "
+      + "theoretical plate ({@hetp|HETP}). Handbooks give trays to large diameters, high liquid "
       + "rates, fouling services and columns with side draws, and packing to small "
       + "diameters, vacuum service (its pressure drop per stage is lower) and corrosive "
       + "or foaming systems. The engine's rating and design of hydraulics covers sieve "
@@ -605,7 +605,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
       + "area, downcomer area, the flooding fraction) the case declares, so the "
       + "diameter and the five costs are those of trays. A packed column replaces "
       + "stages by a height of packing through the height equivalent to a "
-      + "theoretical plate (HETP); the engine holds packings for its rate-based column, "
+      + "theoretical plate ({@hetp|HETP}); the engine holds packings for its rate-based column, "
       + "and the costs of this chapter are those of trays alone.",
   },
   {

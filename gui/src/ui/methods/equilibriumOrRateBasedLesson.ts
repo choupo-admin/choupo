@@ -223,7 +223,11 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "HETP of a packed bed",
-    body: "Definition. The height equivalent to a theoretical plate is the packed height "
+    defines: [
+      { id: "hetp", name: "HETP (height equivalent to a theoretical plate)",
+        terms: ["HETP", "height equivalent to a theoretical plate"] },
+    ],
+    body: "Definition. The HETP, the height equivalent to a theoretical plate, is the packed height "
       + "divided by the number of equilibrium stages that give the same separation. It "
       + "is the packed-bed counterpart of the overall efficiency, and like it a property "
       + "of the packing, the system and the flows together. For a straight equilibrium "
@@ -241,7 +245,17 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "volatilities at the two ends. The packing model of the transfer-unit bed "
       + "(PackingDelft.cpp) also evaluates the first relation at each point of the bed "
       + "from its own film heights, taking the factor as exactly 1 where "
-      + "\\(|\\lambda - 1| < 10^{-9}\\).",
+      + "\\(|\\lambda - 1| < 10^{-9}\\).  "
+      + "When the packed height is N_t times the HETP. The product holds for one section of the "
+      + "column at a time, with one \\(\\lambda\\): the rectifying and the stripping section each "
+      + "need their own HETP, because \\(\\lambda = mV/L\\) differs between them. The HETP equals "
+      + "\\(H_{OG}\\) only at \\(\\lambda = 1\\), and it is not a constant of the packing: it moves "
+      + "with \\(\\lambda\\), with the load and with the system. A catalogue value is measured for a "
+      + "test system, usually at total reflux, so using it for another system is an assumption. "
+      + "Distributors, redistributors, the bottom sump and the disengagement space add height "
+      + "that N_t times the HETP does not contain. Where the equilibrium line is curved, or the "
+      + "liquid reacts (reactive absorption), a theoretical stage has no clean meaning, and the "
+      + "rate-based model of the next step (RateBasedSegment.cpp), with its transfer units, is the route.",
     formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1} \\ H_{OG} &= H_G + \lambda\,H_L \\ \mathrm{HETP} &= \frac{Z_b}{N_t}, \qquad N_t = \frac{\ln\left[\dfrac{x_T/(1 - x_T)}{x_B/(1 - x_B)}\right]}{\ln\bar{\alpha}} \end{aligned}`,
     where: [
       { sym: "\\mathrm{HETP}", means: "height equivalent to a theoretical plate", unit: "m" },
@@ -762,6 +776,22 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
     feedback: "One efficiency is applied to every component.  In mixtures of three or "
       + "more components the component efficiencies differ and vary along the column; "
       + "the published rate-based studies compute them.",
+  },
+  {
+    id: "hetp-times-stages", steps: [4],
+    q: "A catalogue gives the HETP of a packing. Can one multiply it by the number of stages of the whole column to get the packed height?",
+    options: [
+      "Yes: the HETP is a property of the packing",
+      "Only per section, with the HETP at the lambda of that section, and the heights of the distributors, the sump and the disengagement space are added",
+      "Yes, if the column runs at total reflux",
+      "No: the packed height comes only from the number of trays",
+    ],
+    correct: 1,
+    hint: "Ask what changes between the rectifying and the stripping section, and what the packing does not include.",
+    hintStep: 4,
+    feedback: "Z = N_t HETP holds for a section with one lambda. Lambda = mV/L differs between the "
+      + "sections, so each has its own HETP, and the catalogue value was measured for a test "
+      + "system. The internals that are not packing add their own height.",
   },
   {
     id: "hetp", steps: [4],

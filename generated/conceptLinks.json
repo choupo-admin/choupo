@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 95,
-  "linkCount": 736,
+  "conceptCount": 96,
+  "linkCount": 741,
   "chapterCount": 124,
   "concepts": [
     {
@@ -2598,6 +2598,37 @@
         {
           "tool": "hunter-nash",
           "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "hetp",
+      "name": "HETP (height equivalent to a theoretical plate)",
+      "terms": [
+        "HETP",
+        "height equivalent to a theoretical plate"
+      ],
+      "not": [],
+      "tool": "equilibrium-or-rate-based",
+      "toolLabel": "Equilibrium-stage and rate-based column models",
+      "key": "hetp-of-a-packed-bed",
+      "title": "HETP of a packed bed",
+      "linkedFrom": [
+        {
+          "tool": "phase-contact",
+          "marks": 1
+        },
+        {
+          "tool": "kremser",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 2
         }
       ]
     },
@@ -5745,8 +5776,8 @@
     },
     {
       "tool": "equilibrium-or-rate-based",
-      "label": "equilibrium-or-rate-based",
-      "homes": 0,
+      "label": "Equilibrium-stage and rate-based column models",
+      "homes": 1,
       "marks": [
         {
           "concept": "bubble-point",
@@ -5939,6 +5970,10 @@
         {
           "concept": "enhancement-factor",
           "in": "Variants and the chapters that treat them"
+        },
+        {
+          "concept": "hetp",
+          "in": "The equilibrium line is for ideal stages"
         }
       ]
     },
@@ -5981,6 +6016,10 @@
         {
           "concept": "partial-pressure",
           "in": "Equilibrium line: Henry's law"
+        },
+        {
+          "concept": "hetp",
+          "in": "Ideal stages"
         }
       ]
     },
@@ -6012,6 +6051,10 @@
         {
           "concept": "bubble-point",
           "in": "Film coefficients and the overall coefficient"
+        },
+        {
+          "concept": "hetp",
+          "in": "HETP and its relation to the height of a transfer unit"
         },
         {
           "concept": "fenske-equation",
@@ -6716,8 +6759,16 @@
           "in": "Column pressure and the condenser coolant"
         },
         {
+          "concept": "hetp",
+          "in": "Trays or packing"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Cost model"
+        },
+        {
+          "concept": "hetp",
+          "in": "Sieve trays"
         }
       ]
     },

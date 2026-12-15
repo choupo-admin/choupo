@@ -401,7 +401,7 @@ export const KREMSER_LIMITS: readonly { id: string; title: string; body: string 
     title: "Ideal stages",
     body: "N is a count of ideal equilibrium stages.  A real tray column needs an "
       + "efficiency; a packed column needs the count converted to a height through an HTU "
-      + "or an HETP, which depends on the packing, the flows and the system.  That "
+      + "or an {@hetp|HETP}, which depends on the packing, the flows and the system.  That "
       + "conversion is the subject of the chapter on transfer units.",
   },
 ];
