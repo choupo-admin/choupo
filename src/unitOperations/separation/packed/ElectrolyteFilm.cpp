@@ -232,7 +232,8 @@ ElectrolyteFilmSolution solveElectrolyteFilm(
                 if (sp[i] == r.name) { n.m[i] = r.molality; if (i == iGas) n.aGas = r.activity; }
         n.r.resize(steps.size());
         for (std::size_t k = 0; k < steps.size(); ++k)
-            n.r[k] = film.rate(k, n.sp, pb.T, pb.kf[k], kgw);
+            n.r[k] = film.rate(k, n.sp, pb.T, pb.kf[k], kgw,
+                               k < pb.kfExtra.size() ? pb.kfExtra[k] : std::vector<scalar>{});
         return n;
     };
 
@@ -253,14 +254,8 @@ ElectrolyteFilmSolution solveElectrolyteFilm(
     for (std::size_t p = 1; p < N; ++p) V[p] = 0.5 * (out.s[p + 1] - out.s[p - 1]);
 
     //  ---- Ha of the gas solute's step at the bulk -----------------------
-    out.kprime = pb.kf[g];
-    for (const auto& [name, nu] : steps[g].reactants)
-    {
-        if (name == gasName) continue;
-        scalar c = 0.0;
-        for (const auto& r : bulkSp.rows) if (r.name == name) c = r.molality * kgw;
-        out.kprime *= std::pow(c, nu);
-    }
+    out.kprime = film.kprime(g, bulkSp, pb.kf[g], kgw,
+                             g < pb.kfExtra.size() ? pb.kfExtra[g] : std::vector<scalar>{});
     out.Ha = std::sqrt(out.kprime * Dref) / pb.kL;
 
     //  ---- initial unknowns -------------------------------------------------
