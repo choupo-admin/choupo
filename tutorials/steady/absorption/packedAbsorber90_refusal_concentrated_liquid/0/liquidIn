@@ -1,0 +1,12 @@
+componentMolarFlows
+{
+    CO2    324 kmol/h;
+    water    1836 kmol/h;
+}
+
+//  PHASE PIN: a deliberately over-loaded wash (a 15 mol % solution of CO2 held
+//  liquid by declaration) to meet the dilute-liquid refusal; CO2 at 15 mol %
+//  is not a liquid at 298 K, which is why the pin is needed.
+phase           liquid;
+T               298.15 K;
+P               3200000 Pa;

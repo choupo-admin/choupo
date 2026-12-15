@@ -524,6 +524,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   distillationColumn: "DistillationColumn",
   column: "DistillationColumn",
   absorber: "Absorber",
+  packedAbsorber: "Absorber",
   stripper: "Stripper",
   cyclone: "Cyclone",
   bagFilter: "BagFilter",

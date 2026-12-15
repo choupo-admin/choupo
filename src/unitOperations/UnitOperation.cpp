@@ -70,6 +70,7 @@ License
 #include "saturation/DewPoint.H"
 #include "separation/Absorber.H"
 #include "separation/Stripper.H"
+#include "separation/packed/PackedAbsorber.H"
 #include "separation/Cyclone.H"
 #include "solids/Mill.H"
 #include "solids/millModel/MillModels.H"
@@ -222,6 +223,7 @@ void UnitOperation::registerBuiltins()
     reg("column",             []{ return std::make_unique<DistillationColumn>(); });   // alias
     reg("absorber",           []{ return std::make_unique<Absorber>();           });
     reg("stripper",           []{ return std::make_unique<Stripper>();           });
+    reg("packedAbsorber",     []{ return std::make_unique<PackedAbsorber>();     });
     reg("cyclone",            []{ return std::make_unique<Cyclone>();            });
     reg("bagFilter",          []{ return std::make_unique<BagFilter>();          });
     reg("gasSolidSplitter",   []{ return std::make_unique<GasSolidSplitter>();   });

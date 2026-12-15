@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber01_CO2_N2_water_isothermal
+
+  WHAT IT IS.  A packed tower (0.6 m diameter, 8 m of 50 mm metal Pall rings)
+  that washes CO2 out of a 10 mol % CO2 / N2 gas with water at 298.15 K and
+  about 30 bar.  The bed is solved in space by the two-film packed-section
+  kernel (box scheme), with the Billet-Schultes hydraulics and mass transfer
+  of the packing record, not by stages.
+
+  TARGET.  The recovery of CO2, the height and number of transfer units
+  (N_OG, H_OG), the pressure drop and the flooding fraction, each printed in
+  the unit report.
+
+  NOT A VALIDATION.  The Billet-Schultes constants are fitted to data that
+  include the correlation's own sample (in-sample, no measured anchor in this
+  case); the kernel itself is checked against Kremser and Geankoplis 22.5-3
+  by check_packed_section.  Properties of the liquid are those of the solvent
+  (water) alone.  The diffusivity of CO2 in water is DECLARED, from Versteeg
+  and van Swaaij (1988), J. Chem. Eng. Data 33, 29, Eq. 8 (p. 31),
+  D = 2.35e-6 exp(-2119/T) m2/s = 1.925e-9 m2/s at 298.15 K (the paper's
+  Table VIII scatter at 298 K is 1.74-2.05e-9).  The surface tension is the
+  water record's own law (71.5 mN/m at 298 K); the predictive Brock-Bird
+  gives 106.5 mN/m for water and is not used.
+  The packing record is data/standards/assets (Billet and Schultes 1999,
+  Table 2a); the CO2-water Henry constant is the catalogue's (Sander 2015).
+
+  LIMITS (what the unit does NOT do).  Isothermal (no heat balance in the
+  bed), dilute (the solute stays below the unit's mole-fraction bounds in
+  both phases), no chemical reaction in the film.  See README.md.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Packed absorber, CO2 from N2 into water: two films, isothermal, Billet-Schultes packing (C715 S2b)";
+verbosity     3;

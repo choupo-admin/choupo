@@ -124,6 +124,7 @@ const THEORY_DEST: Record<string, string> = {
   FUG: "ch:fug",
   absorber: "ch:absorber",
   stripper: "ch:absorber",
+  packedAbsorber: "sec:packedAbsorber",
   // flash + saturation
   flash: "ch:flash",
   isothermalFlash: "ch:flash",
