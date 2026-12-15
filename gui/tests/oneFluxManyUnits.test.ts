@@ -580,9 +580,9 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
     expect(body(5)).toContain("linearised about the bulk liquid");
     expect(body(8)).toContain("only its limit mode linearises the interface about the bulk liquid");
     const src = tree("src/unitOperations/distillation/RateBasedSegment.cpp").split("\n");
-    //  line 632 sits inside the `if (!limitMode)` branch; 644 is the other branch
-    expect(src.slice(630, 634).join("\n")).toContain("if (!limitMode)");
-    expect(src.slice(634, 646).join("\n")).toContain("else");
+    //  line 596 sits inside the `if (!limitMode)` branch; 601 is the other branch
+    expect(src.slice(594, 598).join("\n")).toContain("if (!limitMode)");
+    expect(src.slice(598, 610).join("\n")).toContain("else");
   });
 
   it("flags the pseudo-first-order value above the instantaneous limit (Missen's data, c_B = 0.01 mol/L)", () => {
