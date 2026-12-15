@@ -437,6 +437,7 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         PackingBS::Result rb;
         PackingRBF::Result r;
         if (bs) { rb = PackingBS::evaluate(bg, st); r = rb; }
+        else r = delft ? PackingDelft::evaluate(dg, st) : PackingRBF::evaluate(pg, st);
         if (onda)
         {
             //  Onda 1968: a_w, k_L, k_G; the hydraulics (holdup, dP, flooding) stay
@@ -447,7 +448,6 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
             r.HL = st.ULs / (r.kL * r.ae);
             r.HOG = r.HG + st.lambda * r.HL;
         }
-        else r = delft ? PackingDelft::evaluate(dg, st) : PackingRBF::evaluate(pg, st);
         if (r.flooded)
         {
             std::ostringstream o;

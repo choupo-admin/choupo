@@ -60,7 +60,12 @@ WITNESS = "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7"
 STRIP = ("expected", "converged", "iterations", "reports")
 RTOL = 1e-9
 RECORDS = {"PallRing-metal-50", "PallRing-metal-25", "PallRing-plastic-50", "PallRing-plastic-25",
-           "Raschig-ceramic-25"}
+           "Raschig-ceramic-25", "Hiflow-metal-25", "Hiflow-metal-50", "NORPAC-plastic-35",
+           "NORPAC-plastic-50", "PallRing-metal-35", "PallRing-plastic-35",
+           "RaschigSuperRing-metal-No1", "RaschigSuperRing-metal-No2"}
+STRUCTURED = {"MontzB1-200", "MontzB2-300"}        # carry the six constants (Table 2b)
+ONDA = {"PallRing-metal-25": (0.025, 0.075), "PallRing-metal-50": (0.050, 0.075),
+        "Raschig-ceramic-25": (0.025, 0.061)}     # records that also carry an Onda block
 
 
 def law_arm(failures, notes):
@@ -120,6 +125,9 @@ def record_arm(failures, notes):
              if "arrangement       random" in p.read_text()}
     if found != RECORDS:
         failures.append(f"(2) random-packing records are {sorted(found)}, expected {sorted(RECORDS)}")
+    for nm in STRUCTURED:
+        if not (d / f"{nm}.dat").exists() or "arrangement       structured" not in (d / f"{nm}.dat").read_text():
+            failures.append(f"(2) {nm}: not a structured packing record")
     for name, p in ref.PACKINGS.items():
         f = d / f"{name}.dat"
         if not f.exists():
@@ -134,9 +142,15 @@ def record_arm(failures, notes):
         for k, w in want.items():
             if val(k) != w:
                 failures.append(f"(2) {name}: {k} = {val(k)} in the record, {w} in the reference table")
-        if "Table 2a" not in t or "Trans IChemE 77" not in t:
+        if name in ONDA:    # the Onda block of C715: size and critical surface tension, nothing else new
+            m = re.search(r"Onda\s*\{[^}]*nominalSize\s+([0-9.]+);[^}]*criticalSurfaceTension\s+([0-9.]+);", t)
+            if not m or (float(m.group(1)), float(m.group(2))) != ONDA[name]:
+                failures.append(f"(2) {name}: the Onda block is {m.groups() if m else None}, expected {ONDA[name]}")
+        elif re.search(r"^\s*Onda\s*$", t, re.M):
+            failures.append(f"(2) {name}: carries an Onda block the gate does not list")
+        if "Table 2" not in t or "Trans IChemE 77" not in t:
             failures.append(f"(2) {name}: the provenance does not cite Billet & Schultes Table 2a")
-    notes.append(f"{len(RECORDS)} records equal the reference table")
+    notes.append(f"{len(RECORDS) + len(STRUCTURED)} records equal the reference table")
 
 
 def run_case(case, timeout=900):

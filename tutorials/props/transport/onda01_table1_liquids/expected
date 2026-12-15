@@ -1,0 +1,37 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    ccl4_298K              Cp_ig            83.4404866819    1e-4
+diag    ccl4_298K              D_L_inf_CO2_in_carbonTetrachloride 3.966e-09        1e-4
+diag    ccl4_298K              H_R              0                1e-4
+diag    ccl4_298K              H_ig             -95810           1e-4
+diag    ccl4_298K              H_real           -95810           1e-4
+diag    ccl4_298K              P                100000           1e-4
+diag    ccl4_298K              S_R              0                1e-4
+diag    ccl4_298K              S_ig             309.91           1e-4
+diag    ccl4_298K              S_real           309.91           1e-4
+diag    ccl4_298K              T                298.15           1e-4
+diag    ccl4_298K              Z                1                1e-4
+diag    ccl4_298K              gamma            1.11067353453    1e-4
+diag    ccl4_298K              rho_liquid_kernel 1584.24291985    1e-4
+diag    ccl4_298K              surface_tension  0.025110186356   1e-4
+diag    ccl4_298K              v_molar          0.0247895702956  1e-4
+diag    ccl4_298K              viscosity        9.90992227242e-06 1e-4
+diag    ccl4_298K              viscosity_liquid 0.00090365725931 1e-4
+diag    methanol_293K          Cp_ig            43.4468986852    1e-4
+diag    methanol_293K          D_L_inf_CO2_in_methanol 3.823e-09        1e-4
+diag    methanol_293K          H_R              0                1e-4
+diag    methanol_293K          H_ig             -201158.218707   1e-4
+diag    methanol_293K          H_real           -201158.218707   1e-4
+diag    methanol_293K          P                100000           1e-4
+diag    methanol_293K          S_R              0                1e-4
+diag    methanol_293K          S_ig             239.141893678    1e-4
+diag    methanol_293K          S_real           239.141893678    1e-4
+diag    methanol_293K          T                293.15           1e-4
+diag    methanol_293K          Z                1                1e-4
+diag    methanol_293K          gamma            1.23666057777    1e-4
+diag    methanol_293K          rho_liquid_kernel 793.063406859    1e-4
+diag    methanol_293K          surface_tension  0.0228767829921  1e-4
+diag    methanol_293K          v_molar          0.0243738471647  1e-4
+diag    methanol_293K          viscosity        7.01114149702e-06 1e-4
+diag    methanol_293K          viscosity_liquid 0.000579995947066 1e-4

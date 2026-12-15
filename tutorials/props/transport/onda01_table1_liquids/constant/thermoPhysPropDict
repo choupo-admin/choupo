@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  onda01_table1_liquids -- the liquid properties behind bin/curate/check_onda.py.
+
+    Onda, Takeuchi & Okumoto (J. Chem. Eng. Japan 1 (1968) 56), Table 1, p. 57,
+    lists the k_L a = alpha L^n of pure CO2 absorbed into carbon tetrachloride
+    (25 C) and methanol (20 C) on several packings.  The paper does not print
+    the liquids' density, viscosity, surface tension or the diffusivity of CO2
+    in them, so this package supplies them: pure liquids, ideal; density and
+    viscosity from the catalogue records; the surface tension of CCl4 by
+    Brock-Bird (a non-polar liquid, its stated scope) and of methanol by the
+    record's stored law (Brock-Bird is 100 % off for alcohols: see
+    surfacetension01); the diffusivity of CO2 DECLARED with its source: the
+    engine's Wilke-Chang refuses CO2 (no liquid at its normal boiling point),
+    so the value is Wilke-Chang evaluated by hand with the Le Bas volume,
+    ESTIMATED to about 15 % (k_L a goes as D^0.5).  Not sealed.  Nothing
+    flashes.  Read by bin/curate/check_onda.py, a fit-consistency check of
+    Onda's correlation against its own Table 1, not an independent anchor.  */
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( carbonTetrachloride methanol CO2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid { activityModel { model ideal; } }
+    vapour { fugacityModel idealGas; }
+}
+
+transport
+{
+    vapour { viscosity { model Chung; } }
+    interface { surfaceTension { } }
+    liquid
+    {
+        viscosity { }
+        diffusivity
+        {
+            returns          infiniteDilution;
+            infiniteDilution
+            {
+            entries
+            (
+                    { solute CO2; solvent carbonTetrachloride; kind infiniteDilution;
+                      value 3.966e-09 m2/s;  T 298.15 K;  box { T (297.65 298.65); }
+                      reason "CO2 has no liquid at its normal boiling point (it sublimes at 194.65 K), so the engine's Wilke-Chang cannot take V_A as M/rho(Tb) and refuses; Onda et al. (1968) print no diffusivity.  The value is Wilke-Chang evaluated by hand with the Le Bas additive volume V_A = 29.6 cm3/mol (C 14.8 + 2 O 7.4, doubly bonded) instead.  ESTIMATE, good to about 15 %: k_L a goes as D^0.5, so it moves about 7 % with it";
+                      source "Wilke, C. R. and Chang, P. (1955), AIChE J. 1, 264; Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Eq. 11-9.1: D = 7.4e-8 (phi M_B)^0.5 T / (eta_B V_A^0.6) cm2/s, phi = 1.0, M_B = 153.82 g/mol, eta_B = 0.9037 cP (this package's liquid viscosity at the point), T = 298.15 K, V_A = 29.6 cm3/mol; hand-evaluated, not a measurement"; }
+                    { solute CO2; solvent methanol; kind infiniteDilution;
+                      value 3.823e-09 m2/s;  T 293.15 K;  box { T (292.65 293.65); }
+                      reason "CO2 has no liquid at its normal boiling point (it sublimes at 194.65 K), so the engine's Wilke-Chang cannot take V_A as M/rho(Tb) and refuses; Onda et al. (1968) print no diffusivity.  The value is Wilke-Chang evaluated by hand with the Le Bas additive volume V_A = 29.6 cm3/mol (C 14.8 + 2 O 7.4, doubly bonded) instead.  ESTIMATE, good to about 15 %: k_L a goes as D^0.5, so it moves about 7 % with it";
+                      source "Wilke, C. R. and Chang, P. (1955), AIChE J. 1, 264; Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Eq. 11-9.1: D = 7.4e-8 (phi M_B)^0.5 T / (eta_B V_A^0.6) cm2/s, phi = 1.9, M_B = 32.042 g/mol, eta_B = 0.5800 cP (this package's liquid viscosity at the point), T = 293.15 K, V_A = 29.6 cm3/mol; hand-evaluated, not a measurement"; }
+            );
+            }
+        }
+    }
+}
