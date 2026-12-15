@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2071,
+  "cases": 2073,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -27193,6 +27193,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/anilineDewatering01_decanter": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn",
+    "flash"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/distillation/c3splitter01_propylene_propane": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -29068,6 +29087,20 @@
    "roles": [
     "witness"
    ],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/anilineDecanter01_ll": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "flash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
    "hasGolden": true
   },
   "tutorials/steady/flash/bubbleT01_ethanol_water": {
@@ -35627,6 +35660,7 @@
     "tutorials/steady/crystallisation/overlay02_nacl_calorimetric",
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
+    "tutorials/steady/distillation/anilineDewatering01_decanter",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/column01_benzene_toluene",
@@ -35741,6 +35775,7 @@
     "tutorials/steady/flash/adiabaticFlash08_if97_trace_stall_rescue",
     "tutorials/steady/flash/analysis01_water_analysis_inlet",
     "tutorials/steady/flash/analysis02_weighted_least_squares",
+    "tutorials/steady/flash/anilineDecanter01_ll",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
     "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical",
@@ -36328,6 +36363,7 @@
     "tutorials/steady/gas-solid/cyclone06_barth"
    ],
    "decanter": [
+    "tutorials/steady/distillation/anilineDewatering01_decanter",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
@@ -36343,6 +36379,7 @@
     "tutorials/steady/crystallisation/crystalliser09_KHT_KCl_series",
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
+    "tutorials/steady/distillation/anilineDewatering01_decanter",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/column01_benzene_toluene",
@@ -36535,6 +36572,10 @@
     "tutorials/batch/adsorber/batch29_pulse_two_schemes",
     "tutorials/batch/adsorber/batch30_bed_correlations",
     "tutorials/batch/adsorber/batch31_glass_bed_packings"
+   ],
+   "flash": [
+    "tutorials/steady/distillation/anilineDewatering01_decanter",
+    "tutorials/steady/flash/anilineDecanter01_ll"
    ],
    "gasSolidSplitter": [
     "tutorials/steady/gas-solid/gasSolidSplitter01_ideal",
@@ -38076,11 +38117,13 @@
     "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
+    "tutorials/steady/distillation/anilineDewatering01_decanter",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
+    "tutorials/steady/flash/anilineDecanter01_ll",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/vlle01_waterButanol",

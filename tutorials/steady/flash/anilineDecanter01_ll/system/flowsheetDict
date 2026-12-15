@@ -1,0 +1,38 @@
+/*---------------------------------------------------------------------------*\
+  anilineDecanter01_ll -- the liquid-liquid separator of the aniline plant
+  (item C723, slice A4): the condensed reactor effluent, aniline and water in
+  the 1:2 ratio the hydrogenation makes them (C6H5NO2 + 3 H2 -> C6H5NH2 +
+  2 H2O) plus the unconverted nitrobenzene, settled at 40 C and 1 atm into an
+  aniline-rich (organic) and a water-rich (aqueous) layer.
+
+  THERMODYNAMICS: UNIQUAC, the aniline-water pair the case carries in
+  constant/parameters/UNIQUAC/aniline-water.dat (fitted by the engine to the
+  evaluated mutual-solubility curve of Goral et al. 2012 in
+  tutorials/props/compare/aniline01_water_lle; fit-consistency, no independent
+  anchor).  The nitrobenzene pairs are DECLARED ideal (constant/
+  thermoPhysPropDict, `approximations`): nitrobenzene is at ppm level.
+
+  WHAT IS OPEN: the flash is isothermal and the LL split carries no duty --
+  the run prints the split's duty UNAVAILABLE and names it; the energy item
+  is in README.md.  No hydrogen: the gas separator is another slice.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        flash;
+        in          feed;
+        outputs     ( organic  wasteWater );
+        operation
+        {
+            T          313.15 K;
+            P          1.01325 bar;
+            phaseSet   LL;
+            alphaRich  aniline;
+            betaRich   water;
+        }
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

@@ -1,0 +1,73 @@
+/*---------------------------------------------------------------------------*\
+  UNIQUAC binary interaction parameters --- aniline(i) + water(j)
+
+  CASE-CARRIED, FIT-CONSISTENCY ONLY.  Fitted by THIS case's own operation
+  fit_uniquac (fitParameters, kind composite, one LLE block) to the evaluated
+  mutual-solubility curve of Goral et al. 2012 (IUPAC-NIST SDS 96-3, section
+  2.1, Eqs. 1-2, p. 043108-4; reference values of Tables 2-3), 283.15-373.15 K
+  every 10 K, both liquids (constant/experiments/
+  aniline-water-goral2012-recommended-curve.dat).  The two liquid phases the
+  fit saw are the evaluators' regression of the raw points, including Grenner
+  et al. 2006 and Griswold et al. 1940, so this pair has NO independent
+  experimental check until the heteroazeotrope of Griswold et al. 1940 (VLE) is
+  read against it.  Chosen over NRTL (a + b/T, alpha 0.3) because that form
+  misses the same curve by up to 8 % of a mole fraction, systematically
+  (README.md).
+
+  EQUATION: UNIQUAC, tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T), a [K],
+  b [-], c [1/K]  (src/thermo/activityCoefficient/UNIQUAC.cpp); r and q from
+  the component records.  DECLARED VALIDITY 283.15-373.15 K; the six numbers
+  have a max |correlation| of 0.999, so they are one smooth curve and are NOT
+  to be read one by one or extrapolated (the case prints 393 and 421 K as the
+  test of that).  Liquid-liquid pair only: it carries no vapour-liquid
+  evidence.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+components  ( aniline  water );
+model       UNIQUAC;
+
+pair { i aniline; j water; }
+
+parameters
+{
+    i           aniline;
+    j           water;
+    a_ij        -584.39867793;
+    b_ij        5.22609537;
+    c_ij        -0.00920747;
+    a_ji        -74.41430914;
+    b_ji        0.95643939;
+    c_ji        -0.00112379;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(composite, LLE block), Levenberg-Marquardt, objective least squares, sigmaRelative 0.01";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "tutorials/props/compare/aniline01_water_lle";
+    citation      "Goral et al., J. Phys. Chem. Ref. Data 41 (2012) 043108, section 2.1, Eqs. (1)-(2) p. 043108-4; Tables 2-3 pp. 043108-5/-6 (evaluated reference values)";
+    reviewStatus  interim;
+    reviewReason  "fitted to an evaluators' smoothing curve, not to raw points; no independent anchor yet (Griswold et al. 1940 heteroazeotrope not read)";
+    fitDate       "2026-12-15";
+    nDataPoints   20;
+    chi2          0.059907171;
+    maxAbsCorr    0.9988;
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/experiments/aniline-water-goral2012-recommended-curve.dat";
+            provenance evaluated;
+            system    "aniline + water";
+        }
+    );
+    validity
+    {
+        temperature { min 283.15 K; max 373.15 K; }
+        note        "liquid-liquid, 283-373 K; the six numbers are one smooth curve, not individually meaningful";
+    }
+}
