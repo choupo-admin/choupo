@@ -341,6 +341,8 @@ solvent change `hHenry = sum_i x_i (sum_j x'_j dHdiss_ij - dHdiss_ir)` to H
 (x_S+ - x_H) only when that model is calorimetric.  No pressure leg for a
 group solute.  One solvent and an ideal liquid: use `diluteSolution`.
 
+Witnesses: `tutorials/steady/flash/vlle12_h2_aniline_water_separator` (H2 over aniline-water, two liquids, closures hold) and `tutorials/props/compare/henry_mixed02_h2_aniline_nitrobenzene` (`choupoProps`; H_mix 897-1096 MPa against Srebniak Fig. 9, which cannot discriminate rules: its mixtures lie below both pure constants); records H2-aniline, H2-nitrobenzene (Srebniak 2017); no independent anchor yet.
+
 Caloric rung (C707): a Henry solute's stream enthalpy and entropy are the
 infinite-dilution ones, `h_inf = h_ig + dHdiss`, `s_inf = s_ig(P0) - R ln(H/P0) + dHdiss/T`
 with `dHdiss = -R T^2 dlnH/dT`, plus the Poynting partner anchored at the solvent's Psat

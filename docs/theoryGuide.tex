@@ -14016,6 +14016,30 @@ vapour, every species stationary, $|\partial G/\partial n|/RT<10^{-6}$,
 between the liquid and the vapour and across the three phases of a VLLE
 flash; the solvent rows fail when the partner term is dropped).
 
+\paragraph{Two witnesses, and what they do not prove.}
+\texttt{vlle12\_h2\_aniline\_water\_separator} puts hydrogen in a
+three-phase drum (5 H$_2$ / 10 aniline / 20 water kmol/h, 313.15\,K,
+10\,bar; aniline--water on UNIQUAC, ideal-gas vapour): $V/F=0.1436$,
+$y_{\mathrm{H_2}}=0.9924$; the aniline-rich liquid (12.943 kmol/h) carries
+$x_{\mathrm{H_2}}=8.34\times10^{-4}$ and the water-rich one (17.032 kmol/h)
+$1.35\times10^{-4}$; duty $-43.015$\,kW; mass, element and energy closures
+hold.  \texttt{henry\_mixed02\_h2\_aniline\_nitrobenzene} (a
+\texttt{choupoProps} case, the pair aniline--nitrobenzene ideal by name)
+gives $H_{\mathrm{mix}}=897.07$, $947.09$, $996.92$, $1046.48$ and
+$1095.72$\,MPa at $x'_{\mathrm{aniline}}=0$, $0.2713$, $0.5276$, $0.7701$
+and $1$ (313.15\,K).  Against Fig.~9 of Srebniak et al.~\cite{Srebniak2017}
+(read from the plot) the model is $+9.2$, $+13.7$ and $+23.4\,\%$ high at
+the three mixtures; this comparison \emph{cannot discriminate mixing
+rules}, because the paper's mixtures (867, 877, 848\,MPa) lie below both
+of its own pure constants, while any mean of two constants lies between
+them.  There is no independent anchor: the measurements of Radhakrishnan
+et al.\ (1983) are not in hand.  The records H2-aniline and H2-nitrobenzene
+come from Srebniak et al.\ (their Eqs.~4 and 5, converted from the
+concentration basis to mole fraction by the catalogue's molar volume at
+$T$; $\pm16\,\%$ against the paper's own points).  A \texttt{choupoProps}
+run now arms the Henry registry before building its package, which it did
+not before (a mixed-solvent case there was refused for a missing record).
+
 \subsection{Why the simulator uses two solver layers, not one}
 
 In code, Eq.~\eqref{eq:modified-raoult} is a strong coupling between
@@ -48558,6 +48582,11 @@ hydrogen in water at high pressures'', \emph{J.\ Am.\ Chem.\ Soc.},
 \textbf{57}(11), 2168--2171 (1935), DOI \texttt{10.1021/ja01314a036}.
 The Poynting correction of the Henry fugacity
 (Eq.~\ref{eq:henry-K-highP}).
+
+\bibitem{Srebniak2017} Srebniak, A., Kraut, M., Goerke, O., \&
+Sobieszuk, P., Measurements of hydrogen solubility in
+nitrobenzene/aniline mixtures, \emph{Chem.\ Process Eng.}\ \textbf{38}(2),
+241--248 (2017). doi:10.1515/cpe-2017-0018
 
 \bibitem{GraboskiDaubert1978} Graboski, M. S., \& Daubert, T. E., ``A
 Modified Soave Equation of State for Phase Equilibrium Calculations.

@@ -8188,6 +8188,43 @@ the three synthetic components of vlle03 (identical Antoine, NRTL tau\_AB = tau\
 \tutreadme{$\ast$ certifyLiquids no; (the search alone): a spurious three-phase answer, liquid alpha 0.000109 of the feed, published at exit 0. $\ast$ Default (C655 slice 1b): the certificate calls that liquid UNSTABLE at y = (0.125, 0.375, 0.5), tm -2.36e-2; the flash restarts from that point on the stability-driven route (announced: the case declares gibbsMinimisation) and publishes V/F 0.2549, alpha 0.7009 (0.6197, 0.0359, 0.3444), beta 0.0442 (0.0359, 0.6197, 0.3444), proven stable (1955 boxes).}
 \tutreadme{Without the restart (slice 1a) this feed was refused. No expected file yet.}
 
+\clearpage
+\tutentry{vlle12\_h2\_aniline\_water\_separator}{tutorials/steady/flash/vlle12\_h2\_aniline\_water\_separator}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (separator01) at (0.0,-0.0) {\textbf{separator01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(separator01.west)+(-1.05,0.00)$) -- ($(separator01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(separator01.east)+(0,-0.34)$) -- ($(separator01.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {vapour};
+  \draw[->] ($(separator01.east)+(0,0.00)$) -- ($(separator01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {anilineRich};
+  \draw[->] ($(separator01.east)+(0,0.34)$) -- ($(separator01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {waterRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{VLLE at 313.15 K, 10 bar: H2 with an aniline-rich and a water-rich liquid (the aniline plant's separator). UNIQUAC aniline-water (case record, fitted to the IUPAC-NIST curve) and the mixed-solvent Henry rule over H2-aniline (Srebniak 2017) and H2-water (Sander). H2 dissolved in each liquid, the layers, mass/element/energy closures.}
+\begin{tutnarrative}
+one isothermal VLLE drum. WHAT IT IS. The cold separator after the nitrobenzene hydrogenation reactor, C6H5NO2 + 3 H2 $\to$ C6H5NH2 + 2 H2O: per mole of aniline the reactor makes two of water, and the hydrogen it did not consume leaves with them. At 40 C the condensate splits into an aniline-rich and a water-rich liquid, and the gas is nearly pure hydrogen. The question this case answers is how much H2 each liquid carries away dissolved: the organic product's H2 is a loss to the downstream column's vent, the water's goes to the stripper. WHAT TO READ. The flash header prints K of H2 in each liquid ("K from H\_mix over (aniline water)"); x\_H2 of anilineRich and of waterRich; the layers' compositions against aniline01\_water\_lle's curve at 313 K; the plant's mass, element and energy closure. WHAT IT IS NOT. Not a validated solubility: H2-aniline is Srebniak's measurement (no second source), the mixed rule in a wet aniline is Poling's exception (aqueous-organic solvents), and the family's one anchor (Radhakrishnan et al. 1983) is NOT in hand. A model, announced.
+
+\end{tutnarrative}
+\tutreadme{The cold separator after nitrobenzene hydrogenation: feed 5 H2 / 10 aniline / 20 water kmol/h at 353.15 K, drum at 313.15 K and 10 bar. Two liquids on one UNIQUAC surface (aniline-water, the case's own record copied from aniline01\_water\_lle), H2 a mixed-solvent Henry solute over (aniline water) (Theory Guide sec:henry-mixed), ideal-gas vapour.}
+\tutreadme{Duty -43.015 kW (cooling water). Mass 100.000 \%, element 0.0000 \%, energy residual 0.000 kW: the closures hold.}
+\tutreadme{Not a validated solubility. H2-aniline is one measurement (Srebniak et al. 2017), with no second source; the mixed rule in a wet aniline is Poling's exception (aqueous-organic solvents); the family's anchor (Radhakrishnan et al. 1983) is not in hand. The comparison with Srebniak's Fig. 9 in henry\_mixed02\_h2\_aniline\_nitrobenzene cannot discriminate rules, because the paper's mixtures lie below both of its own pure constants. Both liquids are announced NOT certifiable: the decorator has no interval enclosure. The UNIQUAC pair is fit-consistency only (fitted to Goral et al. 2012 in aniline01\_water\_lle).}
+\begin{tutgolden}
+\goldrow{stream}{anilineRich}{F}{0.00359534644092}
+\goldrow{stream}{anilineRich}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.00972222222222}
+\goldrow{stream}{feed}{T}{353.15}
+\goldrow{stream}{vapour}{F}{0.00139585988949}
+\goldrow{stream}{vapour}{T}{313.15}
+\goldrow{stream}{waterRich}{F}{0.00473101589181}
+\goldrow{stream}{waterRich}{T}{313.15}
+\goldrow{kpi}{separator01}{F\_alpha}{0.00359534644092}
+\goldrow{kpi}{separator01}{F\_beta}{0.00473101589181}
+\goldrow{kpi}{separator01}{F\_in}{0.00972222222222}
+\goldrow{kpi}{separator01}{F\_vapor}{0.00139585988949}
+\goldrow{kpi}{separator01}{K\_vapor\_alpha\_H2}{1189.87617465}
+\goldrow{kpi}{separator01}{K\_vapor\_alpha\_aniline}{0.000349632115534}
+\goldmore{20}
+\end{tutgolden}
+
 \subsection{flowsheets}
 \grouptheory{flowsheets}
 \clearpage
