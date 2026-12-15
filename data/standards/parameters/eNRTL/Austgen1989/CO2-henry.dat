@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Austgen1989/CO2-henry.dat -- Henry's constant of CO2 in the Austgen1989 set:
+  Table I (p. 1063), row "2a CO2" of the Henry's Constants block, as PRINTED:
+  ln H = C1 + C2/T + C3 ln T + C4 T, H in Pa, T in K.  The paper's row label
+  2a is the Henry row's own; the CO2 dissociation of the equilibrium block is
+  4a (kept in 4a-CO2-dissociation.dat).  Infinitely-dilute-in-water reference
+  (unsymmetric), p. 1063.  Replaces parameters/Henry/CO2-water.dat inside the
+  set (design note E4-0a, S3-10); a case that declares both is refused.
+  Witness at 25 C (hand): ln H = 18.8972, H = 1.611e8 Pa.
+\*-----------------------------------------------------------------------------*/
+recordType gasLiquidEquilibrium;
+schemaVersion 1;
+
+convention       Austgen1989-x;
+basis            Pa;
+set              Austgen1989;
+gasSpecies       CO2;
+dissolvedSpecies CO2;
+solvent          water;
+
+// Table I row 2a CO2: C1 C2 C3 C4
+lnH              ( 170.7126 -8477.711 -21.95743 0.005781 );
+
+// temp range 0-100 C (Table I), in K.  Announced beyond it, never refused.
+Trange           ( 273.15 373.15 );
+
+provenance
+{
+    lnH
+    {
+        origin        literature;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), Henry's Constants block, row 2a CO2, columns C1-C4 and temp range; the table's source letter is (h): Chen et al., 1979";
+        page          1063;
+        table         I;
+        printedRange  "0-100 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+    }
+}
