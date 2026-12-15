@@ -105,7 +105,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
     title: "Combinatorial part",
     body: "The combinatorial part accounts for the difference in size and shape of the molecules; it holds "
       + "only \\(r_i\\), \\(q_i\\) and the composition, and is independent of temperature.  It is the "
-      + "Staverman-Guggenheim expression, in the volume fraction \\(\\phi_i\\) and the area fraction "
+      + "{@uniquac|Staverman-Guggenheim expression}, in the volume fraction \\(\\phi_i\\) and the area fraction "
       + "\\(\\theta_i\\) of each molecule, with a lattice coordination number \\(z = 10\\).  The engine "
       + "evaluates the two ratios \\(\\phi_i/x_i = r_i/\\sum_j x_j r_j\\) and "
       + "\\(\\theta_i/\\phi_i = (q_i/\\sum_j x_j q_j)\\,/\\,(r_i/\\sum_j x_j r_j)\\) directly, so the "

@@ -83,7 +83,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "\\(x_1 = k/n\\) of a uniform grid (PropertyScanBinary.cpp); the end points are excluded "
       + "because \\(\\ln x_i\\) diverges there.  Validity: a liquid at low pressure, where the Gibbs "
       + "energy is independent of \\(P\\) and the standard state of each component is the pure liquid "
-      + "at \\(T\\); the activity coefficients are those of the case's model and parameter set, and "
+      + "at \\(T\\); the activity coefficients are those of the case's model ({@uniquac|UNIQUAC}) and parameter set, and "
       + "the accuracy of the curve is that of the set.",
     formula: String.raw`\frac{g_\mathrm{mix}}{RT} = x_1 \ln a_1 + x_2 \ln a_2 \qquad a_i = x_i\,\gamma_i`,
     where: [

@@ -100,6 +100,11 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Wilson equation",
+    defines: [
+      { id: "wilson-equation", name: "Wilson equation",
+        terms: ["Wilson equation", "Wilson"],
+        not: ["Wilson.cpp", "parameters/Wilson", "Wilson and Geankoplis"] },
+    ],
     body: "Wilson's excess Gibbs energy is \\(g^E/RT = -\\sum_i x_i \\ln \\sum_j x_j \\Lambda_{ij}\\).  Each "
       + "ordered pair has one coefficient \\(\\Lambda_{ij}\\), the product of a ratio of liquid molar volumes "
       + "and a Boltzmann factor of the energy \\(A_{ij}\\) (\\(\\lambda_{ij} - \\lambda_{ii}\\) in Wilson's "
@@ -180,7 +185,12 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "UNIQUAC equation",
-    body: "The universal quasi-chemical equation writes \\(\\ln\\gamma_i\\) as the sum of a combinatorial "
+    defines: [
+      { id: "uniquac", name: "UNIQUAC equation",
+        terms: ["UNIQUAC", "Staverman-Guggenheim"],
+        not: ["UNIQUAC.cpp", "parameters/UNIQUAC"] },
+    ],
+    body: "The universal quasi-chemical equation (UNIQUAC) writes \\(\\ln\\gamma_i\\) as the sum of a combinatorial "
       + "part, which depends on the sizes and shapes of the molecules alone, and a residual part, which "
       + "carries the energies.  Each pure component has a volume parameter \\(r_i\\) and an area parameter "
       + "\\(q_i\\) (van der Waals volume and surface area relative to a reference segment), from which the "

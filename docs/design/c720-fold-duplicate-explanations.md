@@ -530,7 +530,8 @@ optimal finite-difference step, derived twice with two formulas
 (`stiffChemistryLesson.ts:360`, step 2, and `leastSquaresLesson.ts:231`,
 step 6; also a note for C722: two notations for one step).  A DESIGN step
 first (which section is the home: the one that derives), then a slice like
-F1a, on the measurement run again after F1a-F4.
+F1a, on the measurement run again after F1a-F4.  DESIGNED 2026-12-15 in
+section 8: four slices F5a to F5d, six concepts (one of them C747 X1's).
 
 Documentation acceptance (rule 3 of `CLAUDE.md`, for a text mechanism with no
 model, as C719 read it, `docs/design/c719-concept-links.md` section 8): the
@@ -588,7 +589,471 @@ architect's decisions.  Old numbers are those of that draft.
 Effect on the numbers of section 1.3: A 16 -> 13 pairs (15 -> 12 sections),
 B 5 -> 8, D 43 -> 43 (one in, one out); C, E, F unchanged; the sum stays 106.
 
-## Appendix A -- the measurement, reproducible## Appendix A -- the measurement, reproducible
+## 8. F5 design -- duplicates outside the declared concepts
+
+Design, 2026-12-15, on the merge of
+`claude/choupo-simulator-new-session-s494v2` at `c13781f2dd` (F0 to F4
+landed): 64 concepts, 2022 sections, `gui/tests/conceptDuplicateDebt.tsv`
+with 1 row of D1 and 12 of D2.  Measured with
+`bin/curate/concept_links.mjs --units` and a throw-away script that applies
+the test's own `norm`, `canonEquation` and `equationsOf`
+(`gui/tests/conceptLinks.test.ts:90, :324, :333`) to the declarations
+proposed below; every L4, D1 and D2 line of this section is that script's
+output, not a guess.  Paths are under `gui/src/ui/methods/` unless they say
+otherwise.  No number of the engine moves; two sentences and one derivation
+row are written, each named word for word.
+
+### 8.0 The bad news first
+
+1. **The two finite-difference steps are one derivation with two different
+   error bounds, and neither is wrong** (8.6).  `stiffChemistryLesson.ts:375`
+   counts the round-off once, `leastSquaresLesson.ts:250` counts it twice
+   (two evaluations); the optima differ by a factor of the square root of 2
+   and by the MEANING of epsilon (machine epsilon times |f| in one, the
+   repeatability of a solver in the other).  This is not only notation, so
+   C722 cannot settle it: one bound must stand, and that is a fold (F5c).
+2. **"Three rate equations identical in `knowKLesson.ts` and
+   `methaneAssemblyLesson.ts`" and "the fall-off rate constant" are the same
+   item.**  The three are `k = A T^b exp(-E_a/RT)` (already case 18, row
+   `methane-assembly / rate-constant-of-an-elementary-reaction /
+   arrhenius-law`), `k = k_inf P_r/(1+P_r) F` and `P_r = k_0[M]/k_inf`.  Only
+   the last two are left.
+3. **The Staverman-Guggenheim part is written FOUR times, not two**:
+   `unifacTheoryLesson.ts:116`, `cosmoSacTheoryLesson.ts:176`, and as
+   derivation rows `localCompositionLesson.ts:203-206` (UNIQUAC) and
+   `openMolecularToolsLesson.ts:610-611` (in a third notation, with
+   `\Phi_i` for the RATIO `\phi_i/x_i`).
+4. **UNIQUAC is not a duplicate.**  It is explained once
+   (`localCompositionLesson.ts:182`); six other chapters only name it.
+   Declaring it is a home for a concept that had none (C721's kind of work),
+   done here because the Staverman-Guggenheim fold needs it.
+5. **The plug-flow design equation belongs to C747, slice X1.**
+   `reactor-balances` is an existing entry chapter that is the home of
+   nothing (`docs/design/c747-entry-chapters.md`, section 0 item 5); X1
+   gives it its homes.  F5 does NOT declare it: 8.5 says what X1 should
+   declare and the fold waits for X1 (slice F5d).
+6. **D2 sees less than the first design said.**  `canonEquation` removes
+   `\,` only when no letter follows (`(?![a-zA-Z])`,
+   `gui/tests/conceptLinks.test.ts:328`), so `R\,T` and `RT`, `\,q_i` and
+   ` q_i` are two strings.  The Wilson `\Lambda_{ij}` equation is identical
+   in two chapters and D2 would see one of its two equations.  Not changed
+   in F5: a change of the canonical form is a change of the rule, with new
+   failures across the tree that nobody has counted; it is a slice of its
+   own (8.9).
+7. **The measurement run again finds 28 equations printed in two or more
+   chapters with no home involved; F5's list covers 6 of them.**  The other
+   22 were NOT read for this design (8.9).
+8. `gui/node_modules` is absent in a fresh worktree, so
+   `measure_duplicate_explanations.py` does not run there
+   (`concept_links: CANNOT RUN`); the builder runs `npm install` in `gui/`
+   first or reads the primary's modules.
+
+### 8.1 The Wilson equation
+
+| | |
+|---|---|
+| home | `localCompositionLesson.ts:102`, step 3 "Wilson equation" (`g^E`, `\Lambda_{ij}`, `\ln\gamma_i`, the 25 C volume convention, the one-liquid limit) |
+| declaration | `{ id: "wilson-equation", name: "Wilson equation", terms: ["Wilson equation", "Wilson"], not: ["Wilson.cpp", "parameters/Wilson", "Wilson and Geankoplis"] }` |
+| L8 | green with no edit: the first sentence is "Wilson's excess Gibbs energy is ..." |
+| twin | `fourWaysMixtureLesson.ts:147`, step 4 "Wilson equation": the same two equations (`:161-163`) |
+
+**Decision for the twin (class B with a partial fold, as case 14).**  The
+formula and its glossary STAY: the chapter evaluates four models on one
+record.  Deleted from the body (`:148-160`), two sentences that are the
+home's foundation word for word in sense: "The engine takes the volumes from
+the component records as volumes at 25 C and holds their ratio constant in
+temperature, the convention under which Wilson constants are regressed; the
+constants themselves are independent of temperature, so the whole
+temperature dependence is the exponential." and "The equation cannot
+represent two liquid phases, whatever the constants."  Kept as local
+context: the first sentence (what goes in, with the file) and the last (the
+case's own record and its declared provenance).  The mark goes in the first
+sentence, where the word "Wilson" must enter (today it has only the path,
+which `not` removes): `{@wilson-equation|Wilson's equation} takes two energy
+constants per pair, ...` is the one connecting clause allowed.  Title by D1:
+"Wilson record of the case", alias `wilson-equation` ->
+`wilson-record-of-the-case` in `CHAPTER_ALIASES` (`chapters.ts:93`).
+The limit "Source of the Wilson constants" (`:384`) and
+`localCompositionLesson.ts:389` are not equal to a term: no D1.
+
+Marks (L4, measured first mention): `database-to-parameters` (limit "Second
+start, stability check ..."), `mixture-equilibrium` ("The map of the family
+..."), `pcsaft-theory` ("Residual Helmholtz energy"), `mccabe` ("Azeotrope on
+the x-y diagram"), `four-ways-mixture` (step 4, above).  `breakthrough`
+(`breakthroughLesson.ts:433`, the Wilson and Geankoplis correlation) is
+removed by `not` and needs no row.  D2: one `restated` row,
+`four-ways-mixture / wilson-record-of-the-case / wilson-equation`.
+
+### 8.2 UNIQUAC and the Staverman-Guggenheim combinatorial part: ONE concept
+
+| | |
+|---|---|
+| home | `localCompositionLesson.ts:182`, step 5 "UNIQUAC equation": it holds the segment and area fractions, `l_i`, the combinatorial part, the residual part and the engine's `z = 10` (`:200-208`) |
+| declaration | `{ id: "uniquac", name: "UNIQUAC equation", terms: ["UNIQUAC", "Staverman-Guggenheim"], not: ["UNIQUAC.cpp", "parameters/UNIQUAC"] }` |
+| L8 | ONE adopted edit: the step's first sentence becomes "The universal quasi-chemical equation (UNIQUAC) writes \\(\\ln\\gamma_i\\) as the sum of ...".  Without it the first sentence that names a term is "The combinatorial part is the Staverman-Guggenheim expression ...", a card that defines the part and not the model |
+
+**Why one concept and not two.**  The combinatorial part is a part of
+UNIQUAC that UNIFAC and COSMO-SAC keep; its only full statement with the
+definitions of `\phi_i`, `\theta_i` and `l_i` is the UNIQUAC step.  A
+separate concept `staverman-guggenheim-combinatorial` with its home in
+`unifacTheoryLesson.ts:105` was measured and refused: the equation
+`l_i = (z/2)(r_i - q_i) - (r_i - 1)` would then belong to two homes, giving
+4 D2 rows of which 2 are echoes, one D1 retitle of
+`cosmoSacTheoryLesson.ts:167` with its alias, and a rewritten L8 sentence in
+`unifac-theory` ("It is the Staverman-Guggenheim expression ..." has no
+subject on a card).
+
+**The three other statements, all class B (kept, marked, listed).**
+
+* `unifacTheoryLesson.ts:105`, step 3 "Combinatorial part": the hand
+  calculation of the chapter computes with the formula.  Nothing deleted;
+  the second sentence carries the mark: "It is the
+  `{@uniquac|Staverman-Guggenheim expression}`, in the volume fraction ...".
+  The engine sentences (`:109-115`) are facts about UNIFAC.cpp and stay: a
+  link must not carry an engine claim from one class to another.
+* `cosmoSacTheoryLesson.ts:167`, step 6 "Combinatorial part": deleted, the
+  first sentence ("The combinatorial part accounts for the difference in
+  size and shape of the molecules; it holds the geometry alone and is
+  independent of temperature."), which is the home's and UNIFAC's sentence
+  again.  Kept: where `r_i` and `q_i` come from (the cavity, `r_0`, `q_0`),
+  which is this model's local context, and the engine sentence about
+  CosmoSac.cpp.  The second sentence opens the step and carries the mark:
+  "The combinatorial part is the `{@uniquac|Staverman-Guggenheim
+  expression}` of the UNIQUAC family, with ..." (the connecting clause
+  replaces "It is").  The question `combinatorial` (`:283`, steps [6])
+  quotes none of the deleted words.
+* `openMolecularToolsLesson.ts:610`, the third derivation row of step 2:
+  kept, because the question `l-size` (`:963`, steps [2], `hintStep: 2`)
+  computes `l` from it.  The mark goes in the body ("the sum of a
+  `{@uniquac|combinatorial part}`, from the sizes of the molecules").  Its
+  `\Phi_i`, `\Theta_i` are ratios where the home's `\phi_i`, `\theta_i` are
+  fractions: a row for C722.
+
+Marks (L4, measured): `database-to-parameters` (the same limit as Wilson),
+`mixture-equilibrium`, `pcsaft-theory`, `how-many-phases` ("Gibbs energy of
+mixing"), `unifac-theory` (step 3, above; it also covers step 5, `:152`),
+`cosmo-sac-theory` (step 6, above), `open-molecular-tools` (step 2),
+`four-ways-mixture` (step 6 "UNIFAC on the pair", `:244`).  D2: three
+`restated` rows against `uniquac` (`unifac-theory / combinatorial-part`,
+`cosmo-sac-theory / combinatorial-part`, `open-molecular-tools /
+activity-coefficients-from-the-sigma-profile-cosmo-sac`), each fired by
+`l_i`.  D1: none.  The home's own `\ln\gamma_i = \ln\gamma_i^C +
+\ln\gamma_i^R` is written without braces and meets no other chapter today;
+after C722 it may meet `unifac` and `cosmo-sac` (both homes: ignored).
+
+### 8.3 COSMO-SAC
+
+| | |
+|---|---|
+| home | `cosmoSacTheoryLesson.ts:62`, step 1 "Activity coefficient from surface contacts" (the chapter then derives the profile, the exchange energy `:116`, the segment coefficient `:140`, the residual part) |
+| declaration | `{ id: "cosmo-sac", name: "COSMO-SAC", terms: ["COSMO-SAC"], not: ["CosmoSac.cpp"] }` |
+| L8 | green with no edit: "COSMO-SAC writes the logarithm of the activity coefficient ..." |
+
+* `openMolecularToolsLesson.ts:562`, step 2 (class A).  Deleted: derivation
+  rows 1 and 2 (`:606-609`), the self-consistent equation of `\Gamma` and
+  the exchange energy `\Delta W`, both written in full in the home's
+  chapter (`cosmoSacTheoryLesson.ts:140` and `:116`), with the glossary rows
+  that served only them (the builder deletes a row only if
+  `check_lesson_symbols` stays green: candidates `\Gamma`, `p`, `\sigma_n`,
+  `\Delta W`, `R`, `T`, `\alpha'`, `c_HB`, `\sigma_HB`, `\sigma_acc`,
+  `\sigma_don`).  Kept: the body (what goes in, what comes out, the 51-point
+  grid, the variant rule, Example 2), the formula, row 3 (8.2), the note.
+  The body's "COSMO-SAC (Lin and Sandler, 2002)" becomes the mark.
+* `fourWaysMixtureLesson.ts:267`, step 7 "COSMO-SAC" (class C).  Title by
+  D1: "COSMO-SAC and the profiles of the public tree", alias `cosmo-sac` ->
+  the new key.  Nothing deleted: the first sentence is what an entry
+  chapter keeps (section 2, class D, last bullet), and the rest is local
+  (surrogate profiles, absent from the figure).  The mark goes on "the
+  statistics of contacting surface segments".  PINNED:
+  `gui/tests/fourWaysMixtureTool.test.ts:100` (the list of titles) and
+  `:261` (`s.title === "COSMO-SAC"`); `:253` and
+  `gui/tests/methodMounting.test.ts:110` are labels, not titles, and stay.
+* Marks (L4, measured): `open-molecular-tools`, `mixture-equilibrium`,
+  `local-composition` ("Choice of model"), `pcsaft-theory`.
+* D2, two changes that follow from step 1 becoming a home: the row
+  `cosmo-sac-theory / activity-coefficient-from-surface-contacts / unifac /
+  other-equation` stops failing (a home of another concept is skipped,
+  `conceptLinks.test.ts:374`) and is DELETED; `four-ways-mixture /
+  unifac-on-the-pair` now also meets `cosmo-sac` and gains an
+  `other-equation` row ("UNIFAC's split of the same form, not COSMO-SAC").
+
+### 8.4 The fall-off rate constant
+
+| | |
+|---|---|
+| home | `knowKLesson.ts:187`, step 5 "Pressure dependence: Lindemann and Troe fall-off": the only derivation (`:209-214`), the source (Gilbert, Luther and Troe 1983) and the measurement |
+| declaration | `{ id: "fall-off", name: "Fall-off of a rate constant", terms: ["fall-off", "Lindemann", "Troe"] }` |
+| L8 | green with no edit; the card reads "In Lindemann's picture a collision with M energises the molecule ...".  WEAK: a mechanism, not a definition; no sentence of the step defines fall-off in one line and none is written here |
+
+`methaneAssemblyLesson.ts:201`, step 6 (class B with one clause deleted).
+The formula (`:220`) STAYS: both its equations are the home's, and the
+chapter reads the record of reaction A1 into them.  Deleted from the body:
+the clause "with \\(F_\\mathrm{cent} = (1-\\alpha)\\exp(-T/T^{***}) +
+\\alpha\\exp(-T/T^{*})\\) (a fourth number would add
+\\(\\exp(-T^{**}/T)\\))" (`:208-209`), the home's sentence at
+`knowKLesson.ts:198-199`.  NOT deleted, although they read like the home:
+"and \\(F = 1\\) when the record gives none" and "each unlisted species
+counting with the default efficiency of the record" are facts the home does
+not state (it says only that a non-positive `F_cent` returns the Lindemann
+blend), and "the engine reads the source's footnote ..." is about this
+record's source.  The mark goes on "the blend of
+`{@fall-off|Lindemann}`".  The question `ethane-route` (`:408`, steps
+[6, 7]) is read by the builder.  D2: one `restated` row.  L4: only
+`methane-assembly`; `stiffChemistryLesson.ts:211, :215` name Lindemann and
+Troe in table fields that are not prose (`conceptIndex.ts:80`).  No test
+pins either title; `chapters.ts:794` already aliases the home's key.
+
+### 8.5 The plug-flow design equation (decided here, declared by C747 X1)
+
+Measured: `levenspielLesson.ts:62` and `reactorBalancesLesson.ts:194` print
+`V = F_{A0}\int_0^X dX/(-r_A)`, canonically equal.  The one that derives is
+`reactorBalancesLesson.ts:184`, step 5 (slice balance `:197`, conversion
+form `:199`, the integral, the first-order closed form, the catalyst-mass
+form); `levenspielLesson.ts:48` repeats the slice balance in prose
+(`:51-53`) and the definition of conversion (`:54-55`, whose home is step 2
+of `reactor-balances`, `:91`).
+
+* **Home: step 5 of `reactor-balances`.**  Recommended to X1:
+  `{ id: "plug-flow-reactor", name: "Plug-flow reactor", terms: ["plug-flow
+  reactor", "plug flow reactor"] }` (NOT "PFR": 8 modules, several of them
+  case names).  L8 is green: "In a plug-flow reactor (PFR) the fluid moves
+  ...".  X1 should declare the stirred tank on step 4 (`:156`) and
+  conversion on step 2 in the same act; F5 needs only the first.
+* **`levenspiel` step 1 (class B with two deletions), slice F5d.**  The
+  formula stays: the chapter's area IS that integral.  Deleted: "The
+  conversion is \\(X = (F_{A0} - F_A)/F_{A0}\\) and \\(F_{A0}\\) is the
+  molar flow of the limiting reactant at the inlet." (the glossary below
+  says both), and the slice balance inside the second sentence, which
+  becomes: "For a plug-flow reactor the composition changes along the flow
+  and each slice of volume converts the feed by its local rate; the
+  integral of the `{@plug-flow-reactor|design equation}` from the inlet
+  (\\(X = 0\\)) to the outlet is the area under \\(1/(-r_A)\\) against
+  \\(X\\), multiplied by \\(F_{A0}\\)."  Everything about the engine's
+  march and the trapezoid sum stays.  The title is NOT renamed: `leadsTo`
+  of the home names it (`reactorBalancesLesson.ts:210`, rule L7), and
+  `gui/tests/levenspielLesson.test.ts:51` pins it.
+* **`levenspiel` step 2** (`:75`) writes the tank's balance in another
+  notation (`V_CSTR`, `X_exit`; the home `:165` writes `V`, `(-r_A)_out`):
+  D2 is silent, a row for C722.  Mark only, if X1 declares the tank.
+* **`reactorLadderLesson.ts:221`, step 6 "Plug-flow reactor"** has the
+  home's title: D1.  Retitle "Plug-flow reactor with a reversible rate
+  law" with its alias; no test pins it (`gui/tests/reactorBalances.test.ts:151`
+  pins the HOME's title).  Its equations are its own (`dF_i/dV = \nu_i r`
+  with the reverse term).
+* Marks (L4, measured): `levenspiel`, `reactor-ladder` ("Five models of one
+  reaction"), `approach-to-equilibrium`, `fluidised-beds`.  D2: one
+  `restated` row, `levenspiel / reactor-volume-as-an-area`.
+* If the lane runs F5d before X1, F5d declares the one concept with the id
+  above; L1 makes a second declaration impossible, so X1 then finds it.
+
+### 8.6 The optimal finite-difference step: the derivation, checked
+
+`stiffChemistryLesson.ts:375-376` (step 2):
+`E(\delta) = (\delta/2)|f''| + \varepsilon_mach |f| / \delta`;
+`dE/d\delta = |f''|/2 - \varepsilon_mach|f|/\delta^2 = 0` gives
+`\delta^2 = 2\varepsilon_mach|f|/|f''|`: the printed
+`\delta_opt = \sqrt{2\varepsilon_mach|f|/|f''|}` is the correct minimum of
+that bound.
+
+`leastSquaresLesson.ts:249-252` (step 6):
+`E(h) = (h/2)|r''| + 2\epsilon/h`;
+`dE/dh = |r''|/2 - 2\epsilon/h^2 = 0` gives `h^2 = 4\epsilon/|r''|`: the
+printed `h_best = 2\sqrt{\epsilon/|r''|}` is the correct minimum of that
+bound.
+
+**Verdict: the same derivation; two differences, one of notation and one of
+substance; neither formula is wrong.**
+
+| | `stiff-chemistry` | `least-squares` |
+|---|---|---|
+| step, function, unknown | `\delta`, `f_i`, `y_j` | `h`, `r_i`, `p_j` (notation: C722) |
+| epsilon | RELATIVE: `\varepsilon_mach`, so the error of one evaluation is `\varepsilon_mach |f|` | ABSOLUTE: the repeatability of the forward model, in the units of `r` (the bubble-point tolerance, `:262`) |
+| round-off term | `\varepsilon_mach|f|/\delta`: counted once, an order estimate ("proportional to", `:375`) | `2\epsilon/h`: both evaluations, the worst case (`:250`) |
+| optimum, on one footing (`\epsilon = \varepsilon_mach|f|`) | `\sqrt{2}\,\sqrt{\varepsilon_mach|f|/|f''|}` | `2\,\sqrt{\varepsilon_mach|f|/|f''|}` |
+
+The two optima differ by `\sqrt{2}`, far inside what either estimate claims
+(the bound's minimum is flat and `|f''|` is not known); by the precision
+rule of `CLAUDE.md` it is not a defect.  It is still two values of one
+quantity on two pages, and only a fold removes it.  Both engine
+steps were read: `src/solver/ODE/Jacobian.cpp:40, :56`
+(`kSqrtEps * max(scale, 1e-30)`) and
+`src/propertyOps/FitParameters.cpp:674, :1014`
+(`fdStep * max(|p|, 1)`, default 1e-3): each page states its own engine
+step correctly.
+
+One number to note, not to change: "a relative error of about 1.5e-8"
+(`stiffChemistryLesson.ts:361`) is `\sqrt{\varepsilon_mach}` itself; the
+page's own bound at its own step gives 1.5 times that (2.2e-8).  An order
+of magnitude said with two digits; no slice touches it.
+
+**The fold.**
+
+| | |
+|---|---|
+| home | `leastSquaresLesson.ts:231`, step 6 "Finite-difference Jacobian": its bound is the general one (epsilon is the uncertainty of one evaluation, whatever its origin; machine round-off is the special case), it counts both evaluations, it states the cost and the central difference, and a question computes with it (`problem-fd-step`, `:698`) |
+| declaration | `{ id: "finite-difference-jacobian", name: "Finite-difference Jacobian", terms: ["finite-difference Jacobian", "finite-difference step", "forward difference"] }`.  NOT "central difference": 11 modules, most of them a numerical slope of a curve |
+| L8 | ONE adopted edit: the step opens "In a finite-difference Jacobian each column of \\(J\\) is built by moving one coefficient ..." (today "Each column of \\(J\\) is built by ...").  Without it the card is the sentence about the engine's relative step |
+| moved into the home | ONE derivation row, the content of `stiffChemistryLesson.ts:376` in the home's notation and with the home's constant, after the row of `h_best`: step "When round-off is the only uncertainty, \\(\\epsilon = \\varepsilon_{\\mathrm{mach}}\\lvert r \\rvert\\); with \\(\\lvert r \\rvert / \\lvert r'' \\rvert\\) of the order of \\(p_j^2\\) the best step is proportional to the size of the unknown.", eq `h_{\mathrm{best}} = 2\sqrt{\frac{\varepsilon_{\mathrm{mach}}\,\lvert r \rvert}{\lvert r'' \rvert}} \sim \sqrt{\varepsilon_{\mathrm{mach}}}\,\lvert p_j \rvert`, and the glossary row of `\varepsilon_{\mathrm{mach}}` (2.2e-16) |
+
+`stiffChemistryLesson.ts:360`, step 2 (class A).  Deleted: the two
+derivation rows (`:375-376`) and the glossary rows `E` and
+`\delta_{\mathrm{opt}}` (`:364-365`), which serve only them.  Kept: the
+formula (the local form: the step is scaled by `|y_j|` with machine
+epsilon, as Jacobian.cpp takes it), the body (one clause of reminder, the
+local number, the analytic Jacobian and its audit), the note.  The mark:
+"A `{@finite-difference-jacobian|finite difference}` perturbs one unknown at
+a time".  The question `jacobian-wrong` (`:576`, steps [2]) quotes nothing
+deleted.  D2: no row (the two formulas use `\approx` and other symbols).
+D1: none.
+
+Marks (L4, measured first mention): `stiff-chemistry` (step 2),
+`claus-gibbs` ("Element potentials"), `thiele` ("Concentration profile"),
+`tear-streams` ("Tear stream and the fixed-point problem"), `relaxation`
+("Inexact inner solves", `relaxationLesson.ts:262`), `element-potential`
+("Newton iteration and line search").  `quasiNewtonLesson.ts:95, :412` and
+`optimizersLesson.ts:715, :843` name the step in fields that are not prose:
+no rule asks, no mark.
+
+**C747.**  P11 `equations-to-result` founds `residual`,
+`convergence-criterion`, `fixed-point-iteration`, `initial-estimate`,
+`order-of-convergence`, `measurement-uncertainty` and takes `newton-method`
+(`docs/design/c747-entry-chapters.md:635-642`); `jacobian` stays in
+`linear-algebra-without-pain`.  The finite-difference Jacobian is not on its
+list and is not a foundation of the branch: it stays in `least-squares`.
+P11's step on Newton should LINK it; nothing here collides.  None of the
+four concepts of 8.1 to 8.4 is on a list of C747 either (section 4 there:
+`activity-coefficient` and its family stay in `mixture-equilibrium`, the
+entry of the same branch).
+
+**For C722.**  After the fold one page keeps `\delta` and `y_j` where the
+home writes `h` and `p_j`, and the home writes `\epsilon` beside
+`\varepsilon_{\mathrm{mach}}`: three rows, with the two of 8.2 and 8.5.
+
+### 8.7 Expected state of the two files
+
+`gui/tests/conceptDuplicateDebt.tsv`, D2 (12 rows today):
+
+| slice | + | - | rows |
+|---|---|---|---|
+| F5a | `restated`: `four-ways-mixture / wilson-record-of-the-case / wilson-equation`; `unifac-theory / combinatorial-part / uniquac`; `cosmo-sac-theory / combinatorial-part / uniquac`; `open-molecular-tools / activity-coefficients-from-the-sigma-profile-cosmo-sac / uniquac` | | 16 |
+| F5b | `other-equation`: `four-ways-mixture / unifac-on-the-pair / cosmo-sac` | `cosmo-sac-theory / activity-coefficient-from-surface-contacts / unifac` | 16 |
+| F5c | `restated`: `methane-assembly / pressure-dependent-recombination-of-methyl-radicals / fall-off` | | 17 |
+| F5d | `restated`: `levenspiel / reactor-volume-as-an-area / plug-flow-reactor` | | 18 |
+
+D1 stays at 1 row: the three titles that would fail (`four-ways-mixture`
+"Wilson equation" and "COSMO-SAC", `reactor-ladder` "Plug-flow reactor")
+are renamed in the slice that declares.  `derives` is `no` in every new
+row.  `gui/tests/conceptLinkDebt.tsv` gains no row if every mark above
+lands; a mention the builder cannot mark (a path, a table label) is a
+`debt` row with its reason, as `property-data-sources / nrtl` is.
+Concepts: 64 -> 66 (F5a) -> 67 (F5b) -> 69 (F5c) -> 70 (F5d, or X1).
+
+### 8.8 Risks
+
+| risk | measured fact | mitigation |
+|---|---|---|
+| a test pins a renamed title | `gui/tests/fourWaysMixtureTool.test.ts:100` ("Wilson equation", "COSMO-SAC") and `:261`; `gui/tests/localCompositionLesson.test.ts:55-56, :285, :288` pin the HOMES' titles, which do not change | the slice owns the test file and edits the title in the same commit; `:261` keeps its three assertions on the body, none of which is deleted |
+| a question on a folded step | `l-size` (`openMolecularToolsLesson.ts:963`, `hintStep: 2`), `combinatorial` (`cosmoSacTheoryLesson.ts:283`), `rows-left-out` (`fourWaysMixtureLesson.ts:468`, steps [7, 8]), `wilson` and `uniquac` (`localCompositionLesson.ts:329, :355`, the homes), `ethane-route` (`methaneAssemblyLesson.ts:408`), `jacobian-wrong` (`stiffChemistryLesson.ts:576`), `problem-fd-step` (`leastSquaresLesson.ts:698`), `area-is-volume` (`levenspielLesson.ts:265`) | no step is deleted or renumbered; row 3 of `open-molecular-tools` step 2 stays FOR `l-size`; each slice reads these and reports |
+| a deleted sentence held a number or a citation | the two sentences of 8.1 hold "25 C" (`check_lesson_typed_numbers`, the glossary keeps it twice); no deleted sentence of this section holds a file path (the design keeps every sentence that cites one), so `check_lesson_prose_citations` should not move | each slice runs both gates and reports every pin it lowered |
+| `check_lesson_symbols` | `open-molecular-tools` step 2 has 27 glossary rows for one formula and three rows; `stiff-chemistry` step 2 has two rows that serve the deleted derivation; `least-squares` step 6 gains `\varepsilon_{\mathrm{mach}}` | a glossary row goes only if the gate stays green; the moved row comes with its glossary |
+| the card of a home | `uniquac` and `finite-difference-jacobian` need the adopted opening (8.2, 8.6); `fall-off` opens on the mechanism | L8 run in each slice; the slice report PRINTS each new card |
+| L4 flood | measured: 5, 8, 4, 1, 6, 4 chapters for the six concepts; "Wilson" alone also names a mass-transfer correlation | `not` as declared; terms kept narrow ("PFR" and "central difference" refused) |
+| L5 | `pcsaft-theory` "Residual Helmholtz energy" and `mixture-equilibrium` "The map of the family" take three marks of three concepts in one sentence | allowed (one mark per CONCEPT per step); `mixtureEquilibriumLesson.ts` is edited for marks only |
+| C747 | X1 (homes on `reactor-balances`) and M8/P11 edit `relaxationLesson.ts`, `tearLesson.ts` | F5 runs in the same serial lane; F5d after X1; F5c before or after P11, never beside it |
+| the fold reads as a loss | 8.6 deletes a derivation that had its own constant | the home gains the special case in the same commit; the report shows both pages after the edit |
+
+### 8.9 Out of F5
+
+* **The 22 other equations with two chapters and no home** (measured,
+  unread): the solute balance `V c_0 + M q_0 = V c + M q` and
+  `q = q^*(c)` (three adsorption chapters); `G = \sum n_i \mu_i`
+  (`claus-gibbs`, `route-screening`: P2 of C747 founds it);
+  `n_i = n_{i,0} + \nu_i \xi` (`reactor-ladder`, `route-screening`: X1);
+  the column's energy balance (`column-system`, `ponchon-savarit`); the
+  isentropic exponent (`compression`, `compressor-choice`);
+  `\gamma_i^\infty` (`cosmo-sac-theory`, `unifac-theory`,
+  `fitted-model-limits`); Herington's `J` in three chapters and
+  `\gamma_i = y_i P/(x_i P_i^{sat})` in two (`property-trust` is the
+  likely home of both); `r_k = T_calc - T_meas`; six drying relations
+  (`X`, `w`, `\Phi`, `t_res`, the falling-rate curve: X1 on
+  `drying-balance`); `NTU = UA/C_min` and `\Delta T_lm`
+  (`heat-between-two-streams` with `entu` and `utilities-heat-quality`:
+  the second prints the log-mean relation of a concept whose home writes it
+  in another spelling); the mole ratios `X`, `Y` (`kremser`,
+  `phase-contact`); the rectifying line (`mccabe`, `rayleigh`);
+  `q = s/(s-1)` (`relaxation`, `wegstein`).  Each needs the reading the 106
+  pairs got; that is a measurement slice (F6), after C747's homes exist,
+  because most of these belong to a chapter C747 founds.
+* **The canonical form** (8.0 item 6): count the new D2 failures with `\,`
+  `\!` `\;` `\:` removed before a letter too, then decide; its own slice,
+  never inside a fold.
+* `quasiNewtonLesson.ts:412` states the trade-off of the step a third time
+  in a table field ("the nudge must clear the noise ... and stay small
+  against the curvature"); it is that chapter's own argument and stays.
+
+### 8.10 Building slices
+
+One general each (Sonnet), its own worktree, about 60 tool calls, IN SERIES
+after F4, in this order.  Each slice begins with `npm install` in `gui/`
+and the measurement (`concept_links.mjs --units`; the test with the
+`defines` added) BEFORE any deletion, and stops to report if a measured row
+differs from 8.7.  What a builder may write is section 5's list plus the
+sentences this section gives word for word.  Validation by reach
+(`bin/integrate --plan`): `--gui` and the text gates
+(`check_lesson_symbols`, `check_lesson_typed_numbers`,
+`check_lesson_prose_citations`, `check_concept_links`); no engine path, no
+golden.  Documentation acceptance as section 5 (the generated pair
+`generated/conceptLinks.json`, `docs/ai/edutools-concepts.md`; the EduTools
+Guide gains nothing, the rules are F0's).
+
+**F5a -- Wilson and UNIQUAC** (8.1, 8.2).  Files:
+`localCompositionLesson.ts` (two `defines`, the "(UNIQUAC)" insertion),
+`fourWaysMixtureLesson.ts` (step 4: retitle, two sentences deleted, the
+mark; step 6: the mark), `unifacTheoryLesson.ts` and
+`cosmoSacTheoryLesson.ts` (the step "Combinatorial part" of each),
+`openMolecularToolsLesson.ts` (one mark in step 2),
+`databaseToParametersLesson.ts`, `mixtureEquilibriumLesson.ts`,
+`pcSaftTheoryLesson.ts`, `mccabeLesson.ts`, `howManyPhasesLesson.ts` (marks
+only), `gui/tests/fourWaysMixtureTool.test.ts`, `chapters.ts`, the two debt
+files, the generated pair.  Acceptance: L1 to L8, D1, D2 green with the
+files exact; the 4 rows of 8.7; the cards of `wilson-equation` and
+`uniquac` printed in the report; the questions `wilson`, `uniquac`,
+`combinatorial`, `l-size` hold; words before and after per section.
+
+**F5b -- COSMO-SAC** (8.3).  Files: `cosmoSacTheoryLesson.ts` (the
+`defines` on step 1), `openMolecularToolsLesson.ts` (step 2: two derivation
+rows and their glossary, the mark), `fourWaysMixtureLesson.ts` (step 7:
+retitle, the mark), `mixtureEquilibriumLesson.ts`,
+`localCompositionLesson.ts`, `pcSaftTheoryLesson.ts` (marks only),
+`gui/tests/fourWaysMixtureTool.test.ts`, `chapters.ts`, the debt files, the
+generated pair.  Acceptance: as F5a; the `other-equation` row of
+`cosmo-sac-theory` is gone and the one of `four-ways-mixture` is there;
+`check_lesson_symbols` green; the question `rows-left-out` holds.
+
+**F5c -- fall-off and the finite-difference Jacobian** (8.4, 8.6).  Files:
+`knowKLesson.ts` (the `defines`), `methaneAssemblyLesson.ts` (step 6),
+`leastSquaresLesson.ts` (step 6: the `defines`, the opening, the one row
+and its glossary), `stiffChemistryLesson.ts` (step 2), `clausGibbsLesson.ts`,
+`thieleLesson.ts`, `tearLesson.ts`, `relaxationLesson.ts`,
+`elementPotentialLesson.ts` (marks only), the debt files, the generated
+pair.  Acceptance: as F5a; the report shows step 2 of `stiff-chemistry`
+and step 6 of `least-squares` after the edit, and states that ONE optimum
+is now printed (the home's); the questions `ethane-route`,
+`jacobian-wrong`, `problem-fd-step` hold.
+
+**F5d -- the plug-flow reactor** (8.5), AFTER slice X1 of C747.  Files:
+`reactorBalancesLesson.ts` (the `defines`, only if X1 has not written it),
+`levenspielLesson.ts` (step 1; the mark in step 2 if the tank is declared),
+`reactorLadderLesson.ts` (the retitle, the mark),
+`approachToEquilibriumLesson.ts`, `fluidisedBedsLesson.ts` (marks only),
+`chapters.ts`, the debt files, the generated pair.  Acceptance: as F5a;
+`leadsTo` of `reactor-balances` step 5 still resolves (L7); the question
+`area-is-volume` holds.
+
+After F5c the BRAIN line of section 5 is written (sections folded, debt
+rows left by kind), with F5d named as waiting for X1.
+
+## Appendix A -- the measurement, reproducible
 
 Two files, both read-only.  The first asks the bundler for the sections (the
 route of `bin/curate/concept_links.mjs:87`); in the build it becomes that

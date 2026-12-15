@@ -334,7 +334,7 @@ export const DP_LIMITS: readonly LessonLimit[] = [
     id: "no-second-start",
     title: "Second start, stability check and other models",
     body: "The pipeline repeats the regression from a second starting point, runs the liquid-phase "
-      + "stability check, and regresses UNIQUAC and Wilson on the same points.  These three are outside "
+      + "stability check, and regresses {@uniquac|UNIQUAC} and {@wilson-equation|Wilson} on the same points.  These three are outside "
       + "this page.",
   },
   {

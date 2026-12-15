@@ -165,9 +165,8 @@ export const COSMO_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Combinatorial part",
-    body: "The combinatorial part accounts for the difference in size and shape of the molecules; it "
-      + "holds the geometry alone and is independent of temperature.  It is the Staverman-Guggenheim "
-      + "expression of the UNIQUAC family, with the size and area parameters taken from the cavity of the "
+    body: "The combinatorial part is the {@uniquac|Staverman-Guggenheim "
+      + "expression} of the UNIQUAC family, with the size and area parameters taken from the cavity of the "
       + "\\(\\sigma\\)-profile instead of a separate table: \\(r_i = V_i/r_0\\) and \\(q_i = A_i/q_0\\), "
       + "with the normalisations \\(r_0\\) and \\(q_0\\) of the parameter set and a lattice coordination "
       + "number \\(z\\).  The engine forms the two ratios \\(\\phi_i/x_i = r_i/\\sum_j x_j r_j\\) and "

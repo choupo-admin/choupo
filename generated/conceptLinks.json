@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 64,
-  "linkCount": 455,
+  "conceptCount": 66,
+  "linkCount": 468,
   "chapterCount": 114,
   "concepts": [
     {
@@ -488,6 +488,45 @@
       ]
     },
     {
+      "id": "wilson-equation",
+      "name": "Wilson equation",
+      "terms": [
+        "Wilson equation",
+        "Wilson"
+      ],
+      "not": [
+        "Wilson.cpp",
+        "parameters/Wilson",
+        "Wilson and Geankoplis"
+      ],
+      "tool": "local-composition",
+      "toolLabel": "Local-composition models (Wilson · NRTL · UNIQUAC)",
+      "key": "wilson-equation",
+      "title": "Wilson equation",
+      "linkedFrom": [
+        {
+          "tool": "database-to-parameters",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "nrtl",
       "name": "NRTL equation",
       "terms": [
@@ -545,6 +584,56 @@
         },
         {
           "tool": "least-squares",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "uniquac",
+      "name": "UNIQUAC equation",
+      "terms": [
+        "UNIQUAC",
+        "Staverman-Guggenheim"
+      ],
+      "not": [
+        "UNIQUAC.cpp",
+        "parameters/UNIQUAC"
+      ],
+      "tool": "local-composition",
+      "toolLabel": "Local-composition models (Wilson · NRTL · UNIQUAC)",
+      "key": "uniquac-equation",
+      "title": "UNIQUAC equation",
+      "linkedFrom": [
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "database-to-parameters",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "cosmo-sac-theory",
+          "marks": 1
+        },
+        {
+          "tool": "unifac-theory",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
           "marks": 1
         },
         {
@@ -2842,6 +2931,10 @@
           "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
         },
         {
+          "concept": "uniquac",
+          "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
+        },
+        {
           "concept": "nrtl",
           "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
         },
@@ -2941,6 +3034,14 @@
         {
           "concept": "vapour-pressure",
           "in": "Bubble-point relation"
+        },
+        {
+          "concept": "uniquac",
+          "in": "Second start, stability check and other models"
+        },
+        {
+          "concept": "wilson-equation",
+          "in": "Second start, stability check and other models"
         }
       ]
     },
@@ -2973,7 +3074,15 @@
           "in": "Low pressure: modified Raoult's law and Raoult's law"
         },
         {
+          "concept": "wilson-equation",
+          "in": "The map of the family and what lies outside it"
+        },
+        {
           "concept": "nrtl",
+          "in": "The map of the family and what lies outside it"
+        },
+        {
+          "concept": "uniquac",
           "in": "The map of the family and what lies outside it"
         },
         {
@@ -3028,11 +3137,19 @@
           "in": "Ideal solution"
         },
         {
+          "concept": "wilson-equation",
+          "in": "Wilson record of the case"
+        },
+        {
           "concept": "nrtl",
           "in": "NRTL record of the pair"
         },
         {
           "concept": "unifac",
+          "in": "UNIFAC on the pair"
+        },
+        {
+          "concept": "uniquac",
           "in": "UNIFAC on the pair"
         }
       ]
@@ -3045,13 +3162,17 @@
         {
           "concept": "activity-coefficient",
           "in": "Activity coefficient from surface contacts"
+        },
+        {
+          "concept": "uniquac",
+          "in": "Combinatorial part"
         }
       ]
     },
     {
       "tool": "local-composition",
       "label": "Local-composition models (Wilson · NRTL · UNIQUAC)",
-      "homes": 1,
+      "homes": 3,
       "marks": [
         {
           "concept": "activity-coefficient",
@@ -3081,6 +3202,10 @@
           "in": "Activity coefficient by group contributions"
         },
         {
+          "concept": "uniquac",
+          "in": "Combinatorial part"
+        },
+        {
           "concept": "relative-volatility",
           "in": "Activity coefficient at infinite dilution"
         },
@@ -3100,7 +3225,15 @@
           "in": "Residual Helmholtz energy"
         },
         {
+          "concept": "wilson-equation",
+          "in": "Residual Helmholtz energy"
+        },
+        {
           "concept": "nrtl",
+          "in": "Residual Helmholtz energy"
+        },
+        {
+          "concept": "uniquac",
           "in": "Residual Helmholtz energy"
         },
         {
@@ -3524,6 +3657,10 @@
         },
         {
           "concept": "nrtl",
+          "in": "Azeotrope on the x-y diagram"
+        },
+        {
+          "concept": "wilson-equation",
           "in": "Azeotrope on the x-y diagram"
         },
         {
@@ -5337,6 +5474,10 @@
       "marks": [
         {
           "concept": "activity-coefficient",
+          "in": "Gibbs energy of mixing"
+        },
+        {
+          "concept": "uniquac",
           "in": "Gibbs energy of mixing"
         },
         {
