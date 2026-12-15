@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -----------------------*\
+  PACKING (CASE-LOCAL): 12.7 mm (1/2 in) ceramic Berl saddles, with the HYDRAULIC constants of 25 mm
+  ceramic Raschig rings as a STAND-IN.
+
+  WHY THIS FILE EXISTS.  data/standards/assets/Berl-ceramic-13.dat states what Billet & Schultes (1999)
+  Table 2a PRINTS for the 13 mm Berl saddle: a, epsilon, C_h, C_L, C_V; the row leaves C_S, C_Fl and
+  C_P,0 blank.  `model Onda;` takes the area and the two film coefficients from Onda et al. (1968) but
+  its hydraulics (holdup, pressure drop, flood) from Billet-Schultes, so it needs all six.  This case
+  therefore states the three missing constants from the nearest packing that prints them, 25 mm ceramic
+  Raschig rings (Table 2a, same material, random packing): C_S 2.454, C_Fl 1.899, C_P,0 1.329.
+  THAT IS A HYPOTHESIS OF THIS CASE, not a datum of the saddle.  What it touches: the holdup above the
+  loading point, the flood fraction and the pressure drop.  What it does not touch: the wetted area and
+  both film coefficients (Onda's, from a, d_p, sigma_c only) and so the reactive film's k_L and E.  The
+  bulk's Damkoehler number and the flood refusal read the holdup and the flood fraction, and the run
+  prints both.
+
+  Everything else is the catalogue record's: Berl-ceramic-13 (Billet and Schultes, Trans IChemE 77 Part A
+  (1999) 498-504, Table 2a, p. 501; Onda, Takeuchi and Okumoto, J. Chem. Eng. Japan 1 (1968) 56, Table 1:
+  d_p 0.0127 m; sigma_c 0.061 N/m for ceramic, Bravo and Fair 1982).
+\*-----------------------------------------------------------------*/
+
+name              Berl-ceramic-13-hydraulics-standin;
+kind              packing;
+arrangement       random;
+
+specificArea      545.0;          // m2/m3 (Table 2a, Berl saddle ceramic 13)
+voidFraction      0.650;          // (Table 2a)
+
+correlations
+{
+    BilletSchultes
+    {
+        CS   2.454;     // STAND-IN: Raschig ring ceramic 25 mm (Table 2a); blank for the Berl saddle
+        CFl  1.899;     // STAND-IN: same row
+        Ch   0.833;     // Berl saddle ceramic 13 (Table 2a)
+        CP0  1.329;     // STAND-IN: same row
+        CL   1.364;     // Berl saddle ceramic 13 (Table 2a)
+        CV   0.232;     // Berl saddle ceramic 13 (Table 2a)
+    }
+    Onda
+    {
+        nominalSize             0.0127;    // m, 1/2 in (Onda et al. 1968, Table 1)
+        criticalSurfaceTension  0.061;     // N/m, ceramic: Bravo and Fair 1982
+    }
+}
+
+provenance
+{
+    source  "R. Billet, M. Schultes, Trans IChemE 77 Part A (1999) 498-504, Table 2a, p. 501: row Berl saddle Ceramic 13 mm (a, eps, C_h, C_L, C_V); C_S, C_Fl, C_P,0 from the row Raschig ring Ceramic 25 mm as a stand-in";
+    specificArea  { origin literature; method "Table 2a (p. 501), a, Berl saddle ceramic 13"; }
+    voidFraction  { origin literature; method "Table 2a (p. 501), eps, Berl saddle ceramic 13"; }
+    BilletSchultes { origin estimated; reviewStatus unverified; notes "verify by finding the Berl saddle 13 mm C_S, C_Fl and C_P,0 in Billet 1995 (VCH) or the manufacturer; this case reads them only for holdup above loading, the flood fraction and the pressure drop"; method "C_h, C_L, C_V: Table 2a row Berl saddle ceramic 13; C_S, C_Fl, C_P,0: the Raschig ring ceramic 25 row of the same table, because the saddle's are blank (a hypothesis of this case; the film coefficients do not read them)"; }
+    Onda { origin literature; method "nominal size: Onda, Takeuchi and Okumoto, J. Chem. Eng. Japan 1 (1968) 56, Table 1, p. 57; critical surface tension of ceramic: Bravo and Fair, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 162, p. 163"; }
+}
