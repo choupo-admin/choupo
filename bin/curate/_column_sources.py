@@ -30,6 +30,7 @@ COLUMN_FILES = [
     "ColumnWangHenke.cpp",
     "ColumnHydraulicsPass.cpp",
     "ColumnTotalReflux.cpp",
+    "ColumnTrayEfficiency.cpp",   # C734 S1: the efficiency inputs and loop, out of ColumnTotalReflux.cpp
     # C566 S4a-S10: the bodies that left DistillationColumn.cpp (definitions only;
     # their headers hold declarations a text regex would count twice)
     "ColumnSpec.cpp",
