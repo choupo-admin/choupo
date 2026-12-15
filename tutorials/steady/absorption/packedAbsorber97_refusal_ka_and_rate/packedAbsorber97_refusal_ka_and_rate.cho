@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber97_refusal_ka_and_rate  --  a reaction with both an equilibrium and a rate
+
+  The catalytic bed of packedAbsorber07_catalytic with ONE edit: an `equilibrium { Ka 1.0; }` block is added beside `kinetics`.
+  The reader refuses it by name before any cell is solved (exit 2, no number).
+  `.expect-refusal` holds the text the run must print.  See README.md.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)";
+verbosity     3;

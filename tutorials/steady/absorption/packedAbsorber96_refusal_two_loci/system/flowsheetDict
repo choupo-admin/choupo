@@ -1,0 +1,102 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber96_refusal_two_loci -- a CATALYTIC packed bed (C715 R1b): methyl
+  acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid
+  ion-exchange resin held in the bed,
+
+      methanol + aceticAcid  <=>  methylAcetate + water   (written as the
+      esterification; here it runs backwards, water in large excess).
+
+  THE LAW is Poepken, Goetze & Gmehling, Ind. Eng. Chem. Res. 39 (2000)
+  2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid
+  (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+      r = k1 x_HOAc x_MeOH - k_-1 x_MeOAc x_H2O       [mol/(g s) = kmol/(kg s)]
+      k1   = 1.648e4 exp(-47980/(R T)),  k_-1 = 1.161e5 exp(-58600/(R T))
+
+  The paper's own mean relative error for this form is 14.6 % (their better
+  adsorption-based law needs activities this Henry package does not price);
+  measured 303-333 K.  The ideal-liquid form is the one the package's ideal
+  activity model (required by `energy adiabatic;`) can honestly feed.
+
+  THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading.  The
+  bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the
+  packing without changing them -- a statement, not a model).
+  WHAT THE BED DOES: the source nu r m_cat dz/Z enters the liquid row of every
+  cell; no extent unknown, no heat-of-reaction term (the energy rows price on
+  the elements datum, which already holds it).  Theory Guide
+  sec:packedAbsorberReaction.
+  Nothing here was read off, or fitted to, any simulator's result.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        hydrolyser;
+        type        packedAbsorber;
+        inputs      ( gasIn  liquidIn );     // gas (bottom) + liquid (top)
+        outputs     ( gasOut  liquidOut );
+
+        operation
+        {
+            energy     adiabatic;            // a reaction is solved with the bed's energy
+            packing
+            {
+                record     PallRing-metal-50;    // data/standards/assets (Billet & Schultes 1999, Table 2a)
+                model      BilletSchultes;
+                diameter   0.6 m;
+                height     4.0 m;
+                segments   40;
+            }
+            catalyst
+            {
+                mass       150 kg;           // ILLUSTRATIVE, dry Amberlyst 15, spread evenly over the bed
+            }
+            reaction
+            {
+                locus      ( bulk catalyst );   // TWO loci in one record: refused
+                stoichiometry ( { component methanol;      nu -1; }
+                                { component aceticAcid;    nu -1; }
+                                { component methylAcetate; nu  1; }
+                                { component water;         nu  1; } );
+                kinetics
+                {
+                    model        expression;
+                    source       "Poepken, Goetze & Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11 (pseudohomogeneous, ideal liquid phase), Eq. 7 (Arrhenius), Eq. 10 (rate); Amberlyst 15, 303-333 K";
+                    basis        catalystMass;
+                    rateOf       extent;
+                    parameters
+                    {
+                        k1     1.648e4   kmol/kg/s;   // 1.648e4 mol/(g s) (Table 11)
+                        Ea1    47980     J/mol;
+                        km1    1.161e5   kmol/kg/s;   // 1.161e5 mol/(g s) (Table 11)
+                        Eam1   58600     J/mol;
+                        RgK    8.314462  J/mol;   // R x 1 K
+                        Kelvin 1         K;
+                    }
+                    definitions
+                    {
+                        xA     "x[aceticAcid]";
+                        xM     "x[methanol]";
+                        xE     "x[methylAcetate]";
+                        xW     "x[water]";
+                        kf     "k1  * exp(-Ea1  / (RgK / Kelvin * T))";
+                        kr     "km1 * exp(-Eam1 / (RgK / Kelvin * T))";
+                    }
+                    rate         "kf * xA * xM - kr * xE * xW";
+                    validity
+                    {
+                        T { min 303; max 333; outside announce; }
+                    }
+                }
+            }
+        }
+    }
+);
