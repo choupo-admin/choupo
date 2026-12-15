@@ -1,0 +1,105 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  mea03_zhang2011 -- see README.md.  Four operations on the Zhang, Que & Chen
+  (2011) eNRTL set (parameters/eNRTL/Zhang2011/):
+
+    jou40   CO2 partial pressure over 30 wt % MEA at 40 C against Jou, Mather &
+            Otto (1995) Table 2 (GC loading, p_CO2 column), total pressure
+            <= 300 kPa (the ideal-vapour limit of the package) in group
+            within40, rows above in above40 (printed, not in the AAD).
+    jou120  the same at 120 C.
+    heat40  the differential heat of CO2 absorption at 40 C against Kim &
+            Svendsen (2007) Table 1.
+    jou40, jou120 and heat40 are FIT CONSISTENCY: Zhang et al. regressed
+    Jou 1995 (124 points) and Kim & Svendsen 2007 (84 points), Table 9 p. 72.
+    boettinger40  the true-species mole fractions at 40 C against Boettinger,
+            Maiwald & Hasse (2008) Table 3: INDEPENDENT (excluded by Zhang, p. 72).
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name     jou40;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        pPoints
+        (
+        { name j40_P300_a0p709; group within40; T 313.15 K; loading 0.709; measured 293 kPa; }
+        { name j40_P110_a0p646; group within40; T 313.15 K; loading 0.646; measured 103 kPa; }
+        { name j40_P210_a0p609; group within40; T 313.15 K; loading 0.609; measured 36.1 kPa; }
+        { name j40_P230_a0p557; group within40; T 313.15 K; loading 0.557; measured 8.09 kPa; }
+        { name j40_P220_a0p513; group within40; T 313.15 K; loading 0.513; measured 2.57 kPa; }
+        { name j40_P210_a0p461; group within40; T 313.15 K; loading 0.461; measured 0.604 kPa; }
+        { name j40_P300_a0p365; group within40; T 313.15 K; loading 0.365; measured 0.0677 kPa; }
+        { name j40_P200_a0p203; group within40; T 313.15 K; loading 0.203; measured 0.00896 kPa; }
+        { name j40_P200_a0p0888; group within40; T 313.15 K; loading 0.0888; measured 0.00147 kPa; }
+        { name j40_P600_a0p794; group above40; T 313.15 K; loading 0.794; measured 593 kPa; }
+        { name j40_P1000_a0p844; group above40; T 313.15 K; loading 0.844; measured 993 kPa; }
+        );
+        output   { file jou40.csv; }
+    }
+    {
+        name     jou120;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        pPoints
+        (
+        { name j120_P300_a0p403; group within120; T 393.15 K; loading 0.403; measured 122 kPa; }
+        { name j120_P300_a0p119; group within120; T 393.15 K; loading 0.119; measured 2.29 kPa; }
+        { name j120_P250_a0p00333; group within120; T 393.15 K; loading 0.00333; measured 0.00202 kPa; }
+        { name j120_P350_a0p349; group above120; T 393.15 K; loading 0.349; measured 46.8 kPa; }
+        { name j120_P400_a0p444; group above120; T 393.15 K; loading 0.444; measured 222 kPa; }
+        { name j120_P400_a0p0247; group above120; T 393.15 K; loading 0.0247; measured 0.0984 kPa; }
+        { name j120_P350_a0p0112; group above120; T 393.15 K; loading 0.0112; measured 0.0221 kPa; }
+        { name j120_P600_a0p473; group above120; T 393.15 K; loading 0.473; measured 422 kPa; }
+        { name j120_P1000_a0p536; group above120; T 393.15 K; loading 0.536; measured 822 kPa; }
+        );
+        output   { file jou120.csv; }
+    }
+    {
+        name     heat40;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        heatPoints
+        (
+        { name kim_run1_L0p211; T 313.15 K; loading 0.211; measured 85.312 kJ/mol; }
+        { name kim_run2_L0p210; T 313.15 K; loading 0.21; measured 81.533 kJ/mol; }
+        { name kim_run1_L0p494; T 313.15 K; loading 0.494; measured 84.074 kJ/mol; }
+        { name kim_run2_L0p507; T 313.15 K; loading 0.507; measured 73.567 kJ/mol; }
+        );
+        output   { file heat40.csv; }
+    }
+    {
+        name     boettinger40;
+        type     loadedSolvent;
+        solvent  { absorbent monoethanolamine; gas CO2; water water; massFraction 0.30; }
+        // Boettinger, Maiwald & Hasse (2008) Table 3 (p. 137), 313.15 K, 0.30 g/g MEA:
+        // TRUE mole fractions by NMR.  xMEAtotal = MEA + MEAH+, xHCO3total = HCO3- +
+        // CO3-- (one NMR signal each).  The 2-oxazolidone column (x <= 0.0033) is not
+        // a model species and is left out.  0.0 = not detected.  INDEPENDENT: Zhang
+        // et al. excluded these data from their regression (p. 72).
+        speciesPoints
+        (
+        { name b40_a0p125; group boettinger40; T 313.15 K; loading 0.125; xMEAtotal 0.1009; xMEACOO 0.0144; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p205; group boettinger40; T 313.15 K; loading 0.205; xMEAtotal 0.0934; xMEACOO 0.0241; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p236; group boettinger40; T 313.15 K; loading 0.236; xMEAtotal 0.0876; xMEACOO 0.0271; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p280; group boettinger40; T 313.15 K; loading 0.280; xMEAtotal 0.0840; xMEACOO 0.0327; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p343; group boettinger40; T 313.15 K; loading 0.343; xMEAtotal 0.0758; xMEACOO 0.0396; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p354; group boettinger40; T 313.15 K; loading 0.354; xMEAtotal 0.0749; xMEACOO 0.0410; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p460; group boettinger40; T 313.15 K; loading 0.460; xMEAtotal 0.0650; xMEACOO 0.0492; xHCO3total 0.0; xCO2 0.0; }
+        { name b40_a0p466; group boettinger40; T 313.15 K; loading 0.466; xMEAtotal 0.0663; xMEACOO 0.0502; xHCO3total 0.0040; xCO2 0.0; }
+        { name b40_a0p487; group boettinger40; T 313.15 K; loading 0.487; xMEAtotal 0.0646; xMEACOO 0.0511; xHCO3total 0.0052; xCO2 0.0; }
+        { name b40_a0p508; group boettinger40; T 313.15 K; loading 0.508; xMEAtotal 0.0647; xMEACOO 0.0483; xHCO3total 0.0091; xCO2 0.0; }
+        { name b40_a0p663; group boettinger40; T 313.15 K; loading 0.663; xMEAtotal 0.0759; xMEACOO 0.0347; xHCO3total 0.0428; xCO2 0.0; }
+        { name b40_a0p683; group boettinger40; T 313.15 K; loading 0.683; xMEAtotal 0.0739; xMEACOO 0.0323; xHCO3total 0.0382; xCO2 0.0; }
+        { name b40_a0p762; group boettinger40; T 313.15 K; loading 0.762; xMEAtotal 0.0807; xMEACOO 0.0188; xHCO3total 0.0596; xCO2 0.0; }
+        );
+        output   { file boettinger40.csv; }
+    }
+);
