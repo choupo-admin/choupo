@@ -46637,9 +46637,9 @@ with $K_v(T)$ the volatile's record ($a=K\,p$ in atm) and $\rho_w$ the kg of wat
 section kernel (Sec.~\ref{sec:packedAbsorber}) keeps its linear row $W=A\,K_y(m\bar x-\bar y)$, $1/K_y=1/(k_y\,\text{drift})+m/k_x$; the
 interface model supplies the two numbers that put (1)--(3) in that form at the cell's bulk state:
 \begin{equation}
-m_{\mathrm{eff}}=\frac{p^*}{P\,\bar x},\qquad k_{x,\mathrm{eff}}=\frac{m_{\mathrm{eff}}\,P\,k_L\,\rho_w}{H_c},\tag{4}
+m_{\mathrm{eff}}=\frac{p^*}{P\,\bar x},\qquad k_{x,\mathrm{eff}}=10^{-3}\,\frac{m_{\mathrm{eff}}\,P\,k_L\,\rho_w}{H_c},\tag{4}
 \end{equation}
-a secant at the apparent mole fraction $\bar x$, so $m_{\mathrm{eff}}/k_{x,\mathrm{eff}}=H_c/(P k_L\rho_w)$ is the
+a secant at the apparent mole fraction $\bar x$ (the $10^{-3}$ takes the mol/(m$^2$\,s) of (3) to the kernel's kmol/(m$^2$\,s); without it the liquid film resists 1000 times too little, the defect the identity arm of \code{check\_packed\_section} names), so $m_{\mathrm{eff}}/k_{x,\mathrm{eff}}=H_c/(P k_L\rho_w)$ is the
 liquid-film resistance of (3).  Both are frozen inside each Newton solve and refreshed by the outer passes (one
 speciation per cell per pass), which iterate the secant to a fixed point; the gas-side drift factor
 $1/(1-\tilde y)$ is frozen per pass as in the molecular unit.
@@ -46657,11 +46657,11 @@ element (N, H, O) and charge closure of every cell's speciation is checked, and 
 domain; \code{energy adiabatic;} with it.
 
 \emph{Evidence.}  Case \code{packedAbsorber04\_NH3\_water\_speciated} (5~mol\,\% NH$_3$ in N$_2$, 120~kmol/h
-water, 4~m of 50~mm Pall rings, 1.3~bar, 298.15~K): recovery 99.9979\,\% against 99.9808\,\% on the molecular
-interface (same bed), $y_{\mathrm{out}}=1.12\times10^{-6}$ against $1.01\times10^{-5}$, $N_{OG}$ 12.98 against
-10.83, $H_{OG}$ 0.308 against 0.369~m; free fraction of the dissolved NH$_3$ 0.199 at the top to 0.995 at the
-bottom; maximum $I=4.06\times10^{-3}$~mol/kg; per-cell closure N $1.9\times10^{-13}$, H $3.7\times10^{-10}$,
-charge $2.1\times10^{-14}$.  Refusal case \code{packedAbsorber94\_refusal\_davies\_ionic\_strength} (HCl wash,
+water, 4~m of 50~mm Pall rings, 1.3~bar, 298.15~K): recovery 99.9882\,\% against 99.9808\,\% on the molecular
+interface (same bed), $y_{\mathrm{out}}=6.24\times10^{-6}$ against $1.01\times10^{-5}$, $N_{OG}$ 10.99 against
+10.83, $H_{OG}$ 0.364 against 0.369~m; free fraction of the dissolved NH$_3$ 0.375 at the top to 0.995 at the
+bottom; maximum $I=4.10\times10^{-3}$~mol/kg; per-cell closure N $4.2\times10^{-15}$, H $1.4\times10^{-10}$,
+charge $1.2\times10^{-15}$.  Identity: on a loaded liquid (free fraction 0.992) the two interfaces agree in $N_{OG}$ to 1.5\,\% (10.909 against 10.746), the ionised remainder.  Refusal case \code{packedAbsorber94\_refusal\_davies\_ionic\_strength} (HCl wash,
 $I=0.93$).  These are closures and what the engine prints; no measured profile is in and the packing constants are in-sample.
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
