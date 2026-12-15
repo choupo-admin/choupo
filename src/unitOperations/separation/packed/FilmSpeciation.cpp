@@ -35,6 +35,8 @@ License
 #include <limits>
 #include <set>
 #include <stdexcept>
+#include <map>
+#include <memory>
 
 namespace Choupo {
 namespace packed {

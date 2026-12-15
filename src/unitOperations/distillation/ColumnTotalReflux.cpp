@@ -36,6 +36,7 @@ License
 #include <sstream>
 #include <stdexcept>
 #include <iomanip>
+#include <functional>
 
 namespace Choupo
 {
