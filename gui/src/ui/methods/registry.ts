@@ -2701,7 +2701,7 @@ function openKeepingReturn(id: MethodToolId, chapterKey: string | null): void {
 // offer one line "Back to ...".  Module state beside `chapterRequest`, capped at
 // eight; cleared by anything that is a NEW reading (the menu, the home, the
 // Find: every path through `setActiveMethodTool` / `openMethodToolAt`).
-// The browser's Back button is NOT wired (slice S6; design D3.4).
+// The browser's Back button is wired below (C746 = C719 S6; design D3.4).
 
 export interface MethodReturn {
   readonly tool: MethodToolId;
@@ -2723,7 +2723,74 @@ export function openMethodToolWithReturn(
 ): void {
   returnStack = [...returnStack, origin].slice(-RETURN_STACK_CAP);
   openKeepingReturn(id, chapterKey);
+  pushConceptEntry();
   for (const fn of listeners) fn();
+}
+
+// ---- The browser's Back button (C746 = C719 S6) ----------------------------
+// A concept jump pushes ONE history entry tagged `choupoConceptJump` (with its
+// depth: how many jumps deep).  The application's single `popstate` listener
+// (state/store.ts) hands every event to `handleConceptPopstate` first: an entry
+// tagged, or any event while a jump is outstanding, is consumed here and never
+// reaches the case navigator.  The "Back to ..." line calls `requestConceptBack`,
+// which asks the browser to go back, so the line and the Back button consume
+// the same entry.  In an isolated tab (pop-out, embed, iframe) nothing is pushed.
+
+export const CONCEPT_JUMP_TAG = "choupoConceptJump";
+let conceptDepth = 0;
+let conceptBackHook: (() => void) | null = null;
+
+/** The page registers how to go back one origin (pop the stack, restore the scroll). */
+export function setConceptBackHook(fn: (() => void) | null): void {
+  conceptBackHook = fn;
+}
+
+function isolatedForHistory(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.has("case") || q.has("focus") || q.has("internals") || q.has("layout")
+      || q.has("panel") || q.has("key") || (q.has("step") && q.has("id"))) return true;
+    return window.self !== window.top;
+  } catch { return true; }
+}
+
+function pushConceptEntry(): void {
+  if (isolatedForHistory() || typeof window.history?.pushState !== "function") return;
+  try {
+    window.history.pushState({ [CONCEPT_JUMP_TAG]: true, depth: conceptDepth + 1 }, "");
+    conceptDepth += 1;
+  } catch { /* blocked history: the "Back to" line still works */ }
+}
+
+function isConceptState(state: unknown): state is { depth: number } {
+  return typeof state === "object" && state !== null
+    && (state as Record<string, unknown>)[CONCEPT_JUMP_TAG] === true
+    && typeof (state as { depth?: unknown }).depth === "number";
+}
+
+/** The "Back to ..." line: one step back in the browser history when a jump
+ *  entry is outstanding (the popstate then pops the stack); false = no entry,
+ *  the caller pops the stack itself. */
+export function requestConceptBack(): boolean {
+  if (conceptDepth <= 0 || typeof window === "undefined"
+    || typeof window.history?.back !== "function") return false;
+  try { window.history.back(); return true; } catch { return false; }
+}
+
+/** First look at every popstate.  Returns true when the event belongs to a
+ *  concept jump (consumed: the case navigator must not see it). */
+export function handleConceptPopstate(state: unknown): boolean {
+  const tagged = isConceptState(state);
+  if (!tagged && conceptDepth === 0) return false;
+  const dest = tagged ? state.depth : 0;
+  const steps = conceptDepth - dest;
+  conceptDepth = dest;
+  for (let i = 0; i < steps; i++) {
+    if (conceptBackHook) conceptBackHook();
+    else popMethodReturn();
+  }
+  return true;
 }
 
 /** The origin the "Back to ..." line leads to, or null. */
