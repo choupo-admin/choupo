@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2084,
+  "cases": 2085,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -26701,6 +26701,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/temperature01_gas_thermometer": {
    "application": "choupoProps",
    "ops": [
@@ -35754,6 +35768,7 @@
     "tutorials/props/thermo/stability01_ethanol_water",
     "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
+    "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
@@ -39788,6 +39803,7 @@
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
+    "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
@@ -41565,6 +41581,7 @@
     "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
+    "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",

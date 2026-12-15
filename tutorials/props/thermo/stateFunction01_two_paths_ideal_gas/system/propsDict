@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  STATE FUNCTIONS AND PATH QUANTITIES (chapter thermodynamic-system, the
+    step "State functions and path quantities: d and delta").
+
+    One ideal gas, five states.  The engine gives the molar enthalpy and
+    entropy of each; everything else the page does with them is arithmetic
+    written beside it (Q = h2 - h1 on an isobar, Q = T (s2 - s1) on a
+    reversible isotherm, the sums).
+
+        A   300 K, 1 bar        C1  600 K, 1 bar
+        B   600 K, 5 bar        C2  300 K, 5 bar
+        D   300 K, 0.5 bar      (for the count of arrangements: A -> D
+                                 doubles the volume at constant T)
+        E   600 K, 0.5 bar      (problem 4 of the chapter: D -> E -> B
+                                 against D -> C2 -> B)
+
+    Path 1: A -> C1 (heat at constant P) -> B (compress at constant T).
+    Path 2: A -> C2 (compress at constant T) -> B (heat at constant P).
+    The cycle A -> C1 -> B -> C2 -> A closes the two paths.               */
+operations
+(
+    { name A;   type propertyPoint;  state { T 300 K;  P 1 bar;   composition { N2 1; } }  properties ( H_real S_real ); }
+    { name C1;  type propertyPoint;  state { T 600 K;  P 1 bar;   composition { N2 1; } }  properties ( H_real S_real ); }
+    { name B;   type propertyPoint;  state { T 600 K;  P 5 bar;   composition { N2 1; } }  properties ( H_real S_real ); }
+    { name C2;  type propertyPoint;  state { T 300 K;  P 5 bar;   composition { N2 1; } }  properties ( H_real S_real ); }
+    { name D;   type propertyPoint;  state { T 300 K;  P 0.5 bar; composition { N2 1; } }  properties ( H_real S_real ); }
+    { name E;   type propertyPoint;  state { T 600 K;  P 0.5 bar; composition { N2 1; } }  properties ( H_real S_real ); }
+);

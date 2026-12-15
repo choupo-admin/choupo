@@ -103,7 +103,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "U", means: "Internal energy inside the boundary.", unit: "kJ" },
       { sym: "\\dot Q", means: "Heat flow across the boundary, positive into the system; the sum of the \\(\\dot Q_k\\).", unit: "kW" },
       { sym: "\\dot W", means: "Work flow across the boundary, positive into the system.", unit: "kW" },
-      { sym: "h_j", means: "Specific enthalpy of stream \\(j\\) (section 4).", unit: "kJ/kg" },
+      { sym: "h_j", means: "Specific enthalpy of stream \\(j\\) (section 5).", unit: "kJ/kg" },
       { sym: "S", means: "Entropy inside the boundary.", unit: "kJ/K" },
       { sym: "\\dot Q_k", means: "Heat flow \\(k\\), crossing where the boundary is at \\(T_{b,k}\\).", unit: "kW" },
       { sym: "T_{b,k}", means: "Absolute temperature of the boundary where heat \\(k\\) crosses.", unit: "K" },
@@ -142,6 +142,100 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
+    title: "State functions and path quantities: d and δ",
+    defines: [
+      { id: "exact-differential", name: "Exact differential",
+        terms: ["exact differential", "state function", "function of state"] },
+      { id: "path-quantity", name: "Path quantity",
+        terms: ["inexact differential", "path function", "path quantity"] },
+    ],
+    body: "Two kinds of small change appear in the balances, and the notation keeps them apart.  A "
+      + "property of the state (internal energy, enthalpy, entropy, and also temperature, pressure and "
+      + "volume) is a state function: it has one value in every state, so its change between two "
+      + "states is the difference of the two values, whatever the path between them, and around a "
+      + "closed path that returns to the starting state the change is zero.  The small change of a "
+      + "state function is an exact differential, written \\(\\mathrm{d}\\).  Heat and work are not "
+      + "properties.  They are energy that crosses the boundary during a process, and the amount that "
+      + "crosses depends on the path.  Each is a path quantity, and "
+      + "its small amount is an inexact differential, written \\(\\delta\\), to say that it is not the "
+      + "change of anything: the integral of \\(\\delta Q\\) along a path is the heat \\(Q\\) of that "
+      + "path, not a difference \\(Q_2 - Q_1\\), and around a cycle it is the net heat, which equals "
+      + "the net work done and is not zero.  The first law is the statement that the combination "
+      + "\\(\\delta Q + \\delta W\\) is exact although each term is not.  The second law adds that "
+      + "\\(\\delta Q_\\mathrm{rev}/T\\) is exact as well, which is what makes the entropy a property "
+      + "of the state.  That is the less obvious claim, because \\(\\delta Q_\\mathrm{rev}\\) alone is "
+      + "not, and the derivation gives three arguments for it, in this order: the reversible engines "
+      + "of Carnot, the test of exactness on the ideal gas, and the count of arrangements of the "
+      + "molecules.  The engine's numbers for two paths of one gas between the same two states, and "
+      + "for the closed cycle, are in the example after the derivation.",
+    formula: String.raw`\mathrm{d}S = \frac{\delta Q_\mathrm{rev}}{T}, \qquad \mathrm{d}S = \frac{\delta Q}{T_b} + \delta S_\mathrm{gen}, \qquad \delta S_\mathrm{gen} \ge 0`,
+    derivation: [
+      { step: "The first law, from the experiments of Joule: the sum of the heat and the work received around any closed path is zero, so the energy is a state function, and its small change is the exact combination of two inexact terms.",
+        eq: String.raw`\oint \left(\delta Q + \delta W\right) = 0, \qquad \mathrm{d}U = \delta Q + \delta W` },
+      { step: "First argument, Carnot.  All reversible engines working between the same two temperatures have the same efficiency, whatever the substance: two engines that differed could be coupled, one run backwards on the work of the other, to move heat from cold to hot with no work, which the second law excludes.  The efficiency is then a function of the two temperatures alone, and the heats of a Carnot cycle (two isotherms and two adiabats) satisfy one relation.",
+        eq: String.raw`\frac{Q_h}{T_h} + \frac{Q_c}{T_c} = 0` },
+      { step: "Any reversible cycle can be covered by a mesh of small Carnot cycles.  Each interior side is traversed twice, in opposite senses, and cancels; only the outer boundary is left, as a staircase of isotherms and adiabats, and an adiabat carries no heat.  Adding the relation of the previous step over the mesh gives one statement for every reversible cycle.",
+        eq: String.raw`\oint \frac{\delta Q_\mathrm{rev}}{T} = 0` },
+      { step: "A quantity whose integral vanishes around every closed path has the same integral between two states along every path, as for \\(U\\) in the first step.  The integral from a reference state to a state is therefore a function of that state alone, and it defines the entropy.",
+        eq: String.raw`S - S_\mathrm{ref} = \int_\mathrm{ref}^\mathrm{state} \frac{\delta Q_\mathrm{rev}}{T}` },
+      { step: "Second argument, the test of exactness.  A differential \\(M\\,\\mathrm{d}x + N\\,\\mathrm{d}y\\) is exact only if the mixed second derivatives of one function agree, \\(\\partial M/\\partial y = \\partial N/\\partial x\\).  For one mole of an ideal gas the energy depends on \\(T\\) alone and the pressure is \\(RT/V\\), so the first law with \\(\\delta W = -P\\,\\mathrm{d}V\\) gives the reversible heat.",
+        eq: String.raw`\delta Q_\mathrm{rev} = C_v\,\mathrm{d}T + \frac{RT}{V}\,\mathrm{d}V` },
+      { step: "The test fails: the cross derivatives are different, so \\(\\delta Q_\\mathrm{rev}\\) is not the change of any function of \\(T\\) and \\(V\\).",
+        eq: String.raw`\frac{\partial C_v}{\partial V} = 0 \;\ne\; \frac{\partial}{\partial T}\!\left(\frac{RT}{V}\right) = \frac{R}{V}` },
+      { step: "Divided by \\(T\\), the same differential passes: both cross derivatives are zero.  The factor \\(1/T\\) is an integrating factor of \\(\\delta Q_\\mathrm{rev}\\).  The second law states that such a factor exists for every substance, and it is the reciprocal of the thermodynamic temperature.",
+        eq: String.raw`\frac{\delta Q_\mathrm{rev}}{T} = \frac{C_v}{T}\,\mathrm{d}T + \frac{R}{V}\,\mathrm{d}V, \qquad \frac{\partial}{\partial V}\!\left(\frac{C_v}{T}\right) = 0 = \frac{\partial}{\partial T}\!\left(\frac{R}{V}\right)` },
+      { step: "Third argument, Boltzmann, counted classically.  The entropy of a state of given energy, volume and number of molecules is proportional to the logarithm of the number \\(\\Omega\\) of arrangements, positions and velocities of the molecules, that are compatible with it.  A state that can be reached in more ways is the more probable one, and the logarithm makes the entropies of two independent systems add, as the counts multiply.",
+        eq: String.raw`S = k\,\ln\Omega` },
+      { step: "Doubling the volume of an ideal gas at constant temperature gives each of the \\(N\\) molecules twice as many places to be in, and the velocities are unchanged.  The count is multiplied by \\(2\\) once for each molecule.  With \\(R = N_A k\\) and \\(n = N/N_A\\), this is the macroscopic result \\(nR\\ln(V_2/V_1)\\) of the integration of the previous argument, for \\(V_2 = 2V_1\\).",
+        eq: String.raw`\Omega_2 = 2^{N}\,\Omega_1, \qquad \Delta S = k\ln\frac{\Omega_2}{\Omega_1} = N k \ln 2 = n R \ln 2` },
+      { step: "In a real process the heat is received at the boundary temperature and the entropy changes by more than the heat divided by that temperature.  The excess is generated inside the boundary, it is never negative, and it is again a path quantity: it depends on how the process was run, as the work lost does.  This is the entropy balance of section 2, in differential form.",
+        eq: String.raw`\mathrm{d}S = \frac{\delta Q}{T_b} + \delta S_\mathrm{gen}` },
+    ],
+    where: [
+      { sym: "\\mathrm{d}", means: "Small change of a state function (an exact differential).", unit: "–" },
+      { sym: "\\delta", means: "Small amount of a path quantity (an inexact differential): heat, work or entropy generated.", unit: "–" },
+      { sym: "\\oint", means: "Sum around a closed path that returns to its starting state.", unit: "–" },
+      { sym: "Q", means: "Heat crossing the boundary during a process, positive into the system.", unit: "J" },
+      { sym: "W", means: "Work crossing the boundary during a process, positive into the system.", unit: "J" },
+      { sym: "U", means: "Internal energy of the system.", unit: "J" },
+      { sym: "S", means: "Entropy of the system.", unit: "J/K" },
+      { sym: "\\Delta S", means: "Change of entropy of the system between two states.", unit: "J/K" },
+      { sym: "S_\\mathrm{ref}", means: "Entropy of the reference state of the integral.", unit: "J/K" },
+      { sym: "Q_\\mathrm{rev}", means: "Heat received along a reversible path.", unit: "J" },
+      { sym: "T", means: "Absolute temperature of the system.", unit: "K" },
+      { sym: "T_b", means: "Absolute temperature of the boundary where the heat crosses.", unit: "K" },
+      { sym: "S_\\mathrm{gen}", means: "Entropy generated inside the boundary.", unit: "J/K" },
+      { sym: "Q_h", means: "Heat received from the hot reservoir in a Carnot cycle.", unit: "J" },
+      { sym: "Q_c", means: "Heat received from the cold reservoir in a Carnot cycle, negative: it is rejected.", unit: "J" },
+      { sym: "T_h", means: "Temperature of the hot reservoir.", unit: "K" },
+      { sym: "T_c", means: "Temperature of the cold reservoir.", unit: "K" },
+      { sym: "M", means: "Coefficient of \\(\\mathrm{d}x\\) in a differential of two variables.", unit: "–" },
+      { sym: "N", means: "Number of molecules; also the coefficient of \\(\\mathrm{d}y\\) in the test of exactness.", unit: "–" },
+      { sym: "x", means: "First variable of a differential of two variables.", unit: "–" },
+      { sym: "y", means: "Second variable of a differential of two variables.", unit: "–" },
+      { sym: "C_v", means: "Molar heat capacity at constant volume of the ideal gas.", unit: "J/(mol K)" },
+      { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
+      { sym: "V", means: "Volume of the system.", unit: "m3" },
+      { sym: "P", means: "Pressure.", unit: "Pa" },
+      { sym: "V_1", means: "Volume of the first state of an expansion.", unit: "m3" },
+      { sym: "V_2", means: "Volume of the second state of an expansion.", unit: "m3" },
+      { sym: "k", means: "Boltzmann constant, the gas constant per molecule.", unit: "J/K" },
+      { sym: "\\Omega", means: "Number of arrangements of the molecules compatible with the state.", unit: "–" },
+      { sym: "\\Omega_1", means: "Number of arrangements in the first state.", unit: "–" },
+      { sym: "\\Omega_2", means: "Number of arrangements in the second state.", unit: "–" },
+      { sym: "N_A", means: "Avogadro constant.", unit: "1/mol" },
+      { sym: "n", means: "Amount of gas.", unit: "mol" },
+    ],
+    note: "Quantum mechanics enters the count in one place only.  It fixes the size of the cell in which "
+      + "positions and velocities are counted, through Planck's constant, and the factor of the "
+      + "factorial of the number of molecules for molecules that cannot be told apart, so that the "
+      + "count is a pure number and the entropy has an absolute value: the third-law entropies of the "
+      + "tables, and for a monatomic gas the Sackur-Tetrode equation.  A change of entropy between two "
+      + "states of the same amount of the same gas needs neither, because both factors cancel in the "
+      + "ratio of the two counts.",
+  },
+  {
+    n: 5,
     title: "Energy balance of a steady flow device: enthalpy",
     body: "To push a stream across the boundary, the surroundings do work on it: a mass \\(\\dot m\\) of "
       + "specific volume \\(v\\) entering against the pressure \\(P\\) receives the flow work "
@@ -168,7 +262,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "IAPWS-IF97 formulation on its triple-point reference state, and a mixture on the elements.",
   },
   {
-    n: 5,
+    n: 6,
     title: "Entropy balance of a steady flow device: entropy generation",
     body: "For the same device the entropy balance gives the entropy generated, once the two states "
       + "and the heats are known.  In an adiabatic machine it is the entropy rise of the stream.  The "
@@ -196,21 +290,21 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "work lost; the chapters Entropy and Exergy take the subject from here.",
   },
   {
-    n: 6,
+    n: 7,
     title: "Where the subject divides",
     body: "The balances are complete, and they are not sufficient.  They need the enthalpy and the "
       + "entropy of each stream as functions of temperature, pressure and composition, and they need the "
       + "state the matter settles in: which phases, of what composition, and how far a reaction has "
       + "gone.  Thermodynamics supplies these in four parts, in this order.  For one substance, \\(h\\), "
       + "\\(s\\) and \\(v\\) come from tables or from one {@equation-of-state|equation of state}, and the cycles are built "
-      + "from the four devices of section 4.  For several components in more than one phase, the "
+      + "from the four devices of section 5.  For several components in more than one phase, the "
       + "question is which phases form and what each contains; the condition is the equality of the "
       + "{@chemical-potential|chemical potential} of each component in all phases.  For species that react, the question is "
       + "how far; the answer is the minimum of the {@gibbs-energy|Gibbs energy} under the balances of the elements.  "
       + "For ions in solution, the same two questions are asked with the charge as one more balance.  "
       + "Each part supplies terms of the balances of section 2 and changes none of them.  In this "
       + "family, the chapter Temperature treats the variable that fixes the direction of heat and its "
-      + "measurement, and the chapter Entropy the property of section 5, its datum and its value for a "
+      + "measurement, and the chapter Entropy the property of section 6, its datum and its value for a "
       + "gas.  Phase equilibrium and the models of liquid mixtures are families of their own.",
   },
 ];
@@ -227,8 +321,16 @@ export const SYSTEM_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "steady-devices",
     title: "Steady devices",
-    body: "The two examples and the three problems are steady.  The unsteady form is the first equation "
+    body: "The first two examples and the first three problems are steady; Example 3 and problem 4 follow a closed amount of gas along reversible paths.  The unsteady form is the first equation "
       + "with its left sides kept.",
+  },
+  {
+    id: "ideal-gas-paths",
+    title: "Reversible paths of an ideal gas",
+    body: "The paths of Example 3 are reversible and the gas is the ideal gas of the engine, with the "
+      + "enthalpy a function of the temperature alone.  For that reason the two isobaric legs give one "
+      + "heat and the two paths differ only in the isothermal leg; for a real gas the isobaric legs differ "
+      + "as well.  The state functions are the same in all cases, and so is the conclusion about the heat.",
   },
   {
     id: "equilibrium-states",
@@ -240,7 +342,7 @@ export const SYSTEM_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "heat-temperature-convention",
     title: "Temperature of a heat",
-    body: "The entropy generation of a unit with a duty is the engine's convention of section 5: the "
+    body: "The entropy generation of a unit with a duty is the engine's convention of section 6: the "
       + "duty priced at the temperature of the unit's own stream.  It is a lower bound for the unit "
       + "with its heat transfer.  The values at another boundary temperature are arithmetic of the "
       + "page on the engine's stream entropies.",
@@ -292,5 +394,13 @@ export const SYSTEM_PROBLEMS: readonly SystemProblem[] = [
       + `of the stream with a constant molar heat capacity of ${P.heater.cp} J/(mol K).  Then calculate `
       + `the entropy generated for two boundaries: one at the outlet temperature of the air, and one at a `
       + `source at ${P.heater.Tsource} K.`,
+  },
+  {
+    n: 4, title: "Two paths from another state",
+    statement: "The nitrogen of Example 3 is taken from D (300 K, 0.5 bar) to B (600 K, 5 bar) by two reversible "
+      + "paths.  Path (i) heats it at 0.5 bar to E (600 K, 0.5 bar) and then compresses it at 600 K.  Path (ii) "
+      + "compresses it at 300 K to C2 and then heats it at 5 bar.  Calculate the heat and the change of entropy "
+      + "of each path from the enthalpies and entropies of the four states, and say which of the two results "
+      + "depends on the path.",
   },
 ];

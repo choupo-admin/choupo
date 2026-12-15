@@ -18,7 +18,7 @@
   BACKLOG C674 point 4).
 
   WHAT IS HELD.
-    (a) the chapter as data: six sections in a handbook's order, the system
+    (a) the chapter as data: seven sections in a handbook's order, the system
         before any device; the first equation is the general balance written
         for mass in kg, energy and entropy; no section opens on a question;
     (b) the figure: one control volume, both signs stated, three switches,
@@ -128,7 +128,13 @@ const secondRun = { operationResults: [
   op("turbineOutlet", 354.466736, 0.9498525402, 45571.4019422, 2529.6365, 7.2669062),
 ] } as unknown as RunResult;
 
-const RUNS: SystemRuns = { turbine: turbineRun, condenser: condenserRun, first: firstRun, second: secondRun, air: airRun };
+/** The gas run of Example 3 and problem 4, built from the case's golden rows (the numbers the engine printed). */
+const gasGolden = golden("props/thermo/stateFunction01_two_paths_ideal_gas");
+const gasRun = { operationResults: ["A", "C1", "B", "C2", "D", "E"].map((name) => ({
+  name, diagnostics: Object.fromEntries(["T", "P", "H_real", "S_real"].map((k) => [k, gasGolden(`diag ${name} ${k}`)])),
+})) } as unknown as RunResult;
+
+const RUNS: SystemRuns = { turbine: turbineRun, condenser: condenserRun, first: firstRun, second: secondRun, air: airRun, gas: gasRun };
 const NONE: SystemRuns = { turbine: null, condenser: null, first: null, second: null, air: null };
 
 const wrap = (n: JSX.Element): string =>
@@ -138,14 +144,15 @@ const draw = (r: SystemRuns): string =>
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
 describe("(a) the chapter as data", () => {
-  it("has six sections in a handbook's order, the system before any device", () => {
+  it("has seven sections in a handbook's order, the system before any device", () => {
     expect(SYSTEM_STEPS.map((s) => s.title)).toEqual([
       "System and boundary", "Mass, energy and entropy balances", "State and its variables",
+      "State functions and path quantities: d and δ",
       "Energy balance of a steady flow device: enthalpy",
       "Entropy balance of a steady flow device: entropy generation", "Where the subject divides",
     ]);
-    const ids = systemBlocks({ figure: null, turbine: null, condenser: null, problems: null }).map((b) => b.id);
-    expect(ids).toEqual(["boundary", "balances", "state", "enthalpy", "entropy-generation", "divides", "problems"]);
+    const ids = systemBlocks({ figure: null, stateFunctions: null, turbine: null, condenser: null, problems: null }).map((b) => b.id);
+    expect(ids).toEqual(["boundary", "balances", "state", "state-functions", "enthalpy", "entropy-generation", "divides", "problems"]);
   });
   it("opens on the boundary and the three balances", () => {
     expect(SYSTEM_OPENING.startsWith("A thermodynamic calculation begins with a boundary.")).toBe(true);
@@ -168,7 +175,7 @@ describe("(a) the chapter as data", () => {
     for (const p of ["PH", "PS", "TVF", "PVF"]) expect(src).toContain(`return "${p}";`);
   });
   it("states the heat-temperature convention in the words of the ledger", () => {
-    expect(SYSTEM_STEPS[4]!.body).toContain("a heat received is priced at the hottest stream of the unit and a heat rejected at the coldest");
+    expect(SYSTEM_STEPS[5]!.body).toContain("a heat received is priced at the hottest stream of the unit and a heat rejected at the coldest");
     const src = read("src/reporting/SecondLawLedger.cpp");
     expect(src).toContain("hottest for a heat received; coldest for a heat rejected");
     for (const c of LEDGER_COLUMNS) expect(src).toContain(c);
@@ -330,7 +337,7 @@ describe("(e) the page", () => {
     expect(e).toContain("—");
     expect(e).not.toContain("-19.72");
   });
-  it("draws three open problems, the solution apart from the statement, and no multiple choice", () => {
+  it("draws four open problems, the solution apart from the statement, and no multiple choice", () => {
     expect(raw.match(/data-problem="\d"/g)?.length).toBe(SYSTEM_PROBLEMS.length);
     expect(raw.match(/<details data-problem-solution=""/g)?.length).toBe(SYSTEM_PROBLEMS.length);
     expect(raw).not.toContain('type="radio"');

@@ -76,7 +76,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "change is left.  That state is the equilibrium state of the system at that \\(T\\) and \\(P\\).",
     formula: String.raw`G = H - T S, \qquad (\mathrm{d}G)_{T,P} = -T\,\mathrm{d}S_\mathrm{gen} \le 0`,
     derivation: [
-      { step: "The entropy balance of the closed system exchanging heat \\(\\delta Q\\) with the bath at \\(T\\): the entropy change is the heat over \\(T\\) plus the entropy generated.",
+      { step: "The entropy balance of the closed system exchanging {@path-quantity|heat} \\(\\delta Q\\) with the bath at \\(T\\): the entropy change is the heat over \\(T\\) plus the entropy generated.",
         eq: String.raw`\mathrm{d}S = \frac{\delta Q}{T} + \mathrm{d}S_\mathrm{gen}` },
       { step: "The first law at constant pressure with expansion work only: the heat is the change of enthalpy.",
         eq: String.raw`\delta Q = \mathrm{d}H` },
@@ -125,7 +125,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "large negative values and only their differences and weighted sums have a meaning.",
     formula: String.raw`\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \sum_{i} \mu_i\,\mathrm{d}n_i, \qquad \mu_i = \Bigl(\frac{\partial G}{\partial n_i}\Bigr)_{T,P,n_{j\neq i}}`,
     derivation: [
-      { step: "The Gibbs energy is a function of the state variables and of the amounts, \\(G(T,P,n_1,\\ldots,n_{N_c})\\); its total differential at fixed composition is the one of a closed system, \\(-S\\,\\mathrm{d}T + V\\,\\mathrm{d}P\\).",
+      { step: "The Gibbs energy is a {@exact-differential|function of state}, of the state variables and of the amounts, \\(G(T,P,n_1,\\ldots,n_{N_c})\\); its total differential at fixed composition is the one of a closed system, \\(-S\\,\\mathrm{d}T + V\\,\\mathrm{d}P\\).",
         eq: String.raw`\mathrm{d}G = \Bigl(\frac{\partial G}{\partial T}\Bigr)_{P,n}\mathrm{d}T + \Bigl(\frac{\partial G}{\partial P}\Bigr)_{T,n}\mathrm{d}P + \sum_i \Bigl(\frac{\partial G}{\partial n_i}\Bigr)_{T,P,n_{j\neq i}}\mathrm{d}n_i` },
       { step: "At the minimum of \\(G\\) under the {@element-balance|element balances} the Gibbs reactor of the engine has one potential \\(\\lambda_e\\) per element, and the species' potential is the sum over the \\(a_{ie}\\) atoms of element \\(e\\) in one molecule of \\(i\\).",
         eq: String.raw`\mu_i = \sum_{e} a_{ie}\,\lambda_e` },

@@ -6290,6 +6290,47 @@ examples read the cases \code{steady/power/rankine03\_wet\_exhaust} (turbine) an
 are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005; cited
 from its catalogue record, the text not read for this section); the implementation facts are the source lines named above.
 
+\subsection{State functions and path quantities: $\mathrm{d}$ and $\delta$}\label{sec:state-functions}
+A step of the chapter \emph{System, state and balances} (C751).  A property of the state ($U$, $H$, $S$, and $T$, $P$, $V$) is a
+\emph{state function}: its small change is an \emph{exact differential}, written $\mathrm{d}$, and
+$\int_1^2 \mathrm{d}S = S_2 - S_1$ by every path, $\oint \mathrm{d}S = 0$.  Heat $Q$ and work $W$ are \emph{path quantities}: energy that
+crosses the boundary during a process, with \emph{inexact} small amounts written $\delta$; $\int \delta Q = Q$ is the heat of the path, not
+$Q_2 - Q_1$, and $\oint \delta Q$ is the net heat of a cycle, equal to the net work done (heat and work positive into the system).  The
+first law is that $\delta Q + \delta W$ is exact, $\oint(\delta Q + \delta W) = 0$, $\mathrm{d}U = \delta Q + \delta W$ (Joule); the second
+law adds that $\delta Q_\mathrm{rev}/T$ is exact:
+\begin{equation}
+  \mathrm{d}S = \frac{\delta Q_\mathrm{rev}}{T}, \qquad
+  \mathrm{d}S = \frac{\delta Q}{T_b} + \delta S_\mathrm{gen}, \quad \delta S_\mathrm{gen} \ge 0 .
+  \label{eq:state-function-entropy}
+\end{equation}
+\paragraph{Why $S$ is a state function: three arguments.}
+(1) \emph{Carnot to Clausius.}  All reversible engines between two temperatures have one efficiency (two that differed, coupled with one
+run backwards, would move heat from cold to hot without work), so a Carnot cycle satisfies $Q_h/T_h + Q_c/T_c = 0$.  Any reversible
+cycle is covered by a mesh of Carnot cycles whose interior sides cancel, so $\oint \delta Q_\mathrm{rev}/T = 0$, and
+$S - S_\mathrm{ref} = \int_\mathrm{ref}^\mathrm{state}\delta Q_\mathrm{rev}/T$ is a function of the state alone; the same step, from
+Joule's $\oint(\delta Q + \delta W) = 0$, makes $U$ a state function.
+(2) \emph{The test of exactness on the ideal gas.}  $M\,\mathrm{d}x + N\,\mathrm{d}y$ is exact only if $\partial M/\partial y = \partial N/\partial x$.
+For one mole, $\delta Q_\mathrm{rev} = C_v\,\mathrm{d}T + (RT/V)\,\mathrm{d}V$ fails it, $\partial C_v/\partial V = 0 \ne R/V =
+\partial(RT/V)/\partial T$, and $\delta Q_\mathrm{rev}/T = (C_v/T)\,\mathrm{d}T + (R/V)\,\mathrm{d}V$ passes it, both cross derivatives
+being zero: $1/T$ is an integrating factor, and the second law states that one exists for every substance.
+(3) \emph{Boltzmann, counted classically.}  $S = k\ln\Omega$, with $\Omega$ the number of arrangements (positions and velocities) of the
+molecules compatible with $U$, $V$ and $N$.  Doubling the volume at constant temperature gives each molecule twice the places,
+$\Omega_2 = 2^N\Omega_1$, so $\Delta S = Nk\ln 2 = nR\ln 2$, the integral of (2) for $V_2 = 2V_1$.  Quantum mechanics enters only through
+the size of the counting cell (Planck's constant) and the factor $N!$ for identical molecules, which give the absolute entropies of the
+tables (third law; Sackur--Tetrode for a monatomic gas); a $\Delta S$ between two states of the same gas needs neither.
+
+\paragraph{As implemented.}  The page reads the engine's molar enthalpy and entropy of six states of an ideal gas (nitrogen,
+\code{fugacityModel idealGas}) from the case \code{props/thermo/stateFunction01\_two\_paths\_ideal\_gas} (one \code{propertyPoint} per state,
+keys \code{H\_real} and \code{S\_real}); everything else is arithmetic of the page, written beside each number: the heat of a
+reversible isobaric leg $Q = h_2 - h_1$, of a reversible isothermal leg $Q = T(s_2 - s_1)$, and the sums over the legs.  From
+$A$ (300~K, 1~bar) to $B$ (600~K, 5~bar) by heating at constant pressure then compressing at constant temperature, or the other way
+round, $\Delta S$ is one number and $Q$ is two; the cycle $A \to C_1 \to B \to C_2 \to A$ gives $\oint \mathrm{d}S = 0$ and
+$\oint \delta Q \ne 0$.  The entropy difference between $(300~\mathrm{K}, 1~\mathrm{bar})$ and $(300~\mathrm{K}, 0.5~\mathrm{bar})$ divided by
+$\ln 2$ recovers the gas constant of the engine (\file{src/core/Constants.H}), the count of the third argument.  The gate that reads the
+numbers is \file{gui/tests/stateFunctions.test.ts}.  Source: the arguments are textbook (Smith, Van Ness and Abbott, \emph{Introduction to
+Chemical Engineering Thermodynamics}, 7th ed., 2005, cited from its catalogue record, the text not read for this section); the
+implementation facts are the case and the source line named above.
+
 \subsection{Experiments in thermodynamics: a prediction, then the engine's reading}\label{sec:thermo-experiments}
 The EduTool \emph{Experiments in thermodynamics} (C679) is the last chapter of the Thermodynamics family.  Each experiment is one
 apparatus with the same six parts: the apparatus drawn from the numbers of a run, a prediction typed by the reader (one number,

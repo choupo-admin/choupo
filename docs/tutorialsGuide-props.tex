@@ -7899,6 +7899,49 @@ One propertyPoint per node of the page's grid. Names are the keys the GUI reads:
 \end{tutgolden}
 
 \clearpage
+\tutentry{stateFunction01\_two\_paths\_ideal\_gas}{tutorials/props/thermo/stateFunction01\_two\_paths\_ideal\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{A}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{C1}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{B}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{C2}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{D}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{E}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{State functions and path quantities: two paths of an ideal gas between the same two states}
+\begin{tutnarrative}
+STATE FUNCTIONS AND PATH QUANTITIES (chapter thermodynamic-system, the step "State functions and path quantities: d and delta").
+
+One ideal gas, five states. The engine gives the molar enthalpy and entropy of each; everything else the page does with them is arithmetic written beside it (Q = h2 - h1 on an isobar, Q = T (s2 - s1) on a reversible isotherm, the sums).
+
+A 300 K, 1 bar C1 600 K, 1 bar B 600 K, 5 bar C2 300 K, 5 bar D 300 K, 0.5 bar (for the count of arrangements: A $\to$ D doubles the volume at constant T) E 600 K, 0.5 bar (problem 4 of the chapter: D $\to$ E $\to$ B against D $\to$ C2 $\to$ B)
+
+Path 1: A $\to$ C1 (heat at constant P) $\to$ B (compress at constant T). Path 2: A $\to$ C2 (compress at constant T) $\to$ B (heat at constant P). The cycle A $\to$ C1 $\to$ B $\to$ C2 $\to$ A closes the two paths.
+
+\end{tutnarrative}
+\tutreadme{One ideal gas (nitrogen, fugacityModel idealGas) in six states, each a propertyPoint that prints the molar enthalpy H\_real and entropy S\_real:}
+\tutreadme{The EduTool thermodynamic-system, step "State functions and path quantities: d and $\delta$" (Theory Guide sec:state-functions), takes the gas from A to B by two reversible paths: heat at constant pressure to C1, then compress at constant temperature (path 1); or compress to C2, then heat (path 2). The heat of an isobaric leg is $\Delta$h, of an isothermal leg T $\Delta$s: the page's arithmetic on the engine's numbers. $\Delta$S is one number by both paths and Q is two; the cycle A, C1, B, C2, A returns the entropy and not the heat. D has twice the volume of A at the same temperature, and (s(D) - s(A)) / ln 2 is the gas constant: the count of arrangements 2\textasciicircum{}N. E is used by problem 4 of the chapter.}
+\begin{tutgolden}
+\goldrow{diag}{A}{Cp\_ig}{29.17564}
+\goldrow{diag}{A}{H\_R}{0}
+\goldrow{diag}{A}{H\_ig}{53.9760697712}
+\goldrow{diag}{A}{H\_real}{53.9760697712}
+\goldrow{diag}{A}{P}{100000}
+\goldrow{diag}{A}{S\_R}{0}
+\goldrow{diag}{A}{S\_ig}{191.790477282}
+\goldrow{diag}{A}{S\_real}{191.790477282}
+\goldrow{diag}{A}{T}{300}
+\goldrow{diag}{A}{Z}{1}
+\goldrow{diag}{A}{gamma}{1.39856152248}
+\goldrow{diag}{A}{v\_molar}{0.024943387854}
+\goldrow{diag}{C1}{Cp\_ig}{30.13312}
+\goldrow{diag}{C1}{H\_R}{0}
+\goldmore{58}
+\end{tutgolden}
+
+\clearpage
 \tutentry{temperature01\_gas\_thermometer}{tutorials/props/thermo/temperature01\_gas\_thermometer}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

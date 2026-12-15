@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  ONE component, ideal-gas model: the vapour fugacity is y P (fugacityModel
+    idealGas), so an enthalpy and an entropy of the gas depend on T and P
+    through the ideal-gas heat capacity of the record alone.  Nitrogen is the
+    gas of the notes of this case.  The liquid line is declared and never
+    used: every state below is a gas far from its saturation line.           */
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( N2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid  { activityModel { model ideal; } }
+    vapour  { fugacityModel idealGas; }
+}

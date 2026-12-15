@@ -45,6 +45,8 @@ import { useCaseFilesRun, useMethodRun, type DictOverride } from "../../case/met
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { StateFunctionExample } from "./StateFunctionExample.js";
+import { STATE_FUNCTION_CASE, problemPaths } from "./stateFunctionFacts.js";
 import type { EngineRun } from "./originKinds.js";
 import {
   SYSTEM_LIMITS, SYSTEM_OPENING, SYSTEM_PROBLEM, SYSTEM_PROBLEMS, SYSTEM_STEPS,
@@ -308,12 +310,13 @@ function CondenserExample({ f, busy, err }: { f: DeviceFacts; busy: boolean; err
 
 // ---- the problems: statement, then the worked solution, apart and folded -----
 
-export interface ProblemRuns { first: RunResult | null; second: RunResult | null; air: RunResult | null }
+export interface ProblemRuns { first: RunResult | null; second: RunResult | null; air: RunResult | null; gas?: RunResult | null }
 
 /** The worked solution of each problem, as lines; exported so a test reads the numbers. */
 export function problemSolutions(runs: ProblemRuns): Readonly<Record<number, { lines: string[]; error: string }>> {
   const B = SYSTEM_PROBLEM;
   const t = solveTurbine(runs.first, runs.second), v = solveValve(runs.first), a = solveHeater(runs.air);
+  const gp = problemPaths(runs.gas);
   const J = (x: number | null): string => (x === null ? "—" : g4(1000 * x));
   return {
     1: {
@@ -350,21 +353,32 @@ export function problemSolutions(runs: ProblemRuns): Readonly<Record<number, { l
         + "the hottest stream of the unit and is the least the duty allows; a furnace at a higher temperature "
         + "generates more, and the difference is the heat transfer across the temperature difference.",
     },
+    4: {
+      lines: [
+        "Path (i), D to E at 0.5 bar: Q = h(E) − h(D), the heat of an isobaric leg; E to B at 600 K: Q = T (s(B) − s(E)), the heat of an isothermal leg.",
+        "Path (ii), D to C2 at 300 K: Q = T (s(C2) − s(D)); C2 to B at 5 bar: Q = h(B) − h(C2).",
+        `Path (i): Q = ${g5(gp?.Qi)} J/mol; path (ii): Q = ${g5(gp?.Qii)} J/mol.`,
+        `The entropy change is ${g5(gp?.dSi)} J/(mol K) by path (i) and ${g5(gp?.dSii)} J/(mol K) by path (ii): the same, because s(B) − s(D) is a difference of two values.`,
+        "The two heats differ, and no table of states can give the heat of a process without the path; the table gives the energy and entropy changes, which are the same on every path.",
+      ],
+      error: "Taking the heat of the process as a difference between the end states: it is the heat of a path, "
+        + "and the same end states are joined by many paths with many heats.",
+    },
   };
 }
 
 function Problems({ runs, busy, err }: { runs: ProblemRuns; busy: boolean; err: string | null }): JSX.Element {
   const sol = problemSolutions(runs);
-  const key = `${runs.first ? 1 : 0}${runs.second ? 1 : 0}${runs.air ? 1 : 0}`;
+  const key = `${runs.first ? 1 : 0}${runs.second ? 1 : 0}${runs.air ? 1 : 0}${runs.gas ? 1 : 0}`;
   return (
     <Stack gap="sm" data-problems="">
       <Busy busy={busy} err={err} what="computing the states of the problems" />
       <OriginMark of="engine" run={liveRun(FLASH_WITNESS, busy, `problems:${key}`)}
-        note="problems 1 and 2: every h, s, temperature and vapour fraction of the worked solutions is a state returned by the engine's flashSpec operation for the pairs pressure and enthalpy or pressure and entropy, on water by IAPWS-IF97; problem 3: the engine line is a run of the air heater case as shipped" />
+        note="problems 1 and 2: every h, s, temperature and vapour fraction of the worked solutions is a state returned by the engine's flashSpec operation for the pairs pressure and enthalpy or pressure and entropy, on water by IAPWS-IF97; problem 3: the engine line is a run of the air heater case as shipped; problem 4: the enthalpy and entropy of the states D, E, C2 and B of the case of Example 3" />
       <OriginMark of={["page", "assumption"]}
         assumed={<>the states of the three statements; in problem 3 a constant heat capacity
           of {SYSTEM_PROBLEM.heater.cp} J/(mol K) and a source at {SYSTEM_PROBLEM.heater.Tsource} K</>}
-        arithmetic="the balances of sections 2, 4 and 5 on the numbers of each statement; real exhaust enthalpy = h_in − η_s (h_in − h_out,s)"
+        arithmetic="the balances of sections 2, 5 and 6 on the numbers of each statement; real exhaust enthalpy = h_in − η_s (h_in − h_out,s)"
         note="the differences, the work and the constant-heat-capacity solution are the page's arithmetic" />
       {SYSTEM_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
@@ -387,7 +401,7 @@ function Problems({ runs, busy, err }: { runs: ProblemRuns; busy: boolean; err: 
 
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function systemBlocks(parts: {
-  figure: React.ReactNode; turbine: React.ReactNode; condenser: React.ReactNode; problems: React.ReactNode;
+  figure: React.ReactNode; stateFunctions: React.ReactNode; turbine: React.ReactNode; condenser: React.ReactNode; problems: React.ReactNode;
 }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
@@ -396,9 +410,10 @@ export function systemBlocks(parts: {
     section("boundary", 1, bench(parts.figure)),
     section("balances", 2),
     section("state", 3),
-    section("enthalpy", 4, bench(parts.turbine)),
-    section("entropy-generation", 5, bench(parts.condenser)),
-    section("divides", 6),
+    section("state-functions", 4, bench(parts.stateFunctions)),
+    section("enthalpy", 5, bench(parts.turbine)),
+    section("entropy-generation", 6, bench(parts.condenser)),
+    section("divides", 7),
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
   ];
 }
@@ -411,6 +426,7 @@ export function ThermodynamicSystemTool({ runs }: { runs?: SystemRuns } = {}): J
   const turbineRun = useMethodRun(live ? TURBINE_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
   const condenserRun = useMethodRun(live ? CONDENSER_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
   const airRun = useMethodRun(live ? AIR_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
+  const gasRun = useMethodRun(live ? STATE_FUNCTION_CASE : null, NO_OVERRIDES, "", "choupoProps");
   const firstRun = useCaseFilesRun(live ? () => flashCase(firstOperations()) : null, "first", "choupoProps");
   const H2 = realExhaustH(live ? firstRun.result : null);
   const secondRun = useCaseFilesRun(
@@ -419,8 +435,8 @@ export function ThermodynamicSystemTool({ runs }: { runs?: SystemRuns } = {}): J
   const turbine = deviceFacts(live ? turbineRun.result : runs.turbine, TURBINE);
   const condenser = deviceFacts(live ? condenserRun.result : runs.condenser, CONDENSER);
   const problemRuns: ProblemRuns = live
-    ? { first: firstRun.result, second: secondRun.result, air: airRun.result }
-    : { first: runs.first, second: runs.second, air: runs.air };
+    ? { first: firstRun.result, second: secondRun.result, air: airRun.result, gas: gasRun.result }
+    : { first: runs.first, second: runs.second, air: runs.air, gas: runs.gas ?? null };
   const tBusy = live && turbineRun.busy;
 
   const doc: LessonDoc = {
@@ -441,11 +457,12 @@ export function ThermodynamicSystemTool({ runs }: { runs?: SystemRuns } = {}): J
     limits: SYSTEM_LIMITS,
     blocks: systemBlocks({
       figure: <ControlVolumeFigure />,
+      stateFunctions: <StateFunctionExample run={problemRuns.gas ?? null} busy={live && gasRun.busy} err={live ? gasRun.err : null} />,
       turbine: <TurbineExample f={turbine} busy={tBusy} err={live ? turbineRun.err : null} />,
       condenser: <CondenserExample f={condenser} busy={live && condenserRun.busy} err={live ? condenserRun.err : null} />,
       problems: <Problems runs={problemRuns}
-        busy={live && (firstRun.busy || secondRun.busy || airRun.busy)}
-        err={live ? firstRun.err ?? secondRun.err ?? airRun.err : null} />,
+        busy={live && (firstRun.busy || secondRun.busy || airRun.busy || gasRun.busy)}
+        err={live ? firstRun.err ?? secondRun.err ?? airRun.err ?? gasRun.err : null} />,
     }),
   };
   return <LessonDocument tool="thermodynamic-system" doc={doc} />;
