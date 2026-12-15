@@ -45578,16 +45578,20 @@ $K^{\mathrm{eff}}_{j,i} = y_{j,i}/x_{j,i}$ of the converged rows, the same
 fold as Eq.~\eqref{eq:keff}; the light and heavy keys are chosen on the
 equilibrium $K$.
 
-\paragraph{Limits.}  One number for every tray and every component (a
-component-wise efficiency is not declared; in a multicomponent mixture the
-Murphree efficiencies of the components differ and may leave $[0,1]$).  The
-efficiency \emph{computed} from the tray geometry
+\paragraph{Limits.}  A declared \code{murphreeEfficiency} is one number for every
+tray and every component (a component-wise efficiency is not declared; in a
+multicomponent mixture the Murphree efficiencies of the components differ and
+may leave $[0,1]$).  The efficiency \emph{computed} from the tray geometry
 (Section~\ref{sec:tray-efficiency}) is on the bubble-point and total-reflux
-paths only.  A feed's vapour is not part of $y_{j+1}$: the definition is on the
-vapour rising from the tray below.  Evidence: at $E_{MV} = 0.7$ the
-simultaneous column agrees with the bubble-point column as closely as the two
-agree at $E_{MV} = 1$ (gate \code{check\_murphree\_mesh});
-\file{column27\_murphree\_fullMESH} is the witness under the full MESH.
+paths and, with \code{model fullMESH;}, inside the full MESH itself
+(Section~\ref{sec:tray-efficiency-mesh}); under the full MESH it is refused
+together with a decanter, two liquid phases, a reaction, reflux shares and side
+draws, and it needs a binary liquid diffusivity.  A feed's vapour is not part
+of $y_{j+1}$: the definition is on the vapour rising from the tray below.
+Evidence: at $E_{MV} = 0.7$ the simultaneous column agrees with the
+bubble-point column as closely as the two agree at $E_{MV} = 1$ (gate
+\code{check\_murphree\_mesh}); \file{column27\_murphree\_fullMESH} is the
+witness under the full MESH.
 
 \subsubsection{The Murphree Jacobian by the chain rule}\label{sec:murphree-chain-jacobian}
 
@@ -46118,6 +46122,70 @@ beyond at 165~kPa).  Those eight points carry no prediction, so they are
 outside the mean and maximum above, and they are counted here as what they are:
 the model floods the 165~kPa trays too early.  The full tables are in
 \code{docs/design/c329-ratebased-first-delivery.md}.
+
+\subsubsection{The computed efficiency inside the full MESH}\label{sec:tray-efficiency-mesh}
+
+With \code{model fullMESH;} and \code{efficiency \{ model AIChE; ... \}} the
+column is solved at an efficiency profile $E = (E_1,\dots,E_{N-1})$ and the
+profile is then \emph{recomputed} from the converged column:
+$f(u)_j = E_{MV,j}\bigl(V_j, L_j, T_j, x_j, y_j\bigr)$ by the kernel of
+Section~\ref{sec:tray-efficiency}, evaluated on the column's own leaving flows
+and on the vapour of Eq.~\eqref{eq:murphree-mesh}.  The reboiler (and a partial
+condenser) keeps $E = 1$.  The outer loop is a fixed-point iteration
+$E^{k+1} = f\bigl(u(E^k)\bigr)$ started at $E = 1$ on the trays; each pass is
+one warm-started full-MESH Newton solve (chain-rule Jacobian,
+Section~\ref{sec:murphree-chain-jacobian}).
+
+\paragraph{One vapour.}  The tray vapour is built in one place from the rows
+of Eq.~\eqref{eq:murphree-mesh} and used by the efficiency kernel, the flood
+approach and the hydraulics of the published profile, so the efficiency printed
+is the one the column was solved at.  Where the recursion returns a slightly
+negative component (a trace on a tray far from equilibrium) the properties see
+the vapour clipped at zero and renormalised, the rows keep the raw value, and
+the count of such trays is published (\code{negativeTraceVapourTrays}).
+
+\paragraph{The stop and the contraction.}  After pass $k$ let
+$\Delta_k = \max_j |f(u^k)_j - E^k_j|$ and $\rho_k = \Delta_k/\Delta_{k-1}$.  For
+a contraction with ratio $\rho<1$ the distance to the fixed point is bounded by
+$\Delta_k\,\rho/(1-\rho)$, and the loop stops when this is below the
+tolerance $10^{-8}$ (from the third pass; at once if $\rho<0.1$ and
+$\Delta_k<10^{-8}$).  The column is then solved once more at the settled
+$E = f(u^k)$ and the kernel is evaluated on that profile, so the published
+fixed-point residual $\max_j|f(u)_j - E_j|$ is below the tolerance by
+construction, not by estimate.  Every pass prints $\Delta_k$, the tray where it
+occurs and $\rho_k$.
+
+\paragraph{Relaxation and refusals.}  If $\rho > 0.5$ on two consecutive
+passes, or the worst tray's change alternates in sign twice with
+$\rho>0.5$, the loop switches to Wegstein acceleration per tray with the slope
+bounded in $[-5, 0.8]$ and says so.  Three consecutive passes with $\rho\ge1$
+after that, or 30 passes, end in a refusal by name; so does a kernel failure
+(for example Fair's entrainment ratio $\psi\ge1$, a tray past entrainment
+flood), worded as ``on efficiency pass $k$, before the efficiencies settled'':
+the efficiency of a column solved at a trial $E$ is not the column's answer.
+A Newton failure at a trial $E$ is retried from a half step before it is
+refused.
+
+\paragraph{What the efficiency is.}  The tray's leaving flows $V_j,L_j$ are
+those of the full MESH, not the constant molal overflow of the total-reflux
+march.  At total reflux the two agree: the one-home test
+(\code{CHOUPO\_EFFICIENCY\_ONE\_HOME=1}) packs the converged total-reflux state
+of 133 states into a full-MESH vector and the full-MESH adapter returns the
+march's efficiency to $10^{-15}$.  At finite reflux the efficiency profile
+approaches the total-reflux one as the reflux grows at fixed vapour traffic:
+\file{column37\_yanagi\_efficiency\_fullMESH} (Yanagi and Sakata's 14\,\% tray,
+cyclohexane/n-heptane, 34\,kPa, $R=5$) settles in 8 passes with contraction
+$0.07$--$0.10$ and gives $E_{MV}=0.741$ at the top tray to $0.976$ at the
+bottom tray; at $V=113$\,kmol/h and $R=500$ its top tray gives $0.586$ against
+$0.583$ at total reflux (\file{trayEfficiency01\_yanagi14}).  That is a trend,
+not an identity: the feed and the liquid composition differ below the top.
+
+\paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
+system; $\rho$ is measured, not bounded a priori, and a column whose
+efficiencies depend strongly on the flood approach near flood may need the
+relaxation or be refused.  No measured column at finite reflux with these trays
+is in hand: the case is a witness of the loop, and the Yanagi anchors stay on
+total reflux.  The extension to a pseudo-binary liquid diffusivity is not built.
 
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
