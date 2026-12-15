@@ -2145,6 +2145,11 @@
       "exit": 0,
       "claim": "check_kremser_stage_energy: OK -- the three Kremser cases close the first law on H_stream_formation (|raw_imbalance| absorber01 0.0020, stripper01 0.0017, acetone05 0.0002, zeroHeat 0.0000 kW), no lumped-Cp confession, and a zero heat of absorption does not make the column isothermal.  NOT checked: acetone05's second law.",
       "seconds": 0.7
+    },
+    "check_onda": {
+      "exit": 0,
+      "claim": "check_onda: OK -- Onda Eqs (1)-(2) equal a second transcription (worst 6.1e-16) and reproduce Table 1's alpha L^n over L = 2000-20000 kg/m2 hr with a worst deviation of 34.7 % on 4 rows -- a fit-consistency check of the correlation against its own source data, NOT an independent anchor; the paper prints no L range (assumed) and the CO2 diffusivity is an estimate",
+      "seconds": 0.4
     }
   }
 }
