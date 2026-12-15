@@ -1,0 +1,88 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+# ANCHOR rows below (heat40): the MEASURED differential heat of CO2 absorption at 40 C,
+# 30 wt % MEA (Kim & Svendsen 2007, Table 1), with the band the engine's PREDICTION
+# lands in (set fitted to VLE, never to heats): within 2 / 5 / 8 / 3 % of the
+# four measured points; the two runs of Kim scatter by 3.7 % at 0.21 and 13 % at ~0.5.
+# The Jou p_CO2 rows are NOT anchored: the model runs 1.2-7x above them (README).
+diag    jou40                  AADlnp_above40   0.960956410879   1e-4
+diag    jou40                  AADlnp_within40  0.997119517592   1e-4
+diag    jou40                  meanLnRatio_above40 0.960956410879   1e-4
+diag    jou40                  meanLnRatio_within40 0.997119517592   1e-4
+diag    jou40                  n_above40        2                1e-4
+diag    jou40                  n_within40       9                1e-4
+diag    jou120                 AADlnp_above120  0.52563416724    1e-4
+diag    jou120                 AADlnp_within120 0.591149481621   1e-4
+diag    jou120                 meanLnRatio_above120 0.52563416724    1e-4
+diag    jou120                 meanLnRatio_within120 0.591149481621   1e-4
+diag    jou120                 n_above120       6                1e-4
+diag    jou120                 n_within120      3                1e-4
+diag    jou40                  j40_P1000_a0p844_dlnp 0.886384371208   1e-4
+diag    jou40                  j40_P1000_a0p844_p_kPa 2409.35663702    1e-4
+diag    jou40                  j40_P1000_a0p844_ratio 2.42634102419    1e-4
+diag    jou40                  j40_P110_a0p646_dlnp 1.21243029051    1e-4
+diag    jou40                  j40_P110_a0p646_p_kPa 346.249384104    1e-4
+diag    jou40                  j40_P110_a0p646_ratio 3.36164450587    1e-4
+diag    jou40                  j40_P200_a0p0888_dlnp 0.295905087004   1e-4
+diag    jou40                  j40_P200_a0p0888_p_kPa 0.00197618355614 1e-4
+diag    jou40                  j40_P200_a0p0888_ratio 1.3443425552     1e-4
+diag    jou40                  j40_P200_a0p203_dlnp 0.212762712018   1e-4
+diag    jou40                  j40_P200_a0p203_p_kPa 0.0110843359833  1e-4
+diag    jou40                  j40_P200_a0p203_ratio 1.23709106957    1e-4
+diag    jou40                  j40_P210_a0p461_dlnp 0.700474930607   1e-4
+diag    jou40                  j40_P210_a0p461_p_kPa 1.21688443376    1e-4
+diag    jou40                  j40_P210_a0p461_ratio 2.01470932741    1e-4
+diag    jou40                  j40_P210_a0p609_dlnp 1.6542108378     1e-4
+diag    jou40                  j40_P210_a0p609_p_kPa 188.765160066    1e-4
+diag    jou40                  j40_P210_a0p609_ratio 5.22895180239    1e-4
+diag    jou40                  j40_P220_a0p513_dlnp 1.49891184534    1e-4
+diag    jou40                  j40_P220_a0p513_p_kPa 11.5054144263    1e-4
+diag    jou40                  j40_P220_a0p513_ratio 4.47681495187    1e-4
+diag    jou40                  j40_P230_a0p557_dlnp 1.95494830413    1e-4
+diag    jou40                  j40_P230_a0p557_p_kPa 57.144150709     1e-4
+diag    jou40                  j40_P230_a0p557_ratio 7.06355385773    1e-4
+diag    jou40                  j40_P300_a0p365_dlnp 0.488507664014   1e-4
+diag    jou40                  j40_P300_a0p365_p_kPa 0.110343016305   1e-4
+diag    jou40                  j40_P300_a0p365_ratio 1.62988207245    1e-4
+diag    jou40                  j40_P300_a0p709_dlnp 0.955923986901   1e-4
+diag    jou40                  j40_P300_a0p709_p_kPa 762.114339234    1e-4
+diag    jou40                  j40_P300_a0p709_ratio 2.60107283015    1e-4
+diag    jou40                  j40_P600_a0p794_dlnp 1.03552845055    1e-4
+diag    jou40                  j40_P600_a0p794_p_kPa 1670.24040401    1e-4
+diag    jou40                  j40_P600_a0p794_ratio 2.8165942732     1e-4
+diag    jou120                 j120_P1000_a0p536_dlnp 0.343790414518   1e-4
+diag    jou120                 j120_P1000_a0p536_p_kPa 1159.2526504     1e-4
+diag    jou120                 j120_P1000_a0p536_ratio 1.41028302968    1e-4
+diag    jou120                 j120_P250_a0p00333_dlnp 0.96687751105    1e-4
+diag    jou120                 j120_P250_a0p00333_p_kPa 0.00531203511397 1e-4
+diag    jou120                 j120_P250_a0p00333_ratio 2.62972035345    1e-4
+diag    jou120                 j120_P300_a0p119_dlnp 0.314903082557   1e-4
+diag    jou120                 j120_P300_a0p119_p_kPa 3.13758972018    1e-4
+diag    jou120                 j120_P300_a0p119_ratio 1.37012651536    1e-4
+diag    jou120                 j120_P300_a0p403_dlnp 0.491667851255   1e-4
+diag    jou120                 j120_P300_a0p403_p_kPa 199.474996169    1e-4
+diag    jou120                 j120_P300_a0p403_ratio 1.6350409522     1e-4
+diag    jou120                 j120_P350_a0p0112_dlnp 0.740093578916   1e-4
+diag    jou120                 j120_P350_a0p0112_p_kPa 0.0463245096649  1e-4
+diag    jou120                 j120_P350_a0p0112_ratio 2.09613165905    1e-4
+diag    jou120                 j120_P350_a0p349_dlnp 0.602734401465   1e-4
+diag    jou120                 j120_P350_a0p349_p_kPa 85.5086554702    1e-4
+diag    jou120                 j120_P350_a0p349_ratio 1.82710802287    1e-4
+diag    jou120                 j120_P400_a0p0247_dlnp 0.627929453173   1e-4
+diag    jou120                 j120_P400_a0p0247_p_kPa 0.184374728994   1e-4
+diag    jou120                 j120_P400_a0p0247_ratio 1.87372692067    1e-4
+diag    jou120                 j120_P400_a0p444_dlnp 0.534227942515   1e-4
+diag    jou120                 j120_P400_a0p444_p_kPa 378.760971624    1e-4
+diag    jou120                 j120_P400_a0p444_ratio 1.70613050281    1e-4
+diag    jou120                 j120_P600_a0p473_dlnp 0.305029212854   1e-4
+diag    jou120                 j120_P600_a0p473_p_kPa 572.512475748    1e-4
+diag    jou120                 j120_P600_a0p473_ratio 1.35666463447    1e-4
+diag    heat40                 kim_run1_L0p211_q_kJmol 85.312           2e-2     anchor
+diag    heat40                 kim_run1_L0p211_qdev_kJmol -0.774736094057  1e-4
+diag    heat40                 kim_run1_L0p494_q_kJmol 84.074           8e-2     anchor
+diag    heat40                 kim_run1_L0p494_qdev_kJmol -5.9522384609    1e-4
+diag    heat40                 kim_run2_L0p210_q_kJmol 81.533           5e-2     anchor
+diag    heat40                 kim_run2_L0p210_qdev_kJmol 2.98939391681    1e-4
+diag    heat40                 kim_run2_L0p507_q_kJmol 73.567           3e-2     anchor
+diag    heat40                 kim_run2_L0p507_qdev_kJmol 1.36642973207    1e-4
