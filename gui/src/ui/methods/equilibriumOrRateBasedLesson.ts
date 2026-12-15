@@ -254,7 +254,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "test system, usually at total reflux, so using it for another system is an assumption. "
       + "Distributors, redistributors, the bottom sump and the disengagement space add height "
       + "that N_t times the HETP does not contain. Where the equilibrium line is curved, or the "
-      + "liquid reacts (reactive absorption), a theoretical stage has no clean meaning, and the "
+      + "liquid reacts (reactive absorption), a theoretical stage loses a clean meaning, and the "
       + "rate-based model of the next step (RateBasedSegment.cpp), with its transfer units, is the route.",
     formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1} \\ H_{OG} &= H_G + \lambda\,H_L \\ \mathrm{HETP} &= \frac{Z_b}{N_t}, \qquad N_t = \frac{\ln\left[\dfrac{x_T/(1 - x_T)}{x_B/(1 - x_B)}\right]}{\ln\bar{\alpha}} \end{aligned}`,
     where: [
@@ -787,7 +787,7 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
       "No: the packed height comes only from the number of trays",
     ],
     correct: 1,
-    hint: "Ask what changes between the rectifying and the stripping section, and what the packing does not include.",
+    hint: "Ask what changes between the rectifying and the stripping section, and which heights lie outside the packing.",
     hintStep: 4,
     feedback: "Z = N_t HETP holds for a section with one lambda. Lambda = mV/L differs between the "
       + "sections, so each has its own HETP, and the catalogue value was measured for a test "
