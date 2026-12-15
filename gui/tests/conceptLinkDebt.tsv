@@ -31,3 +31,4 @@ adsorption-operation	henry-law	other-sense	the Henry constant of an adsorption i
 adsorption-isotherms	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
 chromatography	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
 # C719 S5 rule L8 (kind debt only): the first sentence of the home section does not name the concept or one of its terms, so the card's definition does not open with it.  Move the definition to the first sentence (an author's edit, no word changed) and delete the row.
+thermodynamic-system	degrees-of-freedom	other-sense	the degrees of freedom of the Gibbs phase rule (intensive variables of a system at equilibrium), not the count of specifications of a process unit; it links to phase-rule when C747 gives that concept a home

@@ -133,7 +133,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "state for the pairs named PH, PS, TVF and PVF.",
     formula: String.raw`F = C - \pi + 2`,
     where: [
-      { sym: "F", means: "Number of intensive variables that may be set independently ({@degrees-of-freedom|degrees of freedom}).", unit: "–" },
+      { sym: "F", means: "Number of intensive variables that may be set independently (degrees of freedom).", unit: "–" },
       { sym: "C", means: "Number of components.", unit: "–" },
       { sym: "\\pi", means: "Number of phases in equilibrium.", unit: "–" },
     ],
