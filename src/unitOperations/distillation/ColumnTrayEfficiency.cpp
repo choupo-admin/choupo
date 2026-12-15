@@ -157,11 +157,11 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
         entrainment = (ent == "FairMedian");
         if (geo.notRated())
         {
-            //  C734 S5 (design 4.3): a valve tray or a two-pass tray is read by the AIChE
-            //  efficiency alone, without the entrainment correction (it reads Fair's flood
-            //  approach, which is a single-pass SIEVE correlation).
-            const std::string what = geo.valve && geo.passes > 1 ? "a valve, two-pass tray"
-                                   : geo.valve ? "a valve tray" : "a two-pass tray";
+            //  C734 S5 (design 4.3): a valve tray is read by the AIChE efficiency alone, without the
+            //  entrainment correction (it reads Fair's flood approach, a SIEVE correlation).  A
+            //  two-pass SIEVE tray is rated (C737 S1): every model is legal there, the weir load
+            //  and flood approach read per pass.
+            const std::string what = geo.passes > 1 ? "a valve, two-pass tray" : "a valve tray";
             if (effModel != TrayEfficiency::Model::AIChE)
                 throw std::runtime_error("DistillationColumn '" + unit + "': " + what + " is read by `model AIChE;`"
                     " only (Treybal 3rd ed. p. 182; Perry 9th ed. p. 14-27); `model " + model + ";` reads the sieve"
@@ -171,23 +171,24 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                     " in `efficiency { }` -- the Fair-median entrainment correction reads the single-pass sieve"
                     " hydraulics' flood approach, which this tray does not have.");
         }
-        const scalar lw = geo.weirLengthFrac * geo.diameter;
-        tg.activeArea = A_T * (1.0 - 2.0 * geo.downcomerFrac);
+        //  C737 S1: the areas come from the ONE layout (TrayHydraulics::layout), not a second
+        //  expression.  Single pass: the weir is l_w and the flow width the mean of D and l_w.
+        //  Two pass: z (and l_w) = the mean of the side and centre weirs; Z per pass; A_a the
+        //  whole tray's (review S2-6).
+        const TrayHydraulics::Layout lay = TrayHydraulics::layout(geo, geo.diameter);
+        tg.activeArea = lay.Aa;
         tg.weirHeight = geo.weirHeight;
-        tg.flowPath   = TrayEfficiency::flowPathLength(geo.diameter, lw);
-        tg.flowWidth  = 0.5 * (geo.diameter + lw);
-        tg.towerArea  = A_T;
-        tg.weirLength = lw;
+        tg.flowPath   = TrayEfficiency::flowPathLength(geo.diameter, lay.lw);
+        tg.flowWidth  = 0.5 * (geo.diameter + lay.lw);
+        tg.towerArea  = lay.At;                  // == A_T (the callers form it by the same expression)
+        static_cast<void>(A_T);
+        tg.weirLength = lay.lw;
         tg.holeDiameter = geo.holeDiameter;
         tg.holeAreaFrac = geo.holeAreaFrac;
         if (geo.passes > 1)
         {
-            //  Review S2-6: z (and l_w) = the mean of the side and centre weirs; Z per pass; A_a total.
-            const scalar zmean = 0.5 * (geo.sideWeirLength + geo.centreWeirLength);
-            tg.activeArea = geo.activeAreaTotal;
             tg.flowPath   = geo.flowPathPerPass;
-            tg.flowWidth  = zmean;
-            tg.weirLength = zmean;
+            tg.flowWidth  = lay.lw;
         }
         {
             std::ostringstream o;
@@ -198,9 +199,6 @@ Spec readSpec(const DictPtr& operDict, const ThermoPackage& thermo,
                      " p. 182; Perry 9th ed. p. 14-27), without the entrainment correction.\n";
             if (geo.passes > 1)
             {
-                if (!geo.valve)
-                    o << "  NOT RATED: nobody checked this tray's hydraulic feasibility -- the hydraulics have"
-                         " no two-pass correlation.\n";
                 o << "  Two liquid passes: each carries q/" << geo.passes << "; Z = " << std::setprecision(4)
                   << tg.flowPath << " m per pass, flow width z = mean(side " << geo.sideWeirLength << ", centre "
                   << geo.centreWeirLength << ") = " << tg.flowWidth << " m, active area (whole tray) "
