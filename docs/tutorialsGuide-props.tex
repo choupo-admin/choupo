@@ -207,6 +207,57 @@ NOTE ON THE WATER LEG. Until 2026-11-16 the curated water record put the normal 
 \end{tutgolden}
 
 \clearpage
+\tutentry{aniline01\_water\_lle}{tutorials/props/compare/aniline01\_water\_lle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_uniquac}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fit\_nrtl}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{tie\_uniquac\_298K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{tie\_nrtl\_298K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{tie\_uniquac\_313K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{tie\_nrtl\_313K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{tie\_uniquac\_333K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{tie\_nrtl\_333K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{tie\_uniquac\_353K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{tie\_nrtl\_353K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{tie\_uniquac\_393K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{tie\_nrtl\_393K}\\[-1pt]{\tiny propertyScanBinary}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{aniline + water LLE: UNIQUAC (a + bT + cT\textasciicircum{}2) and NRTL (a + b/T) fitted to the IUPAC-NIST evaluated curve, 283-373 K}
+\begin{tutnarrative}
+the aniline + water pair, FITTED BY THE ENGINE. README.md has the question, the band and the reading.
+
+FIT-CONSISTENCY ONLY. The targets are the evaluators' curve (Goral et al. 2012, IUPAC-NIST SDS 96-3 sec. 2.1, Eqs. 1-2, p. 043108-4), which already contains the raw points of Grenner 2006 (333.15 K) and Griswold 1940, so nothing here is an independent anchor; the independent check is Griswold's heteroazeotrope VLE, requested, not read.
+
+fit\_uniquac and fit\_nrtl: the same twenty numbers, composite fit with one LLE block; each carries its own `thermo \{\}` start point. `acceptance` is the band declared BEFORE the run. The system (constant/thermoPhysPropDict) reads the fitted UNIQUAC record constant/parameters/UNIQUAC/aniline-water.dat. tie\_$\ast$: the engine's liquid-liquid flash at other temperatures, UNIQUAC and the fitted NRTL (values copied from the fit's printout), 393 and 421 K being OUTSIDE the grid. ginf\_$\ast$: infinite-dilution activity coefficients. tie\_hz\_$\ast$ / hz\_$\ast$: the PREDICTED HETEROAZEOTROPE at 1 atm -- the layers of the UNIQUAC flash (copied from tie\_hz\_$\ast$) priced as bubble points; the same P on both layers is the iso-activity check, the crossing of 101.325 kPa near 372.25 K is the prediction (aniline's Antoine law is read 48 K below its range).
+
+\end{tutnarrative}
+\tutreadme{Status: FIT-CONSISTENCY ONLY. This pair has no independent experimental anchor yet. Every number below reproduces the evaluators' curve the pair was fitted to; none of it is a test against a measurement the fit did not see. The independent check is the heteroazeotrope of aniline + water at 1 atm (Griswold et al. 1940, vapour-liquid data), which is outside the evaluators' regression and tests the pair and both vapour pressures together. That paper has been requested and is not read; until it is, the heteroazeotrope below is a PREDICTION and nothing more.}
+\tutreadme{fitParameters (kind composite, one LLE block, sigmaRelative 0.01) fits two candidate models to the same twenty numbers (ten temperatures, 283.15-373.15 K every 10 K, both liquids), then the case reads the answer back:}
+\tutreadme{Chosen: UNIQUAC. NRTL's misfit is systematic (a different shape in T, not noise) and is the temperature form, not the data. The band was declared in system/propsDict before the run. The UNIQUAC pair is the case's own record, constant/parameters/UNIQUAC/aniline-water.dat; the NRTL result stays in the log and in fit\_nrtl's tables only.}
+\tutreadme{UNIQUAC, chi2 0.0599, 14 degrees of freedom, 60 iterations: a\_ij = -584.399 K, b\_ij = 5.22610, c\_ij = -0.0092075 1/K; a\_ji = -74.4143 K, b\_ji = 0.956439, c\_ji = -0.00112379 1/K (i = aniline, j = water). The six numbers are correlated to 0.999: they are ONE smooth curve, not six physical quantities. NRTL: a\_ij -2.1267, b\_ij 924.576 K, a\_ji 3.14506, b\_ji 332.548 K.}
+\tutreadme{The targets are the evaluators' smoothing curve (Goral et al., J. Phys. Chem. Ref. Data 41 (2012) 043108, section 2.1, Eqs. 1-2 on p. 043108-4: T\_c 439.0 K, x\_c 0.16, a = 2.40, -4.003, -4.63, b = 2.08, -0.573, -6.01), evaluated on the 10 K grid; no table is transcribed. The equations reproduce the printed reference values of Table 2 (p. 043108-5) and Table 3 (p. 043108-6) to the last digit (298.2 K: 7.27e-3 / 0.2205 against 7.26e-3 / 0.220; 333.2 K: 9.30e-3 / 0.2674 against 9.30e-3 / 0.267). The grid is declared in the dataset's header before the run.}
+\tutreadme{Relative error of x\_aniline in each liquid, in per cent of the curve (= the engine's scaled residual, sigma 1 \%). Water-rich liquid = x1 of Eq. 1; aniline-rich liquid = 1 - x2 of Eq. 2.}
+\begin{tutgolden}
+\goldrow{diag}{fit\_uniquac}{chi2}{0.0599071710693}
+\goldrow{diag}{fit\_uniquac}{chi2\_reduced}{0.00427908364781}
+\goldrow{diag}{fit\_uniquac}{cond}{5344688.11823}
+\goldrow{diag}{fit\_uniquac}{converged}{1}
+\goldrow{diag}{fit\_uniquac}{dof}{14}
+\goldrow{diag}{fit\_uniquac}{identifiable}{1}
+\goldrow{diag}{fit\_uniquac}{iter}{60}
+\goldrow{diag}{fit\_uniquac}{maxAbsCorr}{0.998840195197}
+\goldrow{diag}{fit\_uniquac}{n\_blocks}{1}
+\goldrow{diag}{fit\_uniquac}{n\_data}{20}
+\goldrow{diag}{fit\_uniquac}{n\_params}{6}
+\goldrow{diag}{fit\_uniquac}{params\_at\_bound}{0}
+\goldrow{diag}{fit\_uniquac}{penalised\_points}{0}
+\goldrow{diag}{fit\_uniquac}{rms}{0.0547298689334}
+\goldmore{282}
+\end{tutgolden}
+
+\clearpage
 \tutentry{compare\_activity\_etoh\_water}{tutorials/props/compare/compare\_activity\_etoh\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
