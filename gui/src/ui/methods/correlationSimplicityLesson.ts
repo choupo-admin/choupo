@@ -66,6 +66,9 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Number of dimensionless groups: the Pi theorem",
+    defines: [
+      { id: "pi-theorem", name: "Pi theorem", terms: ["Pi theorem", "Buckingham"] },
+    ],
     body: "A problem depends on a list of variables: for the pressure drop in a "
       + "straight pipe, the pressure gradient, the density, the viscosity, the mean "
       + "velocity, the diameter and the wall roughness.  The dimensions of each are "

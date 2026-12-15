@@ -561,6 +561,29 @@
         }
       ]
     },
+    "dimensionless-groups": {
+      "references": [
+        {
+          "text": "Buckingham, E. (1914). On Physically Similar Systems; Illustrations of the Use of Dimensional Equations. Physical Review 4(4), 345–376.",
+          "doi": "10.1103/PhysRev.4.345",
+          "note": "The Pi theorem, which counts the groups of a problem; its home is the chapter on dimensional analysis.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1103/PhysRev.4.345: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. (2002). Transport Phenomena, 2nd ed. Wiley. ISBN 0471410772.",
+          "note": "Textbook treatment of the laws of Newton, Fourier and Fick, and of the dimensionless groups that follow from the scaled balances.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "correlation-simplicity": {
       "references": [
         {
