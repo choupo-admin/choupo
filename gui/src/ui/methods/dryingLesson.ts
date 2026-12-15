@@ -303,7 +303,7 @@ n \ne 1:\quad \Phi &= \left[\,1 - (1 - n)\,\frac{t - t_c}{\tau}\right]^{1/(1 - n
       + "\\(X_\\mathrm{eq}\\) is the lower bound of drying in that gas: the flux is zero there, and a "
       + "longer run does not pass it.  A drier product requires a gas of lower water activity, that "
       + "is, drier or hotter.  The engine computes \\(X_\\mathrm{eq}\\); it is not declared.  The "
-      + "partial pressure of the moisture follows from the declared humidity ratio, the water activity "
+      + "{@partial-pressure|partial pressure} of the moisture follows from the declared humidity ratio, the water activity "
       + "\\(a_w\\) is its ratio to the saturation pressure at the gas temperature, and the isotherm is "
       + "the Guggenheim-Anderson-de Boer (GAB) equation with the three constants of the solid's "
       + "sorption record.  Those constants are sample data, carried by the case and not by the "

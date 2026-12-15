@@ -169,9 +169,9 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "phase-equilibrium", title: "Phase equilibrium",
-              intro: "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+              intro: "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
               children: [
-                { toWrite: "phases-in-contact", title: "Entry: equal chemical potential, the first bubble of an ideal binary" },
+                { tool: "phases-in-contact", label: "Phases in contact", why: "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them." },
                 { tool: "how-many-phases", label: "Stability", why: "Gibbs energy of mixing, the tangent-plane distance and the liquid-liquid split of a binary mixture." },
                 { tool: "sle-pair", label: "Solid-liquid", why: "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for." },
               ],

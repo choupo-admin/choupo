@@ -21,7 +21,8 @@
     L1  two chapters each claiming to be THE explanation of a concept;
     L2  a mark whose target was renamed, folded or deleted;
     L3  a brace shown to a student (a malformed mark, or one in a formula);
-    L4  a concept explained once and reachable from nowhere (the request);
+    L4  a concept explained once and reachable from nowhere (the request); the shown text of a mark of another
+        concept is not a mention of this one (C747 P4);
     L5  a link that opens the paragraph being read;
     L6  the exception file rotting into a waiver (exact in both directions);
     L7  a "continue to" that opens the top of the wrong page;
@@ -213,7 +214,10 @@ describe("C719 the marks", () => {
         const units = IDX.units.filter((u) => u.tool === tool);
         let first = -1;
         for (let i = 0; i < units.length && first < 0; ++i) {
-          let t = norm(units[i]!.prose.join(" "));
+          //  A word inside the mark of ANOTHER concept is that concept's shown text, not a mention of this one
+          //  (C747 P4: the phase rule's "{@phase-rule|degrees of freedom}" does not fire degrees-of-freedom).
+          //  The shown text of this concept's own mark stays: it is the link the rule asks for.
+          let t = norm(units[i]!.prose.map((p) => p.replace(/\{@([a-z0-9]+(?:-[a-z0-9]+)*)\|([^{}|]*)\}/g, (_m, mid: string, shown: string) => (mid === c.id ? shown : " "))).join(" "));
           for (const n of c.not) t = t.split(norm(n)).join(" ");
           if (rx.test(t)) first = i;
         }

@@ -7523,6 +7523,42 @@ the edges of a (P,VF)/(T,VF) search. The package declares its temperature domain
 \end{tutgolden}
 
 \clearpage
+\tutentry{flashSpec04\_benzene\_toluene\_bubble\_dew}{tutorials/props/thermo/flashSpec04\_benzene\_toluene\_bubble\_dew}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{bubble}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{dew}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{between}\\[-1pt]{\tiny flashSpec}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The first bubble and the last drop of a 50/50 benzene/toluene liquid at 101 325 Pa on the ideal gamma-phi package: the flash specified by its pressure and a vapour fraction of 0 and of 1 (the bubble point and the dew point), and the same pair at a vapour fraction of one half (the state between them)}
+\begin{tutnarrative}
+THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% toluene at 101 325 Pa, ideal gamma-phi (Raoult's law declared). The flash specified by the pair (P, vapour fraction) asks for the temperature at which the fraction is 0 (the first bubble of vapour: the bubble point), 1 (the last drop of liquid: the dew point) and 1/2. Each answer is the state the isothermal flash publishes there: T, the liquid and vapour compositions, and the K-values the flash is built from. Nothing is fitted. Hand check at the bubble point: the vapour pressures of the two pure liquids at T\_bubble weighted by the liquid composition add up to the pressure (sum x\_i Psat\_i = P), and y\_i = K\_i x\_i.
+
+\end{tutnarrative}
+\tutreadme{A liquid of 50 mol \% benzene and 50 mol \% toluene at 101 325 Pa on the ideal gamma-phi package (Raoult's law declared, the vapour an ideal gas). The flash specified by the pair (P, vapour fraction) asks for the temperature at which the fraction is 0, 1 and 1/2, three states of ONE feed at ONE pressure.}
+\tutreadme{The golden: the first bubble forms at 365.266 K and its vapour is 0.7136 benzene; the last drop of liquid disappears at 371.924 K and that liquid is 0.2910 benzene; at a vapour fraction of one half the temperature is 368.640 K, the liquid 0.3892 and the vapour 0.6108 benzene.}
+\tutreadme{A mixture of two components in two phases has two free intensive variables (the phase rule, F = C - Pi + 2 = 2): the pressure is given, and one more number names the state, here the vapour fraction. The temperature is then a consequence, and between the bubble and the dew temperature it moves while the two compositions slide along the two curves, the pair (x, y) at one temperature being the ends of a tie line. The state at 370 K of flash01\_benzene\_toluene lies between the two temperatures printed here.}
+\tutreadme{$\ast$ Ideal liquid (gamma = 1) and ideal-gas vapour: K\_i = Psat\_i / P. $\ast$ The Antoine law of benzene is extrapolated above its declared range (287.7 to 354.07 K); the run announces it, and the same extrapolation is in flash01\_benzene\_toluene.}
+\begin{tutgolden}
+\goldrow{diag}{bubble}{H}{40666.5295265}
+\goldrow{diag}{bubble}{H\_per\_mass}{477.713189352}
+\goldrow{diag}{bubble}{P}{101325}
+\goldrow{diag}{bubble}{S}{232.900436821}
+\goldrow{diag}{bubble}{S\_per\_mass}{2.73590128714}
+\goldrow{diag}{bubble}{T}{365.26602489}
+\goldrow{diag}{bubble}{onSaturationPlateau}{0}
+\goldrow{diag}{bubble}{target}{0}
+\goldrow{diag}{bubble}{vaporFraction}{0}
+\goldrow{diag}{bubble}{x\_benzene}{0.5}
+\goldrow{diag}{bubble}{x\_toluene}{0.5}
+\goldrow{diag}{bubble}{y\_benzene}{0.713580207796}
+\goldrow{diag}{bubble}{y\_toluene}{0.286419792204}
+\goldrow{diag}{dew}{H}{74436.9562692}
+\goldmore{25}
+\end{tutgolden}
+
+\clearpage
 \tutentry{heavyWater01\_isotope\_effect}{tutorials/props/thermo/heavyWater01\_isotope\_effect}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

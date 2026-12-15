@@ -119,7 +119,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
         unit: "kg water / kg dry solid" },
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture of the solid in the gas, from its sorption "
         + "isotherm (the engine's kpi X_equilibrium).", unit: "kg water / kg dry solid" },
-      { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the partial pressure of water "
+      { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the {@partial-pressure|partial pressure} of water "
         + "vapour over the {@saturation|saturation pressure} at the outlet temperature (the engine's kpi "
         + "exhaust_humidity); 1 for saturated gas.", unit: "dimensionless" },
       { sym: "T_\\mathrm{out}", means: "Outlet temperature of the gas (and, in the solid and evaporative "

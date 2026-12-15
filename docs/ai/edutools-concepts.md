@@ -2,17 +2,17 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 92 concepts, each with one home section, and 686 links to them from the prose of 122 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 95 concepts, each with one home section, and 736 links to them from the prose of 124 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
 | Exact differential (`exact-differential`) | state function, function of state | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 2 chapters |
 | Path quantity (`path-quantity`) | inexact differential, path function | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 1 chapters |
-| Vapour pressure (`vapour-pressure`) | vapor pressure | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 30 chapters |
+| Vapour pressure (`vapour-pressure`) | vapor pressure | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 31 chapters |
 | Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 3 chapters |
-| Fugacity (`fugacity`) | fugacities | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 19 chapters |
+| Fugacity (`fugacity`) | fugacities | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 20 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
-| Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 7 chapters |
+| Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 8 chapters |
 | Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 17 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 15 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 5 chapters |
@@ -21,9 +21,6 @@ There are 92 concepts, each with one home section, and 686 links to them from th
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 8 chapters |
 | Speciation (`speciation`) | - | `sour-water`: Speciation equations and electroneutrality (`step=speciation-equations-and-electroneutrality`) | 4 chapters |
-| K-value (`k-value`) | K-values | `flash-operating-line`: K-values (`step=k-values`) | 14 chapters |
-| Bubble point (`bubble-point`) | - | `flash-operating-line`: Bubble point and dew point (`step=bubble-point-and-dew-point`) | 17 chapters |
-| Dew point (`dew-point`) | - | `flash-operating-line`: Bubble point and dew point (`step=bubble-point-and-dew-point`) | 5 chapters |
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 0 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 0 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 0 chapters |
@@ -31,21 +28,27 @@ There are 92 concepts, each with one home section, and 686 links to them from th
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 13 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 13 chapters |
 | Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 0 chapters |
-| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 22 chapters |
-| Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 16 chapters |
+| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 23 chapters |
+| Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 17 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 6 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 10 chapters |
-| Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 1 chapters |
-| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 29 chapters |
+| Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 2 chapters |
+| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 30 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 6 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 8 chapters |
 | Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 1 chapters |
-| Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 9 chapters |
+| Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 10 chapters |
 | Latent heat (`latent-heat`) | heat of vaporisation, heat of vaporization, enthalpy of vaporisation, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 22 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 1 chapters |
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 6 chapters |
 | Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 8 chapters |
-| Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `column-system`: Degrees of freedom and the specifications (`step=degrees-of-freedom-and-the-specifications`) | 8 chapters |
+| Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 4 chapters |
+| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 20 chapters |
+| K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 15 chapters |
+| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 23 chapters |
+| Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
+| Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 5 chapters |
+| Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `column-system`: Degrees of freedom and the specifications (`step=degrees-of-freedom-and-the-specifications`) | 7 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 8 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 11 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |

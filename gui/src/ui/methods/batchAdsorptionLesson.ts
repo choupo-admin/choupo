@@ -399,7 +399,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "(src/unitOperations/batch/BatchAdsorber.H), and it differs from the tank of this "
       + "chapter in phase, in isotherm and in rate law.  It is a closed, isothermal vessel in "
       + "which an ideal-gas headspace of fixed volume stands over a mass of adsorbent.  The "
-      + "partial pressure of each species follows from the ideal-gas law; the equilibrium "
+      + "{@partial-pressure|partial pressure} of each species follows from the ideal-gas law; the equilibrium "
       + "loading \\(q_i^{*}(T, p)\\) is read from the adsorbent's isotherm records, of the "
       + "types `henry` and `langmuir` (src/thermo/adsorbent/IsothermModel.cpp), competitive "
       + "between species; and the rate is a linear driving force written in the solid, "

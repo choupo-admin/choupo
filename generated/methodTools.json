@@ -447,6 +447,7 @@
         "rankine-cycle",
         "two-roots",
         "pcsaft-theory",
+        "phases-in-contact",
         "how-many-phases",
         "sle-pair",
         "mixture-equilibrium",
@@ -760,9 +761,15 @@
     {
       "id": "phase-equilibrium",
       "title": "Phase equilibrium",
-      "intro": "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+      "intro": "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
       "href": "/app/?workspace=methods&family=phase-equilibrium",
       "steps": [
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
+        },
         {
           "tool": "how-many-phases",
           "label": "Stability",
@@ -1660,8 +1667,8 @@
       ]
     }
   ],
-  "liveTools": 143,
-  "registryTools": 143,
+  "liveTools": 144,
+  "registryTools": 144,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2057,6 +2064,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=pure-fluid-states"
+    },
+    {
+      "id": "phases-in-contact",
+      "label": "Phases in contact",
+      "blurb": "Phase rule, partial pressure, K-value, bubble and dew points.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "What a liquid and a vapour in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapour fraction; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=phases-in-contact"
     },
     {
       "id": "column-system",

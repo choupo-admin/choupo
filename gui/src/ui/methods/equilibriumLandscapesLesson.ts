@@ -114,8 +114,8 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
 \qquad\qquad K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}`,
     where: [
       { sym: "K", means: "the equilibrium constant of the reaction in "
-        + "activities; for the ideal gas of the kernel, in partial "
-        + "pressures over the standard pressure", unit: "—" },
+        + "activities; for the ideal gas of the kernel, in {@partial-pressure|partial "
+        + "pressures} over the standard pressure", unit: "—" },
       { sym: "T", means: "the temperature of the cell, the abscissa of every "
         + "curve of the figure", unit: "K" },
       { sym: "P", means: "the pressure of the cell; each curve is one "
@@ -286,7 +286,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "the converter's 700 K", unit: "K" },
       { sym: "K", means: "the equilibrium constant of the overall reaction, "
         + "on the standard states declared: a pure liquid's activity is 1 "
-        + "in it, a gas's is its partial pressure over 1 bar", unit: "—" },
+        + "in it, a gas's is its {@partial-pressure|partial pressure} over 1 bar", unit: "—" },
       { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
     ],
     note: "Pricing every species on the ideal-gas rung, g_pure_ig, refuses a record tabulated on the "

@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -887,6 +887,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "How one substance divides the pressure-temperature plane into solid, liquid and vapour; the saturation line from the triple point to the critical point (vapour pressure against temperature); the vapour quality and the lever rule inside the dome, checked on the exhaust of an expansion; the latent heat as the temperature times the entropy difference and the Clapeyron slope of the line, checked on the engine's table; superheat and subcooling at the boiler pressure; and the four pairs of variables that fix a state on the plateau, read on a flash; three open problems with worked solutions.",
     theory: "sec:pure-fluid-states",
+  },
+  //  C747 P4 (2026-12-15): the entry chapter of the sub-branch "Phase equilibrium" of Thermodynamics.
+  //  What two phases in contact share, the phase rule counted from it, the partial pressure and the
+  //  K-value, and the first bubble and the last drop of an ideal binary with the tie line between them
+  //  (props/thermo/flashSpec04_benzene_toluene_bubble_dew and refEoS02).  Also the home of the bubble
+  //  point, the dew point and the K-value (move M4, from the flash chapter of Distillation).
+  {
+    id: "phases-in-contact", level: "core",
+    blurb: "Phase rule, partial pressure, K-value, bubble and dew points.",
+    label: "Phases in contact",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What a liquid and a vapour in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapour fraction; three open problems with worked solutions.",
+    theory: "sec:phases-in-contact",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

@@ -92,7 +92,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "multiplied by \\(\\mathrm{Le}^{2/3}\\); they are drawn only where the gas diffusivity and the "
       + "thermal conductivity of the pair can be estimated.  The marker is the state point set in "
       + "the controls by its dry-bulb temperature and relative humidity; the table beside the "
-      + "chart lists what the engine reports for it.  Every curve ends where the partial pressure "
+      + "chart lists what the engine reports for it.  Every curve ends where the {@partial-pressure|partial pressure} "
       + "of the vapour would reach 0.65 P.",
     note: "Every relation of this chapter is stated as the engine evaluates it, in "
       + "src/propertyOps/PsychrometricChart.cpp (PsychrometricChart::run); where the textbook "

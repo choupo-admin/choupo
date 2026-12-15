@@ -645,6 +645,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "you-have-already-drawn-one-of-these": "stepping-off-stages",
   },
   "flash-operating-line": {
+    // 2026-12-15 (C747 P4, move M4): K-value is homed in the chapter on phases in contact; the step names what it keeps.
+    "k-values": "k-values-of-the-flash",
     // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
     "binary-only-the-operating-line-is-a-line-only-for-two-components": "binary-mixtures",
     "nothing-here-is-an-energy-balance": "energy-balance",

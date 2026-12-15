@@ -137,7 +137,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "the units of the points, at the temperature of the measurements, and K carries no "
       + "temperature dependence.  The engine's linear isotherm, model henry in "
       + "src/thermo/adsorbent/IsothermModel.cpp, is written for a gas: the loading in mol/kg is "
-      + "proportional to the partial pressure of the adsorbate, with a Henry coefficient that "
+      + "proportional to the {@partial-pressure|partial pressure} of the adsorbate, with a Henry coefficient that "
       + "follows the {@vant-hoff-equation|van 't Hoff} relation from its value at a reference temperature declared "
       + "in the record.  At one temperature the two forms are the same relation, with the "
       + "partial pressure in the place of the concentration.",

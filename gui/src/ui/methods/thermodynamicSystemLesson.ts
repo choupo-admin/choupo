@@ -133,12 +133,12 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "state for the pairs named PH, PS, TVF and PVF.",
     formula: String.raw`F = C - \pi + 2`,
     where: [
-      { sym: "F", means: "Number of intensive variables that may be set independently (degrees of freedom).", unit: "–" },
+      { sym: "F", means: "Number of intensive variables that may be set independently (the {@phase-rule|degrees of freedom} of the phase rule).", unit: "–" },
       { sym: "C", means: "Number of components.", unit: "–" },
       { sym: "\\pi", means: "Number of phases in equilibrium.", unit: "–" },
     ],
     note: "The relation as written holds without chemical reaction; each independent reaction at "
-      + "equilibrium removes one degree of freedom.",
+      + "equilibrium removes one of the free variables.",
   },
   {
     n: 4,

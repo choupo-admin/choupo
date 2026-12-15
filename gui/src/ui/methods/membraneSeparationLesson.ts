@@ -156,7 +156,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { step: "Ultrafiltration and microfiltration: Darcy's law with the resistance of the membrane and "
         + "of the deposit in series.",
         eq: String.raw`J_v = \frac{\Delta p}{\mu\,(R_m + R_f)}` },
-      { step: "Gas separation: permeability over thickness, times the difference of partial pressure, "
+      { step: "Gas separation: permeability over thickness, times the difference of {@partial-pressure|partial pressure}, "
         + "feed side against permeate side.",
         eq: String.raw`J_i = \frac{\Pi_i}{\ell}\,(p_F\,x_i - p_P\,y_i)` },
       { step: "Pervaporation: the same form with the feed-side activity, written through the saturation "

@@ -1,0 +1,42 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    bubble   H            40666.5295265      1e-4
+diag    bubble   H_per_mass   477.713189352      1e-4
+diag    bubble   P            101325             1e-4
+diag    bubble   S            232.900436821      1e-4
+diag    bubble   S_per_mass   2.73590128714      1e-4
+diag    bubble   T            365.26602489       1e-4
+diag    bubble   onSaturationPlateau 0                  1e-4
+diag    bubble   target       0                  1e-4
+diag    bubble   vaporFraction 0                  1e-4
+diag    bubble   x_benzene    0.5                1e-4
+diag    bubble   x_toluene    0.5                1e-4
+diag    bubble   y_benzene    0.713580207796     1e-4
+diag    bubble   y_toluene    0.286419792204     1e-4
+diag    dew      H            74436.9562692      1e-4
+diag    dew      H_per_mass   874.417271378      1e-4
+diag    dew      P            101325             1e-4
+diag    dew      S            324.21915597       1e-4
+diag    dew      S_per_mass   3.80863006631      1e-4
+diag    dew      T            371.924182094      1e-4
+diag    dew      onSaturationPlateau 0                  1e-4
+diag    dew      target       1                  1e-4
+diag    dew      vaporFraction 1                  1e-4
+diag    dew      x_benzene    0.291003317895     1e-4
+diag    dew      x_toluene    0.708996682105     1e-4
+diag    dew      y_benzene    0.5                1e-4
+diag    dew      y_toluene    0.5                1e-4
+diag    between  H            57366.973374       1e-4
+diag    between  H_per_mass   673.894727015      1e-4
+diag    between  P            101325             1e-4
+diag    between  S            278.262713181      1e-4
+diag    between  S_per_mass   3.26877581487      1e-4
+diag    between  T            368.639739126      1e-4
+diag    between  onSaturationPlateau 0                  1e-4
+diag    between  target       0.5                1e-4
+diag    between  vaporFraction 0.5                1e-4
+diag    between  x_benzene    0.38919352329      1e-4
+diag    between  x_toluene    0.61080647671      1e-4
+diag    between  y_benzene    0.61080647671      1e-4
+diag    between  y_toluene    0.38919352329      1e-4

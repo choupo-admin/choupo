@@ -93,7 +93,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     body: "The flux N_A, in moles per unit interfacial area and per unit time, is one quantity. A film "
       + "coefficient is that flux divided by a driving force, and the driving force is written as a "
-      + "difference of mole fractions, of molar concentrations or of partial pressures. In the gas, N_A = k_y "
+      + "difference of mole fractions, of molar concentrations or of {@partial-pressure|partial pressures}. In the gas, N_A = k_y "
       + "Δy = k_c Δc = k_p Δp; in the liquid, N_A = k_x Δx = k_L Δc (Seader et al., Eqs. 3-180, 3-181, 3-193 "
       + "and Table 3.12, pp. 76-78; Treybal, Eqs. 3.3-3.6, p. 48). The coefficients are related by the factor "
       + "that converts one driving force into another: the gas molar density c_G for a concentration, the "

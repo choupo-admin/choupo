@@ -67,7 +67,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "then written as the equality of fugacities, one equation for each component, and it is the one "
       + "starting point of every model of the family.  The unknowns are the composition of the vapour for "
       + "a given liquid and temperature (a bubble pressure), or the temperature for a given liquid and "
-      + "pressure (a bubble temperature); the rest of the chapter is the work of writing the two fugacities.",
+      + "pressure (a {@bubble-point|bubble temperature}); the rest of the chapter is the work of writing the two fugacities.",
     formula: String.raw`\mu_i^{\mathrm{L}} = \mu_i^{\mathrm{V}}, \qquad f_i^{\mathrm{L}}(T,P,x_1,\dots,x_N) = f_i^{\mathrm{V}}(T,P,y_1,\dots,y_N), \qquad i = 1,\dots,N`,
     where: [
       { sym: "\\mu_i^{\\mathrm{L}}", means: "Chemical potential of component i in the liquid.", unit: "J/mol" },
@@ -87,7 +87,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     ],
     note: "Both phases are at the same \\(T\\) and \\(P\\); the two compositions are the unknowns.  For "
       + "\\(N\\) components there are \\(N\\) equations, and with the two sums of mole fractions the "
-      + "phase rule leaves \\(N\\) {@degrees-of-freedom|degrees of freedom}: for a binary, fixing \\(T\\) and \\(x_1\\) fixes \\(P\\) and \\(y_1\\).",
+      + "phase rule leaves \\(N\\) {@phase-rule|degrees of freedom}: for a binary, fixing \\(T\\) and \\(x_1\\) fixes \\(P\\) and \\(y_1\\).",
   },
   {
     n: 2,
@@ -138,7 +138,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     ],
     body: "At a pressure near atmospheric the vapour is close to an ideal gas, so \\(\\varphi_i^{\\mathrm{V}}\\) "
       + "and \\(\\varphi_i^{\\mathrm{sat}}\\) are one, and the liquid is nearly incompressible, so the Poynting "
-      + "factor is one.  The gamma-phi equation then reduces to modified Raoult's law: the partial pressure of "
+      + "factor is one.  The gamma-phi equation then reduces to modified Raoult's law: the {@partial-pressure|partial pressure} of "
       + "a component is its mole fraction in the liquid times its activity coefficient times its vapour "
       + "pressure.  The bubble pressure of a liquid is the sum of the partial pressures, and the vapour "
       + "composition is each term over that sum.  If in addition the activity coefficients are one, the "

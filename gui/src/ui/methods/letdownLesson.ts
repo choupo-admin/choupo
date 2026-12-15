@@ -493,7 +493,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
       + "fluids implementation says its liquid sizing model does not officially apply to liquid "
       + "mixtures).  Because the drum liquid is in equilibrium with its gas, any pressure below "
       + "the drum pressure releases dissolved gas, which leaves carrying ammonia vapour at its "
-      + "partial pressure: the engine's outlet shows a small vapour fraction with the storage "
+      + "{@partial-pressure|partial pressure}: the engine's outlet shows a small vapour fraction with the storage "
       + "pressure above P_v as well.  A bubble of permanent gas does not collapse on pressure "
       + "recovery as a vapour bubble does.",
   },

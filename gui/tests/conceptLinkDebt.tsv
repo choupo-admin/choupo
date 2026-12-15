@@ -31,7 +31,6 @@ adsorption-operation	henry-law	other-sense	the Henry constant of an adsorption i
 adsorption-isotherms	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
 chromatography	henry-law	other-sense	the Henry constant of an adsorption isotherm (low-loading slope of the adsorbed amount), not the gas solubility constant of the liquid
 # C719 S5 rule L8 (kind debt only): the first sentence of the home section does not name the concept or one of its terms, so the card's definition does not open with it.  Move the definition to the first sentence (an author's edit, no word changed) and delete the row.
-thermodynamic-system	degrees-of-freedom	other-sense	the degrees of freedom of the Gibbs phase rule (intensive variables of a system at equilibrium), not the count of specifications of a process unit; it links to phase-rule when C747 gives that concept a home
 fast-and-slow	steady-state	other-sense	the quasi-steady state of a fast intermediate (Bodenstein, Segel and Slemrod): a reduced-model assumption, not the steady state of a process boundary
 element-potential	gibbs-duhem	other-sense	the parenthesis cites the partial molar definition of mu_i (the derivative of G with respect to n_i), not the Gibbs-Duhem relation between the potentials
 two-roots	superheat	other-sense	a superheated LIQUID is the metastable liquid root above its saturation temperature, not a vapour above it

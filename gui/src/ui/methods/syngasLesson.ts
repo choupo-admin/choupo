@@ -175,7 +175,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "the methane conversion at 5 and 25 bar and at 25 bar and 1200 K.",
     derivation: [
       { step: "Equilibrium of an ideal-gas reaction: the product of the "
-        + "partial pressures, each over the standard pressure and raised to "
+        + "{@partial-pressure|partial pressures}, each over the standard pressure and raised to "
         + "its stoichiometric coefficient, equals the equilibrium constant.",
         eq: String.raw`K(T) = \prod_i \left(\frac{y_i P}{P^\circ}\right)^{\nu_i}` },
       { step: "For steam reforming the coefficients are -1, -1, +1, +3, so the "
