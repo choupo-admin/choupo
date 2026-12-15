@@ -96,6 +96,10 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Operating line",
+    defines: [
+      { id: "operating-line", name: "Operating line",
+        terms: ["operating line"] },
+    ],
     body: "The balance of the first section can be written for any part of the equipment, taken from one end "
       + "to a plane between two stages or two heights.  At that plane the feed phase carries the ratio "
       + "\\(Y\\) and the solvent phase the ratio \\(X\\), and the part chosen contains the end at which the "
@@ -117,7 +121,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
     body: "At a stage where the two phases have been in contact long enough to reach equilibrium, the two "
       + "compositions are related by a property of the system, not by a balance.  The relation is written "
       + "\\(Y^{*} = f(X)\\).  For a dilute solute it is a straight line in mole fractions, \\(y = Kx\\): "
-      + "for a gas and a liquid \\(K\\) follows from Henry's constant divided by the total pressure, and for "
+      + "for a gas and a liquid \\(K\\) follows from {@henry-law|Henry's constant} divided by the total pressure, and for "
       + "two liquids \\(K\\) is the distribution coefficient.  The same line in the ratios is a curve.  "
       + "\\(K\\) depends on temperature, and the heat of dissolution of the solute makes the temperature "
       + "change along the equipment, so that in an absorber of a strongly soluble gas there is a different "

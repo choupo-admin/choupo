@@ -85,14 +85,14 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "minimum over the compositions that conserve every element.  The elements are declared in the case "
       + "(C, H, N, O and S, in that order) and each candidate species carries its atoms per molecule in an "
       + "atom matrix \\(A\\); the feed fixes the element totals \\(b_j\\).  No reaction, stoichiometric "
-      + "coefficient or conversion appears.  The gas is ideal in this case (fugacity coefficients equal to 1), "
+      + "coefficient or conversion appears.  The gas is ideal in this case ({@fugacity|fugacity} coefficients equal to 1), "
       + "so the chemical potential of species \\(i\\) is its standard-state Gibbs energy at \\(T\\) plus "
       + "\\(RT\\ln(y_iP/P^\\circ)\\) with \\(P^\\circ = 10^5\\) Pa.  The engine (GibbsReactor.cpp, "
       + "GibbsMethod.cpp) takes \\(\\ln(P/P^\\circ)\\) with the standard pressure of 1 bar, not the pressure "
       + "in pascal.  The result depends on the list of species: a species left out cannot form, however "
       + "favourable its Gibbs energy, and every species on the list needs a standard-state Gibbs energy "
       + "(section 4).  The engine also tests the gas for supersaturation with a pure liquid for species that "
-      + "have a vapour pressure; the sulfur species of this case are declared nonvolatile, so the gas is the "
+      + "have a {@vapour-pressure|vapour pressure}; the sulfur species of this case are declared nonvolatile, so the gas is the "
       + "only phase.",
     formula: String.raw`\min_{n}\; G = \sum_i n_i\,\mu_i \quad \text{subject to} \quad \sum_i A_{ji}\,n_i = b_j,\; n_i \ge 0 \qquad \mu_i = g^{\circ}_i(T) + RT\ln\frac{y_i\,P}{P^{\circ}}`,
     where: [
@@ -363,8 +363,8 @@ export const CLAUS_LIMITS: readonly LessonLimit[] = [
     id: "ideal-gas",
     title: "Ideal gas at 1.4 to 1.5 bar",
     body: "The case declares an ideal-gas vapour with fugacity coefficients of 1.  At the pressures of the "
-      + "case and at furnace temperatures this is a good approximation; the engine supports an equation of "
-      + "state in the same minimisation, which the case does not use.",
+      + "case and at furnace temperatures this is a good approximation; the engine supports an {@equation-of-state|equation of "
+      + "state} in the same minimisation, which the case does not use.",
   },
   {
     id: "heat-capacity-windows",

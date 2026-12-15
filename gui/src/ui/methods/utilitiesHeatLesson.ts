@@ -152,7 +152,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
     body: "Steam is the usual heating medium from about 100 °C to about 250 °C because it condenses at "
       + "one temperature and gives up a large latent heat.  The temperature of a steam level is the "
       + "saturation temperature of water at the header pressure.  The page obtains it by inverting, by "
-      + "bisection, the vapour-pressure equation of the engine's water record "
+      + "bisection, the {@vapour-pressure|vapour-pressure} equation of the engine's water record "
       + "(data/standards/components/water.dat: the Wagner form of IAPWS SR1-86, reduced by 647.096 K "
       + "and 22.064 MPa), valid from the triple point, 273.16 K, to the critical point.  The "
       + "catalogue's three steam records carry their temperatures as typed values: steamLP 2.5 bar and "

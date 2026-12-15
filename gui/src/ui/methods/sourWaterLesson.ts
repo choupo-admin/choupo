@@ -121,14 +121,14 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "K-values of a reactive stage",
-    body: "The MESH equations of a column need one thermodynamic quantity per stage and component, the K-value, "
+    body: "The MESH equations of a column need one thermodynamic quantity per stage and component, the {@k-value|K-value}, "
       + "and the engine obtains it through a single entry point (ThermoPackage.cpp, stageK).  For a molecular "
       + "package the call returns the ordinary K.  For a package with reactive equilibrium it solves the "
       + "equilibrium of the stage at its own temperature, pressure and overall composition, and returns an "
       + "effective K of every apparent component: the ratio of apparent vapour to apparent liquid mole fraction "
       + "where the trial state is two-phase, and the equilibrium partial pressure over the speciated liquid "
-      + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its bubble "
-      + "point.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
+      + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its {@bubble-point|bubble "
+      + "point}.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
       + "stage, the unknowns of the column are the apparent components alone, and the dimension of the Jacobian "
       + "does not depend on the chemistry declared; the cost is one reactive flash per stage per residual "
       + "evaluation, for which the case selects the simultaneous model (the legacy Newton, declared in the case "

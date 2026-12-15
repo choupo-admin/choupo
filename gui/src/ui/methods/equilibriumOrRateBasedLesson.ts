@@ -92,8 +92,8 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "The reboiler and a partial condenser are equilibrium stages. With an efficiency "
       + "declared, `nStages` counts the real trays plus the reboiler. A value of zero or "
       + "less stops the run with an error; a value above 1 is accepted and announced in the "
-      + "run log. The Wang-Henke method (`model WangHenke;`, bubble-point, constant molar "
-      + "overflow) folds the relation into an effective K-value, the second relation below, "
+      + "run log. The Wang-Henke method (`model WangHenke;`, {@bubble-point|bubble-point}, constant molar "
+      + "overflow) folds the relation into an effective {@k-value|K-value}, the second relation below, "
       + "with the vapour from the tray below taken from the previous outer pass, so that "
       + "the relation holds exactly at convergence and the tridiagonal material balances "
       + "are unchanged; a component with \\(x_{i,j} \\le 10^{-12}\\) keeps its K. The "
@@ -125,7 +125,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "give a separation divided by the number of real trays that give the same "
       + "separation at the same reflux. It is a property of a column section and of the "
       + "separation, where the Murphree efficiency belongs to one tray. For a straight "
-      + "equilibrium line and a straight operating line and a constant "
+      + "equilibrium line and a straight {@operating-line|operating line} and a constant "
       + "\\(E_{\\mathrm{MV}}\\) the two are related by the second relation below (the "
       + "relation of Lewis; the chapter's test file checks it by marching the Murphree "
       + "relation over real trays and counting the equilibrium stages of the same "
@@ -138,7 +138,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "(DistillationColumn.cpp). A column with a feed reports no overall efficiency: it "
       + "is obtained by comparing runs, as in Example 2. The binary tray column at total "
       + "reflux (`model totalReflux;` with an `efficiency` block) reports the KPI "
-      + "`overallTrayEfficiency` by the third relation: the Fenske number of stages "
+      + "`overallTrayEfficiency` by the third relation: the {@fenske-equation|Fenske} number of stages "
       + "between the liquid on the top tray and the liquid on the bottom tray, with the "
       + "geometric mean of the relative volatilities at those two trays, divided by the "
       + "number of trays less one. Difference from the textbook definition: the engine's "
@@ -158,7 +158,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "x_1", means: "light-component mole fraction in the liquid on the top tray" },
       { sym: "x_{N_T}", means: "light-component mole fraction in the liquid on the bottom tray" },
       { sym: "\\bar{\\alpha}", means: "geometric mean of the relative volatilities at the top and bottom trays" },
-      { sym: "\\alpha_1", means: "relative volatility, light over heavy, at the top tray" },
+      { sym: "\\alpha_1", means: "{@relative-volatility|relative volatility}, light over heavy, at the top tray" },
       { sym: "\\alpha_{N_T}", means: "relative volatility at the bottom tray" },
     ],
     note: "Validity of the second relation: straight equilibrium and operating lines and "
@@ -378,7 +378,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
     title: "Choice of model",
     body: "The table collects the conditions under which each model is adequate. Every "
       + "row names its origin: an example of this chapter, computed by the engine, or a "
-      + "published comparison. An azeotrope is a mixture that boils at constant "
+      + "published comparison. An {@azeotrope|azeotrope} is a mixture that boils at constant "
       + "composition; a distillation boundary divides the composition space into regions "
       + "that equilibrium-stage distillation keeps separate. The requirements and the "
       + "cost of each model follow the table.",
@@ -649,7 +649,7 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
       + "assumes constant molar overflow.  The trace column's four numbers (30 stages, "
       + "feed on stage 20, reflux ratio 3, distillate 45 kmol/h) and the impurity targets "
       + "are the chapter's own choices; they describe no plant.  The bottom of that "
-      + "column lies slightly above the declared range of toluene's vapour-pressure fit, "
+      + "column lies slightly above the declared range of toluene's {@vapour-pressure|vapour-pressure} fit, "
       + "which the engine announces in the run log.",
   },
   {

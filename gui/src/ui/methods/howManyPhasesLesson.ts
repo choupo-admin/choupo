@@ -74,7 +74,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
     title: "Gibbs energy of mixing",
     body: "The molar Gibbs energy of mixing \\(g_\\mathrm{mix}\\) is the Gibbs energy of one mole of "
       + "the mixture less that of the pure liquid components at the same \\(T\\) and \\(P\\).  With an "
-      + "activity-coefficient model it is the sum of an ideal term, \\(RT\\sum x_i\\ln x_i\\), negative "
+      + "{@activity-coefficient|activity-coefficient} model it is the sum of an ideal term, \\(RT\\sum x_i\\ln x_i\\), negative "
       + "and convex at every composition, and the excess term \\(g^E = RT\\sum x_i\\ln\\gamma_i\\), "
       + "which is positive for a pair such as water and 1-butanol.  Where the excess term is large "
       + "enough the curve \\(g_\\mathrm{mix}(x_1)\\) has a concave stretch; a binary liquid has a "
@@ -176,8 +176,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { sym: "a_2(x')", means: "The activity of 1-butanol in the first liquid.", unit: "-" },
       { sym: "a_2(x'')", means: "The activity of 1-butanol in the second liquid.", unit: "-" },
     ],
-    note: "With a vapour phase or an equation of state the same conditions are written with "
-      + "fugacities; activities are fugacities divided by the common pure-liquid standard-state "
+    note: "With a vapour phase or an {@equation-of-state|equation of state} the same conditions are written with "
+      + "{@fugacity|fugacities}; activities are fugacities divided by the common pure-liquid standard-state "
       + "fugacity, which cancels between two liquids.",
   },
   {
@@ -201,6 +201,10 @@ export const PHASES_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Tangent-plane distance",
+    defines: [
+      { id: "tangent-plane-distance", name: "Tangent-plane distance",
+        terms: ["tangent-plane distance", "tangent plane distance"] },
+    ],
     body: "A small amount of a trial phase of composition \\(y\\) is removed from a large amount of the "
       + "feed.  Per mole of trial phase the Gibbs energy changes by "
       + "\\(RT\\,\\mathrm{tm}(y)\\), where \\(\\mathrm{tm}\\) is the height of the curve "
@@ -445,7 +449,7 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "certificate-reach",
     title: "Models and feeds the certificate handles",
-    body: "The interval enclosure exists today for plain NRTL and UNIQUAC; any other model, NRTL with "
+    body: "The interval enclosure exists today for plain {@nrtl|NRTL} and UNIQUAC; any other model, NRTL with "
       + "ternary terms, or a feed with a zero mole fraction ends in NOT CERTIFIABLE, which the "
       + "operation reports as an error and not as a verdict on the liquid.  For the case of the "
       + "decanter of this section the engine's flash proves its published liquids by default, on "

@@ -128,7 +128,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "vapour is a grid composition, found by inverting the same bubble calculation), so every tie line "
       + "ends on the vapour curve.  A node the engine could not solve is published with a status word and "
       + "its reason; the construction breaks the curves there and interpolates nothing across it.  Between rows the "
-      + "page interpolates linearly.  At an azeotrope \\(y^* = x\\) and the tie line is vertical; the "
+      + "page interpolates linearly.  At an {@azeotrope|azeotrope} \\(y^* = x\\) and the tie line is vertical; the "
       + "construction of a column is confined to one side of it.",
   },
   {
@@ -247,7 +247,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
     title: "Minimum reflux and total reflux",
     body: "As the reflux ratio falls, \\(\\Delta_D\\) descends towards the vapour curve and "
       + "\\(\\Delta_B\\) rises towards the liquid curve.  At the minimum reflux ratio a line from a "
-      + "difference point coincides with a tie line: the passing streams are then in equilibrium, a pinch, "
+      + "difference point coincides with a tie line: the passing streams are then in equilibrium, a {@composition-pinch|pinch}, "
       + "and the number of stages is unbounded.  The textbook construction extends the tie line through "
       + "the feed point to \\(x_D\\) and reads \\(\\Delta_{D,min}\\) there; it is exact where that tie "
       + "line is the first to be met.  On an equilibrium curve with an inflection, as that of ethanol and "

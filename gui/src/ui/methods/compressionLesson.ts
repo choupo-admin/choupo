@@ -214,7 +214,7 @@ W = \dot n\,(h_2 - h_1)`,
     note: "Difference from the textbook: the engine inverts the enthalpy of the package, whose heat "
       + "capacity rises with temperature, so its discharge is cooler than the constant-heat-capacity "
       + "formula evaluated with the exponent of the isentropic path; Example 2 gives both.  The discharge "
-      + "state is then resolved for its phase: a discharge that crosses its dew point is reported with "
+      + "state is then resolved for its phase: a discharge that crosses its {@dew-point|dew point} is reported with "
       + "its vapour fraction and announced.",
   },
   {
@@ -364,7 +364,7 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
     ],
     note: "Limits of this treatment: the mean of \\(Z\\) is over the two end states only, and the "
       + "exponent is that of the isentropic path between the same pressures; neither is corrected for "
-      + "the curvature of the real path.  Both are as good as the equation of state of the case, and "
+      + "the curvature of the real path.  Both are as good as the {@equation-of-state|equation of state} of the case, and "
       + "degrade near the critical point.  The intercoolers are single-phase coolers in this design: a "
       + "gas that condenses between sections needs a separator at each cooler, which the sheet states "
       + "it has not tested.",

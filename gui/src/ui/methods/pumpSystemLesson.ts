@@ -228,7 +228,7 @@ P_h &= \Delta p_\mathrm{pump}\, Q, \qquad \eta = \frac{P_h}{W}\\[4pt]
     n: 6,
     title: "Net positive suction head",
     body: "The net positive suction head available, \\(\\mathrm{NPSH}_a\\), is the total head of the "
-      + "liquid at the pump inlet above the head of its vapour pressure.  The pump requires a minimum of "
+      + "liquid at the pump inlet above the head of its {@vapour-pressure|vapour pressure}.  The pump requires a minimum of "
       + "it: \\(\\mathrm{NPSH}_3\\) is the value at which, in a suction test at constant flow and speed, "
       + "the head has fallen by 3 % through cavitation.  Vapour forms at a higher value than "
       + "\\(\\mathrm{NPSH}_3\\), so a pump is selected with a margin above it.  The engine forms "
@@ -325,7 +325,7 @@ export const PUMP_LIMITS: readonly { id: string; title: string; body: string }[]
     title: "NPSH is computed for the pump on a declared curve only.",
     body: "The typed-efficiency pump of the figure reports neither the NPSH available nor a required "
       + "value.  The NPSH available of Example 6 uses a declared suction-line loss, constant with flow, "
-      + "and a vapour pressure by Raoult's law.",
+      + "and a vapour pressure by {@raoult-law|Raoult's law}.",
   },
   {
     id: "constant-efficiency",

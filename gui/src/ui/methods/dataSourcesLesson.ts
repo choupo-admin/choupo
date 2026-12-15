@@ -517,7 +517,7 @@ export const DS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Selection of a source",
     body: "A source is selected by three attributes of the datum: the property, the system and the conditions.  "
-      + "A critical temperature is one number for one substance.  A vapour pressure is a curve, and the fit must "
+      + "A critical temperature is one number for one substance.  A {@vapour-pressure|vapour pressure} is a curve, and the fit must "
       + "cover the temperature range of the application.  A mixture property belongs to a pair and to a range of "
       + "pressure or temperature, and data on other pairs do not transfer.  Each combination points to a different "
       + "kind of source, and the table gives the source consulted first.",

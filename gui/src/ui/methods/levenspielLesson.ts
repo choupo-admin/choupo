@@ -103,7 +103,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "and holds it through the reactor, \\(Q = F\\,\\bar M/\\rho_L\\), with \\(\\rho_L\\) from the property "
       + "kernel's liquid density (a feed with a small vapour fraction keeps the liquid basis and is announced; "
       + "the textbook liquid-phase reactor also holds \\(Q\\) constant).  A vapour feed is priced from the "
-      + "equation of state; the CSTR holds the feed value, and the PFR re-evaluates \\(Q\\) at the local molar "
+      + "{@equation-of-state|equation of state}; the CSTR holds the feed value, and the PFR re-evaluates \\(Q\\) at the local molar "
       + "flow (PFR.cpp, localVolumetricFlow), which differs from the constant-flow reading of the textbook for a gas that changes its "
       + "number of moles.  The two cases of this chapter are liquid.  When the case declares a catalyst loading "
       + "\\(\\rho_\\mathrm{cat}\\) (kg/m³), a rate constant per mass of catalyst is multiplied by "
@@ -220,7 +220,7 @@ export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
       + "conversion only if a given conversion implies a given rate in both reactors.  An adiabatic pair nearly "
       + "satisfies that, because the energy balance ties the temperature to the conversion in the same way; a "
       + "cooled reactor or an imposed temperature profile along a tube does not.  The temperature control stops "
-      + "at 351 K, near the normal boiling point of ethanol: above the bubble point of the feed the reactors "
+      + "at 351 K, near the normal boiling point of ethanol: above the {@bubble-point|bubble point} of the feed the reactors "
       + "switch to vapour concentrations and the conversion changes by phase change as well as by kinetics.",
   },
   {

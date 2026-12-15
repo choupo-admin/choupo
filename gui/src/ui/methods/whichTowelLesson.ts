@@ -111,7 +111,7 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Equilibrium moisture content and the sorption isotherm",
-    body: "A hygroscopic solid holds moisture whose vapour pressure is lower than that of the pure liquid "
+    body: "A hygroscopic solid holds moisture whose {@vapour-pressure|vapour pressure} is lower than that of the pure liquid "
       + "at the same temperature; the ratio of the two is the water activity of the moisture in the solid, "
       + "and it rises with the moisture content.  In a gas in which the vapour has the partial pressure "
       + "\\(p_v\\), the solid loses moisture while its vapour pressure exceeds \\(p_v\\) and takes moisture "

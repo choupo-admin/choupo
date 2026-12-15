@@ -175,8 +175,8 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "to the outlet, not to scale.  Ordinate: pressure, linear, from zero to just above the inlet "
       + "pressure.  The inlet pressure \\(P_1\\) is the engine's; the minimum, at the vena "
       + "contracta, follows from the pressure recovery factor \\(F_L\\), the third control; the "
-      + "pressure then recovers to the outlet pressure \\(P_2\\).  The dashed line is the vapour "
-      + "pressure of ammonia at the inlet temperature of the second throttle, from the engine.  "
+      + "pressure then recovers to the outlet pressure \\(P_2\\).  The dashed line is the {@vapour-pressure|vapour "
+      + "pressure} of ammonia at the inlet temperature of the second throttle, from the engine.  "
       + "Circles mark vapour and crosses its collapse.  When the liquid flow is choked the "
       + "minimum is drawn at \\(F_F P_v\\), not at the single-phase extrapolation (section on "
       + "choked flow of a liquid).  The second control is the bore of the line on both sides of "
@@ -294,7 +294,7 @@ u &= \frac{4\,Q}{\pi D^2}
     ],
     note: "Engine: src/unitOperations/valve/Valve.cpp builds Q at each end.  The liquid density "
       + "is the record's molar volume at 25 °C carried in temperature by the Rackett equation; "
-      + "the vapour density is the equation of state's.  Dissolved hydrogen, nitrogen and argon "
+      + "the vapour density is the {@equation-of-state|equation of state}'s.  Dissolved hydrogen, nitrogen and argon "
       + "lack a liquid density at these temperatures: their mass is carried at the density of "
       + "the rest, and the run prints that it did so.  The velocity is this page's division by "
       + "the bore set in the controls.",
