@@ -106,12 +106,16 @@ int main(int argc, char** argv)
     js << std::setprecision(17) << "[";
     bool first = true;
     double tMax = 0.0;
+    double warmWorst = 0.0;
     {
         SpeciationSolver solver("eNRTL", "Austgen1989");
         solver.setSolventDensity("monoethanolamine", rhoMEA);
         const auto& model = dynamic_cast<const ENRTLActivity&>(solver.activity());
         for (double wt : { 0.30, 0.50 })
             for (double TC : { 40.0, 120.0 })
+            {
+                SpeciationResult prev;              // the neighbouring node (warm seed)
+                bool havePrev = false;
                 for (double load : { 0.2, 0.5, 0.7 })
                 {
                     const double T = TC + 273.15;
@@ -150,8 +154,27 @@ int main(int argc, char** argv)
                     { js << (f2 ? "" : ", ") << "\"" << row.name << "\": " << row.molality; f2 = false; }
                     js << "}}";
                     (void)sp;
+                    // WARM START (C695 seed): the previous loading's answer, or this
+                    // node's own answer at the first loading (the "same node" re-trial).
+                    in.seed = havePrev ? &prev : &r;
+                    const auto t1 = std::chrono::steady_clock::now();
+                    const SpeciationResult w = solver.solve(in, 0);
+                    const double dtw = std::chrono::duration<double>(std::chrono::steady_clock::now() - t1).count();
+                    double d = std::fabs(w.pH - r.pH) + std::fabs(w.aw / r.aw - 1.0);
+                    for (std::size_t k = 0; k < r.rows.size() && k < w.rows.size(); ++k)
+                        if (r.rows[k].molality > 0.0)
+                            d = std::max(d, std::fabs(w.rows[k].molality / r.rows[k].molality - 1.0));
+                    warmWorst = std::max(warmWorst, d);
+                    std::printf("      warm (seed %s): gammaIters %d wall %.2f ms, worst relative"
+                                " difference from cold %.2e\n", havePrev ? "previous loading" : "itself",
+                                w.gammaIters, 1e3 * dtw, d);
+                    prev = r;
+                    havePrev = true;
                 }
+            }
     }
+    verdict("warm start agrees with cold", warmWorst < 1e-8,
+            "worst " + std::to_string(warmWorst) + " (pH abs + a_w and every molality relative; tol 1e-8)");
     js << "\n]\n";
     std::ofstream(jsonOut) << js.str();
     std::printf("slowest state %.2f ms\n", 1e3 * tMax);
