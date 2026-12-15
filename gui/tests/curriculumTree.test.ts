@@ -83,9 +83,20 @@ describe("the tree covers the live tools exactly once", () => {
   it("to-write nodes and chapters are in the file and in no derived view", () => {
     const towrite: string[] = [];
     for (const { node } of idx.nodes) for (const c of node.children) if (isToWrite(c)) towrite.push(c.toWrite);
-    expect(towrite.length).toBe(11);
+    //  C0a (C747): the eleven entry chapters of the design are listed ONCE, here.  A chapter
+    //  slice turns its id into a live tool and edits nothing in this test: the to-write lines
+    //  must be exactly those of the eleven that are not live tools (a chapter dropped from the
+    //  tree, or a to-write line outside the design, still fails), and the node "balances" is
+    //  hidden exactly while its entry chapter `process-formulation` is not live.
+    const ENTRY_CHAPTERS = [
+      "process-formulation", "gibbs-chemical-potential", "pure-fluid-states", "phases-in-contact",
+      "reaction-equilibrium", "ionic-solutions", "local-balance", "unit-operation-principle",
+      "product-to-investment", "tank-response", "equations-to-result"];
+    expect(ENTRY_CHAPTERS.length).toBe(11);
+    expect([...towrite].sort()).toEqual(ENTRY_CHAPTERS.filter((id) => !live.includes(id)).sort());
     const hidden = idx.nodes.filter(({ node }) => !idx.published(node)).map(({ node }) => node.id);
-    expect(hidden).toContain("balances");
+    if (live.includes("process-formulation")) expect(hidden).not.toContain("balances");
+    else expect(hidden).toContain("balances");
     //  C675 R2: the steam cycle is a tool, so the node of pure substances and cycles is published
     expect(hidden).not.toContain("pure-fluids-cycles");
     const shown = new Set(METHOD_FAMILIES.map((f) => f.id));
