@@ -160,6 +160,10 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "a concave region, so the equation represents partial miscibility.  Validity is that of the pair's "
       + "data: the temperature dependence is the form \\(a + b/T\\) and nothing else.",
     formula: String.raw`\tau_{ij} = a_{ij} + \frac{b_{ij}}{T} \qquad G_{ij} = \exp(-\alpha_{ij}\,\tau_{ij}) \qquad \ln\gamma_i = \frac{\sum_j \tau_{ji}G_{ji}x_j}{\sum_k G_{ki}x_k} + \sum_j \frac{x_j G_{ij}}{\sum_k G_{kj}x_k}\left(\tau_{ij} - \frac{\sum_k \tau_{kj}G_{kj}x_k}{\sum_k G_{kj}x_k}\right)`,
+    derivation: [
+      { step: "For two components the sums reduce to the binary form.",
+        eq: String.raw`\ln\gamma_1 = x_2^{2}\left[\tau_{21}\left(\frac{G_{21}}{x_1 + x_2 G_{21}}\right)^{2} + \frac{\tau_{12}\,G_{12}}{(x_2 + x_1 G_{12})^{2}}\right]` },
+    ],
     where: [
       { sym: "\\tau_{ij}", means: "dimensionless interaction energy of the ordered pair i, j; 0 for i = j" },
       { sym: "a_{ij}", means: "temperature-independent part of the interaction energy" },
@@ -169,6 +173,13 @@ export const LC_STEPS: readonly LessonStep[] = [
       { sym: "\\tau_{ji}", means: "dimensionless interaction energy of the ordered pair j, i" },
       { sym: "G_{ji}", means: "weight of the ordered pair j, i" },
       { sym: "G_{ki}", means: "weight of the ordered pair k, i" },
+      { sym: "\\gamma_1", means: "activity coefficient of component 1 of the binary; that of component 2 follows by exchanging the indices" },
+      { sym: "x_1", means: "liquid mole fraction of component 1", unit: "mol/mol" },
+      { sym: "x_2", means: "liquid mole fraction of component 2", unit: "mol/mol" },
+      { sym: "\\tau_{12}", means: "dimensionless interaction energy of 1 with 2" },
+      { sym: "\\tau_{21}", means: "dimensionless interaction energy of 2 with 1" },
+      { sym: "G_{12}", means: "weight of 1 with 2" },
+      { sym: "G_{21}", means: "weight of 2 with 1" },
       { sym: "\\tau_{kj}", means: "dimensionless interaction energy of the ordered pair k, j" },
       { sym: "G_{kj}", means: "weight of the ordered pair k, j" },
     ],
