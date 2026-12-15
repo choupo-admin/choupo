@@ -564,12 +564,13 @@ ThermoPackage::speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const
 }
 
 electrolyte::SpeciationResult
-ThermoPackage::speciateReactivePlain(scalar T_K, const sVector& nApp) const
+ThermoPackage::speciateReactivePlain(scalar T_K, const sVector& nApp,
+    const electrolyte::SpeciationResult* seed) const
 {
     if (!reactive_)
         throw std::runtime_error("ThermoPackage::speciateReactivePlain:"
             " the package declares no reactive chemistry.");
-    return reactive_->speciatePlain(T_K, nApp);
+    return reactive_->speciatePlain(T_K, nApp, seed);
 }
 
 electrolyte::DoseToPHResult

@@ -899,7 +899,8 @@ public:
     //  It is the speciation the membrane module and a properties run solve,
     //  and the one the report pass uses on a stream that carries no solid.
     electrolyte::SpeciationResult
-    speciateReactivePlain(scalar T_K, const sVector& nApp) const;     // .cpp
+    speciateReactivePlain(scalar T_K, const sVector& nApp,
+                          const electrolyte::SpeciationResult* seed = nullptr) const;  // .cpp
 
     //  The dose-to-pH law on a material of this package (C629): the
     //  multiple of `nTitrant` that brings the liquid `nApp` to `pHtarget`

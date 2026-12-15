@@ -543,7 +543,10 @@ public:
     //  the very solve reactionEnthalpy prices its heat on (no mineral route,
     //  rule 1 of C631) -- so the aqueous caloric door builds G on the state H
     //  was priced at.  Throws when the material carries no solvent water.
-    SpeciationResult speciatePlain(scalar T_K, const sVector& nApp) const;
+    //  `seed` (C715 E0b): the answer of a neighbouring state, a warm start only
+    //  (SpeciationInput::seed); null = the unseeded path, byte-identical.
+    SpeciationResult speciatePlain(scalar T_K, const sVector& nApp,
+                                   const SpeciationResult* seed = nullptr) const;
 
     //  The speciation engine, for its network (reactions(), K(T)) and its
     //  activity model (activity()).  Read only: nothing is solved through it
