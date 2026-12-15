@@ -542,6 +542,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.operation.packing.model:RochaBravoFair":     { guide: "theory", dest: "sec:packing-rbf" },
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
+  "distillationColumn.operation.packing.model:Onda":             { guide: "theory", dest: "sec:packing-onda" },
   //  The liquid-liquid flash's stability-driven route (C550 S3a): `model tpdNewton;`.
   //  Since C550 S3v1 the word also runs with `phaseSet VLLE;` (the Newton polish,
   //  sec:vlle-polish-newton) and, since S3v2, the stability-driven phase addition
@@ -570,6 +571,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "column.operation.packing.model:RochaBravoFair":                 { guide: "theory", dest: "sec:packing-rbf" },
   "column.operation.packing.model:Delft":                          { guide: "theory", dest: "sec:packing-delft" },
   "column.operation.packing.model:BilletSchultes":                 { guide: "theory", dest: "sec:billetSchultes" },
+  "column.operation.packing.model:Onda":                         { guide: "theory", dest: "sec:packing-onda" },
   //  THE GIBBS REACTOR'S INTERIOR-POINT METHOD (DEV.md 4c, interior-point slice B1):
   //  `model interiorPoint;` and the two words of its `interiorPoint { barrier ...; }`
   //  block open the section that derives the method (the problem, pi = -lambda, R1).
