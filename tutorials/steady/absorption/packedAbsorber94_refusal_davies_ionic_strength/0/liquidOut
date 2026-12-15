@@ -1,0 +1,12 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+
+componentMolarFlows
+{
+    NH3      1.8 kmol/h;
+    water    119.5 kmol/h;
+}
+
+T               303 K;
+P               130000 Pa;
+
+// an initial ESTIMATE; the solver overwrites it.
