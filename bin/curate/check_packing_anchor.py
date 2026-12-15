@@ -53,17 +53,23 @@ BS = [2.5, 5.0, 10.0, 20.0, 40.0, 60.0, 80.0, 100.0]
 # pinned AAD (percent) of the engine against the measurements, with its band (percentage points)
 PIN_AAD_A, PIN_AAD_KLA, BAND = 74.1, 49.2, 1.0
 PIN_AAD_A_TSAI, PIN_AAD_KLA_TSAI = 7.5, 125.9   # Tsai 2011 eq 21 area (C715 S4c)
+PIN_AAD_KLA_TSAI_WANG = 25.0                     # Tsai area x Wang k_L against Valenz's fit (C715 S4e; set below)
 WANG_DIR = "tutorials/props/transport/packingAnchor02_wang2015"
 PROPS_LIQ = "tutorials/props/transport/packingAnchor02_wang2015"
 PROPS_GAS = "tutorials/props/transport/packingAnchor03_wang2015_gas"
 AP = {"MP250Y": 250.0, "RSR#0.3": 315.0, "RSR#0.5": 250.0, "RSR#0.7": 180.0}
-PACKS = {"MP250Y": ("MP250Y", ["RBF", "TSAI", "TSAIW"]), "RSR#0.3": ("RSR0.3", ["BS"]), "RSR#0.5": ("RSR0.5", ["BS"])}
+PACKS = {"MP250Y": ("MP250Y", ["RBF", "TSAI", "TSAIW", "WANG"]), "RSR#0.3": ("RSR0.3", ["BS", "WANG"]),
+         "RSR#0.5": ("RSR0.5", ["BS", "WANG"]), "RSR#0.7": ("RSR0.7", ["WANG"])}
 # (model, packing, quantity) -> pinned AAD in percent (C715 S4d, run 2026-12-15); band +-1 point
 PIN_WANG = {
     ("BS", "RSR#0.3", "a_e"): 63.0, ("BS", "RSR#0.3", "k_G"): 27.3, ("BS", "RSR#0.3", "k_L"): 215.8,
     ("BS", "RSR#0.5", "a_e"): 57.9,
     ("RBF", "MP250Y", "a_e"): 75.1, ("RBF", "MP250Y", "k_G"): 27.2, ("RBF", "MP250Y", "k_L"): 157.9,
     ("TSAI", "MP250Y", "a_e"): 7.3, ("TSAI", "MP250Y", "k_G"): 27.2, ("TSAI", "MP250Y", "k_L"): 157.9,
+    # Wang 2015 Eqs 5-16, 5-17 on Wang's OWN points: a fit-consistency check, not validation (C715 S4e)
+    ("WANG", "MP250Y", "k_G"): 2.5, ("WANG", "MP250Y", "k_L"): 16.5,
+    ("WANG", "RSR#0.3", "k_G"): 7.3, ("WANG", "RSR#0.3", "k_L"): 7.9,
+    ("WANG", "RSR#0.7", "k_G"): 11.2, ("WANG", "RSR#0.7", "k_L"): 18.7,
     ("TSAIW", "MP250Y", "a_e"): 6.4, ("TSAIW", "MP250Y", "k_G"): 27.2, ("TSAIW", "MP250Y", "k_L"): 157.9,
 }
 TABLE2 = [(5, 177, 160), (10, 177, 187), (20, 191, 209), (40, 216, 220), (60, 208, 243)]
@@ -151,6 +157,8 @@ def wang_section(exe, failures, lines):
                 failures.append("%s %s: no result (%s)" % (model, pack, r.stderr[-200:]))
                 continue
             ae, kL, kG, fl = float(m.group(1)), float(m.group(2)), float(m.group(3)), m.group(4)
+            if tab == "D1" and model == "WANG":
+                continue                     # Wang's films come with no area of their own
             if tab == "D1":
                 q, meas, mod = "a_e", v[-1] * AP[pack], ae
             elif tab == "D2":
@@ -193,7 +201,9 @@ def main():
                 ("RBF", [], PIN_AAD_A, PIN_AAD_KLA,
                  "Rocha-Bravo-Fair (Rocha 1996 eq 10-12)"),
                 ("Tsai", ["--tsai"], PIN_AAD_A_TSAI, PIN_AAD_KLA_TSAI,
-                 "Tsai 2011 eq 21 area with Rocha-Bravo-Fair k_L (effectiveArea Tsai)")):
+                 "Tsai 2011 eq 21 area with Rocha-Bravo-Fair k_L (effectiveArea Tsai)"),
+                ("TsaiWang", ["--tsai-wang"], PIN_AAD_A_TSAI, PIN_AAD_KLA_TSAI_WANG,
+                 "Tsai 2011 eq 21 area with Wang 2015 k_L (effectiveArea Tsai; filmCoefficients Wang) -- INDEPENDENT of Wang's data")):
             res = {}
             for uG, bl in ((0.5, [b for b, _, _ in TABLE2]), (1.0, [b for b, _, _ in TABLE2]), (0.03, BS)):
                 r = subprocess.run([str(exe)] + flag + [repr(w["rho"]), repr(w["mu"]), repr(w["sig"]), repr(w["D"]), repr(uG)]
@@ -229,6 +239,11 @@ def main():
                 if abs(v - pin) > BAND:
                     failures.append("%s: AAD of %s is %.1f %%, pinned %.1f %% (+-%.1f): the model or its inputs "
                                     "moved; re-read the deviation before re-pinning" % (tag, nm, v, pin, BAND))
+            if tag == "TsaiWang":
+                # the sign pattern is part of the finding: low at small B, crossing zero near B 80-100
+                if not (dk[0] < -40.0 and dk[-1] > -10.0):
+                    failures.append("TsaiWang: the signed k_L a deviation moved (B 2.5: %+.1f %%, B 100: %+.1f %%);"
+                                    " re-read it before re-pinning" % (dk[0], dk[-1]))
             if tag == "Tsai":
                 # the sign is part of the finding: Tsai's area is right, RBF's k_L (film) is high at every B
                 if not all(x > 0 for x in dk):
