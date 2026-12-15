@@ -29,6 +29,7 @@ License
 //  C566 S3: moved VERBATIM out of DistillationColumn.cpp.
 
 #include "unitOperations/distillation/ColumnInternal.H"
+#include "unitOperations/distillation/ColumnTrayEfficiency.H"
 #include <sstream>
 #include <stdexcept>
 #include <iomanip>
@@ -175,73 +176,16 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
             " `hydraulics { diameter ...; }` (rating mode).");
 
     //  ---- The efficiency: declared (default 1) or computed ------------
-    const bool declaredE = operDict->found("murphreeEfficiency");
-    const bool computedE = operDict->found("efficiency");
-    if (declaredE && computedE)
-        throw std::runtime_error("DistillationColumn '" + unit + "': declare"
-            " `murphreeEfficiency` OR compute it with `efficiency { model ...; }`,"
-            " not both.");
-    const scalar Edecl = operDict->lookupScalarOrDefault("murphreeEfficiency", 1.0);
-    if (!(Edecl > 0.0))
-        throw std::runtime_error("DistillationColumn: murphreeEfficiency must be "
-            "POSITIVE -- a tray that transfers nothing is not a tray");
-
-    std::size_t lk = 0;
-    bool entrainment = false;
-    TrayEfficiency::Geometry tg;
-    TrayEfficiency::Model effModel = TrayEfficiency::Model::AIChE;
-    std::string effModelName = "AIChE";
-    if (computedE)
-    {
-        auto ed = operDict->subDict("efficiency");
-        const std::string model = ed->lookupWordOrDefault("model", "AIChE");
-        if (model == "AIChE")            effModel = TrayEfficiency::Model::AIChE;
-        else if (model == "ChanFair")    effModel = TrayEfficiency::Model::ChanFair;
-        else if (model == "SyedaChuang") effModel = TrayEfficiency::Model::SyedaChuang;
-        else
-            throw std::runtime_error("DistillationColumn '" + unit + "': "
-                + registryRefusal::message("tray efficiency model", model,
-                    {"AIChE", "ChanFair", "SyedaChuang"}, "Accepted"));
-        effModelName = model;
-        if (n != 2)
-            throw std::runtime_error("DistillationColumn '" + unit + "': the "
-                + model + " tray efficiency is implemented for a BINARY (one key"
-                " pair, one liquid and one gas diffusivity); this package has "
-                + std::to_string(n) + " components.");
-        if (!hasHyd || !(geo.diameter > 0.0))
-            throw std::runtime_error("DistillationColumn '" + unit + "': a computed"
-                " efficiency reads the tray geometry from `hydraulics {}` and"
-                " needs its `diameter` (rating mode).");
-        if (!thermo.hasTransport() || !thermo.hasDiffusivity())
-            throw std::runtime_error("DistillationColumn '" + unit + "': the AIChE"
-                " gas-phase transfer units need the vapour Schmidt number --"
-                " declare `transport { vapour { viscosity { model Chung; }"
-                " diffusivity { model Fuller; } } }` in the thermo package.");
-        if (ed->found("lightKey")) lk = thermo.indexOf(ed->lookupWord("lightKey"));
-        columnTypedProperties::requireEffectiveLiquidDiffusivity(thermo, "DistillationColumn '" + unit + "': ");
-        if (!thermo.hasLiquidViscosity())
-            throw std::runtime_error("DistillationColumn '" + unit + "': the liquid"
-                " film needs a liquid viscosity, and the package has none -- declare"
-                " `transport { liquid { viscosity { } } }`, or a measured mixture value"
-                " (`viscosity { measured { <name> { use method; reason \"...\"; } } }`).");
-        const std::string ent = ed->lookupWordOrDefault("entrainment", "FairMedian");
-        if (ent != "FairMedian" && ent != "none")
-            throw std::runtime_error("DistillationColumn '" + unit + "': "
-                + registryRefusal::message("entrainment correction", ent,
-                    {"FairMedian", "none"}, "Accepted"));
-        entrainment = (ent == "FairMedian");
-        const scalar lw = geo.weirLengthFrac * geo.diameter;
-        tg.activeArea = A_T * (1.0 - 2.0 * geo.downcomerFrac);
-        tg.weirHeight = geo.weirHeight;
-        tg.flowPath   = TrayEfficiency::flowPathLength(geo.diameter, lw);
-        tg.flowWidth  = 0.5 * (geo.diameter + lw);
-        tg.towerArea  = A_T;
-        tg.weirLength = lw;
-        tg.holeDiameter = geo.holeDiameter;
-        tg.holeAreaFrac = geo.holeAreaFrac;
-        if (effModel == TrayEfficiency::Model::SyedaChuang)
-            tg.holePitch = ed->lookupScalar("holePitch", Dims::length);
-    }
+    //  (one home since C734 S1: ColumnTrayEfficiency)
+    const columnTrayEfficiency::Spec effSpec = columnTrayEfficiency::readSpec(
+        operDict, thermo, unit, n, hasHyd, geo, A_T);
+    const bool computedE = effSpec.computed;
+    const scalar Edecl = effSpec.Edecl;
+    const std::size_t lk = effSpec.lk;
+    const bool entrainment = effSpec.entrainment;
+    const TrayEfficiency::Model effModel = effSpec.model;
+    const std::string& effModelName = effSpec.modelName;
+    (void)effModelName;
 
     const ColumnEnthalpy hs = columnEnthalpySurface(thermo, P, {{350.0, xN}});
 
@@ -323,76 +267,21 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     std::vector<scalar> sigmaEff(N, 0.0);      // the surface tension each tray's efficiency took (C398 A4)
     auto trayEfficiency = [&](std::size_t j, scalar Phi)
     {
-        const scalar rhoV = thermo.density(T[j], P, y[j], DensityPhase::Vapour);
-        const scalar rhoL = TrayHydraulics::liquidDensity(thermo, T[j], P, x[j]).rho;
-        scalar MWL = 0.0;
-        for (std::size_t i = 0; i < n; ++i) MWL += x[j][i] * thermo.comp(i).MW();
-        const scalar muV = thermo.viscosityGas(T[j], y[j]);
-        const scalar DV  = thermo.diffusivityGas(T[j], P, 0, 1);
-        const scalar muL = liquidProperty::evaluate(thermo, liquidProperty::Property::viscosity, T[j], P, x[j]).value;
-        //  The liquid diffusivity the property dictionary DECLARES (C398 slice
-        //  (d)): the effective value of the binary by the case's composition
-        //  rule, the thermodynamic factor taken as 1.
-        const scalar DL  = liquidProperty::evaluate(thermo, liquidProperty::Property::diffusivity, T[j], P, x[j]).value;
-        //  The local slope of the equilibrium line for the light key.
-        const scalar xl = x[j][lk];
-        const scalar h  = std::min({1.0e-4, 0.5 * xl, 0.5 * (1.0 - xl)});
-        auto ystarAt = [&](scalar xv)
-        {
-            sVector xp(n, 0.0);
-            xp[lk] = xv; xp[1 - lk] = 1.0 - xv;
-            const scalar Tb = bubble(xp, T[j]);
-            return equilibriumVapour(xp, Tb)[lk];
-        };
-        const scalar m = (h > 0.0) ? (ystarAt(xl + h) - ystarAt(xl - h)) / (2.0 * h) : 1.0;
-        TrayEfficiency::State st;
-        st.vapourVolFlow = V[j] * vapourMW(y[j]) / rhoV;
-        st.liquidVolFlow = L[j] * MWL / rhoL;
-        st.rhoV   = rhoV;
-        st.rhoL   = rhoL;
-        st.ScV    = muV / (rhoV * DV);
-        st.DV     = DV;
-        st.DL     = DL;
-        st.muL    = muL;
-        st.sigma  = TrayHydraulics::surfaceTension(thermo, T[j], P, x[j]).rho;   // the package's, exactly as the hydraulics take it (C398 A4)
-        sigmaEff[j] = st.sigma;
-        //  (no `sigma` typed in `hydraulics {}` since C398 A4: one surface tension per tray)
-        st.m      = m;
-        st.lambda = m * V[j] / L[j];
-        //  Molar densities: c_G = rho_V/M_V, c_L = rho_L/M_L.
-        st.cGoverCL = (rhoV / vapourMW(y[j])) / (rhoL / MWL);
-        st.GoverL   = (V[j] * vapourMW(y[j])) / (L[j] * MWL);
-        st.floodApproach = Phi;
-        st.entrainment   = entrainment;
-        return TrayEfficiency::evaluate(effModel, tg, st);
+        return columnTrayEfficiency::evaluateTray(effSpec, thermo, P, T[j], x[j],
+            y[j], V[j], L[j], Phi, bubble, equilibriumVapour, sigmaEff[j]);
     };
 
     int passes = 0;
     march();
     if (computedE)
     {
-        scalar dE = 1.0;
-        for (passes = 1; passes <= 100; ++passes)
-        {
-            std::vector<scalar> Phi(N, -1.0);
-            if (entrainment || effModel == TrayEfficiency::Model::ChanFair)
-            {
-                std::vector<scalar> Vt(V);
-                Vt[N-1] = 0.0;
-                const auto hr = TrayHydraulics::evaluate(thermo, P, T, x, y, Vt, L, geo, 0);
-                for (const auto& s : hr.stages) Phi[s.index - 1] = s.floodApproach;
-            }
-            dE = 0.0;
-            for (std::size_t j = 0; j + 1 < N; ++j)
-            {
-                eff[j] = trayEfficiency(j, Phi[j]);
-                dE = std::max(dE, std::abs(eff[j].EMV - E[j]));
-                E[j] = eff[j].EMV;
-            }
-            march();
-            if (dE < 1.0e-10) break;
-        }
-        if (!(dE < 1.0e-10))
+        const auto sr = columnTrayEfficiency::settle(N, E, eff, 1.0e-10, 100,
+            [&]() { return columnTrayEfficiency::floodApproach(effSpec, thermo, P,
+                        T, x, y, V, L, geo); },
+            trayEfficiency, march);
+        passes = sr.passes;
+        const scalar dE = sr.dE;
+        if (!sr.converged)
             throw std::runtime_error("DistillationColumn '" + unit + "': the"
                 " computed tray efficiencies did not settle in 100 marches"
                 " (last change " + std::to_string(dE) + ").");
