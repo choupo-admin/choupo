@@ -79,9 +79,9 @@ transport
                 entries
                 (
                     { solute NH3; solvent water; kind infiniteDilution;
-                      value 1.64e-09 m2/s;  T 285.15 K;  box { T (278.15 308.15); }
-                      reason "the engine's Wilke-Chang cannot take V_A for NH3 (no liquid density at its normal boiling point in the Henry package)";
-                      source "Treybal, R. E., Mass-Transfer Operations, 3rd ed. (1980), Table 2.4, ammonia in water at 285 K: 1.64e-9 m2/s.  VALUE NOT RE-READ in this session (the local scan of the table is illegible): to be verified against the primary before the case is cited."; }
+                      value 1.77e-09 m2/s;  T 288.15 K;  box { T (278.15 308.15); }
+                      reason "the engine's Wilke-Chang cannot take V_A for NH3: a Henry solute has no pure-liquid density at its normal boiling point in this package, so the door refuses the correlation; the measured datum below stands instead (a finite-concentration value, used as the dilute limit: the liquid here is at most 0.8 kmol/m3)";
+                      source "Treybal, R. E., Mass-Transfer Operations, 3rd ed. (1980), Table 2.4 (Liquid diffusivities), ammonia in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s; read on the page image (PDF page 51 of the scan), 2026-12-15."; }
                 );
             }
         }

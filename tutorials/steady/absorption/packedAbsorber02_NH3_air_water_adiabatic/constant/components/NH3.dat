@@ -1,10 +1,11 @@
 /*---------------------------------------------------------------------------*\
   NH3 -- a case-local OVERLAY of the catalogue record (which is frozen): it adds
   the Fuller diffusion volume the gas binary diffusivity needs and nothing else.
-  Sigma v = 14.9, Fuller, Schettler and Giddings (1966), Ind. Eng. Chem. 58(5),
-  18-27; tabulated in Poling, Prausnitz and O'Connell, 5th ed., Table 11-1.
-  The value is from memory of that table and NOT re-read: verify before citing.
+  Sigma v = 20.7, Poling, Prausnitz and O'Connell, The Properties of Gases and
+  Liquids, 5th ed. (2001), Table 11-1 "Diffusion Volumes of Simple Molecules",
+  p. 11.11, read on the page image 2026-12-15 (Fuller et al. 1969 set).  An
+  earlier draft carried 14.9 from memory; that was wrong.
 \*---------------------------------------------------------------------------*/
 overlayOf        NH3;
-variationReason  "adds the Fuller diffusion volume (Sigma v 14.9) the gas binary diffusivity needs; the catalogue record is frozen and carries none";
-diffusionVolume  14.9;
+variationReason  "adds the Fuller diffusion volume (Sigma v 20.7) the gas binary diffusivity needs; the catalogue record is frozen and carries none";
+diffusionVolume  20.7;
