@@ -20,7 +20,7 @@ A + w -> B in the liquid, r = k (x_A x_w - x_B/Ka) per kg of catalyst, S = nu r 
 
 Checks (each prints its number; exit 1 on any failure):
   1  zero kinetics and zero catalyst: every outlet bit-identical to the physical section;
-  2  catalyst mass under M = 20/40/80 sums to the mass (round-off); the conversion
+  2  catalyst mass under M = 20/40/80/160 sums to the mass (round-off); the conversion
      converges at order 2 (box scheme);
   3  an adiabatic liquid (no transfer, no gas heat): the outlet T equals an independent
      adiabatic reactor on the same extent (bisection on the same surface), and the
@@ -144,11 +144,11 @@ int main()
         }
     }
     // ---- 2  catalyst mass and order of convergence ---------------------------------------
-    double X[3] = {0, 0, 0};
+    double X[4] = {0, 0, 0, 0};
     std::vector<packed::SectionResult> keep;
     {
-        const int Ms[3] = {20, 40, 80};
-        for (int j = 0; j < 3; ++j)
+        const int Ms[4] = {20, 40, 80, 160};
+        for (int j = 0; j < 4; ++j)
         {
             Setup s; s.M = Ms[j];
             const auto r = packed::solveSection(input(s));
@@ -161,9 +161,12 @@ int main()
             X[j] = extentOf(r, s.M)/0.0005;   // conversion of the A fed
             keep.push_back(r);
         }
-        const double p = std::log2(std::fabs(X[0] - X[1])/std::fabs(X[1] - X[2]));
-        std::printf("     conversion of A: %.10f %.10f %.10f; observed order %.3f\n", X[0], X[1], X[2], p);
-        check(std::fabs(p - 2.0) < 0.15, "2  conversion converges at order 2 (observed " + std::to_string(p) + ")");
+        const double p1 = std::log2(std::fabs(X[0] - X[1])/std::fabs(X[1] - X[2]));
+        const double p = std::log2(std::fabs(X[1] - X[2])/std::fabs(X[2] - X[3]));
+        std::printf("     conversion of A: %.10f %.10f %.10f %.10f; observed order %.3f (20/40/80), %.3f (40/80/160)\n",
+                    X[0], X[1], X[2], X[3], p1, p);
+        check(std::fabs(p - 2.0) < 0.15 && std::fabs(p - 2.0) <= std::fabs(p1 - 2.0),
+              "2  conversion converges at order 2, approached as M grows (observed " + std::to_string(p) + ")");
         const auto& r = keep[1];
         const double gap = std::fabs(r.energyOut - r.energyIn)/std::fabs(r.energyIn);
         std::printf("     boundary energy (formation datum), M = 40: in %.9e kW, out %.9e kW, rel %.2e\n",
@@ -172,7 +175,7 @@ int main()
     }
     // ---- 3  adiabatic liquid vs an independent adiabatic reactor on the same extent ------
     {
-        Setup s; s.adiabaticLiquid = true; s.k = 5.0e-2;
+        Setup s; s.adiabaticLiquid = true; s.k = 5.0e-4;   // kinetic regime: 37 % of the A fed
         packed::SectionInput in = input(s);
         const auto r = packed::solveSection(in);
         if (!r.converged)
