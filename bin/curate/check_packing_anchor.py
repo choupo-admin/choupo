@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: what the packing correlations can say about MEASURED Mellapak 250Y data.
+"""Gate: Rocha-Bravo-Fair held to MEASURED Mellapak 250Y data in water (the deviation is the result).
 
     bin/curate/check_packing_anchor.py
 
 THE REAL DEFECT THIS WOULD HAVE CAUGHT.  Valenz, Rejl, Sima & Linek, Ind. Eng. Chem. Res. 50 (2011)
-12134, measured k_L a (O2 desorption from water, 20 C, B = 2.5-100 m/h) and the effective area a
-(CO2/NaOH, Table 2) on Mellapak 250Y: kLa = 2.37e-3 B^0.668 s^-1 (Table 1, eq 6, a fit of their
-data), a = 177..243 1/m. The engine's three correlations are held against nothing measured (BRAIN
-C513). Reading the paper shows that NONE of them can be compared on this packing and liquid, and
-the gate pins WHY, so that the absence is a fact and not a hope:
-
-  - Rocha-Bravo-Fair (PackingRBF): refuses sigma >= 0.055 N/m (water at 20 C is 0.0728), PackingRBF.cpp;
-    the gate runs test/packing_anchor.cpp on this package's water and requires that refusal.
-  - Billet-Schultes: Table 2b of the 1999 paper leaves C_L and C_V blank for Mellapak 250Y (page
-    image, read 2026-12-15): no record can carry them (data/standards/assets/Mellapak-250Y.dat).
+12134, measured k_L a (O2 desorption from water, 20 C, B = 2.5-100 m/h, nitrogen at ~0.03 m/s) and the
+effective area a (CO2/NaOH, Table 2, 0.63 m) on Mellapak 250Y: kLa = 2.37e-3 B^0.668 1/s (Table 1, eq 6,
+a fit of their data), a = 160..243 1/m. The engine's correlations were held against nothing measured
+(BRAIN C513), and Rocha-Bravo-Fair refused every aqueous liquid (sigma >= 0.055 N/m) so the question could
+not even be asked. Since C715 S4b it answers (Rocha et al. 1996 eq 12, cos gamma = 5.211e-16.835 sigma above
+0.055 N/m, p. 1665) and this gate computes the deviation per point and the AAD of a_e and of k_L a, prints them
+and PINS them: a change of the model that moves the AAD by more than the band below fails here, and so does an
+area or a kLa that silently turns right without the pins being re-read.
+  - a_e: 10 points, Table 2 at uG 0.5 and 1.0 m/s (the model's a_e does not depend on the gas).
+  - kLa: 8 points of the fit of Table 1 (the paper's data points are in its Figure, not tabulated), said as such;
+    the model is evaluated at the 0.03 m/s of the measurement.
+  - Billet-Schultes: Table 2b of the 1999 paper leaves C_L and C_V blank for Mellapak 250Y (page image, read
+    2026-12-15): no record can carry them (data/standards/assets/Mellapak-250Y.dat).
   - Delft: no element height h_pe is printed for the packing in Tsai 2011 or Rocha 1996.
-The measured numbers are printed beside the water properties so the first model that can answer
-has its target: no deviation is claimed, none is computed, no AAD exists.
 """
 import re
 import shutil
@@ -35,6 +36,8 @@ NAME = "check_packing_anchor"
 CASE = "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz"
 BS = [2.5, 5.0, 10.0, 20.0, 40.0, 60.0, 80.0, 100.0]
 # Table 2 of Valenz 2011 (0.63 m sampling inside the bed): B, a at uG 0.5, a at uG 1.0 (1/m)
+# pinned AAD (percent) of the engine against the measurements, with its band (percentage points)
+PIN_AAD_A, PIN_AAD_KLA, BAND = 74.1, 49.2, 1.0
 TABLE2 = [(5, 177, 160), (10, 177, 187), (20, 191, 209), (40, 216, 220), (60, 208, 243)]
 
 
@@ -82,25 +85,49 @@ def main():
                             "-o", str(exe)], capture_output=True, text=True, timeout=600)
         if r.returncode != 0:
             return gatekit.verdict(NAME, ["test/packing_anchor.cpp did not compile: " + r.stderr[-400:]], "")
-        r = subprocess.run([str(exe), repr(w["rho"]), repr(w["mu"]), repr(w["sig"]), repr(w["D"]), "0.5"]
-                           + [repr(b) for b in BS], capture_output=True, text=True, timeout=60)
-        if "PACKING_ANCHOR_OK" in r.stdout:
-            failures.append("Rocha-Bravo-Fair now answers for water at 20 C: compute the deviation per point and "
-                            "the AAD against the measurements above, publish them and replace this gate's absence")
-        elif "sigma >= 0.055" not in r.stderr:
-            failures.append("Rocha-Bravo-Fair failed for a reason other than its surface-tension window: "
-                            + r.stderr[-300:])
-        else:
-            lines.append("Rocha-Bravo-Fair: refuses by name (%s)" % r.stderr.strip().splitlines()[-1][:160])
+        res = {}
+        for uG, bl in ((0.5, [b for b, _, _ in TABLE2]), (1.0, [b for b, _, _ in TABLE2]), (0.03, BS)):
+            r = subprocess.run([str(exe), repr(w["rho"]), repr(w["mu"]), repr(w["sig"]), repr(w["D"]), repr(uG)]
+                               + [repr(float(b)) for b in bl], capture_output=True, text=True, timeout=60)
+            if "PACKING_ANCHOR_OK" not in r.stdout:
+                failures.append("Rocha-Bravo-Fair failed at uG %g: %s" % (uG, r.stderr[-300:]))
+                continue
+            res[uG] = {float(m.group(1)): (float(m.group(2)), float(m.group(3))) for m in re.finditer(
+                r"^B (\S+) ae (\S+) kL \S+ kLa (\S+) flooded 0$", r.stdout, re.M)}
+        if not failures:
+            lines.append("Rocha-Bravo-Fair (Rocha 1996 eq 10-12), deviation (model - measured)/measured, percent:")
+            da = []
+            lines.append("  effective area a_e, Table 2 (0.63 m):   B  uG   model  measured  dev")
+            for uG, col in ((0.5, 1), (1.0, 2)):
+                for row in TABLE2:
+                    ae = res[uG][float(row[0])][0]
+                    dv = 100.0 * (ae - row[col]) / row[col]
+                    da.append(dv)
+                    lines.append("    %5d %4.1f %7.1f %6d %8.1f" % (row[0], uG, ae, row[col], dv))
+            dk = []
+            lines.append("  k_L a, fit of Table 1 (not the data points):   B   model 1/s   fit 1/s   dev")
+            for b in BS:
+                kla = res[0.03][b][1]
+                fit = 2.37e-3 * b ** 0.668
+                dv = 100.0 * (kla - fit) / fit
+                dk.append(dv)
+                lines.append("    %5.1f %11.5f %9.5f %8.1f" % (b, kla, fit, dv))
+            aad_a = sum(abs(x) for x in da) / len(da)
+            aad_k = sum(abs(x) for x in dk) / len(dk)
+            lines.append("  AAD a_e %.1f %% (%d points), AAD k_L a %.1f %% (%d points)" % (aad_a, len(da), aad_k, len(dk)))
+            for nm, v, pin in (("a_e", aad_a, PIN_AAD_A), ("k_L a", aad_k, PIN_AAD_KLA)):
+                if abs(v - pin) > BAND:
+                    failures.append("AAD of %s is %.1f %%, pinned %.1f %% (+-%.1f): the model or its inputs "
+                                    "moved; re-read the deviation before re-pinning" % (nm, v, pin, BAND))
     mk = (REPO / "data/standards/assets/Mellapak-250Y.dat").read_text()
     if re.search(r"^\s*(CL|CV|elementHeight)\b", mk, re.M):
         failures.append("Mellapak-250Y.dat carries a constant its sources do not print")
     print("\n".join(lines))
     return gatekit.verdict(
         NAME, failures,
-        "no engine correlation can be compared with the measured Mellapak 250Y data of Valenz et al. 2011: "
-        "Rocha-Bravo-Fair refuses water (sigma >= 0.055 N/m), Billet-Schultes has no C_L, C_V for the packing, "
-        "Delft no element height; the measurements and the refusals are printed, no deviation exists")
+        "Rocha-Bravo-Fair on Mellapak 250Y in water at 20 C against Valenz et al. 2011: AAD of a_e %.1f %% "
+        "(10 points, Table 2), of k_L a %.1f %% (8 points of the published fit), both pinned; "
+        "Billet-Schultes has no C_L, C_V for the packing, Delft no element height" % (PIN_AAD_A, PIN_AAD_KLA))
 
 
 if __name__ == "__main__":
