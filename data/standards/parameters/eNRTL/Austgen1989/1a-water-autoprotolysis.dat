@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Austgen1989/1a-water-autoprotolysis.dat -- reaction 1a of Austgen, Rochelle, Peng and Chen,
+  Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), as PRINTED:
+  ln K = C1 + C2/T + C3 ln T + C4 T, T in K, K on the MOLE-FRACTION basis of the
+  paper's eq 2 (not a molality constant).  The paper's numbering is kept.
+  Part of the Austgen1989 set (set.dat); read ONLY through that set -- the
+  PHREEQC loader refuses a `convention Austgen1989-x` record.  The conversion to
+  the engine's molal frame (2.2 of the design note) is the loader's, never
+  written here.
+\*-----------------------------------------------------------------------------*/
+recordType aqueousSpeciation;
+schemaVersion 1;
+
+convention  Austgen1989-x;
+basis       moleFraction;
+set         Austgen1989;
+reaction    "1a: 2 H2O = H3O+ + OH-";
+
+// the paper's Table I row 1a: C1 C2 C3 C4
+lnK         ( 132.899 -13445.9 -22.4773 0.0 );
+
+// Table I "temp range, C" column: 0-225 C, here in K.  A window, never a refusal:
+// the engine announces a run outside it.
+Trange      ( 273.15 498.15 );
+
+provenance
+{
+    lnK
+    {
+        origin        literature;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), row 1a, columns C1-C4 and temp range; the table's own source letter is (a): Maurer, 1980";
+        page          1063;
+        table         I;
+        printedRange  "0-225 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+    }
+}
