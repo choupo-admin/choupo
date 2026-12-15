@@ -505,7 +505,12 @@ SectionResult solveSectionThermal(const SectionInput& in)
             res.message = "packed section: singular Jacobian block (thermal)";
             return res;
         }
-        // fraction to the boundary on every flow; a temperature moves at most 25 K a step
+        // fraction to the boundary on every flow; a temperature moves at most 25 K a step.
+        //  A flow at the round-off of the flow balances (below 1e-15 of the total flow) that
+        //  the step would make negative steps to zero instead of limiting the step (R1b,
+        //  measured on a species absent from both inlets: its flows are 1e-20 noise around
+        //  zero, the solve's noise step -1e-18 drove alpha to 1e-14 and the Newton stalled).
+        const double flowFloor = 1.0e-15*S.flowScale;
         double alpha = 1.0;
         for (int k = 0; k < M; ++k)
         {
@@ -513,11 +518,9 @@ SectionResult solveSectionThermal(const SectionInput& in)
             {
                 for (int idx : {S.iG(k, q), S.iL(k, q)})
                 {
-                    //  a flow AT zero that the step would make negative stays at zero (R1b: a
-                    //  reaction product absent from both inlets); before, alpha = 0 stalled the
-                    //  Newton for good, so no converged section ever took this branch
-                    if (x[idx] <= 0.0 && dx[idx] < 0.0) { dx[idx] = 0.0; continue; }
-                    if (x[idx] + dx[idx] < 0.0) alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
+                    if (x[idx] + dx[idx] >= 0.0) continue;
+                    if (x[idx] <= flowFloor) { dx[idx] = -std::max(x[idx], 0.0); continue; }
+                    alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
                 }
             }
             for (int idx : {S.iTG(k), S.iTL(k), S.iTI(k)})
