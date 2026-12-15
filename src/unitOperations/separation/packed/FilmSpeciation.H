@@ -148,6 +148,12 @@ struct FilmNodeTotals
 {
     std::map<std::string, scalar> masters;  // mol/kg water, H excluded
     std::vector<scalar>           held;     // mol/kg water, one per step
+    //  C715 E4a, a true-water activity model (a parameter set): the oxygen of
+    //  the water the node's totals are written on, mol O per kg water, a
+    //  CONSTANT of the film (water is the solvent, never transported; the
+    //  transported quantities carry their own O).  split() sets it so that
+    //  the bulk node's apparent oxygen is the bulk's; NaN on the tree path.
+    scalar waterO = std::numeric_limits<scalar>::quiet_NaN();
 };
 
 class FilmSpeciation
@@ -165,9 +171,17 @@ public:
     //  ---- the twin (the master's network, film-owned) --------------------
     const electrolyte::SpeciationSolver& twin() const { return *twin_; }
     //  Solve totals (mol/kg water, master basis, H ignored) with pH solved.
+    //  `apparentOxygen` (mol O per kg water, SpeciationInput's) is required by
+    //  a true-water set and ignored otherwise; apparentOxygen(s) of the state
+    //  the totals were collapsed from gives it.
     electrolyte::SpeciationResult solveTwin(
         const std::map<std::string, scalar>& totals, scalar T_K,
-        const electrolyte::SpeciationResult* seed = nullptr) const;
+        const electrolyte::SpeciationResult* seed = nullptr,
+        scalar apparentOxygen = std::numeric_limits<scalar>::quiet_NaN()) const;
+    //  The O of a solved state's apparent material per kg water: r_w 1000/M_w
+    //  + sum_j m_j O_j over its species (NaN when the model is not on true
+    //  water, r_w = 1 and no set).
+    scalar apparentOxygen(const electrolyte::SpeciationResult& s) const;
     //  A solved state collapsed back on the twin's masters (H excluded): the
     //  totals that, solved again, give the same state.
     std::map<std::string, scalar> collapse(
@@ -217,6 +231,7 @@ public:
 private:
     std::string                                  model_;
     std::string                                  set_;   // a parameter set (Austgen1989): the twin is built on it
+    std::map<std::string, std::function<double(double)>> density_;   // the master's solvent densities
     std::vector<std::string>                     masterRecords_; // when restricted
     std::string                                  masterReason_;
     std::vector<KineticStep>                     steps_;
