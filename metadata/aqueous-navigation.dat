@@ -183,6 +183,7 @@ speciesNavigation
     DEA       { familyRoots ( amine ); }   // the master of the family
     HMEA      { familyRoots ( amine ); }
     MEA       { familyRoots ( amine ); }   // the master of the family
+    MEACOO    { familyRoots ( amine carbonate ); }   // the MEA carbamate: amine reacting with CO2 (Austgen 1989, 7a)
     HMeNH2    { familyRoots ( amine ); }
     MeNH2     { familyRoots ( amine ); }   // the master of the family
     H2Piz     { familyRoots ( piperazine ); }
