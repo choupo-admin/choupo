@@ -3020,7 +3020,73 @@ what happens on the day it stops being true.
 \end{keyidea}
 
 % =====================================================================
+\section{Links between chapters}\label{sec:edu-concept-links}
+
+A word in one chapter that another chapter explains --- the Hatta number in
+a gas absorber, the two-film model behind a mass-transfer coefficient --- is
+drawn with a dotted underline in the accent colour.  The dotted line means
+``explained in another chapter''; a solid underline means a link that leaves
+the application.
+
+\subsection*{Reading}
+
+A click (or Enter, with the keyboard) opens a small card under the word:
+the concept's name and where it is explained, as \emph{chapter
+$>$ section}, with one action, \emph{Open the section}.  Escape closes the
+card.  The card carries no definition of its own: the explanation has one
+home, and the card only says where it is.  \emph{Open the section} opens
+that chapter scrolled to the section.  The chapter that was being read is
+remembered, and a line under the title bar of the new chapter reads
+\emph{Back to $\langle$chapter$\rangle$ $>$ $\langle$section$\rangle$}; it
+reopens the origin at the same scroll position.  Up to eight detours are
+remembered; choosing a tool from the menu, the home or the Find starts a
+new reading and forgets them.  The browser's own Back button is not wired
+to these jumps.  In a chapter opened in its own tab the card's action opens
+the destination in a new tab.  Print shows the word only.
+
+\subsection*{Writing}
+
+The section that explains a concept \emph{declares} it: its lesson step
+carries \code{defines}, a list of \code{\{ id, name, terms \}}, where
+\code{id} is a kebab-case name (\code{hatta-number}), \code{name} the
+concept as printed on the card, and \code{terms} the words by which other
+chapters mention it.  Any other chapter marks a mention by wrapping the
+words already in its prose: \code{\{@hatta-number|Hatta number\}} in a
+lesson string, \code{<ConceptLink id="hatta-number">} around inline text in
+a chapter's own component.  No address is stored: the destination is
+derived from the declaring step's title, so renaming a section moves every
+link with it.  A concept explained only by a sentence inside another topic,
+with no section of its own, gets no home until it has one.
+
+\subsection*{The rules the tests hold}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item[L1] One home: a concept is declared by exactly one step.
+  \item[L2] Every mark names a declared concept whose chapter is live and
+        whose section that chapter draws.
+  \item[L3] A mark is closed, carries the text it shows, and stands only
+        in prose (never inside a formula); a student never sees a brace.
+  \item[L4] Every other chapter that mentions a concept by one of its terms
+        links it at or before the first mention.
+  \item[L5] No circle: a step does not link the concepts it declares, and
+        links a concept at most once.
+  \item[L6] The exceptions are one file, \code{gui/tests/conceptLinkDebt.tsv},
+        and it is exact in both directions: a listed exception that no
+        longer fails is itself a failure.  An exception is either
+        \code{other-sense} (the word means something else there, permanent:
+        the vapour-pressure enhancement factor of water in air is not the
+        enhancement factor of a reacting film) or \code{debt} (it should
+        link and does not yet, with the reason).
+  \item[L7] Every ``continue to'' pointer of a chapter (\code{leadsTo})
+        names a live chapter and a section it draws.
+\end{itemize}
+
+% =====================================================================
 \section{Notes for maintainers}\label{sec:edu-maintenance}
+
+The links between chapters, and the rules that keep them from breaking
+when a section is renamed or folded, are described in
+Section~\ref{sec:edu-concept-links}.
 
 \subsection*{One anchor, and it must resolve}
 
