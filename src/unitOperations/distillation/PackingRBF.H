@@ -74,6 +74,16 @@ Class
     standard deviations 13 %, p. 1177 and Fig. 2).  k_L, k_G and the
     hydraulics stay Rocha-Bravo-Fair's: a COMBINATION, not a published model.
 
+    OPTIONAL FILM LAWS -- Wang, PhD dissertation, UT Austin (2015), ch. 5,
+    `filmCoefficients Wang;` (built on aqueous absorption, 11 structured packings
+    a_p 125-500 m2/m3, corrugation 45-70 deg, p. 87 conclusions):
+        Mi  = M / a_p^3,  M = 6/(B^2 h tan th)                          (5-10, 5-18, p. 69, 72)
+        Sh_L = 1.79 Re_L^0.74 Mi^0.42 Sc_L^0.5,  k_L = Sh_L a_p D_L     (5-16, p. 72)
+        Sh_G = 0.83 Re_G^0.58 Mi^0.30 Sc_G^0.5,  k_G = Sh_G a_p D_G     (5-17, p. 72)
+        Re = rho u/(mu a_p), Sc = mu/(rho D), Sh = k/(D a_p)           (5-20..22, p. 73)
+    u superficial; a_p, B, h, th the packing's.  The area, the hydraulics and the
+    holdup stay as declared (`effectiveArea`).
+
     THE PACKING'S ONLY DECLARED NUMBERS are the specific area a_p, the void
     fraction eps, the corrugation angle th and side S, and for a sheet
     packing F_SE: the model has no fitted per-packing constant (part 1, p.
@@ -103,6 +113,9 @@ public:
         bool   tsaiArea = false;  // area by Tsai et al. 2011 Eq 21 (needs S, B, h) instead of Eq 14 / 10
         scalar B       = 0.0;     // corrugation base, m (Tsai area only)
         scalar h       = 0.0;     // crimp height, m (Tsai area only)
+        bool   wangFilms = false; // k_L, k_G by Wang 2015 Eqs 5-16, 5-17 (needs B, h; B, h declared with tsaiArea or alone)
+        scalar MiL     = 0.0;     // mixing number M/a_p^3 for k_L (0 = from B, h, theta, Eq 5-18)
+        scalar MiG     = 0.0;     // mixing number for k_G (0 = from B, h, theta, Eq 5-18)
         scalar dPflood = 1025.0;  // Pa/m
     };
 
@@ -126,6 +139,12 @@ public:
     };
 
     static Result evaluate(const Geometry& g, const State& s);
+
+    //  Wang 2015, Eq 5-10 and 5-18: mixing number Mi = M/a_p^3, M = 6/(B^2 h tan th)
+    static scalar wangMixingNumber(scalar ap, scalar B, scalar h, scalar theta);
+    //  Wang 2015, Eqs 5-16, 5-17, 5-20 .. 5-22 (film coefficients, m/s)
+    static scalar wangKL(scalar ap, scalar Mi, scalar rhoL, scalar muL, scalar DL, scalar ULs);
+    static scalar wangKG(scalar ap, scalar Mi, scalar rhoG, scalar muG, scalar DG, scalar UGs);
 };
 
 } // namespace Choupo

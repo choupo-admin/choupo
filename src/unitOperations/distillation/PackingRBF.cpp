@@ -127,6 +127,20 @@ PackingRBF::Result PackingRBF::evaluate(const Geometry& g, const State& s)
     r.kG = 0.054 * (s.DG / S) * std::pow((Uge + ULe) * s.rhoG * S / s.muG, 0.8)
          * std::pow(s.muG / (s.DG * s.rhoG), 0.33);
     r.kL = 2.0 * std::sqrt(s.DL * g.CE * ULe / (constant::pi * S));
+    if (g.wangFilms)
+    {
+        scalar MiL = g.MiL, MiG = g.MiG;
+        if (!(MiL > 0.0) || !(MiG > 0.0))
+        {
+            requirePositive(g.B, "the corrugation base B (Wang films)");
+            requirePositive(g.h, "the corrugation height h (Wang films)");
+            const scalar Mi = wangMixingNumber(g.ap, g.B, g.h, g.theta);
+            if (!(MiL > 0.0)) MiL = Mi;
+            if (!(MiG > 0.0)) MiG = Mi;
+        }
+        r.kL = wangKL(g.ap, MiL, s.rhoL, s.muL, s.DL, s.ULs);
+        r.kG = wangKG(g.ap, MiG, s.rhoG, s.muG, s.DG, s.UGs);
+    }
     scalar beta;
     if (g.tsaiArea)
     {
@@ -148,6 +162,28 @@ PackingRBF::Result PackingRBF::evaluate(const Geometry& g, const State& s)
     r.HETP = (std::abs(lam - 1.0) < 1.0e-9) ? r.HOG
            : r.HOG * std::log(lam) / (lam - 1.0);
     return r;
+}
+
+scalar PackingRBF::wangMixingNumber(scalar ap, scalar B, scalar h, scalar theta)
+{
+    //  Wang 2015 Eq 5-10 (p. 69) and Eq 5-18 (p. 72)
+    return 6.0 / (ap * ap * ap * B * B * h * std::tan(theta));
+}
+
+scalar PackingRBF::wangKL(scalar ap, scalar Mi, scalar rhoL, scalar muL, scalar DL, scalar ULs)
+{
+    //  Eq 5-16 with Eqs 5-20 to 5-22 (pp. 72-73)
+    const scalar Re = rhoL * ULs / (muL * ap);
+    const scalar Sc = muL / (rhoL * DL);
+    return 1.79 * std::pow(Re, 0.74) * std::pow(Mi, 0.42) * std::sqrt(Sc) * ap * DL;
+}
+
+scalar PackingRBF::wangKG(scalar ap, scalar Mi, scalar rhoG, scalar muG, scalar DG, scalar UGs)
+{
+    //  Eq 5-17 with Eqs 5-20 to 5-22 (pp. 72-73)
+    const scalar Re = rhoG * UGs / (muG * ap);
+    const scalar Sc = muG / (rhoG * DG);
+    return 0.83 * std::pow(Re, 0.58) * std::pow(Mi, 0.30) * std::sqrt(Sc) * ap * DG;
 }
 
 } // namespace Choupo
