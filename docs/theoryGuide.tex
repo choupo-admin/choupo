@@ -45932,6 +45932,57 @@ defect.  Kister's own heads use correlations (Francis with his weir factor, the 
 $C_o$ chart) that Choupo does not carry, so the example is an assembly witness, not a
 number-for-number reproduction.
 
+\subsection{Moving valve trays: Klein's dry head}\label{sec:valve-tray-dry-head}
+
+\code{hydraulics \{ trayType valve; \}} names a tray of \emph{moving} valves: a disc over an
+orifice in the deck that lifts as the gas load rises.  Its dry pressure drop is not the orifice
+law of a sieve tray but Klein's three regimes (Perry 9th ed.\ p.~14-42, Eqs.~14-101, 14-104,
+14-105 and Table~14-11; the same correlation in its primary's English units is Kister,
+\emph{Distillation Design} (1992) Eqs.~6.42--6.46 and Table~6.9, p.~312, from Klein, \emph{Chem.\
+Eng.}, 3 May 1982, p.~81).  The gas velocity $U_h$ is that through the \emph{total hole}
+area, the orifice in the deck, not the slot area:
+\begin{equation}
+h_d = K\,\frac{\rho_V}{\rho_L}\,U_h^2 \quad[\text{mm of liquid}],\qquad
+U_{h,\mathrm{CBP}} = \sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C\,\rho_V}},\qquad
+U_{h,\mathrm{OBP}} = U_{h,\mathrm{CBP}}\sqrt{\frac{K_C}{K_O}}
+\end{equation}
+(Eqs.~14-101, 14-104, 14-105), with $t_u$ the valve thickness in mm, $\rho_M$ the valve metal
+density, $R_{vw}$ the ratio of the weight of a valve with its legs to one without (three legs
+1.23 sharp / 1.29 venturi, four legs 1.34 / 1.45, caged 1.00), and $C_{vw}=1.3$ (Perry prints
+$1.14^2=1.2996$ inside the root).  Below the closed balance point (CBP) every valve is shut and
+$K=K_C$; between CBP and the open balance point (OBP) valves lift progressively and the head is
+the \emph{constant} plateau of the valve weight per hole area, $h_d=C_{vw}\,t_u R_{vw}\rho_M/\rho_L
+=K_C(\rho_V/\rho_L)U_{h,\mathrm{CBP}}^2$; beyond OBP every valve is open and $K=K_O$.  The two
+branches meet at both points because $K_O U_{h,\mathrm{OBP}}^2=K_C U_{h,\mathrm{CBP}}^2$.  Each tray
+reports its regime and $U_h/U_{h,\mathrm{CBP}}$.
+
+\paragraph{Constants.}  $K_C=1683$ (sharp) or $841$ (venturi) and $K_O=254.5\,(2.64/t_t)^{0.5}$ or
+$122$, in s$^2$\,mm/m$^2$ on the total hole area, $t_t$ the \emph{deck} thickness in mm (Kister,
+p.~312: not the valve's).  Kister tabulates $K_O$ for 14 to 10 gauge decks (1.88 to 3.40~mm); outside
+that range the run announces the $1/\sqrt{t_t}$ law (Eq.~6.45) as extrapolated.  The metal densities
+are Kister's Table~6.9 (490, 484, 501, 551, 169, 282~lb/ft$^3$ for carbon steel, 400-series and
+304/316 stainless, Monel~400, aluminium, titanium, times 16.0185), or \code{valveMetalDensity}
+declared.  Kister's table converted by $25.4/0.3048^2=273.4$ equals Perry's metric values to
+0.1\,\% for $K_C$ and the sharp $K_O$ (0.4\,\% for the venturi $K_O$: Perry prints 122, Kister's
+0.448 gives 122.5); the standalone test \code{test/valve\_klein.cpp} holds this, the force balance at
+the CBP and the continuity at the OBP.
+
+\paragraph{Grammar.}  \code{holeDiameter} (the valve orifice, required: the 5~mm sieve default is not
+a valve's), \code{valveThickness}, \code{valveLegs}, \code{valveMaterial} or \code{valveMetalDensity},
+\code{deckThickness} (sharp orifice), and \code{numberOfValves} or \code{holeAreaFraction}; with the
+count declared the hole fraction is derived ($N\pi d^2/4/A_a$) before Fair's open-area factor reads it,
+and both declared are checked against each other (0.5\,\%).  \code{valveOrifice} defaults to sharp,
+announced as assumed (Perry p.~14-33).  Fair's restriction~4 reads \code{openSlotAreaFraction}
+($A_{SO}/A_a$, Perry p.~14-27) when declared, else the hole fraction, which is not conservative when the
+slot fraction is 0.06--0.10 and the hole fraction at least 0.10; the report says so.  \code{bubbleCap}
+(Perry prints no correlation) and \code{fixedValve} (a vendor's K, Eq.~14-103) are refused by name.
+
+\paragraph{Validity.}  Klein's correlation has no measured anchor in this tree (his Fig.~14-37 points
+are not in hand); it is held by the transcription and balance identities above.  The wet head, the
+aeration factor, the downcomer backup and the pressure drop of a valve tray are not yet rated:
+the column still prints \emph{NOT RATED}.
+
+
 \subsection{Rounding the diameter, and what the pass assumes}\label{sec:hydraulics-round}
 
 \code{roundTo 0.15;} (metres, optional, DESIGN mode only) rounds the computed

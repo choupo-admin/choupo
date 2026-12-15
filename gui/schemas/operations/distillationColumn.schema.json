@@ -301,7 +301,7 @@
         "trayType": {
           "type": "string",
           "title": "Tray type",
-          "description": "sieve (default). `valve` is accepted ONLY where `efficiency { }` reads the tray (AIChE, entrainment none; NOT RATED hydraulically, C734 S5); every other reader refuses it."
+          "description": "sieve (default) or valve (MOVING valves, rated by Klein's dry head, Perry 9th p. 14-42; C737 S2a). The valve tray's wet head, backup and pressure drop are not yet rated: the column still prints NOT RATED. `bubbleCap` and `fixedValve` are refused by name (Perry prints no bubble-cap correlation; a fixed valve's K is vendor-specific, Eq. 14-103). Sieve-only keys (orificeCoefficient, K2, pressureDropModel Sinnott|BollesFair) are refused on a valve tray and valve-only keys on a sieve tray."
         },
         "diameter": {
           "type": "number",
@@ -333,7 +333,8 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "title": "Hole diameter",
-          "unit": "m"
+          "unit": "m",
+          "description": "Hole diameter. On a valve tray this is the valve ORIFICE in the deck (39 mm common, Perry p. 14-33), REQUIRED for the dry head: the 5 mm sieve default is not a valve's."
         },
         "holeAreaFraction": {
           "type": "number",
@@ -377,7 +378,7 @@
             "BollesFair"
           ],
           "title": "Tray pressure-drop route",
-          "description": "Sinnott (default): h_d + h_w + h_ow + h_r. BollesFair: h_d + beta (h_w + h_ow), Perry 9ed Eqs 14-100..14-109, the aeration factor from the hole F-factor and the weir load."
+          "description": "Sinnott (default): h_d + h_w + h_ow + h_r. BollesFair: h_d + beta (h_w + h_ow), Perry 9ed Eqs 14-100..14-109, the aeration factor from the hole F-factor and the weir load. A valve tray takes `Klein` only (the default there)."
         },
         "passes": {
           "type": "integer",
@@ -386,7 +387,7 @@
             2
           ],
           "title": "Liquid passes",
-          "description": "1 (default) or 2. Two-pass SIEVE trays are RATED (C737 S1: F_LV per pass, each weir and apron carries q/2, downcomer backup paired per Kister 1992 pp. 351-352; needs `diameter`, the four keys below and the two downcomer areas); on a valve tray the hydraulics print NOT RATED and only `efficiency { }` reads it."
+          "description": "1 (default) or 2. Two-pass trays (sieve; the valve tray's dry head) take the layout keys below; SIEVE trays are RATED (C737 S1: F_LV per pass, each weir and apron carries q/2, downcomer backup paired per Kister 1992 pp. 351-352; needs `diameter`, the four keys below and the two downcomer areas); on a valve tray the column still prints NOT RATED."
         },
         "flowPathLength": {
           "type": "number",
@@ -415,6 +416,73 @@
           "title": "Centre weir length",
           "unit": "m",
           "description": "passes 2: the length of ONE centre weir (the centre downcomer has a weir on each side)."
+        },
+        "deckThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Tray deck thickness",
+          "description": "trayType valve, sharp orifice: t_t of K_O = 254.5 (2.64/t_t)^0.5 (Perry p. 14-42; Kister p. 312: the DECK thickness, not the valve's). Kister tabulates 1.88-3.40 mm (14 to 10 gauge); outside, K_O is announced as extrapolated. REQUIRED for a sharp orifice. C737 S2a.",
+          "unit": "m"
+        },
+        "valveThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Valve thickness",
+          "description": "trayType valve: t_u of the closed balance point U_CBP = sqrt(1.3 t_u R_vw rho_M / (K_C rho_V)) (Perry 14-104). REQUIRED. A 14-gauge valve is 1.88 mm. C737 S2a.",
+          "unit": "m"
+        },
+        "valveLegs": {
+          "type": "string",
+          "enum": [
+            "threeLegs",
+            "fourLegs",
+            "caged"
+          ],
+          "title": "Valve legs",
+          "description": "trayType valve: R_vw of Perry Table 14-11 (three legs 1.23 sharp / 1.29 venturi, four legs 1.34 / 1.45, caged 1.00 / 1.00). REQUIRED. C737 S2a."
+        },
+        "valveOrifice": {
+          "type": "string",
+          "enum": [
+            "sharp",
+            "venturi"
+          ],
+          "title": "Valve orifice",
+          "description": "trayType valve: K_O / K_C of Klein (Perry p. 14-42): sharp (K_C 1683, K_O 254.5 (2.64/t_t)^0.5) or venturi (841, 122). Absent: sharp, ASSUMED (Perry p. 14-33: sharp orifices are almost always preferred). C737 S2a."
+        },
+        "valveMaterial": {
+          "type": "string",
+          "enum": [
+            "carbonSteel",
+            "stainless400",
+            "stainless304",
+            "monel400",
+            "aluminium",
+            "titanium"
+          ],
+          "title": "Valve material",
+          "description": "trayType valve: rho_M from Kister 1992 Table 6.9 (490, 484, 501, 551, 169, 282 lb/ft3 x 16.0185). One of this or `valveMetalDensity` is REQUIRED. C737 S2a."
+        },
+        "valveMetalDensity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Valve metal density",
+          "description": "trayType valve: rho_M declared directly (Perry: about 8000 kg/m3 for steel); alternative to `valveMaterial`. C737 S2a.",
+          "unit": "kg/m3"
+        },
+        "numberOfValves": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Number of valves",
+          "description": "trayType valve: N; the hole area is N pi d^2/4 and holeAreaFraction is DERIVED from it (N pi d^2/4 / A_a) before the flood reads it. With both declared the identity is checked (0.5 %). Needs `diameter` on a single-pass tray (a DESIGN tray cannot know A_a yet). Either this or `holeAreaFraction` is REQUIRED. C737 S2a."
+        },
+        "openSlotAreaFraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "title": "Open-slot area fraction",
+          "unit": "-",
+          "description": "trayType valve: A_SO/A_a, the slot area with all valves open (Perry p. 14-27). Fair's restriction 4 (the open-area flood factor) reads it when declared, else the hole-area fraction (not conservative when the slot fraction is 0.06-0.10 and the hole fraction >= 0.10; the report says so). C737 S2a."
         }
       }
     },
