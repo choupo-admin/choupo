@@ -18,7 +18,7 @@
   Transcription record: docs/design/klemola-c4-splitter-reference-case.md.
 
   THE SPECIFICATION IS column14's, VERBATIM: the feed (0/feed, assumption A1
-  of column14: saturated liquid at the 892.67 kPa line pressure, flashed to
+  of column14: saturated liquid at the line pressure, flashed to
   the column pressure), 74 trays + reboiler, feed on stage 37, 658.6 kPa on
   every stage (column14's A2), D = 142.023556 kmol/h, R = 11.440296, reflux at
   18.5 degC, UNIFAC + SRK.  ONE thing differs: column14 DECLARES the measured
@@ -46,7 +46,7 @@
   NTU_L, NTU_OV and E_OV over the trays -- against Klemola's Table 4 AIChE row
   (their correlation on their properties) and against the row they observed
   (scale-down, p. 4580).  The Murphree E_MV is secondary: it differs from
-  Klemola's 114 % (AIChE) by two NAMED offsets, entrainment (Colburn, which
+  Klemola's AIChE E_mv by two NAMED offsets, entrainment (Colburn, which
   this case switches off: about -3 points at psi 0.024) and the eddy
   diffusivity (Molnar in the paper, AIChE here: +3 points, Table 3).
 
@@ -114,7 +114,7 @@ units
 /*---------------------------------------------------------------------------*\
   ASSUMPTION A2 -- THE COLUMN PRESSURE.  Table 2 gives ONLY the column TOP
   pressure, 658.6 kPa; record Section 5.3 names the gap (there is no
-  tray-by-tray profile, and the 892.67 kPa feed pressure is a LINE pressure,
+  tray-by-tray profile, and the feed pressure is a LINE pressure,
   not a tray pressure).  A real 74-tray valve column carries a measurable
   pressure drop from bottom to top.  This case declares ONE pressure, the
   measured top pressure, applied to every stage -- because the case's `P` is one number and because inventing a drop would mean inventing

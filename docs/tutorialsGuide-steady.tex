@@ -3276,6 +3276,43 @@ STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (co
 \end{tutgolden}
 
 \clearpage
+\tutentry{column38\_klemola\_computed\_efficiency}{tutorials/steady/distillation/column38\_klemola\_computed\_efficiency}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitter) at (0.0,-0.0) {\textbf{splitter}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(splitter.west)+(-1.05,0.00)$) -- ($(splitter.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(splitter.east)+(0,-0.17)$) -- ($(splitter.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(splitter.east)+(0,0.17)$) -- ($(splitter.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Klemola-Ilme industrial C4 splitter with the Murphree efficiency COMPUTED per tray in the full MESH (AIChE, two-pass valve trays), compared on the dry NTU quantities}
+\begin{tutnarrative}
+Klemola and Ilme's industrial i-butane/n-butane fractionator with its Murphree efficiency COMPUTED, tray by tray, inside the full MESH, instead of declared.
+
+PRIMARY (the only source of any measured number here): Klemola, K. T.; Ilme, J. K. Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 1996, 35 (12), 4579-4586. IE960390R. Transcription record: docs/design/klemola-c4-splitter-reference-case.md.
+
+THE SPECIFICATION IS column14's, VERBATIM: the feed (0/feed, assumption A1 of column14: saturated liquid at the 892.67 kPa line pressure, flashed to the column pressure), 74 trays + reboiler, feed on stage 37, 658.6 kPa on every stage (column14's A2), D = 142.023556 kmol/h, R = 11.440296, reflux at 18.5 degC, UNIFAC + SRK. ONE thing differs: column14 DECLARES the measured E\_MV = 1.191 (p. 4580); this case writes
+
+efficiency \{ model AIChE; lightKey isoButane; heavyKey nButane; entrainment none; \}
+
+and the engine computes E\_MV per tray from the geometry of Table 1 and each tray's own traffic, re-solving the full MESH until the efficiencies stop moving. Pseudo-binary: i-butane against n-butane (Klemola's keys, eq 2).
+
+GEOMETRY (Table 1, p. 4580), every number as printed: diameter 2.900 m; two-pass Ballast V-1 valve trays; weirs 1.859 m (side) and 2.885 m (centre); liquid flow path 0.967 m PER PASS; active area 4.9 m2; outlet weir 51 mm; tray spacing 0.600 m. The engine uses the valve tray ONLY for the efficiency: rating its pressure drop and flooding is refused (the run announces NOT RATED); the pressure is one value, column14's A2.
+
+WHAT THE COMPARISON CAN AND CANNOT SHOW. The measured plant gives two purities that column14 matches within 1 \% at E = 1.191. E = 1 lands within the same band (C329 record, section 6): THE PURITIES CANNOT DISCRIMINATE THE EFFICIENCY. What the case compares is the DRY point quantities -- mean NTU\_V, NTU\_L, NTU\_OV and E\_OV over the trays -- against Klemola's Table 4 AIChE row (their correlation on their properties) and against the row they observed (scale-down, p. 4580). The Murphree E\_MV is secondary: it differs from Klemola's 114 \% (AIChE) by two NAMED offsets, entrainment (Colburn, which this case switches off: about -3 points at psi 0.024) and the eddy diffusivity (Molnar in the paper, AIChE here: +3 points, Table 3).
+
+THE LIQUID TERM, TWO READINGS. AIChE's liquid-phase transfer number carries the liquid load per unit of flow-path width. The engine takes it per flow PATH (q per pass over Z = 0.967 m, Treybal Eq 6.61); Klemola read it per tray WIDTH (W = 2 x 2.372 = 4.744 m, p. 4581). The postDict prints N\_tG under both readings, tray by tray.
+
+Transport (constant/thermoPhysPropDict, `transport`): every property of the efficiency is a declared model, none fitted to the paper (sources there).
+
+\end{tutnarrative}
+\tutreadme{Column14's measured plant (Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579-4586, doi:10.1021/ie960390r: i-butane / n-butane, 74 valve trays, full MESH, subcooled reflux) with the Murphree efficiency of column14 (the measured 1.191, a number given) replaced by efficiency \{ model AIChE; \}: each tray's E\_MV is computed from the two-pass valve-tray geometry of Table 1, its own traffic and the transport properties of its phases, and the MESH is re-solved until the efficiencies stop moving (7 passes, residual 1.1e-9). The run announces NOT RATED (no hydraulic rating is asked for).}
+\tutreadme{$\ast$ Klemola and Ilme Table 2 (p. 4580): measured products, constant/reference/ klemola1996\_table2.csv (as column14). $\ast$ Table 4 (p. 4584) and the observed averages of the text (pp. 4580-4581): constant/reference/klemola1996\_table4.csv. The AIChE row is Klemola's own run on their properties: a comparison, not an anchor. $\ast$ Table 1: the two-pass geometry in flowsheetDict.}
+\tutreadme{$\ast$ Fuller diffusion volumes: overlay from Poling, Prausnitz and O'Connell, Table 11-1, in constant/components. $\ast$ The liquid viscosity of C3-C5 uses the n-butane law (NIST WebBook / Younglove and Ely 1987, max error 0.13 \%) stood over the other C3-C5 components: an announced overlay.}
+\tutreadme{$\ast$ The per-width reading of the AIChE liquid term puts N\_tG within +8 \% of Klemola's AIChE value; the per-path reading (the engine default) is 2.2 times too large. The default is not changed here (it would move the Yanagi goldens); the evidence is recorded for the slice that decides it. $\ast$ N\_tL, 5.54 against 4.20 (AIChE row), is unexplained: it rests on the liquid viscosity and diffusivity hypotheses above. $\ast$ E\_MV mean 1.409 (1.279 at stage 1 to 1.496 at stage 74) is above the measured 1.191: no entrainment, AIChE eddy mixing. $\ast$ The purities cannot discriminate the efficiency: i-butane top 93.92 against 93.5 wt \% (+0.45 \%), n-butane bottoms 97.98 against 98.1 (-0.12 \%), the same as column14 at E = 1.191; the reboiler, 9.765 against 10.24 MW (-4.6 \%), is a comparison. $\ast$ Budget: 17 s wall multithreaded, 30.7 s on one core, at the 30 s limit. 28 trays carry a negative trace vapour flow (worst -8.4e-16), printed, not clamped.}
+\tutreadme{The views are in system/postDict (table\_dry\_efficiency, table\_murphree).}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
