@@ -68,4 +68,3 @@ source  scrubber               liquidViscosity  Vogel/GrunbergNissan exact
 source  scrubber               surfaceTension   StoredCorrelation/Butler exact
 kpi     scrubber               outerLastChange  2.84505366845e-11 1e-4
 kpi     scrubber               outerPassCapHit  0                1e-4
-kpi     scrubber               wall_seconds_bedSolves 10.117760841     1e-4
