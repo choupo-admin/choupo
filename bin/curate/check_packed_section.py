@@ -54,6 +54,10 @@ NOT CHECKED: the kernel's use inside a unit (S2b, S3b), the film coefficients, a
 SABOTAGES (run by hand 2026-12-15 on PackedSection.cpp, restored after): the gas box average taken on
 the lower face only: arm (1) fails at all four M, y0 off by 7e-5 .. 9e-6, order 0.97-0.99; the sign
 of W in the liquid row flipped: the kernel reports "Newton did not converge" and the gate fails on it.
+Thermal block (2026-12-15, C715 S3a): the released heat added once more as a source in the liquid
+bulk row (the double count of design 2.4): arm (6) fails, energy out - in 9.8e-5 relative and the
+sensible books off; Hbar^L priced as Hbar^V (the heat of absorption lost): arm (6) fails, the
+sensible books 6e-11 kW against 14.08 kW released.
 """
 import math
 import re
