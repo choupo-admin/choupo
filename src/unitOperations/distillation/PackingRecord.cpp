@@ -37,6 +37,7 @@ License
 #include "thermo/RecordResolver.H"
 
 #include <algorithm>
+#include <cmath>
 #include <filesystem>
 #include <iostream>
 #include <map>
@@ -735,6 +736,89 @@ void transferReads(const Dictionary& from, const Dictionary& to)
                 transferReads(*a[i], *b[i]);
         }
     }
+}
+
+PackingBlock readBlock(const Dictionary& pk, const std::string& who,
+                       bool allowBilletSchultes)
+{
+    PackingBlock b;
+    b.modelDeclared = pk.found("model");
+    b.model = pk.lookupWordOrDefault("model", "RochaBravoFair");
+    const bool ok = (b.model == "RochaBravoFair" || b.model == "Delft"
+                     || (allowBilletSchultes && b.model == "BilletSchultes"));
+    if (!ok)
+    {
+        if (allowBilletSchultes)
+            throw std::runtime_error(who + "no mass-transfer correlation for this"
+                " packing: " + registryRefusal::message("packing model", b.model,
+                    {"RochaBravoFair", "Delft", "BilletSchultes"}, "Accepted")
+                + "  Rocha-Bravo-Fair and Delft are corrugated STRUCTURED packings;"
+                  " Billet-Schultes serves random and structured ones.");
+        throw std::runtime_error(who + registryRefusal::message("packing model",
+            b.model, {"RochaBravoFair", "Delft"}, "Accepted"));
+    }
+    b.delft = (b.model == "Delft");
+    b.bs = (b.model == "BilletSchultes");
+    b.Dcol = pk.lookupScalar("diameter", Dims::length);
+    b.Hbed = pk.lookupScalar("height", Dims::length);
+    if (!(b.Dcol > 0.0) || !std::isfinite(b.Dcol))
+        throw std::runtime_error(who + "`packing { diameter }` must be positive; read "
+            + std::to_string(b.Dcol) + " m.");
+    if (!(b.Hbed > 0.0) || !std::isfinite(b.Hbed))
+        throw std::runtime_error(who + "`packing { height }` must be positive; read "
+            + std::to_string(b.Hbed) + " m (the bed's packed height).");
+    PackingRBF::Geometry& pg = b.pg;
+    pg.ap  = pk.lookupScalar("specificArea");
+    pg.eps = pk.lookupScalar("voidFraction");
+    if (!b.bs) pg.theta = angleDegrees(pk) * constant::pi / 180.0;
+    if (b.bs)
+    {
+        PackingBS::Geometry& bg = b.bg;
+        bg.ap = pg.ap; bg.eps = pg.eps; bg.colDiameter = b.Dcol;
+        const char* names[] = {"CS", "CFl", "Ch", "CP0", "CL", "CV"};
+        scalar* slots[] = {&bg.CS, &bg.CFl, &bg.Ch, &bg.CP0, &bg.CL, &bg.CV};
+        for (int i = 0; i < 6; ++i)
+        {
+            if (!pk.found(names[i]))
+                throw std::runtime_error(who + "`packing {}` lacks `" + names[i] + "`, a constant"
+                    " of the packing under BilletSchultes (Billet & Schultes 1999, Table 2; a"
+                    " blank cell of that table is a constant the authors did not publish, and"
+                    " the engine does not default it).");
+            *slots[i] = pk.lookupScalar(names[i]);
+        }
+    }
+    else if (b.delft)
+    {
+        PackingDelft::Geometry& dg = b.dg;
+        dg.ap = pg.ap; dg.eps = pg.eps; dg.alpha = pg.theta;
+        dg.b   = pk.lookupScalar("corrugationBase", Dims::length);
+        dg.h   = pk.lookupScalar("corrugationHeight", Dims::length);
+        dg.hpe = pk.lookupScalar("elementHeight", Dims::length);
+        dg.hpb = b.Hbed; dg.dc = b.Dcol;
+        dg.Omega = pk.lookupScalarOrDefault("holeFraction", 0.0);
+    }
+    else
+    {
+        pg.S = pk.lookupScalar("corrugationSide", Dims::length);
+        const std::string surf = pk.lookupWordOrDefault("surface", "gauze");
+        if (surf != "gauze" && surf != "sheetMetal")
+            throw std::runtime_error(who + registryRefusal::message("packing surface",
+                surf, {"gauze", "sheetMetal"}, "Accepted"));
+        pg.gauze = (surf == "gauze");
+        if (!pg.gauze) pg.FSE = pk.lookupScalar("surfaceEnhancement");
+    }
+    return b;
+}
+
+FilmHeat filmHeatCoefficients(scalar kG, scalar kL, scalar cG, scalar cL,
+                              scalar cpV, scalar cpL, scalar lamG, scalar lamL,
+                              scalar DG, scalar DL)
+{
+    const scalar rcpG = cG * 1000.0 * cpV, rcpL = cL * 1000.0 * cpL;   // J/(m3 K)
+    FilmHeat f;
+    f.hG = kG * rcpG * std::pow(lamG / rcpG / DG, 2.0 / 3.0);
+    f.hL = kL * rcpL * std::sqrt(lamL / rcpL / DL);
+    return f;
 }
 
 } // namespace packingRecord

@@ -223,64 +223,15 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
             + std::to_string(Fspec) + " (m/s)(kg/m3)^0.5.");
 
     auto pk = operDict->subDict("packing");
-    const bool modelDeclared = pk->found("model");
-    const std::string pmodel = pk->lookupWordOrDefault("model", "RochaBravoFair");
-    if (pmodel != "RochaBravoFair" && pmodel != "Delft" && pmodel != "BilletSchultes")
-        throw std::runtime_error(who + "no mass-transfer correlation for this"
-            " packing: " + registryRefusal::message("packing model", pmodel,
-                {"RochaBravoFair", "Delft", "BilletSchultes"}, "Accepted")
-            + "  Rocha-Bravo-Fair and Delft are corrugated STRUCTURED packings;"
-              " Billet-Schultes serves random and structured ones.");
-    const bool delft = (pmodel == "Delft");
-    const bool bs = (pmodel == "BilletSchultes");
-    const scalar Dcol = pk->lookupScalar("diameter", Dims::length);
-    const scalar Hbed = pk->lookupScalar("height", Dims::length);
-    if (!(Dcol > 0.0) || !std::isfinite(Dcol))
-        throw std::runtime_error(who + "`packing { diameter }` must be positive; read "
-            + std::to_string(Dcol) + " m.");
-    if (!(Hbed > 0.0) || !std::isfinite(Hbed))
-        throw std::runtime_error(who + "`packing { height }` must be positive; read "
-            + std::to_string(Hbed) + " m (the bed's packed height).");
-    PackingRBF::Geometry pg;
-    PackingDelft::Geometry dg;
-    pg.ap    = pk->lookupScalar("specificArea");
-    pg.eps   = pk->lookupScalar("voidFraction");
-    if (!bs) pg.theta = packingRecord::angleDegrees(*pk) * constant::pi / 180.0;
-    PackingBS::Geometry bg;
-    if (bs)
-    {
-        bg.ap = pg.ap; bg.eps = pg.eps; bg.colDiameter = Dcol;
-        const char* names[] = {"CS", "CFl", "Ch", "CP0", "CL", "CV"};
-        scalar* slots[] = {&bg.CS, &bg.CFl, &bg.Ch, &bg.CP0, &bg.CL, &bg.CV};
-        for (int i = 0; i < 6; ++i)
-        {
-            if (!pk->found(names[i]))
-                throw std::runtime_error(who + "`packing {}` lacks `" + names[i] + "`, a constant"
-                    " of the packing under BilletSchultes (Billet & Schultes 1999, Table 2; a"
-                    " blank cell of that table is a constant the authors did not publish, and"
-                    " the engine does not default it).");
-            *slots[i] = pk->lookupScalar(names[i]);
-        }
-    }
-    else if (delft)
-    {
-        dg.ap = pg.ap; dg.eps = pg.eps; dg.alpha = pg.theta;
-        dg.b   = pk->lookupScalar("corrugationBase", Dims::length);
-        dg.h   = pk->lookupScalar("corrugationHeight", Dims::length);
-        dg.hpe = pk->lookupScalar("elementHeight", Dims::length);
-        dg.hpb = Hbed; dg.dc = Dcol;
-        dg.Omega = pk->lookupScalarOrDefault("holeFraction", 0.0);
-    }
-    else
-    {
-        pg.S = pk->lookupScalar("corrugationSide", Dims::length);
-        const std::string surf = pk->lookupWordOrDefault("surface", "gauze");
-        if (surf != "gauze" && surf != "sheetMetal")
-            throw std::runtime_error(who + registryRefusal::message("packing surface",
-                surf, {"gauze", "sheetMetal"}, "Accepted"));
-        pg.gauze = (surf == "gauze");
-        if (!pg.gauze) pg.FSE = pk->lookupScalar("surfaceEnhancement");
-    }
+    const packingRecord::PackingBlock pb = packingRecord::readBlock(*pk, who, true);
+    const bool modelDeclared = pb.modelDeclared;
+    const bool delft = pb.delft;
+    const bool bs = pb.bs;
+    const scalar Dcol = pb.Dcol;
+    const scalar Hbed = pb.Hbed;
+    PackingRBF::Geometry pg = pb.pg;
+    PackingDelft::Geometry dg = pb.dg;
+    PackingBS::Geometry bg = pb.bg;
     const std::size_t lk = pk->found("lightKey") ? thermo.indexOf(pk->lookupWord("lightKey")) : 0;
     const std::size_t hk = 1 - lk;
     //  EVERY LIQUID PROPERTY FROM THE PACKAGE (C398, A4): a value typed in a
@@ -540,9 +491,9 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
             const scalar lamG = thermo.thermalConductivityGas(TVm, yv);
             const scalar lamL = liquidProperty::evaluate(thermo,
                 liquidProperty::Property::thermalConductivity, TLm, Pm, xl).value;
-            const scalar rcpG = cG * 1000.0 * cpV, rcpL = cL * 1000.0 * cpL;   // J/(m3 K)
-            const scalar hGc = r.kG * rcpG * std::pow(lamG / rcpG / st.DG, 2.0 / 3.0);
-            const scalar hLc = r.kL * rcpL * std::sqrt(lamL / rcpL / st.DL);
+            const packingRecord::FilmHeat fh = packingRecord::filmHeatCoefficients(
+                r.kG, r.kL, cG, cL, cpV, cpL, lamG, lamL, st.DG, st.DL);
+            const scalar hGc = fh.hG, hLc = fh.hL;
             //  W/K per (kmol/s) of V_ref = J/(kmol K); /1000 -> J/(mol K).
             c.gamV = hGc * r.ae * A_T * dz / (Vref * 1000.0);
             c.gamL = hLc * r.ae * A_T * dz / (Vref * 1000.0);

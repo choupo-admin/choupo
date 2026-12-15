@@ -88,6 +88,9 @@ Description
 
 #include "core/Dictionary.H"
 #include "core/Types.H"
+#include "PackingBS.H"
+#include "PackingDelft.H"
+#include "PackingRBF.H"
 
 #include <map>
 #include <string>
@@ -186,6 +189,36 @@ void checkInlineRanges(const DictPtr& unitDict);
 //  {}` judges what the solver consulted.  Keys only the copy holds (the
 //  record's values) are skipped.
 void transferReads(const Dictionary& from, const Dictionary& to);
+
+
+//  ONE READER of a resolved `packing {}` block (C715 S1): the model word, the
+//  bed's diameter and height, and the geometry of the model it names.  The
+//  rate-based segment and the total-reflux column read a bed through this and
+//  nothing else.  `who` prefixes every refusal.  `allowBilletSchultes` false
+//  (the total-reflux reader) refuses that word with the two-model list.
+struct PackingBlock
+{
+    std::string model;              // RochaBravoFair | Delft | BilletSchultes
+    bool modelDeclared = false;
+    bool delft = false, bs = false;
+    scalar Dcol = 0.0, Hbed = 0.0;  // m
+    PackingRBF::Geometry pg;        // ap, eps (+ theta, S, gauze, FSE unless bs)
+    PackingDelft::Geometry dg;      // filled when delft
+    PackingBS::Geometry bg;         // filled when bs
+};
+PackingBlock readBlock(const Dictionary& pk, const std::string& who,
+                       bool allowBilletSchultes);
+
+//  THE HEAT/MASS ANALOGY on the films of a packed bed.  Vapour: Sh ~ Re^a
+//  Sc^(1/3) carried to Nu ~ Re^a Pr^(1/3), h_G = k_G (rho cp)_G (alpha_G/D_G)^(2/3);
+//  liquid (penetration theory, same contact time): h_L = k_L (rho cp)_L
+//  (alpha_L/D_L)^(1/2).  Inputs: k [m/s], molar density c [kmol/m3], cp
+//  [J/(mol K)], conductivity lambda [W/(m K)], diffusivity D [m2/s].
+//  Outputs h [W/(m2 K)].
+struct FilmHeat { scalar hG = 0.0, hL = 0.0; };
+FilmHeat filmHeatCoefficients(scalar kG, scalar kL, scalar cG, scalar cL,
+                              scalar cpV, scalar cpL, scalar lamG, scalar lamL,
+                              scalar DG, scalar DL);
 
 } // namespace packingRecord
 
