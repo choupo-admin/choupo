@@ -80,6 +80,9 @@ struct Bed
     // adiabatic only (S3b): the leaving temperatures, the interface, the solvent
     std::vector<scalar> TG, TL, TI, GW, LW, WW, soluteHeat, hBarL;
     int passes = 0;
+    bool capHit = false;                 // the outer iteration ran to its cap without meeting its test
+    scalar outerResidual = 0.0;          // last pass: max|W - W_prev| / sum|W|
+    scalar outerDP = 0.0, outerDT = 0.0; // last pass: pressure-profile and temperature changes
     int newtonIterations = 0;
     scalar residual = 0.0;
 };
@@ -761,7 +764,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 scalar d = 0.0;
                 for (std::size_t q = 0; q < N; ++q) d = std::max(d, std::fabs(bed.W[q] - lastW[q]));
                 const scalar scale = std::max(sumW, 1.0e-300);
-                if (d / scale < 1.0e-10 && dPchange < 1.0e-6 * P_gas && dTchange < 1.0e-7) break;
+                bed.outerResidual = d / scale; bed.outerDP = dPchange / P_gas; bed.outerDT = dTchange;
+                if (d / scale < 1.0e-10 && dPchange < 1.0e-6 * P_gas && dTchange < 1.0e-7) { bed.capHit = false; break; }
+                bed.capHit = (pass + 1 == maxPass);
             }
             lastW = bed.W;
         }
@@ -791,6 +796,19 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         if (!(tr > 1.0e-14 * std::max(gIn[s], 1.0e-300))) continue;
         discErr = std::max(discErr, std::fabs(bed.G[s] - half.G[s]) / 3.0 / tr);
     }
+    //  THE OUTER ITERATION'S CAP IS NEVER SILENT.  A bed that ran its maxPass (40) passes without
+    //  meeting the pass test (transfer change < 1e-10 of the transfer, pressure < 1e-6, temperature
+    //  < 1e-7 K) is ACCEPTED only when the unit's own criterion holds: the last pass moved the
+    //  transfer by less than kCapAccept of it and, on a reactive package, the column's transfer is
+    //  the film's (W vs A J0 inside its 1e-6 bound, checked below); otherwise it is REFUSED by name.
+    constexpr scalar kCapAccept = 1.0e-6;
+    for (const Bed* bp : {&half, &bed})
+        if (bp->capHit && !(bp->outerResidual < kCapAccept && bp->outerDP < kCapAccept && bp->outerDT < 1.0e-5))
+            throw std::runtime_error(who + "the outer iteration (transfer, pressure, temperature) did not converge in "
+                + std::to_string(bp->passes) + " passes at M = " + std::to_string(bp->M) + ": last change of the transfer "
+                + std::to_string(bp->outerResidual) + " of its sum (accepted below " + std::to_string(kCapAccept)
+                + "), pressure profile " + std::to_string(bp->outerDP) + ", temperature "
+                + std::to_string(bp->outerDT) + " K.  Declare more `segments` or lighten the case.");
     if (discErr > rateBased::maxDiscretisationError)
     {
         const int need = static_cast<int>(std::ceil(M * std::sqrt(discErr / rateBased::maxDiscretisationError))) + 1;
@@ -969,6 +987,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     kpis_["floodFraction_max"] = maxFlood;
     kpis_["discretisationError"] = discErr;
     kpis_["outerPasses"] = bed.passes;
+    kpis_["outerPassCapHit"] = bed.capHit ? 1.0 : 0.0;
+    kpis_["outerLastChange"] = bed.outerResidual;
     kpis_["sectionResidual_kmol_s"] = bed.residual;
     scalar worst = 0.0;
     for (std::size_t i = 0; i < n; ++i)
@@ -1008,6 +1028,10 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             throw std::runtime_error(who + "the column's transfer is not the film's: max |W_k + A_k J0_k| / max|W| = "
                 + std::to_string(rConsistency) + " (" + std::to_string(rClamped) + " cells at the secant's floor)"
                 " after " + std::to_string(bed.passes) + " outer passes.");
+        if (bed.capHit)
+            std::cout << who << "NOTE: the outer iteration hit its cap of " << bed.passes << " passes; last change of the transfer "
+                      << std::scientific << std::setprecision(2) << bed.outerResidual << " of its sum, W vs A J0 " << rConsistency
+                      << " (bound 1e-6): ACCEPTED because both are inside their bounds.\n";
         kpis_["filmSolves_total"] = static_cast<scalar>(rfi->filmSolves());
         kpis_["filmColdStarts"] = static_cast<scalar>(rfi->coldStarts());
         kpis_["speciations_bulk_total"] = static_cast<scalar>(rfi->speciations());
