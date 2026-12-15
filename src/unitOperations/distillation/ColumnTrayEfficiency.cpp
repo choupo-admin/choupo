@@ -32,6 +32,7 @@ License
 
 #include "unitOperations/distillation/ColumnTrayEfficiency.H"
 #include <algorithm>
+#include <functional>
 #include <cmath>
 #include <stdexcept>
 
