@@ -528,6 +528,9 @@ struct SimulationResult
     //  emitted as the result's top-level `postProcessing` block, empty (and
     //  not emitted) for every other case.
     std::string                                                   postProcessingBlock;
+    //  C736 S2a: the case summary (postProcessing/views/CaseSummary.H), a JSON
+    //  object built last from what the run published; empty = none.
+    std::string                                                   summaryBlock;
     bool                                                           converged = true;
     //  A run seeded from `--restart-tears` says so (and is not a plain run: the
     //  iteration-time history and advisories of a full solve are not re-emitted).
