@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2072,
+  "cases": 2078,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -23889,6 +23889,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/compare/aniline01_water_lle": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyPoint",
+    "propertyScanBinary"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/compare/compare_activity_etoh_water": {
    "application": "choupoProps",
    "ops": [
@@ -25570,6 +25586,20 @@
    "ops": [
     "rateLawBench",
     "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/kinetics/anilinePellet01_effectiveness": {
+   "application": "choupoProps",
+   "ops": [
+    "thielePellet"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -32400,6 +32430,37 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/reactors/anilineRate01_amon_klemm": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pfr"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/reactors/anilineReactor01_adiabatic_pd": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pfr"
+   ],
+   "unitModels": [
+    "Ergun"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/chlorophenol01_chlorination": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35403,6 +35464,7 @@
     "tutorials/props/compare/aceticWater01_txy_association",
     "tutorials/props/compare/acetone01_ipa_water_azeotrope",
     "tutorials/props/compare/acetone04_acetone_water_vle",
+    "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/compare/compare_activity_etoh_water",
     "tutorials/props/compare/compare_eos_co2",
     "tutorials/props/compare/compare_kinetics_order",
@@ -35526,6 +35588,7 @@
     "tutorials/props/hydraulics/moody01_friction_correlations",
     "tutorials/props/hydraulics/moody02_correlation_sweeps",
     "tutorials/props/kinetics/ammoniaRate01_dyson_simon",
+    "tutorials/props/kinetics/anilinePellet01_effectiveness",
     "tutorials/props/kinetics/rate01_arrhenius_recovery",
     "tutorials/props/membrane/dspmde01_water_treatment_salts",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
@@ -36002,6 +36065,8 @@
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",
+    "tutorials/steady/reactors/anilineRate01_amon_klemm",
+    "tutorials/steady/reactors/anilineReactor01_adiabatic_pd",
     "tutorials/steady/reactors/chlorophenol01_chlorination",
     "tutorials/steady/reactors/conversion01_hda",
     "tutorials/steady/reactors/conversion02_parallel_selectivity",
@@ -36829,6 +36894,8 @@
    "pfr": [
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
+    "tutorials/steady/reactors/anilineRate01_amon_klemm",
+    "tutorials/steady/reactors/anilineReactor01_adiabatic_pd",
     "tutorials/steady/reactors/cracking01_ethane_sundaram_froment",
     "tutorials/steady/reactors/elementary01a_modArrhenius_chemkin",
     "tutorials/steady/reactors/elementary01b_modArrhenius_arrhenius",
@@ -38123,6 +38190,7 @@
    ],
    "UNIQUAC": [
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
+    "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
@@ -39573,6 +39641,7 @@
     "tutorials/props/hydraulics/moody01_friction_correlations",
     "tutorials/props/hydraulics/moody02_correlation_sweeps",
     "tutorials/props/kinetics/ammoniaRate01_dyson_simon",
+    "tutorials/props/kinetics/anilinePellet01_effectiveness",
     "tutorials/props/kinetics/rate01_arrhenius_recovery",
     "tutorials/props/membrane/dspmde01_water_treatment_salts",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
@@ -39861,6 +39930,8 @@
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",
+    "tutorials/steady/reactors/anilineRate01_amon_klemm",
+    "tutorials/steady/reactors/anilineReactor01_adiabatic_pd",
     "tutorials/steady/reactors/chlorophenol01_chlorination",
     "tutorials/steady/reactors/conversion01_hda",
     "tutorials/steady/reactors/conversion02_parallel_selectivity",
@@ -40967,6 +41038,7 @@
     "data/curation/pairs/vinylAcetate-vinylPropionate",
     "tutorials/props/adsorption/isotherm02_fit_jaschik",
     "tutorials/props/adsorption/isotherm03_fit_refusals",
+    "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/compare/n2ch4_kij_fit_stryjek1974_149K",
     "tutorials/props/compare/olefins03_propane_propene_kij_fit_laurance1972",
     "tutorials/props/curation/curate02_vle_heldout_ethanol_water",
@@ -41359,6 +41431,7 @@
     "tutorials/props/compare/aceticWater01_txy_association",
     "tutorials/props/compare/acetone01_ipa_water_azeotrope",
     "tutorials/props/compare/acetone04_acetone_water_vle",
+    "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/compare/lkp02_n2_ch4_ar_112K",
     "tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity",
     "tutorials/props/heat/table02_water_liquid_cp_points",
@@ -42301,6 +42374,7 @@
     "tutorials/props/scan/scan2d01_co2_compressibility"
    ],
    "propertyScanBinary": [
+    "tutorials/props/compare/aniline01_water_lle",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol"
    ],
@@ -42409,6 +42483,7 @@
     "tutorials/props/steam/steam01_if97_verification"
    ],
    "thielePellet": [
+    "tutorials/props/kinetics/anilinePellet01_effectiveness",
     "tutorials/props/reactor/thiele01_sphere_first_order",
     "tutorials/props/reactor/thiele02_prater_temperature"
    ],

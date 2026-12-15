@@ -14985,6 +14985,112 @@ THE MARGINS ARE IN THE README, NOT IN THE ENGINE. A level-1 margin is arithmetic
 \end{tutgolden}
 
 \clearpage
+\tutentry{anilineRate01\_amon\_klemm}{tutorials/steady/reactors/anilineRate01\_amon\_klemm}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r1p710p1) at (0.0,-0.0) {\textbf{r\_1p7\_10p1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r1p720p2) at (0.0,-1.7) {\textbf{r\_1p7\_20p2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r1p740p4) at (0.0,-3.4) {\textbf{r\_1p7\_40p4}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r3p410p1) at (0.0,-5.1) {\textbf{r\_3p4\_10p1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r3p420p2) at (0.0,-6.8) {\textbf{r\_3p4\_20p2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r3p440p4) at (0.0,-8.5) {\textbf{r\_3p4\_40p4}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r6p810p1) at (0.0,-10.2) {\textbf{r\_6p8\_10p1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r6p820p2) at (0.0,-11.9) {\textbf{r\_6p8\_20p2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (r6p840p4) at (0.0,-13.6) {\textbf{r\_6p8\_40p4}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(r1p710p1.west)+(-1.05,0.00)$) -- ($(r1p710p1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_1p7\_10p1};
+  \draw[->] ($(r1p720p2.west)+(-1.05,0.00)$) -- ($(r1p720p2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_1p7\_20p2};
+  \draw[->] ($(r1p740p4.west)+(-1.05,0.00)$) -- ($(r1p740p4.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_1p7\_40p4};
+  \draw[->] ($(r3p410p1.west)+(-1.05,0.00)$) -- ($(r3p410p1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_3p4\_10p1};
+  \draw[->] ($(r3p420p2.west)+(-1.05,0.00)$) -- ($(r3p420p2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_3p4\_20p2};
+  \draw[->] ($(r3p440p4.west)+(-1.05,0.00)$) -- ($(r3p440p4.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_3p4\_40p4};
+  \draw[->] ($(r6p810p1.west)+(-1.05,0.00)$) -- ($(r6p810p1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_6p8\_10p1};
+  \draw[->] ($(r6p820p2.west)+(-1.05,0.00)$) -- ($(r6p820p2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_6p8\_20p2};
+  \draw[->] ($(r6p840p4.west)+(-1.05,0.00)$) -- ($(r6p840p4.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed\_6p8\_40p4};
+  \draw[->] ($(r1p710p1.east)+(0,0.00)$) -- ($(r1p710p1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_1p7\_10p1};
+  \draw[->] ($(r1p720p2.east)+(0,0.00)$) -- ($(r1p720p2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_1p7\_20p2};
+  \draw[->] ($(r1p740p4.east)+(0,0.00)$) -- ($(r1p740p4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_1p7\_40p4};
+  \draw[->] ($(r3p410p1.east)+(0,0.00)$) -- ($(r3p410p1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_3p4\_10p1};
+  \draw[->] ($(r3p420p2.east)+(0,0.00)$) -- ($(r3p420p2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_3p4\_20p2};
+  \draw[->] ($(r3p440p4.east)+(0,0.00)$) -- ($(r3p440p4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_3p4\_40p4};
+  \draw[->] ($(r6p810p1.east)+(0,0.00)$) -- ($(r6p810p1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_6p8\_10p1};
+  \draw[->] ($(r6p820p2.east)+(0,0.00)$) -- ($(r6p820p2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_6p8\_20p2};
+  \draw[->] ($(r6p840p4.east)+(0,0.00)$) -- ($(r6p840p4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out\_6p8\_40p4};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Amon et al. nitrobenzene hydrogenation rate law (Pd/alumina) against nine integral runs}
+\begin{tutnarrative}
+Nine isothermal plug-flow reactors, one per inlet state of Amon et al. (1999) Figs. 7/8. See the case header.
+
+\end{tutnarrative}
+\tutreadme{Gas-phase nitrobenzene + 3 H2 $\to$ aniline + 2 H2O on Pd/alumina, the law of Amon et al., Chem. Eng. Process. 38 (1999) 395, Eq. 7 and Table 1 (the same numbers in Klemm et al., Chem. Eng. Sci. 56 (2001) 1347, Eq. 1 and Table 1), integrated in nine isothermal plug-flow reactors (pfr, 548.15 K, 101.325 kPa, 0.15 g of catalyst: V\_R 1.5e-7 m3 x catalystLoading 1000 kg/m3) against the nine integral runs of the paper's Figs. 7/8.}
+\tutreadme{Taken as printed, r = k K\_NB K\_H2 p\_NB p\_H2\textasciicircum{}0.5 / (1 + K\_NB p\_NB + K\_H2 p\_H2\textasciicircum{}0.5)\textasciicircum{}2 with k = 1.86e-4 exp(-10 kJ/mol / RT) under-predicts Figs. 7/8 by a factor of 270 to 500. Read with the printed k as the LUMPED constant k K\_NB K\_H2 (unit kmol kg-1 s-1 kPa-1.5), the numerator carries no K\_NB K\_H2 and the law reproduces the figures with the printed numbers and NO rescale. This is Choupo's reading of a printed table, tested by the nine rows below.}
+\tutreadme{$\ast$ Flow: 1095 ml/min metered at 298.15 K and 101.325 kPa = 2.685425e-03 kmol/h, nitrogen the balance. The paper does not say at which temperature the 1095 ml/min is metered: at 548 K the same comparison needs a multiplier of 0.57 on k; the void fraction of Eq. 6 (eps beside rho) is the second unresolved factor. Together: scale uncertain within a factor of about 1.8. $\ast$ Hydrogen is allowed to deplete: at p\_NB 6.8 / p\_H2 10.1 the feed is at H2:NB = 1.49, below stoichiometric (3), and 79 \% of the hydrogen is used. $\ast$ Validity: T 548-698 K announced (698 K is the end of the paper's range). The inlet pressure plan 1.7-6.8 / 10.1-40.4 kPa is not enforced on LOCAL pressures along the bed, which fall below it by reaction. No pellet, no coking (Klemm Eqs. 6-8); eta = 1 is announced by the run.}
+\tutreadme{dp\_NB = p\_NB,in x X\_NB, the convention of the figures (drop of the nitrobenzene partial pressure). "Read" is Choupo's own reading of the plotted points of Figs. 7/8 (p. 399) on the page image, uncertainty about 0.1 kPa (7 \% at 1.4 kPa, 12 \% at 0.8 kPa).}
+\tutreadme{Deviations -10.2 \% to +6.5 \%. An independent integration at constant total flow gave -10.5 \% / +5.8 \%; the engine keeps the mole change (4 $\to$ 3 per unit extent), and the 3.4 / 10.1 point is 0.7 points above that band, inside the 0.1 kPa reading error.}
+\tutreadme{Not a plant: the intrinsic rate law at 548 K against the integral reactor the authors fitted it on. At 300 kPa and 573 K the same law is an extrapolation in hydrogen pressure. Mass and element balances close to 0.0000 \%.}
+\begin{tutgolden}
+\goldrow{stream}{feed\_1p7\_10p1}{F}{7.45951205556e-07}
+\goldrow{stream}{feed\_1p7\_10p1}{T}{548.15}
+\goldrow{stream}{feed\_1p7\_20p2}{F}{7.45951233333e-07}
+\goldrow{stream}{feed\_1p7\_20p2}{T}{548.15}
+\goldrow{stream}{feed\_1p7\_40p4}{F}{7.45951177778e-07}
+\goldrow{stream}{feed\_1p7\_40p4}{T}{548.15}
+\goldrow{stream}{feed\_3p4\_10p1}{F}{7.45951272222e-07}
+\goldrow{stream}{feed\_3p4\_10p1}{T}{548.15}
+\goldrow{stream}{feed\_3p4\_20p2}{F}{7.459513e-07}
+\goldrow{stream}{feed\_3p4\_20p2}{T}{548.15}
+\goldrow{stream}{feed\_3p4\_40p4}{F}{7.45951244444e-07}
+\goldrow{stream}{feed\_3p4\_40p4}{T}{548.15}
+\goldrow{stream}{feed\_6p8\_10p1}{F}{7.45951416667e-07}
+\goldrow{stream}{feed\_6p8\_10p1}{T}{548.15}
+\goldmore{225}
+\end{tutgolden}
+
+\clearpage
+\tutentry{anilineReactor01\_adiabatic\_pd}{tutorials/steady/reactors/anilineReactor01\_adiabatic\_pd}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed120) at (0.0,-0.0) {\textbf{bed120}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed200) at (0.0,-1.7) {\textbf{bed200}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed120eta1) at (0.0,-3.4) {\textbf{bed120\_eta1}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(bed120.west)+(-1.05,0.00)$) -- ($(bed120.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed120};
+  \draw[->] ($(bed200.west)+(-1.05,0.00)$) -- ($(bed200.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed200};
+  \draw[->] ($(bed120eta1.west)+(-1.05,0.00)$) -- ($(bed120eta1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed120\_eta1};
+  \draw[->] ($(bed120.east)+(0,0.00)$) -- ($(bed120.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out120};
+  \draw[->] ($(bed200.east)+(0,0.00)$) -- ($(bed200.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out200};
+  \draw[->] ($(bed120eta1.east)+(0,0.00)$) -- ($(bed120eta1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out120\_eta1};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic nitrobenzene hydrogenation bed with the 5 mm pellet effectiveness factor in the rate law}
+\begin{tutnarrative}
+Adiabatic nitrobenzene hydrogenation beds: H2:NB 120 and 200 with the pellet factor, and H2:NB 120 at eta = 1 (comparison). See the case header.
+
+\end{tutnarrative}
+\tutreadme{Adiabatic pfr with Ergun on the Amon/Klemm law of anilineRate01\_amon\_klemm, the rate multiplied by the first-order sphere effectiveness factor written in its definitions (constant/reactions): eta = (1/phi)(coth 3 phi - 1/(3 phi)), phi = (R\_p/3) sqrt(k\_v/D\_eff), k\_v at the LOCAL T and p[H2], D\_eff = 5.612606e-06 m2/s x (T/573.15)\textasciicircum{}1.75 -- the value of tutorials/props/kinetics/anilinePellet01\_effectiveness (inlet\_tau3), which names the pellet choices (porosity 0.45, tortuosity 3, particle density 1300 kg/m3: declared, not in the papers; uniform Pd assumed).}
+\tutreadme{Feed 10 kmol/h nitrobenzene, 300 C, 300 kPa, H2:NB 120 and 200 (the third unit is the 120 bed at eta = 1). Bed 1.5 m diameter, 5 mm particles, voidage 0.4, bulk density 780 kg/m3 (declared); volumes sized for X >= 99.99 \%.}
+\tutreadme{WHSV of bed120: 1231 kg NB/h / 1404 kg = 0.88 kg/kg/h. The pellet costs a factor 6.0 in catalyst at 120 (1404 against 234 kg; the factor is 1/eta\_effective, eta 0.18 at the inlet). eta at the bed inlet: rate\_in 0.05415 (pellet) / 0.29468 (eta = 1) kmol/kg/h = 0.1837 = the bench's closed form 0.18374 at the same state (one number, one home). Both outlets stay below Ullmann's 460 C ceiling (427 C at 120, 378 C at 200).}
+\tutreadme{DeltaH\_r(298 K, ideal gas) = 2(-241.826) + 87.1 - 67.5 = -464.05 kJ/mol (dHf\_298 of water, aniline, nitrobenzene records). Per 10 kmol/h: 4.64e6 kJ/h = 1289 kW. The unit's Q = 0 (second-route gap 2.5e-7 kW), so dT = 1289 kW / (sum F cp) = 127.1 K for 1210 kmol/h: the implied mean cp is 30.2 J/mol/K, in line with hydrogen-rich gas (H2 29-30).}
+\tutreadme{$\ast$ [pellet] ... NO pellet is resolved ... eta = 1: the engine applies no effectiveness factor of its own (PFR.cpp:1069-1073); the correction is the formula's, in definitions. Left standing deliberately. $\ast$ T 698.0 K is above the law's 548-698 K window (outlet 700.27 K, 2 K above): extrapolated and ANNOUNCED. 300 kPa is also outside the fitted pressures. $\ast$ eta is a LOWER estimate (uniform Pd); with Knudsen diffusion in a 100 nm pore the bench gives 0.113 instead of 0.184, which would make the bed larger by about 60 \%. The pellet is isothermal (Prater check in the bench case's README) and hydrogen's gradient is neglected.}
+\tutreadme{Closures (every run): mass 100.000 \%, worst element 0.0000 \%, energy verified by a second route in all three units.}
+\begin{tutgolden}
+\goldrow{stream}{feed120}{F}{0.336111111111}
+\goldrow{stream}{feed120}{T}{573.15}
+\goldrow{stream}{feed120\_eta1}{F}{0.336111111111}
+\goldrow{stream}{feed120\_eta1}{T}{573.15}
+\goldrow{stream}{feed200}{F}{0.558333333333}
+\goldrow{stream}{feed200}{T}{573.15}
+\goldrow{stream}{out120}{F}{0.333333475853}
+\goldrow{stream}{out120}{T}{700.27321827}
+\goldrow{stream}{out120\_eta1}{F}{0.333333459642}
+\goldrow{stream}{out120\_eta1}{T}{700.273961172}
+\goldrow{stream}{out200}{F}{0.555555807914}
+\goldrow{stream}{out200}{T}{651.105979845}
+\goldrow{kpi}{bed120}{A\_bed\_m2}{1.76714586764}
+\goldrow{kpi}{bed120}{D\_bed\_declared\_m}{1.5}
+\goldmore{110}
+\end{tutgolden}
+
+\clearpage
 \tutentry{chlorophenol01\_chlorination}{tutorials/steady/reactors/chlorophenol01\_chlorination}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
