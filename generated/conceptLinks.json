@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 62,
-  "linkCount": 448,
+  "linkCount": 446,
   "chapterCount": 114,
   "concepts": [
     {
@@ -189,10 +189,6 @@
           "marks": 1
         },
         {
-          "tool": "local-composition",
-          "marks": 1
-        },
-        {
           "tool": "pcsaft-theory",
           "marks": 1
         },
@@ -317,10 +313,6 @@
         },
         {
           "tool": "four-ways-mixture",
-          "marks": 1
-        },
-        {
-          "tool": "local-composition",
           "marks": 1
         },
         {
@@ -2741,7 +2733,7 @@
       "marks": [
         {
           "concept": "equation-of-state",
-          "in": "Equation of state"
+          "in": "Gas model of the piston"
         }
       ]
     },
@@ -3020,14 +3012,6 @@
       "marks": [
         {
           "concept": "activity-coefficient",
-          "in": "Activity coefficient and excess Gibbs energy"
-        },
-        {
-          "concept": "fugacity",
-          "in": "Activity coefficient and excess Gibbs energy"
-        },
-        {
-          "concept": "raoult-law",
           "in": "Activity coefficient and excess Gibbs energy"
         },
         {

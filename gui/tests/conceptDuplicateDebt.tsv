@@ -1,13 +1,12 @@
 # C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
 # tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
-# D1 (6)
+# D1 (5)
 mccabe	azeotropes	azeotrope	D1	debt	no	case 23 (F3): retitled "Azeotrope on the x-y diagram", with its alias
 psychro	dew-point	dew-point	D1	debt	no	case 24 (F2): retitled "Dew point of humid air"
 kremser	operating-line	operating-line	D1	debt	no	case 25 (F3): retitled "Operating line of the absorber"
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
 gas-line	friction-factor	friction-factor	D1	debt	no	case 7 (F2): retitled "Friction factor along a gas line"
-thermo-experiments	limits/equation-of-state	equation-of-state	D1	debt	no	case 26 (F1b): the limit gets a title that says what it limits
 # D2 (13)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked

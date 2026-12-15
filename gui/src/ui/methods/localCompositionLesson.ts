@@ -58,12 +58,7 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient and excess Gibbs energy",
-    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) in a liquid is the ratio of its {@fugacity|fugacity} "
-      + "to the fugacity of an ideal solution of the same composition, \\(f_i = x_i\\,\\gamma_i\\,f_i^\\circ\\), "
-      + "with \\(f_i^\\circ\\) the fugacity of the pure liquid at the same temperature and pressure (the engine's "
-      + "standard state pureLiquid).  It is dimensionless and tends to 1 as \\(x_i \\to 1\\).  At low pressure, "
-      + "with an ideal-gas vapour, equilibrium reads \\(y_i P = x_i\\,\\gamma_i\\,P_i^{sat}\\) (modified {@raoult-law|Raoult's "
-      + "law}).  The activity coefficients of a mixture are the partial molar properties of one function, the "
+    body: "The {@activity-coefficient|activity coefficients} of a mixture are the partial molar properties of one function, the "
       + "molar excess Gibbs energy \\(g^E\\) (J/mol): a model of the liquid is an expression for "
       + "\\(g^E(T, x)\\), and its \\(\\gamma_i\\) follow by differentiation, which makes them satisfy the "
       + "Gibbs-Duhem equation \\(\\sum_i x_i\\,d\\ln\\gamma_i = 0\\) at constant temperature and pressure.  In "
@@ -72,17 +67,6 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "the property gamma_<component> of its property operations; each curve of the figure is one "
       + "propertyScan1D operation over 21 liquid compositions at the temperature set.  The temperature control "
       + "re-runs the engine; the composition control selects a row of the run in hand.",
-    formula: String.raw`\frac{g^E}{RT} = \sum_i x_i \ln\gamma_i \qquad \ln\gamma_i = \left[\frac{\partial\,(n\,g^E/RT)}{\partial n_i}\right]_{T,P,n_j}`,
-    where: [
-      { sym: "g^E", means: "molar excess Gibbs energy of the liquid", unit: "J/mol" },
-      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
-      { sym: "T", means: "temperature", unit: "K" },
-      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
-      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
-      { sym: "n", means: "total amount of liquid", unit: "mol" },
-      { sym: "n_i", means: "amount of component i; the derivative holds the other amounts n_j", unit: "mol" },
-      { sym: "P", means: "pressure", unit: "Pa" },
-    ],
   },
   {
     n: 2,
@@ -103,6 +87,9 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "energy of a neighbourhood is a sum of pair contributions.",
     formula: String.raw`\frac{x_{ji}}{x_{ii}} = \frac{x_j}{x_i}\,\exp\!\left(-\frac{g_{ji}-g_{ii}}{RT}\right)`,
     where: [
+      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
+      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
+      { sym: "T", means: "temperature", unit: "K" },
       { sym: "x_{ji}", means: "local mole fraction of j around a central molecule i", unit: "mol/mol" },
       { sym: "x_{ii}", means: "local mole fraction of i around a central molecule i", unit: "mol/mol" },
       { sym: "x_j", means: "bulk mole fraction of j", unit: "mol/mol" },
@@ -129,6 +116,8 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "nothing in the number.",
     formula: String.raw`\Lambda_{ij} = \frac{V_j}{V_i}\,\exp\!\left(-\frac{A_{ij}}{RT}\right) \qquad \ln\gamma_i = 1 - \ln\sum_j x_j\Lambda_{ij} - \sum_k \frac{x_k\Lambda_{ki}}{\sum_j x_j\Lambda_{kj}}`,
     where: [
+      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\Lambda_{ij}", means: "Wilson coefficient of the ordered pair i, j; 1 for i = j" },
       { sym: "V_i", means: "molar volume of pure liquid i at 25 °C (the record's Vliq)", unit: "m³/mol" },
       { sym: "V_j", means: "molar volume of pure liquid j at 25 °C", unit: "m³/mol" },
@@ -165,6 +154,8 @@ export const LC_STEPS: readonly LessonStep[] = [
         eq: String.raw`\ln\gamma_1 = x_2^{2}\left[\tau_{21}\left(\frac{G_{21}}{x_1 + x_2 G_{21}}\right)^{2} + \frac{\tau_{12}\,G_{12}}{(x_2 + x_1 G_{12})^{2}}\right]` },
     ],
     where: [
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\tau_{ij}", means: "dimensionless interaction energy of the ordered pair i, j; 0 for i = j" },
       { sym: "a_{ij}", means: "temperature-independent part of the interaction energy" },
       { sym: "b_{ij}", means: "energy difference of the pair divided by R", unit: "K" },
@@ -218,6 +209,9 @@ export const LC_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\ln\gamma_i = \ln\gamma_i^C + \ln\gamma_i^R \qquad \tau_{ij} = \exp\!\left(-\frac{a_{ij} + b_{ij}T + c_{ij}T^2}{T}\right)`,
     where: [
+      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\phi_i", means: "segment (volume) fraction of component i" },
       { sym: "r_i", means: "volume parameter of molecule i" },
       { sym: "r_j", means: "volume parameter of molecule j" },
@@ -257,6 +251,8 @@ export const LC_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\frac{\partial^2 (g^M/RT)}{\partial x_1^2} > 0 \quad \text{one liquid phase is stable at } x_1`,
     where: [
+      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
+      { sym: "T", means: "temperature", unit: "K" },
       { sym: "g^M", means: "molar Gibbs energy of mixing of the liquid", unit: "J/mol" },
       { sym: "x_1", means: "mole fraction of component 1 in the liquid", unit: "mol/mol" },
       { sym: "x_2", means: "mole fraction of component 2 in the liquid", unit: "mol/mol" },
