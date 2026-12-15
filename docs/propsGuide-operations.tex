@@ -910,6 +910,24 @@ The conjugate-phase curve of a ternary liquid-liquid system at one (T, P): the f
 \file{tutorials/props/compare/lle01\_acetic\_mibk\_perry}
 \end{tutoriallink}
 
+\paragraph{\code{loadedSolvent}}\label{op:loadedSolvent}
+A CO2-loaded amine solution on the package's own reactive surface: the equilibrium CO2 partial pressure over a liquid of given temperature and loading (the incipient pressure of the fully speciated liquid, a property of the liquid alone) and the differential heat of absorption (central difference of the package's liquid enthalpy minus the ideal-gas CO2 enthalpy), each beside the measurement the case carries. Nothing is fitted. Diagnostics: <name>\_p\_kPa, \_ratio, \_dlnp, \_q\_kJmol, \_qdev\_kJmol, AADlnp\_<group>, n\_<group>, meanLnRatio\_<group>.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{heatPoints} & Heat-of-absorption points \\
+\code{output}\textbf{*} & CSV output \\
+\code{pPoints} & Partial-pressure points \\
+\code{pressure} & Probe pressure [Pa] \\
+\code{solvent}\textbf{*} & Solvent \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea01\_austgen1989}
+\end{tutoriallink}
+
 \paragraph{\code{membraneShortlist}}\label{op:membraneShortlist}
 FROM A FUNCTIONAL CLASS TO THE COMMERCIAL ELEMENTS THAT DO IT. Hard filters on each registered module record (membrane of the class's type, a spiral element, ONE rated test of the solute, its rated rejection inside the class band, declared P\_max / T\_max / pH limits at the student's feed), then each survivor is re-rated on the module itself at the STUDENT'S conditions (its water permeance and intrinsic rejection derived from its own rated test; the feed flow found so ONE element delivers the asked recovery), and the feed-flow and pressure-drop limits filter again. Every criterion is published side by side per module -- permeate flow, observed rejection, permeate concentration, flux, P/flux, hydraulic energy per m3, feed flow, pressure drop, margins -- in ALPHABETICAL order of the module name. There is no score, no weight and no rank, and a record's \code{partner} / \code{dataVerifiedBy} is never read. Diagnostics: n\_candidates, n\_pass, n\_excluded and, per re-rated module, <module>\_\_<criterion> (hyphens in the name become underscores). Also writes the CSV of \code{output.file}. One solute, one element, a constant intrinsic rejection fixed at the sheet's one test. Witness shortlist01\_class\_to\_modules (gate check\_membrane\_shortlist).
 
