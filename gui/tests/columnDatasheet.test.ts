@@ -727,6 +727,18 @@ describe("the printable page", () => {
       .toMatch(/Diameter chosen by[\s\S]{0,200}the pass RATED the trays/);
   });
 
+  it("a valve tray without aerationFactor says NOT COMPUTED, never a zero count or the K2 reason (C737 S2b)", () => {
+    const { downcomerBackup_max_mm: _a, downcomerFloodStages: _b, dP_column_kPa: _c, weepingStages: _d, ...rest } = RATED_KPIS as any;
+    const html = columnDatasheetHtml(RATED_UNIT, { ...rest, trayTypeValve: 1, valvesClosedStages: 3,
+      valvesFullyOpenStages: 5, U_CBP_min: 5.1, floodApproach_mean: 0.62 }, FILES);
+    expect(html).toMatch(/Downcomer-flooded trays[\s\S]{0,120}not computed: declare/);
+    expect(html).toMatch(/Column ΔP[\s\S]{0,120}not computed: declare/);
+    expect(html).toMatch(/Weeping trays[\s\S]{0,120}no valve weep correlation/);
+    expect(html).not.toMatch(/Downcomer-flooded trays[\s\S]{0,60}>0</);
+    expect(html).toContain("below the closed balance point");
+    expect(html).not.toContain("declares no K2");
+  });
+
   it("shows the sizer's assumptions as assumptions", () => {
     const html = columnDatasheetHtml(UNIT, KPIS, FILES);
     expect(html).toContain("disengagementHeight, sumpHeight");
