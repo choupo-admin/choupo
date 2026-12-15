@@ -183,6 +183,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Flash, phase split (VLE, LLE, bubble/dew point)
 - Specified flash (PH, PS, TV/F, PV/F; isentropic expansion, throttling, wet ...)
 - Distillation (column, MESH, shortcut, Fenske-Underwood-Gilliland)
+- Tray hydraulics of a column, sieve or moving valve (flood ...)
 - Which column stages carry two liquids (stage liquid splitting, outer ...)
 - Reflux returned to a lower stage, reflux distributed over stages ...
 - Subcooled reflux inside the rigorous column (reflux colder than its ...)
