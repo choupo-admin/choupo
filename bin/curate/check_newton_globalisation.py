@@ -267,7 +267,7 @@ def main() -> int:
          and "extents solve failed at" in cstr,
          "3b: the CSTR root scan no longer treats an unconverged extents "
          "solve as NaN, or no longer announces the failed-point count")
-    need("g", re.search(r"bubbleTWithItsVapour\(thermo, yD, P, Ts\[0\], "
+    need("g", re.search(r"bubbleTWithItsVapour\(thermo, yD, Ptop, Ts\[0\], "
                         r"1\.0e-12,\s*&refluxOk\)", col) is not None
          and re.search(r"if \(!refluxOk\)\s*throw InfeasibleTrial", col),
          "3c: the full-MESH reflux bubble point's verdict is dropped again")
