@@ -4178,7 +4178,7 @@ int Flowsheet::solve(const DictPtr& dict,
                 //  reported below by name.
                 if (trialFailures > trialFailureBudget)
                     throw InfeasibleTrial("recycle trial-failure budget spent");
-                try { sweep(/*quiet=*/true); }
+                try { if (unitSequence::state().fdActive) { unitSequence::ProbeScope probeScope(xin); sweep(/*quiet=*/true); } else sweep(/*quiet=*/true); }   // C568
                 catch (const InfeasibleTrial& e)
                 { ++trialFailures; lastTrialCause = e.what(); throw; }
                 catch (const std::exception& e)
@@ -4198,7 +4198,7 @@ int Flowsheet::solve(const DictPtr& dict,
             };
             solver::NDOptions ndo;
             ndo.tolerance = tearTol;
-            ndo.maxIter   = maxOuter;
+            ndo.maxIter   = maxOuter; ndo.onJacobianBegin = [&](const sVector& x) { unitSequence::fdBegin(x); }; ndo.onJacobianEnd = []() { unitSequence::fdEnd(); };   // C568
             //  THE TEAR NEWTON TAKES THE ARMIJO CONTRACT (C245 slice 2): the
             //  residual's own scale is typX, flows and P are boxed at >= 0
             //  (P at a positive floor when it was seeded positive), T at a
@@ -4532,7 +4532,7 @@ int Flowsheet::solve(const DictPtr& dict,
                         const scalar h = 1.0e-6 * std::max(std::abs(xin[j]), scale[j]);
                         sVector xp = xin, xm = xin;
                         xp[j] += h; xm[j] = std::max(xin[j] - h, 0.0);
-                        const sVector rp = residual(xp), rm = residual(xm);
+                        unitSequence::fdBegin(xin); const sVector rp = residual(xp), rm = residual(xm); unitSequence::fdEnd();   // C568
                         for (std::size_t i = 0; i < nx; ++i)
                             J[i][j] = (rp[i] - rm[i]) / (xp[j] - xm[j]);
                     }
