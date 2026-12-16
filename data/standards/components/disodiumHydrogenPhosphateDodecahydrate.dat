@@ -23,6 +23,8 @@
 \*---------------------------------------------------------------------------*/
 name disodiumHydrogenPhosphateDodecahydrate;
 formula "Na2HPO4:12H2O";
+MW          358.14;    // 2(22.990) + 1.008 + 30.974 + 4(15.999) + 12(18.015) = 358.138 g/mol, from the formula
+role        nonvolatile;   // a salt hydrate: no vapour pressure, loads alone like NaCl.dat
 
 solidPhases
 {
