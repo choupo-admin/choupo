@@ -132,7 +132,7 @@ int main()
         css::Split sd; sd.xI = {0.89, 0.11}; sd.xII = {0.11, 0.89}; sd.beta = 0.45;
         const auto o = css::implicitStageStep(reg, sp, 350.0, &sd);
         check(o.converged, "split stage step converged", o.residual);
-        const sVector KI = reg.K(o.T, o.s.xI), KII = reg.K(o.T, o.s.xII);
+        const sVector KI = reg.K(sp.stage, o.T, o.s.xI), KII = reg.K(sp.stage, o.T, o.s.xII);
         double sI = 0.0, sII = 0.0;
         for (int i = 0; i < 2; ++i) { sI += KI[i] * o.s.xI[i]; sII += KII[i] * o.s.xII[i]; }
         check(std::abs(sI - 1.0) < 1e-10 && std::abs(sII - 1.0) < 1e-10,
