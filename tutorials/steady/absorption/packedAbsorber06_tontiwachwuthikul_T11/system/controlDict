@@ -1,0 +1,11 @@
+application   choupoSolve;
+description   "CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T11: a COMPARISON row, not an anchor (C715 E2)";
+
+verbosity     2;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    profiles       { }
+}

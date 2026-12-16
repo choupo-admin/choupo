@@ -60,15 +60,15 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "Bode diagram.  The engine realises the experiment directly: its `sinusoidal` signal "
       + "writes the drive onto a manipulated variable (src/control/signal/Signals.H:124), the "
       + "dynamic driver integrates the plant, and the `frequencyResponse {}` block fits the "
-      + "outlet after a discard window (src/dynamicDriver/DynamicDriver.cpp:2108-2155).  One run "
+      + "outlet after a discard window (src/dynamicDriver/DynamicDriver.cpp:2110-2157).  One run "
       + "is one point of the diagram.  The fit is the linear least-squares problem "
       + "\\(y\\approx a+b\\sin\\omega t+c\\cos\\omega t\\) over the fit window, solved in closed "
       + "form from its 3 x 3 normal equations; the amplitude is the hypotenuse of \\(b\\) and "
-      + "\\(c\\) (src/dynamicDriver/DynamicDriver.cpp:2131), the phase is "
-      + "\\(\\operatorname{atan2}(c,b)\\) (src/dynamicDriver/DynamicDriver.cpp:2133), published "
-      + "as the lag of the outlet behind the drive (src/dynamicDriver/DynamicDriver.cpp:2145), "
+      + "\\(c\\) (src/dynamicDriver/DynamicDriver.cpp:2133), the phase is "
+      + "\\(\\operatorname{atan2}(c,b)\\) (src/dynamicDriver/DynamicDriver.cpp:2135), published "
+      + "as the lag of the outlet behind the drive (src/dynamicDriver/DynamicDriver.cpp:2147), "
       + "and the share of the outlet's variance that a single sinusoid leaves unexplained is "
-      + "published as `fit_residual_rel` (src/dynamicDriver/DynamicDriver.cpp:2150).  The "
+      + "published as `fit_residual_rel` (src/dynamicDriver/DynamicDriver.cpp:2152).  The "
       + "engine's own description of this output is \"one point of a Bode plot\" "
       + "(src/control/signal/Signal.H:42).",
     derivation: [
@@ -340,7 +340,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
     title: "Frequency-domain computation in the engine",
     body: "Search across src/ on 2026-09-12: the engine's frequency-domain content is a time "
       + "integrator and the `frequencyResponse {}` experiment, which measures one point of a "
-      + "Bode diagram per run (src/dynamicDriver/DynamicDriver.cpp:2108-2155).  The measured "
+      + "Bode diagram per run (src/dynamicDriver/DynamicDriver.cpp:2110-2157).  The measured "
       + "points of this chapter are that experiment, swept.  Transfer functions, Nyquist "
       + "plots, the gain margin and the phase margin are evaluated only by this chapter's "
       + "TypeScript: the constructed curve, the elements and both margins are classical "
@@ -368,7 +368,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
     id: "measured-bias",
     title: "Phase bias of the measurement",
     body: "The engine applies the sine drive as a zero-order hold: it is evaluated at the "
-      + "start of each step and held across it (src/dynamicDriver/DynamicDriver.cpp:1855-1857).  "
+      + "start of each step and held across it (src/dynamicDriver/DynamicDriver.cpp:1857-1859).  "
       + "A held sinusoid trails the continuous one by half a step, so the response read by the "
       + "fit carries a lag of \\(\\omega\\Delta t/2\\) radians.  Here \\(\\Delta t\\) is the drive "
       + "period divided by 1000, so that the bias is \\(\\pi/1000\\) = 3.1416e-3 rad = 0.18 "

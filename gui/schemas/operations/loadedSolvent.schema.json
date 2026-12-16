@@ -144,6 +144,65 @@
       "required": [
         "file"
       ]
+    },
+    "speciesPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Point name"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group (AAD is per group)"
+          },
+          "T": {
+            "type": "number",
+            "title": "Temperature",
+            "unit": "K",
+            "exclusiveMinimum": 0
+          },
+          "loading": {
+            "type": "number",
+            "title": "Loading (mol gas / mol absorbent)",
+            "unit": "-",
+            "minimum": 0
+          },
+          "xMEAtotal": {
+            "type": "number",
+            "title": "Measured mole fraction, MEA + MEAH+ lump",
+            "unit": "-",
+            "minimum": 0
+          },
+          "xMEACOO": {
+            "type": "number",
+            "title": "Measured mole fraction, carbamate",
+            "unit": "-",
+            "minimum": 0
+          },
+          "xHCO3total": {
+            "type": "number",
+            "title": "Measured mole fraction, HCO3- + CO3-- lump",
+            "unit": "-",
+            "minimum": 0
+          },
+          "xCO2": {
+            "type": "number",
+            "title": "Measured mole fraction, dissolved CO2",
+            "unit": "-",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "T",
+          "loading"
+        ]
+      },
+      "title": "Speciation points",
+      "description": "Measured mole fractions of the speciated liquid (NMR lumps) against the model's, per loading and temperature."
     }
   },
   "required": [

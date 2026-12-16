@@ -266,6 +266,20 @@ public:
         return kpis_;
     }
 
+    //  THE HEADLINE (C736 S1a): the phase split the run published (the vapour
+    //  share, or the second liquid's share of an LL split) and the temperature.
+    std::vector<HeadlinePointer> headline() const override
+    {
+        std::vector<HeadlinePointer> out;
+        if (kpis_.count("V_over_F"))
+            out.push_back(HeadlinePointer::ofKpi("V_over_F", "vapour fraction of the feed"));
+        else if (kpis_.count("betaFraction"))
+            out.push_back(HeadlinePointer::ofKpi("betaFraction", "second-liquid fraction of the feed"));
+        if (kpis_.count("T"))
+            out.push_back(HeadlinePointer::ofKpi("T", "flash temperature"));
+        return out;
+    }
+
     // Lower-level call for use without a controlDict (e.g. unit tests).
     static FlashSolution solveCore(const FlashInput& in,
                                    const ThermoPackage& thermo,

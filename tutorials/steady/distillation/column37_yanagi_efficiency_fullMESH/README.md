@@ -25,10 +25,10 @@ moving.  Pass 1 starts at E = 1.  The efficiency is not stored: a restart from
 |---|---|
 | passes of the full MESH | 8 |
 | contraction rho per pass | 0.07 to 0.10 |
-| fixed-point residual max abs(f(u) - E) | 9.13e-9 |
-| E_MV, top tray (stage 1) | 0.741 |
-| E_MV, bottom tray (stage 10) | 0.976 |
-| E_MV mean | 0.846 |
+| fixed-point residual max abs(f(u) - E) | 6.80e-9 |
+| E_MV, top tray (stage 1) | 0.707 |
+| E_MV, bottom tray (stage 10) | 0.910 |
+| E_MV mean | 0.798 |
 | whole run | 0.04 s |
 | negative-trace vapour trays | 0 |
 
@@ -44,7 +44,7 @@ the liquid load jumps at the feed stage.
 * Jacobian: `CHOUPO_MURPHREE_AUDIT=1` on this non-uniform map: chain rule
   against dense finite differences, worst row 2.9e-9 (relative to the row's
   largest entry).
-* Reflux trend, at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch
+* Reflux trend (scratch runs recorded BEFORE C735, the weir-length liquid term; the shape holds, the digits are about 0.03-0.07 lower now), at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch
   runs): E_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100,
   200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821;
   6 passes for R >= 10.  Raising R at the SAME D = 12.5 raises the vapour

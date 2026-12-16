@@ -36,6 +36,7 @@ License
 #include "core/Formula.H"
 #include "core/Advisory.H"
 #include "core/RegistryRefusal.H"
+#include "unitOperations/distillation/ColumnReactionRate.H"
 #include "unitOperations/flash/StreamEquilibrium.H"   // the ONE resolve-and-price home
 #include "unitOperations/flash/IncipientPhase.H"      // the ONE incipient-vapour iteration
 #include "thermo/equationOfState/EquationOfState.H"  // isIdeal(): does phi depend on y?
@@ -848,7 +849,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const DictPtr& od = spec.operDict;
         const std::string who = "DistillationColumn '" + dict->name() + "' (fullMESH, computed tray efficiency): ";
         const bool hasHydE = od->found("hydraulics");
-        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"), true);
+        if (hasHydE) effGeo = TrayHydraulics::readGeometry(od->subDict("hydraulics"));
         const scalar A_TE = (effGeo.diameter > 0.0) ? 0.25 * constant::pi * effGeo.diameter * effGeo.diameter : 0.0;
         effSpec = columnTrayEfficiency::readSpec(od, thermo, dict->name(), thermo.n(), hasHydE, effGeo, A_TE, true);
         auto refuseE = [&](bool c, const std::string& what)
@@ -1167,12 +1168,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool& kinetic = rxs.kinetic;
     const bool& adsorption = rxs.adsorption;
     const bool& kineticExpr = rxs.kineticExpr;
-    const std::unique_ptr<ReactionRate>& exprLaw = rxs.exprLaw;
-    const scalar& kfA = rxs.kfA;  const scalar& kfEa = rxs.kfEa;
-    const scalar& krA = rxs.krA;  const scalar& krEa = rxs.krEa;
     const scalar& mCatPerStage = rxs.mCatPerStage;
-    const sVector& Kads = rxs.Kads;
-    const sVector& order = rxs.order;
     const bool& reactive = rxs.reactive;
     //  ln K_a(T): THE ONE HOME of the equilibrium constant, whatever form the
     //  case declared.  `Ka298`/`dHrxn`/`Ka` keep their arithmetic exactly (the
@@ -1366,35 +1362,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  patched apart again.  For a > 0 and a mass-action order (order = |nu|)
     //  the arithmetic is unchanged.
     auto rateAt = [&](const sVector& xj, scalar Tj, const sVector& gam) -> scalar {
-        if (kineticExpr)
-        {
-            //  The law WRITTEN in the case (C233): T, P, x[i] and the activities
-            //  a[i] = gamma_i x_i the package prices at this stage.  Returns
-            //  kmol/(kg s), numerically mol/(g s) -- the unit the extent below
-            //  multiplies by the catalyst mass in grams.  A non-finite value
-            //  (a_MeOH -> 0) throws from the law; the trial wrapper turns it
-            //  into an infeasible trial, never a floor.
-            sVector act(n, 0.0);
-            for (std::size_t i = 0; i < n; ++i) act[i] = gam[i] * xj[i];
-            RateState st;
-            st.T = Tj; st.P = P; st.x = &xj; st.act = &act;
-            return exprLaw->netRate(thermo, st);
-        }
-        const scalar Rg = 8.314462;
-        const scalar kf = kfA * std::exp(-kfEa / (Rg * Tj));
-        const scalar kr = krA * std::exp(-krEa / (Rg * Tj));
-        scalar af = 1.0, ar = 1.0, sumA = 0.0;
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            scalar a = std::max(gam[i] * xj[i], 0.0);
-            if (adsorption) a = Kads[i] * a / thermo.comp(i).MW();   // a'_i
-            sumA += a;
-            if (order[i] != 0.0) af *= std::pow(a, order[i]);
-            if (nu[i]    >  0.0) ar *= std::pow(a, nu[i]);
-        }
-        scalar r = kf * af - kr * ar;
-        if (adsorption) r /= std::max(sumA * sumA, 1.0e-300);
-        return r;
+        return columnReaction::rate(rxs, thermo, xj, Tj, P, gam);
     };
 
     // Pack/unpack u = [x_{0,0..n-2}, T_0, x_{1,...}, T_1,...].
@@ -4350,6 +4318,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         cols["F_active"].assign(N, 0.0);
         cols["sigma_efficiency"].assign(N, 0.0);
         if (effSpec.pseudoBinary) cols["m_pseudoBinary"].assign(N, 0.0);
+        //  C734 S6 / C737: the DRY point quantities (they do not depend on pooling, eddy diffusion or
+        //  entrainment) and N_tG under BOTH readings of the AIChE liquid term 104.6 q/l: per WEIR
+        //  LENGTH (the engine since C735, TrayEfficiency.cpp pointAIChE; Perry 13-77, Klemola & Ilme
+        //  p. 4581) and per flow PATH Z (Treybal 6.61 as printed).  AIChE only; the per-path columns
+        //  are a printed comparison, never read back by the solve.
+        const bool aicheDry = effSpec.model == TrayEfficiency::Model::AIChE;
+        if (aicheDry)
+        {
+            cols["N_tG"].assign(N, 0.0);  cols["N_tL"].assign(N, 0.0);  cols["N_tOG"].assign(N, 0.0);
+            cols["N_tG_perPath"].assign(N, 0.0);  cols["N_tOG_perPath"].assign(N, 0.0);
+            cols["E_OG_perPath"].assign(N, 0.0);
+        }
+        scalar sNG = 0.0, sNL = 0.0, sNOG = 0.0, sEOG = 0.0, sNGp = 0.0, sNOGp = 0.0, sEOGp = 0.0;
         scalar sum = 0.0, lo = 1.0e300, hi = -1.0e300;
         for (std::size_t j = jTopE; j + 1 < N; ++j)
         {
@@ -4359,12 +4340,34 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             cols["F_active"][j] = effRes[j].Fa;
             cols["sigma_efficiency"][j] = effSigma[j];
             if (effSpec.pseudoBinary) cols["m_pseudoBinary"][j] = effRes[j].m;
+            if (aicheDry)
+            {
+                const auto& r = effRes[j];  const auto& g = effSpec.tg;
+                const scalar qPass = r.hL * g.flowWidth * g.flowPath / r.thetaL;   // liquid rate of one pass
+                const scalar lead = 0.776 + 4.57 * g.weirHeight - 0.238 * r.Fa;
+                const scalar sqrtSc = (lead + 104.6 * qPass / g.weirLength) / r.NG;   // engine reading: q / weir length
+                const scalar NGp = (lead + 104.6 * qPass / g.flowPath) / sqrtSc;      // Treybal 6.61 as printed: q / Z
+                const scalar lambdaNL = 1.0 / r.NOG - 1.0 / r.NG;            // lambda / N_tL
+                const scalar NOGp = 1.0 / (1.0 / NGp + lambdaNL);
+                cols["N_tG"][j] = r.NG;  cols["N_tL"][j] = r.NL;  cols["N_tOG"][j] = r.NOG;
+                cols["N_tG_perPath"][j] = NGp;  cols["N_tOG_perPath"][j] = NOGp;
+                cols["E_OG_perPath"][j] = 1.0 - std::exp(-NOGp);
+                sNG += r.NG;  sNL += r.NL;  sNOG += r.NOG;  sEOG += r.EOG;
+                sNGp += NGp;  sNOGp += NOGp;  sEOGp += 1.0 - std::exp(-NOGp);
+            }
             sum += EmvStage[j];  lo = std::min(lo, EmvStage[j]);  hi = std::max(hi, EmvStage[j]);
         }
         const scalar nt = static_cast<scalar>(N - 1 - jTopE);
         kpis_["E_MV_mean"] = sum / nt;
         kpis_["E_MV_min"]  = lo;
         kpis_["E_MV_max"]  = hi;
+        if (aicheDry)
+        {
+            kpis_["N_tG_mean"] = sNG / nt;   kpis_["N_tL_mean"] = sNL / nt;
+            kpis_["N_tOG_mean"] = sNOG / nt; kpis_["E_OG_mean"] = sEOG / nt;
+            kpis_["N_tG_perPath_mean"] = sNGp / nt;  kpis_["N_tOG_perPath_mean"] = sNOGp / nt;
+            kpis_["E_OG_perPath_mean"] = sEOGp / nt;
+        }
         kpis_["efficiencyPasses"] = static_cast<scalar>(effSettle.passes);
         kpis_["efficiencyContraction"] = effSettle.ratio;
         kpis_["efficiencyFixedPointResidual"] = effSettle.dE;
@@ -4381,6 +4384,20 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << std::setprecision(3) << std::setw(10) << effRes[j].Pe
                   << std::setw(11) << effRes[j].Fa << "\n";
             o << effSpec.note;
+            if (aicheDry)
+            {
+                o << "\n  Dry point quantities (no pooling, eddy diffusion or entrainment), AIChE; N_tG twice: per WEIR LENGTH"
+                     " (the engine, q/l_w, Perry 13-77, Klemola p. 4581) and per flow PATH (Treybal 6.61 as printed, q/Z):\n"
+                     "    stage      N_tG   N_tG/path      N_tL     N_tOG  N_tOG/path\n";
+                for (std::size_t j = jTopE; j + 1 < N; ++j)
+                    o << "    " << std::setw(4) << j + 1 << std::fixed << std::setprecision(4)
+                      << std::setw(10) << cols["N_tG"][j] << std::setw(13) << cols["N_tG_perPath"][j]
+                      << std::setw(10) << cols["N_tL"][j] << std::setw(10) << cols["N_tOG"][j]
+                      << std::setw(13) << cols["N_tOG_perPath"][j] << "\n";
+                o << "    mean" << std::setw(10) << sNG / nt << std::setw(13) << sNGp / nt << std::setw(10) << sNL / nt
+                  << std::setw(10) << sNOG / nt << std::setw(13) << sNOGp / nt << "   E_OG mean " << sEOG / nt
+                  << " (per weir length), " << sEOGp / nt << " (per path)\n";
+            }
             if (effSpec.pseudoBinary)
             {
                 o << "\n  Pseudo-binary of the keys " << thermo.comp(effSpec.lk).name() << " / "

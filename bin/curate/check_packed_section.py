@@ -52,6 +52,12 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
   (8) UNITS IDENTITY (C715 E1b): `interface speciatedBulk` against `molecularHenry` on one duty at a
       free fraction >= 0.98: N_OG within 3 %.  Names the mol/kmol slip in the speciated liquid film.
 
+  (9) THE HIGH-FLUX FILM (C715 E4b): test/high_flux_film.cpp on HighFluxFilm.H alone: Xi's
+      low-flux series to round-off, the stagnant-carrier bootstrap (Taylor & Kooijman eq 3.82) at
+      Phi 2.64 to 1e-15, the frozen factor = 1/(1-y)_logmean and = the linearised drift at dy 1e-8,
+      Ackermann's q_s against Treybal's Illustration 3.7 (875 W/m2, 3 printed digits).  Names a
+      Xi with the sign of Phi flipped (Treybal's toward-the-interface convention): arm D fails.
+
 NOT CHECKED: the kernel's use inside a unit (S2b, S3b), the film coefficients, any measurement.
 
 SABOTAGES (arm 8, 2026-12-15, InterfaceModel.cpp: the 1e-3 removed, restored): N_OG 12.925 vs 10.746, 20.3 % apart, FAILS.
@@ -230,6 +236,27 @@ def interface_identity_arm(failures, notes):
                  f"{a['nog']:.3f} vs {b['nog']:.3f} ({100 * d:.2f} %)")
 
 
+def high_flux_arm(failures, notes):
+    cxx = shutil.which("g++") or shutil.which("clang++")
+    if not cxx:
+        failures.append("(9) no C++ compiler to build test/high_flux_film.cpp")
+        return
+    with tempfile.TemporaryDirectory(prefix="high_flux_") as td:
+        exe = Path(td) / "high_flux_film"
+        r = subprocess.run([cxx, "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic",
+                            "-I", str(REPO / "src"), str(REPO / "test/high_flux_film.cpp"),
+                            "-o", str(exe)], capture_output=True, text=True, timeout=300)
+        if r.returncode != 0 or r.stderr.strip():
+            failures.append("(9) high_flux_film build failed or warned: " + r.stderr[-400:])
+            return
+        r = subprocess.run([str(exe)], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0 or "HIGH_FLUX_FILM_OK" not in r.stdout:
+        bad = [l for l in r.stdout.splitlines() if l.startswith("FAIL")]
+        failures.append("(9) high-flux film: " + "; ".join(bad)[-500:])
+        return
+    notes.append("high-flux film: Xi limits, bootstrap, log-mean factor and Treybal 3.7 held")
+
+
 def parse(out):
     rows = {}
     for ln in out.splitlines():
@@ -368,6 +395,7 @@ def main():
     thermal_arm(R, failures, notes)
     thermal_package_check(failures, notes)
     interface_identity_arm(failures, notes)
+    high_flux_arm(failures, notes)
     return gatekit.verdict(
         NAME, failures,
         "the packed-section kernel equals the note's test A table (" + "; ".join(notes)

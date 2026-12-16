@@ -56,6 +56,7 @@ Description
 #include "result/UnitProfile.H"
 #include "result/ColumnParts.H"
 #include "result/ClosureVariable.H"
+#include "result/HeadlinePointer.H"
 #include "unitOperations/UnitAcceptance.H"
 
 #include <functional>
@@ -63,6 +64,7 @@ Description
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace Choupo {
@@ -144,6 +146,21 @@ public:
     //  the unit itself, said aloud.  Never inferred from the key's spelling:
     //  `N_min` is not minutes and `T_in` is not inches.
     virtual std::map<std::string, std::string> kpiUnits() const { return {}; }
+
+    //  THE ONE TO FOUR NUMBERS THAT MATTER FOR THIS UNIT (C736 S1a), as POINTERS
+    //  to what the run published: the unit's own KPI, or a key of one of its
+    //  own outlet streams.  Never a value and never a copy: a column's purity
+    //  is `outlet distillate, x_<lightKey>`, not a KPI of the same number.
+    //  The twin of PropertyOperation::headline(), and built the same way:
+    //  asked AFTER solve(), from what THIS model and path published, so a
+    //  model that does not publish a number (a CMO column's reboiler duty)
+    //  leaves it out.  At most `kMaxHeadline` items, in the order the unit
+    //  wants them read.  Default: none.
+    //
+    //  `outlet` is the position of the stream in the unit's `outputs ( .. )`
+    //  list (the order of producedStreams()); `port` is its role in words.
+    using HeadlinePointer = Choupo::HeadlinePointer;   // result/HeadlinePointer.H
+    virtual std::vector<HeadlinePointer> headline() const { return {}; }
 
     // ---- CLOSURE VARIABLES (DEV.md 4c C174) -------------------------------
     // The terms this unit published that it computed AS THE REMAINDER of one

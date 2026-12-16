@@ -536,25 +536,31 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
               " state this engine should not be able to reach -- please report"
               " it.");
 
-    //  THE TRAY SPACING IS THE AUTHOR'S HYDRAULICS GEOMETRY, and it is read
-    //  from `designRules` rather than from the unit's `hydraulics {}` block
-    //  on purpose: a sizing pass sees the postDict and the result, never the
-    //  flowsheet's operation dict.  Declaring it twice would be two homes for
-    //  one number, so the refusal below sends the author to copy the one they
-    //  already wrote rather than letting this sizer invent a third value.
-    if (!designRules->found("traySpacing"))
-        throw std::runtime_error("ColumnSize: column '" + unitName
-            + "' needs `traySpacing [m]` in its `designRules {}`.\n"
-              "  It is the same spacing the unit's `hydraulics {}` block"
-              " declares -- the sizing pass cannot\n"
-              "  read the flowsheet's operation dict, so state it here too."
-              "  It is what turns a stage COUNT\n"
-              "  into a tower HEIGHT, and no default would be the author's"
-              " choice.");
-    const scalar traySpacing = designRules->lookupScalar("traySpacing");   // m
+    //  THE TRAY SPACING HAS ONE HOME (C737 S4a, review S2-1): the tray hydraulics' `traySpacing`
+    //  KPI -- the `hydraulics {}` value the flood capacity was computed with, or the assumed 0.50 m.
+    //  The tower height is built from that same number, so the two cannot differ.  A `designRules
+    //  { traySpacing }` is still ACCEPTED (older cases carry it) when it agrees; one that differs is
+    //  refused by name, because it would show two spacings for one tower.
+    const scalar* tsK = have("traySpacing");
+    if (!tsK)
+        throw std::runtime_error("ColumnSize: unit '" + unitName
+            + "' publishes no 'traySpacing' KPI; it is written by the tray-hydraulics pass beside the"
+              " diameter (its `hydraulics { traySpacing }`, assumed 0.50 m when absent).");
+    const scalar traySpacing = *tsK;   // m
     if (traySpacing <= 0.0)
         throw std::runtime_error("ColumnSize: column '" + unitName
-            + "' declares a non-positive traySpacing");
+            + "' has a non-positive traySpacing");
+    if (designRules->found("traySpacing"))
+    {
+        const scalar dr = designRules->lookupScalar("traySpacing");
+        if (std::fabs(dr - traySpacing) > 1e-9 * std::max(1.0, traySpacing))
+            throw std::runtime_error("ColumnSize: column '" + unitName
+                + "': `designRules traySpacing " + std::to_string(dr) + " m` disagrees with the"
+                  " `hydraulics { traySpacing " + std::to_string(traySpacing) + " m }` the flood"
+                  " capacity was computed with.\n  The spacing has ONE home, the hydraulics block: it"
+                  " sets both the flooding velocity and the tower height.  Delete the designRules"
+                  " line or make it equal.");
+    }
 
     const long nTrays = std::max(0L, std::lround(*nTraysK));
 
@@ -652,7 +658,10 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     {
         EquipmentSizing trays;
         trays.unitName      = unitName;
+        //  A valve tower is priced by Turton's valve row; a sieve one by the sieve row (C737 S4a).
+        const bool valveStack = (have("trayTypeValve") != nullptr);
         trays.equipmentType = "sieveTrays";
+        if (valveStack) trays.equipmentType = "valveTrays";
         trays.equipmentTag  = "trays";
         trays.material      = material.name;
         trays.basis =
@@ -663,6 +672,9 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
         trays.set("D",           D,                             "m");
         trays.set("A",           0.25 * constant::pi * D * D,   "m2");
         trays.set("traySpacing", traySpacing,                   "m");
+        if (valveStack)
+            if (const scalar* nv = have("valvesPerTray"))
+                trays.set("valvesPerTray", *nv, "-");
         //  THE TRAYS' MATERIAL CLASS, carried to the costing model as the
         //  author declared it (2026-10-05, DEV.md 4c C38 item 1).  Read here
         //  only to pass it on: the class is Turton's F_BM vocabulary and the

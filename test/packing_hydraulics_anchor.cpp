@@ -9,7 +9,7 @@
           src/unitOperations/distillation/PackingBS.cpp \
           src/unitOperations/distillation/PackingGPDC.cpp -o packing_hydraulics_anchor
   Reads, from stdin, one line per request (SI, L in m3/m2 h):
-    H model pack L uG rhoL muL sigma rhoG muG dPflood
+    H model pack L uG rhoL muL sigma rhoG muG dPflood [dCol]
         -> "H model pack L uG dPdry dP hL flooded uVS uVFl" (flooded 1: no dP, the model's flood)
     F model pack L rhoL muL sigma rhoG muG dPcrit
         -> "F model pack L FGcrit FGload FGflood": the gas F-factor sqrt(rhoG) uG [Pa^0.5] at which
@@ -36,9 +36,9 @@
 
 using namespace Choupo;
 
-static bool bsGeometry(const std::string& pack, PackingBS::Geometry& g)
+static bool bsGeometry(const std::string& pack, PackingBS::Geometry& g, double dcol = 0.428)
 {
-    g.colDiameter = 0.428;
+    g.colDiameter = dcol;
     if (pack == "RSR0.3") { g.ap = 315; g.eps = 0.96; g.CS = 3.56; g.CFl = 2.34; g.Ch = 0.75; g.CP0 = 0.76; g.CL = 1.5; g.CV = 0.45; return true; }
     if (pack == "RSR0.5") { g.ap = 250; g.eps = 0.975; g.CS = 3.35; g.CFl = 2.2; g.Ch = 0.62; g.CP0 = 0.78; g.CL = 1.45; g.CV = 0.43; return true; }
     return false;
@@ -81,6 +81,8 @@ int main()
             {
                 double L, uG, rhoL, muL, sigma, rhoG, muG, dPf;
                 if (!(is >> L >> uG >> rhoL >> muL >> sigma >> rhoG >> muG >> dPf)) continue;
+                double dcol = 0.428, dc;                    // optional last token: the column diameter (the bulletin's is 0.288 m)
+                if (is >> dc) dcol = dc;
                 PackingRBF::State s = state(L, uG, rhoL, muL, sigma, rhoG, muG);
                 if (model == "GPDC")
                 {
@@ -93,7 +95,7 @@ int main()
                 else if (model == "BS")
                 {
                     PackingBS::Geometry g;
-                    if (!bsGeometry(pack, g)) { std::fprintf(stderr, "no Billet-Schultes constants for %s\n", pack.c_str()); return 2; }
+                    if (!bsGeometry(pack, g, dcol)) { std::fprintf(stderr, "no Billet-Schultes constants for %s\n", pack.c_str()); return 2; }
                     PackingBS::Result r = PackingBS::evaluate(g, s);
                     std::printf("H %s %s %g %g %.6g %.6g %.6g %d %.6g %.6g\n", model.c_str(), pack.c_str(), L, uG,
                                 r.dPdry, r.dP, r.hL, r.flooded ? 1 : 0, r.uVS, r.uVFl);

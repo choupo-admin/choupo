@@ -86,6 +86,17 @@ public:
 
     std::map<std::string, scalar> kpis() const override { return kpis_; }
 
+    //  THE HEADLINE (C736 S1a): the vapour fraction and the outlet temperature.
+    std::vector<HeadlinePointer> headline() const override
+    {
+        std::vector<HeadlinePointer> out;
+        if (kpis_.count("V_over_F"))
+            out.push_back(HeadlinePointer::ofKpi("V_over_F", "vapour fraction of the feed"));
+        if (kpis_.count("T_out"))
+            out.push_back(HeadlinePointer::ofKpi("T_out", "flash outlet temperature"));
+        return out;
+    }
+
 private:
     inline static const std::string type_ = "adiabaticFlash";
     std::vector<ProcessStream>      produced_;   // liquid + vapor outlets

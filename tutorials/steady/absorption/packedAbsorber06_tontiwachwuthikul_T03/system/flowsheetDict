@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  packedAbsorber06_tontiwachwuthikul_T03 -- topology only; the stream states are in 0/.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        scrubber;     // Table 1 run T3: L 13.5 m3/(m2 h), NaOH 1.02 kmol/m3 at z'=0 (paper's feed column 1.2), 23.25 C (mean of the measured liquid profile), packed 3.25 m
+        type        packedAbsorber;
+        inputs      ( gasIn  liquidIn );
+        outputs     ( gasOut  liquidOut );
+        operation
+        {
+            interface  reactiveFilm;
+            solutes    ( CO2 );
+            kinetics   { record PohoreckiMoniuk1988-CO2-OH; b { HCO3 0.0; } }   // HCO3-: no b in Table 6; 0 is the case's hypothesis
+            packing
+            {
+                record     Berl-ceramic-13-hydraulics-standin;
+                model      Onda;
+                diameter   0.1 m;
+                height     3.25 m;
+                segments   30;
+            }
+        }
+    }
+);

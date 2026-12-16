@@ -41,6 +41,7 @@ License
 #include "electrolyte/SaltFromCatalogue.H"   // ionAqReference: the one home of the ion sum (C631 S3a)
 #include "core/ReadLog.H"                    // the witness column asks only records already parsed (C631 S3b-1)
 #include "electrolyte/SpeciationSolver.H"
+#include "electrolyte/ENRTLActivity.H"
 #include "equationOfState/EquationOfState.H"
 #include "phase/Phase.H"
 #include "phase/SaturatedVapour.H"
@@ -539,9 +540,16 @@ std::string ThermoPackage::reactionHeatsReport() const
     if (!vol.empty())
         out += "[reaction heats] heat of solution of the volatile solutes is"
                " NOT in the liquid leg: " + vol + "\n";
-    out += "[reaction heats] entropy of the reactive liquid: reaction term"
-           " H_rx/T included; the mixing term uses apparent mole fractions"
-           " (C612)\n";
+    if (reactive_->carriesExcessEnthalpy())
+        out += "[reaction heats] entropy of the reactive liquid (set "
+               "eNRTL, C715 E4-0g): S = (H - G)/T on the set's own G, "
+               "(H_rx + H^ex)/T - R sum x_i ln a_i of each reference form "
+               "(true speciation); the served gamma lacks differential "
+               "Gibbs-Duhem (sec:enrtl-austgen-entropy)\n";
+    else
+        out += "[reaction heats] entropy of the reactive liquid: reaction term"
+               " H_rx/T included; the mixing term uses apparent mole fractions"
+               " (C612)\n";
     return out;
 }
 
@@ -1251,6 +1259,31 @@ const electrolyte::GasEntry* ThermoPackage::setHenryEntry(std::size_t i) const
             && g.kt.hasAnalytic && g.source.rfind("set ", 0) == 0)
             return &g;
     return nullptr;
+}
+
+scalar ThermoPackage::setHenryLnH(std::size_t i, scalar T) const
+{
+    const auto* g = setHenryEntry(i);
+    if (!g)
+        throw std::logic_error("setHenryLnH: component '" + components_[i].name()
+            + "' is not a set-Henry gas of this package");
+    //  log10 K = -log10 H + log10(1000/M_w) + log10(101325) (the loader,
+    //  SpeciationSolver.cpp, gasLiquidEquilibrium entries).
+    const scalar l10 = std::log(10.0);
+    return l10 * (std::log10(1000.0 / electrolyte::ENRTLActivity::Mw)
+                  + std::log10(101325.0)
+                  - electrolyte::SpeciationSolver::analyticLogK(g->kt.a, T));
+}
+
+scalar ThermoPackage::setHenryLegEntropy(std::size_t i, scalar T) const
+{
+    const auto* g = setHenryEntry(i);
+    if (!g)
+        throw std::logic_error("setHenryLegEntropy: component '"
+            + components_[i].name() + "' is not a set-Henry gas of this package");
+    return components_[i].s_pure_ig(T)
+         + electrolyte::SpeciationSolver::dH_T(false, 0.0, g->kt, T) / T
+         - constant::R * (setHenryLnH(i, T) - std::log(constant::Pref));
 }
 
 scalar ThermoPackage::henryLegEntropy(std::size_t i, scalar T) const
@@ -2958,7 +2991,14 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
     //  the activity model the flash used (sec:aqueous-caloric), or refused
     //  there by name.  A salt-free liquid of this package takes the
     //  molecular loop below, the exact partner of H's molecular loop.
-    if (hasElectrolyte())
+    //  C715 E4-0g: a liquid of a SET-owned eNRTL package (Austgen 1989) is
+    //  priced below on its own G (sec:enrtl-austgen-entropy); the door's R1
+    //  stays its answer for such a liquid, so it is not asked.
+    const bool onSet = reactive_ && reactive_->carriesExcessEnthalpy();
+    electrolyte::ReactiveVLE::AqueousHeat setHeat;
+    if (onSet && reactive_->carriesBridgedComponent(x))
+        setHeat = reactive_->aqueousHeat(T, x);
+    if (!onSet && hasElectrolyte())
     {
         const aqueousCaloric::AqueousState st =
             aqueousCaloric::evaluate(*this, T, constant::Pref, x);
@@ -2971,7 +3011,7 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
     //  door, on the speciation H was priced at.  Such a liquid threw below
     //  before (an ion component has no liquid heat capacity); every other
     //  reactive liquid keeps the loop below, unchanged.
-    else if (hasReactiveEquilibrium())
+    else if (!onSet && hasReactiveEquilibrium())
     {
         const aqueousCaloric::AqueousState st =
             aqueousCaloric::evaluate(*this, T, constant::Pref, x);
@@ -2996,6 +3036,8 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
             s += x[i] * mixedHenryLegEntropy(i, T);
         else if (isHenrySolute(i))                         // C707 S1, FIRST arm
             s += x[i] * henryLegEntropy(i, T);
+        else if (onSet && setHenryEntry(i))                // C715 E4-0g
+            s += x[i] * setHenryLegEntropy(i, T);
         else if (c.hasCpLiquid())
             s += x[i] * c.s_formation(T, "liquid");
         else if (c.gasOnlyLiquidLeg("formation-datum entropy"))   // C458
@@ -3019,7 +3061,10 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                          - constant::R * std::log(Ps / constant::Pref)
                          - c.Hvap_latent(T) / T);
         }
-        s -= constant::R * x[i] * std::log(x[i]);         // ideal mixing
+        //  Ideal mixing of the apparent components -- except where the set
+        //  liquid's own activities replace it below.
+        if (!setHeat.hasActivity)
+            s -= constant::R * x[i] * std::log(x[i]);
     }
     //  The excess entropy the enthalpy surface IMPLIES: G^E = RT sum x ln
     //  gamma from the activity model the flash equilibrates with, H^E the
@@ -3041,6 +3086,21 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
     //  H_liquid_formation.  At equilibrium sum nu mu = 0 for every reaction,
     //  so G is that of the reference forms and S = (H - G)/T gains H_rx/T.
     //  The mixing term above still uses the APPARENT mole fractions (C612).
+    //  C715 E4-0g: on a set the SAME solve gives H_rx, H^ex and each
+    //  reference form's activity: G = sum x_i (g_i^rung + RT ln a_i), so
+    //  S = (H - G)/T adds (H_rx + H^ex)/T - R sum x_i ln a_i (the apparent
+    //  ideal mixing above is then skipped: ln a_i carries it).  Below the
+    //  bound (salt-free) S^ex = (H^ex - G^ex)/T of the salt-free G*.
+    if (onSet)
+    {
+        if (setHeat.hasActivity)
+            s += (setHeat.reaction + setHeat.excess) / T
+               - constant::R * setHeat.lnActivity;
+        else
+            s += setHeat.reaction / T
+               + setHeat.excess / T - constant::R * setHeat.excessGRT;
+        return s;
+    }
     s += aqueousReactionHeat(T, x) / T;
     return s;
 }

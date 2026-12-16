@@ -1,0 +1,143 @@
+# RASCHIG Super-Ring, Product Bulletin 250 (v20250106, 25 pp.), page 7 "Pressure drop of metal RASCHIG SUPER-RING,
+# system: air/water": MEASURED specific pressure drop dP/H [Pa/m] against the gas capacity factor F_V [Pa^0.5]
+# (= u_V sqrt(rho_V)) at the liquid loads u_L = 0, 10, 20, 30, 40 m3/(m2 h), for Super-Ring #0.3 and #0.5 in metal.
+# Printed beside each chart: column diameter 0.288 m, packing height 1.0 m.  The bulletin prints NO temperature
+# or pressure: the gate takes air and water at 20 C and 1.01325 bar and says so (the assumption is the gate's,
+# not the sheet's; a 5 K change moves the water viscosity 15 % and the irrigated drop by far less).
+# METHOD.  The charts are VECTOR drawings in the PDF: each curve is a polyline of 97-100 vertices (pdftocairo -svg,
+# page 7).  The axes were calibrated on the printed log gridlines (x: 1.0 and 2.0 Pa^0.5; y: 10 and 100 Pa/m, the
+# decades 237.8 and 206.2 drawing units, checked against 0.3, 0.4, ... 6.0 and 20 ... 2000), and each curve was
+# sampled at the F_V values below by log-log interpolation between its vertices.  Resolution: the drawing's, about
+# 0.3 % of the value (one vertex step is 1-3 % of F_V); the readings at F_V = 0.4 are 22, 26, 29, 31, 33 Pa/m
+# (#0.3) and 18, 20, 22, 24, 26 Pa/m (#0.5), the round numbers the plotter drew.  Points above 1500 Pa/m are
+# not kept: the loaded curves leave the chart at 2000 Pa/m, and the bulletin draws no flood line.
+# NO packing factor, capacity factor or flood line is printed in the bulletin; none is derived here.
+# One line per point:  R2 0.3 0 0.50 33
+R2 0.3 0 0.60 47
+R2 0.3 0 0.70 65
+R2 0.3 0 0.80 86
+R2 0.3 0 1.00 140
+R2 0.3 0 1.20 202
+R2 0.3 0 1.40 270
+R2 0.3 0 1.60 345
+R2 0.3 0 1.80 428
+R2 0.3 0 2.00 520
+R2 0.3 0 2.20 624
+R2 0.3 0 2.40 738
+R2 0.3 0 2.60 863
+R2 0.3 0 2.80 997
+R2 0.3 0 3.00 1144
+R2 0.3 10 0.50 40
+R2 0.3 10 0.60 57
+R2 0.3 10 0.70 78
+R2 0.3 10 0.80 103
+R2 0.3 10 1.00 165
+R2 0.3 10 1.20 238
+R2 0.3 10 1.40 323
+R2 0.3 10 1.60 420
+R2 0.3 10 1.80 535
+R2 0.3 10 2.00 671
+R2 0.3 10 2.20 831
+R2 0.3 10 2.40 1031
+R2 0.3 10 2.60 1288
+R2 0.3 20 0.50 46
+R2 0.3 20 0.60 66
+R2 0.3 20 0.70 90
+R2 0.3 20 0.80 117
+R2 0.3 20 1.00 183
+R2 0.3 20 1.20 264
+R2 0.3 20 1.40 360
+R2 0.3 20 1.60 474
+R2 0.3 20 1.80 617
+R2 0.3 20 2.00 800
+R2 0.3 20 2.20 1049
+R2 0.3 20 2.40 1370
+R2 0.3 30 0.50 48
+R2 0.3 30 0.60 69
+R2 0.3 30 0.70 94
+R2 0.3 30 0.80 123
+R2 0.3 30 1.00 195
+R2 0.3 30 1.20 285
+R2 0.3 30 1.40 393
+R2 0.3 30 1.60 512
+R2 0.3 30 1.80 669
+R2 0.3 30 2.00 924
+R2 0.3 30 2.20 1355
+R2 0.3 40 0.50 51
+R2 0.3 40 0.60 74
+R2 0.3 40 0.70 101
+R2 0.3 40 0.80 132
+R2 0.3 40 1.00 210
+R2 0.3 40 1.20 309
+R2 0.3 40 1.40 430
+R2 0.3 40 1.60 577
+R2 0.3 40 1.80 794
+R2 0.3 40 2.00 1203
+R2 0.5 0 0.50 28
+R2 0.5 0 0.60 40
+R2 0.5 0 0.70 54
+R2 0.5 0 0.80 70
+R2 0.5 0 1.00 108
+R2 0.5 0 1.20 153
+R2 0.5 0 1.40 205
+R2 0.5 0 1.60 264
+R2 0.5 0 1.80 331
+R2 0.5 0 2.00 407
+R2 0.5 0 2.20 492
+R2 0.5 0 2.40 586
+R2 0.5 0 2.60 687
+R2 0.5 0 2.80 799
+R2 0.5 0 3.00 916
+R2 0.5 0 3.20 1042
+R2 0.5 10 0.50 31
+R2 0.5 10 0.60 45
+R2 0.5 10 0.70 60
+R2 0.5 10 0.80 78
+R2 0.5 10 1.00 122
+R2 0.5 10 1.20 174
+R2 0.5 10 1.40 238
+R2 0.5 10 1.60 313
+R2 0.5 10 1.80 401
+R2 0.5 10 2.00 500
+R2 0.5 10 2.20 606
+R2 0.5 10 2.40 728
+R2 0.5 10 2.60 880
+R2 0.5 10 2.80 1083
+R2 0.5 10 3.00 1369
+R2 0.5 20 0.50 34
+R2 0.5 20 0.60 49
+R2 0.5 20 0.70 66
+R2 0.5 20 0.80 85
+R2 0.5 20 1.00 130
+R2 0.5 20 1.20 188
+R2 0.5 20 1.40 257
+R2 0.5 20 1.60 335
+R2 0.5 20 1.80 429
+R2 0.5 20 2.00 551
+R2 0.5 20 2.20 711
+R2 0.5 20 2.40 893
+R2 0.5 20 2.60 1136
+R2 0.5 30 0.50 36
+R2 0.5 30 0.60 51
+R2 0.5 30 0.70 70
+R2 0.5 30 0.80 92
+R2 0.5 30 1.00 145
+R2 0.5 30 1.20 204
+R2 0.5 30 1.40 276
+R2 0.5 30 1.60 373
+R2 0.5 30 1.80 500
+R2 0.5 30 2.00 651
+R2 0.5 30 2.20 830
+R2 0.5 30 2.40 1113
+R2 0.5 40 0.50 40
+R2 0.5 40 0.60 56
+R2 0.5 40 0.70 76
+R2 0.5 40 0.80 99
+R2 0.5 40 1.00 155
+R2 0.5 40 1.20 221
+R2 0.5 40 1.40 301
+R2 0.5 40 1.60 408
+R2 0.5 40 1.80 551
+R2 0.5 40 2.00 741
+R2 0.5 40 2.20 1000
+R2 0.5 40 2.40 1405

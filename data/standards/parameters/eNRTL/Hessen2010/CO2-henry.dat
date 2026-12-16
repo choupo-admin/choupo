@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Hessen2010/CO2-henry.dat -- Henry's constant of CO2 in water.  Hessen et al.
+  2010 p. 3639: "The Henry's law constant for CO2 is from Chen et al. (1979)",
+  no coefficients printed.  The coefficients are those Austgen, Rochelle, Peng
+  & Chen, Ind. Eng. Chem. Res. 28 (1989) Table I (p. 1063) print from the SAME
+  source (row 2a CO2, source letter h: Chen et al. 1979): ln H = C1 + C2/T +
+  C3 ln T + C4 T, H in Pa, T in K.  ASSUMED to be the function Hessen used
+  (same primary); the paper's Poynting correction (eq 7, Brelvi-O'Connell
+  partial volume) is not applied by the engine (announced in the case).
+  Infinitely-dilute-in-water reference (p. 3640).
+\*-----------------------------------------------------------------------------*/
+recordType gasLiquidEquilibrium;
+schemaVersion 1;
+
+convention       Hessen2010-x;
+basis            Pa;
+set              Hessen2010;
+gasSpecies       CO2;
+dissolvedSpecies CO2;
+solvent          water;
+
+// Table I row 2a CO2: C1 C2 C3 C4
+lnH              ( 170.7126 -8477.711 -21.95743 0.005781 );
+
+// temp range 0-100 C (Table I), in K.  Announced beyond it, never refused.
+Trange           ( 273.15 373.15 );
+
+provenance
+{
+    lnH
+    {
+        origin        literature;
+        source        "Hessen, Haug-Warberg & Svendsen, Chem. Eng. Sci. 65 (2010) p. 3639 names the source (Chen et al. 1979) and prints no coefficients; the coefficients: Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), Henry's Constants block, row 2a CO2, columns C1-C4 and temp range; the table's source letter is (h): Chen et al., 1979";
+        page          1063;
+        table         I;
+        printedRange  "0-100 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+    }
+}

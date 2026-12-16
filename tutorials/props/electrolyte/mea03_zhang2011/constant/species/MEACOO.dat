@@ -1,0 +1,16 @@
+// [imported] origin "data/standards/species/MEACOO.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  species/MEACOO.dat -- the MEA carbamate anion, HOCH2CH2NHCOO-, the species of
+  reaction 7a of Austgen et al., Ind. Eng. Chem. Res. 28 (1989) 1060-1073
+  (parameters/eNRTL/Austgen1989/7a-carbamate-reversion.dat).  Identity only:
+  no aqueousThermo, no transport and no volumetric block on purpose -- no
+  curated source is in hand, so a balance that needs them REFUSES BY NAME.
+  Formula: MEA + HCO3- - H2O = C2H7NO + CHO3- - H2O = C3H6NO3-.
+\*-----------------------------------------------------------------------------*/
+recordType modelSpecies;
+schemaVersion 1;
+
+name    MEACOO;
+formula     "C3H6NO3-";
+charge  -1;
+MW { value 104.085; unit g/mol;}

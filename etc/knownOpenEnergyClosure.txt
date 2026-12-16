@@ -1,0 +1,3 @@
+# Cases whose energy closure is a PINNED OPEN DEBT (KNOWN_OPEN of bin/curate/check_energy_closure.py; that gate checks this file equals it).
+tutorials/steady/flowsheets/esterification2sector
+tutorials/steady/thermo/basis01_two_unit_chain

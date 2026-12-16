@@ -239,6 +239,8 @@ export function columnDatasheetHtml(
   //  the whole provenance question turns on and it is stated in words, not as
   //  the 1/0 the engine writes.
   const designed = k["diameterDesigned"];
+  const valve = k["trayTypeValve"] === 1;
+  const NOT_COMPUTED = "<i>not computed: declare <code>aerationFactor</code></i>";
   const ratingRows = [
     row("Diameter chosen by",
       designed === undefined ? "— (the run did not state it)"
@@ -252,13 +254,28 @@ export function columnDatasheetHtml(
       ? `<b>${(k["floodApproach_max"] * 100).toFixed(1)} %</b> of flood`
         + (k["floodStage"] ? ` — stage ${Math.round(k["floodStage"])}` : "")
       : "—"),
-    row("Downcomer backup (max)", `${N(k["downcomerBackup_max_mm"])} mm`),
-    row("Downcomer-flooded trays", `${Math.round(k["downcomerFloodStages"] ?? 0)}`),
+    //  A valve tray with no `aerationFactor` has no backup, no dP and no weep verdict: said, never 0.
+    row("Downcomer backup (max)", valve && k["downcomerBackup_max_mm"] === undefined ? NOT_COMPUTED
+      : `${N(k["downcomerBackup_max_mm"])} mm`),
+    row("Downcomer-flooded trays", k["downcomerFloodStages"] === undefined
+      ? (valve ? NOT_COMPUTED : "—") : `${Math.round(k["downcomerFloodStages"])}`),
     ...(k["weepingStages"] !== undefined
       ? [row("Weeping trays", `${Math.round(k["weepingStages"])}`)]
-      : [row("Weeping trays",
-          "<i>not checked — the case declares no K2 weep constant</i>")]),
-    row("Column ΔP", `${N(k["dP_column_kPa"], 2)} kPa`),
+      : valve
+        ? [row("Weeping trays",
+            "<i>not checked: no valve weep correlation (Bolles' closed-balance-point rule reported instead)</i>")]
+        : [row("Weeping trays",
+            "<i>not checked — the case declares no K2 weep constant</i>")]),
+    ...(valve ? [
+      row("Valve regime (trays)",
+        `${Math.round(k["valvesClosedStages"] ?? 0)} below the closed balance point, `
+        + `${Math.round(k["valvesFullyOpenStages"] ?? 0)} fully open`),
+      row("Smallest U<sub>CBP</sub>", `${N(k["U_CBP_min"], 3)} m/s`),
+      row("Mean approach to flood", `${N((k["floodApproach_mean"] ?? NaN) * 100, 1)} % `
+        + `<i>(Fair, net area, mean over the trays)</i>`),
+    ] : []),
+    row("Column ΔP", k["dP_column_kPa"] === undefined && valve ? NOT_COMPUTED
+      : `${N(k["dP_column_kPa"], 2)} kPa`),
     row("Condenser / reboiler duty",
       `${dutyFixed(k["Q_condenser_kW"] as number, 1, prefs)} / ${dutyFixed(k["Q_reboiler_kW"] as number, 1, prefs)} ${dutyLabel(prefs.duty)}`),
   ].join("");
@@ -296,6 +313,8 @@ export function columnDatasheetHtml(
     decl("Weir height", "weirHeight", hyd, 1000, " mm"),
     decl("Hole diameter", "holeDiameter", hyd, 1000, " mm"),
     decl("Hole area fraction", "holeAreaFraction", hyd),
+    decl("Aeration factor (valve)", "aerationFactor", hyd),
+    decl("Valve thickness", "valveThickness", hyd, 1000, " mm"),
     decl("Downcomer area fraction", "downcomerAreaFraction", hyd),
     decl("Weir length fraction", "weirLengthFraction", hyd),
     decl("Orifice coefficient C_o", "orificeCoefficient", hyd),

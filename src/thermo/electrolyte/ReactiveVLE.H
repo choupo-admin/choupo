@@ -538,10 +538,31 @@ public:
     //                at a pure-water or pure-amine trial state (review S2-8);
     //                at the bound the ionic part steps together with the
     //                reaction heat (the C631 step), announced.  0 off a set.
-    struct AqueousHeat { scalar reaction = 0.0; scalar excess = 0.0; };
+    //
+    //  C715 E4-0g, the ENTROPY partner on a set (sec:enrtl-austgen-entropy).
+    //  At the served equilibrium G = sum_i n_i mu_i over the APPARENT
+    //  components, mu_i the chemical potential of i's reference form in the
+    //  true solution, mu_i = g_i^rung(T) + RT ln a_i, a_i on the rung's own
+    //  basis: a_w (true water, pure liquid), x gamma for a symmetric set
+    //  solvent (MEA, pure liquid), x gamma* for an unsymmetric solute (CO2aq,
+    //  rational Henry).  So S = (H - G)/T needs, beside the two heats,
+    //    lnActivity -- sum_i n_i ln a_i (hasActivity: the speciated branch);
+    //    excessGRT  -- n G*/RT of the SALT-FREE G* where `excess` is the
+    //                  salt-free one (below the bound, no water), so that
+    //                  S^ex = (H^ex - RT excessGRT)/T there.
+    struct AqueousHeat
+    {
+        scalar reaction    = 0.0;
+        scalar excess      = 0.0;
+        bool   hasActivity = false;
+        scalar lnActivity  = 0.0;
+        scalar excessGRT   = 0.0;
+    };
     AqueousHeat aqueousHeat(scalar T_K, const sVector& nApp) const;
     //  The salt-free branch alone (the continuity witness of E4-0e).
     scalar saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) const;
+    //  Both sides of the salt-free G*: {H^ex [J], n G*/RT [-]} (E4-0g).
+    std::pair<scalar, scalar> saltFreeExcess(scalar T_K, const sVector& nApp) const;
     //  True when the package's aqueous model is a set-owned eNRTL (H^ex on).
     bool carriesExcessEnthalpy() const;
 

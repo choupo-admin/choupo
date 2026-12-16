@@ -638,6 +638,19 @@ KNOWN_OPEN = {
     "tutorials/steady/thermo/basis01_two_unit_chain": 9.4490,
 }
 
+#  C736 S0: the engine reads the SAME list (etc/knownOpenEnergyClosure.txt) to write
+#  KNOWN_OPEN in the laws verdict; the two must never differ.
+def _known_open_file_matches():
+    import os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "etc",
+                     "knownOpenEnergyClosure.txt")
+    try:
+        names = {l.strip() for l in open(f) if l.strip() and not l.startswith("#")}
+    except OSError:
+        return True
+    return names == set(KNOWN_OPEN)
+assert _known_open_file_matches(), "etc/knownOpenEnergyClosure.txt != KNOWN_OPEN"
+
 
 #  MEASURED, never typed.  case -> SIGNED residual in kW at the moment of
 #  pinning.  Regenerate with `--seed`.  The sign is kept because it says which
@@ -802,6 +815,19 @@ UNIT_THROTTLE = {"valve"}
 #  counted and named exactly as the declared-T ones are.
 UNIT_DECLARED_T = {"mixer"}
 UNIT_TOL_KW = 1.0e-4
+#  `packedAbsorber` joined 2026-12-15 (C738): a rate-based packed section
+#  closes its own four end streams to ~1e-10 kW (its `energyGap_kW` when
+#  adiabatic, its `Q_kW = H_out - H_in` when isothermal), so the report's
+#  remainder on the SAME streams must agree to round-off.  It did not:
+#  packedAbsorber07's gas left the top at its dew point and the report
+#  re-flashed the unpinned outlet to V/F = 0.999894, pricing 1.2e-6 kmol/s of
+#  mist the bed never made: -0.0521 kW on the unit, the whole of the plant's
+#  +0.0521 kW residual, inside the 1 kW plant band and so seen by nothing.
+#  The bed now declares its outlets' phases (PackedAbsorber.cpp, C738).
+#  SABOTAGE (2026-12-15, by hand): judge_units on packedAbsorber07's stdout
+#  WITHOUT the pin (the outlet unpinned, as before C738) fails the hydrolyser
+#  at -0.0521 kW; on the stdout with the pin it passes.
+UNIT_RATE_BASED = {"packedAbsorber"}
 #  A RECYCLE LAG, measured and named (C661, 2026-12-12): a unit fed by a tear
 #  whose stored inlet is the answer to the PREVIOUS iterate leaves the lag of
 #  the tear on its own balance.  swro01's FeedMix mixes the intake with the
@@ -828,6 +854,11 @@ UNIT_WITNESSES = {
     ("tutorials/plant/ChemicalPlantTutorial", "DRYING.BD"),
     ("tutorials/plant/ChemicalPlantTutorial", "FERMENTATION.Fermentor"),
     ("tutorials/steady/drying/sprayDryer01_sugar", "dryer"),
+    #  The rate-based packed section (C738): the adiabatic NH3 bed, the
+    #  catalytic bed whose gas leaves at its dew point, an isothermal bed.
+    ("tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic", "scrubber"),
+    ("tutorials/steady/absorption/packedAbsorber07_catalytic", "hydrolyser"),
+    ("tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal", "scrubber"),
     ("tutorials/steady/drying/solidDryer01_sugar", "solidDryer"),
     #  The solid dryer SATURATION-bound (C37 item 3): its evaporation stops
     #  where the exhaust saturates, a branch of its own in the unit.
@@ -1177,7 +1208,7 @@ def judge_units(rel: str, txt: str, seen: set, stats: dict, bad: list):
     if not any(t in UNIT_ADIABATIC or t in UNIT_DUTY_IS_DH
                or t in UNIT_MATERIAL_HEAT or t in UNIT_BOUNDARY_DUTY
                or t in UNIT_THROTTLE or t in UNIT_DECLARED_T
-               or t in UNIT_HX_GAP
+               or t in UNIT_HX_GAP or t in UNIT_RATE_BASED
                for t in types.values()):
         return
     closures = json_block(txt, "energyClosures")
@@ -1228,6 +1259,13 @@ def judge_units(rel: str, txt: str, seen: set, stats: dict, bad: list):
                    "this is the enthalpy change across its own two streams, "
                    "and its H_out = H_in must hold on the surface the report "
                    "prices them on (C65 item d)" % t)
+        elif t in UNIT_RATE_BASED:
+            why = ("a %s closes its own four end streams (energyGap_kW when "
+                   "adiabatic, Q_kW = H_out - H_in when isothermal) on the "
+                   "surface it publishes, so the report pricing the SAME "
+                   "streams must leave what the bed left: round-off; a "
+                   "remainder is a stream priced in a state the bed did not "
+                   "compute (an unpinned outlet re-flashed, C738)" % t)
         elif t in UNIT_DUTY_IS_DH and "Q_kW" in kpis.get(unit, {}):
             why = ("a %s publishes Q_kW = H_out - H_in on the streams it "
                    "publishes, so nothing may remain unattributed" % t)

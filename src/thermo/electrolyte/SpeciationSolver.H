@@ -184,6 +184,10 @@ struct KTcorrection
     std::array<double,6> a{};                          // A1..A6 (A6 usually 0)
     bool                hasRange = false;
     double              Tlo_C = 0.0, Thi_C = 0.0;       // validity range [C]
+    //  C715 E4-H: a log10 K term beside the analytic form, for a set record
+    //  printed on the infinite-dilution reference of a species the set takes
+    //  as a solvent (ln gamma^inf(T) from the set's own taus).  Empty: none.
+    std::function<double(double)> extraLog10;
 };
 
 struct SpeciationReaction
@@ -528,6 +532,18 @@ public:
     //  Forwarded to the activity model (liquidProperty::evaluate's density of
     //  a pure solvent, kg/m3, as a function of T in K).
     void setSolventDensity(const std::string& solvent, std::function<double(double)> rho);
+    //  The densities this solver was given (C715 E4a: a twin built from it
+    //  receives the same ones, so its activity is the master's).
+    const std::map<std::string, std::function<double(double)>>& solventDensities() const
+    { return solventDensity_; }
+    //  Oxygen atoms of a species from its record's formula (H 0, H2O 1): the
+    //  true-water oxygen balance's own count, for a caller that builds
+    //  SpeciationInput::apparentOxygen on another basis (C715 E4a, the film).
+    static double oxygenOfSpecies(const std::string& species);
+    //  The elemental formula of a species from its record ("" when no record
+    //  carries one): a caller that needs atoms reads this, never the NAME
+    //  (MEA is C2H7NO, C715 E4a).
+    static std::string formulaOfSpecies(const std::string& species);
 
     ~SpeciationSolver();
 
@@ -656,6 +672,7 @@ private:
     std::shared_ptr<AqueousActivity> activity_;  // per-ion aqueous gamma model
     std::string                     activityName_;  // its registered name (announce)
     std::string                     set_;           // C715 E4-0d: set-owned network ("" = tree)
+    std::map<std::string, std::function<double(double)>> solventDensity_;   // as forwarded
 };
 
 } // namespace electrolyte

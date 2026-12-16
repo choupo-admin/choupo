@@ -6443,6 +6443,35 @@ that a unit converged to $10^{-6}$ leaves in a difference of entropy
 flows.  A sector or plant row sums its members; it is not judged while
 one of its members is not.
 
+\paragraph{The mass, element and energy rows are copied, never re-judged.}
+Each binary takes its own conservation decision, with its own band and
+scope, and stamps it when it takes it; one writer
+(\code{src/reporting/LawVerdicts.cpp}) then copies those decisions into
+the \code{mass}, \code{elements} and \code{energy} rows of
+\code{reports/laws/summary.csv} after the report chain and after the run
+was or was not declared converged, and into a \code{verdicts} array of the
+result.  The row carries the verdict (HOLDS, VIOLATES, NOT\_JUDGED with a
+reason, NOT\_APPLICABLE, PARTIAL, CREDITED, KNOWN\_OPEN), the
+\code{severity} (GROSS fails the run, ALARM does not), and the
+\code{value}, \code{band}, \code{scope} and \code{ref} the binary acted on:
+choupoSolve judges mass on the process scope at 0.1\,\% (a closed cycle is
+NOT\_APPLICABLE) and the elements at 0.1\,\%; the energy balance is an
+alarm at 0.5\,\% on units that declare their duties (an explained
+model-boundary step reads CREDITED, a pinned open closure of
+\code{etc/knownOpenEnergyClosure.txt} reads KNOWN\_OPEN);
+\code{choupoBatch} judges the elements (mass only when they cannot be
+parsed) at $10^{-6}$ and publishes its energy residual without a band
+(NOT\_JUDGED); the dynamic driver judges mass and elements at $10^{-3}$.
+A reason belongs to its row: a run with no energy balance still shows the
+mass and element verdicts it judged.
+
+\paragraph{The numbers that matter for a unit are pointers.}
+A unit names its own one to four headline numbers after its solve, as
+pointers to what the run published (its own KPI, or a key of one of its
+outlet streams, such as the light key in a column's distillate), never as a
+second copy of the number; the value shown is a copy of the original and
+equals it by construction.  A model that does not publish a number (a CMO
+column's reboiler duty) leaves it out.
 \paragraph{A run that cannot be judged says so.}  The ledger is written
 by the energy balance of one converged pass.  A steady run that has no
 such pass still writes \code{reports/laws/summary.csv}, every law
@@ -10072,6 +10101,55 @@ $G^*/RT$ in $T$, and the infinite-dilution excess enthalpy of MEA in water,
 $h^{E,\infty}=-11.994$\,kJ/mol at 25\,$^\circ$C (calorimetry near
 $-12$\,kJ/mol).
 
+\paragraph{Entropy.}
+\label{sec:enrtl-austgen-entropy}
+The liquid's entropy is the partner of its enthalpy on the \emph{same} Gibbs
+energy.  At the speciation the solver finds, every formation satisfies its
+mass action with the served activities, so the Gibbs energy of the liquid is
+the sum over the \emph{apparent} components $i$ (water, MEA, CO$_2$) of the
+chemical potential of each one's reference form in the true solution,
+\begin{equation}
+G=\sum_i n_i\bigl[g_i^{\mathrm{rung}}(T)+RT\ln a_i\bigr],\qquad
+S=\frac{H-G}{T}
+ =\sum_i n_i s_i^{\mathrm{rung}}
+ +\frac{H_{\mathrm{rx}}+H^{\mathrm{ex}}}{T}-R\sum_i n_i\ln a_i ,
+\label{eq:austgen-S}
+\end{equation}
+with $a_i$ on the basis of the rung its enthalpy takes: $a_w=\gamma_w x_w$ on
+true water and $x_{\mathrm{MEA}}\gamma_{\mathrm{MEA}}$ (both pure liquids),
+and $x\gamma^*$ of CO$_2$(aq) on the rational Henry basis.  The CO$_2$ leg is
+\begin{equation}
+s_{\mathrm{CO_2}}=s^{\mathrm{ig}}(T,P^0)+\frac{\Delta H_{\mathrm{diss}}}{T}
+ -R\ln\frac{H(T)}{P^0},\qquad
+\Delta H_{\mathrm{diss}}=-RT^2\frac{\mathrm d\ln H}{\mathrm dT},
+\label{eq:austgen-Sco2}
+\end{equation}
+from the set's own $\ln H(T)$ (pascals, $p=Hx\gamma^*$; $P^0=1$\,bar), the
+same law that gives its enthalpy $h^{\mathrm{ig}}+\Delta H_{\mathrm{diss}}$;
+so $g=h-Ts=g^{\mathrm{ig}}+RT\ln(H/P^0)$ is the rational
+infinite-dilution reference.  No separate reaction entropy is added: the
+reactions' $\Delta S_r=\Delta H_r/T+R\ln K_r$ is carried by the reference
+forms' activities through the same $K(T)$ whose $\Delta H_r$ is in $H$.
+Below the solvent bound (no speciation) the excess part is
+$S^{\mathrm{ex}}=(H^{\mathrm{ex}}-G^{\mathrm{ex}})/T$ of the salt-free $G^*$
+with ideal apparent mixing.  The gate (\file{test/enrtl\_caloric\_check.cpp})
+rebuilds $G$ independently over the \emph{true} species,
+$\sum_j n_j(g^\circ_j+RT\ln x_j)+nG^*$, every $g^\circ_j$ from its masters
+and the set's $K(T)$, and requires $G=H-TS$ to $10^{-8}$ at 40 and
+120\,$^\circ$C, loadings 0.2 and 0.5; the CO$_2$ leg is held to the hand value
+of Eq.~\eqref{eq:austgen-Sco2} to $10^{-9}$.
+
+\emph{Declared loss.}  Because the served $\gamma$ is not the exact
+derivative of $G^*$ (above), the equilibrium is not exactly a stationary
+point of $G$: $\partial G/\partial\xi_r\neq0$ for the reaction extents.
+Hence along a heating at fixed apparent composition,
+$T\,\mathrm dS/\mathrm dT-C_p=-(S+\mathrm dG/\mathrm dT)
+=-\sum_r(\partial G/\partial\xi_r)\,\mathrm d\xi_r/\mathrm dT\neq0$; the
+gate prints its size against $C_p$ (it is the convention's, not a defect,
+and it vanishes where the speciation does not move).  The second-law ledger
+of a unit is computed on this $S$; an entropy generation of the order of
+that residual times the heated amount is inside the model, not physics.
+
 \paragraph{Registration and refusals.}
 The word \code{eNRTL} already means the single-salt model, so the set is
 registered under the key \code{eNRTL/Austgen1989} and declared by
@@ -10149,6 +10227,84 @@ solvent--solvent equilibria were not fitted in the ternaries.
 \file{tutorials/props/electrolyte/mea01\_austgen1989} --- the operation
 \code{loadedSolvent} (\S\ref{op:loadedSolvent} of the Properties Guide), the
 Jou and Kim comparisons above, and the README's tables.
+\end{tutoriallink}
+
+\subsection{Amine--CO$_2$--water: the Zhang, Que and Chen 2011 set}
+\label{sec:enrtl-zhang}
+
+The second set on the same kernel is that of Zhang, Que and Chen (Fluid
+Phase Equilib.\ 311 (2011) 67--75), registered as \code{eNRTL/Zhang2011}
+(\code{data/standards/parameters/eNRTL/Zhang2011/}).  The excess Gibbs energy
+is the one of \S\ref{sec:enrtl-austgen} (all $\alpha=0.2$, the
+molecule--electrolyte defaults $(8,-4)$ for every molecule, MEA permittivity
+$37.72$); what differs is the parameters.  The paper prints $\tau_{ij}=a_{ij}+b_{ij}/T$
+for H$_2$O--MEA and MEA--H$_2$O (its Table~8) and for the two ion pairs
+$(\mathrm{MEAH^+},\mathrm{MEACOO^-})$ and $(\mathrm{MEAH^+},\mathrm{HCO_3^-})$
+with water (Table~10).  It does not print $K(T)$ of the reactions: it computes
+\begin{equation}\label{eq:zhang-lnk}
+  \ln K(T) = -\frac{\Delta G^{\circ}(T)}{RT},\qquad
+  \Delta G^{\circ}=\sum_i\nu_i\,\Delta G^{\circ}_{f,i}(T),
+\end{equation}
+from standard-state Gibbs energies.  Reactions 2 (MEAH$^+$ dissociation) and
+3 (carbamate reversion) are derived here from the printed
+$\Delta G_f$, $\Delta H_f$ and $C_p$ of MEA, MEAH$^+$ and MEACOO$^-$ (its Tables 2, 3, 10) by
+exact integration of $\Delta C_p$ and then represented in the four-term form
+$\ln K=C_1+C_2/T+C_3\ln T+C_4T$ over 273--443~K
+(\code{bin/curate/derive\_zhang2011\_lnK.py}, residual $\le 2.5\times10^{-3}$).
+Against Austgen's constants $\ln K$ is higher by $0.18$, $0.23$, $0.37$ (reaction 2)
+and $0.57$, $0.67$, $1.35$ (reaction 3) at 298, 313, 393~K.
+
+\paragraph{Declared stand-ins.}  Reactions 1, 4, 5 (Austgen's 1a, 4a, 5a,
+Edwards et al.\ 1978), the Henry constant of CO$_2$ in water (Chen et al.\ 1979)
+and the H$_2$O--CO$_2$ pair (Chen and Evans 1986) are not printed in the paper;
+$C_p$ of HCO$_3^-$ is taken as zero ($-84$~J/mol/K would move $\ln K_3$ at
+393~K by $-0.35$); $\rho=14.9$, Born radius $3$~\AA\ and the mass-fraction
+mixing of permittivities are assumed.  The paper's mixed-solvent Henry constant
+(its eqs 8--10) is not in the engine: at 40~$^\circ$C and 30~wt\,\% a hand
+estimate puts the paper's $p_{\mathrm{CO_2}}$ at about $0.7$ of the water-referenced one.
+The paper's eNRTL is the refined derivative of Song and Chen (2009), served by
+the kernel's \code{refinedBollas2008} switch.  That derivative exists on
+electroneutral compositions only: differentiating the charge fractions
+$Y_c=X_c/\sum_{c'}X_{c'}$ inside $G_{am}$ and the anion-site weights brings the
+factor $X_a/\sum_{c''}X_{c''}$ (Bollas, Chen and Barton 2008 \cite{BollasChenBarton2008}, eq.~6, p.~1611),
+equal to $Y_a$ when the charges balance and unbounded when one sign is almost
+missing.  The speciation's cold start is such a state (every master free:
+HCO$_3^-$ at 4.97~mol/kg, H$^+$ at $10^{-7}$ the only cation, MEAH$^+$ absent),
+and there $\ln\gamma^{*}_{\mathrm{MEAH^+}}=-3.2\times10^{6}$, scaling as
+$\sum X_a/\sum X_c$ ($\times100$ per decade of H$^+$); at the same state made
+neutral it is $-1.07$, so an absent ion has the right limit.  Where the
+relative charge imbalance $|\sum z_in_i|/\sum|z_i|n_i$ exceeds $10^{-3}$ the kernel
+serves the Chen--Evans derivative of the same $G^{*}$ as the solver's seed, and
+the run announces it; every converged state is neutral (imbalance below
+$10^{-13}$, measured on this case) and is served refined.
+
+\paragraph{What the numbers are.}  Zhang et al.\ regressed Jou et al.\ (1995) and
+Kim and Svendsen (2007): agreement with those is \emph{fit consistency}.
+Boettinger, Maiwald and Hasse (2008) were excluded from the regression: their
+NMR speciation is \emph{independent}.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+ & Zhang & Austgen \\
+\hline
+AAD $\ln p_{\mathrm{CO_2}}$, 40~$^\circ$C, 9 rows $\le300$~kPa (Jou; fit consistency) & 0.167 & 0.997 \\
+AAD $\ln p_{\mathrm{CO_2}}$, 120~$^\circ$C, 3 rows $\le300$~kPa (Jou; fit consistency) & 0.677 & 0.591 \\
+heat of absorption, 40~$^\circ$C, deviations from Kim (kJ/mol; fit consistency) &
+  $+6.1,+9.9,-14.6,-8.8$ & $-0.8,+3.0,-6.0,+1.4$ \\
+mean $|\Delta x|$ MEA+MEAH$^+$, 13 points (Boettinger; independent) & 0.0015 & 0.0022 \\
+mean $|\Delta x|$ MEACOO$^-$ & 0.0029 & 0.0024 \\
+mean $|\Delta x|$ HCO$_3^-$+CO$_3^{2-}$ & 0.0022 & 0.0021 \\
+\hline
+\end{tabular}
+\end{center}
+The two sets reproduce the NMR speciation to a few $10^{-3}$ in mole fraction
+alike; they differ in the CO$_2$ partial pressure and the heat.  Source:
+Zhang, Que and Chen (2011), Tables 8 and 10; Boettinger et al.\ (2008), Table~3.
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea03\_zhang2011} --- the same
+\code{loadedSolvent} operation on this set, with the \code{speciesPoints}
+comparison; the README gives every row and the stand-ins.
 \end{tutoriallink}
 
 
@@ -46469,6 +46625,226 @@ Eduljee (1959) as reproduced by Sinnott; no published algebraic fit of it was
 found that could be cited, so none is shipped and a declared $K_2$ is the only
 route.  Entrainment is not checked in this pass either, and the run says so.
 
+\subsection{Two-pass sieve trays: rating by the paired downcomer backup}\label{sec:two-pass-hydraulics}
+
+\code{hydraulics \{ passes 2; \}} on a \emph{sieve} tray is rated by the same pass as a
+single-pass tray, with the changes below (a valve tray is rated in Sections~\ref{sec:valve-tray-dry-head} and~\ref{sec:valve-tray-wet-head}).
+It is a rating only: the layout is in metres, so \code{diameter} must be declared and the
+DESIGN of a two-pass tray is refused by name.  The two tray kinds alternate down the column:
+\emph{C--S} (liquid enters at the centre and leaves over the two side weirs) and \emph{S--C}
+(enters at the sides, leaves over the two centre weirs).  Every outlet weir and every apron
+carries $q/2$.
+
+\paragraph{Layout.}  One function (\code{TrayHydraulics::layout}) forms every area, for the
+hydraulics and for the computed efficiency alike.  Single pass: $A_d=f_d A_T$,
+$A_a=A_T-2A_d$.  Two pass: $A_a$ is the declared \code{activeArea} of the whole tray,
+$A_{d,s}$ = \code{sideDowncomerArea} is the \emph{sum} of the two side downcomers,
+$A_{d,c}$ = \code{centreDowncomerArea} the one centre downcomer, \code{sideWeirLength}
+and \code{centreWeirLength} the length of \emph{one} weir of each kind, and the net flooding
+area is $A_T-\max(A_{d,s},A_{d,c})$.  The layout is refused when
+$A_a+A_{d,s}+A_{d,c}>1.02\,A_T$; a smaller sum (calming zones, support rings, sloped
+downcomers) is legitimate.  The apron clearance is $h_{ap}=h_w-10$~mm (Sinnott) or the declared
+\code{downcomerClearance}.
+
+\paragraph{Flooding.}  Fair's entrainment flood (Perry \cite{Perry9}, p.~14-36: for multipass
+trays the ratio $L/G$ ``needs to be divided by the number of passes'') reads
+\begin{equation}
+  F_{LV}=\frac{\dot m_L/N_p}{\dot m_V}\sqrt{\rho_V/\rho_L},\qquad N_p=2 ,
+  \label{eq:flv-pass}
+\end{equation}
+the same value the low-flow-parameter warning ($F_{LV}<0.03$) reads.  The section diameters
+$D_{\mathrm{req}}$ of a rating run are those of a tray of the declared layout's net fraction
+$(A_T-\max A_d)/A_T$ at the declared diameter, printed with that basis.
+
+\paragraph{Heads of the two kinds.}  With $\dot m_w=\dot m_L/2$ over one weir of length $l_k$
+($l_{\text{side}}$ on C--S, $l_{\text{centre}}$ on S--C), the crest is
+$h_{ow,k}=750\,[\dot m_w/(\rho_L l_k)]^{2/3}$~mm (Sinnott's mass form, or Perry's
+Eq.~14-109 constant 664 with the Bolles--Fair route), and $h_{t,k}=h_d+h_w+h_{ow,k}+h_r$
+as for a single pass.  Because the trays alternate, each stage's pressure drop is the
+\emph{mean} of the two kinds (a sum over the trays of the worse kind would overstate it by
+the crest difference); flood approach, backup and residence take the \emph{worse}.
+
+\paragraph{Downcomer backup, paired.}  A downcomer joins a tray to the tray below it, so its
+backup is the head of the tray \emph{above}, the clear liquid on the tray \emph{below}, and its
+own apron (Kister \cite{Kister1992}, Example~6.1, pp.~351--352):
+\begin{align}
+  h_{b,\text{side}}   &= h_t(\text{C--S}) + \bigl[h_w+h_{ow}\bigr](\text{S--C}) + h_{da,\text{side}},\\
+  h_{b,\text{centre}} &= h_t(\text{S--C}) + \bigl[h_w+h_{ow}\bigr](\text{C--S}) + h_{da,\text{centre}},
+\end{align}
+with $h_{da}=166\,[\dot m_L/(\rho_L A_m)]^2$~mm and $A_m=\min(2h_{ap}l_k,A_{d,k})$ (two
+aprons of length $l_k$, each carrying $q/2$).  Each is tested against $\tfrac12(TS+h_w)$ and
+the worse downcomer is kept and named.  Residence is $A_{d,k}h_{b,k}\rho_L/\dot m_L$ for each
+kind (two side downcomers of half the area and $q/2$ give the same ratio).
+
+\paragraph{Check against Kister's worked example.}  \file{test/two\_pass\_sieve.cpp} holds
+Example~6.1 (a two-pass depropanizer, bottom section, 6~ft) to the assembly: $F_{lv}$ per
+pass $0.2618$ against $0.26$ (p.~348); side backup $4.08+3.60+2.29=9.97$~in and centre
+$3.89+3.92+0.97=8.78$~in, reproduced exactly (the printed rounding); the apron loss from his
+clearance areas $2.31$ and $0.98$~in against $2.29$ and $0.97$~in.  Where Choupo's own
+correlation differs from his the test prints the difference: the Sinnott crest is $2.07$ and
+$1.80$~in against his Francis-with-weir-correction $1.92$ and $1.60$~in (8--12~\%), and the
+orifice coefficient $C_o=0.84$ gives a dry head of $1.24$~in where his implied $C_o\approx0.72$
+gives $1.69$~in.  A two-pass tray with equal weirs and aprons reduces to a single-pass tray at
+half the liquid (the crest, the apron loss and $F_{LV}$ coincide).
+
+\paragraph{Limits.}  Sieve trays only; one declared diameter; the two crest constants of the
+section (750 Sinnott, 664 Perry) are one per route, so the 13~\% between them is not a
+defect.  Kister's own heads use correlations (Francis with his weir factor, the Liebson-type
+$C_o$ chart) that Choupo does not carry, so the example is an assembly witness, not a
+number-for-number reproduction.
+
+\subsection{Moving valve trays: Klein's dry head}\label{sec:valve-tray-dry-head}
+
+\code{hydraulics \{ trayType valve; \}} names a tray of \emph{moving} valves: a disc over an
+orifice in the deck that lifts as the gas load rises.  Its dry pressure drop is not the orifice
+law of a sieve tray but Klein's three regimes (Perry 9th ed.\ p.~14-42, Eqs.~14-101, 14-104,
+14-105 and Table~14-11; the same correlation in its primary's English units is Kister,
+\emph{Distillation Design} (1992) Eqs.~6.42--6.46 and Table~6.9, p.~312, from Klein, \emph{Chem.\
+Eng.}, 3 May 1982, p.~81).  The gas velocity $U_h$ is that through the \emph{total hole}
+area, the orifice in the deck, not the slot area:
+\begin{equation}
+h_d = K\,\frac{\rho_V}{\rho_L}\,U_h^2 \quad[\text{mm of liquid}],\qquad
+U_{h,\mathrm{CBP}} = \sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C\,\rho_V}},\qquad
+U_{h,\mathrm{OBP}} = U_{h,\mathrm{CBP}}\sqrt{\frac{K_C}{K_O}}
+\end{equation}
+(Eqs.~14-101, 14-104, 14-105), with $t_u$ the valve thickness in mm, $\rho_M$ the valve metal
+density, $R_{vw}$ the ratio of the weight of a valve with its legs to one without (three legs
+1.23 sharp / 1.29 venturi, four legs 1.34 / 1.45, caged 1.00), and $C_{vw}=1.3$ (Perry prints
+$1.14^2=1.2996$ inside the root).  Below the closed balance point (CBP) every valve is shut and
+$K=K_C$; between CBP and the open balance point (OBP) valves lift progressively and the head is
+the \emph{constant} plateau of the valve weight per hole area, $h_d=C_{vw}\,t_u R_{vw}\rho_M/\rho_L
+=K_C(\rho_V/\rho_L)U_{h,\mathrm{CBP}}^2$; beyond OBP every valve is open and $K=K_O$.  The two
+branches meet at both points because $K_O U_{h,\mathrm{OBP}}^2=K_C U_{h,\mathrm{CBP}}^2$.  Each tray
+reports its regime and $U_h/U_{h,\mathrm{CBP}}$.
+
+\paragraph{Constants.}  $K_C=1683$ (sharp) or $841$ (venturi) and $K_O=254.5\,(2.64/t_t)^{0.5}$ or
+$122$, in s$^2$\,mm/m$^2$ on the total hole area, $t_t$ the \emph{deck} thickness in mm (Kister,
+p.~312: not the valve's).  Kister tabulates $K_O$ for 14 to 10 gauge decks (1.88 to 3.40~mm); outside
+that range the run announces the $1/\sqrt{t_t}$ law (Eq.~6.45) as extrapolated.  The metal densities
+are Kister's Table~6.9 (490, 484, 501, 551, 169, 282~lb/ft$^3$ for carbon steel, 400-series and
+304/316 stainless, Monel~400, aluminium, titanium, times 16.0185), or \code{valveMetalDensity}
+declared.  Kister's table converted by $25.4/0.3048^2=273.4$ equals Perry's metric values to
+0.1\,\% for $K_C$ and the sharp $K_O$ (0.4\,\% for the venturi $K_O$: Perry prints 122, Kister's
+0.448 gives 122.5); the standalone test \code{test/valve\_klein.cpp} holds this, the force balance at
+the CBP and the continuity at the OBP.
+
+\paragraph{Grammar.}  \code{holeDiameter} (the valve orifice, required: the 5~mm sieve default is not
+a valve's), \code{valveThickness}, \code{valveLegs}, \code{valveMaterial} or \code{valveMetalDensity},
+\code{deckThickness} (sharp orifice), and \code{numberOfValves} or \code{holeAreaFraction}; with the
+count declared the hole fraction is derived ($N\pi d^2/4/A_a$) before Fair's open-area factor reads it,
+and both declared are checked against each other (0.5\,\%).  \code{valveOrifice} defaults to sharp,
+announced as assumed (Perry p.~14-33).  Fair's restriction~4 reads \code{openSlotAreaFraction}
+($A_{SO}/A_a$, Perry p.~14-27) when declared, else the hole fraction, which is not conservative when the
+slot fraction is 0.06--0.10 and the hole fraction at least 0.10; the report says so.  \code{bubbleCap}
+(Perry prints no correlation) and \code{fixedValve} (a vendor's K, Eq.~14-103) are refused by name.
+
+\paragraph{Validity: held to measured data (C737 S5).}  The transcription and balance identities above
+prove the arithmetic; the model is compared with measurement in \code{test/valve\_klein\_anchor.cpp},
+which pins the deviations (band $\pm1$ point) and does \emph{not} refit a constant.  Two sources
+measured the three regimes of one valve family on air at ambient conditions.  The inputs neither paper
+gives are stated: the measured valve mass is attributed to the disc, $t_u=m/(\rho_M\pi D^2/4)$ with
+$R_{vw}=1$ (only $t_uR_{vw}\rho_M$ enters Eq.~14-104, so $\rho_M$ is immaterial), and the deck is
+12~gauge, 2.64~mm (Kister's reference); a 14-gauge deck is the sensitivity.
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{@{}p{1.9cm}p{3.1cm}p{2.4cm}p{2.3cm}p{2.3cm}@{}}
+\hline
+Source & Quantity & Measured & Engine & Deviation\\
+\hline
+Wang et al.\ 2013$^{a}$ & $U_{\mathrm{CBP}}$, 80/58/45/32~g (m/s) & 5.09/4.33/3.82/3.22 & 5.37/4.57/4.03/3.40 & $+5.4$ to $+5.6$\,\%, AAD 5.5\\
+ & $U_{\mathrm{OBP}}$, same masses (m/s) & 13.69/11.66/10.27/8.66 & 13.81/11.76/10.36/8.74 & $+0.9$\,\% each, AAD 0.9\\
+ & $U_{\mathrm{OBP}}/U_{\mathrm{CBP}}$ & 2.69 & 2.57 & $-4.4$\,\%\\
+ & Euler number, closed / open (80~g)$^{b}$ & 28.69 / 3.96 & 25.39 / 3.84 & $-11.5$ / $-3.0$\,\%\\
+ & $\Delta p/(\rho u^2/2)$, closed / open$^{c}$ & 35.0 / 6.19 & 33.0 / 4.99 & $-5.7$ / $-19.3$\,\%\\
+Brahem et al.\ 2013$^{d}$ & $Fa_{\mathrm{OBP}}$ (Pa$^{0.5}$), $L=0$ & 1.449 (Eq.~10), 1.53 (Fig.~3) & 1.51 & $+4.2$ / $-1.4$\,\%\\
+ & $Fa_{\mathrm{CBP}}$ (Fig.~3 arrow, $\pm0.03$) & 0.43 & 0.59 & $+36$\,\%\\
+ & fully open $\Delta p_{dry}$, Eq.~9, $Fa$ 1.5--3.5 (mbar) & 3.0--12.6 & 1.8--9.7 & $-40$ to $-23$\,\%, AAD 31\\
+ & $\Delta p_{dry}$, Fig.~4 ``this work'', 9 points$^{e}$ & 0.8--10.5 & 0.15--7.7 & AAD 42 (open points, 32)\\
+\hline
+\end{tabular}
+\par\smallskip
+$^{a}$ AIChE J. 59(7) 2694--2705, Table~5 (p.~2699), Glitsch V-1, orifice 39~mm, disc 48~mm, 608 valves, air 25\,\textdegree C, 101.325~kPa.
+$^{b}$ Wang's Eq.~21/22 reading $8mg/(\pi D^2\rho u^2)$ at the balance velocity, Table~4 (fitted to the 80~g data); the engine's value is the same expression at its own $U_{\mathrm{CBP}},U_{\mathrm{OBP}}$.
+$^{c}$ The engine's $2K\,g\cdot10^{-3}$ for $K_C,K_O$ against $1/C_D^2$ of Wang's orifice coefficients 0.169 and 0.402 (p.~2699).
+$^{d}$ Chem.\ Eng.\ Sci.\ 100 (2013) 23--32, Glitsch V-4, 25~g, orifice 39~mm, disc 47.5~mm, $A_h/A_a=0.032/0.18$, air 20\,\textdegree C.
+$^{e}$ Read by eye on a 200~dpi render of Fig.~4: $\pm0.03$ in $Fa$, $\pm0.1$~mbar.
+\end{table}
+The verdict, on air and one valve family: the \emph{balance points} are predicted to within the unreported
+deck thickness's reach, the open-valve head is not.  The open balance point is within 1\,\% of Wang's
+four masses and 1.4\,\% of Brahem's figure; the closed point is 5.5\,\% high for Wang's valves and
+36\,\% high on Brahem's (whose arrow is a coarse reading on a plateau that begins gradually); the
+$U_{\mathrm{OBP}}/U_{\mathrm{CBP}}$ ratio $\sqrt{K_C/K_O}=2.57$ against 2.69.  The fully open dry head is
+\emph{underpredicted} by 23--40\,\% on Brahem's data (13\,\% at $Fa=3$ with the 14-gauge deck, $K_O=302$),
+and the plateau by about 40\,\% (1.8 against 2.6--3.2~mbar: the weight per hole area is $C_{vw}t_uR_{vw}\rho_M$
+with $C_{vw}=1.3$, whereas the valve's own disc/orifice area ratio is $(47.5/39)^2=1.48$).  Brahem's
+open data rise as $Fa^{1.7}$, Klein's as $Fa^{2}$, so the deviation shrinks with load.  Brahem's
+pressure taps sit 2~cm above the deck, an error he bounds at 1~mbar, a part of the gap at low $Fa$.  Consequently
+the valve-tray head is a \emph{design estimate with an observed bias} (low by a quarter to a third at
+open-valve loads for the V-4), good for the regime and the balance points, and a case that needs the
+open-valve pressure drop to better than that must declare a measured value.  Klein's constants are those of
+Wang, Chem.\ Eng.\ Trans.\ 69 (2018) Table~1 (the FRI analysis, Klein's literature values, not refitted):
+$K_C=1.68$ against the engine's 1.683 (+0.2\,\%), $K_O=0.302$ against 0.3016 (14-gauge deck, $-0.1$\,\%: the same
+Kister constants; the table prints the unit ``mH$_2$O/(ft/s)$^2$'' but the numbers are m of liquid per
+(m/s)$^2$), $K=1.3$--1.7 against $C_{vw}=1.3$, the lower end.  No constant was changed.  The wet head,
+the backup and the report are Section~\ref{sec:valve-tray-wet-head}.
+
+\subsection{Moving valve trays: the wet head, the backup and the report}\label{sec:valve-tray-wet-head}
+
+The head the gas pays on a tray is the dry head plus the liquid it bubbles through (Perry 9th ed.\
+p.~14-42, Eqs.~14-106, 14-108, 14-109):
+\begin{equation}
+h_t = h_d + \beta\,(h_w + h_{ow}),\qquad h_{ow} = 664\,(Q/L_w)^{2/3}\ [\text{mm}],\ Q/L_w\ \text{in m}^2/\text{s},
+\end{equation}
+the hydraulic gradient dropped as Perry allows.  $\beta$ is Klein's aeration factor, read from the
+\emph{upper} curve of Perry Fig.~14-38b (Kister Fig.~6.22b), against the valve F-factor
+$F_{va}=u_a\sqrt{\rho_V}$ ($u_a$ the gas velocity on the active area $A_a$) in the chart's units, ft/s\,(lb/ft$^3)^{0.5}$ ($=0.8197\times$ the SI value).
+\code{aerationFactor} is \emph{declared, one value for the column, with no default}: the same
+contract as the sieve tray's $K_2$, a chart constant the author reads and owns.  One value does little
+harm because Klein's $\beta$ curve is flat over the operating range (about 0.68, 0.61 and 0.57 at
+$F_{va}=0.5$, 1.0 and 2.5).  The run prints the trays' $F_{va}$ range and, where it reaches below 0.4,
+warns that the curve rises steeply and a single $\beta$ is not safe.  It also names the trap: the figure
+carries a second, lower curve, the froth density $\phi$, near 0.2--0.3 at ordinary loads; read there it
+would halve the wet head.  Take $\beta$, not $\phi$.  Absent \code{aerationFactor} the dry head and the
+regime are computed and the wet head, the stage pressure drop and the downcomer backup are \emph{not
+computed}: the run says so, and the KPIs \code{dP\_column\_kPa}, \code{downcomerBackup\_max\_mm} and
+\code{downcomerFloodStages} are not published (never zero).  \code{pressureDropModel} on a valve tray is
+Klein only; the sieve routes (Sinnott, Bolles--Fair 14-107) are refused by name.
+
+\paragraph{Downcomer.}  The backup is the sieve tray's, unchanged:
+apron loss $166\,(q/(\rho_L A_{ap}))^2$, backup against $0.5\,(TS+h_w)$, residence time; for two passes the
+paired backup of Section~\ref{sec:two-pass-hydraulics}.  The two weir-crest constants in the tree are not
+a bug: the sieve route uses Sinnott's mass form (750), the valve route Perry's 664 (Eq.~14-109); they
+differ by about 13\,\% and each is used for its own route only.
+
+\paragraph{Flooding.}  Fair's approach (Eqs.~14-90, 14-91) is the sieve code unchanged (Perry p.~14-36:
+valid for sieve, valve or bubble-cap trays), $F_{LV}$ per pass.  The column figure \code{floodApproach\_mean}
+is the mean over the trays of that approach on the \emph{net} area ($A_T$ less the largest downcomer);
+\code{floodApproach\_max} is the worst tray.  A published ``percent of flood'' for a column may be another
+definition (a vendor's active-area F-factor approach, or a mean over a section), so comparing a number
+to a paper's requires its definition first.
+
+\paragraph{Weeping: not checked.}  Perry prints no weep correlation for a valve tray.  What it gives is
+Bolles' statement (p.~14-45): in a \emph{well-designed} valve tray the weep point lies below the gas load
+at which the valves open; too many valves, or valves too light, and weeping can be troublesome.  The run
+reports the count of trays below the closed balance point ($u_h\le U_{h,\mathrm{CBP}}$) and the premise;
+a tray above its CBP is clear of weeping only if the tray is well designed in Bolles' sense, which this
+pass does not check.  No \code{weepingStages} KPI is published for a valve tray; \code{K2} is refused.
+
+\paragraph{The report.}  The header reads ``Tray hydraulics (valve, two-pass)''; below it the F-factor
+range, the beta line (declared, and which curve), the regime counts (closed, partly open on the plateau,
+fully open) and $U_{h,\mathrm{CBP}}$ smallest, the worst and mean flood, the column $\Delta p$ and backup.
+Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{h\_d\_mm},
+\code{F\_va}, \code{h\_wet\_mm}): regime, $u_h/U_{h,\mathrm{CBP}}$, $h_d$, $\beta(h_w+h_{ow})$, $F_{va}$,
+flood, $\Delta p$ and backup.  For two passes the stage $\Delta p$ is the mean of the two tray kinds, the
+flood and backup the worse.  A valve tray declared without the Klein keys (the computed efficiency alone
+reads it) is not rated: the pass says which keys it needs and publishes nothing.
+
+\paragraph{Validity.}  Klein's wet head is a one-column-wide $\beta$ read by the author; $F_{va}<0.4$ is
+outside the flat part of the curve; no system (foaming) factor is applied (Fair's restriction~1,
+non-foaming); no valve-tray measurement is anchored in this tree.  Sources: Perry 9th ed.\ pp.~14-36,
+14-42, 14-43 (Fig.~14-38b), 14-45; Kister (1992) pp.~312--314; Klein, \emph{Chem.\ Eng.}, 3 May 1982.
+
+
 \subsection{Rounding the diameter, and what the pass assumes}\label{sec:hydraulics-round}
 
 \code{roundTo 0.15;} (metres, optional, DESIGN mode only) rounds the computed
@@ -46626,17 +47002,25 @@ one), so one $E_{MV}$ per tray is exact.
 The AIChE Bubble-Tray Manual correlations for sieve trays, in the SI form
 printed by Treybal \cite{Treybal1980}, Eqs.~(6.61)--(6.64) and (6.38):
 \begin{align}
-N_G &= \frac{0.776 + 4.57\,h_w - 0.238\,V_a\rho_G^{0.5} + 104.6\,q/Z}{Sc_G^{0.5}},
+N_G &= \frac{0.776 + 4.57\,h_w - 0.238\,V_a\rho_G^{0.5} + 104.6\,q/l_w}{Sc_G^{0.5}},
 &N_L &= 40\,000\,D_L^{0.5}\,(0.213\,V_a\rho_G^{0.5}+0.15)\,t_L, \nonumber\\
-D_E &= \left(3.93\times10^{-3}+0.0171\,V_a+3.67\,q/Z+0.18\,h_w\right)^2,
+D_E &= \left(3.93\times10^{-3}+0.0171\,V_a+3.67\,q/l_w+0.18\,h_w\right)^2,
 &h_L &= 6.1\times10^{-3}+0.725\,h_w-0.238\,h_w V_a\rho_G^{0.5}+1.225\,q/z,
 \label{eq:aiche}
 \end{align}
 with $t_L = h_L z Z/q$, $V_a$ the vapour velocity on the active area, $q$ the
-liquid flow (m$^3$/s), $z$ the average flow width.  Treybal's Illustration
-6.4 is reproduced by these equations as printed.  Perry 9th ed.\ Eq.~(13-77)
-prints $Q_L/W$ (weir length) where Treybal prints $q/Z$ (length of travel); the
-difference is an open uncertainty.  \textbf{The AIChE correlations carry no
+liquid flow (m$^3$/s), $l_w$ the weir length, $Z$ the length of liquid travel
+and $z$ the average flow width.  The liquid term of $N_G$ and of $D_E$ is the
+rate per unit \emph{weir length}, as Perry 9th ed.\ Eq.~(13-77), p.~13-38,
+prints it ($104.8\,Q_L/W$, $W$ the weir length): its worked example, Klemola
+and Ilme's two-pass tray, gives the printed $N_V=2.45$ only with
+$W=4.744$~m (twice the mean weir), against $9.0$ with the length of travel, and
+Klemola and Ilme themselves use the weir length (for two passes, each pass's
+$q$ over the mean of its weirs).  Treybal prints $q/Z$ (length of travel) in
+Eqs.~(6.61) and (6.63) and uses it in his Illustration~6.4; that is the other
+reading, not followed, so the illustration is not reproduced in $N_G$ and
+$D_E$.  Perry prints no $D_E$ equation, so Treybal's Eq.~(6.63) keeps its form
+with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.59, with the weir length 2.77, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.54 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
 hole area}: open area reaches the efficiency only through the flood approach.
 
 \subsubsection{Chan and Fair (\code{model ChanFair;})}\label{sec:eff-chanfair}
@@ -46702,10 +47086,10 @@ $P$ & $F_s$ & measured & AIChE & ChanFair & SyedaChuang \\
 \hline
 34 kPa & 1.2 & $+10.0$ & $-0.1$ & $+1.1$ & $+5.8$ \\
 34 kPa & 1.6 & $+8.1$ & $-0.6$ & $-1.0$ & $+6.2$ \\
-34 kPa & 2.0 & $+3.4$ & $-6.5$ & $-10.4$ & $+0.1$ \\
+34 kPa & 2.0 & $+3.4$ & $-6.0$ & $-10.4$ & $+0.1$ \\
 165 kPa & 0.8 & $+8.9$ & $-0.0$ & $+2.9$ & $+4.2$ \\
 165 kPa & 1.2 & $+5.1$ & $-0.4$ & $-0.5$ & $+5.9$ \\
-165 kPa & 1.6 & $+9.7$ & $-6.3$ & $-7.9$ & $+2.2$ \\
+165 kPa & 1.6 & $+9.7$ & $-5.8$ & $-7.9$ & $+2.2$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -46713,11 +47097,11 @@ $P$ & $F_s$ & measured & AIChE & ChanFair & SyedaChuang \\
 paper's Fig.~12.)  Only the Syeda--Afacan--Chuang model, which sees the hole
 velocity, gives the measured \emph{sign} across the range --- and it is
 in-sample on these very trays.  AIChE, out of sample, never does.  On the
-absolute level, AIChE is within a mean of $+2.0$ points (mean $|{\rm error}|$ $5.7$,
-maximum $14.3$) at 34~kPa (14\,\%), over seven measured loads including the two
-highest ($F_s=2.305$ and $2.356$, predicted $48.0$ and $34.8$\,\% against $41.3$
+absolute level, AIChE is within a mean of $-1.9$ points (mean $|{\rm error}|$ $6.0$,
+maximum $11.6$) at 34~kPa (14\,\%), over seven measured loads including the two
+highest ($F_s=2.305$ and $2.356$, predicted $44.2$ and $32.3$\,\% against $41.3$
 and $41.1$\,\%; the second is the paper's own flooding run, and the model's
-hydraulics put both at 99.5 and 102\,\% of flood), and $+21$ points high at
+hydraulics put both at 99.5 and 102\,\% of flood), and $+17$ points high at
 165~kPa.  \emph{A measured point the model cannot reach is a miss of the model,
 not a point to set aside}: Fair's entrainment correlation gives $\psi\ge1$ and
 the column refuses beyond $F_s=2.380$ (14\,\%, 34~kPa), $2.150$ (8\,\%, 34~kPa),
@@ -46785,6 +47169,8 @@ bottom tray; at $V=113$\,kmol/h and $R=500$ its top tray gives $0.586$ against
 $0.583$ at total reflux (\file{trayEfficiency01\_yanagi14}).  That is a trend,
 not an identity: the feed and the liquid composition differ below the top.
 
+The case \file{column38\_klemola\_computed\_efficiency} runs this loop on a measured industrial splitter and compares the computed $E_{MV}$ (mean 1.41) and the dry transfer units with Klemola and Ilme's Table~4 (Section~\ref{sec:eff-aiche}).
+
 \paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
 system; $\rho$ is measured, not bounded a priori, and a column whose
 efficiencies depend strongly on the flood approach near flood may need the
@@ -46843,21 +47229,20 @@ approximation Klemola and Ilme themselves state.  Total reflux stays binary (its
 is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
 
 
-\subsubsection{Valve trays and two-pass trays, for the efficiency only}\label{sec:tray-efficiency-twopass}
+\subsubsection{Valve trays for the efficiency only; two-pass trays}\label{sec:tray-efficiency-twopass}
 
-\code{hydraulics \{ trayType valve; \}} and \code{hydraulics \{ passes 2; \}} are accepted
-\emph{only} where \code{efficiency \{ \}} reads the tray.  The rating, sizing and hydraulics
-passes keep their refusal of \code{trayType valve} word for word, and refuse \code{passes};
-a run whose efficiency reads such a tray prints
-\emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
-approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
-valve-tray or multi-pass correlation for them.  The efficiency is then reported for a tray
-nobody has verified can operate.
+\code{hydraulics \{ trayType valve; \}} is read by \code{efficiency \{ \}} and, with the Klein keys
+(Sections~\ref{sec:valve-tray-dry-head} and~\ref{sec:valve-tray-wet-head}), rated by the hydraulics pass.
+A valve tray in the efficiency path stays \code{model AIChE; entrainment none;}: the Fair-median
+entrainment correction is Perry's Eq.~14-99, which ``has been tested with sieve trays'' (p.~14-41), and the
+other models read the sieve hole area or weir load.  A valve tray declared without the Klein keys is
+simply not rated, and says which keys it needs.  A two-pass \emph{sieve} tray is rated
+(Section~\ref{sec:two-pass-hydraulics}) and every efficiency model reads it.
 
 \paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
 hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
-entrainment correction are refused by name, because they read the sieve tray's holes or its
-single-pass flood approach.  The equations are those of Section~\ref{sec:eff-aiche},
+entrainment correction are refused by name: the first two read the sieve tray's holes or weir load, and the
+correction is Perry's Eq.~14-99, tested with sieve trays only (p.~14-41).  The equations are those of Section~\ref{sec:eff-aiche},
 unchanged.  Source for applying them to a valve tray: Treybal \cite{Treybal1980}, p.~182, on
 the AIChE expressions, ``the relatively fewer data together with subsequent information from
 sieve trays indicate that the empirical expressions below represent the performance of sieve
@@ -46886,8 +47271,10 @@ liquid backmixing'' in columns above 1.2~m; for those, the enhancement $E_{MV}/E
 least trusted part of the result.  Treybal \cite{Treybal1980}, p.~183: in large columns the
 entering vapour may not be mixed.  The number reported for a valve tray is an AIChE estimate
 by analogy, not a valve-tray correlation, and the hydraulic feasibility of the tray is not
-rated.  A two-pass tray with \code{entrainment FairMedian;} is refused (the flood approach is
-a single-pass sieve figure).
+rated.  A two-pass sieve tray takes \code{entrainment FairMedian;} (its flood approach is
+the per-pass Fair figure of Section~\ref{sec:two-pass-hydraulics}) and the sieve models
+\code{ChanFair} and \code{SyedaChuang}, which read the per-pass weir load $q/2$ over the mean
+weir; no measured two-pass sieve efficiency is in the tree for those two.
 
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
@@ -47287,6 +47674,29 @@ comes 11\,\% late at 12~m/h and 82\,\% late at 73~m/h; its dry drop is 37\,\% hi
 the flood 29\,\% low.  Neither model is held by these data to better than tens of percent; the Super-Ring
 constants of Table~2a are in-sample by the paper's own fit, the Mellapak geometry is the record's.
 
+\emph{A second, independent anchor: the manufacturer's own curves (C715 S4i).}  RASCHIG Product Bulletin~250
+(v20250106), p.~7, prints measured $\Delta P/H$ against $F_V$ in air and water at $u_L=0,10,20,30,40$~m$^3$/m$^2$h
+for metal Super-Ring \#0.3 and \#0.5 (0.288~m column, 1.0~m of packing).  The charts are vector drawings: the curves
+were read from the polylines of the PDF, calibrated on the printed log gridlines and sampled at 17 values of $F_V$
+from 0.4 to 3.2 (log--log interpolation; resolution of the drawing, about 0.3\,\%) up to 1500~Pa/m
+(\code{constant/raschig\_bulletin250\_dp.dat} of \code{tutorials/props/transport/packingHydraulics02\_raschig\_superring},
+128 points).  The bulletin prints no temperature: the gate takes air and water at 20~$^\circ$C, 1.01325~bar, with the
+properties through the liquid-property door (an assumption of the gate, not of the sheet).  Billet--Schultes, with
+Billet's 1999 constants and $d_S=0.288$~m, deviates from them by: dry $\Delta P/H$ $+10.8$\,\% (\#0.3, 14 points) and
+$+7.4$\,\% (\#0.5, 16); irrigated $\Delta P/H$ AAD 10.2\,\% (mean $-3.1$\,\%, 46 points) and 10.0\,\% (mean $-1.9$\,\%, 52).
+The mean hides the shape: the model is 10--25\,\% high at $F_V<0.8$ and falls below the sheet from about
+$F_V=1.2$ (to $-30$\,\% to $-40$\,\% at the top of the loaded curves, where the sheet's drop is climbing steeply).  This
+is far closer than Wang's data give for the same packing (dry $+37$\,\%, irrigated $-29$\,\%, above): the two
+measurements of Super-Ring \#0.3 disagree with each other by about the margin by which the model disagrees with
+either, so the model is held to the order of 10 to 30\,\% by the better of the two and no better than that.  Neither
+anchor says which is right (different columns, 0.288 against 0.428~m, a different temperature convention).
+\emph{No packing factor is printed in the bulletin} (its nomenclature lists $F$ as a symbol only), and Perry's Table~14-13
+leaves $F_P$ blank for metal Super-Ring \#0.3, \#0.5 and \#0.7: the GPDC has no Super-Ring row and none is invented;
+a factor back-calculated from these curves would be a fit of the very data it was then checked against, so none is
+stored in the records.  Record geometry against the bulletin's Table~1: \#0.3 315~m$^2$/m$^3$ and 96\,\% agree with
+Billet's Table~2a; \#0.5 250~m$^2$/m$^3$ agrees and the void is 97\,\% in the bulletin, 0.975 in Billet's table (and 98\,\%
+in Perry); Perry's \#0.7 area is 175 where the bulletin prints 180 (no \#0.7 record is held).
+
 Not comparable, and why: Delft on Mellapak 250Y (no element height $h_{pe}$ in the sources of the record);
 Billet--Schultes on Mellapak 250Y (Table~2b leaves $C_L$, $C_V$ blank) and on Super-Ring \#0.7 (no row in
 Table~2a); Table~C.1 has no Super-Ring \#0.5 block, though Table~2a has its constants; the loading point (the thesis
@@ -47606,8 +48016,204 @@ $10^{-12}$; the unit refuses by name above either.  Isothermal; one volatile; no
 11.59--12.24 (pseudo-first order: $E\approx Ha$); $Da_b\ge1.19\times10^{4}$; bulk pH 13.48--13.53; closures: speciation
 $6.0\times10^{-15}$, H $1.9\times10^{-12}$, apparent flows $1.7\times10^{-16}$; 360 film solves; 4.2~s the run.
 Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-4 mol/kg NaOH: $Ha=0.155$, $Da_b=2.11$).
-\emph{Not a validation}: Tontiwachwuthikul et al.\ (1992) and Pohorecki and Moniuk's Table 5 are slice E2; the packing
-constants are in-sample.
+\emph{Held to a measured column (slice E2, comparison rows, not anchors).}  Tontiwachwuthikul, Meisen and Lim
+(Chem.\ Eng.\ Sci.\ 47 (1992) 381, Table~1) absorbed CO$_2$ from N$_2$ into NaOH in a 0.1~m column of 12.7~mm ceramic
+Berl saddles, twelve runs (T1--T12), with the liquid temperature and NaOH profiles measured along the bed.  Each run is a
+case (\code{packedAbsorber06\_tontiwachwuthikul\_T01..T12}) with the temperature the mean of the measured liquid profile,
+the NaOH \emph{measured at $z'=0$} (not the paper's feed column, 1.2 or 2.0, where they differ), the kinetics record
+\code{PohoreckiMoniuk1988-CO2-OH} (eq.~33--34; its 26 Table~5 rows reproduce the printed $k_2$ to an AAD of 15.3\,\%, worst
+rows 19--21 at $-42$ to $+48$\,\%) and a case-local stand-in packing record (the saddle's $C_S$, $C_{Fl}$, $C_{P,0}$ are blank in
+Billet and Schultes' Table~2a and are borrowed from 25~mm ceramic Raschig rings; they do not enter Onda's area or film
+coefficients).  Nothing is tuned and the bound is not lowered.  Recovery is the fraction of the inlet CO$_2$ absorbed;
+``paper'' is the paper's own mass-balance closure of the run (\%).
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+run & $L$ & $T$ & NaOH at $z'{=}0$/feed & meas.\ rec.\ \% & meas.\ $y_{out}$ \% & paper & model rec.\ \% & model $y_{out}$ \% & dev.\ \\
+\hline
+T1 & 13.5 & 18.8 & 0.75/1.2 & 75.6 & 2.3 & +1.54 & 89.8 & 0.99 & +14.2 \\
+T2 & 13.5 & 22.5 & 1.0/1.2 & 73.1 & 4.4 & -0.37 & \multicolumn{3}{l}{refused, cell 15 of 15: $Ha=0.610$, $Da_b=5.87$} \\
+T3 & 13.5 & 23.2 & 1.02/1.2 & 62.2 & 7.7 & +1.91 & \multicolumn{3}{l}{refused, cell 14 of 15: $Ha=0.511$, $Da_b=4.11$} \\
+T4 & 13.5 & 21.5 & 0.8/1.2 & 89.4 & 1.0 & +3.06 & 96.6 & 0.33 & +7.2 \\
+T5 & 13.5 & 22.4 & 0.86/1.2 & 78.4 & 2.9 & -1.24 & \multicolumn{3}{l}{refused, cell 15 of 15: $Ha=0.756$, $Da_b=9.00$} \\
+T6 & 13.5 & 21.7 & 1.03/1.2 & 86.8 & 1.9 & -3.76 & \multicolumn{3}{l}{stops: outer iteration $2\times10^{-6}$ in 40 passes} \\
+T7 & 9.5 & 25.3 & 2.0/2.0 & 93.0 & 1.25 & -1.78 & 97.9 & 0.39 & +4.9 \\
+T8 & 9.5 & 27.1 & 2.5/2.5 & 92.5 & 1.7 & -2.23 & 98.0 & 0.45 & +5.5 \\
+T9 & 13.5 & 23.6 & 2.0/2.0 & 95.5 & 1.0 & -5.69 & 99.2 & 0.18 & +3.7 \\
+T10 & 13.5 & 21.6 & 1.5/2.0 & 90.0 & 1.75 & +1.50 & 98.5 & 0.26 & +8.5 \\
+T11 & 13.5 & 26.4 & 1.53/2.0 & 100.0 & 0.0 & +1.20 & 99.94 & 0.012 & -0.06 \\
+T12 & 13.5 & 26.4 & 1.9/2.0 & 100.0 & 0.0 & +1.42 & 99.97 & 0.005 & -0.03 \\
+\end{tabular}
+\end{center}
+$L$ in m$^3$/(m$^2$\,h), $T$ in $^\circ$C, NaOH in kmol/m$^3$, dev.\ in percentage points of recovery.  Eight of the twelve run:
+T1, T4 and T7--T12, with an AAD of 5.5 points over the eight; the model removes \emph{more} CO$_2$ than the column did in every
+run that is measured below 100\,\% (+14.2, +7.2, +3.7, +4.9, +5.5, +8.5), and T11 and T12, measured at 100\,\%, are within 0.06 point of it.
+Four do not: T2, T3 and T5 are refused by the slow-regime bound
+($Ha<3$ and $Da_b<10$) at the bottom cells, where the measured liquid has lost its hydroxide (0.05 to 0.2~kmol/m$^3$ at the last
+tap); T6 stops on the same depleted profile (the outer iteration on $W=A J_0$ reaches $2\times10^{-6}$ in 40 passes, above the $10^{-6}$ bound).  Where
+OH$^-$ is depleted the film model's bulk-equilibrium assumption fails and the engine refuses: the regime that holds there is
+a reaction in the holdup, design stage R (section~7b), which is not built.  The four refusals and stops are shipped as expected refusals; none produces a number.
+T7 and T8 end their outer iteration at the 40-pass cap, not at its test: the last change of the transfer is $1.2\times10^{-10}$ and
+$8.9\times10^{-9}$ of its sum and $\max|W_k+A_kJ_{0,k}|/\max|W|$ is $7.9\times10^{-10}$ and $5.1\times10^{-8}$, inside the $10^{-6}$ bound; the unit
+accepts a capped bed only on those two conditions, says so in its run, and refuses it by name otherwise (as it does T6).
+
+\paragraph{The film at high $Ha$: the molality step of a decreasing held solute.}
+T7, T8 and T10--T12 (2~kmol/m$^3$ and above, $Ha$ 74 to 139) did not converge in the film's Newton iteration at cell~1 (scaled
+residual $5$ to $9\times10^{-6}$ in 60 passes) before C715 E1c.  The cause, measured on T7 cell~1: the held CO$_2$(aq) in the
+inner part of the film ($s/\delta$ 0.27 to 0.90) sits at $7\times10^{-13}$~mol/kg against $8\times10^{-19}$ in the bulk, and the Newton step is taken
+in $\ln m$ on a target that is linear in $m$ (zero at the bulk value), so each pass moves $\Delta\ln m=-0.99$, one e-fold per pass; the line
+search then accepts only a forced $\lambda_0/64$ step and the residual never falls.  (Not the cause, measured: the noise of the speciation in the
+scaled residual, $8\times10^{-9}$, and the grid: 80 cells give a T7 recovery of 97.857 against 97.875\,\%.)  The update of a held molality that is
+\emph{decreasing} is therefore taken as $m\leftarrow m(1+\lambda\,\Delta x)$, floored at $10^{-3}\,m$ per pass, and such components leave the $2/\Delta x_{max}$ and
+30/draw caps; the initial guess is unchanged (a guess-only change converged T7 but broke the Ha~1228 fast-kinetics check).  The same
+change closes the E1a-2 warm-start defect: the fast-reaction check now warm-starts each $k_f$ (Ha 123 in 8 passes).  Physical results of the
+cases that already ran moved by at most $1.4\times10^{-5}$ relative.
+
+\paragraph{The amine film: CO$_2$ into aqueous MEA (\code{kinetics \{ record Aboudheir2003-CO2-MEA; \}}).}\label{sec:reactiveFilmAmine}
+The same unit takes a primary amine when the case names a kinetics \emph{record} whose \code{model} word is
+\code{termolecularAmine}.  The step held kinetic in the film is
+\begin{equation}
+\mathrm{CO_2(aq)}+2\,\mathrm{MEA}\longrightarrow\mathrm{MEACOO^-}+\mathrm{MEAH^+},\qquad
+r=\bigl(k_{\mathrm{RNH_2}}\,c_{\mathrm{MEA}}+k_{\mathrm{H_2O}}\,c_{\mathrm{H_2O}}\bigr)\,c_{\mathrm{MEA}}\,c_{\mathrm{CO_2}}
+\Bigl(1-\frac{Q_a}{K}\Bigr),\tag{3}
+\end{equation}
+with the two rate constants of Aboudheir, Tontiwachwuthikul, Chakma and Idem (Chem.\ Eng.\ Sci.\ 58 (2003) 5195, eq.~41--43)
+\begin{equation}
+k_{\mathrm{RNH_2}}=4.61\times10^{9}\,e^{-4412/T},\qquad
+k_{\mathrm{H_2O}}=4.55\times10^{6}\,e^{-3287/T}\quad[\mathrm{dm^6/(mol^2\,s)}],\tag{4}
+\end{equation}
+$T$ in K.  $Q_a$ is the activity quotient of the reaction and $K$ the \emph{package set's own} equilibrium constant
+(the Austgen set of \code{mea01\_austgen1989}), not the paper's eq.~(44), so the reversal is consistent with the bulk's
+equilibrium by construction ($\Omega-1=-3\times10^{-13}$ at the bulk).  Validity: the paper's window 293--333 K; the unit
+counts the cells outside it and prints them (\emph{0 of 20 extrapolate} in the absorber below).  Uncertainty: the record
+carries Table~4's AAD of $k_{\mathrm{app}}$ at the nearest tabulated temperature (12.6\,\%), and its Table~5 values
+at 298~K are reproduced to the printed last digit (0.22 and 0.64 of the half-digit band); the per-temperature constants of
+Table~4 that eqs.~(42)--(43) regress are printed as scatter, not as a test ($k_{\mathrm{H_2O}}$ from $-18.6$ to $+41.8$\,\%).
+
+\emph{Two held steps and two announced hypotheses.}  The film carries \emph{two} kinetic steps, CO$_2$(aq) and MEACOO$^-$,
+solved by Newton on the nodes; every other species is at equilibrium per node.  (i) The carbamate reversion
+$\mathrm{MEACOO^-}+\mathrm{H_2O}\rightarrow\mathrm{MEA}+\mathrm{HCO_3^-}$ is \emph{frozen} inside the film ($k_f=0$) and at
+equilibrium in the bulk: a hypothesis, announced in the run, not a measured rate.  (ii) MEA, MEAH$^+$ and MEACOO$^-$ take \emph{the amine's} diffusivity
+from the liquid door (no measured $D$ of the two ions): announced as a hypothesis (design 7.6.4).  CO$_2$ + OH$^-$ and CO$_2$ + H$_2$O are not in the film (their rates are separate in the source and not in $k_{\mathrm{app}}$).
+
+\emph{The oxygen basis of the film nodes.}  A true-water speciation closes the water balance on oxygen,
+$w=O_{\mathrm{sp}}-O_{\mathrm{app}}$.  Across a film node the transported totals carry their own oxygen, and the solvent is
+\emph{not} transported; the node therefore takes water's O as a \emph{film constant}, $O_{\mathrm{node}}=O_{\mathrm{water}}
+-\sum_{\mathrm{masters}}n_m\,O_m-\sum_{\mathrm{held}}n_k\,O_k$, and the species' oxygen counts are read from each species' record
+formula (\code{SpeciationSolver::oxygenOfSpecies}; the element closure likewise reads the record formula, MEA being C$_2$H$_7$NO,
+never the species name).  The twin and restricted solvers of the film are built on the master's set and solvent densities, so
+the activity in the film is the bulk's.
+
+\emph{Numbers (bench, \code{test/mea\_film\_check}, 14 tests PASS).}  30~wt\,\% MEA, loading 0.3, 313.15~K, $k_L=10^{-4}$~m/s,
+$D_{\mathrm{CO_2}}=1.4\times10^{-9}$, $D_{\mathrm{amine}}=10^{-9}$~m$^2$/s: $c_{\mathrm{MEA}}=1975$ mol/m$^3$, $k'=2.328\times10^{4}$~s$^{-1}$,
+$Ha=57.08$, $E=52.95$ at $N=80$ film cells (grading 6) and 52.93 at $N=160$ (relative difference $3.2\times10^{-4}$), $E/Ha=0.928$
+(the pseudo-first-order limit, $E_\infty=567$, is far above).  Closures: film element closure $2\times10^{-10}J_0$, charge
+flux $1.3\times10^{-9}J_0$, amine nitrogen flux $1.3\times10^{-9}J_0$ ($N=80$) and $8.6\times10^{-9}J_0$ ($N=160$); cost 10 passes, 4081
+speciations, 1.04~s ($N=80$); 8161 speciations, 1.06~s ($N=160$).
+
+\emph{The absorber (scratch run, not a shipped case).}  0.3~m, 3~m of 25~mm Pall rings (Billet--Schultes), 20 cells; gas 10~kmol/h
+(3~mol\,\% CO$_2$ in N$_2$), liquid 30~wt\,\% MEA at loading 0.2 (50 water, 6.32 MEA, 1.264 CO$_2$ kmol/h), 313.15~K, isothermal:
+CO$_2$ recovery 43.99\,\% ($y$ 0.0300 to 0.0170), $N_{OG}=0.569$, $H_{OG}=5.27$~m; per cell $E$ 35.2--37.7 and $Ha$ 35.8--38.1 ($E<Ha$),
+$Da_b\ge7.6\times10^{4}$, pH 9.72--9.78; 0 of 20 cells outside 293--333~K; 7 outer passes; closures: speciation $3.5\times10^{-13}$,
+H $3.2\times10^{-13}$, apparent flows $1.4\times10^{-17}$, $\max|W_k+A_kJ_{0,k}|/\max|W|=8.4\times10^{-11}$; 210 film solves (2 cold) and
+211 bulk speciations, 14.3~s wall for the column.  The absorber's physical inputs of this run (amine $D$, packing) are declared in the
+case; the first shipped amine case is slice E4c.
+
+\subsubsection{The high-flux gas film (\code{gasFilm highFlux;})}\label{sec:packedHighFluxFilm}
+The default gas film of the packed absorber is the linearised stagnant film, $N_i=k_y(y_{I,i}-\bar y_i)/(1-\tilde y_t)$,
+$\tilde y_t$ the mean of the transferring fraction over the film, frozen per outer pass and refused above $\tilde y_t=0.5$.
+In a stripper the gas is mostly the solvent's vapour and the total flux is of the order of the gas flow, so the
+linearisation fails: at $y_I=0.95$, $\bar y=0.30$ the exact factor is 4.06 against the linear 2.67.
+\code{gasFilm highFlux;} replaces it with the film at a finite total flux (Taylor and Kooijman 2014, eqs 3.73--3.82,
+pp.~116--117; the bootstrap eqs 3.50--3.55, pp.~112--113).  With fluxes counted from the interface into the bulk:
+\begin{equation}
+\Phi=\frac{N_t}{c_t k},\qquad \Xi(\Phi)=\frac{\Phi}{e^{\Phi}-1},\qquad
+N_i=y_{I,i}N_t+c_t k_i\,\Xi(N_t/c_tk_i)\,(y_{I,i}-\bar y_i),\qquad N_t=\textstyle\sum_{i}N_i ,
+\end{equation}
+the sum over the transferring species (the carrier stagnant, eq 3.55).
+\emph{With \code{energy adiabatic;}} the rows of the thermal kernel carry this film for every solute and for the
+solvent (no drift factor; the solute's interface from its liquid film, $W_s=A k_x(\bar x_s-x_{I,s})$, $y_{I,s}=m_s(T_I)x_{I,s}$),
+and the gas-side conductance carries Ackermann's correction (Treybal 1980, eqs 3.67--3.70, p.~79):
+\begin{equation}
+e_V=\Gamma_V\,\Xi(\Phi_H)\,(T_I-\bar T_G)+\textstyle\sum_i W_i\bar H_i^V(T_I),\qquad \Phi_H=\frac{\sum_i W_i C_{p,i}^{V}}{\Gamma_V},
+\end{equation}
+$C_{p,i}^V$ the ideal-gas heat capacity of the package at the film's mean temperature.  Newton reads both through its
+difference Jacobian.  \emph{Isothermal} (the solvent does not transfer), the factor is frozen per pass as the drift was:
+$F_i=\Xi(\Phi_t)+y_{I,i}\Phi_t/(y_{I,i}-\bar y_i)$ with $\Phi_t=\ln(y_{c,b}/y_{c,I})$ (eq 3.82): for one transferring
+species $F=1/(1-y)_{\rm lm}$ exactly, the linear drift's limit to $O(\Delta y^2)$ (at $\Delta y=10^{-8}$ equal to
+round-off); for several, the equal-coefficient film.  The reactive film reads the same factor on its gas side.
+No 0.5 cap; an isothermal film with no carrier left is refused.  The default stays \code{drift}, byte for byte.
+\emph{Held:} $\Xi$ against its series to round-off for $|\Phi|\le10^{-3}$; the bootstrap at $\Phi=2.64$ to $10^{-15}$;
+Treybal's Illustration 3.7 (pp.~80--81): $q_s$ 871.7 against the printed 875~W/m$^2$ (his $N_A$ has three digits);
+\code{check\_packed\_section} arm 9.  \emph{Validity:} film theory, one rate factor per species (effective-diffusivity
+form, not Maxwell--Stefan); no correction on the liquid side.
+\emph{Scratch runs (2026-12-15, not shipped).}  A sour-water steam stripper (Pall 50, 0.6~m by 4~m, 40 cells; 120~kmol/h
+water with 1.2 NH$_3$ at 368~K, 14~kmol/h steam at 390~K, 1.3~bar): $x_{\rm NH_3}$ 0.0099 to $1.0\times10^{-5}$,
+3.42~kmol/h of the steam condensed, max $|\Phi|$ 0.23 and $|\Phi_H|$ 0.34, energy closure $8.9\times10^{-7}$
+relative, 4.9~s.  An MEA section (30~wt\,\%, loading 0.45 to 0.245, 378~K isothermal, steam as the stagnant gas,
+Aboudheir's law extrapolated in 20 of 20 cells, announced): factor 1.03--1.14, 126~s.  The reactive film with
+\code{energy adiabatic;} is refused (the heat of the aqueous reactions in the interface row is a later slice).
+
+\subsubsection{The packed absorber with a reaction source (\code{reaction}, \code{catalyst})}\label{sec:packedAbsorberReaction}
+
+A liquid that reacts inside the bed changes what leaves it.  The packed section of
+Sec.~\ref{sec:packedAbsorber} takes a reaction as a \emph{source} in the liquid row of each cell $k$ (of $M$),
+\[
+  L_k-L_{k-1}+W_k-\nu\,\xi_k = 0,\qquad
+  \xi_k=\begin{cases} r(\bar x_k,\bar T_{L,k})\,V_{L,b,k} & \text{\code{locus bulk;}}\\[2pt]
+                      r(\bar x_k,\bar T_{L,k})\,m_{\mathrm{cat}}\,\mathrm{d}z/Z & \text{\code{locus catalyst;}}\end{cases}
+\]
+with $r$ evaluated at the cell's box-mean liquid, $\nu$ the stoichiometric vector of the record, $W_k$ the
+interphase transfer and $m_{\mathrm{cat}}$ the \code{catalyst \{ mass \}} of the bed, spread evenly over the cells.
+There is no extent unknown: $\xi_k$ is a function of the cell's own state.  The bulk volume is the holdup less the
+film, $V_{L,b,k}=h_L A_T\,\mathrm{d}z-a_e A_T\,\mathrm{d}z\,\delta_L$ with $\delta_L=D/k_L$; it is refused where it is not positive.
+The film share $a_e\,\mathrm{d}z\,\delta_L/(h_L\,\mathrm{d}z)$ is printed in every case; a catalyst law does not read it.
+
+\emph{One locus, one law.}  A reaction record has ONE \code{locus} (\code{bulk}, \code{catalyst} or \code{film});
+a list is refused, because a reaction acting in two places is two records.  It carries a rate (\code{kinetics}) or a
+$K_a$ (\code{equilibrium}), never both (cases \code{packedAbsorber96\_refusal\_two\_loci} and
+\code{packedAbsorber97\_refusal\_ka\_and\_rate}).
+
+\emph{Energy.}  No $-\Delta H_r\,r$ term is added.  With \code{energy adiabatic;} the cell's energy rows price the
+streams on the elements datum (formation enthalpies), which already carries the heat of reaction; adding it again
+would count it twice.  The activity model is ideal there, so $a_i=x_i$ in the rate.
+
+\emph{Absent species.}  A species present in neither inlet (a product) has flows of round-off size, $\sim10^{-20}$
+of the total.  The step's fraction to the boundary treats a flow below $10^{-15}$ of the flow scale that the step
+would make negative as a step to zero, instead of limiting the whole step by $0.995\,x/(-\Delta x)\sim10^{-14}$ (the
+stall, measured, that this rule removed).  The isothermal kernel carries no source and is unchanged.
+
+\emph{Evidence} (\code{test/c715\_packed\_reaction\_source\_check.cpp}, a synthetic system, all pass):
+the Newton converges in 36 steps; $k=0$ and $m_{\mathrm{cat}}\to0$ reproduce the no-reaction solution bit for bit;
+the conversion of the first-order bed converges in the cell number, $0.58487$, $0.58440$, $0.58428$, $0.58424$ for
+$M=20,40,80,160$ (observed order $1.87\to1.96$); the energy closure is $2.6\times10^{-16}$ relative; an adiabatic
+liquid-phase reaction ($k=5\times10^{-4}$, extent $7.44\times10^{-4}$ of $2\times10^{-3}$ fed) leaves at
+$324.922453744$~K, the temperature of an adiabatic reactor to $10^{-10}$~K; element closure $2.3\times10^{-16}$ per cell,
+$2.2\times10^{-16}$ at the boundary; for an equilibrium law $\ln(Q/K_a)$ goes $3.32\to0.285\to3.3\times10^{-3}$ with the
+catalyst mass.
+
+\emph{Case} \code{packedAbsorber07\_catalytic}: 1~kmol/h methyl acetate in 36~kmol/h N$_2$ washed with 120~kmol/h
+water in an adiabatic 0.6~m, 4~m bed of 50~mm Pall rings holding 150~kg of Amberlyst~15 (an illustrative
+loading).  The law is the pseudohomogeneous model of P\"opken, G\"otze and Gmehling, Ind.\ Eng.\ Chem.\ Res.\ 39 (2000)
+2601--2611, Table~11 (ideal liquid, Eq.~10, Amberlyst~15, 303--333~K, mean relative error 14.6\,\% of the paper):
+$r=k_1x_{\mathrm{HOAc}}x_{\mathrm{MeOH}}-k_{-1}x_{\mathrm{MeOAc}}x_{\mathrm{H_2O}}$ in kmol/(kg\,s),
+$k_1=1.648\times10^{4}e^{-47980/RT}$, $k_{-1}=1.161\times10^{5}e^{-58600/RT}$; here it runs backwards.  The extent is
+$-5.905\times10^{-6}$~kmol/s ($12.5\,\%$ of the ester absorbed, $17.0\,\%$ of the feed); the catalyst sums to the
+declared mass over the 40 cells; the liquid peaks at 323.73~K (inside the validity); the film share is at most
+$4.6\,\%$; element closures $1.9\times10^{-15}$ per cell and $3.9\times10^{-16}$ at the boundary.  The global
+first-law residual is 0.052~kW on 9824~kW of feed enthalpy, present without the reaction and only when the ester is
+absorbed (the stream-level and the packed section's pricing of the dissolved ester differ by about 1.1~kJ/mol).
+
+\emph{Diffusivities.}  Methanol ($1.26\times10^{-9}$~m$^2$/s at 288~K) and acetic acid ($1.19\times10^{-9}$ at 293~K) are
+measured, Poling, Prausnitz and O'Connell, 5th~ed., Table~11-5 (p.~11.31).  Methyl acetate, $9.7\times10^{-10}$~m$^2$/s
+at 293~K, is an \emph{estimate}, announced as one: Wilke--Chang (Treybal, Eq.~2.44) with the Le Bas volume
+83.1~cm$^3$/mol; the same arithmetic against measured neighbours is $-16\,\%$ (ethyl acetate), $-8\,\%$ (acetic acid),
+$+9\,\%$ (methanol).  The engine carries each declared $D$ to $T$ by Stokes--Einstein, announced.
+
+\emph{Validity and limits.}  Plug flow in both phases, ideal liquid for the rate, dilute liquid, catalyst inside the
+packing without changing its hydraulics. 
+\emph{Not a validation}: the loading is invented and the law's own scatter is 14.6\,\%.
+
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}
 A packing is a piece of equipment with its own data, so the geometry the two
@@ -49531,6 +50137,20 @@ table was not consulted.  $F_q > 1$ for a short run: at fourteen trays the
 bare-module cost carries $F_q = 1.31$ (\file{column09\_tray\_hydraulics}).  The tray cost is then escalated and
 converted exactly as below, and $C_{\mathrm{TM}} = 1.18\,C_{\mathrm{BM}}$.
 
+\paragraph{Valve-tray towers (C737 S4a).}  A single-pass valve tower is sized exactly as a
+sieve tower: the diameter is the widest tray's Fair flooding requirement at the declared
+\code{floodFraction}, so the two diameters are equal by construction when the same flows and
+spacing are used; the valves per tray follow from the open area,
+$N_v = \lceil \phi_h A_a / (\pi d_v^2/4) \rceil$ (KPI \code{valvesPerTray}), or are the declared
+\code{numberOfValves}.  The stack is the item \code{valveTrays} and is priced with the same
+equation as above on Turton's valve row, $K_1 = 3.3322$, $K_2 = 0.4838$, $K_3 = 0.3434$,
+$0.70 \le A \le 10.50$~m$^2$ (\cite{Turton}, 3rd ed., Table~A.1, p.~851, read on the page image);
+$F_{\mathrm{BM}}$ and $F_q$ are the sieve stack's (Table~A.5, p.~868; Table~A.6, p.~870, IDs 60--62).
+An area outside the range is extrapolated and announced.  The tray spacing has one home, the
+\code{hydraulics} block (KPI \code{traySpacing}); a \code{designRules traySpacing} that differs is refused.
+On \file{column09} as a valve tower: $D = 1.2219$~m, 75 valves of 39~mm per tray, stack
+$C_p$ = 61\,980 EUR against 28\,355 EUR for sieve trays.
+
 \subsection{Year and currency scaling}
 
 Costs are escalated from the Turton reference year (2001) to the user's
@@ -51178,6 +51798,9 @@ head, downcomer backup, and the weep point.
 \emph{Petroleum Refiner} \textbf{36} (1957).  The sieve-tray discharge
 coefficient $C_o$, charted against $A_h/A_p$ and plate thickness over hole
 diameter.
+
+\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
+1992, Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer).
 
 \bibitem{YanagiSakata1982} Yanagi, T.\ and Sakata, M., ``Performance of a
 commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\

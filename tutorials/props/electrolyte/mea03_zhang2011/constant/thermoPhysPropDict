@@ -1,0 +1,19 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  mea03_zhang2011 -- the package: 30 wt % MEA + CO2 + water on the Zhang, Que
+  & Chen (2011) eNRTL set (parameters/eNRTL/Zhang2011/), species, the
+  set's K(T) (reactions 2-3 derived from its Gibbs energies, 1, 4, 5 and the
+  Henry law named stand-ins), refined derivative; ideal vapour (the paper: PC-SAFT).
+\*-----------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+components    ( monoethanolamine  CO2  water );
+equilibrium
+{
+    formulation electrolyteGammaPhi;
+    aqueous
+    {
+        activityModel { ionic eNRTL; set Zhang2011; }
+    }
+    vapour    { fugacityModel idealGas; }
+    volatiles ( CO2  water  monoethanolamine );
+}

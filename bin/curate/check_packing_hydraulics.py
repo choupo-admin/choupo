@@ -28,6 +28,14 @@ being re-read.
     H2O/ft (Perry Eq 14-142, p. 14-56: the handbook's flood, what the absorber refuses on).  The GPDC gives no
     dry drop and no holdup; its irrigated drop is compared below 1630 Pa/m.  Super-Ring #0.3 has no F_P in
     Perry Table 14-13 (blank): not evaluated, nothing back-calculated.
+  - SECOND, INDEPENDENT ANCHOR (C715 S4i): the manufacturer's own measured pressure-drop charts of Super-Ring
+    #0.3 and #0.5 (RASCHIG Product Bulletin 250, p. 7, 0.288 m column, 1.0 m, air/water; dP/H against F_V at
+    u_L 0, 10, 20, 30, 40 m3/m2 h; digitised from the PDF's vector curves, constant/raschig_bulletin250_dp.dat in
+    packingHydraulics02_raschig_superring).  The bulletin prints NO packing factor, capacity factor or flood line, so
+    no GPDC row exists for Super-Ring and none is invented (a factor back-calculated from these curves would be a
+    fit, not a source).  Billet-Schultes dry and irrigated dP at the sheet's points (air and water at 20 C, the
+    bulletin states no temperature), the points the model floods before are counted and left out.  #0.5's
+    constants are Billet 1999's too (in-sample by the paper's fit); the bulletin is not Billet's data.
   - Not comparable: Delft on Mellapak 250Y (no element height h_pe in any source of the record), Billet-
     Schultes on Mellapak 250Y (Table 2b leaves C_L, C_V blank), either model on #0.7, the loading point
     (the thesis states no loading onset; only flood), the holdup of runs where it prints 0.0x at two decimals
@@ -47,6 +55,10 @@ import gatekit  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 NAME = "check_packing_hydraulics"
 CASE = "tutorials/props/transport/packingHydraulics01_wang2015"
+CASE2 = "tutorials/props/transport/packingHydraulics02_raschig_superring"
+SHEET = REPO / CASE2 / "constant/raschig_bulletin250_dp.dat"
+SHEET_D = 0.288           # m, the bulletin's column (p. 7)
+SHEET_T = 20.0            # C: the bulletin prints no temperature; air and water at 20 C, 1.01325 bar (assumption, said)
 DAT = REPO / CASE / "constant/wang2015_appendixC.dat"
 FLOOD = 1630.0            # Pa/m, the thesis' own flood criterion (p. 29)
 LOW = 300.0               # Pa/m: a fixed cut for the pre-loading part of the irrigated drop (not an identified loading point)
@@ -62,12 +74,16 @@ PIN = {
     # independent of Wang's data (F_P from Perry Table 14-14, the Kister-Gill drop from Perry Eq 14-142)
     ("GPDC", "MP250Y", "flood F_G"): 6.3, ("GPDC", "MP250Y", "flood KisterGill"): 5.3,
     ("GPDC", "MP250Y", "dP irrigated"): 63.6, ("GPDC", "MP250Y", "dP irr. <300"): 72.1,
+    # C715 S4i, run 2026-12-15: Billet-Schultes against the manufacturer's own curves (Product Bulletin 250 p. 7,
+    # 0.288 m column, air/water at an ASSUMED 20 C; digitised from the vector charts, <= 1500 Pa/m)
+    ("BS", "SR#0.3 sheet", "dP dry"): 10.8, ("BS", "SR#0.3 sheet", "dP irrigated"): 10.2,
+    ("BS", "SR#0.5 sheet", "dP dry"): 7.4, ("BS", "SR#0.5 sheet", "dP irrigated"): 10.0,
 }
 
 
-def props(failures):
+def props(failures, case=CASE):
     import json
-    with gatekit.probe_copy(CASE, strip=("expected", "converged", "iterations", "reports")) as c:
+    with gatekit.probe_copy(case, strip=("expected", "converged", "iterations", "reports")) as c:
         rc, out = gatekit.run(gatekit.binary("choupoProps"), c, timeout=600)
     if rc != 0:
         failures.append("the props case exited %d: %s" % (rc, " | ".join(out.strip().splitlines()[-2:])[:300]))
@@ -220,6 +236,60 @@ def main():
                 res[(model, pack, "flood KisterGill")] = kg
             lines.append("  %s %s: %d points above the flood criterion (measured), %d the model floods early or refuses" % (
                 model, pack, nflood_meas, nflood_model))
+
+    # --- the manufacturer's curves (Product Bulletin 250 p. 7): Billet-Schultes dry and irrigated dP -------------------------
+    sops = props(failures, CASE2)
+    if sops is None:
+        return gatekit.verdict(NAME, failures, "")
+    spts = []
+    for ln in SHEET.read_text().splitlines():
+        f = ln.split()
+        if len(f) == 5 and f[0] == "R2":
+            spts.append(dict(size=f[1], L=float(f[2]), FV=float(f[3]), dp=float(f[4])))
+    rhoL, muL, sig = (sops["water_20C"][k] for k in ("rho_liquid_kernel", "viscosity_liquid", "surface_tension"))
+    muG = sops["gas_20C"]["viscosity_gas"]
+    rhoG = air_rho(SHEET_T)
+    lines.append("MANUFACTURER, RASCHIG Product Bulletin 250 p. 7 (%d digitised points, 10-16 per curve, 5 curves per size); air/water at %g C "
+                 "(assumed: the bulletin prints none), %g m column; rho_L %.1f mu_L %.3e sigma %.4f rho_G %.4f mu_G %.3e" % (
+                 len(spts), SHEET_T, SHEET_D, rhoL, muL, sig, rhoG, muG))
+    with tempfile.TemporaryDirectory(prefix="packing_hyd2_") as td2:
+        exe2 = Path(td2) / "pha"
+        subprocess.run([cxx, "-std=c++17", "-O2", "-I", str(REPO / "src"), str(REPO / "test/packing_hydraulics_anchor.cpp"),
+                        str(REPO / "src/unitOperations/distillation/PackingRBF.cpp"), str(REPO / "src/unitOperations/distillation/PackingBS.cpp"),
+                        str(REPO / "src/unitOperations/distillation/PackingGPDC.cpp"), "-o", str(exe2)], capture_output=True, text=True, timeout=600)
+        for size in ("0.3", "0.5"):
+            sel = [p for p in spts if p["size"] == size]
+            req = ["H BS RSR%s %r %r %r %r %r %r %r %r %r" % (size, p["L"] if p["L"] > 0 else 0.01, p["FV"] / rhoG ** 0.5, rhoL, muL, sig,
+                                                              rhoG, muG, FLOOD, SHEET_D) for p in sel]
+            out, err = run(exe2, "\n".join(req) + "\n")
+            rows = [ln.split() for ln in out.splitlines() if ln.startswith(("H ", "E "))]
+            if "PACKING_HYDRAULICS_OK" not in out or len(rows) != len(sel):
+                failures.append("sheet BS RSR%s: %d answers for %d points %s" % (size, len(rows), len(sel), err[-200:]))
+                continue
+            key = "SR#" + size + " sheet"
+            lines.append("BS on Super-Ring #%s against the bulletin's curves (u_L m3/m2 h, F_V Pa^0.5, dP Pa/m):" % size)
+            dd, di, nfl = [], [], 0
+            for p, a in zip(sel, rows):
+                if a[0] == "E":
+                    nfl += 1
+                    lines.append("    u_L %2d F_V %.2f  model refused: %s" % (p["L"], p["FV"], " ".join(a[3:])[:100]))
+                    continue
+                dpdry, dpm, fl = float(a[5]), float(a[6]), a[8] == "1"
+                if p["L"] == 0:
+                    dv = 100.0 * (dpdry - p["dp"]) / p["dp"]
+                    dd.append(dv)
+                    lines.append("    u_L  0 F_V %.2f  DRY  model %8.1f sheet %7.0f dev %+7.1f %%" % (p["FV"], dpdry, p["dp"], dv))
+                elif fl:
+                    nfl += 1
+                    lines.append("    u_L %2d F_V %.2f  sheet %7.0f  model FLOODED (not in the AAD)" % (p["L"], p["FV"], p["dp"]))
+                else:
+                    dv = 100.0 * (dpm - p["dp"]) / p["dp"]
+                    di.append(dv)
+                    lines.append("    u_L %2d F_V %.2f  model %8.1f sheet %7.0f dev %+7.1f %%" % (p["L"], p["FV"], dpm, p["dp"], dv))
+            for q, dv in (("dP dry", dd), ("dP irrigated", di)):
+                if dv:
+                    res[("BS", key, q)] = dv
+            lines.append("  BS %s: %d irrigated points the model floods before or refuses" % (key, nfl))
     lines.append("AAD (percent) and mean signed deviation per model, packing and quantity:")
     for key in sorted(res):
         dv = res[key]
@@ -235,7 +305,7 @@ def main():
     print("\n".join(lines))
     return gatekit.verdict(
         NAME, failures,
-        "packed-bed hydraulics against Wang 2015 Table C.1 (%d points), AAD pinned (RBF and GPDC Mellapak 250Y / BS Super-Ring #0.3, percent): %s; Delft, Billet-Schultes on Mellapak 250Y "
+        "packed-bed hydraulics against Wang 2015 Table C.1 (%d points) and the RASCHIG Product Bulletin 250 curves (128 points), AAD pinned (RBF and GPDC Mellapak 250Y / BS Super-Ring #0.3 and, on the bulletin, #0.3 and #0.5, percent): %s; Delft, Billet-Schultes on Mellapak 250Y "
         "and either model on Super-Ring #0.7 are not comparable (no h_pe, no C_L/C_V, no Table 2a row)" % (
             len(pts), "; ".join("%s %s %s %.1f" % (k + (PIN[k],)) for k in sorted(PIN))))
 

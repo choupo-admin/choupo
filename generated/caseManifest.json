@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2108,
+  "cases": 2127,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 49
@@ -24870,6 +24870,21 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/mea03_zhang2011": {
+   "application": "choupoProps",
+   "ops": [
+    "loadedSolvent"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "eNRTL"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/meissner_q_curves": {
    "application": "choupoProps",
    "ops": [
@@ -26995,6 +27010,20 @@
    "roles": [],
    "hasGolden": false
   },
+  "tutorials/props/transport/packingHydraulics02_raschig_superring": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
    "ops": [
@@ -27223,8 +27252,7 @@
     "packedAbsorber"
    ],
    "unitModels": [
-    "BilletSchultes",
-    "PohoreckiMoniuk1988"
+    "BilletSchultes"
    ],
    "thermo": {
     "formulation": "electrolyteGammaPhi",
@@ -27232,6 +27260,237 @@
      "pitzerHMW"
     ],
     "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T02": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T03": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T04": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T05": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T06": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T07": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T08": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T09": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T10": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "Onda"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "pitzerHMW"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber07_catalytic": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes",
+    "expression"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
    },
    "roles": [],
    "hasGolden": true
@@ -27325,6 +27584,36 @@
      "pitzerHMW"
     ],
     "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber96_refusal_two_loci": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes",
+    "expression"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/absorption/packedAbsorber97_refusal_ka_and_rate": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes",
+    "expression"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
    },
    "roles": [],
    "hasGolden": false
@@ -28381,6 +28670,38 @@
    "unitModels": [
     "AIChE",
     "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column38_klemola_computed_efficiency": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "AIChE",
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column39_valve_trays_design": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -36006,6 +36327,7 @@
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
     "tutorials/props/electrolyte/mea01_austgen1989",
+    "tutorials/props/electrolyte/mea03_zhang2011",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
@@ -36160,6 +36482,7 @@
     "tutorials/props/transport/packingAnchor02_wang2015",
     "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -36210,12 +36533,27 @@
     "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
     "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T02",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T03",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T04",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T05",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T06",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T07",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T08",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T09",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T10",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
+    "tutorials/steady/absorption/packedAbsorber07_catalytic",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
     "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed",
     "tutorials/steady/absorption/packedAbsorber94_refusal_davies_ionic_strength",
     "tutorials/steady/absorption/packedAbsorber95_refusal_reactive_film_slow_regime",
+    "tutorials/steady/absorption/packedAbsorber96_refusal_two_loci",
+    "tutorials/steady/absorption/packedAbsorber97_refusal_ka_and_rate",
     "tutorials/steady/absorption/stripper01_NH3_water",
     "tutorials/steady/crystallisation/crystalliser01_sugar",
     "tutorials/steady/crystallisation/crystalliser02_msmpr",
@@ -36279,6 +36617,8 @@
     "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
+    "tutorials/steady/distillation/column38_klemola_computed_efficiency",
+    "tutorials/steady/distillation/column39_valve_trays_design",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37011,6 +37351,8 @@
     "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
+    "tutorials/steady/distillation/column38_klemola_computed_efficiency",
+    "tutorials/steady/distillation/column39_valve_trays_design",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37415,12 +37757,27 @@
     "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
     "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T02",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T03",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T04",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T05",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T06",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T07",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T08",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T09",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T10",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
+    "tutorials/steady/absorption/packedAbsorber07_catalytic",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
     "tutorials/steady/absorption/packedAbsorber93_refusal_flooded_bed",
     "tutorials/steady/absorption/packedAbsorber94_refusal_davies_ionic_strength",
-    "tutorials/steady/absorption/packedAbsorber95_refusal_reactive_film_slow_regime"
+    "tutorials/steady/absorption/packedAbsorber95_refusal_reactive_film_slow_regime",
+    "tutorials/steady/absorption/packedAbsorber96_refusal_two_loci",
+    "tutorials/steady/absorption/packedAbsorber97_refusal_ka_and_rate"
    ],
    "partial": [
     "tutorials/steady/distillation/column18_partial_condenser",
@@ -38724,6 +39081,7 @@
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
+    "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
     "tutorials/steady/flash/flash19_organic_and_precipitate",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
@@ -38833,6 +39191,7 @@
    ],
    "eNRTL": [
     "tutorials/props/electrolyte/mea01_austgen1989",
+    "tutorials/props/electrolyte/mea03_zhang2011",
     "tutorials/steady/crystallisation/crystalliser06_nacl_antisolvent",
     "tutorials/steady/crystallisation/crystalliser07_nacl_antisolvent_cooled",
     "tutorials/steady/crystallisation/crystalliser08_nacl_antisolvent_msmpr",
@@ -40252,6 +40611,7 @@
     "tutorials/props/transport/packingAnchor02_wang2015",
     "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -40284,6 +40644,7 @@
     "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
+    "tutorials/steady/distillation/column39_valve_trays_design",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40600,6 +40961,18 @@
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T02",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T03",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T04",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T05",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T06",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T07",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T08",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T09",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T10",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
+    "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
     "tutorials/steady/absorption/packedAbsorber95_refusal_reactive_film_slow_regime",
     "tutorials/steady/flash/flash21_brine_co2_pitzer",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer"
@@ -41694,7 +42067,8 @@
     "tutorials/props/compare/lle01_acetic_mibk_perry"
    ],
    "loadedSolvent": [
-    "tutorials/props/electrolyte/mea01_austgen1989"
+    "tutorials/props/electrolyte/mea01_austgen1989",
+    "tutorials/props/electrolyte/mea03_zhang2011"
    ],
    "membraneShortlist": [
     "tutorials/props/membrane/shortlist01_class_to_modules"
@@ -42042,6 +42416,7 @@
     "tutorials/props/transport/packingAnchor02_wang2015",
     "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",

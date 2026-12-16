@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "result/LawDecisions.H"
 #include "result/ResultEmitter.H"
 #include "core/PropertySourceLog.H"
 #include "core/distribution/SizeGrid.H"
@@ -1417,6 +1418,12 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
     //  what it wrote before this existed.  A reader that does not find it
     //  reads the massBalance report's single TOTAL scope, which is the whole
     //  balance for that case.
+    //  C736 S0: the verdicts each binary acted on, COPIED from the decisions
+    //  the reports took (result/LawDecisions.H); absent when none was taken.
+    {
+        const std::string vj = reporting::lawVerdictsJson();
+        if (vj.size() > 2) os << ",\n  \"verdicts\": " << vj;
+    }
     if (r.globalMassBoundary.present && r.globalMassBoundary.declared)
     {
         const auto& gm = r.globalMassBoundary;

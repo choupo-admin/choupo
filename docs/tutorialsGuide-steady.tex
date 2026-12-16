@@ -495,7 +495,406 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253987}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007935}
 \goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683277575}
+\goldmore{53}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T01}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T01}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T1: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 3.25 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 0.75 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 75.6 \%.}
+\tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000127594833333}
+\goldrow{stream}{gasIn}{T}{291.9}
+\goldrow{stream}{gasOut}{F}{0.000117401977756}
+\goldrow{stream}{gasOut}{T}{291.9}
+\goldrow{stream}{liquidIn}{F}{0.00165881155556}
+\goldrow{stream}{liquidIn}{T}{291.9}
+\goldrow{stream}{liquidOut}{F}{0.00166900441113}
+\goldrow{stream}{liquidOut}{T}{291.9}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2795.93108591}
+\goldrow{kpi}{scrubber}{E\_max}{44.1327041985}
+\goldrow{kpi}{scrubber}{E\_min}{10.8793198713}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000117401977756}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00166900441113}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.48117559539}
+\goldmore{53}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T02}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T02}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T2: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 3.25 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.0 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 73.1 \%.}
+\tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T03}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T03}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T3: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 3.25 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.02 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 62.2 \%.}
+\tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T04}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T04}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T4: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 0.8 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 89.4 \%.}
+\tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000127875555556}
+\goldrow{stream}{gasIn}{T}{294.65}
+\goldrow{stream}{gasOut}{F}{0.000116629004491}
+\goldrow{stream}{gasOut}{T}{294.65}
+\goldrow{stream}{liquidIn}{F}{0.00166040638889}
+\goldrow{stream}{liquidIn}{T}{294.65}
+\goldrow{stream}{liquidOut}{F}{0.00167165293995}
+\goldrow{stream}{liquidOut}{T}{294.65}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2200.9528911}
+\goldrow{kpi}{scrubber}{E\_max}{48.3745696203}
+\goldrow{kpi}{scrubber}{E\_min}{9.51381616771}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116629004491}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00167165293995}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.31845242351}
+\goldmore{53}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T05}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T05}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T5: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 0.86 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 78.4 \%.}
+\tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T06}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T06}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T6: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.03 kmol/m3 measured at z' = 0 (the paper's feed column says 1.2), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 86.8 \%.}
+\tutreadme{It STOPS: the outer iteration on W = A J0 reached 2e-6 against its tolerance in 40 passes and the unit says the column's transfer is not the film's. Not a slow-regime refusal; the profile of OH- is depleted at the bottom (0.07 kmol/m3), like T5.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T07}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T07}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T7: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 9.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 2.0 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 93.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000137479472222}
+\goldrow{stream}{gasIn}{T}{298.45}
+\goldrow{stream}{gasOut}{F}{0.000116690285318}
+\goldrow{stream}{gasOut}{T}{298.45}
+\goldrow{stream}{liquidIn}{F}{0.00119537666667}
+\goldrow{stream}{liquidIn}{T}{298.45}
+\goldrow{stream}{liquidOut}{F}{0.00121616585357}
+\goldrow{stream}{liquidOut}{T}{298.45}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{575.413182321}
+\goldrow{kpi}{scrubber}{E\_max}{113.665530769}
+\goldrow{kpi}{scrubber}{E\_min}{4.09502064931}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116690285318}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00121616585357}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.18182614108}
+\goldmore{53}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T08}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T08}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T8: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 9.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 2.5 kmol/m3 measured at z' = 0 (the paper's feed column says 2.5), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 92.5 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000142975277778}
+\goldrow{stream}{gasIn}{T}{300.25}
+\goldrow{stream}{gasOut}{F}{0.000116767037312}
+\goldrow{stream}{gasOut}{T}{300.25}
+\goldrow{stream}{liquidIn}{F}{0.00120660333333}
+\goldrow{stream}{liquidIn}{T}{300.25}
+\goldrow{stream}{liquidOut}{F}{0.0012328115738}
+\goldrow{stream}{liquidOut}{T}{300.25}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{181.044614538}
+\goldrow{kpi}{scrubber}{E\_max}{139.987604372}
+\goldrow{kpi}{scrubber}{E\_min}{2.90976113031}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116767037312}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0012328115738}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.17114779938}
+\goldmore{53}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T09}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T09}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T9: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 2.0 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 95.5 \%.}
+\tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000142536972222}
+\goldrow{stream}{gasIn}{T}{296.75}
+\goldrow{stream}{gasOut}{F}{0.000116451472582}
+\goldrow{stream}{gasOut}{T}{296.75}
+\goldrow{stream}{liquidIn}{F}{0.00169869388889}
+\goldrow{stream}{liquidIn}{T}{296.75}
+\goldrow{stream}{liquidOut}{F}{0.00172477938853}
+\goldrow{stream}{liquidOut}{T}{296.75}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{17470.8424879}
+\goldrow{kpi}{scrubber}{E\_max}{94.6899168167}
+\goldrow{kpi}{scrubber}{E\_min}{27.5167025668}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116451472582}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00172477938853}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.944591530131}
+\goldmore{53}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T10}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T10}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T10: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 4.35 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.5 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 90.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000137074166667}
+\goldrow{stream}{gasIn}{T}{294.75}
+\goldrow{stream}{gasOut}{F}{0.000116543617311}
+\goldrow{stream}{gasOut}{T}{294.75}
+\goldrow{stream}{liquidIn}{F}{0.00168273972222}
+\goldrow{stream}{liquidIn}{T}{294.75}
+\goldrow{stream}{liquidOut}{F}{0.00170327027158}
+\goldrow{stream}{liquidOut}{T}{294.75}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{7244.17507318}
+\goldrow{kpi}{scrubber}{E\_max}{74.026579023}
+\goldrow{kpi}{scrubber}{E\_min}{17.0890971542}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116543617311}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170327027158}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.07268296464}
 \goldmore{51}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T11}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T11}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T11: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 6.55 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.53 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 100.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000137560833333}
+\goldrow{stream}{gasIn}{T}{299.58}
+\goldrow{stream}{gasOut}{F}{0.000116252454469}
+\goldrow{stream}{gasOut}{T}{299.58}
+\goldrow{stream}{liquidIn}{F}{0.00168369833333}
+\goldrow{stream}{liquidIn}{T}{299.58}
+\goldrow{stream}{liquidOut}{F}{0.0017050067122}
+\goldrow{stream}{liquidOut}{T}{299.58}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{8255.86357022}
+\goldrow{kpi}{scrubber}{E\_max}{80.668482382}
+\goldrow{kpi}{scrubber}{E\_min}{18.6614927861}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116252454469}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0017050067122}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.915741848877}
+\goldmore{51}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber06\_tontiwachwuthikul\_T12}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T12}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{CO2 into aqueous NaOH in the 0.1 m packed column of Tontiwachwuthikul, Meisen and Lim (1992), run T12: a COMPARISON row, not an anchor (C715 E2)}
+\tutreadme{Table 1 of Tontiwachwuthikul, Meisen and Lim, Chem. Eng. Sci. 47 (1992) 381: CO2 from N2 into aqueous NaOH, 0.1 m column, 6.55 m of 12.7 mm ceramic Berl saddles. Liquid 13.5 m3/(m2 h), gas 14.8 kmol/(m2 h) of inert at 103.15 kPa, NaOH 1.9 kmol/m3 measured at z' = 0 (the paper's feed column says 2.0), temperature the mean of the measured liquid profile. interface reactiveFilm; with the Pohorecki and Moniuk (1988) record PohoreckiMoniuk1988-CO2-OH, 30 segments. Measured recovery 100.0 \%.}
+\tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
+\tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
+\tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.000137398222222}
+\goldrow{stream}{gasIn}{T}{299.58}
+\goldrow{stream}{gasOut}{F}{0.000116244974752}
+\goldrow{stream}{gasOut}{T}{299.58}
+\goldrow{stream}{liquidIn}{F}{0.00169550416667}
+\goldrow{stream}{liquidIn}{T}{299.58}
+\goldrow{stream}{liquidOut}{F}{0.00171665741414}
+\goldrow{stream}{liquidOut}{T}{299.58}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{37160.2351457}
+\goldrow{kpi}{scrubber}{E\_max}{94.8856625219}
+\goldrow{kpi}{scrubber}{E\_min}{43.3591008591}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116244974752}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00171665741414}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.825256000513}
+\goldmore{51}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber07\_catalytic}{tutorials/steady/absorption/packedAbsorber07\_catalytic}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hydrolyser) at (0.0,-0.0) {\textbf{hydrolyser}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(hydrolyser.west)+(-1.05,-0.17)$) -- ($(hydrolyser.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(hydrolyser.west)+(-1.05,0.17)$) -- ($(hydrolyser.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(hydrolyser.east)+(0,-0.17)$) -- ($(hydrolyser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(hydrolyser.east)+(0,0.17)$) -- ($(hydrolyser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)}
+\begin{tutnarrative}
+a CATALYTIC packed bed (C715 R1b): methyl acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid ion-exchange resin held in the bed,
+
+methanol + aceticAcid $\rightleftharpoons$ methylAcetate + water (written as the esterification; here it runs backwards, water in large excess).
+
+THE LAW is Poepken, Goetze \& Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+r = k1 x\_HOAc x\_MeOH - k\_-1 x\_MeOAc x\_H2O [mol/(g s) = kmol/(kg s)] k1 = 1.648e4 exp(-47980/(R T)), k\_-1 = 1.161e5 exp(-58600/(R T))
+
+The paper's own mean relative error for this form is 14.6 \% (their better adsorption-based law needs activities this Henry package does not price); measured 303-333 K. The ideal-liquid form is the one the package's ideal activity model (required by `energy adiabatic;`) can honestly feed.
+
+THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the packing without changing them -- a statement, not a model). WHAT THE BED DOES: the source nu r m\_cat dz/Z enters the liquid row of every cell; no extent unknown, no heat-of-reaction term (the energy rows price on the elements datum, which already holds it). Theory Guide sec:packedAbsorberReaction. Nothing here was read off, or fitted to, any simulator's result.
+
+\end{tutnarrative}
+\tutreadme{A 0.6 m, 4 m bed of 50 mm metal Pall rings, adiabatic, carrying 150 kg of dry Amberlyst 15 (an illustrative loading). Gas: 1 kmol/h methyl acetate, 36 kmol/h N2, 3.5 kmol/h water at 323.15 K, 1.3 bar; liquid: 120 kmol/h water at 323.15 K. The reaction methylAcetate + water $\to$ methanol + aceticAcid acts on the resin (reaction \{ locus catalyst; \}), with the Poepken, Goetze and Gmehling (2000) Table 11 pseudohomogeneous law, ideal liquid, 303-333 K.}
+\tutreadme{- Methyl acetate recovered from the gas: 17.0 \%; absorbed 0.170 kmol/h, of which 0.0213 kmol/h is hydrolysed (reaction extent -5.905e-6 kmol/s, i.e. 12.5 \% of the absorbed ester) and 0.149 kmol/h leaves dissolved (x = 1.24e-3). - Products in the liquid out: methanol x = 1.72e-4, acetic acid x = 1.77e-4 (nearly equal: they form 1:1, methanol also strips a little into the gas). - The 150 kg of catalyst sum over the 40 cells to the declared mass (relative difference 0). - Bulk liquid 2.04e-2 m3 (holdup less the film); film share at most 4.6 \%, printed, not read by the catalyst law. - Temperatures: liquid in 323.15 K, out 321.71 K, maximum 323.73 K at 0.6 m; inside the 303-333 K validity of the law. - Element closures: per cell 1.9e-15, boundary 3.9e-16; the unit's four-stream energy closure 1.2e-10 kW. - Global first-law residual 0.052 kW on 9824 kW of feed enthalpy. It is not the reaction (the same residual appears with the catalyst mass at 1e-6 kg) and not the unit's own closure; it appears only when methyl acetate is absorbed (zero with the ester removed from the gas) and is the difference between the stream-level and the packed section's pricing of the dissolved ester, about 1.1 kJ/mol of absorbed ester. It is inside the 1 kW band of check\_energy\_closure.}
+\tutreadme{The reaction is a source in the liquid row of each cell, nu r m\_cat dz/Z, with no extent unknown and no heat-of-reaction term: the energy rows price on the elements datum, which already holds it (Theory Guide sec:packedAbsorberReaction). Diffusivities: methanol and acetic acid measured (Poling, Prausnitz and O'Connell, 5th ed., Table 11-5); methyl acetate an announced Wilke-Chang estimate, 9.7e-10 m2/s. Not a validation: the loading is invented and the law scatters 14.6 \%.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01125}
+\goldrow{stream}{gasIn}{T}{323.15}
+\goldrow{stream}{gasOut}{F}{0.0113316482054}
+\goldrow{stream}{gasOut}{T}{323.566954334}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{323.15}
+\goldrow{stream}{liquidOut}{F}{0.0332516851279}
+\goldrow{stream}{liquidOut}{T}{321.71331806}
+\goldrow{kpi}{hydrolyser}{F\_gasOut}{0.0113316482054}
+\goldrow{kpi}{hydrolyser}{F\_liquidOut}{0.0332516851279}
+\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.538850582478}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.441933737607}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.44180048509}
+\goldrow{kpi}{hydrolyser}{L\_in}{0.0333333333333}
+\goldmore{76}
 \end{tutgolden}
 
 \clearpage
@@ -593,6 +992,66 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{The scrubber of packedAbsorber05\_CO2\_NaOH\_reactive (0.3 m, 3 m of 25 mm metal Pall rings, interface reactiveFilm;) fed with a liquor of 1e-4 mol/kg NaOH and a gas of 0.01 mol \% CO2 in N2. The pseudo-first-order constant k' = k\_f c\_OH is then about 1 s\textasciicircum{}-1: the reaction does not complete inside the film (Ha = sqrt(k' D)/k\_L about 0.15) and the liquid holdup cannot keep the bulk at equilibrium either (Da\_b = k' h\_L/(k\_L a\_e) about 2).}
 \tutreadme{The run exits 2 and prints, at the first cell, "interface reactiveFilm; refused at cell 1 of 20" with "Ha = 0.1549 < 3 AND Da\_b = k' h\_L / (k\_L a\_e) = 2.112 < 10". No number is produced.}
 \tutreadme{The column's bulk is at FULL chemical equilibrium and only the film holds CO2aq + OH- $\to$ HCO3- kinetic (Theory Guide sec:reactiveFilmColumn). In the slow regime unreacted CO2aq would accumulate in the holdup, which this unit does not represent, so the hypothesis is checked in EVERY cell and refused with both numbers. The bound 10 on Da\_b is a declared modelling bound, printed with its reason.}
+
+\clearpage
+\tutentry{packedAbsorber96\_refusal\_two\_loci}{tutorials/steady/absorption/packedAbsorber96\_refusal\_two\_loci}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hydrolyser) at (0.0,-0.0) {\textbf{hydrolyser}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(hydrolyser.west)+(-1.05,-0.17)$) -- ($(hydrolyser.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(hydrolyser.west)+(-1.05,0.17)$) -- ($(hydrolyser.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(hydrolyser.east)+(0,-0.17)$) -- ($(hydrolyser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(hydrolyser.east)+(0,0.17)$) -- ($(hydrolyser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)}
+\begin{tutnarrative}
+a CATALYTIC packed bed (C715 R1b): methyl acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid ion-exchange resin held in the bed,
+
+methanol + aceticAcid $\rightleftharpoons$ methylAcetate + water (written as the esterification; here it runs backwards, water in large excess).
+
+THE LAW is Poepken, Goetze \& Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+r = k1 x\_HOAc x\_MeOH - k\_-1 x\_MeOAc x\_H2O [mol/(g s) = kmol/(kg s)] k1 = 1.648e4 exp(-47980/(R T)), k\_-1 = 1.161e5 exp(-58600/(R T))
+
+The paper's own mean relative error for this form is 14.6 \% (their better adsorption-based law needs activities this Henry package does not price); measured 303-333 K. The ideal-liquid form is the one the package's ideal activity model (required by `energy adiabatic;`) can honestly feed.
+
+THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the packing without changing them -- a statement, not a model). WHAT THE BED DOES: the source nu r m\_cat dz/Z enters the liquid row of every cell; no extent unknown, no heat-of-reaction term (the energy rows price on the elements datum, which already holds it). Theory Guide sec:packedAbsorberReaction. Nothing here was read off, or fitted to, any simulator's result.
+
+\end{tutnarrative}
+\tutreadme{The catalytic bed of packedAbsorber07\_catalytic with locus ( bulk catalyst ); instead of locus catalyst;.}
+\tutreadme{The run exits 2 and prints "a reaction record has ONE locus (bulk, catalyst or film); a reaction acting in two places is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
+\tutreadme{A reaction acts where its law says (the bulk liquid, a solid in the bed, or the film). One record, one place, one law: a reaction that acts in two places is written as two records. A list of loci would hide a second bookkeeping inside one row (Theory Guide sec:packedAbsorberReaction).}
+
+\clearpage
+\tutentry{packedAbsorber97\_refusal\_ka\_and\_rate}{tutorials/steady/absorption/packedAbsorber97\_refusal\_ka\_and\_rate}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hydrolyser) at (0.0,-0.0) {\textbf{hydrolyser}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(hydrolyser.west)+(-1.05,-0.17)$) -- ($(hydrolyser.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(hydrolyser.west)+(-1.05,0.17)$) -- ($(hydrolyser.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(hydrolyser.east)+(0,-0.17)$) -- ($(hydrolyser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(hydrolyser.east)+(0,0.17)$) -- ($(hydrolyser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)}
+\begin{tutnarrative}
+a CATALYTIC packed bed (C715 R1b): methyl acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid ion-exchange resin held in the bed,
+
+methanol + aceticAcid $\rightleftharpoons$ methylAcetate + water (written as the esterification; here it runs backwards, water in large excess).
+
+THE LAW is Poepken, Goetze \& Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+r = k1 x\_HOAc x\_MeOH - k\_-1 x\_MeOAc x\_H2O [mol/(g s) = kmol/(kg s)] k1 = 1.648e4 exp(-47980/(R T)), k\_-1 = 1.161e5 exp(-58600/(R T))
+
+The paper's own mean relative error for this form is 14.6 \% (their better adsorption-based law needs activities this Henry package does not price); measured 303-333 K. The ideal-liquid form is the one the package's ideal activity model (required by `energy adiabatic;`) can honestly feed.
+
+THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the packing without changing them -- a statement, not a model). WHAT THE BED DOES: the source nu r m\_cat dz/Z enters the liquid row of every cell; no extent unknown, no heat-of-reaction term (the energy rows price on the elements datum, which already holds it). Theory Guide sec:packedAbsorberReaction. Nothing here was read off, or fitted to, any simulator's result.
+
+\end{tutnarrative}
+\tutreadme{The catalytic bed of packedAbsorber07\_catalytic with an equilibrium \{ Ka 1.0; \} block written beside its kinetics.}
+\tutreadme{The run exits 2 and prints "the reaction declares BOTH kinetics (a rate) and equilibrium (K\_a): one transformation has one law. Keep the rate or the equilibrium, not both (one locus and one law per reaction record)." No number is produced.}
+\tutreadme{A rate and a K\_a for the same reaction are two statements of the same transformation, and the engine does not choose between them silently. The case must keep one (Theory Guide sec:packedAbsorberReaction).}
 
 \clearpage
 \tutentry{stripper01\_NH3\_water}{tutorials/steady/absorption/stripper01\_NH3\_water}
@@ -1844,7 +2303,7 @@ Read the printed table. The feed enters two-phase (370 K, 1 atm, 70 \% vapour), 
 \goldrow{kpi}{column09}{T\_top}{355.689111404}
 \goldrow{kpi}{column09}{V\_rect}{0.0416666666667}
 \goldrow{kpi}{column09}{V\_strip}{0.022298836509}
-\goldmore{101}
+\goldmore{102}
 \end{tutgolden}
 
 \clearpage
@@ -2438,7 +2897,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1315.0926919}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{679.407968963}
 \goldrow{kpi}{column17}{R}{2}
-\goldmore{201}
+\goldmore{202}
 \end{tutgolden}
 
 \clearpage
@@ -2620,7 +3079,7 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 \goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1187.8974541}
 \goldrow{kpi}{column}{R}{1.92046650924}
 \goldrow{kpi}{column}{T\_bottom}{370.607770697}
-\goldmore{113}
+\goldmore{114}
 \end{tutgolden}
 
 \clearpage
@@ -3020,7 +3479,7 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \goldrow{kpi}{column28}{T\_top}{339.119154759}
 \goldrow{kpi}{column28}{decanterLLclosure}{3.33066907388e-16}
 \goldrow{kpi}{column28}{decanterLeverResidual}{5.20417042793e-17}
-\goldmore{249}
+\goldmore{251}
 \end{tutgolden}
 
 \clearpage
@@ -3223,7 +3682,7 @@ and the kettle's SHELL is sized for the vapour to leave the liquid without carry
 \goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{215}
+\goldmore{216}
 \end{tutgolden}
 
 \clearpage
@@ -3264,7 +3723,7 @@ and two limits are held: Fair's mist-flow mass flux and Palen's critical heat fl
 \goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{259}
+\goldmore{260}
 \end{tutgolden}
 
 \clearpage
@@ -3471,24 +3930,125 @@ STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (co
 \tutreadme{The FRI 14 \% hole-area sieve tray of trayEfficiency01\_yanagi14 (Yanagi and Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712-717, Table I: diameter 1.2 m, spacing 0.610 m, weir 0.0508 m, holes 12.7 mm, 13.87 \% hole area, weir 0.940 m, downcomer 0.14 m2) on a column with a feed and two products at FINITE reflux: cyclohexane / n-heptane, 34 kPa, 10 trays and the reboiler, feed 25 kmol/h of an equimolar liquid at 320 K on stage 6, R = 5, D = 12.5 kmol/h. The feed, R and D are this case's assumptions (no source); no measured column at finite reflux with these trays is in hand, so this is a witness of the loop, not a validation. Nothing is fitted.}
 \tutreadme{efficiency \{ model AIChE; lightKey cyclohexane; entrainment FairMedian; \} on model fullMESH. Each tray's Murphree vapour efficiency is computed from its geometry, its OWN leaving traffic (V\_j, L\_j) and the transport properties of its phases; the full MESH is re-solved at those efficiencies until they stop moving. Pass 1 starts at E = 1. The efficiency is not stored: a restart from converged/ re-derives it (proof T6).}
 \tutreadme{The efficiency rises down the column because the traffic changes along it and the liquid load jumps at the feed stage.}
-\tutreadme{$\ast$ One home: the efficiency this loop prints equals the one the total-reflux march computes for the same state, to 9.99e-16 over 133 states of trayEfficiency01-07 and two condenser layouts (CHOUPO\_EFFICIENCY\_ONE\_HOME=1, totalReflux01). $\ast$ Jacobian: CHOUPO\_MURPHREE\_AUDIT=1 on this non-uniform map: chain rule against dense finite differences, worst row 2.9e-9 (relative to the row's largest entry). $\ast$ Reflux trend, at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch runs): E\_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100, 200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821; 6 passes for R >= 10. Raising R at the SAME D = 12.5 raises the vapour past entrainment flood and the run is refused by name on pass 1 (Fair's psi >= 1: the tray has no Murphree efficiency to report), not answered. At V = 113 kmol/h and R = 500 the top tray gives E\_MV 0.586 against 0.583 on the total-reflux case trayEfficiency01 (different composition profile, so only the top tray is comparable; the lower trays differ with the liquid composition). $\ast$ Balances: mass, element and energy closure are gated as for every column.}
+\tutreadme{$\ast$ One home: the efficiency this loop prints equals the one the total-reflux march computes for the same state, to 9.99e-16 over 133 states of trayEfficiency01-07 and two condenser layouts (CHOUPO\_EFFICIENCY\_ONE\_HOME=1, totalReflux01). $\ast$ Jacobian: CHOUPO\_MURPHREE\_AUDIT=1 on this non-uniform map: chain rule against dense finite differences, worst row 2.9e-9 (relative to the row's largest entry). $\ast$ Reflux trend (scratch runs recorded BEFORE C735, the weir-length liquid term; the shape holds, the digits are about 0.03-0.07 lower now), at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch runs): E\_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100, 200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821; 6 passes for R >= 10. Raising R at the SAME D = 12.5 raises the vapour past entrainment flood and the run is refused by name on pass 1 (Fair's psi >= 1: the tray has no Murphree efficiency to report), not answered. At V = 113 kmol/h and R = 500 the top tray gives E\_MV 0.586 against 0.583 on the total-reflux case trayEfficiency01 (different composition profile, so only the top tray is comparable; the lower trays differ with the liquid composition). $\ast$ Balances: mass, element and energy closure are gated as for every column.}
 \tutreadme{The liquid diffusivity rule in use is binary: three or more components are refused under it (the pseudo-binary extension is not built). A feed with a negative trace of vapour on a tray (the vapour is clipped and renormalised and the count is published as negativeTraceVapourTrays) is announced, not hidden. Side draws, two liquid phases, decanters, reactions and shared streams are refused with the efficiency. Weeping is not modelled.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.00347222222222}
-\goldrow{stream}{bottoms}{T}{336.379131859}
+\goldrow{stream}{bottoms}{T}{336.19473776}
 \goldrow{stream}{distillate}{F}{0.00347222222222}
-\goldrow{stream}{distillate}{T}{322.831826562}
+\goldrow{stream}{distillate}{T}{322.950911915}
 \goldrow{stream}{feed}{F}{0.00694444444444}
 \goldrow{stream}{feed}{T}{320}
-\goldrow{stream}{boilup}{F}{0.0200859691497}
-\goldrow{stream}{boilup}{T}{336.379131859}
+\goldrow{stream}{boilup}{F}{0.0201066676692}
+\goldrow{stream}{boilup}{T}{336.19473776}
 \goldrow{stream}{condensate}{F}{0.0208333333333}
-\goldrow{stream}{condensate}{T}{322.831826562}
+\goldrow{stream}{condensate}{T}{322.950911915}
 \goldrow{stream}{overhead}{F}{0.0208333333333}
-\goldrow{stream}{overhead}{T}{323.5049976}
+\goldrow{stream}{overhead}{T}{323.637982856}
 \goldrow{stream}{reflux}{F}{0.0173611111111}
-\goldrow{stream}{reflux}{T}{322.831826562}
-\goldmore{61}
+\goldrow{stream}{reflux}{T}{322.950911915}
+\goldmore{68}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column38\_klemola\_computed\_efficiency}{tutorials/steady/distillation/column38\_klemola\_computed\_efficiency}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitter) at (0.0,-0.0) {\textbf{splitter}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(splitter.west)+(-1.05,0.00)$) -- ($(splitter.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(splitter.east)+(0,-0.17)$) -- ($(splitter.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(splitter.east)+(0,0.17)$) -- ($(splitter.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Klemola-Ilme industrial C4 splitter with the Murphree efficiency COMPUTED per tray in the full MESH (AIChE, two-pass valve trays), compared on the dry NTU quantities}
+\begin{tutnarrative}
+Klemola and Ilme's industrial i-butane/n-butane fractionator with its Murphree efficiency COMPUTED, tray by tray, inside the full MESH, instead of declared.
+
+PRIMARY (the only source of any measured number here): Klemola, K. T.; Ilme, J. K. Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 1996, 35 (12), 4579-4586. IE960390R. Transcription record: docs/design/klemola-c4-splitter-reference-case.md.
+
+THE SPECIFICATION IS column14's, VERBATIM: the feed (0/feed, assumption A1 of column14: saturated liquid at the line pressure, flashed to the column pressure), 74 trays + reboiler, feed on stage 37, 658.6 kPa on every stage (column14's A2), D = 142.023556 kmol/h, R = 11.440296, reflux at 18.5 degC, UNIFAC + SRK. ONE thing differs: column14 DECLARES the measured E\_MV = 1.191 (p. 4580); this case writes
+
+efficiency \{ model AIChE; lightKey isoButane; heavyKey nButane; entrainment none; \}
+
+and the engine computes E\_MV per tray from the geometry of Table 1 and each tray's own traffic, re-solving the full MESH until the efficiencies stop moving. Pseudo-binary: i-butane against n-butane (Klemola's keys, eq 2).
+
+GEOMETRY (Table 1, p. 4580), every number as printed: diameter 2.900 m; two-pass Ballast V-1 valve trays; weirs 1.859 m (side) and 2.885 m (centre); liquid flow path 0.967 m PER PASS; active area 4.9 m2; outlet weir 51 mm; tray spacing 0.600 m. The case declares the Klein valve keys (Table 1: 772 valves, 39 mm orifice, 2 mm deck, downcomer areas; HYPOTHESES: valve thickness 1.88 mm, three legs, carbon steel, aeration factor 0.6), so the hydraulics pass RATES the trays (regime, dry head, wet head, flood, backup, column pressure drop); the MESH pressure is still one value, column14's A2, whose size the README gives.
+
+WHAT THE COMPARISON CAN AND CANNOT SHOW. The measured plant gives two purities that column14 matches within 1 \% at E = 1.191. E = 1 lands within the same band (C329 record, section 6): THE PURITIES CANNOT DISCRIMINATE THE EFFICIENCY. What the case compares is the DRY point quantities -- mean NTU\_V, NTU\_L, NTU\_OV and E\_OV over the trays -- against Klemola's Table 4 AIChE row (their correlation on their properties) and against the row they observed (scale-down, p. 4580). The Murphree E\_MV is secondary: it differs from Klemola's AIChE E\_mv by two NAMED offsets, entrainment (Colburn, which this case switches off: about -3 points at psi 0.024) and the eddy diffusivity (Molnar in the paper, AIChE here: +3 points, Table 3).
+
+THE LIQUID TERM. AIChE's gas-phase transfer number carries the liquid load per unit WEIR length (Perry 9th ed. Eq 13-77; C735). The engine reads it that way (q per pass over the mean of the side and centre weirs); the earlier per-path reading (q/Z) was 2.2 times too large against Klemola.
+
+Transport (constant/thermoPhysPropDict, `transport`): every property of the efficiency is a declared model, none fitted to the paper (sources there).
+
+\end{tutnarrative}
+\tutreadme{Column14's measured plant (Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579-4586, doi:10.1021/ie960390r: i-butane / n-butane, 74 valve trays, full MESH, subcooled reflux) with the Murphree efficiency of column14 (the measured 1.191, a number given) replaced by efficiency \{ model AIChE; \}: each tray's E\_MV is computed from the two-pass valve-tray geometry of Table 1, its own traffic and the transport properties of its phases, and the MESH is re-solved until the efficiencies stop moving (7 passes, residual 1.1e-9). The run says the hydraulics are not run (no Klein valve keys are declared).}
+\tutreadme{$\ast$ Klemola and Ilme Table 2 (p. 4580): measured products, constant/reference/ klemola1996\_table2.csv (as column14). $\ast$ Table 4 (p. 4584) and the observed averages of the text (pp. 4580-4581): constant/reference/klemola1996\_table4.csv. The AIChE row is Klemola's own run on their properties: a comparison, not an anchor. $\ast$ Table 1: the two-pass geometry in flowsheetDict.}
+\tutreadme{$\ast$ Fuller diffusion volumes: overlay from Poling, Prausnitz and O'Connell, Table 11-1, in constant/components. $\ast$ The liquid viscosity of C3-C5 uses the n-butane law (NIST WebBook / Younglove and Ely 1987, max error 0.13 \%) stood over the other C3-C5 components: an announced overlay. $\ast$ Valve hydraulics. NOT in Table 1, so declared and not read from the paper: valve thickness t\_u 1.88 mm (14 gauge), three-leg valves (R\_vw 1.230), carbon steel (7849 kg/m3), sharp orifice (the engine's assumed default). The dry head of a partly open valve is a force balance and scales with the thickness: 36 / 45 / 63 mm of liquid at t\_u 1.5 / 1.88 / 2.64 mm (S2b's three runs), so the dry head, the column pressure drop and the regime split carry that uncertainty; the efficiency does not read them. $\ast$ Aeration factor beta 0.60: Klein's UPPER curve (Perry Fig. 14-38b), read at this column's F\_va of 1.16-1.41 ft/s (lb/ft3)\textasciicircum{}0.5. The curve is flat there (about 0.68 / 0.61 / 0.57 at 0.5 / 1.0 / 2.5), so one column value costs little; it is the beta curve, not the froth-density curve (about 0.2-0.3 there, which would halve the wet head). $\ast$ The 2 mm deck thickness, 39 mm orifice, 772 valves per tray and the two downcomer areas (0.86 m2 each: the sum of the two side downcomers, and the one centre downcomer) are Table 1.}
+\tutreadme{$\ast$ The 70 \% is Klemola's AVERAGE over the trays, so it is set against the column mean, 80.5 \%, not against the top tray (70.3 \%, which matches only by coincidence: the top tray carries less vapour). The two numbers are not the same quantity: the paper's is a Glitsch jet-flood factor on the bubbling area, ours Fair's approach on the net area (tower less the largest downcomer). The 10-point gap is a difference of definitions as much as of hydraulics; it is a comparison, not an anchor. $\ast$ Weeping is not checked (no valve weep correlation); 0 trays are below their closed balance point. Klemola reports no tray or column pressure drop (the feed pressure of Table 2 is a line pressure), so the 37.85 kPa has nothing measured to be set against. $\ast$ The dry head depends on the t\_u hypothesis above (36 / 45 / 63 mm); the wet-head beta is flat.}
+\tutreadme{The MESH holds 658.6 kPa on every stage. A 37.85 kPa drop puts the reboiler near 696.4 kPa, 5.7 \% above. With the engine's Antoine laws (n-butane for the bottoms, x = 0.98) the saturation temperature at 696.4 kPa is 337.2 K against 334.9 K at 658.6 kPa: the bottom temperatures of this case read about 2.4 K LOW; the same shift on the i-butane-rich top, were the top at that pressure, is 2.3 K. The top is the measured pressure, so it is unaffected; the column's top-to-bottom temperature span (15.3 K) would be about 2.4 K larger. An estimate on the pure-component bubble points, not a re-run of the MESH, which stays at one pressure (the paper gives no profile to put a drop on).}
+\tutreadme{$\ast$ Since C735 the AIChE liquid term takes the load per unit weir length (Perry 13-77), not per flow path. The gas transfer number moves from 5.586 to 2.765, +8 \% against Klemola's AIChE value (before: 2.2 times too large); N\_tOG from 2.877 to 1.879; E\_OG from 94.3 to 84.7 \%. $\ast$ N\_tL, 5.55 against 4.20 (AIChE row), is unexplained: it rests on the liquid viscosity and diffusivity hypotheses above. $\ast$ E\_MV mean 1.277 (1.159 at stage 1 to 1.364 at stage 74; was 1.409, 1.279 to 1.496) against the measured 1.191: +7 \%, no entrainment, AIChE eddy mixing. $\ast$ The purities cannot discriminate the efficiency: i-butane top 93.91 against 93.5 wt \% (+0.44 \%), n-butane bottoms 97.98 against 98.1 (-0.12 \%), the same as column14 at E = 1.191; the reboiler, 9.761 against 10.24 MW (-4.7 \%), is a comparison. The reboiler moved from 9.765 MW with the efficiency. $\ast$ Budget: 24.5 s wall multithreaded (measured under the load of a sweep; 17 s before the hydraulics). The 28 trays that carried a negative trace vapour flow before now carry none.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0863020558333}
+\goldrow{stream}{bottoms}{T}{335.085603849}
+\goldrow{stream}{distillate}{F}{0.0394509877778}
+\goldrow{stream}{distillate}{T}{291.65}
+\goldrow{stream}{feed}{F}{0.125753043611}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{stream}{boilup}{F}{0.537176534847}
+\goldrow{stream}{boilup}{T}{335.085603849}
+\goldrow{stream}{condensate}{F}{0.490781965448}
+\goldrow{stream}{condensate}{T}{291.65}
+\goldrow{stream}{overhead}{F}{0.490781965448}
+\goldrow{stream}{overhead}{T}{319.74588255}
+\goldrow{stream}{reflux}{F}{0.45133097767}
+\goldrow{stream}{reflux}{T}{291.65}
+\goldmore{74}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column39\_valve\_trays\_design}{tutorials/steady/distillation/column39\_valve\_trays\_design}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column39) at (0.0,-0.0) {\textbf{column39}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column39.west)+(-1.05,0.00)$) -- ($(column39.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column39.east)+(0,-0.17)$) -- ($(column39.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column39.east)+(0,0.17)$) -- ($(column39.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Moving valve trays in design mode: the same tower as column09, 75 valves per tray, a stack priced at 2.19 times the sieve stack}
+\begin{tutnarrative}
+column09's column on MOVING VALVE trays, in DESIGN mode, and what the change does to the tower and to its price.
+
+Same feed, same MESH solution and same 80 \% flood target as column09 (tray\_hydraulics). Only the tray changes: 39 mm moving valves (Klein's valve hydraulics, Perry 9th ed. p. 14-42; Fair's flood with the valve orifices as the hole area) instead of a 5 mm sieve deck. `diameter` is omitted, so the block DESIGNS the tower: D = 1.222 m<!--golden: kpi column39 diameter-$\to$, equal to the sieve tower's by construction (Fair's flood does not see the tray type and the hole-area fraction, 0.10, is the same), with 75<!--golden: kpi column39 valvesPerTray-$\to$ valves of 39 mm on each tray (the count is DERIVED: hole area over one orifice). The widest tray is stage 7 at 80.0 \%<!--golden: kpi column39 floodApproach\_max $\ast$100-$\to$ of flood.
+
+What moves is what the tray is made of. The tray stack is priced on Turton et al., Table A.1 p. 851, row "Valve": Cp 61980<!--golden: equipment column39/trays cost.purchased-$\to$ EUR, C\_BM 81422<!--golden: equipment column39/trays cost.bareModule-$\to$ EUR, C\_TM 96078<!--golden: equipment column39/trays cost.totalModule-$\to$ EUR, against the sieve stack's Cp 28 355 EUR (column09): a ratio of 2.19 for the same tower. The sheet design/column39/trays says `valveTrays`.
+
+What the valve pass reads: the aeration factor (Klein's beta) is DECLARED, 0.6, the UPPER curve of Perry Fig. 14-38b (p. 14-43) at the run's F\_va (the README gives the range) -- a chart read, not a measurement. The valve thickness (1.88 mm, 14 gauge), three legs and carbon steel are hypotheses of this case. WEEPING IS NOT CHECKED: there is no valve weep correlation; the run says so and reports only how many trays sit below the closed balance point (0 here; all 14 trays run with the valves fully open).
+
+What the design does NOT guarantee: D comes from entrainment flooding alone. At that diameter the run reports a downcomer backup of up to 308.2 mm<!--golden: kpi column39 downcomerBackup\_max\_mm-$\to$ against its limit of 275 mm on 7<!--golden: kpi column39 downcomerFloodStages-$\to$ trays, and a column pressure drop of 18.28 kPa<!--golden: kpi column39 dP\_column\_kPa-$\to$ (column09, the sieve tower, is lower). The valve tray's wet head h\_t = h\_d + beta (h\_w + h\_ow) is larger than the sieve deck's and the downcomer backs up with it: the two towers have the same diameter and not the same margin.
+
+\end{tutnarrative}
+\tutreadme{The column of column09 (benzene/toluene, 15 stages, feed 370 K at 70 \% vapour, R = 2, D = 50 kmol/h) with the 5 mm sieve deck replaced by 39 mm moving valves and diameter left out, so the hydraulics block DESIGNS the tower at 80 \% of flood.}
+\tutreadme{$\ast$ Diameter 1.2219 m, equal to the sieve tower's by construction: Fair's flood does not see the tray type and the orifice fraction (0.10) is the same. $\ast$ 75 valves of 39 mm per tray, derived (orifice area over one orifice), on 14 trays, all with the valves fully open (u\_h above the closed balance point). $\ast$ Tray stack priced on Turton et al., Table A.1 p. 851, row "Valve" (K1 3.3322, K2 0.4838, K3 0.3434; 0.70-10.50 m2): Cp 61 980 EUR, C\_BM 81 422 EUR, C\_TM 96 078 EUR, against the sieve stack's Cp 28 355 EUR (column09): ratio 2.19. Both stacks carry F\_BM 1 (carbon steel) and F\_q 1.314 (14 trays). $\ast$ Column pressure drop 18.28 kPa (sieve tower 12.59 kPa).}
+\tutreadme{$\ast$ D comes from entrainment flooding only. At that diameter the downcomer backup reaches 308.2 mm against a limit of 275 mm on 7 trays: the valve tray's wet head is larger than the sieve deck's. Equal diameter, not equal margin; a real design would raise the spacing or the downcomer area. $\ast$ Weeping is NOT CHECKED (no valve weep correlation); the run reports only the count of trays below the closed balance point (0).}
+\tutreadme{$\ast$ aerationFactor 0.6: Klein's beta, UPPER curve of Perry 9th ed. Fig. 14-38b (p. 14-43), read at F\_va of about 1.15 ft/s (lb/ft3)\textasciicircum{}0.5 (the run's F\_va spans 1.04-1.93). A chart read, one value for the column. $\ast$ valveThickness 1.88 mm (14 gauge), valveLegs threeLegs (Perry Table 14-11), carbon steel, sharp orifice (the engine's announced default): hypotheses of this case, as in column38. $\ast$ traySpacing 0.50 in the hydraulics block is the one home; designRules carries the same value and the sizing refuses by name if they disagree (probe in bin/curate/check\_costing\_refusals.py).}
+\tutreadme{A comparison of designs, not an anchor: no measured tower is reproduced.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{stream}{boilup}{F}{0.0222988362448}
+\goldrow{stream}{boilup}{T}{381.514100302}
+\goldrow{stream}{condensate}{F}{0.0416666666667}
+\goldrow{stream}{condensate}{T}{354.247899371}
+\goldrow{stream}{overhead}{F}{0.0416666666667}
+\goldrow{stream}{overhead}{T}{355.689111449}
+\goldrow{stream}{reflux}{F}{0.0277777777778}
+\goldrow{stream}{reflux}{T}{354.247899371}
+\goldmore{119}
 \end{tutgolden}
 
 \clearpage
@@ -4125,29 +4685,29 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 14 \% hole-area sieve tray (Table I): 1.2 m column, 610 mm spacing, 12.7 mm holes on 30.2 mm triangular pitch, 1.5 mm plate, outlet weir 50.8 mm x 940 mm, downcomer 0.14 m2, hole area 0.118 m2. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency02\_yanagi08 (8 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.37 mPa s (Table II, 34 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_34kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- Table III runs 628 (F 1.47, E\_o 70.8 \%, dP 0.393 kPa) and 625 (F 2.36, 41.1 \%, 0.858 kPa) -- TABULATED -- and the five 14 \% points at \textasciitilde{}30 kPa of Figure 12 and of Figure 13 (DIGITISED). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
-WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so the open area reaches the efficiency only through the flood approach (entrainment) and the pressure drop. Weeping is not modelled, so the low-load fall-off of the measured efficiency is not predicted. THE TWO HIGHEST MEASURED LOADS ARE NOT SET ASIDE. The sweep stops at Fs 2.3, but the model runs to Fs 2.380 (beyond it Fair's entrainment correlation gives psi >= 1 and the column refuses), so the two highest measured loads are PREDICTED (run by hand, fFactor overridden): Fs 2.305 (Fig. 12, digitised, 41.3 \%) and Fs 2.356 (Table III run 625, 41.1 \%; the paper's own FLOODING run: type A, spray height 610 mm = the tray spacing). AIChE predicts 48.0 / 34.8 \%, i.e. +6.7 / -6.3 points; the model's own hydraulics put these loads at 99.5 \% and 102 \% of flood. Both are counted in the error statistics of the design record.
+WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so the open area reaches the efficiency only through the flood approach (entrainment) and the pressure drop. Weeping is not modelled, so the low-load fall-off of the measured efficiency is not predicted. THE TWO HIGHEST MEASURED LOADS ARE NOT SET ASIDE. The sweep stops at Fs 2.3, but the model runs to Fs 2.380 (beyond it Fair's entrainment correlation gives psi >= 1 and the column refuses), so the two highest measured loads are PREDICTED (run by hand, fFactor overridden): Fs 2.305 (Fig. 12, digitised, 41.3 \%) and Fs 2.356 (Table III run 625, 41.1 \%; the paper's own FLOODING run: type A, spray height 610 mm = the tray spacing). AIChE predicts both (the errors are tabulated in docs/design/c329-ratebased-first-delivery.md); the model's own hydraulics put these loads at 99.5 \% and 102 \% of flood. Both are counted in the error statistics of the design record.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.790600284323}
-\goldrow{kpi}{column}{E\_MV\_max}{0.895948563492}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.784717271544}
-\goldrow{kpi}{column}{E\_MV\_min}{0.742764022887}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.646060816407}
-\goldrow{kpi}{column}{Pe\_mean}{22.4130812152}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00200283256261}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-567.488222754}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{567.488222754}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.758219613551}
+\goldrow{kpi}{column}{E\_MV\_max}{0.854900664659}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.752795945198}
+\goldrow{kpi}{column}{E\_MV\_min}{0.712668078841}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.622324152525}
+\goldrow{kpi}{column}{Pe\_mean}{24.4361171813}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00200428882392}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-567.450181517}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{567.450181517}
 \goldrow{kpi}{column}{T\_bottom}{332.544796542}
-\goldrow{kpi}{column}{T\_reflux}{321.712361478}
-\goldrow{kpi}{column}{T\_top}{321.789768266}
+\goldrow{kpi}{column}{T\_reflux}{321.747233768}
+\goldrow{kpi}{column}{T\_top}{321.837733068}
 \goldrow{kpi}{column}{V\_boilup}{0.0168802390235}
-\goldrow{kpi}{column}{V\_top}{0.0178288853662}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0178235814477}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -4163,7 +4723,7 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 8 \% hole-area sieve tray, the one the paper compares against (Sakata \& Yanagi 1979): IDENTICAL to the 14 \% tray (same column, 12.7 mm holes, weir, downcomers) except the panels -- holes on 38.1 mm pitch, about 8 \% of the bubbling area. ONLY holeAreaFraction and the orifice coefficient that follows from it differ from the 14 \% case. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency01\_yanagi14 (14 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.37 mPa s (Table II, 34 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_34kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- the eight 8 \% points at \textasciitilde{}30 kPa of Figure 12 and the six of Figure 13 (DIGITISED; the 8 \% tray's own tables are in Sakata \& Yanagi 1979, IChemE Symp. Ser. 56, which is not in hand). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
@@ -4171,21 +4731,21 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.797600875592}
-\goldrow{kpi}{column}{E\_MV\_max}{0.904495740825}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.791378213662}
-\goldrow{kpi}{column}{E\_MV\_min}{0.749240919646}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.651165782681}
-\goldrow{kpi}{column}{Pe\_mean}{22.0207883379}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00184851275526}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-523.835282542}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{523.835282542}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.768020316996}
+\goldrow{kpi}{column}{E\_MV\_max}{0.866887031899}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.76223731703}
+\goldrow{kpi}{column}{E\_MV\_min}{0.721778108762}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.629444111884}
+\goldrow{kpi}{column}{Pe\_mean}{23.960599778}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00184967323403}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-523.800167554}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{523.800167554}
 \goldrow{kpi}{column}{T\_bottom}{332.544796542}
-\goldrow{kpi}{column}{T\_reflux}{321.705917061}
-\goldrow{kpi}{column}{T\_top}{321.780804421}
+\goldrow{kpi}{column}{T\_reflux}{321.7361821}
+\goldrow{kpi}{column}{T\_top}{321.822688078}
 \goldrow{kpi}{column}{V\_boilup}{0.0155817590986}
-\goldrow{kpi}{column}{V\_top}{0.0164582770487}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0164539619634}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -4201,7 +4761,7 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 14 \% hole-area sieve tray (Table I): 1.2 m column, 610 mm spacing, 12.7 mm holes on 30.2 mm triangular pitch, 1.5 mm plate, outlet weir 50.8 mm x 940 mm, downcomer 0.14 m2, hole area 0.118 m2. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency04\_yanagi08\_165kPa (8 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.23 mPa s (Table II, 165 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_165kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- the eight 14 \% points at 165 kPa of Figure 12 and the six of Figure 13 (DIGITISED). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
@@ -4209,21 +4769,21 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.960745921348}
-\goldrow{kpi}{column}{E\_MV\_max}{1.08749502988}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.951917466786}
-\goldrow{kpi}{column}{E\_MV\_min}{0.89374360914}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.729402482573}
-\goldrow{kpi}{column}{Pe\_mean}{47.3253943618}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00370037863292}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.913996076393}
+\goldrow{kpi}{column}{E\_MV\_max}{1.02981999974}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.905973881185}
+\goldrow{kpi}{column}{E\_MV\_min}{0.850291800099}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.698933666706}
+\goldrow{kpi}{column}{Pe\_mean}{57.2703114593}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00370504481086}
 \goldrow{kpi}{column}{Q\_condenser\_kW}{-906.011898425}
 \goldrow{kpi}{column}{Q\_reboiler\_kW}{906.011898425}
 \goldrow{kpi}{column}{T\_bottom}{383.05331419}
-\goldrow{kpi}{column}{T\_reflux}{371.367435213}
-\goldrow{kpi}{column}{T\_top}{371.483093099}
+\goldrow{kpi}{column}{T\_reflux}{371.429835126}
+\goldrow{kpi}{column}{T\_top}{371.567301156}
 \goldrow{kpi}{column}{V\_boilup}{0.0292290357746}
-\goldrow{kpi}{column}{V\_top}{0.0307398729056}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0307269761888}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -4239,7 +4799,7 @@ the EFFICIENCY OF A SIEVE TRAY COMPUTED FROM ITS GEOMETRY, compared with a comme
 
 THE TRAY: FRI's 8 \% hole-area sieve tray, the one the paper compares against (Sakata \& Yanagi 1979): IDENTICAL to the 14 \% tray (same column, 12.7 mm holes, weir, downcomers) except the panels -- holes on 38.1 mm pitch, about 8 \% of the bubbling area. ONLY holeAreaFraction and the orifice coefficient that follows from it differ from the 14 \% case. Source: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712. The pair of this case is trayEfficiency03\_yanagi14\_165kPa (14 \%): the two differ in the open area and in nothing else.
 
-THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
+THE MODEL. The stages stay equilibrium stages; each tray's Murphree efficiency is computed from its geometry, its own traffic and the transport properties of its two phases -- the AIChE Bubble-Tray Manual correlations for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the liquid path, and the entrainment loss near flood (Colburn with Fair's median entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood (Fair / Lygeros, with Perry's open-area correction below 10 \%). The tray pressure drop is Bolles \& Fair's (Perry 9ed Eqs 14-100..14-109).
 
 STATED INPUTS (the paper): the tray geometry (Table I); the liquid viscosity 0.23 mPa s (Table II, 165 kPa -- the property dictionary carries the paper's average as the set's stated value, constant/experiments/yanagi1982\_165kPa\_liquidViscosity.dat); the column pressure. ASSUMED: the reboiler liquid, 0.29 mol fraction cyclohexane (Table III gives 0.284 and 0.294 for the two runs it lists; the other points' compositions are not published); every point of the sweep uses it. ESTIMATED PROPERTIES: vapour pressure (Antoine fits to CoolProp), ideal liquid, vapour viscosity (Chung, Vc from Zc(omega)), vapour diffusivity (Fuller; the diffusion volumes, Poling 5ed Table 11-1, are added to the case's own component records), liquid diffusivity (Wilke-Chang at infinite dilution, combined by the form linear in D$\ast$mu, Poling 5ed p. 11.34 -- before C398 (d) this line said Eq 11-10.2, which is the form in each solvent's own viscosity, not the one computed), liquid density (Rackett on the record's Vliq), surface tension (Brock-Bird). FITTED PARAMETERS: NONE. HELD-OUT POINTS: all -- the eight 8 \% points at 165 kPa of Figure 12 and the six of Figure 13 (DIGITISED; see trayEfficiency02 for where the 8 \% tables are). The comparison table is in docs/design/c329-ratebased-first-delivery.md. WHAT WAS CHOSEN AFTER SEEING DATA, said so: the pressure-drop route. The default (Sinnott) gave 0.79 kPa per tray on run 628 against the measured 0.393; Bolles \& Fair was then implemented from Perry and gives 0.41. No number inside either correlation was touched. IN-SAMPLE OR NOT: the AIChE correlations were built from the AIChE research programme of the 1950s; Perry 9ed p. 13-38 notes FRI data were then available only to FRI members, so these points are out of the correlation's sample. (Zuiderweg 1982 would NOT be: his interfacial area was fitted to these very FRI data -- Klemola \& Ilme 1996, p. 4581.)
 
@@ -4247,21 +4807,21 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.957584092923}
-\goldrow{kpi}{column}{E\_MV\_max}{1.08444695035}
-\goldrow{kpi}{column}{E\_MV\_mean}{0.948717297425}
-\goldrow{kpi}{column}{E\_MV\_min}{0.890513088905}
-\goldrow{kpi}{column}{E\_OG\_mean}{0.727439980476}
-\goldrow{kpi}{column}{Pe\_mean}{47.2349330123}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00336424783174}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.914278424313}
+\goldrow{kpi}{column}{E\_MV\_max}{1.03066490776}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.906164922728}
+\goldrow{kpi}{column}{E\_MV\_min}{0.850411755128}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.699145427624}
+\goldrow{kpi}{column}{Pe\_mean}{56.8360953944}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00336820418057}
 \goldrow{kpi}{column}{Q\_condenser\_kW}{-823.647180386}
 \goldrow{kpi}{column}{Q\_reboiler\_kW}{823.647180386}
 \goldrow{kpi}{column}{T\_bottom}{383.05331419}
-\goldrow{kpi}{column}{T\_reflux}{371.371368685}
-\goldrow{kpi}{column}{T\_top}{371.488437183}
+\goldrow{kpi}{column}{T\_reflux}{371.42956343}
+\goldrow{kpi}{column}{T\_top}{371.566927523}
 \goldrow{kpi}{column}{V\_boilup}{0.0265718507042}
-\goldrow{kpi}{column}{V\_top}{0.0279445945615}
-\goldmore{37}
+\goldrow{kpi}{column}{V\_top}{0.0279336666488}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -11307,7 +11867,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{207}
+\goldmore{208}
 \end{tutgolden}
 
 \clearpage

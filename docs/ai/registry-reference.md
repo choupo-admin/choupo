@@ -11,18 +11,17 @@ Registered names: 63 steady units, 9 batch vessels, 4 time-integrated units, 63 
 
 ## Parts: the file that holds each steady unit and each props operation
 
-- [`registry-reference-units-a-d.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-d.md): Steady units, 16 entries, `absorber` to `dewT`
-- [`registry-reference-units-d-m.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-d-m.md): Steady units, 17 entries, `distillationColumn` to `multiStreamHX`
-- [`registry-reference-units-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-p-v.md): Steady units, 22 entries, `packedAbsorber` to `valve`
-- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 19 entries, `activityCoefficients` to `flashSpec`
-- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 21 entries, `freezingPoint` to `polarisationIndex`
+- [`registry-reference-units-a-i.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-i.md): Steady units, 28 entries, `absorber` to `ionExchanger`
+- [`registry-reference-units-i-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-i-v.md): Steady units, 26 entries, `isothermalFlash` to `valve`
+- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 20 entries, `activityCoefficients` to `freezingPoint`
+- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 20 entries, `frictionBench` to `polarisationIndex`
 - [`registry-reference-props-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-p-v.md): Property operations, 23 entries, `poreTransport` to `vleConsistency`
 
 ## Registries (the `model` / `type` words each factory accepts)
 
 ```
 ActivityModel <thermo/activityCoefficient/ActivityModel>: ideal NRTL Wilson UNIFAC UNIFACDortmund UNIQUAC cosmoSAC
-AqueousActivity <thermo/electrolyte/AqueousActivity>: davies pitzerHMW edwardsPitzer bromley meissner eNRTL/Austgen1989
+AqueousActivity <thermo/electrolyte/AqueousActivity>: davies pitzerHMW edwardsPitzer bromley meissner eNRTL/Austgen1989 eNRTL/Hessen2010 eNRTL/Zhang2011
 AqueousVolumetricModel <thermo/electrolyte/AqueousVolumetric>: diluteVolume standardStateVolumes
 Atomizer <unitOperations/heatTransfer/atomizer/Atomizer>: rotary wheel pressureNozzle pressureSwirl
 BedDispersionCorrelation <unitOperations/batch/BedTransportCorrelations>: WakaoFunazkri EdwardsRichardson ChungWen Gunn
@@ -226,6 +225,6 @@ eta* n >=0 <=1
 - Registered with no schema: `batchAdsorber`, `batchCrystalliser`, `batchReactor`, `batchStill`, `fixedBedAdsorber`.
 - Schema with no registered type: none.
 - Registries whose names the scanner cannot read: none (they register by another form; read the class).
-- Word keys: 151 of the 445 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
+- Word keys: 158 of the 454 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
 - Which unit reads which sub-model registry above, and `model` words a unit tests by string comparison, are in no registry or schema: read `unit-ops.md` or the unit's source.
 - Refusals and degrees of freedom: the generated acceptance regions of `unit-ops.md` and the packs.

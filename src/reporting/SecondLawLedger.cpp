@@ -29,6 +29,7 @@ License
 
 #include "SecondLawLedger.H"
 #include "BalanceMath.H"
+#include "LawVerdicts.H"
 #include "core/Banner.H"
 #include "result/EnergyItems.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
@@ -568,16 +569,20 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
             ? ",UNITS_NOT_JUDGED," + std::to_string(n.notJudged)
               + " unit(s) not judged; each reason by name in laws/units.csv"
             : ",,";
-        s << "law,severity,holds,violates,notJudged,verdict,numbers,reason,detail\n"
-          << "mass,GROSS,,,,,balances/massBalance_byUnit.csv,,\n"
-          << "elements,GROSS,,,,,balances/elementBalance.csv,,\n"
-          << "energy,ALARM,,,,,balances/energyBalance_byUnit.csv,,\n"
+        //  C736 S0: this ledger writes ONLY its own two rows.  The mass,
+        //  elements and energy rows are copied from the decisions the
+        //  reports acted on by reporting::writeLawVerdicts, called by the
+        //  driver after the chain (LawVerdicts.H).
+        const std::string blank = ",laws/summary.csv#";
+        s << lawSummaryHeader()
           << "secondLaw,ALARM," << n.holds << "," << n.violates << ","
           << n.notJudged << "," << verdict
-          << ",balances/entropyBalance_byUnit.csv" << why << "\n"
+          << ",balances/entropyBalance_byUnit.csv" << why
+          << ",,second-law ledger tolerance,per unit" << blank << "secondLaw\n"
           << "exergy,ALARM," << n.holds << "," << n.violates << ","
           << n.notJudged << "," << verdict
-          << ",balances/exergyBalance_byUnit.csv" << why << "\n";
+          << ",balances/exergyBalance_byUnit.csv" << why
+          << ",,,per unit" << blank << "exergy\n";
     }
 
     // ---- the log: once, with the count -------------------------------------
@@ -629,8 +634,8 @@ void writeLawsNotJudged(const std::filesystem::path& lawsDir,
         std::error_code ec;
         std::filesystem::remove(lawsDir / "units.csv", ec);
         std::ofstream s(lawsDir / "summary.csv");
-        const std::string tail = ",,,,NOT_JUDGED,," + reason + "," + clean(detail) + "\n";
-        s << "law,severity,holds,violates,notJudged,verdict,numbers,reason,detail\n"
+        const std::string tail = ",,,,NOT_JUDGED,," + reason + "," + clean(detail) + ",,,,\n";
+        s << lawSummaryHeader()
           << "mass,GROSS"     << tail
           << "elements,GROSS" << tail
           << "energy,ALARM"   << tail

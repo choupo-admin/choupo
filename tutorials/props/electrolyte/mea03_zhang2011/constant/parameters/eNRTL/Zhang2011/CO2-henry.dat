@@ -1,0 +1,40 @@
+// [imported] origin "data/standards/parameters/eNRTL/Zhang2011/CO2-henry.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Zhang2011/CO2-henry.dat -- a record of the Zhang, Que & Chen 2011 eNRTL set
+  (Fluid Phase Equilib. 311 (2011) 67-75) that the paper does NOT print.
+  ASSUMED STAND-IN: the paper's Henry constant of CO2 in water is that of
+  Yan & Chen 2010 (Table 6, p. 70), coefficients not printed; the set carries
+  the Chen et al. 1979 law as Austgen 1989 Table I prints it.  The paper's
+  MIXED-SOLVENT Henry (eqs 8-10, p. 69, with H_CO2,MEA of eq 10) is NOT carried:
+  the engine's CO2 reference is infinite dilution in water (zhang-note.md).
+  Read ONLY through the Zhang2011 set.
+\*-----------------------------------------------------------------------------*/
+recordType gasLiquidEquilibrium;
+schemaVersion 1;
+
+convention       Zhang2011-x;
+basis            Pa;
+set              Zhang2011;
+gasSpecies       CO2;
+dissolvedSpecies CO2;
+solvent          water;
+
+// Table I row 2a CO2: C1 C2 C3 C4
+lnH              ( 170.7126 -8477.711 -21.95743 0.005781 );
+
+// temp range 0-100 C (Table I), in K.  Announced beyond it, never refused.
+Trange           ( 273.15 373.15 );
+
+provenance
+{
+    lnH
+    {
+        origin        literature;
+        source        "ASSUMED STAND-IN for Zhang, Que & Chen, Fluid Phase Equilib. 311 (2011) 67-75 (Table 6, p. 70: value not printed): Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), Henry's Constants block, row 2a CO2, columns C1-C4 and temp range; the table's source letter is (h): Chen et al., 1979";
+        page          1063;
+        table         I;
+        printedRange  "0-100 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+    }
+}

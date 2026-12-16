@@ -24,7 +24,7 @@
   THE MODEL.  The stages stay equilibrium stages; each tray's Murphree
   efficiency is computed from its geometry, its own traffic and the transport
   properties of its two phases -- the AIChE Bubble-Tray Manual correlations
-  for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64), eddy diffusion along the
+  for sieve trays (Treybal 3ed Eqs 6.38, 6.51-6.64, the liquid rate per unit WEIR length as Perry 9ed Eq 13-77, C735), eddy diffusion along the
   liquid path, and the entrainment loss near flood (Colburn with Fair's median
   entrainment, Perry 9ed Eqs 14-98, 14-99) at the tray's approach to flood
   (Fair / Lygeros, with Perry's open-area correction below 10 %).  The tray
