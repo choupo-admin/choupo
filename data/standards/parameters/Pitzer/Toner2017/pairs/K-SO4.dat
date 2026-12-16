@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set Toner2017 -- binary K-SO4: beta0, beta1, beta2, Cphi and their
+  temperature functions, one member of Toner & Catling's closed
+  Na-K-Ca-Mg-Cl-SO4 fit (200-298.15 K).
+  Source: Toner & Catling, J. Chem. Eng. Data 62 (2017) 3151-3168, doi:10.1021/acs.jced.7b00265,
+  Table 8 (p. K of the ASAP PDF = journal p. 3161), rows beta(0..2) and Cphi of
+  K,SO4; alpha1 2.0, alpha2 0.5 from the Table 8 footnote ("2 and 0.5 for all
+  salts ... MgSO4 and CaSO4 1.4 and 12, CaCl2 1 and 0.1").
+  Form (2017a eq 32, p. D, the one form of the whole fit): Q(T) = a0
+  + a1 (1/T - 1/Tr) + a2 ln(T/Tr) + a3 (T - Tr) + a4 (T^2 - Tr^2)
+  + a5 (1/T^2 - 1/Tr^2), Tr = 298.15 K.  It IS the engine's deviation series
+  term by term (value a0; invT a1, lnT a2, T a3, T2 a4, invT2 a5): no
+  arithmetic between the page and this record (D6/S1-6).
+  The 25 C value of each quantity is a0 (every other term vanishes at Tr).
+  Readings: PAGE IMAGE (the text layer of the SO4 rows is broken);
+  ColdChem.dat agrees to the 7 printed digits on all 24 numbers.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+convention toner2017;
+tCorrelationForm temperatureSeries;
+
+pair { cation K; anion SO4; }
+
+parameters
+{
+    beta0  -2.852352e-01;
+    beta1  3.806068e-01;
+    beta2  5.841209e-01;
+    Cphi   7.033707e-02;
+    alpha1 2.0;
+    alpha2 0.5;
+}
+
+temperatureSeries
+{
+    beta0
+    (
+        { basis invT; coefficient -4.960021e+02; }
+        { basis lnT; coefficient -4.383844e+00; }
+        { basis T; coefficient -2.409527e-02; }
+        { basis T2; coefficient 6.038575e-05; }
+        { basis invT2; coefficient -1.468961e+03; }
+    );
+    beta1
+    (
+        { basis invT; coefficient -2.878048e+04; }
+        { basis lnT; coefficient -2.831837e+01; }
+        { basis T; coefficient -3.018983e-01; }
+        { basis T2; coefficient 3.350588e-04; }
+        { basis invT2; coefficient 1.589530e+06; }
+    );
+    beta2
+    (
+        { basis invT; coefficient -8.737093e+03; }
+        { basis lnT; coefficient 9.798948e+00; }
+        { basis T; coefficient -6.053594e-02; }
+        { basis T2; coefficient -2.941781e-05; }
+        { basis invT2; coefficient 7.221336e+05; }
+    );
+    Cphi
+    (
+        { basis invT; coefficient 1.085024e+03; }
+        { basis lnT; coefficient 4.745181e+00; }
+        { basis T; coefficient 9.133565e-03; }
+        { basis T2; coefficient -2.529602e-05; }
+        { basis invT2; coefficient -1.744200e+04; }
+    );
+}
+
+source "Toner & Catling, J. Chem. Eng. Data 62 (2017) 3151-3168, doi:10.1021/acs.jced.7b00265, Table 8, p. K (journal p. 3161), K,SO4 rows and footnote a; eq 32 of Toner & Catling, J. Chem. Eng. Data 62 (2017) 995-1010, doi:10.1021/acs.jced.6b00812, p. D";
+
+provenance
+{
+    origin        literature;
+    source        "Toner & Catling, J. Chem. Eng. Data 62 (2017) 3151-3168, doi:10.1021/acs.jced.7b00265, Table 8, p. K (journal p. 3161) and its footnote a";
+    method        "a0..a5 of eq 32 transcribed as printed (7 significant digits); stored as value a0 and the deviation series invT a1, lnT a2, T a3, T2 a4, invT2 a5 with no arithmetic";
+    readings      "text layer of the PDF (pdftotext -layout) AND the page image at 200 dpi; the text layer of this row is broken (exponents on the line above), the digits are the IMAGE's; second reader: ColdChem.dat (the authors' own PHREEQC database, header: Toner and Catling) term by term, bin/curate/compare_coldchem.py";
+    fitBasis      inSample;   // the paper's own fit
+    printed
+    {
+        beta0 { form toner2017eq32; coefficients ( -2.852352e-01 -4.960021e+02 -4.383844e+00 -2.409527e-02 6.038575e-05 -1.468961e+03 ); }
+        beta1 { form toner2017eq32; coefficients ( 3.806068e-01 -2.878048e+04 -2.831837e+01 -3.018983e-01 3.350588e-04 1.589530e+06 ); }
+        beta2 { form toner2017eq32; coefficients ( 5.841209e-01 -8.737093e+03 9.798948e+00 -6.053594e-02 -2.941781e-05 7.221336e+05 ); }
+        Cphi { form toner2017eq32; coefficients ( 7.033707e-02 1.085024e+03 4.745181e+00 9.133565e-03 -2.529602e-05 -1.744200e+04 ); }
+    }
+    validity
+    {
+        temperature { min 200 K; max 298.15 K; }
+        note        "the window of the fit (2017b abstract: 'from 298.15 K to below 200 K'); below 200 K an extrapolation";
+    }
+}
