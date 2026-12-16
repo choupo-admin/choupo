@@ -2195,6 +2195,11 @@
       "exit": 0,
       "claim": "check_pitzer_set: OK -- 21 rows: PitzerHMW(set) equals the hand-built 1:1 single-salt kernel within 1.1e-16 (limit 1e-13) on a synthetic two-record closed set with an invT + invT2 A_phi; I1 (nine bases, invT2 against its closed form and Richardson) and I2 (A_phi(298.15 K) exact); R-P1, R-P2, R-P3, R-P4 and the missing reason each fire once.  NOT checked: any measured value; theta/psi under a set; a shipped set.",
       "seconds": 0.9
+    },
+    "check_freeze_path": {
+      "exit": 0,
+      "claim": "check_freeze_path: OK -- 40 points, 36 with ice; water balance <= 1e-10 and a_w = a_w,ice to 1e-9 on every ice row, no ice row above ice's a_w; the ice appears at 271.4597807 K, fpd01's freezing point at 0.5 mol/kg is 271.4597810 K (3.0e-07 K apart); liquid at -20.00 C: 4.9166 mol/kg Na, Hall 1988 eq. 2 depression differs by at most 0.062 K over the ice rows (printed, not pinned); both sabotages (1e-3 kg of ice withdrawn wrongly; ice planted on an ice-free row) fail; freeze02: 39 points, water balance and hydrate water = 12 Mw n hold, path ends by name at -13.00 C.",
+      "seconds": 1.3
     }
   }
 }
