@@ -140,6 +140,7 @@ struct In
     int    resIterations;
     scalar resResidual;
     const std::string& murphreeJacobianRan;   // C603 S4: the Jacobian the Murphree Newton used, for the printed line
+    bool   pressureProfile = false;           // C765 S1b: an `operation.pressureProfile {}` is declared (publishes P per stage)
 };
 
 }   // namespace Choupo::columnPublish

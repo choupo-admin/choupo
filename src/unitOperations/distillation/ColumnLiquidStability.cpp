@@ -89,6 +89,8 @@ std::vector<solver::StabilityResult> stageStability(const Phase& ph, const std::
     return res;
 }
 
+static std::string fmtP(scalar p) { std::ostringstream o; o << std::setprecision(7) << p; return o.str(); }
+
 int check(const std::string& unitName, const ThermoPackage& thermo, const std::vector<scalar>& P_bar,
           UnitProfile& profile, std::map<std::string, scalar>& kpis,
           const std::vector<solver::StabilityResult>* policyVerdict)
@@ -346,13 +348,18 @@ void certifyStages(const std::string& unitName, const ThermoPackage& thermo, con
     kpis["stagesUndecided"]       = static_cast<scalar>(cD);
     kpis["stagesNotCertifiable"]  = static_cast<scalar>(cN);
     const scalar secs = std::chrono::duration<scalar>(std::chrono::steady_clock::now() - t0).count();
+    bool pUniform = true;
+    for (auto p : P_bar) pUniform = pUniform && (p == P_bar.front());
     std::cout << "  [certify] distillationColumn '" << unitName << "': stage liquid stability certificate"
                  " (C550 S2c, `certifyLiquids yes;`; information only: the answer above is unchanged)\n"
               << "    proven (model, T, P):  model = " << (modelName.empty() ? "none" : modelName)
-              << ", each stage at its own T and P = " << P_bar.front() << " bar\n";
+              << ", each stage at its own T and ";
+    if (pUniform) std::cout << "P = " << P_bar.front() << " bar\n";
+    else          std::cout << "P (the declared pressureProfile, one per stage)\n";
     for (std::size_t j = 0; j < N; ++j)
         std::cout << "    stage " << std::setw(3) << (j + 1) << "  T = " << std::fixed << std::setprecision(2)
-                  << itT->second[j] << " K  " << note[j] << "\n";
+                  << itT->second[j] << " K  "
+                  << (pUniform ? std::string() : "P = " + fmtP(P_bar[j]) + " bar  ") << note[j] << "\n";
     std::cout << "    stages: proven " << cP << ", unstable " << cU << ", undecided " << cD
               << ", not certifiable " << cN << " (of " << N << ")";
     if (!firstReason.empty()) std::cout << "; first reason: " << firstReason;

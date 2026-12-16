@@ -104,6 +104,7 @@ struct ColumnSpec
     //  stage rows, the K values, the stability tests and the published states read it.
     //  Written only between Newtons, as EmvStage.
     sVector Pstage;
+    bool    hasPressureProfile = false;   // C765 S1b: an `operation.pressureProfile {}` was read
     bool    murphreeMesh = false;
     bool    multiFeed = false;
     DictPtr feedDict, compDict;            // null for a multi-feed column
@@ -156,6 +157,11 @@ ColumnReaction readPackedReaction(const DictPtr& dict, const ThermoPackage& ther
 //  reaction block (the Newton word, the seed word, the step caps, the Jacobian word,
 //  the pseudoTransient block, two liquids with a reaction).  Called right after
 //  readColumnReaction, so a refused column says so before any work is printed.
+//  C765 S1b: the refusals of a declared `operation.pressureProfile {}` that depend on the MODEL
+//  and on the blocks beside it (what the grammar alone cannot see).  A block a solver would not
+//  read is refused by name, never ignored.  Called at dispatch, before any solver reads the dict.
+void refusePressureProfile(const DictPtr& dict, const std::string& method);
+
 void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,
                               const ColumnSpec& spec);
 
