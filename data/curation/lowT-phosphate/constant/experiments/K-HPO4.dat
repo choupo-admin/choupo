@@ -1,0 +1,17 @@
+// Copyright (C) 2026 Vitor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+// K2HPO4 below 14.3 C: ice line, eutectic and K2HPO4.6H2O solubility, ALL from Ravich 1938, Izv. AN SSSR Ser. Khim. 141-6,
+// SDS-31 p. 280 [296] (page image); "the only study of this system" (p. 278 [294]).  No hexahydrate enthalpy exists in hand.
+salt K-HPO4; solid K2HPO4.6H2O; nHydrate 6;
+data
+(
+  -4.2  1.16 ice poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+  -6.4  1.77 ice poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+  -9.0  2.41 ice poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+ -11.7  2.97 ice poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+ -13.5  3.33 eut poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+   0.0  4.91 hyd poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+   4.95 5.76 hyd poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+   9.7  6.85 hyd poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+  13.15 7.89 hyd poly fit "Ravich 1938; SDS-31 p. 280 [296]"
+);

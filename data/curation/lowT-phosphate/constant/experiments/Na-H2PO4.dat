@@ -1,0 +1,28 @@
+// Copyright (C) 2026 Vitor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Na-H2PO4 below 25 C: ice line, eutectic and NaH2PO4.2H2O solubility (lowT P1 fit set).
+// IUPAC SDS-31 (Alkali Metal Orthophosphates, 1988), cited by each PRIMARY with the BOOK page
+// printed on the sheet [PDF page of Handbooks-DataCompilations/iupac-sds31-alkali-metal-orthophosphates-1988.pdf].
+// Columns: T_C  m(mol/kg)  phase(ice|hyd|eut)  method(iso|poly)  use(fit|exclude)  source.
+// sigma: iso 0.1 K and 0.5 % in m; poly 0.2 K and 1 % (evaluator, SDS-31 p. 39).
+salt Na-H2PO4; solid NaH2PO4.2H2O; nHydrate 2;
+data
+(
+ -4.3  1.48 ice iso fit "Shpunt 1940a, Zh. Prikl. Khim. 13, 9-18, isotherm -4.3 C; SDS-31 p. 57 [73]"
+ -7.0  2.66 ice iso fit "Shpunt 1940a, isotherm -7 C; SDS-31 p. 57 [73]"
+ -9.9  3.99 eut iso fit "Shpunt 1940a, Part 2 and isotherm -9.9 C; SDS-31 pp. 56-57 [72-73] (same number in Shpunt 1940b p. 63 [79]: counted once)"
+ -7.0  4.22 hyd iso fit "Shpunt 1940a; SDS-31 p. 57 [73]"
+ -4.3  4.41 hyd iso fit "Shpunt 1940a; SDS-31 p. 57 [73]"
+  0.0  4.77 hyd iso fit "Shpunt 1940a; SDS-31 p. 57 [73]"
+  0.1  4.82 hyd iso fit "Imadsu 1911-12, Mem. Coll. Sci. Kyoto 3, 257-63; SDS-31 p. 44 [60]"
+  1.0  4.92 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+  3.0  5.12 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+  5.0  5.32 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+ 10.0  5.82 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+ 15.0  6.39 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+ 20.0  7.09 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+ 25.0  7.88 hyd iso fit "Imadsu 1911-12; SDS-31 p. 44 [60]"
+  0.0  4.71 hyd iso fit "Apfel 1911, Dissertation TH Darmstadt; SDS-31 p. 43 [59]"
+ 25.0  8.00 hyd iso fit "Apfel 1911; SDS-31 p. 43 [59]"
+ -8.8  4.20 eut poly exclude "Babenko & Vorob'eva 1975, Zh. Prikl. Khim. 48, 2437-41; SDS-31 p. 71 [87]: phi 0.56 against 0.67-0.71 on Shpunt's line, 0 C solubility 4-6 % high (internal consistency)"
+);
