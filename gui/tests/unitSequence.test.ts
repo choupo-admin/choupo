@@ -92,4 +92,19 @@ describe("C568 sequence lines", () => {
     expect(replayAt(p, 99).event?.pass).toBe(1);
     expect(replayAt(IDLE_RUN_PROGRESS, 0).event).toBeNull();
   });
+
+  it("a Newton probe is ONE line per sweep, recorded beside the sequence", () => {
+    expect(parseSequenceLine("<<<Choupo:probe var=3 units=6 ms=2.705 after=4>>>"))
+      .toEqual({ kind: "probe", variable: 3, units: 6, ms: 2.705, after: 4 });
+    expect(parseSequenceLine("<<<Choupo:probe var=3 units=6>>>")).toBeNull();
+    let p = progressOnChunk(IDLE_RUN_PROGRESS,
+      S("A", 0) + E("A", 0, 1)
+      + "<<<Choupo:probe var=0 units=1 ms=1.000 after=1>>>\n"
+      + "<<<Choupo:probe var=1 units=1 ms=1.000 after=1>>>\n"
+      + S("A", 1) + E("A", 1, 1), 0);
+    expect(p.sequence).toHaveLength(2);          // probes add no unit event
+    expect(p.probes).toHaveLength(2);
+    expect(replayAt(p, 0).probes).toBe(0);
+    expect(replayAt(p, 1).probes).toBe(2);
+  });
 });
