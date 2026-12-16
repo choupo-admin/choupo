@@ -1,0 +1,12 @@
+// SYNTHETIC solids of the set Synth3 (low-T slice L1b): invented constants,
+// eq 32 form (ln K, Tr = 298.15 K).  glauberite has THREE masters (Ca, Na, SO4);
+// leonhardite is keyed by the catalogue's name with the set's own name as an
+// alias (starkeyite); hydrohalite is an IDENTITY-ONLY catalogue phase.
+recordType pitzerSetSolids;
+convention synth3;
+solids
+{
+    glauberite  { lnK { form toner2017eq32; coefficients ( -12.0 -1500.0 0 0 0 0 ); } source "synthetic"; }
+    leonhardite { aliases ( starkeyite ); lnK { form toner2017eq32; coefficients ( -1.5 800.0 0 0 0 0 ); } source "synthetic"; }
+    hydrohalite { lnK { form toner2017eq32; coefficients ( 1.0 -2000.0 0 0 0 0 ); } source "synthetic"; }
+}
