@@ -1488,8 +1488,18 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
         llRatio = lnGNa / llaw;
     }
 
-    // ---- J(x) higher-order electrostatic kernel vs the published anchors -----
+    // ---- J(x) higher-order electrostatic kernel vs quadrature of its integral --
+    // The exact J is good to ~1e-15; a departure above 1e-12 is a broken kernel
+    // (the 1975 approximation it replaced was 5e-3 off at x = 1), never a run's
+    // circumstance, so it refuses every run.
     const double jDev = PitzerForm::verifyJ();
+    if (!(jDev <= 1.0e-12))
+    {
+        std::ostringstream os; os << std::scientific << jDev;
+        throw std::runtime_error("PitzerHMW::verify: the E-theta kernel J(x) departs from the "
+                                 "quadrature of its defining integral by " + os.str()
+                                 + " relative (limit 1e-12; PitzerForm::verifyJ)");
+    }
 
     // ---- every analytic dX/dT against a difference of its own value (S2a-4a) --
     // Two limits, one function.  A per-run call (onlyIons given: every
@@ -1527,10 +1537,9 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
                   << "    Debye-Huckel limiting law (I -> 0): "
                      "ln gamma_Na / (-3 A_phi z^2 sqrt I) = "
                   << llRatio << "  (-> 1)\n"
-                  << "    E_theta J(x) kernel (Pitzer 1975): max rel deviation vs "
-                     "tabulated J(0.1)/J(1)/J(10) = " << std::scientific << jDev
-                  << std::defaultfloat
-                  << "  (approximation accuracy; E_theta now ACTIVE)\n";
+                  << "    E_theta J(x) kernel (exact; series x <= 2, Chebyshev above): "
+                     "max rel deviation vs quadrature at 8 x in [1e-6, 1e3] = "
+                  << std::scientific << jDev << std::defaultfloat << "\n";
     }
 
     // BOTH oracles are the gate (EL-07, 2026-11-12 review): the osmotic one
