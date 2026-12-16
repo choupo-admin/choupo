@@ -121,12 +121,34 @@ sVector SolidPhase::fEffective(scalar T, scalar P_Pa, const sVector& x) const
             " against does not exist.");
 
     const scalar Tfus  = c.subTripleT();
-    const scalar dGfus = c.subHfus() * (1.0 - T / Tfus);
+
+    //  ICE (lowT slice E1, design D2): the default law for the crystal of WATER is
+    //  Murphy & Koop 2005 (Q. J. R. Meteorol. Soc. 131, 1539), eq. (7) p. 1542 for
+    //  ice and eq. (10) p. 1543 for supercooled liquid, valid 123-332 K:
+    //  ln(p_ice/p_liq), which at ice equilibrium IS ln a_w.  It carries the
+    //  liquid/solid heat-capacity term the constant-dHfus law below omits (0.014 in
+    //  ln a_w at -20 C).  Any other crystal, and water outside 123-332 K, keeps the
+    //  dHfus law.
+    const bool murphyKoop = (crystalName_ == "water") && T > 123.0 && T < 332.0;
+    scalar lnIceOverLiquid = 0.0;
+    if (murphyKoop)
+    {
+        const scalar lnPice = 9.550426 - 5723.265 / T + 3.53068 * std::log(T)
+                            - 0.00728332 * T;
+        const scalar lnPliq = 54.842763 - 6763.22 / T - 4.210 * std::log(T)
+                            + 0.000367 * T
+                            + std::tanh(0.0415 * (T - 218.8))
+                              * (53.878 - 1331.22 / T - 9.44523 * std::log(T)
+                                 + 0.014025 * T);
+        lnIceOverLiquid = lnPice - lnPliq;
+    }
+    const scalar dGfus = murphyKoop ? -constant::R * T * lnIceOverLiquid
+                                    : c.subHfus() * (1.0 - T / Tfus);
 
     //  Say what is NOT in dGfus, once, and quote the distance it depends on.
     //  A silently-omitted correction is indistinguishable from one nobody
     //  knew about; this is the same posture the psat window takes.
-    if (!announcedNoDeltaCp_)
+    if (!announcedNoDeltaCp_ && !murphyKoop)
     {
         announcedNoDeltaCp_ = true;
         const scalar gap = std::fabs(T - Tfus);
