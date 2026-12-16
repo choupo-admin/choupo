@@ -1660,6 +1660,6 @@ the step and prints the change; (d) `suppress ( ... )` prints the SI of each
 suppressed solid above zero.  Ice is never an inner mineral, so a run without
 ice is a plain speciation.  On the catalogue network hydrohalite is
 identity-only, so NaCl has no eutectic there; admitting halite gives a
-metastable ice-halite invariant.  Theory Guide `sec:freeze-path`; cases
+metastable ice-halite invariant.  freeze01: ice onset 271.4597807 K against fpd01's 271.4597810 K, Hall eq. 2 within 0.062 K.  freeze02 ENDS before -14 C by name (`T_pathEnd_K`): kernel active-set cycle near W 0.0073 kg, no NaH2PO4.2H2O record, 25 C parameters.  Theory Guide `sec:freeze-path`; cases
 `freeze01_nacl_ice_path`, `freeze02_phosphate_buffer` (not validated); gate
 `check_freeze_path.py`.
