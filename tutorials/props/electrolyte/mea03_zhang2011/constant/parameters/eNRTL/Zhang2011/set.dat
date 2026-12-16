@@ -1,0 +1,104 @@
+// [imported] origin "data/standards/parameters/eNRTL/Zhang2011/set.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/eNRTL/Zhang2011/set.dat -- the eNRTL parameter SET of Zhang, Que
+  and Chen, Fluid Phase Equilib. 311 (2011) 67-75, for MEA - CO2 - H2O.  One
+  set, one source: its records (1-5, CO2-henry, MEA-vapour, pairs) are read
+  together, every one carrying `convention Zhang2011-x`.  What the paper does
+  not print (the databank's K of reactions 1, 4, 5, the CO2-water Henry law and
+  NRTL pair, MEA psat) is carried as a NAMED stand-in in its record.
+  Decision note: C715 E4-Z (zhang-note.md); Theory Guide sec:enrtl-zhang.
+\*-----------------------------------------------------------------------------*/
+recordType eNRTLSet;
+schemaVersion 1;
+
+name        Zhang2011;
+model       eNRTL;
+convention  Zhang2011-x;
+
+// "We use the 2009 version [Song & Chen 2009] of the electrolyte NRTL model" (p. 67):
+// the short-range term differentiated with its charge fractions and Y-weighted
+// G, alpha (the refinement of Bollas, Chen & Barton 2008), normalised to
+// infinite dilution in water.  The other value, chenEvans1986, is Austgen 1989's.
+// The refined ln gamma is defined on neutral compositions only; at the
+// speciation's cold start (not neutral) the kernel serves the Chen-Evans
+// derivative as a seed, announced (ENRTLMixedAqueous.H; C715 2026-12-15).
+derivative  refinedBollas2008;
+
+serves      ( carbonate alkanolamine );
+
+// "the reference states chosen are pure liquid for the solvents water and MEA and
+// aqueous phase infinite dilution for the solutes, ionic and molecular" (p. 68).
+solvents    ( water monoethanolamine );
+
+admitsTreeRecords ( water-vapour-equilibrium N2-dissolution O2-dissolution );
+
+fixed
+{
+    rho         14.9;                // NOT PRINTED: the eNRTL value (Austgen 1989 p. 1064).  Assumed.
+    bornRadius  3.0e-10;             // m.  NOT PRINTED: the eNRTL default 3 A.  Assumed.
+    alpha
+    {
+        // "The nonrandomness factor, alpha, is fixed at 0.2" (p. 69), every pair.
+        moleculeMolecule   0.2;
+        waterIon           0.2;
+        alkanolamineIon    0.2;
+        acidGasIon         0.2;
+    }
+    // "all molecule-molecule binary parameters and electrolyte-electrolyte binary
+    // parameters are defaulted to zero" (p. 69)
+    ionPairIonPairTau        0.0;
+    moleculeMoleculeTauUnlisted  0.0;
+}
+
+// "all molecule-electrolyte binary parameters are defaulted to (8, -4)" (p. 69):
+// for MEA and CO2 too (Austgen and Hessen use 15, -8 there).
+defaultTauDirections
+{
+    waterIon         ( 8.0 -4.0 );
+    alkanolamineIon  ( 8.0 -4.0 );
+    acidGasIon       ( 8.0 -4.0 );
+}
+
+// Table 5 (p. 69): eps(T) = A + B (1/T - 1/C), A 37.72, B 0, C 298.15 K for MEA.
+dielectricConstant
+{
+    monoethanolamine
+    {
+        D0      37.72;
+        D1      0;           // K
+        T0      298.15;      // K
+    }
+    // NOT PRINTED: the mixing rule.  The Austgen rule (mass-fraction average) is used.  Assumed.
+    mixingRule  massFractionAverage;
+}
+
+// Table 9 (p. 72): the ternary data regressed span 273-443 K, MEA weight fraction
+// 0.18-0.40 (p. 72), loading 0.002-1.33.  Announced beyond, never refused.
+windows
+{
+    stated
+    {
+        Trange              ( 273.15 443.15 );
+        amineConcentration  ( 0.0 0.0 );         // none stated in kmol/m3
+    }
+    regressed
+    {
+        Trange              ( 273.15 443.15 );
+        amineMassPercent    ( 18.0 40.0 );
+        loading             ( 0.002 1.33 );
+    }
+    solventPhaseEquilibriaFitted  yes;           // MEA-H2O regressed to binary VLE, h^E, Cp (Table 7, p. 70)
+}
+
+provenance
+{
+    set
+    {
+        origin        literature;
+        source        "Zhang, Que & Chen, Fluid Phase Equilib. 311 (2011) 67-75: eNRTL version p. 67 (ref. 7, Song & Chen, Ind. Eng. Chem. Res. 48 (2009) 7788), reference states p. 68, alpha and defaults p. 69, Table 5 p. 69, Table 9 p. 72";
+        page          69;
+        table         5;
+        reviewStatus  interim;
+        method        "read on the 220 dpi page images, pp. 67-73 (2026-12-15)";
+    }
+}

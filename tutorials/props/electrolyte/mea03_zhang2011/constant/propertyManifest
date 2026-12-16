@@ -1,0 +1,236 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-16";
+    importerVersion    "3";
+    records
+    {
+        "chemistry/water-vapour-equilibrium.dat"
+        {
+            type          imported;
+            sha256        "be4ddfaa9b41a3f0b0974eccda10c1addf73ae31fb055692294acc16a18c5c94";
+            computationalSha256 "41abc0f8e6b8c852f109f077759c3a3dab39ef5077b014e266b9e90c60c81248";
+            origin        "data/standards/chemistry/water-vapour-equilibrium.dat";
+            originSha256  "357e2e4196fb188ca8c725f6c3af3b8b71dc001e69853af3d352f298713c941f";
+            release       Choupo-2608;
+        }
+        "components/CO2.dat"
+        {
+            type          imported;
+            sha256        "4627fedaf024d6ae54dd91c19e12bdffd2d657a9f1f15a52fda7f094e3bf11c2";
+            computationalSha256 "d3f0aed5182384187b60745f71f93cc3062a4ccc6c5542f6fe6d3d222b22eee0";
+            origin        "data/standards/components/CO2.dat";
+            originSha256  "79de10b1878bae724fb4be4251683e8e49346577e83ce7cc591c351fec88aa18";
+            release       Choupo-2608;
+        }
+        "components/monoethanolamine.dat"
+        {
+            type          imported;
+            sha256        "19143a981a6d0cd019891a4182fe763dd8e9aba31b1ccb8aa7b1978bb25918b9";
+            computationalSha256 "47836b40c1bdf53200f653ad7d28e036c3c3420ac3959a7c4464c5b5b6aa3f86";
+            origin        "data/standards/components/monoethanolamine.dat";
+            originSha256  "7847a4ea30c107325595e537935d416d24b003a07293367ae276b80c292d666e";
+            release       Choupo-2608;
+        }
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "25bf69009cfd888ce942836e328576a99992e2b610d0aac6a57f9a9f0ed46b5f";
+            computationalSha256 "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+            origin        "data/standards/components/water.dat";
+            originSha256  "9f6221937f57e9f2846297c2594d81343cf9c438cb94eb17358642b2cdc0add9";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/SpanWagner1996.dat"
+        {
+            type          imported;
+            sha256        "7dd05425eef032ddaaae05d6bad0578b6ab9747cd42381df9710f2eb3bfd8333";
+            computationalSha256 "45e5b08168038ca401f0a99ec275378fa7fec8658671fc3c954dd201e1bff76a";
+            origin        "data/standards/parameters/Helmholtz/SpanWagner1996.dat";
+            originSha256  "b195dccec77ebca47f470255fb4de939126a1432b059a4752ee1e7fecfa447f5";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/1-water-autoprotolysis.dat"
+        {
+            type          imported;
+            sha256        "92714d14807fb6e19ea4e91196133e663ca226bade81d145bbe59017b0e39e1d";
+            computationalSha256 "431a2b9bd8a6efecf854308d4d1226756aceea4a1633ed5d3de2a7163649ee61";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/1-water-autoprotolysis.dat";
+            originSha256  "d2bd40a355b8117c6d28220b9210f1189c75770773f5528ad4bd9e866264917c";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/2-MEAH-dissociation.dat"
+        {
+            type          imported;
+            sha256        "14c7550ab73564b85bc21b96ab1d46a7358ee9bb3dfa94a2de1be4ebed422366";
+            computationalSha256 "99ce8d9138bc2f80e525c85768e74f45286508e1f8bb99fdccb137fa57dfe68c";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/2-MEAH-dissociation.dat";
+            originSha256  "41077b5045d5bd7552598be58a71e34edaccc7835068a82f66b39c5ab864ae31";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/3-carbamate-reversion.dat"
+        {
+            type          imported;
+            sha256        "1aa023abb6c40976853e6da35d1f7dfbf36868a7664cbef0e6ee76c8302bcdfb";
+            computationalSha256 "7ff8ecf15061e9e5bfd9ff3edd3129e6fae78a7f1fda98c20a57300a5bdc9e81";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/3-carbamate-reversion.dat";
+            originSha256  "23c47368ab5dfdfdc6c5a4b34821724c971a8c8f7970d69e8140f1f01d1e2d99";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/4-CO2-dissociation.dat"
+        {
+            type          imported;
+            sha256        "5c496c63443b5317fc9fdbe0a8d5e4908c1d075f2a7663ed311b91fa89d0f153";
+            computationalSha256 "dd5dc9dbc2efcb12e5bea9104431df25262b625c4c45800f8e56f6333bad7ba6";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/4-CO2-dissociation.dat";
+            originSha256  "70dc920fe1c4003ac830ed91944f9a5e6fa5aae7c3ffe0c868fe3e35c7c9e9cd";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/5-bicarbonate-dissociation.dat"
+        {
+            type          imported;
+            sha256        "1f4e3312ee9936df1bcffb2c0e3845c40522598b2229176f67bf94462e19fd3c";
+            computationalSha256 "99e2a04b1e16c3a98e1c96ec383e1dedb00661b93bab631f3492e95f0e86757f";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/5-bicarbonate-dissociation.dat";
+            originSha256  "875997907bef5e4a8224ea3912ccfaa32dbb6b3599881ed97acaa64f2a75aaed";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/CO2-henry.dat"
+        {
+            type          imported;
+            sha256        "40214ddba60dc21eefaace3ad2696ecf107440f37a86feeb618374b18c06a724";
+            computationalSha256 "ef305d2b32134284354fed9fcf650710c467f5069926f2266fedea96b0a861a8";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/CO2-henry.dat";
+            originSha256  "a50f8bc8c1e360473ca3e9bed626e25eec70fa428218c4fb8fe45bec4208c7d3";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/MEA-vapour.dat"
+        {
+            type          imported;
+            sha256        "8fd79f57c72e4a278ce8e2ae31b7ac0190789f3e25c016f01f29ecf2ee490b42";
+            computationalSha256 "99fc26e2012e33fe11f496657abbd79538ae3e7f7c0c26be34779f0b1cf47566";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/MEA-vapour.dat";
+            originSha256  "c55b29e992b06830256ef197a9c1ceee9c668f4922e97ba6cb5f0e9d1627893e";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/pairs.dat"
+        {
+            type          imported;
+            sha256        "e8dafe492f8932a38e4b3ed74bd6ee3722e107743b77c3f3e00e7c942b6c33a3";
+            computationalSha256 "e3e9644b81867369cf9e6e19000e3aa1449691734b939d5143c1527d114e3a52";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/pairs.dat";
+            originSha256  "cc8c66d0e1169c9e3371d978bddd6fdf88ed7811b9cdd3f24a20fc8bbaf48c26";
+            release       Choupo-2608;
+        }
+        "parameters/eNRTL/Zhang2011/set.dat"
+        {
+            type          imported;
+            sha256        "b7c0e3825b8116f053fafb4fc3a5e0c15ef0c9e172dc150d8e028dd0e17d02f9";
+            computationalSha256 "eb8fe659de5437067aa202f4fbb1c1996adb966352a2a1da9a727930499f34e6";
+            origin        "data/standards/parameters/eNRTL/Zhang2011/set.dat";
+            originSha256  "700394f7c910800a9277f6699e233c5b7757ba3c199ee8331588628e06adef48";
+            release       Choupo-2608;
+        }
+        "species/CO2aq.dat"
+        {
+            type          imported;
+            sha256        "4a5c64779145b91d24e5da850a9461598b7c4b5672a8df247455f4470cfbfdd9";
+            computationalSha256 "96c07565307037fb39c2b9729badb6977ea8d1b10ed3044ea760263f3de38039";
+            origin        "data/standards/species/CO2aq.dat";
+            originSha256  "d5d12e012ea577ebb7f4bbfdcdc6de9a00c950a96edea1e670b2aa8dd1b9b265";
+            release       Choupo-2608;
+        }
+        "species/CO3.dat"
+        {
+            type          imported;
+            sha256        "f6c4aab25e997d8de1649436303f76577a2bca30ce71f5bf31922fe20bc2cbc6";
+            computationalSha256 "60a1afb399f1feb78c9c9e17462cc22a5ad30e09c044713d1d7460ba883d730f";
+            origin        "data/standards/species/CO3.dat";
+            originSha256  "1ee399da101ffaddeb9ce6aaa3d1fbd32ab4194078aa0a439de1959571ae815c";
+            release       Choupo-2608;
+        }
+        "species/H.dat"
+        {
+            type          imported;
+            sha256        "251cb57a580a05f0d11f3bcb9f9ae39738bd433fa01364f375b9acc6514db1a8";
+            computationalSha256 "91d27f6438da14beb4022237be81f2622a3b49c053a023dbf02cc355a7dc57cb";
+            origin        "data/standards/species/H.dat";
+            originSha256  "251cb57a580a05f0d11f3bcb9f9ae39738bd433fa01364f375b9acc6514db1a8";
+            release       Choupo-2608;
+        }
+        "species/HCO3.dat"
+        {
+            type          imported;
+            sha256        "5b115fafd681a57ffa5b1518f17d9e49f41ca42ec822cd80fbf852f7106495f9";
+            computationalSha256 "e8f2fd6ce1b6f14ec6aad1aeba46cbdeaccc60df4de080a4cfc51c2ba4d0b9a3";
+            origin        "data/standards/species/HCO3.dat";
+            originSha256  "5b115fafd681a57ffa5b1518f17d9e49f41ca42ec822cd80fbf852f7106495f9";
+            release       Choupo-2608;
+        }
+        "species/HMEA.dat"
+        {
+            type          imported;
+            sha256        "273e43b16d77d8d7ac64c9fb42a159ecca23799eacc7153ae9d68b2909b49ba5";
+            computationalSha256 "7ec6ee5a5e76be774769bbafe6dbfbdd67a3edb108783a9a10a0480ccad0f8a6";
+            origin        "data/standards/species/HMEA.dat";
+            originSha256  "2394103978d860df69ba8a5d0a17372bf35342ac9ddf20ef68e2d8e7464e6923";
+            release       Choupo-2608;
+        }
+        "species/MEA.dat"
+        {
+            type          imported;
+            sha256        "3b3ef7e46c250b1fb2c784b2c1c4a16b7b09a69275c87f4e88d1828ad1fdd6e4";
+            computationalSha256 "e5c65f8914d6b0d5d8f4280e91fea5018447daa878cbd4b35df3c99847f1a630";
+            origin        "data/standards/species/MEA.dat";
+            originSha256  "3b3ef7e46c250b1fb2c784b2c1c4a16b7b09a69275c87f4e88d1828ad1fdd6e4";
+            release       Choupo-2608;
+        }
+        "species/MEACOO.dat"
+        {
+            type          imported;
+            sha256        "1d42457c9dcaed5b24dc27546755563ed6ffacae39bd49d4e23d9f0c80ccffea";
+            computationalSha256 "dbcbfb2e01f5592090cb1e96e29e63192ba2999ca7dd37ec3c0e3abcbafb90b4";
+            origin        "data/standards/species/MEACOO.dat";
+            originSha256  "c22b0017786254939a80201832d7aff139c40b2e8e2242088cea37c764132ab2";
+            release       Choupo-2608;
+        }
+        "species/OH.dat"
+        {
+            type          imported;
+            sha256        "7386fc1eb790e807e50cd94246d0a8a9148bef5c9c257a569a5a25ffbc5a5b04";
+            computationalSha256 "98259ca11eab721d7ea066607140c389b6b7f946e6df0d7c435c6ea1ee5fd0c5";
+            origin        "data/standards/species/OH.dat";
+            originSha256  "7386fc1eb790e807e50cd94246d0a8a9148bef5c9c257a569a5a25ffbc5a5b04";
+            release       Choupo-2608;
+        }
+    }
+}

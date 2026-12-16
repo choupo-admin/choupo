@@ -1,0 +1,49 @@
+// [imported] origin "data/standards/parameters/eNRTL/Zhang2011/pairs.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Zhang2011/pairs.dat -- the binary parameters of the Zhang, Que & Chen 2011
+  set (Fluid Phase Equilib. 311 (2011) 67-75): tau_ij = a_ij + b_ij / T, T in K,
+  alpha 0.2 everywhere (Table 8 footnote, p. 71; Table 10 footnote, p. 73).
+  Component i is the first, j the second, as the tables print them.
+  sigma_a, sigma_b: the paper's standard deviations.  A b the table does not
+  print is zero with sigma `none`.  Nothing here is fitted by Choupo.
+  H2O-CO2: the paper takes it from Yan & Chen 2010 (Table 6, p. 70) and prints
+  no value; the Chen & Evans (1986) pair Austgen 1989 prints is the ASSUMED
+  stand-in.
+\*-----------------------------------------------------------------------------*/
+recordType eNRTLSetPairs;
+schemaVersion 1;
+
+set         Zhang2011;
+convention  Zhang2011-x;
+model       eNRTL;
+
+moleculePairs
+(
+    { first water;              second monoethanolamine; a 0.1559; sigma_a 0.4085; b 110.80;   sigma_b 89.04; alpha 0.2; row "H2O-MEA (Table 8)"; }
+    { first monoethanolamine;   second water;            a 1.5201; sigma_a 0.3234; b -910.30;  sigma_b 73.64; alpha 0.2; row "MEA-H2O (Table 8)"; }
+    { first water;              second CO2;              a 10.064; sigma_a none;   b -3268.14; sigma_b none;  alpha 0.2; row "H2O-CO2 stand-in (Austgen 1989 Table IV, Chen & Evans 1986)"; }
+    { first CO2;                second water;            a 10.064; sigma_a none;   b -3268.14; sigma_b none;  alpha 0.2; row "CO2-H2O stand-in (Austgen 1989 Table IV, Chen & Evans 1986)"; }
+);
+
+ionPairs
+(
+    { molecule water; cation MEAH; anion MEACOO; alpha 0.2;
+      tau_m_ca { a 6.7320;  sigma_a 0.4891; b -9.2407; sigma_b 110.73; row "H2O-(MEAH+, MEACOO-)"; }
+      tau_ca_m { a -3.1628; sigma_a 0.3606; b 39.498;  sigma_b 80.84;  row "(MEAH+, MEACOO-)-H2O"; } }
+    { molecule water; cation MEAH; anion HCO3;   alpha 0.2;
+      tau_m_ca { a 8.5721;  sigma_a 0.2403; b 0.0;     sigma_b none;   row "H2O-(MEAH+, HCO3-)"; }
+      tau_ca_m { a -4.0092; sigma_a 0.0815; b 0.0;     sigma_b none;   row "(MEAH+, HCO3-)-H2O"; } }
+);
+
+provenance
+{
+    pairs
+    {
+        origin        literature;
+        source        "Zhang, Que & Chen, Fluid Phase Equilib. 311 (2011) 67-75: Table 8 (p. 71) H2O-MEA and MEA-H2O a_ij, b_ij; Table 10 (p. 73) the four molecule-electrolyte a_ij and the two b_ij of (MEAH+, MEACOO-); H2O-CO2 and CO2-H2O from Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) Table IV p. 1065 (Chen & Evans 1986), an assumed stand-in for the unprinted Yan & Chen 2010 pair";
+        page          73;
+        table         10;
+        reviewStatus  interim;
+        method        "read on the 220 dpi page images of pp. 71 and 73 (2026-12-15); every digit matched the text layer";
+    }
+}
