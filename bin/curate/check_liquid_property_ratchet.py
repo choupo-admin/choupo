@@ -157,6 +157,8 @@ ZERO_KEYREAD = ("src/unitOperations/membrane/", "src/unitOperations/batch/BatchD
 #  them may catch one of the FIXTURES (the gate checks that too).
 #  (class, regex on the code of the line, reason)
 FALSE_POSITIVES = [
+    ("literal", re.compile(r"\.nuWater\s*=\s*1\.0\b"),
+     "the stoichiometric coefficient of water in a species' formation (FilmSpeciation, C715); no liquid property"),
     ("literal", re.compile(r"(\.|\bscalar\s+)mult\s*=\s*1\.0\b"),
      "a reaction's rate-constant multiplier reset to 1 (the ignition-delay sensitivity, cloud branch 11-19); no liquid property"),
     ("literal", re.compile(r"\b(nTotKmol|ntot|nTot)\s*\*\s*1000\.0\s*\*\s*constant::R\b"),

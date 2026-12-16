@@ -273,7 +273,7 @@ SpeciesForm FilmSpeciation::form(const std::string& species, scalar T_K) const
 scalar FilmSpeciation::apparentOxygen(const SpeciationResult& s) const
 {
     if (set_.empty()) return std::numeric_limits<scalar>::quiet_NaN();
-    scalar o = s.waterRatio * 1000.0 / electrolyte::ENRTLActivity::Mw;
+    scalar o = s.waterRatio / (electrolyte::ENRTLActivity::Mw * 1.0e-3);   // mol of water per kg of water (Mw in g/mol)
     for (const auto& r : s.rows) o += r.molality * SpeciationSolver::oxygenOfSpecies(r.name);
     return o;
 }
