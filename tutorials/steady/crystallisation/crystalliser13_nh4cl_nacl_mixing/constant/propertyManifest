@@ -102,7 +102,7 @@ propertyManifest
         "chemistry/H2Maln-formation.dat"  "ad917cb34e6ea98f27ee5b702318f63ec749043540334e81c512e390cdade32a";
         "chemistry/H2Ox-formation.dat"  "5221edb7001ed2c31610c2759f98ccb186b7ccaba650d1b6b6fc5a65deb545ca";
         "chemistry/H2P2O7-formation.dat"  "de24ed87d817352e29a53e2e5c1aabcb43d5252eb44ce6eea36b3d29a13fe8cd";
-        "chemistry/H2PO4-formation.dat"  "550f59a895a6aefbd8110d78b538782aafa3dd33c53ef40c230fb44ec461f71e";
+        "chemistry/H2PO4-formation.dat"  "a1c43c94c82830f63e3d03ac4daa179247509b91dffda5cfbead00d5f5843f0c";
         "chemistry/H2Phth-formation.dat"  "996799ef4fdb5518d0fa42d6f6f7b0f5b51d249a719ff19738c196ce297b4537";
         "chemistry/H2Piz-formation.dat"  "023656ee240755762ace7f45f95d6812d0dbfc9f9ba8d627716c92ace55c353b";
         "chemistry/H2S-dissolution.dat"  "bd45bb1b41ac993102b8da7056eb07ca48e44eedb4d301e37153e927b8fae694";
@@ -120,7 +120,7 @@ propertyManifest
         "chemistry/H3Glu-formation.dat"  "46ef1b88bb8129cf38060a6b8ee7e4d5d7519f6af33d9f0efae088f30ec35cff";
         "chemistry/H3His-formation.dat"  "21f3cc4c0fa4a281d02b5b3b16321d7197e6869e3ab15758b3caccc81878ec6d";
         "chemistry/H3P2O7-formation.dat"  "483c8f8e96a28fca55f5f747cfc4013aca6001be682b84d4a54ce5417898bd72";
-        "chemistry/H3PO4aq-formation.dat"  "9671d57defe2ef6ef8fa2badbaab7c87cc5dd418e44e9ebf857ca1d584664455";
+        "chemistry/H3PO4aq-formation.dat"  "104ce8f3fab895feb77cb661feb2c624d364f3040cc64ecc9d0ccd7fb989751e";
         "chemistry/H3SiO4-formation.dat"  "146aeae66a71d15c2a4b1fff9445fc73f75103d4d8e0a720e5ea48f89bb4acba";
         "chemistry/H4P2O7-formation.dat"  "303f13ac875dec9a03feffb322d23c726f30e646e543b1bc9bd0b1124d7b99cd";
         "chemistry/HACES-formation.dat"  "3989485157f775121eae76e18646229d197a15cc5078a818762bf5edfcc3f292";
