@@ -28,6 +28,13 @@ with its primary and its SDS-31 page; `use fit` enters the objective,
 `report` is printed beside it, `exclude` carries its reason.  The holdout
 (van den Berg & Rose 1959a Table I) is read only by the validation.
 
+lowT P2 (2026-12-16): Na-HPO4 carries an apparent dH and no Pitzer T-term (the P1
+beta1_T form drove beta1 negative below -5 C); the H2PO4-HPO4 mixing terms
+(theta, psi with K and Na; a T-term only by the P0 rule plus an F test) are
+regressed on the SDS-31 ternaries (constant/experiments/ternary-HPO4-H2PO4.dat)
+and written as records/mixing-*.dat; the holdout is printed with Scharge 2014's
+mixing (the P1 basis) and with the fitted one.
+
 MODEL ASSUMPTIONS (announced in every record): salts fully dissociated (no
 H2PO4- disproportionation, no HPO4 hydrolysis); dCp of every solid's
 dissolution zero; beta1 (and the terms not named) held at their 25 C values;
@@ -81,7 +88,7 @@ SALTS = {
 # The T-terms each pair may carry (p0-study.md sec. 0 and 5; the architect's choice is written in the record).
 FREE = {
     "Na-H2PO4": ["beta0_T", "Cphi_T", "lnK25", "dH"],
-    "Na-HPO4": ["beta1_T", "lnK25"],
+    "Na-HPO4": ["lnK25", "dH"],   # P2: dH free, no Pitzer T-term (the P1 form beta1_T + third-law dH drove beta1 negative)
     "K-H2PO4": ["beta0_T", "lnK25"],
     "K-HPO4": ["beta0_T", "lnK25", "dH"],
 }
@@ -132,7 +139,7 @@ def ln_iap(pair, p, T, m):
 def read_points(pair):
     txt = open(os.path.join(EXP, pair + ".dat")).read()
     head = {}
-    for k, v in re.findall(r"\b(dHfixed)\s+([-\d.eE+]+);", txt):
+    for k, v in re.findall(r"\b(dHfixed|dHthirdLaw)\s+([-\d.eE+]+);", txt):
         head[k] = float(v)
     body = txt[txt.index("data") :]
     pts = []
@@ -184,7 +191,7 @@ def fit(pair):
     sc = np.array([SCALE[n] for n in names])
     theta = np.array([0.0 if n != "lnK25" else 0.0 for n in names])
     if "dH" in names:
-        theta[names.index("dH")] = 2e4
+        theta[names.index("dH")] = head.get("dHthirdLaw", 2e4)
     # start lnK25 at the 25 C point of the data (closest point to 298 K)
     fitp = [pt for pt in pts if pt["use"] == "fit" and pt["phase"] != "ice"]
     near = min(fitp, key=lambda q: abs(q["T"] - TR))
@@ -257,10 +264,14 @@ def eutectic(pair, p):
     return T, m
 
 
-# ---- multi-ion HMW for the holdout (Scharge 2014 Table 2 mixing terms at 25 C) ----
+# ---- multi-ion HMW for the holdout.  Start: Scharge 2014 Table 2 mixing terms at 25 C; lowT P2 refits the
+# H2PO4-HPO4 terms (theta, psi with K and with Na) to the SDS-31 ternaries (mixing_fit below); K-Na terms stay Scharge's.
 THETA = {("H2PO4", "HPO4"): -0.32361, ("K", "Na"): -0.01200}
 PSI = {("H2PO4", "HPO4", "Na"): 0.03781, ("H2PO4", "HPO4", "K"): 0.06320,
        ("K", "Na", "HPO4"): 0.00099, ("K", "Na", "H2PO4"): -0.01143}
+SCHARGE14 = (dict(THETA), dict(PSI))
+THETA_T = {}   # d theta / dT (1/K), deviation form about 298.15 K; only set when the Fisher test admits it
+PSI_T = {}
 Z = {"Na": 1, "K": 1, "H2PO4": -1, "HPO4": -2}
 PAIR_OF = {("Na", "H2PO4"): "Na-H2PO4", ("Na", "HPO4"): "Na-HPO4", ("K", "H2PO4"): "K-H2PO4", ("K", "HPO4"): "K-HPO4"}
 
@@ -303,11 +314,12 @@ def hmw(mol, T, P):
             C[c, a] = cphi / (2 * math.sqrt(abs(Z[c] * Z[a])))
     def th(i, j):
         key = tuple(sorted((i, j)))
-        t = THETA.get(key, 0.0)
+        t = THETA.get(key, 0.0) + THETA_T.get(key, 0.0) * (T - TR)
         e, ep = etheta(abs(Z[i]), abs(Z[j]), A, I)
         return t + e, ep, t + e + I * ep
     def ps(i, j, k):
-        return PSI.get(tuple(sorted((i, j))) + (k,), 0.0)
+        kk = tuple(sorted((i, j))) + (k,)
+        return PSI.get(kk, 0.0) + PSI_T.get(kk, 0.0) * (T - TR)
     F = -A * (sI / (1 + BDH * sI) + 2 / BDH * math.log(1 + BDH * sI))
     F += sum(mol[c] * mol[a] * Bp[c, a] for c in cats for a in ans)
     for grp in (cats, ans):
@@ -404,8 +416,170 @@ def holdout(P):
     return k, out
 
 
+# ---- lowT P2: the H2PO4-HPO4 mixing terms fitted to the SDS-31 ternaries (never to van den Berg) ----
+MW_OX = {"K2O": 94.196, "Na2O": 61.979, "P2O5": 141.944, "K3PO4": 212.266, "Na3PO4": 163.940, "H3PO4": 97.995}
+MIXKEY = {"theta": ("T", ("H2PO4", "HPO4")), "psiK": ("P", ("H2PO4", "HPO4", "K")), "psiNa": ("P", ("H2PO4", "HPO4", "Na"))}
+MIXSCALE = {"theta": 0.1, "psiK": 0.02, "psiNa": 0.02, "theta_T": 1e-3, "psiK_T": 2e-4, "psiNa_T": 2e-4}
+TERN_SIGMA = (0.1, 0.005)   # 0.1 K, 0.5 % in composition: the isothermal sigma of the binaries
+
+
+def read_ternary():
+    txt = open(os.path.join(EXP, "ternary-HPO4-H2PO4.dat")).read()
+    rows = re.findall(r'\n\s*([A-Z]\d+)\s+([-\d.]+)\s+(K|Na)\s+(oxide|oxmol|acidsalt)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\S+)\s+"([^"]*)"', txt)
+    pts = []
+    for rid, TC, cat, kind, a, b, c, solid, src in rows:
+        a, b, c = float(a), float(b), float(c)
+        if kind == "oxide":
+            nM, nP, w = 2 * a / MW_OX[cat + "2O"], 2 * b / MW_OX["P2O5"], c / 1000
+        elif kind == "oxmol":
+            nM, nP, w = 2 * a, 2 * b, 1000 * MW
+        else:
+            w = (c if c > 0 else 100 - a - b) / 1000
+            n3 = a / MW_OX[cat + "3PO4"]
+            nM, nP = 3 * n3, n3 + b / MW_OX["H3PO4"]
+        mM, mP = nM / w, nP / w
+        r = mM / mP
+        mol = {"Na": 0.0, "K": 0.0, "H2PO4": max(2 * mP - mM, 0.0), "HPO4": max(mM - mP, 0.0)}
+        mol[cat] = mM
+        I = 0.5 * (mM + mol["H2PO4"] + 4 * mol["HPO4"])
+        use = "fit" if (1.05 <= r <= 1.98 and I <= 15.0) else "report"
+        pts.append(dict(id=rid, T=float(TC) + 273.15, cat=cat, mol=mol, ratio=r, I=I, solids=solid.split("+"), use=use, src=src))
+    return pts
+
+
+def set_mix(names, th):
+    THETA.clear(); THETA.update(SCHARGE14[0]); PSI.clear(); PSI.update(SCHARGE14[1])
+    THETA_T.clear(); PSI_T.clear()
+    for n, v in zip(names, th):
+        base = n[:-2] if n.endswith("_T") else n
+        kind, key = MIXKEY[base]
+        tgt = {("T", False): THETA, ("P", False): PSI, ("T", True): THETA_T, ("P", True): PSI_T}[kind, n.endswith("_T")]
+        tgt[key] = v
+
+
+def tern_terms(P, pt):
+    """[(solid, weighted residual, residual ln IAP - ln K, sigma)] of one ternary point."""
+    out = []
+    for sol in pt["solids"]:
+        pr, st, nh = SOLID_IONS[sol]
+        def f(T, s):
+            mol = {i: v * s for i, v in pt["mol"].items()}
+            lng, lnaw = hmw(mol, T, P)
+            return sum(n * (math.log(mol[i]) + lng[i]) for i, n in st.items()) + nh * lnaw - lnK_solid(P[pr], T)
+        r = f(pt["T"], 1.0)
+        dT = (f(pt["T"] + 1e-3, 1.0) - f(pt["T"] - 1e-3, 1.0)) / 2e-3
+        dm = (f(pt["T"], 1 + 1e-5) - f(pt["T"], 1 - 1e-5)) / 2e-5
+        sig = math.hypot(TERN_SIGMA[0] * dT, TERN_SIGMA[1] * dm)
+        out.append((sol, r / sig, r, sig))
+    return out
+
+
+def mixing_fit(P, pts, names):
+    sc = np.array([MIXSCALE[n] for n in names])
+    th = np.array([SCHARGE14[0][MIXKEY[n][1]] if n == "theta" else SCHARGE14[1][MIXKEY[n][1]] if n in MIXKEY else 0.0
+                   for n in names])
+    def rv(t):
+        set_mix(names, t)
+        return np.array([x[1] for pt in pts if pt["use"] == "fit" for x in tern_terms(P, pt)])
+    def jac(t):
+        r0 = rv(t)
+        J = np.zeros((len(r0), len(t)))
+        for j in range(len(t)):
+            tp = t.copy(); tp[j] += sc[j] * 1e-6
+            tm = t.copy(); tm[j] -= sc[j] * 1e-6
+            J[:, j] = (rv(tp) - rv(tm)) / (2 * sc[j] * 1e-6)
+        return r0, J
+    lam = 1e-3
+    for _ in range(100):
+        r, J = jac(th)
+        A = J.T @ J
+        step = np.linalg.solve(A + lam * np.diag(np.diag(A)), -J.T @ r)
+        rt = rv(th + step)
+        if rt @ rt < r @ r:
+            th, lam = th + step, lam / 10
+            if np.max(np.abs(step / sc)) < 1e-10:
+                break
+        else:
+            lam *= 10
+            if lam > 1e12:
+                break
+    r, J = jac(th)
+    chi2 = float(r @ r)
+    n, k = len(r), len(th)
+    red = chi2 / max(n - k, 1)
+    cov = np.linalg.inv(J.T @ J) * max(1.0, red)
+    set_mix(names, th)
+    return dict(names=names, theta=th, cov=cov, chi2=chi2, n=n, k=k, red=red, cond=np.linalg.cond(J * sc))
+
+
+MIX_BASE = ["theta", "psiK", "psiNa"]            # 25 C values; T-terms enter only by the test below
+MIX_TCAND = ["theta_T", "psiK_T"]                 # psiNa_T: no Na ternary below 25 C in SDS-31, not testable
+F_CRIT = 4.2                                      # F(1, ~28) at 95 %
+
+
+def t_test(P, pts, base, cand):
+    """P0 rule (cond < 1e3, sd < half the scale) AND F = dchi2 / (chi2/dof of the larger form) > F_CRIT."""
+    r0 = mixing_fit(P, pts, base)
+    t = mixing_fit(P, pts, base + [cand])
+    sd = math.sqrt(t["cov"][-1, -1])
+    F = (r0["chi2"] - t["chi2"]) / t["red"]
+    ok = t["cond"] < 1e3 and sd < 0.5 * MIXSCALE[cand] and F > F_CRIT
+    line = "     + %-8s %s  sd %.3g (%.2f of scale)  cond %.4g  chi2 %.6g -> %.6g  F %.3g  -> %s" % (
+        cand, fmt(t["theta"][-1]), sd, sd / MIXSCALE[cand], t["cond"], r0["chi2"], t["chi2"], F,
+        "ADMITTED" if ok else "not admitted")
+    return ok, F, line
+
+
+def mixing_report(P, pts):
+    L = ["", "== MIXING H2PO4-HPO4 fitted to the SDS-31 ternaries (lowT P2); K-Na terms held at Scharge 2014"]
+    form, tlines, cands = list(MIX_BASE), [], list(MIX_TCAND)
+    while cands:   # forward selection: admit the best passing T-term, then test the rest on top of it
+        trial = [(t_test(P, pts, form, c), c) for c in cands]
+        tlines += ["   on top of [%s]:" % " ".join(form)] + [x[0][2] for x in trial]
+        good = [x for x in trial if x[0][0]]
+        if not good:
+            break
+        best = max(good, key=lambda x: x[0][1])[1]
+        form.append(best)
+        cands.remove(best)
+    res = mixing_fit(P, pts, form)
+    nf = sum(1 for pt in pts if pt["use"] == "fit")
+    L.append("   points %d used (%d K at 0 C, %d K at 25 C, %d Na at 25 C), %d reported; residuals %d  chi2 %.6g  chi2/dof %.4g  cond(scaled J) %.4g"
+             % (nf, sum(1 for p in pts if p["use"] == "fit" and p["cat"] == "K" and p["T"] < 280),
+                sum(1 for p in pts if p["use"] == "fit" and p["cat"] == "K" and p["T"] > 280),
+                sum(1 for p in pts if p["use"] == "fit" and p["cat"] == "Na"), len(pts) - nf, res["n"], res["chi2"], res["red"], res["cond"]))
+    sch = {"theta": SCHARGE14[0][MIXKEY["theta"][1]], "psiK": SCHARGE14[1][MIXKEY["psiK"][1]], "psiNa": SCHARGE14[1][MIXKEY["psiNa"][1]],
+           "theta_T": 0.0, "psiK_T": 0.0}
+    for j, nme in enumerate(res["names"]):
+        L.append("   %-8s %s  sd %.3g   (Scharge 2014: %s)" % (nme, fmt(res["theta"][j]), math.sqrt(res["cov"][j, j]), fmt(sch[nme])))
+    sdm = res["cov"] / np.sqrt(np.outer(np.diag(res["cov"]), np.diag(res["cov"])))
+    L.append("   correlation " + " ".join("%.3f" % sdm[i, j] for i in range(res["k"]) for j in range(i + 1, res["k"])))
+    L.append("   T-term test (P0 rule: cond < 1e3 and sd < half its scale; and F = dchi2 / (chi2/dof of the larger form) > %.1f):" % F_CRIT)
+    L += tlines
+    set_mix(res["names"], res["theta"])
+    L.append("   points (id T_C cation M/P I use: per solid residual/sigma and ln IAP - ln K):")
+    for pt in pts:
+        L.append("     %-4s %5.1f %-2s %5.3f %6.2f %-6s %s" % (pt["id"], pt["T"] - 273.15, pt["cat"], pt["ratio"], pt["I"], pt["use"],
+                 "  ".join("%s %+.2f (%+.3f)" % (x[0], x[1], x[2]) for x in tern_terms(P, pt))))
+    return L, res
+
+
 def fmt(x):
     return "%.10g" % x
+
+
+def holdout_lines(P, label):
+    L = []
+    k, ho = holdout(P)
+    L.append("")
+    L.append("== HOLDOUT van den Berg & Rose 1959a Table I (p. 322), %s; density estimate where unprinted: rho = 1 + %.4f * (g salt/mL)" % (label, k))
+    L.append("   point  T_vdB  T_ice(model)  dT_ice  log10 SI of each listed solid at T_vdB   pH25 vdB / model   pH(T) model")
+    for name, TC, pH, rho, printed, mol, Ti, si, ph in ho:
+        L.append("   %s %6.1f %8.2f %+7.2f  %s  %4.1f / %s  %s  rho %.3f%s  m: %s" % (
+            name, TC, Ti, Ti - TC, " ".join("%s %+.3f" % (s, v) for s, v in si.items()), pH,
+            "%.2f" % ph[0] if ph else "  - ", "%.2f" % ph[1] if ph else " - ", rho, "" if printed else " (est.)",
+            " ".join("%s %.3f" % (i, v) for i, v in mol.items() if v > 0)))
+    return L
 
 
 def report(results, P):
@@ -420,6 +594,11 @@ def report(results, P):
             L.append("   %-8s %s  sd %.3g" % (nme, fmt(res["theta"][j]), math.sqrt(res["cov"][j, j])))
         if "dH" not in res["names"]:
             L.append("   dH       %s  FIXED (Scharge 2013 Table 3-4)" % fmt(res["p"]["dH"]))
+        elif "dHthirdLaw" in res["head"]:
+            j = res["names"].index("dH")
+            L.append("   dH third-law (Scharge 2013 Table 3-4, not imposed) %s: fitted minus third-law %+.0f J/mol = %.1f sd"
+                     % (fmt(res["head"]["dHthirdLaw"]), res["p"]["dH"] - res["head"]["dHthirdLaw"],
+                        (res["p"]["dH"] - res["head"]["dHthirdLaw"]) / math.sqrt(res["cov"][j, j])))
         sdm = res["cov"] / np.sqrt(np.outer(np.diag(res["cov"]), np.diag(res["cov"])))
         L.append("   correlation " + " ".join("%.3f" % sdm[i, j] for i in range(res["k"]) for j in range(i + 1, res["k"])))
         Te, me = eutectic(pair, res["p"])
@@ -438,23 +617,20 @@ def report(results, P):
         T, m = targets[res["pair"]]
         L.append("   %-9s %.2f C %.2f mol/kg  ln gamma %.4f  sd %.4f" % (res["pair"], T - 273.15, m,
                  single_salt(res["pair"], res["p"], T, m)[0], lng_sd(res, T, m)))
-    k, ho = holdout(P)
-    L.append("")
-    L.append("== HOLDOUT van den Berg & Rose 1959a Table I (p. 322); density estimate where unprinted: rho = 1 + %.4f * (g salt/mL)" % k)
-    L.append("   point  T_vdB  T_ice(model)  dT_ice  log10 SI of each listed solid at T_vdB   pH25 vdB / model   pH(T) model")
-    for name, TC, pH, rho, printed, mol, Ti, si, ph in ho:
-        L.append("   %s %6.1f %8.2f %+7.2f  %s  %4.1f / %s  %s  rho %.3f%s  m: %s" % (
-            name, TC, Ti, Ti - TC, " ".join("%s %+.3f" % (s, v) for s, v in si.items()), pH,
-            "%.2f" % ph[0] if ph else "  - ", "%.2f" % ph[1] if ph else " - ", rho, "" if printed else " (est.)",
-            " ".join("%s %.3f" % (i, v) for i, v in mol.items() if v > 0)))
-    return "\n".join(L) + "\n"
+    tern = read_ternary()
+    set_mix([], [])
+    L += holdout_lines(P, "mixing H2PO4-HPO4 of Scharge 2014 Table 2 at 25 C (the P1 basis)")
+    ml, mres = mixing_report(P, tern)
+    L += ml
+    L += holdout_lines(P, "mixing H2PO4-HPO4 FITTED in P2 to the SDS-31 ternaries")
+    return "\n".join(L) + "\n", mres
 
 
 # ---- records ----
 RECORD_TERMS = {"beta0_T": "beta0", "beta1_T": "beta1", "Cphi_T": "Cphi"}
 SOURCES = {
     "Na-H2PO4": "Shpunt 1940a (Zh. Prikl. Khim. 13, 9-18) ice line and eutectic; Imadsu 1911-12 and Apfel 1911 NaH2PO4.2H2O solubility (IUPAC SDS-31 pp. 43-44, 56-57)",
-    "Na-HPO4": "Menzel & Gabler 1928 and Hammick et al. 1920 cryohydric points and solubility; Shiomi 1908 solubility (IUPAC SDS-31 pp. 103-106); dH of Na2HPO4.12H2O from Scharge 2013 Table 3-4",
+    "Na-HPO4": "Menzel & Gabler 1928 and Hammick et al. 1920 cryohydric points and solubility; Shiomi 1908 solubility (IUPAC SDS-31 pp. 103-106); dH of Na2HPO4.12H2O fitted (apparent), the third-law 100.2 kJ/mol of Scharge 2013 Table 3-4 compared, not imposed",
     "K-H2PO4": "Menzel & Gabler 1929, Krasil'shtschikov 1933, Kazantsev 1938, Bergman & Bochkarev 1938 KH2PO4 solubility 0-25 C (IUPAC SDS-31 pp. 214-217); dH of KH2PO4(cr) from Scharge 2013 Table 3-4",
     "K-HPO4": "Ravich 1938 (Izv. AN SSSR Ser. Khim. 141-6) ice line, eutectic and K2HPO4.6H2O solubility (IUPAC SDS-31 p. 280)",
 }
@@ -464,7 +640,7 @@ VALID = {"Na-H2PO4": (263.25, 298.15, 8.0, "-9.9 to 25 C; molality to 8 mol/kg (
          "K-HPO4": (259.65, 287.45, 7.9, "-13.5 to 14.3 C; molality to 7.9 mol/kg (sub-zero to 3.33 mol/kg)")}
 ANNOUNCE = {
     "Na-H2PO4": "every sub-zero point is from ONE laboratory (Shpunt 1940); dCp of NaH2PO4.2H2O dissolution not determined (taken 0); NaH2PO4.4H2O not carried; beta1 held at 25 C",
-    "Na-HPO4": "below 0 C measured ONLY to 0.11 mol/kg: at the freeze-concentrate strength (I 4-8) the pair is an EXTRAPOLATION, band +-0.1 in ln gamma_pm; with dH 100.2 kJ/mol fixed the fit forces beta1_T = +0.038 /K (chi2/dof 28) and beta1 turns NEGATIVE below about -5 C: the record is NOT valid below -0.5 C (hold beta1 at its -0.5 C value there, a recommendation, not a fit); beta0 and Cphi held at 25 C",
+    "Na-HPO4": "below 0 C measured ONLY to 0.11 mol/kg: at the freeze-concentrate strength (I 4-8) the pair is an EXTRAPOLATION; lowT P2 carries NO Pitzer T-term (beta0, beta1, Cphi at 25 C, beta1 stays 1.21 > 0) and an APPARENT dH of the dodecahydrate, 8.7 kJ/mol below the third-law 100.2 kJ/mol: the P1 form (dH 100.2 fixed, beta1_T +0.038 /K) drove beta1 negative below -5 C, and with dH free a beta1 T-term is not significant on this fit set (F 4.2 < 4.67); the two forms differ by 0.31 in ln gamma_pm at -10 C, 1 mol/kg: that is the band below 0 C above 0.11 mol/kg; chi2/dof 37 is inter-laboratory scatter (Hammick 1920 above 20 C lies 12-16 % below Menzel & Gabler and Shiomi)",
     "K-H2PO4": "the slope is carried by the 0-25 C solubility and Scharge's dH; the visual polythermal ice points (0.7-2.5 K depressions read to 0.1-0.2 K) are reported, not fitted; Egan & Luff 1963 not in hand; beta1, Cphi held at 25 C",
     "K-HPO4": "ONE source (Ravich 1938) for every point below 25 C; no independent enthalpy of K2HPO4.6H2O; dCp not determined (taken 0); beta1, Cphi held at 25 C",
 }
@@ -560,7 +736,68 @@ provenance
     review {{ by none; }}
 }}
 """
+    if not series:   # no T-term (Na-HPO4 since P2): no empty block for the reader
+        txt = txt.replace("tCorrelationForm temperatureSeries;\n", "")
+        txt = re.sub(r"temperatureSeries   //[^\n]*\n\{\n\n\}\n", "// no temperatureSeries: every Pitzer term held at its 25 C value (lowT P2)\n", txt)
     open(os.path.join(CASE, "records", pair + ".dat"), "w").write(txt)
+
+
+MIX_RECORD = {"theta": ("theta", "H2PO4-HPO4", "a H2PO4;\nb HPO4;", "the two anions H2PO4 and HPO4"),
+              "psiK": ("psi", "H2PO4-HPO4-K", "a H2PO4;\nb HPO4;\nc K;", "the two anions H2PO4 and HPO4 with the common cation K"),
+              "psiNa": ("psi", "H2PO4-HPO4-Na", "a H2PO4;\nb HPO4;\nc Na;", "the two anions H2PO4 and HPO4 with the common cation Na")}
+MIX_SRC = ("IUPAC SDS-31 (1988) ternary solubilities with KH2PO4, K2HPO4.6H2O, NaH2PO4.2H2O or Na2HPO4.12H2O as the solid: "
+           "Ravich 1936/1938 (0 C, pp. 195-196), Krasil'shtschikov 1933 (0 and 25 C, p. 188), Berg 1933/1938 (25 C, p. 191), "
+           "Parker 1914 (25 C, p. 184), Flatt et al. 1956 (25 C, p. 176), D'Ans & Schreiner 1911 (Na, 25 C, p. 26)")
+
+
+def write_mixing(mres):
+    th = dict(zip(mres["names"], mres["theta"]))
+    sd = {n: math.sqrt(mres["cov"][j, j]) for j, n in enumerate(mres["names"])}
+    for nme, (kind, fname, abc, words) in MIX_RECORD.items():
+        tser = ""
+        if nme + "_T" in th:
+            tser = ("\ntemperatureSeries   // set-member form (PitzerSet.cpp:290-295): value(T) = value + coefficient (T - 298.15 K)\n"
+                    "(\n    { basis T; coefficient %s; }   // sd %.3g K^-1 (Fisher, scaled)\n);\n" % (fmt(th[nme + "_T"]), sd[nme + "_T"]))
+        txt = f"""/*--------------------------------*- Choupo -*--------------------------------*\\
+  Pitzer {"like-charge mixing parameter" if kind == "theta" else "ternary mixing parameter"} {kind}({fname.replace("-", ",", 1).replace("-", "|")}) --- {words}.
+  lowT P2, INTERIM.  REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case data/curation/lowT-phosphate)
+  on the SDS-31 ternaries, with the four lowT binaries and A_phi of the Toner2017 set; replaces, for this set, the
+  Scharge 2014 (J. Chem. Thermodyn.) 25 C value, which its authors rate valid only to 1.1-1.6 mol/kg.
+  Fit: theta, psi(K), psi(Na) jointly; {mres['n']} ternary points; chi2/dof {mres['red']:.4g} (old data, inter-laboratory
+  scatter); sd scaled by it.  Rows used: 1.05 <= M/P <= 1.98, I <= 15 mol/kg.  K-Na mixing terms not refitted.
+  Held out and never fitted: van den Berg & Rose 1959a Table I (mixed eutectics K and N moved from -7.2 / -4.4 K
+  to +1.0 / +1.5 K); the Na acid side (vdB E, M) moves the other way (Na2HPO4.12H2O log SI +0.66 / +0.83, pH at
+  25 C 4.1 / 4.25 against 3.6): the D'Ans & Schreiner 1911 Na ternary and van den Berg disagree there.
+\\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind {kind};
+{abc}
+value {fmt(th[nme])};   // sd {sd[nme]:.3g}
+source "regressed in Choupo (lowT P2) to {MIX_SRC}";
+{tser}
+provenance
+{{
+    origin        fitted;   // regressed in Choupo; interim until reviewed
+    method        "weighted least squares (Levenberg-Marquardt) on ln IAP - ln K(solid) of each saturated ternary point; sigma 0.1 K / 0.5 % composition; T-terms admitted only by the P0 rule plus an F test";
+    fittedInCase  "data/curation/lowT-phosphate";
+    reviewStatus  interim;
+    fitBasis      inSample;
+    evidence
+    (
+        {{ role fit; dataset "data/curation/lowT-phosphate/constant/experiments/ternary-HPO4-H2PO4.dat"; provenance measured; }}
+        {{ role holdout; dataset "data/curation/lowT-phosphate/constant/experiments/holdout-vandenBerg1959.dat"; provenance measured; }}
+    );
+    validity
+    {{
+        temperature {{ min 273.15 K; max 298.15 K; }}
+        molality    {{ min 0; max 15; }}   // ionic strength, mol/kg
+        note        "fitted at 0 C (K only) and 25 C; below 0 C an extrapolation: the K2HPO4 + KH2PO4 eutectics of the holdout sit 1.0-1.9 K warm across admissible forms, band +-2 K; the Na-rich acid side carries +-0.5 in log SI of Na2HPO4.12H2O and in pH";
+    }}
+    review {{ by none; }}
+}}
+"""
+        open(os.path.join(CASE, "records", "mixing-" + kind + "-" + fname + ".dat"), "w").write(txt)
 
 
 def engine_check(bindir, results):
@@ -615,11 +852,12 @@ def engine_check(bindir, results):
 def main():
     results = [fit(p) for p in SALTS]
     P = {r["pair"]: r["p"] for r in results}
-    rep = report(results, P)
+    rep, mres = report(results, P)
     golden = os.path.join(CASE, "expected", "fit.out")
     if "--write" in sys.argv:
         for r in results:
             write_record(r)
+        write_mixing(mres)
         open(golden, "w").write(rep)
     if "--engine" in sys.argv:
         rep_e = engine_check(sys.argv[sys.argv.index("--engine") + 1], results)
