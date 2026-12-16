@@ -33,6 +33,7 @@ License
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include <array>
+#include <memory>
 #include <set>
 #include "solver/NewtonND.H"
 #include "thermo/RecordResolver.H"
@@ -450,9 +451,19 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
     //  not a registered key and not a set-owned network (C715's eNRTL): load
     //  it (R-P4, R-P2), select it once (R-P3, `reason` required), and keep the
     //  tree network (set_ cleared, so the eNRTL legs below never see it).
+    //  A name that is a registered set of ANOTHER model (Austgen1989 is eNRTL's)
+    //  is not a Pitzer set: it falls through to R-A7 below, as before L1a.
+    bool otherModelsSet = false;
     if (activityModel == "pitzerHMW" && !set.empty())
     {
         AqueousActivity::registerBuiltins();
+        for (const auto& k : AqueousActivity::availableTypes())
+            if (k.size() > set.size() + 1
+                && k.compare(k.size() - set.size() - 1, std::string::npos, "/" + set) == 0)
+                otherModelsSet = true;
+    }
+    if (activityModel == "pitzerHMW" && !set.empty() && !otherModelsSet)
+    {
         pitzerSet_ = PitzerSet::select(set, setReason, "speciation (activityModel pitzerHMW)");
         set_.clear();
     }
