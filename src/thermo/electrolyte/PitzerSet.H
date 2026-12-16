@@ -83,6 +83,43 @@ public:
         TemperatureSeries ts;
     };
 
+    //  A solid the set owns (low-T D3, slice L1b): its constant as the record
+    //  prints it.  The STOICHIOMETRY is the catalogue component's
+    //  (`solidPhases { <name> { dissolutionReaction ... } }`); the set holds
+    //  the constant only.  `form` names the printed form, today one word:
+    //  toner2017eq32, ln K = a0 + a1 (1/T - 1/Tr) + a2 ln(T/Tr) + a3 (T - Tr)
+    //  + a4 (T^2 - Tr^2) + a5 (1/T^2 - 1/Tr^2), Tr = 298.15 K, converted to the
+    //  engine's analytic log K by ONE function (toner32ToAnalytic,
+    //  SpeciationSolver.H).
+    struct Solid
+    {
+        std::string              name;      // the catalogue's solid phase name
+        std::vector<std::string> aliases;   // the set's own names (starkeyite)
+        std::string              form;
+        std::vector<double>      coefficients;
+        std::string              source;
+    };
+
+    //  D4, the set's network.  `complexes ( ... );` in set.dat: the complexes
+    //  the set admits (empty = every association is in the virial terms);
+    //  absent = the tree's network, as before L1b.
+    bool                     complexesDeclared = false;
+    std::vector<std::string> complexes;
+    //  `reportsPH no;`: the set carries no H+ of its own (H and OH are trace
+    //  ions), so no pH is reported under it.
+    bool                     reportsPH = true;
+    //  D3, the set's solids (<set>/solids.dat), keyed by the catalogue name.
+    //  A closed set that declares solids is closed over them.
+    bool                         hasSolids = false;
+    std::map<std::string, Solid> solids;
+    //  The set's solid for a catalogue phase name OR one of its aliases, or null.
+    const Solid* solid(const std::string& phase) const;
+    //  The set's ice row as printed (set.dat `ice { lnK { form; coefficients; } }`);
+    //  read by the freeze path (slice L3).  Empty form = none.
+    Solid ice;
+    //  The member ions (every ion a member record names).
+    const std::set<std::string>& ions() const { return ions_; }
+
     std::string name;
     std::string convention;
     std::string dir;                 // the directory it was read from
