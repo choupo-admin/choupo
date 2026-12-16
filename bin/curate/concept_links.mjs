@@ -33,6 +33,9 @@
 //
 //      bin/curate/concept_links.mjs           write generated/conceptLinks.json
 //      bin/curate/concept_links.mjs --emit    print the derived document, no write
+//      bin/curate/concept_links.mjs --units   print every concept and every section
+//                                             (the raw rows) as JSON, no write: the
+//                                             input of measure_duplicate_explanations.py
 //
 //  WHAT IT LISTS.  Every concept a lesson step or limit DECLARES (`defines`),
 //  with its home (tool, chapter label, section title and the `&step=` key
@@ -74,6 +77,18 @@ function cannotRun(msg)
     process.exit(2);
 }
 
+//  Not process.stdout.write (process.exit cuts it at the pipe buffer, 64 KiB)
+//  and not one writeSync (a non-blocking pipe takes a part): write in a loop.
+function writeAll(text)
+{
+    const buf = Buffer.from(text);
+    for (let off = 0; off < buf.length;)
+    {
+        try { off += fs.writeSync(1, buf, off); }
+        catch (e) { if (e.code !== "EAGAIN") throw e; }
+    }
+}
+
 async function loadIndex()
 {
     if (!fs.existsSync(VITE)) cannotRun("gui/node_modules/vite is absent -- run `npm install` in gui/");
@@ -93,6 +108,18 @@ async function loadIndex()
 async function main()
 {
     const ix = await loadIndex();
+
+    if (process.argv.includes("--units"))
+    {
+        const dump = {
+            concepts: ix.all.map((c) => ({ id: c.id, name: c.name, terms: [...c.terms], not: [...c.not],
+                tool: c.tool, key: c.key, title: c.title, module: c.module })),
+            units: ix.units.map((u) => ({ tool: u.tool, module: u.module, kind: u.kind, title: u.title,
+                key: u.key, row: u.row, defines: u.defines.map((d) => d.id) })),
+        };
+        writeAll(JSON.stringify(dump));
+        return 0;
+    }
 
     //  Tool order = the registry's reading order (the index lists in it).
     const order = [];
@@ -156,14 +183,7 @@ async function main()
 
     if (process.argv.includes("--emit"))
     {
-        //  Not process.stdout.write (process.exit cuts it at the pipe buffer, 64 KiB)
-        //  and not one writeSync (a non-blocking pipe takes a part): write in a loop.
-        const buf = Buffer.from(text);
-        for (let off = 0; off < buf.length;)
-        {
-            try { off += fs.writeSync(1, buf, off); }
-            catch (e) { if (e.code !== "EAGAIN") throw e; }
-        }
+        writeAll(text);
         return 0;
     }
     fs.mkdirSync(path.dirname(OUT), { recursive: true });

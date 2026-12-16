@@ -1,0 +1,4 @@
+application  choupoProps;
+tier         witness;
+description  "The first bubble and the last drop of a 50/50 benzene/toluene liquid at 101 325 Pa on the ideal gamma-phi package: the flash specified by its pressure and a vapour fraction of 0 and of 1 (the bubble point and the dew point), and the same pair at a vapour fraction of one half (the state between them)";
+verbosity    3;

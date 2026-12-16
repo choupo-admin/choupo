@@ -130,9 +130,8 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
     n: 3,
     title: "Wet-bulb temperature of the inlet air",
     body: "Two temperatures are defined for a humid gas and they are not the same quantity.  The "
-      + "wet-bulb temperature is the steady temperature of a small wetted surface in a large stream "
-      + "of the gas, where the heat transferred to the surface equals the latent heat of the vapour "
-      + "leaving it; it depends on the ratio of the heat-transfer to the {@mass-transfer-coefficient|mass-transfer coefficient}.  "
+      + "{@wet-bulb-temperature|wet-bulb temperature} depends on the ratio of the heat-transfer to the "
+      + "{@mass-transfer-coefficient|mass-transfer coefficient}.  "
       + "The adiabatic-saturation temperature is the temperature the gas reaches when it is brought "
       + "to saturation adiabatically by liquid supplied at that temperature; it is a thermodynamic "
       + "property of the state.  For air and water the two nearly coincide, because the Lewis factor "
@@ -143,7 +142,7 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
       + "temperature to a width of 1e-7 K.  The humid heat is taken at the inlet humidity "
       + "\\(Y_\\mathrm{in}\\), with the heat capacities of the dry gas and of the vapour evaluated "
       + "once, at the mean of the two inlet temperatures of the tower (air and hot water); the "
-      + "latent heat is evaluated at \\(T_\\mathrm{wb,in}\\).  Air at or below 273.65 K is outside "
+      + "{@latent-heat|latent heat} is evaluated at \\(T_\\mathrm{wb,in}\\).  Air at or below 273.65 K is outside "
       + "the relation and stops the run.  \\(T_\\mathrm{wb,in}\\) is a property of the entering air "
       + "alone: it depends on its dry-bulb temperature, its humidity and the total pressure, and not "
       + "on the tower.  It is the lower limit of the cold-water temperature.  A design specification "
@@ -238,7 +237,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
     where: [
       { sym: "G", means: "Mass flow of dry gas: every component of the air stream but the "
         + "condensable.  It is the same at every section of the tower.", unit: "kg/s dry air" },
-      { sym: "K", means: "Overall mass-transfer coefficient on the enthalpy driving force.  It never "
+      { sym: "K", means: "{@overall-mass-transfer-coefficient|Overall mass-transfer coefficient} on the enthalpy driving force.  It never "
         + "appears alone in the engine.", unit: "kg/(m²·s)" },
       { sym: "a", means: "Interfacial area per unit volume of packing.", unit: "m²/m³" },
       { sym: "V", means: "Volume of packing.", unit: "m³" },
@@ -391,7 +390,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "air is saturated.  (4) The specific heats are evaluated once and held constant: those of "
       + "the dry gas and of the vapour at the mean of the two inlet temperatures, that of the "
       + "liquid at the mean of the hot-water inlet temperature and a fixed 25 °C.  To these the "
-      + "formulation adds: one-dimensional counter-current flow at steady state, an overall "
+      + "formulation adds: one-dimensional counter-current flow at {@steady-state|steady state}, an overall "
       + "coefficient with the saturation enthalpy read at the bulk water temperature, ideal-gas "
       + "humid air, and a tower characteristic that is declared and not computed from a packing.",
     note: "Of the four, the second is the one with a published measure: the evaporation as a "

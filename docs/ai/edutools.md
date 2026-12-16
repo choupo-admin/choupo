@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 140 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 144 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -15,6 +15,12 @@ The case a run reads and the log it writes: the two pages to open before any oth
 - Assembly of a case from its dictionaries (`case-assembly`, I): Folders, grammar, order of reading and record precedence of a case.
 - The run log (`run-log`, I): Header, unit traces, verdicts and exit codes of an engine run.
 
+### 1. Process formulation and balances
+
+Boundary, streams, basis, unknowns and specifications before any equation is solved.
+
+- Process formulation (`process-formulation`, C): Boundary, streams, basis, unknowns and specifications, and the closure of a balance.
+
 ### 2. Thermodynamics
 
 State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.
@@ -24,9 +30,12 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Thermometer validation (`thermometer-trust`, C): Gas thermometer, ITS-90 and the limits of agreement as validation.
 - Entropy (`what-is-entropy`, I): Entropy balance, third-law datum, the ledger of a gas, generation.
 - Experiments in thermodynamics (`thermo-experiments`, I): Predict, then read the engine: the adiabatic piston, reversible against sudden.
+- Gibbs energy and chemical potential (`gibbs-chemical-potential`, C): Gibbs energy as the potential at fixed T and P; chemical potential.
+- States of a pure fluid (`pure-fluid-states`, C): Saturation line, quality, lever rule and latent heat of water.
 - Electricity from heat: the steam cycle (`rankine-cycle`, I): Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.
 - Roots of a cubic equation of state (`two-roots`, C): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
 - PC-SAFT equation of state (`pcsaft-theory`, A): Residual Helmholtz energy: chains, dispersion, association, roots.
+- Phases in contact (`phases-in-contact`, C): Phase rule, partial pressure, K-value, bubble and dew points.
 - Phase stability and the tangent plane (`how-many-phases`, A): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
 - Pair parameters from the solubility of a solid (`sle-pair`, A): NRTL pair fitted to the solubility of a solid.
 - A liquid mixture and its vapour: fugacity, activity and the models (`mixture-equilibrium`, C): Fugacity, gamma-phi and phi-phi, activity, and the map of the models.
@@ -201,9 +210,10 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 ## Guided sequences (one subject, several tools in order)
 
 - How Choupo works (`how-choupo-works`): `case-assembly`, `run-log`.
-- State, laws and properties (`thermodynamics`): `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`.
+- State, laws and properties (`thermodynamics`): `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
+- Pure substances and cycles (`pure-fluids-cycles`): `pure-fluid-states`, `rankine-cycle`.
 - Equations of state (`equations-of-state`): `two-roots`, `pcsaft-theory`.
-- Phase equilibrium (`phase-equilibrium`): `how-many-phases`, `sle-pair`.
+- Phase equilibrium (`phase-equilibrium`): `phases-in-contact`, `how-many-phases`, `sle-pair`.
 - Liquid-mixture models (`mixtures`): `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `database-to-parameters`, `fitted-model-limits`.
 - Chemical equilibrium (`chemical-equilibrium`): `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
 - Electrolyte solutions (`electrolyte-solutions`): `bjerrum`, `salt-mixing`, `sour-water`.

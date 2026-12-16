@@ -152,7 +152,7 @@ export const DP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Regression of one data block",
     body: "The figure is a parity plot.  Each point is one measured liquid composition of the block: the "
-      + "abscissa is the measured bubble temperature (K) or bubble pressure (kPa), the ordinate the value the "
+      + "abscissa is the measured {@bubble-point|bubble temperature} (K) or bubble pressure (kPa), the ordinate the value the "
       + "model computes at the regressed parameters, and the dashed line is model = measured.  A cross is a "
       + "point discarded after the first stage.  Beside the figure stand the two parameters, the largest "
       + "residual over the kept points, and the grade.  The data are one block of a ThermoML file: the "
@@ -165,16 +165,12 @@ export const DP_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "NRTL equation",
+    title: "NRTL form of the regression",
     body: "The {@nrtl|NRTL} equation gives the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component i in a liquid of mole "
       + "fractions x from two interaction terms per pair, \\(\\tau_{ij}\\) and \\(\\tau_{ji}\\), and one "
-      + "non-randomness parameter \\(\\alpha_{ij} = \\alpha_{ji}\\).  The engine evaluates the multicomponent "
-      + "sums with \\(\\tau_{ii} = 0\\) and \\(G_{ii} = 1\\) (src/thermo/activityCoefficient/NRTL.cpp); for two "
-      + "components they reduce to the binary form below.  "
-      + "Renon and Prausnitz write the interaction term as an energy difference, "
-      + "\\(\\tau_{ij} = (g_{ij} - g_{jj})/RT\\); the engine's \\(b_{ij}\\) is that difference divided by the "
-      + "gas constant, in kelvin, and \\(a_{ij}\\) is a dimensionless constant that gives the term a second "
-      + `temperature dependence.  The regression of this chapter holds a at 0 and \\(\\alpha\\) at ${ALPHA} and `
+      + "non-randomness parameter \\(\\alpha_{ij} = \\alpha_{ji}\\); for two "
+      + "components the sums reduce to the binary form below.  "
+      + `The regression of this chapter holds a at 0 and \\(\\alpha\\) at ${ALPHA} and `
       + "adjusts the two b.  A catalogue record may carry its own a and \\(\\alpha\\).",
     formula: String.raw`\ln\gamma_1 = x_2^{2}\left[\tau_{21}\left(\frac{G_{21}}{x_1 + x_2 G_{21}}\right)^{2} + \frac{\tau_{12}\,G_{12}}{(x_2 + x_1 G_{12})^{2}}\right], \qquad \tau_{12} = a_{12} + \frac{b_{12}}{T}, \qquad G_{12} = \exp(-\alpha\,\tau_{12})`,
     where: [
@@ -320,7 +316,7 @@ export const DP_STEPS: readonly LessonStep[] = [
     body: "Each kind of measurement constrains the pair over its own range of composition and temperature.  "
       + "A bubble-point isobar constrains both parameters along x together with the vapour pressures; an "
       + "isotherm constrains the activity coefficients at one temperature and leaves the temperature "
-      + "dependence b/T untested; tie lines fix both interaction terms where the liquid divides; a "
+      + "dependence b/T untested; {@tie-line|tie lines} fix both interaction terms where the liquid divides; a "
       + "solubility or an infinite-dilution coefficient constrains one end of the composition range.  The "
       + "table lists the kinds and where the engine regresses each (src/propertyOps/FitParameters.cpp, "
       + "src/propertyOps/LleResidual.H).",
@@ -338,7 +334,7 @@ export const DP_LIMITS: readonly LessonLimit[] = [
     id: "no-second-start",
     title: "Second start, stability check and other models",
     body: "The pipeline repeats the regression from a second starting point, runs the liquid-phase "
-      + "stability check, and regresses UNIQUAC and Wilson on the same points.  These three are outside "
+      + "stability check, and regresses {@uniquac|UNIQUAC} and {@wilson-equation|Wilson} on the same points.  These three are outside "
       + "this page.",
   },
   {

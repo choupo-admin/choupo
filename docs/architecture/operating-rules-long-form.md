@@ -1254,3 +1254,20 @@ to `docs/engine-capabilities.md`, `docs/tutorials-catalogue.md`,
     against its own uncertainty (sigma for a fitted parameter, the balance
     scale for a residual); never pin a work counter; bit-equality only for
     identities and closures.
+
+### Preflight before every full sweep (Vítor, 2026-12-16)
+
+The defect: on 2026-12-15/16 the two sessions lost most of a night to full
+sweeps that failed on checks needing no case run.  EduTools' sixth
+integration passed 227 gates and died on `check_backlog` (a rank gap left by a
+merge); its third died on `check_decision_index` (a design record not
+indexed) and its second on a lesson sentence and one GUI test; the Main
+session's lote 37 lost about 3.5 h the same way.  Each of those takes minutes
+to run, and the sweep takes hours (2.5 h on the cloud's four cores), so a
+sweep launched before them finds them only after the walk.  The rule in
+CLAUDE.md §2: run every `PRE` gate of `bin/curate/suite_lanes.txt`, the GUI
+suite, `generated_artefacts.py --check`, `check_backlog` and
+`check_property_route_bench` on the merged, built tree first; launch the sweep
+only on green; repeat after a fix that touches `src/`.  The same night the two
+sessions pushed to `main` over each other's running integration; hence the
+second sentence: one session owns the main line until it writes LANDED.

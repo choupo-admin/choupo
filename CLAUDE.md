@@ -45,7 +45,9 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   suite and `generated_artefacts --check` run green on the merged, built
   lote (`bin/integrate --preflight`) before any case walk; `bin/integrate`
   refuses the walk on a preflight red; a fix that touches `src/` after a
-  sweep re-runs the preflight first.  Both sessions.
+  sweep re-runs the preflight first.  Both sessions.  The main line belongs
+  to one session at a time: the other writes nothing to `main` until the
+  first writes LANDED in `SESSIONS.md`.
 * Validation sized by reach runs without asking Vítor; the full sweep is
   announced to him in one line before it starts (Vítor, 2026-12-10; replaces
   the 05-12 rule "gates only with Vítor's yes").

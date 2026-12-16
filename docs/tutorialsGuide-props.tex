@@ -2237,6 +2237,32 @@ WHAT TO LOOK FOR. (this run's numbers, Davies, 25 C) 1. The acid alone (Na = 0):
 \end{tutgolden}
 
 \clearpage
+\tutentry{composition02\_nacl\_dilute}{tutorials/props/electrolyte/composition02\_nacl\_dilute}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{naclDilute}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A DILUTE apparent-salt analysis (NaCl 0.05 mol/kg) with the pH SOLVED: electroneutrality closes the system, the ionic strength is 0.05 mol/kg, inside the Davies activity model's range, and nothing is raised on the advisory log.}
+\tutreadme{The same analysis input as composition01\_nacl, composition \{ NaCl 0.05 mol/kg; \}, at a concentration where the engine's default activity model (Davies) is inside its stated range. composition01\_nacl is at 2.0 mol/kg, where the log says Davies is beyond its \textasciitilde{}0.5 mol/kg trust range and the result is indicative; this one raises nothing on the advisory log.}
+\tutreadme{The golden: the solved pH is 7.003, the ionic strength 0.0500 mol/kg, the water activity 0.99820, and the single-ion activity coefficient of Na+ and Cl- 0.8212.}
+\tutreadme{1. Unknowns, equations, closure. The log states the system: "2 master total(s) + pH SOLVED (H+ joins the unknowns; electroneutrality sum z\_i m\_i = 0 closes the system)". Na and Cl totals are given (0.05 mol/kg each); H+ is the one extra unknown and charge balance is the one extra equation. 2. The balance closes, and says how well. The charge residual is -4.7e-15 (a rounding error): "electroneutrality IMPOSED -- this is the residual of the row". 3. Activities are not molalities. gamma = 0.8212 at I = 0.05 mol/kg (Davies), so the activity of Na+ is 0.0411, not 0.05. 4. pH 7.003, not 7.000. Pure NaCl does not change the pH of water; the small offset comes from the activity coefficient of H+ and OH- in the ionic atmosphere (pH is -log10 of an ACTIVITY).}
+\tutreadme{$\ast$ 298.15 K, Davies with the charge-symmetric single-ion convention; pH scale = free H+ activity. $\ast$ Five species (Na+, Cl-, H+, OH-, HCl(aq)); halite is only a saturation index (-4.34), no solid is formed.}
+\begin{tutgolden}
+\goldrow{diag}{naclDilute}{I}{0.0500001209579}
+\goldrow{diag}{naclDilute}{SI\_halite}{-4.34315902844}
+\goldrow{diag}{naclDilute}{T\_K}{298.15}
+\goldrow{diag}{naclDilute}{aw}{0.998200117351}
+\goldrow{diag}{naclDilute}{chargeImposed}{1}
+\goldrow{diag}{naclDilute}{chargeResidual}{-4.67876415971e-15}
+\goldrow{diag}{naclDilute}{gamma\_Cl}{0.821202924984}
+\goldrow{diag}{naclDilute}{gamma\_Na}{0.821202924984}
+\goldrow{diag}{naclDilute}{m\_Cl}{0.0499999985858}
+\goldrow{diag}{naclDilute}{m\_Na}{0.05}
+\goldrow{diag}{naclDilute}{pH}{7.00291524636}
+\end{tutgolden}
+
+\clearpage
 \tutentry{davies01\_band\_edge}{tutorials/props/electrolyte/davies01\_band\_edge}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -7652,6 +7678,42 @@ the edges of a (P,VF)/(T,VF) search. The package declares its temperature domain
 \end{tutgolden}
 
 \clearpage
+\tutentry{flashSpec04\_benzene\_toluene\_bubble\_dew}{tutorials/props/thermo/flashSpec04\_benzene\_toluene\_bubble\_dew}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{bubble}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{dew}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{between}\\[-1pt]{\tiny flashSpec}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The first bubble and the last drop of a 50/50 benzene/toluene liquid at 101 325 Pa on the ideal gamma-phi package: the flash specified by its pressure and a vapour fraction of 0 and of 1 (the bubble point and the dew point), and the same pair at a vapour fraction of one half (the state between them)}
+\begin{tutnarrative}
+THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% toluene at 101 325 Pa, ideal gamma-phi (Raoult's law declared). The flash specified by the pair (P, vapour fraction) asks for the temperature at which the fraction is 0 (the first bubble of vapour: the bubble point), 1 (the last drop of liquid: the dew point) and 1/2. Each answer is the state the isothermal flash publishes there: T, the liquid and vapour compositions, and the K-values the flash is built from. Nothing is fitted. Hand check at the bubble point: the vapour pressures of the two pure liquids at T\_bubble weighted by the liquid composition add up to the pressure (sum x\_i Psat\_i = P), and y\_i = K\_i x\_i.
+
+\end{tutnarrative}
+\tutreadme{A liquid of 50 mol \% benzene and 50 mol \% toluene at 101 325 Pa on the ideal gamma-phi package (Raoult's law declared, the vapour an ideal gas). The flash specified by the pair (P, vapour fraction) asks for the temperature at which the fraction is 0, 1 and 1/2, three states of ONE feed at ONE pressure.}
+\tutreadme{The golden: the first bubble forms at 365.266 K and its vapour is 0.7136 benzene; the last drop of liquid disappears at 371.924 K and that liquid is 0.2910 benzene; at a vapour fraction of one half the temperature is 368.640 K, the liquid 0.3892 and the vapour 0.6108 benzene.}
+\tutreadme{A mixture of two components in two phases has two free intensive variables (the phase rule, F = C - Pi + 2 = 2): the pressure is given, and one more number names the state, here the vapour fraction. The temperature is then a consequence, and between the bubble and the dew temperature it moves while the two compositions slide along the two curves, the pair (x, y) at one temperature being the ends of a tie line. The state at 370 K of flash01\_benzene\_toluene lies between the two temperatures printed here.}
+\tutreadme{$\ast$ Ideal liquid (gamma = 1) and ideal-gas vapour: K\_i = Psat\_i / P. $\ast$ The Antoine law of benzene is extrapolated above its declared range (287.7 to 354.07 K); the run announces it, and the same extrapolation is in flash01\_benzene\_toluene.}
+\begin{tutgolden}
+\goldrow{diag}{bubble}{H}{40666.5295265}
+\goldrow{diag}{bubble}{H\_per\_mass}{477.713189352}
+\goldrow{diag}{bubble}{P}{101325}
+\goldrow{diag}{bubble}{S}{232.900436821}
+\goldrow{diag}{bubble}{S\_per\_mass}{2.73590128714}
+\goldrow{diag}{bubble}{T}{365.26602489}
+\goldrow{diag}{bubble}{onSaturationPlateau}{0}
+\goldrow{diag}{bubble}{target}{0}
+\goldrow{diag}{bubble}{vaporFraction}{0}
+\goldrow{diag}{bubble}{x\_benzene}{0.5}
+\goldrow{diag}{bubble}{x\_toluene}{0.5}
+\goldrow{diag}{bubble}{y\_benzene}{0.713580207796}
+\goldrow{diag}{bubble}{y\_toluene}{0.286419792204}
+\goldrow{diag}{dew}{H}{74436.9562692}
+\goldmore{34}
+\end{tutgolden}
+
+\clearpage
 \tutentry{heavyWater01\_isotope\_effect}{tutorials/props/thermo/heavyWater01\_isotope\_effect}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -7877,6 +7939,49 @@ The SAME kernel then carries three more fluids whose records are generated from 
 \end{tutgolden}
 
 \clearpage
+\tutentry{refEoS02\_water\_saturation\_phases}{tutorials/props/thermo/refEoS02\_water\_saturation\_phases}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{liquid450}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{vapour450}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water on the saturation line at 450 K from IAPWS-95: the liquid and the vapour state at the same T and p on declared branches, with the Gibbs energy g and the fugacity coefficient phi of each phase: equal in the two phases -- the equilibrium criterion on engine numbers.}
+\begin{tutnarrative}
+the two phases of water on the saturation line at 450 K, each as its own state of IAPWS-95.
+
+refEoS01 finds the saturation state by the Maxwell criterion (`saturation`). Here the saturation pressure it found (932 203.563628 Pa at 450 K) is GIVEN as an ordinary (T, p) state twice, once on the declared liquid branch and once on the declared vapour branch. At that one (T, p) the equation of state has two stable roots, the liquid and the vapour, and each state publishes its specific Gibbs energy g and its fugacity coefficient phi:
+
+g\_liquid = g\_vapour and phi\_liquid = phi\_vapour,
+
+to the digits of the saturation solve: equal chemical potential in the two phases is what "on the saturation line" means. refEoS01 and its golden are not touched; this case only reads the same equation through two states.
+
+\end{tutnarrative}
+\tutreadme{Water at 450 K from the reference equation IAPWS-95, at the saturation pressure of 932 203.563628 Pa that refEoS01\_iapws95\_verification solves by the Maxwell criterion. The pressure is given here as an ordinary (T, p) state, twice: branch liquid; and branch vapour;. The equation of state has two roots at that (T, p), and each state publishes its density, enthalpy, entropy, Gibbs energy g and fugacity coefficient phi.}
+\tutreadme{The golden: the liquid is 890.34 kg/m3 and the vapour 4.812 kg/m3, the enthalpy of vaporisation is the difference of their enthalpies; and the two phases share}
+\tutreadme{$\ast$ g = -199 734.7 J/kg in the liquid and -199 734.7 J/kg in the vapour; $\ast$ phi = 0.93939 in the liquid and 0.93939 in the vapour.}
+\tutreadme{The saturation line is where the chemical potential of a pure substance is the same in both phases (g equal), equivalently where its fugacity is: phi p is equal, and since p is equal, phi is equal. Here that is read on engine numbers, not asserted: g agrees to 13 digits and phi to 12 (the difference is the tolerance of the saturation solve, not physics). The states also show the sizes: the density differs by a factor of 185, the enthalpy by 2.03 MJ/kg and the entropy by 4.5 kJ/(kg K), while g does not move.}
+\tutreadme{$\ast$ IAPWS-95 is a reference equation, valid 251 K to 1273 K, up to 1000 MPa; 450 K is well inside, and the run raises no advisory. $\ast$ g is on the equation's own datum (the IAPWS convention: zero internal energy and entropy of the liquid at the triple point); a difference of g is meaningful, its absolute value is not comparable with the formation-datum Gibbs energy of the thermodynamic package. $\ast$ phi is the ratio f/p of the pure fluid, from the same equation.}
+\tutreadme{refEoS01\_iapws95\_verification and its golden are not edited by this case.}
+\begin{tutgolden}
+\goldrow{diag}{liquid450}{T}{450}
+\goldrow{diag}{liquid450}{checkValues}{81}
+\goldrow{diag}{liquid450}{checksReproduced}{81}
+\goldrow{diag}{liquid450}{cp}{4392.72623929}
+\goldrow{diag}{liquid450}{cv}{3407.67749764}
+\goldrow{diag}{liquid450}{g}{-199734.716086}
+\goldrow{diag}{liquid450}{h}{749161.585012}
+\goldrow{diag}{liquid450}{nRoots}{2}
+\goldrow{diag}{liquid450}{p}{932203.563628}
+\goldrow{diag}{liquid450}{phi}{0.939388980131}
+\goldrow{diag}{liquid450}{rho}{890.341249762}
+\goldrow{diag}{liquid450}{s}{2108.65844688}
+\goldrow{diag}{liquid450}{u}{748114.566733}
+\goldrow{diag}{liquid450}{w}{1400.3716679}
+\goldmore{16}
+\end{tutgolden}
+
+\clearpage
 \tutentry{stability01\_ethanol\_water}{tutorials/props/thermo/stability01\_ethanol\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -7982,6 +8087,49 @@ One propertyPoint per node of the page's grid. Names are the keys the GUI reads:
 \goldrow{diag}{h\_T300\_P100}{Cp\_ig}{28.885715}
 \goldrow{diag}{h\_T300\_P100}{H\_R}{63.6322761263}
 \goldmore{490}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stateFunction01\_two\_paths\_ideal\_gas}{tutorials/props/thermo/stateFunction01\_two\_paths\_ideal\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{A}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{C1}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{B}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{C2}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{D}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{E}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{State functions and path quantities: two paths of an ideal gas between the same two states}
+\begin{tutnarrative}
+STATE FUNCTIONS AND PATH QUANTITIES (chapter thermodynamic-system, the step "State functions and path quantities: d and delta").
+
+One ideal gas, five states. The engine gives the molar enthalpy and entropy of each; everything else the page does with them is arithmetic written beside it (Q = h2 - h1 on an isobar, Q = T (s2 - s1) on a reversible isotherm, the sums).
+
+A 300 K, 1 bar C1 600 K, 1 bar B 600 K, 5 bar C2 300 K, 5 bar D 300 K, 0.5 bar (for the count of arrangements: A $\to$ D doubles the volume at constant T) E 600 K, 0.5 bar (problem 4 of the chapter: D $\to$ E $\to$ B against D $\to$ C2 $\to$ B)
+
+Path 1: A $\to$ C1 (heat at constant P) $\to$ B (compress at constant T). Path 2: A $\to$ C2 (compress at constant T) $\to$ B (heat at constant P). The cycle A $\to$ C1 $\to$ B $\to$ C2 $\to$ A closes the two paths.
+
+\end{tutnarrative}
+\tutreadme{One ideal gas (nitrogen, fugacityModel idealGas) in six states, each a propertyPoint that prints the molar enthalpy H\_real and entropy S\_real:}
+\tutreadme{The EduTool thermodynamic-system, step "State functions and path quantities: d and $\delta$" (Theory Guide sec:state-functions), takes the gas from A to B by two reversible paths: heat at constant pressure to C1, then compress at constant temperature (path 1); or compress to C2, then heat (path 2). The heat of an isobaric leg is $\Delta$h, of an isothermal leg T $\Delta$s: the page's arithmetic on the engine's numbers. $\Delta$S is one number by both paths and Q is two; the cycle A, C1, B, C2, A returns the entropy and not the heat. D has twice the volume of A at the same temperature, and (s(D) - s(A)) / ln 2 is the gas constant: the count of arrangements 2\textasciicircum{}N. E is used by problem 4 of the chapter.}
+\begin{tutgolden}
+\goldrow{diag}{A}{Cp\_ig}{29.17564}
+\goldrow{diag}{A}{H\_R}{0}
+\goldrow{diag}{A}{H\_ig}{53.9760697712}
+\goldrow{diag}{A}{H\_real}{53.9760697712}
+\goldrow{diag}{A}{P}{100000}
+\goldrow{diag}{A}{S\_R}{0}
+\goldrow{diag}{A}{S\_ig}{191.790477282}
+\goldrow{diag}{A}{S\_real}{191.790477282}
+\goldrow{diag}{A}{T}{300}
+\goldrow{diag}{A}{Z}{1}
+\goldrow{diag}{A}{gamma}{1.39856152248}
+\goldrow{diag}{A}{v\_molar}{0.024943387854}
+\goldrow{diag}{C1}{Cp\_ig}{30.13312}
+\goldrow{diag}{C1}{H\_R}{0}
+\goldmore{58}
 \end{tutgolden}
 
 \clearpage

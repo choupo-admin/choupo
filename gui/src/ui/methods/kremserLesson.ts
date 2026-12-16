@@ -96,7 +96,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Equilibrium line: Henry's law",
-    body: "Over a dilute solution the partial pressure of the solute is proportional to its "
+    body: "Over a dilute solution the {@partial-pressure|partial pressure} of the solute is proportional to its "
       + "mole fraction in the liquid, \\(P y = H x\\).  Divided by the total pressure this is "
       + "a straight line through the origin of the \\(x\\)–\\(y\\) plane, whose slope is the "
       + "equilibrium ratio \\(K\\).  The solubility of a gas falls as the temperature rises: "
@@ -129,7 +129,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Operating line",
+    title: "Operating line of the absorber",
     body: "A solute balance over the top of the column, from above stage 1 to below stage "
       + "\\(j\\), relates the gas rising from stage \\(j+1\\) to the liquid leaving stage "
       + "\\(j\\).  These two streams pass each other between stages, and the line through "
@@ -401,7 +401,7 @@ export const KREMSER_LIMITS: readonly { id: string; title: string; body: string 
     title: "Ideal stages",
     body: "N is a count of ideal equilibrium stages.  A real tray column needs an "
       + "efficiency; a packed column needs the count converted to a height through an HTU "
-      + "or an HETP, which depends on the packing, the flows and the system.  That "
+      + "or an {@hetp|HETP}, which depends on the packing, the flows and the system.  That "
       + "conversion is the subject of the chapter on transfer units.",
   },
 ];

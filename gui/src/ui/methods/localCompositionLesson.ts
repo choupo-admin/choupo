@@ -58,31 +58,15 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Activity coefficient and excess Gibbs energy",
-    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) in a liquid is the ratio of its {@fugacity|fugacity} "
-      + "to the fugacity of an ideal solution of the same composition, \\(f_i = x_i\\,\\gamma_i\\,f_i^\\circ\\), "
-      + "with \\(f_i^\\circ\\) the fugacity of the pure liquid at the same temperature and pressure (the engine's "
-      + "standard state pureLiquid).  It is dimensionless and tends to 1 as \\(x_i \\to 1\\).  At low pressure, "
-      + "with an ideal-gas vapour, equilibrium reads \\(y_i P = x_i\\,\\gamma_i\\,P_i^{sat}\\) (modified {@raoult-law|Raoult's "
-      + "law}).  The activity coefficients of a mixture are the partial molar properties of one function, the "
+    body: "The {@activity-coefficient|activity coefficients} of a mixture are the {@partial-molar-property|partial molar properties} of one function, the "
       + "molar excess Gibbs energy \\(g^E\\) (J/mol): a model of the liquid is an expression for "
       + "\\(g^E(T, x)\\), and its \\(\\gamma_i\\) follow by differentiation, which makes them satisfy the "
-      + "Gibbs-Duhem equation \\(\\sum_i x_i\\,d\\ln\\gamma_i = 0\\) at constant temperature and pressure.  In "
+      + "{@gibbs-duhem|Gibbs-Duhem} equation \\(\\sum_i x_i\\,d\\ln\\gamma_i = 0\\) at constant temperature and pressure.  In "
       + "the three models of this chapter \\(g^E\\) depends on temperature and composition only; the pressure "
       + "of the state is declared and leaves \\(\\gamma_i\\) unchanged.  The engine publishes \\(\\gamma_i\\) as "
       + "the property gamma_<component> of its property operations; each curve of the figure is one "
       + "propertyScan1D operation over 21 liquid compositions at the temperature set.  The temperature control "
       + "re-runs the engine; the composition control selects a row of the run in hand.",
-    formula: String.raw`\frac{g^E}{RT} = \sum_i x_i \ln\gamma_i \qquad \ln\gamma_i = \left[\frac{\partial\,(n\,g^E/RT)}{\partial n_i}\right]_{T,P,n_j}`,
-    where: [
-      { sym: "g^E", means: "molar excess Gibbs energy of the liquid", unit: "J/mol" },
-      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
-      { sym: "T", means: "temperature", unit: "K" },
-      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
-      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
-      { sym: "n", means: "total amount of liquid", unit: "mol" },
-      { sym: "n_i", means: "amount of component i; the derivative holds the other amounts n_j", unit: "mol" },
-      { sym: "P", means: "pressure", unit: "Pa" },
-    ],
   },
   {
     n: 2,
@@ -103,6 +87,9 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "energy of a neighbourhood is a sum of pair contributions.",
     formula: String.raw`\frac{x_{ji}}{x_{ii}} = \frac{x_j}{x_i}\,\exp\!\left(-\frac{g_{ji}-g_{ii}}{RT}\right)`,
     where: [
+      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
+      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
+      { sym: "T", means: "temperature", unit: "K" },
       { sym: "x_{ji}", means: "local mole fraction of j around a central molecule i", unit: "mol/mol" },
       { sym: "x_{ii}", means: "local mole fraction of i around a central molecule i", unit: "mol/mol" },
       { sym: "x_j", means: "bulk mole fraction of j", unit: "mol/mol" },
@@ -113,6 +100,11 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Wilson equation",
+    defines: [
+      { id: "wilson-equation", name: "Wilson equation",
+        terms: ["Wilson equation", "Wilson"],
+        not: ["Wilson.cpp", "parameters/Wilson", "Wilson and Geankoplis"] },
+    ],
     body: "Wilson's excess Gibbs energy is \\(g^E/RT = -\\sum_i x_i \\ln \\sum_j x_j \\Lambda_{ij}\\).  Each "
       + "ordered pair has one coefficient \\(\\Lambda_{ij}\\), the product of a ratio of liquid molar volumes "
       + "and a Boltzmann factor of the energy \\(A_{ij}\\) (\\(\\lambda_{ij} - \\lambda_{ii}\\) in Wilson's "
@@ -129,6 +121,8 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "nothing in the number.",
     formula: String.raw`\Lambda_{ij} = \frac{V_j}{V_i}\,\exp\!\left(-\frac{A_{ij}}{RT}\right) \qquad \ln\gamma_i = 1 - \ln\sum_j x_j\Lambda_{ij} - \sum_k \frac{x_k\Lambda_{ki}}{\sum_j x_j\Lambda_{kj}}`,
     where: [
+      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\Lambda_{ij}", means: "Wilson coefficient of the ordered pair i, j; 1 for i = j" },
       { sym: "V_i", means: "molar volume of pure liquid i at 25 °C (the record's Vliq)", unit: "m³/mol" },
       { sym: "V_j", means: "molar volume of pure liquid j at 25 °C", unit: "m³/mol" },
@@ -160,7 +154,13 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "a concave region, so the equation represents partial miscibility.  Validity is that of the pair's "
       + "data: the temperature dependence is the form \\(a + b/T\\) and nothing else.",
     formula: String.raw`\tau_{ij} = a_{ij} + \frac{b_{ij}}{T} \qquad G_{ij} = \exp(-\alpha_{ij}\,\tau_{ij}) \qquad \ln\gamma_i = \frac{\sum_j \tau_{ji}G_{ji}x_j}{\sum_k G_{ki}x_k} + \sum_j \frac{x_j G_{ij}}{\sum_k G_{kj}x_k}\left(\tau_{ij} - \frac{\sum_k \tau_{kj}G_{kj}x_k}{\sum_k G_{kj}x_k}\right)`,
+    derivation: [
+      { step: "For two components the sums reduce to the binary form.",
+        eq: String.raw`\ln\gamma_1 = x_2^{2}\left[\tau_{21}\left(\frac{G_{21}}{x_1 + x_2 G_{21}}\right)^{2} + \frac{\tau_{12}\,G_{12}}{(x_2 + x_1 G_{12})^{2}}\right]` },
+    ],
     where: [
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\tau_{ij}", means: "dimensionless interaction energy of the ordered pair i, j; 0 for i = j" },
       { sym: "a_{ij}", means: "temperature-independent part of the interaction energy" },
       { sym: "b_{ij}", means: "energy difference of the pair divided by R", unit: "K" },
@@ -169,6 +169,13 @@ export const LC_STEPS: readonly LessonStep[] = [
       { sym: "\\tau_{ji}", means: "dimensionless interaction energy of the ordered pair j, i" },
       { sym: "G_{ji}", means: "weight of the ordered pair j, i" },
       { sym: "G_{ki}", means: "weight of the ordered pair k, i" },
+      { sym: "\\gamma_1", means: "activity coefficient of component 1 of the binary; that of component 2 follows by exchanging the indices" },
+      { sym: "x_1", means: "liquid mole fraction of component 1", unit: "mol/mol" },
+      { sym: "x_2", means: "liquid mole fraction of component 2", unit: "mol/mol" },
+      { sym: "\\tau_{12}", means: "dimensionless interaction energy of 1 with 2" },
+      { sym: "\\tau_{21}", means: "dimensionless interaction energy of 2 with 1" },
+      { sym: "G_{12}", means: "weight of 1 with 2" },
+      { sym: "G_{21}", means: "weight of 2 with 1" },
       { sym: "\\tau_{kj}", means: "dimensionless interaction energy of the ordered pair k, j" },
       { sym: "G_{kj}", means: "weight of the ordered pair k, j" },
     ],
@@ -178,7 +185,12 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "UNIQUAC equation",
-    body: "The universal quasi-chemical equation writes \\(\\ln\\gamma_i\\) as the sum of a combinatorial "
+    defines: [
+      { id: "uniquac", name: "UNIQUAC equation",
+        terms: ["UNIQUAC", "Staverman-Guggenheim"],
+        not: ["UNIQUAC.cpp", "parameters/UNIQUAC"] },
+    ],
+    body: "The universal quasi-chemical equation (UNIQUAC) writes \\(\\ln\\gamma_i\\) as the sum of a combinatorial "
       + "part, which depends on the sizes and shapes of the molecules alone, and a residual part, which "
       + "carries the energies.  Each pure component has a volume parameter \\(r_i\\) and an area parameter "
       + "\\(q_i\\) (van der Waals volume and surface area relative to a reference segment), from which the "
@@ -207,6 +219,9 @@ export const LC_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\ln\gamma_i = \ln\gamma_i^C + \ln\gamma_i^R \qquad \tau_{ij} = \exp\!\left(-\frac{a_{ij} + b_{ij}T + c_{ij}T^2}{T}\right)`,
     where: [
+      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\phi_i", means: "segment (volume) fraction of component i" },
       { sym: "r_i", means: "volume parameter of molecule i" },
       { sym: "r_j", means: "volume parameter of molecule j" },
@@ -246,6 +261,8 @@ export const LC_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\frac{\partial^2 (g^M/RT)}{\partial x_1^2} > 0 \quad \text{one liquid phase is stable at } x_1`,
     where: [
+      { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
+      { sym: "T", means: "temperature", unit: "K" },
       { sym: "g^M", means: "molar Gibbs energy of mixing of the liquid", unit: "J/mol" },
       { sym: "x_1", means: "mole fraction of component 1 in the liquid", unit: "mol/mol" },
       { sym: "x_2", means: "mole fraction of component 2 in the liquid", unit: "mol/mol" },
@@ -286,7 +303,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "property other than the one fitted (a heat of mixing computed from parameters fitted to bubble "
       + "temperatures is an extrapolation).  For a pair with parameters in none of the three, the fitted "
       + "models give the neutral value of the preceding section; a group-contribution model (UNIFAC), a "
-      + "surface-charge model (COSMO-SAC) or an {@equation-of-state|equation of state} with a predictive mixing rule then "
+      + "surface-charge model ({@cosmo-sac|COSMO-SAC}) or an {@equation-of-state|equation of state} with a predictive mixing rule then "
       + "supplies an estimate, at an accuracy below that of a fitted pair.",
   },
 ];
@@ -389,8 +406,8 @@ export const LC_LIMITS: readonly LessonLimit[] = [
     title: "Vapour phase and pressure",
     body: "An activity-coefficient model describes the liquid.  A phase-equilibrium calculation adds the "
       + "vapour pressures of the pure components and a model of the vapour; the chapter's run declares an "
-      + "ideal-gas vapour, which its three scans leave unused.  At high pressure, or near the critical "
-      + "point of a component, an equation of state for both phases is the appropriate formulation.",
+      + "ideal-gas vapour, which its three scans leave unused.  At high pressure, or near the {@critical-point|critical "
+      + "point} of a component, an equation of state for both phases is the appropriate formulation.",
   },
   {
     id: "other-mixtures",

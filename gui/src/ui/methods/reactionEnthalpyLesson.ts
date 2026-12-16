@@ -92,7 +92,11 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Kirchhoff's relation",
-    body: "Each species' standard enthalpy changes with temperature by its own heat capacity.  Summed with the "
+    defines: [
+      { id: "kirchhoff-relation", name: "Kirchhoff's relation",
+        terms: ["Kirchhoff's relation", "Kirchhoff relation"] },
+    ],
+    body: "Kirchhoff's relation gives the change of the standard reaction enthalpy.  Each species' standard enthalpy changes with temperature by its own heat capacity.  Summed with the "
       + "stoichiometric coefficients, the reaction enthalpy changes by the heat capacity of the products minus "
       + "that of the reactants.  Products that store more heat than the reactants make the reaction more "
       + "endothermic as the temperature rises; products that store less make it more exothermic.  Integrated "
@@ -100,7 +104,7 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       + "\\(\\Delta_r H^\\circ(T_0)\\) and the reaction heat capacity.  Holding \\(\\Delta_r c_p^\\circ\\) "
       + "constant gives a straight line in T; the heat capacities themselves depend on temperature, so the line "
       + "is an approximation whose error grows with the distance from \\(T_0\\).  The relation holds along one "
-      + "phase of every species.  A species that changes phase between \\(T_0\\) and T adds its latent heat "
+      + "phase of every species.  A species that changes phase between \\(T_0\\) and T adds its {@latent-heat|latent heat} "
       + "at the transition, which the integral does not contain.",
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ
 \qquad
@@ -134,7 +138,7 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       stepTitle: "Temperature dependence of the equilibrium constant",
       body: "Kirchhoff's relation gives the change of the reaction enthalpy with "
         + "temperature.  The Gibbs–Helmholtz relation connects the reaction enthalpy "
-        + "to the change of the reaction Gibbs energy over T with temperature, "
+        + "to the change of the reaction {@gibbs-energy|Gibbs energy} over T with temperature, "
         + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into {@vant-hoff-equation|van 't Hoff}'s relation for the {@equilibrium-constant|equilibrium "
         + "constant}.  The chain has three links:",
       chain: String.raw`\Delta_r c_p^\circ

@@ -323,12 +323,12 @@ describe("(e) the page", async () => {
 });
 
 describe("(f) the wiring", () => {
-  it("is a live tool, the last chapter of the Thermodynamics family, and opens its Theory section", () => {
+  it("is a live tool, in the Thermodynamics family, followed by the Gibbs chapter, and opens its Theory section", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "thermo-experiments")!;
     expect(t.status).toBe("live");
     expect(t.theory).toBe(EXPERIMENTS_THEORY_LABEL);
     const fam = METHOD_FAMILIES.find((x) => x.id === "thermodynamics")!;
-    expect(fam.steps[fam.steps.length - 1]!.tool).toBe("thermo-experiments");
+    expect(fam.steps[fam.steps.length - 1]!.tool).toBe("gibbs-chemical-potential");
     expect(familyOf("thermo-experiments")?.id).toBe("thermodynamics");
   });
   it("its Theory Guide section and subsection exist", () => {

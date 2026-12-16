@@ -1,0 +1,2 @@
+description  "State functions and path quantities: two paths of an ideal gas between the same two states";
+verbosity    3;

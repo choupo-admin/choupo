@@ -66,7 +66,7 @@ const SECTIONS = [
   "Equilibrium curve", "Constant molar overflow", "Rectifying and stripping operating lines",
   "q-line and feed condition", "Stepping off stages", "Optimum feed stage",
   "Total reflux and the minimum number of stages", "Minimum reflux and the pinch",
-  "Reflux ratio as a multiple of the minimum", "Murphree tray efficiency", "Azeotropes",
+  "Reflux ratio as a multiple of the minimum", "Murphree tray efficiency", "Azeotrope on the x-y diagram",
   "Rigorous column of the engine",
 ] as const;
 

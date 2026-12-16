@@ -140,7 +140,7 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Steady-state gain matrix",
-    body: "The array requires the steady-state effect of each valve on each "
+    body: "The array requires the {@steady-state|steady-state} effect of each valve on each "
       + "controlled variable: one valve is stepped, the others are held, the "
       + "run settles, and the change of the variable is divided by the step "
       + "(Seborg et al., Eq. 18-38). Three runs of the reactor, with the "

@@ -97,8 +97,8 @@ describe("the handbook form", () => {
     expect(FOUR_WAYS_STEPS.map((s) => s.title)).toEqual([
       "Bubble temperature and vapour composition at fixed pressure",
       "Thermodynamic consistency of the measured data",
-      "Ideal solution", "Wilson equation", "NRTL equation", "UNIFAC", "COSMO-SAC", "PC-SAFT",
-      "Azeotrope", "Average absolute deviation", "Selection of a model",
+      "Ideal solution", "Wilson record of the case", "NRTL record of the pair", "UNIFAC on the pair", "COSMO-SAC and the profiles of the public tree", "PC-SAFT",
+      "Azeotrope of the pair seen by four models", "Average absolute deviation", "Selection of a model",
     ]);
     //  Every step is placed in a section of the page.
     for (const s of FOUR_WAYS_STEPS)
@@ -258,7 +258,7 @@ describe("the models and what each requires", () => {
   });
 
   it("COSMO-SAC states the synthetic profiles and the import route", () => {
-    const step = FOUR_WAYS_STEPS.find((s) => s.title === "COSMO-SAC")!;
+    const step = FOUR_WAYS_STEPS.find((s) => s.title === "COSMO-SAC and the profiles of the public tree")!;
     expect(step.body).toContain("synthetic teaching surrogates");
     expect(step.body).toContain("bin/choupo-import-cosmo");
     expect(step.body).toContain("absent from the figure and from the table of deviations");
@@ -277,7 +277,7 @@ describe("the models and what each requires", () => {
   });
 
   it("a fitted pair is stated to hold over its data, and the choices behind the deviation are named", () => {
-    const nrtl = FOUR_WAYS_STEPS.find((s) => s.title === "NRTL equation")!;
+    const nrtl = FOUR_WAYS_STEPS.find((s) => s.title === "NRTL record of the pair")!;
     expect(nrtl.body).toContain("they hold over the pressures, temperatures and compositions of the data they were regressed on");
     expect(nrtl.body).toContain("they did not enter the regression");
     const aad = FOUR_WAYS_STEPS.find((s) => s.title === "Average absolute deviation")!;

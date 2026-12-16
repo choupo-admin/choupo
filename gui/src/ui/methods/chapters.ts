@@ -91,6 +91,10 @@ export function chapterOf(el: Element): Chapter | null {
  *  renders each prop-free tool and holds every new key to a heading or an anchored element of
  *  its page (psychroLesson.test.ts does it for psychro, which is mounted with props). */
 export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "thermo-experiments": {
+    // 2026-12-15 (C720 F1b): the limit named after the concept now names what it limits.
+    "limits/equation-of-state": "gas-model-of-the-piston",
+  },
   "dryer-selection": {
     // 2026-11-25: the "steps 9 to 12" group became part C of four; 2026-11-28 (C535 S3, S7): parts, then blocks;
     // 2026-12-06 (C535 rollout): a handbook chapter, its sections named by their subject.
@@ -160,6 +164,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "where-is-the-product-hot": "example-5-temperature-of-the-solid-through-the-two-periods",
   },
   psychro: {
+    // 2026-12-15 (C720 F2): the section named after the concept now names what it is about.
+    "dew-point": "dew-point-of-humid-air",
     // 2026-12-06 (C535, the handbook pilot): the five steps and the blocks of the
     // prediction-first page became sections named by their quantity.
     "every-point-is-a-state-of-moist-gas": "humidity-ratio",
@@ -337,6 +343,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "which-way-does-it-fail-and-who-is-hurt": "fail-position-on-loss-of-actuator-air",
   },
   "gas-line": {
+    // 2026-12-15 (C720 F2): the section named after the concept now names what it adds.
+    "friction-factor": "friction-factor-along-a-gas-line",
     // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
     "a-gas-speeds-up-as-it-loses-pressure": "isothermal-flow",
     "check-your-understanding": "problems",
@@ -408,12 +416,14 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-you-see": "lever-rule-and-the-mixing-point",
   },
   kremser: {
+    // 2026-12-15 (C720 F3): the section named after the concept now says which line it is.
+    "operating-line": "operating-line-of-the-absorber",
     // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
     "and-then-the-staircase-collapses-into-a-formula": "kremser-equation-fraction-absorbed",
     "check-your-understanding": "problems",
     "compare-the-formula-with-a-solved-column": "counter-current-absorber",
     "one-number-decides-almost-everything-the-absorption-factor": "absorption-factor-and-stripping-factor",
-    "same-construction-different-axes": "operating-line",
+    "same-construction-different-axes": "operating-line-of-the-absorber",
     "the-question": "counter-current-absorber",
     "try-it-with-the-engine": "counter-current-absorber",
     "what-you-see": "absorption-factor-and-stripping-factor",
@@ -618,7 +628,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "mccabe": {
     // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
-    "and-what-stops-it-working": "azeotropes",
+    "and-what-stops-it-working": "azeotrope-on-the-x-y-diagram",
+    // 2026-12-15 (C720 F3): the section named after the concept now names what it shows.
+    "azeotropes": "azeotrope-on-the-x-y-diagram",
     "check-yourself": "problems",
     "decide": "problems",
     "now-walk-it": "equilibrium-curve",
@@ -629,10 +641,12 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "two-limits-bracket-every-real-column": "total-reflux-and-the-minimum-number-of-stages",
     "two-operating-lines-because-the-column-has-two-halves": "rectifying-and-stripping-operating-lines",
     "what-you-see": "rectifying-and-stripping-operating-lines",
-    "why-it-goes-wrong": "azeotropes",
+    "why-it-goes-wrong": "azeotrope-on-the-x-y-diagram",
     "you-have-already-drawn-one-of-these": "stepping-off-stages",
   },
   "flash-operating-line": {
+    // 2026-12-15 (C747 P4, move M4): K-value is homed in the chapter on phases in contact; the step names what it keeps.
+    "k-values": "k-values-of-the-flash",
     // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
     "binary-only-the-operating-line-is-a-line-only-for-two-components": "binary-mixtures",
     "nothing-here-is-an-energy-balance": "energy-balance",
@@ -678,11 +692,16 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "four-ways-mixture": {
     // 2026-12-06 (C535 rollout, Mixtures and Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.
+    "azeotrope": "azeotrope-of-the-pair-seen-by-four-models",
     "back-to-the-number": "selection-of-a-model",
     "check-yourself": "problems",
+    "nrtl-equation": "nrtl-record-of-the-pair",
     "one-binary-one-question": "thermodynamic-consistency-of-the-measured-data",
     "the-ladder-of-information": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
+    "unifac": "unifac-on-the-pair",
     "the-question": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
+    "wilson-equation": "wilson-record-of-the-case",
+    "cosmo-sac": "cosmo-sac-and-the-profiles-of-the-public-tree",
     "the-score-live": "average-absolute-deviation",
     "what-you-see": "average-absolute-deviation",
     "why-it-goes-wrong": "selection-of-a-model",
@@ -724,13 +743,14 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "every-laboratory-together": "combination-of-laboratories",
     "least-squares-first-then-the-largest-error": "objective-function",
     "name-the-two-compounds": "component-identification",
+    "nrtl-equation": "nrtl-form-of-the-regression",
     "one-liquid": "liquid-phase-stability-check",
     "the-blocks-in-this-file": "blocks-of-the-file",
     "the-catalogue-counted": "catalogue-counts",
     "the-graded-acceptance": "grade-of-a-regression",
     "the-question": "regression-of-one-data-block",
     "try-it-with-the-engine": "regression-of-one-data-block",
-    "what-a-binary-pair-is": "nrtl-equation",
+    "what-a-binary-pair-is": "nrtl-form-of-the-regression",
     "what-you-see": "regression-of-one-data-block",
     "which-measurement-constrains-which-parameter": "measurement-types-and-the-parameters-they-constrain",
     "why-it-goes-wrong": "content-of-a-curated-record",

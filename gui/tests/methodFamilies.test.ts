@@ -81,12 +81,12 @@ describe("method families", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "mixtures")!.steps.map((x) => x.tool);
     expect(ids[ids.length - 1]).toBe("fitted-model-limits");
   });
-  it("the phase-equilibrium family URL opens the stability chapter; the equations-of-state URL opens the roots", () => {
+  it("the phase-equilibrium family URL opens its entry chapter, phases in contact (C747 P4); the equations-of-state URL opens the roots", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     // C674 S1: the pure fluid on a cubic lives in the Equations of state node, read BEFORE the mixture.
     g.window = { location: { search: "?workspace=methods&family=phase-equilibrium" } };
-    try { expect(bootTool()).toBe("how-many-phases"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("phases-in-contact"); } finally { g.window = saved; }
     g.window = { location: { search: "?workspace=methods&family=equations-of-state" } };
     try { expect(bootTool()).toBe("two-roots"); } finally { g.window = saved; }
     const eos = METHOD_FAMILIES.find((f) => f.id === "equations-of-state")!.steps.map((x) => x.tool);

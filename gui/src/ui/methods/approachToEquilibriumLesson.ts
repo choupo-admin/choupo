@@ -52,8 +52,8 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Equilibrium by Gibbs-energy minimisation",
     body: "A Gibbs reactor is specified by its elements, a list of candidate species with their atom counts, a "
-      + "temperature T and a pressure P.  Its outlet is the vector of molar flows n that minimises the Gibbs "
-      + "energy G of the mixture with every element conserved: A n = b, with A the atom matrix and b the atom "
+      + "temperature T and a pressure P.  Its outlet is the vector of molar flows n that minimises the {@gibbs-energy|Gibbs "
+      + "energy} G of the mixture with every element conserved: A n = b, with A the atom matrix and b the atom "
       + "inventory of the feed.  Choupo builds b from the feed itself, as A n_feed (GibbsReactor.cpp, solve), "
       + "and stops the run with the element named when the feed contains an element that the unit does not "
       + "list.  The reactions implied by the species list are never written down.  The engine solves the "
@@ -73,7 +73,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       { sym: "G", means: "total Gibbs energy of the outlet mixture, the quantity minimised", unit: "J/s" },
       { sym: "n", means: "vector of outlet molar flows, one entry per candidate species: the unknown", unit: "mol/s" },
       { sym: "n_i", means: "outlet molar flow of species i, one component of n", unit: "mol/s" },
-      { sym: "\\mu_i", means: "chemical potential of species i in the outlet mixture; for an ideal gas the "
+      { sym: "\\mu_i", means: "{@chemical-potential|chemical potential} of species i in the outlet mixture; for an ideal gas the "
         + "standard Gibbs energy of the pure species plus RT ln(y_i P/P0), and for a real gas a fugacity "
         + "coefficient is added", unit: "J/mol" },
       { sym: "T", means: "temperature of the reactor and of the stream that leaves it", unit: "K" },
@@ -92,7 +92,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
     ],
     derivation: [
       { step: "Stationarity of the Lagrangian of the minimisation, with one multiplier π_j (the element "
-          + "potential, dimensionless, in units of RT) per element balance.",
+          + "potential, dimensionless, in units of RT) per {@element-balance|element balance}.",
         eq: String.raw`\frac{\mu_i}{RT} = \sum_j a_{ji}\,\pi_j` },
       { step: "Ideal-gas outlet: the chemical potential of species i inserted.",
         eq: String.raw`\ln\frac{y_i P}{P_0} = \sum_j a_{ji}\,\pi_j - \frac{g^\circ_i}{RT}` },
@@ -125,8 +125,8 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "exothermic reaction the equilibrium conversion falls with temperature, so an outlet short of "
       + "equilibrium at T has the conversion that equilibrium gives at a higher temperature; ΔT is that "
       + "temperature difference.  In the engine ΔT is added to the argument of the standard Gibbs energy of "
-      + "each species alone, g°_i(T + ΔT)/R(T + ΔT) in gibbsMethod/ElementPotential.cpp, and the saturation "
-      + "pressure that decides condensation is still evaluated at T in the same function.  The run states the "
+      + "each species alone, g°_i(T + ΔT)/R(T + ΔT) in gibbsMethod/ElementPotential.cpp, and the {@saturation|saturation "
+      + "pressure} that decides condensation is still evaluated at T in the same function.  The run states the "
       + "separation in its output: \"REACTION equilibrium evaluated at T + ΔT; enthalpy, Psat and the energy "
       + "balance stay at the physical T\" (GibbsReactor.cpp, solve).  The outlet is a non-equilibrium state: "
       + "its composition belongs to one temperature and its enthalpy to another, and its nonzero affinity at "
@@ -149,7 +149,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
         + "temperature and pressure it is given", unit: "mol/s" },
       { sym: "H", means: "enthalpy flow carried by the outlet stream, on the elements and formation datum of "
         + "the engine; the quantity the energy balance and the downstream exchangers use", unit: "J/s" },
-      { sym: "h_i", means: "partial molar enthalpy of species i, at the physical temperature and pressure and "
+      { sym: "h_i", means: "{@partial-molar-property|partial molar enthalpy} of species i, at the physical temperature and pressure and "
         + "not at the shifted one", unit: "J/mol" },
     ],
   },
@@ -273,7 +273,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "ammonia case of the project (150 bar, SRK, 5 K approach), three adiabatic beds with two waste-heat "
       + "boilers leave at 736.48 K with an ammonia mole fraction of 0.191745443741; one isothermal Gibbs "
       + "reactor at 736.48 K, fed the same gas, gives 0.191745443739.  Its duty, −30 058 kW, equals the two "
-      + "boilers' −30 062 kW to 0.01 %, because enthalpy is a state function and the beds were adiabatic.  "
+      + "boilers' −30 062 kW to 0.01 %, because enthalpy is a {@exact-differential|state function} and the beds were adiabatic.  "
       + "The intermediate temperatures of the three-bed model are artefacts of the assumption that each bed "
       + "reaches equilibrium: bed 1 left at 532 °C, above the catalyst's 520 °C limit, a result of the model "
       + "and not of the plant.  A first-pass model of a converter is therefore one Gibbs reactor at the outlet "

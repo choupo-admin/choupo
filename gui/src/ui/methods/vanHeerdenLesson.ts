@@ -49,7 +49,7 @@ export const VAN_HEERDEN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Steady-state energy balance as two curves",
-    body: "A stirred tank at steady state satisfies a material balance, which fixes the extent of reaction at a given "
+    body: "A stirred tank at {@steady-state|steady state} satisfies a material balance, which fixes the extent of reaction at a given "
       + "temperature, and an energy balance, which fixes the temperature.  For a rate law with positive orders on "
       + "reactants only, the rate falls as the extent grows, the material balance at a fixed temperature is monotone "
       + "in the extent and has one root, and the extent \\(x(T)\\) is a function of \\(T\\) alone.  That property "

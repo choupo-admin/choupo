@@ -486,6 +486,18 @@ const GlassAdsorberTool = lazy(() =>
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
+const ProcessFormulationTool = lazy(() =>
+  import("./methods/ProcessFormulationTool.js")
+    .then((m) => ({ default: m.ProcessFormulationTool })));
+const GibbsChemicalPotentialTool = lazy(() =>
+  import("./methods/GibbsChemicalPotentialTool.js")
+    .then((m) => ({ default: m.GibbsChemicalPotentialTool })));
+const PureFluidStatesTool = lazy(() =>
+  import("./methods/PureFluidStatesTool.js")
+    .then((m) => ({ default: m.PureFluidStatesTool })));
+const PhasesInContactTool = lazy(() =>
+  import("./methods/PhasesInContactTool.js")
+    .then((m) => ({ default: m.PhasesInContactTool })));
 const ColumnSystemTool = lazy(() =>
   import("./methods/ColumnSystemTool.js")
     .then((m) => ({ default: m.ColumnSystemTool })));
@@ -792,6 +804,10 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "process-formulation" ? <ProcessFormulationTool />
+              : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
+              : tool === "pure-fluid-states" ? <PureFluidStatesTool />
+              : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

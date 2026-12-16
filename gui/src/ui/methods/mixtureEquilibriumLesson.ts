@@ -59,15 +59,15 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The system and the criterion of equilibrium",
     body: "The system is a liquid mixture of \\(N\\) components in contact with its vapour, at a temperature "
-      + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the Gibbs energy "
-      + "of the whole is at its lowest, and there the chemical potential of every component is the same in "
+      + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the {@gibbs-energy|Gibbs energy} "
+      + "of the whole is at its lowest, and there the {@chemical-potential|chemical potential} of every component is the same in "
       + "both phases.  The chemical potential is awkward to use, because it tends to minus infinity as a "
       + "component vanishes; Lewis (1901) replaced it by the fugacity, a pressure that carries the same "
       + "information and has the ideal-gas value \\(y_i P\\) in the limit of low pressure.  The condition is "
       + "then written as the equality of fugacities, one equation for each component, and it is the one "
       + "starting point of every model of the family.  The unknowns are the composition of the vapour for "
       + "a given liquid and temperature (a bubble pressure), or the temperature for a given liquid and "
-      + "pressure (a bubble temperature); the rest of the chapter is the work of writing the two fugacities.",
+      + "pressure (a {@bubble-point|bubble temperature}); the rest of the chapter is the work of writing the two fugacities.",
     formula: String.raw`\mu_i^{\mathrm{L}} = \mu_i^{\mathrm{V}}, \qquad f_i^{\mathrm{L}}(T,P,x_1,\dots,x_N) = f_i^{\mathrm{V}}(T,P,y_1,\dots,y_N), \qquad i = 1,\dots,N`,
     where: [
       { sym: "\\mu_i^{\\mathrm{L}}", means: "Chemical potential of component i in the liquid.", unit: "J/mol" },
@@ -87,7 +87,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     ],
     note: "Both phases are at the same \\(T\\) and \\(P\\); the two compositions are the unknowns.  For "
       + "\\(N\\) components there are \\(N\\) equations, and with the two sums of mole fractions the "
-      + "phase rule leaves \\(N\\) {@degrees-of-freedom|degrees of freedom}: for a binary, fixing \\(T\\) and \\(x_1\\) fixes \\(P\\) and \\(y_1\\).",
+      + "phase rule leaves \\(N\\) {@phase-rule|degrees of freedom}: for a binary, fixing \\(T\\) and \\(x_1\\) fixes \\(P\\) and \\(y_1\\).",
   },
   {
     n: 2,
@@ -103,15 +103,15 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "admits two writings.  In the gamma-phi route the fugacity is referred to the pure liquid at the same "
       + "temperature: \\(f_i^{\\mathrm{L}} = x_i\\,\\gamma_i\\,f_i^{0}\\), where \\(\\gamma_i\\) is the activity "
       + "coefficient, a function of \\(T\\) and \\(\\mathbf{x}\\) that measures the departure from the ideal "
-      + "solution, and \\(f_i^{0}\\) is the fugacity of the pure liquid.  That reference is the saturated "
-      + "liquid, whose fugacity equals that of its saturated vapour, \\(P_i^{\\mathrm{sat}}\\varphi_i^{\\mathrm{sat}}\\), "
+      + "solution, and \\(f_i^{0}\\) is the fugacity of the pure liquid.  That reference is the {@saturation|saturated "
+      + "liquid}, whose fugacity equals that of its saturated vapour, \\(P_i^{\\mathrm{sat}}\\varphi_i^{\\mathrm{sat}}\\), "
       + "taken from the saturation pressure to the pressure of the system by the Poynting factor.  In the "
       + "phi-phi route the liquid is described by the same equation of state as the vapour, "
       + "\\(f_i^{\\mathrm{L}} = x_i\\,\\varphi_i^{\\mathrm{L}}\\,P\\), with the liquid root of the equation, and "
       + "no activity coefficient is introduced.  The engine writes both: gamma-phi is its default for "
       + "activity models, with the saturated-vapour coefficient and the Poynting factor in the reference "
       + "whenever the vapour is not an ideal gas, and phi-phi is the choice for a mixture that an equation of "
-      + "state describes in both phases, such as a hydrocarbon mixture near its critical point, or PC-SAFT.  "
+      + "state describes in both phases, such as a hydrocarbon mixture near its {@critical-point|critical point}, or PC-SAFT.  "
       + "The equilibrium ratio \\(K_i = y_i/x_i\\) of each route follows by equating the two fugacities.",
     formula: String.raw`\text{gamma-phi:}\;\; K_i = \frac{\gamma_i\,P_i^{\mathrm{sat}}\,\varphi_i^{\mathrm{sat}}\,\exp\!\left[\dfrac{v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})}{RT}\right]}{\varphi_i^{\mathrm{V}}\,P}, \qquad \text{phi-phi:}\;\; K_i = \frac{\varphi_i^{\mathrm{L}}}{\varphi_i^{\mathrm{V}}}`,
     where: [
@@ -138,7 +138,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     ],
     body: "At a pressure near atmospheric the vapour is close to an ideal gas, so \\(\\varphi_i^{\\mathrm{V}}\\) "
       + "and \\(\\varphi_i^{\\mathrm{sat}}\\) are one, and the liquid is nearly incompressible, so the Poynting "
-      + "factor is one.  The gamma-phi equation then reduces to modified Raoult's law: the partial pressure of "
+      + "factor is one.  The gamma-phi equation then reduces to modified Raoult's law: the {@partial-pressure|partial pressure} of "
       + "a component is its mole fraction in the liquid times its activity coefficient times its vapour "
       + "pressure.  The bubble pressure of a liquid is the sum of the partial pressures, and the vapour "
       + "composition is each term over that sum.  If in addition the activity coefficients are one, the "
@@ -167,7 +167,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "\\(i\\) at constant \\(T\\), \\(P\\) and the other moles.  Summed with the mole fractions, the "
       + "coefficients return the whole.  Because \\(G^{\\mathrm{E}}\\) is one function of composition, the "
       + "coefficients of a mixture are not independent: at constant \\(T\\) and \\(P\\) they obey the "
-      + "Gibbs-Duhem equation, which for a binary ties the slopes of \\(\\ln\\gamma_1\\) and "
+      + "{@gibbs-duhem|Gibbs-Duhem} equation, which for a binary ties the slopes of \\(\\ln\\gamma_1\\) and "
       + "\\(\\ln\\gamma_2\\) against \\(x_1\\).  A model is one expression for \\(G^{\\mathrm{E}}\\); its "
       + "coefficients follow by differentiation and satisfy the equation by construction.  Measured "
       + "coefficients do so only within their uncertainty, and the equation is the standard test of "
@@ -179,7 +179,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
           + "activity coefficients as its partial molar derivatives at constant \\(T\\) and \\(P\\).",
         eq: String.raw`\ln\gamma_i = \left[\frac{\partial\,(nG^{\mathrm{E}}/RT)}{\partial n_i}\right]_{T,P,n_{j\ne i}}` },
       { step: "\\(G^{\\mathrm{E}}/RT\\) is homogeneous of degree one in the moles, so Euler's theorem "
-          + "returns the sum of the partial molar quantities; differentiating that sum and subtracting the "
+          + "returns the sum of the {@partial-molar-property|partial molar quantities}; differentiating that sum and subtracting the "
           + "derivative of the function gives the Gibbs-Duhem equation.",
         eq: String.raw`\sum_i x_i\,\mathrm{d}\ln\gamma_i = 0 \quad (T, P \text{ constant})` },
     ],
@@ -240,10 +240,10 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     title: "The map of the family and what lies outside it",
     body: "Every model of the family is an expression for \\(\\gamma_i\\), or an equation of state, and "
       + "they differ in the information they take.  Where measured data of the pair are at hand, the "
-      + "local-composition equations of Wilson, {@nrtl|NRTL} and UNIQUAC are regressed on them and are the most "
+      + "local-composition equations of {@wilson-equation|Wilson}, {@nrtl|NRTL} and {@uniquac|UNIQUAC} are regressed on them and are the most "
       + "accurate for that pair.  Where there are no data of the pair but the molecules are made of known "
       + "groups, {@unifac|UNIFAC} predicts the coefficients from group interactions.  Where only the molecule is "
-      + "known, COSMO-SAC predicts them from its screening-charge surface.  And where an equation of "
+      + "known, {@cosmo-sac|COSMO-SAC} predicts them from its screening-charge surface.  And where an equation of "
       + "state should describe both phases, as at high pressure or for a polymer or an associating "
       + "fluid, PC-SAFT replaces the gamma-phi route by phi-phi.  The figure sets each against the "
       + "information it needs and the chapter of the family that treats it.  Two matters lie outside the "

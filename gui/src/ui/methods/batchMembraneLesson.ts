@@ -121,7 +121,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "State variables of a batch membrane run",
-    body: "A spiral-wound module at steady state has one operating point: a feed enters, a "
+    body: "A spiral-wound module at {@steady-state|steady state} has one operating point: a feed enters, a "
       + "permeate and a retentate leave, and the numbers do not change.  A laboratory or pilot "
       + "rig is operated differently.  A vessel is charged, a pressure is applied across the "
       + "membrane, and every quantity is a function of time from the first second.  The "

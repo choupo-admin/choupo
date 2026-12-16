@@ -259,7 +259,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "from 1632 to 1216 inner Newton iterations (321 to 239, 407 to 309, 378 to 278, 526 to 390); the "
       + "printed sweep tables agreed to six digits and the largest relative change of a printed number "
       + "was 1.0e-10 (recorded in that commit's message).  "
-      + "The finite-difference {@jacobian|Jacobian} limits the looseness: a difference of two residuals divided by a "
+      + "The {@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} limits the looseness: a difference of two residuals divided by a "
       + "step h turns residual noise epsilon into a slope error of epsilon over h, so the inner tolerance "
       + "must lie well below h on a step that measures a Jacobian.  The engine's tear Newton builds its "
       + "Jacobian this way, with h of order the square root of machine precision times the unknown's "

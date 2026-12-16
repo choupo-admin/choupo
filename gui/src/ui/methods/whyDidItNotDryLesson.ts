@@ -90,7 +90,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Four dryers and their limits",
-    body: "Each row of the table is one steady-state run of the engine: a hygroscopic solid (sugar) in a "
+    body: "Each row of the table is one {@steady-state|steady-state} run of the engine: a hygroscopic solid (sugar) in a "
       + "solid dryer with ample air; the same dryer with one eighth of the air; a non-hygroscopic crystal "
       + "carrying free water in an evaporative dryer short of gas; and a coarse spray in a short chamber.  "
       + "A fifth row is the first dryer at the air flow set in the control beside the table.  Columns: the "
@@ -119,8 +119,8 @@ export const WHY_STEPS: readonly LessonStep[] = [
         unit: "kg water / kg dry solid" },
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture of the solid in the gas, from its sorption "
         + "isotherm (the engine's kpi X_equilibrium).", unit: "kg water / kg dry solid" },
-      { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the partial pressure of water "
-        + "vapour over the saturation pressure at the outlet temperature (the engine's kpi "
+      { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the {@partial-pressure|partial pressure} of water "
+        + "vapour over the {@saturation|saturation pressure} at the outlet temperature (the engine's kpi "
         + "exhaust_humidity); 1 for saturated gas.", unit: "dimensionless" },
       { sym: "T_\\mathrm{out}", means: "Outlet temperature of the gas (and, in the solid and evaporative "
         + "dryers, of the solid).", unit: "K" },
@@ -188,7 +188,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "carrying free water, with two differences: its exhaust is stopped at a declared water activity "
       + "(operation key maxExhaustHumidity, default 0.95) instead of at saturation, and its energy "
       + "balance uses a constant heat capacity of the gas, taken at the inlet temperature, and a Watson "
-      + "latent heat.  In the textbook adiabatic dryer, where the gas gives up heat only to evaporate "
+      + "{@latent-heat|latent heat}.  In the textbook adiabatic dryer, where the gas gives up heat only to evaporate "
       + "water, the state of the gas follows its adiabatic-saturation line and reaches the wet-bulb "
       + "temperature as it reaches saturation, so the two bounds are one.  They separate in the engine "
       + "because its balance also takes the solid and its moisture from the feed temperature to the "

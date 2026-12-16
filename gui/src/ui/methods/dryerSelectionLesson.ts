@@ -183,7 +183,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "contents are stirred or tumbled under vacuum (Perry p.12-46); the thermal efficiency of conduction dryers tends to be "
       + "higher because the hot gas of a convective dryer carries away a large enthalpy "
       + "(Mujumdar p.22).  The freeze dryer is a special case: the water leaves as ice sublimes "
-      + "under vacuum, below the triple point (Mujumdar p.22).  "
+      + "under vacuum, below the {@triple-point|triple point} (Mujumdar p.22).  "
       + "By mode of operation the same nine divide into continuous types (spray, rotary, belt, "
       + "drum and flash), batch types (tray and agitated vacuum, and the freeze dryer for "
       + "pharmaceuticals) and one built in both modes (the fluidised bed); the comparison table "
@@ -393,7 +393,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       { sym: "e", means: "The typical energy consumption of the type, kilojoules per "
         + "kilogram of water evaporated (Mujumdar Table 1.4): a range, never one number.",
         unit: "kJ/kg" },
-      { sym: "\\eta", means: "The share of the consumed energy that is the latent heat of "
+      { sym: "\\eta", means: "The share of the consumed energy that is the {@latent-heat|latent heat} of "
         + "evaporation itself: an upper bound on how well the dryer uses its heat, since heat "
         + "also warms the solid, the gas and the surroundings." },
       { sym: "\\Delta h_\\mathrm{vap}", means: "The heat of vaporisation of water, 2257 kJ/kg "

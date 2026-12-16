@@ -462,7 +462,7 @@ trays for a ppm specification (33 heights at the efficiency of the control); thr
 the measured points of Yanagi and Sakata; the factor between HETP and $H_{OG}$ against $\lambda$; the interface and the film
 resistances of the rate-based bed \file{ratebased01\_schulz\_0p10bar}, run once without its F-factor sweep; and the stripping factor and
 the local HETP along that bed, where $\lambda$ crosses 1.  The published comparisons and the selection table name the origin of every
-row.  Five problems, optional, each with a hint and a second try, come last, before the limits and the references.  Nothing waits for an
+row.  The HETP is defined in the step ``HETP of a packed bed'' (concept \code{hetp}, linked from the chapters that use it); the packed height $Z = N_t\,\mathrm{HETP}$ holds per section with one $\lambda$, plus the height of the internals that are not packing, and where the equilibrium line is curved or the liquid reacts the rate-based model is the route.  Six problems, optional, each with a hint and a second try, come last, before the limits and the references.  Nothing waits for an
 answer, and every number carries its origin mark.
 
 \derivation{Theory Guide, \emph{Columns from their internals: total reflux, computed tray efficiency, packed beds}
@@ -474,6 +474,64 @@ bubble-point} (\theorydest{ch:distillation}) for the column and its declared Mur
 Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
+
+\subsection*{Gibbs energy and chemical potential \quad(\code{tool=gibbs-chemical-potential})}\label{sec:edu-gibbs-chemical-potential}
+The last chapter of the trunk of the branch \emph{Thermodynamics}, written as a handbook chapter.  It founds, before any model of a mixture,
+the Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as its change per mole added, the
+partial molar property and the sum over components, the Gibbs--Duhem relation, and the criterion of equilibrium for phases and for a
+reaction.  Three live runs stand under it: water on its saturation line at 450~K (\code{refEoS02\_water\_saturation\_phases}: the liquid and
+the vapour have the same Gibbs energy and the same fugacity coefficient), the element potentials of the water-gas shift
+(\code{gibbs01\_water\_gas\_shift}: the chemical potential of each species as the page's declared sum over its atoms, and the stoichiometric
+sum zero), and the liquid pair of water and 1-butanol (\code{binary04\_tangent\_plane\_water\_nbutanol}, the case of \emph{How many
+phases?}: the activities equal in the two liquids, and the Gibbs--Duhem terms of the engine's own table).  The common tangent is not
+rederived; the chapter links the one that treats it.  The limits say that the engine does not print the fugacity of a component of a
+mixture and that the potentials of the reacting gas carry the engine's element datum.  Four open problems on new states close the chapter,
+each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:chemical-potential}.
+\declaredanchor{sec:chemical-potential}
+
+\subsection*{States of a pure fluid \quad(\code{tool=pure-fluid-states})}\label{sec:edu-pure-fluid-states}
+The entry chapter of the sub-branch \emph{Pure substances and cycles} of \emph{Thermodynamics}, written as a handbook chapter.  It founds
+the saturation line from the triple point to the critical point (the vapour pressure against temperature), the vapour quality and the lever
+rule inside the dome, the latent heat and the Clapeyron slope, superheat and subcooling, and the four pairs of variables that fix a state
+on the plateau.  Five live runs of water stand under it: the pressure-temperature diagram (\code{phase01\_water\_full}), the steam dome
+(\code{steam04\_rankine\_dome}, the case the steam-cycle chapter reads, through the same readers), the dome at the temperature of an
+expansion's exhaust (the quality three ways: the flash's vapour fraction, and the lever rule on the entropy and on the enthalpy), four
+states each fixed by a different pair (\code{flashSpec01\_wet\_steam\_expansion}) and the two states of water at 450~K
+(\code{refEoS02\_water\_saturation\_phases}, the case of the chapter on the Gibbs energy: the latent heat as $T\,\Delta s$).  The slope of the
+saturation line is compared with the Clapeyron equation on the engine's own table.  The limits say that the engine carries two critical
+temperatures of water and that the solid lines of the diagram are the case's declarations.  Three open problems on new states close the
+chapter, each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:pure-fluid-states}.
+\declaredanchor{sec:pure-fluid-states}
+
+\subsection*{Phases in contact \quad(\code{tool=phases-in-contact})}\label{sec:edu-phases-in-contact}
+The entry chapter of the sub-branch \emph{Phase equilibrium} of \emph{Thermodynamics}, written as a handbook chapter.  It founds what two
+phases in contact share (the temperature, the pressure and the chemical potential of each component), the \emph{phase rule} counted from
+those equalities, the \emph{partial pressure}, the \emph{K-value}, the \emph{bubble point} and the \emph{dew point}, and the \emph{tie
+line}; the last three concepts moved here from the chapter on the flash of Distillation, whose step on K-values is now titled by what it
+keeps.  The criterion of equilibrium for a liquid and its vapour is linked from the chapter on liquid mixtures, not repeated.  Two live
+runs stand under it: the two states of water at 450~K (\code{refEoS02\_water\_saturation\_phases}, read through the same function as the
+chapter on the Gibbs energy) and the first bubble, the last drop and the half-vaporised state of a liquid of 50~mol\,\% benzene at
+101\,325~Pa (\code{flashSpec04\_benzene\_toluene\_bubble\_dew}, the feed and the pressure of \code{column01}).  The partial pressures, the
+K-values formed from two mole fractions and the lever rule are the page's declared arithmetic; no vapour pressure is evaluated by the
+page.  The limits say that the pair is ideal by declaration, that the vapour pressure of benzene is extrapolated, and that the fugacity of
+a component of a mixture is not printed.  Three open problems close the chapter, each with its worked solution folded apart; it has no
+multiple-choice questions.  Theory: Section~\ref{sec:phases-in-contact}.
+\declaredanchor{sec:phases-in-contact}
+
+\subsection*{Process formulation \quad(\code{tool=process-formulation})}\label{sec:edu-process-formulation}
+The entry chapter of the branch \emph{Process formulation and balances}, written as a handbook chapter.  It starts before any equation, at
+a drawing: a closed boundary round one tank with two feeds and one outlet, and the three streams that cross it, each fixed by the flow of
+every component and two variables.  Sections, each titled by its subject: the boundary and the streams; the stream variables and the basis
+of calculation; the balances at steady state, total, per component and per element; the energy balance of the same boundary; the count of
+unknowns, equations and specifications that says whether the problem is posed, with two live refusals of damaged copies of the case (the
+file of the outlet deleted, the temperature of a feed deleted); the closure of a solved problem; and the variants (accumulation, reaction,
+recycle, several units, a separation) with the chapter that treats each.  The worked example is a live run of
+\code{steady/flowsheets/tank01\_two\_feeds}: the engine's flows, temperatures, enthalpy flows and three balance reports, with every sum,
+difference and count as page arithmetic.  The liquid of the case is an ideal mixture, so its heat of mixing is zero; the chapter says so.
+Three open problems on new states (two feeds on a new basis, a count with a redundant specification, a closure that fails on one
+component) close the chapter, each with its worked solution folded apart; it has no multiple-choice questions.  Theory:
+Section~\ref{sec:process-formulation}.
+\declaredanchor{sec:process-formulation}
 
 \subsection*{Two phases in counter-current contact \quad(\code{tool=phase-contact})}\label{sec:edu-phase-contact}
 The first chapter of the Absorption and extraction family, written as a handbook chapter.  It starts at the system, before any method: two
@@ -867,16 +925,30 @@ The first chapter of the Thermodynamics family, written as a handbook chapter.  
 named.  Sections, each titled by its quantity: system and boundary, with a figure of one control volume (streams, heat and work positive
 into the system, entropy generated inside) and the three switches closed, steady and adiabatic; the mass, energy and entropy balances,
 accumulation $=$ in $-$ out $+$ generation, with mass in kg; state and its variables, the phase rule and the two variables that fix a
-stream, with the pairs of the \code{flashSpec} operation; the energy balance of a steady flow device and the enthalpy; the entropy
+stream, with the pairs of the \code{flashSpec} operation; state functions and path quantities, $\mathrm{d}$ and $\delta$ (the home of
+the concepts \emph{exact differential} and \emph{path quantity}: one ideal gas of the engine taken between the same two states by two
+paths, with one change of entropy and two heats, the closed cycle with $\oint\mathrm{d}S=0$ and $\oint\delta Q\ne 0$, three arguments
+for the entropy being a state function --- Carnot and Clausius, the crossed derivatives of the ideal gas with $1/T$ as integrating
+factor, and Boltzmann's count of arrangements done classically, the entropy of doubling the volume giving the gas constant of the
+engine --- and the link $\mathrm{d}S=\delta Q_\mathrm{rev}/T$ to the entropy balance); the energy balance of a steady flow device and the enthalpy; the entropy
 balance of a steady flow device, the isentropic reference, the efficiency, and the temperature at which a heat is priced; where the
 subject divides.  Two worked examples are live runs: the steam turbine of \code{steady/power/rankine03\_wet\_exhaust} (energy balance
 closed on the engine's enthalpy flows and shaft work; entropy generated read from the unit's row of the entropy balance and recomputed
 from the two entropy flows) and the condenser of \code{steady/power/rankine04\_wet\_condenser} (duty against the enthalpy change; the
 entropy generated at the engine's boundary, the condensing temperature, and, as arithmetic of the page, at a cooling-water boundary).
-Three open problems on new states close the chapter, each with its worked solution folded apart from the statement and the error most
+Four open problems on new states close the chapter, each with its worked solution folded apart from the statement and the error most
 often made: a turbine and a throttling valve, whose states are returned live by the \code{flashSpec} operation, and a heater on air
-solved with a constant heat capacity beside a live run of \code{steady/thermo/air01\_heater\_expand}.  The chapter has no
-multiple-choice questions.  Theory: Section~\ref{sec:thermo-system-balances}.
+solved with a constant heat capacity beside a live run of \code{steady/thermo/air01\_heater\_expand}, and two paths between two other
+states of the gas of the state-functions step.
+The example of the state-functions step ends in a figure at three scales under one scale control (C751b): the macroscopic view (a piston
+and cylinder animated along path 1 or path 2, the P--v and T--s diagrams with both paths and the states A, C1, B, C2, and arrows for $Q$ and
+$W$ sized by the engine's numbers of the tables), the classical molecular view (a box of up to four molecules, a partition that is removed,
+a grid of counting cells and the $2^N$ arrangements shown one by one, with the engine's $(s(D)-s(A))/\ln 2$ beside the count) and the quantum
+view (the levels of a particle in a box, which draw together as the box doubles and merge into a band as the box is zoomed out, the limit
+that is the molecular panel).  One colour is kept for path 1, one for path 2 and one for the entropy in all three panels.  Movement is an
+illustration, labelled as such; under reduced motion the figure is still and the sliders move it, and the panels stack at phone width.
+The chapter has no
+multiple-choice questions.  Theory: Sections~\ref{sec:thermo-system-balances} and~\ref{sec:state-functions}.
 \declaredanchor{sec:thermo-system-balances}
 
 \subsection*{Electricity from heat: the steam cycle \quad(\code{tool=rankine-cycle})}\label{sec:edu-rankine-cycle}
@@ -3126,7 +3198,12 @@ with no section of its own, gets no home until it has one.
   \item[L3] A mark is closed, carries the text it shows, and stands only
         in prose (never inside a formula); a student never sees a brace.
   \item[L4] Every other chapter that mentions a concept by one of its terms
-        links it at or before the first mention.
+        links it at or before the first mention.  The shown text of a mark of
+        \emph{another} concept is not a mention of this one: the words of
+        \code{\{@phase-rule|degrees of freedom\}} do not fire the concept
+        \emph{degrees of freedom}, whose home counts the specifications of a
+        problem (C747 P4; the shown text of a concept's own mark still counts
+        as the link).
   \item[L5] No circle: a step does not link the concepts it declares, and
         links a concept at most once.
   \item[L6] The exceptions are one file, \code{gui/tests/conceptLinkDebt.tsv},
@@ -3144,6 +3221,51 @@ with no section of its own, gets no home until it has one.
         is a \code{debt} row of the same file, with the reason, and leaves it
         when an author names the concept in it; the rows only shrink.
 \end{itemize}
+
+\subsection*{One home for the explanation}
+
+The principle: the section that declares a concept owns its
+\emph{definition}, its \emph{foundation} and its \emph{derivation}; another
+chapter that needs the concept summarises it, links it, and does not write it
+again.  What stays in the other chapter is the \emph{local context}: which
+length is the characteristic length in pipe flow (the inside diameter), which
+balance a given unit writes, which numbers of a record the chapter reads into
+an equation.  Nothing is rewritten for taste, and no home moves.  Two further
+rules hold the principle where a test can read it (design:
+\code{docs/design/c720-fold-duplicate-explanations.md}); both stand beside
+L1--L8 in \code{gui/tests/conceptLinks.test.ts} and share one exception
+file, \code{gui/tests/conceptDuplicateDebt.tsv}, exact in both directions as
+L6 is.
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item[D1] Outside the home's chapter, no step or limit has a title that,
+        folded, equals the concept's name, one of its \code{terms} or the
+        home section's title.  Two sections that both present themselves as
+        the explanation leave the reader unable to tell the explanation from
+        the use; a title says what is local (``Friction factor along a gas
+        line'').  An exception is \code{other-sense} (the word means another
+        quantity there) or \code{debt}, with the reason.
+  \item[D2] A step outside the home's chapter that prints an equation
+        canonically equal to one of the home's (its formula or a derivation
+        row, eight characters or more) is listed with a kind:
+        \code{restated} (permanent: the section computes with it; it must
+        carry the concept's mark in its prose), \code{other-equation}
+        (permanent: an equation of the same form that is not the concept) or
+        \code{debt} (a fold is planned).  A section that is itself the home of
+        another concept is judged as that home, not as a copy.  The
+        canonical form (the \code{canonEquation} function of the test, the one
+        authority) unwraps \verb|\mathrm|, \verb|\text|, \verb|\operatorname|,
+        reads \verb|\dfrac| and \verb|\tfrac| as \verb|\frac|, and removes
+        \verb|\left|, \verb|\right|, the spacing commands and the blanks.
+\end{itemize}
+
+Honest limits: D2 compares strings, so two notations of one relation
+($g^E/RT$ and $G^E/RT$), a renamed index, or an equation written in a
+paragraph escape it; it is a tripwire against copy-and-paste, not a proof of
+absence.  A repeated \emph{definition in prose} has no objective test and is
+not a rule: \code{bin/curate/measure\_duplicate\_explanations.py} prints the
+candidates (read-only, a list to read, never a verdict), from the sections
+that \code{concept\_links.mjs --units} dumps.
 
 % =====================================================================
 \section{Notes for maintainers}\label{sec:edu-maintenance}

@@ -206,7 +206,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         eq: String.raw`\Delta_r H^\circ \;\to\; \Delta_r H^\circ + \sum_i \nu_i\, c_i` },
       { step: "The sum vanishes when the constants are built from a datum the reaction conserves.  The "
           + "elements are such a datum: with each species' constant written as the sum of its atoms' "
-          + "constants, the atom balance of the reaction makes the stoichiometric sum zero for every "
+          + "constants, the {@element-balance|atom balance} of the reaction makes the stoichiometric sum zero for every "
           + "reaction at once.",
         eq: String.raw`c_i = \sum_e n_{e,i}\, c_e \;\Rightarrow\; \sum_i \nu_i\, c_i = \sum_e c_e \sum_i \nu_i\, n_{e,i} = 0` },
       { step: "The formation convention is such a choice: every element in its reference phase is set "
@@ -247,7 +247,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "the reference by construction.  A datum tabulated for the real gas at 1 bar would need its own "
       + "residual, h^R(298.15 K, 1 bar), taken off; for methane on SRK that term is small and not zero, and a "
       + "program that mixes the two conventions is wrong by it.  The ideal-gas term is independent of pressure, "
-      + "so whether a table's standard pressure is 1 bar or 1 atm moves an entropy or a Gibbs energy and "
+      + "so whether a table's standard pressure is 1 bar or 1 atm moves an entropy or a {@gibbs-energy|Gibbs energy} and "
       + "leaves an enthalpy unchanged.  With every species on the one datum, a reactor's energy balance on "
       + "these enthalpies requires no reaction enthalpy: the heat of reaction is contained in the formation "
       + "terms, as the chapter on reaction enthalpy shows for the ammonia converter.",
@@ -258,7 +258,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     body: "A reactor balance can be organised in two ways, and both are correct when they include the same "
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
-      + "second evaluates the reaction enthalpy at the reactor temperature by Kirchhoff's relation and arranges "
+      + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation} and arranges "
       + "the sensible terms accordingly.  The 298.15 {@k-value|K value} is correct with its sensible terms and "
       + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
       + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
@@ -333,8 +333,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { id: "equilibrium-constant", name: "Equilibrium constant",
         terms: ["equilibrium constant", "equilibrium constants"] },
     ],
-    body: "Three derivatives with respect to temperature belong to three different quantities.  Kirchhoff's "
-      + "relation gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
+    body: "Three derivatives with respect to temperature belong to three different quantities.  {@kirchhoff-relation|Kirchhoff's "
+      + "relation} gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
       + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "
       + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
       + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
@@ -370,7 +370,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
           + "it is zero and the quotient equals K:",
         eq: String.raw`\Delta_r G = \Delta_r G^\circ + R T \ln Q, \qquad Q = \prod_i a_i^{\nu_i}` },
       { step: "For a gas the activity is the fugacity over the standard pressure, "
-          + "and the fugacity is the partial pressure times the fugacity "
+          + "and the fugacity is the {@partial-pressure|partial pressure} times the fugacity "
           + "coefficient that the equation of state evaluates:",
         eq: String.raw`a_i = \frac{f_i}{p^\circ} = \frac{\varphi_i\, y_i\, P}{p^\circ}` },
     ],

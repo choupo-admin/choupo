@@ -365,7 +365,7 @@ describe("equilibrium-or-rate-based: the handbook form", () => {
     expect(prose).not.toMatch(/\(step \d\)/);
   });
   it("the problems keep their ids and point at steps the chapter has", () => {
-    expect(EQ_RB_QUIZ.map((q) => q.id)).toEqual(["murphree", "trace-spec", "where-from", "limits-of-one-number", "hetp"]);
+    expect(EQ_RB_QUIZ.map((q) => q.id)).toEqual(["murphree", "trace-spec", "where-from", "limits-of-one-number", "hetp-times-stages", "hetp"]);
     for (const q of EQ_RB_QUIZ) for (const n of q.steps) expect(EQ_RB_STEPS.some((s) => s.n === n), q.id).toBe(true);
     expect(EQ_RB_LIMITS.map((l) => l.id)).toEqual(["engine-lines", "papers-opened", "hetp-source", "no-rate-based",
       "easy-column", "measured", "incomplete", "hetp-local", "overall-relation", "browser"]);

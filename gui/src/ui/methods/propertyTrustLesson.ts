@@ -85,7 +85,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Sensitivity of the vapour pressure to the boiling point",
     body: "A residual \\(r\\) corresponds to a temperature error, and the relation between them follows from the "
-      + "Clapeyron equation.  For a vapour treated as an ideal gas and a liquid volume neglected beside the "
+      + "{@clapeyron-equation|Clapeyron equation}.  For a vapour treated as an ideal gas and a liquid volume neglected beside the "
       + "vapour's, the slope of \\(\\ln P_{\\mathrm{sat}}\\) against \\(T\\) is \\(\\Delta H_{\\mathrm{vap}} / (R T^2)\\) "
       + "(Clapeyron 1834, in the form of Clausius 1850).  Near \\(T_{\\mathrm{b}}\\), a record whose declared "
       + "\\(T_{\\mathrm{b}}\\) differs by \\(\\delta T\\) from the temperature at which its own correlation gives one "
@@ -96,10 +96,10 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\mathrm{d}\ln P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{\Delta H_{\mathrm{vap}}}{R\,T^{2}} \qquad r \approx \frac{\Delta H_{\mathrm{vap}}}{R\,T_{\mathrm{b}}^{2}}\,\delta T`,
     where: [
       { sym: "T", means: "temperature", unit: "K" },
-      { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar enthalpy of vaporisation", unit: "J/mol" },
+      { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar {@latent-heat|enthalpy of vaporisation}", unit: "J/mol" },
       { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
       { sym: "\\delta T", means: "declared T_b minus the temperature at which the correlation gives P_atm", unit: "K" },
-      { sym: "\\Delta V", means: "molar volume of the saturated vapour minus that of the saturated liquid", unit: "m³/mol" },
+      { sym: "\\Delta V", means: "molar volume of the {@saturation|saturated vapour} minus that of the saturated liquid", unit: "m³/mol" },
     ],
     derivation: [
       { step: "Clapeyron equation for the saturated pure liquid, with the molar volume change of vaporisation",
@@ -169,9 +169,9 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Gibbs-Duhem equation",
-    body: "The activity coefficients of the two components of a liquid are partial molar quantities of one "
+    body: "The activity coefficients of the two components of a liquid are {@partial-molar-property|partial molar quantities} of one "
       + "function, \\(g^E\\), and cannot vary independently.  The relation between their changes is the "
-      + "Gibbs-Duhem equation; at constant temperature and pressure it reduces to a single constraint on the "
+      + "{@gibbs-duhem|Gibbs-Duhem} equation; at constant temperature and pressure it reduces to a single constraint on the "
       + "slopes of \\(\\ln\\gamma_1\\) and \\(\\ln\\gamma_2\\) with composition.  The engine evaluates the "
       + "residual \\(\\varepsilon\\) of that constraint at each interior point of the set by central differences "
       + "over the neighbouring points, on their actual spacing.  The textbook equation for an isobaric set "
@@ -192,7 +192,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       { sym: "x_2", means: "liquid mole fraction of component 2, 1 - x_1", unit: "mol/mol" },
     ],
     derivation: [
-      { step: "The molar Gibbs energy of the mixture at fixed T and P changes only through composition, and g^E/RT is a sum of the partial properties",
+      { step: "The molar {@gibbs-energy|Gibbs energy} of the mixture at fixed T and P changes only through composition, and g^E/RT is a sum of the partial properties",
         eq: String.raw`\frac{g^{E}}{R\,T} = x_1 \ln\gamma_1 + x_2 \ln\gamma_2` },
       { step: "Differentiating with respect to x_1 at constant T and P (x_2 = 1 - x_1)",
         eq: String.raw`\frac{\mathrm{d}}{\mathrm{d}x_1}\frac{g^{E}}{R\,T} = \ln\gamma_1 - \ln\gamma_2 + x_1\frac{\mathrm{d}\ln\gamma_1}{\mathrm{d}x_1} + x_2\frac{\mathrm{d}\ln\gamma_2}{\mathrm{d}x_1}` },

@@ -179,7 +179,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "T", means: "the reactor temperature", unit: "K" },
       { sym: "\\Delta G^\\circ", means: "the standard Gibbs energy of reaction", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
-      { sym: "g_i^\\circ", means: "the standard molar Gibbs energy of species i, ideal gas at 1 bar, on the datum of the elements", unit: "J/mol" },
+      { sym: "g_i^\\circ", means: "the standard molar {@gibbs-energy|Gibbs energy} of species i, ideal gas at 1 bar, on the datum of the elements", unit: "J/mol" },
       { sym: "\\nu_i", means: "the stoichiometric coefficient of species i", unit: "–" },
       { sym: "y_i", means: "the mole fraction of species i at equilibrium", unit: "–" },
       { sym: "P", means: "the reactor pressure", unit: "bar" },
@@ -242,7 +242,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "to methanol has been pursued for decades and is not the route by which methanol is made at scale. Routes A and B carry the same "
       + "dependence on selectivity at a milder scale: with methanation allowed, the equilibrium of synthesis gas is methane.",
     derivation: [
-      { step: "The Gibbs energy of the mixture is the sum of the amounts times the chemical potentials, minimised subject to the amount of each element being fixed.",
+      { step: "The Gibbs energy of the mixture is the sum of the amounts times the {@chemical-potential|chemical potentials}, minimised subject to the amount of each element being fixed.",
         eq: String.raw`G=\sum_i n_i\,\mu_i,\qquad \sum_i a_{ki}\,n_i=b_k` },
       { step: "The condition of the minimum is that each chemical potential equals a combination of multipliers, one per element; for an ideal gas the potential is written with the mole fraction.",
         eq: String.raw`\mu_i^\circ+R\,T\ln\frac{y_i\,P}{P^\circ}=\sum_k \lambda_k\,a_{ki}` },
@@ -268,7 +268,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "n_{\\mathrm{CH_4}}", means: "the amount of methane fed", unit: "mol" },
     ],
     note: "In the engine. gibbsReactor (src/unitOperations/reactor/GibbsReactor.cpp) minimises \\(G\\) over the species the case lists, with the "
-      + "element balances C, H and O, and prints the multipliers \\(\\lambda_k\\) (KPI lambda_C, lambda_H, lambda_O). The package is the ideal gas of "
+      + "{@element-balance|element balances} C, H and O, and prints the multipliers \\(\\lambda_k\\) (KPI lambda_C, lambda_H, lambda_O). The package is the ideal gas of "
       + "the witness. Validity. The result is the thermodynamic limit of the listed species; a species the case does not list (carbon, ethane, formaldehyde) is not offered to the minimum.",
   },
   {

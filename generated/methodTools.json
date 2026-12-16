@@ -421,6 +421,16 @@
       ]
     },
     {
+      "id": "balances",
+      "title": "1. Process formulation and balances",
+      "line": "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
+      "light": "#8a3fc0",
+      "dark": "#cd9cf0",
+      "tools": [
+        "process-formulation"
+      ]
+    },
+    {
       "id": "thermo",
       "title": "2. Thermodynamics",
       "line": "State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.",
@@ -432,9 +442,12 @@
         "thermometer-trust",
         "what-is-entropy",
         "thermo-experiments",
+        "gibbs-chemical-potential",
+        "pure-fluid-states",
         "rankine-cycle",
         "two-roots",
         "pcsaft-theory",
+        "phases-in-contact",
         "how-many-phases",
         "sle-pair",
         "mixture-equilibrium",
@@ -696,6 +709,32 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+        }
+      ]
+    },
+    {
+      "id": "pure-fluids-cycles",
+      "title": "Pure substances and cycles",
+      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
+      "href": "/app/?workspace=methods&family=pure-fluids-cycles",
+      "steps": [
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
+        },
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
         }
       ]
     },
@@ -722,9 +761,15 @@
     {
       "id": "phase-equilibrium",
       "title": "Phase equilibrium",
-      "intro": "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+      "intro": "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
       "href": "/app/?workspace=methods&family=phase-equilibrium",
       "steps": [
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
+        },
         {
           "tool": "how-many-phases",
           "label": "Stability",
@@ -1622,8 +1667,8 @@
       ]
     }
   ],
-  "liveTools": 140,
-  "registryTools": 140,
+  "liveTools": 144,
+  "registryTools": 144,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1977,6 +2022,62 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=flash-operating-line"
+    },
+    {
+      "id": "process-formulation",
+      "label": "Process formulation",
+      "blurb": "Boundary, streams, basis, unknowns and specifications, and the closure of a balance.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "A process problem before any equation: the system boundary and the streams that cross it, the stream specification and the basis of calculation, steady state with the component and element balances, the energy balance of the same boundary, the count of unknowns, equations and specifications that says whether the problem is posed, and the closure of a solved problem; one tank with two feeds run live, the engine's stop on an absent outlet file and on an absent temperature, and three open problems on new states with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=process-formulation"
+    },
+    {
+      "id": "gibbs-chemical-potential",
+      "label": "Gibbs energy and chemical potential",
+      "blurb": "Gibbs energy as the potential at fixed T and P; chemical potential.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "The Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as the change of it per mole added, the partial molar property and the sum over components, the Gibbs-Duhem relation, and the criterion of equilibrium for phases and for a reaction; read on water on its saturation line (the Gibbs energy and the fugacity coefficient equal in the liquid and the vapour at 450 K), on the element potentials of the water-gas shift (the stoichiometric sum of the chemical potentials), and on the liquid pair of water and 1-butanol (equal activities and the Gibbs-Duhem terms of the engine's table); three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+    },
+    {
+      "id": "pure-fluid-states",
+      "label": "States of a pure fluid",
+      "blurb": "Saturation line, quality, lever rule and latent heat of water.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "How one substance divides the pressure-temperature plane into solid, liquid and vapour; the saturation line from the triple point to the critical point (vapour pressure against temperature); the vapour quality and the lever rule inside the dome, checked on the exhaust of an expansion; the latent heat as the temperature times the entropy difference and the Clapeyron slope of the line, checked on the engine's table; superheat and subcooling at the boiler pressure; and the four pairs of variables that fix a state on the plateau, read on a flash; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=pure-fluid-states"
+    },
+    {
+      "id": "phases-in-contact",
+      "label": "Phases in contact",
+      "blurb": "Phase rule, partial pressure, K-value, bubble and dew points.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "What a liquid and a vapour in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapour fraction; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=phases-in-contact"
     },
     {
       "id": "column-system",

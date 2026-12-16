@@ -79,7 +79,7 @@ const step = (n: number) => PSYCHRO_STEPS.find((s) => s.n === n)!;
 
 /** The chapter's table of contents: the sections, in order, named by their quantity. */
 const SECTIONS = [
-  "The psychrometric chart", "Humidity ratio", "Saturation and relative humidity", "Dew point",
+  "The psychrometric chart", "Humidity ratio", "Saturation and relative humidity", "Dew point of humid air",
   "Adiabatic saturation temperature", "Wet-bulb temperature", "Enthalpy of humid gas",
   "Processes on the chart", "Effect of total pressure", "Other gas-vapour systems",
 ] as const;

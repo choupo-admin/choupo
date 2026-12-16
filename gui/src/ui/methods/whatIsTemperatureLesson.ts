@@ -177,7 +177,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       + "src/core/Units.H; the graphical interface converts for display alone.  The engine carries "
       + "one temperature: it applies no correction between \\(T\\) and \\(T_{90}\\).  The one place the engine names "
       + "ITS-90 is the diagnostic of an over-specified stream.  A pure stream declared wet, with a "
-      + "vapour fraction between zero and one, is checked against the saturation curve of the "
+      + "vapour fraction between zero and one, is checked against the {@saturation|saturation curve} of the "
       + "package in use, and the engine stops on a temperature outside the tolerance of that curve and "
       + "states both temperatures.  For water at 101 325 Pa the message adds that 100 °C, 373.15 K, is "
       + "not the boiling point of water at 1 atm on ITS-90, which is 99.97 °C.  The value "

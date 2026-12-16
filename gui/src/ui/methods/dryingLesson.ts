@@ -187,7 +187,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
     title: "Constant-rate period",
     body: "While liquid moisture covers the surface, the flux is that of evaporation from a free "
       + "liquid surface and does not depend on the solid.  The surface takes the temperature at which "
-      + "the heat arriving from the gas equals the latent heat leaving with the vapour, the {@wet-bulb-temperature|wet-bulb "
+      + "the heat arriving from the gas equals the {@latent-heat|latent heat} leaving with the vapour, the {@wet-bulb-temperature|wet-bulb "
       + "temperature} \\(T_\\mathrm{wb}\\), below the gas temperature \\(T\\); a heat-sensitive material "
       + "therefore stays cool through this period, whatever the gas temperature.  The engine finds "
       + "\\(T_\\mathrm{wb}\\) from the first relation below by bisection between 273.65 K and \\(T\\), to "
@@ -196,7 +196,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
       + "latent heat at \\(T_\\mathrm{wb}\\).  The psychrometric wet bulb of the Psychrometrics chapter "
       + "multiplies the right-hand side by \\(\\mathrm{Le}^{2/3}\\); the two coincide closely for water "
       + "in air and differ for other pairs.  The saturation humidity is Dalton's relation on the "
-      + "saturation pressure of the thermodynamic package, third line.  The flux is then formed on the "
+      + "{@saturation|saturation pressure} of the thermodynamic package, third line.  The flux is then formed on the "
       + "mass-transfer side alone, second line, with a gas-{@mass-transfer-coefficient|film coefficient} \\(k_Y\\) that is declared "
       + "sample and equipment data: no correlation in gas velocity or geometry is evaluated, so the "
       + "controls move \\(T_\\mathrm{wb}\\) and the driving force and leave \\(k_Y\\) as the case declares "
@@ -303,7 +303,7 @@ n \ne 1:\quad \Phi &= \left[\,1 - (1 - n)\,\frac{t - t_c}{\tau}\right]^{1/(1 - n
       + "\\(X_\\mathrm{eq}\\) is the lower bound of drying in that gas: the flux is zero there, and a "
       + "longer run does not pass it.  A drier product requires a gas of lower water activity, that "
       + "is, drier or hotter.  The engine computes \\(X_\\mathrm{eq}\\); it is not declared.  The "
-      + "partial pressure of the moisture follows from the declared humidity ratio, the water activity "
+      + "{@partial-pressure|partial pressure} of the moisture follows from the declared humidity ratio, the water activity "
       + "\\(a_w\\) is its ratio to the saturation pressure at the gas temperature, and the isotherm is "
       + "the Guggenheim-Anderson-de Boer (GAB) equation with the three constants of the solid's "
       + "sorption record.  Those constants are sample data, carried by the case and not by the "
@@ -481,9 +481,8 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
     body: "The engine solves the balance Y_sat(T_wb) − Y = (c_c + Y c_v)(T − T_wb)/λ for T_wb by "
       + "bisection at Lewis = 1 and publishes it as the T_wb KPI; the flux is then formed on the "
       + "mass-transfer side alone.  The heat and mass statements are the same one only because "
-      + "Lewis = 1 is assumed (the Lewis number is the ratio of the thermal to the mass diffusivity "
-      + "of the gas; for air and water it is about 0.85 to 0.9, a close assumption, not an exact "
-      + "one).  The bracket of the bisection starts at 273.65 K: a gas whose wet bulb would lie at or "
+      + "Lewis = 1 is assumed (for air and water the {@lewis-number|Lewis number} is about 0.85 to 0.9, "
+      + "a close assumption, not an exact one).  The bracket of the bisection starts at 273.65 K: a gas whose wet bulb would lie at or "
       + "below freezing is outside this psychrometry.  And k_Y is declared sample and equipment data, "
       + "not a correlation: this model does not predict a transfer coefficient from the state of the "
       + "gas.",
@@ -520,7 +519,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
       + "campaign energy balance as UNAVAILABLE rather than closing it with a term it cannot price.  "
       + "latentEnergy_kJ is the moisture evaporated times the latent heat at the wet bulb, for both "
       + "periods.  The evaporated moisture is booked as an outlet stream of the campaign, and the "
-      + "mass and element balances close with it.",
+      + "mass and {@element-balance|element balances} close with it.",
   },
 ];
 

@@ -233,7 +233,7 @@ describe("the chapter is a handbook chapter", () => {
     const second = html.indexOf('data-handbook-section="local-composition"');
     expect(first).toBeGreaterThan(0);
     expect(figure).toBeGreaterThan(first);
-    expect(figure).toBeLessThan(html.indexOf("The activity coefficient"));
+    expect(figure).toBeLessThan(html.indexOf("of one function, the molar excess"));
     expect(second).toBeGreaterThan(figure);
     expect(src).toMatch(/form:\s*"handbook"/);
     expect(src).not.toMatch(/\blead\b\s*[:,]/);

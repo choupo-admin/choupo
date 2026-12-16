@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 140,
+      "chapterCount": 144,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -27,6 +27,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "process-formulation",
+          "label": "Process formulation",
+          "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
+          "href": "/app/?workspace=methods&tool=process-formulation"
         },
         {
           "tool": "thermodynamic-system",
@@ -59,6 +65,18 @@
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+        },
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
+        },
+        {
           "tool": "rankine-cycle",
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
@@ -75,6 +93,12 @@
           "label": "PC-SAFT",
           "why": "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair.",
           "href": "/app/?workspace=methods&tool=pcsaft-theory"
+        },
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
           "tool": "how-many-phases",
@@ -900,19 +924,20 @@
       ],
       "line": "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
       "intro": null,
-      "entry": null,
+      "entry": "process-formulation",
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
-      "toWrite": [
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "process-formulation",
-          "title": "Entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet)",
-          "backlog": null
+          "tool": "process-formulation",
+          "label": "Process formulation",
+          "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
+          "href": "/app/?workspace=methods&tool=process-formulation"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -985,7 +1010,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 34,
+      "chapterCount": 37,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1018,6 +1043,18 @@
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
+        },
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
+        },
+        {
           "tool": "rankine-cycle",
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
@@ -1034,6 +1071,12 @@
           "label": "PC-SAFT",
           "why": "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair.",
           "href": "/app/?workspace=methods&tool=pcsaft-theory"
+        },
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
           "tool": "how-many-phases",
@@ -1209,7 +1252,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1240,15 +1283,15 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
-        }
-      ],
-      "toWrite": [
+        },
         {
-          "id": "gibbs-chemical-potential",
-          "title": "Gibbs energy and chemical potential",
-          "backlog": null
+          "tool": "gibbs-chemical-potential",
+          "label": "Gibbs energy",
+          "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
+          "href": "/app/?workspace=methods&tool=gibbs-chemical-potential"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -1260,13 +1303,19 @@
         "pure-fluids-cycles"
       ],
       "line": null,
-      "intro": null,
+      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 1,
+      "chapterCount": 2,
       "chapters": [
+        {
+          "tool": "pure-fluid-states",
+          "label": "Pure fluid states",
+          "why": "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water.",
+          "href": "/app/?workspace=methods&tool=pure-fluid-states"
+        },
         {
           "tool": "rankine-cycle",
           "label": "Steam cycle",
@@ -1274,13 +1323,7 @@
           "href": "/app/?workspace=methods&tool=rankine-cycle"
         }
       ],
-      "toWrite": [
-        {
-          "id": "pure-fluid-states",
-          "title": "Entry: the P-v-T surface, saturation, quality",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -1297,7 +1340,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 12,
+      "chapterCount": 13,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1310,6 +1353,12 @@
           "label": "PC-SAFT",
           "why": "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair.",
           "href": "/app/?workspace=methods&tool=pcsaft-theory"
+        },
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
           "tool": "how-many-phases",
@@ -1423,13 +1472,19 @@
         "phase-equilibrium"
       ],
       "line": null,
-      "intro": "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+      "intro": "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
+        {
+          "tool": "phases-in-contact",
+          "label": "Phases in contact",
+          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "href": "/app/?workspace=methods&tool=phases-in-contact"
+        },
         {
           "tool": "how-many-phases",
           "label": "Stability",
@@ -1443,13 +1498,7 @@
           "href": "/app/?workspace=methods&tool=sle-pair"
         }
       ],
-      "toWrite": [
-        {
-          "id": "phases-in-contact",
-          "title": "Entry: equal chemical potential, the first bubble of an ideal binary",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": [
         {
           "tool": "two-roots",
@@ -4421,7 +4470,7 @@
     {
       "id": "rankine-cycle",
       "home": "pure-fluids-cycles",
-      "family": null,
+      "family": "pure-fluids-cycles",
       "referencedFrom": []
     },
     {
@@ -4578,6 +4627,30 @@
       "referencedFrom": [
         "phase-equilibrium"
       ]
+    },
+    {
+      "id": "process-formulation",
+      "home": "balances",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "gibbs-chemical-potential",
+      "home": "thermodynamics",
+      "family": "thermodynamics",
+      "referencedFrom": []
+    },
+    {
+      "id": "pure-fluid-states",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
+      "referencedFrom": []
+    },
+    {
+      "id": "phases-in-contact",
+      "home": "phase-equilibrium",
+      "family": "phase-equilibrium",
+      "referencedFrom": []
     },
     {
       "id": "column-system",

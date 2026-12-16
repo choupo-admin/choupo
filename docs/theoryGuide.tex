@@ -6290,6 +6290,52 @@ examples read the cases \code{steady/power/rankine03\_wet\_exhaust} (turbine) an
 are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005; cited
 from its catalogue record, the text not read for this section); the implementation facts are the source lines named above.
 
+\subsection{State functions and path quantities: $\mathrm{d}$ and $\delta$}\label{sec:state-functions}
+A step of the chapter \emph{System, state and balances} (C751).  A property of the state ($U$, $H$, $S$, and $T$, $P$, $V$) is a
+\emph{state function}: its small change is an \emph{exact differential}, written $\mathrm{d}$, and
+$\int_1^2 \mathrm{d}S = S_2 - S_1$ by every path, $\oint \mathrm{d}S = 0$.  Heat $Q$ and work $W$ are \emph{path quantities}: energy that
+crosses the boundary during a process, with \emph{inexact} small amounts written $\delta$; $\int \delta Q = Q$ is the heat of the path, not
+$Q_2 - Q_1$, and $\oint \delta Q$ is the net heat of a cycle, equal to the net work done (heat and work positive into the system).  The
+first law is that $\delta Q + \delta W$ is exact, $\oint(\delta Q + \delta W) = 0$, $\mathrm{d}U = \delta Q + \delta W$ (Joule); the second
+law adds that $\delta Q_\mathrm{rev}/T$ is exact:
+\begin{equation}
+  \mathrm{d}S = \frac{\delta Q_\mathrm{rev}}{T}, \qquad
+  \mathrm{d}S = \frac{\delta Q}{T_b} + \delta S_\mathrm{gen}, \quad \delta S_\mathrm{gen} \ge 0 .
+  \label{eq:state-function-entropy}
+\end{equation}
+\paragraph{Why $S$ is a state function: three arguments.}
+(1) \emph{Carnot to Clausius.}  All reversible engines between two temperatures have one efficiency (two that differed, coupled with one
+run backwards, would move heat from cold to hot without work), so the ratio of the heats of a Carnot cycle depends on the two temperatures alone; Kelvin defined the thermodynamic temperature by that ratio (the ideal-gas thermometer reads the same), and with the heats positive into the engine a Carnot cycle satisfies $Q_h/T_h + Q_c/T_c = 0$.  Any reversible
+cycle is covered by a mesh of Carnot cycles whose interior sides cancel, so $\oint \delta Q_\mathrm{rev}/T = 0$, and
+$S - S_\mathrm{ref} = \int_\mathrm{ref}^\mathrm{state}\delta Q_\mathrm{rev}/T$ is a function of the state alone; the same step, from
+Joule's $\oint(\delta Q + \delta W) = 0$, makes $U$ a state function.
+(2) \emph{The test of exactness on the ideal gas.}  $a\,\mathrm{d}x + b\,\mathrm{d}y$ is exact only if $\partial a/\partial y = \partial b/\partial x$.
+For one mole, $\delta Q_\mathrm{rev} = C_v\,\mathrm{d}T + (RT/V)\,\mathrm{d}V$ fails it, $\partial C_v/\partial V = 0 \ne R/V =
+\partial(RT/V)/\partial T$, and $\delta Q_\mathrm{rev}/T = (C_v/T)\,\mathrm{d}T + (R/V)\,\mathrm{d}V$ passes it, both cross derivatives
+being zero: $1/T$ is an integrating factor, and the second law states that one exists for every substance.
+(3) \emph{Boltzmann, counted classically.}  $S = k\ln\Omega$, with $\Omega$ the number of arrangements (positions and velocities) of the
+molecules compatible with $U$, $V$ and $N$.  Doubling the volume at constant temperature gives each molecule twice the places,
+$\Omega_2 = 2^N\Omega_1$, so $\Delta S = Nk\ln 2 = nR\ln 2$, the integral of (2) for $V_2 = 2V_1$.  Quantum mechanics enters only through
+the size of the counting cell (Planck's constant) and the factor $N!$ for identical molecules, which give the absolute entropies of the
+tables (third law; Sackur--Tetrode for a monatomic gas); a $\Delta S$ between two states of the same gas needs neither.
+The three-scale figure of the chapter draws the same count with the levels of a particle in a box of length $L$,
+$E_n \propto n^2/L^2$ ($n = 1,2,\dots$): the number of levels below a fixed energy $E$ is $\lfloor L\sqrt{E}\rfloor$ in the units of the first
+level of the first box, so doubling $L$ doubles the places of one molecule and multiplies the count of $N$ molecules by $2^N$; the spacing
+$E_{n+1}-E_n \propto (2n+1)/L^2$ shrinks as $L$ grows, and for a macroscopic box the levels merge into the continuum counted above.  These
+counts and spacings are the page's arithmetic, drawn as an illustration; the entropies and heats beside them are the engine's.
+
+\paragraph{As implemented.}  The page reads the engine's molar enthalpy and entropy of six states of an ideal gas (nitrogen,
+\code{fugacityModel idealGas}) from the case \code{props/thermo/stateFunction01\_two\_paths\_ideal\_gas} (one \code{propertyPoint} per state,
+keys \code{H\_real} and \code{S\_real}); everything else is arithmetic of the page, written beside each number: the heat of a
+reversible isobaric leg $Q = h_2 - h_1$, of a reversible isothermal leg $Q = T(s_2 - s_1)$, and the sums over the legs.  From
+$A$ (300~K, 1~bar) to $B$ (600~K, 5~bar) by heating at constant pressure then compressing at constant temperature, or the other way
+round, $\Delta S$ is one number and $Q$ is two; the cycle $A \to C_1 \to B \to C_2 \to A$ gives $\oint \mathrm{d}S = 0$ and
+$\oint \delta Q \ne 0$.  The entropy difference between $(300~\mathrm{K}, 1~\mathrm{bar})$ and $(300~\mathrm{K}, 0.5~\mathrm{bar})$ divided by
+$\ln 2$ recovers the gas constant of the engine (\file{src/core/Constants.H}), the count of the third argument.  The gate that reads the
+numbers is \file{gui/tests/stateFunctions.test.ts}.  Source: the arguments are textbook (Smith, Van Ness and Abbott, \emph{Introduction to
+Chemical Engineering Thermodynamics}, 7th ed., 2005, cited from its catalogue record, the text not read for this section); the
+implementation facts are the case and the source line named above.
+
 \subsection{Experiments in thermodynamics: a prediction, then the engine's reading}\label{sec:thermo-experiments}
 The EduTool \emph{Experiments in thermodynamics} (C679) is the last chapter of the Thermodynamics family.  Each experiment is one
 apparatus with the same six parts: the apparatus drawn from the numbers of a run, a prediction typed by the reader (one number,
@@ -13702,6 +13748,67 @@ the shipped tutorials; the cubic equations of state that produce
 $\varphi_i \neq 1$ at higher pressures are on the v1.x roadmap.
 \end{whatyoulllearn}
 
+\subsection{The Gibbs energy and the chemical potential}\label{sec:chemical-potential}
+
+At constant temperature $T$ and pressure $P$, with expansion work only, the second law gives
+$(\mathrm{d}G)_{T,P} = -T\,\delta S_\mathrm{gen} \le 0$ for $G = H - TS$: the \emph{Gibbs energy} of a system can only fall, and the
+equilibrium state is its minimum under the constraints.  For a system of amounts $n_i$ the total differential and the definition of the
+\emph{chemical potential} are
+\begin{equation}\label{eq:gcp-dg}
+\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \sum_i \mu_i\,\mathrm{d}n_i,
+\qquad
+\mu_i = \Bigl(\frac{\partial G}{\partial n_i}\Bigr)_{T,P,n_{j\neq i}},
+\end{equation}
+and $G$ is homogeneous of degree one in the amounts, so Euler's theorem gives the sum rule $G = \sum_i n_i\mu_i$: $\mu_i$ is the
+\emph{partial molar} Gibbs energy.  Differentiating the sum rule and subtracting~\eqref{eq:gcp-dg} at fixed $T$ and $P$ gives the
+\emph{Gibbs--Duhem relation}, $\sum_i x_i\,\mathrm{d}\mu_i = 0$, which for a binary liquid with $\mu_i - \mu_i^{\mathrm{pure}} = RT\ln a_i$
+reads $x_1\,\mathrm{d}\ln a_1 + x_2\,\mathrm{d}\ln a_2 = 0$.  A transfer of $\mathrm{d}n$ of component $i$ from phase $\alpha$ to phase
+$\beta$ changes $G$ by $(\mu_i^\beta - \mu_i^\alpha)\,\mathrm{d}n$, and a reaction of extent $\xi$ by $(\sum_i \nu_i\mu_i)\,\mathrm{d}\xi$, so
+the \emph{criterion of equilibrium} is
+\begin{equation}\label{eq:gcp-criterion}
+\mu_i^{\alpha} = \mu_i^{\beta}\ \ (\text{every component, every pair of phases}),
+\qquad
+\sum_i \nu_i\,\mu_i = 0\ \ (\text{every independent reaction}).
+\end{equation}
+The pressure and composition scales of Section~\ref{ch:fugacity} turn it into equal fugacities or equal activities.  A zero change of $G$
+is necessary and not sufficient: a stationary point can be a saddle or a minimum that is not the lowest, and the test of the lowest one is
+the tangent-plane distance.  Engine: the pure-fluid $g$ and $\varphi$ of a state are published by \code{referenceEoS}
+(\file{src/propertyOps/ReferenceEoSOp.cpp}), the element potentials $\lambda_e$ by the Gibbs reactor
+(\file{src/unitOperations/reactor/GibbsReactor.cpp}), with $\mu_i = \sum_e a_{ie}\lambda_e$ as the page's declared sum; the engine does not
+print the fugacity of a component of a mixture (BACKLOG C748).  Cases: \code{refEoS02\_water\_saturation\_phases} (liquid and vapour of
+water at 450~K have the same $g$ and the same $\varphi$), \code{gibbs01\_water\_gas\_shift}, \code{binary04\_tangent\_plane\_water\_nbutanol}.
+Chapter: \code{tool=gibbs-chemical-potential} of the EduTools Guide.
+
+\subsection{States of a pure fluid: saturation, quality and latent heat}\label{sec:pure-fluid-states}
+
+The equilibrium pressure of one substance is a surface $P = P(T,v)$; its regions of one phase are smooth, its region of two phases is a
+ruled strip, and the projection on the $P$--$T$ plane collapses the strip to the \emph{saturation line} $P = P^{\mathrm{sat}}(T)$, the
+\emph{vapour pressure} against temperature, which runs from the \emph{triple point} (solid, liquid and vapour together) to the
+\emph{critical point}, where the two fluid phases become one and the latent heat falls to zero.  A state inside the strip is fixed by
+the temperature (or the pressure) and the \emph{vapour quality} $x$, the mass fraction of vapour; every specific property $y$ of the
+mixture is the mass-weighted mean of the saturated values, the \emph{lever rule},
+\begin{equation}\label{eq:pfs-lever}
+y = (1 - x)\,y_{\mathrm{f}} + x\,y_{\mathrm{g}}, \qquad x = \frac{y - y_{\mathrm{f}}}{y_{\mathrm{g}} - y_{\mathrm{f}}}.
+\end{equation}
+Along the saturation line the Gibbs energies of the two phases are equal (equation~\eqref{eq:gcp-criterion}), which gives the
+\emph{latent heat} $h_{\mathrm{fg}} = h_{\mathrm{g}} - h_{\mathrm{f}} = T\,(s_{\mathrm{g}} - s_{\mathrm{f}})$, and, since a step along the line
+keeps them equal, $-s_{\mathrm{f}}\,\mathrm{d}T + v_{\mathrm{f}}\,\mathrm{d}P = -s_{\mathrm{g}}\,\mathrm{d}T + v_{\mathrm{g}}\,\mathrm{d}P$, the
+\emph{Clapeyron equation}
+\begin{equation}\label{eq:pfs-clapeyron}
+\frac{\mathrm{d}P^{\mathrm{sat}}}{\mathrm{d}T} = \frac{h_{\mathrm{fg}}}{T\,(v_{\mathrm{g}} - v_{\mathrm{f}})}.
+\end{equation}
+Outside the strip the pair $(T,P)$ names the state again; a vapour at $T > T^{\mathrm{sat}}(P)$ is \emph{superheated} by
+$\Delta T_{\mathrm{sh}} = T - T^{\mathrm{sat}}$, a liquid at $T < T^{\mathrm{sat}}$ is \emph{subcooled} by
+$\Delta T_{\mathrm{sc}} = T^{\mathrm{sat}} - T$.  On the saturation line $(T,P)$ is one condition, so the engine's flash takes the pairs
+$(P,S)$, $(P,H)$, $(P,\text{vapour fraction})$ and $(T,\text{vapour fraction})$ and prices the plateau by the lever rule on the saturated
+legs.  Validity: a pure fluid at equilibrium; the page's numbers are those of water from IAPWS-IF97 (the dome, the flash) and IAPWS-95
+(the pair of states at 450~K); the engine carries two critical temperatures of water (the component record's and the upper end of the
+IF97 saturation window), which the chapter prints from their own runs.  Source: Wagner et al.\ 2000 for IF97 and IAPWS R7-97(2012);
+the Clapeyron equation is a thermodynamic identity.  Engine: \file{src/propertyOps/SteamTables.cpp} (dome and plateau),
+\file{src/propertyOps/FlashSpec.cpp} (the four pairs), \file{src/propertyOps/PurePhaseDiagram.cpp} (the $P$--$T$ diagram).  Cases:
+\code{steam04\_rankine\_dome}, \code{flashSpec01\_wet\_steam\_expansion}, \code{phase01\_water\_full},
+\code{refEoS02\_water\_saturation\_phases}.  Chapter: \code{tool=pure-fluid-states} of the EduTools Guide.
+
 \subsection{Why we need fugacity at all}
 
 The chemical potential of a real gas is not $\mu = \mu^0(T) + RT \ln
@@ -14579,6 +14686,32 @@ else in the case file changes.  Forward compatibility by design.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\subsection{Phases in contact: the phase rule, partial pressure, the K-value, the bubble and the dew point}\label{sec:phases-in-contact}
+
+Two phases that touch share, at equilibrium, the temperature, the pressure and the chemical potential of every component
+(equation~\eqref{eq:gcp-criterion}; for a liquid and its vapour in terms of the fugacity, Section~\ref{ch:fugacity}),
+\begin{equation}\label{eq:pic-equalities}
+T^{\mathrm{L}} = T^{\mathrm{V}}, \qquad P^{\mathrm{L}} = P^{\mathrm{V}}, \qquad \mu_i^{\mathrm{L}} = \mu_i^{\mathrm{V}} \quad (i = 1, \dots, C).
+\end{equation}
+Counting the unknowns, $T$, $P$ and $C-1$ independent mole fractions in each of $\Pi$ phases, against the $C(\Pi-1)$ equalities of the
+chemical potentials gives the \emph{phase rule}, the number of intensive variables that remain free,
+\begin{equation}\label{eq:pic-phase-rule}
+F = 2 + \Pi\,(C-1) - C\,(\Pi-1) = C - \Pi + 2.
+\end{equation}
+It assumes every component in every phase and no reaction or other restriction; a reaction at equilibrium removes one free variable.
+The \emph{partial pressure} of a component of a vapour is $p_i = y_i P$, and $\sum_i p_i = P$; the \emph{K-value} is
+$K_i = y_i/x_i$, which for an ideal liquid and an ideal-gas vapour is $P_i^{\mathrm{sat}}(T)/P$ (Raoult's law,
+Section~\ref{ch:fugacity}).  The \emph{bubble point} of a liquid of composition $x$ at pressure $P$ is the temperature at which
+$\sum_i K_i x_i = 1$, the \emph{dew point} of a vapour $y$ the temperature at which $\sum_i y_i/K_i = 1$, and at a temperature
+between them the liquid $x$ and the vapour $y$ that coexist are the ends of a \emph{tie line}; the vapour fraction of a feed $z$ is
+$\psi = (z - x)/(y - x)$ (the lever rule on the composition axis).  Validity: any pair of phases and any model for the
+equalities~\eqref{eq:pic-equalities}; the numbers of the chapter are an ideal liquid of benzene and toluene on an ideal-gas vapour at
+101\,325~Pa, with the vapour pressure of benzene extrapolated above the range of its record (announced by the engine).  Source: Gibbs
+(1876) for the rule; the K-value and the bubble and dew conditions are definitions with Raoult's law.  Engine:
+\file{src/propertyOps/FlashSpec.cpp} (the flash specified by a pressure and a vapour fraction), \file{src/thermo/ThermoPackage.cpp}
+(\code{K}).  Cases: \code{flashSpec04\_benzene\_toluene\_bubble\_dew}, \code{refEoS02\_water\_saturation\_phases}.  Chapter:
+\code{tool=phases-in-contact} of the EduTools Guide.
+
 \section{The SRK cubic equation of state}\label{ch:cubic-eos}
 
 \begin{whatyoulllearn}
@@ -25125,6 +25258,32 @@ The GUI draws these artefacts and never recomputes them: the engine
 owns the physics; the browser owns the pixels.
 
 % ---------------------------------------------------------------------
+\subsection{A process problem: boundary, streams, specifications and closure}\label{sec:process-formulation}
+
+A process problem is posed on a closed \emph{system boundary}.  Every stream $s$ that crosses it is fixed by the molar flow of each of
+the $N_c$ components and by two intensive variables, the temperature and the pressure: $N_c + 2$ numbers.  At \emph{steady state} nothing
+accumulates inside the boundary, and the balance of any extensive quantity is in $=$ out $+$ generation.  For component $i$ without a
+reaction, and for the atoms of an element $e$ (with $a_{ie}$ atoms of $e$ in one molecule of $i$), which hold with or without one:
+\begin{equation}\label{eq:pf-balances}
+\sum_{s\in\mathrm{in}} \dot n_{i,s} = \sum_{s\in\mathrm{out}} \dot n_{i,s},
+\qquad
+\sum_{s\in\mathrm{in}} \sum_i a_{ie}\,\dot n_{i,s} = \sum_{s\in\mathrm{out}} \sum_i a_{ie}\,\dot n_{i,s}.
+\end{equation}
+The energy balance of the same boundary, with no shaft work, is $\sum_\mathrm{in}\dot H_s + \dot Q = \sum_\mathrm{out}\dot H_s$.  The
+problem is \emph{posed} when the independent equations are as many as the unknowns.  For a tank without reaction, split or duty, with $S$
+feeds and one outlet, the variables are $(S+1)(N_c+2)$, the equations are the $N_c$ component balances, the energy balance and the
+pressure rule of the unit, $N_c + 2$ in all, and the numbers to be specified are
+\begin{equation}\label{eq:pf-count}
+N_\mathrm{spec} = N_\mathrm{var} - N_\mathrm{eq} = (S+1)(N_c+2) - (N_c+2) = S\,(N_c+2),
+\end{equation}
+exactly the feeds.  This count of specifications is not the count of the phase rule, which gives the intensive variables that can be
+changed independently while the phases of one equilibrium state coexist.  The \emph{balance closure} of a solved problem is the quantity
+out over the quantity in, in per cent, for the total mass, each component, each element and the energy; the engine writes it in
+\code{reports/balances/} for every steady run (Section~\ref{ch:balances}).  A closure of 100\,\% shows that the unknowns satisfy the equations
+they were solved from, not that the equations are the right ones.  The liquid mixture of the worked case is ideal, so its heat of mixing is
+zero and the outlet temperature is slightly cooler than the real one.  Implementation: the mixer (\file{src/unitOperations/mixer/Mixer.cpp}),
+the balance reports (\file{src/reporting/BalanceMath.H}).  Chapter: \code{tool=process-formulation} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]

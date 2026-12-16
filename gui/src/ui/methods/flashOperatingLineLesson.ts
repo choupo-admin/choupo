@@ -50,7 +50,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     body: "The x-y diagram of a binary mixture at one pressure plots the vapour mole fraction \\(y\\) of the "
       + "more volatile component against its liquid mole fraction \\(x\\); a mole fraction is the amount of "
       + "one component divided by the total amount of the phase (mol/mol).  The equilibrium curve "
-      + "\\(y^*(x)\\) joins the pairs \\((x, y)\\) that coexist at the bubble temperature of the liquid; it "
+      + "\\(y^*(x)\\) joins the pairs \\((x, y)\\) that coexist at the {@bubble-point|bubble temperature} of the liquid; it "
       + "depends on the pressure and on the mixture, and is independent of the feed.  The diagonal "
       + "\\(y = x\\) is the locus of equal compositions.  A curve above the diagonal means a vapour richer "
       + "in the more volatile component than its liquid, and the {@relative-volatility|relative volatility} \\(\\alpha\\) measures "
@@ -72,8 +72,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Flash balance and operating line",
-    body: "At steady state the feed equals the sum of the two products, in total and for each component.  "
-      + "Divided by the feed flow, the component balance is linear in \\(x\\) and \\(y\\): on the x-y "
+    body: "At {@steady-state|steady state} the feed equals the sum of the two products, in total and for each component.  "
+      + "Divided by the feed flow, the {@component-balance|component balance} is linear in \\(x\\) and \\(y\\): on the x-y "
       + "diagram it is a straight line, the operating line of the flash.  It passes through \\((z, z)\\) "
       + "for every vapour fraction, so it turns about the feed point on the diagonal, and its slope is "
       + "\\(-L/V = -(1-\\psi)/\\psi\\).  At \\(\\psi = 0\\) the line is vertical through \\(x = z\\); at "
@@ -101,7 +101,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Vapour fraction",
     body: "The vapour fraction \\(\\psi = V/F\\) lies between 0, the feed at its bubble point, and 1, the "
-      + "feed at its dew point.  Solving the component balance for \\(\\psi\\) gives the lever rule: the "
+      + "feed at its {@dew-point|dew point}.  Solving the component balance for \\(\\psi\\) gives the {@lever-rule|lever rule}: the "
       + "feed point divides the segment between the liquid and vapour compositions in the ratio of the two "
       + "products.  On the diagram the two arms are \\(z - x\\) and \\(y - z\\), read on either axis.  The "
       + "relation is the material balance alone and holds for any model of the equilibrium.  The engine "
@@ -119,12 +119,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "K-values",
-    defines: [
-      { id: "k-value", name: "K-value",
-        terms: ["K-value", "K-values"] },
-    ],
-    body: "The K-value of a component is the ratio of its vapour and liquid mole fractions at equilibrium, "
+    title: "K-values of the flash",
+    body: "The {@k-value|K-value} of a component is the ratio of its vapour and liquid mole fractions at equilibrium, "
       + "\\(K_i = y_i/x_i\\).  It follows from the equality of the component's {@fugacity|fugacity} in the two phases.  "
       + "In the engine's gamma-phi formulation (ThermoPackage::K in src/thermo/ThermoPackage.cpp) the "
       + "liquid fugacity is the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) times a pure-liquid reference "
@@ -163,9 +159,9 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "monotonically in \\(\\psi\\), so a root in \\([0, 1]\\) is unique.  The engine's isothermal flash "
       + "(src/unitOperations/flash/IsothermalFlash.cpp) evaluates it in this order.  It computes the "
       + "K-values at the current compositions.  It tests the phase: \\(g(0) = \\sum_i z_i (K_i - 1) \\le 0\\) "
-      + "is a liquid at or below its bubble point (regime subcooled liquid, \\(\\psi = 0\\)); otherwise "
+      + "is a liquid at or below its bubble point (regime {@subcooling|subcooled} liquid, \\(\\psi = 0\\)); otherwise "
       + "\\(g(1) = \\sum_i z_i (K_i - 1)/K_i \\ge 0\\) is a vapour at or above its dew point (regime "
-      + "superheated vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by {@newton-method|Newton's "
+      + "{@superheat|superheated} vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by {@newton-method|Newton's "
       + "method} bracketed in \\([0, 1]\\), starting at 0.5, to \\(|g| < 10^{-8}\\) in at most 50 "
       + "iterations.  Where the Newton step \\(|g/g'|\\) at the accepted root exceeds \\(10^{-10}\\), the "
       + "function is nearly flat and the residual alone leaves \\(\\psi\\) loose; the engine then locates "
@@ -195,14 +191,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Bubble point and dew point",
-    defines: [
-      { id: "bubble-point", name: "Bubble point",
-        terms: ["bubble point"] },
-      { id: "dew-point", name: "Dew point",
-        terms: ["dew point"] },
-    ],
-    body: "The bubble point of a liquid of composition \\(x\\) at pressure \\(P\\) is the temperature at "
-      + "which the first vapour forms: the vapour mole fractions \\(K_i x_i\\) sum to one.  The dew point "
+    body: "The {@bubble-point|bubble point} of a liquid of composition \\(x\\) at pressure \\(P\\) is the temperature at "
+      + "which the first vapour forms: the vapour mole fractions \\(K_i x_i\\) sum to one.  The {@dew-point|dew point} "
       + "of a vapour of composition \\(y\\) is the temperature at which the first liquid forms: the liquid "
       + "mole fractions \\(y_i/K_i\\) sum to one.  A feed of composition \\(z\\) is two-phase between its "
       + "bubble and dew temperatures, and the two conditions are the limits \\(g(0) = 0\\) and "

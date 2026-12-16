@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  tank01_two_feeds -- the view the lesson opens on (DEV.md 4c C443).
+
+  The lesson: one boundary, two feeds in and one outlet out; the problem is posed (balances close, energy in equals energy out) and the outlet is the answer.
+
+  The plot: the three streams with their molar flow, temperature and ethanol mole fraction.
+
+  Declares how the run is DRAWN; it computes nothing.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    tank_streams;
+        type    table;
+        title   "Two feeds in, one outlet out";
+        note    "The outlet flow is the sum of the feeds and so is each component; the outlet temperature follows from H_out = H_feedA + H_feedB with no heat of mixing (the liquid is ideal).";
+        columns
+        (
+            { name F; label "molar flow"; unit "kmol/h"; }
+            { name T; label "temperature"; unit "K"; }
+            { name xEtOH; label "ethanol mole fraction"; unit "-"; }
+        );
+        rows
+        (
+            { name feedA; label "feed A (water)"; cells { F { stream feedA; key F; } T { stream feedA; key T; } xEtOH { stream feedA; key x_ethanol; } } }
+            { name feedB; label "feed B (ethanol + water)"; cells { F { stream feedB; key F; } T { stream feedB; key T; } xEtOH { stream feedB; key x_ethanol; } } }
+            { name outlet; label "outlet"; cells { F { stream outlet; key F; } T { stream outlet; key T; } xEtOH { stream outlet; key x_ethanol; } } }
+        );
+    }
+);

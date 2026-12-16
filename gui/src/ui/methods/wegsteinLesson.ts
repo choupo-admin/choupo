@@ -138,17 +138,9 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       + "state x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
       + "G has no formula: it is a reactor, a flash and a splitter run in order.  The plant is "
       + "consistent when the returned state equals the assumed one, x = G(x), which is the same as a "
-      + "zero of the tear residual r(x) = G(x) - x.  The fixed-point form is the one that direct "
+      + "zero of the tear residual r(x) = G(x) - x (derived in the {@tear-stream|tear-stream chapter}).  The fixed-point form is the one that direct "
       + "substitution and Wegstein's method use; the residual form is the one {@newton-method|Newton's method} uses "
       + "(Westerberg, Hutchison, Motard and Winter 1979, Process Flowsheeting).",
-    derivation: [
-      { step: "One complete pass through the flowsheet turns the assumed tear into its consequence.",
-        eq: String.raw`x_\mathrm{assumed} \;\longrightarrow\; \text{one sweep} \;\longrightarrow\; G(x_\mathrm{assumed})`},
-      { step: "The plant is consistent when the consequence agrees with the assumption.",
-        eq: String.raw`x = G(x)`},
-      { step: "Equivalently, a root of the tear residual.",
-        eq: String.raw`r(x) = G(x) - x = 0`},
-    ],
     formula: String.raw`x = G(x) \qquad \text{equivalently} \qquad r(x) = G(x) - x = 0`,
     where: [
       { sym: "x", means: "the tear vector: the assumed state of the cut stream, one number per independent coordinate" },
@@ -158,14 +150,14 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the flattened units run in declared order and are never sorted "
       + "topologically, so the sweep is the walk of the flowsheetDict.  The choice of the cut "
-      + "belongs to the case (see the {@tear-stream|tear-streams} chapter).",
+      + "belongs to the case (see the tear-streams chapter).",
   },
   {
     n: 2,
     title: "The tear vector",
     body: "A process stream carries a total flow, a composition, a temperature, a pressure and a phase "
       + "split.  The phase split follows from a flash and is not torn.  The pressure is torn: a loop "
-      + "whose units change the pressure has a steady state only if the pressure that returns equals "
+      + "whose units change the pressure has a {@steady-state|steady state} only if the pressure that returns equals "
       + "the pressure handed in.  The Wegstein branch of the engine packs, per torn stream, the total "
       + "flow, every mole fraction, the temperature and the pressure in bar.  That is one number more "
       + "than the stream has independent content, because the fractions sum to one; the unpacking step "

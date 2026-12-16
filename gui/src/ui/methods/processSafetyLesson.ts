@@ -409,7 +409,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "in them (molar masses, vapour pressures, heat capacities, the heat "
       + "of reaction, the rate constants) is an author-set assumption, "
       + "chosen to make the quantities of the chapter visible and coherent "
-      + "by construction: each boiling point and latent heat follows from "
+      + "by construction: each boiling point and {@latent-heat|latent heat} follows from "
       + "its own {@vapour-pressure|vapour-pressure} equation, the heat of reaction (-60 kJ per "
       + "mol of B) follows from the records' own formation data and does "
       + "not change with temperature, and mass is conserved.  An earlier "

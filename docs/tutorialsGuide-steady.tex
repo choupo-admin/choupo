@@ -10226,6 +10226,47 @@ The two sectors' packages are told apart by their identity, which carries each t
 \end{tutgolden}
 
 \clearpage
+\tutentry{tank01\_two\_feeds}{tutorials/steady/flowsheets/tank01\_two\_feeds}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (tank) at (0.0,-0.0) {\textbf{tank}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(tank.west)+(-1.05,-0.17)$) -- ($(tank.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feedA};
+  \draw[->] ($(tank.west)+(-1.05,0.17)$) -- ($(tank.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feedB};
+  \draw[->] ($(tank.east)+(0,0.00)$) -- ($(tank.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {outlet};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Mixer of two feeds (water; ethanol + water): mass, element and energy balances}
+\begin{tutnarrative}
+one boundary around one mixer.
+
+feedA          [ tank ]     outlet feedB    
+
+Two feeds in, one outlet out: this is the smallest posed process problem. Feeds are fixed by their component flows and two variables (T, P); the outlet's 0/ file is the initial state the solver overwrites (the engine refuses a case whose 0/outlet is absent).
+
+\end{tutnarrative}
+\tutreadme{The smallest posed process problem: one mixer with two inlets and one outlet, water + ethanol. Feed A is water, 1.0 kmol/h at 300 K; feed B is 0.6 kmol/h ethanol + 0.4 kmol/h water at 340 K; both at 1.013 bar. The golden: the outlet carries 2.0 kmol/h (0.3 ethanol, 0.7 water by mole) at 322.55 K.}
+\tutreadme{1. A boundary and its streams. The tank is the boundary; feedA, feedB and outlet are the streams that cross it. A stream is its component flows plus two variables (here T and P). 2. Balances at steady state. Total mass (52.86 kg/h in and out), each component, and each element (C 1.2, H 6.4, O 2.0 kmol-atom/h in and out) close to 100 \%: see reports/balances/. 3. The energy balance of the same boundary. No heat, no shaft work: H\_in = H\_out = -156.52 kW, and the outlet temperature is the one that makes it so (the log's specifiedFlash PH lines solve it). 4. The second law. entropyBalance\_byUnit.csv reports S\_gen = 1.36 W/K > 0 for the mixing of two streams at different temperatures and compositions: it holds. 5. What a posed problem needs. The engine refuses the case when 0/outlet is absent (the 0/ completeness check), and every feed must be fixed by its component flows and two variables.}
+\tutreadme{$\ast$ The liquid is ideal (activityModel ideal;, constant/thermoPhysPropDict): water and ethanol in fact release heat when they mix, and this run does NOT carry it. H\_in = H\_out fixes the outlet temperature with the heat of mixing H\textasciicircum{}E = 0, so the real outlet is warmer. Choosing NRTL would not add it: the engine includes H\textasciicircum{}E only when every pair of the activity model carries calorimetricFit true; and no NRTL, UNIQUAC or Wilson pair of the standards does. The log says so once: "H\textasciicircum{}E: omitted, 0 ... the heat of mixing is an announced omission". $\ast$ The mixer merges its liquid inlets into one apparent liquid and solves no phase split; water + ethanol is fully miscible, so none is needed. $\ast$ The log's ethanol vapour-pressure extrapolation warning comes from the internal T-x-y diagnostic sweep, not from the operating point (322.55 K).}
+\tutreadme{Move feed B to 300 K: the outlet temperature follows the flow-weighted enthalpy. Delete 0/outlet: the run is refused before the solve. The dynamic twin of this tank is ctrl24\_tank\_two\_feeds\_step.}
+\begin{tutgolden}
+\goldrow{stream}{feedA}{F}{0.000277777777778}
+\goldrow{stream}{feedA}{T}{300}
+\goldrow{stream}{feedB}{F}{0.000277777777778}
+\goldrow{stream}{feedB}{T}{340}
+\goldrow{stream}{outlet}{F}{0.000555555555556}
+\goldrow{stream}{outlet}{T}{322.550745227}
+\goldrow{kpi}{tank}{F\_out}{0.000555555555556}
+\goldrow{kpi}{tank}{P\_out}{101325}
+\goldrow{kpi}{tank}{T\_out}{322.550745227}
+\goldrow{kpi}{tank}{n\_in}{2}
+\goldrow{kpi}{tank}{vf}{0}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-156.520666516}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldrow{boundary}{global}{H\_products\_kW}{-156.520666516}
+\goldmore{1}
+\end{tutgolden}
+
+\clearpage
 \tutentry{twoSectorDemo}{tutorials/steady/flowsheets/twoSectorDemo}
 \tutwhat{Two-sector demo plant -- self-contained: 10 components, 10 NRTL pairs, 5 reactions, and TWO custom compiled unit ops (a reactor in SECTOR\_R, a column in SECTOR\_S). Zip the folder and send it.}
 \begin{tutnarrative}

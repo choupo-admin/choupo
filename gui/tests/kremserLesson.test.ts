@@ -50,7 +50,7 @@ describe("the chapter's sections", () => {
     expect(KREMSER_STEPS.map((s) => s.title)).toEqual([
       "Counter-current absorber",
       "Equilibrium line: Henry's law",
-      "Operating line",
+      "Operating line of the absorber",
       "Minimum liquid-to-gas ratio",
       "Absorption factor and stripping factor",
       "Kremser equation: fraction absorbed",
