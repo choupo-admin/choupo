@@ -370,3 +370,70 @@ A's limit; extraction contactors; stripping as its own chapter (step 14 hands to
 `kremser` > "Stripping"); the absorber's energy balance and temperature bulge
 (`sec:packedAbsorberEnergy`; packedAbsorber02's `T_liquid_max_K` is one line in step
 12, not a step); any curve computed by the page.
+
+## 10. Independent review (2026-12-16) and the architect's decisions
+
+An independent reviewer checked this design read-only against the code at
+19da6e6577 (every line reference and pinned number above re-checked; the six
+pieces of bad news hold).  Verdict: proceed with changes.  These decisions
+SUPERSEDE the sections above where they disagree.
+
+S1, fixed in the design before any builder starts:
+
+1. **A step 10 uses `trayEfficiency01_yanagi14`, not column37.**  column37
+   prints no theoretical-stage count; nTrays x E_MV is page physics and wrong
+   (the overall efficiency is not the Murphree one unless lambda = 1,
+   equilibriumOrRateBasedLesson.ts:698).  trayEfficiency01 prints
+   `dP_column_kPa` 3.800 and `theoreticalStages_trays` 6.766 in one run; the
+   three witnesses (trayEfficiency01, ratebased05, packing01) are then all at
+   total reflux with a Fenske count, at 34, 50 and 10 kPa, each shown with its
+   own flood fraction.
+2. **No HETP or film share is computed on the page.**  New engine request
+   **R9** (Main): packedAbsorber prints `lambda_<c>`, `HETP_equivalent_<c>`
+   and the liquid-film share beside `ae_`, `kx_`, `ky_`, `m_`
+   (PackedAbsorber.cpp:841-864).  A steps 11-12 wait for R9.
+3. **Valenz's Table 2 and the kLa fit get one home in the case**
+   (`packingAnchor01/constant/valenz2011_table2.dat`); the gate reads it
+   (today typed at check_packing_anchor.py:75, :186-187).  A slice before B2.
+4. **No recorded harness table.**  B steps 4-6 wait for **R1**, shaped as a
+   `packingBench` choupoProps operation in the Bench family
+   (src/propertyOps/*Bench.cpp) that reads the measured points from the case;
+   check_packing_anchor and check_packing_hydraulics then read a run.
+
+S2 and S3, accepted:
+
+5. Ownership of the walk: **C754** = one column end to end; **column-design**
+   = the cost optimum; **C755** = the hardware decisions.  A keeps only what
+   is new (input order, design against rating, declared against computed
+   efficiency and why the diameter comes first, what packing asks for,
+   releasing a declared number to meet a target); steps 3+4 and 6+7 merge:
+   **12 steps**.
+6. A step 7 shows only what column37 adds (the outer loop, 8 passes; the
+   per-tray spread 0.741-0.976; why a diameter is needed) and hands the
+   models to equilibrium-or-rate-based's point-efficiency step.
+7. The live lambda slider goes into the HETP home (equilibrium-or-rate-based
+   step 4); A hands to it and shows numbers only.
+8. **R3 is case text**: S1a builds the packedAbsorber03 bed-height designSpec
+   (`$var` geometry works, ammoniaPEQ_baseCase Bed1; target
+   `unit.recovery_CO2`); step 9 shows it first.  Escalate only if it fails.
+9. S1a adds a GPDC witness near flood (packedAbsorber03 is at 3e-4 of flood).
+10. A step 12 does not present the H_OG ratio of packedAbsorber01/02 as film
+    control (heights, L/V and energy model differ); it uses R9's film share.
+11. S0 reconciles docs/design-heuristics.md:77-88 and :120-127 with its
+    sourced rows: one home per rule.
+12. column37b is dropped; design against rating is taught inside column37
+    (1.136 m required at 0.80 of flood, 1.2 m built).
+13. A2 splits: **A2a** (steps on engine runs and sources already read: Perry
+    9th Eq 14-142 and pp. 14-56/57/60, Danckwerts 1970, Austgen 1989, Tsai)
+    after R9; **A2b** (the two heuristic tables) after S0; a row with neither
+    an engine number nor a read page is struck.  The Kister scan has no text
+    layer (Theory Guide :39972): S0 plans OCR or strikes Kister rows.
+14. S1 splits: **S1a** cases and goldens, **S1b** measurements.
+15. Nits: B step 3 says "two beds" and calls equal holdup "shared by
+    construction"; column37c uses a live DictOverride, not a typed copy;
+    `design-and-rating` is homed in column-design's "Column diameter from
+    flooding"; B step 9 names packing01_schulz_0p10bar.
+
+Order: F0 now; S0 || S1a || S1b; H0; B1; A1; A2a after R9; B2 after R1 and the
+Valenz move; A2b after S0.  Engine requests to Main: R1 (packingBench), R9
+(packedAbsorber KPIs) now; R2, R4-R8 registered, not urgent.
