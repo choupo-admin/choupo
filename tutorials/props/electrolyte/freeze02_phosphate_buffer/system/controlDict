@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "Sodium phosphate buffer cooled to -20 C: pH and HPO4/H2PO4 on the freeze path (machinery, not validated)";
+description   "Sodium phosphate buffer cooled from 25 C (path ends by name near -14 C, grid to -20 C): pH and HPO4/H2PO4 on the freeze path (machinery, not validated)";
 verbosity     3;
