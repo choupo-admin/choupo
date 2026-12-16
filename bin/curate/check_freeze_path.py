@@ -83,7 +83,10 @@ def main():
         scratch = tempfile.mkdtemp(prefix="freezepath.")
         d1, log = run_case("freeze01_nacl_ice_path", scratch)
         d2, _ = run_case("fpd01_nacl_freezing", scratch)
+        d3, log3 = run_case("freeze02_phosphate_buffer", scratch)
         csvp, fpdp = d1 / "freeze_nacl.csv", d2 / "fpd_nacl.csv"
+    if len(sys.argv) == 4:
+        d3 = None
     rows = read(csvp)
     bad = problems(rows)
     if bad:
@@ -118,6 +121,26 @@ def main():
         sys.exit("check_freeze_path: FAIL -- a sabotaged path (wrong water withdrawal"
                  " or planted ice) passed the checks")
 
+    # freeze02: water balance incl. hydrate water = 12 Mw n, and the named end
+    p2 = ""
+    if d3 is not None:
+        r2 = read(d3 / "freeze_buffer.csv")
+        bad2 = problems(r2)
+        MW = 0.018015   # water.dat MW 18.015
+        for r in r2:
+            n = float(r["n_disodiumHydrogenPhosphateDodecahydrate_mol"])
+            if abs(float(r["hydrateWater_kg"]) - 12.0 * MW * n) > 1e-9 * max(1.0, 12.0 * MW * n):
+                bad2.append("T=%s: hydrate water %s != 12 Mw n" % (r["T_K"], r["hydrateWater_kg"]))
+        if bad2:
+            sys.exit("check_freeze_path: FAIL (freeze02) -- " + "; ".join(bad2[:5]))
+        if not re.search(r"the path ENDS before T = ", log3):
+            sys.exit("check_freeze_path: FAIL -- freeze02 no longer names the end of its path"
+                     " (a kernel change or a fix: re-read the case header)")
+        if not any(float(r["n_disodiumHydrogenPhosphateDodecahydrate_mol"]) > 0 for r in r2):
+            sys.exit("check_freeze_path: FAIL -- freeze02 forms no Na2HPO4.12H2O")
+        p2 = ("; freeze02: %d points, water balance and hydrate water = 12 Mw n hold, path ends"
+              " by name at %.2f C" % (len(r2), float(r2[-1]["T_C"])))
+
     # Hall 1988 eq. 2, printed not pinned
     worst = 0.0
     for r in rows:
@@ -133,9 +156,9 @@ def main():
           " appears at %.7f K, fpd01's freezing point at 0.5 mol/kg is %.7f K (%.1e K apart);"
           " liquid at %.2f C: %.4f mol/kg Na, Hall 1988 eq. 2 depression differs by at most"
           " %.3f K over the ice rows (printed, not pinned); both sabotages (1e-3 kg of ice"
-          " withdrawn wrongly; ice planted on an ice-free row) fail."
+          " withdrawn wrongly; ice planted on an ice-free row) fail%s."
           % (len(rows), nIce, Ton, Tf, abs(Ton - Tf), float(last["T_C"]),
-             float(last["m_Na"]), worst))
+             float(last["m_Na"]), worst, p2))
 
 
 if __name__ == "__main__":
