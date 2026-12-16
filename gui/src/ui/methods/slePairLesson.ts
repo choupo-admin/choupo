@@ -49,9 +49,12 @@ export const SLE_ENGINE_SOURCES: readonly EngineSource[] = [
   { file: "src/thermo/phase/SolidPhase.H", line: 46,
     contains: "f_solid(T) = Psat(T) * exp(-dG_fus(T) / (R T))",
     claim: "the engine's crystallising solid is the same condition, written as a fugacity" },
-  { file: "src/thermo/phase/SolidPhase.H", line: 124,
+  { file: "src/thermo/phase/SolidPhase.H", line: 132,
     contains: "THE NEGLECTED HEAT-CAPACITY TERM",
-    claim: "the engine drops the dCp term too, and announces it" },
+    claim: "a crystal on the dHfus law drops the dCp term and announces it" },
+  { file: "src/thermo/phase/SolidPhase.H", line: 113,
+    contains: "Murphy & Koop 2005 eqs. (7) and (10)",
+    claim: "water's fusion Gibbs energy is Murphy & Koop, heat-capacity term included" },
   { file: "src/unitOperations/flash/IsothermalFlash.cpp", line: 195,
     contains: "FlashSolution solveSLE(",
     claim: "the flash has a liquid + crystallising-solid branch (used today for ice)" },
@@ -176,7 +179,9 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + sig3(Math.exp(dCpTerm(298.15, cpW))) + " on the solubility, and "
       + sig3(dCpTerm(Math.max(...CYCLO.points.map((p) => p.T)), cpW)) + " at "
       + Math.max(...CYCLO.points.map((p) => p.T)) + " K, the warmest measurement.  The relations of this chapter "
-      + "neglect it, as the engine's crystallising solid does.  The consequence is exact: every "
+      + "neglect it; the engine's crystallising solid does too for any crystal but ice, whose law "
+      + "(Murphy and Koop 2005) carries it, so for water the dHfus relation differs from the engine's saturation value by "
+      + "0.0139 in ln a_w at 253.15 K.  The consequence is exact: every "
       + "\\(\\gamma_1\\) extracted without the term is the true one divided by the exponential of "
       + "the term, and a fitted pair absorbs that.  Such a pair is correct when used again with "
       + "the same neglect, inside a model that omits \\(\\Delta C_p\\), and is wrong by up to that "
@@ -185,8 +190,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\gamma_1^\\mathrm{extracted}", means: "The activity coefficient a measurement yields when the ΔCp term is left out of the ideal solubility." },
     ],
-    note: "In the engine: the same neglect is announced by the run (src/thermo/phase/SolidPhase.H, "
-      + "the neglected heat-capacity term), with its size as |T − T_fus|.",
+    note: "In the engine: a crystal on the dHfus law announces the neglect with its size as |T − T_fus| "
+      + "(src/thermo/phase/SolidPhase.H, the neglected heat-capacity term); ice does not, its law carries the term.",
   },
   {
     n: 5,
