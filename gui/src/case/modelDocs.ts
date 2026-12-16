@@ -517,6 +517,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
   "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
+  "distillationColumn.operation.pressureProfile":                  { guide: "theory", dest: "sec:column-pressure-profile" },
   //  The subcooled reflux (C603): under fullMESH inside stage 1's energy row; the section links
   //  back to the Wang-Henke phi loop (sec:subcooled-reflux) it replaces there.
   "distillationColumn.operation.refluxTemperature":                { guide: "theory", dest: "sec:fullmesh-subcooled-reflux" },

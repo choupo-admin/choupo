@@ -31840,6 +31840,64 @@ above the topmost share (it would run up a stage with no liquid), and the
 hydraulics' diameter) are refused by name until each is built and tested
 with dry stages.  Every other column model refuses the keys.
 
+\subsection{The pressure of each stage: a declared linear profile}\label{sec:column-pressure-profile}
+
+A column is not at one pressure: every tray costs a pressure drop, and the
+reboiler is under the sum of them.  By default Choupo's column has ONE pressure,
+\code{operation.P}, for every stage.  Declaring
+\begin{verbatim}
+P                1.01325 bar;
+pressureProfile  { model linear;  trayDrop 0.5 kPa; }     // or  bottom 108 kPa;
+\end{verbatim}
+gives each stage $j$ its own pressure $P_j$.  \code{operation.P} is the pressure
+of stage 1 and is REQUIRED beside the block (the feed's pressure is not a
+fallback: it would put the top at the feed's pressure).  \code{model linear;}
+takes exactly one of \code{trayDrop} ($\Delta P_\text{tray}\ge 0$) or
+\code{bottom} ($P_N > P_1$).
+
+\paragraph{As implemented.}  Let $j_T$ be the first tray: $1$ with a total
+condenser (stage 1 is the top tray) and $2$ when stage 1 is a partial condenser.
+Then
+\begin{equation}
+  P_j = P_1 \;(j\le j_T), \qquad P_j = P_1 + (j-j_T)\,\Delta P_\text{tray}\;\;(j_T<j\le N),
+\end{equation}
+the reboiler (stage $N$) lying at the foot of the last tray's drop; with
+\code{bottom} the drop is $(P_N-P_1)/(N-j_T)$ and $P_N$ is ASSIGNED, never
+recomputed from the sum.  Without the block every $P_j$ is the SAME number
+$P_1$, so a column that does not declare a profile is solved to the last bit as
+before, and \code{trayDrop 0} prints the same numbers as a single pressure.
+The stage rows take $K_{j}(T_j,P_j,\xv_j)$ and the enthalpies at $P_j$; the
+distillate, the reflux and the decanter stay at $P_1$: there is NO condenser or
+reboiler drop, because no source in the corpus gives one (the reflux-drum drop
+is a limit of this model).  The bottoms leave at $P_N$, so the reboiler exchanger
+sizing and the bottoms stream carry $P_N$ with no further code.  The liquid
+stability test and its certificate use each stage's own pressure.
+
+\paragraph{Feeds.}  A feed stream keeps its own pressure and the stage flashes
+it; the McCabe--Thiele $q$ of a stage is taken at that stage's pressure.  An
+inline feed, or a stream with no pressure, takes the pressure of its stage.  A
+stream feed whose own pressure is BELOW its stage's is refused by name.
+
+\paragraph{What is published, and what is refused.}  Only when the block is
+declared: the profile's \code{P} column [kPa], the KPIs \code{P\_top\_bar} and
+\code{P\_bottom\_bar} ($P_N$), and one line printing $P_N$ in kPa and bar.  A
+\code{pressureDesign} (gauge) below the reboiler's pressure is refused by the
+sizing report.  The block is read by \code{model fullMESH;} (and its aliases)
+and \code{model simultaneous;} only.  Refused by name, never ignored:
+\code{model hydraulic;} (the pressure from the tray hydraulics, not built
+yet); Wang-Henke, total reflux and rate-based columns (the packed bed computes
+its own profile); a column with a \code{reaction \{\}} (the equilibrium
+constant is a function of $T$ alone and the rate takes no stage); a computed
+\code{efficiency \{\}} or a \code{hydraulics \{\}} block (those rate every tray
+at one pressure) until the hydraulic slice; the sensible-datum enthalpy surface
+(whose $H(T,\xv)$ takes no pressure).
+
+\paragraph{Validity and source.}  A linear drop is a modelling choice, not a
+measurement: the drop per tray is an INPUT (measured on a rig, or computed by
+the tray hydraulics of Section~\ref{sec:hydraulics-round} and entered).  The
+vapour pressure is evaluated at $P_j$ and the Poynting and fugacity corrections
+of the package follow it.
+
 \subsection{Wang-Henke bubble-point method}
 
 The algorithm (Wang \& Henke 1966, \cite{WH}) breaks the coupled system
