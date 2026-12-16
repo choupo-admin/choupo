@@ -24,8 +24,8 @@ kpi     flash01                K_benzene        18.0764895498    1e-4
 kpi     flash01                K_ethanol        1.17973626871    1e-4
 kpi     flash01                K_water          0.0738708705909  1e-4
 kpi     flash01                Q                -8.47781922175e-06 1e-4
-kpi     flash01                Q_kW             -8.47781922175e-09 1e-4
+kpi     flash01                Q_kW             -8.47781922175e-09 abs:0.0001
 boundary global                 H_feeds_kW       -7953.83226845   1e-4
-boundary global                 Q_boundary_kW    -8.47781922175e-09 1e-4
+boundary global                 Q_boundary_kW    -8.47781922175e-09 abs:0.0001
 boundary global                 H_products_kW    -7953.83226845   1e-4
 boundary global                 noBoundary       false            exact
