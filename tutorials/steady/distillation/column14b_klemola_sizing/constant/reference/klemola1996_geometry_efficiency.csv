@@ -1,0 +1,24 @@
+# Column geometry and efficiencies of the industrial i-butane/n-butane fractionator of
+#   K. T. Klemola and J. K. Ilme, "Distillation Efficiencies of an Industrial-Scale
+#   i-Butane/n-Butane Fractionator", Ind. Eng. Chem. Res. 35 (1996) 4579-4586,
+#   doi:10.1021/ie960390r.  Transcribed as recorded in docs/design/klemola-c4-splitter-reference-case.md
+#   Sections 2 and 4 (Table 1, and the text p. 4580 / Table 4 "industrial data" row).
+#   The paper's own units and rounding; nothing converted.
+#   item          what the number is
+#   value         the number as printed
+#   unit          its unit
+#   source        the paper's table or page it is read from; "page not recorded" where the
+#                 transcription record names the table or text but no page
+#   note          what the number is NOT (kind, caveat)
+item,value,unit,source,note
+diameter,2.900,m,Klemola & Ilme 1996 Table 1,column internal diameter
+trayCount,74,-,Klemola & Ilme 1996 Table 1,real trays
+traySpacing,0.600,m,Klemola & Ilme 1996 Table 1,
+columnHeight,51.8,m,Klemola & Ilme 1996 Table 1,
+downcomerAreaSide,0.86,m2,Klemola & Ilme 1996 Table 1,two-pass tray: side downcomer
+downcomerAreaCenter,0.86,m2,Klemola & Ilme 1996 Table 1,two-pass tray: centre downcomer
+activeArea,4.9,m2,Klemola & Ilme 1996 Table 1,
+idealTrays,88,-,Klemola & Ilme 1996 text p. 4580 (record Section 4),ideal-tray simulation reproducing the measured products; plus total condenser and reboiler
+overallEfficiency,118.9,%,Klemola & Ilme 1996 text p. 4580 (record Section 4),88 ideal over 74 actual trays
+pointEfficiency,81.6,%,Klemola & Ilme 1996 text p. 4580 and Table 4 industrial data row (page not recorded),average observed E_ov
+murphreeEfficiency,119.1,%,Klemola & Ilme 1996 text p. 4580 and Table 4 industrial data row (page not recorded),average observed E_mv; the value column14 declares
