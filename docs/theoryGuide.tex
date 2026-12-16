@@ -31882,7 +31882,9 @@ stream feed whose own pressure is BELOW its stage's is refused by name.
 declared: the profile's \code{P} column [kPa], the KPIs \code{P\_top\_bar} and
 \code{P\_bottom\_bar} ($P_N$), and one line printing $P_N$ in kPa and bar.  A
 \code{pressureDesign} (gauge) below the reboiler's pressure is refused by the
-sizing report.  The block is read by \code{model fullMESH;} (and its aliases)
+sizing report; that check is unreachable until the hydraulic slice (S3): the sizer needs
+a diameter, only \code{hydraulics \{\}} publishes one, and a profile refuses
+\code{hydraulics \{\}} until then.  The block is read by \code{model fullMESH;} (and its aliases)
 and \code{model simultaneous;} only.  Refused by name, never ignored:
 \code{model hydraulic;} (the pressure from the tray hydraulics, not built
 yet); Wang-Henke, total reflux and rate-based columns (the packed bed computes
