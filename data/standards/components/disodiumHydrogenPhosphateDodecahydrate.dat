@@ -15,6 +15,11 @@
   on the catalogue's 25 C phosphate pairs (Choupo regressions to Goldberg
   1981) it is an approximation, and dH is a constant van't Hoff term
   carried below 0 C.  The phosphate low-T fit (design P1) replaces both.
+  READ AGAINST THE PAGE (2026-12-16): Table 3 is printed on p. 25 of the
+  accepted manuscript, row 2Na+ + H+ + PO4(3-) + 12H2O(l) -> Na2HPO4:12H2O(cr):
+  DfG -4476.0, DfH -5309.8, DrG -80.88, DrH -114.8 kJ/mol, log10 K 14.17
+  ("this work").  Check: -DrG/(R T ln10) = 80880/(8.31446 x 298.15 x 2.302585)
+  = 14.17.  Both record numbers are that row with the sign of dissolution.
 \*---------------------------------------------------------------------------*/
 name disodiumHydrogenPhosphateDodecahydrate;
 formula "Na2HPO4:12H2O";
