@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  lowT01_toner_check -- F1 of the low-T design (slice L2a): the Pitzer set
+  Toner2017 on Toner & Catling 2017b Table 1 (p. C): a solution of Na, K, Ca,
+  Mg 1 mol/kg and Cl, SO4 2 mol/kg at 298.15, 273.15, 248.15, 223.15 K; the
+  page prints a_w and the six ion gamma (4 significant figures).
+  Target (review S2-2): every printed digit at 298.15, 273.15, 248.15 K, +-1 in
+  the last printed digit at 223.15 K; and ~1e-5 against PHREEQC run on a
+  database written from the set's records (bin/curate/compare_coldchem.py),
+  which separates transcription from the kernels (E-theta, A_phi).
+  STATE: authored, NOT recorded (no expected/): the closed set's network (no
+  complexes, H and OH as trace ions, no pH) is slice L1b; today the run
+  still carries the legacy trace HClaq (1.5e-7 mol/kg), so a golden recorded
+  now would move when L1b lands.  Measured 2026-12-16 on the L1a binary:
+  gamma within 1.3e-7 (relative) of PHREEQC on a database written from the
+  set's records, at all four T (compare_coldchem.py --engine <run dir>).
+  Against the PAGE: Mg(2+) and Cl(-) miss below 298.15 K by up to -3.3 and
+  -9.7 in the last printed digit at 223.15 K, and PHREEQC with ColdChem.dat
+  (Toner's own database) misses the same cells by the same amounts, so this
+  is not a transcription defect; the cause is open.
+\*-----------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        toner_table1_298K;
+        type        speciate;
+        temperature 298.15;
+        activitySet Toner2017;
+        activitySetReason "Toner & Catling 2017b Table 1 is computed with their own closed low-T set; the tree's 25 C records are a different fit";
+        analyticalTotals { Na 1.0 mol/kg; K 1.0 mol/kg; Ca 1.0 mol/kg; Mg 1.0 mol/kg; Cl 2.0 mol/kg; SO4 2.0 mol/kg; }
+        pH          7.0;   // Toner's model carries no H+ (2017b p. B); the set reports no pH
+        diagSpecies ( Na K Ca Mg Cl SO4 );
+        output      { file toner_table1_298K.csv; }
+    }
+
+    {
+        name        toner_table1_273K;
+        type        speciate;
+        temperature 273.15;
+        activitySet Toner2017;
+        activitySetReason "Toner & Catling 2017b Table 1 is computed with their own closed low-T set; the tree's 25 C records are a different fit";
+        analyticalTotals { Na 1.0 mol/kg; K 1.0 mol/kg; Ca 1.0 mol/kg; Mg 1.0 mol/kg; Cl 2.0 mol/kg; SO4 2.0 mol/kg; }
+        pH          7.0;   // Toner's model carries no H+ (2017b p. B); the set reports no pH
+        diagSpecies ( Na K Ca Mg Cl SO4 );
+        output      { file toner_table1_273K.csv; }
+    }
+
+    {
+        name        toner_table1_248K;
+        type        speciate;
+        temperature 248.15;
+        activitySet Toner2017;
+        activitySetReason "Toner & Catling 2017b Table 1 is computed with their own closed low-T set; the tree's 25 C records are a different fit";
+        analyticalTotals { Na 1.0 mol/kg; K 1.0 mol/kg; Ca 1.0 mol/kg; Mg 1.0 mol/kg; Cl 2.0 mol/kg; SO4 2.0 mol/kg; }
+        pH          7.0;   // Toner's model carries no H+ (2017b p. B); the set reports no pH
+        diagSpecies ( Na K Ca Mg Cl SO4 );
+        output      { file toner_table1_248K.csv; }
+    }
+
+    {
+        name        toner_table1_223K;
+        type        speciate;
+        temperature 223.15;
+        activitySet Toner2017;
+        activitySetReason "Toner & Catling 2017b Table 1 is computed with their own closed low-T set; the tree's 25 C records are a different fit";
+        analyticalTotals { Na 1.0 mol/kg; K 1.0 mol/kg; Ca 1.0 mol/kg; Mg 1.0 mol/kg; Cl 2.0 mol/kg; SO4 2.0 mol/kg; }
+        pH          7.0;   // Toner's model carries no H+ (2017b p. B); the set reports no pH
+        diagSpecies ( Na K Ca Mg Cl SO4 );
+        output      { file toner_table1_223K.csv; }
+    }
+);
