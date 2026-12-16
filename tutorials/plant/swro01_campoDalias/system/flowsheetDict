@@ -146,6 +146,17 @@
   scale up to the fence, NOT the real site: the document gives no site plan.
 \*---------------------------------------------------------------------------*/
 
+//  THE TWO DESIGN SPECIFICATIONS (C767).  The exchanger's share of the first
+//  pass's feed and the intake flow were solved by hand; they are now SOLVED by
+//  the run (system/outerDict, a designSpec): f_PX until the exchanger's two
+//  flows balance, the intake until the product tank delivers the document's
+//  98 664 m3/day at the tank's own density.  The values below are the start.
+variables
+{
+    f_PX     0.522484;      // SOLVED by system/outerDict: the Split's share to the pressure exchanger
+    f_HP     0.477516;      // = 1 - f_PX, written by the driver beside it (`complement f_HP;`)
+}
+
 tearStreams ( brine  conc2 );
 
 units
@@ -197,7 +208,7 @@ units
         type        splitter;
         in          feed1;
         outputs     ( toHPpump  toPX );
-        operation   { fractions ( 0.477516  0.522484 ); }   // SOLVED (C661, ion basis; again at C697 with the ion pairs corrected): the fraction that balances the exchanger's two flows (imbalance -3.7e-5 at C697; re-solved after lowT E0 moved the densities, then with the intake re-solved to the document's product: +4e-6) on the package's densities; 0.473983 on the lumped basis
+        operation   { fractions ( $f_HP  $f_PX ); }   // SOLVED by system/outerDict (C767): the share that balances the exchanger's two flows on the package's densities (0.473983 on the lumped basis)
     }
     {
         name        HPpump;
