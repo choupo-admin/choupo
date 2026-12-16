@@ -105,4 +105,24 @@ inline std::string resolveAqueousSet(const DictPtr& opDict,
     return aq->subDict("activityModel")->lookupWordOrDefault("set", "");
 }
 
+//  Low-T L1a (design D1): the `reason` that must accompany a PITZER set, read
+//  from the SAME dictionary that named the set: the op's `activitySetReason
+//  "...";` beside its `activitySet`, else the system's `activityModel { set
+//  <name>; reason "..."; }`.  "" when none (the solver refuses for a Pitzer
+//  set; an eNRTL set does not need one).
+inline std::string resolveAqueousSetReason(const DictPtr& opDict,
+                                           const DictPtr& authored)
+{
+    if (opDict->found("activitySet"))
+        return opDict->lookupWordOrDefault("activitySetReason", "");
+    if (!authored || !authored->found("equilibrium")) return "";
+    const DictPtr eq = authored->subDict("equilibrium");
+    if (!eq->found("aqueous")) return "";
+    const DictPtr aq = eq->subDict("aqueous");
+    if (!aq->found("activityModel")
+        || std::holds_alternative<std::string>(aq->entryValue("activityModel")))
+        return "";
+    return aq->subDict("activityModel")->lookupWordOrDefault("reason", "");
+}
+
 }} // namespace Choupo::propertyOps

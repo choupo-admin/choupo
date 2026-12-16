@@ -350,7 +350,8 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
                       << dev << " (< 1e-9)\n";
     }
 
-    electrolyte::SpeciationSolver solver(model, propertyOps::resolveAqueousSet(dict, authoredV2()));
+    electrolyte::SpeciationSolver solver(model, propertyOps::resolveAqueousSet(dict, authoredV2()),
+                                         propertyOps::resolveAqueousSetReason(dict, authoredV2()));
     //  D-R1: the op dict may declare a deliberately restricted network
     //  (networkScope restricted; network ( ... ); reason "...";).  ONE
     //  parse, in the solver -- the reactive builder routes through the

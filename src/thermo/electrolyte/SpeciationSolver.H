@@ -157,6 +157,7 @@ namespace Choupo {
 namespace electrolyte {
 
 class AqueousActivity;   // the per-ion aqueous gamma model (default: Davies)
+class PitzerSet;       // low-T L1a: a Pitzer parameter set (PitzerSet.H)
 
 // ---- catalogue rows ---------------------------------------------------------
 
@@ -518,8 +519,13 @@ public:
     //  R-A7 a set with another model's word; R-A2 a hybrid record; R-A3 a
     //  record without the set's `convention` (and the tree loader refuses an
     //  Austgen1989-x record).  Empty set: today's path, byte-identical.
+    //  Low-T L1a: with `activityModel pitzerHMW` the set is a PITZER set
+    //  (PitzerSet.H): the model is built on it, `setReason` is required, the
+    //  selection is written once per process (R-P3), and the network stays
+    //  the tree's (the set's own network is slice L1b).
     explicit SpeciationSolver(const std::string& activityModel = "davies",
-                              const std::string& set = "");
+                              const std::string& set = "",
+                              const std::string& setReason = "");
     const std::string& set() const { return set_; }
     //  The COMPONENT names a set declares as its symmetric solvents (set.dat
     //  `solvents`, e.g. water monoethanolamine): read by the builder for the
@@ -656,6 +662,7 @@ private:
     std::shared_ptr<AqueousActivity> activity_;  // per-ion aqueous gamma model
     std::string                     activityName_;  // its registered name (announce)
     std::string                     set_;           // C715 E4-0d: set-owned network ("" = tree)
+    std::shared_ptr<const PitzerSet> pitzerSet_;    // low-T L1a: a Pitzer set (null = tree)
 };
 
 } // namespace electrolyte

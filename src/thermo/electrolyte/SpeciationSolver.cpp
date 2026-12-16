@@ -442,9 +442,20 @@ bool isStandardsFile(const fs::path& f, const std::string& sub)
 } // namespace
 
 SpeciationSolver::SpeciationSolver(const std::string& activityModel,
-                                   const std::string& set)
+                                   const std::string& set,
+                                   const std::string& setReason)
     : set_(set)
 {
+    //  Low-T L1a: a PITZER set is a parameter family of the pitzerHMW model,
+    //  not a registered key and not a set-owned network (C715's eNRTL): load
+    //  it (R-P4, R-P2), select it once (R-P3, `reason` required), and keep the
+    //  tree network (set_ cleared, so the eNRTL legs below never see it).
+    if (activityModel == "pitzerHMW" && !set.empty())
+    {
+        AqueousActivity::registerBuiltins();
+        pitzerSet_ = PitzerSet::select(set, setReason, "speciation (activityModel pitzerHMW)");
+        set_.clear();
+    }
     // The aqueous per-ion gamma model.  Selected by name (default "davies",
     // the only S1 builtin); AqueousActivity::New refuses an unknown name with
     // the available list.  The registry is filled by the explicit
@@ -483,7 +494,10 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 " for the activity model '" + activityModel + "'.");
         }
     }
-    activity_     = AqueousActivity::New(modelKey);
+    if (pitzerSet_)
+        activity_ = std::make_unique<PitzerHMW>(pitzerSet_);
+    else
+        activity_ = AqueousActivity::New(modelKey);
     activityName_ = activity_->modelName();
 
     // Pitzer HMW: run the TIER-1 self-check ONCE (mirrors IF97::verify() in the
@@ -1810,7 +1824,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     if (activityName_ == "pitzerHMW"
         && pitzerVerified_.find(stateIons) == pitzerVerified_.end())
     {
-        const double dev = PitzerHMW::verify(0, &stateIons);
+        const double dev = PitzerHMW::verify(0, &stateIons, pitzerSet_.get());
         if (!(dev < 1.0e-9))
             throw std::runtime_error("speciation: PitzerHMW self-check FAILED "
                 "(single-salt reduction vs PitzerSingleSalt, max rel deviation"
@@ -2130,7 +2144,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             // The glass-box self-check echo: single-salt reduction vs the
             // closed kernel + the I -> 0 limiting law -- the CASE's pairs
             // only (the full-catalogue sweep is verifyGlobal's job).
-            if (verbosity >= 3) PitzerHMW::verify(3, &stateIons);
+            if (verbosity >= 3) PitzerHMW::verify(3, &stateIons, pitzerSet_.get());
         }
         else if (activityName_ == "edwardsPitzer")
             //  A THIRD branch, not the Davies default.  This banner used to be
