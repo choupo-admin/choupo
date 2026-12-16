@@ -23,6 +23,10 @@ ARM (n)  THREE PITZER ROUTES, ONE LINE.  K-Br (a pair with no temperature
          prints exactly one `[pair-span] Pitzer pair K-Br:` line, the three
          lines are IDENTICAL, each is in the advisories, and at 298.15 K none
          prints.
+ARM (p)  THE DEBYE-HUECKEL CLAMP BELOW 0 C IS ANNOUNCED (lowT L0).  Pitzer,
+         eNRTL and Davies at 263.15 K each print exactly one `[aphi-span]`
+         line (A_phi held at its 0 C value, slope zero) that is in the
+         advisories; at 298.15 K none.
 ARM (o)  THE FIT-GRADE SENTENCE READS THE RECORD.  A capped record that holds
          points out (eNRTL Na-SO4: 10 fitted, 3 held out) says so ("3 points
          held out") and does NOT say "nothing held out"; a capped record with
@@ -231,9 +235,79 @@ def arm_o(tmp, fails):
     return 2
 
 
+def _davies_run(tmp, T):
+    """A copy of bjerrum01 (Davies, aqueous chemistry) with one speciation at T."""
+    import shutil
+    src = ROOT / "tutorials" / "props" / "electrolyte" / "bjerrum01_carbonate_pH"
+    case = tmp / f"p-Davies-{T:g}"
+    shutil.copytree(src, case, ignore=shutil.ignore_patterns("expected", "*.csv"))
+    (case / "system" / "propsDict").write_text(
+        "operations\n(\n    { name d; type speciate; analyticalTotals"
+        " { Na 0.001 mol/kg; HCO3 0.001 mol/kg; } totalsBasis stoichiometric;"
+        f" pH solve; temperature {T}; diagSpecies ( CO2aq HCO3 CO3 );"
+        " output { file d.csv; } }\n);\n")
+    p = subprocess.run([str(PROPS), "."], cwd=str(case),
+                       env=dict(os.environ, CHOUPO_HOME=str(ROOT)),
+                       capture_output=True, text=True, timeout=300)
+    return p.returncode, p.stdout + p.stderr
+
+
+def arm_p(tmp, fails):
+    """The Debye-Hueckel clamp below 0 C is announced (lowT slice L0).
+
+    SolventProperties::debyeHuckelFactor holds A_phi at its 0 C value below
+    273.15 K and its slope is exactly 0 (A_L = 0).  Every electrolyte kernel
+    reads it, so one `[aphi-span]` line per run, in the advisories, whichever
+    kernel (Pitzer, eNRTL, Davies) asks; none at 298.15 K; the `[pair-span]`
+    text of a no-T-dependence Pitzer pair says the slope follows T only inside
+    273.15-573.15 K.  Defect it would have caught: the clamp silent, the
+    pair-span line claiming the slope follows T at 263 K."""
+    n = 0
+    for model, comps in (("Pitzer", "water KBr"), ("eNRTL", "water NaCl"),
+                         ("Davies", None)):
+        for T in (263.15, 298.15):
+            if model == "Davies":      # the default speciation kernel (SpeciationSolver)
+                rc, out = _davies_run(tmp, T)
+            else:
+                rc, out = run_case(tmp, f"p-{model}-{T:g}",
+                                   _thermo(model, comps), _pkg_op(T))
+            if rc != 0:
+                fails.append(f"arm (p) {model} at {T} K exited {rc} -- the arm "
+                             f"cannot run, so it must not pass: {out[-300:]}")
+                continue
+            lines = [ln for ln in out.splitlines()
+                     if ln.startswith("[aphi-span] ")]
+            if T > 273.15:
+                if lines:
+                    fails.append(f"arm (p) {model}: `[aphi-span]` printed at "
+                                 "298.15 K, inside the fit")
+                continue
+            n += 1
+            if len(lines) != 1:
+                fails.append(f"arm (p) {model}: {len(lines)} `[aphi-span]` "
+                             "line(s) at 263.15 K, the ruling is ONE per run")
+                continue
+            for need in ("BELOW 273.15 K", "HELD at its 0 C value",
+                         "exactly ZERO", "enthalpy of dilution"):
+                if need not in lines[0]:
+                    fails.append(f"arm (p) {model}: the line lacks `{need}`")
+            adv = advisories(out)
+            if adv is None or not any(
+                    a.get("locus") == "Debye-Hueckel factor (water)"
+                    and a.get("category") == "validity" for a in adv):
+                fails.append(f"arm (p) {model}: the announcement is not in the "
+                             "result JSON's advisories")
+            if model == "Pitzer":
+                ps = span_lines(out, "Pitzer pair K-Br:")
+                if ps and "273.15 and 573.15 K" not in ps[0]:
+                    fails.append("arm (p): the Pitzer pair-span text does not "
+                                 f"say the slope follows T only in 273.15-573.15 K: {ps[0][:200]}")
+    return n
+
+
 def run_arms(tmp, fails):
     """Returns (eNRTL records held, Pitzer routes compared, grade sentences)."""
-    return arm_m(tmp, fails), arm_n(tmp, fails), arm_o(tmp, fails)
+    return arm_m(tmp, fails), arm_n(tmp, fails), arm_o(tmp, fails), arm_p(tmp, fails)
 
 
 def main():
@@ -243,7 +317,7 @@ def main():
     fails = []
     tmp = Path(tempfile.mkdtemp(prefix="choupo-elspan-"))
     try:
-        n_rec, n_route, n_grade = run_arms(tmp, fails)
+        n_rec, n_route, n_grade, n_cold = run_arms(tmp, fails)
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
@@ -256,7 +330,8 @@ def main():
           "temperature validity and an eNRTL pair off it is announced once "
           f"(arm m); {n_route} Pitzer routes print the same line for a pair "
           "with no temperature dependence (arm n); the fit-grade sentence "
-          "reads the record's held-out points (arm o)")
+          "reads the record's held-out points (arm o); the Debye-Hueckel clamp "
+          f"below 0 C is announced once by {n_cold} sub-zero kernel runs (arm p)")
     return 0
 
 
