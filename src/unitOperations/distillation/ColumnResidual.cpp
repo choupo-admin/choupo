@@ -61,11 +61,11 @@ namespace {
 constexpr scalar kFractionRoom = 0.05;     // see requireFractions
 }
 
-sVector stageKOnTrial(const columnState::ColumnEval& ev, scalar Tj, const sVector& xj)
+sVector stageKOnTrial(const columnState::ColumnEval& ev, std::size_t j, scalar Tj, const sVector& xj)
 {
     using namespace columnState;
     const ThermoPackage& thermo = ev.thermo;
-    const scalar& P = ev.P;
+    const scalar& P = ev.Pstage[j];                   // C765: stage j's own pressure
     std::atomic<bool>& seedPriced = ev.rec.seedPriced;
     std::atomic<bool>& trialRefused = ev.rec.trialRefused;
     std::string& trialRefusal = ev.rec.trialRefusal;
@@ -220,7 +220,7 @@ sVector stageVapourStar(const columnState::ColumnEval& ev, const sVector& u, std
     sVector xj; scalar Tj = 0.0;
     ev.lay.unpackStage(u, j, xj, Tj);
     columnResidual::requireFractions(ev, xj);
-    const sVector Kj = columnResidual::stageKOnTrial(ev, Tj, xj);
+    const sVector Kj = columnResidual::stageKOnTrial(ev, j, Tj, xj);
     sVector yj(ev.n, 0.0);
     for (std::size_t i = 0; i < ev.n; ++i) yj[i] = Kj[i] * xj[i];
     return yj;
@@ -230,7 +230,7 @@ sVector stageVapourStarFull(const columnState::FullEval& fe, const sVector& w, s
 {
     sVector xj; scalar Tj = 0.0, Vj = 0.0, Lj = 0.0;
     fe.lay.unpackStage(w, j, xj, Tj, Vj, Lj);
-    const sVector Kj = columnResidual::stageKOnTrial(fe.ev, Tj, xj);
+    const sVector Kj = columnResidual::stageKOnTrial(fe.ev, j, Tj, xj);
     sVector yj(fe.ev.n, 0.0);
     for (std::size_t i = 0; i < fe.ev.n; ++i) yj[i] = Kj[i] * xj[i];
     return yj;
@@ -273,7 +273,7 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
         ev.lay.unpackStage(uu, j, xj, Tj);
     };
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
-    auto stageKOnTrial = [&](scalar Tj, const sVector& xj) { return columnResidual::stageKOnTrial(ev, Tj, xj); };
+    auto stageKOnTrial = [&](std::size_t jj, scalar Tj, const sVector& xj) { return columnResidual::stageKOnTrial(ev, jj, Tj, xj); };
     std::vector<sVector> x(N), y(N), K(N);
     sVector T(N);
     for (std::size_t j = 0; j < N; ++j) {
@@ -282,7 +282,7 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
         if (yGiven) { y[j] = (*yGiven)[j]; continue; }   // C603 S3: the vapour handed in
         const bool sp = sctx && sctx->in[j];
         const sVector& xe = sp ? sctx->xI[j] : x[j];
-        K[j] = stageKOnTrial(T[j], xe);
+        K[j] = stageKOnTrial(j, T[j], xe);
         y[j].assign(n, 0.0);
         for (std::size_t i = 0; i < n; ++i) y[j][i] = K[j][i] * xe[i];
     }
@@ -345,7 +345,10 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     using namespace columnState;
     const ColumnEval& ev = fe.ev;
     const ThermoPackage& thermo = ev.thermo;
-    const scalar& P = ev.P;
+    //  C765: the reflux bubble points below are the TOP's (stage 1, no condenser drop);
+    //  every stage row reads ev.Pstage[j].
+    const scalar& Ptop = ev.Pstage[0];
+    const sVector& Pstage = ev.Pstage;
     const columnInternal::ColumnEnthalpy& hs = fe.hs;
     const std::size_t N = ev.N, n = ev.n, nDec = ev.nDec, nRx = ev.nRx;
     const std::size_t mv = fe.mv, iXi = fe.iXi, iD = fe.iD, iDecF = fe.iDecF, mU = fe.mU;
@@ -379,14 +382,14 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                        scalar& Tj, scalar& Vj, scalar& Lj) {
         fe.lay.unpackStage(ww, j, xj, Tj, Vj, Lj);
     };
-    auto stageKOnTrial = [&](scalar Tj, const sVector& xj) { return columnResidual::stageKOnTrial(ev, Tj, xj); };
+    auto stageKOnTrial = [&](std::size_t jj, scalar Tj, const sVector& xj) { return columnResidual::stageKOnTrial(ev, jj, Tj, xj); };
     std::vector<sVector> xs(N), ys(N);
     sVector Ts(N), Vs(N), Ls(N);
     for (std::size_t j = 0; j < N; ++j) {
         unpackF(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
         if (yGiven) { ys[j] = (*yGiven)[j]; continue; }   // C603 S3: the vapour handed in
         const sVector& xe = (sctx && sctx->in[j]) ? sctx->xI[j] : xs[j];
-        const auto Kj = stageKOnTrial(Ts[j], xe);
+        const auto Kj = stageKOnTrial(j, Ts[j], xe);
         ys[j].assign(n, 0.0);
         for (std::size_t i = 0; i < n; ++i) ys[j][i] = Kj[i]*xe[i];
     }
@@ -402,15 +405,15 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     auto hLs = [&](std::size_t j) {
         if (hLsKnown[j]) return hLsOf[j];
         if (sctx && sctx->in[j])
-            hLsOf[j] = (1.0 - sctx->beta[j]) * hs.hL(sctx->xI[j], Ts[j])
-                             + sctx->beta[j] * hs.hL(sctx->xII[j], Ts[j]);
+            hLsOf[j] = (1.0 - sctx->beta[j]) * hs.hLat(sctx->xI[j], Ts[j], Pstage[j])
+                             + sctx->beta[j] * hs.hLat(sctx->xII[j], Ts[j], Pstage[j]);
         else
-            hLsOf[j] = hs.hL(xs[j], Ts[j]);
+            hLsOf[j] = hs.hLat(xs[j], Ts[j], Pstage[j]);
         hLsKnown[j] = 1;
         return hLsOf[j];
     };
     auto hVs = [&](std::size_t j) {
-        if (!hVsKnown[j]) { hVsOf[j] = hs.hV(ys[j], Ts[j]); hVsKnown[j] = 1; }
+        if (!hVsKnown[j]) { hVsOf[j] = hs.hVat(ys[j], Ts[j], Pstage[j]); hVsKnown[j] = 1; }
         return hVsOf[j];
     };
     sVector g(mU, 0.0);
@@ -450,7 +453,7 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
           if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
         bool refluxOk = true;
-        const scalar Treflux = bubbleTWithItsVapour(thermo, yD, P, Ts[0], 1.0e-12, &refluxOk);
+        const scalar Treflux = bubbleTWithItsVapour(thermo, yD, Ptop, Ts[0], 1.0e-12, &refluxOk);
         if (!refluxOk)
             throw InfeasibleTrial("DistillationColumn: the reflux bubble point (total condenser)"
                 " did not converge on this MESH trial");
@@ -534,7 +537,7 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
             //  the energy row; now such a trial is refused.
             bool refluxOk = true;
             const scalar Treflux =
-                bubbleTWithItsVapour(thermo, yD, P, Ts[0], 1.0e-12,
+                bubbleTWithItsVapour(thermo, yD, Ptop, Ts[0], 1.0e-12,
                                      &refluxOk);
             if (!refluxOk)
                 throw InfeasibleTrial("DistillationColumn: the reflux"

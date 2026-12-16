@@ -99,6 +99,11 @@ struct ColumnSpec
     //  the residual's map, the chain-rule Jacobian and the publication read it.  Written only
     //  between Newtons (the coloured probes read it concurrently), never during one.
     sVector EmvStage;
+    //  C765 S1a: the pressure PER STAGE [Pa] (size N; stage 1 the top, stage N the reboiler).
+    //  Every entry ASSIGNED the same double P until a `pressureProfile` is read (S1b); the
+    //  stage rows, the K values, the stability tests and the published states read it.
+    //  Written only between Newtons, as EmvStage.
+    sVector Pstage;
     bool    murphreeMesh = false;
     bool    multiFeed = false;
     DictPtr feedDict, compDict;            // null for a multi-feed column

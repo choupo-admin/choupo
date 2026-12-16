@@ -835,7 +835,8 @@ int DistillationColumn::solveWangHenke(const DictPtr& dict,
             if (N >= 2)
             {
                 ColumnBottomStates bs;
-                bs.P = P;  bs.Lsump = Lp;  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+                bs.Psump = P;  bs.Pboil = P;  // C765: one P on Wang-Henke until S5
+                bs.Lsump = Lp;  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
                 bs.Vb = Vp;  bs.Tb = T[N-1];
                 bs.yb = normalisedVapour((Emv != 1.0) ? Keff[N-1] : Kst[N-1], x[N-1]);
                 bs.Q_env_kW = Q_own;

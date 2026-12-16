@@ -66,7 +66,8 @@ namespace Choupo::columnLiquidStability {
 //  The per-stage tangent-plane test of the check below (its starts: pure components, binary
 //  midpoints, the neighbouring stages, an unstable stage's trial lent to the others), returned
 //  stage by stage.  ONE home: `check` and the column's two-liquid solve (liquidPhases two) call it.
-std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_bar,
+//  C765: P_bar is PER STAGE (size N, bar), each stage tested at its own pressure.
+std::vector<solver::StabilityResult> stageStability(const Phase& ph, const std::vector<scalar>& P_bar,
                                                     const std::vector<scalar>& T,
                                                     const std::vector<sVector>& x);
 
@@ -75,7 +76,7 @@ std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_ba
 //  `policyVerdict` (one result per stage), when given, IS the verdict: the phase policy of a
 //  `liquidPhases two;` column took it on the state it accepted (the same searches), and the check
 //  publishes it without deriving it again.
-int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+int check(const std::string& unitName, const ThermoPackage& thermo, const std::vector<scalar>& P_bar,
           UnitProfile& profile, std::map<std::string, scalar>& kpis,
           const std::vector<solver::StabilityResult>* policyVerdict = nullptr);
 
@@ -86,7 +87,7 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
 //  certifiable; the worst of a split stage's two liquids), the KPIs `stagesProven`,
 //  `stagesCertUnstable`, `stagesUndecided`, `stagesNotCertifiable`, and prints the table headed
 //  `proven (model, T, P)`.  Never refuses, never read by the phase policy or the solve.
-void certifyStages(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+void certifyStages(const std::string& unitName, const ThermoPackage& thermo, const std::vector<scalar>& P_bar,
                    UnitProfile& profile, std::map<std::string, scalar>& kpis, int verbosity);
 
 //  The overhead condensate of a TOTAL condenser (composition y_1 at its bubble

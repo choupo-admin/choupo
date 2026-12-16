@@ -102,8 +102,9 @@ struct LiquidModel
 {
     //  gamma_i(T, x) of ONE liquid of the package.
     std::function<sVector(scalar T, const sVector& x)> gamma;
-    //  vapour-liquid K_i at the stage pressure for a liquid x (at its own vapour).
-    std::function<sVector(scalar T, const sVector& x)> K;
+    //  vapour-liquid K_i at stage j's own pressure for a liquid x (at its own vapour).
+    //  C765: the stage is named, no default, so every caller says which pressure it means.
+    std::function<sVector(std::size_t j, scalar T, const sVector& x)> K;
 };
 
 //  What a split stage holds: both liquids and the lever fraction of II.
@@ -155,6 +156,7 @@ struct StepIn
     scalar  Lin = 0.0, Vin = 0.0, F = 0.0;
     sVector xin, yin, z;       // compositions entering
     bool    split = false;     // two liquids on this stage
+    std::size_t stage = 0;     // C765: the stage index handed to LiquidModel::K
 };
 struct StepOut
 {
