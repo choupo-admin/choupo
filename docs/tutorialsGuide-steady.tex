@@ -495,7 +495,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253995}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007934}
 \goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683282151}
-\goldmore{56}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -514,23 +514,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000127594833333}
 \goldrow{stream}{gasIn}{T}{291.9}
-\goldrow{stream}{gasOut}{F}{0.000117401977756}
+\goldrow{stream}{gasOut}{F}{0.000117401976475}
 \goldrow{stream}{gasOut}{T}{291.9}
 \goldrow{stream}{liquidIn}{F}{0.00165881155556}
 \goldrow{stream}{liquidIn}{T}{291.9}
-\goldrow{stream}{liquidOut}{F}{0.00166900441113}
+\goldrow{stream}{liquidOut}{F}{0.00166900441241}
 \goldrow{stream}{liquidOut}{T}{291.9}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{2795.93108591}
-\goldrow{kpi}{scrubber}{E\_max}{44.1327041985}
-\goldrow{kpi}{scrubber}{E\_min}{10.8793198713}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000117401977756}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00166900441113}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.48117559539}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2795.96326462}
+\goldrow{kpi}{scrubber}{E\_max}{44.1327049806}
+\goldrow{kpi}{scrubber}{E\_min}{10.8794070944}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000117401976475}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00166900441241}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.4811748601}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -549,7 +549,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T03}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T03}
@@ -567,7 +567,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T04}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T04}
@@ -585,23 +585,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000127875555556}
 \goldrow{stream}{gasIn}{T}{294.65}
-\goldrow{stream}{gasOut}{F}{0.000116629004491}
+\goldrow{stream}{gasOut}{F}{0.00011662900303}
 \goldrow{stream}{gasOut}{T}{294.65}
 \goldrow{stream}{liquidIn}{F}{0.00166040638889}
 \goldrow{stream}{liquidIn}{T}{294.65}
-\goldrow{stream}{liquidOut}{F}{0.00167165293995}
+\goldrow{stream}{liquidOut}{F}{0.00167165294141}
 \goldrow{stream}{liquidOut}{T}{294.65}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{2200.9528911}
-\goldrow{kpi}{scrubber}{E\_max}{48.3745696203}
-\goldrow{kpi}{scrubber}{E\_min}{9.51381616771}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116629004491}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00167165293995}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.31845242351}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2201.02802428}
+\goldrow{kpi}{scrubber}{E\_max}{48.37457076}
+\goldrow{kpi}{scrubber}{E\_min}{9.51403859665}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00011662900303}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00167165294141}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.31845093426}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -620,7 +620,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T06}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T06}
@@ -638,7 +638,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS: the outer iteration on W = A J0 reached 2e-6 against its tolerance in 40 passes and the unit says the column's transfer is not the film's. Not a slow-regime refusal; the profile of OH- is depleted at the bottom (0.07 kmol/m3), like T5.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T07}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T07}
@@ -656,23 +656,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137479472222}
 \goldrow{stream}{gasIn}{T}{298.45}
-\goldrow{stream}{gasOut}{F}{0.000116690285318}
+\goldrow{stream}{gasOut}{F}{0.000116690186866}
 \goldrow{stream}{gasOut}{T}{298.45}
 \goldrow{stream}{liquidIn}{F}{0.00119537666667}
 \goldrow{stream}{liquidIn}{T}{298.45}
-\goldrow{stream}{liquidOut}{F}{0.00121616585357}
+\goldrow{stream}{liquidOut}{F}{0.00121616595202}
 \goldrow{stream}{liquidOut}{T}{298.45}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{575.413182321}
-\goldrow{kpi}{scrubber}{E\_max}{113.665530769}
-\goldrow{kpi}{scrubber}{E\_min}{4.09502064931}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116690285318}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00121616585357}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.18182614108}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{577.212171504}
+\goldrow{kpi}{scrubber}{E\_max}{113.665652507}
+\goldrow{kpi}{scrubber}{E\_min}{4.10292088251}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116690186866}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00121616595202}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.18175654035}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -691,23 +691,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000142975277778}
 \goldrow{stream}{gasIn}{T}{300.25}
-\goldrow{stream}{gasOut}{F}{0.000116767037312}
+\goldrow{stream}{gasOut}{F}{0.000116766709949}
 \goldrow{stream}{gasOut}{T}{300.25}
 \goldrow{stream}{liquidIn}{F}{0.00120660333333}
 \goldrow{stream}{liquidIn}{T}{300.25}
-\goldrow{stream}{liquidOut}{F}{0.0012328115738}
+\goldrow{stream}{liquidOut}{F}{0.00123281190116}
 \goldrow{stream}{liquidOut}{T}{300.25}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{181.044614538}
-\goldrow{kpi}{scrubber}{E\_max}{139.987604372}
-\goldrow{kpi}{scrubber}{E\_min}{2.90976113031}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116767037312}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0012328115738}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.17114779938}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{182.177250957}
+\goldrow{kpi}{scrubber}{E\_max}{139.988027883}
+\goldrow{kpi}{scrubber}{E\_min}{2.91717879003}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116766709949}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00123281190116}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.17095373678}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -726,23 +726,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000142536972222}
 \goldrow{stream}{gasIn}{T}{296.75}
-\goldrow{stream}{gasOut}{F}{0.000116451472582}
+\goldrow{stream}{gasOut}{F}{0.000116451472491}
 \goldrow{stream}{gasOut}{T}{296.75}
 \goldrow{stream}{liquidIn}{F}{0.00169869388889}
 \goldrow{stream}{liquidIn}{T}{296.75}
-\goldrow{stream}{liquidOut}{F}{0.00172477938853}
+\goldrow{stream}{liquidOut}{F}{0.00172477938862}
 \goldrow{stream}{liquidOut}{T}{296.75}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{17470.8424879}
-\goldrow{kpi}{scrubber}{E\_max}{94.6899168167}
-\goldrow{kpi}{scrubber}{E\_min}{27.5167025668}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116451472582}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00172477938853}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.944591530131}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{17470.8881155}
+\goldrow{kpi}{scrubber}{E\_max}{94.6899168742}
+\goldrow{kpi}{scrubber}{E\_min}{27.5167532127}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116451472491}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00172477938862}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.944591442774}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -761,23 +761,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137074166667}
 \goldrow{stream}{gasIn}{T}{294.75}
-\goldrow{stream}{gasOut}{F}{0.000116543617311}
+\goldrow{stream}{gasOut}{F}{0.000116543616924}
 \goldrow{stream}{gasOut}{T}{294.75}
 \goldrow{stream}{liquidIn}{F}{0.00168273972222}
 \goldrow{stream}{liquidIn}{T}{294.75}
-\goldrow{stream}{liquidOut}{F}{0.00170327027158}
+\goldrow{stream}{liquidOut}{F}{0.00170327027197}
 \goldrow{stream}{liquidOut}{T}{294.75}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{7244.17507318}
-\goldrow{kpi}{scrubber}{E\_max}{74.026579023}
-\goldrow{kpi}{scrubber}{E\_min}{17.0890971542}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116543617311}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170327027158}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.07268296464}
-\goldmore{51}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{7244.2390279}
+\goldrow{kpi}{scrubber}{E\_max}{74.026579317}
+\goldrow{kpi}{scrubber}{E\_min}{17.0892047747}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116543616924}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170327027197}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.07268262998}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -796,23 +796,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137560833333}
 \goldrow{stream}{gasIn}{T}{299.58}
-\goldrow{stream}{gasOut}{F}{0.000116252454469}
+\goldrow{stream}{gasOut}{F}{0.000116252454439}
 \goldrow{stream}{gasOut}{T}{299.58}
 \goldrow{stream}{liquidIn}{F}{0.00168369833333}
 \goldrow{stream}{liquidIn}{T}{299.58}
-\goldrow{stream}{liquidOut}{F}{0.0017050067122}
+\goldrow{stream}{liquidOut}{F}{0.00170500671223}
 \goldrow{stream}{liquidOut}{T}{299.58}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{8255.86357022}
-\goldrow{kpi}{scrubber}{E\_max}{80.668482382}
-\goldrow{kpi}{scrubber}{E\_min}{18.6614927861}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116252454469}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0017050067122}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.915741848877}
-\goldmore{51}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{8255.97297899}
+\goldrow{kpi}{scrubber}{E\_max}{80.6684824113}
+\goldrow{kpi}{scrubber}{E\_min}{18.6616624547}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116252454439}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170500671223}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.915741560624}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -831,23 +831,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137398222222}
 \goldrow{stream}{gasIn}{T}{299.58}
-\goldrow{stream}{gasOut}{F}{0.000116244974752}
+\goldrow{stream}{gasOut}{F}{0.000116244974751}
 \goldrow{stream}{gasOut}{T}{299.58}
 \goldrow{stream}{liquidIn}{F}{0.00169550416667}
 \goldrow{stream}{liquidIn}{T}{299.58}
 \goldrow{stream}{liquidOut}{F}{0.00171665741414}
 \goldrow{stream}{liquidOut}{T}{299.58}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{37160.2351457}
-\goldrow{kpi}{scrubber}{E\_max}{94.8856625219}
-\goldrow{kpi}{scrubber}{E\_min}{43.3591008591}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116244974752}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{37160.2485627}
+\goldrow{kpi}{scrubber}{E\_max}{94.8856625214}
+\goldrow{kpi}{scrubber}{E\_min}{43.3591121859}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116244974751}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.00171665741414}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.825256000513}
-\goldmore{51}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.825255993674}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
