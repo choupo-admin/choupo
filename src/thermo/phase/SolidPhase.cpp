@@ -37,6 +37,7 @@ License
 #include "thermo/Component.H"
 #include "thermo/pureFluid/PureFluidModel.H"
 #include "thermo/pureFluid/SaturationCurve.H"
+#include "thermo/transport/LiquidTransportDeclarations.H"
 
 #include <stdexcept>
 
@@ -90,7 +91,48 @@ SolidPhase::SolidPhase(const DictPtr& d,
 //      ln a_w = -dG_fus(T) / (R T)
 //
 //  which IS freezing-point depression -- derived, not declared.  See
-//  docs/design/ice-as-a-solid-phase-of-the-solvent.md.
+//  docs/design/ice-as-a-solid-phase-of-the-solvent.md.  For WATER inside
+//  123-332 K, dG_fus is Murphy & Koop's -RT ln(p_ice/p_liq) instead (below).
+
+bool SolidPhase::onIceLaw(scalar T) const
+{
+    //  The crystal is H2O by its CAS number (liquidTransport::isWater: heavy
+    //  water keeps the dHfus law; a record with no CAS is matched by the one
+    //  home of the aqueous solvent's name, check_aqueous_solvent_home), and
+    //  T is inside the 123-332 K window Murphy & Koop state for eq. (10).
+    if (mode_ != Mode::Crystallizing) return false;
+    return liquidTransport::isWater((*components_)[crystalIdx_])
+        && T > 123.0 && T < 332.0;
+}
+
+scalar SolidPhase::fusionGibbs(scalar T) const
+{
+    const Component& c = (*components_)[crystalIdx_];
+    //  ICE (lowT slice E1, design D2): the default law for the crystal of WATER is
+    //  Murphy & Koop 2005 (Q. J. R. Meteorol. Soc. 131, 1539), eq. (7) p. 1542 for
+    //  ice and eq. (10) p. 1543 for supercooled liquid, valid 123-332 K:
+    //  ln(p_ice/p_liq), which at ice equilibrium IS ln a_w.  It carries the
+    //  liquid/solid heat-capacity term the constant-dHfus law below omits (0.014 in
+    //  ln a_w at -20 C).  Any other crystal, and water outside 123-332 K, keeps the
+    //  dHfus law.
+    const bool murphyKoop = onIceLaw(T);
+    scalar lnIceOverLiquid = 0.0;
+    if (murphyKoop)
+    {
+        const scalar lnPice = 9.550426 - 5723.265 / T + 3.53068 * std::log(T)
+                            - 0.00728332 * T;
+        const scalar lnPliq = 54.842763 - 6763.22 / T - 4.210 * std::log(T)
+                            + 0.000367 * T
+                            + std::tanh(0.0415 * (T - 218.8))
+                              * (53.878 - 1331.22 / T - 9.44523 * std::log(T)
+                                 + 0.014025 * T);
+        lnIceOverLiquid = lnPice - lnPliq;
+    }
+    return murphyKoop ? -constant::R * T * lnIceOverLiquid
+                      : c.subHfus() * (1.0 - T / c.subTripleT());
+}
+
+//  THE CRYSTAL'S FUGACITY: f_solid = f_pureLiquid * exp(-dG_fus/(R T)).
 sVector SolidPhase::fEffective(scalar T, scalar P_Pa, const sVector& x) const
 {
     if (mode_ == Mode::Inert)
@@ -122,28 +164,10 @@ sVector SolidPhase::fEffective(scalar T, scalar P_Pa, const sVector& x) const
 
     const scalar Tfus  = c.subTripleT();
 
-    //  ICE (lowT slice E1, design D2): the default law for the crystal of WATER is
-    //  Murphy & Koop 2005 (Q. J. R. Meteorol. Soc. 131, 1539), eq. (7) p. 1542 for
-    //  ice and eq. (10) p. 1543 for supercooled liquid, valid 123-332 K:
-    //  ln(p_ice/p_liq), which at ice equilibrium IS ln a_w.  It carries the
-    //  liquid/solid heat-capacity term the constant-dHfus law below omits (0.014 in
-    //  ln a_w at -20 C).  Any other crystal, and water outside 123-332 K, keeps the
-    //  dHfus law.
-    const bool murphyKoop = (crystalName_ == "water") && T > 123.0 && T < 332.0;
-    scalar lnIceOverLiquid = 0.0;
-    if (murphyKoop)
-    {
-        const scalar lnPice = 9.550426 - 5723.265 / T + 3.53068 * std::log(T)
-                            - 0.00728332 * T;
-        const scalar lnPliq = 54.842763 - 6763.22 / T - 4.210 * std::log(T)
-                            + 0.000367 * T
-                            + std::tanh(0.0415 * (T - 218.8))
-                              * (53.878 - 1331.22 / T - 9.44523 * std::log(T)
-                                 + 0.014025 * T);
-        lnIceOverLiquid = lnPice - lnPliq;
-    }
-    const scalar dGfus = murphyKoop ? -constant::R * T * lnIceOverLiquid
-                                    : c.subHfus() * (1.0 - T / Tfus);
+    //  The fusion Gibbs energy has ONE home, fusionGibbs() above; the flash's
+    //  published closed-form activity reads it too (aEq_<crystal>).
+    const bool murphyKoop = onIceLaw(T);
+    const scalar dGfus = fusionGibbs(T);
 
     //  Say what is NOT in dGfus, once, and quote the distance it depends on.
     //  A silently-omitted correction is indistinguishable from one nobody
