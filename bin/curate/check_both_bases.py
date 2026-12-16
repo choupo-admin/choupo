@@ -289,6 +289,17 @@ def lint_with_state(edit=None, case=CASE):
     case_records.copytree(case, dst)
     src = os.path.join(dst, "converged")
     zero = os.path.join(dst, "0")
+    if not os.path.isdir(src):
+        #  converged/ is a RUN's product, not tracked: a fresh tree has none
+        #  (found by the preflight on a fresh worktree, 2026-12-16).  The
+        #  gate produces what it reads, in the copy, never in the tree.
+        r = run(dst)
+        if r.returncode != 0 or not os.path.isdir(src):
+            fail("the copy of %s did not run to produce converged/ (exit %d): %s"
+                 % (os.path.basename(case), r.returncode,
+                    (r.stderr or r.stdout)[-300:]))
+            shutil.rmtree(tmp, ignore_errors=True)
+            return subprocess.CompletedProcess([], 1, "", "no converged/")
     shutil.rmtree(zero, ignore_errors=True)
     shutil.copytree(src, zero)
     if edit:

@@ -40,6 +40,12 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   goes through = the full sweep, alone, with a written reason.  If the plan
   runs checks the diff cannot change, fix the plan first; never launch and
   justify.
+* **Preflight before any sweep** (Vítor, 2026-12-16, after lote 37 lost
+  3.5 h to text reds): every PRE gate of `suite_lanes.txt`, the GUI vitest
+  suite and `generated_artefacts --check` run green on the merged, built
+  lote (`bin/integrate --preflight`) before any case walk; `bin/integrate`
+  refuses the walk on a preflight red; a fix that touches `src/` after a
+  sweep re-runs the preflight first.  Both sessions.
 * Validation sized by reach runs without asking Vítor; the full sweep is
   announced to him in one line before it starts (Vítor, 2026-12-10; replaces
   the 05-12 rule "gates only with Vítor's yes").
