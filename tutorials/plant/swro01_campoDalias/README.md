@@ -23,17 +23,17 @@ iteration from the seeds in `0/`, about seven seconds); `expected` is the author
 
 | quantity | run | the document |
 |---|---|---|
-| product | 98 705 m3/day (product mass 1139.62 kg/s at 997.5 kg/m3) | 98 664 |
+| product | 98 652 m3/day (product mass 1139.06 kg/s at 997.5 kg/m3) | 98 664 |
 | first-pass recovery, the document's bookkeeping (permeate at 1000 over feed at 1025 kg/m3) | 47.189 % (46.038 % by mass) | 47.2 % |
 | second-pass recovery | 86.66 % (stage a 69.39 %, stage b 56.43 %; 1 - (1 - a)(1 - b)) | 84-90 % |
-| intake | 9448 m3/h at 1026.51 kg/m3; 42.30 % of it becomes product (mass) | -- |
+| intake | 9444 m3/h at 1026.51 kg/m3; 42.30 % of it becomes product (mass) | -- |
 | product boron | 0.455 mg/L | < 0.5 |
 | product dissolved solids (every solute component) | 4.9 mg/L | < 400 |
-| pump shaft work | 10 940 kW<!--golden: boundary global W_shaft_kW--> = 2.660 kWh per m3 of product | not stated |
+| pump shaft work | 10 949 kW<!--golden: boundary global W_shaft_kW--> = 2.664 kWh per m3 of product | not stated |
 
 The knobs that give it, solved together: first pass 56.5565 bar (HP pump,
-booster, exchanger target), second pass 10.7737 bar, split 0.477297 to the HP
-pump, intake 9448.3 m3/h.  The document's 5.52 and 1.03 MPa are TEST
+booster, exchanger target), second pass 10.7737 bar, split 0.477516 to the HP
+pump, intake 9444.3 m3/h.  The document's 5.52 and 1.03 MPa are TEST
 pressures.  The first pass needs less than the 58.06 bar of the lumped case
 because the package's osmotic pressure is about 6 % below van't Hoff's.
 
@@ -117,11 +117,11 @@ stage are the ones inspected.
 
 ## Energy, first and second law
 
-Shaft work: HP pump 8577 kW<!--golden: kpi HPpump W_shaft_kW--> (efficiency 0.85: Voutchkov 2012, p. 365), booster
-424 kW, second-pass pump 1611 kW, intake 328 kW (0.80 each, ASSUMED).  No motor
+Shaft work: HP pump 8584 kW<!--golden: kpi HPpump W_shaft_kW--> (efficiency 0.85: Voutchkov 2012, p. 365), booster
+424 kW, second-pass pump 1613 kW, intake 328 kW (0.80 each, ASSUMED).  No motor
 losses, no pretreatment or post-treatment loads, no product delivery.
 
-The exchanger is ADIABATIC: it recovers 52.21 bar on 5270 m3/h<!--golden: kpi PX Q_HPin_m3h--> (7567 kW<!--golden: kpi PX recoveredPower_kW-->), and
+The exchanger is ADIABATIC: it recovers 52.21 bar on 5268 m3/h<!--golden: kpi PX Q_HPin_m3h--> (7564 kW<!--golden: kpi PX recoveredPower_kW-->), and
 the 424 kW it dissipates warm both outlets by 0.035 K.  Flows balanced to
 6e-6; leakage 52.7 m3/h; the membrane feed's salinity up 1.8 %.
 
@@ -138,7 +138,7 @@ warmer (6843 kW on 1315 kg/s of permeate).
 | FeedMix | 514 | | IntakePump | 66 |
 | PX | 500 | | CausticDoser | 19 |
 
-All 19 units are JUDGED and hold.  PLANT: work in 10 940 kW, destroyed
+All 19 units are JUDGED and hold.  PLANT: work in 10 949 kW, destroyed
 6653 kW, minimum work of separation 4242 kW = 1.032 kWh/m3, second-law
 efficiency 0.388.
 
