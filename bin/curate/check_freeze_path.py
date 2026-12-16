@@ -131,17 +131,21 @@ def main():
         MW = 0.018015   # water.dat MW 18.015
         for r in r2:
             n = float(r["n_disodiumHydrogenPhosphateDodecahydrate_mol"])
-            if abs(float(r["hydrateWater_kg"]) - 12.0 * MW * n) > 1e-9 * max(1.0, 12.0 * MW * n):
-                bad2.append("T=%s: hydrate water %s != 12 Mw n" % (r["T_K"], r["hydrateWater_kg"]))
+            n2 = float(r["n_sodiumDihydrogenPhosphateDihydrate_mol"])
+            hw = 12.0 * MW * n + 2.0 * MW * n2
+            if abs(float(r["hydrateWater_kg"]) - hw) > 1e-9 * max(1.0, hw):
+                bad2.append("T=%s: hydrate water %s != 12 Mw n + 2 Mw n2" % (r["T_K"], r["hydrateWater_kg"]))
         if bad2:
             sys.exit("check_freeze_path: FAIL (freeze02) -- " + "; ".join(bad2[:5]))
-        if not re.search(r"the path ENDS before T = ", log3):
-            sys.exit("check_freeze_path: FAIL -- freeze02 no longer names the end of its path"
-                     " (a kernel change or a fix: re-read the case header)")
+        m3 = re.search(r"INVARIANT POINT at T_e = ([0-9.]+) K", log3)
+        if not m3 or not 262.0 < float(m3.group(1)) < 266.5:
+            sys.exit("check_freeze_path: FAIL -- freeze02 no longer ends at the ice + Na2HPO4.12H2O"
+                     " + NaH2PO4.2H2O invariant point near 264.3 K (measured eutectic 263.25 K;"
+                     " a kernel or parameter change: re-read the case header)")
         if not any(float(r["n_disodiumHydrogenPhosphateDodecahydrate_mol"]) > 0 for r in r2):
             sys.exit("check_freeze_path: FAIL -- freeze02 forms no Na2HPO4.12H2O")
-        p2 = ("; freeze02: %d points, water balance and hydrate water = 12 Mw n hold, path ends"
-              " by name at %.2f C" % (len(r2), float(r2[-1]["T_C"])))
+        p2 = ("; freeze02: %d points, water balance and hydrate water hold, path ends"
+              " at the invariant point T_e = %s K (last row %.2f C)" % (len(r2), m3.group(1), float(r2[-1]["T_C"])))
 
     # Hall 1988 eq. 2, printed not pinned
     worst = 0.0
