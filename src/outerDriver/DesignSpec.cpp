@@ -63,6 +63,27 @@ DesignSpec::Largest DesignSpec::largestOf(const SimulationResult& r,
     return L;
 }
 
+//  ONE place writes a point x into a case (every evaluation and the replay):
+//  a `streams.` variable through the stream-state channel, any other through
+//  variables.X, which every `$X` reader sees live; a declared `complement`
+//  gets 1 - x beside it (C767).
+void DesignSpec::applyVariables_(const sVector& x, Dictionary& clone,
+                                 StreamOverrides& ov) const
+{
+    for (std::size_t i = 0; i < vars_.size(); ++i)
+    {
+        const scalar xi = std::clamp(x[i], vars_[i].lo, vars_[i].hi);
+        if (vars_[i].variable.rfind("streams.", 0) == 0)
+            ov.set(StreamOverrides::fromDictPath(vars_[i].variable), xi);
+        else
+        {
+            clone.setScalarAtPath("variables." + vars_[i].variable, xi);
+            if (!vars_[i].complement.empty())
+                clone.setScalarAtPath("variables." + vars_[i].complement, 1.0 - xi);
+        }
+    }
+}
+
 DesignSpec::DesignSpec(const DictPtr& dict)
 {
     auto manip = dict->lookupDictList("manipulate");
@@ -80,6 +101,14 @@ DesignSpec::DesignSpec(const DictPtr& dict)
         //  starting point has ONE home unless the author declares another.
         v.hasInitial = m->found("initial");
         v.initial  = v.hasInitial ? m->lookupScalar("initial") : 0.0;
+        //  C767: `complement f_HP;` -- the driver writes 1 - x into
+        //  variables.f_HP with every x it writes, so the two fractions of a
+        //  two-way split are ONE unknown and always sum to one.
+        v.complement = m->lookupWordOrDefault("complement", "");
+        if (!v.complement.empty() && v.variable.rfind("streams.", 0) == 0)
+            throw std::runtime_error("DesignSpec: `complement` on '" + v.variable
+                + "': a complement is a case variable written beside a case"
+                " variable, never beside a stream-state channel");
         v.lo       = m->lookupScalarOrDefault("min",
                         -std::numeric_limits<scalar>::infinity());
         v.hi       = m->lookupScalarOrDefault("max",
@@ -192,6 +221,20 @@ int DesignSpec::run()
                 throw std::runtime_error("DesignSpec: manipulated variable '"
                     + v.variable + "' is not declared in the case's"
                     " `variables {... }` block");
+            if (!v.complement.empty())
+            {
+                if (!vd->found(v.complement))
+                    throw std::runtime_error("DesignSpec: the complement '"
+                        + v.complement + "' of '" + v.variable + "' is not"
+                        " declared in the case's `variables {... }` block");
+                const scalar sum = vd->lookupScalar(v.variable)
+                                 + vd->lookupScalar(v.complement);
+                if (std::abs(sum - 1.0) > 1.0e-9)
+                    throw std::runtime_error("DesignSpec: the case's " + v.variable
+                        + " + " + v.complement + " = " + std::to_string(sum)
+                        + ", not 1: a run without the driver would split on"
+                        " fractions the driver never writes");
+            }
         }
     }
 
@@ -278,21 +321,7 @@ int DesignSpec::run()
         ++evalCounter;
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
         StreamOverrides ov;
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            const scalar xi = std::clamp(x[i], vars_[i].lo, vars_[i].hi);
-            // Live-reference: writing to variables.X propagates to every
-            // unit op whose dict reads `... $X;` --- no broadcast needed.
-            if (vars_[i].variable.rfind("streams.", 0) == 0)
-                ov.set(
-                    StreamOverrides::fromDictPath(vars_[i].variable), xi);
-            else
-                if (vars_[i].variable.rfind("streams.", 0) == 0)
-                ov.set(
-                    StreamOverrides::fromDictPath(vars_[i].variable), xi);
-            else
-                clone->setScalarAtPath("variables." + vars_[i].variable, xi);
-        }
+        applyVariables_(x, *clone, ov);
         SimulationResult r = simulator_(clone, ov);
         //  A target is never read off an unconverged simulation (DEV.md 4c
         //  C186, docs/design/a-tear-has-a-pressure.md): the residual of the
@@ -392,15 +421,7 @@ int DesignSpec::run()
     std::cout << "\n[replaying simulator at design point]\n";
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (std::size_t i = 0; i < n; ++i)
-    {
-        const scalar xi = std::clamp(R.x[i], vars_[i].lo, vars_[i].hi);
-        if (vars_[i].variable.rfind("streams.", 0) == 0)
-            ov.set(
-                StreamOverrides::fromDictPath(vars_[i].variable), xi);
-        else
-            clone->setScalarAtPath("variables." + vars_[i].variable, xi);
-    }
+    applyVariables_(R.x, *clone, ov);
     auto finalResult = simulator_(clone, ov);
     if (const std::string why = simulationFailure(finalResult); !why.empty())
         throw std::runtime_error("DesignSpec: the replay at the design point"
