@@ -203,6 +203,7 @@ FlashSolution solveSLE(const FlashInput&    in,
 
     std::vector<solidEq::SolidCandidate> cands;
     std::vector<std::size_t> crystalOf;      // candidate -> component index
+    std::vector<std::size_t> solidOf;        // candidate -> solid phase index
     for (auto si : solidIdxs)
     {
         const auto& sp = dynamic_cast<const SolidPhase&>(thermo.phase(si));
@@ -247,6 +248,7 @@ FlashSolution solveSLE(const FlashInput&    in,
         cd.capacity = [&nLiq, c]() -> scalar { return nLiq[c]; };
         cands.push_back(std::move(cd));
         crystalOf.push_back(c);
+        solidOf.push_back(si);
     }
 
     //  Glass-box: at verbosity 4 show each candidate's opening state -- the
@@ -260,7 +262,7 @@ FlashSolution solveSLE(const FlashInput&    in,
             for (auto& v : x) v /= tot;
             const scalar fL = x[c]
                 * thermo.phase(liqIdx).fEffective(in.T, in.P, x)[c];
-            const scalar fS = thermo.phase(solidIdxs[j]).fEffective(in.T, in.P, x)[c];
+            const scalar fS = thermo.phase(solidOf[j]).fEffective(in.T, in.P, x)[c];
             std::cout << "  [sle:debug] candidate '" << cands[j].name
                       << "' (crystal of " << thermo.comp(c).name() << "): "
                       << "f_liquid = x*gamma*Psat = " << fL
@@ -334,8 +336,11 @@ FlashSolution solveSLE(const FlashInput&    in,
             const std::size_t c = crystalOf[j];
             const Component& comp = thermo.comp(c);
             sol.extraKpis["a_" + comp.name()] = gamma[c] * x[c];
-            const scalar dGfus = comp.subHfus()
-                               * (1.0 - in.T / comp.subTripleT());
+            //  The crystal's own dG_fus (one home: SolidPhase::fusionGibbs),
+            //  never a second copy of the law (Murphy & Koop for ice, lowT E1).
+            const auto& sp = dynamic_cast<const SolidPhase&>(
+                thermo.phase(solidOf[j]));
+            const scalar dGfus = sp.fusionGibbs(in.T);
             sol.extraKpis["aEq_" + comp.name()] =
                 std::exp(-dGfus / (constant::R * in.T));
         }
