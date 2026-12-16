@@ -489,18 +489,52 @@ ElectrolyteFilmSolution solveElectrolyteFilm(
             out.converged = true;
             break;
         }
-        //  damped update
+        //  damped update.  A held molality that the Newton step DECREASES moves
+        //  in molality, not in ln: m <- m (1 + lam dx), floored at m kHeldCut.
+        //  Deep in a fast film (Ha 74-139 on the Tontiwachwuthikul runs) the
+        //  held CO2aq obeys equations LINEAR in m (OH- is flat there) and its
+        //  solution lies 10-20 orders below the start; the ln step is then
+        //  dx -> -1 (the linear target m = 0 seen through ln) and the ln
+        //  iteration gains one e-fold per pass: T7's cell 1 stalled at scaled
+        //  residual 6e-6 after 60 passes with dx = -0.99 at s/delta = 0.9,
+        //  CO2aq 7e-13 against its 8e-19 bulk.  In molality the step is the
+        //  Newton step of that linear problem.  An increase stays in ln.
+        const scalar kHeldCut = 1e-3;
+        auto stepOf = [&](std::size_t k, scalar lamDx)
+        {
+            if (k < nH && lamDx < 0.0)
+                return std::log(std::max(1.0 + lamDx, kHeldCut));
+            return lamDx;
+        };
+        scalar dcap = 0.0, rcap = 0.0;
+        for (std::size_t p = 0; p < N; ++p)
+            for (std::size_t k = 0; k < m; ++k)
+            {
+                scalar w = 1.0;
+                if (k < nH)
+                {
+                    const scalar mk = std::exp(x[p][k]);
+                    w = mk / (mk + 1e-9 * mMax[k]);
+                }
+                //  a decrease in molality is bounded by construction (m kHeldCut
+                //  at worst): it does not cap the step of the others
+                if (k < nH && dx[p][k] < 0.0) continue;
+                const scalar a = std::fabs(dx[p][k]);
+                dcap = std::max(dcap, w * a);
+                rcap = std::max(rcap, a);
+            }
         const std::vector<std::vector<scalar>> xOld = x;
         const std::vector<Node> nodesOld = nodes;
-        const scalar lamMax = (dmax > 0.0) ? 2.0 / dmax : 1.0;
-        const scalar lamRaw = (draw > 0.0) ? 30.0 / draw : 1.0;
+        const scalar lamMax = (dcap > 0.0) ? 2.0 / dcap : 1.0;
+        const scalar lamRaw = (rcap > 0.0) ? 30.0 / rcap : 1.0;
         const scalar lam0 = std::min<scalar>({ 1.0, lamMax, lamRaw });
         scalar lam = lam0;
         bool accepted = false;
         for (int ls = 0; ls < 30 && !accepted; ++ls, lam *= 0.5)
         {
             for (std::size_t p = 0; p < N; ++p)
-                for (std::size_t k = 0; k < m; ++k) x[p][k] = xOld[p][k] + lam * dx[p][k];
+                for (std::size_t k = 0; k < m; ++k)
+                    x[p][k] = xOld[p][k] + stepOf(k, lam * dx[p][k]);
             try { evaluateAll(&nodesOld); }
             catch (const std::exception&) { x = xOld; nodes = nodesOld; continue; }
             const scalar nn = normR();

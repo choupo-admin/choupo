@@ -81,6 +81,9 @@ struct Bed
     // adiabatic only (S3b): the leaving temperatures, the interface, the solvent
     std::vector<scalar> TG, TL, TI, GW, LW, WW, soluteHeat, hBarL;
     int passes = 0;
+    bool capHit = false;                 // the outer iteration ran to its cap without meeting its test
+    scalar outerResidual = 0.0;          // last pass: max|W - W_prev| / sum|W|
+    scalar outerDP = 0.0, outerDT = 0.0; // last pass: pressure-profile and temperature changes
     int newtonIterations = 0;
     scalar residual = 0.0;
 };
@@ -173,8 +176,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             " the isothermal physical absorber transfers molecular solutes only.");
     if (reactive && !oper->found("kinetics"))
         throw std::runtime_error(who + "`interface reactiveFilm;` needs `kinetics { model"
-            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }`: the rate constant of CO2aq + OH- ->"
-            " HCO3- in the film (declared in the case until the kinetics record of slice E2).");
+            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }` or `kinetics { record <name>; }`: the rate"
+            " constant of CO2aq + OH- -> HCO3- in the film.");
     if (!reactive && oper->found("kinetics"))
         throw std::runtime_error(who + "`kinetics { }` is read by `interface reactiveFilm;` only.");
     if (spec && oper->found("reaction"))
@@ -763,7 +766,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 scalar d = 0.0;
                 for (std::size_t q = 0; q < N; ++q) d = std::max(d, std::fabs(bed.W[q] - lastW[q]));
                 const scalar scale = std::max(sumW, 1.0e-300);
-                if (d / scale < 1.0e-10 && dPchange < 1.0e-6 * P_gas && dTchange < 1.0e-7) break;
+                bed.outerResidual = d / scale; bed.outerDP = dPchange / P_gas; bed.outerDT = dTchange;
+                if (d / scale < 1.0e-10 && dPchange < 1.0e-6 * P_gas && dTchange < 1.0e-7) { bed.capHit = false; break; }
+                bed.capHit = (pass + 1 == maxPass);
             }
             lastW = bed.W;
         }
@@ -793,6 +798,19 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         if (!(tr > 1.0e-14 * std::max(gIn[s], 1.0e-300))) continue;
         discErr = std::max(discErr, std::fabs(bed.G[s] - half.G[s]) / 3.0 / tr);
     }
+    //  THE OUTER ITERATION'S CAP IS NEVER SILENT.  A bed that ran its maxPass (40) passes without
+    //  meeting the pass test (transfer change < 1e-10 of the transfer, pressure < 1e-6, temperature
+    //  < 1e-7 K) is ACCEPTED only when the unit's own criterion holds: the last pass moved the
+    //  transfer by less than kCapAccept of it and, on a reactive package, the column's transfer is
+    //  the film's (W vs A J0 inside its 1e-6 bound, checked below); otherwise it is REFUSED by name.
+    constexpr scalar kCapAccept = 1.0e-6;
+    for (const Bed* bp : {&half, &bed})
+        if (bp->capHit && !(bp->outerResidual < kCapAccept && bp->outerDP < kCapAccept && bp->outerDT < 1.0e-5))
+            throw std::runtime_error(who + "the outer iteration (transfer, pressure, temperature) did not converge in "
+                + std::to_string(bp->passes) + " passes at M = " + std::to_string(bp->M) + ": last change of the transfer "
+                + std::to_string(bp->outerResidual) + " of its sum (accepted below " + std::to_string(kCapAccept)
+                + "), pressure profile " + std::to_string(bp->outerDP) + ", temperature "
+                + std::to_string(bp->outerDT) + " K.  Declare more `segments` or lighten the case.");
     if (discErr > rateBased::maxDiscretisationError)
     {
         const int need = static_cast<int>(std::ceil(M * std::sqrt(discErr / rateBased::maxDiscretisationError))) + 1;
@@ -973,6 +991,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     kpis_["floodFraction_max"] = maxFlood;
     kpis_["discretisationError"] = discErr;
     kpis_["outerPasses"] = bed.passes;
+    kpis_["outerPassCapHit"] = bed.capHit ? 1.0 : 0.0;
+    kpis_["outerLastChange"] = bed.outerResidual;
     kpis_["sectionResidual_kmol_s"] = bed.residual;
     scalar worst = 0.0;
     for (std::size_t i = 0; i < n; ++i)
@@ -1012,6 +1032,10 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             throw std::runtime_error(who + "the column's transfer is not the film's: max |W_k + A_k J0_k| / max|W| = "
                 + std::to_string(rConsistency) + " (" + std::to_string(rClamped) + " cells at the secant's floor)"
                 " after " + std::to_string(bed.passes) + " outer passes.");
+        if (bed.capHit)
+            std::cout << who << "NOTE: the outer iteration hit its cap of " << bed.passes << " passes; last change of the transfer "
+                      << std::scientific << std::setprecision(2) << bed.outerResidual << " of its sum, W vs A J0 " << rConsistency
+                      << " (bound 1e-6): ACCEPTED because both are inside their bounds.\n";
         kpis_["filmSolves_total"] = static_cast<scalar>(rfi->filmSolves());
         kpis_["filmColdStarts"] = static_cast<scalar>(rfi->coldStarts());
         kpis_["speciations_bulk_total"] = static_cast<scalar>(rfi->speciations());
@@ -1254,7 +1278,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                       << " with CO2aq + OH- -> HCO3- KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
                       << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = k_f c_CO2 c_OH (1 - Q_a/K).  W = A_k J0 in BOTH phases (apparent flows).\n"
                       << "  k_f: " << kin.model << ", log10 k [m3/(kmol s)] = " << std::setprecision(3) << kin.A << " - " << std::setprecision(0) << kin.B
-                      << "/T + sum b_ion I_ion (declared in the case).\n"
+                      << "/T + sum b_ion I_ion ("
+                      << (kin.recordName.empty() ? std::string("declared in the case")
+                                                 : "record " + kin.recordName + ", " + kin.source) << ").\n"
+                      << [&]{ std::string t; for (const auto& i : kin.statedB)
+                                  t += "  b of " + i + " = " + std::to_string(kin.b.at(i)) + " m3/kmol is STATED BY THE CASE (the record has none): a hypothesis.\n";
+                              return t; }()
+                      << kin.checkReport()
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
                       << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
                       << std::scientific << std::setprecision(3) << kpis_["Da_b_min"] << ".\n"
