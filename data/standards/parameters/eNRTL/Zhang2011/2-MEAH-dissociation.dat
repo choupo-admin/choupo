@@ -37,6 +37,14 @@ provenance
         table         10;
         reviewStatus  interim;
         method        "values read on the 220 dpi page images of pp. 68 and 73 (2026-12-15); ln K(T) by exact integration (bin/curate/derive_zhang2011_lnK.py), then least squares in the 4-term form on 69 points 273.15-443.15 K, max |res| 2.47e-3";
+        inputs
+        (
+            { quantity "MEAH+ dGf, J/kmol"; value -1.8962e8; table "Table 10, p. 73"; doi "10.1016/j.fluid.2011.08.025"; }
+            { quantity "MEAH+ dHf, J/kmol"; value -3.3164e8; table "Table 10, p. 73"; doi "10.1016/j.fluid.2011.08.025"; }
+            { quantity "MEAH+ Cp inf aq, J/kmol/K"; value 2.1022e5; table "Table 10, p. 73"; doi "10.1016/j.fluid.2011.08.025"; }
+            { quantity "MEA ideal-gas dGf, J/kmol"; value -1.0330e8; table "Table 2, p. 68"; doi "10.1016/j.fluid.2011.08.025"; }
+            { quantity "MEA ideal-gas dHf, J/kmol"; value -2.0670e8; table "Table 2, p. 68"; doi "10.1016/j.fluid.2011.08.025"; }
+        );
         notes         "Not printed by the paper and ASSUMED here: the reference pressure of the ideal-gas datum 101325 Pa (1 bar moves ln K by 0.013); MEA liquid fugacity = psat (no Poynting, ideal vapour at saturation).  The paper's dHf of MEAH+ and MEACOO- carry a standard deviation of 2.7557e10 J/kmol each (Table 10): individually unidentified; their difference and the dG values carry the fit.";
     }
 }
