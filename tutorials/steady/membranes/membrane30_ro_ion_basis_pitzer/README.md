@@ -8,7 +8,7 @@ Its twin is membrane30_ro_ion_basis_bromley: the SAME flowsheet, the one word in
 
 | | Pitzer-HMW | Bromley |
 |---|---|---|
-| water recovery of RO1 | 44.716 % | 44.646 % |
+| water recovery of RO1 | 44.728 % | 44.646 % |
 | pump shaft power | 16.982 kW | 16.982 kW |
 | S_gen, HPpump | 8.599 W/K | 8.603 W/K |
 | S_gen, RO1 | 7.061 W/K | 7.023 W/K |
