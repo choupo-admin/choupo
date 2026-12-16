@@ -24,8 +24,10 @@ WHAT THIS CHECKS.
   from the sheet's rated tests), under a second per run.  The sizers, the
   layout and the split are the same code on either basis.
   (a) THE PLANT'S NUMBERS from the result JSON, by arithmetic on stream masses
-      and the module's own density, not on the engine's KPIs: the product is
-      the PDF's 98 664 m3/day (0.05 %); the first pass's volumetric recovery is
+      and the module's own density: the product is the PDF's 98 664 m3/day
+      (1e-5; C767: the ProductTank KPI volumetricFlow_m3_s, the one home of the
+      product's volume and the quantity system/outerDict solves for, its mass
+      held to the second-pass permeate's); the first pass's volumetric recovery is
       its 47.2 % (0.1 %); the second pass's recovery lies in the PDF's 84-90 %;
       the dosed stream is the first-pass permeate plus the caustic dose; the
       concentrate recycled is exactly what the second pass did not permeate;
@@ -233,8 +235,15 @@ def arm_a(res):
     rho2 = K["RO2a"]["rho_feed"]                       # kg/m3, the second pass's module density (the package's)
     if not (990.0 <= rho2 <= 1005.0):
         fails.append("(a) the second pass's module density %.3f kg/m3 is not that of a dilute permeate" % rho2)
-    prod_m3d = m("perm2") / rho2 * 86400.0             # permeate volume at the module's own density
-    if rel(prod_m3d, PDF_PRODUCT_M3D) > 5e-4:
+    #  C767: ONE home for the product's volume -- the product tank's KPI, at the tank's own density, the
+    #  quantity the design spec solves for (system/outerDict).  Before, this line priced the permeate at
+    #  RO2a's rho_feed (997.5 against the tank's 997.05): one quantity, two values.
+    q_prod = K["ProductTank"]["volumetricFlow_m3_s"]  # m3/s
+    if rel(q_prod * K["ProductTank"]["density_kg_m3"], m("perm2")) > 1e-9:
+        fails.append("(a) the product tank does not receive the second pass's permeate (%.9g kg/s against %.9g)"
+                     % (q_prod * K["ProductTank"]["density_kg_m3"], m("perm2")))
+    prod_m3d = q_prod * 86400.0
+    if rel(prod_m3d, PDF_PRODUCT_M3D) > 1e-5:
         fails.append("(a) the product is %.1f m3/day, the PDF's %.0f (rel %.2e)" % (prod_m3d, PDF_PRODUCT_M3D, rel(prod_m3d, PDF_PRODUCT_M3D)))
     r1 = (m("perm1") / m("roFeed")) * (RHO_SEA / RHO_PERM)
     if rel(r1, PDF_R1) > 1e-3:
@@ -258,7 +267,7 @@ def arm_a(res):
         fails.append("(a) the exchanger's flows are unbalanced: %r" % K["PX"].get("flowImbalance"))
     # permeate quality from the streams' own composition: every solute component is a dissolved solid
     z, F = S["perm2"]["composition"], S["perm2"]["F"]
-    vol = m("perm2") / rho2
+    vol = q_prod                                       # the product's one volume (C767)
     MW = res["componentMolarMass"]                     # kg/kmol, the engine's records (a dict by component)
     tds_mgl = sum(z[c] * F * MW[c] for c in z if c != "water") / vol * 1.0e3
     b_mgl = z["H3BO3"] * F * MW_B / vol * 1.0e3
@@ -548,7 +557,7 @@ def arm_f(res):
     if tr.get("count") != SKIDS:
         fails.append("(f) the result declares %r trains, the PDF's skids are %d" % (tr.get("count"), SKIDS))
         return None
-    prod_m3d = S["perm2"]["F_mass"] / K["RO2a"]["rho_feed"] * 86400.0     # the module's own (package) density, C402
+    prod_m3d = K["ProductTank"]["volumetricFlow_m3_s"] * 86400.0     # the product's one volume (C767)
     if rel(prod_m3d / SKIDS, PDF_SKID_M3D) > 3e-4:
         fails.append("(f) a train makes %.1f m3/d, the PDF's skid %.0f" % (prod_m3d / SKIDS, PDF_SKID_M3D))
     for u in ("HPpump", "Booster", "Pass2Pump", "PX", "RO1", "RO2a", "RO2b"):
@@ -577,7 +586,7 @@ def arm_f(res):
             if v0["elementsPerVessel"] != 7:
                 fails.append("(f) %s: %d elements per vessel, the PDF's '7M' is 7" % (u, v0["elementsPerVessel"]))
     shaft = sum(K[u]["W_shaft_kW"] for u in ("IntakePump", "HPpump", "Booster", "Pass2Pump"))
-    spec = shaft / (S["perm2"]["F_mass"] / K["RO2a"]["rho_feed"] * 3600.0)
+    spec = shaft / (K["ProductTank"]["volumetricFlow_m3_s"] * 3600.0)     # per m3 of the product's one volume (C767)
     #  2.663 on the ion basis since C697 (the sulfate ion pairs no longer counted twice:
     #  first-pass pressure 56.14 -> 56.56 bar); 2.646 under C661; 2.80 lumped.
     if abs(spec - 2.663) > 0.01:
