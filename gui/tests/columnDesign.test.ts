@@ -459,7 +459,7 @@ describe("the lesson", () => {
     expect(read("src/postProcessing/sizing/ColumnSize.cpp")).not.toMatch(/packing/i);
     const th = read(D + "TrayHydraulics.cpp");
     expect(th).toContain("const scalar Anet = Qv / (geo.floodFraction * s.uFlood);");
-    expect(th).toContain("const scalar At   = Anet / (1.0 - geo.downcomerFrac);");
+    expect(th).toContain("const scalar At   = Anet / netFraction(geo);");
     expect(th).toContain("res.diameter = std::max(res.diameter, s.diameterRequired);");
     expect(read("src/propertyOps/PropertyOperation.cpp")).toContain('reg("minimumReflux"');
   });
