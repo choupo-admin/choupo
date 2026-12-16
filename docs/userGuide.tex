@@ -5482,6 +5482,19 @@ Stream colour encodes phase and comes straight from the solver ($vf$
 plus solid mass fraction); it never changes on hover or selection ---
 selection is signalled by a halo, not a recolour.
 
+\paragraph{The sequence of the calculation.}  While a steady run is going,
+the unit the solver is computing pulses with an outline and the label
+\emph{solving}, but only once that unit has lasted longer than one frame
+(33~ms); faster units never flicker.  The sequence is not an animation: the
+engine itself prints, from the one place that runs every unit
+(\code{Flowsheet::runUnit}), a start line and an end line for each unit run
+--- name, type, the sweep of the recycle, and its duration on the engine's own
+clock --- and one line per recycle iteration with the tear residual.  The same
+lines are in the native log
+(\code{<<<Choupo:unit-start \dots>>>}, \code{unit-end}, \code{tear-iter}).
+The GUI records all of them, fast units included, so the run can be replayed
+more slowly than it happened; the engine is never slowed down.
+
 \paragraph{A column at total reflux.}\label{sec:gui-total-reflux}  A column
 whose operation declares a \code{totalReflux \{\}} block (the packed-bed,
 tray-efficiency and rate-based tutorials) has no feed and no product, so its
