@@ -469,7 +469,10 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
         }
         diag_["sbs_tNotes"] = static_cast<double>(sideBySide.tNotes.size());
     }
-    diag_["pH"] = res.pH;     // solved (electroneutrality) or echoed (given)
+    //  low-T D4: a Pitzer set with `reportsPH no;` carries no H+ of its own;
+    //  no pH row is written under it (the run header says why).
+    if (res.reportsPH)
+        diag_["pH"] = res.pH;     // solved (electroneutrality) or echoed (given)
 
     //  THE CHARGE THE ANSWER CARRIES, and why it belongs HERE rather than only
     //  in the log.  The solver already computes it -- sum(z_i m_i) /
