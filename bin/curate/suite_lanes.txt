@@ -284,6 +284,7 @@ PRE  | SERIAL | bin/curate/check_compile_clean.py                  | has its own
 PRE  | ISO    | bin/curate/check_kremser_stage_energy.py                 | temp-dir copies of the three cases; no write into the tree (C707 S2)
 PRE  | PAR    | bin/curate/check_henry_stationarity.py             | builds test/henry_stationarity_check.cpp into a private temp dir against build/ libchoupo; writes nothing in the tree (C707 S2)
 PRE  | PAR    | bin/curate/check_henry_mixture.py                  | builds test/henry_mixture_check.cpp + the kernel source into a private temp dir against build/ libchoupo; writes nothing in the tree (C729 S1)
+PRE  | PAR    | bin/curate/check_pitzer_set.py                     | builds test/pitzer_set_check.cpp against build/ libchoupo and runs it on the synthetic case tree test/fixtures/pitzerSet; writes nothing in the tree (low-T L1a)
 PRE  | PAR    | bin/curate/check_henry_mixed_package.py            | builds test/henry_mixed_package_check.cpp into a private temp dir against build/ libchoupo; reads test/fixtures/henry_mixed; writes nothing in the tree (C729 S2)
 PRE  | ISO    | bin/curate/check_kremser_inventory.py              | ISO (private slot tree; measured: writes tutorials/steady/absorption/absorber01_NH3_water/converged (+35 more))
 PRE  | PAR    | bin/regen-llm-docs --check                         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
