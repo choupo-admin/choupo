@@ -71,8 +71,44 @@ inline Dual log(const Dual& a) { return { std::log(a.v), a.d / a.v }; }
 inline Dual sqrt(const Dual& a) { const double r = std::sqrt(a.v); return { r, 0.5 * a.d / r }; }
 inline Dual pow15(const Dual& a) { const double r = std::sqrt(a.v); return { a.v * r, 1.5 * r * a.d }; }
 
+// Second-order (hyper-dual) number: value, two directional derivatives and
+// their mixed second derivative.  Direction a is the inner mole-number seed of
+// the refined derivative; direction b carries an outer Dual's seed (T or n),
+// so the refined reference has its own exact d/dT (C715 E4-H).
+struct HD
+{
+    double v = 0.0, a = 0.0, b = 0.0, ab = 0.0;
+    HD() = default;
+    HD(double value, double da = 0.0, double db = 0.0, double dab = 0.0)
+        : v(value), a(da), b(db), ab(dab) {}
+};
+inline HD operator+(const HD& x, const HD& y) { return { x.v + y.v, x.a + y.a, x.b + y.b, x.ab + y.ab }; }
+inline HD operator-(const HD& x, const HD& y) { return { x.v - y.v, x.a - y.a, x.b - y.b, x.ab - y.ab }; }
+inline HD operator-(const HD& x) { return { -x.v, -x.a, -x.b, -x.ab }; }
+inline HD operator*(const HD& x, const HD& y)
+{
+    return { x.v * y.v, x.a * y.v + x.v * y.a, x.b * y.v + x.v * y.b,
+             x.ab * y.v + x.a * y.b + x.b * y.a + x.v * y.ab };
+}
+// f(x) from f, f', f'' at x.v
+inline HD chain(const HD& x, double f, double f1, double f2)
+{ return { f, f1 * x.a, f1 * x.b, f1 * x.ab + f2 * x.a * x.b }; }
+inline HD operator/(const HD& x, const HD& y)
+{ const double iv = 1.0 / y.v; return x * chain(y, iv, -iv * iv, 2.0 * iv * iv * iv); }
+inline HD& operator+=(HD& x, const HD& y) { x = x + y; return x; }
+inline HD& operator-=(HD& x, const HD& y) { x = x - y; return x; }
+inline HD exp(const HD& x) { const double e = std::exp(x.v); return chain(x, e, e, e); }
+inline HD log(const HD& x) { return chain(x, std::log(x.v), 1.0 / x.v, -1.0 / (x.v * x.v)); }
+
+inline HD lift(double s) { return HD(s); }
+inline HD lift(const Dual& s) { return HD(s.v, 0.0, s.d, 0.0); }
+template<class S> S innerDerivative(const HD& h);
+template<> double innerDerivative<double>(const HD& h) { return h.a; }
+template<> Dual innerDerivative<Dual>(const HD& h) { return Dual(h.a, h.ab); }
+
 inline double value(double a) { return a; }
 inline double value(const Dual& a) { return a.v; }
+inline double value(const HD& a) { return a.v; }
 inline double pow15(double a) { return a * std::sqrt(a); }
 using std::exp;
 using std::log;
@@ -143,6 +179,25 @@ ENRTLMixedAqueous::ENRTLMixedAqueous(ENRTLMixedAqueousParameters p)
     }
     if (cations_.empty() != anions_.empty())
         throw std::invalid_argument("ENRTLMixedAqueous: cations without anions or the reverse");
+    //  Refined: eqs 22-25 of Hessen et al. 2010 (p. 3641) take alpha_mc,ac = alpha_cm; this
+    //  kernel takes alpha_ca,m.  Equal only if each molecule's ion pairs share one alpha.
+    if (p_.derivative == ENRTLDerivative::refinedBollas2008)
+        for (std::size_t m : molecules_)
+        {
+            double a0 = -1.0;
+            for (std::size_t c : cations_)
+                for (std::size_t a : anions_)
+                {
+                    const double al = p_.alphaCAM[p_.mca(m, c, a)];
+                    if (a0 < 0.0) a0 = al;
+                    else if (std::abs(al - a0) > 1e-15)
+                        throw std::invalid_argument("ENRTLMixedAqueous [refined]: molecule '"
+                            + p_.species[m].name + "' has ion pairs with different alphas ("
+                            + std::to_string(a0) + ", " + std::to_string(al) + "); Hessen et al."
+                              " 2010 eqs 22-25 (alpha_mc,ac = alpha_cm) are not implemented"
+                              " for that case.");
+                }
+        }
 }
 
 double ENRTLMixedAqueous::aPhi(double T, double D, double d) { return aPhiT<double>(T, D, d); }
@@ -362,7 +417,10 @@ S ENRTLMixedAqueous::evaluate(const S& T, const std::vector<S>& n, const ENRTLSo
     const S nrtl = ntot * localTerms<S>(T, x, Ycat, Yan, nullptr);
     std::vector<S> xw(ns, S(0.0)), lnInf;
     xw[0] = S(1.0);
-    localTerms<S>(T, xw, Ycat, Yan, &lnInf);
+    if (p_.derivative == ENRTLDerivative::refinedBollas2008)
+        lnInf = refinedReference<S>(T, n);
+    else
+        localTerms<S>(T, xw, Ycat, Yan, &lnInf);
     S ref(0.0);
     for (std::size_t i = 0; i < ns; ++i)
         if (!p_.species[i].solvent) ref += n[i] * lnInf[i];
@@ -376,6 +434,91 @@ S ENRTLMixedAqueous::evaluate(const S& T, const std::vector<S>& n, const ENRTLSo
         out->Aphi = value(Aphi); out->Ix = value(Ix);
     }
     return total;
+}
+
+// ---------------------------------------------------------------------------
+template<class S>
+S ENRTLMixedAqueous::nrtlExtensive(const S& T, const std::vector<S>& n) const
+{
+    const std::size_t ns = p_.size();
+    S ntot(0.0);
+    for (const S& v : n) ntot += v;
+    std::vector<S> x(ns), Ycat(ns, S(0.0)), Yan(ns, S(0.0));
+    for (std::size_t i = 0; i < ns; ++i) x[i] = n[i] / ntot;
+    auto charges = [&](const std::vector<std::size_t>& group, std::vector<S>& Y)
+    {
+        S sum(0.0);
+        for (std::size_t i : group) sum += n[i] * S(double(std::abs(p_.species[i].charge)));
+        for (std::size_t i : group)
+            Y[i] = value(sum) > 0.0 ? n[i] * S(double(std::abs(p_.species[i].charge))) / sum
+                                    : S(1.0 / double(group.size()));
+    };
+    charges(cations_, Ycat);
+    charges(anions_, Yan);
+    return ntot * localTerms<S>(T, x, Ycat, Yan, nullptr);
+}
+
+template<class S>
+std::vector<S> ENRTLMixedAqueous::refinedDerivative(const S& T, const std::vector<S>& n) const
+{
+    const std::size_t ns = p_.size();
+    const HD Th = lift(T);
+    std::vector<HD> nh(ns);
+    std::vector<S> out(ns);
+    for (std::size_t k = 0; k < ns; ++k)
+    {
+        for (std::size_t i = 0; i < ns; ++i) nh[i] = lift(n[i]);
+        nh[k].a = 1.0;
+        out[k] = innerDerivative<S>(nrtlExtensive<HD>(Th, nh));
+    }
+    return out;
+}
+
+template<class S>
+std::vector<S> ENRTLMixedAqueous::refinedReference(const S& T, const std::vector<S>& n) const
+{
+    const std::size_t ns = p_.size();
+    S sol(0.0);
+    for (std::size_t i = 1; i < ns; ++i) sol += n[i];
+    //  r_i: the current solute ratios; uniform when there is no solute (as Y is).
+    std::vector<S> r(ns, S(0.0));
+    for (std::size_t i = 1; i < ns; ++i)
+        r[i] = value(sol) > 0.0 ? n[i] / sol : S(1.0 / double(ns - 1));
+    //  The derivative at n_w = 1, n_i = delta r_i is linear in delta to leading order (measured:
+    //  slope up to 2.4e4, second-order coefficient ~5e5 on the C715 test states), so a two-point
+    //  Richardson leaves ~c2 delta 2 delta ~ 1e-6.  Three points (delta, 2 delta, 4 delta) remove
+    //  the delta and delta^2 terms: L = (8 f(d) - 6 f(2d) + f(4d)) / 3, residual ~c3 8 delta^3.
+    constexpr double delta = 1.0e-6;
+    std::vector<S> n1(ns), n2(ns), n4(ns);
+    n1[0] = n2[0] = n4[0] = S(1.0);
+    for (std::size_t i = 1; i < ns; ++i)
+    {
+        n1[i] = S(delta) * r[i]; n2[i] = S(2.0 * delta) * r[i]; n4[i] = S(4.0 * delta) * r[i];
+    }
+    const std::vector<S> f1 = refinedDerivative<S>(T, n1), f2 = refinedDerivative<S>(T, n2),
+                         f4 = refinedDerivative<S>(T, n4);
+    std::vector<S> out(ns);
+    for (std::size_t i = 0; i < ns; ++i) out[i] = (S(8.0) * f1[i] - S(6.0) * f2[i] + f4[i]) / S(3.0);
+    return out;
+}
+
+void ENRTLMixedAqueous::refinedPieces(double T, const std::vector<double>& n,
+                                      std::vector<double>& dNrtl, std::vector<double>& lnInf) const
+{
+    dNrtl = refinedDerivative<double>(T, n);
+    lnInf = refinedReference<double>(T, n);
+}
+
+double ENRTLMixedAqueous::chargeImbalance(const std::vector<double>& n) const
+{
+    double net = 0.0, tot = 0.0;
+    for (std::size_t i = 0; i < p_.size(); ++i)
+    {
+        const double z = p_.species[i].charge;
+        net += z * n[i];
+        tot += std::abs(z) * n[i];
+    }
+    return tot > 0.0 ? std::abs(net) / tot : 0.0;
 }
 
 // ---------------------------------------------------------------------------
@@ -410,9 +553,14 @@ void ENRTLMixedAqueous::lnGammaServed(double T, const std::vector<double>& n,
     charges(anions_, Yan);
 
     std::vector<double> lnLoc, lnInf, xw(ns, 0.0);
-    localTerms<double>(T, x, Ycat, Yan, &lnLoc);
-    xw[0] = 1.0;
-    localTerms<double>(T, xw, Ycat, Yan, &lnInf);
+    if (servesRefined(n))
+        refinedPieces(T, n, lnLoc, lnInf);           // Hessen et al. 2010: Y live
+    else
+    {
+        localTerms<double>(T, x, Ycat, Yan, &lnLoc);
+        xw[0] = 1.0;
+        localTerms<double>(T, xw, Ycat, Yan, &lnInf);
+    }
 
     // PDH ln gamma (eq 7 differentiated with A_phi, M_s held; Chen & Evans 1986):
     //   -(1000/M_s)^(1/2) A_phi [ (2 z^2/rho) ln(1 + rho I^(1/2)) + (z^2 I^(1/2) - 2 I^(3/2))/(1 + rho I^(1/2)) ]

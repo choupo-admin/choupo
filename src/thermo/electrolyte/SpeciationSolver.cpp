@@ -292,7 +292,8 @@ double speciesCharge(const std::string& sp)
     return r->lookupScalar("charge");
 }
 
-SetNetwork loadSetNetwork(const std::string& set)
+SetNetwork loadSetNetwork(const std::string& set,
+                          std::function<double(const std::string&, double)> lnGammaInf)
 {
     SetNetwork net;
     const std::string dir = "parameters/eNRTL/" + set;
@@ -309,7 +310,8 @@ SetNetwork loadSetNetwork(const std::string& set)
     auto unsym = [&](const std::string& s) { return !solvents.count(s); };   // H counts (as H3O+)
 
     struct Row { std::string stem, text; std::map<std::string, double> nu;
-                 std::vector<double> C, Tr; std::string source; };
+                 std::vector<double> C, Tr; std::string source;
+                 std::vector<std::string> infDil; };
     std::vector<Row> rows;
     for (const auto& f : records::scanRecordDir(dir))
     {
@@ -335,7 +337,9 @@ SetNetwork loadSetNetwork(const std::string& set)
             r.nu = parseSetReaction(r.text);
             r.C = e->lookupList("lnK");
             if (e->found("Trange")) r.Tr = e->lookupList("Trange");
-            r.source = "Austgen et al. 1989 Table I, " + r.text + " (" + set + ")";
+            if (e->found("infiniteDilutionReference"))
+                r.infDil = e->lookupWordList("infiniteDilutionReference");
+            r.source = "set " + set + ", " + r.text;
             rows.push_back(std::move(r));
         }
         else if (type == "gasLiquidEquilibrium")
@@ -396,6 +400,35 @@ SetNetwork loadSetNetwork(const std::string& set)
             throw std::runtime_error("set " + set + ": row '" + r.text + "' is not charge-balanced");
         setAnalyticK(r.C, 1.0 / cf, dnu * std::log10(1000.0 / ENRTLActivity::Mw), r.Tr,
                      x.kt, x.logK25);
+        //  A K printed with a set SOLVENT on its infinite-dilution reference
+        //  (Hessen et al. 2010 Table 1 footnote a): ln K_sym = ln K_printed +
+        //  sum_s nu_s ln gamma_s^inf(T), products +, then the row's own sign 1/cf.
+        if (!r.infDil.empty())
+        {
+            if (!lnGammaInf)
+                throw std::runtime_error("set " + set + ": row '" + r.text + "' declares"
+                    " infiniteDilutionReference but the set's activity model gives no"
+                    " infinite-dilution gamma.");
+            std::vector<std::pair<std::string, double>> terms;
+            for (const auto& lab : r.infDil)
+            {
+                const std::string sp = setLabelSpecies(lab);
+                auto it = r.nu.find(sp);
+                if (it == r.nu.end() || unsym(sp))
+                    throw std::runtime_error("set " + set + ": row '" + r.text + "' names "
+                        + lab + " in infiniteDilutionReference but it is not a set solvent"
+                          " taking part in the row.");
+                terms.emplace_back(lab, it->second / cf);
+            }
+            auto f = lnGammaInf;
+            x.kt.extraLog10 = [f, terms](double T)
+            {
+                double v = 0.0;
+                for (const auto& [lab, nu] : terms) v += nu * f(lab, T);
+                return v / std::log(10.0);
+            };
+            x.logK25 += x.kt.extraLog10(298.15);
+        }
         net.reactions.push_back(std::move(x));
     }
     return net;
@@ -513,7 +546,11 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
     std::set<std::string> setSpecies;
     if (!set_.empty())
     {
-        setNet = loadSetNetwork(set_);
+        std::function<double(const std::string&, double)> lnInf;
+        if (auto ea = std::dynamic_pointer_cast<ENRTLActivity>(activity_))
+            lnInf = [ea](const std::string& lab, double T)
+                    { return ea->lnGammaInfiniteDilution(lab, T); };
+        setNet = loadSetNetwork(set_, lnInf);
         for (const auto& r : setNet.reactions) setSpecies.insert(r.species);
     }
     //  Whether a TREE record enters this network.  Tree path (no set): every
@@ -1242,7 +1279,9 @@ double SpeciationSolver::logK_T(double logK25, bool hasDH, double dH_Jmol,
         // anchored correction: the absolute offset of the published fit cancels,
         // so logK(298.15) == logK25 EXACTLY (even if the fit does not reproduce
         // logK25 perfectly); only the analytic T-SHAPE is borrowed.
-        return logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15));
+        double v = logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15));
+        if (kt.extraLog10) v += kt.extraLog10(T) - kt.extraLog10(298.15);
+        return v;
     }
     return logK_T(logK25, hasDH, dH_Jmol, T);    // dH path (unchanged) or flat
 }
@@ -1254,8 +1293,12 @@ double SpeciationSolver::dH_T(bool hasDH, double dH_Jmol,
     {
         constexpr double ln10 = 2.302585092994046;
         const auto& a = kt.a;
-        const double dadT = a[1] - a[2] / (T * T) + a[3] / (T * ln10)
-                          - 2.0 * a[4] / (T * T * T) + 2.0 * a[5] * T;
+        double dadT = a[1] - a[2] / (T * T) + a[3] / (T * ln10)
+                    - 2.0 * a[4] / (T * T * T) + 2.0 * a[5] * T;
+        //  the set-reference term: central difference, h = 1e-3 K (a smooth
+        //  ln gamma^inf(T); truncation ~1e-9 of the term)
+        if (kt.extraLog10)
+            dadT += (kt.extraLog10(T + 1.0e-3) - kt.extraLog10(T - 1.0e-3)) / 2.0e-3;
         return constant::R * T * T * ln10 * dadT;
     }
     return hasDH ? dH_Jmol : 0.0;

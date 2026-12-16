@@ -10026,6 +10026,55 @@ $G^*/RT$ in $T$, and the infinite-dilution excess enthalpy of MEA in water,
 $h^{E,\infty}=-11.994$\,kJ/mol at 25\,$^\circ$C (calorimetry near
 $-12$\,kJ/mol).
 
+\paragraph{Entropy.}
+\label{sec:enrtl-austgen-entropy}
+The liquid's entropy is the partner of its enthalpy on the \emph{same} Gibbs
+energy.  At the speciation the solver finds, every formation satisfies its
+mass action with the served activities, so the Gibbs energy of the liquid is
+the sum over the \emph{apparent} components $i$ (water, MEA, CO$_2$) of the
+chemical potential of each one's reference form in the true solution,
+\begin{equation}
+G=\sum_i n_i\bigl[g_i^{\mathrm{rung}}(T)+RT\ln a_i\bigr],\qquad
+S=\frac{H-G}{T}
+ =\sum_i n_i s_i^{\mathrm{rung}}
+ +\frac{H_{\mathrm{rx}}+H^{\mathrm{ex}}}{T}-R\sum_i n_i\ln a_i ,
+\label{eq:austgen-S}
+\end{equation}
+with $a_i$ on the basis of the rung its enthalpy takes: $a_w=\gamma_w x_w$ on
+true water and $x_{\mathrm{MEA}}\gamma_{\mathrm{MEA}}$ (both pure liquids),
+and $x\gamma^*$ of CO$_2$(aq) on the rational Henry basis.  The CO$_2$ leg is
+\begin{equation}
+s_{\mathrm{CO_2}}=s^{\mathrm{ig}}(T,P^0)+\frac{\Delta H_{\mathrm{diss}}}{T}
+ -R\ln\frac{H(T)}{P^0},\qquad
+\Delta H_{\mathrm{diss}}=-RT^2\frac{\mathrm d\ln H}{\mathrm dT},
+\label{eq:austgen-Sco2}
+\end{equation}
+from the set's own $\ln H(T)$ (pascals, $p=Hx\gamma^*$; $P^0=1$\,bar), the
+same law that gives its enthalpy $h^{\mathrm{ig}}+\Delta H_{\mathrm{diss}}$;
+so $g=h-Ts=g^{\mathrm{ig}}+RT\ln(H/P^0)$ is the rational
+infinite-dilution reference.  No separate reaction entropy is added: the
+reactions' $\Delta S_r=\Delta H_r/T+R\ln K_r$ is carried by the reference
+forms' activities through the same $K(T)$ whose $\Delta H_r$ is in $H$.
+Below the solvent bound (no speciation) the excess part is
+$S^{\mathrm{ex}}=(H^{\mathrm{ex}}-G^{\mathrm{ex}})/T$ of the salt-free $G^*$
+with ideal apparent mixing.  The gate (\file{test/enrtl\_caloric\_check.cpp})
+rebuilds $G$ independently over the \emph{true} species,
+$\sum_j n_j(g^\circ_j+RT\ln x_j)+nG^*$, every $g^\circ_j$ from its masters
+and the set's $K(T)$, and requires $G=H-TS$ to $10^{-8}$ at 40 and
+120\,$^\circ$C, loadings 0.2 and 0.5; the CO$_2$ leg is held to the hand value
+of Eq.~\eqref{eq:austgen-Sco2} to $10^{-9}$.
+
+\emph{Declared loss.}  Because the served $\gamma$ is not the exact
+derivative of $G^*$ (above), the equilibrium is not exactly a stationary
+point of $G$: $\partial G/\partial\xi_r\neq0$ for the reaction extents.
+Hence along a heating at fixed apparent composition,
+$T\,\mathrm dS/\mathrm dT-C_p=-(S+\mathrm dG/\mathrm dT)
+=-\sum_r(\partial G/\partial\xi_r)\,\mathrm d\xi_r/\mathrm dT\neq0$; the
+gate prints its size against $C_p$ (it is the convention's, not a defect,
+and it vanishes where the speciation does not move).  The second-law ledger
+of a unit is computed on this $S$; an entropy generation of the order of
+that residual times the heated amount is inside the model, not physics.
+
 \paragraph{Registration and refusals.}
 The word \code{eNRTL} already means the single-salt model, so the set is
 registered under the key \code{eNRTL/Austgen1989} and declared by
@@ -10103,6 +10152,84 @@ solvent--solvent equilibria were not fitted in the ternaries.
 \file{tutorials/props/electrolyte/mea01\_austgen1989} --- the operation
 \code{loadedSolvent} (\S\ref{op:loadedSolvent} of the Properties Guide), the
 Jou and Kim comparisons above, and the README's tables.
+\end{tutoriallink}
+
+\subsection{Amine--CO$_2$--water: the Zhang, Que and Chen 2011 set}
+\label{sec:enrtl-zhang}
+
+The second set on the same kernel is that of Zhang, Que and Chen (Fluid
+Phase Equilib.\ 311 (2011) 67--75), registered as \code{eNRTL/Zhang2011}
+(\code{data/standards/parameters/eNRTL/Zhang2011/}).  The excess Gibbs energy
+is the one of \S\ref{sec:enrtl-austgen} (all $\alpha=0.2$, the
+molecule--electrolyte defaults $(8,-4)$ for every molecule, MEA permittivity
+$37.72$); what differs is the parameters.  The paper prints $\tau_{ij}=a_{ij}+b_{ij}/T$
+for H$_2$O--MEA and MEA--H$_2$O (its Table~8) and for the two ion pairs
+$(\mathrm{MEAH^+},\mathrm{MEACOO^-})$ and $(\mathrm{MEAH^+},\mathrm{HCO_3^-})$
+with water (Table~10).  It does not print $K(T)$ of the reactions: it computes
+\begin{equation}\label{eq:zhang-lnk}
+  \ln K(T) = -\frac{\Delta G^{\circ}(T)}{RT},\qquad
+  \Delta G^{\circ}=\sum_i\nu_i\,\Delta G^{\circ}_{f,i}(T),
+\end{equation}
+from standard-state Gibbs energies.  Reactions 2 (MEAH$^+$ dissociation) and
+3 (carbamate reversion) are derived here from the printed
+$\Delta G_f$, $\Delta H_f$ and $C_p$ of MEA, MEAH$^+$ and MEACOO$^-$ (its Tables 2, 3, 10) by
+exact integration of $\Delta C_p$ and then represented in the four-term form
+$\ln K=C_1+C_2/T+C_3\ln T+C_4T$ over 273--443~K
+(\code{bin/curate/derive\_zhang2011\_lnK.py}, residual $\le 2.5\times10^{-3}$).
+Against Austgen's constants $\ln K$ is higher by $0.18$, $0.23$, $0.37$ (reaction 2)
+and $0.57$, $0.67$, $1.35$ (reaction 3) at 298, 313, 393~K.
+
+\paragraph{Declared stand-ins.}  Reactions 1, 4, 5 (Austgen's 1a, 4a, 5a,
+Edwards et al.\ 1978), the Henry constant of CO$_2$ in water (Chen et al.\ 1979)
+and the H$_2$O--CO$_2$ pair (Chen and Evans 1986) are not printed in the paper;
+$C_p$ of HCO$_3^-$ is taken as zero ($-84$~J/mol/K would move $\ln K_3$ at
+393~K by $-0.35$); $\rho=14.9$, Born radius $3$~\AA\ and the mass-fraction
+mixing of permittivities are assumed.  The paper's mixed-solvent Henry constant
+(its eqs 8--10) is not in the engine: at 40~$^\circ$C and 30~wt\,\% a hand
+estimate puts the paper's $p_{\mathrm{CO_2}}$ at about $0.7$ of the water-referenced one.
+The paper's eNRTL is the refined derivative of Song and Chen (2009), served by
+the kernel's \code{refinedBollas2008} switch.  That derivative exists on
+electroneutral compositions only: differentiating the charge fractions
+$Y_c=X_c/\sum_{c'}X_{c'}$ inside $G_{am}$ and the anion-site weights brings the
+factor $X_a/\sum_{c''}X_{c''}$ (Bollas, Chen and Barton 2008 \cite{BollasChenBarton2008}, eq.~6, p.~1611),
+equal to $Y_a$ when the charges balance and unbounded when one sign is almost
+missing.  The speciation's cold start is such a state (every master free:
+HCO$_3^-$ at 4.97~mol/kg, H$^+$ at $10^{-7}$ the only cation, MEAH$^+$ absent),
+and there $\ln\gamma^{*}_{\mathrm{MEAH^+}}=-3.2\times10^{6}$, scaling as
+$\sum X_a/\sum X_c$ ($\times100$ per decade of H$^+$); at the same state made
+neutral it is $-1.07$, so an absent ion has the right limit.  Where the
+relative charge imbalance $|\sum z_in_i|/\sum|z_i|n_i$ exceeds $10^{-3}$ the kernel
+serves the Chen--Evans derivative of the same $G^{*}$ as the solver's seed, and
+the run announces it; every converged state is neutral (imbalance below
+$10^{-13}$, measured on this case) and is served refined.
+
+\paragraph{What the numbers are.}  Zhang et al.\ regressed Jou et al.\ (1995) and
+Kim and Svendsen (2007): agreement with those is \emph{fit consistency}.
+Boettinger, Maiwald and Hasse (2008) were excluded from the regression: their
+NMR speciation is \emph{independent}.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+ & Zhang & Austgen \\
+\hline
+AAD $\ln p_{\mathrm{CO_2}}$, 40~$^\circ$C, 9 rows $\le300$~kPa (Jou; fit consistency) & 0.167 & 0.997 \\
+AAD $\ln p_{\mathrm{CO_2}}$, 120~$^\circ$C, 3 rows $\le300$~kPa (Jou; fit consistency) & 0.677 & 0.591 \\
+heat of absorption, 40~$^\circ$C, deviations from Kim (kJ/mol; fit consistency) &
+  $+6.1,+9.9,-14.6,-8.8$ & $-0.8,+3.0,-6.0,+1.4$ \\
+mean $|\Delta x|$ MEA+MEAH$^+$, 13 points (Boettinger; independent) & 0.0015 & 0.0022 \\
+mean $|\Delta x|$ MEACOO$^-$ & 0.0029 & 0.0024 \\
+mean $|\Delta x|$ HCO$_3^-$+CO$_3^{2-}$ & 0.0022 & 0.0021 \\
+\hline
+\end{tabular}
+\end{center}
+The two sets reproduce the NMR speciation to a few $10^{-3}$ in mole fraction
+alike; they differ in the CO$_2$ partial pressure and the heat.  Source:
+Zhang, Que and Chen (2011), Tables 8 and 10; Boettinger et al.\ (2008), Table~3.
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/mea03\_zhang2011} --- the same
+\code{loadedSolvent} operation on this set, with the \code{speciesPoints}
+comparison; the README gives every row and the stand-ins.
 \end{tutoriallink}
 
 

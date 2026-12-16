@@ -17,6 +17,11 @@
 //   E. salt-free H2O-MEA equals the engine's molecular NRTL with Table IV's taus (1e-12);
 //   F. single salt in water equals ENRTLSingleSalt (1:1 and 2:1), ln gamma+- and ln a_w (1e-10);
 //   G. Table V: K_mc = K_7a (1000/M_w) / gamma_MEA^inf = 0.03941 (40 C), 0.1802 (120 C).
+//   H. refined convention (Hessen et al. 2010): H1 the Y-live derivative vs a five-point FD
+//      (1e-8); H2 its x_w -> 1 reference: first-order approach and an independent ratio-10
+//      Richardson (1e-8 rel); H3 Euler; H4 d/dT; H5 single salt = Chen-Evans; H6 alpha refusal;
+//      H7 an ABSENT ion on a neutral state (FD, reference, Euler) and the non-neutral cold start
+//      of the speciation (served = Chen-Evans there, the refined pieces scale as 1/sum X_c).
 // Printed: served minus exact, the differential Gibbs-Duhem residual of the served form, and
 // ln gamma*_CO2 under both conventions.
 
@@ -330,6 +335,192 @@ int main(int argc, char** argv)
         const double lnK6a = 2.1211 - 8189.38 / T - 0.007484 * T;
         std::printf("6a at 25 C: molal pK = %.4f (design note 9.4960; Goldberg 2002 record 9.498)\n",
                     -std::log10(std::exp(lnK6a) * (1000.0 / Mw) / std::exp(lg[MEA])));
+    }
+
+    // ---- H. refined convention (Hessen et al. 2010, Chem. Eng. Sci. 65, 3638; C715 E4-H) ----
+    //  Table 2 (p. 3641) MEA rows; defaults p. 3642; alphas p. 3643 (molecule-molecule 0.2 assumed).
+    {
+        auto hessen = [](ENRTLDerivative d)
+        {
+            ENRTLMixedAqueousParameters p;
+            p.species = {
+                { "water", 0, true, Mw, 3e-10 },        { "monoethanolamine", 0, true, Mmea, 3e-10 },
+                { "CO2", 0, false, 44.0095, 3e-10 },     { "MEAH", 1, false, 62.091, 3e-10 },
+                { "H3O", 1, false, 19.023, 3e-10 },      { "MEACOO", -1, false, 104.08, 3e-10 },
+                { "HCO3", -1, false, 61.017, 3e-10 },    { "CO3", -2, false, 60.009, 3e-10 },
+                { "OH", -1, false, 17.007, 3e-10 } };
+            p.derivative = d;
+            p.allocate();
+            p.setMoleculePair(W, MEA, { -0.5897, 250.6 }, { 1.998, -1030.0 }, 0.2);
+            p.setMoleculePair(W, CO2, { -2.929, 1080.0 }, { 25.34, -8429.0 }, 0.2);
+            p.setMoleculePair(MEA, CO2, { 8.22, 0.0 }, { 0.756, 181.0 }, 0.2);
+            for (int c : { MEAH, H3O })
+                for (int a : { MEACOO, HCO3, CO3, OH })
+                {
+                    p.setIonPair(W, c, a, { 8.0, 0.0 }, { -4.0, 0.0 }, 0.2);
+                    p.setIonPair(MEA, c, a, { 15.0, 0.0 }, { -8.0, 0.0 }, 0.1);
+                    p.setIonPair(CO2, c, a, { 15.0, 0.0 }, { -8.0, 0.0 }, 0.1);
+                }
+            p.setIonPair(W, MEAH, MEACOO, { 8.563, 31.08 }, { -4.350, 0.0 }, 0.2);
+            p.setIonPair(W, MEAH, HCO3, { 2.430, -4659.0 }, { -11.35, -2175.0 }, 0.2);
+            return ENRTLMixedAqueous(p);
+        };
+        const ENRTLMixedAqueous kr = hessen(ENRTLDerivative::refinedBollas2008);
+        const ENRTLMixedAqueous kc = hessen(ENRTLDerivative::chenEvans1986);
+        for (const State& st : states())
+        {
+            const double T = st.T;
+            const ENRTLSolventState s = solvent(T, NS, true);
+            std::vector<double> dN, inf, lr, lc;
+            kr.refinedPieces(T, st.n, dN, inf);
+            // H1: the refined short-range derivative against a five-point central difference of
+            //     n g_NRTL (Y live).  The three-point stencil at h = 1e-5 missed by 1.7e-8: its error
+            //     scaled as h^2 (1.6e-4, 1.6e-6, 1.6e-8 at h = 1e-3, 1e-4, 1e-5), i.e. truncation,
+            //     not the 1e-12 species (n g_NRTL is polynomial-rational through n_i = 0).  Five
+            //     points at h = 1e-3: truncation O(h^4), measured 3e-7 .. 8e-11 at 1e-3, 2e-10 .. 2e-9
+            //     at 1e-4 (round-off floor); h = 1e-4 is used.
+            {
+                const double h = 1.0e-4;
+                std::vector<double> fd(NS);
+                for (int i = 0; i < NS; ++i)
+                {
+                    auto f = [&](double d) { std::vector<double> m = st.n; m[i] += d; return kr.terms(T, m, s).nrtl; };
+                    fd[i] = (8.0 * (f(h) - f(-h)) - (f(2 * h) - f(-2 * h))) / (12.0 * h);
+                }
+                verdict(std::string("H1: refined d(n g_NRTL)/dn vs 5-point FD, ") + st.label, maxAbs(dN, fd), 1e-8);
+            }
+            // H2: the reference is the x_w -> 1 limit.  The derivative at n_w = 1, n_i = delta r_i
+            //     approaches it at FIRST order with slopes up to 2.4e4 (so a direct evaluation at
+            //     delta = 1e-9 is still 2e-5 away, and below 1e-10 round-off takes over).  Two checks
+            //     independent of the kernel's delta: (a) first order onto the kernel's limit,
+            //     log10[(f(1e-5) - L)/(f(1e-6) - L)] = 1; (b) an independent ratio-10 three-point
+            //     Richardson over delta = 1e-4, 1e-5, 1e-6 equals L (relative to max(1, |L|)).
+            {
+                double sol = 0.0;
+                for (int i = 1; i < NS; ++i) sol += st.n[i];
+                auto at = [&](double d)
+                {
+                    std::vector<double> nl(NS), d2, i2;
+                    nl[0] = 1.0;
+                    for (int i = 1; i < NS; ++i) nl[i] = d * st.n[i] / sol;
+                    kr.refinedPieces(T, nl, d2, i2);
+                    return d2;
+                };
+                const std::vector<double> a = at(1e-4), b = at(1e-5), c = at(1e-6);
+                double order = 0.0, lim = 0.0;
+                for (int i = 1; i < NS; ++i)
+                {
+                    order = std::max(order, std::abs(std::log10(std::abs((b[i] - inf[i]) / (c[i] - inf[i]))) - 1.0));
+                    const double r1 = (10.0 * b[i] - a[i]) / 9.0, r2 = (10.0 * c[i] - b[i]) / 9.0;
+                    const double L = (100.0 * r2 - r1) / 99.0;
+                    lim = std::max(lim, std::abs(L - inf[i]) / std::max(1.0, std::abs(inf[i])));
+                }
+                verdict(std::string("H2a: x_w -> 1 approach is first order, |log10 ratio - 1|, ") + st.label, order, 1e-3);
+                verdict(std::string("H2b: reference vs ratio-10 Richardson (1e-4..1e-6) (rel), ") + st.label, lim, 1e-8);
+            }
+            // H3: Euler on the refined served gamma; H4: d(nG*/RT)/dT vs central FD (refined G*).
+            kr.lnGammaServed(T, st.n, s, lr);
+            kc.lnGammaServed(T, st.n, s, lc);
+            const auto t = kr.terms(T, st.n, s);
+            double euler = 0.0;
+            for (int i = 0; i < NS; ++i) euler += st.n[i] * lr[i];
+            verdict(std::string("H3: Euler sum n_i ln gamma_i(refined) = nG*/RT (rel), ") + st.label,
+                    std::abs(euler - t.total) / std::abs(t.total), 1e-10);
+            {
+                const double hT = 1.0e-3;
+                const double fdT = (kr.nGstarRT(T + hT, st.n, solvent(T + hT, NS, true))
+                                    - kr.nGstarRT(T - hT, st.n, solvent(T - hT, NS, true))) / (2 * hT);
+                verdict(std::string("H4: refined d(nG*/RT)/dT vs central FD, ") + st.label,
+                        std::abs(kr.dnGstarRTdT(T, st.n, s) - fdT), 1e-8);
+            }
+            std::printf("     %-18s %14s %14s %12s\n", "species", "refined", "Chen-Evans", "difference");
+            for (int i = 0; i < NS; ++i)
+                std::printf("     %-18s %14.8f %14.8f %12.3e\n", kr.parameters().species[i].name.c_str(),
+                            lr[i], lc[i], lr[i] - lc[i]);
+        }
+        // H5: one cation, one anion: Y is 1, the refined and Chen-Evans derivatives coincide.
+        {
+            ENRTLMixedAqueousParameters p;
+            p.species = { { "water", 0, true, Mw, 3e-10 }, { "M", 1, false, 1.0, 3e-10 },
+                          { "X", -1, false, 1.0, 3e-10 } };
+            p.allocate();
+            p.setIonPair(0, 1, 2, { 8.885, 0.0 }, { -4.549, 0.0 }, 0.2);
+            const ENRTLMixedAqueous a(p);
+            p.derivative = ENRTLDerivative::refinedBollas2008;
+            const ENRTLMixedAqueous b(p);
+            const std::vector<double> n = { 55.5, 2.0, 2.0 };
+            std::vector<double> ga, gb;
+            const ENRTLSolventState s = solvent(298.15, 3, false);
+            a.lnGammaServed(298.15, n, s, ga);
+            b.lnGammaServed(298.15, n, s, gb);
+            verdict("H5: single salt, refined = Chen-Evans", maxAbs(ga, gb), 1e-10);
+        }
+        // H6: the refined switch refuses unequal alphas on one molecule's ion pairs (eqs 22-25).
+        {
+            ENRTLMixedAqueousParameters p;
+            p.species = { { "water", 0, true, Mw, 3e-10 }, { "M", 1, false, 1.0, 3e-10 },
+                          { "X", -1, false, 1.0, 3e-10 }, { "Y", -1, false, 1.0, 3e-10 } };
+            p.allocate();
+            p.setIonPair(0, 1, 2, { 8.0, 0.0 }, { -4.0, 0.0 }, 0.2);
+            p.setIonPair(0, 1, 3, { 8.0, 0.0 }, { -4.0, 0.0 }, 0.3);
+            p.derivative = ENRTLDerivative::refinedBollas2008;
+            bool refused = false;
+            try { ENRTLMixedAqueous k6(p); } catch (const std::invalid_argument&) { refused = true; }
+            verdict("H6: refined refuses unequal alphas (eqs 22-25)", refused ? 0.0 : 1.0, 0.5);
+        }
+        // H7 (C715, 2026-12-15).  The refined derivative carries X_a / sum X_c' (Bollas et al. 2008
+        //     eq 6, p. 1611): bounded on neutral states, unbounded where one charge sign is almost
+        //     missing.  The speciation's cold start is such a state (every master free: HCO3- at its
+        //     total, MEAH+ 0, H+ 1e-7 the only cation): ln gamma(MEAH+) was -3.2e6 and the Newton
+        //     singular.  (a) MEAH+ ABSENT on a NEUTRAL state: the refined derivative is finite and
+        //     equals a five-point FD through n_MEAH = 0 (n g_NRTL is analytic there), Euler holds;
+        //     (b) the cold start: the refined pieces scale as sum X_a / sum X_c (x100 per decade of
+        //     H+), and the SERVED value there is the Chen-Evans one, bit for bit.
+        {
+            const double T = 313.15;
+            const ENRTLSolventState s = solvent(T, NS, true);
+            //                        W      MEA    CO2     MEAH  H3O      MEACOO HCO3  CO3   OH
+            std::vector<double> n = { 38.20, 0.6110, 1.0e-3, 0.0, 2.50001, 1.80, 0.60, 0.05, 1.0e-5 };
+            std::vector<double> dN, inf, lr;
+            kr.refinedPieces(T, n, dN, inf);
+            const double h = 1.0e-4;
+            auto f = [&](double d) { std::vector<double> m = n; m[MEAH] += d; return kr.terms(T, m, s).nrtl; };
+            const double fd = (8.0 * (f(h) - f(-h)) - (f(2 * h) - f(-2 * h))) / (12.0 * h);
+            verdict("H7a: MEAH+ absent, neutral: refined d(n g_NRTL)/dn_MEAH vs 5-point FD",
+                    std::abs(dN[MEAH] - fd), 1e-8);
+            kr.lnGammaServed(T, n, s, lr);
+            double euler = 0.0;
+            for (int i = 0; i < NS; ++i) euler += n[i] * lr[i];
+            const double tot = kr.terms(T, n, s).total;
+            verdict("H7a: MEAH+ absent, neutral: served refined, Euler (rel)",
+                    kr.servesRefined(n) ? std::abs(euler - tot) / std::abs(tot) : 1.0, 1e-10);
+            //  The absent ion's value is the limit of the present one: MEAH+ at 1e-9 (H+ lowered by
+            //  as much, neutrality kept) moves every ln gamma by O(1e-9) only.
+            {
+                std::vector<double> m = n, lm;
+                m[MEAH] = 1.0e-9; m[H3O] -= 1.0e-9;
+                kr.lnGammaServed(T, m, s, lm);
+                verdict("H7a: MEAH+ absent = limit of MEAH+ 1e-9, every ln gamma", maxAbs(lr, lm), 1e-6);
+            }
+            std::printf("     ln gamma*(MEAH+) absent on a neutral state: %.6f (dN %.6f, reference %.6f)\n",
+                        lr[MEAH], dN[MEAH], inf[MEAH]);
+
+            std::vector<double> c1 = { 50.53481, 7.016205, 0.0, 0.0, 1.0e-7, 0.0, 4.97449, 0.0, 0.0 };
+            std::vector<double> c2 = c1;
+            c2[H3O] = 1.0e-5;
+            std::vector<double> d1, i1, d2, i2, sr, sc;
+            kr.refinedPieces(T, c1, d1, i1);
+            kr.refinedPieces(T, c2, d2, i2);
+            const double scale = (d1[MEAH] - i1[MEAH]) / (d2[MEAH] - i2[MEAH]);
+            std::printf("     cold start: refined pieces ln gamma*(MEAH+) = %.4e at H+ 1e-7, %.4e at 1e-5\n",
+                        d1[MEAH] - i1[MEAH], d2[MEAH] - i2[MEAH]);
+            verdict("H7b: cold start, refined pieces scale as sum X_a / sum X_c (|ratio/100 - 1|)",
+                    std::abs(scale / 100.0 - 1.0), 1e-2);
+            kr.lnGammaServed(T, c1, s, sr);
+            kc.lnGammaServed(T, c1, s, sc);
+            verdict("H7b: cold start (imbalance 1): served = Chen-Evans, not refined",
+                    kr.servesRefined(c1) ? 1.0 : maxAbs(sr, sc), 0.0);
+        }
     }
 
     std::printf("\n%s: %d failure(s)\n", failures ? "FAIL" : "PASS", failures);

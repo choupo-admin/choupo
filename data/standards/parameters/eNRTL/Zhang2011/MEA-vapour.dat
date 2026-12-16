@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Zhang2011/MEA-vapour.dat -- a record of the Zhang, Que & Chen 2011 eNRTL set
+  (Fluid Phase Equilib. 311 (2011) 67-75) that the paper does NOT print.
+  The paper's MEA vapour pressure is a databank Antoine law it does not print
+  (Table 6, p. 70); as in Austgen1989, the one home of MEA's psat is the
+  component record.  The paper's MEA liquid reference is pure liquid (p. 68).
+  Read ONLY through the Zhang2011 set.
+\*-----------------------------------------------------------------------------*/
+recordType gasLiquidEquilibrium;
+schemaVersion 1;
+
+convention       Zhang2011-x;
+set              Zhang2011;
+gasSpecies       monoethanolamine;
+dissolvedSpecies MEA;
+solvent          monoethanolamine;
+
+fromComponent    monoethanolamine;
+
+provenance
+{
+    fromComponent
+    {
+        origin        definition;
+        source        "ASSUMED STAND-IN for Zhang, Que & Chen, Fluid Phase Equilib. 311 (2011) 67-75 (Table 6, p. 70: value not printed): Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, p. 1063: pure-component vapour pressures of water, MEA and DEA taken from a published property compilation, no coefficients printed; standard state of the solvents = pure liquid at the system temperature and its vapour pressure (p. 1063)";
+        page          1063;
+        reviewStatus  interim;
+        notes         "The component's law is an autoPromoted Antoine (AAD 2.86 %), not the paper's compilation: the difference is one of source, not of model; announced by the engine.";
+    }
+}

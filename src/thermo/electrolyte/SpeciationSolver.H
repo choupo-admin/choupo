@@ -184,6 +184,10 @@ struct KTcorrection
     std::array<double,6> a{};                          // A1..A6 (A6 usually 0)
     bool                hasRange = false;
     double              Tlo_C = 0.0, Thi_C = 0.0;       // validity range [C]
+    //  C715 E4-H: a log10 K term beside the analytic form, for a set record
+    //  printed on the infinite-dilution reference of a species the set takes
+    //  as a solvent (ln gamma^inf(T) from the set's own taus).  Empty: none.
+    std::function<double(double)> extraLog10;
 };
 
 struct SpeciationReaction

@@ -380,6 +380,186 @@ try
         }
     }
 
+    //  (g) C715 E4-0g, the ENTROPY side.
+    //  (g1) The CO2 leg's entropy against the set's ln H(T) by hand:
+    //  s - s_ig = dHdiss/T - R (ln H - ln P0), ln H = C1 + C2/T + C3 ln T + C4 T.
+    for (const scalar T : { 313.15, 393.15 })
+    {
+        const scalar lnHhand = 170.7126 - 8477.711 / T - 21.95743 * std::log(T) + 0.005781 * T;
+        const scalar dH = R * (-8477.711 + 21.95743 * T - 0.005781 * T * T);
+        const scalar hand = dH / T - R * (lnHhand - std::log(constant::Pref));
+        const scalar leg = p.setHenryLegEntropy(iCO2, T) - p.components()[iCO2].s_pure_ig(T);
+        const scalar lnH = p.setHenryLnH(iCO2, T);
+        verdict("S_henry_CO2_T" + g(T, 5),
+                rel(leg, hand) < 1e-9 && rel(lnH, lnHhand) < 1e-12,
+                "s - s_ig " + g(leg, 12) + " J/(mol K), hand " + g(hand, 12) + ", rel "
+                + g(rel(leg, hand), 3) + "; ln H[Pa] " + g(lnH, 14) + " vs " + g(lnHhand, 14));
+    }
+
+    //  (g2) G = H - T S on the loaded liquid.  G is built HERE from the
+    //  activity model alone, on the TRUE species: the pure liquids water and
+    //  MEA (h - T s of their legs), CO2aq's rational Henry reference
+    //  g_ig + RT ln(H/P0), every derived species from its masters and the
+    //  set's K(T) (molal g° = sum nu g°_m + nu_w g*_w - RT ln K; rational =
+    //  molal + RT ln(1000/M_w) for an unsymmetric species), ideal rational
+    //  mixing over the true species and the kernel's n G*/RT (Euler sum):
+    //    G = sum_j n_j (g°_j + RT ln x_j) + RT n G*/RT.
+    //  H and S are the package's H_liquid_formation and S_liquid_formation.
+    auto gTrue = [&](scalar T, const sVector& x, scalar* affinity,
+                     const el::SpeciationResult* frozen = nullptr)
+    {
+        const scalar lnShift = std::log(1000.0 / el::ENRTLActivity::Mw);
+        //  The pure liquids' g = h - T s of the package itself (MEA's legs
+        //  are the Watson fallback, its H and S partners).
+        auto legG = [&](std::size_t i)
+        {
+            sVector e(3, 0.0); e[i] = 1.0;
+            return p.H_liquid_formation(T, e) - T * p.S_liquid_formation(T, e);
+        };
+        const scalar gw = legG(iW), gMEA = legG(iMEA);
+        const scalar gCO2rat = p.components()[iCO2].h_pure_ig(T)
+                             - T * p.components()[iCO2].s_pure_ig(T)
+                             + R * T * (p.setHenryLnH(iCO2, T) - std::log(constant::Pref));
+        //  Seeds: MEA (pure liquid; molal = rational for a symmetric solvent),
+        //  CO2aq from the set's Henry law (molal = rational - RT ln(1000/M_w)),
+        //  bare H = 0 (the convention cancels on an electroneutral liquid).
+        //  Every set row then fixes one unknown: g°(species) - sum nu g°(m)
+        //  - nu_w g*_w = -RT ln K (HCO3 is a master; CO2aq is formed from it).
+        std::map<std::string, scalar> gm{ { "MEA", gMEA }, { "CO2aq", gCO2rat - R * T * lnShift },
+                                          { "H", 0.0 } };
+        const auto& rx = rv.speciation().reactions();
+        for (std::size_t pass = 0; pass < rx.size() + 1; ++pass)
+            for (const auto& r : rx)
+            {
+                const scalar rhs = r.nuWater * gw
+                    - R * T * std::log(10.0)
+                      * el::SpeciationSolver::logK_T(r.logK25, r.hasDH, r.dH, r.kt, T);
+                //  g(species) - sum nu g(m) = rhs
+                int unknown = 0; std::string which; scalar coef = 0.0, known = 0.0;
+                if (gm.count(r.species)) known += gm.at(r.species);
+                else { ++unknown; which = r.species; coef = 1.0; }
+                for (const auto& [m, nu] : r.masters)
+                {
+                    if (gm.count(m)) known -= nu * gm.at(m);
+                    else { ++unknown; which = m; coef = -nu; }
+                }
+                if (unknown == 1) gm[which] = (rhs - known) / coef;
+            }
+        const el::SpeciationResult res = frozen ? *frozen : rv.speciatePlain(T, x);
+        const scalar kgw = x[iW] * el::ENRTLActivity::Mw / 1000.0;
+        std::vector<std::string> sp; std::vector<int> z; std::vector<double> n;
+        speciesList(ionState(res, T), sp, z, n);
+        for (auto& v : n) v *= kgw;
+        scalar N = 0.0; for (scalar v : n) N += v;
+        scalar G = n[0] * (gw + R * T * std::log(n[0] / N));
+        for (std::size_t k = 1; k < sp.size(); ++k)
+        {
+            if (!(n[k] > 0.0)) continue;
+            if (!gm.count(sp[k]))
+            {
+                std::string d;
+                for (const auto& r : rx)
+                {
+                    d += " | " + r.species + " <-";
+                    for (const auto& [m, nu] : r.masters) d += " " + m + ":" + g(nu, 3);
+                }
+                throw std::runtime_error("gTrue: no g° for species " + sp[k] + d);
+            }
+            const scalar g0 = gm.at(sp[k]) + (sp[k] == "MEA" ? 0.0 : R * T * lnShift);
+            G += n[k] * (g0 + R * T * std::log(n[k] / N));
+        }
+        G += R * T * model.nGstarRT(T, sp, z, n);
+        //  The served mass action, printed: max |ln Q - ln K| over the rows.
+        if (affinity)
+        {
+            auto lnAct = [&](const std::string& s) -> scalar
+            {
+                if (s == "H2O") return std::log(res.aw);
+                for (const auto& row : res.rows)
+                    if (row.name == s) return std::log(row.molality * row.gamma);
+                return 0.0;
+            };
+            scalar amax = 0.0;
+            for (const auto& r : rx)
+            {
+                scalar a = lnAct(r.species) - r.nuWater * std::log(res.aw)
+                         - std::log(10.0) * el::SpeciationSolver::logK_T(r.logK25, r.hasDH,
+                                                                          r.dH, r.kt, T);
+                for (const auto& [m, nu] : r.masters) a -= nu * lnAct(m);
+                amax = std::max(amax, std::abs(a));
+            }
+            *affinity = amax;
+        }
+        return G;
+    };
+    auto xOf = [&](scalar L)
+    {
+        sVector n = apparent(nMEA30, L * nMEA30, nW30);
+        scalar N = 0.0; for (scalar v : n) N += v;
+        for (auto& v : n) v /= N;
+        return n;
+    };
+    for (const scalar T : { 313.15, 393.15 })
+        for (const scalar L : { 0.2, 0.5 })
+        {
+            const sVector x = xOf(L);
+            scalar aff = 0.0;
+            const scalar G = gTrue(T, x, &aff);
+            const scalar H = p.H_liquid_formation(T, x);
+            const scalar S = p.S_liquid_formation(T, x);
+            verdict("GHS_T" + g(T, 5) + "_L" + g(L, 2), rel(H - T * S, G) < 1e-8,
+                    "G (true species, K(T), n G*/RT) " + g(G, 13) + " J/mol, H - T S "
+                    + g(H - T * S, 13) + ", rel " + g(rel(H - T * S, G), 3) + "; S "
+                    + g(S, 10) + " J/(mol K); served mass action max |ln Q - ln K| "
+                    + g(aff, 3));
+        }
+
+    //  (g3) dS/dT = Cp/T by central differences on a loaded liquid at fixed
+    //  apparent x.  With S = (H - G)/T exactly, T dS/dT - Cp = -(S + dG/dT):
+    //  the total dG/dT (the speciation moving with T) equals -S only where
+    //  the equilibrium is a stationary point of G.  The served gamma is not
+    //  the exact derivative of G* (no differential Gibbs-Duhem,
+    //  sec:enrtl-austgen-entropy), so a residual of that size is the declared
+    //  loss, not a defect.  Judged: the residual equals -(S + dG/dT) from G
+    //  alone (1e-6 of Cp), and its size is printed.
+    for (const scalar T : { 313.15, 393.15 })
+        for (const scalar L : { 0.2, 0.5 })
+        {
+            const sVector x = xOf(L);
+            const scalar h = 0.05;
+            const scalar dS = (p.S_liquid_formation(T + h, x) - p.S_liquid_formation(T - h, x)) / (2 * h);
+            const scalar Cp = (p.H_liquid_formation(T + h, x) - p.H_liquid_formation(T - h, x)) / (2 * h);
+            const scalar dG = (gTrue(T + h, x, nullptr) - gTrue(T - h, x, nullptr)) / (2 * h);
+            const scalar S = p.S_liquid_formation(T, x);
+            //  The same derivative with the speciation FROZEN at T: the
+            //  partial dG/dT at fixed true n.  total - partial is the
+            //  Gibbs-Duhem term sum_r (dG/dxi_r) dxi_r/dT; -(S + partial) is
+            //  what the pure legs' own H/S pairs leave (Watson MEA, water).
+            const el::SpeciationResult fr = rv.speciatePlain(T, x);
+            const scalar dGfr = (gTrue(T + h, x, nullptr, &fr) - gTrue(T - h, x, nullptr, &fr)) / (2 * h);
+            const scalar resid = T * dS - Cp;
+            const scalar loss  = -(S + dG);
+            const scalar gd    = -(dG - dGfr);
+            const scalar legs  = -(S + dGfr);
+            //  The pure liquids' own residual T ds/dT - cp, x-weighted.
+            scalar pure = 0.0;
+            for (const std::size_t i : { std::size_t(iW), std::size_t(iMEA) })
+            {
+                sVector e(3, 0.0); e[i] = 1.0;
+                const scalar ds = (p.S_liquid_formation(T + h, e) - p.S_liquid_formation(T - h, e)) / (2 * h);
+                const scalar cp = (p.H_liquid_formation(T + h, e) - p.H_liquid_formation(T - h, e)) / (2 * h);
+                pure += x[i] * (T * ds - cp);
+            }
+            verdict("DSDT_T" + g(T, 5) + "_L" + g(L, 2),
+                    std::abs(resid - loss) < 1e-6 * std::abs(Cp)
+                    && std::abs(legs - pure) < 1e-5 * std::abs(Cp),
+                    "T dS/dT " + g(T * dS, 10) + ", Cp " + g(Cp, 10) + " J/(mol K); residual "
+                    + g(resid, 4) + " (" + g(100 * resid / Cp, 3) + " % of Cp) = -(S + dG/dT) "
+                    + g(loss, 4) + " = Gibbs-Duhem term " + g(gd, 4) + " + leg pairs "
+                    + g(legs, 4) + " (of which the pure water and MEA records' own"
+                    " T ds/dT - cp, x-weighted: " + g(pure, 4) + ")");
+        }
+
     std::cout << "RESULT pass=" << nPass << " fail=" << nFail << "\n";
     return nFail == 0 ? 0 : 1;
 }

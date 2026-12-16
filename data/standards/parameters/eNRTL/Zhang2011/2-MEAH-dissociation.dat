@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Zhang2011/2-MEAH-dissociation.dat -- reaction (2) of Zhang, Que & Chen, Fluid Phase Equilib.
+  311 (2011) 67-75, p. 68.  The paper prints no K(T): it computes K from the
+  standard-state Gibbs energies of the species, -RT ln K = dG0 (eq 6, p. 68),
+  with its own MEAH+ and MEACOO- properties (Table 10, p. 73).  This record
+  carries ln K(T) DERIVED here from the printed values (and the declared
+  stand-ins below) by the exact integration of dCp, then represented in the
+  loader's form ln K = C1 + C2/T + C3 ln T + C4 T over 273.15-443.15 K
+  (max |residual| 2.5e-3 in ln K, far inside the parameters' own uncertainty).
+  Derivation: bin/curate/derive_zhang2011_lnK.py, re-runnable.
+  MOLE-FRACTION basis, MEA on its pure-liquid reference (p. 68), ions on
+  infinite dilution in water; the ion basis cancels (one ion each side).
+  H3O+ = H2O(l) + H+ with H+ zero at every T (the aqueous convention).
+  Inputs: MEAH+ dGf -1.8962e8, dHf -3.3164e8 J/kmol, Cp 2.1022e5 J/kmol/K (Table 10).
+  Witness (exact route): ln K(298.15) = -27.394, (313.15) -26.149, (393.15) -21.286; Austgen 6a: -27.578, -26.374, -21.651.
+\*-----------------------------------------------------------------------------*/
+recordType aqueousSpeciation;
+schemaVersion 1;
+
+convention  Zhang2011-x;
+basis       moleFraction;
+set         Zhang2011;
+reaction    "2: MEAH+ + H2O = MEA + H3O+";
+
+lnK         ( -25.3581 -7723.64 5.04129 -0.0162766 );
+
+// the regressed window of Table 9 (p. 72): 273-443 K.  Announced beyond it.
+Trange      ( 273.15 443.15 );
+
+provenance
+{
+    lnK
+    {
+        origin        derived;
+        source        "Zhang, Que & Chen, Fluid Phase Equilib. 311 (2011) 67-75: eq 6 (p. 68); Table 2 (p. 68) MEA ideal-gas dGf -1.0330e8 and dHf -2.0670e8 J/kmol; Table 3 (p. 68) MEA ideal-gas Cp; Table 10 (p. 73) the ion's dGf, dHf, Cp inf aq; MEA vapour pressure from components/monoethanolamine.dat (the paper's databank Antoine is not printed)";
+        page          73;
+        table         10;
+        reviewStatus  interim;
+        method        "values read on the 220 dpi page images of pp. 68 and 73 (2026-12-15); ln K(T) by exact integration (bin/curate/derive_zhang2011_lnK.py), then least squares in the 4-term form on 69 points 273.15-443.15 K, max |res| 2.47e-3";
+        notes         "Not printed by the paper and ASSUMED here: the reference pressure of the ideal-gas datum 101325 Pa (1 bar moves ln K by 0.013); MEA liquid fugacity = psat (no Poynting, ideal vapour at saturation).  The paper's dHf of MEAH+ and MEACOO- carry a standard deviation of 2.7557e10 J/kmol each (Table 10): individually unidentified; their difference and the dG values carry the fit.";
+    }
+}
