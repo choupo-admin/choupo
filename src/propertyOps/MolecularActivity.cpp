@@ -5,6 +5,9 @@
 \*---------------------------------------------------------------------------*/
 
 #include "propertyOps/MolecularActivity.H"
+#include "thermo/activityCoefficient/HenryMixedSolventActivity.H"
+#include <cmath>
+#include <iostream>
 
 #include "thermo/ThermoPackage.H"
 
@@ -62,6 +65,44 @@ int MolecularActivity::run(const DictPtr& dict, const ThermoPackage& thermo, int
 
     for (std::size_t i = 0; i < n; ++i)
         diag_["gamma_" + thermo.comp(i).name()] = g[i];
+
+    //  A MIXED-SOLVENT HENRY GROUP (C729 S5): the subject of a solute's gamma
+    //  is its Henry constant in this solvent, so print H_i,mix with what it is
+    //  made of -- each declared solvent's own H_i,j(T), the log-linear value
+    //  sum x'_j ln H_i,j (the rule with g^E = 0) and g^E(x'')/RT -- from the
+    //  ONE kernel call the package's K reads (HenryMixedSolventActivity::
+    //  evaluate), never a second formula.  Units: Pa (mole-fraction basis).
+    if (const auto* hm = thermo.activity().asHenryMixedSolvent())
+    {
+        const HenryMixture::Result r = hm->evaluate(T, x);
+        const auto& solv = hm->solventIndices();
+        scalar xS = 0.0;
+        for (std::size_t j : solv) xS += x[j];
+        std::cout << "  mixed-solvent Henry at T = " << T << " K over "
+                  << hm->solventList() << "  (g^E(x'')/RT = "
+                  << std::setprecision(6) << r.gE << ")\n";
+        diag_["gE_over_RT"] = r.gE;
+        for (std::size_t a = 0; a < hm->soluteNames().size(); ++a)
+        {
+            const std::string& su = hm->soluteNames()[a];
+            scalar lnLin = 0.0;
+            std::cout << "    " << su << ":";
+            for (std::size_t b = 0; b < solv.size(); ++b)
+            {
+                const scalar Hj = hm->record(a, b).H(T);
+                if (xS > 0.0) lnLin += x[solv[b]] / xS * std::log(Hj);
+                std::cout << "  H(" << hm->solventNames()[b] << ") = "
+                          << std::setprecision(6) << Hj / 1e6 << " MPa;";
+                diag_["H_" + su + "_" + hm->solventNames()[b]] = Hj;
+            }
+            const scalar Hmix = std::exp(r.lnHmix[a]);
+            std::cout << "  H_mix = " << Hmix / 1e6 << " MPa"
+                      << "  (log-linear, g^E = 0: " << std::exp(lnLin) / 1e6
+                      << " MPa)\n";
+            diag_["Hmix_" + su] = Hmix;
+            diag_["HmixLogLinear_" + su] = std::exp(lnLin);
+        }
+    }
     return 0;
 }
 

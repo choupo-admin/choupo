@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): REFUSED: the H2-NH3 record carries v_inf / margulesA.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 NH3 water );
+equilibrium { formulation gammaPhi; liquid { activityModel { model ideal; } solutes { components ( H2 ); solvents ( NH3 water ); } } vapour { fugacityModel idealGas; } }

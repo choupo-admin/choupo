@@ -175,15 +175,37 @@ scalar TrayHydraulics::holeAreaFloodFactor(scalar holeAreaFrac)
     return 1.0 - 5.0 * (0.10 - holeAreaFrac);
 }
 
-TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd)
+TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd, bool efficiencyReads)
 {
     const std::string type = hyd->lookupWordOrDefault("trayType", "sieve");
-    if (type != "sieve")
+    const bool valveOk = efficiencyReads && type == "valve";
+    if (type != "sieve" && !valveOk)
         throw std::runtime_error("TrayHydraulics: only `trayType sieve` is implemented "
             "(got '" + type + "') -- valve and bubble-cap trays carry different "
             "dry-tray and flooding correlations, and Choupo does not fake them");
+    const int passes = static_cast<int>(hyd->lookupScalarOrDefault("passes", 1.0));
+    if (passes != 1 && !efficiencyReads)
+        throw std::runtime_error("TrayHydraulics: `passes " + std::to_string(passes) + "` is read only by the "
+            "computed tray efficiency (`efficiency { }`); the hydraulics have no multi-pass correlation");
+    if (passes != 1 && passes != 2)
+        throw std::runtime_error("TrayHydraulics: `passes` is 1 or 2 (got " + std::to_string(passes) + ")");
 
     Geometry geo;
+    geo.valve  = valveOk;
+    geo.passes = passes;
+    if (passes == 2)
+    {
+        //  C734 S5 (review S2-6): per pass Z is declared, A_a is the tray's total, and the flow
+        //  width is the mean of the side and centre weirs (Klemola & Ilme 1996, p. 4581).
+        geo.flowPathPerPass  = hyd->lookupScalar("flowPathLength",  Dims::length);
+        geo.activeAreaTotal  = hyd->lookupScalar("activeArea",      Dims::area);
+        geo.sideWeirLength   = hyd->lookupScalar("sideWeirLength",  Dims::length);
+        geo.centreWeirLength = hyd->lookupScalar("centreWeirLength", Dims::length);
+        if (!(geo.flowPathPerPass > 0.0) || !(geo.activeAreaTotal > 0.0)
+            || !(geo.sideWeirLength > 0.0) || !(geo.centreWeirLength > 0.0))
+            throw std::runtime_error("TrayHydraulics: `passes 2` needs positive flowPathLength, activeArea, "
+                "sideWeirLength and centreWeirLength");
+    }
     geo.diameter       = hyd->lookupScalarOrDefault("diameter",        0.0);
     geo.traySpacing    = hyd->lookupScalarOrDefault("traySpacing",     0.50);
     geo.weirHeight     = hyd->lookupScalarOrDefault("weirHeight",      0.050);

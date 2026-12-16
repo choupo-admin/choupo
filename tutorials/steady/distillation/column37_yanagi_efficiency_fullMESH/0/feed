@@ -1,0 +1,19 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+//  The feed of column37: an equimolar cyclohexane / n-heptane liquid, below its bubble
+//  point at the column's 34 kPa (an ASSUMED feed; Yanagi & Sakata ran at total reflux).
+
+componentMolarFlows
+{
+    cyclohexane    12.5 kmol/h;
+    nHeptane       12.5 kmol/h;
+}
+
+T               320 K;
+P               34 kPa;

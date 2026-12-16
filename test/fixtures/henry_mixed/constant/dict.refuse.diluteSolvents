@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): REFUSED: a solvents list under diluteSolution.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 water );
+equilibrium { formulation diluteSolution; liquid { solvent { component water; } solutes { components ( H2 ); solvents ( water ); } } vapour { fugacityModel idealGas; } }

@@ -104,7 +104,7 @@ Refusals the engine raises:
 - unknown `model` word → lists the accepted words; typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.
 
-## 4a. packedAbsorber  (packed bed in space, isothermal, dilute)
+## 4a. packedAbsorber  (packed bed in space, isothermal or `energy adiabatic;`, dilute)
 `{ name T1; type packedAbsorber; inputs (gasIn liquidIn); outputs (gasOut liquidOut); operation { packing { record PallRing-metal-50; model BilletSchultes; diameter 0.6 m; height 8 m; segments 40; } } }` -- two films, box scheme, `segments` even and >= 10 (a discretisation error above 1 % is refused naming the count needed); hardware from the packing record (Billet-Schultes or Onda), K from the Henry surface; the liquid's properties are the solvent's (liquid solute < 0.10 mole fraction, gas transferring fraction <= 0.5, ideal vapour, no reaction, flooded bed refused).  Results: recovery, `N_OG`, `H_OG`, pressure drop, flood fraction, heat removed to stay isothermal.  Case `packedAbsorber01_CO2_N2_water_isothermal`, refusals `packedAbsorber90`-`93`; Theory Guide `sec:packedAbsorber`.  Evidence: identities plus an in-sample correlation; no measured anchor yet.
 
 ## 4. absorber / stripper  (Kremser, Henry's law)

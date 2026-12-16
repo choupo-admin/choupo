@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoSolve;
+description   "Aniline plant, gas phase: nitrobenzene hydrogenated on Pd/alumina in an adiabatic bed in a 120-fold hydrogen recycle (300 C, 3 bar), steam raised from the effluent, a three-phase separator at 40 C, purge and recycle compressor, dewatering column with decanter and vacuum finishing column; five validated pieces assembled. See README.";
+verbosity     3;

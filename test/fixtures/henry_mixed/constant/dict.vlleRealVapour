@@ -1,0 +1,19 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_stationarity (C729 S3): thermoPhysPropDict's
+  two named liquids under an SRK vapour (VLLE rows at 373.15 K, 30 bar).
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 benzene water );
+equilibrium
+{
+    formulation gammaGamma;
+    liquid
+    {
+        activityModel { model NRTL; binaryParameters { benzene-water { } } }
+        solutes { components ( H2 ); solvents ( benzene water ); }
+    }
+    liquidPhases ( { name organic; } { name aqueous; } );
+    vapour { fugacityModel SRK; }
+}

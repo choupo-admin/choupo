@@ -31,7 +31,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 /** The source lines this lesson cites, each with a fragment it must contain
  *  (held by tests/electrolyteParameterSets.test.ts). */
 export const EP_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 446, contains: "legacy = true;" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 782, contains: "legacy = true;" },
   { file: "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat", line: 25, contains: "complexes ( );" },
   { file: "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat", line: 32, contains: "solidPhases ( gypsumAppelo2015 anhydriteAppelo2015 );" },
   { file: "data/standards/components/gypsum.dat", line: 28, contains: "sameSolidAs gypsum;" },
@@ -80,7 +80,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: a Pitzer pair record declares the complexes its fit was made with, and on pitzerHMW "
       + "a complex made of exactly the two members of a pair that has a record is activated only if the record names it "
-      + "(a record without the key is announced as legacy and every complex stays active: SpeciationSolver.cpp line 446).",
+      + "(a record without the key is announced as legacy and every complex stays active: SpeciationSolver.cpp line 782).",
   },
   {
     n: 2,

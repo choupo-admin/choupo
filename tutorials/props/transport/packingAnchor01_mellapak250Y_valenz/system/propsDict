@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        water_293K;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 1 bar;  composition { water 1.0;  O2 0.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_O2_in_water );
+    }
+);

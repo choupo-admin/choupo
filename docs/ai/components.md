@@ -939,6 +939,8 @@ One `<gas>-<solvent>.dat` per pair; each ships its temperature dependence and it
 | `CS2-water` |
 | `Cl2-water` |
 | `H2-NH3` |
+| `H2-aniline` |
+| `H2-nitrobenzene` |
 | `H2-water` |
 | `H2O2-water` |
 | `H2S-water` |
@@ -1446,8 +1448,10 @@ Named by a column's `packing { record <name>; model RochaBravoFair|Delft|BilletS
 
 | Name |
 |---|
+| `Berl-ceramic-13` |
 | `Hiflow-metal-25` |
 | `Hiflow-metal-50` |
+| `Mellapak-250Y` |
 | `MontzB1-200` |
 | `MontzB1-250` |
 | `MontzB2-300` |
@@ -1460,6 +1464,8 @@ Named by a column's `packing { record <name>; model RochaBravoFair|Delft|BilletS
 | `PallRing-plastic-35` |
 | `PallRing-plastic-50` |
 | `Raschig-ceramic-25` |
+| `RaschigSuperRing-metal-No0.3` |
+| `RaschigSuperRing-metal-No0.5` |
 | `RaschigSuperRing-metal-No1` |
 | `RaschigSuperRing-metal-No2` |
 | `SulzerBX` |

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2).  NOT A CURATED
+  VALUE and never a value's origin: an order-of-magnitude constant for
+  hydrogen in benzene (mole-fraction solubility of a few 1e-4 at 1 atm
+  and room temperature), written so the mixed-solvent Henry wiring has a
+  second (solute, solvent) record to weigh against H2-water.  The gate
+  that reads it checks ARITHMETIC IDENTITIES (K = H_mix/(phi P) against
+  a hand value built from this same number); no result depends on the
+  number being right.  A curated H2-benzene record needs its primary.
+\*---------------------------------------------------------------------------*/
+
+solute      H2;
+solvent     benzene;
+
+gasSpecies        H2;
+dissolvedSpecies  H2;
+convention        Sander-Hxp-v1;
+
+model       vantHoff;
+H_ref       3.9e+08 Pa;
+T_ref       298.15 K;
+enthalpy    +6000  J/mol;
+Trange      ( 283  343 );

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    P roperties    |  Licence:  GPL-3.0-or-later                   |
+|      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Austgen (1989) eNRTL for MEA-CO2-H2O held to independent measurements: CO2 partial pressure against Jou et al. (1995), the differential heat of absorption against Kim & Svendsen (2007).";
+citations
+(
+    "Austgen, D. M., Rochelle, G. T., Peng, X., & Chen, C.-C. (1989). Model of vapor-liquid equilibria for aqueous acid gas-alkanolamine systems using the electrolyte-NRTL equation. Ind. Eng. Chem. Res., 28(7), 1060-1073."
+    "Jou, F.-Y., Mather, A. E., & Otto, F. D. (1995). The solubility of CO2 in a 30 mass percent monoethanolamine solution. Can. J. Chem. Eng., 73(1), 140-147."
+    "Kim, I., & Svendsen, H. F. (2007). Heat of absorption of carbon dioxide (CO2) in monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions. Ind. Eng. Chem. Res., 46(17), 5803-5809."
+);
+verbosity     1;

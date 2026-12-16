@@ -1,0 +1,58 @@
+// [imported] origin "data/standards/parameters/eNRTL/Austgen1989/pairs.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Austgen1989/pairs.dat -- the fitted binary interaction parameters of the
+  Austgen1989 set for MEA-CO2-H2O: Table IV (p. 1065), eq 12:
+      tau = a + b / T          (T in K)
+  The pair LABEL is tau_{first,second}, the order of the printed row: "H2O-RNH2"
+  is tau_{water,MEA}.  The index convention is pinned by the paper's Table V
+  (design note E4-0a, 1.5): tau_{water,MEA} = 1.674 and tau_{MEA,water} =
+  -649.75/T reproduce K_mc 0.0394 (40 C) and 0.180 (120 C).
+  RNH2 = MEA (Table IV footnote a).  Rows of Table IV that belong to H2S and to
+  DEA (R2NH) are NOT carried: this set serves MEA-CO2-H2O.
+  sigma_a, sigma_b: the paper's standard deviations of the estimate, the
+  record's uncertainty.  `none` = the paper prints a letter instead of a number:
+    b  "Could not estimate parameter with statistical significance, fixed at 0.0"
+    d  "fitted in the earlier work of Chen and Evans (1986); standard deviations
+        were not reported"  (Table IV footnote d)
+  Nothing here is fitted by Choupo.
+\*-----------------------------------------------------------------------------*/
+recordType eNRTLSetPairs;
+schemaVersion 1;
+
+set         Austgen1989;
+convention  Austgen1989-x;
+model       eNRTL;
+
+// ---- molecule-molecule (alpha 0.2, p. 1064) ---------------------------------
+moleculePairs
+(
+    { first water;              second monoethanolamine; a 1.674;  sigma_a 0.24; b 0.0;      sigma_b none; alpha 0.2; row "H2O-RNH2";  }
+    { first monoethanolamine;   second water;            a 0.0;    sigma_a none; b -649.75;  sigma_b 38.1; alpha 0.2; row "RNH2-H2O";  }
+    { first water;              second CO2;              a 10.064; sigma_a none; b -3268.14; sigma_b none; alpha 0.2; row "H2O-CO2";   }
+    { first CO2;                second water;            a 10.064; sigma_a none; b -3268.14; sigma_b none; alpha 0.2; row "CO2-H2O";   }
+);
+
+// ---- molecule-ion pair.  tau_m_ca = tau_{molecule,(cation,anion)}, tau_ca_m =
+// tau_{(cation,anion),molecule}.  alpha 0.2 for water-ion pair (p. 1064). ----
+ionPairs
+(
+    { molecule water; cation MEAH; anion MEACOO; alpha 0.2;
+      tau_m_ca { a 10.268;  sigma_a 0.16; b 0.0;     sigma_b none; row "H2O-RNH3+, RNHCOO-";   }
+      tau_ca_m { a -5.098;  sigma_a 0.08; b 0.0;     sigma_b none; row "RNH3+, RNHCOO--H2O";   } }
+    { molecule water; cation MEAH; anion HCO3;   alpha 0.2;
+      tau_m_ca { a 4.550;   sigma_a 1.00; b 1218.19; sigma_b 231.6; row "H2O-RNH3+, HCO3-";    }
+      tau_ca_m { a -4.088;  sigma_a 0.14; b 0.0;     sigma_b none; row "RNH3+, HCO3--H2O";     } }
+);
+
+provenance
+{
+    pairs
+    {
+        origin        literature;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table IV (p. 1065): Molecule-Molecule rows H2O-RNH2, RNH2-H2O, H2O-CO2, CO2-H2O and Molecule-Ion Pair rows H2O-RNH3+/RNHCOO-, RNH3+/RNHCOO--H2O, H2O-RNH3+/HCO3-, RNH3+/HCO3--H2O; H2O-CO2 and CO2-H2O are the values of Chen & Evans (1986), footnote d";
+        page          1065;
+        table         IV;
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+    }
+}

@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  vlle12_h2_aniline_water_separator: the aniline plant's cold separator.
+    Hydrogen over an aniline-rich and a water-rich liquid at 40 C; H2 on the
+    mixed-solvent Henry group, so each liquid prices its H2 from its own
+    solvent composition.  See system/flowsheetDict and README.md.  */
+application   choupoSolve;
+description   "VLLE at 313.15 K, 10 bar: H2 with an aniline-rich and a water-rich liquid (the aniline plant's separator). UNIQUAC aniline-water (case record, fitted to the IUPAC-NIST curve) and the mixed-solvent Henry rule over H2-aniline (Srebniak 2017) and H2-water (Sander). H2 dissolved in each liquid, the layers, mass/element/energy closures.";
+verbosity     3;

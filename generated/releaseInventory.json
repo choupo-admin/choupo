@@ -4,11 +4,11 @@
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
     "components": 657,
-    "aqueousSpecies": 250,
+    "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
     "uniquacPairs": 374,
-    "henryPairs": 486,
+    "henryPairs": 488,
     "pitzerPairs": 177,
     "enrtlPairs": 48,
     "materials": 4,
@@ -21,11 +21,11 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 823,
-    "regressionChecks": 782,
+    "runnableCases": 839,
+    "regressionChecks": 792,
     "byTier": {
-      "witness": 729,
-      "tutorial": 76,
+      "witness": 743,
+      "tutorial": 78,
       "showcase": 18
     }
   },
@@ -41,6 +41,6 @@
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2669
+    "mixtureParameterRecords": 2671
   }
 }

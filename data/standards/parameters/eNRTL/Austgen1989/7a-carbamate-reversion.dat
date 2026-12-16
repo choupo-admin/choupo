@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Austgen1989/7a-carbamate-reversion.dat -- reaction 7a of Austgen, Rochelle, Peng and Chen,
+  Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), as PRINTED:
+  ln K = C1 + C2/T + C3 ln T + C4 T, T in K, K on the MOLE-FRACTION basis of the
+  paper's eq 2 (not a molality constant).  The paper's numbering is kept.
+  Part of the Austgen1989 set (set.dat); read ONLY through that set -- the
+  PHREEQC loader refuses a `convention Austgen1989-x` record.  The conversion to
+  the engine's molal frame (2.2 of the design note) is the loader's, never
+  written here.
+\*-----------------------------------------------------------------------------*/
+recordType aqueousSpeciation;
+schemaVersion 1;
+
+convention  Austgen1989-x;
+basis       moleFraction;
+set         Austgen1989;
+reaction    "7a: MEACOO- + H2O = MEA + HCO3-";
+
+// the paper's Table I row 7a: C1 C2 C3 C4
+lnK         ( 2.8898 -3635.09 0.0 0.0 );
+
+// Table I "temp range, C" column: 25-120 C, here in K.  A window, never a refusal:
+// the engine announces a run outside it.
+Trange      ( 298.15 393.15 );
+
+provenance
+{
+    lnK
+    {
+        origin        fitted;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), row 7a MEA, columns C1-C4 and temp range; the table's source letter is (g), footnote: Fitted on reported VLE data";
+        page          1063;
+        table         I;
+        printedRange  "25-120 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+        notes         "Fitted by the authors on VLE data, not taken from a measurement of the equilibrium.  A stripper above 120 C is BEYOND the window.";
+    }
+}

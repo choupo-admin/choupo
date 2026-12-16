@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/eNRTL/Austgen1989/set.dat -- the eNRTL parameter SET of Austgen,
+  Rochelle, Peng and Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, for the
+  system MEA - CO2 - H2O: the solvents, the fixed parameters of p. 1064-1065, the
+  dielectric constant of MEA (Table II), and the windows.  One set, one source:
+  its records (1a, 4a, 5a, 6a, 7a, CO2-henry, MEA-vapour, pairs) are read
+  together, every one carrying `convention Austgen1989-x`; nothing from outside
+  the set may be mixed in except the tree records named in admitsTreeRecords.
+  Design: docs of the C715 E4-0a note (Rev 1).
+\*-----------------------------------------------------------------------------*/
+recordType eNRTLSet;
+schemaVersion 1;
+
+name        Austgen1989;
+model       eNRTL;
+convention  Austgen1989-x;
+
+// the component families this set serves (CO2's own word is `carbonate`,
+// components/CO2.dat; MEA's is `alkanolamine`).  A component whose family is
+// not served is refused.
+serves      ( carbonate alkanolamine );
+
+// solvents: both carry the pure-liquid reference, gamma -> 1 as x -> 1 (p. 1063);
+// ions and CO2 are unsymmetric, gamma* -> 1 as x_w -> 1 (p. 1063).
+solvents    ( water monoethanolamine );
+
+// tree records admissible beside the set (design 2.3)
+admitsTreeRecords ( water-vapour-equilibrium N2-dissolution O2-dissolution );
+
+// ---- fixed parameters, p. 1064 ------------------------------------------------
+fixed
+{
+    rho         14.9;                // distance of closest approach in the Pitzer-Debye-Hueckel term, "as suggested by Pitzer (1980)"
+    bornRadius  3.0e-10;             // m: "Ionic radii were assigned default values of 3 Angstrom" (p. 1064), every ion
+    alpha
+    {
+        moleculeMolecule   0.2;      // p. 1064
+        waterIon           0.2;      // water-ion pair, p. 1064
+        alkanolamineIon    0.1;      // alkanolamine-ion pair, p. 1064
+        acidGasIon         0.1;      // acid gas-ion pair, p. 1064
+    }
+    // ion pair-ion pair taus fixed at zero (p. 1064); molecule-molecule pairs
+    // not in Table IV are zero (p. 1065).  The nonzero defaults are the pair
+    // CONSTANTS in defaultTauDirections below, not a + b/T coefficients.
+    ionPairIonPairTau        0.0;
+    moleculeMoleculeTauUnlisted  0.0;
+}
+
+// Defaults for a pair Table IV does not list (p. 1065), as the constants of tau
+// (temperature-independent): "water-ion pair and ion pair-water 8.0 and -4.0";
+// "alkanolamine-ion pair and ion pair-alkanolamine, acid gas-ion pair and
+// ion pair-acid gas 15.0 and -8.0".
+defaultTauDirections
+{
+    waterIon         ( 8.0 -4.0 );   // ( tau_{molecule,ionpair}  tau_{ionpair,molecule} )
+    alkanolamineIon  ( 15.0 -8.0 );
+    acidGasIon       ( 15.0 -8.0 );
+}
+
+// ---- Table II, p. 1064 (Ikada et al., 1968): D = D0 + D1 [ 1/T - 1/T0 ], T in K ----
+dielectricConstant
+{
+    monoethanolamine
+    {
+        D0      35.76;
+        D1      14836;       // K
+        T0      273.15;      // K
+    }
+    // pure water: not given by the paper; the engine's own water law is used.
+    mixingRule  massFractionAverage;   // p. 1063, Scauflaire et al. (1989)
+}
+
+// ---- windows -----------------------------------------------------------------
+// STATED by the authors (abstract and p. 1060-1061): 25-120 C, 0.5-5 kmol/m3 amine.
+// REGRESSED on (Table III, p. 1064, MEA-CO2-H2O block, the union of its five rows):
+// 25-140 C; 1.0-5.0 M and 15.2-30 wt %; acid gas loading 0.04-2.00.
+// Announced by the engine, never refused.
+windows
+{
+    stated
+    {
+        Trange              ( 298.15 393.15 );   // K, 25-120 C
+        amineConcentration  ( 0.5 5.0 );         // kmol/m3
+    }
+    regressed
+    {
+        Trange              ( 298.15 413.15 );   // K, 25-140 C
+        amineConcentrationMolar ( 1.0 5.0 );     // M, as printed (1.0, 2.5, 3.75, 5.0 M)
+        amineMassPercent    ( 15.2 30.0 );       // wt %, Table III (15.2, 15.3, 30.0 wt %)
+        loading             ( 0.04 2.00 );       // mol CO2 / mol amine, union of the five rows (Lee et al. 1976a 0.09-2.00 sets the upper end)
+    }
+    // the ternaries were fitted on acid-gas equilibria only; "solvent-phase
+    // equilibria were neglected" (p. 1065): water and MEA partial pressures over
+    // a loaded solvent are predictions.
+    solventPhaseEquilibriaFitted  no;
+}
+
+provenance
+{
+    set
+    {
+        origin        literature;
+        source        "Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073: fixed parameters and alphas p. 1064, default taus p. 1065, Table II (p. 1064), Table III (p. 1064), abstract (p. 1060) and p. 1060-1061 for the stated window";
+        page          1064;
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page images (pp. 1060, 1063-1065) by a second pass (2026-12-15); no value differed";
+    }
+}

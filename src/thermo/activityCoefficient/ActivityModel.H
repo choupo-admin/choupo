@@ -63,6 +63,7 @@ namespace Choupo {
 
 class Component;
 class ElectrolyteModel;
+class HenryMixedSolventActivity;
 
 class ActivityModel
 {
@@ -184,6 +185,13 @@ public:
     // molecular models return nullptr.  ThermoPackage reaches the engine through
     // THIS -- never an RTTI dynamic_cast.
     virtual const ElectrolyteModel* asElectrolyte() const { return nullptr; }
+
+    //  The Henry-aware decorator of a `solutes` group inside a gammaPhi /
+    //  gammaGamma liquid (C729 S2, HenryMixedSolventActivity.H) answers
+    //  itself; every other model answers nullptr.  Same door as above: the
+    //  package and the liquid phase reach the group through THIS, never RTTI.
+    virtual const HenryMixedSolventActivity* asHenryMixedSolvent() const
+    { return nullptr; }
 
     //  THE PAIRS THIS MODEL HOLDS (C398 review row CV-01): each binary pair the
     //  model resolved while it was built, with where it came from -- kept BY

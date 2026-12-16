@@ -109,6 +109,7 @@ Description
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
 #include <stdexcept>    // NonConvergence : std::runtime_error (g++ lends it
                         // transitively; emscripten's libc++ does not)
@@ -156,6 +157,21 @@ struct ReactiveVLEConfig
     std::map<std::size_t, std::string> gasOf;
 
     std::string activityModel = "davies";       // spike rung (announced)
+    //  C715 E4-0d: a SET-OWNED activity model's parameter set
+    //  (`activityModel { ionic eNRTL; set Austgen1989; }`); "" = the tree
+    //  path, byte-identical.  With a set the builder also fills:
+    //   * oxygenOf: O atoms per apparent component (index-aligned, from each
+    //     component's formula) -- the solver's true water is an O balance on
+    //     the apparent liquid (SpeciationInput::apparentOxygen);
+    //   * componentPsat: Pa(T) of a component a set gas names by
+    //     `fromComponent` (MEA: a = p/psat, K = 1/psat[atm]) -- the
+    //     component's own law, the one home of its vapour pressure;
+    //   * solventDensity: kg/m3(T) of each set solvent other than water, from
+    //     liquidProperty::evaluate on the pure component.
+    std::string activitySet;
+    std::vector<scalar> oxygenOf;
+    std::map<std::string, std::function<scalar(scalar)>> componentPsat;
+    std::map<std::string, std::function<double(double)>> solventDensity;
     scalar      solventMW     = 18.015e-3;      // kg/mol (for the kgw basis)
 
     // NONREACTIVE MOLECULAR components (classifier: MolecularNonionising):
@@ -372,6 +388,15 @@ struct ReactiveVLEResult
     sVector nOrgApp;
 };
 
+//  C715 E0a: the gas-liquid equilibrium of one declared volatile, as the
+//  engine's own K(T) states it: a(dissolvedSpecies) = 10^log10K * p_gas[atm].
+struct VolatileEquilibrium
+{
+    std::string gas;               // the record's gas name
+    std::string dissolvedSpecies;  // the species it pins
+    scalar      log10K = 0.0;
+};
+
 class ReactiveVLE
 {
 public:
@@ -500,6 +525,26 @@ public:
     //    * a speciation that does not converge is a NAMED THROW, never a zero.
     scalar reactionEnthalpy(scalar T_K, const sVector& nApp) const;
 
+    //  C715 E4-0e: ONE speciation solve, TWO outputs [J, extensive in nApp]:
+    //    reaction -- reactionEnthalpy above, unchanged;
+    //    excess   -- on a SET-owned activity model (activityModel { ionic
+    //                eNRTL; set Austgen1989; }) the excess enthalpy of the ONE
+    //                G* the speciation equilibrates with,
+    //                  H^ex = -R T^2 d(n G*/RT)/dT  at fixed TRUE n,
+    //                at the solved state (true water r_w, every species).
+    //                Below the solvent bound, and with no water at all, it is
+    //                the SALT-FREE G* (no ions) on the apparent molecular
+    //                composition: continuous as x_w -> 0 and never 0 by a step
+    //                at a pure-water or pure-amine trial state (review S2-8);
+    //                at the bound the ionic part steps together with the
+    //                reaction heat (the C631 step), announced.  0 off a set.
+    struct AqueousHeat { scalar reaction = 0.0; scalar excess = 0.0; };
+    AqueousHeat aqueousHeat(scalar T_K, const sVector& nApp) const;
+    //  The salt-free branch alone (the continuity witness of E4-0e).
+    scalar saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) const;
+    //  True when the package's aqueous model is a set-owned eNRTL (H^ex on).
+    bool carriesExcessEnthalpy() const;
+
     //  True when `nApp` carries, above zero, a component with a bridge to
     //  aqueous species.  The gate of reactionEnthalpy, exposed so the package
     //  does not call it at all for a water or water-organic liquid.
@@ -533,7 +578,10 @@ public:
     //  the very solve reactionEnthalpy prices its heat on (no mineral route,
     //  rule 1 of C631) -- so the aqueous caloric door builds G on the state H
     //  was priced at.  Throws when the material carries no solvent water.
-    SpeciationResult speciatePlain(scalar T_K, const sVector& nApp) const;
+    //  `seed` (C715 E0b): the answer of a neighbouring state, a warm start only
+    //  (SpeciationInput::seed); null = the unseeded path, byte-identical.
+    SpeciationResult speciatePlain(scalar T_K, const sVector& nApp,
+                                   const SpeciationResult* seed = nullptr) const;
 
     //  The speciation engine, for its network (reactions(), K(T)) and its
     //  activity model (activity()).  Read only: nothing is solved through it
@@ -554,6 +602,14 @@ public:
                             scalar maxMultiple, const std::string& caller,
                             int verbosity) const;
 
+    //  C715 E0a: the gas-liquid equilibrium of one declared volatile, READ
+    //  ONLY.  a(dissolvedSpecies) = 10^log10K * p_gas[atm] at T_K, the very
+    //  K(T) the solver uses (gasFor / gasLogK, no second copy of the doctrine).
+    //  `gas` is the record's gas name.  Empty when appIdx is not a declared
+    //  volatile of this engine.  No state is touched.
+    std::optional<VolatileEquilibrium> volatileEquilibrium(std::size_t appIdx,
+                                                           scalar T_K) const;
+
 private:
     ReactiveVLEConfig                 cfg_;
     std::unique_ptr<SpeciationSolver> spec_;
@@ -565,6 +621,7 @@ private:
     // Gas-liquid K(T) per volatile (anchored analytic > van't Hoff > flat --
     // the same K(T) doctrine as the speciation records, mirrored here).
     scalar gasLogK(const GasEntry& g, scalar T_K) const;
+    void stampOxygen(SpeciationInput& in, const sVector& nLiq, scalar kgw) const;
     const GasEntry* gasFor(std::size_t appIdx) const;
 
     //  Announces, ONCE per instance, every component declared a permanent gas

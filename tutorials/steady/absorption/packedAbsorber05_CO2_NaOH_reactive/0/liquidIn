@@ -1,0 +1,15 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+/*  0.5 kg/s of water with 0.5 mol/kg NaOH (0.25 mol/s = 0.9 kmol/h) and a
+    carbonate impurity of 1 % of the sodium (CO2 0.009 kmol/h): a caustic
+    scrubbing liquor as made up from commercial caustic.                     */
+
+componentMolarFlows
+{
+    water    99.92 kmol/h;
+    NaOH     0.90 kmol/h;
+    CO2      0.009 kmol/h;
+}
+
+phase           liquid;
+T               298.15 K;
+P               101325 Pa;

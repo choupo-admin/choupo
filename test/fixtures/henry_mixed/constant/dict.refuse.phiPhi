@@ -1,0 +1,8 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_henry_mixed_package (C729 S2): REFUSED: the group under phiPhi.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( H2 benzene water );
+equilibrium { formulation phiPhi; liquid { solutes { components ( H2 ); solvents ( benzene water ); } } equationOfState { model SRK; } }

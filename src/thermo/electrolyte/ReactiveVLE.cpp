@@ -6,6 +6,8 @@
 \*---------------------------------------------------------------------------*/
 
 #include "thermo/electrolyte/ReactiveVLE.H"
+#include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/ENRTLActivity.H"
 #include "thermo/PropertyDomainError.H"
 #include "solver/NewtonND.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
@@ -120,8 +122,13 @@ constexpr scalar outerTiny      = 1.0e-12;      // accept an already-tiny ||r||
 ReactiveVLE::ReactiveVLE(ReactiveVLEConfig cfg)
 :
     cfg_(std::move(cfg)),
-    spec_(std::make_unique<SpeciationSolver>(cfg_.activityModel))
+    spec_(std::make_unique<SpeciationSolver>(cfg_.activityModel,
+                                             cfg_.activitySet))
 {
+    //  C715 E4-0d: a set-owned model reads its non-water solvents' densities
+    //  through the one liquid-property door (injected by the builder).
+    for (const auto& [solvent, rho] : cfg_.solventDensity)
+        spec_->setSolventDensity(solvent, rho);
     //  ---- PERMANENT GASES: their family, from the record that already has it
     //  A dissolved gas anchors a family like any other component, but its
     //  bridge is not on the component record and must not be put there: the
@@ -176,6 +183,44 @@ ReactiveVLE::ReactiveVLE(ReactiveVLEConfig cfg)
                 " PHASES convention, a = K * p[atm]) before declaring it"
                 " volatile.");
     }
+    //  C715 E4-0d, R-A4: inside a SET-OWNED network a master is legitimate only
+    //  when the set's own records (or the tree records it admits) reference it.
+    //  The spectator rule below does not apply: an ion the set's pairs do not
+    //  carry has no eNRTL parameters (NaOH -> Na beside Austgen1989).
+    if (!cfg_.activitySet.empty())
+    {
+        for (const auto& fam : cfg_.families)
+            for (const auto& [master, nu] : fam.mapping)
+            {
+                (void)nu;
+                bool inSet = false;
+                for (const auto& r : spec_->reactions())
+                    for (const auto& [m, rnu] : r.masters)
+                    { (void)rnu; if (m == master.key) inSet = true; }
+                for (const auto& r : spec_->reactions())
+                    if (r.species == master.key) inSet = true;
+                for (const auto& g : spec_->gases())
+                    if (g.species == master.key) inSet = true;
+                if (!inSet)
+                    throw std::runtime_error("reactive electrolyteGammaPhi [R-A4]:"
+                        " component '" + cfg_.apparent.at(fam.apparentIdx)
+                        + "' bridges to master '" + master.key + "', which the set "
+                        + cfg_.activitySet + " does not carry -- its records and"
+                        " pairs name no such species, so the set has no parameters"
+                        " for it.  Remove the component, or use a tree activity"
+                        " model (davies, pitzerHMW) without the set.");
+            }
+        for (const auto appIdx : cfg_.volatiles)
+        {
+            const GasEntry* g = gasFor(appIdx);
+            if (g && !g->fromComponent.empty()
+                && !cfg_.componentPsat.count(g->fromComponent))
+                throw std::runtime_error("ReactiveVLE: the set " + cfg_.activitySet
+                    + " prices '" + g->fromComponent + "' by its own vapour-pressure"
+                    " law (fromComponent), and the builder gave none.");
+        }
+    }
+
     //  Every master a component maps onto must be reachable in the chemistry
     //  set -- checked per TERM now that a component may span several
     //  (general salt reconstruction).  A salt naming a master no record
@@ -249,7 +294,8 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
 }
 
 SpeciationResult
-ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp) const
+ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp,
+                           const SpeciationResult* seed) const
 {
     const scalar nW = (cfg_.solventIdx < nApp.size())
                     ? nApp[cfg_.solventIdx] : 0.0;
@@ -258,7 +304,9 @@ ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp) const
         throw std::runtime_error("ReactiveVLE::speciatePlain: the material"
             " carries no solvent water -- there is no aqueous phase to"
             " speciate.");
-    return spec_->solve(liquidInput(T_K, nApp, kgw), 0);
+    SpeciationInput in = liquidInput(T_K, nApp, kgw);
+    in.seed = seed;
+    return spec_->solve(in, 0);
 }
 
 SpeciationInput
@@ -276,7 +324,20 @@ ReactiveVLE::liquidInput(scalar T_K, const sVector& nApp, scalar kgw) const
         for (const auto& [master, nu] : fam.mapping)
             in.totals[master] += nu * q / kgw;
     }
+    stampOxygen(in, nApp, kgw);
     return in;
+}
+
+//  C715 E4-0d: the O content of the apparent liquid per kg of its apparent
+//  water, for a true-water model; nothing on the tree path.
+void ReactiveVLE::stampOxygen(SpeciationInput& in, const sVector& nLiq,
+                              scalar kgw) const
+{
+    if (cfg_.activitySet.empty()) return;
+    scalar nO = 0.0;
+    for (std::size_t i = 0; i < nLiq.size() && i < cfg_.oxygenOf.size(); ++i)
+        nO += cfg_.oxygenOf[i] * std::max(nLiq[i], 0.0);
+    in.apparentOxygen = nO / kgw;
 }
 
 bool ReactiveVLE::carriesBridgedComponent(const sVector& nApp) const
@@ -305,8 +366,56 @@ scalar ReactiveVLE::speciesFormationHeat(const std::string& species,
 
 scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
 {
+    return aqueousHeat(T_K, nApp).reaction;
+}
+
+bool ReactiveVLE::carriesExcessEnthalpy() const
+{
+    return !cfg_.activitySet.empty()
+        && dynamic_cast<const ENRTLActivity*>(&spec_->activity()) != nullptr;
+}
+
+//  C715 E4-0e [S2-8]: the salt-free G* on the apparent MOLECULAR composition
+//  (water and each family's neutral master; an ionic master is not carried:
+//  below the bound nothing speciates), in mol.  No water at all is a valid
+//  state (n_w = 0); a single species alone is exactly 0 by the reference.
+scalar ReactiveVLE::saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) const
+{
+    if (!carriesExcessEnthalpy()) return 0.0;
+    const auto& model = dynamic_cast<const ENRTLActivity&>(spec_->activity());
+    std::vector<std::string> species{ "H2O" };
+    std::vector<int> charge{ 0 };
+    std::vector<double> n{ (cfg_.solventIdx < nApp.size())
+                           ? std::max(nApp[cfg_.solventIdx], 0.0) : 0.0 };
+    std::size_t present = (n[0] > 0.0) ? 1 : 0;
+    for (const auto& fam : cfg_.families)
+    {
+        const scalar q = (fam.apparentIdx < nApp.size())
+                       ? std::max(nApp[fam.apparentIdx], 0.0) : 0.0;
+        if (!(q > 0.0)) continue;
+        for (const auto& [masterId, nu] : fam.mapping)
+        {
+            const std::string& master = masterId.key;
+            if (spec_->chargeOf(master) != 0.0) continue;
+            auto it = std::find(species.begin(), species.end(), master);
+            if (it == species.end())
+            {
+                species.push_back(master); charge.push_back(0); n.push_back(nu * q);
+                ++present;
+            }
+            else n[static_cast<std::size_t>(it - species.begin())] += nu * q;
+        }
+    }
+    if (present < 2) return 0.0;
+    return model.excessEnthalpy(T_K, species, charge, n);
+}
+
+ReactiveVLE::AqueousHeat
+ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
+{
+    AqueousHeat out;
     //  (6) no bridged component: nothing can react.  Exactly 0, no solve.
-    if (!carriesBridgedComponent(nApp)) return 0.0;
+    if (!carriesBridgedComponent(nApp)) return out;
 
     //  (8) a declared organic liquid.
     if (!cfg_.organic.members.empty())
@@ -318,7 +427,7 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
                          " declared organic liquid: the two liquids leave as"
                          " one apparent liquid, so the term is 0 on this"
                          " package\n";
-        return 0.0;
+        return out;
     }
 
     //  (7) the solvent bound.
@@ -336,7 +445,11 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
     //  No water at all (a neat reagent, the unit vector a solid correction
     //  prices a dissolved leg on): no aqueous phase, nothing reacts, and
     //  nothing is said, as for (6).
-    if (!(nW > 0.0)) return 0.0;
+    if (!(nW > 0.0))
+    {
+        out.excess = saltFreeExcessEnthalpy(T_K, nApp);
+        return out;
+    }
     if (nW < num::reactionHeatSolventBound * nTot)
     {
         if (AdvisoryLog::instance().add("thermo", "info",
@@ -346,7 +459,20 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
                          " (x_solvent < " << num::reactionHeatSolventBound
                       << ") is not this package's aqueous phase: its reaction"
                          " heat is 0 (first met at " << locus() << ")\n";
-        return 0.0;
+        if (carriesExcessEnthalpy())
+        {
+            if (AdvisoryLog::instance().add("thermo", "info",
+                    "excess enthalpy: solvent bound",
+                    "below the solvent bound H^ex is the salt-free G* on the"
+                    " apparent composition"))
+                std::cerr << "[reaction heats] below the solvent bound the"
+                             " excess enthalpy of set " << cfg_.activitySet
+                          << " is its SALT-FREE G* on the apparent molecular"
+                             " composition (continuous to x_w -> 0); its ionic"
+                             " part steps at the bound with the reaction heat\n";
+            out.excess = saltFreeExcessEnthalpy(T_K, nApp);
+        }
+        return out;
     }
 
     if (refForms_.size() != cfg_.apparent.size())
@@ -378,7 +504,29 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
     if (!std::isfinite(h))
         throw std::runtime_error("reactionEnthalpy: the speciation did not"
             " converge at " + locus() + " (non-finite reaction heat)");
-    return h;
+    out.reaction = h;
+
+    //  C715 E4-0e: H^ex of the ONE G* at the SAME solved state (one solve,
+    //  two outputs [S3-11]); per kg apparent water, times kg_w.
+    if (carriesExcessEnthalpy())
+    {
+        const auto& model = dynamic_cast<const ENRTLActivity&>(spec_->activity());
+        IonState st;
+        st.T = T_K;
+        st.I = res.I;
+        st.waterRatio = res.waterRatio;
+        for (const auto& row : res.rows)
+        {
+            if (row.name == "H2O") continue;
+            st.name.push_back(row.name);
+            st.charge.push_back(row.z);
+            st.molality.push_back(std::max(row.molality, 0.0));
+        }
+        out.excess = kgw * model.excessEnthalpy(st, T_K);
+        if (!std::isfinite(out.excess))
+            throw std::runtime_error("excess enthalpy: non-finite H^ex at " + locus());
+    }
+    return out;
 }
 
 DoseToPHResult
@@ -613,7 +761,20 @@ const GasEntry* ReactiveVLE::gasFor(std::size_t appIdx) const
     if (it == cfg_.gasOf.end()) return nullptr;
     for (const auto& g : spec_->gases())
         if (g.gas == it->second) return &g;
+    //  C715 E4-0d: a set gas priced from a component's own law is named by
+    //  that component (MEA's formula is not its gas key).
+    for (const auto& g : spec_->gases())
+        if (!g.fromComponent.empty() && g.fromComponent == cfg_.apparent.at(appIdx))
+            return &g;
     return nullptr;
+}
+
+std::optional<VolatileEquilibrium>
+ReactiveVLE::volatileEquilibrium(std::size_t appIdx, scalar T_K) const
+{
+    const GasEntry* g = gasFor(appIdx);
+    if (!g) return std::nullopt;
+    return VolatileEquilibrium{ g->gas, g->species, gasLogK(*g, T_K) };
 }
 
 // K(T) of a gas-liquid record: the SAME anchored doctrine as the speciation
@@ -621,6 +782,24 @@ const GasEntry* ReactiveVLE::gasFor(std::size_t appIdx) const
 // the two legs of one equilibrium network can never use different K(T) math.
 scalar ReactiveVLE::gasLogK(const GasEntry& g, scalar T_K) const
 {
+    //  C715 E4-0d: a = p/psat on the pure-liquid reference, so K = 1/psat[atm]
+    //  from the component's own law (design 2.2, [S3-6]).
+    if (!g.fromComponent.empty())
+        return -std::log10(cfg_.componentPsat.at(g.fromComponent)(T_K) / 101325.0);
+    //  ...and the set's gas windows reach the user (the tree path keeps none).
+    if (!cfg_.activitySet.empty() && g.kt.hasRange)
+    {
+        const scalar TC = T_K - 273.15;
+        if (TC < g.kt.Tlo_C - 1e-9 || TC > g.kt.Thi_C + 1e-9)
+        {
+            std::ostringstream w;
+            w << "set " << cfg_.activitySet << ": " << g.gas
+              << " gas-liquid K evaluated at " << std::fixed << std::setprecision(1)
+              << TC << " C, beyond its window " << g.kt.Tlo_C << "-" << g.kt.Thi_C
+              << " C (Austgen 1989 Table I) -- extrapolated";
+            AdvisoryLog::instance().add("model", "warning", "reactiveVLE", w.str());
+        }
+    }
     if (g.kt.hasAnalytic)
     {
         auto ana = [&](scalar T)
@@ -1254,6 +1433,14 @@ ReactiveVLEResult ReactiveVLE::solve(scalar T_K, scalar P_Pa, scalar F,
             for (const auto& [master, nu] : fam.mapping)
                 in.totals[master] += nu * liq / kgw;
         }
+        if (!cfg_.activitySet.empty())
+        {
+            sVector nLiq(n.size(), 0.0);
+            for (std::size_t i = 0; i < n.size(); ++i)
+                nLiq[i] = n[i] - vap[i];
+            nLiq[cfg_.solventIdx] = liqW;
+            stampOxygen(in, nLiq, kgw);
+        }
         //  The inner kernel is QUIET (it runs hundreds of times inside the
         //  Newton) -- except on the very FIRST call, which carries the run's
         //  verbosity so the closure can print its ACTIVATION TRACE once: the
@@ -1592,6 +1779,12 @@ ReactiveVLEResult ReactiveVLE::solve(scalar T_K, scalar P_Pa, scalar F,
             const scalar pM = dissolvedActivity(appIdx, sr, ls0) / K;
             pSum += pM;
             res.pEqAtm[appIdx] = pM;
+            if (verbosity >= 2 && n[appIdx] > 0.0)
+                std::cout << "  [reactive] " << cfg_.apparent[appIdx]
+                          << ": equilibrium partial p = a / K = "
+                          << std::setprecision(5) << pM
+                          << " atm  (a = " << dissolvedActivity(appIdx, sr, ls0)
+                          << ", K = " << K << " atm^-1)\n";
             if (verbosity >= 2 && n[appIdx] <= 0.0)
                 std::cout << "  [reactive] " << cfg_.apparent[appIdx]
                           << ": the material carries none of this family --"
@@ -2384,6 +2577,17 @@ ReactiveVLEResult ReactiveVLE::solve(scalar T_K, scalar P_Pa, scalar F,
         //  declaration), so an empty nOrgApp never reaches a stream quietly.
     }
     res.trueState    = srLast;
+    //  C715 E4-0d: the set's composition/temperature window at the ANSWER,
+    //  announced once per distinct note (never inside the Newton's trials).
+    if (!cfg_.activitySet.empty())
+    {
+        IonState st; st.I = srLast.I; st.T = T_K; st.waterRatio = srLast.waterRatio;
+        for (const auto& r : srLast.rows)
+        { st.name.push_back(r.name); st.molality.push_back(r.molality); st.charge.push_back(r.z); }
+        const std::string note = spec_->activity().domainNote(st);
+        if (!note.empty())
+            AdvisoryLog::instance().add("model", "warning", "reactiveVLE", note);
+    }
     res.pH           = srLast.pH;
     res.resPhaseMax  = rMax;
     res.iterations   = sol.iterations;

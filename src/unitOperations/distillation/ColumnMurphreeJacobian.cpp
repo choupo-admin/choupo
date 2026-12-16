@@ -44,14 +44,17 @@ Description
 
 namespace Choupo::columnMurphree {
 
-void applyMap(std::vector<sVector>& y, scalar E, std::size_t jTop)
+void applyMap(std::vector<sVector>& y, const sVector& E, std::size_t jTop)
 {
     //  the residual's own loop (DistillationColumn.cpp, applyMurphree), operation for operation
     const std::size_t Ns = y.size();
     if (Ns < 2) return;
+    if (E.size() != Ns)
+        throw std::logic_error("columnMurphree::applyMap: " + std::to_string(E.size())
+            + " tray efficiencies for " + std::to_string(Ns) + " stages");
     for (std::size_t j = Ns - 1; j-- > jTop; )
         for (std::size_t i = 0; i < y[j].size(); ++i)
-            y[j][i] = y[j+1][i] + E * (y[j][i] - y[j+1][i]);
+            y[j][i] = y[j+1][i] + E[j] * (y[j][i] - y[j+1][i]);
 }
 
 namespace {
@@ -88,6 +91,9 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
               std::atomic<long>* sweeps)
 {
     const std::size_t N = p.N, bs = p.bs, n = p.n, NU = N * bs;
+    if (p.E.size() != N)
+        throw std::logic_error("columnMurphree::jacobian: " + std::to_string(p.E.size())
+            + " tray efficiencies for " + std::to_string(N) + " stages");
     J.assign(NU, sVector(NU, 0.0));
 
     //  (1) the base vapour, y* and y = M(y*)
@@ -247,12 +253,15 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
         }
 
     //  (5) J = H_u + H_y M Y*_u.  dy_l/du_{k,m} = c(l,k) dy*_k/du_{k,m}:
-    //  c(k,k) = E on a tray the map covers (1 on the reboiler, k = N-1, or above jTop);
-    //  c(l,k) = (1-E)^{k-l} c(k,k) for jTop <= l < k; 0 otherwise.
-    const scalar E = p.E;
-    auto cDiag = [&](std::size_t k) { return (k + 1 == N || k < p.jTop) ? 1.0 : E; };
-    sVector pw(N + 1, 1.0);
-    for (std::size_t d = 1; d <= N; ++d) pw[d] = pw[d-1] * (1.0 - E);
+    //  c(k,k) = E_k on a tray the map covers (1 on the reboiler, k = N-1, or above jTop);
+    //  c(l,k) = [prod_{m=l}^{k-1} (1 - E_m)] c(k,k) for jTop <= l < k; 0 otherwise.
+    //  The product is accumulated INCREMENTALLY in the k loop below, from 1.0 at k = l, one
+    //  factor (1 - E_{k-1}) per step: with every E_m equal it is the left-to-right product
+    //  pw[d] = pw[d-1] (1 - E) of the scalar code it replaces, the same doubles (C734 S2).
+    //  Never a prefix-product division or a table built in another order.  The reboiler's
+    //  entry is never a factor (k - 1 <= N - 2).
+    const sVector& E = p.E;
+    auto cDiag = [&](std::size_t k) { return (k + 1 == N || k < p.jTop) ? 1.0 : E[k]; };
     //  G[l][k][m] = sum_i Hy[R][d(l)][i] Ys[k][m][i] is formed per row
     for (std::size_t j = 0; j < N; ++j)
         for (std::size_t r = 0; r < bs; ++r)
@@ -278,12 +287,14 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
                     kink = kink || sR[i] != sL[i];
                 }
                 if (!any) continue;
+                scalar prod = 1.0;      // prod_{m=l}^{k-1} (1 - E_m), running
                 for (std::size_t k = l; k < N; ++k)
                 {
+                    if (k > l) prod = prod * (1.0 - E[k-1]);
                     scalar c;
                     if (k == l)            c = cDiag(k);
                     else if (l < p.jTop)   c = 0.0;
-                    else                   c = pw[k - l] * cDiag(k);
+                    else                   c = prod * cDiag(k);
                     if (c == 0.0) continue;
                     for (std::size_t m = 0; m < bs; ++m)
                     {

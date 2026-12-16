@@ -14,9 +14,21 @@ Key line: `name[*] type [unit] bounds {enum} =default`; `*` required; `=x` the k
 ### packedAbsorber
 Packed gas absorber solved in space by the two-film packed-section kernel (box scheme, Newton), with the... [`src/unitOperations/separation/packed/PackedAbsorber.H`]
 ```
+interface s {molecularHenry|speciatedBulk|reactiveFilm}
+solutes a<s>
+kinetics o
+kinetics.model s {PohoreckiMoniuk1988}
+kinetics.A n
+kinetics.B n [K]
+kinetics.b o
+filmCells n
+filmGrading n
+energy s {isothermal|adiabatic}
 packing* o
 packing.record s
-packing.model s {BilletSchultes|Onda}
+packing.model s {BilletSchultes|Onda|RochaBravoFair|Delft}
+packing.hydraulics s {GPDC}
+packing.packingFactor n|s [1/m]
 packing.diameter* n|s [m]
 packing.height* n|s [m]
 packing.segments n >=10
@@ -30,6 +42,8 @@ packing.CL n
 packing.CV n
 packing.nominalSize n [m]
 packing.criticalSurfaceTension n [N/m]
+packing.effectiveArea s {RochaBravoFair|Tsai}
+packing.filmCoefficients s {RochaBravoFair|Wang}
 limit s {dilute}
 ```
 

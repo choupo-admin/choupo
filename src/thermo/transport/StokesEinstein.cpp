@@ -74,6 +74,13 @@ Factor factor(const ThermoPackage& thermo, scalar T_K)
 {
     //  The liquid's solvent: the Henry solvent where the package declares
     //  one, else the aqueous solvent from its ONE home (water by default).
+    //  C729 S2: a mixed-solvent Henry group names SEVERAL solvents and this
+    //  door receives no composition, so the "liquid's solvent" is not one
+    //  name here: refused, never the aqueous default in an organic liquid.
+    thermo.refuseMixedHenryGroup("ion diffusivity (Stokes-Einstein factor)",
+        "the factor is written on the viscosity of ONE solvent and this call"
+        " carries no liquid composition to choose it by -- name the solvent"
+        " (the unit's own solvent index), or use `formulation diluteSolution`.");
     const std::string solvent = thermo.solventName().empty()
                               ? thermo.aqueousSolventName()
                               : thermo.solventName();

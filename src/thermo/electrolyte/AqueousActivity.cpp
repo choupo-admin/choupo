@@ -32,6 +32,7 @@ License
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/electrolyte/Bromley.H"
 #include "thermo/electrolyte/Meissner.H"
+#include "thermo/electrolyte/ENRTLActivity.H"
 #include "thermo/electrolyte/EdwardsCatalogue.H"
 
 #include <cmath>
@@ -237,6 +238,12 @@ void AqueousActivity::registerBuiltins()
     //  Meissner reduced activity coefficient (q), props-grade; never feeds the
     //  caloric door (two separate correlations, not one surface).
     registerType("meissner", []{ return std::make_unique<Meissner>(); });
+    //  C715 E4-0d: the Austgen 1989 eNRTL SET, registered under its set-bound
+    //  key ONLY.  The bare word `eNRTL` is the single-salt adapter's
+    //  (ThermoPackageBuilder) and is never a key here: a caller that names no
+    //  set cannot build this model (design note E4-0a section 4, S2-2).
+    registerType("eNRTL/Austgen1989",
+                 []{ return std::make_unique<ENRTLActivity>("Austgen1989"); });
 }
 
 } // namespace electrolyte

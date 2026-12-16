@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "thermo/ResolvedView.H"
+#include "thermo/activityCoefficient/HenryMixedSolventActivity.H"
 
 #include "core/ThermoResolution.H"
 #include "thermo/Component.H"
@@ -451,7 +452,15 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             //  what the case declares is printed, verbatim.
             if (const DictPtr aq = sub(eq, "aqueous"))
                 if (const DictPtr am = sub(aq, "activityModel"))
-                    d.push_back("aqueous activity model declared: " + word(am, "model"));
+                {
+                    //  Both grammars: `model X;` and `{ ionic X; molecular Y;
+                    //  set S; }` (the second printed an empty word before).
+                    std::string w = word(am, "model");
+                    for (const char* k : { "ionic", "molecular", "set" })
+                        if (!word(am, k).empty())
+                            w += (w.empty() ? "" : ", ") + std::string(k) + " " + word(am, k);
+                    d.push_back("aqueous activity model declared: " + w);
+                }
             if (const DictPtr vp = sub(eq, "vapour"))
                 if (!word(vp, "fugacityModel").empty())
                     d.push_back("vapour fugacity model declared: " + word(vp, "fugacityModel"));
@@ -509,6 +518,33 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
                             + (e.source.empty() ? "" : " (" + e.source + ")")
                             + (e.provSource.empty() ? "" : ", provenance " + e.provSource)
                             + (e.set.empty() ? "" : ", set " + e.set));
+        //  C729 S2: a mixed-solvent Henry group -- the inner model's own pairs
+        //  (the decorator holds none), the rule by name, one line per
+        //  (solute, declared solvent) record, and the spectators.
+        if (const HenryMixedSolventActivity* hm = pkg.mixedHenry())
+        {
+            for (const auto& e : hm->inner().resolvedPairs())
+                d.push_back("pair " + e.i + "-" + e.j + ": " + e.status
+                            + (e.source.empty() ? "" : " (" + e.source + ")")
+                            + (e.provSource.empty() ? "" : ", provenance " + e.provSource)
+                            + (e.set.empty() ? "" : ", set " + e.set));
+            std::string su;
+            for (const auto& s : hm->soluteNames()) su += (su.empty() ? "" : ", ") + s;
+            d.push_back("mixed-solvent Henry group: " + su + " over " + hm->solventList()
+                + ", ln H_mix = sum x'_j ln H_j - g^E(x'')/RT with g^E from "
+                + hm->inner().modelName() + " on the solute-free liquid");
+            for (std::size_t i = 0; i < n; ++i)
+                for (std::size_t j = 0; hm->isSolute(i) && j < hm->solventNames().size(); ++j)
+                {
+                    const auto& hl = hm->record(i, j);
+                    d.push_back(ThermoPackage::henryLine(pkg.comp(i).name(), hm->solventNames()[j],
+                                                         hl.H_ref(), hl.T_ref(), hl.dHdiss()));
+                }
+            std::string sp;
+            for (const auto& s : hm->spectatorNames()) sp += (sp.empty() ? "" : ", ") + s;
+            if (!sp.empty())
+                d.push_back("spectators of the group (inside the activity model, outside the ln H weights): " + sp);
+        }
         //  THE HENRY PAIRS the package uses (review CV-21), whatever the formulation.
         for (std::size_t i = 0; i < n; ++i)
             if (pkg.isHenrySolute(i) && HenrysLawRegistry::has(pkg.comp(i).name(), pkg.solventName()))
@@ -572,6 +608,7 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
                 r += "no liquid volume (a unit that asks is refused)"; break;
             }
             if (pkg.isHenrySolute(i)) r += "; a declared Henry solute";
+            if (pkg.isMixedHenrySolute(i)) r += "; a mixed-solvent Henry solute (no pure-liquid volume)";
             d.push_back(r);
         }
         for (std::size_t i = 0; i < n; ++i)
@@ -704,6 +741,8 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             std::string r = "    " + c.name() + ": record facts injected: Tc, Pc, omega" + std::string(c.Tb() > 0.0 ? ", Tb" : "");
             if (pkg.hasPureFluid(i)) r += "; inside its window the pure-fluid method " + pkg.pureFluidMethod(i) + " answers instead";
             if (pkg.isHenrySolute(i)) r += "; K by its Henry pair (a declared solute)";
+            if (pkg.isMixedHenrySolute(i))
+                r += "; a mixed-solvent Henry solute, K by H_mix over " + pkg.mixedHenry()->solventList();
             d.push_back(r);
         }
         for (std::size_t i = 0; i < n; ++i)

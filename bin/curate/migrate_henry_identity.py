@@ -66,6 +66,12 @@ FIT_KEYS = {"fittedInCase", "fitGrade", "fitGradeBasis", "fitGradeCap",
             "fitGradeMaxRelativeError_pct", "pointsKept", "pointsDiscarded",
             "fingerprint", "doi", "block", "archiveFile", "articleSha256", "sha256"}
 
+# The two extra provenance fields of a pair CONVERTED from a published
+# correlation by bin/curate/convert_srebniak2017_henry.py (C729 S4): the
+# paper's stated error and the van't Hoff fit's maximum deviation from the
+# correlation.  Checked in full by check_henry_srebniak.py.
+LITERATURE_FIT_KEYS = {"uncertainty_pct", "fitMaxRelativeError_pct"}
+
 # ---------------------------------------------------------------------------
 # EXPLICIT EXCEPTION TABLES -- hand-curated, each entry a reviewed decision.
 # The mapping for ALL of these is the molecular physical-solubility identity
@@ -245,7 +251,7 @@ def derive(path, gas_keys):
     solute, solvent = sol.group(1), svt.group(1)
 
     ki = (solute, solvent) in KI_PAIRS
-    allowed = EXPECTED_KEYS | IDENTITY_KEYS | SANDER_KEYS | FIT_KEYS | (KI_EXTRA_KEYS if ki else set())
+    allowed = EXPECTED_KEYS | IDENTITY_KEYS | SANDER_KEYS | FIT_KEYS | LITERATURE_FIT_KEYS | (KI_EXTRA_KEYS if ki else set())
     unexpected = keys - allowed
     if unexpected:
         raise ValueError(f"unexpected fields {sorted(unexpected)} -- refuse"

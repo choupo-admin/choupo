@@ -32,6 +32,7 @@ License
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/phase/LiquidPhase.H"
+#include "thermo/activityCoefficient/HenryMixedSolventActivity.H"
 
 #include <algorithm>
 #include <cmath>
@@ -530,6 +531,9 @@ StabilityResult runTest(const TrialPhase& trial,
     const scalar bias = 0.99;
     for (std::size_t k = 0; k < n; ++k)
     {
+        if (std::find(extra.noSelfProbe.begin(), extra.noSelfProbe.end(), k)
+            != extra.noSelfProbe.end())
+            continue;                                   // C729 S2
         sVector Y0(n, (1.0 - bias) / static_cast<scalar>(std::max<std::size_t>(n - 1, 1)));
         Y0[k] = bias;
         tryProbe(std::move(Y0), static_cast<int>(k));
@@ -732,7 +736,13 @@ StabilityResult michelsenTPD(const Phase&   phase,
     } trial(phase, T, activity);
     trial.analytic = activity && activity->hasAnalyticDerivatives();
 
-    StabilityResult r = runTest(trial, h, z, tmTol, maxIter, ssTol, extra,
+    //  C729 S2: a mixed-group Henry solute seeds no probe of its own.
+    StabilityStarts starts = extra;
+    if (const auto* liq = dynamic_cast<const LiquidPhase*>(&phase))
+        if (const auto* hm = liq->activity().asHenryMixedSolvent())
+            for (std::size_t i = 0; i < n; ++i)
+                if (hm->isSolute(i)) starts.noSelfProbe.push_back(i);
+    StabilityResult r = runTest(trial, h, z, tmTol, maxIter, ssTol, starts,
                                 extra.secondOrder, false, 0.0);
     if (r.stepExitsContinued > 0)
     {

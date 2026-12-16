@@ -167,6 +167,10 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
     //  A NON-IDEAL LIQUID RUNS, with the thermodynamic factor taken as 1 and
     //  the risk said (DEV.md 4c C329, decision (2) amended and B4b narrowed:
     //  the liquid Maxwell-Stefan film is not planned).
+    //  C729 S2: the section's Henry handling is single-solvent.
+    thermo.refuseMixedHenryGroup("rate-based packed section",
+        "its interface and film equations are written for one Henry solvent"
+        " (`formulation diluteSolution`) and do not read a mixed-solvent group.");
     const bool idealLiquid = (thermo.activity().modelName() == "ideal");
     {
         const std::string ctype = operDict->found("condenser")

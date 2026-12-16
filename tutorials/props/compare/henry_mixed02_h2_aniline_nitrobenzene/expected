@@ -1,0 +1,43 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    xAN_000                H_H2_aniline     1095723960.01    1e-4
+diag    xAN_000                H_H2_nitrobenzene 897068445.317    1e-4
+diag    xAN_000                HmixLogLinear_H2 897068445.317    1e-4
+diag    xAN_000                Hmix_H2          897068445.317    1e-4
+diag    xAN_000                gE_over_RT       0                1e-4
+diag    xAN_000                gamma_H2         0.818699305718   1e-4
+diag    xAN_000                gamma_aniline    1                1e-4
+diag    xAN_000                gamma_nitrobenzene 1                1e-4
+diag    xAN_027                H_H2_aniline     1095723960.01    1e-4
+diag    xAN_027                H_H2_nitrobenzene 897068445.317    1e-4
+diag    xAN_027                HmixLogLinear_H2 947090622.736    1e-4
+diag    xAN_027                Hmix_H2          947090622.736    1e-4
+diag    xAN_027                gE_over_RT       0                1e-4
+diag    xAN_027                gamma_H2         0.864351476561   1e-4
+diag    xAN_027                gamma_aniline    1                1e-4
+diag    xAN_027                gamma_nitrobenzene 1                1e-4
+diag    xAN_053                H_H2_aniline     1095723960.01    1e-4
+diag    xAN_053                H_H2_nitrobenzene 897068445.317    1e-4
+diag    xAN_053                HmixLogLinear_H2 996915117.068    1e-4
+diag    xAN_053                Hmix_H2          996915117.068    1e-4
+diag    xAN_053                gE_over_RT       0                1e-4
+diag    xAN_053                gamma_H2         0.909823234186   1e-4
+diag    xAN_053                gamma_aniline    1                1e-4
+diag    xAN_053                gamma_nitrobenzene 1                1e-4
+diag    xAN_077                H_H2_aniline     1095723960.01    1e-4
+diag    xAN_077                H_H2_nitrobenzene 897068445.317    1e-4
+diag    xAN_077                HmixLogLinear_H2 1046478235.91    1e-4
+diag    xAN_077                Hmix_H2          1046478235.91    1e-4
+diag    xAN_077                gE_over_RT       0                1e-4
+diag    xAN_077                gamma_H2         0.955056450444   1e-4
+diag    xAN_077                gamma_aniline    1                1e-4
+diag    xAN_077                gamma_nitrobenzene 1                1e-4
+diag    xAN_100                H_H2_aniline     1095723960.01    1e-4
+diag    xAN_100                H_H2_nitrobenzene 897068445.317    1e-4
+diag    xAN_100                HmixLogLinear_H2 1095723960.01    1e-4
+diag    xAN_100                Hmix_H2          1095723960.01    1e-4
+diag    xAN_100                gE_over_RT       0                1e-4
+diag    xAN_100                gamma_H2         1                1e-4
+diag    xAN_100                gamma_aniline    1                1e-4
+diag    xAN_100                gamma_nitrobenzene 1                1e-4

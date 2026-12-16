@@ -69,6 +69,13 @@ const std::map<std::string, std::vector<std::string>>& correlationConstants()
         //  no hydraulics: the record serves `model Onda;` with its six
         //  Billet-Schultes constants beside these two.
         { "Onda", { "nominalSize", "criticalSurfaceTension" } },
+        //  Wang 2015 (Table 5.3, p. 82): the calculated mixing-point densities of a
+        //  RANDOM packing, 1/m3, for k_L and k_G (`filmCoefficients Wang;`, Eq 5-13,
+        //  Mi = M/a_p^3).  Back-calculated from the packing's own k_L, k_G data.
+        { "Wang", { "MkL", "MkG" } },
+        //  The GPDC hydraulics (`hydraulics GPDC;`, PackingGPDC.H, C715 S4h): the
+        //  packing factor F_P, 1/m (Perry 9th ed. Table 14-13 random, 14-14 structured).
+        { "GPDC", { "packingFactor" } },
     };
     return c;
 }
@@ -106,6 +113,7 @@ std::string meaning(const std::string& f)
     if (f == "elementHeight")      return "the height of one packing element h_pe, m";
     if (f == "holeFraction")       return "the fraction of the surface occupied by holes, Omega";
     if (f == "surface")            return "the surface, gauze or sheetMetal";
+    if (f == "packingFactor")      return "the packing factor F_P, 1/m, of `hydraulics GPDC;` (Perry 9th ed. Table 14-13/14-14)";
     if (f == "CS")  return "Billet-Schultes' loading-point constant C_S (1999 Table 2)";
     if (f == "CFl") return "Billet-Schultes' flooding-point constant C_Fl (1999 Table 2)";
     if (f == "Ch")  return "Billet-Schultes' hydraulic-area constant C_h (1999 Table 2)";
@@ -114,6 +122,8 @@ std::string meaning(const std::string& f)
     if (f == "CV")  return "Billet-Schultes' gas-film constant C_V (1999 Table 2)";
     if (f == "nominalSize") return "Onda's nominal packing size d_p, m (1968 Eqs 2 and 3)";
     if (f == "criticalSurfaceTension") return "Onda's critical surface tension sigma_c of the packing material, N/m (1968 Eq 1)";
+    if (f == "MkL") return "Wang's mixing-point density M_kL of a random packing, 1/m3 (2015 Table 5.3), for k_L";
+    if (f == "MkG") return "Wang's mixing-point density M_kG of a random packing, 1/m3 (2015 Table 5.3), for k_G";
     if (f == "surfaceEnhancement") return "Rocha-Bravo-Fair's surface-enhancement factor F_SE of a"
                                           " sheet-metal packing (1996 Eq 10 and Table 1), a constant of"
                                           " the packing under that correlation";
@@ -236,7 +246,7 @@ void PackingRecord::read(const DictPtr& d, const std::string& sourcePath)
             if (it == correlationConstants().end())
                 throw std::runtime_error(locus + ": `correlations { " + model + " }`: "
                     + registryRefusal::message("packing correlation", model,
-                        modelNames(), "Accepted"));
+                        {"RochaBravoFair", "Delft", "BilletSchultes", "Onda", "Wang", "GPDC"}, "Accepted"));
             auto m = c->subDict(model);
             for (const auto& k : m->keys())
             {
@@ -569,8 +579,33 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
 
     //  ---- the fields the chosen correlation reads -----------------------------
     //  (The model word is a known one here: an unknown word was refused above.)
-    const std::vector<std::string> need = fieldsRead(model);
+    std::vector<std::string> need = fieldsRead(model);
     const bool rbf = (model == "RochaBravoFair");
+    const std::string areaLaw = pk->lookupWordOrDefault("effectiveArea", "RochaBravoFair");
+    if (areaLaw != "RochaBravoFair" && areaLaw != "Tsai")
+        throw std::runtime_error(locus + ": " + registryRefusal::message("effective-area law",
+            areaLaw, {"RochaBravoFair", "Tsai"}, "Accepted"));
+    if (areaLaw == "Tsai" && !rbf)
+        throw std::runtime_error(locus + ": `effectiveArea Tsai;` replaces the area law of `model"
+            " RochaBravoFair;` (Tsai et al. 2011 Eq 21 with Rocha-Bravo-Fair's k_L, k_G); `model "
+            + model + ";` has its own area.");
+    const bool tsai = rbf && areaLaw == "Tsai";
+    const std::string filmLaw = pk->lookupWordOrDefault("filmCoefficients", "RochaBravoFair");
+    if (filmLaw != "RochaBravoFair" && filmLaw != "Wang")
+        throw std::runtime_error(locus + ": " + registryRefusal::message("film-coefficient law",
+            filmLaw, {"RochaBravoFair", "Wang"}, "Accepted"));
+    if (filmLaw == "Wang" && !rbf && model != "BilletSchultes")
+        throw std::runtime_error(locus + ": `filmCoefficients Wang;` replaces k_L and k_G of `model"
+            " RochaBravoFair;` (Wang 2015 Eqs 5-16, 5-17, structured packings) or of `model"
+            " BilletSchultes;` on a random packing that states Wang's mixing-point densities;"
+            " `model " + model + ";` has its own films.");
+    const bool wangf = rbf && filmLaw == "Wang";
+    const bool wangRandom = (model == "BilletSchultes") && filmLaw == "Wang";
+    if (tsai || wangf)
+    {
+        need.push_back("corrugationBase");
+        need.push_back("corrugationHeight");
+    }
     std::vector<std::string> missing;
     for (const auto& f : need)
         if (!installed.count(f) && !borrowed.count(f) && !rec.has(f)) missing.push_back(f);
@@ -582,8 +617,14 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
     if (onda)
         for (const auto& c : correlationConstants().at("Onda"))
             if (!rec.hasConstant("Onda", c)) missing.push_back(c);
-    if (rbf && rec.surface().empty()) missing.push_back("surface");
-    const bool sheet = rbf && rec.surface() == "sheetMetal";
+    if (wangRandom)
+        for (const auto& c : correlationConstants().at("Wang"))
+            if (!rec.hasConstant("Wang", c)) missing.push_back(c);
+    const bool gpdcH = pk->found("hydraulics") && pk->lookupWord("hydraulics") == "GPDC";
+    if (gpdcH && !pk->found("packingFactor") && !rec.hasConstant("GPDC", "packingFactor"))
+        missing.push_back("packingFactor");
+    if (rbf && !tsai && rec.surface().empty()) missing.push_back("surface");
+    const bool sheet = rbf && !tsai && rec.surface() == "sheetMetal";
     if (sheet && !borrowed.count("surfaceEnhancement")
               && !rec.hasConstant("RochaBravoFair", "surfaceEnhancement"))
         missing.push_back("surfaceEnhancement");
@@ -608,6 +649,10 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
                                    ? "correlations { BilletSchultes { " + f + " } }"
                                    : (f == "nominalSize" || f == "criticalSurfaceTension")
                                    ? "correlations { Onda { " + f + " } }"
+                                   : (f == "MkL" || f == "MkG")
+                                   ? "correlations { Wang { " + f + " } }"
+                                   : (f == "packingFactor")
+                                   ? "correlations { GPDC { " + f + " } }"
                                    : f)
               << "` -- " << meaning(f);
         o << "\n  The record states only what its source printed.  Add the value to"
@@ -693,7 +738,40 @@ DictPtr resolveUnit(const DictPtr& unitDict, int /*verbosity*/)
             line(c, fmt(v), how);
         }
     }
-    if (rbf)
+    if (wangRandom)
+    {
+        rep << "    filmCoefficients   Wang  (Wang 2015 Eqs 5-16, 5-17 with the packing's mixing-point densities;"
+               " area and hydraulics stay Billet-Schultes')\n";
+        for (const auto& c : correlationConstants().at("Wang"))
+        {
+            const scalar v = rec.constant("Wang", c);
+            std::string how = "record, a constant of this packing under Wang (2015 Table 5.3), 1/m3";
+            if (const auto* pv = rec.provenanceOf("Wang"))
+                if (pv->origin == "estimated")
+                    how += ", an ESTIMATE (" + pv->reviewStatus + "): " + pv->notes;
+            wpk->insert(c, EntryValue(v));
+            line(c, fmt(v), how);
+        }
+    }
+    if (gpdcH && !pk->found("packingFactor"))
+    {
+        rep << "    hydraulics         GPDC  (pressure drop and flood: the GPDC of Wang 2015 Eq 6-22 with the"
+               " Kister-Gill flood drop, Perry 9th Eq 14-142; holdup, area and films stay the model's)\n";
+        const scalar v = rec.constant("GPDC", "packingFactor");
+        std::string how = "record, a constant of this packing under GPDC, 1/m";
+        if (const auto* pv = rec.provenanceOf("GPDC"))
+            if (pv->origin == "estimated")
+                how += ", an ESTIMATE (" + pv->reviewStatus + "): " + pv->notes;
+        wpk->insert("packingFactor", EntryValue(v));
+        line("packingFactor", fmt(v) + " 1/m", how);
+    }
+    if (tsai)
+        rep << "    effectiveArea      Tsai  (Tsai et al. 2011 Eq 21; k_L, k_G, hydraulics: Rocha-Bravo-Fair;"
+               " no surface, no F_SE)\n";
+    if (wangf)
+        rep << "    filmCoefficients   Wang  (Wang 2015 Eqs 5-16, 5-17: Sh_L = 1.79 Re^0.74 Mi^0.42 Sc^0.5,"
+               " Sh_G = 0.83 Re^0.58 Mi^0.30 Sc^0.5, Mi = 6/(a_p^3 B^2 h tan th); aqueous data)\n";
+    if (rbf && !tsai)
     {
         wpk->insert("surface", EntryValue(rec.surface()));
         line("surface", rec.surface(), "record");
@@ -768,9 +846,30 @@ void transferReads(const Dictionary& from, const Dictionary& to)
 }
 
 PackingBlock readBlock(const Dictionary& pk, const std::string& who,
-                       bool allowBilletSchultes)
+                       bool allowBilletSchultes, bool allowGPDC)
 {
     PackingBlock b;
+    if (pk.found("hydraulics"))
+    {
+        const std::string hw = pk.lookupWord("hydraulics");
+        if (hw != "GPDC")
+            throw std::runtime_error(who + registryRefusal::message("packing hydraulics law",
+                hw, {"GPDC"}, "Accepted") + "  Absent, the bed's model gives its own pressure"
+                " drop and flood.");
+        if (!allowGPDC)
+            throw std::runtime_error(who + "`hydraulics GPDC;` is implemented in the packedAbsorber"
+                " only (C715 S4h); this unit reads the pressure drop and flood of its packing model.");
+        if (!pk.found("packingFactor"))
+            throw std::runtime_error(who + "`hydraulics GPDC;` reads the packing factor F_P (1/m) of"
+                " the packing, `packingFactor`, which neither the block nor its record states (a record"
+                " states it under `correlations { GPDC { packingFactor; } }`, from Perry 9th ed."
+                " Table 14-13 or 14-14 with its source).  The engine does not default it.");
+        b.Fp = pk.lookupScalar("packingFactor");
+        if (!(b.Fp > 0.0) || !std::isfinite(b.Fp))
+            throw std::runtime_error(who + "`packingFactor` must be positive (1/m); read "
+                + std::to_string(b.Fp) + ".");
+        b.gpdc = true;
+    }
     b.modelDeclared = pk.found("model");
     b.model = pk.lookupWordOrDefault("model", "RochaBravoFair");
     const bool ok = (b.model == "RochaBravoFair" || b.model == "Delft"
@@ -786,8 +885,17 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
         throw std::runtime_error(who + registryRefusal::message("packing model",
             b.model, {"RochaBravoFair", "Delft"}, "Accepted"));
     }
+    if (b.model != "RochaBravoFair" && pk.lookupWordOrDefault("effectiveArea", "RochaBravoFair") == "Tsai")
+        throw std::runtime_error(who + "`effectiveArea Tsai;` is not implemented with `model "
+            + b.model + ";`: Tsai's area replaces the area of `model RochaBravoFair;`.");
     b.delft = (b.model == "Delft");
     b.onda = (b.model == "Onda");
+    b.wang = (pk.lookupWordOrDefault("filmCoefficients", "RochaBravoFair") == "Wang");
+    if (b.wang && (b.model == "Onda" || b.model == "Delft"))
+        throw std::runtime_error(who + "`filmCoefficients Wang;` is not implemented with `model "
+            + b.model + ";`: it replaces the films of `model RochaBravoFair;` (structured) or of"
+            " `model BilletSchultes;` (random, with Wang's mixing-point densities); " + b.model
+            + " has its own films.");
     b.bs = (b.model == "BilletSchultes") || b.onda;     // Onda's hydraulics are Billet-Schultes'
     b.Dcol = pk.lookupScalar("diameter", Dims::length);
     b.Hbed = pk.lookupScalar("height", Dims::length);
@@ -816,6 +924,17 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
                     " the engine does not default it).");
             *slots[i] = pk.lookupScalar(names[i]);
         }
+        if (b.wang)
+        {
+            for (const char* k : {"MkL", "MkG"})
+                if (!pk.found(k))
+                    throw std::runtime_error(who + "`packing {}` lacks `" + k + "`, Wang's"
+                        " mixing-point density of the packing (2015 Table 5.3, 1/m3) that"
+                        " `filmCoefficients Wang;` reads under BilletSchultes; the packing"
+                        " record states it under `correlations { Wang { MkL; MkG; } }`.");
+            b.MiL = pk.lookupScalar("MkL") / (pg.ap * pg.ap * pg.ap);
+            b.MiG = pk.lookupScalar("MkG") / (pg.ap * pg.ap * pg.ap);
+        }
         if (b.onda)
         {
             for (const char* k : {"nominalSize", "criticalSurfaceTension"})
@@ -842,12 +961,36 @@ PackingBlock readBlock(const Dictionary& pk, const std::string& who,
     else
     {
         pg.S = pk.lookupScalar("corrugationSide", Dims::length);
-        const std::string surf = pk.lookupWordOrDefault("surface", "gauze");
-        if (surf != "gauze" && surf != "sheetMetal")
-            throw std::runtime_error(who + registryRefusal::message("packing surface",
-                surf, {"gauze", "sheetMetal"}, "Accepted"));
-        pg.gauze = (surf == "gauze");
-        if (!pg.gauze) pg.FSE = pk.lookupScalar("surfaceEnhancement");
+        const std::string law = pk.lookupWordOrDefault("effectiveArea", "RochaBravoFair");
+        if (law != "RochaBravoFair" && law != "Tsai")
+            throw std::runtime_error(who + registryRefusal::message("effective-area law",
+                law, {"RochaBravoFair", "Tsai"}, "Accepted"));
+        const std::string flaw = pk.lookupWordOrDefault("filmCoefficients", "RochaBravoFair");
+        if (flaw != "RochaBravoFair" && flaw != "Wang")
+            throw std::runtime_error(who + registryRefusal::message("film-coefficient law",
+                flaw, {"RochaBravoFair", "Wang"}, "Accepted"));
+        if (flaw == "Wang")
+        {
+            pg.wangFilms = true;
+            pg.B = pk.lookupScalar("corrugationBase", Dims::length);
+            pg.h = pk.lookupScalar("corrugationHeight", Dims::length);
+        }
+        if (law == "Tsai")
+        {
+            //  Tsai et al. 2011 Eq 21: geometry S, B, h; no surface, no F_SE.
+            pg.tsaiArea = true;
+            pg.B = pk.lookupScalar("corrugationBase", Dims::length);
+            pg.h = pk.lookupScalar("corrugationHeight", Dims::length);
+        }
+        else
+        {
+            const std::string surf = pk.lookupWordOrDefault("surface", "gauze");
+            if (surf != "gauze" && surf != "sheetMetal")
+                throw std::runtime_error(who + registryRefusal::message("packing surface",
+                    surf, {"gauze", "sheetMetal"}, "Accepted"));
+            pg.gauze = (surf == "gauze");
+            if (!pg.gauze) pg.FSE = pk.lookupScalar("surfaceEnhancement");
+        }
     }
     return b;
 }

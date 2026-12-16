@@ -453,8 +453,8 @@ def closure_of(pp_path, caseDir, std, AQ):
                     # aqueousSpeciation records, so a re-import can never
                     # silently un-restrict the physics (the sidecar era's
                     # worst failure mode).
-                    if ok and admitted is not None:
-                        ok = fname.rsplit(".", 1)[0] in admitted
+                if ok and admitted is not None:
+                    ok = fname.rsplit(".", 1)[0] in admitted
                 if ok:
                     activated[fname] = kind
                     if product:
@@ -1115,6 +1115,24 @@ def closure_of(pp_path, caseDir, std, AQ):
                 adm |= set(nm.group(1).split())
             if adm:
                 admitted = adm
+        #  C715 E4-0f: a case on an eNRTL SET (`activityModel { ionic eNRTL;
+        #  set X; }`) reads the tree's chemistry/ ONLY through the stems the
+        #  set's admitsTreeRecords names (SpeciationSolver admitTreeRecord,
+        #  R-A2 d); the set's own network rides in its parameters/ home.
+        sm = re.search(r'\bionic\s+eNRTL\s*;\s*set\s+([A-Za-z0-9_]+)\s*;', t_nc)
+        if sm:
+            sd = std / "parameters" / "eNRTL" / sm.group(1) / "set.dat"
+            am = re.search(r'admitsTreeRecords\s*\(([^)]*)\)',
+                           sd.read_text()) if sd.exists() else None
+            admitted = set(am.group(1).split()) if am else set()
+            #  the set's own records and the species they name (reactions'
+            #  products and masters, the Henry and vapour records' solutes)
+            for f in sorted(sd.parent.glob("*.dat")):
+                want("parameters/eNRTL/" + sm.group(1) + "/" + f.name)
+                ftxt = f.read_text()
+                for g in re.findall(r'\b(?:species|ion|dissolvedSpecies)\s+([A-Za-z0-9_]+)\s*;', ftxt):
+                    if g in AQ:
+                        ions.add(g)
         reach = reachable_speciation_closure(seeds, has_exchange, admitted)
         ions |= {r for r in reach if r in AQ}   # species catalogue = reachable
         want_reachable_minerals(reach)

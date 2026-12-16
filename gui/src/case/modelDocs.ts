@@ -298,6 +298,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   electrolyteMixingFit: { pdf: "theoryGuide.pdf", dest: "par:hmw-mixing-fit" },  // theta/psi from solubilities (C570)
   enrtlMixedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-mixed" },  // Chen & Song segment eNRTL
   enrtlMultiSalt: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },     // Song & Chen 2009 multicomponent
+  loadedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-austgen" },    // Austgen 1989 set, MEA-CO2-H2O (C715)
   gibbsMap: { pdf: "theoryGuide.pdf", dest: "sec:gibbs-maps" },                  // equilibrium maps (forum 2026-07-02)
   fitParameters:     { pdf: "theoryGuide.pdf", dest: "sec:fit-shows-itself" },  // points, curve, residuals, verdict (C581); the search is ch:lm
   vaporPressureFit:  { pdf: "theoryGuide.pdf", dest: "ch:lm" },
@@ -394,6 +395,7 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   Rackett:     { guide: "theory", dest: "ch:rackett" },        // saturated-liquid molar volume
   sublimation: { guide: "theory", dest: "ch:sublimation" },    // solid-vapour curve, triple point
   henry:       { guide: "theory", dest: "sec:henry-caloric" },       // dilute-solute K from Henry const
+  henryMixedSolvent: { guide: "theory", dest: "sec:henry-mixed" },   // a `solutes` group in a gammaPhi / gammaGamma liquid (C729)
   // -- transport (used by HX / pipe / HETP) -------------------------------
   // both the property CATEGORY (panel label) and each dispatch token map to
   // the deriving chapter (TransportModel.cpp + the Liquid*/Thermal* siblings).
@@ -536,12 +538,23 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.model:totalReflux":                          { guide: "theory", dest: "sec:total-reflux" },
   "distillationColumn.model:rateBased":                            { guide: "theory", dest: "sec:rateBasedSegment" },
   "distillationColumn.operation.condenser.type:decanter":          { guide: "theory", dest: "sec:column-decanter" },
+  "distillationColumn.operation.efficiency":           { guide: "theory", dest: "sec:tray-efficiency-mesh" },
+  "distillationColumn.operation.efficiency.lightKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
+  "distillationColumn.operation.efficiency.heavyKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
+  "distillationColumn.operation.hydraulics.passes": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "distillationColumn.operation.hydraulics.flowPathLength": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "distillationColumn.operation.hydraulics.activeArea": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "distillationColumn.operation.hydraulics.sideWeirLength": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "distillationColumn.operation.hydraulics.centreWeirLength": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "distillationColumn.operation.hydraulics.trayType:valve": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
   "distillationColumn.operation.efficiency.model:AIChE":           { guide: "theory", dest: "sec:eff-aiche" },
   "distillationColumn.operation.efficiency.model:ChanFair":        { guide: "theory", dest: "sec:eff-chanfair" },
   "distillationColumn.operation.efficiency.model:SyedaChuang":     { guide: "theory", dest: "sec:eff-syeda" },
   "distillationColumn.operation.hydraulics.pressureDropModel:BollesFair": { guide: "theory", dest: "sec:bolles-fair" },
   "distillationColumn.operation.hydraulics.pressureDropModel:Sinnott": { guide: "theory", dest: "ch:hydraulics" },
   "distillationColumn.operation.packing.model:RochaBravoFair":     { guide: "theory", dest: "sec:packing-rbf" },
+  "distillationColumn.operation.packing.effectiveArea:Tsai": { guide: "theory", dest: "sec:packing-tsai" },
+  "distillationColumn.operation.packing.filmCoefficients:Wang": { guide: "theory", dest: "sec:packing-wang-films" },
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
   "distillationColumn.operation.packing.model:Onda":             { guide: "theory", dest: "sec:packing-onda" },
@@ -565,12 +578,23 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "flash.model:gibbsMinimisation":                                 { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
+  "column.operation.efficiency":                       { guide: "theory", dest: "sec:tray-efficiency-mesh" },
+  "column.operation.efficiency.lightKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
+  "column.operation.efficiency.heavyKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
+  "column.operation.hydraulics.passes": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "column.operation.hydraulics.flowPathLength": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "column.operation.hydraulics.activeArea": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "column.operation.hydraulics.sideWeirLength": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "column.operation.hydraulics.centreWeirLength": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
+  "column.operation.hydraulics.trayType:valve": { guide: "theory", dest: "sec:tray-efficiency-twopass" },
   "column.operation.efficiency.model:AIChE":                       { guide: "theory", dest: "sec:eff-aiche" },
   "column.operation.efficiency.model:ChanFair":                    { guide: "theory", dest: "sec:eff-chanfair" },
   "column.operation.efficiency.model:SyedaChuang":                 { guide: "theory", dest: "sec:eff-syeda" },
   "column.operation.hydraulics.pressureDropModel:BollesFair":      { guide: "theory", dest: "sec:bolles-fair" },
   "column.operation.hydraulics.pressureDropModel:Sinnott":         { guide: "theory", dest: "ch:hydraulics" },
   "column.operation.packing.model:RochaBravoFair":                 { guide: "theory", dest: "sec:packing-rbf" },
+  "column.operation.packing.effectiveArea:Tsai": { guide: "theory", dest: "sec:packing-tsai" },
+  "column.operation.packing.filmCoefficients:Wang": { guide: "theory", dest: "sec:packing-wang-films" },
   "column.operation.packing.model:Delft":                          { guide: "theory", dest: "sec:packing-delft" },
   "column.operation.packing.model:BilletSchultes":                 { guide: "theory", dest: "sec:billetSchultes" },
   "column.operation.packing.model:Onda":                         { guide: "theory", dest: "sec:packing-onda" },
@@ -613,6 +637,15 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "hydrocyclone.operation.partition.model:whiten":           { guide: "theory", dest: "sec:partition-whiten" },
   "hydrocyclone.operation.partition.model:rosinRammler":     { guide: "theory", dest: "sec:partition-rr" },
   "hydrocyclone.operation.partition.model:tabulated":        { guide: "theory", dest: "sec:partition-tab" },
+  //  The packed absorber's `energy adiabatic;` (C715 S3b).
+  "packedAbsorber.operation.energy:adiabatic": { guide: "theory", dest: "sec:packedAbsorberEnergy" },
+  //  The packed absorber with a speciated bulk liquid (C715 E0b-1).
+  "packedAbsorber.operation.interface:speciatedBulk": { guide: "theory", dest: "sec:speciatedFilm" },
+  "packedAbsorber.operation.interface:reactiveFilm": { guide: "theory", dest: "sec:reactiveFilmColumn" },
+  //  The packed absorber on a structured packing and the aqueous laws (C715 S4f).
+  "packedAbsorber.operation.packing.effectiveArea:Tsai":     { guide: "theory", dest: "sec:packing-tsai" },
+  "packedAbsorber.operation.packing.filmCoefficients:Wang":  { guide: "theory", dest: "sec:packing-wang-films" },
+  "packedAbsorber.operation.packing.hydraulics:GPDC":        { guide: "theory", dest: "sec:packing-gpdc" },
   //  Solid-liquid separation (DEV.md 4c C361 slice 4): the unit's `model` word
   //  and the washing law of a cake filter.
   "cakeFilter.model:rotaryDrum":            { guide: "theory", dest: "sec:cakeFilter-rotaryDrum" },

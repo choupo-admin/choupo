@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "ThermoPackage.H"
+#include "activityCoefficient/HenryMixedSolventActivity.H"
 #include "PropertyDomainError.H"
 
 // The concrete model families the interface only forward-declares (build
@@ -216,7 +217,7 @@ const electrolyte::SpeciationSolver& ThermoPackage::speciator() const
             aqueous_.activityModel == "Pitzer" ? std::string("pitzerHMW")
                                                : aqueous_.activityModel;
         speciator_ = std::make_unique<electrolyte::SpeciationSolver>(
-            kernelModel);
+            kernelModel, aqueous_.activitySet);
         //  D-R1: a declared `networkScope restricted` travels with the case's
         //  speciation{} block; the parse (and its four refusals) lives in the
         //  solver -- one home, both callers.
@@ -409,6 +410,16 @@ scalar ThermoPackage::reactionEnthalpy(scalar T, const sVector& nApp) const
     //  Refusal 6 of the design: with no bridged component present the engine
     //  is not even asked (exactly 0, no speciation).
     if (!reactive_ || !reactive_->carriesBridgedComponent(nApp)) return 0.0;
+    //  C715 E4-0e: on a set-owned eNRTL the SAME solve returns the excess
+    //  enthalpy of its G* too; the package's liquid H carries both (the S
+    //  side is E4-0g: the entropy reads aqueousReactionHeat alone).
+    const auto q = reactive_->aqueousHeat(T, nApp);
+    return q.reaction + q.excess;
+}
+
+scalar ThermoPackage::aqueousReactionHeat(scalar T, const sVector& nApp) const
+{
+    if (!reactive_ || !reactive_->carriesBridgedComponent(nApp)) return 0.0;
     return reactive_->reactionEnthalpy(T, nApp);
 }
 
@@ -505,13 +516,19 @@ std::string ThermoPackage::reactionHeatsReport() const
     out += "[reaction heats] in the liquid enthalpy and entropy of this"
            " package: H_rx = sum of (reaction progress x dH_r) counted from"
            " the reference forms; the entropy carries H_rx/T\n";
-    out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
-           " included (valid at low molality)\n";
+    if (reactive_->carriesExcessEnthalpy())
+        out += "[reaction heats] the activity coefficients' own enthalpy IS"
+               " included: H^ex = -R T^2 d(nG*/RT)/dT of set "
+             + reactiveConfig()->activitySet + " at the solved true state\n";
+    else
+        out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
+               " included (valid at low molality)\n";
     std::string vol;
     for (std::size_t i = 0; i < n(); ++i)
     {
         const EnthalpyRung rr = enthalpyRung(i);
         if (!rr.wantsNeutralSpecies || rr.neutralSpecies.empty()) continue;
+        if (rr.rung.rfind("set Henry", 0) == 0) continue;   // dHdiss is in its leg
         const std::string datum =
             rr.rung.rfind("molecular liquid", 0) == 0 ? "liquid datum"
           : rr.rung.rfind("ideal-gas", 0) == 0        ? "ideal-gas datum"
@@ -547,6 +564,13 @@ electrolyte::ReactiveVLEResult ThermoPackage::equilibrate(scalar T_K,
 const electrolyte::ReactiveVLEConfig* ThermoPackage::reactiveConfig() const
 { return reactive_ ? &reactive_->config() : nullptr; }
 
+std::optional<electrolyte::VolatileEquilibrium>
+ThermoPackage::volatileEquilibrium(std::size_t appIdx, scalar T_K) const
+{
+    if (!reactive_) return std::nullopt;
+    return reactive_->volatileEquilibrium(appIdx, T_K);
+}
+
 electrolyte::SpeciationResult
 ThermoPackage::speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const
 {
@@ -557,12 +581,13 @@ ThermoPackage::speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const
 }
 
 electrolyte::SpeciationResult
-ThermoPackage::speciateReactivePlain(scalar T_K, const sVector& nApp) const
+ThermoPackage::speciateReactivePlain(scalar T_K, const sVector& nApp,
+    const electrolyte::SpeciationResult* seed) const
 {
     if (!reactive_)
         throw std::runtime_error("ThermoPackage::speciateReactivePlain:"
             " the package declares no reactive chemistry.");
-    return reactive_->speciatePlain(T_K, nApp);
+    return reactive_->speciatePlain(T_K, nApp, seed);
 }
 
 electrolyte::DoseToPHResult
@@ -1140,6 +1165,66 @@ bool ThermoPackage::isHenrySolute(std::size_t i) const
         && HenrysLawRegistry::has(components_[i].name(), solventName_);
 }
 
+const HenryMixedSolventActivity* ThermoPackage::mixedHenry() const
+{
+    return activity_ ? activity_->asHenryMixedSolvent() : nullptr;
+}
+
+bool ThermoPackage::hasMixedHenryGroup() const { return mixedHenry() != nullptr; }
+
+bool ThermoPackage::isMixedHenrySolute(std::size_t i) const
+{
+    const HenryMixedSolventActivity* hm = mixedHenry();
+    return hm && hm->isSolute(i);
+}
+
+const std::vector<std::string>& ThermoPackage::henrySolvents() const
+{
+    static const std::vector<std::string> none;
+    const HenryMixedSolventActivity* hm = mixedHenry();
+    return hm ? hm->solventNames() : none;
+}
+
+const std::string& ThermoPackage::henryMixedLiquidSolvent(const sVector& x) const
+{
+    const HenryMixedSolventActivity* hm = mixedHenry();
+    if (!hm)
+        throw std::runtime_error("ThermoPackage::henryMixedLiquidSolvent: the"
+            " package declares no mixed-solvent Henry group");
+    return components_[hm->dominantSolvent(x)].name();
+}
+
+void ThermoPackage::refuseMixedHenryGroup(const std::string& who,
+                                          const std::string& why) const
+{
+    const HenryMixedSolventActivity* hm = mixedHenry();
+    if (!hm) return;
+    std::string su;
+    for (const auto& s : hm->soluteNames()) su += (su.empty() ? "" : ", ") + s;
+    throw std::runtime_error(who + ": the package declares a mixed-solvent"
+        " Henry group (solutes " + su + " over the solvents "
+        + hm->solventList() + "); " + why);
+}
+
+scalar ThermoPackage::mixedHenryLegEnthalpy(std::size_t i, scalar T) const
+{
+    const HenrysLaw& hl = mixedHenry()->record(i, 0);      // r
+    return components_[i].h_pure_ig(T) + hl.dissolutionEnthalpy(T);
+}
+
+scalar ThermoPackage::mixedHenryLegEntropy(std::size_t i, scalar T) const
+{
+    const HenrysLaw& hl = mixedHenry()->record(i, 0);      // r
+    return components_[i].s_pure_ig(T) + hl.dissolutionEnthalpy(T) / T
+         - constant::R * (hl.lnH(T) - std::log(constant::Pref));
+}
+
+scalar ThermoPackage::mixedHenryHeat(scalar T, const sVector& x) const
+{
+    const HenryMixedSolventActivity* hm = mixedHenry();
+    return hm ? hm->hHenry(T, x) : 0.0;
+}
+
 void ThermoPackage::henryRungGuard(std::size_t i) const
 {
     if (activity_ && !dynamic_cast<const IdealSolution*>(activity_.get()))
@@ -1156,6 +1241,16 @@ scalar ThermoPackage::henryLegEnthalpy(std::size_t i, scalar T) const
     henryRungGuard(i);
     const auto& hl = HenrysLawRegistry::byPair(components_[i].name(), solventName_);
     return components_[i].h_pure_ig(T) + hl.dissolutionEnthalpy(T);
+}
+
+const electrolyte::GasEntry* ThermoPackage::setHenryEntry(std::size_t i) const
+{
+    if (!reactive_ || i >= n() || !reactive_->carriesExcessEnthalpy()) return nullptr;
+    for (const auto& g : reactive_->speciation().gases())
+        if (g.gas == components_[i].name() && g.fromComponent.empty()
+            && g.kt.hasAnalytic && g.source.rfind("set ", 0) == 0)
+            return &g;
+    return nullptr;
 }
 
 scalar ThermoPackage::henryLegEntropy(std::size_t i, scalar T) const
@@ -1295,6 +1390,10 @@ scalar ThermoPackage::pureLiquidReference(std::size_t i, scalar T,
 scalar ThermoPackage::liquidReferenceFugacity(std::size_t i, scalar T,
                                               scalar P) const
 {
+    //  C729 S2: a mixed-group Henry solute is referenced to infinite dilution
+    //  in the group's first solvent, f_ref = H_i,r(T); gamma_i carries the rest.
+    if (const HenryMixedSolventActivity* hm = mixedHenry(); hm && hm->isSolute(i))
+        return hm->referenceFugacity(i, T);
     const scalar ref = PsatLiquidReference(i, T);
     return phiSatActive() ? ref * refFactor(i, T, P) : ref;
 }
@@ -1351,6 +1450,13 @@ bool ThermoPackage::vapourFugacityDependsOnComposition() const
 scalar ThermoPackage::K(std::size_t i, scalar T, scalar P,
                         const sVector& x, const sVector& y) const
 {
+    if (isMixedHenrySolute(i))                           // C729 S2: K = gamma H_r / (phi P)
+    {
+        const sVector gm = activity_->gamma(T, x);
+        const sVector ph = eos_->phi(T, P, y);
+        return gm[i] * mixedHenry()->referenceFugacity(i, T)
+             / (ph[i] * std::exp(vapourAssociationLnPhi(T, P, y)[i]) * P);
+    }
     if (components_[i].isGasOnly()) return kNoLiquidK;   // C458: non-condensable
     if (absentNoLiquidModel(i, x, y)) return kNoLiquidK;
     auto gam = activity_->gamma(T, x);
@@ -1436,8 +1542,18 @@ sVector ThermoPackage::KvecAtGamma(scalar T, scalar P,
 {
     auto phi = eos_     ->phi  (T, P, y);
     sVector K(n());
+    const HenryMixedSolventActivity* mixedHenryGroup = mixedHenry();
     for (std::size_t i = 0; i < n(); ++i)
     {
+        //  C729 S2: a solute of the liquid's mixed-solvent Henry group,
+        //  K = gamma_i H_i,r(T) / (phi_i P) with gamma_i = H_i,mix/H_i,r from
+        //  the decorator (the product, never exp(ln H_mix): it is the form
+        //  the fixed-gamma callers and the named liquid phases use too).
+        if (mixedHenryGroup && mixedHenryGroup->isSolute(i))
+        {
+            K[i] = gam[i] * mixedHenryGroup->referenceFugacity(i, T) / (phi[i] * P);
+            continue;
+        }
         // Nonvolatile solutes (NaCl, glucose,...) never enter the
         // vapour: K = 0 identically.  A GAS-ONLY species (OH, H, O; C458)
         // never enters the liquid: the non-condensable cap.
@@ -1503,7 +1619,7 @@ sVector ThermoPackage::KvecAtGamma(scalar T, scalar P,
         {
             if (K[i] == 0.0) continue;
             K[i] /= std::exp(lp[i]);
-            if (i == a && !isHenrySolute(i))
+            if (i == a && !isHenrySolute(i) && !isMixedHenrySolute(i))
             {
                 const scalar ps = Psat(i, T);
                 if (ps > 0.0) K[i] *= PsatLiquidReference(i, T) / ps;
@@ -1721,6 +1837,12 @@ sVector ThermoPackage::Kvec_Raoult(scalar T, scalar P, const sVector* z) const
     sVector K(n());
     for (std::size_t i = 0; i < n(); ++i)
     {
+        //  C729 S2: a mixed-group Henry solute seeds at H_i,r(T)/P.
+        if (isMixedHenrySolute(i))
+        {
+            K[i] = mixedHenry()->referenceFugacity(i, T) / P;
+            continue;
+        }
         if (z && absentNoLiquidModel(i, *z, *z)) { K[i] = kNoLiquidK; continue; }
         const std::string& role = components_[i].role();
         if (components_[i].isNonvolatile()) { K[i] = 0.0; continue; }
@@ -2334,6 +2456,11 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
     // pair is genuinely refit.
     if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())
         h += activity_->excessEnthalpy(T, x);
+    //  C729 S3: the measured heat of moving each mixed-group solute from the
+    //  reference solvent to the mixed solvent (the records' dissolution
+    //  enthalpies; sec:henry-mixed).  OUTSIDE the calorimetric gate: it is
+    //  data, not an unfitted h^E.  Exactly 0 without a group.
+    if (hasMixedHenryGroup()) h += mixedHenryHeat(T, x);
     //  C631 S3b-2: the heat of the aqueous reactions, the solved speciation
     //  measured from each component's reference form (sec:reactive-reaction-
     //  heat).  Exactly 0, and no speciation, off the reactive package and for
@@ -2399,7 +2526,21 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
     //  infinite dilution in the solvent, h_ig + dHdiss (the heat of solution
     //  the K-value's own H(T) carries).  Before the ion and liquid-Cp rungs: a
     //  Henry solute with a liquid Cp (NH3, acetone, CO2) must take this one.
+    //  C729 S3: a mixed-group solute's leg is the one at infinite dilution
+    //  in the reference solvent r (composition-free, so the CSTR datum and
+    //  reactionHeat read a defined state); the solvent change is hHenry, a
+    //  mixture term of H_liquid_formation.  Before the C707 guard, whose
+    //  sentence is not true of it.
+    if (isMixedHenrySolute(i)) return mixedHenryLegEnthalpy(i, T);
     if (isHenrySolute(i)) return henryLegEnthalpy(i, T);
+    //  SET HENRY rung (C715 E4-0e): a gas the package's eNRTL set dissolves
+    //  is priced as its dissolved species at infinite dilution, from the
+    //  set's own ln H(T) (the K the speciation solves with), never from a
+    //  hypothetical pure-liquid datum.  Its reference form (CO2aq) is the
+    //  same dissolved species, so the reaction heat counts on from here.
+    if (const auto* g = setHenryEntry(i))
+        return c.h_pure_ig(T)
+             + electrolyte::SpeciationSolver::dH_T(false, 0.0, g->kt, T);
     //  ION-DERIVED rung (C631 S3a): a strong electrolyte on the reactive
     //  package is the sum of its bridge species at infinite dilution.  It
     //  comes BEFORE a component liquid Cp on purpose: a nonvolatile's
@@ -2528,11 +2669,28 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
         }
         return r;
     }
+    if (isMixedHenrySolute(i))                 // C729 S2
+    {
+        r.rung = "mixed-solvent Henry group over " + mixedHenry()->solventList()
+               + ": infinite dilution in " + mixedHenry()->solventNames().front()
+               + " (the reference solvent), h_ig + dHdiss (Henry/" + c.name() + "-"
+               + mixedHenry()->solventNames().front() + ".dat); the solvent change"
+                 " is the mixture's hHenry";
+        r.referenceForm = "itself, the ideal gas at the same T (dHdiss from the record's H(T))";
+        return r;
+    }
     if (isHenrySolute(i))
     {
         r.rung = "Henry infinite dilution in " + solventName_ + ", h_ig + dHdiss (Henry/"
                + c.name() + "-" + solventName_ + ".dat)";
         r.referenceForm = "itself, the ideal gas at the same T (dHdiss from the record's H(T))";
+        return r;
+    }
+    if (const auto* g = setHenryEntry(i))
+    {
+        r.rung = "set Henry infinite dilution as " + g->species
+               + ", h_ig + dHdiss (dHdiss = R T^2 dlnK/dT of " + g->source + ")";
+        r.referenceForm = neutral();
         return r;
     }
     if (onIonDerivedLeg(i))
@@ -2834,7 +2992,9 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                 " carries no entropy of solution, so its liquid entropy is not"
                 " defined on this surface.");
         }
-        if (isHenrySolute(i))                              // C707 S1, FIRST arm
+        if (isMixedHenrySolute(i))                         // C729 S3: r-leg
+            s += x[i] * mixedHenryLegEntropy(i, T);
+        else if (isHenrySolute(i))                         // C707 S1, FIRST arm
             s += x[i] * henryLegEntropy(i, T);
         else if (c.hasCpLiquid())
             s += x[i] * c.s_formation(T, "liquid");
@@ -2874,11 +3034,14 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                         ? activity_->excessEnthalpy(T, x) : 0.0;
         s += hE / T - constant::R * gE_RT;
     }
+    //  C729 S3: the partner of hHenry in H_liquid_formation (a MEASURED heat,
+    //  outside the calorimetric gate); exactly 0 without a group.
+    if (hasMixedHenryGroup()) s += mixedHenryHeat(T, x) / T;
     //  C631 S3b-2: the exact partner of the reaction term of
     //  H_liquid_formation.  At equilibrium sum nu mu = 0 for every reaction,
     //  so G is that of the reference forms and S = (H - G)/T gains H_rx/T.
     //  The mixing term above still uses the APPARENT mole fractions (C612).
-    s += reactionEnthalpy(T, x) / T;
+    s += aqueousReactionHeat(T, x) / T;
     return s;
 }
 
@@ -4261,6 +4424,15 @@ void ThermoPackage::traceSelf() const
                  m->densityFormulation(), "state-dependent", "pure-fluid kernel"));
     }
     //  Each Henry pair the package uses.
+    if (const HenryMixedSolventActivity* hm = mixedHenry())
+        for (std::size_t i = 0; i < n(); ++i)
+            for (std::size_t j = 0; hm->isSolute(i) && j < hm->solventNames().size(); ++j)
+            {
+                const auto& hl = hm->record(i, j);
+                std::cerr << "[pair-call] #" << (tag.empty() ? std::string("?") : tag) << " "
+                          << henryLine(components_[i].name(), hm->solventNames()[j],
+                                       hl.H_ref(), hl.T_ref(), hl.dHdiss()) << "\n";
+            }
     for (std::size_t i = 0; i < n(); ++i)
         if (isHenrySolute(i) && HenrysLawRegistry::has(components_[i].name(), solventName_))
         {
@@ -4909,6 +5081,7 @@ ThermoPackage::liquidPressureLegAt(std::size_t i, scalar T, scalar P, bool metas
         std::lock_guard<std::recursive_mutex> lock(legLock_);
         pressureLegExpensive_[i] = "\x01never";
     };
+    if (isMixedHenrySolute(i)) { never(); return leg; }   // C729 S2: no pure-liquid leg
     if (!hasSaturationCurve(i) || isHenrySolute(i)) { never(); return leg; }
     const Component& c = components_[i];
     if (c.Tc() > 0.0 && T >= c.Tc()) return leg;           // no saturation line at T

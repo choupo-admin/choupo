@@ -2146,7 +2146,13 @@ auto_generate_raw() {
     local block kpis_sec streams_sec opres_sec valid_sec closure_sec util_sec
     block=$(printf '%s\n' "$out" | sed -n '/result-begin/,/result-end/p')
     [ -z "$block" ] && return 1
-    streams_sec=$(printf '%s\n' "$block" | sed -n '/"streams": {/,/^  },\?$/p')
+    #  The TOP-LEVEL stream table only (two-space indent).  Unanchored, the
+    #  range re-opened on every column's `columnParts.<unit>.streams` and
+    #  pinned its internal streams (overhead, condensate, reflux, boilup,
+    #  sumpLiquid) under BARE names: two columns, or a plant stream named
+    #  `condensate`, gave one name two rows and the checker read the first
+    #  (C723 A6, aniline01_gas_phase: a fresh record failed its own check).
+    streams_sec=$(printf '%s\n' "$block" | sed -n '/^  "streams": {/,/^  },\?$/p')
     kpis_sec=$(printf '%s\n'    "$block" | sed -n '/"kpis": {/,/^  },\?$/p')
     opres_sec=$(printf '%s\n'   "$block" | sed -n '/"operationResults": \[/,/^  \],\?$/p')
     valid_sec=$(printf '%s\n'   "$block" | sed -n '/"validation": \[/,/^  \],\?$/p')
@@ -8192,6 +8198,36 @@ PYEOF
     fi
     rm -f /tmp/hstat.$$
 
+    # C729 S1: the mixed-solvent Henry kernel is the derivative of ONE Gibbs
+    # function.  Catches a wrong sign of g^E in ln H_mix and a missing
+    # Gibbs-Duhem partner term in the solvents' gamma; neither moves a closure.
+    if gate_exec "$ROOT/bin/curate/check_henry_mixture.py" > /tmp/hmix.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_henry_mixture" "$(tail -1 /tmp/hmix.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (the mixed-solvent Henry kernel left its Gibbs function)\n" \
+            "check_henry_mixture"
+        cat /tmp/hmix.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/hmix.$$
+
+    # C729 S2: a package built from the `solutes` group grammar serves the
+    # mixed-solvent Henry rule (K of the solute, the solvents' partner term,
+    # the named liquid phases) and every consumer that cannot serve it refuses
+    # by name.  Catches a solute K formed from a Psat, a dropped partner term
+    # on the K path and a caloric leg priced on a rung that is not its own.
+    if gate_exec "$ROOT/bin/curate/check_henry_mixed_package.py" > /tmp/hmpk.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_henry_mixed_package" "$(tail -1 /tmp/hmpk.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (a package does not serve or refuse the mixed-solvent Henry group as stated)\n" \
+            "check_henry_mixed_package"
+        cat /tmp/hmpk.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/hmpk.$$
+
     if gate_exec "$ROOT/bin/curate/check_kremser_inventory.py" > /tmp/kri.$$ 2>&1; then
         printf "PASS  %-40s  (%s)\n" "check_kremser_inventory" \
             "$(gate_claim check_kremser_inventory /tmp/kri.$$)"
@@ -8469,6 +8505,27 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/henryrec.$$
+
+    # henry-srebniak gate (C729 S4).  The H2-aniline and H2-nitrobenzene records re-evaluated from Eq. 4/5 of Srebniak et al. (2017), typed again, at 5 temperatures: a dropped sign or a unit slip fails.
+    if gate_exec "$ROOT/bin/curate/check_henry_srebniak.py" > /tmp/henrysreb.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "henry-srebniak-gate" "$(head -1 /tmp/henrysreb.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_henry_srebniak.py)\n" "henry-srebniak-gate"
+        cat /tmp/henrysreb.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/henrysreb.$$
+    # set-records gate (C715 E4-0b).  Every record of an eNRTL parameter SET directory carries its convention, its page and its table; a copy with the convention removed must fail.
+    if gate_exec "$ROOT/bin/curate/check_set_records.py" > /tmp/setrec.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "set-records-gate" "$(head -1 /tmp/setrec.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_set_records.py)\n" "set-records-gate"
+        cat /tmp/setrec.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/setrec.$$
 
     # species-records gate (2026-11-12, DEV.md 4c C320).  The aqueous-species records made from the NBS tables (Wagman 1982) and CODATA (Cox 1989) reproduce byte for byte from species.tsv; the two readings agree, the NBS row obeys the Gibbs identity, charge and elements balance, MW is the sum of the engine's atomic weights.
     if gate_exec "$ROOT/bin/curate/check_species_records.py" > /tmp/speciesrec.$$ 2>&1; then
@@ -9673,7 +9730,11 @@ for case_dir in "$1"; do
         if [ "$rrc" -eq 0 ]; then
             printf "FAIL  %-40s  (expected a refusal but the run converged, exit 0)\n" "$name_short"
             fail=$((fail+1))
-        elif [ -z "$want" ] || ! printf '%s' "$rout" | grep -qF -- "$want"; then
+        #  A here-string, not `printf | grep -q`: under `set -o pipefail` grep -q
+        #  exits at the first match and a refusal log over the 64 KB pipe buffer
+        #  (packedAbsorber94: 65 KB) gave printf SIGPIPE, so the pipeline failed
+        #  at random under load and the case read "output lacks" (2026-12-15).
+        elif [ -z "$want" ] || ! grep -qF -- "$want" <<< "$rout"; then
             printf "FAIL  %-40s  (refused with exit %s but the output lacks: %s)\n" "$name_short" "$rrc" "${want:-<empty marker>}"
             fail=$((fail+1))
         else

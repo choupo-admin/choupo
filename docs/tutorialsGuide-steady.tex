@@ -358,6 +358,147 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber02\_NH3\_air\_water\_adiabatic}{tutorials/steady/absorption/packedAbsorber02\_NH3\_air\_water\_adiabatic}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, NH3 from air into water: two films, ADIABATIC, Billet-Schultes packing (C715 S3b)}
+\tutreadme{A 0.6 m diameter, 4 m bed of 50 mm metal Pall rings. 40 kmol/h of gas (5 mol \% NH3, 2.25 mol \% water vapour, balance N2) enters the bottom at 298.15 K and 1.3 bar; 120 kmol/h of water enters the top at 298.15 K (L/V = 3). energy adiabatic; makes the bed solve its own energy: three temperatures per cell (gas, liquid, interface), the solvent crossing the gas film, and the film heat conductances from the heat/mass analogy on the packing record. packedAbsorber01 is the isothermal twin of this case (CO2); this one shows the bed's temperature profile and the heat of absorption that the isothermal unit only prices as a duty.}
+\tutreadme{1. The liquid has no interior bulge here. With 120 kmol/h of water the liquid is a large heat sink: its temperature rises monotonically towards the gas inlet and its maximum is the outlet. The GAS temperature does pass through a maximum inside the bed (303.38 K at 3.4 m) and cools again against the cold liquid; the position is printed with the profile. 2. The heat of absorption is a result. It is not a source term anywhere: it is W (Hbar\textasciicircum{}V - Hbar\textasciicircum{}L) at the interface on the package's own liquid surface. The per-mole value it returns, 33700 J/mol, equals the staged absorber's dHdiss298\_NH3 on the same package: one reference, one count. 3. The closure. The four end streams close the first law to 1.9e-16 relative.}
+\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). In-sample: no measured packed-absorber anchor. $\ast$ Henry constant and heat of solution of NH3 in water: the catalogue's pair and its caloric rung. $\ast$ Gas diffusivity: Fuller with the NH3 diffusion volume 20.7, Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Table 11-1 (p. 11.11), read on the page image; carried by the case's overlay constant/components/NH3.dat because the frozen catalogue record has none. (An earlier draft used 14.9 from memory: wrong; the recovery moved from 99.982 \% to 99.970 \%, N\_OG 11.32 $\to$ 10.64.) $\ast$ Liquid diffusivity of NH3 in water: the engine's Wilke-Chang route is REFUSED for NH3 (a Henry solute has no pure-liquid density at its normal boiling point in this package), so the case declares a measured datum: Treybal, Mass-Transfer Operations, 3rd ed., Table 2.4, NH3 in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s (read on the page image). It is a finite- concentration value used for the dilute limit (the liquid here stays below 0.8 kmol/m3). An earlier draft had 1.64e-9 at 285 K "from Treybal": that number is not in the table. $\ast$ Film heat coefficients: the heat/mass analogy, not a measured quantity. This case is NOT a validation.}
+\tutreadme{$\ast$ Refused with energy adiabatic;: limit dilute;, a non-ideal activity model, no film heat-conductivity models in the package, no carrier gas. $\ast$ No reaction, no enhancement factor; no measured temperature profile to compare with. $\ast$ The liquid's properties are the solvent's; the solvent and carrier do not otherwise transfer.}
+\tutreadme{Refusal cases beside it: packedAbsorber90-93 (the isothermal refusals).}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.0111111111111}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.010563972108}
+\goldrow{stream}{gasOut}{T}{298.18923065}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.0338804723364}
+\goldrow{stream}{liquidOut}{T}{305.381486376}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.010563972108}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338804723364}
+\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.375967343447}
+\goldrow{kpi}{scrubber}{L\_in}{0.0333333333333}
+\goldrow{kpi}{scrubber}{L\_over\_V}{3}
+\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.6392219157}
+\goldmore{46}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber03\_CO2\_water\_mellapak250Y}{tutorials/steady/absorption/packedAbsorber03\_CO2\_water\_mellapak250Y}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into water: two films, isothermal, Mellapak 250Y, Tsai area, Wang films (C715 S4f)}
+\tutreadme{The tower of packedAbsorber01 (36 kmol/h of 10 mol \% CO2 in N2 at 298.15 K and 30 bar, 2160 kmol/h of water at the top) on a 1.0 m diameter, 4 m bed of Mellapak 250Y, with the effective area of Tsai et al. (2011) (effectiveArea Tsai;) and the film coefficients of Wang (2015) (filmCoefficients Wang;). Hydraulics (pressure drop, holdup, flooding) are Rocha-Bravo-Fair's; the bed is solved in space (two films, box scheme, 40 cells), isothermal.}
+\tutreadme{The contrast run is this case with the two law lines deleted (the record's sheet-metal F\_SE 0.350 then sets the area). It is a hand run, not a shipped case; the unit's other numbers are the same function of the same state. N\_OG x H\_OG = 4 m in both.}
+\tutreadme{$\ast$ On measured WATER data the two sets of laws are not equal. Against Wang (2015, Appendix D, CO2 into NaOH and the water tables of Mellapak 250Y): Rocha-Bravo-Fair's k\_L is about 2.6 times the measured value and its effective area is about 75 \% off; Tsai's area is within 6-7 \% and Wang's films are 2-19 \% off IN-SAMPLE (her own data). On the independent Valenz et al. (2011) k\_L a for Mellapak 250Y, Tsai x Wang has an AAD of 25 \%: -55 \% at 2.5 m3/(m2 h) rising to +3 \% at 100 m3/(m2 h). (Props cases packingAnchor01, packingAnchor02, packingAnchor03; Theory Guide sec:packing-tsai, sec:packing-wang, sec:packing-wang-films.) $\ast$ So the Tsai + Wang recovery is the better-founded of the two numbers for water, with that spread and no better: the case is NOT a validation of this column. The Henry constant and the diffusivity of CO2 are those of packedAbsorber01. $\ast$ Out of the laws' sample here: Tsai's area is fitted to 2.5-75 m3/(m2 h) of liquid (this bed: 49.7) and Wang's k\_G to gas velocities of 0.6-2.3 m/s; at 30 bar and this gas rate the superficial velocity is 0.01 m/s. CO2 in water is liquid-film controlled, so k\_G moves the answer little, but the extrapolation is real. $\ast$ Gas pressure drop is a Rocha-Bravo-Fair value at a gas load far below its data: read it as "negligible", not as 1.1 Pa. $\ast$ filmCoefficients Wang; also works under model BilletSchultes; on the Raschig Super-Ring records \#0.3 and \#0.5 (Wang's mixing-point densities of Table 5.3 are in the records); Billet-Schultes' area and hydraulics stay. Other combinations (Tsai under Billet-Schultes, Wang under Delft or Onda, a random record without the densities) are refused by name.}
+\tutreadme{$\ast$ Mellapak-250Y record: Tsai et al., AIChE J. 57 (2011) 1173-1184, Table 2 (geometry); Rocha et al., Ind. Eng. Chem. Res. 35 (1996) 1660, Table 1 (void fraction, F\_SE). $\ast$ Tsai area: Eq. 21 of the same paper. Wang films: C. Wang, PhD dissertation, UT Austin (2015), Eqs 5-16, 5-17. Valenz et al., Ind. Eng. Chem. Res. 50 (2011) 12134. $\ast$ D of CO2 in water: Versteeg and van Swaaij (1988), as packedAbsorber01. Henry constant: the catalogue's pair (Sander 2015). Surface tension: water's record law.}
+\tutreadme{Isothermal; dilute; no reaction in the film; the liquid's properties are the solvent's. See packedAbsorber01 and the Theory Guide sec:packedAbsorber.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.00906406432959}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.6}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.60093593567}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00906406432959}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.60093593567}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.508039529602}
+\goldrow{kpi}{scrubber}{L\_in}{0.6}
+\goldrow{kpi}{scrubber}{L\_over\_V}{60}
+\goldrow{kpi}{scrubber}{N\_OG\_CO2}{7.87340308566}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber04\_NH3\_water\_speciated}{tutorials/steady/absorption/packedAbsorber04\_NH3\_water\_speciated}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, NH3 from N2 into water: two films, isothermal, speciated bulk (Davies), Billet-Schultes packing (C715 E0b-1)}
+\tutreadme{The tower of packedAbsorber02 (0.6 m diameter, 4 m of 50 mm metal Pall rings, 40 kmol/h of gas with 5 mol \% NH3 in N2, 120 kmol/h of water, 1.3 bar, 298.15 K) run isothermal with interface speciatedBulk; solutes ( NH3 );. In every cell the bulk liquid is speciated on the package's reactive network (NH3 + H2O = NH4+ + OH-, Davies activity, pH solved) and the physical liquid film carries the FREE ammonia: p$\ast$ = 101325 a / K, with the film resistance H\_c / (k\_L rho\_w) (Theory Guide sec:speciatedFilm).}
+\tutreadme{The twin is the same bed on the molecular Henry interface (the packedAbsorber02 package with its adiabatic line removed); it is a hand run in scratch, not a shipped case.}
+\tutreadme{Free NH3 fraction of the dissolved ammonia: 0.375 in the top cell (clean water, the base takes up the ammonia) to 0.995 in the bottom cell. Maximum ionic strength 4.10e-3 mol/kg (far inside the Davies window, I < 0.5). Element closure of every cell's speciation: N 4.2e-15, H 1.4e-10, charge 1.2e-15 (the unit refuses above 1e-8). 420 speciations (one per cell per outer pass), 0.20 s.}
+\tutreadme{$\ast$ The ionisation holds ammonia in the liquid as NH4+, so the free-species activity at the top is lower and the driving force at the dilute end is larger: the gas leaves with about 1.6 times less NH3 than the molecular run, and N\_OG is 1.5 \% larger (10.99 against 10.83). At the bottom the liquid is nearly all molecular (0.995) and both laws agree. $\ast$ The liquid film is PHYSICAL (enhancement E = 1) on the free species. For a liquid that reacts in the film E >= 1, so the speciated recovery is a LOWER BOUND; the run says so. NH3 + H2O is a fast, reversible, buffered reaction, but no film-reaction (Hatta) model is in this slice. $\ast$ Isothermal only: no heat of reaction, no enthalpy of speciation (the adiabatic speciated bed is the next slice). $\ast$ Sources: the dissociation constant and the NH3 Henry K(T) are the package's own records; Davies is the activity model; Billet-Schultes constants for the Pall ring are in-sample. Not a validation: no measured profile of a packed ammonia absorber is in the repository; the check is the element and charge closure of every speciation and the limit that the two interfaces agree where the liquid is molecular.}
+\tutreadme{Identity held by bin/curate/check\_packed\_section.py (arm 8): on a loaded liquid (free fraction 0.992) the speciated and the molecular interface agree in N\_OG to 1.5 \% (10.909 against 10.746); a mol/kmol slip in the liquid-film coefficient (corrected 2026-12-15) put them 20 \% apart.}
+\tutreadme{Refusal beside it: packedAbsorber94\_refusal\_davies\_ionic\_strength.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.0111111111111}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.0105556213735}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.0338888230709}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.0105556213735}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338888230709}
+\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.363894377868}
+\goldrow{kpi}{scrubber}{I\_bulk\_max\_mol\_kg}{0.00409719510199}
+\goldrow{kpi}{scrubber}{L\_in}{0.0333333333333}
+\goldrow{kpi}{scrubber}{L\_over\_V}{3}
+\goldmore{41}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber05\_CO2\_NaOH\_reactive}{tutorials/steady/absorption/packedAbsorber05\_CO2\_NaOH\_reactive}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, CO2 from N2 into 0.5 M aqueous NaOH: speciated bulk (pitzerHMW) and the electrolyte reactive film, isothermal (C715 E1b)}
+\tutreadme{A small scrubber (0.3 m diameter, 3 m of 25 mm metal Pall rings, Billet-Schultes, 40 cells) takes CO2 out of 10 kmol/h of N2 with 1 mol \% CO2 at 1 atm, with 0.5 kg/s of 0.5 mol/kg aqueous NaOH (1 \% carbonate impurity), ISOTHERMAL at 298.15 K, with interface reactiveFilm; solutes ( CO2 );. Each cell's bulk liquid is speciated at full equilibrium on Pitzer (HMW), pH solved; the liquid film between the gas and that bulk is the electrolyte film with CO2aq + OH- $\to$ HCO3- kinetic (k\_f of Pohorecki and Moniuk 1988, eq 33-34, declared in the case), and both phases take W = A\_k J0 (apparent flows; Theory Guide sec:reactiveFilmColumn).}
+\tutreadme{The E = 1 column is the same bed on interface speciatedBulk; (physical film on the free CO2aq), a hand run in scratch on the corrected liquid-film coefficient of that interface (kmol/(m2 s), fixed 2026-12-15); it is not a shipped case.}
+\tutreadme{Per cell: E 11.52 to 12.20, Ha 11.59 to 12.24 (pseudo-first order, E close to Ha), Da\_b at least 1.19e4, bulk pH 13.48 to 13.53. Element closure of every cell: bulk speciation 6.0e-15 (C, Na), H 1.9e-12; apparent flows of the cell 1.7e-16; max 1.5e-10. Cost: 360 film solves (2 cold), bed solves on M/2 and M 3.4 s wall.}
+\tutreadme{$\ast$ The hydroxide reacts with CO2 inside the film and multiplies the liquid-side transfer about twelvefold; the liquid film still controls, so the recovery is far below the gas-film limit. $\ast$ Not a validation. Not yet held to Tontiwachwuthikul, Meisen and Lim (1992) or to Pohorecki and Moniuk (1988) Table 5: slice E2 does that, with the kinetics record. The b of HCO3- is not in Pohorecki's Table 6 and is stated 0 in the case (an assumption). Billet-Schultes constants are in-sample. $\ast$ Isothermal: no heat of absorption or reaction.}
+\tutreadme{Refusal beside it: packedAbsorber95\_refusal\_reactive\_film\_slow\_regime (Ha < 3 and Da\_b < 10).}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.00277777777778}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.00276533253987}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.0280080555556}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.0280205007935}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{11873.0941297}
+\goldrow{kpi}{scrubber}{E\_max}{12.1958049378}
+\goldrow{kpi}{scrubber}{E\_min}{11.5174569415}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253987}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007935}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683277575}
+\goldmore{51}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -420,6 +561,38 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{The bed diameter is 0.12 m instead of 0.6 m, so the gas velocity floods the packing. The unit refuses; a flooded bed has no pressure drop to report. Everything else is packedAbsorber01\_CO2\_N2\_water\_isothermal.}
 \tutreadme{The run exits 2 and prints a sentence containing: "the packed bed FLOODS". No number is produced.}
 \tutreadme{The unit's bounds are enforced by name, not by a silent default: it is isothermal, dilute, without reaction, and takes the solvent's properties for the liquid; outside that it says so.}
+
+\clearpage
+\tutentry{packedAbsorber94\_refusal\_davies\_ionic\_strength}{tutorials/steady/absorption/packedAbsorber94\_refusal\_davies\_ionic\_strength}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber, NH3 from N2 into water: two films, isothermal, speciated bulk (Davies), Billet-Schultes packing (C715 E0b-1)}
+\tutreadme{The wash water of packedAbsorber04\_NH3\_water\_speciated is replaced by 1.1 mol/kg hydrochloric acid (HCl, a declared component of the package, not a volatile). The first cell's bulk liquid then has an ionic strength of about 0.93 mol/kg, beyond the Davies trust range (about 0.5 mol/kg, the activity model's own declared domain). The free-species activity the film needs would be an extrapolation, so the unit refuses.}
+\tutreadme{The run exits 2 and prints a sentence containing "interface speciatedBulk; refused at cell" and "lies beyond the activity model's declared domain", with the cell and the ionic strength. No number is produced.}
+\tutreadme{The check I < 0.5 is made in EVERY cell, on the solver's own activityBeyondDomain flag (the model's declared domain, never a number typed in the unit); a concentrated case is directed to ionic pitzerHMW.}
+
+\clearpage
+\tutentry{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime}{tutorials/steady/absorption/packedAbsorber95\_refusal\_reactive\_film\_slow\_regime}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Refusal: the reactive film in the slow regime (Ha < 3 and Da\_b < 10), C715 E1b}
+\tutreadme{The scrubber of packedAbsorber05\_CO2\_NaOH\_reactive (0.3 m, 3 m of 25 mm metal Pall rings, interface reactiveFilm;) fed with a liquor of 1e-4 mol/kg NaOH and a gas of 0.01 mol \% CO2 in N2. The pseudo-first-order constant k' = k\_f c\_OH is then about 1 s\textasciicircum{}-1: the reaction does not complete inside the film (Ha = sqrt(k' D)/k\_L about 0.15) and the liquid holdup cannot keep the bulk at equilibrium either (Da\_b = k' h\_L/(k\_L a\_e) about 2).}
+\tutreadme{The run exits 2 and prints, at the first cell, "interface reactiveFilm; refused at cell 1 of 20" with "Ha = 0.1549 < 3 AND Da\_b = k' h\_L / (k\_L a\_e) = 2.112 < 10". No number is produced.}
+\tutreadme{The column's bulk is at FULL chemical equilibrium and only the film holds CO2aq + OH- $\to$ HCO3- kinetic (Theory Guide sec:reactiveFilmColumn). In the slow regime unreacted CO2aq would accumulate in the holdup, which this unit does not represent, so the hypothesis is checked in EVERY cell and refused with both numbers. The bound 10 on Da\_b is a declared modelling bound, printed with its reason.}
 
 \clearpage
 \tutentry{stripper01\_NH3\_water}{tutorials/steady/absorption/stripper01\_NH3\_water}
@@ -1134,6 +1307,49 @@ separator and dewatering column of the aniline plant (C723 slice A4). See README
 \goldrow{stream}{boilup}{F}{0.0220089101223}
 \goldrow{stream}{boilup}{T}{455.215739595}
 \goldmore{106}
+\end{tutgolden}
+
+\clearpage
+\tutentry{anilineDewatering02\_henryGroupInert}{tutorials/steady/distillation/anilineDewatering02\_henryGroupInert}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny flash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (preheat01) at (2.9,-0.0) {\textbf{preheat01}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dewater) at (5.8,-0.0) {\textbf{dewater}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (decanter01) -- (preheat01) node[midway, above, font=\tiny] {organic};
+  \draw[->] (preheat01) -- (dewater) node[midway, above, font=\tiny] {organicHot};
+  \draw[->] ($(decanter01.east)+(0,0.00)$) -- ($(decanter01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wasteWater};
+  \draw[->] ($(dewater.east)+(0,-0.17)$) -- ($(dewater.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {columnAqueous};
+  \draw[->] ($(dewater.east)+(0,0.17)$) -- ($(dewater.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {anilineDry};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aniline plant, separator and dewatering column: LL split at 40 C, feed preheated to 379 K, a 12-stage full-MESH stripper with an overhead decanter on the aniline-water heteroazeotrope; dry aniline at 486 ppm water. See README.}
+\begin{tutnarrative}
+anilineDewatering01\_decanter -- separator and dewatering column of the aniline plant (C723 slice A4). See README.md.
+
+\end{tutnarrative}
+\tutreadme{Item C732. The flowsheet, feed and column of anilineDewatering01\_decanter, unchanged, with ONE edit to the package: hydrogen is listed as a component and as the solute of a mixed-solvent Henry group (solutes \{ components ( H2 ); solvents ( aniline water ); \}, C729), and no stream carries any. The question the case answers: does declaring the group change anything when its solute is absent? It must not, and expected is the golden of anilineDewatering01\_decanter copied unchanged, so every pinned number (streams, duties, the decanter layers, R) is held to that case's values.}
+\tutreadme{Before C732 this package refused the run: decanter: a layer trial has gamma x <= 0 for 'nitrobenzene'. Two defects, both at the decanter:}
+\tutreadme{1. The heterogeneous start (columnDecanter::heterogeneousSeed) tries the feed, the equimolar mixture and blended pairs until one is two liquids at the decanter temperature. The synthetic candidates spread moles onto every component, hydrogen included; with 1/n of a supercritical gas every blended candidate was a vapour at 40 C, so the first two-liquid candidate was the pure aniline-water pair, the start carried no nitrobenzene, and the decanter rows had ln(gamma x) of zero at the seed. The synthetic candidates are now built over the components that can form a layer (a group solute never is); with no group they are the candidates built before, number for number. 2. The decanter's equal-activity rows took ln(gamma x) of every component; a component that no feed carries is zero in both layers at the solution, where that logarithm does not exist. Its row is now the identity x\_org - x\_aq = 0, and the published distillate carries it as exactly zero.}
+\tutreadme{The same as anilineDewatering01\_decanter to round-off (run 2026-12-15): anilineDry 0.0367765457395 kmol/s at 455.215739595 K in both; reboiler 1109.04672407 against 1109.04672406 kW; x\_nitrobenzene on every stage equal to 11 significant figures. The PATH differs and is announced: the package's K is not gamma x R(T) for a Henry solute, so the MESH Jacobian is by finite differences, and the stage-stability certificate reports NOT CERTIFIABLE (the mixed-solvent rule has no interval enclosure of ln gamma). The CMO seed phase converges on its first Newton here, where the shipped case climbs its retry ladder (798 iterations) to the same column. Those five path rows (two round-off residuals of the decanter, the two certificate counts and retryHistoryStartsAt) are this case's own in expected; every other row is the shipped golden.}
+\tutreadme{With 0.05 kmol/h of H2 added to 0/feed the column converges (full MESH, 5 iterations); the hydrogen that reaches the column (0.0412 kmol/h in the organic layer) leaves entirely overhead in the decanter's water draw (x\_H2 1.0e-3), none in the dry aniline. That draw is a liquid at 40 C and 1 atm holding far more hydrogen than its solubility: the decanter has no vent, and the distillate bubble point is reported as not converged. A vent on the decanter is a later slice.}
+\begin{tutgolden}
+\goldrow{stream}{anilineDry}{F}{0.0367765457395}
+\goldrow{stream}{anilineDry}{T}{455.215739595}
+\goldrow{stream}{columnAqueous}{F}{0.0114361111111}
+\goldrow{stream}{columnAqueous}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.111837055556}
+\goldrow{stream}{feed}{T}{313.15}
+\goldrow{stream}{organic}{F}{0.0482126568506}
+\goldrow{stream}{organic}{T}{313.15}
+\goldrow{stream}{organicHot}{F}{0.0482126568506}
+\goldrow{stream}{organicHot}{T}{379}
+\goldrow{stream}{wasteWater}{F}{0.063624398705}
+\goldrow{stream}{wasteWater}{T}{313.15}
+\goldrow{stream}{boilup}{F}{0.0220089101223}
+\goldrow{stream}{boilup}{T}{455.215739595}
+\goldmore{105}
 \end{tutgolden}
 
 \clearpage
@@ -2735,7 +2951,7 @@ DATA. The case's own constant/ (the same public records as column06). Theory Gui
 \tutreadme{Neither MESH Newton carries the vapour as an unknown; it is eliminated. With an efficiency the elimination is a recursion from the reboiler upwards (stages count from the top; total condenser, so stage 1 is the top tray):}
 \tutreadme{Every component and enthalpy balance reads this y\_j. The summation row sum\_i y\_j,i = 1 still puts each tray's liquid at its bubble point. Under a partial condenser stage 1 would be the condenser and stay at equilibrium too.}
 \tutreadme{$\ast$ x\_D(benzene): 0.9459 here against 0.9776 on ideal stages (column06). $\ast$ The run line [column] Murphree vapour efficiency E\_MV = 0.7 in the MESH rows: it names the trays, the equilibrium devices and the Jacobian used (dense finite differences: a tray's vapour depends on every stage below it). $\ast$ column11\_murphree: the same efficiency on the bubble-point method.}
-\tutreadme{One declared number for every tray and component. The efficiency computed from tray geometry (efficiency \{ model ...; \}) is on the bubble-point and total-reflux paths. Nothing measured stands behind this case: it is the witness of the equations, held by check\_murphree\_mesh against the bubble-point method at the same efficiency.}
+\tutreadme{One declared number for every tray and component. The efficiency computed from tray geometry (efficiency \{ model ...; \}) is on the bubble-point, total-reflux and full-MESH paths (column37\_yanagi\_efficiency\_fullMESH). Nothing measured stands behind this case: it is the witness of the equations, held by check\_murphree\_mesh against the bubble-point method at the same efficiency.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{bottoms}{T}{381.286281678}
@@ -3233,6 +3449,46 @@ The rating runs AFTER the solution and its pressure drop is not fed back.
 \goldrow{stream}{reflux}{F}{0.000342944444444}
 \goldrow{stream}{reflux}{T}{354.482082313}
 \goldmore{52}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column37\_yanagi\_efficiency\_fullMESH}{tutorials/steady/distillation/column37\_yanagi\_efficiency\_fullMESH}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column37) at (0.0,-0.0) {\textbf{column37}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column37.west)+(-1.05,0.00)$) -- ($(column37.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column37.east)+(0,-0.17)$) -- ($(column37.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column37.east)+(0,0.17)$) -- ($(column37.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The tray efficiency computed inside the full MESH (C734): the FRI 14 \% sieve tray of Yanagi \& Sakata on a cyclohexane/n-heptane column at finite reflux, 34 kPa}
+\begin{tutnarrative}
+THE TRAY EFFICIENCY COMPUTED INSIDE THE FULL MESH (C734 S3): the FRI 14 \% sieve tray of trayEfficiency01\_yanagi14 (Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table I), now on a column with a feed and two products at FINITE reflux. Each tray's Murphree efficiency is computed from its geometry, its own leaving traffic (V\_j, L\_j) and the transport properties of its phases (AIChE, Fair's median entrainment) and the full MESH is re-solved at those efficiencies until they stop moving (the outer loop of ColumnTrayEfficiency).
+
+STATED INPUTS (the paper): the tray geometry (Table I), the liquid viscosity (constant/experiments, as trayEfficiency01), the pressure 34 kPa. ASSUMED (this case, no source): the feed (25 kmol/h equimolar liquid at 320 K, stage 6), the reflux ratio 5 and the distillate 12.5 kmol/h -- chosen so the vapour traffic (about 75 kmol/h) is near the F-factor of Yanagi's run 628 (see trayEfficiency01). FITTED PARAMETERS: NONE. This is a WITNESS of the loop, not a validation: no measured column at finite reflux with these trays is in hand (the Yanagi anchors stay on the total-reflux cases, trayEfficiency01-07).
+
+\end{tutnarrative}
+\tutreadme{The FRI 14 \% hole-area sieve tray of trayEfficiency01\_yanagi14 (Yanagi and Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712-717, Table I: diameter 1.2 m, spacing 0.610 m, weir 0.0508 m, holes 12.7 mm, 13.87 \% hole area, weir 0.940 m, downcomer 0.14 m2) on a column with a feed and two products at FINITE reflux: cyclohexane / n-heptane, 34 kPa, 10 trays and the reboiler, feed 25 kmol/h of an equimolar liquid at 320 K on stage 6, R = 5, D = 12.5 kmol/h. The feed, R and D are this case's assumptions (no source); no measured column at finite reflux with these trays is in hand, so this is a witness of the loop, not a validation. Nothing is fitted.}
+\tutreadme{efficiency \{ model AIChE; lightKey cyclohexane; entrainment FairMedian; \} on model fullMESH. Each tray's Murphree vapour efficiency is computed from its geometry, its OWN leaving traffic (V\_j, L\_j) and the transport properties of its phases; the full MESH is re-solved at those efficiencies until they stop moving. Pass 1 starts at E = 1. The efficiency is not stored: a restart from converged/ re-derives it (proof T6).}
+\tutreadme{The efficiency rises down the column because the traffic changes along it and the liquid load jumps at the feed stage.}
+\tutreadme{$\ast$ One home: the efficiency this loop prints equals the one the total-reflux march computes for the same state, to 9.99e-16 over 133 states of trayEfficiency01-07 and two condenser layouts (CHOUPO\_EFFICIENCY\_ONE\_HOME=1, totalReflux01). $\ast$ Jacobian: CHOUPO\_MURPHREE\_AUDIT=1 on this non-uniform map: chain rule against dense finite differences, worst row 2.9e-9 (relative to the row's largest entry). $\ast$ Reflux trend, at the vapour traffic held at V = (R+1) D = 75 kmol/h (scratch runs): E\_MV at the top 0.741 (R 5), 0.726 (10), 0.726 (20), 0.727 (50, 100, 200, 500); bottom tray 0.976, 0.863, 0.837, 0.826, 0.824, 0.822, 0.821; 6 passes for R >= 10. Raising R at the SAME D = 12.5 raises the vapour past entrainment flood and the run is refused by name on pass 1 (Fair's psi >= 1: the tray has no Murphree efficiency to report), not answered. At V = 113 kmol/h and R = 500 the top tray gives E\_MV 0.586 against 0.583 on the total-reflux case trayEfficiency01 (different composition profile, so only the top tray is comparable; the lower trays differ with the liquid composition). $\ast$ Balances: mass, element and energy closure are gated as for every column.}
+\tutreadme{The liquid diffusivity rule in use is binary: three or more components are refused under it (the pseudo-binary extension is not built). A feed with a negative trace of vapour on a tray (the vapour is clipped and renormalised and the count is published as negativeTraceVapourTrays) is announced, not hidden. Side draws, two liquid phases, decanters, reactions and shared streams are refused with the efficiency. Weeping is not modelled.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00347222222222}
+\goldrow{stream}{bottoms}{T}{336.379131859}
+\goldrow{stream}{distillate}{F}{0.00347222222222}
+\goldrow{stream}{distillate}{T}{322.831826562}
+\goldrow{stream}{feed}{F}{0.00694444444444}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{boilup}{F}{0.0200859691497}
+\goldrow{stream}{boilup}{T}{336.379131859}
+\goldrow{stream}{condensate}{F}{0.0208333333333}
+\goldrow{stream}{condensate}{T}{322.831826562}
+\goldrow{stream}{overhead}{F}{0.0208333333333}
+\goldrow{stream}{overhead}{T}{323.5049976}
+\goldrow{stream}{reflux}{F}{0.0173611111111}
+\goldrow{stream}{reflux}{T}{322.831826562}
+\goldmore{61}
 \end{tutgolden}
 
 \clearpage
@@ -8449,6 +8705,43 @@ the three synthetic components of vlle03 (identical Antoine, NRTL tau\_AB = tau\
 \tutreadme{Three synthetic components (as vlle03\_audit\_artificial) at 333.15 K, 1 bar, feed 44.023 / 5.683 / 50.295 kmol/h, model gibbsMinimisation;.}
 \tutreadme{$\ast$ certifyLiquids no; (the search alone): a spurious three-phase answer, liquid alpha 0.000109 of the feed, published at exit 0. $\ast$ Default (C655 slice 1b): the certificate calls that liquid UNSTABLE at y = (0.125, 0.375, 0.5), tm -2.36e-2; the flash restarts from that point on the stability-driven route (announced: the case declares gibbsMinimisation) and publishes V/F 0.2549, alpha 0.7009 (0.6197, 0.0359, 0.3444), beta 0.0442 (0.0359, 0.6197, 0.3444), proven stable (1955 boxes).}
 \tutreadme{Without the restart (slice 1a) this feed was refused. No expected file yet.}
+
+\clearpage
+\tutentry{vlle12\_h2\_aniline\_water\_separator}{tutorials/steady/flash/vlle12\_h2\_aniline\_water\_separator}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (separator01) at (0.0,-0.0) {\textbf{separator01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(separator01.west)+(-1.05,0.00)$) -- ($(separator01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(separator01.east)+(0,-0.34)$) -- ($(separator01.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {vapour};
+  \draw[->] ($(separator01.east)+(0,0.00)$) -- ($(separator01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {anilineRich};
+  \draw[->] ($(separator01.east)+(0,0.34)$) -- ($(separator01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {waterRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{VLLE at 313.15 K, 10 bar: H2 with an aniline-rich and a water-rich liquid (the aniline plant's separator). UNIQUAC aniline-water (case record, fitted to the IUPAC-NIST curve) and the mixed-solvent Henry rule over H2-aniline (Srebniak 2017) and H2-water (Sander). H2 dissolved in each liquid, the layers, mass/element/energy closures.}
+\begin{tutnarrative}
+one isothermal VLLE drum. WHAT IT IS. The cold separator after the nitrobenzene hydrogenation reactor, C6H5NO2 + 3 H2 $\to$ C6H5NH2 + 2 H2O: per mole of aniline the reactor makes two of water, and the hydrogen it did not consume leaves with them. At 40 C the condensate splits into an aniline-rich and a water-rich liquid, and the gas is nearly pure hydrogen. The question this case answers is how much H2 each liquid carries away dissolved: the organic product's H2 is a loss to the downstream column's vent, the water's goes to the stripper. WHAT TO READ. The flash header prints K of H2 in each liquid ("K from H\_mix over (aniline water)"); x\_H2 of anilineRich and of waterRich; the layers' compositions against aniline01\_water\_lle's curve at 313 K; the plant's mass, element and energy closure. WHAT IT IS NOT. Not a validated solubility: H2-aniline is Srebniak's measurement (no second source), the mixed rule in a wet aniline is Poling's exception (aqueous-organic solvents), and the family's one anchor (Radhakrishnan et al. 1983) is NOT in hand. A model, announced.
+
+\end{tutnarrative}
+\tutreadme{The cold separator after nitrobenzene hydrogenation: feed 5 H2 / 10 aniline / 20 water kmol/h at 353.15 K, drum at 313.15 K and 10 bar. Two liquids on one UNIQUAC surface (aniline-water, the case's own record copied from aniline01\_water\_lle), H2 a mixed-solvent Henry solute over (aniline water) (Theory Guide sec:henry-mixed), ideal-gas vapour.}
+\tutreadme{Duty -43.015 kW (cooling water). Mass 100.000 \%, element 0.0000 \%, energy residual 0.000 kW: the closures hold.}
+\tutreadme{Not a validated solubility. H2-aniline is one measurement (Srebniak et al. 2017), with no second source; the mixed rule in a wet aniline is Poling's exception (aqueous-organic solvents); the family's anchor (Radhakrishnan et al. 1983) is not in hand. The comparison with Srebniak's Fig. 9 in henry\_mixed02\_h2\_aniline\_nitrobenzene cannot discriminate rules, because the paper's mixtures lie below both of its own pure constants. Both liquids are announced NOT certifiable: the decorator has no interval enclosure. The UNIQUAC pair is fit-consistency only (fitted to Goral et al. 2012 in aniline01\_water\_lle).}
+\begin{tutgolden}
+\goldrow{stream}{anilineRich}{F}{0.00359534644092}
+\goldrow{stream}{anilineRich}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.00972222222222}
+\goldrow{stream}{feed}{T}{353.15}
+\goldrow{stream}{vapour}{F}{0.00139585988949}
+\goldrow{stream}{vapour}{T}{313.15}
+\goldrow{stream}{waterRich}{F}{0.00473101589181}
+\goldrow{stream}{waterRich}{T}{313.15}
+\goldrow{kpi}{separator01}{F\_alpha}{0.00359534644092}
+\goldrow{kpi}{separator01}{F\_beta}{0.00473101589181}
+\goldrow{kpi}{separator01}{F\_in}{0.00972222222222}
+\goldrow{kpi}{separator01}{F\_vapor}{0.00139585988949}
+\goldrow{kpi}{separator01}{K\_vapor\_alpha\_H2}{1189.87617465}
+\goldrow{kpi}{separator01}{K\_vapor\_alpha\_aniline}{0.000349632115534}
+\goldmore{20}
+\end{tutgolden}
 
 \subsection{flowsheets}
 \grouptheory{flowsheets}

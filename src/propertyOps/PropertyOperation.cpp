@@ -67,6 +67,7 @@ License
 #include "StabilityCertificateOp.H"
 #include "IsothermEval.H"
 #include "FreezingPoint.H"
+#include "LoadedSolvent.H"
 #include "PitzerActivity.H"
 #include "AqueousIonActivity.H"
 #include "CompactionFit.H"
@@ -245,6 +246,9 @@ void PropertyOperation::registerBuiltins()
     //  The ice witness: the freezing-point curve solved THROUGH SolidPhase,
     //  making the crystallising phase case-reachable for the first time.
     reg("freezingPoint", []{ return std::make_unique<FreezingPoint>(); });
+    //  A CO2-loaded reactive solvent: incipient CO2 partial pressure and the
+    //  differential heat of absorption beside the case's measurements (C715 E4-0f).
+    reg("loadedSolvent", []{ return std::make_unique<LoadedSolvent>(); });
     // The PHYSICAL gate of the one-enthalpy-surface contract (#106):
     // state identities (dh/dT == Cp_phase, the 298 K anchor, Kirchhoff),
     // not just loci.

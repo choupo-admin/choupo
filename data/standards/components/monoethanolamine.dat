@@ -99,6 +99,14 @@ groups
     unifac ( { group CH2; count 1; } { group CH2NH2; count 1; } { group OH; count 1; } );   // derived from structure NCCO by bin/curate/unifac_groups.py
 }
 
+// ---- Aqueous-speciation FACT (substance-level, classifier-read) ----
+// MEA + H+ = MEAH+ (and, inside the Austgen1989 set, the carbamate MEACOO-):
+// the alkanolamine family, master MEA (species/MEA.dat).  Without these two
+// words the classifier marks the component Unknown inside an electrolyte system
+// and refuses (C715 E4-0a design, S2-4).  No other path reads `alkanolamine`.
+aqueousSpeciation  alkanolamine;
+aqueousMapping ( { species MEA; nu 1; } );
+
 //  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
 //  and the Explorer's solvent lens).  Hansen 1969, Table I row N10 "Ethanolamine":
 //  delta_d = 8.35, delta_p = 7.6, delta_h = 10.4 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
