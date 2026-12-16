@@ -712,7 +712,7 @@ EVIDENCE_LEGACY_DATASETS = {
         "grid,provenance,subject",
     "tutorials/props/electrolyte/enthalpy_naoh_water/constant/experiments/phiL_25C_parker1965.dat":
         "citation,grid,sha256,subject",
-    "tutorials/props/electrolyte/fpd01_nacl_freezing/constant/experiments/fpd_nacl_interim.dat":
+    "tutorials/props/electrolyte/fpd01_nacl_freezing/constant/experiments/fpd_nacl_hall1988.dat":
         "grid,provenance,subject",
     "tutorials/props/electrolyte/pitzer01_nacl/constant/experiments/phiL_25C_parker1965.dat":
         "citation,grid,sha256,subject",
