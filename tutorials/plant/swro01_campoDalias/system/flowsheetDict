@@ -97,12 +97,9 @@
   WHAT THE RUN SAYS (2026-12-13, C697, the ion basis; the golden is the authority,
   README.md carries the tables):
       product                98 652 m3/day at 997.5 kg/m3 (the document's 98 664)
-      intake                 9444 m3/h; 42.30 % of it becomes product (mass, README)
-      first pass             46.04 % recovery by mass, which the document's
-                             bookkeeping (permeate volume at 1000 over feed
-                             volume at 1025) reads as 47.19 %
-      second pass            86.66 % recovery (stage a 69.39 %, stage b
-                             56.43 %); its concentrate recycled to the first
+      intake                 9444 m3/h; the share that becomes product, the
+                             first- and second-pass recoveries: README.md
+                             (kpi RO1/RO2a/RO2b water_recovery in expected)
       product                4.9 mg/L of dissolved solids (target < 400),
                              boron 0.455 mg/L (< 0.5, a margin of 9 %)
       energy recovery        flows balanced to 6e-6; 52.21 bar recovered on
