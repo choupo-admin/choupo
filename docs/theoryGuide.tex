@@ -11218,7 +11218,15 @@ the heats of dilution.
 HMW base set; the full $\beta(T)$, $\theta(T)$ temperature surface is
 deferred (the dominant temperature dependence enters only through
 $A_\phi(T)$, scaled by the Born--Bjerrum factor, and through the
-single-salt $\partial\beta/\partial T$ calorimetric slots).  The ion
+single-salt $\partial\beta/\partial T$ calorimetric slots).
+\emph{The water factor stops at 0\,\textdegree C.}  $A_\phi(T)/A_\phi(25\,^\circ\mathrm{C})$
+is the curated quintic of Silvester \& Pitzer~\cite{SilvesterPitzer1977} (Table~II,
+0--300\,\textdegree C) and every electrolyte kernel (Davies, Pitzer, Bromley,
+Meissner, eNRTL, Edwards) reads it; below 273.15\,K it is held at its
+0\,\textdegree C value, so its slope is exactly zero and the Debye--H\"uckel
+enthalpy of dilution $A_L=4RT^2\,\mathrm dA_\phi/\mathrm dT$ (about
+1.3\,kJ/mol just above 0\,\textdegree C) vanishes.  The run says so once
+(\code{[aphi-span]}, category \code{validity}); no number moves.  The ion
 roster is the core seawater/brine system plus carbonates and, since the
 borate slice (\S\ref{sec:hmw-borate}), borate; $\text{H}_4\text{SiO}_4$,
 $\text{HSO}_4^-$ and the higher neutral system are intentionally out.  And $J(x)$ is Pitzer's \emph{approximation} to
