@@ -139,11 +139,15 @@ struct Pair
 
 // Read a (cation,anion) pair from the SHARED pairs.dat (case-local overlay
 // honoured by findPair).  Missing -> all-zero (announced once by the caller).
-Pair readPair(const std::string& cation, const std::string& anion)
+// Under a Pitzer SET (low-T L1a): the set's member first; a CLOSED set never
+// reads the tree; an OPEN set reads the tree for a pair it does not hold.
+Pair readPair(const std::string& cation, const std::string& anion,
+              const PitzerSet* set = nullptr)
 {
     Pair p;
     p.name = cation + "|" + anion;
-    DictPtr d = findPitzerPair(cation, anion);
+    DictPtr d = set ? set->pair(cation, anion) : DictPtr();
+    if (!d && (!set || !set->closed)) d = findPitzerPair(cation, anion);
     if (!d) return p;
     p.beta0  = d->lookupScalar("beta0");
     p.beta1  = d->lookupScalar("beta1");
@@ -617,6 +621,62 @@ MixVal readZeta(const std::string& n, const std::string& cation,
 
 } // namespace
 
+// ---- the set leg of the mixing readers (low-T L1a) ---------------------------
+// A set's term (value + series, the deviation form) replaces the tree's.  A
+// CLOSED set reads nothing else: an absent term is 0.  An OPEN set falls back
+// to the tree readers, and the first tree term it uses is printed.
+static MixVal setTermVal(const PitzerSet::Term* t)
+{
+    MixVal mv;
+    mv.v = t->value;
+    mv.series = t->ts.empty() ? nullptr : &t->ts;
+    return mv;
+}
+static void noteOpenFallback(const PitzerSet& s, const std::string& what)
+{
+    if (announceOnce("pitzer-set-open:" + s.name + ":" + what))
+        std::cerr << "[set-open] Pitzer set " << s.name << " holds no " << what
+                  << "; the tree's record is used (the set is `closed no`)\n";
+}
+static MixVal setTheta(const PitzerSet& s, const std::string& i, const std::string& j)
+{
+    if (activeMixingOverride) return readTheta(i, j);
+    if (const auto* t = s.term("theta", i + "-" + j)) return setTermVal(t);
+    if (const auto* t = s.term("theta", j + "-" + i)) return setTermVal(t);
+    if (s.closed) return MixVal{0.0, nullptr};
+    const MixVal v = readTheta(i, j);
+    if (v.v != 0.0) noteOpenFallback(s, "theta " + i + "-" + j);
+    return v;
+}
+static MixVal setPsi(const PitzerSet& s, const std::string& l1, const std::string& l2,
+                     const std::string& opp)
+{
+    if (activeMixingOverride) return readPsi(l1, l2, opp);
+    if (const auto* t = s.term("psi", l1 + "-" + l2 + "-" + opp)) return setTermVal(t);
+    if (const auto* t = s.term("psi", l2 + "-" + l1 + "-" + opp)) return setTermVal(t);
+    if (s.closed) return MixVal{0.0, nullptr};
+    const MixVal v = readPsi(l1, l2, opp);
+    if (v.v != 0.0) noteOpenFallback(s, "psi " + l1 + "-" + l2 + "-" + opp);
+    return v;
+}
+static MixVal setLambda(const PitzerSet& s, const std::string& n, const std::string& ion)
+{
+    if (const auto* t = s.term("lambda", n + "-" + ion)) return setTermVal(t);
+    if (s.closed) return MixVal{0.0, nullptr};
+    const MixVal v = readLambda(n, ion);
+    if (v.v != 0.0) noteOpenFallback(s, "lambda " + n + "-" + ion);
+    return v;
+}
+static MixVal setZeta(const PitzerSet& s, const std::string& n, const std::string& c,
+                      const std::string& a)
+{
+    if (const auto* t = s.term("zeta", n + "-" + c + "-" + a)) return setTermVal(t);
+    if (s.closed) return MixVal{0.0, nullptr};
+    const MixVal v = readZeta(n, c, a);
+    if (v.v != 0.0) noteOpenFallback(s, "zeta " + n + "-" + c + "-" + a);
+    return v;
+}
+
 const std::string& PitzerHMW::modelName() const
 {
     static const std::string n = "pitzerHMW";
@@ -642,7 +702,10 @@ ActivityDomain PitzerHMW::validityDomain() const
 // ----------------------------------------------------------------------------
 ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
 {
-    const double A = PitzerForm::aPhi(T);   // the Pitzer A_phi(T) (= 0.3915 at 25 C)
+    //  The Pitzer A_phi(T) (= 0.3915 at 25 C); under a set, the set's own
+    //  (low-T L1a), which every A site below reads through this one value.
+    const PitzerSet* set = set_.get();
+    const double A = set ? set->aPhi(T) : PitzerForm::aPhi(T);
     const double I = st.I;
 
     ActivityResult r;
@@ -689,6 +752,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     struct ParamTable
     {
         std::vector<std::string> names;
+        const PitzerSet* set = nullptr;     // the set the table was filled under
         double T = -1.0;
         std::size_t n = 0;
         std::vector<Pair>   pair;    std::vector<char> pairSet;     // n*n   [c*n + a]
@@ -712,10 +776,10 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
             if (v.empty()) v.assign(size, 0.0);
             v[k] = d;
         }
-        void reset(const std::vector<std::string>& nm, double T_)
+        void reset(const std::vector<std::string>& nm, double T_, const PitzerSet* s)
         {
             if (needSlopes) { dtheta.clear(); dpsi.clear(); dlambda.clear(); dzeta.clear(); }
-            names = nm;  T = T_;  n = nm.size();
+            names = nm;  T = T_;  n = nm.size();  set = s;
             pair.assign(n * n, Pair());        pairSet.assign(n * n, 0);
             theta.assign(n * n, 0.0);          thetaSet.assign(n * n, 0);
             psi.assign(n * n * n, 0.0);        psiSet.assign(n * n * n, 0);
@@ -730,8 +794,13 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     //  (C695: it did, and every speciation re-read its whole ion set).
     const bool keep = !activeMixingOverride && nsp > 0;
     ParamTable& tab = keep ? keptTable : ownTable;
-    if (!keep || tab.T != T || tab.names != st.name)
-        tab.reset(st.name, T);
+    if (!keep || tab.T != T || tab.set != set || tab.names != st.name)
+    {
+        //  R-P1, once per new ion list: a closed set refuses a foreign ion.
+        if (set && (!keep || tab.set != set || tab.names != st.name))
+            set->checkIonsInPlay(st.name, st.charge);
+        tab.reset(st.name, T, set);
+    }
     const std::size_t nT = tab.n;
 
     // One Pair per (cation, anion), virials at THIS T (deviation form; exact 0
@@ -741,7 +810,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = c * nT + a;
         if (!tab.pairSet[k])
         {
-            Pair p = readPair(st.name[c], st.name[a]);
+            Pair p = readPair(st.name[c], st.name[a], set);
             p.applyT(T);
             tab.pair[k] = std::move(p);
             tab.pairSet[k] = 1;
@@ -759,7 +828,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (i < j ? i * nT + j : j * nT + i);
         if (!tab.thetaSet[k])
         {
-            const MixVal mv = readTheta(st.name[i], st.name[j]);
+            const MixVal mv = set ? setTheta(*set, st.name[i], st.name[j]) : readTheta(st.name[i], st.name[j]);
             tab.theta[k] = mv.at(T);
             if (tab.needSlopes) ParamTable::putSlope(tab.dtheta, nT * nT, k, mv, T);
             tab.thetaSet[k] = 1;
@@ -771,7 +840,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (l1 < l2 ? l1 * nT + l2 : l2 * nT + l1) * nT + opp;
         if (!tab.psiSet[k])
         {
-            const MixVal mv = readPsi(st.name[l1], st.name[l2], st.name[opp]);
+            const MixVal mv = set ? setPsi(*set, st.name[l1], st.name[l2], st.name[opp]) : readPsi(st.name[l1], st.name[l2], st.name[opp]);
             tab.psi[k] = mv.at(T);
             if (tab.needSlopes) ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv, T);
             tab.psiSet[k] = 1;
@@ -787,7 +856,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = nu * nT + ion;
         if (!tab.lambdaSet[k])
         {
-            const MixVal mv = readLambda(st.name[nu], st.name[ion]);
+            const MixVal mv = set ? setLambda(*set, st.name[nu], st.name[ion]) : readLambda(st.name[nu], st.name[ion]);
             tab.lambda[k] = mv.at(T);
             if (tab.needSlopes) ParamTable::putSlope(tab.dlambda, nT * nT, k, mv, T);
             tab.lambdaSet[k] = 1;
@@ -799,7 +868,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (nu * nT + c) * nT + a;
         if (!tab.zetaSet[k])
         {
-            const MixVal mv = readZeta(st.name[nu], st.name[c], st.name[a]);
+            const MixVal mv = set ? setZeta(*set, st.name[nu], st.name[c], st.name[a]) : readZeta(st.name[nu], st.name[c], st.name[a]);
             tab.zeta[k] = mv.at(T);
             if (tab.needSlopes) ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv, T);
             tab.zetaSet[k] = 1;
@@ -1210,7 +1279,8 @@ AqueousActivity::PairComplexes PitzerHMW::pairComplexes(
     PairComplexes pc;
     //  A declaration is read, no coefficient is used: not "in play", so the
     //  record's provenance is not announced for ions the system may lack.
-    DictPtr d = findPitzerPair(cation, anion, /*inPlay=*/false);
+    DictPtr d = set_ ? set_->pair(cation, anion) : DictPtr();
+    if (!d && (!set_ || !set_->closed)) d = findPitzerPair(cation, anion, /*inPlay=*/false);
     if (!d) return pc;
     pc.hasRecord = true;
     pc.declared  = d->found("complexes");
@@ -1278,7 +1348,7 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         for (std::size_t i = 0; i < g.size(); ++i)
             for (std::size_t j = i + 1; j < g.size(); ++j)
             {
-                const MixVal mv = readTheta(g[i], g[j]);
+                const MixVal mv = set_ ? setTheta(*set_, g[i], g[j]) : readTheta(g[i], g[j]);
                 const double th = mv.v;
                 if (th != 0.0)
                     os << "      theta(" << tag << ") " << g[i] << "-" << g[j]
@@ -1297,7 +1367,7 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
             for (std::size_t j = i + 1; j < g.size(); ++j)
                 for (const auto& o : opp)
                 {
-                    const MixVal mv = readPsi(g[i], g[j], o);
+                    const MixVal mv = set_ ? setPsi(*set_, g[i], g[j], o) : readPsi(g[i], g[j], o);
                     const double ps = mv.v;
                     if (ps != 0.0)
                     {
@@ -1319,20 +1389,20 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         {
             for (const auto& c : cats)
             {
-                const MixVal mv = readLambda(n, c);
+                const MixVal mv = set_ ? setLambda(*set_, n, c) : readLambda(n, c);
                 const double l = mv.v;
                 if (l != 0.0) { os << "      lambda " << n << "-" << c << " = " << l << atT(mv) << "\n"; ++nNeu; }
             }
             for (const auto& a : ans)
             {
-                const MixVal mv = readLambda(n, a);
+                const MixVal mv = set_ ? setLambda(*set_, n, a) : readLambda(n, a);
                 const double l = mv.v;
                 if (l != 0.0) { os << "      lambda " << n << "-" << a << " = " << l << atT(mv) << "\n"; ++nNeu; }
             }
             for (const auto& c : cats)
                 for (const auto& a : ans)
                 {
-                    const MixVal mv = readZeta(n, c, a);
+                    const MixVal mv = set_ ? setZeta(*set_, n, c, a) : readZeta(n, c, a);
                     const double zt = mv.v;
                     if (zt != 0.0) { os << "      zeta " << n << "-" << c << "-" << a << " = " << zt << atT(mv) << "\n"; ++nNeu; }
                 }
@@ -1384,12 +1454,16 @@ static std::vector<std::pair<std::string, std::string>> enumeratePitzerPairs()
 // TIER-1 oracle: the multi-ion model reduced to a single salt MUST equal the
 // closed single-salt kernel to floating point (catches summation/index bugs),
 // and must reduce to the Debye-Huckel limiting law as I -> 0.
-double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
+double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons,
+                         const PitzerSet* set)
 {
     double maxDev = 0.0;
     double maxDevPhi = 0.0;            // osmotic-coefficient oracle (phi)
     std::string worstPhiPair;
-    PitzerHMW hmw;
+    //  Under a set the oracle is the set's: its pairs, its A_phi in both
+    //  kernels (a non-owning handle; the caller keeps the set alive).
+    PitzerHMW hmw(set ? std::shared_ptr<const PitzerSet>(std::shared_ptr<const PitzerSet>(), set)
+                      : std::shared_ptr<const PitzerSet>());
     const double T = 298.15;
 
     // ---- single-salt reduction across the binaries in pairs.dat --------------
@@ -1399,7 +1473,7 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     // is the dedicated validation case's job.
     int nPairs = 0;
     std::string worstPair;
-    for (const auto& ca : enumeratePitzerPairs())
+    for (const auto& ca : set ? set->pairs() : enumeratePitzerPairs())
     {
             const std::string& cation = ca.first;
             const std::string& anion  = ca.second;
@@ -1414,7 +1488,8 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
             if (zc <= 0 || za >= 0) continue;
 
             // Configure the single-salt kernel exactly as loadSalt would.
-            PitzerSingleSalt ss = loadSalt(cation, anion);
+            PitzerSingleSalt ss = loadSalt(cation, anion, set ? set->pair(cation, anion) : DictPtr());
+            if (set) { ss.setAPhiSeries = &set->aPhiSeries(); ss.setAPhi25 = set->aPhi25(); }
             ++nPairs;
 
             // Single-salt solution at a few molalities; the HMW model on the
@@ -1475,16 +1550,26 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     double llRatio = 0.0;
     {
         const double m = 1.0e-8;                 // I = 1e-8 for NaCl (deep dilute)
+        //  Under a set: its first pair, its charges, its A_phi (low-T L1a).
+        std::string cN = "Na", aN = "Cl";
+        double zc = 1.0, za = -1.0;
+        if (set)
+        {
+            const auto first = set->pairs().front();
+            cN = first.first;  aN = first.second;
+            zc = ionCharge(SpeciesId(cN));  za = ionCharge(SpeciesId(aN));
+        }
+        const double mc = m * std::fabs(za), ma = m * zc;   // electroneutral
         IonState pass;
-        pass.name = {"Na", "Cl"};
-        pass.charge = {1.0, -1.0};
-        pass.molality = {m, m};
-        pass.I = m;
+        pass.name = {cN, aN};
+        pass.charge = {zc, za};
+        pass.molality = {mc, ma};
+        pass.I = set ? 0.5 * (zc * zc * mc + za * za * ma) : m;
         pass.T = T;
         ActivityResult ar = hmw.evaluate(pass, T);
-        const double lnGNa = std::log(ar.gammaNamed("Na", 1.0));
-        const double A = PitzerForm::aPhi(T);
-        const double llaw = -3.0 * A * 1.0 * std::sqrt(m);   // -A_gamma z^2 sqrt I, z=1
+        const double lnGNa = std::log(ar.gammaNamed(cN, zc));
+        const double A = set ? set->aPhi(T) : PitzerForm::aPhi(T);
+        const double llaw = -3.0 * A * zc * zc * std::sqrt(pass.I);   // -A_gamma z^2 sqrt I
         llRatio = lnGNa / llaw;
     }
 
