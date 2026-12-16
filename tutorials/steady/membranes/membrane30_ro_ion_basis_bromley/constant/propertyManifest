@@ -600,6 +600,7 @@ propertyManifest
         "components/diopside.dat"  "7ce2ad55fbf4122772aca9228d2cc9764ffe2ced0a9c70356163f08bef482ffa";
         "components/diphenylDisulfide.dat"  "2565f56fa88c0015d73ca41e892dc5636cdc11270d150ff4705cb8ebf3307739";
         "components/diphenylmethane.dat"  "e7bfd8a917fe2fa146ef46a3128133f1bb766700c709b79e9a51dd52d60ffec1";
+        "components/disodiumHydrogenPhosphateDodecahydrate.dat"  "5a3a11755f1f22c893105f19651a599910a73290a40e6eac328b978232454662";
         "components/dolomite.dat"  "f1656fde7e020c59a02c1e3b77cc4935da3ab7f0a24927ca3c1a23d4ae5c0510";
         "components/dowthermA.dat"  "8c89b51f82fa74449316b2032b968fdc4e1f72f8f12508568e8b3b3e523392c1";
         "components/enstatite.dat"  "2e7ff94a685e8ba4994f701e21ea30e34303878cfaf923a0558340e0440afccd";
@@ -659,6 +660,7 @@ propertyManifest
         "components/hitecSalt.dat"  "4a3839b7cb4cead7fcf61590fe153ede3050932457288a697316a14f468d718c";
         "components/huntite.dat"  "cafd0d092b3c204a33fd98cb1dd6d767db04bc7fef9d492f305b2144855463f4";
         "components/hydrogenIodide.dat"  "e590ef6d6307226ad7264be9c08f2d53e2a46790fd71f81cd9561fed2808a69d";
+        "components/hydrohalite.dat"  "a0e2a309e583da11ce9ad4a073a309d6395ae34564fb47c890eaf724a723f539";
         "components/hydroxyapatite.dat"  "6aee15bd1b1fb8aaf733ef6462c67c824410cce1813c6617fe949260d249efaa";
         "components/indane.dat"  "5da9f53fc204d7411b814f58343d1b521b35820ff936cb3cab52a3d0373f4fa0";
         "components/indene.dat"  "9a654251a2a9a28f9333bec9e6ebeb1693260e251113381d925e043202110a11";
