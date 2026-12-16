@@ -1,9 +1,10 @@
 // Copyright (C) 2026 Vitor Geraldes
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Na2HPO4 below 25 C: cryohydric points and Na2HPO4.12H2O solubility (lowT P1 fit set).  Same conventions as Na-H2PO4.dat.
-// dH of dissolution of Na2HPO4.12H2O FIXED at +100.2 kJ/mol: Scharge, Munoz & Moog 2013, J. Chem. Thermodyn. 64, 249-256,
+// lowT P2: dH of dissolution of Na2HPO4.12H2O is FITTED (apparent value, beta1 T-term zero); the third-law value below is
+// printed beside it for comparison, no longer imposed.  Third-law: +100.2 kJ/mol, Scharge, Munoz & Moog 2013, J. Chem. Thermodyn. 64, 249-256,
 // Table 3 (p. 25, -114.8 kJ/mol from 2Na+ + H+ + PO4 + 12 H2O) with Table 4 (p. 26, H+ + PO4 -> HPO4 -14.6 kJ/mol, ions of the NEA review, Guillaumont et al. 2003); a third-law value.
-salt Na-HPO4; solid Na2HPO4.12H2O; nHydrate 12; dHfixed 100200;
+salt Na-HPO4; solid Na2HPO4.12H2O; nHydrate 12; dHthirdLaw 100200;
 data
 (
  -0.48 0.109  eut iso fit "Menzel & Gabler 1928, Z. Anorg. Chem. 177, 187-214, cryohydric; SDS-31 p. 106 [122] (T +-0.01 K)"
