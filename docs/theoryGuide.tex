@@ -11574,25 +11574,25 @@ path-independent at the invariant.
 
 \emph{Where \file{freeze02\_phosphate\_buffer} ends.}  A sodium phosphate buffer
 (0.1\,mol/kg phosphate, pH near 7) cooled from 25\,\textdegree C with
-Na$_2$HPO$_4\cdot$12H$_2$O admitted shows the pH falling as the solid takes
-HPO$_4^{2-}$ out (direction only; NOT VALIDATED).  The grid asks for
-$-20$\,\textdegree C; the run ends before $-14$\,\textdegree C (last row
-$-13$\,\textdegree C, \code{T\_pathEnd\_K}=259.15\,K), for three reasons.
-(i)~Past $W\approx0.0073$\,kg (ionic strength about 5, H$_2$PO$_4^-$ about
-5\,mol/kg) the active set of the solid-equilibrium service admits and evicts
-the dodecahydrate in turn and does not settle (a kernel finding, open).
-(ii)~The real end of this system is the NaH$_2$PO$_4\cdot$2H$_2$O eutectic near
-$-9.9$\,\textdegree C (van den Berg \& Rose, 1959); that solid has no record, so
-nothing in the network stops the liquid there and the rows below about
-$-10$\,\textdegree C describe a metastable liquid.  (iii)~The phosphate Pitzer
-pairs are 25\,\textdegree C regressions with no temperature term, and the
-solid's constant is carried below 25\,\textdegree C by a constant van't~Hoff
-enthalpy (Scharge \emph{et al.}, 2013, Table~3).
+Na$_2$HPO$_4\cdot$12H$_2$O and NaH$_2$PO$_4\cdot$2H$_2$O admitted, on the
+low-temperature phosphate set regressed in Choupo (Na--HPO$_4$ and Na--H$_2$PO$_4$
+pairs with their temperature terms, the H$_2$PO$_4$--HPO$_4$ mixing terms, and the
+two solubility constants moved to the PO$_4$ master by the formation records of
+H$_2$PO$_4^-$ and HPO$_4^{2-}$; interim, not reviewed), shows the pH falling from
+6.96 at 25\,\textdegree C to 3.86 at $-10$\,\textdegree C as the dodecahydrate takes
+HPO$_4^{2-}$ out.  The grid asks for $-20$\,\textdegree C; the run ends at the
+invariant point ice + Na$_2$HPO$_4\cdot$12H$_2$O + NaH$_2$PO$_4\cdot$2H$_2$O
+(guard~(a)), $T_e=-10.13$\,\textdegree C, against the measured
+$-9.9$\,\textdegree C of van den Berg \& Rose (1959), which is a holdout: it
+was compared and never fitted, and the model sits 0.23\,K below it.  Their pH of
+3.6 is read after thawing at 25\,\textdegree C and is not the pH of the cold
+liquid printed here.  The Na--HPO$_4$ pair is measured below 0\,\textdegree C only to
+0.11\,mol/kg; at the ionic strength of this path (1--4) it is an extrapolation.
 
 \emph{Validity.}  The ice law holds over 123--332\,K; the activity model's own
 validity decides the rest, and below 0\,\textdegree C a catalogue pair with no
 temperature term is a 25\,\textdegree C number.  A eutectic whose hydrate has
-no record is missed (the liquid goes metastable, as above).  Why not water
+no record is missed (the liquid goes metastable).  Why not water
 inside the inner Newton (an ice ``mineral'' $\mathrm{H_2O(s)}=\mathrm{H_2O}$)?
 It is the well-posed long-term form, but it changes the Newton every
 speciation case uses; the outer loop changes no run without ice.
