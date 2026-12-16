@@ -194,7 +194,7 @@ void cmoBalanceTerms(const CmoTerms& ctx, const sVector& u, std::size_t bs,
 {
     const std::size_t N = ctx.N, n = ctx.n, nv = ctx.nv, nDec = ctx.nDec;
     const ThermoPackage& thermo = *ctx.thermo;
-    const scalar P = ctx.P;
+    const sVector& Pstage = *ctx.Pstage;            // C765: stage j's pressure, never a top scalar
     const std::vector<scalar>& L = *ctx.L;
     const std::vector<scalar>& V = *ctx.V;
     const std::vector<scalar>& Udraw = *ctx.Udraw;
@@ -245,10 +245,10 @@ void cmoBalanceTerms(const CmoTerms& ctx, const sVector& u, std::size_t bs,
             xe = eI ? xII : xLev;
         }
         const sVector gam = thermo.gammaForK(Tj, xe);
-        const sVector Rr  = thermo.KvecAtGamma(Tj, P, xe, xe, Kone);
+        const sVector Rr  = thermo.KvecAtGamma(Tj, Pstage[j], xe, xe, Kone);
         const scalar hT = 0.01;                        // K (forward step where ln R is differenced)
         sVector Rp;
-        if (!psatOnlyR) Rp = thermo.KvecAtGamma(Tj + hT, P, xe, xe, Kone);
+        if (!psatOnlyR) Rp = thermo.KvecAtGamma(Tj + hT, Pstage[j], xe, xe, Kone);
         sVector Dg, dlg;
         am.lnGammaDerivatives(Tj, xe, Dg, dlg);
         ys[j].assign(n, 0.0);

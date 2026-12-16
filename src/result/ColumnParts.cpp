@@ -117,14 +117,14 @@ std::vector<std::string> ColumnParts::portChain(const std::string& role) const
 
 void publishColumnBottom(ColumnParts& parts, const ColumnBottomStates& b)
 {
-    auto put = [&](const char* name, scalar F, scalar T, scalar vf, const sVector& z)
+    auto put = [&](const char* name, scalar F, scalar T, scalar P, scalar vf, const sVector& z)
     {
         ProcessStream s;
-        s.name = name;  s.F = F;  s.T = T;  s.P = b.P;  s.vf = vf;  s.z = z;
+        s.name = name;  s.F = F;  s.T = T;  s.P = P;  s.vf = vf;  s.z = z;
         parts.streams[s.name] = std::move(s);
     };
-    put("sumpLiquid", b.Lsump, b.Tsump, 0.0, b.xsump);
-    put("boilup",     b.Vb,    b.Tb,    1.0, b.yb);
+    put("sumpLiquid", b.Lsump, b.Tsump, b.Psump, 0.0, b.xsump);
+    put("boilup",     b.Vb,    b.Tb,    b.Pboil, 1.0, b.yb);
     parts.reboilerEnvelope_kW = b.Q_env_kW;
 }
 

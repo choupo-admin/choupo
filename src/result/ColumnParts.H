@@ -127,7 +127,10 @@ struct ColumnTopStates
 //  the reboiler stage, and the vapour leaving the reboiler stage.
 struct ColumnBottomStates
 {
-    scalar  P = 0.0;
+    //  C765: the sump liquid leaves the bottom tray (index N-2) at ITS pressure, the boilup the
+    //  reboiler (index N-1) at its own; one number each, equal on a uniform column.
+    scalar  Psump = 0.0;                    // sumpLiquid: P[N-2]
+    scalar  Pboil = 0.0;                    // boilup:     P[N-1]
     scalar  Lsump = 0.0, Tsump = 0.0;       // sumpLiquid: L[N-2], T[N-2]
     sVector xsump;                          //   x[N-2]
     scalar  Vb = 0.0, Tb = 0.0;             // boilup: V[N-1], T[N-1]

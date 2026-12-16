@@ -35,6 +35,7 @@ License
 #include <iostream>
 #include <map>
 #include <sstream>
+#include <stdexcept>
 
 #include "core/Advisory.H"
 #include "solver/StabilityTest.H"
@@ -56,12 +57,14 @@ std::string fmtX(const sVector& v, const ThermoPackage& th)
 }
 }
 
-std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_bar,
+std::vector<solver::StabilityResult> stageStability(const Phase& ph, const std::vector<scalar>& P_bar,
                                                     const std::vector<scalar>& T,
                                                     const std::vector<sVector>& x)
 {
     const std::size_t N = x.size();
     constexpr scalar tmTol = -1.0e-3;
+    if (P_bar.size() != N)
+        throw std::logic_error("columnLiquidStability::stageStability: one pressure per stage expected");
     std::vector<solver::StabilityResult> res(N);
     for (std::size_t j = 0; j < N; ++j)
     {
@@ -69,7 +72,7 @@ std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_ba
         st.binaryMidpoints = true;
         if (j > 0)     st.compositions.push_back(x[j - 1]);
         if (j + 1 < N) st.compositions.push_back(x[j + 1]);
-        res[j] = solver::michelsenTPD(ph, T[j], P_bar, x[j], tmTol, 100, 1.0e-6, st);
+        res[j] = solver::michelsenTPD(ph, T[j], P_bar[j], x[j], tmTol, 100, 1.0e-6, st);
     }
     //  A stage that is unstable gives its trial composition to the stages
     //  whose own starts missed it (the gap may open far from every vertex).
@@ -80,13 +83,13 @@ std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_ba
                 if (k == j || res[k].unstable) continue;
                 solver::StabilityStarts st;
                 st.compositions.push_back(res[j].trialY);
-                const auto r = solver::michelsenTPD(ph, T[k], P_bar, x[k], tmTol, 100, 1.0e-6, st);
+                const auto r = solver::michelsenTPD(ph, T[k], P_bar[k], x[k], tmTol, 100, 1.0e-6, st);
                 if (r.tmMin < res[k].tmMin) res[k] = r;
             }
     return res;
 }
 
-int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+int check(const std::string& unitName, const ThermoPackage& thermo, const std::vector<scalar>& P_bar,
           UnitProfile& profile, std::map<std::string, scalar>& kpis,
           const std::vector<solver::StabilityResult>* policyVerdict)
 {
@@ -122,6 +125,8 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
             return notTested("the profile carries no stage compositions on this model");
         xc[i] = &it->second;
     }
+    if (P_bar.size() != N)
+        throw std::logic_error("columnLiquidStability::check: one pressure per stage expected");
     if (n < 2) return notTested("a single component has no liquid-liquid split");
     if (thermo.hasReactiveEquilibrium())
         return notTested("the package resolves reactive equilibrium (its stage liquid is the"
@@ -178,7 +183,7 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
                     xl[i] = profile.columns.at(std::string(pre) + thermo.comp(i).name())[j];
                 solver::StabilityStarts st;
                 st.binaryMidpoints = true;
-                const auto r = solver::michelsenTPD(ph, itT->second[j], P_bar, xl, tmTol, 100, 1.0e-6, st);
+                const auto r = solver::michelsenTPD(ph, itT->second[j], P_bar[j], xl, tmTol, 100, 1.0e-6, st);
                 if (first || r.tmMin < worst.tmMin) { worst = r; first = false; }
             }
             res[j] = worst;
@@ -224,7 +229,7 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     std::ostringstream m;
     m << std::setprecision(5);
     m << "distillationColumn '" << unitName << "': stage " << (jMin + 1) << " liquid (T = "
-      << itT->second[jMin] << " K, P = " << P_bar << " bar, x = " << fmtX(x[jMin], thermo)
+      << itT->second[jMin] << " K, P = " << P_bar[jMin] << " bar, x = " << fmtX(x[jMin], thermo)
       << ") is unstable as ONE liquid: a second liquid of composition y = ("
       << fmtX(res[jMin].trialY, thermo) << ") lowers the Gibbs energy, tm = " << tpd[jMin]
       << " (Michelsen tangent-plane distance, below -1e-3 means a liquid phase is missing)."
@@ -242,7 +247,7 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
 }
 
 
-void certifyStages(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+void certifyStages(const std::string& unitName, const ThermoPackage& thermo, const std::vector<scalar>& P_bar,
                    UnitProfile& profile, std::map<std::string, scalar>& kpis, int verbosity)
 {
     //  Printed passes only: a flowsheet that recycles solves the column on every tear iteration at
@@ -261,6 +266,8 @@ void certifyStages(const std::string& unitName, const ThermoPackage& thermo, sca
         if (it == profile.columns.end() || it->second.size() != N) return;
         xc[i] = &it->second;
     }
+    if (P_bar.size() != N)
+        throw std::logic_error("columnLiquidStability::certifyStages: one pressure per stage expected");
     const auto itB = profile.columns.find("beta");
     const bool hasBeta = (itB != profile.columns.end() && itB->second.size() == N);
     const bool reactive = thermo.hasReactiveEquilibrium();
@@ -317,7 +324,7 @@ void certifyStages(const std::string& unitName, const ThermoPackage& thermo, sca
                 try
                 {
                     const auto cert = solver::certifyLiquidStability(thermo.activity(), itT->second[j],
-                                                                    P_bar * 1.0e5, l.second);
+                                                                    P_bar[j] * 1.0e5, l.second);
                     c = code(cert.verdict);
                     modelName = cert.model; eps = cert.eps; boxes += cert.boxes;
                     tag = cert.verdictWord();
@@ -342,7 +349,7 @@ void certifyStages(const std::string& unitName, const ThermoPackage& thermo, sca
     std::cout << "  [certify] distillationColumn '" << unitName << "': stage liquid stability certificate"
                  " (C550 S2c, `certifyLiquids yes;`; information only: the answer above is unchanged)\n"
               << "    proven (model, T, P):  model = " << (modelName.empty() ? "none" : modelName)
-              << ", each stage at its own T and P = " << P_bar << " bar\n";
+              << ", each stage at its own T and P = " << P_bar.front() << " bar\n";
     for (std::size_t j = 0; j < N; ++j)
         std::cout << "    stage " << std::setw(3) << (j + 1) << "  T = " << std::fixed << std::setprecision(2)
                   << itT->second[j] << " K  " << note[j] << "\n";

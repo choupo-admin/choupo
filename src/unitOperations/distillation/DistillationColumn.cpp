@@ -871,7 +871,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool&        murphreeMesh = spec.murphreeMesh;
     const bool&        multiFeed = spec.multiFeed;
     const DictPtr&     feedDict = spec.feedDict;
-    const scalar&      P = spec.P;
+    //  C765 S1a: THE PRESSURE PER STAGE.  No scalar P in this body: every reader names its stage
+    //  (Pstage[j]), the top (Pstage[0]: condenser, reflux, decanter, distillate) or the bottom.
+    const sVector&     Pstage = spec.Pstage;
+    stagePressure_ = spec.Pstage;     // what the post-solve stability check reads
     const std::size_t  n = thermo.n();
     const std::size_t& N = spec.N;
     const bool&        hasR = spec.hasR;
@@ -915,7 +918,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  full MESH's rows, its feeds, its energy scale and both duties read it.
     std::vector<std::pair<scalar, sVector>> enteringStates;
     for (const auto& r : feedRecords) enteringStates.emplace_back(r.T, r.z);
-    const ColumnEnthalpy hs = columnEnthalpySurface(thermo, P, enteringStates);
+    const ColumnEnthalpy hs = columnEnthalpySurface(thermo, Pstage[0], enteringStates);   // hs.P: the top
 
     //  EVERY STREAM FEED'S CMO q FROM ITS ENTHALPY (C169 item 4), and every
     //  declared quality cross-checked against the q the column USES -- the
@@ -933,7 +936,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (r.state)
         {
             const CmoFeedQuality fq =
-                cmoFeedQuality(*r.state, r.T, r.P > 0.0 ? r.P : P, P, r.z, thermo, hs);
+                cmoFeedQuality(*r.state, r.T, r.P > 0.0 ? r.P : Pstage[r.j], Pstage[r.j], r.z, thermo, hs);
             if (fq.enthalpic) feedQualityPublished.emplace_back(r.name, fq);
             announceFeedQuality(dict->name(), r.name, *r.state, fq, r.T, verbosity);
             if (!multiFeed && k == 0)
@@ -980,7 +983,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  C732: a component no feed carries has the identity decanter row (ColumnDecanter.H).
         decSpec.absent.assign(n, false);
         for (std::size_t i = 0; i < n; ++i) decSpec.absent[i] = !(zAll[i] > 0.0);
-        decSeed = columnDecanter::heterogeneousSeed(thermo, decSpec, P, zAll);
+        decSeed = columnDecanter::heterogeneousSeed(thermo, decSpec, Pstage[0], zAll);
         if (!decSeed.ok)
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': decanter: no"
                 " heterogeneous start exists: neither the three-phase flash of the overall feed"
@@ -1031,14 +1034,14 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 {
                     for (auto& v : x1) v /= sx;
                     const scalar  T1 = itT->second.front();
-                    const sVector K1 = stageVapourK(thermo, T1, P, x1);
+                    const sVector K1 = stageVapourK(thermo, T1, Pstage[0], x1);
                     sVector y1(n, 0.0);
                     scalar  sy = 0.0;
                     for (std::size_t i = 0; i < n; ++i) { y1[i] = K1[i] * x1[i];  sy += y1[i]; }
                     if (sy > 0.0 && std::isfinite(sy))
                     {
                         for (auto& v : y1) v /= sy;
-                        const columnDecanter::Result lay = columnDecanter::split(thermo, decSpec, P, y1, 1.0, 1.0);
+                        const columnDecanter::Result lay = columnDecanter::split(thermo, decSpec, Pstage[0], y1, 1.0, 1.0);
                         if (lay.split && lay.wOrg > 0.0 && lay.wAq > 0.0)
                         {
                             decSeed.layers = lay;
@@ -1194,7 +1197,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             {
                 if (nu[i] == 0.0) continue;
                 acc += nu[i] * (thermo.comp(i).g_pure_ig(T) / (Rg * T)
-                                + std::log(thermo.pureLiquidReference(i, T, P) / P0));
+                                + std::log(thermo.pureLiquidReference(i, T, Pstage[0]) / P0));   // reactive: one P (S1-10)
             }
             return -acc;
         }
@@ -1330,7 +1333,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         scalar sy = 0.0;
         for (auto& v : yy) { v = std::max<scalar>(v, 0.0); sy += v; }
         if (sy > 0.0) for (auto& v : yy) v /= sy;
-        return columnDecanter::split(thermo, decSpec, P, yy, C, Lr);
+        return columnDecanter::split(thermo, decSpec, Pstage[0], yy, C, Lr);
     };
     if (verbosity >= 2)
     {
@@ -1362,7 +1365,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  patched apart again.  For a > 0 and a mass-action order (order = |nu|)
     //  the arithmetic is unchanged.
     auto rateAt = [&](const sVector& xj, scalar Tj, const sVector& gam) -> scalar {
-        return columnReaction::rate(rxs, thermo, xj, Tj, P, gam);
+        return columnReaction::rate(rxs, thermo, xj, Tj, Pstage[0], gam);   // reactive: one P (S1-10)
     };
 
     // Pack/unpack u = [x_{0,0..n-2}, T_0, x_{1,...}, T_1,...].
@@ -1450,7 +1453,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     std::string&       trialRefusal = trialRec.trialRefusal;
     std::mutex&        trialRefusalLock = trialRec.trialRefusalLock;
     columnState::ColumnEval ev{
-        thermo, P, cmoLay, trialRec, traffic, cont,
+        thermo, Pstage, cmoLay, trialRec, traffic, cont,
         N, n, nv, nU, iDec, nDec, nRx,
         R, Rseed, balanceScale,
         Ffeed, zfeed, Udraw, Wdraw,
@@ -1461,8 +1464,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     ev.refluxShare = refluxShare;                  // C587 S-B3a1 (nullptr: stage 1)
     ev.refluxT = spec.hasRefluxT ? &spec.Treflux : nullptr;   // C603 S1 (nullptr: bubble point)
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
-    auto stageKOnTrial = [&](scalar Tj, const sVector& xj) -> sVector
-    { return columnResidual::stageKOnTrial(ev, Tj, xj); };
+    auto stageKOnTrial = [&](std::size_t j, scalar Tj, const sVector& xj) -> sVector
+    { return columnResidual::stageKOnTrial(ev, j, Tj, xj); };
     auto announceTrialRefusals = [&]()
     {
         if (!trialRefused.load() || verbosity < 1) return;
@@ -1563,7 +1566,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             for (std::size_t i = 0; i < n; ++i)
             {
                 if (!(zAvg[i] > 0.0)) continue;
-                const scalar ts = pureSaturationTemperature(thermo, i, P);
+                const scalar ts = pureSaturationTemperature(thermo, i, Pstage[0]);   // a seed: the top's P
                 if (ts > 0.0) { tsMin = std::min(tsMin, ts); tsMax = std::max(tsMax, ts); }
             }
             if (tsMax > tsMin)
@@ -1607,7 +1610,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     auto thermodynamicSeed = [&](sVector& Tp, std::vector<sVector>& xp, std::string& whyNot) -> bool
     {
         const ThermodynamicProfile tp = thermodynamicProfile(
-            thermo, seedFeedFlow, P, N, D / (D + Bf), partialCond);
+            thermo, seedFeedFlow, Pstage[0], N, D / (D + Bf), partialCond);   // a seed: at the top's P, announced
         if (!tp.ok) { whyNot = tp.why; return false; }
         Tp = tp.T;  xp = tp.x;
         if (verbosity >= 2)
@@ -1615,7 +1618,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             scalar aMax = 1.0;
             for (auto a : tp.alpha) aMax = std::max(aMax, a);
             std::ostringstream m;                  // a fresh stream: no inherited precision or fixed flags
-            m << "  [seed] thermodynamic profile at P = " << P << " Pa: feed bubble point "
+            m << "  [seed] thermodynamic profile at P = " << Pstage[0] << " Pa: feed bubble point "
               << tp.Tbubble << " K"
               << (tp.Tdew > 0.0 ? ", dew point " + std::to_string(tp.Tdew) + " K" : std::string())
               << "; relative volatilities up to " << aMax
@@ -1779,7 +1782,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     else
     {
-        const auto satRange = columnLadder::feedSaturationRange(thermo, P, N, n, Ffeed, zfeed);
+        const auto satRange = columnLadder::feedSaturationRange(thermo, Pstage[0], Pstage[N-1], N, n, Ffeed, zfeed);
         const scalar tsMin = satRange.tsMin, tsMax = satRange.tsMax;
         cmoLay.box(opts.lower, opts.upper, tsMin, tsMax, Tseed);
         cmoLay.typX(opts.typX, totFeed, Rseed);
@@ -1945,7 +1948,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  finite-difference Jacobian measures it (NDResult::analyticMismatch), announced.
     columnJacobian::CmoTerms cmoTerms;
     cmoTerms.N = N;  cmoTerms.n = n;  cmoTerms.nv = nv;  cmoTerms.nDec = nDec;
-    cmoTerms.thermo = &thermo;  cmoTerms.P = P;
+    cmoTerms.thermo = &thermo;  cmoTerms.Pstage = &Pstage;
     cmoTerms.L = &L;  cmoTerms.V = &V;  cmoTerms.Udraw = &Udraw;  cmoTerms.Wdraw = &Wdraw;
     cmoTerms.D = &D;  cmoTerms.Bf = &Bf;  cmoTerms.R = &R;  cmoTerms.Rseed = Rseed;
     cmoTerms.balanceScale = balanceScale;
@@ -2198,7 +2201,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     for (int it = 0; it < 60; ++it)
                     {
                         auto sumy = [&](scalar Tt) {
-                            const sVector K = stageKOnTrial(Tt, xj);
+                            const sVector K = stageKOnTrial(j, Tt, xj);
                             scalar s = 0.0;
                             for (std::size_t i = 0; i < n; ++i) s += K[i]*xj[i];
                             return s; };
@@ -2529,14 +2532,14 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             for (std::size_t j = 0; j < N; ++j)
             {
                 unpack(res.x, j, xs1[j], Ts1[j]);
-                const sVector K = stageKOnTrial(Ts1[j], xs1[j]);
+                const sVector K = stageKOnTrial(j, Ts1[j], xs1[j]);
                 for (std::size_t i = 0; i < n; ++i) ys1[j][i] = K[i] * xs1[j][i];
             }
             if (murphreeMesh) applyMurphree(ys1);
             sVector yD = ys1[0];
             { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
               if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
-            Tbub0 = bubbleTWithItsVapour(thermo, yD, P, Ts1[0], 1.0e-12, &ok);
+            Tbub0 = bubbleTWithItsVapour(thermo, yD, Pstage[0], Ts1[0], 1.0e-12, &ok);   // the reflux: top
             if (ok)
                 phi0 = (hs.hL(yD, Tbub0) - hs.hL(yD, spec.Treflux))
                      / (hs.hV(yD, Ts1[0]) - hs.hL(yD, Tbub0));
@@ -2669,14 +2672,14 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  The lever fraction returned is the POLISHED one.
     struct SplitCandidate { bool ok = false; columnStageSplit::Split s; std::string why; std::size_t nCands = 0; };
     const auto splitCandidate = [&](const columnStageSplit::LiquidModel& lm, const sVector& molarMass,
-                                    scalar Tj, const sVector& xj, const solver::StabilityResult& st) -> SplitCandidate
+                                    std::size_t j, scalar Tj, const sVector& xj, const solver::StabilityResult& st) -> SplitCandidate
     {
         SplitCandidate out;
         columnStageSplit::Split sd;
         bool seeded = false;
         try
         {
-            FlashInput fin;  fin.F = 1.0;  fin.T = Tj;  fin.P = P;  fin.z = xj;
+            FlashInput fin;  fin.F = 1.0;  fin.T = Tj;  fin.P = Pstage[j];  fin.z = xj;
             FlashOptions fo;  fo.phaseSet = PhaseSet::LL;  fo.verbosity = 0;
             const auto sol = IsothermalFlash::solveCore(fin, thermo, fo);
             if (sol.converged && sol.liquidLiquid)
@@ -3062,10 +3065,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const Phase& ph = thermo.phase(liq[0]);
         const std::size_t tail = first.x.size() - N * mvB;
         const std::size_t bs = mvB + n;
-        const scalar Pbar = P / 1.0e5;
+        std::vector<scalar> Pbar(N);                 // C765: bar, per stage
+        for (std::size_t j = 0; j < N; ++j) Pbar[j] = Pstage[j] / 1.0e5;
         columnStageSplit::LiquidModel lm;
         lm.gamma = [&](scalar T, const sVector& xx) { return ph.activityCoefficients(T, xx); };
-        lm.K = [&](scalar T, const sVector& xx) { return stageKOnTrial(T, xx); };
+        lm.K = [&](std::size_t j, scalar T, const sVector& xx) { return stageKOnTrial(j, T, xx); };
         sVector molarMass(n, 0.0);
         for (std::size_t i = 0; i < n; ++i) molarMass[i] = thermo.comp(i).MW();
 
@@ -3203,8 +3207,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             const std::size_t j = static_cast<std::size_t>(stage);
             solver::StabilityStarts st;
             st.binaryMidpoints = true;
-            const auto rI  = solver::michelsenTPD(ph, lastT[j], Pbar, splitCtx.xI[j],  -1.0e-3, 100, 1.0e-6, st);
-            const auto rII = solver::michelsenTPD(ph, lastT[j], Pbar, splitCtx.xII[j], -1.0e-3, 100, 1.0e-6, st);
+            const auto rI  = solver::michelsenTPD(ph, lastT[j], Pbar[j], splitCtx.xI[j],  -1.0e-3, 100, 1.0e-6, st);
+            const auto rII = solver::michelsenTPD(ph, lastT[j], Pbar[j], splitCtx.xII[j], -1.0e-3, 100, 1.0e-6, st);
             liqStab[j] = (rI.tmMin <= rII.tmMin) ? rI : rII;
             return {cpp::verdictOf(rI), cpp::verdictOf(rII)};
         };
@@ -3214,7 +3218,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             const std::size_t j = static_cast<std::size_t>(stage);
             cpp::Candidate c;
-            const SplitCandidate sc = splitCandidate(lm, molarMass, lastT[j], lastX[j], lastStab[j]);
+            const SplitCandidate sc = splitCandidate(lm, molarMass, j, lastT[j], lastX[j], lastStab[j]);
             c.ok = sc.ok;
             if (sc.ok) { c.xI = sc.s.xI;  c.xII = sc.s.xII;  c.beta = sc.s.beta; }
             else c.reason = sc.nCands == 0 ? std::string("the test gives no second-liquid trial composition")
@@ -3493,7 +3497,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  before, every golden row unmoved.
         scalar lambdaMean = 0.0;
         for (std::size_t j = 0; j < N; ++j)
-            lambdaMean += std::abs(hs.hV(x[j], T[j]) - hs.hL(x[j], T[j]));
+            lambdaMean += std::abs(hs.hV(x[j], T[j]) - hs.hL(x[j], T[j]));   // a SCALE: at the top's P
         lambdaMean /= static_cast<scalar>(N);
         if (!(lambdaMean > 0.0))
             throw std::runtime_error("DistillationColumn(fullMESH): the stage"
@@ -3515,8 +3519,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             //  C587 S-B3a1: a feed split over stages puts phi F on each (feedEnthalpy is linear in F).
             auto hOf = [&](scalar Fpart) {
                 return r.state
-                    ? feedEnthalpy(*r.state, Fpart, r.T, r.P > 0.0 ? r.P : P, r.z, thermo, hs)
-                    : Fpart * hs.hQuality(1.0 - r.q, r.z, r.T); };
+                    ? feedEnthalpy(*r.state, Fpart, r.T, r.P > 0.0 ? r.P : Pstage[r.j], r.z, thermo, hs)
+                    : Fpart * hs.hQualityAt(1.0 - r.q, r.z, r.T, Pstage[r.j]); };
             if (r.split.empty()) stageFeedEnthalpy[r.j] += hOf(r.F);
             else for (const auto& [js, phi] : r.split) stageFeedEnthalpy[js] += hOf(phi * r.F);
         }
@@ -3666,7 +3670,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  eliminated fraction 1 - sum(x) is NOT boxed here (a linear
         //  inequality; slice 2).  Extents carry no bound.
         {
-            const auto satRange = columnLadder::feedSaturationRange(thermo, P, N, n, Ffeed, zfeed);
+            const auto satRange = columnLadder::feedSaturationRange(thermo, Pstage[0], Pstage[N-1], N, n, Ffeed, zfeed);
             const scalar tsMin = satRange.tsMin, tsMax = satRange.tsMax;
             fullLay.box(optsF.lower, optsF.upper, tsMin, tsMax, T);
             optsF.globalisation = solver::Globalisation::armijo;
@@ -3886,9 +3890,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             const std::size_t jTopE = murphreeTopIsDevice ? 1 : 0;
             const std::string who = "DistillationColumn '" + dict->name() + "' (fullMESH, computed tray efficiency): ";
             auto bubbleE = [&](const sVector& xl, scalar Tg)
-            { return bubbleTWithItsVapour(thermo, xl, P, Tg, 1.0e-12); };
+            { return bubbleTWithItsVapour(thermo, xl, Pstage[0], Tg, 1.0e-12); };   // stage j: S3 (ColumnTrayEfficiency)
             auto equilibriumE = [&](const sVector& xl, scalar Tl)
-            { return normalisedVapour(stageVapourK(thermo, Tl, P, xl), xl); };
+            { return normalisedVapour(stageVapourK(thermo, Tl, Pstage[0], xl), xl); };   // stage j: S3
             const std::function<void(std::vector<sVector>&)> mapE = applyMurphree;
             columnTrayEfficiency::ProfilePass lastPass;
             auto passOn = [&](const sVector& u)
@@ -3901,7 +3905,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     ys[j] = columnResidual::stageVapourStarFull(fullEv, u, j);
                 }
                 const auto yRows = columnTrayEfficiency::trayVapour(ys, xp, &mapE);
-                lastPass = columnTrayEfficiency::evaluateProfile(effSpec, thermo, P, Tp, xp, Vp, Lp,
+                lastPass = columnTrayEfficiency::evaluateProfile(effSpec, thermo, Pstage[0], Tp, xp, Vp, Lp,   // one P until S3
                     yRows, jTopE, effGeo, bubbleE, equilibriumE);
                 return lastPass.Phi;
             };
@@ -4292,7 +4296,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the duties and their closures, the per-tray chemistry, the hydraulics) lives in ColumnPublish.cpp.
     const columnPublish::In pubIn{
         n, N, NF, nDraws, nRx,
-        P, R, D, Bf, EmvMesh, EmvStage, kaTmin, kaTmax, mCatPerStage, bannerResid, splitIsoMax, splitLeverMax, splitBetaMin, splitBetaMax,
+        Pstage, R, D, Bf, EmvMesh, EmvStage, kaTmin, kaTmax, mCatPerStage, bannerResid, splitIsoMax, splitLeverMax, splitBetaMin, splitBetaMax,
         murphreeMesh, partialCond, decant, fullMeshWord, reactive, kinetic, adsorption, kineticExpr, splitRan, bannerFull, evidenceFrozen,
         bannerIters, retryHistoryMark, splitIters,
         condenser, kaForm,
@@ -4479,6 +4483,7 @@ int DistillationColumn::solve(const DictPtr& dict,
 {
     int rc = 0;
     phaseVerdict_.clear();           // C566 S12: the policy that accepts this solve sets it
+    stagePressure_.clear();          // C765: the rigorous body sets it
     parts_ = ColumnParts{};          // C589: streams are re-published by the path that solves
     {
         auto od0 = dict->subDict("operation");
@@ -4528,16 +4533,27 @@ int DistillationColumn::solve(const DictPtr& dict,
     scalar P = 0.0;
     if (operDict->found("P")) P = operDict->lookupScalar("P", Dims::pressure);
     else if (dict->found("feed")) P = dict->subDict("feed")->lookupScalar("P", Dims::pressure);
+    //  C765: the stage liquids at their own pressures -- the rigorous body's Pstage when it ran
+    //  (stagePressure_), the one P of the other paths otherwise -- in bar, one per profile stage.
+    std::vector<scalar> PbarStage;
+    {
+        const auto itT = profile_.columns.find("T");
+        const std::size_t Np = (itT == profile_.columns.end()) ? 0 : itT->second.size();
+        if (stagePressure_.size() == Np && Np > 0)
+            for (auto p : stagePressure_) PbarStage.push_back(p / 1.0e5);
+        else
+            PbarStage.assign(Np, P / 1.0e5);
+    }
     //  The stage liquids first (the message that names the stage), then the overhead
     //  condensate of a total condenser (the message that names the decanter).
     //  The phase policy's last verdict on an accepted state IS the published one: the check prints it
     //  and does not re-derive it (C566 S12).
-    if (columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_,
+    if (columnLiquidStability::check(dict->name(), thermo, PbarStage, profile_, kpis_,
                                      phaseVerdict_.empty() ? nullptr : &phaseVerdict_) != 0)
         return 1;
     //  C550 S2c, COLUMN HALF: the opt-in certificate of the published stage liquids (information only).
     if (operDict->lookupWordOrDefault("certifyLiquids", "no") == "yes")
-        columnLiquidStability::certifyStages(dict->name(), thermo, P / 1.0e5, profile_, kpis_, verbosity);
+        columnLiquidStability::certifyStages(dict->name(), thermo, PbarStage, profile_, kpis_, verbosity);
     if (!produced_.empty() && readCondenserType(operDict, dict->name(), 0) == CondenserType::decanter
         && columnDecanter::checkDistillate(dict->name(), thermo,
                readDecanter(operDict, dict->name(), thermo),   // the Spec the solve read

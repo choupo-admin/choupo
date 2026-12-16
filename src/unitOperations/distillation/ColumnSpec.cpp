@@ -571,6 +571,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     s.murphreeMesh = murphreeMesh;  s.multiFeed = multiFeed;
     s.feedDict = feedDict;  s.compDict = compDict;  s.P = P;  s.N = N;
     s.EmvStage.assign(N, EmvMesh);
+    s.Pstage.assign(N, P);              // C765 S1a: uniform, the same double in every entry
     s.hasR = hasR;  s.hasD = hasD;  s.hasBr = hasBr;  s.hasBu = hasBu;  s.specBoil = specBoil;
     s.condenser = condenser;  s.decant = decant;  s.decSpec = decSpec;
     s.partialCond = partialCond;  s.murphreeTopIsDevice = murphreeTopIsDevice;

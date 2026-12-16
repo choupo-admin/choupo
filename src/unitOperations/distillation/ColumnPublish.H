@@ -66,7 +66,7 @@ struct Vapours
     bool                 allOk = true;     // every stage's incipient-vapour iteration converged
 };
 
-Vapours stageVapours(const ThermoPackage& thermo, scalar P, const sVector& T,
+Vapours stageVapours(const ThermoPackage& thermo, const sVector& Pstage, const sVector& T,
                      const std::vector<sVector>& x, bool splitRan, const std::vector<char>& splitIn,
                      const columnResidual::SplitCtx& splitCtx, bool murphreeMesh,
                      const std::function<void(std::vector<sVector>&)>& applyMurphree);
@@ -82,7 +82,7 @@ struct In
     const std::size_t& NF;
     const std::size_t& nDraws;
     const std::size_t& nRx;
-    const scalar& P;
+    const sVector& Pstage;        // C765: the pressure per stage (size N; stage 1 the top)
     const scalar& R;
     const scalar& D;
     const scalar& Bf;

@@ -88,7 +88,7 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
       R_(fe.ev.R), Bspec_(fe.Bspec), boilup_(fe.boilup), totFeed_(fe.totFeed),
       Ffeed_(fe.ev.Ffeed), zfeed_(fe.ev.zfeed),
       stageFeedH_(fe.stageFeedEnthalpy),
-      ev_{ fe.ev.thermo, fe.ev.P, fe.ev.lay, rec_, traffic_, fe.ev.cont,
+      ev_{ fe.ev.thermo, fe.ev.Pstage, fe.ev.lay, rec_, traffic_, fe.ev.cont,
            fe.ev.N, fe.ev.n, fe.ev.nv, fe.ev.nU, fe.ev.iDec, fe.ev.nDec, fe.ev.nRx,
            R_, fe.ev.Rseed, fe.ev.balanceScale,
            Ffeed_, zfeed_, fe.ev.Udraw, fe.ev.Wdraw,
@@ -102,7 +102,7 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
 {
     rec_.seedPriced.store(true);
     const std::size_t N = N_, n = n_, mv = mv_;
-    const scalar P = fe.ev.P;
+    const sVector& Pstage = fe.ev.Pstage;      // C765: a feed with no P takes its stage's
 
     // ---- State ---------------------------------------------------------
     for (std::size_t c = 0; c < mU_; ++c)
@@ -174,7 +174,7 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
                              VarKind::Inlet, false, 0.0, 0.0, r.T, "K"});
             vars_.push_back({r.name + "@" + std::to_string(r.j + 1) + ".P",
                              VarKind::Inlet, false, 0.0, 0.0,
-                             r.P > 0.0 ? r.P : P, "Pa"});
+                             r.P > 0.0 ? r.P : Pstage[r.j], "Pa"});
             col += n + 2;
         }
         inPorts_.push_back(p);
@@ -234,7 +234,7 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
         const std::size_t c = static_cast<std::size_t>(feedFirst_[k]);
         for (std::size_t i = 0; i < n; ++i) v0_[c + i] = r.F * r.z[i];
         v0_[c + n]     = r.T;
-        v0_[c + n + 1] = r.P > 0.0 ? r.P : P;
+        v0_[c + n + 1] = r.P > 0.0 ? r.P : Pstage[r.j];
     }
     if (!specBoil_) { v0_[iDesign_] = R_;     v0_[iDesign_ + 1] = traffic_.D; }
     else            { v0_[iDesign_] = Bspec_; v0_[iDesign_ + 1] = boilup_; }
@@ -268,7 +268,7 @@ void ColumnAnalytic::apply(const sVector& v) const
     if (!specBoil_) { R_ = v[iDesign_];     traffic_.D = v[iDesign_ + 1]; }
     else            { Bspec_ = v[iDesign_]; boilup_ = v[iDesign_ + 1]; }
 
-    const scalar P = src_.ev.P;
+    const sVector& Pstage = src_.ev.Pstage;
     if (shares_)
     {
         for (std::size_t j = 0; j + 1 < N; ++j) cShare_[j] = v[iShare_ + j];
@@ -280,7 +280,7 @@ void ColumnAnalytic::apply(const sVector& v) const
     for (std::size_t k = 0; k < feeds_.size(); ++k)
     {
         const auto& r = feeds_[k];
-        scalar F = r.F, T = r.T, Pk = r.P > 0.0 ? r.P : P;
+        scalar F = r.F, T = r.T, Pk = r.P > 0.0 ? r.P : Pstage[r.j];
         sVector z = r.z;
         if (feedFirst_[k] >= 0)
         {
@@ -293,7 +293,7 @@ void ColumnAnalytic::apply(const sVector& v) const
         auto hOf = [&](scalar Fpart) {
             return r.state
                 ? columnInternal::feedEnthalpy(*r.state, Fpart, T, Pk, z, src_.ev.thermo, src_.hs)
-                : Fpart * src_.hs.hQuality(1.0 - r.q, z, T); };
+                : Fpart * src_.hs.hQualityAt(1.0 - r.q, z, T, Pstage[r.j]); };
         if (r.split.empty())
         {
             Ffeed_[r.j] += F;
@@ -447,7 +447,7 @@ Status ColumnAnalytic::shareColumns(const sVector& v, std::vector<Entry>& J) con
             {
                 src_.lay.unpackStage(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
                 if (!(all || j == 0)) continue;
-                const sVector K = columnResidual::stageKOnTrial(ev_, Ts[j], xs[j]);
+                const sVector K = columnResidual::stageKOnTrial(ev_, j, Ts[j], xs[j]);
                 ys[j].assign(n, 0.0);
                 for (std::size_t i = 0; i < n; ++i) ys[j][i] = K[i] * xs[j][i];
             }
@@ -456,7 +456,7 @@ Status ColumnAnalytic::shareColumns(const sVector& v, std::vector<Entry>& J) con
         }
         const sVector yD = normalised(y0);
         bool ok = true;
-        const scalar Tr = columnInternal::bubbleTWithItsVapour(src_.ev.thermo, yD, src_.ev.P,
+        const scalar Tr = columnInternal::bubbleTWithItsVapour(src_.ev.thermo, yD, src_.ev.Pstage[0],   // the reflux: top
                                                                T0, 1.0e-12, &ok);
         if (!ok) return Status::leftRegime;
         const scalar hR = src_.hs.hL(yD, Tr);
@@ -475,7 +475,7 @@ Status ColumnAnalytic::shareColumns(const sVector& v, std::vector<Entry>& J) con
         {
             const auto& r = feeds_[k];
             if (r.split.empty()) continue;
-            scalar F = r.F, T = r.T, Pk = r.P > 0.0 ? r.P : src_.ev.P;
+            scalar F = r.F, T = r.T, Pk = r.P > 0.0 ? r.P : src_.ev.Pstage[r.j];
             sVector Fz(n);
             for (std::size_t i = 0; i < n; ++i) Fz[i] = r.F * r.z[i];
             if (feedFirst_[k] >= 0)
@@ -489,7 +489,7 @@ Status ColumnAnalytic::shareColumns(const sVector& v, std::vector<Entry>& J) con
             for (std::size_t i = 0; i < n; ++i) z[i] = Fz[i] / F;
             const scalar hF = r.state
                 ? columnInternal::feedEnthalpy(*r.state, F, T, Pk, z, src_.ev.thermo, src_.hs)
-                : F * src_.hs.hQuality(1.0 - r.q, z, T);
+                : F * src_.hs.hQualityAt(1.0 - r.q, z, T, src_.ev.Pstage[r.j]);
             for (std::size_t m = 0; m < r.split.size(); ++m)
             {
                 const std::size_t s = r.split[m].first;
@@ -512,7 +512,8 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
     ++outletCalls_;
     const std::size_t N = N_, n = n_;
     const auto& hs = src_.hs;
-    const scalar P = src_.ev.P;
+    const sVector& Pstage = src_.ev.Pstage;
+    const scalar P = Pstage[0];                 // the condenser and the distillate: top
     try
     {
         apply(v);
@@ -524,7 +525,7 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
         {
             src_.lay.unpackStage(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
             if (!(all || shares_ || j <= 1 || j == N - 1)) continue;
-            const sVector K = columnResidual::stageKOnTrial(ev_, Ts[j], xs[j]);
+            const sVector K = columnResidual::stageKOnTrial(ev_, j, Ts[j], xs[j]);
             ys[j].assign(n, 0.0);
             for (std::size_t i = 0; i < n; ++i) ys[j][i] = K[i] * xs[j][i];
         }
@@ -556,13 +557,13 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
             o[n + 2 + i] = Ls[r] * xs[r][i];
         }
         o[n] = Tdist;          o[n + 1] = P;
-        o[2 * n + 2] = Ts[r];  o[2 * n + 3] = P;
+        o[2 * n + 2] = Ts[r];  o[2 * n + 3] = Pstage[r];   // the bottoms: the reboiler's P
         //  The reboiler's own envelope on the stage traffic (the full MESH's
         //  bottoms row is L_N = B).
-        scalar Qr = Vs[r] * hs.hV(yN, Ts[r]) + Ls[r] * hs.hL(xs[r], Ts[r])
-                  - Ls[r - 1] * hs.hL(xs[r - 1], Ts[r - 1]) - stageFeedH_[r];
-        if (src_.ev.Udraw[r] > 0.0) Qr += src_.ev.Udraw[r] * hs.hL(xs[r], Ts[r]);
-        if (src_.ev.Wdraw[r] > 0.0) Qr += src_.ev.Wdraw[r] * hs.hV(yN, Ts[r]);
+        scalar Qr = Vs[r] * hs.hVat(yN, Ts[r], Pstage[r]) + Ls[r] * hs.hLat(xs[r], Ts[r], Pstage[r])
+                  - Ls[r - 1] * hs.hLat(xs[r - 1], Ts[r - 1], Pstage[r - 1]) - stageFeedH_[r];
+        if (src_.ev.Udraw[r] > 0.0) Qr += src_.ev.Udraw[r] * hs.hLat(xs[r], Ts[r], Pstage[r]);
+        if (src_.ev.Wdraw[r] > 0.0) Qr += src_.ev.Wdraw[r] * hs.hVat(yN, Ts[r], Pstage[r]);
         o[2 * n + 4] = Qc;
         o[2 * n + 5] = Qr;
         if (shares_)
