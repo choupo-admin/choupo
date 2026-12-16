@@ -62,7 +62,11 @@ export interface RunProgress {
    *  be replayed slower with a cursor (`replayAt`). */
   sequence: SequenceEvent[];
   tearIters: TearIteration[];
+  /** the Newton's finite-difference sweeps, one line each (the engine counts
+   *  their units rather than printing a pair per unit) */
+  probes: ProbeSweep[];
 }
+export interface ProbeSweep { variable: number; units: number; ms: number; after: number }
 
 export interface SequenceEvent {
   name: string; type: string; phase: SequencePhase; pass: number;
@@ -78,6 +82,16 @@ export const FRAME_MS = 33;
  *  unit per probe); the oldest events go first. */
 export const SEQUENCE_CAP = 20000;
 
+/** What a finished run keeps for the replay: the engine's recorded sequence,
+ *  or null when it printed none (a run of a single unit with no sequence). */
+export interface RunReplayData {
+  sequence: SequenceEvent[]; tearIters: TearIteration[]; probes: ProbeSweep[];
+}
+export function replayDataOf(p: RunProgress): RunReplayData | null {
+  return p.sequence.length > 0
+    ? { sequence: p.sequence, tearIters: p.tearIters, probes: p.probes } : null;
+}
+
 /** The ENGINE's verdict on one event: lit if it lasted more than a frame. */
 export function wasLit(e: SequenceEvent): boolean {
   return e.ms !== null && e.ms > FRAME_MS;
@@ -86,20 +100,22 @@ export function wasLit(e: SequenceEvent): boolean {
 /** The sequence up to and including event `cursor`, for a slow replay: the
  *  unit at the cursor, the recycle pass and the latest tear residual so far.
  *  Pure; it invents nothing -- it indexes what the engine printed. */
-export function replayAt(p: RunProgress, cursor: number): {
-  event: SequenceEvent | null; tear: TearIteration | null;
+export function replayAt(p: Pick<RunProgress, "sequence" | "tearIters"> & { probes?: ProbeSweep[] }, cursor: number): {
+  event: SequenceEvent | null; tear: TearIteration | null; probes: number;
 } {
   const i = Math.min(Math.max(cursor, 0), p.sequence.length - 1);
   const event = p.sequence[i] ?? null;
-  if (!event) return { event: null, tear: null };
+  if (!event) return { event: null, tear: null, probes: 0 };
   let tear: TearIteration | null = null;
   for (const t of p.tearIters) if (t.after <= event.pass) tear = t;
-  return { event, tear };
+  let probes = 0;
+  for (const q of p.probes ?? []) if (q.after <= event.pass) probes++;
+  return { event, tear, probes };
 }
 
 export const IDLE_RUN_PROGRESS: RunProgress = Object.freeze({
   unit: null, type: null, since: null, visit: 0, carry: "",
-  sequence: [], tearIters: [],
+  sequence: [], tearIters: [], probes: [],
 }) as RunProgress;
 
 /** Feed one log chunk (any number of lines, possibly a partial one) that
@@ -135,6 +151,8 @@ export function progressOnChunk(p: RunProgress, chunk: string, now: number): Run
           }
         }
         if (next.unit === q.name) next = { ...next, unit: null, type: null, since: null };
+      } else if (q.kind === "probe") {
+        next = { ...next, probes: [...next.probes, { variable: q.variable, units: q.units, ms: q.ms, after: q.after }] };
       } else {
         next = { ...next, tearIters: [...next.tearIters, { iter: q.iter, residual: q.residual, tears: q.tears, after: q.after }] };
       }
@@ -144,7 +162,7 @@ export function progressOnChunk(p: RunProgress, chunk: string, now: number): Run
     if (b) {
       next = { unit: b.qualifiedName, type: b.type, since: now,
                visit: next.visit + 1, carry: next.carry,
-               sequence: next.sequence, tearIters: next.tearIters };
+               sequence: next.sequence, tearIters: next.tearIters, probes: next.probes };
     } else if (next.unit !== null && endsUnitPhase(line)) {
       next = { ...next, unit: null, type: null, since: null };
     }
