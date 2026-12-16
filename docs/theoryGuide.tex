@@ -10730,7 +10730,7 @@ the series cancels in floating point, and $J=x/4-1+R(x)$ with $R$ a
 40-term Chebyshev series in a variable linear in $x^{-0.1}$ over
 $2\le x\le10^{10}$ (above $10^{10}$, $R$ is below the last bit of $J$).
 Its coefficients are interpolated from a 40-digit quadrature of
-\eqref{eq:Jfunc} by \file{bin/curate/gen_pitzer_etheta_J.py}, which also
+\eqref{eq:Jfunc} by \file{bin/curate/gen\_pitzer\_etheta\_J.py}, which also
 regenerates them.  $J'$ and $J''$ are the exact derivatives of the same
 two representations.
 
@@ -11256,14 +11256,57 @@ HMW base set; the full $\beta(T)$, $\theta(T)$ temperature surface is
 deferred (the dominant temperature dependence enters only through
 $A_\phi(T)$, scaled by the Born--Bjerrum factor, and through the
 single-salt $\partial\beta/\partial T$ calorimetric slots).
-\emph{The water factor stops at 0\,\textdegree C.}  $A_\phi(T)/A_\phi(25\,^\circ\mathrm{C})$
+\emph{The water factor below 0\,\textdegree C.}\label{sec:aphi-below-zero}
+Above 273.15\,K $A_\phi(T)/A_\phi(25\,^\circ\mathrm{C})$
 is the curated quintic of Silvester \& Pitzer~\cite{SilvesterPitzer1977} (Table~II,
-0--300\,\textdegree C) and every electrolyte kernel (Davies, Pitzer, Bromley,
-Meissner, eNRTL, Edwards) reads it; below 273.15\,K it is held at its
-0\,\textdegree C value, so its slope is exactly zero and the Debye--H\"uckel
-enthalpy of dilution $A_L=4RT^2\,\mathrm dA_\phi/\mathrm dT$ (about
-1.3\,kJ/mol just above 0\,\textdegree C) vanishes.  The run says so once
-(\code{[aphi-span]}, category \code{validity}); no number moves.  The ion
+0--300\,\textdegree C), and every electrolyte kernel (Davies, Pitzer, Bromley,
+Meissner, eNRTL, Edwards) reads it.  Between 238.15 and 273.15\,K the same
+factor is the water of Archer \& Wang~\cite{ArcherWang1990},
+\begin{equation}\label{eq:aphi-archer-wang}
+A_\phi=\frac{e^3\,(2\pi N_A\rho)^{1/2}}{3\,(4\pi\,\varepsilon\,\varepsilon_0 k_B T)^{3/2}},
+\end{equation}
+(their Table~1, 0.1\,MPa) with the permittivity $\varepsilon$ from the
+Kirkwood relation, eq.~(1a) (p.~373), and the correlation factor $g(T)$ of
+eq.~(3) (p.~374) with the nine parameters of Table~2 (p.~375;
+$b_6=-1246.311$\,K).  The density is Kell's polynomial extended below
+0\,\textdegree C (the paper used Hill's equation above 250\,K and Speedy \&
+Angell below; neither is carried here, and the extension reproduces their
+Table~5, p.~383, at 263.15, 268.15, 273.15 and 278.15\,K to $3\times10^{-6}$
+relative: $A_\phi(263.15\,\mathrm K)=0.370881$ against 0.37088).  The engine
+uses the ratio $A_\phi(T)/A_\phi(298.15\,\mathrm K)$ of this one formula plus a
+smooth offset $(c_0+(c_1-c_0/\tau)\,\Delta T)\,e^{\Delta T/\tau}$,
+$\Delta T=T-273.15$\,K, $\tau=10$\,K, chosen so that the factor and its slope
+join the quintic with continuity $C^1$ at 273.15\,K.  The raw jumps the offset
+removes are $9.8\times10^{-4}$ in the factor (0.1\,\%) and $5.3\times10^{-5}$
+per K in its slope (3.9\,\%); the offset decays to 0.1\,\% of itself by
+263\,K.  0.1\,\% is of the order of the spread between published $A_\phi$ values at 273\,K (not re-derived here), so no number in the dilute range is asked to carry more than its own uncertainty.  The
+validity edge is 238.15\,K; below it the factor is held at its 238.15\,K value
+with zero slope, the Debye--H\"uckel enthalpy of dilution
+$A_L=4RT^2\,\mathrm dA_\phi/\mathrm dT$ (about 1.3\,kJ/mol just above
+0\,\textdegree C, now continued below it) vanishes, and the run says so once
+(\code{[aphi-span]}, category \code{validity}).
+\label{sec:ice-law-murphy-koop}%
+\emph{The ice law.}  The crystal of water in a freezing-point or
+freeze-concentration run is a \code{SolidPhase} whose equality of chemical
+potential with the liquid is $\ln a_w=\ln(p_\mathrm{ice}/p_\mathrm{liq})$ at
+equilibrium.  The default law is Murphy \& Koop~\cite{MurphyKoop2005}, eq.~(7)
+(p.~1542) for ice and eq.~(10) (p.~1543) for supercooled liquid, valid
+123--332\,K:
+\begin{align}
+\ln p_\mathrm{ice} &= 9.550426-\tfrac{5723.265}{T}+3.53068\ln T-0.00728332\,T,\label{eq:murphy-koop-ice}\\
+\ln p_\mathrm{liq} &= 54.842763-\tfrac{6763.22}{T}-4.210\ln T+0.000367\,T
+ +\tanh\!\big(0.0415\,(T-218.8)\big)\,\big(53.878-\tfrac{1331.22}{T}-9.44523\ln T+0.014025\,T\big),\label{eq:murphy-koop-liq}
+\end{align}
+($p$ in Pa).  Unlike the constant-$\Delta H_\mathrm{fus}$ law kept for every
+other crystal, $\Delta G_\mathrm{fus}=-RT\ln(p_\mathrm{ice}/p_\mathrm{liq})$
+here carries the liquid/solid heat-capacity term
+$-\Delta C_p\,[(T-T_\mathrm{fus})/T+\ln(T_\mathrm{fus}/T)]/R$ that the
+constant law omits: 0.014 in $\ln a_w$ at $-20$\,\textdegree C, i.e.\ 1.4\,\%
+of the water activity.  Outside 123--332\,K water also falls back to the
+$\Delta H_\mathrm{fus}$ law.  Witness: \code{fpd01\_nacl\_freezing} reaches
+7.006\,K at 2\,mol/kg against 6.984\,K of Hall \emph{et al.}~\cite{HallSternerBodnar1988}
+eq.~(2) (a regression of their measured ice liquidus, $\pm0.030$\,K); before
+the two corrections it was 6.835\,K (1.9\,\% low).  The ion
 roster is the core seawater/brine system plus carbonates and, since the
 borate slice (\S\ref{sec:hmw-borate}), borate; $\text{H}_4\text{SiO}_4$,
 $\text{HSO}_4^-$ and the higher neutral system are intentionally out.  $J(x)$ is the defining integral itself, to double precision
@@ -49647,6 +49690,23 @@ fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
 coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
 reference against which the eNRTL temperature statement of
 \S\ref{ch:enrtl} was measured.
+
+\bibitem{ArcherWang1990} Archer, D. G., \& Wang, P., ``The Dielectric
+Constant of Water and Debye--H\"uckel Limiting Law Slopes'', \emph{J.\ Phys.\
+Chem.\ Ref.\ Data}, 19(2), 371--411 (1990). Eqs.~(1a) and (3), Tables~1, 2
+and~5: the permittivity and the Debye--H\"uckel slopes $A_\phi$, $A_H$, $A_J$
+of water between 238 and 573\,K at 0.1\,MPa or the saturation pressure.
+
+\bibitem{MurphyKoop2005} Murphy, D. M., \& Koop, T., ``Review of the vapour
+pressures of ice and supercooled water for atmospheric applications'',
+\emph{Q.\ J.\ R.\ Meteorol.\ Soc.}, 131, 1539--1565 (2005). Eq.~(7), p.~1542,
+for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
+
+\bibitem{HallSternerBodnar1988} Hall, D. L., Sterner, S. M., \& Bodnar, R. J.,
+``Freezing point depression of NaCl--KCl--H$_2$O solutions'', \emph{Econ.\
+Geol.}, 83(1), 197--202 (1988). Eq.~(2), p.~198: $\theta=cS+eS^3$
+($\pm0.030$\,K), the regression of their measured ice liquidus; for pure NaCl
+$c=0.6037$, $e=5.812\times10^{-4}$, $S$ in wt\,\%.
 
 \bibitem{SilvesterPitzer1977} Silvester, L. F., \& Pitzer, K. S.,
 ``Thermodynamics of Electrolytes. 8.\ High-Temperature Properties,
