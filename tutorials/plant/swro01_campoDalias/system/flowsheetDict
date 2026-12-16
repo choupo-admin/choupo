@@ -105,7 +105,7 @@
                              56.22 %); its concentrate recycled to the first
       product                4.9 mg/L of dissolved solids (target < 400),
                              boron 0.454 mg/L (< 0.5, a margin of 9 %)
-      energy recovery        flows balanced to 6e-4; 52.21 bar recovered on
+      energy recovery        flows balanced to 6e-6; 52.21 bar recovered on
                              5272 m3/h, 7.56 MW; adiabatic, its 424 kW of
                              dissipation warm both outlets by 0.035 K
       pump shaft powers      HP pump 8583 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
@@ -200,7 +200,7 @@ units
         type        splitter;
         in          feed1;
         outputs     ( toHPpump  toPX );
-        operation   { fractions ( 0.477297  0.522703 ); }   // SOLVED (C661, ion basis; again at C697 with the ion pairs corrected): the fraction that balances the exchanger's two flows (imbalance -3.7e-5) on the package's densities; 0.473983 on the lumped basis
+        operation   { fractions ( 0.477197  0.522803 ); }   // SOLVED (C661, ion basis; again at C697 with the ion pairs corrected): the fraction that balances the exchanger's two flows (imbalance -3.7e-5 at C697; re-solved after lowT E0 moved the densities: +6e-6) on the package's densities; 0.473983 on the lumped basis
     }
     {
         name        HPpump;
