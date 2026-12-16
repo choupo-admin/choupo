@@ -68,6 +68,7 @@ const std::vector<std::pair<std::string, std::string>>& table()
         { "waterGenerator",    "WG"  },
         { "waterStorage",      "TK"  },
         { "sieveTrays",        "TR"  },
+        { "valveTrays",        "TR"  },
         { "catalystCharge",    "CAT" },
         //  A rated machine is told apart by its `kind` (see kindLetters).
         { "ratedMachine:volumeRate",   "P"  },

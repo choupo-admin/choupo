@@ -22,6 +22,7 @@ kpi     column25               V_rect           0.0416666666667  1e-4
 kpi     column25               V_strip          0.0222988362448  1e-4
 kpi     column25               dP_column_kPa    12.5904057351    1e-4
 kpi     column25               diameter         1.22192972092    1e-4
+kpi     column25               traySpacing      0.5              1e-4
 kpi     column25               diameterDesigned 1                1e-4
 kpi     column25               diameter_rectifying 1.22192972092    1e-4
 kpi     column25               diameter_stripping 0.969443375754   1e-4

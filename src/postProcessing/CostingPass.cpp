@@ -580,9 +580,13 @@ int CostingPass::run(SimulationResult& result)
                      "(data/standards/assets/<material>.dat).\n";
         //  The tray set's source is NAMED where it differs: it was read from
         //  the authors' own program, not from the book's printed table.
-        bool anyTrays = false;
+        bool anyTrays = false, anyValveTrays = false;
         for (const auto& kv : result.costs)
-            if (kv.second.correlation == "tray-stack") anyTrays = true;
+            if (kv.second.correlation == "tray-stack")
+            {
+                anyTrays = true;
+                if (kv.second.factors.count("valveTray")) anyValveTrays = true;
+            }
         //  THE QUOTES' OWN DECLARATIONS, each beside its name: a quoted
         //  price is defended by where it comes from and why it is this
         //  plant's, and by how it enters the fixed capital.
@@ -631,6 +635,11 @@ int CostingPass::run(SimulationResult& result)
                          "  with Turton et al. 5th ed., sheet \"Equipment"
                          " Cost Data\" (Tower Trays, FBM, F_q) and its macro"
                          " calculateTrayCosts.\n";
+        if (anyValveTrays)
+            std::cout << "  Valve-tray stack: K1 3.3322, K2 0.4838, K3 0.3434, A 0.70-10.50 m2 -- Turton et al."
+                         " 3rd ed., Table A.1 p. 851 (row \"Valve\");\n"
+                         "  F_BM and F_q are the sieve stack's (Table A.5 p. 868; Table A.6 p. 870,"
+                         " IDs 60-62).\n";
     }
     std::cout << "=====================================================================\n\n";
     return failures;

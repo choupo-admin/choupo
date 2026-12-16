@@ -1,0 +1,166 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column39_valve_trays_design -- post-processing chain: ONE UNIT, FIVE ITEMS.
+
+  This is the first case in the corpus where a single flowsheet unit is sized
+  as several physical objects.  A `distillationColumn` is one MATHEMATICAL
+  operation and, on the ground, five things somebody buys:
+
+      shell        the tower                    costed as a vertical vessel
+      trays        the tray stack               costed by the tray -- see below
+      condenser    a shell-and-tube exchanger
+      reboiler     a shell-and-tube exchanger
+      refluxDrum   a drum for the condensate    costed as a vessel
+
+  Run the case and open `design/column39/` -- one specification sheet per item,
+  each with its inlets, its outlets, what was sized, the RULE that produced the
+  size, and what it costs.
+
+  WHERE THE DIAMETER COMES FROM.  Not from this file: it is the answer the
+  `hydraulics {}` block in `system/flowsheetDict` already computed, and the
+  sizing pass reads it off the column's own KPIs.  That is the whole point of
+  the ORDER -- the trays have to be able to pass the traffic before there is a
+  tower to cost.  The tower is built STRAIGHT at the
+  wider (rectifying) section, 1.222 m; the stripping trays alone would need
+  0.969 m.  A swaged tower's transition cone is not priced here, and Choupo reports both numbers rather than pretending to price the transition.
+
+  WHAT THIS FILE DECLARES, AND WHY IT MUST.  U, the approach temperature and
+  the drum's residence time are NOT consequences of a converged column: they
+  are choices about the SERVICE -- which coolant, which steam level, how much
+  surge the operator wants -- and they are the author's.  The engine refuses
+  the item by name rather than substituting a default U, because a default U
+  would be priced into the capital cost as though somebody had chosen it.
+  The values below are THIS CASE'S declaration and no curated datum:
+    * condenser  U 500 W/m2/K, LMTD 48 K   -- organic vapour condensing against
+      cooling water taken from 25 to 40 C, against a 81 C overhead.
+    * reboiler   U 800 W/m2/K, LMTD 17 K   -- LP steam against a 110 C bottoms.
+    * drum       5 minutes of condensate holdup, the usual operability figure.
+  Change them and every area, weight and cost below changes with them.
+
+  THE TRAY STACK IS COSTED BY THE TRAY (since 2026-10-05).  A tray is bought
+  by the tray, so it has its own shape: one tray's purchased cost from the
+  tower cross-section A, times the number of trays N, times a bare-module
+  factor F_BM chosen by the trays' MATERIAL CLASS, times a quantity factor F_q
+  that is above 1 for fewer than 20 trays (a short run costs more per tray).
+  The stack is labelled `valveTrays` because the hydraulics block says valve:
+  the coefficients are Turton et al. Table A.1 p. 851, row "Valve" (a sieve
+  deck would take the sieve set of column09); the run prints the source.  The material class is
+  DECLARED below (`trayMaterial`): trays are often a different metal from the
+  shell, F_BM moves the stack's cost by up to 5.6x, and the class is never
+  read off the construction material's name.  Delete that line and the trays
+  refuse by name and the totals line reads INCOMPLETE -- which is what this
+  case printed until the set was added, because inventing one would have
+  turned "uncosted" into "falsely costed".
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    column39;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                //  The same spacing the unit's `hydraulics {}` block declares.
+                //  It is what turns a stage COUNT into a tower HEIGHT.
+                traySpacing     0.50;       // m
+                pressureDesign  2.0;        // bar (atmospheric column, x2 margin)
+                corrosionAllow  0.003;      // m
+                jointEfficiency 1.0;
+
+                //  The TRAYS' material class, which prices them (F_BM): one of
+                //  carbonSteel | stainlessSteel | nickelAlloy.  Carbon steel
+                //  here, like the shell -- a hydrocarbon service with no
+                //  corrosion argument for anything better.
+                trayMaterial    carbonSteel;
+
+                //  The two end spaces are left UNDECLARED on purpose, so this
+                //  case shows what an engine default looks like when it is
+                //  announced: the run prints `[assumed] distillationColumn
+                //  'column39': disengagementHeight ...` and the shell's sheet
+                //  carries an `assumed ( ... )` line naming both.  Declare
+                //  `disengagementHeight` and `sumpHeight` here to own them.
+
+                condenser
+                {
+                    U               500.0;      // W/m2/K -- declared, see header
+                    LMTD            48.0;       // K
+                    pressureDesign  2.0;        // bar
+                }
+
+                reboiler
+                {
+                    U               800.0;      // W/m2/K -- declared, see header
+                    LMTD            17.0;       // K
+                    pressureDesign  2.0;        // bar
+                }
+
+                refluxDrum
+                {
+                    residenceTime   300.0;      // s -- 5 minutes of condensate
+                    pressureDesign  2.0;        // bar
+                    L_over_D        3.0;
+                    corrosionAllow  0.003;      // m
+                    jointEfficiency 1.0;
+                }
+            }
+        }
+    );
+}
+
+costing
+{
+    method      Turton;
+    year        2026;
+    cepci       820;        // target-year CEPCI
+    cepci2001   397;        // Turton base-year basis
+    usdToEur    0.92;
+}
+
+/*---------------------------------------------------------------------------*\
+  The figure the lesson opens on (DEV.md 4c C477).
+
+  The lesson: a converged column is not yet a feasible one; the hydraulics pass
+  sized the tower so that no tray passes 80 % of its flooding velocity.
+
+  The plot: how close each tray runs to flooding, tray by tray, and the downcomer
+  liquid backup beside it.  It declares how the run is DRAWN over what the column
+  already publishes; it computes nothing and changes no number.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    flood_by_tray;
+        type    profile;
+        title   "How close each tray runs to flooding: the design target is 80 %";
+        xAxis   { label "stage (1 = top tray)"; unit "-"; scale linear; }
+        yAxis   { label "approach to flooding velocity (1 = flooding)"; unit "-"; scale linear; }
+        note    "Read it: the worst tray is the highest point (stage 7, just above the feed, exactly 0.80: the diameter was chosen for it), and 1.0 is flooding. The drop at the feed is the stripping section's smaller vapour flow; the last stage is the reboiler and has no tray, so its zero is not a tray at all.";
+        series
+        (
+            { name flood; label "fraction of the flooding velocity"; unitOp column39; table profile; x stage; y floodApproach; style linesMarkers; }
+        );
+    }
+    {
+        name    backup_by_tray;
+        type    profile;
+        title   "Downcomer liquid backup, tray by tray";
+        xAxis   { label "stage (1 = top tray)"; unit "-"; scale linear; }
+        yAxis   { label "downcomer backup"; unit "mm"; scale linear; }
+        note    "Read it: the backup follows the same shape as the flooding approach and peaks at the same tray; compare its peak with the downcomer limit in the run's hydraulics table. The last stage is the reboiler (no tray, zero).";
+        series
+        (
+            { name backup; label "backup in the downcomer"; unitOp column39; table profile; x stage; y h_backup_mm; style linesMarkers; }
+        );
+    }
+);

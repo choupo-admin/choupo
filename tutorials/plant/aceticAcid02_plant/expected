@@ -270,6 +270,7 @@ layout  summary                internal         1                1e-4
 layout  summary                findings         5                1e-4
 kpi     lightsColumn           dP_column_kPa    13.7735205215    1e-4
 kpi     lightsColumn           diameter         0.342498283208   1e-4
+kpi     lightsColumn           traySpacing      0.5              1e-4
 kpi     lightsColumn           diameterDesigned 1                1e-4
 kpi     lightsColumn           diameter_rectifying 0.205522375922   1e-4
 kpi     lightsColumn           diameter_stripping 0.342498283208   1e-4

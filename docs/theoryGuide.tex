@@ -46310,6 +46310,226 @@ Eduljee (1959) as reproduced by Sinnott; no published algebraic fit of it was
 found that could be cited, so none is shipped and a declared $K_2$ is the only
 route.  Entrainment is not checked in this pass either, and the run says so.
 
+\subsection{Two-pass sieve trays: rating by the paired downcomer backup}\label{sec:two-pass-hydraulics}
+
+\code{hydraulics \{ passes 2; \}} on a \emph{sieve} tray is rated by the same pass as a
+single-pass tray, with the changes below (a valve tray is rated in Sections~\ref{sec:valve-tray-dry-head} and~\ref{sec:valve-tray-wet-head}).
+It is a rating only: the layout is in metres, so \code{diameter} must be declared and the
+DESIGN of a two-pass tray is refused by name.  The two tray kinds alternate down the column:
+\emph{C--S} (liquid enters at the centre and leaves over the two side weirs) and \emph{S--C}
+(enters at the sides, leaves over the two centre weirs).  Every outlet weir and every apron
+carries $q/2$.
+
+\paragraph{Layout.}  One function (\code{TrayHydraulics::layout}) forms every area, for the
+hydraulics and for the computed efficiency alike.  Single pass: $A_d=f_d A_T$,
+$A_a=A_T-2A_d$.  Two pass: $A_a$ is the declared \code{activeArea} of the whole tray,
+$A_{d,s}$ = \code{sideDowncomerArea} is the \emph{sum} of the two side downcomers,
+$A_{d,c}$ = \code{centreDowncomerArea} the one centre downcomer, \code{sideWeirLength}
+and \code{centreWeirLength} the length of \emph{one} weir of each kind, and the net flooding
+area is $A_T-\max(A_{d,s},A_{d,c})$.  The layout is refused when
+$A_a+A_{d,s}+A_{d,c}>1.02\,A_T$; a smaller sum (calming zones, support rings, sloped
+downcomers) is legitimate.  The apron clearance is $h_{ap}=h_w-10$~mm (Sinnott) or the declared
+\code{downcomerClearance}.
+
+\paragraph{Flooding.}  Fair's entrainment flood (Perry \cite{Perry9}, p.~14-36: for multipass
+trays the ratio $L/G$ ``needs to be divided by the number of passes'') reads
+\begin{equation}
+  F_{LV}=\frac{\dot m_L/N_p}{\dot m_V}\sqrt{\rho_V/\rho_L},\qquad N_p=2 ,
+  \label{eq:flv-pass}
+\end{equation}
+the same value the low-flow-parameter warning ($F_{LV}<0.03$) reads.  The section diameters
+$D_{\mathrm{req}}$ of a rating run are those of a tray of the declared layout's net fraction
+$(A_T-\max A_d)/A_T$ at the declared diameter, printed with that basis.
+
+\paragraph{Heads of the two kinds.}  With $\dot m_w=\dot m_L/2$ over one weir of length $l_k$
+($l_{\text{side}}$ on C--S, $l_{\text{centre}}$ on S--C), the crest is
+$h_{ow,k}=750\,[\dot m_w/(\rho_L l_k)]^{2/3}$~mm (Sinnott's mass form, or Perry's
+Eq.~14-109 constant 664 with the Bolles--Fair route), and $h_{t,k}=h_d+h_w+h_{ow,k}+h_r$
+as for a single pass.  Because the trays alternate, each stage's pressure drop is the
+\emph{mean} of the two kinds (a sum over the trays of the worse kind would overstate it by
+the crest difference); flood approach, backup and residence take the \emph{worse}.
+
+\paragraph{Downcomer backup, paired.}  A downcomer joins a tray to the tray below it, so its
+backup is the head of the tray \emph{above}, the clear liquid on the tray \emph{below}, and its
+own apron (Kister \cite{Kister1992}, Example~6.1, pp.~351--352):
+\begin{align}
+  h_{b,\text{side}}   &= h_t(\text{C--S}) + \bigl[h_w+h_{ow}\bigr](\text{S--C}) + h_{da,\text{side}},\\
+  h_{b,\text{centre}} &= h_t(\text{S--C}) + \bigl[h_w+h_{ow}\bigr](\text{C--S}) + h_{da,\text{centre}},
+\end{align}
+with $h_{da}=166\,[\dot m_L/(\rho_L A_m)]^2$~mm and $A_m=\min(2h_{ap}l_k,A_{d,k})$ (two
+aprons of length $l_k$, each carrying $q/2$).  Each is tested against $\tfrac12(TS+h_w)$ and
+the worse downcomer is kept and named.  Residence is $A_{d,k}h_{b,k}\rho_L/\dot m_L$ for each
+kind (two side downcomers of half the area and $q/2$ give the same ratio).
+
+\paragraph{Check against Kister's worked example.}  \file{test/two\_pass\_sieve.cpp} holds
+Example~6.1 (a two-pass depropanizer, bottom section, 6~ft) to the assembly: $F_{lv}$ per
+pass $0.2618$ against $0.26$ (p.~348); side backup $4.08+3.60+2.29=9.97$~in and centre
+$3.89+3.92+0.97=8.78$~in, reproduced exactly (the printed rounding); the apron loss from his
+clearance areas $2.31$ and $0.98$~in against $2.29$ and $0.97$~in.  Where Choupo's own
+correlation differs from his the test prints the difference: the Sinnott crest is $2.07$ and
+$1.80$~in against his Francis-with-weir-correction $1.92$ and $1.60$~in (8--12~\%), and the
+orifice coefficient $C_o=0.84$ gives a dry head of $1.24$~in where his implied $C_o\approx0.72$
+gives $1.69$~in.  A two-pass tray with equal weirs and aprons reduces to a single-pass tray at
+half the liquid (the crest, the apron loss and $F_{LV}$ coincide).
+
+\paragraph{Limits.}  Sieve trays only; one declared diameter; the two crest constants of the
+section (750 Sinnott, 664 Perry) are one per route, so the 13~\% between them is not a
+defect.  Kister's own heads use correlations (Francis with his weir factor, the Liebson-type
+$C_o$ chart) that Choupo does not carry, so the example is an assembly witness, not a
+number-for-number reproduction.
+
+\subsection{Moving valve trays: Klein's dry head}\label{sec:valve-tray-dry-head}
+
+\code{hydraulics \{ trayType valve; \}} names a tray of \emph{moving} valves: a disc over an
+orifice in the deck that lifts as the gas load rises.  Its dry pressure drop is not the orifice
+law of a sieve tray but Klein's three regimes (Perry 9th ed.\ p.~14-42, Eqs.~14-101, 14-104,
+14-105 and Table~14-11; the same correlation in its primary's English units is Kister,
+\emph{Distillation Design} (1992) Eqs.~6.42--6.46 and Table~6.9, p.~312, from Klein, \emph{Chem.\
+Eng.}, 3 May 1982, p.~81).  The gas velocity $U_h$ is that through the \emph{total hole}
+area, the orifice in the deck, not the slot area:
+\begin{equation}
+h_d = K\,\frac{\rho_V}{\rho_L}\,U_h^2 \quad[\text{mm of liquid}],\qquad
+U_{h,\mathrm{CBP}} = \sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C\,\rho_V}},\qquad
+U_{h,\mathrm{OBP}} = U_{h,\mathrm{CBP}}\sqrt{\frac{K_C}{K_O}}
+\end{equation}
+(Eqs.~14-101, 14-104, 14-105), with $t_u$ the valve thickness in mm, $\rho_M$ the valve metal
+density, $R_{vw}$ the ratio of the weight of a valve with its legs to one without (three legs
+1.23 sharp / 1.29 venturi, four legs 1.34 / 1.45, caged 1.00), and $C_{vw}=1.3$ (Perry prints
+$1.14^2=1.2996$ inside the root).  Below the closed balance point (CBP) every valve is shut and
+$K=K_C$; between CBP and the open balance point (OBP) valves lift progressively and the head is
+the \emph{constant} plateau of the valve weight per hole area, $h_d=C_{vw}\,t_u R_{vw}\rho_M/\rho_L
+=K_C(\rho_V/\rho_L)U_{h,\mathrm{CBP}}^2$; beyond OBP every valve is open and $K=K_O$.  The two
+branches meet at both points because $K_O U_{h,\mathrm{OBP}}^2=K_C U_{h,\mathrm{CBP}}^2$.  Each tray
+reports its regime and $U_h/U_{h,\mathrm{CBP}}$.
+
+\paragraph{Constants.}  $K_C=1683$ (sharp) or $841$ (venturi) and $K_O=254.5\,(2.64/t_t)^{0.5}$ or
+$122$, in s$^2$\,mm/m$^2$ on the total hole area, $t_t$ the \emph{deck} thickness in mm (Kister,
+p.~312: not the valve's).  Kister tabulates $K_O$ for 14 to 10 gauge decks (1.88 to 3.40~mm); outside
+that range the run announces the $1/\sqrt{t_t}$ law (Eq.~6.45) as extrapolated.  The metal densities
+are Kister's Table~6.9 (490, 484, 501, 551, 169, 282~lb/ft$^3$ for carbon steel, 400-series and
+304/316 stainless, Monel~400, aluminium, titanium, times 16.0185), or \code{valveMetalDensity}
+declared.  Kister's table converted by $25.4/0.3048^2=273.4$ equals Perry's metric values to
+0.1\,\% for $K_C$ and the sharp $K_O$ (0.4\,\% for the venturi $K_O$: Perry prints 122, Kister's
+0.448 gives 122.5); the standalone test \code{test/valve\_klein.cpp} holds this, the force balance at
+the CBP and the continuity at the OBP.
+
+\paragraph{Grammar.}  \code{holeDiameter} (the valve orifice, required: the 5~mm sieve default is not
+a valve's), \code{valveThickness}, \code{valveLegs}, \code{valveMaterial} or \code{valveMetalDensity},
+\code{deckThickness} (sharp orifice), and \code{numberOfValves} or \code{holeAreaFraction}; with the
+count declared the hole fraction is derived ($N\pi d^2/4/A_a$) before Fair's open-area factor reads it,
+and both declared are checked against each other (0.5\,\%).  \code{valveOrifice} defaults to sharp,
+announced as assumed (Perry p.~14-33).  Fair's restriction~4 reads \code{openSlotAreaFraction}
+($A_{SO}/A_a$, Perry p.~14-27) when declared, else the hole fraction, which is not conservative when the
+slot fraction is 0.06--0.10 and the hole fraction at least 0.10; the report says so.  \code{bubbleCap}
+(Perry prints no correlation) and \code{fixedValve} (a vendor's K, Eq.~14-103) are refused by name.
+
+\paragraph{Validity: held to measured data (C737 S5).}  The transcription and balance identities above
+prove the arithmetic; the model is compared with measurement in \code{test/valve\_klein\_anchor.cpp},
+which pins the deviations (band $\pm1$ point) and does \emph{not} refit a constant.  Two sources
+measured the three regimes of one valve family on air at ambient conditions.  The inputs neither paper
+gives are stated: the measured valve mass is attributed to the disc, $t_u=m/(\rho_M\pi D^2/4)$ with
+$R_{vw}=1$ (only $t_uR_{vw}\rho_M$ enters Eq.~14-104, so $\rho_M$ is immaterial), and the deck is
+12~gauge, 2.64~mm (Kister's reference); a 14-gauge deck is the sensitivity.
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{@{}p{1.9cm}p{3.1cm}p{2.4cm}p{2.3cm}p{2.3cm}@{}}
+\hline
+Source & Quantity & Measured & Engine & Deviation\\
+\hline
+Wang et al.\ 2013$^{a}$ & $U_{\mathrm{CBP}}$, 80/58/45/32~g (m/s) & 5.09/4.33/3.82/3.22 & 5.37/4.57/4.03/3.40 & $+5.4$ to $+5.6$\,\%, AAD 5.5\\
+ & $U_{\mathrm{OBP}}$, same masses (m/s) & 13.69/11.66/10.27/8.66 & 13.81/11.76/10.36/8.74 & $+0.9$\,\% each, AAD 0.9\\
+ & $U_{\mathrm{OBP}}/U_{\mathrm{CBP}}$ & 2.69 & 2.57 & $-4.4$\,\%\\
+ & Euler number, closed / open (80~g)$^{b}$ & 28.69 / 3.96 & 25.39 / 3.84 & $-11.5$ / $-3.0$\,\%\\
+ & $\Delta p/(\rho u^2/2)$, closed / open$^{c}$ & 35.0 / 6.19 & 33.0 / 4.99 & $-5.7$ / $-19.3$\,\%\\
+Brahem et al.\ 2013$^{d}$ & $Fa_{\mathrm{OBP}}$ (Pa$^{0.5}$), $L=0$ & 1.449 (Eq.~10), 1.53 (Fig.~3) & 1.51 & $+4.2$ / $-1.4$\,\%\\
+ & $Fa_{\mathrm{CBP}}$ (Fig.~3 arrow, $\pm0.03$) & 0.43 & 0.59 & $+36$\,\%\\
+ & fully open $\Delta p_{dry}$, Eq.~9, $Fa$ 1.5--3.5 (mbar) & 3.0--12.6 & 1.8--9.7 & $-40$ to $-23$\,\%, AAD 31\\
+ & $\Delta p_{dry}$, Fig.~4 ``this work'', 9 points$^{e}$ & 0.8--10.5 & 0.15--7.7 & AAD 42 (open points, 32)\\
+\hline
+\end{tabular}
+\par\smallskip
+$^{a}$ AIChE J. 59(7) 2694--2705, Table~5 (p.~2699), Glitsch V-1, orifice 39~mm, disc 48~mm, 608 valves, air 25\,\textdegree C, 101.325~kPa.
+$^{b}$ Wang's Eq.~21/22 reading $8mg/(\pi D^2\rho u^2)$ at the balance velocity, Table~4 (fitted to the 80~g data); the engine's value is the same expression at its own $U_{\mathrm{CBP}},U_{\mathrm{OBP}}$.
+$^{c}$ The engine's $2K\,g\cdot10^{-3}$ for $K_C,K_O$ against $1/C_D^2$ of Wang's orifice coefficients 0.169 and 0.402 (p.~2699).
+$^{d}$ Chem.\ Eng.\ Sci.\ 100 (2013) 23--32, Glitsch V-4, 25~g, orifice 39~mm, disc 47.5~mm, $A_h/A_a=0.032/0.18$, air 20\,\textdegree C.
+$^{e}$ Read by eye on a 200~dpi render of Fig.~4: $\pm0.03$ in $Fa$, $\pm0.1$~mbar.
+\end{table}
+The verdict, on air and one valve family: the \emph{balance points} are predicted to within the unreported
+deck thickness's reach, the open-valve head is not.  The open balance point is within 1\,\% of Wang's
+four masses and 1.4\,\% of Brahem's figure; the closed point is 5.5\,\% high for Wang's valves and
+36\,\% high on Brahem's (whose arrow is a coarse reading on a plateau that begins gradually); the
+$U_{\mathrm{OBP}}/U_{\mathrm{CBP}}$ ratio $\sqrt{K_C/K_O}=2.57$ against 2.69.  The fully open dry head is
+\emph{underpredicted} by 23--40\,\% on Brahem's data (13\,\% at $Fa=3$ with the 14-gauge deck, $K_O=302$),
+and the plateau by about 40\,\% (1.8 against 2.6--3.2~mbar: the weight per hole area is $C_{vw}t_uR_{vw}\rho_M$
+with $C_{vw}=1.3$, whereas the valve's own disc/orifice area ratio is $(47.5/39)^2=1.48$).  Brahem's
+open data rise as $Fa^{1.7}$, Klein's as $Fa^{2}$, so the deviation shrinks with load.  Brahem's
+pressure taps sit 2~cm above the deck, an error he bounds at 1~mbar, a part of the gap at low $Fa$.  Consequently
+the valve-tray head is a \emph{design estimate with an observed bias} (low by a quarter to a third at
+open-valve loads for the V-4), good for the regime and the balance points, and a case that needs the
+open-valve pressure drop to better than that must declare a measured value.  Klein's constants are those of
+Wang, Chem.\ Eng.\ Trans.\ 69 (2018) Table~1 (the FRI analysis, Klein's literature values, not refitted):
+$K_C=1.68$ against the engine's 1.683 (+0.2\,\%), $K_O=0.302$ against 0.3016 (14-gauge deck, $-0.1$\,\%: the same
+Kister constants; the table prints the unit ``mH$_2$O/(ft/s)$^2$'' but the numbers are m of liquid per
+(m/s)$^2$), $K=1.3$--1.7 against $C_{vw}=1.3$, the lower end.  No constant was changed.  The wet head,
+the backup and the report are Section~\ref{sec:valve-tray-wet-head}.
+
+\subsection{Moving valve trays: the wet head, the backup and the report}\label{sec:valve-tray-wet-head}
+
+The head the gas pays on a tray is the dry head plus the liquid it bubbles through (Perry 9th ed.\
+p.~14-42, Eqs.~14-106, 14-108, 14-109):
+\begin{equation}
+h_t = h_d + \beta\,(h_w + h_{ow}),\qquad h_{ow} = 664\,(Q/L_w)^{2/3}\ [\text{mm}],\ Q/L_w\ \text{in m}^2/\text{s},
+\end{equation}
+the hydraulic gradient dropped as Perry allows.  $\beta$ is Klein's aeration factor, read from the
+\emph{upper} curve of Perry Fig.~14-38b (Kister Fig.~6.22b), against the valve F-factor
+$F_{va}=u_a\sqrt{\rho_V}$ ($u_a$ the gas velocity on the active area $A_a$) in the chart's units, ft/s\,(lb/ft$^3)^{0.5}$ ($=0.8197\times$ the SI value).
+\code{aerationFactor} is \emph{declared, one value for the column, with no default}: the same
+contract as the sieve tray's $K_2$, a chart constant the author reads and owns.  One value does little
+harm because Klein's $\beta$ curve is flat over the operating range (about 0.68, 0.61 and 0.57 at
+$F_{va}=0.5$, 1.0 and 2.5).  The run prints the trays' $F_{va}$ range and, where it reaches below 0.4,
+warns that the curve rises steeply and a single $\beta$ is not safe.  It also names the trap: the figure
+carries a second, lower curve, the froth density $\phi$, near 0.2--0.3 at ordinary loads; read there it
+would halve the wet head.  Take $\beta$, not $\phi$.  Absent \code{aerationFactor} the dry head and the
+regime are computed and the wet head, the stage pressure drop and the downcomer backup are \emph{not
+computed}: the run says so, and the KPIs \code{dP\_column\_kPa}, \code{downcomerBackup\_max\_mm} and
+\code{downcomerFloodStages} are not published (never zero).  \code{pressureDropModel} on a valve tray is
+Klein only; the sieve routes (Sinnott, Bolles--Fair 14-107) are refused by name.
+
+\paragraph{Downcomer.}  The backup is the sieve tray's, unchanged:
+apron loss $166\,(q/(\rho_L A_{ap}))^2$, backup against $0.5\,(TS+h_w)$, residence time; for two passes the
+paired backup of Section~\ref{sec:two-pass-hydraulics}.  The two weir-crest constants in the tree are not
+a bug: the sieve route uses Sinnott's mass form (750), the valve route Perry's 664 (Eq.~14-109); they
+differ by about 13\,\% and each is used for its own route only.
+
+\paragraph{Flooding.}  Fair's approach (Eqs.~14-90, 14-91) is the sieve code unchanged (Perry p.~14-36:
+valid for sieve, valve or bubble-cap trays), $F_{LV}$ per pass.  The column figure \code{floodApproach\_mean}
+is the mean over the trays of that approach on the \emph{net} area ($A_T$ less the largest downcomer);
+\code{floodApproach\_max} is the worst tray.  A published ``percent of flood'' for a column may be another
+definition (a vendor's active-area F-factor approach, or a mean over a section), so comparing a number
+to a paper's requires its definition first.
+
+\paragraph{Weeping: not checked.}  Perry prints no weep correlation for a valve tray.  What it gives is
+Bolles' statement (p.~14-45): in a \emph{well-designed} valve tray the weep point lies below the gas load
+at which the valves open; too many valves, or valves too light, and weeping can be troublesome.  The run
+reports the count of trays below the closed balance point ($u_h\le U_{h,\mathrm{CBP}}$) and the premise;
+a tray above its CBP is clear of weeping only if the tray is well designed in Bolles' sense, which this
+pass does not check.  No \code{weepingStages} KPI is published for a valve tray; \code{K2} is refused.
+
+\paragraph{The report.}  The header reads ``Tray hydraulics (valve, two-pass)''; below it the F-factor
+range, the beta line (declared, and which curve), the regime counts (closed, partly open on the plateau,
+fully open) and $U_{h,\mathrm{CBP}}$ smallest, the worst and mean flood, the column $\Delta p$ and backup.
+Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{h\_d\_mm},
+\code{F\_va}, \code{h\_wet\_mm}): regime, $u_h/U_{h,\mathrm{CBP}}$, $h_d$, $\beta(h_w+h_{ow})$, $F_{va}$,
+flood, $\Delta p$ and backup.  For two passes the stage $\Delta p$ is the mean of the two tray kinds, the
+flood and backup the worse.  A valve tray declared without the Klein keys (the computed efficiency alone
+reads it) is not rated: the pass says which keys it needs and publishes nothing.
+
+\paragraph{Validity.}  Klein's wet head is a one-column-wide $\beta$ read by the author; $F_{va}<0.4$ is
+outside the flat part of the curve; no system (foaming) factor is applied (Fair's restriction~1,
+non-foaming); no valve-tray measurement is anchored in this tree.  Sources: Perry 9th ed.\ pp.~14-36,
+14-42, 14-43 (Fig.~14-38b), 14-45; Kister (1992) pp.~312--314; Klein, \emph{Chem.\ Eng.}, 3 May 1982.
+
+
 \subsection{Rounding the diameter, and what the pass assumes}\label{sec:hydraulics-round}
 
 \code{roundTo 0.15;} (metres, optional, DESIGN mode only) rounds the computed
@@ -46467,17 +46687,25 @@ one), so one $E_{MV}$ per tray is exact.
 The AIChE Bubble-Tray Manual correlations for sieve trays, in the SI form
 printed by Treybal \cite{Treybal1980}, Eqs.~(6.61)--(6.64) and (6.38):
 \begin{align}
-N_G &= \frac{0.776 + 4.57\,h_w - 0.238\,V_a\rho_G^{0.5} + 104.6\,q/Z}{Sc_G^{0.5}},
+N_G &= \frac{0.776 + 4.57\,h_w - 0.238\,V_a\rho_G^{0.5} + 104.6\,q/l_w}{Sc_G^{0.5}},
 &N_L &= 40\,000\,D_L^{0.5}\,(0.213\,V_a\rho_G^{0.5}+0.15)\,t_L, \nonumber\\
-D_E &= \left(3.93\times10^{-3}+0.0171\,V_a+3.67\,q/Z+0.18\,h_w\right)^2,
+D_E &= \left(3.93\times10^{-3}+0.0171\,V_a+3.67\,q/l_w+0.18\,h_w\right)^2,
 &h_L &= 6.1\times10^{-3}+0.725\,h_w-0.238\,h_w V_a\rho_G^{0.5}+1.225\,q/z,
 \label{eq:aiche}
 \end{align}
 with $t_L = h_L z Z/q$, $V_a$ the vapour velocity on the active area, $q$ the
-liquid flow (m$^3$/s), $z$ the average flow width.  Treybal's Illustration
-6.4 is reproduced by these equations as printed.  Perry 9th ed.\ Eq.~(13-77)
-prints $Q_L/W$ (weir length) where Treybal prints $q/Z$ (length of travel); the
-difference is an open uncertainty.  \textbf{The AIChE correlations carry no
+liquid flow (m$^3$/s), $l_w$ the weir length, $Z$ the length of liquid travel
+and $z$ the average flow width.  The liquid term of $N_G$ and of $D_E$ is the
+rate per unit \emph{weir length}, as Perry 9th ed.\ Eq.~(13-77), p.~13-38,
+prints it ($104.8\,Q_L/W$, $W$ the weir length): its worked example, Klemola
+and Ilme's two-pass tray, gives the printed $N_V=2.45$ only with
+$W=4.744$~m (twice the mean weir), against $9.0$ with the length of travel, and
+Klemola and Ilme themselves use the weir length (for two passes, each pass's
+$q$ over the mean of its weirs).  Treybal prints $q/Z$ (length of travel) in
+Eqs.~(6.61) and (6.63) and uses it in his Illustration~6.4; that is the other
+reading, not followed, so the illustration is not reproduced in $N_G$ and
+$D_E$.  Perry prints no $D_E$ equation, so Treybal's Eq.~(6.63) keeps its form
+with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.59, with the weir length 2.77, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.54 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
 hole area}: open area reaches the efficiency only through the flood approach.
 
 \subsubsection{Chan and Fair (\code{model ChanFair;})}\label{sec:eff-chanfair}
@@ -46543,10 +46771,10 @@ $P$ & $F_s$ & measured & AIChE & ChanFair & SyedaChuang \\
 \hline
 34 kPa & 1.2 & $+10.0$ & $-0.1$ & $+1.1$ & $+5.8$ \\
 34 kPa & 1.6 & $+8.1$ & $-0.6$ & $-1.0$ & $+6.2$ \\
-34 kPa & 2.0 & $+3.4$ & $-6.5$ & $-10.4$ & $+0.1$ \\
+34 kPa & 2.0 & $+3.4$ & $-6.0$ & $-10.4$ & $+0.1$ \\
 165 kPa & 0.8 & $+8.9$ & $-0.0$ & $+2.9$ & $+4.2$ \\
 165 kPa & 1.2 & $+5.1$ & $-0.4$ & $-0.5$ & $+5.9$ \\
-165 kPa & 1.6 & $+9.7$ & $-6.3$ & $-7.9$ & $+2.2$ \\
+165 kPa & 1.6 & $+9.7$ & $-5.8$ & $-7.9$ & $+2.2$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -46554,11 +46782,11 @@ $P$ & $F_s$ & measured & AIChE & ChanFair & SyedaChuang \\
 paper's Fig.~12.)  Only the Syeda--Afacan--Chuang model, which sees the hole
 velocity, gives the measured \emph{sign} across the range --- and it is
 in-sample on these very trays.  AIChE, out of sample, never does.  On the
-absolute level, AIChE is within a mean of $+2.0$ points (mean $|{\rm error}|$ $5.7$,
-maximum $14.3$) at 34~kPa (14\,\%), over seven measured loads including the two
-highest ($F_s=2.305$ and $2.356$, predicted $48.0$ and $34.8$\,\% against $41.3$
+absolute level, AIChE is within a mean of $-1.9$ points (mean $|{\rm error}|$ $6.0$,
+maximum $11.6$) at 34~kPa (14\,\%), over seven measured loads including the two
+highest ($F_s=2.305$ and $2.356$, predicted $44.2$ and $32.3$\,\% against $41.3$
 and $41.1$\,\%; the second is the paper's own flooding run, and the model's
-hydraulics put both at 99.5 and 102\,\% of flood), and $+21$ points high at
+hydraulics put both at 99.5 and 102\,\% of flood), and $+17$ points high at
 165~kPa.  \emph{A measured point the model cannot reach is a miss of the model,
 not a point to set aside}: Fair's entrainment correlation gives $\psi\ge1$ and
 the column refuses beyond $F_s=2.380$ (14\,\%, 34~kPa), $2.150$ (8\,\%, 34~kPa),
@@ -46626,6 +46854,8 @@ bottom tray; at $V=113$\,kmol/h and $R=500$ its top tray gives $0.586$ against
 $0.583$ at total reflux (\file{trayEfficiency01\_yanagi14}).  That is a trend,
 not an identity: the feed and the liquid composition differ below the top.
 
+The case \file{column38\_klemola\_computed\_efficiency} runs this loop on a measured industrial splitter and compares the computed $E_{MV}$ (mean 1.41) and the dry transfer units with Klemola and Ilme's Table~4 (Section~\ref{sec:eff-aiche}).
+
 \paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
 system; $\rho$ is measured, not bounded a priori, and a column whose
 efficiencies depend strongly on the flood approach near flood may need the
@@ -46684,21 +46914,20 @@ approximation Klemola and Ilme themselves state.  Total reflux stays binary (its
 is Fenske's with one $\alpha$) and refuses a mixture of more than two components by name.
 
 
-\subsubsection{Valve trays and two-pass trays, for the efficiency only}\label{sec:tray-efficiency-twopass}
+\subsubsection{Valve trays for the efficiency only; two-pass trays}\label{sec:tray-efficiency-twopass}
 
-\code{hydraulics \{ trayType valve; \}} and \code{hydraulics \{ passes 2; \}} are accepted
-\emph{only} where \code{efficiency \{ \}} reads the tray.  The rating, sizing and hydraulics
-passes keep their refusal of \code{trayType valve} word for word, and refuse \code{passes};
-a run whose efficiency reads such a tray prints
-\emph{NOT RATED: nobody checked this tray's hydraulic feasibility} and publishes no flood
-approach, weeping, pressure-drop or downcomer figure for it, because the tree holds no
-valve-tray or multi-pass correlation for them.  The efficiency is then reported for a tray
-nobody has verified can operate.
+\code{hydraulics \{ trayType valve; \}} is read by \code{efficiency \{ \}} and, with the Klein keys
+(Sections~\ref{sec:valve-tray-dry-head} and~\ref{sec:valve-tray-wet-head}), rated by the hydraulics pass.
+A valve tray in the efficiency path stays \code{model AIChE; entrainment none;}: the Fair-median
+entrainment correction is Perry's Eq.~14-99, which ``has been tested with sieve trays'' (p.~14-41), and the
+other models read the sieve hole area or weir load.  A valve tray declared without the Klein keys is
+simply not rated, and says which keys it needs.  A two-pass \emph{sieve} tray is rated
+(Section~\ref{sec:two-pass-hydraulics}) and every efficiency model reads it.
 
 \paragraph{Valve trays.}  Only \code{model AIChE; entrainment none;} is accepted (it reads no
 hole area and no flood approach); \code{ChanFair}, \code{SyedaChuang} and the Fair-median
-entrainment correction are refused by name, because they read the sieve tray's holes or its
-single-pass flood approach.  The equations are those of Section~\ref{sec:eff-aiche},
+entrainment correction are refused by name: the first two read the sieve tray's holes or weir load, and the
+correction is Perry's Eq.~14-99, tested with sieve trays only (p.~14-41).  The equations are those of Section~\ref{sec:eff-aiche},
 unchanged.  Source for applying them to a valve tray: Treybal \cite{Treybal1980}, p.~182, on
 the AIChE expressions, ``the relatively fewer data together with subsequent information from
 sieve trays indicate that the empirical expressions below represent the performance of sieve
@@ -46727,8 +46956,10 @@ liquid backmixing'' in columns above 1.2~m; for those, the enhancement $E_{MV}/E
 least trusted part of the result.  Treybal \cite{Treybal1980}, p.~183: in large columns the
 entering vapour may not be mixed.  The number reported for a valve tray is an AIChE estimate
 by analogy, not a valve-tray correlation, and the hydraulic feasibility of the tray is not
-rated.  A two-pass tray with \code{entrainment FairMedian;} is refused (the flood approach is
-a single-pass sieve figure).
+rated.  A two-pass sieve tray takes \code{entrainment FairMedian;} (its flood approach is
+the per-pass Fair figure of Section~\ref{sec:two-pass-hydraulics}) and the sieve models
+\code{ChanFair} and \code{SyedaChuang}, which read the per-pass weir load $q/2$ over the mean
+weir; no measured two-pass sieve efficiency is in the tree for those two.
 
 \subsection{Tray pressure drop by Bolles and Fair; the open-area flood correction}\label{sec:bolles-fair}
 
@@ -49372,6 +49603,20 @@ table was not consulted.  $F_q > 1$ for a short run: at fourteen trays the
 bare-module cost carries $F_q = 1.31$ (\file{column09\_tray\_hydraulics}).  The tray cost is then escalated and
 converted exactly as below, and $C_{\mathrm{TM}} = 1.18\,C_{\mathrm{BM}}$.
 
+\paragraph{Valve-tray towers (C737 S4a).}  A single-pass valve tower is sized exactly as a
+sieve tower: the diameter is the widest tray's Fair flooding requirement at the declared
+\code{floodFraction}, so the two diameters are equal by construction when the same flows and
+spacing are used; the valves per tray follow from the open area,
+$N_v = \lceil \phi_h A_a / (\pi d_v^2/4) \rceil$ (KPI \code{valvesPerTray}), or are the declared
+\code{numberOfValves}.  The stack is the item \code{valveTrays} and is priced with the same
+equation as above on Turton's valve row, $K_1 = 3.3322$, $K_2 = 0.4838$, $K_3 = 0.3434$,
+$0.70 \le A \le 10.50$~m$^2$ (\cite{Turton}, 3rd ed., Table~A.1, p.~851, read on the page image);
+$F_{\mathrm{BM}}$ and $F_q$ are the sieve stack's (Table~A.5, p.~868; Table~A.6, p.~870, IDs 60--62).
+An area outside the range is extrapolated and announced.  The tray spacing has one home, the
+\code{hydraulics} block (KPI \code{traySpacing}); a \code{designRules traySpacing} that differs is refused.
+On \file{column09} as a valve tower: $D = 1.2219$~m, 75 valves of 39~mm per tray, stack
+$C_p$ = 61\,980 EUR against 28\,355 EUR for sieve trays.
+
 \subsection{Year and currency scaling}
 
 Costs are escalated from the Turton reference year (2001) to the user's
@@ -50274,6 +50519,9 @@ cannot measure.
 J. A., \emph{Analysis, Synthesis, and Design of Chemical Processes},
 4th ed., Prentice Hall, 2012. Source of the Guthrie-style cost
 correlations and the CEPCI scaling used by \code{CostingPass}.
+
+\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
+1992, Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer).
 
 \bibitem{Perry9} Green, D.~W.\ and Southard, M.~Z.\ (eds.), \emph{Perry's
 Chemical Engineers' Handbook}, 9th ed., McGraw-Hill, 2019.  Section~14:
