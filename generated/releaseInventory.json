@@ -3,7 +3,7 @@
   "latestRelease": "Choupo-2612",
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
-    "components": 657,
+    "components": 658,
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
@@ -21,10 +21,10 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 852,
-    "regressionChecks": 798,
+    "runnableCases": 853,
+    "regressionChecks": 804,
     "byTier": {
-      "witness": 758,
+      "witness": 759,
       "tutorial": 76,
       "showcase": 18
     }

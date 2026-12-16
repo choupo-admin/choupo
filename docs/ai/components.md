@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (657 entries)
+## Components (658 entries)
 
 ### Volatile (curated for VLE)
 
@@ -833,6 +833,7 @@ level up.)
 | `gypsum` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `hexahydrite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `huntite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
+| `hydrohalite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `hydroxyapatite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `kainite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `kalicinite` | — | (volatile) | — | — | — | — | — | — | — | — |   |

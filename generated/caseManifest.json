@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2121,
+  "cases": 2122,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 49
+  "anchored": 50
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24829,6 +24829,16 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/lowT01_toner_check": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/mea01_austgen1989": {
    "application": "choupoProps",
    "ops": [
@@ -26891,6 +26901,7 @@
   "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26900,11 +26911,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingAnchor02_wang2015": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26914,11 +26926,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingAnchor03_wang2015_gas": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26928,11 +26941,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingHydraulics01_wang2015": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26942,11 +26956,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingHydraulics02_raschig_superring": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26956,7 +26971,7 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
@@ -36244,6 +36259,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/mea03_zhang2011",
     "tutorials/props/electrolyte/meissner_q_curves",
@@ -41991,6 +42007,13 @@
     "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways",
     "tutorials/props/gibbs/nh3_equilibrium_map"
    ],
+   "packingCorrelation": [
+    "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz",
+    "tutorials/props/transport/packingAnchor02_wang2015",
+    "tutorials/props/transport/packingAnchor03_wang2015_gas",
+    "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring"
+   ],
    "pairLookup": [
     "data/curation/batches/henry_sander",
     "data/curation/henry/13Butadiene-1Pentanol",
@@ -43304,6 +43327,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",

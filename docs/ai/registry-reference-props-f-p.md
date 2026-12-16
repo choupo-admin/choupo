@@ -280,6 +280,31 @@ state.composition* o
 ```
 
 
+### packingCorrelation
+Evaluates the packed-bed correlations of a packing (record or inline geometry [`src/propertyOps/PackingCorrelation.H`]
+```
+packing o
+liquid o
+gas o
+liquidDiffusivity o
+gasDiffusivity o
+points a<?>
+table o
+tables a<?>
+T n
+P n
+lambda n
+m n
+G n
+L n
+lambdaSweep a<?>
+heights o
+floodCriterion n
+floodDrop n
+lowDropCut n
+```
+
+
 ### pairLookup
 ONE TOOL CALL, ONE EVIDENCE CARD for a binary: what the installation catalogue holds for the pair, in a fixed... [`src/propertyOps/CatalogueLookup.H`]
 ```

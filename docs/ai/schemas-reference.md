@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*134 of 134 registered operations carry a schema and are documented below.*
+*135 of 135 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1080,6 +1080,32 @@ Packed gas absorber solved in space by the two-film packed-section kernel (box s
 | `energy` |   | string | — | `isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solv… |
 | `packing` | ✓ | object | — | A packing record (`record`) or the geometry and constants written out. The column diameter and bed height are the case's. |
 | `limit` |   | string | — | `dilute` is the check mode; absent means none. |
+
+## `packingCorrelation`  (packingCorrelation operation)
+
+Evaluates the packed-bed correlations of a packing (record or inline geometry; model, effectiveArea, filmCoefficients, hydraulics as in a unit's packing block) at a list of points (L, u_G or F, T, P) with the liquid and gas properties of the case's package: per point a_e, k_L, k_G, k_L a, k_G a, H_G, H_L, H_OG, holdup, pressure drop and flood fraction; where measured values are given (inline or by column from a data file) the deviation per point and the AAD per quantity. Given lambda (or m, G, L) it also publishes H_OG = H_G + lambda H_L, HETP = H_OG ln(lambda)/(lambda - 1) and the liquid-film share, and a lambda sweep. With heights {HG, HL} and no bed it publishes only the transfer-unit quantities.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `packing` |   | object | — | As a unit's packing block: record or inline geometry, model, effectiveArea, filmCoefficients, hydraulics, diameter, height. |
+| `liquid` |   | object | — | composition { <component> <fraction>; } -- priced through liquidProperty::evaluate. |
+| `gas` |   | object | — | composition { <component> <fraction>; } -- density, viscosity from the package. |
+| `liquidDiffusivity` |   | object | — | solute <name>; (the package's door) or value <m2/s>; |
+| `gasDiffusivity` |   | object | — | solute <name>; or fuller { soluteVolume; soluteMW; carrierVolume; carrierMW; } or value <m2/s>; |
+| `points` |   | array[?] | — | { L m3/m2h; uG m/s \| F Pa^0.5; T K \| T_C; P; DL; lambda; measured { ae kL kG kLa kGa dPdz holdup HG HL HOG floodFraction ae_over_ap } } |
+| `table` |   | object | — | file; select (first words of the rows); columns { name (col scale); }; measured { name (col scale); } |
+| `tables` |   | array[?] | — | A list of table blocks. |
+| `T` |   | number | — |  |
+| `P` |   | number | — |  |
+| `lambda` |   | number | — |  |
+| `m` |   | number | — |  |
+| `G` |   | number | — |  |
+| `L` |   | number | — |  |
+| `lambdaSweep` |   | array[?] | — |  |
+| `heights` |   | object | — |  |
+| `floodCriterion` |   | number | — |  |
+| `floodDrop` |   | number | — |  |
+| `lowDropCut` |   | number | — |  |
 
 ## `pairLookup`  (pairLookup operation)
 
