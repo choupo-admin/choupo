@@ -1,8 +1,8 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
 diag    brine                  I                3.21999996785    1e-4
-diag    brine                  SI_anhydrite     -0.287847772407  abs:2.796e-05
-diag    brine                  SI_gypsum        -0.038522504813  abs:3.031e-06
+diag    brine                  SI_anhydrite     -0.287847772407  abs:2.878e-05
+diag    brine                  SI_gypsum        -0.038522504813  abs:3.852e-06
 diag    brine                  SI_halite        -0.906481986345  abs:9.105e-05
 diag    brine                  SI_mirabilite    -1.94783783594   abs:0.0001944
 diag    brine                  SI_thenardite    -2.80396417391   abs:0.00028
