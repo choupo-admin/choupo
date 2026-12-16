@@ -13,13 +13,14 @@
             series), PHREEQC is run on Toner 2017b Table 1's solution (Na, K, Ca,
             Mg 1 mol/kg; Cl, SO4 2 mol/kg) at 298.15, 273.15, 248.15, 223.15 K and
             a_w and the six gamma are compared with the page at S2-2's tolerance:
-            every printed digit at the first three T, +-1 in the last printed
-            digit at 223.15 K.  ColdChem itself is run beside it for reference.
+            every printed digit at 298.15 K (F1 a); below it the page is a named
+            comparison, not a gate (F1 c: Toner's Tables 1-2 come from another
+            iteration of the fit than Tables 8-11).  ColdChem itself is run beside it for reference.
 PHREEQC is a CHECK here, never an origin.  Usage:
     bin/curate/compare_coldchem.py [--coldchem PATH] [--phreeqc EXE]
 Exit 0 when reader 2 finds no difference other than ties, the records-database
 agrees with ColdChem.dat to TIGHT, and F1 holds; 1 on a transcription defect;
-2 when only F1 against the page fails (the run says whether ColdChem fails too).
+2 when F1 (a), the page at 298.15 K, fails (the run says whether ColdChem fails too).
 """
 import argparse, math, os, pathlib, re, subprocess, sys, tempfile
 
@@ -202,7 +203,7 @@ def run_phreeqc(exe, db, tmp):
 
 def reader3(res, label):
     names = ["H2O", "Na+", "K+", "Ca+2", "Mg+2", "Cl-", "SO4-2"]
-    worst, fails = 0.0, []
+    worst, fails, below = 0.0, [], []
     print(f"reader 3 ({label}): Table 1 against PHREEQC, in units of the last printed digit")
     print("  species   " + "".join(f"{T:>10.2f}" for T in TABLE1_T))
     for j, s in enumerate(names):
@@ -212,12 +213,14 @@ def reader3(res, label):
             ulp = 10.0 ** -len(page.split(".")[1])
             d = (res[i][1 + j] - float(page)) / ulp
             cells.append(f"{d:+10.2f}")
-            tol = 0.5 if i < 3 else 1.5
-            if abs(d) > tol:
-                fails.append(f"{s} at {T} K: page {page}, PHREEQC {res[i][1 + j]:.6g} ({d:+.2f} digit)")
+            if abs(d) > 0.5:
+                (fails if i == 0 else below).append(
+                    f"{s} at {T} K: page {page}, PHREEQC {res[i][1 + j]:.6g} ({d:+.2f} digit)")
         print(f"  {s:<8}" + "".join(cells))
-    print(f"  F1 at S2-2 (every digit at 298/273/248 K, +-1 at 223 K): "
+    print("  F1 (a) at 298.15 K, every printed digit: "
           + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
+    print(f"  F1 (c) below 298.15 K, NAMED COMPARISON, not a gate ({len(below)} cell(s) beyond half a digit): "
+          + "; ".join(below))
     return len(fails)
 
 
@@ -254,13 +257,23 @@ def main():
             g = {r.split(",")[0]: float(r.split(",")[3]) for r in f.read_text().splitlines()[1:]}
             dev = [g[c] / mine[i][2 + j] - 1.0 for j, c in enumerate(cols)]
             ew = max(ew, max(abs(x) for x in dev))
+            exp = pathlib.Path(a.engine) / "expected"
+            if exp.exists():
+                aw = [float(l.split()[3]) for l in exp.read_text().splitlines()
+                      if l.startswith("diag") and l.split()[1] == f"toner_table1_{int(T)}K"
+                      and l.split()[2] == "aw"]
+                if aw:
+                    daw = aw[0] / mine[i][1] - 1.0
+                    ew = max(ew, abs(daw))
+                    print(f"  engine/PHREEQC(records) - 1 at {T} K: a_w {daw:+.1e}")
             print(f"  engine/PHREEQC(records) - 1 at {T} K: "
                   + " ".join(f"{c} {x:+.1e}" for c, x in zip(cols, dev)))
-        print(f"engine vs PHREEQC on the records: max relative gamma difference {ew:.1e}")
+        print(f"engine vs PHREEQC on the records: max relative difference {ew:.1e} (gamma <= 5e-8; a_w ~2.3e-6 is"
+              " the water record's MW 18.015 against PHREEQC's 18.0153: 1.7e-5 x |ln a_w| = 2.3e-6)")
     if bad or not tight:
         return 1
     if f1:
-        print(f"F1 against the PAGE: {f1} cell(s) outside S2-2"
+        print(f"F1 (a) against the PAGE at 298.15 K: {f1} cell(s) outside half a digit"
               + (f"; ColdChem.dat itself misses {f1ref} -- not a transcription defect"
                  if f1ref else ""))
         return 2

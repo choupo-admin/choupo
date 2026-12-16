@@ -3,20 +3,21 @@
   Toner2017 on Toner & Catling 2017b Table 1 (p. C): a solution of Na, K, Ca,
   Mg 1 mol/kg and Cl, SO4 2 mol/kg at 298.15, 273.15, 248.15, 223.15 K; the
   page prints a_w and the six ion gamma (4 significant figures).
-  Target (review S2-2): every printed digit at 298.15, 273.15, 248.15 K, +-1 in
-  the last printed digit at 223.15 K; and ~1e-5 against PHREEQC run on a
-  database written from the set's records (bin/curate/compare_coldchem.py),
-  which separates transcription from the kernels (E-theta, A_phi).
-  STATE: authored, NOT recorded (no expected/): the closed set's network (no
-  complexes, H and OH as trace ions, no pH) is slice L1b; today the run
-  still carries the legacy trace HClaq (1.5e-7 mol/kg), so a golden recorded
-  now would move when L1b lands.  Measured 2026-12-16 on the L1a binary:
-  gamma within 1.3e-7 (relative) of PHREEQC on a database written from the
-  set's records, at all four T (compare_coldchem.py --engine <run dir>).
-  Against the PAGE: Mg(2+) and Cl(-) miss below 298.15 K by up to -3.3 and
-  -9.7 in the last printed digit at 223.15 K, and PHREEQC with ColdChem.dat
-  (Toner's own database) misses the same cells by the same amounts, so this
-  is not a transcription defect; the cause is open.
+  Target (F1, architect's ruling 2026-12-16): (a) at 298.15 K every printed digit
+  of the page (anchor rows in `expected`, worst cell 0.42 of the last digit);
+  (b) at all four T the engine equals PHREEQC run on a database written from the
+  set's records (bin/curate/compare_coldchem.py --engine): gamma to 5e-8
+  relative, a_w to 2.4e-6 (the water record's MW 18.015 against PHREEQC's
+  18.0153 explains it exactly); (c) below 298.15 K the page is a NAMED
+  COMPARISON, not a gate: Toner's Tables 1-2 come from another iteration of the
+  fit than the printed Tables 8-11 (= ColdChem.dat, term by term), equal at
+  298.15 K and apart below.  Mg(2+) misses by up to -3.3 and Cl(-) by up to -9.7
+  in the last printed digit at 223.15 K, and PHREEQC with Toner's own ColdChem.dat
+  misses the same cells by the same amounts (listed in `expected`).
+  STATE: recorded.  The closed set's network (`complexes ( )`, H and OH as trace
+  ions with zero terms, `reportsPH no`) is in: no complex is formed, no pH is
+  reported (the `pH 7.0` line below is only the speciation input) and the legacy
+  trace HClaq is gone ("not formed under Toner2017" in the run log).
 \*-----------------------------------------------------------------------------*/
 
 operations
