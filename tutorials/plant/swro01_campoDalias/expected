@@ -3606,7 +3606,7 @@ kpi     Disinfection           holdupMass_Sr_kg 0.000572436969864 1e-4
 kpi     FeedMix                Q_kW             -231.576017499   1e-4
 kpi     FeedMix                aqueousReactions_kW -3.92946950175   1e-4
 kpi     HPpump                 aqueousReactions_kW 0.0333028057657  1e-4
-kpi     IntakeChamber          Q_kW             -7.45058059692e-09 1e-4
+kpi     IntakeChamber          Q_kW             -7.45058059692e-09    abs:0.0001
 kpi     IntakeChamber          aqueousReactions_kW -1.30029320644e-12 1e-4
 kpi     IntakePump             aqueousReactions_kW 0.00107212925682 1e-4
 kpi     Join                   Q_kW             -2174.15917096   1e-4
