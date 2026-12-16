@@ -11464,34 +11464,41 @@ $\Delta H_\mathrm{fus}$ law.  Witness: \code{fpd01\_nacl\_freezing} reaches
 eq.~(2) (a regression of their measured ice liquidus, $\pm0.030$\,K); before
 the two corrections it was 6.835\,K (1.9\,\% low).
 
-\label{sec:freeze-path}%
-\emph{The freeze path: ice withdrawn from the speciation} (operation
-\code{freezePath}, \file{src/propertyOps/FreezePath.cpp}).  A solution cooled
+\paragraph{The freeze path: ice withdrawn from the speciation.}\label{sec:freeze-path}
+Operation \code{freezePath} (\file{src/propertyOps/FreezePath.cpp}) cools an
+aqueous analysis along \code{temperature \{ from; to; n; \}}.  A solution cooled
 below its freezing point gives up water as ice, and every solute concentrates
 in what is left.  Ice is not an inner mineral of the speciation (it has no
 master leg); it is withdrawn by an OUTER loop whose unknown is $\ln W$, the kg
-of liquid water per kg of feed water.  At each temperature the inner problem is
-the ordinary speciation
-at molality $m_j=n_j/W$ with the admitted solids, and ice is present exactly
-where
+of liquid water per kg of feed water, solved by Brent's method and seeded from
+the previous temperature's $W$ (bracketed downward, the step halving when the
+inner solve fails).  The INNER problem is the ordinary speciation of
+\S\ref{ch:speciation} at molality $m_j=n_j/W$ with the admitted solids, so a
+run without ice is a plain speciation and no existing case changes.
+
+\emph{Ice.}  Ice is present exactly where the liquid water activity equals that
+of the crystal,
 \begin{equation}
-r(W,T)\;=\;\ln a_w(W,T)-\ln\frac{f_\mathrm{ice}(T)}{p_\mathrm{sat,liq}(T)}\;=\;0,
+r(W,T)\;=\;\ln a_w(W,T)-\ln\frac{p_\mathrm{ice}(T)}{p_\mathrm{liq}(T)}\;=\;0,
 \label{eq:freeze-path-residual}
 \end{equation}
-the right-hand term from the same \code{SolidPhase} of water as
-\code{freezingPoint} (Murphy \& Koop, eq.~\ref{eq:murphy-koop-ice}).  With no
-ice the liquid water solves the water balance alone,
+with the right-hand term from the same \code{SolidPhase} of water as
+\code{freezingPoint}: Murphy \& Koop (eqs.~\ref{eq:murphy-koop-ice},
+\ref{eq:murphy-koop-liq}), valid 123--332\,K.  With no ice the liquid water
+solves the water balance alone,
 \begin{equation}
 g(W)\;=\;W\Big(1+M_w\sum_p \nu_{w,p}\,n_p(W)\Big)\;=\;W_\mathrm{feed},
 \label{eq:freeze-path-hydrates}
 \end{equation}
-($n_p$ in mol per kg of liquid water, $\nu_{w,p}$ the hydrate's water), and ice
-appears when $r>0$ there; the liquidus temperature between two grid points is
-found by bisection on $T$.  With ice, $r(W)=0$ is solved by Brent's method on
-$\ln W$, bracketed downward from the previous temperature's $W$, and the ice is
-the balance, $W_\mathrm{ice}=W_\mathrm{feed}-g(W)$.  The water and the master
-balances are printed on every row (the water to $10^{-10}$, the masters from
-the species table and the solids, independently of the solver's ledger).
+where $n_p$ is the hydrate $p$ formed (mol per kg of liquid water) and
+$\nu_{w,p}$ its water of crystallisation: HYDRATE WATER is withdrawn from the
+liquid exactly as ice water is.  Ice appears when $r>0$ at that $W$; the
+liquidus temperature between two grid points is found by bisection on $T$.
+With ice, $r(W)=0$ is solved on $\ln W$ and the ice is the balance
+$W_\mathrm{ice}=W_\mathrm{feed}-g(W)$.  Every row prints the water balance
+(closed to $10^{-10}$ relative) and the master balances, from the species table
+and the solids, independently of the solver's ledger.
+
 \emph{Guards.}  (a)~At an invariant point (ice and a salt saturated together)
 the liquid composition is fixed by $T$, so $a_w$ is flat in $W$ and no root
 exists below it; the path detects the flat $r$ with a solid saturated, locates
@@ -11503,20 +11510,46 @@ formed the slope is checked and a non-monotone $g$ is refused by name.
 each step, so the answer depends on the step: the run repeats the path at half
 the step and prints the change in the final liquid water.  (d)~\code{suppress}
 keeps named solids out and prints their saturation index whenever it is above
-zero.  \emph{Validity.}  The ice law holds over 123--332\,K; the activity
-model's own validity decides the rest, and below 0\,\textdegree C a catalogue
-pair with no temperature term is a 25\,\textdegree C number.  Hydrohalite,
-which fixes the NaCl--ice eutectic at $-21.2$\,\textdegree C, is identity-only
-in the catalogue, so on the catalogue network the NaCl liquid has no eutectic
-and admitting halite gives a metastable ice--halite invariant instead.
-Witnesses: \file{freeze01\_nacl\_ice\_path} (the ice onset equals
-\file{fpd01}'s freezing point; the liquid against Hall
-\emph{et al.}~\cite{HallSternerBodnar1988} eq.~(2)) and
-\file{freeze02\_phosphate\_buffer} (direction of the pH shift only, not
-validated).  Why not water inside the inner Newton (an ice ``mineral''
-$\mathrm{H_2O(s)}=\mathrm{H_2O}$)?  It is the well-posed long-term form, but it
-changes the Newton every speciation case uses; the outer loop changes no run
-without ice.
+zero.  An inner solve that fails past the first point ENDS the path by name
+(diagnostic \code{T\_pathEnd\_K}, an advisory), never a silent last row.
+
+\emph{Witnesses.}  \file{freeze01\_nacl\_ice\_path}: NaCl 0.5\,mol/kg, 0 to
+$-20$\,\textdegree C, 40 points on Pitzer-HMW.  The ice onset is 271.4597807\,K
+against 271.4597810\,K of \file{fpd01\_nacl\_freezing} for the same molality
+(the same ice and the same surface; the gap, $3\times10^{-7}$\,K, is the two
+bisections' tolerance), and the liquid lies within 0.062\,K of Hall
+\emph{et al.}~\cite{HallSternerBodnar1988} eq.~(2) over every ice row.  A second
+operation admits halite and cools to $-40$\,\textdegree C: guard~(a) locates the
+\emph{metastable} ice--halite invariant and ends the path, because hydrohalite,
+which fixes the real $-21.2$\,\textdegree C eutectic, is identity-only in the
+catalogue.  Further operations of the case exercise guards~(c) and~(d); guard~(c)
+prints $9\times10^{-16}$ there, a weak witness, since an ice-and-halite path is
+path-independent at the invariant.
+
+\emph{Where \file{freeze02\_phosphate\_buffer} ends.}  A sodium phosphate buffer
+(0.1\,mol/kg phosphate, pH near 7) cooled from 25\,\textdegree C with
+Na$_2$HPO$_4\cdot$12H$_2$O admitted shows the pH falling as the solid takes
+HPO$_4^{2-}$ out (direction only; NOT VALIDATED).  The grid asks for
+$-20$\,\textdegree C; the run ends before $-14$\,\textdegree C (last row
+$-13$\,\textdegree C, \code{T\_pathEnd\_K}=259.15\,K), for three reasons.
+(i)~Past $W\approx0.0073$\,kg (ionic strength about 5, H$_2$PO$_4^-$ about
+5\,mol/kg) the active set of the solid-equilibrium service admits and evicts
+the dodecahydrate in turn and does not settle (a kernel finding, open).
+(ii)~The real end of this system is the NaH$_2$PO$_4\cdot$2H$_2$O eutectic near
+$-9.9$\,\textdegree C (van den Berg \& Rose, 1959); that solid has no record, so
+nothing in the network stops the liquid there and the rows below about
+$-10$\,\textdegree C describe a metastable liquid.  (iii)~The phosphate Pitzer
+pairs are 25\,\textdegree C regressions with no temperature term, and the
+solid's constant is carried below 25\,\textdegree C by a constant van't~Hoff
+enthalpy (Scharge \emph{et al.}, 2013, Table~3).
+
+\emph{Validity.}  The ice law holds over 123--332\,K; the activity model's own
+validity decides the rest, and below 0\,\textdegree C a catalogue pair with no
+temperature term is a 25\,\textdegree C number.  A eutectic whose hydrate has
+no record is missed (the liquid goes metastable, as above).  Why not water
+inside the inner Newton (an ice ``mineral'' $\mathrm{H_2O(s)}=\mathrm{H_2O}$)?
+It is the well-posed long-term form, but it changes the Newton every
+speciation case uses; the outer loop changes no run without ice.
   The ion
 roster is the core seawater/brine system plus carbonates and, since the
 borate slice (\S\ref{sec:hmw-borate}), borate; $\text{H}_4\text{SiO}_4$,
