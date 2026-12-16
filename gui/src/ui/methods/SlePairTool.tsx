@@ -405,7 +405,8 @@ export function SlePairTool(): JSX.Element {
           T = {iceRow.T.toFixed(2)} K: the liquor holds x_w = {g(iceRow.xWater)} of water and the engine's
           γ_w x_w = {g(iceRow.aWater)}, hence γ_w = {g(iceRow.aWater / iceRow.xWater)}.  The relation of step 2
           without the heat-capacity term gives exp(−ΔG_fus/RT) = {g(iceWater)}; the engine prints {g(iceRow.aEq)}
-          as its own saturation value.  The two differ by {g(Math.abs(iceWater - iceRow.aEq))} and the solid
+          as its own saturation value, which is the ice law of Murphy and Koop (2005, eqs. 7 and 10: vapour-pressure ratio of ice
+          to supercooled water, carrying the heat-capacity term).  The two differ by {g(Math.abs(iceWater - iceRow.aEq))} and the solid
           fraction at this temperature is {g(iceRow.solidFraction)}.
         </Text>
       ) : (
