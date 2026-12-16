@@ -101,6 +101,7 @@ const std::map<std::string, OpSlots>& table()
         }
         //  FreezingPoint.cpp, PitzerActivity.cpp: `validation { dataset; }`.
         m["freezingPoint"]  = { { F("validation.dataset") }, outFile };
+        m["freezePath"]     = { {}, outFile };
         m["pitzerActivity"] = { { F("validation.dataset") }, outFile };
         m["ionActivity"]    = { { F("validation.dataset") }, outFile };
         //  ReynoldsSweep.H (both benches): `sweep { file ...; }`.

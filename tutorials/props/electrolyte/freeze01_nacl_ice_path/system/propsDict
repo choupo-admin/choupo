@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  freeze01_nacl_ice_path -- THE FREEZE PATH on the simplest brine.
+  NaCl(aq) 0.5 mol/kg, cooled from 0 to -20 C in 40 points.  Ice is
+  withdrawn from the speciation by an outer loop on the liquid water W:
+  ice is present exactly where a_w(W, T) equals ice's a_w (the SolidPhase
+  of water, Murphy & Koop 2005), the same crystal the freezingPoint op uses.
+  ACCEPTANCE: the ice appears at the freezing point fpd01 prints for 0.5
+  mol/kg (same ice, same Pitzer surface; the KPI T_iceOnset_K).
+  COMPARISON (printed, not pinned): the liquid's NaCl molality against
+  Hall, Sterner & Bodnar (1988) eq. (2), theta = 0.6037 S + 5.812e-4 S^3
+  (S in wt % NaCl), which the gate check_freeze_path.py evaluates beside
+  every point with ice.
+  THE EUTECTIC: the real one (-21.2 C) is ice + hydrohalite.  Hydrohalite
+  is IDENTITY-ONLY in the catalogue (no solubility constant: it belongs to
+  a Pitzer set's solids, low-T slice L2b), so on this network no invariant
+  point exists above -20 C and the liquid stays metastable.  The second
+  operation admits halite and cools further: the path meets the METASTABLE
+  ice + halite invariant and guard (a) locates it and ends the path there.
+  Its temperature depends on the halite constant carried below 0 C and on
+  the Na-Cl parameters at 5-6 mol/kg below 0 C; it is NOT the eutectic.
+  GUARDS (c) and (d): op 3 is FRACTIONAL with halite admitted (ice and halite removed at each step, the
+  step halved and the end state compared, printed); op 4 SUPPRESSES halite,
+  the solid is never formed and its saturation index is printed, positive
+  where the brine is supersaturated in it.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        nacl_path;
+        type        freezePath;
+        totals      { Na 0.5 mol/kg; Cl 0.5 mol/kg; }
+        pH          solve;
+        temperature { from 273.15; to 253.15; n 40; }
+        crystallization equilibrium;
+        output      { file freeze_nacl.csv; }
+    }
+    {
+        name        nacl_metastable_invariant;
+        type        freezePath;
+        totals      { Na 0.5 mol/kg; Cl 0.5 mol/kg; }
+        pH          solve;
+        temperature { from 268.15; to 233.15; n 36; }
+        equilibrate { minerals ( halite ); }
+        crystallization equilibrium;
+        output      { file freeze_nacl_halite.csv; }
+    }
+    {
+        name        nacl_fractional;
+        type        freezePath;
+        totals      { Na 0.5 mol/kg; Cl 0.5 mol/kg; }
+        pH          solve;
+        temperature { from 268.15; to 238.15; n 31; }
+        equilibrate { minerals ( halite ); }
+        crystallization fractional;
+        output      { file freeze_nacl_fractional.csv; }
+    }
+    {
+        name        nacl_halite_suppressed;
+        type        freezePath;
+        totals      { Na 0.5 mol/kg; Cl 0.5 mol/kg; }
+        pH          solve;
+        temperature { from 268.15; to 238.15; n 31; }
+        suppress    ( halite );
+        crystallization equilibrium;
+        output      { file freeze_nacl_suppressed.csv; }
+    }
+);

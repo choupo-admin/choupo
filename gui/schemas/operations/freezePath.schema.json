@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/freezePath.schema.json",
+  "title": "Freeze path (ice withdrawn from the speciation)",
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "scan",
+    "models": [
+      {
+        "fixed": "aqueous speciation",
+        "role": "inner solve at molality n_j/W"
+      },
+      {
+        "fixed": "ice (SolidPhase of water, Murphy & Koop 2005)",
+        "role": "crystallising solvent"
+      }
+    ]
+  },
+  "description": "An aqueous solution cooled along a temperature grid with ICE withdrawn from the speciation. The outer unknown is ln W, the kg of liquid water per kg of feed water, solved by Brent and seeded from the previous temperature; the inner solve is the ordinary speciation at molality n_j/W with the admitted solids. Ice is present exactly where a_w(W,T) equals ice's a_w, ln(p_ice/p_liq) from the SolidPhase of water. Guards: (a) an invariant point (a_w flat in W) is located by bisection on T and ends the path; (b) without ice, the water held by liquid plus hydrates must rise with W, else refused by name; (c) `crystallization fractional` removes every solid at each step and repeats the path at half the step; (d) `suppress` names solids kept out and prints their SI when above zero. Per temperature: liquid water, ice, hydrate water, each solid, every species' molality and gamma, a_w, the pH when the network reports one, and the water and master balances.",
+  "type": "object",
+  "properties": {
+    "totals": {
+      "type": "object",
+      "title": "Analytical totals (synonym)",
+      "description": "Synonym of `analyticalTotals`."
+    },
+    "analyticalTotals": {
+      "type": "object",
+      "title": "Analytical totals",
+      "description": "`{ Na 0.486 mol/kg; Cl 0.566 mol/kg; ... }` \u2014 the element/master totals the solution is made of. `totals` is accepted as a synonym."
+    },
+    "composition": {
+      "type": "object",
+      "title": "Composition form",
+      "description": "Alternative to the totals block for a case that states the solution as a composition."
+    },
+    "pH": {
+      "type": "number",
+      "title": "Given pH",
+      "description": "Fixes the proton balance. Read on the single-ion convention of the activity parameterisation in use \u2014 a meter reading is NBS and the run says so.",
+      "unit": "-"
+    },
+    "totalsBasis": {
+      "type": "string",
+      "enum": [
+        "analytical",
+        "stoichiometric"
+      ],
+      "title": "What the totals are",
+      "description": "`analytical` (default): a measured ion analysis, where a feed charge imbalance is evidence of lab error and the solved-pH advisory says so. `stoichiometric`: family totals of NEUTRAL weak-electrolyte feeds expressed on the master basis (2.90 mol/kg NH3 declared as `NH4 2.90`) \u2014 the master basis then carries a formal net charge no lab measured, electroneutrality is the exact physical closure, and the imbalance advisory does not apply."
+    },
+    "activityModel": {
+      "type": "string",
+      "title": "Aqueous activity model",
+      "description": "Which per-ion model prices the gammas, e.g. davies or pitzerHMW. The model is the experiment's subject here, which is why a props BENCH may name it where a process unit may not."
+    },
+    "activitySet": {
+      "type": "string",
+      "title": "Parameter set",
+      "description": "Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the solvent's A_phi for this run; also read from `activityModel { model pitzerHMW; set <Name>; reason \"...\"; }`. One selection per process (R-P3). Needs `activitySetReason`.",
+      "unit": "-"
+    },
+    "activitySetReason": {
+      "type": "string",
+      "title": "Reason for the parameter set",
+      "description": "Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses.",
+      "unit": "-"
+    },
+    "networkScope": {
+      "type": "string",
+      "enum": [
+        "full",
+        "restricted"
+      ],
+      "title": "Speciation network scope",
+      "description": "full (default): every curated chemistry record reachable from the feed. restricted: only the records admitted in network ( ... ) -- requires network AND reason; the run announces the restriction, results carry a networkRestricted label, and choupo-import seals exactly the admitted records (D-R1, approved 2026-08-02)."
+    },
+    "network": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Admitted chemistry records",
+      "description": "Record file stems (e.g. water-dissociation) admitted when networkScope is restricted. Every name must resolve to a loaded chemistry record and be reachable from the feed; pairing with networkScope full refuses (two authorities)."
+    },
+    "reason": {
+      "type": "string",
+      "title": "Restriction reason",
+      "description": "Required with networkScope restricted: WHY the network is deliberately smaller (e.g. HMW theta/psi were fitted to a non-pairing treatment). A reduced network with no stated reason is a trap for the next reader."
+    },
+    "temperature": {
+      "type": "object",
+      "title": "Cooling grid",
+      "description": "`{ from <K>; to <K>; n <int>; }` -- the path cools from `from` to `to` (to < from) in n points.",
+      "properties": {
+        "from": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "First temperature",
+          "unit": "K"
+        },
+        "to": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Last temperature",
+          "unit": "K"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 2,
+          "title": "Number of points",
+          "unit": "-"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "n"
+      ]
+    },
+    "equilibrate": {
+      "type": "object",
+      "title": "Allowed precipitation",
+      "description": "Present = let the named solids precipitate to SI = 0. `minerals` is the ONLY key accepted inside; an empty list is refused, and so is any other key (seed and targetSI are reserved and NOT implemented).",
+      "properties": {
+        "minerals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Solids allowed to precipitate",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "minerals"
+      ]
+    },
+    "suppress": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Suppressed solids",
+      "description": "Minerals of the network kept out of the solid set; the SI of each is printed whenever it rises above zero on the path. A name that is not a mineral of the network is refused."
+    },
+    "crystallization": {
+      "type": "string",
+      "enum": [
+        "equilibrium",
+        "fractional"
+      ],
+      "title": "Crystallization mode",
+      "description": "`equilibrium` (default): every solid stays in contact with the liquid. `fractional`: every solid, ice included, is removed at each step; the run repeats the path at half the step and prints how much the end state moved."
+    },
+    "output": {
+      "type": "object",
+      "title": "CSV output",
+      "description": "`{ file <name>.csv; }` -- one row per temperature.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "title": "CSV file name"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  "required": [
+    "pH",
+    "temperature",
+    "output"
+  ],
+  "additionalProperties": false
+}

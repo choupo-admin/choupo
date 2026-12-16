@@ -292,6 +292,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   packingCorrelation: { pdf: "theoryGuide.pdf", dest: "sec:packing-correlation-op" },  // the packing laws at a point list, AAD, H_OG/HETP (C733 R1+R9)
   speciate:          { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // mass action + charge balance + Newton in log-molality; its `titrant {}` form (C629) is sec:dose-to-ph of the same chapter
   scalingScan:       { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // + the speciation->SI scaling link
+  freezePath:        { pdf: "theoryGuide.pdf", dest: "sec:freeze-path" },  // ice withdrawn from the speciation by an outer loop on ln W (low-T L3)
   exchange:          { pdf: "theoryGuide.pdf", dest: "ch:ion-exchange" },  // Gaines-Thomas mass action
   pitzerActivity:    { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },  // ionic strength, phi, Pitzer 1:1
   ionActivity:       { pdf: "theoryGuide.pdf", dest: "sec:bromley-engineering" },  // gamma+-/phi of one salt by a per-ion model (Bromley)

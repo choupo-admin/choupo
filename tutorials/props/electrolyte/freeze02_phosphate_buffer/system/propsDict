@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  freeze02_phosphate_buffer -- a sodium phosphate buffer on the freeze path.
+  NOT VALIDATED.  This case shows the machinery and the DIRECTION of the pH
+  shift; its numbers below 0 C are not to be quoted.  The catalogue's
+  phosphate Pitzer pairs are Choupo regressions to Goldberg (1981) at 25 C
+  only, carried below 0 C with no temperature term; no H+ interaction term
+  below 25 C exists in hand; the Na2HPO4.12H2O constant is Scharge, Munoz &
+  Moog (2013) Table 3, fitted on THEIR Pitzer set, carried below 25 C by a
+  constant van't Hoff enthalpy.  The phosphate low-T fit (design P1)
+  replaces all three.
+  FEED: NaH2PO4 0.039 + Na2HPO4 0.061 mol/kg (0.1 mol/kg phosphate), pH
+  near 7 at 25 C (printed as pH_first), cooled from 25 to -20 C.
+  WHAT TO LOOK FOR: van den Berg & Rose (1959, Arch. Biochem. Biophys. 81,
+  319) measured the pH of sodium phosphate buffers DROP on freezing as
+  Na2HPO4.12H2O precipitates: the solid takes HPO4(2-) out, the liquid
+  turns to H2PO4-.  The CSV carries pH, m_HPO4, m_H2PO4 and the solid
+  against T; the printed ratio HPO4/H2PO4 follows from them.
+  WHERE THE PATH ENDS, AND WHY (a named end, not a result).  The grid asks
+  for -20 C; the run ENDS BEFORE -14 C (T_pathEnd_K = 259.15 K), the last
+  row at -13 C.  Reason: past W about 0.0073 kg (ionic strength about 5,
+  H2PO4 about 5 mol/kg) the solid-equilibrium service admits and evicts
+  Na2HPO4.12H2O in turn and its active set does not settle (a kernel
+  finding, not fixed here).  The REAL end of this system is the
+  NaH2PO4.2H2O eutectic near -9.9 C (van den Berg & Rose 1959); that solid
+  has no record, so nothing in this network stops the liquid there, and
+  the rows below about -10 C describe a metastable liquid.  The phosphate
+  parameters are the 25 C ones until P1/P2.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        buffer_path;
+        type        freezePath;
+        totals      { Na 0.161 mol/kg; PO4 0.1 mol/kg; }
+        pH          solve;
+        totalsBasis stoichiometric;   // salts on the PO4 master: the formal charge is no lab error
+        temperature { from 298.15; to 253.15; n 46; }
+        equilibrate { minerals ( disodiumHydrogenPhosphateDodecahydrate ); }
+        crystallization equilibrium;
+        output      { file freeze_buffer.csv; }
+    }
+);
