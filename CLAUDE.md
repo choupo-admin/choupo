@@ -48,6 +48,10 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   sweep re-runs the preflight first.  Both sessions.  The main line belongs
   to one session at a time: the other writes nothing to `main` until the
   first writes LANDED in `SESSIONS.md`.
+* **One validation lane, on the laptop** (Vítor, 2026-12-16): preflight,
+  integration and full sweep of both sessions run on the laptop; the cloud
+  session builds, commits and writes `READY <sha>` in `SESSIONS.md`; Main
+  integrates, pushes and writes LANDED.
 * Validation sized by reach runs without asking Vítor; the full sweep is
   announced to him in one line before it starts (Vítor, 2026-12-10; replaces
   the 05-12 rule "gates only with Vítor's yes").
