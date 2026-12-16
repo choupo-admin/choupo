@@ -32753,6 +32753,75 @@ $0.4176$, $0.02874$, $1.1863$ at 323.15~K, the move of the whole model
 (the Debye--H\"uckel slope and the pair series included), not of the mixing
 series alone.  The case proves the arithmetic and the wiring, not the physics.
 
+\subsubsection{Pitzer parameter sets: one family, one $A_\phi$, closed or open}\label{sec:pitzer-parameter-sets}
+The Pitzer parameters of the catalogue tree are individual records, each
+fitted by its author against \emph{that author's} Debye--H\"uckel slope.  A
+\emph{parameter set} is a family of records fitted together, with the
+$A_\phi(T)$ they were fitted with, read together and never mixed silently
+with the tree.  It is a directory
+\file{parameters/Pitzer/<Name>/} holding \file{set.dat} and the member records
+under \file{pairs/}, \file{theta/}, \file{psi/}, \file{lambda/} and
+\file{zeta/}, in the tree's own record forms; the case's own
+\file{constant/parameters/Pitzer/<Name>/} is read before the standards.  A
+directory is a set if and only if it holds \file{set.dat}; the flat tree globs
+never see it.  \file{set.dat} carries \code{recordType pitzerSet;}, \code{name},
+\code{model pitzerHMW;}, \code{convention <word>;}, \code{closed yes|no;} (required),
+\code{admits ( ... );} (closed only) and
+\begin{verbatim}
+aPhi { value 0.391475;      // A_phi at 298.15 K
+       temperatureSeries ( { basis invT;  coefficient -70.0; }
+                           { basis invT2; coefficient 3000.0; } ); }
+\end{verbatim}
+Every member record carries \code{convention <the set's word>;}.
+
+\paragraph{Selection.}  One word, the one the eNRTL sets use:
+\begin{verbatim}
+activityModel { model pitzerHMW; set Name; reason "why this set, for this run"; }
+\end{verbatim}
+or, on a \code{speciate}, \code{scalingScan} or \code{ionExchanger} operation,
+\code{activitySet Name;} with \code{activitySetReason "...";}.  The
+\code{reason} is required for a Pitzer set: a missing or empty one refuses by
+name (an eNRTL set stays backward compatible and only prints a line).  One
+selection per process, written once.
+
+\paragraph{The set's $A_\phi$.}  Under a set
+\begin{equation}\label{eq:pitzer-set-aphi}
+A_\phi(T)=A_\phi(T_{\!0})+\sum_k c_k\,[\varphi_k(T)-\varphi_k(T_{\!0})],
+\end{equation}
+the deviation form of \eqref{eq:pitzer-series}, exactly \code{value} at
+$T_{\!0}=298.15$~K, and it \emph{replaces} the solvent's Born--Bjerrum
+$A_\phi$ at every $A$ site of both kernels: the osmotic and $\gamma$ sums, the
+electrostatic unsymmetrical term $E\theta$ and its derivatives, the single-salt
+verification and its limiting law.  Mixing the set's $\beta$ with another
+$A_\phi$ would be wrong by construction.  The word \code{invT2} ($\varphi=1/T^2$,
+$\varphi'=-2/T^3$, $\varphi''=6/T^4$) is the ninth basis word of
+\file{PitzerTemperatureSeries.H}; the series gate differences it against
+Richardson extrapolation.  Source: the dependence is the set's own, as
+published with it (Toner and Catling style fits use $1/T$ and $1/T^2$ terms).
+
+\paragraph{Closed and open.}  \code{closed yes}: the set owns the whole
+liquid; no tree record is read, a charged species in play that is neither a
+member ion nor \code{admits}-listed refuses (R-P1; the admitted trace ions
+carry zero terms), and the set's $A_\phi$ is the only one.  \code{closed no}:
+the set's records replace the tree's where it holds them, every other term is
+the tree's, and the first use of a tree term is printed (\code{[set-open]}).
+Validity: the set's own fitted temperature span, which is the member records'
+\code{provenance.validity}.
+
+\paragraph{Refusals.}  R-P1: a foreign ion in a closed set.  R-P2: a member
+record without the set's \code{convention} (a hybrid).  R-P3: a second,
+different set selected in one process.  R-P4: an unknown set (no
+\file{set.dat}).  And the missing \code{reason}.  All name the set, the ion or
+record, and the way out.
+
+\paragraph{Not the same as \file{PairSets.H}.}  The engine has two kinds of
+``set'': the electrolyte \emph{families} of this section, which carry
+set-level physics ($A_\phi$, closure), and the molecular \emph{pair
+alternatives} (NRTL, UNIQUAC, Wilson) chosen inside one model, which carry
+none.  The gate \code{check\_set\_records} reads both kinds of directory;
+\code{check\_pitzer\_set} runs the probe that proves a pinned set equals a
+hand-built kernel to $10^{-13}$ and fires each refusal once.
+
 \subsubsection{Pitzer temperature forms: the series, the printed forms and the rule that converts them}\label{sec:pitzer-temperature-forms}
 A Pitzer pair record gives $\beta^{(0)}$, $\beta^{(1)}$, $\beta^{(2)}$ and
 $C^\phi$ at $T_{\!0}=298.15$~K and, optionally, their temperature dependence.
