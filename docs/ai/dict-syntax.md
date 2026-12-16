@@ -316,6 +316,15 @@ units
 sees the change reflected in every reader on the next call.  This is
 how a 2-D DesignSpec problem reduces to two scalars (`$A` + `$F_steam`).
 
+**A reference may be an element of a scalar list** (C767):
+`fractions ( $f_HP $f_PX );` or `( 0.3 $f_PX 1e-3 )`.  Such a list is kept
+as the words it was written in and `lookupList` resolves each `$name` through
+the same resolver as a scalar reference (`Dictionary::resolveReference_`),
+live, so a driver's write to `variables.f_PX` is seen on the next lookup.  An
+undeclared name in a list is refused naming the entry and the variable; a
+list with no `$` parses exactly as before, and a word list with no `$` is
+still not a scalar list.  Witness: `test/c767_list_reference_check.cpp`.
+
 References inherit the variable's declared dimensions — the
 dim-check upstream still works through the indirection.
 
