@@ -29,5 +29,8 @@ reflux / rate-based, a `reaction {}`, a computed `efficiency {}` or
 `hydraulics {}`, the sensible-datum enthalpy surface, a stream feed below its
 stage's pressure, and a `pressureDesign` below the reboiler's pressure.
 
+Against column06 (uniform pressure): T_bottom 385.06 K against 382.72 K, reboiler
+duty 1330.36 kW against 1325.09 kW.
+
 The 0.5 kPa per tray is an input of this tutorial, not a measurement.
 Theory Guide, section "The pressure of each stage" (`sec:column-pressure-profile`).
