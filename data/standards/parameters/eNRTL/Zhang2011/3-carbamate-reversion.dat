@@ -42,8 +42,8 @@ provenance
             { quantity "MEACOO- dGf, J/kmol"; value -4.9299e8; table "Table 10, p. 73"; doi "10.1016/j.fluid.2011.08.025"; }
             { quantity "MEACOO- dHf, J/kmol"; value -7.0747e8; table "Table 10, p. 73"; doi "10.1016/j.fluid.2011.08.025"; }
             { quantity "MEACOO- Cp inf aq, J/kmol/K"; value -4.9781e-2; table "Table 10, p. 73"; doi "10.1016/j.fluid.2011.08.025"; }
-            { quantity "HCO3- aq dHf, kJ/mol"; value -691.99; table "p. 2-83"; doi "10.1063/1.555845"; }
-            { quantity "HCO3- aq dGf, kJ/mol"; value -586.77; table "p. 2-83"; doi "10.1063/1.555845"; }
+            { quantity "HCO3- aq dHf, kJ/mol"; value -691.99; table "p. 2-83"; doi "none: printed supplement, no DOI on Crossref"; source "Wagman, D.D. et al. (1982), The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11, Suppl. 2"; }
+            { quantity "HCO3- aq dGf, kJ/mol"; value -586.77; table "p. 2-83"; doi "none: printed supplement, no DOI on Crossref"; source "Wagman, D.D. et al. (1982), The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11, Suppl. 2"; }
             { quantity "MEA ideal-gas dGf, J/kmol"; value -1.0330e8; table "Table 2, p. 68"; doi "10.1016/j.fluid.2011.08.025"; }
             { quantity "MEA ideal-gas dHf, J/kmol"; value -2.0670e8; table "Table 2, p. 68"; doi "10.1016/j.fluid.2011.08.025"; }
         );
