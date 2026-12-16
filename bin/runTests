@@ -8212,6 +8212,20 @@ PYEOF
     fi
     rm -f /tmp/hmix.$$
 
+    # low-T L1a: the Pitzer parameter-SET home.  Catches the set's A_phi missing at
+    # one A site, a wrong invT2 derivative, a closed set that reads a tree record,
+    # and a refusal (R-P1..R-P4, missing reason) that never fires; none moves a closure.
+    if gate_exec "$ROOT/bin/curate/check_pitzer_set.py" > /tmp/pset.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_pitzer_set" "$(tail -1 /tmp/pset.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (the Pitzer set leg left its hand-built kernel)\n" \
+            "check_pitzer_set"
+        cat /tmp/pset.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pset.$$
+
     # C729 S2: a package built from the `solutes` group grammar serves the
     # mixed-solvent Henry rule (K of the solute, the solvents' partner term,
     # the named liquid phases) and every consumer that cannot serve it refuses
