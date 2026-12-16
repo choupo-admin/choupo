@@ -44,7 +44,7 @@ import type { RunResult } from "../adapters/SolverAdapter.js";
 import { carryCaseWrites, caseWriteLogLines, declaredCaseWrites,
          type CaseWriteNote } from "../case/caseWrites.js";
 import { applyDrillFeeds } from "../case/drillSeed.js";
-import { IDLE_RUN_PROGRESS, progressOnChunk, type RunProgress } from "../case/runProgress.js";
+import { IDLE_RUN_PROGRESS, progressOnChunk, replayDataOf, type RunProgress, type RunReplayData } from "../case/runProgress.js";
 // RESULT_WORKSPACES: the ONE list of workspaces that draw a run (ui/workspaces.ts).
 // That module imports from here TYPE-ONLY, so this is not a runtime cycle.
 import { handleConceptPopstate } from "../ui/methods/registry.js";
@@ -284,6 +284,11 @@ interface AppState {
    *  fed by appendLog, cleared when the run starts, ends, fails or is reset.
    *  Drawn by the canvas as a pulse on a slow unit (DEV.md 4c C115). */
   runProgress: RunProgress;
+  /** C568: the sequence the finished run printed, kept for the replay control;
+   *  `replayCursor` is the event the control shows lit (null = no replay). */
+  runReplay: RunReplayData | null;
+  replayCursor: number | null;
+  setReplayCursor: (i: number | null) => void;
   runResult: RunResult | null;
   /** What the drawn result was computed from -- see finishRun.  null = never
    *  stamped (a fresh tab, or a drilled-in tab that INHERITED its parent's
@@ -697,6 +702,8 @@ export const useStore = create<AppState>((set, get) => ({
   runStatus: initial.inherited ? initial.inherited.status : "idle",
   runLog: initial.inherited?.log ?? "",
   runProgress: IDLE_RUN_PROGRESS,
+  runReplay: null, replayCursor: null,
+  setReplayCursor: (i) => set({ replayCursor: i }),
   runResult: initial.inherited ?? null,
   runInputs: null,
   propsRunResult: null,
@@ -1006,12 +1013,13 @@ export const useStore = create<AppState>((set, get) => ({
   // every Run and, if the solve then failed, discarded a good solution outright.
   // Reset (resetRun) is the explicit way to clear.
   startRun: () => set({ runStatus: "running", runLog: "", scrubIdx: null,
-                         runProgress: IDLE_RUN_PROGRESS }),
+                         runProgress: IDLE_RUN_PROGRESS, runReplay: null, replayCursor: null }),
   appendLog: (chunk) => set((s) => ({ runLog: s.runLog + chunk,
                                       runProgress: progressOnChunk(s.runProgress, chunk, Date.now()) })),
-  finishRun: (result, inputs) => set({ runStatus: result.status, runResult: result,
+  finishRun: (result, inputs) => set((s) => ({ runStatus: result.status, runResult: result,
                                       runInputs: inputs ?? null,
-                                      runProgress: IDLE_RUN_PROGRESS }),
+                                      runReplay: replayDataOf(s.runProgress), replayCursor: null,
+                                      runProgress: IDLE_RUN_PROGRESS })),
   markPropsRun: () =>
     set((s) => ({ propsRunAt: Math.max(s.propsRunAt, s.flowsheetRunAt) + 1 })),
   markFlowsheetRun: () =>
@@ -1035,7 +1043,7 @@ export const useStore = create<AppState>((set, get) => ({
     return notes;
   },
   failRun: () => set({ runStatus: "error", runProgress: IDLE_RUN_PROGRESS }),
-  resetRun: () => set({ runStatus: "idle", runLog: "", runResult: null, propsRunResult: null, propsRunInputs: null,
+  resetRun: () => set({ runReplay: null, replayCursor: null, runStatus: "idle", runLog: "", runResult: null, propsRunResult: null, propsRunInputs: null,
                         runProgress: IDLE_RUN_PROGRESS }),
 
   plotsViewHint: null,
