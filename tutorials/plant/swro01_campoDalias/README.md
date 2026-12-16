@@ -25,7 +25,7 @@ iteration from the seeds in `0/`, about seven seconds); `expected` is the author
 |---|---|---|
 | product | 98 652 m3/day (product mass 1139.06 kg/s at 997.5 kg/m3) | 98 664 |
 | first-pass recovery, the document's bookkeeping (permeate at 1000 over feed at 1025 kg/m3) | 47.189 % (46.038 % by mass) | 47.2 % |
-| second-pass recovery | 86.66 % (stage a 69.39 %, stage b 56.43 %; 1 - (1 - a)(1 - b)) | 84-90 % |
+| second-pass recovery | 86.54 % (stage a 69.31 %, stage b 56.14 %; 1 - (1 - a)(1 - b)) | 84-90 % |
 | intake | 9444 m3/h at 1026.51 kg/m3; 42.30 % of it becomes product (mass) | -- |
 | product boron | 0.455 mg/L | < 0.5 |
 | product dissolved solids (every solute component) | 4.9 mg/L | < 400 |
