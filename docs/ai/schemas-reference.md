@@ -898,6 +898,8 @@ Ion-exchange contactor on a flowsheet stream: the feed's ions equilibrate with a
 | `resinDose` |   | number | - | Bed volume contacted per mass of water (X_total = CEC × dose); the announce shows the arithmetic. |
 | `bedVolume` |   | number | m3 | Alternative dosing form: the absolute bed volume. |
 | `pH` |   | number | - | Fixes the proton balance; omit to have the pH SOLVED from the network. |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
 | `activityModel` |   | string | — | Per-ion gamma model for the equilibrium, where the case's declared system does not already fix it. |
 
 ## `isothermEval`  (isothermEval operation)
@@ -1458,6 +1460,8 @@ Concentration scan of a water analysis, the RO/evaporator scaling audit: the dec
 | `totals` |   | object | — |  |
 | `pH` |   | ? | — | A number to fix it, or `solve` to compute it per point. |
 | `temperature` |   | number | K |  |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
 | `activityModel` |   | string | — | Which per-ion gamma model prices the scan, e.g. davies or pitzerHMW — the model is the experiment's subject here (the reference case runs… |
 | `atmosphere` |   | object | — | As in `speciate`: `{ pCO2 4.2e-4 atm; }` caps the pH through the gas equilibrium; each value must carry a pressure unit. |
 | `equilibrate` |   | object | — | As in `speciate`: the NAMED minerals may precipitate to SI = 0 along the scan. |
@@ -1542,6 +1546,8 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 | `temperature` |   | number | K | Defaults to 298.15 K. |
 | `totalsBasis` |   | string | — | `analytical` (default): a measured ion analysis, where a feed charge imbalance is evidence of lab error and the solved-pH advisory says s… |
 | `atmosphere` |   | object | — | `{ pCO2 4.2e-4 atm; ... }` — every key is a gas the solution equilibrates WITH, so the system is open to it. Each value MUST carry a pres… |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
 | `activityModel` |   | string | — | Which per-ion model prices the gammas, e.g. davies or pitzerHMW. The model is the experiment's subject here, which is why a props BENCH m… |
 | `equilibrate` |   | object | — | Present = let the named solids precipitate to SI = 0. `minerals` is the ONLY key accepted inside; an empty list is refused, and so is any… |
 | `diagSpecies` |   | array[string] | — | Their activity coefficients are emitted as named KPIs, so a golden test can lock them. These are SINGLE-ION coefficients, which are conve… |
