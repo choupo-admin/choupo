@@ -28,6 +28,7 @@ License
 
 #include "result/LawDecisions.H"
 
+#include <map>
 #include <sstream>
 
 namespace Choupo {

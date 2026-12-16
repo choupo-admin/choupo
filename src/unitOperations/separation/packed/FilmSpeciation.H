@@ -77,6 +77,8 @@ Description
 #include "core/Types.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
 
+#include <functional>
+#include <limits>
 #include <map>
 #include <memory>
 #include <string>

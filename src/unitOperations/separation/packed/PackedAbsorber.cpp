@@ -65,7 +65,6 @@ Class
 
 #include "unitOperations/distillation/ColumnSpec.H"
 #include "unitOperations/distillation/ColumnReactionRate.H"
-#include "thermo/ElementComposition.H"
 
 namespace Choupo {
 

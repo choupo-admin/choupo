@@ -42,6 +42,7 @@ License
 #include <iomanip>
 #include <iostream>
 #include <set>
+#include <sstream>
 #include <map>
 #include <stdexcept>
 

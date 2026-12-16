@@ -48,6 +48,7 @@ Description
 #include "postProcessing/views/Views.H"
 #include "result/SimulationResult.H"
 
+#include <map>
 #include <vector>
 
 namespace Choupo {

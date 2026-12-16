@@ -34,6 +34,7 @@ Description
 
 #include "postProcessing/views/HeadlineResolve.H"
 
+#include <map>
 #include <stdexcept>
 
 namespace Choupo {
