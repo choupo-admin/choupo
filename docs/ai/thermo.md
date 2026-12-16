@@ -702,6 +702,16 @@ partly independent.  Evidence: `data/curation/batches/boron_c198/readings.tsv`; 
 the records with `bin/curate/boron_c198.py`.  Theory Guide, section "Borate in
 the HMW model".
 
+**A Pitzer parameter SET (low-T L1a).**  A directory `parameters/Pitzer/<Name>/set.dat`
+(`closed yes|no`, `admits ( ... )`, `convention`, `aPhi { value; temperatureSeries ( ... ); }`) with
+member records under `pairs/ theta/ psi/ lambda/ zeta/`, each carrying the set's `convention`.
+Select it once: `activityModel { model pitzerHMW; set Name; reason "..."; }` (a `speciate`,
+`scalingScan` or `ionExchanger` op: `activitySet`, `activitySetReason`); the `reason` is required.
+The set's A_phi(T) replaces the solvent's at every A site (E-theta included); `invT2` (1/T^2) is the
+ninth series word.  Closed: a foreign ion refuses (R-P1); R-P2 a member without the convention; R-P3
+a second, different set; R-P4 an unknown set.  Not `PairSets.H` (molecular pair alternatives).
+Gates `check_set_records`, `check_pitzer_set`; Theory Guide `sec:pitzer-parameter-sets`.
+
 **A water analysis as ION components on the reactive package (C661 R, 2026-12-09).**
 A stream may carry the ions themselves (`Na`, `K`, `Mg`, `Ca`, `Sr`, `Cl`,
 `SO4`, `F`, `HCO3`, each a case component bridged onto its master species by
