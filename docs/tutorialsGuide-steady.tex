@@ -8319,9 +8319,9 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \tutwhat{Freeze-concentration SLE flash: ice crystallises from a water/ethanol liquor at -15 C; the liquor concentrates until gamma\_w $\ast$ x\_w = exp(-dG\_fus/RT)}
 \tutreadme{What this witnesses (migration S4b, 2026-08-09): the flash's LIQUID+SOLID branch. A C3 uniform phases ( ? ) declaration --- one liquid, one crystallizing solid (component water;), no vapour --- dispatches to the SLE solve, where the ice phase becomes a SolidCandidate on THE ONE solid-equilibrium mechanism (solidEq::equilibrate, ruling R1's active-set + simultaneous damped Newton). The candidate's lnSI is ln(x\_w $\cdot$ fEff\_liq / fEff\_solid) and its remove pulls water from the liquid inventory --- the one ledger.}
 \tutreadme{The acceptance is a closed form, not a golden alone. At equilibrium the K = 1 condition collapses to the freezing-point-depression identity}
-\tutreadme{gamma\_w $\cdot$ x\_w = exp(-dG\_fus / (R T)), dG\_fus = dHfus $\cdot$ (1 - T/Tfus)}
-\tutreadme{with every quantity from the record's own data (water.dat Hfus 6008 J/mol, triple point 273.16 K). At 258.15 K the right side is 0.857434120855; the run publishes the liquor's activity as KPI a\_water = 0.857434120931 --- agreement to 9e-11. check\_solid\_service arm A10 recomputes the closed form independently in Python on every suite run.}
-\tutreadme{The numbers: feed 90/10 water/ethanol (mol) at 25 $^\circ$C, 1 atm; the freezer operates at -15 $^\circ$C. Ice forms at solidFraction 0.476 mol per mol of feed --- a function of the operating (T, P) alone, not of the feed temperature; the liquor concentrates to x\_ethanol $\approx$ 0.19, exactly where the NRTL water activity meets the saturation value. The liquor and crystal leave through ONE outlet (liquor): its overall material equals the feed and the phases \{\} block decomposes it; vent is the structurally-required second outlet and carries F = 0 (no vapour phase is declared).}
+\tutreadme{gamma\_w $\cdot$ x\_w = p\_ice(T) / p\_liq(T) = exp(-dG\_fus(T) / (R T))}
+\tutreadme{with dG\_fus(T) the ice law of Murphy \& Koop 2005 (eqs. 7 and 10; it carries the liquid/solid heat-capacity term). At 258.15 K the right side is 0.863992499849; the run publishes the liquor's activity as KPI a\_water = 0.863992499896 --- agreement to 5e-11. check\_solid\_service arm A10 recomputes the closed form independently in Python on every suite run.}
+\tutreadme{The numbers: feed 90/10 water/ethanol (mol) at 25 $^\circ$C, 1 atm; the freezer operates at -15 $^\circ$C. Ice forms at solidFraction 0.342 mol per mol of feed --- a function of the operating (T, P) alone, not of the feed temperature; the liquor concentrates to x\_ethanol $\approx$ 0.152, exactly where the NRTL water activity meets the saturation value. The liquor and crystal leave through ONE outlet (liquor): its overall material equals the feed and the phases \{\} block decomposes it; vent is the structurally-required second outlet and carries F = 0 (no vapour phase is declared).}
 \tutreadme{The duty (gap closed 2026-08-09 by docs/design/tp-stream-energy-coherence.md slice 1, R-E3/R-E4): h\_formation gained its gas-natural $\to$ solid view (Hf - Hvap(298) - Hfus + ?cp\_solid, from the record's own declared transition data), and the flash prices every crystallised mole on that solid formation rung --- the SAME leg the balance report reads. The warm feed makes the duty visible as physics: Q $\approx$ -167.4 kW = sensible cooling of 100 kmol/h by 40 K ($\approx$ -88 kW) + fusion of 47.6 kmol/h of ice ($\approx$ -79 kW). Cooling is negative by the sign convention; gate arm A10 asserts the published Q is finite and negative.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
@@ -8335,7 +8335,7 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \goldrow{kpi}{freezer01}{Q\_kW}{-145.049594448}
 \goldrow{kpi}{freezer01}{T}{258.15}
 \goldrow{kpi}{freezer01}{V\_over\_F}{0}
-\goldrow{kpi}{freezer01}{aEq\_water}{0.857434120855}
+\goldrow{kpi}{freezer01}{aEq\_water}{0.863992499849}
 \goldrow{kpi}{freezer01}{a\_water}{0.863992499896}
 \goldrow{kpi}{freezer01}{phaseSet}{0}
 \goldmore{14}

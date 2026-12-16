@@ -1264,6 +1264,9 @@
   "FormulaIdentity": [
    "src/thermo/ElementComposition.H"
   ],
+  "FreezePath": [
+   "src/propertyOps/FreezePath.H"
+  ],
   "FreezingPoint": [
    "src/propertyOps/FreezingPoint.H"
   ],
@@ -3782,6 +3785,10 @@
    {
     "key": "freezingPoint",
     "type": "FreezingPoint"
+   },
+   {
+    "key": "freezePath",
+    "type": "FreezePath"
    },
    {
     "key": "loadedSolvent",
@@ -9341,6 +9348,32 @@
    "src/unitOperations/flash/SaturationVerdict.H",
    "src/unitOperations/flash/SpecifiedFlash.H"
   ],
+  "src/propertyOps/FreezePath.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/PublishedTable.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/propertyOps/CasePackage.H",
+   "src/propertyOps/FreezePath.H",
+   "src/propertyOps/PropertyOperation.H",
+   "src/propertyOps/Speciate.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/electrolyte/SpeciationSolver.H",
+   "src/thermo/phase/Phase.H",
+   "src/thermo/phase/SolidPhase.H",
+   "src/thermo/solidEquilibrium/SolidEquilibrium.H",
+   "src/thermo/solidEquilibrium/SolidEquilibriumService.H",
+   "src/thermo/vaporPressure/VaporPressureModel.H"
+  ],
   "src/propertyOps/FreezingPoint.cpp": [
    "src/core/Advisory.H",
    "src/core/CacheGuard.H",
@@ -10253,6 +10286,7 @@
    "src/propertyOps/ExtractionShortcutOp.H",
    "src/propertyOps/FitParameters.H",
    "src/propertyOps/FlashSpec.H",
+   "src/propertyOps/FreezePath.H",
    "src/propertyOps/FreezingPoint.H",
    "src/propertyOps/FrictionBench.H",
    "src/propertyOps/GibbsMapOp.H",
@@ -14679,6 +14713,9 @@
    "src/thermo/phase/SolidPhase.H",
    "src/thermo/pureFluid/PureFluidModel.H",
    "src/thermo/pureFluid/SaturationCurve.H",
+   "src/thermo/transport/FlowCurve.H",
+   "src/thermo/transport/LiquidTransportDeclarations.H",
+   "src/thermo/transport/WilkeReduction.H",
    "src/thermo/vaporPressure/VaporPressureModel.H"
   ],
   "src/thermo/phase/VaporPhase.cpp": [
@@ -22415,6 +22452,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
    "src/propertyOps/HConsistency.cpp",
@@ -23001,6 +23039,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -23810,6 +23849,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -24309,6 +24349,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -24920,6 +24961,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -25516,6 +25558,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -26193,6 +26236,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -26335,6 +26379,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -27110,6 +27155,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -28110,6 +28156,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/propertyOps/ElectrolyteMixingFit.cpp",
    "src/propertyOps/Exchange.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/Speciate.cpp"
   ],
@@ -28260,6 +28307,10 @@
    "src/propertyOps/FlashSpec.cpp",
    "src/propertyOps/PropertyOperation.cpp"
   ],
+  "src/propertyOps/FreezePath.H": [
+   "src/propertyOps/FreezePath.cpp",
+   "src/propertyOps/PropertyOperation.cpp"
+  ],
   "src/propertyOps/FreezingPoint.H": [
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/PropertyOperation.cpp"
@@ -28395,6 +28446,7 @@
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -28512,6 +28564,7 @@
   ],
   "src/propertyOps/Speciate.H": [
    "src/propertyOps/Exchange.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/PropertyOperation.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/Speciate.cpp"
@@ -31567,6 +31620,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -31960,6 +32014,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -32845,6 +32900,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -33353,6 +33409,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -33756,6 +33813,7 @@
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/propertyOps/GibbsMapOp.cpp",
@@ -35904,6 +35962,7 @@
   "src/thermo/electrolyte/SpeciationSolver.H": [
    "src/propertyOps/ElectrolyteMixingFit.cpp",
    "src/propertyOps/Exchange.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/LoadedSolvent.cpp",
    "src/propertyOps/PhaseSplitScan.cpp",
    "src/propertyOps/PropertyOperation.cpp",
@@ -36404,6 +36463,7 @@
    "src/postProcessing/sizing/ShellTubeHX.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/propertyOps/FlashSpec.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/HansenMixture.cpp",
    "src/propertyOps/LleResidual.cpp",
@@ -36491,6 +36551,7 @@
    "src/thermo/phase/SolidPhase.cpp"
   ],
   "src/thermo/phase/SolidPhase.H": [
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/PhaseSplitScan.cpp",
    "src/thermo/phase/Phase.cpp",
@@ -36710,6 +36771,7 @@
    "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/thermo/solidEquilibrium/SolidEquilibrium.H": [
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/Speciate.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -36718,6 +36780,7 @@
    "src/unitOperations/flash/IsothermalFlash.cpp"
   ],
   "src/thermo/solidEquilibrium/SolidEquilibriumService.H": [
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/ScalingScan.cpp",
    "src/propertyOps/Speciate.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -36976,6 +37039,7 @@
    "src/thermo/liquidProperty/RecordVolumeLeaf.cpp",
    "src/thermo/liquidProperty/SolutionLaw.cpp",
    "src/thermo/phase/LiquidPhase.cpp",
+   "src/thermo/phase/SolidPhase.cpp",
    "src/thermo/reaction/ElementaryRate.cpp",
    "src/thermo/reaction/KineticsLibrary.cpp",
    "src/thermo/reaction/RateLaw.cpp",
@@ -37337,6 +37401,7 @@
    "src/thermo/liquidProperty/RecordVolumeLeaf.cpp",
    "src/thermo/liquidProperty/SolutionLaw.cpp",
    "src/thermo/phase/LiquidPhase.cpp",
+   "src/thermo/phase/SolidPhase.cpp",
    "src/thermo/reaction/ElementaryRate.cpp",
    "src/thermo/reaction/KineticsLibrary.cpp",
    "src/thermo/reaction/RateLaw.cpp",
@@ -37805,6 +37870,7 @@
    "src/thermo/liquidProperty/RecordVolumeLeaf.cpp",
    "src/thermo/liquidProperty/SolutionLaw.cpp",
    "src/thermo/phase/LiquidPhase.cpp",
+   "src/thermo/phase/SolidPhase.cpp",
    "src/thermo/reaction/ElementaryRate.cpp",
    "src/thermo/reaction/KineticsLibrary.cpp",
    "src/thermo/reaction/RateLaw.cpp",
@@ -37988,6 +38054,7 @@
    "src/dynamicDriver/DynamicDriver.cpp",
    "src/propertyOps/EstimateComponent.cpp",
    "src/propertyOps/FitParameters.cpp",
+   "src/propertyOps/FreezePath.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/PetroleumCuts.cpp",
    "src/propertyOps/PropertyEvaluator.cpp",

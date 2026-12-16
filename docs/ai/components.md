@@ -753,6 +753,7 @@ level up.)
 | `hitecSalt` | 87.4 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `HOCl` | 52.457 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `HONO` | 47.013 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `hydrohalite` | 94.47 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `KBr` | 119.002 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `KNO3` | 101.102 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `lacticAcid` | 90.078 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
@@ -834,7 +835,6 @@ level up.)
 | `gypsum` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `hexahydrite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `huntite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
-| `hydrohalite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `hydroxyapatite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `kainite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `kalicinite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
