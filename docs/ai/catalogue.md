@@ -25,5 +25,5 @@ The engine finds a record by its name, and you never copy a parameter value.
 | Aqueous species and electrolyte parameters | [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md) | ions and dissolved neutrals, eNRTL, Pitzer, Edwards-Pitzer, solution records (pack `electrolytes`) |
 | Equations of state and design names | [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md) | SRK, Peng-Robinson and Lee-Kesler-Ploecker kij, reference (Helmholtz) equations, utilities, materials, packings, membranes, adsorbents |
 
-Counts: 657 components (230 without UNIFAC groups), 251 aqueous species.
+Counts: 658 components (231 without UNIFAC groups), 251 aqueous species.
 Pairs: NRTL 794; UNIQUAC 374; Wilson 790; Henry constants (solute-solvent) 488; SRK kij 1; Peng-Robinson kij 1; Lee-Kesler-Ploecker kij 131; eNRTL (cation-anion) 48; Solution records (solute-solvent) 13.
