@@ -6397,6 +6397,35 @@ that a unit converged to $10^{-6}$ leaves in a difference of entropy
 flows.  A sector or plant row sums its members; it is not judged while
 one of its members is not.
 
+\paragraph{The mass, element and energy rows are copied, never re-judged.}
+Each binary takes its own conservation decision, with its own band and
+scope, and stamps it when it takes it; one writer
+(\code{src/reporting/LawVerdicts.cpp}) then copies those decisions into
+the \code{mass}, \code{elements} and \code{energy} rows of
+\code{reports/laws/summary.csv} after the report chain and after the run
+was or was not declared converged, and into a \code{verdicts} array of the
+result.  The row carries the verdict (HOLDS, VIOLATES, NOT\_JUDGED with a
+reason, NOT\_APPLICABLE, PARTIAL, CREDITED, KNOWN\_OPEN), the
+\code{severity} (GROSS fails the run, ALARM does not), and the
+\code{value}, \code{band}, \code{scope} and \code{ref} the binary acted on:
+choupoSolve judges mass on the process scope at 0.1\,\% (a closed cycle is
+NOT\_APPLICABLE) and the elements at 0.1\,\%; the energy balance is an
+alarm at 0.5\,\% on units that declare their duties (an explained
+model-boundary step reads CREDITED, a pinned open closure of
+\code{etc/knownOpenEnergyClosure.txt} reads KNOWN\_OPEN);
+\code{choupoBatch} judges the elements (mass only when they cannot be
+parsed) at $10^{-6}$ and publishes its energy residual without a band
+(NOT\_JUDGED); the dynamic driver judges mass and elements at $10^{-3}$.
+A reason belongs to its row: a run with no energy balance still shows the
+mass and element verdicts it judged.
+
+\paragraph{The numbers that matter for a unit are pointers.}
+A unit names its own one to four headline numbers after its solve, as
+pointers to what the run published (its own KPI, or a key of one of its
+outlet streams, such as the light key in a column's distillate), never as a
+second copy of the number; the value shown is a copy of the original and
+equals it by construction.  A model that does not publish a number (a CMO
+column's reboiler duty) leaves it out.
 \paragraph{A run that cannot be judged says so.}  The ledger is written
 by the energy balance of one converged pass.  A steady run that has no
 such pass still writes \code{reports/laws/summary.csv}, every law

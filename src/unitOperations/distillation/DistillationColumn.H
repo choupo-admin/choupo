@@ -136,6 +136,12 @@ public:
         return kpis_;
     }
 
+    //  THE HEADLINE (C736 S1a): the two key purities as the products' own
+    //  stream keys, then the duties the model path published.  A path that
+    //  publishes no key pair (three components, no `lightKey`) or no duty
+    //  (CMO) leaves those items out.
+    std::vector<HeadlinePointer> headline() const override;
+
     std::map<std::string, std::string> kpiUnits() const override
     {
         return { {"Q_reboiler_kW", "kW"}, {"Q_condenser_kW", "kW"},
@@ -321,6 +327,7 @@ private:
     std::vector<ProcessStream>     produced_;
     std::shared_ptr<const analytic::ChainView> chainView_;   // S-C1, kept after solve
     std::map<std::string, scalar>  kpis_;
+    std::pair<std::string, std::string> keyNames_;   // (light, heavy) key, set where x_D_LK is published
     //  Subcooled reflux (`refluxTemperature`): internal/external reflux - 1,
     //  carried between the passes of `solve` that settle it.
     scalar                         subcoolPhi_  = 0.0;

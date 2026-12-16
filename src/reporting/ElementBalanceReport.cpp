@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "reporting/ElementBalanceReport.H"
+#include "reporting/LawVerdicts.H"
 
 #include "reporting/BalanceAlarm.H"
 #include "reporting/BalanceMath.H"
@@ -146,6 +147,16 @@ void ElementBalanceReport::run(const DictPtr& /*dict*/,
          "closure_pct\n";
     if (!eb.available)
     {
+        {
+            reporting::LawDecision d;
+            d.law = "elements"; d.severity = "GROSS"; d.binary = "choupoSolve";
+            d.verdict = "NOT_JUDGED"; d.reason = "ELEMENTS_UNAVAILABLE";
+            d.band = "100 +- 0.1 %"; d.scope = "plant boundary";
+            d.detail = "the elemental claim is withheld (" + std::to_string(eb.refusedSpecies.size())
+                + " species refused, " + std::to_string(eb.missingStreams.size())
+                + " stream(s) without a state); reasons in elementBalance.meta";
+            reporting::recordLawDecision(d);
+        }
         f.close();
         if (ctx.verbosity >= 1)
         {
@@ -202,6 +213,25 @@ void ElementBalanceReport::run(const DictPtr& /*dict*/,
     //  which needs no composition, still judges it.
     //  (The RESIN-HOLDUP name that stood here is gone: an ion exchanger's resin
     //  is two named streams since C500, so its plant closes.)
+    {
+        reporting::LawDecision d;
+        d.law = "elements"; d.severity = "GROSS"; d.binary = "choupoSolve";
+        d.band = "100 +- 0.1 %"; d.scope = "plant boundary, worst element";
+        std::ostringstream v; v << std::fixed << std::setprecision(4)
+                                << worst << " %";
+        d.value = v.str();
+        d.scope += " " + worstSym;
+        if (worst > reporting::elementBandPct)
+        {
+            if (eb.partial) { d.verdict = "PARTIAL"; d.reason = "PARTIAL-DATA ELEMENT";
+                              d.detail = "declared compositions carry unaccounted mass; the alarm does not fail the run"; }
+            else d.verdict = "VIOLATES";
+        }
+        else if (eb.partial) { d.verdict = "PARTIAL"; d.reason = "PARTIAL-DATA ELEMENT";
+                               d.detail = "declared compositions carry unaccounted mass"; }
+        else d.verdict = "HOLDS";
+        reporting::recordLawDecision(d);
+    }
     if (worst > reporting::elementBandPct)
         reporting::balanceAlarm(
             eb.partial ? "PARTIAL-DATA ELEMENT" : "ELEMENT", "the plant boundary, element " + worstSym,

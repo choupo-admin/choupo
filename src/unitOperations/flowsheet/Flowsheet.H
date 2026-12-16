@@ -294,6 +294,9 @@ public:
     // expose one.  Used by the GUI's profile plot.
     const std::map<std::string, std::map<std::string, std::string>>& unitKpiUnits() const
     { return unitKpiUnits_; }
+    //  each unit's headline pointers, asked after its last solve (C736 S1a)
+    const std::map<std::string, std::vector<HeadlinePointer>>& unitHeadlines() const
+    { return unitHeadlines_; }
     const std::map<std::string, UnitProfile>& unitProfiles() const
     { return unitProfiles_; }
     const std::map<std::string, ColumnParts>& unitParts() const
@@ -485,6 +488,7 @@ private:
     std::vector<scalar>                                    globalEnergyResiduals_;
     std::map<std::string, UnitProfile>                     unitProfiles_;
     std::map<std::string, ColumnParts>                     unitParts_;
+    std::map<std::string, std::vector<HeadlinePointer>>    unitHeadlines_;
     //  One Jacobian-audit ledger per unit, alive for one solve of the
     //  flowsheet (UnitOperation::setJacobianAuditLedger).
     std::map<std::string, std::shared_ptr<solver::JacobianAuditLedger>> unitJacobianAudits_;

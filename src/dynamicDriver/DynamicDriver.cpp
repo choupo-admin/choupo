@@ -148,6 +148,8 @@ Description
 #include <memory>
 #include <set>
 #include "reporting/BalanceAlarm.H"
+#include "reporting/LawVerdicts.H"
+#include "reporting/SecondLawLedger.H"
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -2155,6 +2157,7 @@ try
         }
 
         // ---- Balance-ledger KPIs (engine-owned; the GUI only draws) -----
+        reporting::clearLawDecisions();
         bool ledgerBreach = false;
         std::string ledgerBreachDetail;
         const scalar ledgerBand = reporting::massBandPct / 100.0;
@@ -2175,6 +2178,14 @@ try
             {
                 std::cout << "\n[balance] ledger UNAVAILABLE -- "
                           << ledger.reason << "\n";
+                for (const char* law : {"mass", "elements", "energy"})
+                {
+                    reporting::LawDecision d;
+                    d.law = law; d.binary = "DynamicDriver";
+                    d.verdict = "NOT_JUDGED"; d.reason = "LEDGER_UNAVAILABLE";
+                    d.detail = ledger.reason;
+                    reporting::recordLawDecision(d);
+                }
             }
             else
             {
@@ -2196,6 +2207,14 @@ try
                 bk["mass_kg_out_cum"]   = mOut;
                 bk["mass_residual_kg"]  = residual;
                 bk["mass_closure_rel"]  = std::abs(residual) / scale;
+                {   //  C736 S0: the decision acted on below (band 1e-3), stamped
+                    reporting::LawDecision d;
+                    d.law = "mass"; d.severity = "GROSS"; d.binary = "DynamicDriver";
+                    d.band = fmtG(ledgerBand) + " relative"; d.scope = "domain boundary";
+                    d.value = fmtG(bk["mass_closure_rel"]);
+                    d.verdict = (bk["mass_closure_rel"] <= ledgerBand) ? "HOLDS" : "VIOLATES";
+                    reporting::recordLawDecision(d);
+                }
                 // The verdict word rides the number (choupoBatch prints
                 // "(closed)"): a bare 1.8e-15 leaves the student to decide
                 // whether that is a pass.  Same band the ledger uses.
@@ -2204,8 +2223,10 @@ try
                           << (mF - m0) << " kg vs integral(in-out) = "
                           << (mIn - mOut) << " kg, closure "
                           << bk["mass_closure_rel"]
-                          << (bk["mass_closure_rel"] <= 1.0e-6
-                              ? "  (closed)" : "  (NOT closed)") << "\n";
+                          << (bk["mass_closure_rel"] <= ledgerBand
+                              ? "  HOLDS (band " : "  VIOLATES GROSS (band ")
+                          << std::defaultfloat << ledgerBand << ")\n"
+                          << std::scientific;
                 //  WHAT THIS CLOSURE CANNOT SEE, said where it is printed
                 //  (2026-08-24, an independent glass-box reading of the
                 //  tanks-in-series case).  This is a TOTAL-MASS ledger over
@@ -2255,6 +2276,13 @@ try
                 {
                     std::cout << "[balance] elemental UNAVAILABLE -- "
                               << ledgerElemsReason << "\n";
+                    {
+                        reporting::LawDecision d;
+                        d.law = "elements"; d.severity = "GROSS"; d.binary = "DynamicDriver";
+                        d.verdict = "NOT_JUDGED"; d.reason = "ELEMENTS_UNAVAILABLE";
+                        d.detail = ledgerElemsReason;
+                        reporting::recordLawDecision(d);
+                    }
                 }
                 else
                 {
@@ -2296,6 +2324,19 @@ try
                     }
                     if (ledgerElemsPartial)
                         bk["element_balance_partial"] = 1.0;
+                    {
+                        reporting::LawDecision d;
+                        d.law = "elements"; d.severity = "GROSS"; d.binary = "DynamicDriver";
+                        d.band = fmtG(ledgerBand) + " relative"; d.scope = "domain boundary";
+                        d.value = fmtG(worst);
+                        if (ledgerElemsPartial)
+                        {
+                            d.verdict = "PARTIAL"; d.reason = "PARTIAL-DATA ELEMENT";
+                            d.detail = ledgerElemsReason + "; a partial ledger cannot close better than its data (no breach raised)";
+                        }
+                        else d.verdict = (worst <= ledgerBand) ? "HOLDS" : "VIOLATES";
+                        reporting::recordLawDecision(d);
+                    }
                     std::cout << "[balance] elements: worst closure "
                               << std::scientific << worst
                               << (ledgerElemsPartial
@@ -2327,6 +2368,14 @@ try
                     bk["energy_kJ_heat_cum"]    = ledger.cumQ;
                     bk["energy_residual_kJ"]    = res;
                     bk["energy_closure_rel"]    = std::abs(res) / scale;
+                    {
+                        reporting::LawDecision d;
+                        d.law = "energy"; d.severity = "ALARM"; d.binary = "DynamicDriver";
+                        d.verdict = "NOT_JUDGED"; d.reason = "NO_BAND_IN_DYNAMIC";
+                        d.value = fmtG(std::abs(res) / scale); d.scope = "domain boundary";
+                        d.detail = "the energy closure is published and printed; no band is applied to it";
+                        reporting::recordLawDecision(d);
+                    }
                     std::cout << "[balance] energy: H(t)-H(0) = "
                               << std::scientific << std::setprecision(4) << dH
                               << " kJ vs integral(in-out+Q) = " << net
@@ -2334,6 +2383,16 @@ try
                               << "  (functional H, elements datum)\n";
                 }
                 else
+                {
+                    reporting::LawDecision d;
+                    d.law = "energy"; d.severity = "ALARM"; d.binary = "DynamicDriver";
+                    d.verdict = "NOT_JUDGED"; d.reason = "ENERGY_UNAVAILABLE";
+                    d.detail = ledger.energyReason.empty()
+                        ? std::string("no dynamic units expose an energy functional")
+                        : ledger.energyReason;
+                    reporting::recordLawDecision(d);
+                }
+                if (!energyClaimed)
                     std::cout << "[balance] energy: UNAVAILABLE -- "
                               << (ledger.energyReason.empty()
                                   ? std::string("no dynamic units expose an"
@@ -2344,6 +2403,18 @@ try
         if (ledgerBreach)
         {
             result.converged = false;
+            //  the verdict the driver acted on is the breach itself
+            if (!ledgerBreachDetail.empty()
+                && ledgerBreachDetail.compare(0, 7, "element") == 0)
+            {
+                auto it = reporting::lawDecisions().find("elements");
+                if (it != reporting::lawDecisions().end())
+                {
+                    reporting::LawDecision d = it->second;
+                    d.verdict = "VIOLATES"; d.detail = ledgerBreachDetail;
+                    reporting::recordLawDecision(d);
+                }
+            }
             const std::string remedy =
                 "The run is reported NOT CONVERGED and exits non-zero.  Matter"
                 " is created or lost: look for a state driven negative and"
@@ -2409,6 +2480,9 @@ try
         {
             printProblemDivergence(ProblemDivergence::instance().entries());
             printAdvisorySummary(result.advisories);
+            reporting::writeLawVerdicts(
+                reporting::lawsDirFor(std::filesystem::current_path(), false, 0),
+                "NO_REPORT", vb);
             emitResultJson(std::cout, result);
         }
         return result;

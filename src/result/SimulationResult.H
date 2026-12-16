@@ -51,7 +51,8 @@ Description
 #include "core/PanelRecords.H"        // the operator panel (C371)
 #include "core/ProblemDivergence.H"
 #include "core/Dictionary.H"         // DictPtr (unitDicts)
-#include "core/FlatUnit.H"          // topology, not output -- see that header
+#include "core/FlatUnit.H"
+#include "result/HeadlinePointer.H"          // topology, not output -- see that header
 #include "core/ResultRecords.H"      // the eight plain records this struct
                                     //   carries.  They are in `core` because
                                     //   the ENGINE produces them and the
@@ -133,6 +134,12 @@ struct SimulationResult
     //  the unit each KPI of `kpis` is published in, declared by the unit
     //  (UnitOperation::kpiUnits); a KPI missing here publishes no unit
     std::map<std::string, std::map<std::string, std::string>>      kpiUnits;
+    //  each unit's headline POINTERS (UnitOperation::headline(), C736 S1a), as
+    //  the unit built them after its solve; resolved against the publications
+    //  by views::resolveHeadlines.
+    std::map<std::string, std::vector<HeadlinePointer>>            headlinePointers;
+    //  the pointers above resolved against the publications, in topology order
+    std::vector<ResolvedHeadline>                                  headlines;
     std::vector<FlatUnit>                                          topology;
     //  The dicts the units were BUILT from, in `topology` order, under the
     //  same qualified names (Flowsheet::unitDicts, DEV.md 4c C52).  For the

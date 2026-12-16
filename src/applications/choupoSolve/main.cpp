@@ -87,8 +87,10 @@ Description
 #include "postProcessing/PostProcessor.H"
 #include "postProcessing/views/Calibration.H"
 #include "postProcessing/views/RunPublications.H"
+#include "postProcessing/views/HeadlineResolve.H"
 #include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
+#include "reporting/LawVerdicts.H"
 #include "reporting/SecondLawLedger.H"
 #include "reporting/UtilityAllocationReport.H"
 #include "thermo/PropertyContext.H"
@@ -320,7 +322,7 @@ static SimulationResult runSimulation(const DictPtr&     flowsheetDict,
     r.boundaryAliases = flowsheet.boundaryAliases();
     r.boundaryAliasOf  = flowsheet.boundaryAliasOf();
     r.boundaryOutletLabelOf = flowsheet.boundaryOutletLabelOf();
-    r.kpis        = flowsheet.unitKpis();  r.kpiUnits = flowsheet.unitKpiUnits();
+    r.kpis        = flowsheet.unitKpis();  r.kpiUnits = flowsheet.unitKpiUnits();  r.headlinePointers = flowsheet.unitHeadlines();   // C736 S1a
     r.topology    = flowsheet.topology();  r.unitDicts = flowsheet.unitDicts();   // C52
     r.tearStreams = flowsheet.tearStreams();
     r.recycleLoops = flowsheet.recycleLoops();
@@ -1176,7 +1178,18 @@ try
             reason, detail, verbosity);
     };
 
+    //  C736 S0: THE ONE WRITER of the mass / elements / energy rows, called
+    //  after the chain AND after conservationBroken (the decisions it copies
+    //  are the ones the reports and the driver acted on).
+    auto finishLaws = [&]() {
+        reporting::writeLawVerdicts(
+            reporting::lawsDirFor(fs::current_path(),
+                reportsLayout == "postProcessing", solvedInstant()),
+            "NO_REPORT", verbosity);
+    };
+
     auto runReports = [&](SimulationResult& result) {
+        reporting::clearLawDecisions();
         if (!result.converged)
         {
             lawsNotJudged("RUN_NOT_CONVERGED",
@@ -1222,6 +1235,7 @@ try
         const fs::path lawsDir =
             reporting::lawsDirFor(fs::current_path(), postProc, instant);
         { std::error_code ec; fs::remove(lawsDir / "summary.csv", ec); }
+        reporting::clearLawDecisions();
         //  The last four members are the model-boundary auditor's own reach
         //  into the DECLARED thermo (Report.H): the record home, the authored
         //  system a per-unit `thermo {}` fragment merges onto, the active
@@ -1286,11 +1300,22 @@ try
         {
             const bool failed = std::find(reportFailures.begin(),
                 reportFailures.end(), "energyBalance") != reportFailures.end();
-            lawsNotJudged("NO_ENERGY_BALANCE", failed
+            //  C736 S0: the reason belongs to the ENERGY row and to the two
+            //  rows the energy report's ledger writes; a mass or element row
+            //  that was judged stays (the verdicts writer copies it).
+            const std::string why = failed
                 ? "the energyBalance report failed before the second-law ledger"
                   " (its error is in the log)"
                 : "the energyBalance report did not run (`enabled false;` in"
-                  " controlDict reports); the ledger is written by it");
+                  " controlDict reports); the ledger is written by it";
+            for (const char* law : {"energy", "secondLaw", "exergy"})
+            {
+                if (reporting::lawDecisions().count(law)) continue;
+                reporting::LawDecision d;
+                d.law = law; d.binary = "choupoSolve"; d.verdict = "NOT_JUDGED";
+                d.reason = "NO_ENERGY_BALANCE"; d.detail = why;
+                reporting::recordLawDecision(d);
+            }
         }
     };
 
@@ -1581,6 +1606,7 @@ try
                              " layout block is NOT in it\n";
             runReports(r);
             if (conservationBroken(r)) finalRc = 1;
+            finishLaws();
             if (!validate0(r)) finalRc = 1;
             writeConverged(r);
             writeDesignSheets(r);
@@ -1779,6 +1805,27 @@ try
             result.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
         }
 
+        //  THE UNITS' HEADLINES (C736 S1a): each unit's pointers resolved against
+        //  what the run published.  A pointer to something unpublished is refused
+        //  by name on a converged pass; a failed pass keeps it as "not published".
+        {
+            const auto headPubs = views::publicationsOfRun(result);
+            result.headlines = views::resolveHeadlines(result, headPubs, result.converged);
+            if (verbosity >= 1 && !result.headlines.empty())
+            {
+                std::cout << "\n[headline] the numbers that matter, by unit (pointer -> published value)\n";
+                for (const auto& h : result.headlines)
+                {
+                    std::cout << "  " << h.unit << ": " << h.label << " = ";
+                    if (h.published)
+                        std::cout << h.value << (h.publishedUnit.empty() ? "" : " " + h.publishedUnit)
+                                  << "   <- " << h.source << " " << h.key << "\n";
+                    else
+                        std::cout << "not published (" << h.reason << ")\n";
+                }
+            }
+        }
+
         //  solverDict AND outerDict GET THE SAME AUDIT, and the corpus was
         //  MEASURED before the wiring shipped -- the method the DictAudit
         //  header prescribes for itself.  Across the 47 cases that carry
@@ -1810,6 +1857,7 @@ try
         // Layer 3b: controlDict `reports {... }` chain.
         runReports(result);
         if (conservationBroken(result)) finalRc = 1;
+        finishLaws();
         if (!validate0(result)) finalRc = 1;
         writeConverged(result);
         writeDesignSheets(result);
