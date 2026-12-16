@@ -94,6 +94,7 @@ Dictionary form (topology only -- state in 0/):
  *
  *   <<<Choupo:unit-start name=N type=T phase=P pass=K>>>
  *   <<<Choupo:unit-end name=N type=T phase=P pass=K ms=D ok=1>>>
+ *   <<<Choupo:probe var=J units=N ms=T after=S>>>   (one per Newton probe sweep)
  *   <<<Choupo:tear-iter iter=K residual=R tears=M after=S>>>
  *
  * phase: single (no recycle), iterate (a recycle's quiet sweep), final (the
@@ -115,25 +116,66 @@ Dictionary form (topology only -- state in 0/):
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <vector>
 
 namespace Choupo { namespace unitSequence {
 
-struct State { const char* phase = "single"; int pass = 0; int sweeps = 0; };
+struct State
+{
+    const char* phase = "single"; int pass = 0; int sweeps = 0;
+    // a finite-difference probe in progress: its units are COUNTED, not printed
+    bool fdActive = false; std::vector<double> fdBase;
+    bool probing = false; int probeVar = 0; long probeUnits = 0; double probeMs = 0.0;
+};
 inline State& state() { static State s; return s; }
 
 inline void beginSingle() { state().phase = "single"; state().pass = 0; }
 inline void beginSweep(bool quiet)
 {
     state().phase = quiet ? "iterate" : "final";
+    if (!quiet) state().fdActive = false;   // a refused Jacobian never mutes the accepted sweep
     state().pass = state().sweeps++;
 }
 inline void beginProbe() { state().phase = "probe"; state().pass = state().sweeps; }
 inline void tearIter(int iter, double residual, std::size_t tears)
 {
+    state().fdActive = false;
     std::ostringstream o; o.precision(6); o << std::scientific << residual;
     std::cout << "<<<Choupo:tear-iter iter=" << iter << " residual=" << o.str()
               << " tears=" << tears << " after=" << state().sweeps << ">>>\n";
 }
+
+/**  A Newton finite-difference sweep runs the whole flowsheet once per
+ *  perturbed tear variable and side; printing a start/end pair per unit made
+ *  the log five times larger (cavett01: 117 KB -> 611 KB).  ONE line per probe
+ *  sweep instead:
+ *      <<<Choupo:probe var=J units=N ms=T after=S>>>
+ *  (var = the tear variable perturbed, -1 for the base point; the units are
+ *  counted and their engine ms summed).  The student still sees THAT the
+ *  probes ran, which variable, how much work.  fdBegin(x) is called by the
+ *  Newton when its Jacobian starts (NDOptions::onJacobianBegin) with the base
+ *  point, so a residual call is identified by the entry where it differs. */
+inline void fdBegin(const std::vector<double>& x) { state().fdActive = true; state().fdBase = x; }
+inline void fdEnd() { state().fdActive = false; }
+
+struct ProbeScope
+{
+    explicit ProbeScope(const std::vector<double>& x)
+    {
+        State& s = state();
+        s.probing = true; s.probeVar = -1; s.probeUnits = 0; s.probeMs = 0.0;
+        for (std::size_t i = 0; i < x.size() && i < s.fdBase.size(); ++i)
+            if (x[i] != s.fdBase[i]) { s.probeVar = int(i); break; }
+    }
+    ~ProbeScope()   // exception-safe: a refused probe never leaves the log muted
+    {
+        State& s = state();
+        s.probing = false;
+        std::ostringstream o; o.setf(std::ios::fixed); o.precision(3); o << s.probeMs;
+        std::cout << "<<<Choupo:probe var=" << s.probeVar << " units=" << s.probeUnits
+                  << " ms=" << o.str() << " after=" << s.sweeps << ">>>\n";
+    }
+};
 
 struct Mark
 {
@@ -143,6 +185,7 @@ struct Mark
         : name(n), type(t), phase(state().phase), pass(state().pass),
           t0(std::chrono::steady_clock::now())
     {
+        if (state().probing) return;
         std::cout << "<<<Choupo:unit-start name=" << name << " type=" << type
                   << " phase=" << phase << " pass=" << pass << ">>>\n";
     }
@@ -150,6 +193,7 @@ struct Mark
     {
         const double ms = std::chrono::duration<double, std::milli>(
             std::chrono::steady_clock::now() - t0).count();
+        if (state().probing) { ++state().probeUnits; state().probeMs += ms; return; }
         std::ostringstream o; o.setf(std::ios::fixed); o.precision(3); o << ms;
         std::cout << "<<<Choupo:unit-end name=" << name << " type=" << type
                   << " phase=" << phase << " pass=" << pass << " ms=" << o.str()
