@@ -710,6 +710,16 @@ Select it once: `activityModel { model pitzerHMW; set Name; reason "..."; }` (a 
 The set's A_phi(T) replaces the solvent's at every A site (E-theta included); `invT2` (1/T^2) is the
 ninth series word.  Closed: a foreign ion refuses (R-P1); R-P2 a member without the convention; R-P3
 a second, different set; R-P4 an unknown set.  Not `PairSets.H` (molecular pair alternatives).
+Set solids (L1b): `<Name>/solids.dat` (`recordType pitzerSetSolids;`, one block per solid with `aliases`,
+`lnK { form toner2017eq32; coefficients (a0 ... a5); }`, `source`): a solid takes the set's constant by
+catalogue name or alias; a closed set is closed over solids (a catalogue solid it does not own leaves the run).
+eq 32 of Toner and Catling (a0 + a1 (1/T-1/Tr) + a2 ln(T/Tr) + a3 (T-Tr) + a4 (T^2-Tr^2) + a5 (1/T^2-1/Tr^2),
+Tr 298.15 K) is converted exactly by ONE loader into the analytic log10 K form (A3=a1/ln10, A4=a2,
+A2=a3/ln10, A6=a4/ln10, A5=a5/ln10, A1 carries every Tr constant).  Closed network: `complexes ( );` (none
+formed, the catalogue's others listed "not formed"), H and OH trace ions with zero terms, `reportsPH no;`
+(no pH column).  The paper's Tables 1-2 come from another iteration of the fit (equal at 298.15 K, apart
+below: Mg -3.3 and Cl -9.7 last digits at 223.15 K): the page is an anchor at 298.15 K only, a named
+comparison below, the engine equals PHREEQC on the records (case `lowT01_toner_check`).
 Gates `check_set_records`, `check_pitzer_set`; Theory Guide `sec:pitzer-parameter-sets`.
 
 **A water analysis as ION components on the reactive package (C661 R, 2026-12-09).**
