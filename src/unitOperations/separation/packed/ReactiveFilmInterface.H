@@ -104,9 +104,13 @@ ElementClosure speciationElementClosure(const ThermoPackage& thermo,
                                         const std::string& who);
 
 //  Kinetics of the film's step, read from the unit's `kinetics { }` block.
+//  `model PohoreckiMoniuk1988;` with A, B, b declared in the case (CO2-NaOH);
+//  or `record <name>;`, a `kind filmKinetics;` record of data/standards/assets/
+//  or the case's constant/assets/ (C715 E4a: `model termolecularAmine;`, the
+//  CO2-MEA law of Aboudheir et al. 2003, Aboudheir2003-CO2-MEA.dat).
 struct FilmKinetics
 {
-    std::string model;                // PohoreckiMoniuk1988
+    std::string model;                // PohoreckiMoniuk1988 | termolecularAmine
     scalar A = 0.0, B = 0.0;          // log10 k_inf = A - B/T, k in m3/(kmol s)
     std::map<std::string, scalar> b;  // m3/kmol per ion
     //  `kinetics { record <name>; }` reads the constants from a `kind filmKinetics;` record
@@ -125,6 +129,23 @@ struct FilmKinetics
     scalar kOH(scalar T, const std::map<std::string, scalar>& ions) const;
     //  The record's Table 5 rows, evaluated: one line per row and the AAD (empty without checks).
     std::string checkReport(scalar* aadPercent = nullptr) const;
+    //  ---- termolecularAmine (Aboudheir et al. 2003 eq 41-43) -------------
+    scalar aAmine = 0.0, eAmine = 0.0;   // k_RNH2 = a exp(-e/T), dm6/(mol2 s)
+    scalar aWater = 0.0, eWater = 0.0;   // k_H2O
+    scalar Tmin = 0.0, Tmax = 0.0;       // K, the data's window
+    struct AmineCheckRow { scalar T = 0.0, kAmine = 0.0, kWater = 0.0; };
+    std::vector<AmineCheckRow> identity, fitted;
+    std::vector<scalar> uncT, uncAAD;    // Table 4's AAD % of k_app per T
+    bool termolecular() const { return model == "termolecularAmine"; }
+    //  m6/(mol2 s)
+    scalar kAmine(scalar T) const;
+    scalar kWater(scalar T) const;
+    //  The AAD % of the record's nearest temperature row (the stated uncertainty).
+    scalar uncertaintyPercent(scalar T) const;
+    //  The check rows evaluated: identity (tolerance half the last digit)
+    //  and fitted (deviation printed).  `worstIdentity` the largest
+    //  |relative deviation| / tolerance of the identity rows.
+    std::string amineCheckReport(scalar* worstIdentity = nullptr) const;
 };
 
 struct ReactiveCell
@@ -138,6 +159,8 @@ struct ReactiveCell
     scalar mFree = 0.0, I = 0.0, pH = 7.0;
     ElementClosure closure;
     bool warm = false, valid = false;
+    bool extrapolated = false;        // T outside the kinetics record's window
+    scalar Damine = 0.0;              // m2/s, termolecularAmine: the amine's D (MEA, MEAH+, MEACOO-)
 };
 
 class ReactiveFilmInterface
@@ -178,6 +201,8 @@ public:
     long speciations() const { return speciations_; }
     const ElectrolyteFilmSettings& settings() const { return settings_; }
     const FilmKinetics& kinetics() const { return kin_; }
+    //  The species the film holds kinetic, in step order (report).
+    std::vector<std::string> heldSpecies() const;
 
     static constexpr scalar kHaBound  = 3.0;    // design 7.3.1
     static constexpr scalar kDaBound  = 10.0;   // design 7.3.1, a declared modelling bound
@@ -188,6 +213,9 @@ private:
     FilmKinetics kin_;
     ElectrolyteFilmSettings settings_;
     std::string who_, dissolved_;
+    //  termolecularAmine: the amine and its two ions take the AMINE's D
+    //  (the door's solute diffusivity of `amine_`), announced.
+    std::size_t amine_ = static_cast<std::size_t>(-1);
     std::unique_ptr<FilmSpeciation> film_;
     mutable long filmSolves_ = 0, coldStarts_ = 0, speciations_ = 0;
 };

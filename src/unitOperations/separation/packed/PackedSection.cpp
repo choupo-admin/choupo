@@ -31,6 +31,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "PackedSection.H"
+#include "HighFluxFilm.H"
 
 #include <algorithm>
 #include <cmath>
@@ -344,6 +345,30 @@ struct ThermalSection
             F[iG(0, q)] = gl[q] - gu[q] - W;
             F[iL(0, q)] = ll[q] - lu[q] + W;
         }
+        if (in.highFlux)
+        {
+            highFluxRows(x, k, F, TI, yb, xb, xI, 0.5*(TGu + TGl));
+            if (xIout) *xIout = xI;
+            const std::vector<double> hb = partialMolarEnthalpies(in.hLiq, TI, xI, in.partialMolarStep);
+            double eV = in.gamV[k]*ackermann(x, k, TI, 0.5*(TGu + TGl))*(TI - 0.5*(TGu + TGl));
+            double eL = in.gamL[k]*(0.5*(TLu + TLl) - TI);
+            double qAbs = 0.0;
+            for (int q = 0; q < nw; ++q)
+            {
+                const double W = x[iW(k, q)];
+                const double hv = in.hBarGas(q, TI);
+                eV += W*hv;
+                eL += W*hb[q];
+                qAbs += W*(hb[q] - hv);
+            }
+            F[iTG(0)] = (Gl*in.hGas(TGl, yl) - Gu*in.hGas(TGu, yu) - eV)/hRef;
+            F[iTL(0)] = (Ll*in.hLiq(TLl, xl) - Lu*in.hLiq(TLu, xu) + eL)/hRef;
+            F[iTI(0)] = (eV - eL)/hRef;
+            if (hbOut) *hbOut = hb;
+            if (eVout) *eVout = eV;
+            if (qAbsOut) *qAbsOut = qAbs;
+            return;
+        }
         for (int s = 0; s < n; ++s)
         {
             const int c = k*n + s;
@@ -377,6 +402,49 @@ struct ThermalSection
         if (hbOut) *hbOut = hb;
         if (eVout) *eVout = eV;
         if (qAbsOut) *qAbsOut = qAbs;
+    }
+
+    // ---- the high-flux gas film (E4b) ------------------------------------
+    // N_t per unit area: the sum of the cell's transfers over their areas
+    double totalFlux(const std::vector<double>& x, int k) const
+    {
+        double nt = x[iW(k, n)]/in.areaSolvent[k];
+        for (int s = 0; s < n; ++s) nt += x[iW(k, s)]/in.area[k*n + s];
+        return nt;
+    }
+    // Ackermann's factor Xi(Phi_H), Phi_H = sum_i W_i Cp_i^V / Gam_V, the Cp of the
+    // caller's ideal-gas enthalpy at the film's mean temperature (Treybal eq 3.70)
+    double phiHeat(const std::vector<double>& x, int k, double TI, double TGbar) const
+    {
+        if (!(in.gamV[k] > 0.0)) return 0.0;
+        const double Tm = 0.5*(TI + TGbar), dT = 0.5;
+        double C = 0.0;
+        for (int q = 0; q < nw; ++q)
+            C += x[iW(k, q)]*(in.hBarGas(q, Tm + dT) - in.hBarGas(q, Tm - dT))/(2.0*dT);
+        return C/in.gamV[k];
+    }
+    double ackermann(const std::vector<double>& x, int k, double TI, double TGbar) const
+    {
+        return highFlux::xi(phiHeat(x, k, TI, TGbar));
+    }
+    // The 2 nw transfer rows replaced: solute s with its liquid film
+    // W_s = A kx (xbar_s - x_I,s), y_I,s = m_s(T_I) x_I,s; the solvent's gas film
+    // only (y_I,w = K_w(T_I) xbar_w).  Each gas film is the high-flux film.
+    void highFluxRows(const std::vector<double>& x, int k, double* F, double TI,
+                      const std::vector<double>& yb, const std::vector<double>& xb,
+                      std::vector<double>& xI, double /*TGbar*/) const
+    {
+        const double nt = totalFlux(x, k);
+        for (int s = 0; s < n; ++s)
+        {
+            const int c = k*n + s;
+            const double m = in.kValue(s, TI, xb);
+            const double W = x[iW(k, s)], A = in.area[c];
+            xI[s] = xb[s] - W/(A*in.kx[c]);
+            F[iW(0, s)] = W - A*highFlux::flux(in.ky[c], m*xI[s], yb[s], nt);
+        }
+        const double Kw = in.kValue(n, TI, xb);
+        F[iW(0, n)] = x[iW(k, n)] - in.areaSolvent[k]*highFlux::flux(in.kySolvent[k], Kw*xb[n], yb[n], nt);
     }
 
     // Row weights: a solute row is judged on the solute scale, the rest on the flows.
@@ -444,6 +512,7 @@ SectionResult solveSectionThermal(const SectionInput& in)
         || int(in.areaSolvent.size()) != M || int(in.kySolvent.size()) != M
         || int(in.gamV.size()) != M || int(in.gamL.size()) != M
         || (!in.driftSolvent.empty() && int(in.driftSolvent.size()) != M)
+        || (in.highFlux && (!in.drift.empty() || !in.driftSolvent.empty()))
         || !(in.gasInletT > 0.0) || !(in.liquidInletT > 0.0)
         || in.gasSolventInlet < 0.0 || in.liquidSolventInlet < 0.0)
     {
@@ -522,6 +591,7 @@ SectionResult solveSectionThermal(const SectionInput& in)
     res.GW.resize(M); res.LW.resize(M); res.WW.resize(M);
     res.TG.resize(M); res.TL.resize(M); res.TI.resize(M); res.eV.resize(M);
     res.absorptionHeat.resize(M); res.xIfull.resize(M*nc); res.hBarLiq.resize(M*nc);
+    if (in.highFlux) { res.phiMass.assign(M, 0.0); res.phiHeat.assign(M, 0.0); }
     std::vector<double> Fk(B), xI, hb, yu(nc), yl(nc), xu(nc), xl(nc);
     for (int k = 0; k < M; ++k)
     {
@@ -545,6 +615,12 @@ SectionResult solveSectionThermal(const SectionInput& in)
         res.GW[k] = x[S.iG(k, n)]; res.LW[k] = x[S.iL(k, n)]; res.WW[k] = x[S.iW(k, n)];
         res.TG[k] = x[S.iTG(k)]; res.TL[k] = x[S.iTL(k)]; res.TI[k] = x[S.iTI(k)];
         res.eV[k] = eV; res.absorptionHeat[k] = qA;
+        if (in.highFlux)
+        {
+            const double TGu = S.gasFaceT(x, k);
+            res.phiMass[k] = S.totalFlux(x, k)/in.kySolvent[k];
+            res.phiHeat[k] = S.phiHeat(x, k, x[S.iTI(k)], 0.5*(TGu + x[S.iTG(k)]));
+        }
         for (int c = 0; c < nc; ++c) { res.xIfull[k*nc + c] = xI[c]; res.hBarLiq[k*nc + c] = hb[c]; }
     }
     // the section's energy books, recomputed from its four end streams

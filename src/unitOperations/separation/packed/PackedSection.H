@@ -128,6 +128,13 @@ struct SectionInput
     std::function<double(int i, double T, const std::vector<double>& x)> kValue;
     double partialMolarStep = 1e-5;    // mole step of the Hbar^L difference
     double tStep = 1e-3;               // K, Jacobian difference of a temperature
+    // ---- the high-flux gas film (C715 E4b; thermal block only) ------------
+    //  true: every transferring species (solutes and solvent) crosses the gas
+    //  film as N_i = y_I,i N_t + ky_i Xi(N_t/ky_i) (y_I,i - ybar_i), N_t the
+    //  sum of the cell's fluxes (the carrier stagnant), and the gas-side
+    //  conductance carries Ackermann's Xi(sum_i W_i Cp_i / Gam_V); `drift` and
+    //  `driftSolvent` must then be empty (HighFluxFilm.H).
+    bool highFlux = false;
 };
 
 struct SectionResult
@@ -149,6 +156,8 @@ struct SectionResult
     std::vector<double> xIfull;        // [k*(n_s+2) + i] the interface liquid of Hbar^L
     std::vector<double> hBarLiq;       // [k*(n_s+2) + i] Hbar_i^L there
     std::vector<double> newtonHistory; // scaled residual inf-norm before each step
+    std::vector<double> phiMass;       // [k] N_t / ky_solvent (high flux only)
+    std::vector<double> phiHeat;       // [k] sum W Cp / Gam_V (Ackermann; high flux only)
     double energyIn = 0.0, energyOut = 0.0;   // sum of the inlet / outlet G h + L h
 };
 

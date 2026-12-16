@@ -33,6 +33,7 @@ Class
 #include "PackedSection.H"
 #include "InterfaceModel.H"
 #include "ReactiveFilmInterface.H"
+#include "HighFluxFilm.H"
 #include "thermo/ElementComposition.H"
 #include "unitOperations/separation/KremserAcceptance.H"
 #include "unitOperations/distillation/PackingRecord.H"
@@ -80,6 +81,8 @@ struct Bed
     std::vector<int>    above;           // per cell: above loading
     // adiabatic only (S3b): the leaving temperatures, the interface, the solvent
     std::vector<scalar> TG, TL, TI, GW, LW, WW, soluteHeat, hBarL;
+    std::vector<scalar> phiMass, phiHeat;   // high-flux film, adiabatic (E4b)
+    std::vector<scalar> filmFactor;         // high-flux film, isothermal: the frozen F [k*ns + s]
     int passes = 0;
     bool capHit = false;                 // the outer iteration ran to its cap without meeting its test
     scalar outerResidual = 0.0;          // last pass: max|W - W_prev| / sum|W|
@@ -176,8 +179,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             " the isothermal physical absorber transfers molecular solutes only.");
     if (reactive && !oper->found("kinetics"))
         throw std::runtime_error(who + "`interface reactiveFilm;` needs `kinetics { model"
-            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }` or `kinetics { record <name>; }`: the rate"
-            " constant of CO2aq + OH- -> HCO3- in the film.");
+            " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }` (CO2aq + OH- -> HCO3-, declared in the"
+            " case) or `kinetics { record <name>; }` (a `kind filmKinetics;` record, e.g. Aboudheir2003-CO2-MEA).");
     if (!reactive && oper->found("kinetics"))
         throw std::runtime_error(who + "`kinetics { }` is read by `interface reactiveFilm;` only.");
     if (spec && oper->found("reaction"))
@@ -244,13 +247,24 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     };
     auto gasFraction = [&](const sVector& y)
     { scalar t = 0.0; for (auto i : sol) t += y[i]; return t; };
-    if (gasFraction(y_in) > kGasTransferLimit)
+    //  THE GAS FILM (C715 E4b).  `drift` (the default) is the linearised stagnant film of
+    //  design 2.3, 1/(1 - ytilde_t) frozen per pass, refused above a transferring fraction of
+    //  0.5, byte for byte as before; `highFlux` is the film at a finite total flux
+    //  (HighFluxFilm.H: Taylor & Kooijman 2014 eqs 3.78-3.82, Ackermann's h_G as Treybal eq 3.70),
+    //  with no cap: the stripper's gas is mostly the solvent's vapour.
+    const std::string gasFilm = oper->lookupWordOrDefault("gasFilm", "drift");
+    if (gasFilm != "drift" && gasFilm != "highFlux")
+        throw std::runtime_error(who + "`gasFilm` is `drift` (the default, the linearised stagnant"
+            " film) or `highFlux` (the film at a finite total flux, with Ackermann's h_G); read '"
+            + gasFilm + "'.");
+    const bool highFluxFilm = (gasFilm == "highFlux");
+    if (!highFluxFilm && gasFraction(y_in) > kGasTransferLimit)
     {
         std::ostringstream o;
         o << who << "the transferring species are " << gasFraction(y_in)
           << " of the gas inlet, above " << kGasTransferLimit << ": the gas-side film"
           << " (drift 1/(1-y), heat and mass analogy) is written for a gas that is mostly"
-          << " carrier; the Ackermann correction is not in this model.";
+          << " carrier; declare `gasFilm highFlux;` (the film at a finite flux, with Ackermann's h_G).";
         throw std::runtime_error(o.str());
     }
     for (auto i : sol)
@@ -279,6 +293,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         throw std::runtime_error(who + "`limit` is `dilute` (the check mode) or absent; read '"
             + limit + "'.");
     const bool dilute = (limit == "dilute");
+    if (dilute && highFluxFilm)
+        throw std::runtime_error(who + "`gasFilm highFlux;` needs the running totals: it cannot be"
+            " combined with `limit dilute;` (the check mode freezes the flows the film's flux reads).");
     const scalar segRead = pk->lookupScalarOrDefault("segments", 40.0);
     if (!std::isfinite(segRead) || segRead != std::floor(segRead))
         throw std::runtime_error(who + "`segments` must be a whole number; read "
@@ -445,6 +462,26 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             in.area.assign(N, 0.0); in.ky.assign(N, 0.0); in.kx.assign(N, 0.0); in.m.assign(N, 0.0);
             std::vector<scalar> newdP(M, 0.0);
             std::vector<scalar> areaW(M, 0.0), kyW(M, 0.0), gamV(M, 0.0), gamL(M, 0.0);
+            //  the high-flux film's frozen factor per cell and solute (isothermal path): from the
+            //  last pass's interface, 1 on the first pass (HighFluxFilm.H stagnantFactor)
+            std::vector<scalar> hfF(N, 1.0);
+            if (highFluxFilm && !adiabatic && pass > 0)
+                for (int k = 0; k < M; ++k)
+                {
+                    scalar yb = 0.0, yi = 0.0;
+                    for (int t = 0; t < ns; ++t) { yb += bed.yBar[k * ns + t]; yi += bed.yI[k * ns + t]; }
+                    for (int t = 0; t < ns; ++t)
+                    {
+                        const std::size_t q = static_cast<std::size_t>(k) * ns + t;
+                        const scalar f = packed::highFlux::stagnantFactor(bed.yI[q], bed.yBar[q], yi, yb);
+                        if (!std::isfinite(f) || !(f > 0.0))
+                            throw std::runtime_error(who + "cell " + std::to_string(k + 1) + ": the gas film has"
+                                " no stagnant carrier left (transferring fraction " + std::to_string(yi) + " at the"
+                                " interface, " + std::to_string(yb) + " in the bulk): the isothermal film needs one;"
+                                " `energy adiabatic;` lets the solvent's vapour transfer.");
+                        hfF[q] = f;
+                    }
+                }
             for (int k = 0; k < M; ++k)
             {
                 const scalar Pm = 0.5 * (bed.P[k] + bed.P[k + 1]);
@@ -594,7 +631,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                         for (std::size_t j = 0; j < n; ++j) xc[j] = (j == i) ? xbar : xl[j] * sc;
                         //  the gas-side drift of the kernel's row (1 under `limit dilute`)
                         scalar drift = 1.0;
-                        if (!dilute && pass > 0)
+                        if (highFluxFilm) drift = hfF[idx];
+                        else if (!dilute && pass > 0)
                         {
                             scalar yb = 0.0, yi = 0.0;
                             for (int t = 0; t < ns; ++t) { yb += bed.yBar[k * ns + t]; yi += bed.yI[k * ns + t]; }
@@ -674,7 +712,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 maxFlood = std::max(maxFlood, ff0);
             }
             // gas-side drift factor, frozen per pass, from the last pass's interface
-            if (!dilute)
+            if (highFluxFilm)
+            {
+                if (adiabatic) in.highFlux = true;      // the rows carry the film; no drift
+                else in.drift = hfF;
+            }
+            else if (!dilute)
             {
                 in.drift.assign(N, 1.0);
                 if (pass > 0)
@@ -720,6 +763,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     return thermo.Kvec(T, Pbar, xp, xp)[i < ns ? sol[i] : iSolv];
                 };
             }
+            if (highFluxFilm && !adiabatic) bed.filmFactor = hfF;
             sr = packed::solveSection(in);
             if (!sr.converged)
             {
@@ -741,6 +785,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 bed.TG = sr.TG; bed.TL = sr.TL; bed.TI = sr.TI;
                 bed.GW = sr.GW; bed.LW = sr.LW; bed.WW = sr.WW;
                 bed.hBarL = sr.hBarLiq;
+                bed.phiMass = sr.phiMass; bed.phiHeat = sr.phiHeat;
                 bed.soluteHeat.assign(static_cast<std::size_t>(M) * ns, 0.0);
                 for (int k = 0; k < M; ++k)
                     for (int s = 0; s < ns; ++s)
@@ -1036,6 +1081,14 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             std::cout << who << "NOTE: the outer iteration hit its cap of " << bed.passes << " passes; last change of the transfer "
                       << std::scientific << std::setprecision(2) << bed.outerResidual << " of its sum, W vs A J0 " << rConsistency
                       << " (bound 1e-6): ACCEPTED because both are inside their bounds.\n";
+        if (rfi->kinetics().termolecular())
+        {
+            int nx = 0;
+            for (int k = 0; k < M; ++k) if (rcell[k].extrapolated) ++nx;
+            kpis_["kinetics_extrapolatedCells"] = nx;
+            kpis_["kinetics_uncertainty_percent"] = rfi->kinetics().uncertaintyPercent(T0);
+            kpis_["D_amine_m2_s"] = rcell[M - 1].Damine;
+        }
         kpis_["filmSolves_total"] = static_cast<scalar>(rfi->filmSolves());
         kpis_["filmColdStarts"] = static_cast<scalar>(rfi->coldStarts());
         kpis_["speciations_bulk_total"] = static_cast<scalar>(rfi->speciations());
@@ -1274,6 +1327,27 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         {
             const std::string nm = thermo.comp(sol[0]).name();
             const auto& kin = rfi->kinetics();
+            if (kin.termolecular())
+            {
+                std::cout << "  INTERFACE reactiveFilm: each cell's bulk liquid at full equilibrium (pH solved); the liquid film solved"
+                          << " with CO2aq + 2 MEA -> MEACOO- + MEAH+ KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
+                          << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = (k_RNH2 c_MEA + k_H2O c_H2O) c_MEA c_CO2 (1 - Q_a/K),"
+                             " K the package set's own.  W = A_k J0 in BOTH phases (apparent flows).\n"
+                          << "  Held kinetic in the film: CO2aq and MEACOO-; the carbamate reversion MEACOO- + H2O -> MEA + HCO3- is FROZEN inside the film"
+                             " (a hypothesis), at equilibrium in the bulk.\n  NOT in the film: CO2 + OH- and CO2 + H2O (separate rates in the source, not in k_app).\n"
+                          << "  k: record " << kin.recordName << " (" << kin.source << "):\n     k_RNH2 = "
+                          << std::scientific << std::setprecision(3) << kin.aAmine << " exp(-" << std::fixed << std::setprecision(0) << kin.eAmine
+                          << "/T), k_H2O = " << std::scientific << std::setprecision(3) << kin.aWater << " exp(-" << std::fixed << std::setprecision(0)
+                          << kin.eWater << "/T) dm6/(mol2 s); stated uncertainty (AAD of k_app) "
+                          << std::setprecision(1) << kpis_["kinetics_uncertainty_percent"] << " % at the nearest tabulated T.\n"
+                          << kin.amineCheckReport()
+                          << "  Data window " << std::setprecision(0) << kin.Tmin << "-" << kin.Tmax << " K: "
+                          << static_cast<int>(kpis_["kinetics_extrapolatedCells"]) << " of " << M << " cells EXTRAPOLATE the law.\n"
+                          << "  Diffusivity of MEA, MEAH+ and MEACOO-: the amine's, from the liquid door, " << std::scientific << std::setprecision(3)
+                          << kpis_["D_amine_m2_s"] << " m2/s at the inlet (no measured D of the two ions: ANNOUNCED, design 7.6.4).\n";
+            }
+            else
+            {
             std::cout << "  INTERFACE reactiveFilm: each cell's bulk liquid at full equilibrium (pH solved); the liquid film solved"
                       << " with CO2aq + OH- -> HCO3- KINETIC\n  (electrolyte film, " << rfi->settings().cells << " film cells, grading "
                       << std::fixed << std::setprecision(1) << rfi->settings().grading << "), r = k_f c_CO2 c_OH (1 - Q_a/K).  W = A_k J0 in BOTH phases (apparent flows).\n"
@@ -1284,7 +1358,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                       << [&]{ std::string t; for (const auto& i : kin.statedB)
                                   t += "  b of " + i + " = " + std::to_string(kin.b.at(i)) + " m3/kmol is STATED BY THE CASE (the record has none): a hypothesis.\n";
                               return t; }()
-                      << kin.checkReport()
+                      << kin.checkReport();
+            }
+            std::cout
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
                       << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
                       << std::scientific << std::setprecision(3) << kpis_["Da_b_min"] << ".\n"
@@ -1317,7 +1393,25 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         std::cout << "  Assumptions: plug flow both phases, " << (adiabatic ? "carrier does not transfer (the solvent evaporates and condenses, gas film only),"
                                                                           : "solvent and carrier do not transfer,")
                   << " ideal-gas vapour, " << (reactive ? "reaction in the liquid film only (bulk at equilibrium)," : "no reaction,") << "\n               liquid density, viscosity, surface tension and molar mass are the solvent's (dilute),\n               liquid solute < 0.10 mole"
-                  << " fraction, gas drift 1/(1-y) frozen per pass, K from the package's Henry surface.\n";
+                  << " fraction, " << (highFluxFilm ? (adiabatic ? "HIGH-FLUX gas film (N_i = y_I N_t + ky Xi (y_I - y), Xi = Phi/(e^Phi - 1), carrier stagnant)"
+                                                                     " and Ackermann's h_G" : "HIGH-FLUX gas film, the stagnant-carrier factor ln(yc_b/yc_I)-based frozen per pass")
+                                      : "gas drift 1/(1-y) frozen per pass") << ", K from the package's Henry surface.\n";
+        if (highFluxFilm)
+        {
+            scalar pm = 0.0, ph = 0.0, fmin = 1e300, fmax = 0.0;
+            for (auto v : bed.phiMass) pm = std::max(pm, std::fabs(v));
+            for (auto v : bed.phiHeat) ph = std::max(ph, std::fabs(v));
+            for (auto v : bed.filmFactor) { fmin = std::min(fmin, v); fmax = std::max(fmax, v); }
+            if (adiabatic)
+                std::cout << "  High-flux film (Taylor & Kooijman 2014 eqs 3.78-3.79; Treybal 1980 eq 3.70): max |Phi| = N_t/ky_w "
+                          << std::setprecision(4) << pm << ", max |Phi_H| = sum W Cp / Gam_V " << ph
+                          << " (Xi between " << packed::highFlux::xi(pm) << " and " << packed::highFlux::xi(-pm) << ").\n";
+            else if (!bed.filmFactor.empty())
+                std::cout << "  High-flux film (Taylor & Kooijman 2014 eq 3.82, stagnant carrier): frozen factor F between "
+                          << std::setprecision(6) << fmin << " and " << fmax << " (1 = the zero-flux film).\n";
+            kpis_["gasFilm_highFlux_maxPhiMass"] = pm;
+            kpis_["gasFilm_highFlux_maxPhiHeat"] = ph;
+        }
         if (verbosity >= 3)
         {
             const int step = spec ? 1 : std::max(1, M / 10);

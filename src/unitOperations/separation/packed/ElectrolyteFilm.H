@@ -113,6 +113,9 @@ struct ElectrolyteFilmProblem
     //  when one is missing).  D_ref = D[held species of step gasHeld].
     std::map<std::string, scalar> D;
     std::vector<scalar> kf;                 // one per step, (m3/mol)^(n-1)/s
+    //  [step][term]: the constants of KineticStep::extraTerms (may be
+    //  shorter than kf, or empty: no extra term).
+    std::vector<std::vector<scalar>> kfExtra;
     scalar kgwPerM3 = 0.0;                  // kg water per m3 of solution
     FilmNodeTotals bulk;                    // s = delta (FilmSpeciation::split)
     //  Gas side, on the held species of step gasHeld.
