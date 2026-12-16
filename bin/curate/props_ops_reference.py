@@ -62,7 +62,7 @@ GROUPS = [
         "fitParameters", "vaporPressureFit", "heatCapacityFit",
         "estimateComponent", "petroleumCuts", "dataReconciliation")),
     ("Benches", (
-        "kinetics1D", "heatTransferBench", "bellDelawareBench", "isothermEval",
+        "kinetics1D", "heatTransferBench", "bellDelawareBench", "packingCorrelation", "isothermEval",
         "elementalComposition")),
 ]
 

@@ -1,0 +1,67 @@
+# Reference KPIs of the packingCorrelation rows (recorded by hand from a run; runTests --record skips a case with no kpis block).
+# The rows pin what the op PUBLISHES: the AAD (aad_*) and mean signed deviation (meanDev_*) of the engine against the measured
+# points the case carries, point counts (n_*), flooded-point counts.  The measured values are the primary's (see the case header);
+# a deviation is a COMPARISON, not an agreement, so no row is an `anchor`: the model is 20-200 %% off on several of them, said so.
+# kind   name      key         expected        reltol
+diag    valenz_RBF                   aad_ae                 74.0785745085  1e-6
+diag    valenz_RBF                   aad_kLa                49.1961450143  1e-6
+diag    valenz_RBF                   meanDev_ae             -74.0785745085  1e-6
+diag    valenz_RBF                   meanDev_kLa            -49.1961450143  1e-6
+diag    valenz_RBF                   nAboveFloodCriterion   0  1e-6
+diag    valenz_RBF                   nFlooded               0  1e-6
+diag    valenz_RBF                   nPoints                18  1e-6
+diag    valenz_RBF                   n_ae                   10  1e-6
+diag    valenz_RBF                   n_kLa                  8  1e-6
+diag    valenz_Tsai                  aad_ae                 7.51846356524  1e-6
+diag    valenz_Tsai                  aad_kLa                125.94697388  1e-6
+diag    valenz_Tsai                  meanDev_ae             6.90168006305  1e-6
+diag    valenz_Tsai                  meanDev_kLa            125.94697388  1e-6
+diag    valenz_Tsai                  nAboveFloodCriterion   0  1e-6
+diag    valenz_Tsai                  nFlooded               0  1e-6
+diag    valenz_Tsai                  nPoints                18  1e-6
+diag    valenz_Tsai                  n_ae                   10  1e-6
+diag    valenz_Tsai                  n_kLa                  8  1e-6
+diag    valenz_TsaiWang              aad_ae                 7.51846356524  1e-6
+diag    valenz_TsaiWang              aad_kLa                24.9506041531  1e-6
+diag    valenz_TsaiWang              meanDev_ae             6.90168006305  1e-6
+diag    valenz_TsaiWang              meanDev_kLa            -24.1652180909  1e-6
+diag    valenz_TsaiWang              nAboveFloodCriterion   0  1e-6
+diag    valenz_TsaiWang              nFlooded               0  1e-6
+diag    valenz_TsaiWang              nPoints                18  1e-6
+diag    valenz_TsaiWang              n_ae                   10  1e-6
+diag    valenz_TsaiWang              n_kLa                  8  1e-6
+diag    hetp_example                 HETP                   0.769845252034  1e-6
+diag    hetp_example                 HG                     0.45  1e-6
+diag    hetp_example                 HL                     0.3  1e-6
+diag    hetp_example                 HOG                    0.69  1e-6
+diag    hetp_example                 lambda                 0.8  1e-6
+diag    hetp_example                 liquidShare            0.347826086957  1e-6
+diag    hetp_example                 sweep1_HETP            1.02601666918  1e-6
+diag    hetp_example                 sweep1_HOG             0.51  1e-6
+diag    hetp_example                 sweep1_lambda          0.2  1e-6
+diag    hetp_example                 sweep1_liquidShare     0.117647058824  1e-6
+diag    hetp_example                 sweep2_HETP            0.831776616672  1e-6
+diag    hetp_example                 sweep2_HOG             0.6  1e-6
+diag    hetp_example                 sweep2_lambda          0.5  1e-6
+diag    hetp_example                 sweep2_liquidShare     0.25  1e-6
+diag    hetp_example                 sweep3_HETP            0.769845252034  1e-6
+diag    hetp_example                 sweep3_HOG             0.69  1e-6
+diag    hetp_example                 sweep3_lambda          0.8  1e-6
+diag    hetp_example                 sweep3_liquidShare     0.347826086957  1e-6
+diag    hetp_example                 sweep4_HETP            0.75  1e-6
+diag    hetp_example                 sweep4_HOG             0.75  1e-6
+diag    hetp_example                 sweep4_lambda          1  1e-6
+diag    hetp_example                 sweep4_liquidShare     0.4  1e-6
+diag    hetp_example                 sweep5_HETP            0.736373719337  1e-6
+diag    hetp_example                 sweep5_HOG             0.825  1e-6
+diag    hetp_example                 sweep5_lambda          1.25  1e-6
+diag    hetp_example                 sweep5_liquidShare     0.454545454545  1e-6
+diag    hetp_example                 sweep6_HETP            0.727804539588  1e-6
+diag    hetp_example                 sweep6_HOG             1.05  1e-6
+diag    hetp_example                 sweep6_lambda          2  1e-6
+diag    hetp_example                 sweep6_liquidShare     0.571428571429  1e-6
+diag    hetp_example                 sweep7_HETP            0.784600982312  1e-6
+diag    hetp_example                 sweep7_HOG             1.95  1e-6
+diag    hetp_example                 sweep7_lambda          5  1e-6
+diag    hetp_example                 sweep7_liquidShare     0.769230769231  1e-6
+diag    hetp_example                 sweepCount             7  1e-6

@@ -20,7 +20,7 @@
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;
 
-components ( water O2 );
+components ( water O2 N2 );
 
 equilibrium
 {
