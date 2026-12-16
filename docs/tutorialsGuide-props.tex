@@ -2905,6 +2905,41 @@ Sources: Cheng, Li \& Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, Table 5; W
 \end{tutgolden}
 
 \clearpage
+\tutentry{lowT01\_toner\_check}{tutorials/props/electrolyte/lowT01\_toner\_check}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{toner\_table1\_298K}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{toner\_table1\_273K}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{toner\_table1\_248K}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{toner\_table1\_223K}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Toner2017 low-T Pitzer set on Toner \& Catling 2017b Table 1: page at 298.15 K, PHREEQC on the records at 273/248/223 K}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the Pitzer set Toner2017 (closed low-T set of Toner \& Catling 2017b) on the paper's Table 1 solution (Na, K, Ca, Mg 1 mol/kg; Cl, SO4 2 mol/kg) at 298.15, 273.15, 248.15 and 223.15 K. Anchored to the page at 298.15 K; below it the engine is held to PHREEQC run on the set's records and the page is a named comparison (system/propsDict header).
+
+Narrative: system/propsDict header. Run log: log.choupoProps.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{toner\_table1\_298K}{I}{10.0000004641}
+\goldrow{diag}{toner\_table1\_298K}{T\_K}{298.15}
+\goldrow{diag}{toner\_table1\_298K}{aw}{0.869522840408}
+\goldrow{diag}{toner\_table1\_298K}{chargeImposed}{0}
+\goldrow{diag}{toner\_table1\_298K}{chargeResidual}{5.39887668013e-09}
+\goldrow{diag}{toner\_table1\_298K}{gamma\_Ca}{0.0529583017133}
+\goldrow{diag}{toner\_table1\_298K}{gamma\_Cl}{1.54057301989}
+\goldrow{diag}{toner\_table1\_298K}{gamma\_K}{0.276725151443}
+\goldrow{diag}{toner\_table1\_298K}{gamma\_Mg}{0.21696506915}
+\goldrow{diag}{toner\_table1\_298K}{gamma\_Na}{0.549507631823}
+\goldrow{diag}{toner\_table1\_298K}{gamma\_SO4}{0.0198054357294}
+\goldrow{diag}{toner\_table1\_298K}{m\_Ca}{1}
+\goldrow{diag}{toner\_table1\_298K}{m\_Cl}{2}
+\goldrow{diag}{toner\_table1\_298K}{m\_K}{1}
+\goldmore{61}
+\end{tutgolden}
+
+\clearpage
 \tutentry{mea01\_austgen1989}{tutorials/props/electrolyte/mea01\_austgen1989}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
