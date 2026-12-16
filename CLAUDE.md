@@ -52,6 +52,12 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   `bin/integrate --preflight <branch>` does this once it lands; until then by
   hand.  The main line belongs to one session at a time: the other writes
   nothing to `main` until the first writes LANDED in `SESSIONS.md`.
+* **All validation runs on the laptop** (Vítor, 2026-12-16; the cloud
+  container restarts every few hours): preflight, integration and full sweep
+  of BOTH sessions.  A cloud session builds and commits on its branch with
+  light checks of the files it touched only (their tests, the lesson gates),
+  then writes `READY <sha>` in `SESSIONS.md` and messages the laptop session,
+  which validates, pushes to `main` and returns the reds that are its.
 * **Precision (Aristotle).**  A number is judged against its own uncertainty;
   a difference far inside it is not a defect and not a re-record.
   Bit-equality is for identities and closures.
