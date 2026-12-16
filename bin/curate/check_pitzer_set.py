@@ -89,6 +89,7 @@ def main() -> int:
     #  low-T L1b: the set-owned solids fixture, read from a run of choupoProps.
     with tempfile.TemporaryDirectory(prefix="psc_s_") as td:
         fx = Path(td) / "fx"
+        #  C421 exception: the source is the fixture test/fixtures/pitzerSetSolids, not a catalogue case (see debt_registry.OWN_CASE_COPY)
         shutil.copytree(ROOT / "test/fixtures/pitzerSetSolids", fx)
         env = dict(__import__("os").environ, CHOUPO_HOME=str(ROOT))
         q = subprocess.run([str(LIB / "choupoProps")], cwd=fx, env=env,
