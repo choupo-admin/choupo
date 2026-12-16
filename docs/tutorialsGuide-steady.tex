@@ -428,6 +428,40 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber03c\_gpdc\_near\_flood}{tutorials/steady/absorption/packedAbsorber03c\_gpdc\_near\_flood}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber near flood: packedAbsorber03 at 30 times the gas load with hydraulics GPDC}
+\tutreadme{The tower of packedAbsorber03 (1.0 m diameter, 4 m of Mellapak 250Y, 2160 kmol/h of water at the top, 30 bar, 298.15 K, Tsai area, Wang films) with two declared changes that belong together: hydraulics GPDC; (pressure drop and flood from the generalised chart, Wang 2015 Eq 6-22, with the Kister-Gill flood drop, Perry 9th Eq 14-142; holdup, area and films stay Rocha-Bravo-Fair/Tsai/Wang) and a gas load 30 times packedAbsorber03's (1080 kmol/h of 10 mol \% CO2 in N2 instead of 36), which moves the bed from 3e-4 of flood to 0.83 of flood. The packing factor of the chart (66 1/m) is the record's: only Mellapak-250Y.dat carries one.}
+\tutreadme{For contrast, packedAbsorber03 itself prints a flood fraction of 3e-4 and a pressure drop of 1.1 Pa (Rocha-Bravo-Fair, a gas load far below its data); its F\_LV is far from the chart's centre, which is why this witness raises the gas load instead of reading the base case's chart value. At 100 times the base gas load the bed FLOODS and the run is refused by name (C\_P 2.97 against the flood value 1.43, flood drop 801.7 Pa/m); at 30 times it is 0.83 of flood.}
+\tutreadme{$\ast$ The flood fraction is the chart's: the bed floods where the capacity parameter reaches the Kister-Gill flood value for the flood drop of 801.7 Pa/m; 0.83 is the largest cell's ratio. $\ast$ The recovery is small by construction (L/V = 2 against 60 in packedAbsorber03): the case is a hydraulics witness, not a design; do not read its H\_OG against packedAbsorber03's (the gas film and the Henry-driving force are no longer those of a light gas). $\ast$ The chart is a correlation with a stated scatter; the Wang 2015 appendix compares it with measured data (the chart floods 5.3 \% early and overstates the irrigated drop by 60 \% on the data she reports). $\ast$ The case does not run packedAbsorber03's Rocha-Bravo-Fair hydraulics at the same load: the one declared change is the chart.}
+\tutreadme{Mellapak-250Y record: Tsai et al., AIChE J. 57 (2011) 1173, Table 2; Rocha et al., Ind. Eng. Chem. Res. 35 (1996) 1660. GPDC: C. Wang, PhD dissertation, UT Austin (2015), Eq 6-22; Kister and Gill (1991); Perry 9th ed. Eq 14-142. Henry constant and diffusivity of CO2 in water: as packedAbsorber01.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.3}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.298900892128}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.6}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.601099107872}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.298900892128}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.601099107872}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{14.9321831803}
+\goldrow{kpi}{scrubber}{L\_in}{0.6}
+\goldrow{kpi}{scrubber}{L\_over\_V}{2}
+\goldrow{kpi}{scrubber}{N\_OG\_CO2}{0.267877774584}
+\goldmore{40}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber04\_NH3\_water\_speciated}{tutorials/steady/absorption/packedAbsorber04\_NH3\_water\_speciated}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4733,6 +4767,45 @@ Compare with the rigorous column01 (Wang-Henke): FUG is a fast design estimate; 
 \goldrow{kpi}{column}{theta}{1.42716041594}
 \goldrow{kpi}{column}{x\_B\_HK}{0.99}
 \goldrow{kpi}{column}{x\_D\_LK}{0.99}
+\goldmore{13}
+\end{tutgolden}
+
+\clearpage
+\tutentry{shortcut03\_c6c7\_34kPa}{tutorials/steady/distillation/shortcut03\_c6c7\_34kPa}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny shortcutColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Shortcut (FUG) design of a benzene/toluene column}
+\begin{tutnarrative}
+the FUG shortcut of the column37 separation.
+
+The feed, pressure (34 kPa), keys and operating reflux (R = 5) are those of column37\_yanagi\_efficiency\_fullMESH. The recoveries are what column37's full MESH delivered (x\_D = 0.89538, D = B = 12.5 of 25 kmol/h, so 0.8954 of the cyclohexane overhead and 0.1046 of the n-heptane with it): the question the shortcut answers is "how many theoretical stages does that split need at R = 5, and how near is R to R\_min?". Constant relative volatility, evaluated once at the feed's bubble point.
+
+\end{tutnarrative}
+\tutreadme{The cyclohexane / n-heptane feed of column37\_yanagi\_efficiency\_fullMESH (25 kmol/h equimolar liquid at 320 K, 34 kPa; the FRI system of Yanagi \& Sakata 1982) cut by the FUG shortcut (shortcutColumn) instead of the full MESH. The ONE declared difference from column37 is the method: the keys, pressure and operating reflux (R = 5, refluxRatio 5;) are column37's, and the recoveries are what column37's full MESH delivered (0.8954 of the cyclohexane and 0.1046 of the n-heptane to the distillate: x\_D = 0.89538, D = B = 12.5 kmol/h).}
+\tutreadme{Compare column37: 11 stages (10 trays + reboiler) at Murphree efficiencies 0.71-0.91 (mean 0.80), feed on stage 6. The shortcut asks for 8.9 theoretical stages; the 11 physical stages of column37 are 8.9 only if the overall efficiency is about 0.8 -- the order of the mean E\_MV, no more: constant alpha at the feed bubble point, sharp split, and Gilliland's correlation are each a few-percent approximation.}
+\tutreadme{Constant relative volatility at one temperature (the column's range is 323-336 K); the recoveries are the full MESH's, so this is a consistency check of the shortcut against the rigorous column, not an independent design; no tray efficiency, no hydraulics.}
+\tutreadme{Feed, pressure, reflux: column37 (assumed there, no source). Antoine/ideal-gas thermodynamics as column37. FUG: Fenske 1932, Underwood 1948, Gilliland 1940 (Theory Guide, shortcut column).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00347222222222}
+\goldrow{stream}{bottoms}{T}{336.1951832}
+\goldrow{stream}{distillate}{F}{0.00347222222222}
+\goldrow{stream}{distillate}{T}{322.95062303}
+\goldrow{stream}{feed}{F}{0.00694444444444}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{kpi}{column}{B}{0.00347222222222}
+\goldrow{kpi}{column}{D}{0.00347222222222}
+\goldrow{kpi}{column}{N\_min}{6.80884949873}
+\goldrow{kpi}{column}{N\_theoretical}{8.88264648382}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-668.064548641}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{682.739660559}
+\goldrow{kpi}{column}{R}{5}
+\goldrow{kpi}{column}{R\_min}{1.59031956812}
 \goldmore{13}
 \end{tutgolden}
 

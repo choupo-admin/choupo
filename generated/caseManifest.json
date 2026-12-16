@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2128,
+  "cases": 2130,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 49
@@ -27228,6 +27228,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "RochaBravoFair"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -28939,6 +28953,20 @@
    "hasGolden": true
   },
   "tutorials/steady/distillation/shortcut01_benzene_toluene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "shortcutColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/shortcut03_c6c7_34kPa": {
    "application": "choupoSolve",
    "unitTypes": [
     "shortcutColumn"
@@ -36548,6 +36576,7 @@
     "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
     "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic",
     "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
+    "tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood",
     "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
@@ -36649,6 +36678,7 @@
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
+    "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
@@ -37774,6 +37804,7 @@
     "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
     "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic",
     "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
+    "tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood",
     "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
@@ -37931,7 +37962,8 @@
     "tutorials/plant/hda",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
-    "tutorials/steady/distillation/shortcut01_benzene_toluene"
+    "tutorials/steady/distillation/shortcut01_benzene_toluene",
+    "tutorials/steady/distillation/shortcut03_c6c7_34kPa"
    ],
    "sinusoidal": [
     "tutorials/ctrl/ctrl06_sine_disturbance",
@@ -40677,6 +40709,7 @@
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
+    "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
