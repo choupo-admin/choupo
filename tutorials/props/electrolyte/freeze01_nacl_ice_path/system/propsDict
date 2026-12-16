@@ -26,6 +26,10 @@
   ice + halite invariant and guard (a) locates it and ends the path there.
   Its temperature depends on the halite constant carried below 0 C and on
   the Na-Cl parameters at 5-6 mol/kg below 0 C; it is NOT the eutectic.
+  GUARDS (c) and (d): op 3 is FRACTIONAL with halite admitted (ice and halite removed at each step, the
+  step halved and the end state compared, printed); op 4 SUPPRESSES halite,
+  the solid is never formed and its saturation index is printed, positive
+  where the brine is supersaturated in it.
 \*---------------------------------------------------------------------------*/
 operations
 (
@@ -47,5 +51,25 @@ operations
         equilibrate { minerals ( halite ); }
         crystallization equilibrium;
         output      { file freeze_nacl_halite.csv; }
+    }
+    {
+        name        nacl_fractional;
+        type        freezePath;
+        totals      { Na 0.5 mol/kg; Cl 0.5 mol/kg; }
+        pH          solve;
+        temperature { from 268.15; to 238.15; n 31; }
+        equilibrate { minerals ( halite ); }
+        crystallization fractional;
+        output      { file freeze_nacl_fractional.csv; }
+    }
+    {
+        name        nacl_halite_suppressed;
+        type        freezePath;
+        totals      { Na 0.5 mol/kg; Cl 0.5 mol/kg; }
+        pH          solve;
+        temperature { from 268.15; to 238.15; n 31; }
+        suppress    ( halite );
+        crystallization equilibrium;
+        output      { file freeze_nacl_suppressed.csv; }
     }
 );
