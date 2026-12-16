@@ -32,6 +32,7 @@ mechanical part, and print ONE verdict.  It never pushes main.
 USAGE
     bin/integrate <branch> [options]
     bin/integrate --plan <branch> [--base REF]
+    bin/integrate --preflight <branch> [--base REF] [--worktree DIR]
 
     <branch>   `claude/x`, `origin/claude/x`, or any commit-ish.  A bare name
                is looked up as `origin/<name>` first.
@@ -54,6 +55,14 @@ OPTIONS
                       mid-merge tree and a foreign commit are still refused.
     --no-full         when the diff reaches the full sweep, do NOT run it:
                       scope + gates + tiers, then exit 3 (BLOCKED).
+    --preflight       merge + regeneration + guides + build + THE PREFLIGHT
+                      (step 6a) and nothing else: no scope, no --fast, no
+                      sweep, no manifest.  A lote's general runs it as the
+                      LAST step of its brief, so the integration that follows
+                      starts on a tree whose PRE gates are green.  It never
+                      reads as validated (recorded `unvalidated` on a pass).
+                      With its own --worktree it takes a lock of that
+                      worktree only, so it may run beside an integration.
     --plan            print the validation the diff REACHES (cases, gates,
                       tiers) and touch nothing: no worktree, no merge, no
                       build.  Reads this checkout's generated maps.
@@ -90,6 +99,17 @@ a human, leaving the worktree where it stopped:
     make then calls a stale PDF up to date -- and read back with pdftotext:
     every case the merge ADDS must appear in the rebuilt text.
  5. BUILD.  `make -j<N> all`.
+ 6a. THE PREFLIGHT (2026-12-16, lote 37), before ANY case walk (--fast or
+    the full sweep): `bin/runTests --gates-pre` on the merged, built tree --
+    the sweep's own PRE section, i.e. every gate before the case walk in its
+    bin/curate/suite_lanes.txt lanes (PAR and ISO N-wide, SERIAL and unlisted
+    alone), the GUI vitest suite and generated_artefacts --check.  A red
+    there STOPS the integration before the walk, the verdict naming the
+    gates.  WHY: integration 2 of lote 37 ran a 1 h 40 sweep that ended FAIL
+    4, all four PRE gates or GUI tests that needed no case run; the fix
+    needed a third sweep (about 3.5 h lost to reds minutes would have found).
+    When the sweep then runs, its PRE section runs again (unchanged; the
+    sweep is the authority, the preflight is the cheap first look).
  6. VALIDATION SIZED BY REACH (CLAUDE.md section 10), derived from the
     merge's diff against the base:
       cases   the case directories it touches, plus every case that declares
@@ -1280,6 +1300,39 @@ def run_full(wt, logdir, results):
                         "    " + x for x in fails[:20]))))
 
 
+def run_preflight(wt, logdir, results):
+    """THE PREFLIGHT (step 6a): `bin/runTests --gates-pre`, the sweep's PRE
+    section on this tree -- every gate before the case walk, the GUI tests and
+    generated_artefacts --check -- in runTests' own runner (ONE runner).
+    -> the names of the red rows ([] when it passed).  A run with no tally is
+    a red too: a check that cannot run must not pass."""
+    if not (wt / "gui" / "node_modules").is_dir():
+        npm_ci(wt, logdir)
+    say(f"[{stamp()}] bin/runTests --gates-pre (THE PREFLIGHT: the sweep's "
+        "PRE gates, GUI tests, generated_artefacts --check; no case walk)")
+    t = time.monotonic()
+    rc, out = run([str(wt / "bin" / "runTests"), "--gates-pre"], wt,
+                  env=tree_env(wt), timeout=GATE_TIMEOUT * 2,
+                  log=logdir / "runTests--gates-pre.log")
+    secs = time.monotonic() - t
+    tally = re.findall(r"^PASS (\d+) / FAIL (\d+)", out, re.M)
+    if not tally:
+        results.append(("preflight (runTests --gates-pre)", None,
+                        f"COULD NOT RUN ({secs:.0f}s) -- no verdict:\n"
+                        + tail(out, 12)))
+        return ["preflight-did-not-run"]
+    p, f = map(int, tally[-1])
+    fails = [ln.strip() for ln in out.splitlines()
+             if ln.startswith(("FAIL ", "REFUSED "))]
+    names = [x.split()[1] for x in fails if len(x.split()) > 1]
+    if (f or rc) and not names:
+        names = [f"exit {rc}"]
+    results.append(("preflight (runTests --gates-pre)", f == 0 and rc == 0,
+                    f"PASS {p} / FAIL {f}  ({secs:.0f}s)" + ("" if not fails
+                    else "\n" + "\n".join("    " + x for x in fails[:20]))))
+    return names if (f or rc) else []
+
+
 def tree_is_clean(wt):
     """True when `git status --porcelain` is empty: nothing modified, staged
     or untracked (ignored files do not count)."""
@@ -1461,7 +1514,8 @@ def changed_paths(wt):
 
 def parse(argv):
     opts = dict(branch=None, base="origin/main", worktree=None, jobs=2,
-                validate=True, plan=False, discard=False, full=True)
+                validate=True, plan=False, discard=False, full=True,
+                preflight=False)
     it = iter(argv)
     for a in it:
         if a in ("-h", "--help"):
@@ -1477,6 +1531,8 @@ def parse(argv):
             opts["validate"] = False
         elif a == "--plan":
             opts["plan"] = True
+        elif a == "--preflight":
+            opts["preflight"] = True
         elif a == "--discard":
             opts["discard"] = True
         elif a == "--no-full":
@@ -1490,6 +1546,10 @@ def parse(argv):
         else:
             print(f"bin/integrate: one branch at a time (got {a!r} too)")
             sys.exit(2)
+    if opts["preflight"] and (opts["plan"] or not opts["validate"]):
+        print("bin/integrate: --preflight is merge + build + the preflight; "
+              "it takes neither --plan nor --no-validate")
+        sys.exit(2)
     if not opts["branch"] or not opts["base"]:
         print("usage: bin/integrate <branch> [--base REF] [--worktree DIR] "
               "[--jobs N] [--no-validate] [--plan]   (--help for more)")
@@ -1509,9 +1569,17 @@ def main(argv):
     #  first run's verdict was about a tree that no longer existed.  A real
     #  run takes an exclusive lock and a second one refuses, naming the
     #  holder; --plan only reads and needs no lock.
+    default_wt = repo / ".claude" / "worktrees" / "integ"
+    own_wt = (o["preflight"] and o["worktree"] and
+              Path(o["worktree"]).resolve() != default_wt.resolve())
     if not o["plan"]:
         import fcntl
-        lock_path = repo / ".git" / "integrate.lock"
+        #  A --preflight in its OWN worktree pushes nothing and resets no tree
+        #  but its own, so it locks that worktree only and may run beside an
+        #  integration; every other run takes the one integration lock.
+        lock_path = (repo / ".git" / ("integrate-" + re.sub(
+            r"[^A-Za-z0-9._-]", "_", str(Path(o["worktree"]).resolve())) + ".lock")
+            if own_wt else repo / ".git" / "integrate.lock")
         lock_fh = open(lock_path, "a+")
         try:
             fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -1569,8 +1637,7 @@ def main(argv):
     #  binary older than a source.  Integrations into main are one at a time
     #  (CLAUDE.md rule 4), so one folder is enough; the per-branch logs stay
     #  apart below.
-    wt = Path(o["worktree"]) if o["worktree"] else \
-        repo / ".claude" / "worktrees" / "integ"
+    wt = Path(o["worktree"]) if o["worktree"] else default_wt
     #  The logs live in the worktree's GIT directory, never under build/:
     #  check_build_fresh reads every directory of build/ as a platform build,
     #  and the second proof run's `build/integrate/` made it ABORT the suite
@@ -1613,7 +1680,9 @@ def main(argv):
             wt, reg, ("pre", "node"), conflicted, touched, logdir,
             verdict["notes"], verdict["movedEngine"])
 
-        if o["validate"]:
+        if o["preflight"]:
+            build_why = "--preflight: the preflight runs on the built tree"
+        elif o["validate"]:
             files0 = sorted(set(touched) | set(changed_paths(wt)))
             build_why = build_reason(wt, files0, reach(wt, base_sha, files0),
                                      conflicted, reg)
@@ -1652,7 +1721,11 @@ def main(argv):
         if sha:
             verdict["commits"].append(sha)
 
-        if o["validate"]:
+        if o["preflight"]:
+            red = run_preflight(wt, logdir, verdict["results"])
+            verdict["preflight"] = red
+            code = 1 if red else 0
+        elif o["validate"]:
             files = (git(wt, "diff", "--name-only", base_sha, "HEAD") or
                      "").split()
             plan = reach(wt, base_sha, files)
@@ -1677,6 +1750,14 @@ def main(argv):
                     make_all(wt, o, logdir, verdict,
                              f"skipped before, needed now: {late}")
             sweep = bool(plan["full"]) and o["full"]
+            #  6a. THE PREFLIGHT, before ANY case walk (--fast or the sweep):
+            #  a red here stops the integration; nothing is walked.
+            if sweep or plan["fast"]:
+                red = run_preflight(wt, logdir, verdict["results"])
+                if red:
+                    verdict["preflight"] = red
+                    raise Stop("PREFLIGHT RED -- no case walk was launched "
+                               "(no --fast, no sweep): " + ", ".join(red))
             if sweep:
                 #  C607: a shared path reaches the full sweep.  It CONTAINS
                 #  scope, gates, --fast and the gui tests, so it runs INSTEAD
@@ -1738,7 +1819,8 @@ def record_validation(o, label, wt, v, code):
     try:
         tree = git(wt, "rev-parse", "HEAD^{tree}")
         failed = [n for n, ok, _ in v["results"] if ok is not True]
-        verdict = ("unvalidated" if not o["validate"] else
+        verdict = ("unvalidated" if not o["validate"] or
+                   (o.get("preflight") and code == 0) else
                    "ok" if code == 0 else "blocked" if code == 3 else "fail")
         n = len(v["results"])
         subprocess.run([sys.executable, str(TOOL_ROOT / "bin/curate/validation_record.py"),
@@ -1801,6 +1883,13 @@ def print_verdict(o, label, br_sha, base_sha, wt, v, code):
     lines.append("-" * 76)
     if "stop" in v:
         lines.append("STOPPED: " + v["stop"])
+    elif o.get("preflight"):
+        red = v.get("preflight") or []
+        lines.append("PREFLIGHT " + (f"RED: {', '.join(red)}" if red else
+                     "GREEN: every PRE gate, the GUI tests and "
+                     "generated_artefacts --check pass on the merged, built "
+                     "tree") + ".  A preflight authorises no push; the "
+                     "integration validates.")
     elif code == 0:
         lines.append(f"ready: fast-forward main with `git -C {wt} push origin "
                      "HEAD:main`" + ("" if o["validate"] else
