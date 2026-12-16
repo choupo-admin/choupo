@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  freeze02's case-local mineral list: NaH2PO4:2H2O (sodium dihydrogen phosphate dihydrate), the stable
+  solid of the acid side of the sodium phosphate system; with ice and
+  Na2HPO4:12H2O it closes the frozen buffer's eutectic (van den Berg & Rose
+  1959; Shpunt 1940 eutectic -9.9 C).  INTERIM, CASE-LOCAL: the constant is
+  regressed in Choupo, so by the project's rule (our own regressions live in
+  data/curation until validated) it is NOT in data/standards, so the case
+  carries it.  The list is read WHOLE (a case list replaces the catalogue's),
+  so the Na2HPO4:12H2O entry below is the fitted one, not the standard's
+  Scharge -14.17 / 114 800 J/mol.  MW 156.01 g/mol (NaH2PO4:2H2O, from the
+  formula); a salt hydrate, role nonvolatile.
+  Dissolution written on the PO4 master with its protons, as the
+  Na2HPO4:12H2O record writes it:
+      NaH2PO4:2H2O(cr) = Na+ + 2 H+ + PO4(3-) + 2 H2O
+  CONVERSION from the fit (bin/curate/fit_phosphate_lowT.py, case
+  data/curation/lowT-phosphate, record Na-H2PO4.dat `solid`).  The fit's
+  reaction is NaH2PO4:2H2O = Na+ + H2PO4- + 2 H2O, ln K25 0.9864 +- 0.013,
+  dH 18 797 +- 1 385 J/mol (dCp 0).  The engine's H2PO4- formation record
+  (H2PO4 = PO4 + 2 H, logK25 19.553, dH -18 902, analytic -5.3541 +
+  0.019840 T + 2750.9645/T, the Bates & Acree pK2 shape) is subtracted:
+      logK25 = 0.9864314/ln10 - 19.553 = 0.428410 - 19.553 = -19.1246
+      A3 = -dH/(R ln10) - 2750.9645 = -981.81 - 2750.96 = -3732.78
+      dH(298.15) = 18 796.6 + 18 902 = 37 698.6 J/mol  (= R ln10 (A2 T^2 - A3))
+  The same subtraction applied to the Na2HPO4:12H2O fit (ln K25 -4.1616,
+  91 505 J/mol, HPO4 logK25 12.346, dH -14 769.5) gives -14.1534 and
+  106 274 J/mol (the second entry below).  The constants belong to
+  the fitted low-T Pitzer set carried in this case's parameters/.
+\*---------------------------------------------------------------------------*/
+
+minerals
+(
+    {
+        mineral sodiumDihydrogenPhosphateDihydrate;
+        formula "NaH2PO4:2H2O";
+        masters ( { ion Na; nu 1; } { ion H; nu 2; } { ion PO4; nu 1; } );
+        nuWater 2;
+        logK25 -19.1246;
+        dH 37698.6;
+        analytic ( 5.3541 -0.019840 -3732.78 );
+        source "regressed in Choupo (fit_phosphate_lowT.py, case data/curation/lowT-phosphate; ln K25 0.9864 +- 0.013, dH 18797 +- 1385 J/mol on the Na-H2PO4 low-T pair) to Shpunt 1940, Imadsu 1911-12, Apfel 1911, converted to the PO4 master by the engine's H2PO4 formation record; interim";
+    }
+    {
+        mineral disodiumHydrogenPhosphateDodecahydrate;
+        formula "Na2HPO4:12H2O";
+        masters ( { ion Na; nu 2; } { ion H; nu 1; } { ion PO4; nu 1; } );
+        nuWater 12;
+        logK25 -14.1534;
+        dH 106274.3;
+        source "regressed in Choupo (fit_phosphate_lowT.py, Na-HPO4 pair, P2; ln K25 -4.1616 +- 0.027, dH 91505 +- 1354 J/mol), converted to the PO4 master by the HPO4 formation record (-4.161611/ln10 - 12.346; 91504.8 + 14769.5); interim";
+    }
+);
