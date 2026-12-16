@@ -100,6 +100,13 @@ afterEach(async () => {
   await new Promise((r) => setTimeout(r, 25));
 });
 
+//  Each test re-imports the store fresh (the behaviour under test), and that
+//  import is dominated by the transform of the store's graph: seconds on an
+//  idle machine, and the 20 s default tripped at 529 s of a preflight on a
+//  loaded laptop (2026-12-16: `records a local case as a restorable ref`; it
+//  passes alone in 1.5 s).  The budget scales with the load; the assertions do not.
+vi.setConfig({ testTimeout: 90000 });
+
 describe("session restore", () => {
   it("boots BLANK but restores workspace/console; reopenLastCase loads the case", async () => {
     const { TUTORIALS } = await import("../src/cases/tutorials.js");
