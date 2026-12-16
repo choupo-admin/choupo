@@ -1328,7 +1328,7 @@
         "key": "components",
         "name": "Pure-component property records",
         "source": "data/standards/components/",
-        "count": 657,
+        "count": 658,
         "since": "Choupo-2612"
       },
       {
@@ -1391,7 +1391,7 @@
         "key": "parameters.Pitzer",
         "name": "Pitzer (Harvie-Moller-Weare) ion-interaction pairs",
         "source": "data/standards/parameters/Pitzer/",
-        "count": 269,
+        "count": 301,
         "since": "Choupo-2612"
       },
       {
