@@ -44,7 +44,12 @@ License
 
 #pragma once
 
+#include "core/Advisory.H"
+
 #include <cmath>
+#include <iostream>
+#include <sstream>
+#include <string>
 
 namespace Choupo {
 namespace SolventProperties {
@@ -91,8 +96,36 @@ inline double vWater(double T)
 // Outside 273-573 K the polynomial is NOT data-backed: callers clamp to the
 // endpoints (announce validity at the op level; a quintic extrapolates
 // violently).
+//  BELOW 273.15 K THE FACTOR IS HELD AT ITS 0 C VALUE AND ITS SLOPE IS EXACTLY ZERO
+//  (lowT slice L0, review S1-1).  Every electrolyte kernel reads this one factor
+//  (Davies, Pitzer, Bromley, Meissner, eNRTL, Edwards), so this is the one home
+//  of the announcement: once per run (`[aphi-span]`, category `validity`), no
+//  number moves.  Consequence: A_phi is the 0 C value, so the enthalpy of dilution
+//  A_L = 4 R T^2 dA_phi/dT (about 1.3 kJ/mol just above 0 C) is 0, and L_phi,
+//  Cp_phi built on it lose their Debye-Hueckel part.  A physical extension below
+//  0 C (Archer & Wang 1990) is a later slice, not this one.
+inline void announceDebyeHuckelClamp(double T)
+{
+    static const std::string key = "aphiSpan:below273";
+    auto& log = AdvisoryLog::instance();
+    if (log.passHas(key)) return;       // hot path: stop before building text
+    std::ostringstream m;
+    m << "Debye-Hueckel factor requested at T = " << T << " K, BELOW 273.15 K, the"
+         " lower edge of its curated fit (Silvester & Pitzer 1977, 0-300 C): A_phi is"
+         " HELD at its 0 C value and its temperature slope is exactly ZERO, so the"
+         " Debye-Hueckel enthalpy of dilution (A_L = 4 R T^2 dA_phi/dT, about"
+         " 1.3 kJ/mol just above 0 C) and its heat-capacity term are 0 here, and the"
+         " activity coefficients carry the 0 C water; the clamp is the engine's, not"
+         " a measurement";
+    if (log.addAnnouncedOnce(key, "validity", "warning", "Debye-Hueckel factor (water)",
+                             m.str()))
+        std::cerr << "[aphi-span] " << m.str()
+                  << ".  Read the result with that in mind.\n";
+}
+
 inline double debyeHuckelFactor(double T)
 {
+    if (T < 273.15) announceDebyeHuckelClamp(T);
     const double Tc = (T < 273.15) ? 273.15 : (T > 573.15 ? 573.15 : T);
     const double x  = Tc - 298.15;
     return 1.0 + x*(1.67320874e-03 + x*(7.92300440e-06
