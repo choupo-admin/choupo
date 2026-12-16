@@ -32814,6 +32814,76 @@ different set selected in one process.  R-P4: an unknown set (no
 \file{set.dat}).  And the missing \code{reason}.  All name the set, the ion or
 record, and the way out.
 
+\paragraph{The set's solids, its closed network and the eq-32 loader.}\label{par:pitzer-set-solids}
+\emph{Solids.}  A set that fitted its solubility constants with its virials
+carries them: \file{<Name>/solids.dat} (\code{recordType pitzerSetSolids;},
+the set's \code{convention}, and one block per solid with its
+\code{aliases ( ... )}, its $\ln K(T)$ and its \code{source}).  A solid is
+named by the catalogue's phase name or by an alias (the paper's name:
+leonhardite is Toner's starkeyite); the stoichiometry stays the catalogue
+component's, so a set solid with no catalogue phase refuses, as does a name
+or alias used twice or matching two catalogue phases.  Every solid the set
+names takes the set's constant, whatever its number of masters, and every
+ordered pair of phases that \code{sameSolidAs} declares is applied (a solid
+with two or more masters was once skipped silently); the saturation-index
+line says \code{SI\_x is on the constant of the Pitzer set S}.  A
+\emph{closed} set is closed over solids too: a catalogue solid it does not
+own leaves the run (said once, with the count of those carrying an ion foreign
+to the set), and a closed set with no \file{solids.dat} prices no solid
+against its liquid.  A catalogue phase without an \code{equilibrium}
+(hydrohalite carries only its composition) is admitted if and only if the set
+owns it.
+
+\emph{The closed network.}  \code{complexes ( ... );} in \file{set.dat} lists
+the aqueous associations the set's fit contains; \code{complexes ( );} says
+that none is formed, every association being inside the virial terms (Toner
+and Catling's model has no ion pairs).  The network records the set does not
+name are dropped and listed (\code{not formed under Toner2017: HClaq}).
+$\mathrm{H^+}$ and $\mathrm{OH^-}$ stay as trace ions with zero interaction
+terms, so the autoprotolysis is still solved, but \code{reportsPH no;} removes
+the pH from the run's diagnostics: the set has no $\mathrm{H^+}$ of its own
+(2017b, p.~B).  Toner's Table 1 solution then carries nothing beyond its six
+ions and the traces $m_{\mathrm H}=5\times10^{-7}$,
+$m_{\mathrm{OH}}=4\times10^{-7}$~mol/kg.
+
+\emph{The eq-32 loader.}  Toner and Catling print every solubility constant
+and the ice row as six numbers $a_0\ldots a_5$ of
+\begin{equation}\label{eq:toner-eq32}
+\ln K(T)=a_0+a_1\Big(\frac1T-\frac1{T_r}\Big)+a_2\ln\frac T{T_r}+a_3(T-T_r)
++a_4(T^2-T_r^2)+a_5\Big(\frac1{T^2}-\frac1{T_r^2}\Big),\qquad T_r=298.15~\mathrm K,
+\end{equation}
+and the engine's analytic form is $\log_{10}K=A_1+A_2T+A_3/T+A_4\log_{10}T
++A_5/T^2+A_6T^2$ on absolute bases.  One function (\code{toner32ToAnalytic})
+converts them, term by term and exactly: $A_3=a_1/\ln10$, $A_4=a_2$,
+$A_2=a_3/\ln10$, $A_6=a_4/\ln10$, $A_5=a_5/\ln10$, and every $T_r$ constant
+goes into $A_1=\big(a_0-a_1/T_r-a_2\ln T_r-a_3T_r-a_4T_r^2-a_5/T_r^2\big)/\ln10$,
+so that $\log_{10}K(T_r)=a_0/\ln10$.  A record states
+\code{lnK \{ form toner2017eq32; coefficients (a0 a1 a2 a3 a4 a5); \}}; any
+other form or a count other than six refuses.  The ice row converted this way
+equals ColdChem's \code{-analytic} line to the seven printed digits (gate
+\code{check\_pitzer\_set}, D6 rows; halite from Table 11, p.~M).
+
+\emph{What Toner's Tables 1 and 2 are, and the rule that follows.}\label{par:pitzer-set-toner-table1}
+The printed Tables 8--11 are the parameters of ColdChem.dat term by term (the
+set's records equal it to the seventh digit; \code{bin/curate/compare\_coldchem.py}).
+The \emph{results} of Tables 1 and 2 come from another iteration of the same
+fit: equal to the parameters at 298.15~K and apart below it.  On Table 1's
+solution (Na, K, Ca, Mg 1~mol/kg; Cl, SO$_4$ 2~mol/kg) the engine, PHREEQC on
+the set's records and PHREEQC on ColdChem.dat agree with one another and miss
+the page by the same amounts: at 223.15~K $\gamma_{\mathrm{Mg}}$ by $-3.3$ and
+$\gamma_{\mathrm{Cl}}$ by $-9.7$ units of the last printed digit ($-0.16$~\%
+and $-0.07$~\%), and $a_w$ by $+0.6$ at 273.15~K; Table 2's $\log K$ imply
+differences of up to $85\times10^{-4}$ per phase, zero at 298.15~K and
+different for each.  No correct Pitzer code, with the exact $J$ (the 1975 form
+misses 298.15~K by 19 digits in $\gamma_{\mathrm{Cl}}$), meets the page below
+298.15~K.  The rule (F1): at 298.15~K the page is an \emph{anchor}, every
+printed digit (worst cell 0.42 of a digit); at 273.15, 248.15 and 223.15~K the
+engine is held to PHREEQC run on the records ($\gamma$ to $5\times10^{-8}$,
+$a_w$ to $2.4\times10^{-6}$, the last being the water record's $M=18.015$
+against PHREEQC's 18.0153), and the page is a named comparison with its known
+misses, never a gate.  The same rule holds for Table 2's saturation indices.
+Case: \code{lowT01\_toner\_check}.
+
 \paragraph{Not the same as \file{PairSets.H}.}  The engine has two kinds of
 ``set'': the electrolyte \emph{families} of this section, which carry
 set-level physics ($A_\phi$, closure), and the molecular \emph{pair
