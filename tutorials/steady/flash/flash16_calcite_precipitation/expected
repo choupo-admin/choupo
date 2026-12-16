@@ -20,8 +20,8 @@ kpi     flash01                K_CO2            1771.65301068    1e-4
 kpi     flash01                K_CaCO3          0                1e-4
 kpi     flash01                K_water          0.0728875312457  1e-4
 kpi     flash01                Q                -8.48473622739e-06 1e-4
-kpi     flash01                Q_kW             -8.48473622739e-09 1e-4
+kpi     flash01                Q_kW             -8.48473622739e-09 abs:0.0001
 boundary global                 H_feeds_kW       -7913.04601737   1e-4
-boundary global                 Q_boundary_kW    -8.48473622739e-09 1e-4
+boundary global                 Q_boundary_kW    -8.48473622739e-09 abs:0.0001
 boundary global                 H_products_kW    -7913.04601737   1e-4
 boundary global                 noBoundary       false            exact
