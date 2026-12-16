@@ -17,12 +17,15 @@
 #include "unitOperations/distillation/PackingRecord.H"
 
 #include <cmath>
+#include <array>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <map>
 #include <memory>
 #include <sstream>
+#include <stdexcept>
 
 namespace Choupo {
 
