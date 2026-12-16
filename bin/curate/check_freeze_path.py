@@ -34,12 +34,14 @@ import csv, math, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import case_records  # noqa: E402  (the probe copy has one home)
 CASES = ROOT / "tutorials/props/electrolyte"
 
 
 def run_case(name, scratch):
     dst = Path(scratch) / name
-    shutil.copytree(CASES / name, dst)
+    case_records.copytree(CASES / name, dst)
     exe = ROOT / "choupoProps"
     if not exe.exists():
         exe = ROOT / "bin" / "choupoProps"

@@ -553,7 +553,7 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
         if (!half.rows.empty() && !po.rows.empty())
         {
             const double a = po.rows.back().W, b = half.rows.back().W;
-            halving = std::fabs(a - b) / std::max(b, 1e-300);
+            halving = (b > 0.0) ? std::fabs(a - b) / b : NAN;   // no ratio where no water is left
         }
         std::cout << "  [freezePath] guard (c): fractional crystallization,"
                      " step " << (Tfrom - Tto) / (nT - 1) << " K; at half the"

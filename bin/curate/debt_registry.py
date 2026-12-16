@@ -780,6 +780,9 @@ AQUEOUS_SOLVENT_NAME_LITERALS = {
     "src/propertyOps/FreezingPoint.cpp": (1,
         "props-bench op whose SUBJECT is the ice of water: it loads water.dat"
         " as the crystal's own record"),
+    "src/propertyOps/FreezePath.cpp": (1,
+        "props-bench op whose SUBJECT is the ice of water: like FreezingPoint"
+        " it loads water.dat as the crystal's own record (the same SolidPhase)"),
     "src/propertyOps/Speciate.cpp": (2,
         "props-bench speciation stack is water-only by construction (water"
         " Debye-Hueckel surface): one literal REFUSES a declared non-water"
