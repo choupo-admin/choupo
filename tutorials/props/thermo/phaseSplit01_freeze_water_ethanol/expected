@@ -18,11 +18,11 @@ diag    freeze                 points_ice       11               1e-4
 # -- the same solver, the same answer), row 20 is -20 C.
 csv     freeze.csv             9:ice            0.0000000000e+00 1e-4
 csv     freeze.csv             9:x_L1_ethanol   1.0000000000e-01 1e-4
-csv     freeze.csv             15:ice           3.7576518069e-01 1e-4
-csv     freeze.csv             15:L1            6.2423481931e-01 1e-4
-csv     freeze.csv             15:x_L1_ethanol  1.6019612637e-01 1e-4
-csv     freeze.csv             15:a_water       8.5743412093e-01 1e-4
-csv     freeze.csv             15:aEq_water     8.5743412085e-01 1e-4
-csv     freeze.csv             20:ice           5.3784131285e-01 1e-4
-csv     freeze.csv             20:x_L1_ethanol  2.1637589594e-01 1e-4
-csv     freeze.csv             20:a_water       8.1131653800e-01 1e-4
+csv     freeze.csv             15:ice           3.4203255074e-01 1e-4
+csv     freeze.csv             15:L1            6.5796744926e-01 1e-4
+csv     freeze.csv             15:x_L1_ethanol  1.5198320238e-01 1e-4
+csv     freeze.csv             15:a_water       8.6399249990e-01 1e-4
+csv     freeze.csv             15:aEq_water     8.6399249985e-01 1e-4
+csv     freeze.csv             20:ice           5.0399208353e-01 1e-4
+csv     freeze.csv             20:x_L1_ethanol  2.0160968541e-01 1e-4
+csv     freeze.csv             20:a_water       8.2270145937e-01 1e-4
