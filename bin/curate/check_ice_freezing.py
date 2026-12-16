@@ -13,7 +13,14 @@ flash.  The whole implementation is therefore one virtual:
     SolidPhase::fEffective(T, P, x) = Psat(T) * exp(-dG_fus(T)/(R T))  at the
                                       crystal's index, and ZERO everywhere else
 
-with dG_fus(T) = dHfus * (1 - T/Tfus).  Nothing else changed.  `Kvec_phases`
+with dG_fus(T) = dHfus * (1 - T/Tfus) -- and, since lowT slice E1
+(2026-12-16), for the crystal of WATER inside 123-332 K, dG_fus = -RT
+ln(p_ice/p_liq) by Murphy & Koop 2005 eqs. (7) p. 1542 and (10) p. 1543,
+which carries the liquid/solid heat-capacity term the dHfus law omits (0.014
+in ln a_w at 253.15 K).  The gate transcribes those two equations from the
+paper, holds its transcription to the paper's Table C1 (p. 1561, values for
+checking codes), and holds the engine to them -- never to the engine's own
+output.  Nothing else changed.  `Kvec_phases`
 already derives K from `Phase::fEffective`, so
 
     K = f_solid/f_liquid = exp(-dG_fus/(R T)) / (gamma_w x_w)
@@ -35,16 +42,20 @@ WHAT THIS GATE CHECKS.
       components_[i].vp().Psat_Pa(T) call, so the ratio is exp(-dG_fus/RT)
       alone and the crossing is a pure statement about Hfus and Tfus.
 
-  (b) THE RESIDUAL IS THE DECLARED APPROXIMATION, NOT SLOP.  K at 273.15 K is
-      0.999903, not 1.000000, and the gate demands that gap be present AND
-      bounded.  water.dat declares Tfus as the TRIPLE point, 273.16 K, which
-      is 0.01 K above the melting point; dG_fus(273.15) = 0.22 J/mol and
-      exp(-0.22/RT) = 0.999903 exactly.  A tolerance loose enough to call this
+  (b) THE RESIDUAL IS THE LAW'S OWN, NOT SLOP.  K at 273.15 K is 0.999903,
+      not 1.000000, and the gate demands that gap be present AND bounded.
+      Murphy & Koop's eq. (7) is constrained at the TRIPLE point, 273.16 K,
+      0.01 K above the melting point: Table C1 prints p_ice/p_liq =
+      611.154/611.213 = 0.999903 at 273.15 K (the old dHfus law gave the same
+      number from water.dat's triplePoint, Hfus 6008 J/mol).  A tolerance loose enough to call this
       "1" would hide a real declared approximation; one tight enough to fail
       it would be demanding a number the record does not claim.  So the gate
       recomputes the expected residual and pins it both ways.
 
-  (c) THE SLOPE HAS THE RIGHT SIGN AND SIZE.  Below the melting point the
+  (c) THE SLOPE HAS THE RIGHT SIGN AND SIZE, to 1e-9 against Murphy & Koop
+      at 268.15, 273.15 and 278.15 K, and the heat-capacity term is CARRIED
+      at 253.15 K (0.0139 in ln a_w between the two laws; a sabotage that
+      sends water back to the dHfus law moves K at 268.15 K by 8e-4).  Below the melting point the
       crystal is the stable phase (K < 1); above it the liquid is (K > 1).  A
       sign error here would still cross at 273.15 K and still close every
       balance -- it would simply freeze on heating.
@@ -90,7 +101,9 @@ WHAT THIS GATE CHECKS.
       68 % ice.  On copies of flash21 (water 99, ethanol 1 kmol/h) at
       270.15, 268.15 and 258.15 K the flash must converge, publish a_water
       equal to the closed-form aEq_water (1e-8), publish a solid fraction
-      inside (0, 0.99) -- the auditor's independent bisection gives 0.67574
+      inside (0, 0.99), with aEq_water equal to Murphy & Koop's p_ice/p_liq
+      to 1e-8 (lowT E1 first left the flash computing aEq with its own copy
+      of the dHfus law; one home now, SolidPhase::fusionGibbs) -- the auditor's independent bisection gives 0.67574
       at 270.15 K; the engine 0.675735 -- and ANNOUNCE the fraction-to-the-boundary limit ("limited to 90 %").  The
       control (flash21 as shipped, 10 mol% at 258.15 K) must NOT announce
       it -- the aid binds only where the step would have emptied the liquid.
@@ -183,8 +196,49 @@ def block_scalar(text, block, key):
     return scalar(m.group(1), key) if m else None
 
 
+#  THE ICE LAW, TRANSCRIBED HERE FROM ITS SOURCE, not read from the engine:
+#  Murphy, D.M. & Koop, T. (2005) Q. J. R. Meteorol. Soc. 131, 1539-1565,
+#  ~/Choupo-Literature/Articles/Thermodynamics-PhaseEquilibria/
+#  murphy2005-koop-vapour-pressure-ice-supercooled-water.pdf.
+#  Eq. (7), p. 1542: ln p_ice = 9.550426 - 5723.265/T + 3.53068 ln T - 0.00728332 T
+#  Eq. (10), p. 1543: ln p_liq (123 < T < 332 K), below.  p in Pa, T in K.
+#  At ice equilibrium ln a_w = ln(p_ice/p_liq) (pure ice, Raoult reference).
+def ln_p_ice(T):
+    return 9.550426 - 5723.265 / T + 3.53068 * math.log(T) - 0.00728332 * T
+
+
+def ln_p_liq(T):
+    return (54.842763 - 6763.22 / T - 4.210 * math.log(T) + 0.000367 * T
+            + math.tanh(0.0415 * (T - 218.8))
+            * (53.878 - 1331.22 / T - 9.44523 * math.log(T) + 0.014025 * T))
+
+
+def mk_ratio(T):
+    """p_ice/p_liq by Murphy & Koop eqs. (7) and (10): a_w on the ice curve."""
+    return math.exp(ln_p_ice(T) - ln_p_liq(T))
+
+
+#  Table C1, p. 1561, "values recommended for checking computer codes"
+#  (T K, p_ice Pa, p_liq Pa).  The transcription above is held to it, so a
+#  typo in THIS file cannot agree with a typo in the engine by accident.
+MK_TABLE_C1 = ((150.0, 6.106e-6, 1.562e-5), (180.0, 0.0053975, 0.011239),
+               (210.0, 0.70202, 1.2335), (240.0, 27.272, 37.667),
+               (273.15, 611.154, 611.213), (273.16, 611.657, 611.657))
+
+
 def main() -> int:
     fail, notes = [], []
+
+    for T, pice, pliq in MK_TABLE_C1:
+        for what, got, want in (("p_ice", math.exp(ln_p_ice(T)), pice),
+                                ("p_liq", math.exp(ln_p_liq(T)), pliq)):
+            #  1e-4: the table prints four to six digits (150 K: four).
+            if abs(got / want - 1.0) > 1e-4:
+                print("check_ice_freezing: FAILED\n  this gate's transcription "
+                      f"of Murphy & Koop gives {what}({T} K) = {got:.6g} Pa, "
+                      f"Table C1 (p. 1561) prints {want} Pa -- fix the gate's "
+                      "coefficients against eqs. (7)/(10) before reading the engine")
+                return 1
 
     if not SRC.exists():
         print("check_ice_freezing: FAILED\n  the probe source is missing")
@@ -241,14 +295,16 @@ def main() -> int:
             #  (b) THE EXPECTED RESIDUAL, recomputed rather than pinned.
             #  dG_fus at the MELTING point is not zero, because Tfus in the
             #  record is the TRIPLE point 0.01 K higher.
-            dG = Hfus * (1.0 - TMELT / Tfus)
-            expect = math.exp(-dG / (R_GAS * TMELT))
+            #  Since lowT E1 the crystal of water is Murphy & Koop's: at
+            #  273.15 K p_ice/p_liq = 611.154/611.213 (Table C1, p. 1561),
+            #  because eq. (7) is constrained at the TRIPLE point 273.16 K.
+            expect = mk_ratio(TMELT)
             got = rows[TMELT]["K"]
-            if abs(got - expect) > 5e-6:
+            if abs(got / expect - 1.0) > 1e-9:
                 fail.append(
-                    f"K at the melting point is {got:.6f}; the record's own "
-                    f"Hfus={Hfus} and Tfus={Tfus} give {expect:.6f}.  The "
-                    "crystal and its liquid do not cross where the record "
+                    f"K at the melting point is {got:.9f}; Murphy & Koop eqs. "
+                    f"(7)/(10) give p_ice/p_liq = {expect:.9f}.  The "
+                    "crystal and its liquid do not cross where the ice law "
                     "says they should.")
             #  ...and the residual must be PRESENT.  A K of exactly 1 would
             #  mean the 0.01 K triple-vs-melting offset had been quietly
@@ -257,7 +313,8 @@ def main() -> int:
                 fail.append(
                     f"K at the melting point is {got} -- exactly 1.  water.dat "
                     "declares Tfus as the TRIPLE point, 0.01 K above the "
-                    "melting point, so the honest answer is 0.999903.  An "
+                    "melting point, and Murphy & Koop's eq. (7) is pinned at "
+                    "the triple point, so the honest answer is 0.999903.  An "
                     "exact 1 means the declared approximation has been hidden.")
             if abs(got - 1.0) > 2e-4:
                 fail.append(
@@ -278,14 +335,37 @@ def main() -> int:
                 #  The magnitude is the Clausius-Clapeyron slope, and checking
                 #  it separates "the sign happens to be right" from "the
                 #  physics is right".
+                #  Held to Murphy & Koop at 1e-9: the ratio is the ice law
+                #  alone only if both phases reach Psat by the same call.
                 for T, k in ((TCOLD, kc), (THOT, kh)):
-                    want = math.exp(-Hfus * (1.0 - T / Tfus) / (R_GAS * T))
-                    if abs(k - want) > 1e-5:
+                    want = mk_ratio(T)
+                    if abs(k / want - 1.0) > 1e-9:
                         fail.append(
-                            f"K at {T} K is {k:.6f}; exp(-dG_fus/RT) from the "
-                            f"record is {want:.6f}.  The ratio carries "
-                            "something besides the fusion term -- the two "
-                            "phases are not reaching Psat by the same call.")
+                            f"K at {T} K is {k:.9f}; p_ice/p_liq by Murphy & "
+                            f"Koop eqs. (7)/(10) is {want:.9f}.  The ratio "
+                            "carries something besides the ice law -- the two "
+                            "phases are not reaching Psat by the same call, "
+                            "or the crystal of water fell back to the dHfus "
+                            "law (which gives "
+                            f"{math.exp(-Hfus * (1.0 - T / Tfus) / (R_GAS * T)):.9f}).")
+    #  THE HEAT-CAPACITY TERM E1 ADDED, AND ITS SIZE.  At -20 C (253.15 K)
+    #  Murphy & Koop and the record's dHfus law differ by 0.014 in ln a_w;
+    #  the engine must carry it (it is the reason for the law) and the 0.014
+    #  quoted in SolidPhase.cpp, the Theory Guide and the slePair lesson must
+    #  stay what the two laws give.
+    dcp_term = None
+    if cv["result"] == "ok" and 253.15 in rows:
+        T = 253.15
+        dcp_term = (math.log(mk_ratio(T))
+                    + Hfus * (1.0 - T / Tfus) / (R_GAS * T))
+        if not 0.0135 <= dcp_term <= 0.0145:
+            fail.append(f"the heat-capacity term at {T} K is {dcp_term:.5f} in "
+                        "ln a_w, not the 0.014 the engine, the Theory Guide "
+                        "and the slePair lesson quote")
+        if abs(math.log(rows[T]["K"]) - math.log(mk_ratio(T))) > 1e-9:
+            fail.append(f"ln K at {T} K is {math.log(rows[T]['K']):.9f}; Murphy "
+                        f"& Koop give {math.log(mk_ratio(T)):.9f} -- the "
+                        f"{dcp_term:.4f} heat-capacity term is not carried")
 
     # ---- (d) the purity claim ----------------------------------------------
     pur = d["purity"]
@@ -447,15 +527,33 @@ def main() -> int:
     #  difference worth having is that Choupo says so at the point of use.
     #  An unannounced approximation is indistinguishable from one nobody knew
     #  about.
-    if "heat-capacity term" not in raw or "[solid]" not in raw:
+    #  Since lowT E1 the subject is a crystal STILL on the dHfus law (the
+    #  synthesised `synthCrystal`; no catalogue record but water carries an
+    #  Hfus), and the ice, which now carries the term, must NOT claim to
+    #  omit it.
+    dh = d.get("dHfusCrystal", {"result": "absent from the probe"})
+    if dh["result"] != "ok":
+        fail.append("the dHfus-law crystal did not run: " + dh["result"])
+    else:
+        want = math.exp(-dh["Hfus"] * (1.0 - dh["T"] / dh["Tfus"])
+                        / (R_GAS * dh["T"]))
+        if abs(dh["K"] / want - 1.0) > 1e-9:
+            fail.append(f"a crystal that is not water gives K = {dh['K']:.9f} "
+                        f"at {dh['T']} K; its dHfus law gives {want:.9f} -- the "
+                        "ice law leaked to a crystal it is not about")
+    if "[solid] 'synthCrystal'" not in raw or "heat-capacity term" not in raw:
         fail.append(
-            "the crystal does not announce that dG_fus omits the liquid/solid "
-            "heat-capacity term.  The omission is legitimate and shared with "
-            "an open-source peer, which disables the same term for a data "
-            "reason -- but a "
+            "a crystal on the dHfus law does not announce that dG_fus omits "
+            "the liquid/solid heat-capacity term.  The omission is legitimate "
+            "and shared with an open-source peer, which disables the same "
+            "term for a data reason -- but a "
             "silent approximation is one no student can weigh, and this "
             "project's own doctrine is that a declared approximation must be "
             "visible where it is used.")
+    if "[solid] 'ice'" in raw:
+        fail.append("the ice announces that dG_fus omits the heat-capacity "
+                    "term, but its law (Murphy & Koop eqs. 7/10) carries it -- "
+                    "a false caveat is as wrong as a missing one")
 
     # ---- (g) the SLE flash on a dilute liquor (C173) -------------------
     import shutil
@@ -496,6 +594,13 @@ def main() -> int:
             if abs(k["a_water"] - k["aEq_water"]) > 1.0e-8:
                 fail.append(f"(g) {T} K: a_water {k['a_water']} != aEq "
                             f"{k['aEq_water']}")
+            #  The published closed form is the ICE LAW's, not a second home
+            #  of the old dHfus law (lowT E1 left one in IsothermalFlash).
+            if abs(k["aEq_water"] - mk_ratio(float(T))) > 1.0e-8:
+                fail.append(f"(g) {T} K: the flash publishes aEq_water "
+                            f"{k['aEq_water']}, Murphy & Koop eqs. (7)/(10) "
+                            f"give {mk_ratio(float(T)):.12f} -- the flash "
+                            "computes dG_fus in a home of its own")
             if not (0.0 < k["solidFraction"] < 0.99):
                 fail.append(f"(g) {T} K: solidFraction {k['solidFraction']} "
                             "outside (0, 0.99)")
@@ -520,12 +625,14 @@ def main() -> int:
         "else changed.  f_solid/f_liquid for pure water is "
         f"{kmelt[TCOLD]:.6f} / {kmelt[TMELT]:.6f} / {kmelt[THOT]:.6f} at "
         f"{TCOLD} / {TMELT} / {THOT} K -- it crosses 1 AT the melting point, "
-        "and the 1e-4 residual is EXACTLY the declared approximation "
-        f"(Tfus in the record is the TRIPLE point {Tfus} K, so "
-        f"dG_fus({TMELT}) = {Hfus * (1 - TMELT / Tfus):.2f} J/mol), not slop; "
-        "each of the three K's is recomputed here from the record's own Hfus "
-        "and Tfus, so the two phases are provably reaching Psat by the same "
-        "call.  A non-crystallising component has fugacity exactly 0 (solute "
+        "each K equal to 1e-9 to p_ice/p_liq by Murphy & Koop 2005 eqs. (7) "
+        "p. 1542 and (10) p. 1543, transcribed here and held to their Table "
+        "C1 (p. 1561); the 1e-4 residual at 273.15 K is the law's own (eq. 7 "
+        "is pinned at the triple point), not slop, and the ratio is the ice "
+        "law alone, so the two phases are provably reaching Psat by the same "
+        f"call; the heat-capacity term the dHfus law omits is "
+        f"{dcp_term:.4f} in ln a_w at 253.15 K and the engine carries it.  "
+        "A non-crystallising component has fugacity exactly 0 (solute "
         f"inclusion is not modelled, and the zero is a claim).  K_f = "
         f"{d['Kf_water']['K_f']:.6f} is now DERIVED from water's own "
         f"triplePoint/MW/Hfus against its declared anchor {Kf_anchor} "
@@ -534,9 +641,10 @@ def main() -> int:
         "a record with a K_f and no Hfus, one with an Hfus and no K_f, and "
         "ethanol (neither) all come back UNDERIVED and untouched.  Five "
         "refusals fire by name, each carrying a remedy, the sub-freezing "
-        "Psat extrapolation is announced, and the crystal states that its "
-        "dG_fus omits the liquid/solid heat-capacity term (quoting |T - Tfus|; "
-        "an open-source peer disables the same term for a data reason).  The "
+        "Psat extrapolation is announced, a crystal still on the dHfus law "
+        "(synthesised; water is the only record with an Hfus) follows that "
+        "law to 1e-9 and states that it omits the liquid/solid heat-capacity "
+        "term, and the ice, which carries it, does not.  The "
         "phase's case "
         "consumers are fpd01_nacl_freezing (the freezingPoint op, 2026-08-08) "
         "and the flash's SLE branch since S4b (flash21, whose identity is "
@@ -544,7 +652,9 @@ def main() -> int:
         "belongs to the "
         "activity model and is not gated; a 1 mol% ethanol liquor at 270.15, "
         "268.15 and 258.15 K freezes to the closed-form a_water through the "
-        "SLE flash, its Newton step held inside the liquid's inventory and "
+        "SLE flash, the published aEq_water being Murphy & Koop's (one home, "
+        "SolidPhase::fusionGibbs), its Newton step held inside the liquid's "
+        "inventory and "
         "the limit announced, while flash21 as shipped never binds it; "
         + ("; ".join(notes) if notes else "no further caveats") + ".")
     return 0
