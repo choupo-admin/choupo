@@ -320,7 +320,8 @@ struct ThermalSection
     // The 3 nw + 3 rows of cell k into F[k*B ...]; optional diagnostics.
     void cellRows(const std::vector<double>& x, int k, double* F,
                   std::vector<double>* xIout = nullptr, std::vector<double>* hbOut = nullptr,
-                  double* eVout = nullptr, double* qAbsOut = nullptr) const
+                  double* eVout = nullptr, double* qAbsOut = nullptr,
+                  std::vector<double>* srcOut = nullptr) const
     {
         const double* gu = gasFace(x, k);
         const double* gl = &x[iG(k, 0)];
@@ -344,6 +345,14 @@ struct ThermalSection
             const double W = x[iW(k, q)];
             F[iG(0, q)] = gl[q] - gu[q] - W;
             F[iL(0, q)] = ll[q] - lu[q] + W;
+        }
+        //  THE REACTION SOURCE (R1b): cell k's box means only; no energy term (elements datum)
+        if (in.source)
+        {
+            std::vector<double> S(nw, 0.0);
+            in.source(k, 0.5*(TLu + TLl), xb, S);
+            for (int q = 0; q < nw; ++q) F[iL(0, q)] -= S[q];
+            if (srcOut) *srcOut = S;
         }
         if (in.highFlux)
         {
@@ -565,7 +574,12 @@ SectionResult solveSectionThermal(const SectionInput& in)
             res.message = "packed section: singular Jacobian block (thermal)";
             return res;
         }
-        // fraction to the boundary on every flow; a temperature moves at most 25 K a step
+        // fraction to the boundary on every flow; a temperature moves at most 25 K a step.
+        //  A flow at the round-off of the flow balances (below 1e-15 of the total flow) that
+        //  the step would make negative steps to zero instead of limiting the step (R1b,
+        //  measured on a species absent from both inlets: its flows are 1e-20 noise around
+        //  zero, the solve's noise step -1e-18 drove alpha to 1e-14 and the Newton stalled).
+        const double flowFloor = 1.0e-15*S.flowScale;
         double alpha = 1.0;
         for (int k = 0; k < M; ++k)
         {
@@ -573,7 +587,9 @@ SectionResult solveSectionThermal(const SectionInput& in)
             {
                 for (int idx : {S.iG(k, q), S.iL(k, q)})
                 {
-                    if (x[idx] + dx[idx] < 0.0) alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
+                    if (x[idx] + dx[idx] >= 0.0) continue;
+                    if (x[idx] <= flowFloor) { dx[idx] = -std::max(x[idx], 0.0); continue; }
+                    alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
                 }
             }
             for (int idx : {S.iTG(k), S.iTL(k), S.iTI(k)})
@@ -596,7 +612,13 @@ SectionResult solveSectionThermal(const SectionInput& in)
     for (int k = 0; k < M; ++k)
     {
         double eV = 0.0, qA = 0.0;
-        S.cellRows(x, k, Fk.data(), &xI, &hb, &eV, &qA);
+        std::vector<double> Sk;
+        S.cellRows(x, k, Fk.data(), &xI, &hb, &eV, &qA, &Sk);
+        if (in.source)
+        {
+            if (res.source.empty()) res.source.assign(static_cast<std::size_t>(M)*nw, 0.0);
+            for (int q = 0; q < nw; ++q) res.source[static_cast<std::size_t>(k)*nw + q] = Sk[q];
+        }
         S.compose(S.gasFace(x, k), in.gasInert, yu); S.compose(&x[S.iG(k, 0)], in.gasInert, yl);
         S.compose(S.liqFace(x, k), in.liquidInert, xu); S.compose(&x[S.iL(k, 0)], in.liquidInert, xl);
         for (int s = 0; s < n; ++s)
@@ -642,6 +664,12 @@ SectionResult solveSection(const SectionInput& in)
 {
     SectionResult res;
     if (in.thermal) return solveSectionThermal(in);
+    if (in.source)
+    {
+        res.message = "packed section: a reaction source is solved by the thermal block only"
+                      " (the isothermal kernel confines the solvent the reaction may consume)";
+        return res;
+    }
     const int M = in.nCells, n = in.nSpecies;
     if (M < 1 || n < 1 || int(in.gasInlet.size()) != n || int(in.liquidInlet.size()) != n
         || int(in.area.size()) != M*n || int(in.ky.size()) != M*n || int(in.kx.size()) != M*n

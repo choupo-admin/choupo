@@ -52,6 +52,7 @@ Class
 #include "thermo/henrysLaw/HenrysLawRegistry.H"
 
 #include <algorithm>
+#include "unitOperations/flash/StreamEquilibrium.H"
 #include <chrono>
 #include <cmath>
 #include <functional>
@@ -61,6 +62,10 @@ Class
 #include <sstream>
 #include <stdexcept>
 #include <map>
+
+#include "unitOperations/distillation/ColumnSpec.H"
+#include "unitOperations/distillation/ColumnReactionRate.H"
+#include "thermo/ElementComposition.H"
 
 namespace Choupo {
 
@@ -83,6 +88,9 @@ struct Bed
     std::vector<scalar> TG, TL, TI, GW, LW, WW, soluteHeat, hBarL;
     std::vector<scalar> phiMass, phiHeat;   // high-flux film, adiabatic (E4b)
     std::vector<scalar> filmFactor;         // high-flux film, isothermal: the frozen F [k*ns + s]
+    // the reaction (R1b): S[k*(ns+1) + q] produced in cell k (q = solutes, solvent), kmol/s;
+    // the extent per cell, the bulk liquid volume and its film share (locus bulk)
+    std::vector<scalar> S, xi, vBulk, filmShare;
     int passes = 0;
     bool capHit = false;                 // the outer iteration ran to its cap without meeting its test
     scalar outerResidual = 0.0;          // last pass: max|W - W_prev| / sum|W|
@@ -173,10 +181,15 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     const bool reactive = (ifKind == packed::InterfaceKind::ReactiveFilm);
     const bool spec = (ifKind == packed::InterfaceKind::SpeciatedBulk) || reactive;
     const std::string ifWord = reactive ? "reactiveFilm" : "speciatedBulk";
-    if (!spec && (oper->found("reaction") || thermo.hasReactiveEquilibrium()))
-        throw std::runtime_error(who + "a reaction in the bed is not in this model (the"
-            " package resolves reactive equilibrium or the case declares `reaction`);"
-            " the isothermal physical absorber transfers molecular solutes only.");
+    if (!spec && thermo.hasReactiveEquilibrium())
+        throw std::runtime_error(who + "the package resolves reactive equilibrium, which the"
+            " molecular interface does not read; declare `interface speciatedBulk;` or"
+            " `interface reactiveFilm;`, or a `reaction { locus ..; }` record in the unit.");
+    //  THE REACTION IN THE BED (C715 R1b, design 7b): one record, one locus, its source in the
+    //  liquid row of every cell (bulk: per bulk liquid volume; catalyst: per catalyst mass).
+    const bool hasRx = !spec && oper->found("reaction");
+    columnInternal::ColumnReaction rx;
+    if (hasRx) rx = columnInternal::readPackedReaction(oper, thermo, who.substr(0, who.size() - 2));
     if (reactive && !oper->found("kinetics"))
         throw std::runtime_error(who + "`interface reactiveFilm;` needs `kinetics { model"
             " PohoreckiMoniuk1988; A ..; B ..; b { <ion> ..; } }` (CO2aq + OH- -> HCO3-, declared in the"
@@ -216,7 +229,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     else
     for (std::size_t i = 0; i < n; ++i)
         if (thermo.comp(i).role() == "solute" && HenrysLawRegistry::has(thermo.comp(i).name(), solv)
-            && (y_in[i] > 0.0 || x_in[i] > 0.0))
+            && (y_in[i] > 0.0 || x_in[i] > 0.0 || (hasRx && rx.nu[i] != 0.0)))   // R1b: a product transfers too
             sol.push_back(i);
     if (sol.empty())
         throw std::runtime_error(who + "no transferring solute: a role-solute component with a"
@@ -333,6 +346,49 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 " Eucken; } } liquid { thermalConductivity { model SatoRiedel; } } }`.");
     }
 
+    if (hasRx)
+    {
+        if (!adiabatic)
+            throw std::runtime_error(who + "a `reaction` in the bed is solved with `energy adiabatic;`"
+                " in this slice (R1b): the isothermal kernel confines the solvent, which a reaction may"
+                " consume, and an isothermal bed would hide the heat the reaction releases.");
+        if (!rx.kinetic)
+            throw std::runtime_error(who + "a packed-bed reaction is a RATE law (`kinetics { .. }`);"
+                " an equilibrium-only record has no extent per cell (the equilibrium limit is a"
+                " large rate constant, checked by ln(Q/Ka) -> 0).");
+        if (rx.locus == columnInternal::ReactionLocus::film)
+            throw std::runtime_error(who + "`locus film;` acts inside the liquid film, which the"
+                " molecular interface does not resolve (its source in the bulk row is 0); the"
+                " electrolyte reactive film is `interface reactiveFilm;`, with its chemistry from the"
+                " package.  A film-locus record here would change nothing and is refused.");
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (rx.nu[i] == 0.0) continue;
+            const bool tracked = (i == iSolv)
+                || std::find(sol.begin(), sol.end(), i) != sol.end();
+            if (!tracked)
+                throw std::runtime_error(who + "the reaction moves " + thermo.comp(i).name()
+                    + ", which is neither a transferring solute nor the solvent: the bed confines it"
+                    " at a fixed flow.  Declare it in the package as a Henry solute present in an"
+                    " inlet, or it cannot react here.");
+        }
+        //  the stoichiometry conserves every element (the per-cell closure below rests on it)
+        std::map<std::string, scalar> bal;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (rx.nu[i] == 0.0) continue;
+            const ElementComposition ec = parseElementalFormula(thermo.comp(i).formula());
+            if (!ec.available)
+                throw std::runtime_error(who + "the reaction's species " + thermo.comp(i).name()
+                    + " has no parseable formula (" + ec.reason + "): its element balance cannot be held.");
+            for (const auto& [e, a] : ec.atoms) bal[e] += rx.nu[i] * a;
+        }
+        for (const auto& [e, b] : bal)
+            if (std::fabs(b) > 1.0e-12)
+                throw std::runtime_error(who + "the reaction's stoichiometry does not conserve " + e
+                    + " (sum nu a = " + std::to_string(b) + ").");
+    }
+
     const scalar T0 = 0.5 * (T_gas + T_liq);
 
     std::vector<scalar> MW(n);
@@ -445,6 +501,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         std::vector<scalar> drift;
         std::vector<scalar> lastW;
         std::vector<scalar> TGm(M, T_gas), TLm(M, T_liq);   // cell-mean temperatures (adiabatic)
+        if (hasRx) { bed.vBulk.assign(M, 0.0); bed.filmShare.assign(M, 0.0); }
         const int maxPass = 40;
         cellState.assign(M, packed::SpeciatedFilmState());
         if (reactive) { rcell.assign(M, packed::ReactiveCell()); rArea.assign(N, 0.0); }
@@ -523,6 +580,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 const scalar cG = rhoG / MV, cL = rhoL / ML;
                 scalar ae0 = 0, hL0 = 0, dP0 = 0, ff0 = 0;
                 scalar kG0 = 0, kL0 = 0, DG0 = 0, DL0 = 0;   // the key solute's films (heat analogy)
+                scalar deltaL = 0.0;                         // the liquid film thickness D/k_L, the widest solute's
                 for (int s = 0; s < ns; ++s)
                 {
                     const std::size_t i = sol[s];
@@ -616,6 +674,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                             " evaluations: the correlation leaks a diffusivity into the"
                             " hydraulics.");
                     const std::size_t idx = static_cast<std::size_t>(k) * ns + s;
+                    deltaL = std::max(deltaL, st.DL / r.kL);
                     bed.ae[idx] = r.ae; bed.kG[idx] = r.kG; bed.kL[idx] = r.kL;
                     bed.ky[idx] = cG * r.kG; bed.kx[idx] = cL * r.kL; bed.m[idx] = K[i];
                     if (reactive)
@@ -707,6 +766,21 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     gamV[k] = fh.hG * ae0 * A_T * dz / 1000.0;     // W/K -> kW/K
                     gamL[k] = fh.hL * ae0 * A_T * dz / 1000.0;
                 }
+                if (hasRx)
+                {
+                    //  THE BULK LIQUID (design 7b.3): the holdup less the film, h_L A_T dz - a_e A_T dz D/k_L
+                    const scalar vCell = hL0 * A_T * dz, vFilm = ae0 * A_T * dz * deltaL;
+                    bed.vBulk[k] = vCell - vFilm;
+                    bed.filmShare[k] = (vCell > 0.0) ? vFilm / vCell : 1.0;
+                    if (rx.locus == columnInternal::ReactionLocus::bulk && !(bed.vBulk[k] > 0.0))
+                    {
+                        std::ostringstream o;
+                        o << who << "the bulk liquid of cell " << k + 1 << " of " << M << " is not positive: holdup "
+                          << hL0 * A_T * dz << " m3 less the film a_e A_T dz D/k_L = " << vFilm << " m3 (film share "
+                          << bed.filmShare[k] << ").  The film holds the whole liquid: a bulk reaction has no bulk.";
+                        throw std::runtime_error(o.str());
+                    }
+                }
                 newdP[k] = dP0;
                 bed.flood[k] = ff0; bed.hold[k] = hL0;
                 maxFlood = std::max(maxFlood, ff0);
@@ -762,6 +836,22 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     const sVector xp = pkgOf(x, liqShape);
                     return thermo.Kvec(T, Pbar, xp, xp)[i < ns ? sol[i] : iSolv];
                 };
+                if (hasRx)
+                {
+                    //  THE SOURCE (design 7b.2): S = nu r V_L,b (bulk) or nu r m_cat dz/Z (catalyst),
+                    //  at the cell's box-mean liquid; the activity model is ideal here (the energy
+                    //  keyword requires it), so a_i = x_i.  No energy term: the elements datum holds it.
+                    const sVector ones(n, 1.0);
+                    in.source = [&, ones, M](int k, double T, const std::vector<double>& xb, std::vector<double>& Sk)
+                    {
+                        const sVector xp = pkgOf(xb, liqShape);
+                        const scalar r = columnReaction::rate(rx, thermo, xp, T, P_gas, ones);
+                        const scalar xi = r * ((rx.locus == columnInternal::ReactionLocus::bulk)
+                                               ? bed.vBulk[k] : rx.bedCatalystMass / M);
+                        for (int q = 0; q < ns; ++q) Sk[q] = rx.nu[sol[q]] * xi;
+                        Sk[ns] = rx.nu[iSolv] * xi;
+                    };
+                }
             }
             if (highFluxFilm && !adiabatic) bed.filmFactor = hfF;
             sr = packed::solveSection(in);
@@ -786,6 +876,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 bed.GW = sr.GW; bed.LW = sr.LW; bed.WW = sr.WW;
                 bed.hBarL = sr.hBarLiq;
                 bed.phiMass = sr.phiMass; bed.phiHeat = sr.phiHeat;
+                bed.S = sr.source;
                 bed.soluteHeat.assign(static_cast<std::size_t>(M) * ns, 0.0);
                 for (int k = 0; k < M; ++k)
                     for (int s = 0; s < ns; ++s)
@@ -866,6 +957,23 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         throw std::runtime_error(o.str());
     }
 
+    //  THE EXTENT PER CELL (R1b), read back from the kernel's own source S = nu xi
+    std::size_t iRef = 0;
+    scalar xiTot = 0.0;
+    std::vector<scalar> xiCell;
+    if (hasRx)
+    {
+        for (std::size_t i = 0; i < n; ++i) if (std::fabs(rx.nu[i]) > std::fabs(rx.nu[iRef])) iRef = i;
+        const int qRef = (iRef == iSolv) ? ns
+            : static_cast<int>(std::find(sol.begin(), sol.end(), iRef) - sol.begin());
+        xiCell.assign(M, 0.0);
+        for (int k = 0; k < M; ++k)
+        {
+            xiCell[k] = bed.S.empty() ? 0.0 : bed.S[static_cast<std::size_t>(k) * (ns + 1) + qRef] / rx.nu[iRef];
+            xiTot += xiCell[k];
+        }
+    }
+
     // ---- the faces, the outlets: ONE value each ---------------------------
     //  The component flows of the gas leaving cell k (upward) and of the liquid
     //  leaving it (downward), summed in the package's component order: the
@@ -888,8 +996,23 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         if (x_out[i] > kLiquidDiluteLimit) refuseLiquid(x_out[i], i, "liquid outlet");
 
     produced_.clear();
+    //  THE OUTLETS ARE THE BED'S PHASES, DECLARED (C738).  The kernel carries
+    //  a bulk gas and a bulk liquid joined by a transfer law, not an
+    //  equilibrium: the gas leaving the top has been humidified by a liquid
+    //  that can be warmer than it, so it can leave AT or just past its own
+    //  dew point.  Unpinned, the energy report re-flashed packedAbsorber07's
+    //  gas outlet (323.57 K, y_water 0.0972, methyl acetate 0.0203) to
+    //  V/F = 0.999894 and priced the 1.2e-6 kmol/s of mist it found:
+    //  -0.0521 kW against a bed whose own four streams close to 1e-10 kW --
+    //  one stream, two enthalpies.  The bed's statement is a vapour and a
+    //  liquid; a declaration is never re-solved (as the evaporator's and the
+    //  partial condenser's).  What the package's equilibrium would condense
+    //  is ANNOUNCED below (gasOut_mistFraction, gasOut_mistHeat_kW), not
+    //  priced as a second state of the same stream.
     ProcessStream go; go.name = "gasOut"; go.F = V_out; go.T = adiabatic ? bed.TG[0] : T0; go.P = Ptop; go.z = y_out; go.vf = 1.0;
+    go.phasePinned = true;
     ProcessStream lo; lo.name = "liquidOut"; lo.F = L_out; lo.T = adiabatic ? bed.TL[M - 1] : T0; lo.P = P_gas; lo.z = x_out; lo.vf = 0.0;
+    lo.phasePinned = true;
     produced_.push_back(go); produced_.push_back(lo);
 
     // ---- profile (faces: gas leaving cell k up, liquid leaving cell k down) -
@@ -936,7 +1059,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         std::vector<scalar> qs(M, 0.0);
         for (int k = 0; k < M; ++k)
             for (int s = 0; s < ns; ++s) qs[k] += bed.soluteHeat[static_cast<std::size_t>(k) * ns + s];
-        prof.columns["heatOfAbsorption_kW"] = qs;   // solutes only; the solvent's latent heat is in W_solvent
+        prof.columns["heatOfAbsorption_kW"] = qs;
+        if (hasRx)
+        {
+            prof.columns["reactionExtent_kmol_s"] = xiCell;
+            prof.columns["bulkLiquid_m3"] = bed.vBulk;
+            prof.columns["filmShare"] = bed.filmShare;
+        }   // solutes only; the solvent's latent heat is in W_solvent
     }
     //  THE REACTIVE FILM, per cell (C715 E1b): the film's numbers, the bookkeeping W = -A J0 and
     //  the APPARENT element closure of every cell's flows (design 7.3.6).
@@ -1042,13 +1171,72 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     scalar worst = 0.0;
     for (std::size_t i = 0; i < n; ++i)
     {
-        const scalar in = V_in * y_in[i] + L_in * x_in[i];
+        const scalar in = V_in * y_in[i] + L_in * x_in[i] + (hasRx ? rx.nu[i] * xiTot : 0.0);
         const scalar out = gasOut[i] + liqOut[i];
         const scalar c = (in > 0.0) ? std::fabs(in - out) / in : std::fabs(out);
         kpis_["closure_" + thermo.comp(i).name()] = c;
         worst = std::max(worst, c);
     }
     kpis_["closure_max"] = worst;
+    if (hasRx)
+    {
+        //  THE REACTION'S BOOKS (design 7b.5): the extent, the catalyst the cells hold (sums to the
+        //  declared mass), the bulk volume and its film share, and the ELEMENT closure of every cell
+        //  (gas and liquid in, less out, in atoms) and of the bed's boundary, relative to the atom flow.
+        kpis_["reactionExtent_kmol_s"] = xiTot;
+        if (rx.locus == columnInternal::ReactionLocus::catalyst)
+        {
+            scalar mSum = 0.0;
+            for (int k = 0; k < M; ++k) mSum += rx.bedCatalystMass / M;
+            kpis_["catalystMass_kg"] = rx.bedCatalystMass;
+            kpis_["catalystMass_cellSum_rel"] = std::fabs(mSum - rx.bedCatalystMass) / rx.bedCatalystMass;
+        }
+        scalar vb = 0.0, fsMax = 0.0;
+        for (int k = 0; k < M; ++k) { vb += bed.vBulk[k]; fsMax = std::max(fsMax, bed.filmShare[k]); }
+        kpis_["bulkLiquid_m3"] = vb;
+        kpis_["filmShare_max"] = fsMax;
+        std::vector<std::map<std::string, scalar>> atoms(n);
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            const ElementComposition ec = parseElementalFormula(thermo.comp(i).formula());
+            if (ec.available) atoms[i] = ec.atoms;
+        }
+        auto atomsOf = [&](const sVector& f)
+        {
+            std::map<std::string, scalar> a;
+            for (std::size_t i = 0; i < n; ++i) for (const auto& [e, c] : atoms[i]) a[e] += f[i] * c;
+            return a;
+        };
+        const sVector gBottom = [&]{ sVector g(n); for (std::size_t i = 0; i < n; ++i) g[i] = V_in * y_in[i]; return g; }();
+        const sVector lTop = [&]{ sVector l(n); for (std::size_t i = 0; i < n; ++i) l[i] = L_in * x_in[i]; return l; }();
+        scalar cellMax = 0.0;
+        for (int k = 0; k < M; ++k)
+        {
+            const sVector gi = (k + 1 < M) ? gasFlows(k + 1) : gBottom, li = (k > 0) ? liqFlows(k - 1) : lTop;
+            auto ai = atomsOf(gi), aL = atomsOf(li), ao = atomsOf(gasFlows(k)), aLo = atomsOf(liqFlows(k));
+            for (const auto& [e, v] : aL) ai[e] += 0.0 * v;   // the union of the elements
+            for (auto& [e, v] : ai)
+            {
+                const scalar inE = v + aL[e], outE = ao[e] + aLo[e];
+                if (inE > 0.0) cellMax = std::max(cellMax, std::fabs(inE - outE) / inE);
+            }
+        }
+        scalar bndMax = 0.0;
+        {
+            auto ai = atomsOf(gBottom), aL = atomsOf(lTop), ao = atomsOf(gasOut), aLo = atomsOf(liqOut);
+            for (const auto& [e, v] : aL) ai[e] += 0.0 * v;   // the union of the elements
+            for (auto& [e, v] : ai)
+            {
+                const scalar inE = v + aL[e], outE = ao[e] + aLo[e];
+                if (inE > 0.0) bndMax = std::max(bndMax, std::fabs(inE - outE) / inE);
+            }
+        }
+        kpis_["elementClosure_cellMax"] = cellMax;
+        kpis_["elementClosure_boundary"] = bndMax;
+        if (cellMax > 1.0e-9 || bndMax > 1.0e-9)
+            throw std::runtime_error(who + "the element closure of the reacting bed fails: cell "
+                + std::to_string(cellMax) + ", boundary " + std::to_string(bndMax) + " (tolerance 1e-9).");
+    }
     if (reactive)
     {
         scalar haMin = 1e300, haMax = 0.0, daMin = 1e300, eMin = 1e300, eMax = 0.0, imax = 0.0, cS = 0.0, cH = 0.0;
@@ -1187,6 +1375,21 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                                                       : std::fabs(Hout - Hin);
         }
         else kpis_["Q_kW"] = (Hout - Hin);     // kmol/s x J/mol = kW
+        //  The mist the package's equilibrium would form in the gas outlet (C738;
+        //  announced, not priced: the outlet's phase is the bed's declaration).
+        kpis_["gasOut_mistFraction"] = 0.0;
+        kpis_["gasOut_mistHeat_kW"] = 0.0;
+        try
+        {
+            if (auto sp = flashState::twoPhaseSplit(TgOut, Ptop, y_out, false, 1.0, thermo,
+                                                    who + "gas outlet", "energyBalance"))
+            {
+                kpis_["gasOut_mistFraction"] = 1.0 - sp->V_over_F;
+                kpis_["gasOut_mistHeat_kW"] = V_out * (flashState::hOfState(*sp, TgOut, Ptop, y_out, thermo)
+                                                      - thermo.H_stream_formation(TgOut, Ptop, 1.0, y_out));
+            }
+        }
+        catch (const std::exception&) {}
         scalar Qh = 0.0;
         for (int s = 0; s < ns; ++s)
             Qh -= kpis_["absorbed_" + thermo.comp(sol[s]).name() + "_kmol_s"]
@@ -1322,6 +1525,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             std::cout << "  Energy closure of the four end streams (elements datum): gap " << std::scientific
                       << std::setprecision(2) << kpis_["energyGap_kW"] << " kW, relative "
                       << kpis_["energyClosure_rel"] << "\n";
+            if (kpis_["gasOut_mistFraction"] > 0.0)
+                std::cout << "  NOTE: the gas leaves at or past its dew point: the package's equilibrium at its"
+                          << " T, P and y would condense a mist of " << std::scientific << std::setprecision(2)
+                          << kpis_["gasOut_mistFraction"] << " of it (" << kpis_["gasOut_mistHeat_kW"]
+                          << " kW at constant T).  The bed's gas is a rate-based bulk phase, published as the"
+                          << " vapour it computed (phase declared); no mist is modelled.\n" << std::defaultfloat;
         }
         if (reactive)
         {
@@ -1390,9 +1599,28 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                       << "  Cost: " << ifc->speciations() << " speciations (1 per cell per outer pass, the Newton runs on the"
                       << " frozen secant), bed solves (M/2 and M) " << std::fixed << std::setprecision(2) << wallSeconds << " s wall.\n";
         }
+        if (hasRx)
+        {
+            std::cout << "  REACTION (locus " << (rx.locus == columnInternal::ReactionLocus::bulk ? "bulk" : "catalyst")
+                      << "): L_k - L_k-1 + W_k - nu xi_k = 0,  xi_k = r(xbar_k, Tbar_L,k) "
+                      << (rx.locus == columnInternal::ReactionLocus::bulk ? "V_L,b,k" : "m_cat dz/Z") << ".\n"
+                      << "  Extent " << std::scientific << std::setprecision(5) << xiTot << " kmol/s over the bed";
+            if (rx.locus == columnInternal::ReactionLocus::catalyst)
+                std::cout << "; catalyst " << std::fixed << std::setprecision(3) << rx.bedCatalystMass << " kg (" << M
+                          << " cells, sum to " << std::scientific << std::setprecision(1) << kpis_["catalystMass_cellSum_rel"] << ")";
+            std::cout << ".\n  Bulk liquid " << std::scientific << std::setprecision(4) << kpis_["bulkLiquid_m3"]
+                      << " m3 (holdup less the film a_e dz D/k_L); film share at most " << std::fixed << std::setprecision(4)
+                      << kpis_["filmShare_max"] << (rx.locus == columnInternal::ReactionLocus::bulk ? "" : " (printed; the catalyst law does not read it)") << ".\n"
+                      << "  Energy on the elements datum (formation enthalpies): the heat of reaction is IN the liquid's h, no -dH_r r term.\n"
+                      << "  Element closure: per cell " << std::scientific << std::setprecision(1) << kpis_["elementClosure_cellMax"]
+                      << ", boundary " << kpis_["elementClosure_boundary"] << ".\n";
+        }
         std::cout << "  Assumptions: plug flow both phases, " << (adiabatic ? "carrier does not transfer (the solvent evaporates and condenses, gas film only),"
                                                                           : "solvent and carrier do not transfer,")
-                  << " ideal-gas vapour, " << (reactive ? "reaction in the liquid film only (bulk at equilibrium)," : "no reaction,") << "\n               liquid density, viscosity, surface tension and molar mass are the solvent's (dilute),\n               liquid solute < 0.10 mole"
+                  << " ideal-gas vapour, " << (reactive ? "reaction in the liquid film only (bulk at equilibrium),"
+                                                : (hasRx ? (rx.locus == columnInternal::ReactionLocus::bulk ? "reaction in the bulk liquid (holdup less film),"
+                                                                                                         : "reaction on the catalyst (mass spread evenly over the cells),")
+                                                         : "no reaction,")) << "\n               liquid density, viscosity, surface tension and molar mass are the solvent's (dilute),\n               liquid solute < 0.10 mole"
                   << " fraction, " << (highFluxFilm ? (adiabatic ? "HIGH-FLUX gas film (N_i = y_I N_t + ky Xi (y_I - y), Xi = Phi/(e^Phi - 1), carrier stagnant)"
                                                                      " and Ackermann's h_G" : "HIGH-FLUX gas film, the stagnant-carrier factor ln(yc_b/yc_I)-based frozen per pass")
                                       : "gas drift 1/(1-y) frozen per pass") << ", K from the package's Henry surface.\n";

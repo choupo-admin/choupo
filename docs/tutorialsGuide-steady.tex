@@ -851,6 +851,53 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber07\_catalytic}{tutorials/steady/absorption/packedAbsorber07\_catalytic}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hydrolyser) at (0.0,-0.0) {\textbf{hydrolyser}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(hydrolyser.west)+(-1.05,-0.17)$) -- ($(hydrolyser.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(hydrolyser.west)+(-1.05,0.17)$) -- ($(hydrolyser.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(hydrolyser.east)+(0,-0.17)$) -- ($(hydrolyser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(hydrolyser.east)+(0,0.17)$) -- ($(hydrolyser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)}
+\begin{tutnarrative}
+a CATALYTIC packed bed (C715 R1b): methyl acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid ion-exchange resin held in the bed,
+
+methanol + aceticAcid $\rightleftharpoons$ methylAcetate + water (written as the esterification; here it runs backwards, water in large excess).
+
+THE LAW is Poepken, Goetze \& Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+r = k1 x\_HOAc x\_MeOH - k\_-1 x\_MeOAc x\_H2O [mol/(g s) = kmol/(kg s)] k1 = 1.648e4 exp(-47980/(R T)), k\_-1 = 1.161e5 exp(-58600/(R T))
+
+The paper's own mean relative error for this form is 14.6 \% (their better adsorption-based law needs activities this Henry package does not price); measured 303-333 K. The ideal-liquid form is the one the package's ideal activity model (required by `energy adiabatic;`) can honestly feed.
+
+THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the packing without changing them -- a statement, not a model). WHAT THE BED DOES: the source nu r m\_cat dz/Z enters the liquid row of every cell; no extent unknown, no heat-of-reaction term (the energy rows price on the elements datum, which already holds it). Theory Guide sec:packedAbsorberReaction. Nothing here was read off, or fitted to, any simulator's result.
+
+\end{tutnarrative}
+\tutreadme{A 0.6 m, 4 m bed of 50 mm metal Pall rings, adiabatic, carrying 150 kg of dry Amberlyst 15 (an illustrative loading). Gas: 1 kmol/h methyl acetate, 36 kmol/h N2, 3.5 kmol/h water at 323.15 K, 1.3 bar; liquid: 120 kmol/h water at 323.15 K. The reaction methylAcetate + water $\to$ methanol + aceticAcid acts on the resin (reaction \{ locus catalyst; \}), with the Poepken, Goetze and Gmehling (2000) Table 11 pseudohomogeneous law, ideal liquid, 303-333 K.}
+\tutreadme{- Methyl acetate recovered from the gas: 17.0 \%; absorbed 0.170 kmol/h, of which 0.0213 kmol/h is hydrolysed (reaction extent -5.905e-6 kmol/s, i.e. 12.5 \% of the absorbed ester) and 0.149 kmol/h leaves dissolved (x = 1.24e-3). - Products in the liquid out: methanol x = 1.72e-4, acetic acid x = 1.77e-4 (nearly equal: they form 1:1, methanol also strips a little into the gas). - The 150 kg of catalyst sum over the 40 cells to the declared mass (relative difference 0). - Bulk liquid 2.04e-2 m3 (holdup less the film); film share at most 4.6 \%, printed, not read by the catalyst law. - Temperatures: liquid in 323.15 K, out 321.71 K, maximum 323.73 K at 0.6 m; inside the 303-333 K validity of the law. - Element closures: per cell 1.9e-15, boundary 3.9e-16; the unit's four-stream energy closure 1.2e-10 kW. - Global first-law residual 0.052 kW on 9824 kW of feed enthalpy. It is not the reaction (the same residual appears with the catalyst mass at 1e-6 kg) and not the unit's own closure; it appears only when methyl acetate is absorbed (zero with the ester removed from the gas) and is the difference between the stream-level and the packed section's pricing of the dissolved ester, about 1.1 kJ/mol of absorbed ester. It is inside the 1 kW band of check\_energy\_closure.}
+\tutreadme{The reaction is a source in the liquid row of each cell, nu r m\_cat dz/Z, with no extent unknown and no heat-of-reaction term: the energy rows price on the elements datum, which already holds it (Theory Guide sec:packedAbsorberReaction). Diffusivities: methanol and acetic acid measured (Poling, Prausnitz and O'Connell, 5th ed., Table 11-5); methyl acetate an announced Wilke-Chang estimate, 9.7e-10 m2/s. Not a validation: the loading is invented and the law scatters 14.6 \%.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01125}
+\goldrow{stream}{gasIn}{T}{323.15}
+\goldrow{stream}{gasOut}{F}{0.0113316482054}
+\goldrow{stream}{gasOut}{T}{323.566954334}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{323.15}
+\goldrow{stream}{liquidOut}{F}{0.0332516851279}
+\goldrow{stream}{liquidOut}{T}{321.71331806}
+\goldrow{kpi}{hydrolyser}{F\_gasOut}{0.0113316482054}
+\goldrow{kpi}{hydrolyser}{F\_liquidOut}{0.0332516851279}
+\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.538850582478}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.441933737607}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.44180048509}
+\goldrow{kpi}{hydrolyser}{L\_in}{0.0333333333333}
+\goldmore{74}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -945,6 +992,66 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{The scrubber of packedAbsorber05\_CO2\_NaOH\_reactive (0.3 m, 3 m of 25 mm metal Pall rings, interface reactiveFilm;) fed with a liquor of 1e-4 mol/kg NaOH and a gas of 0.01 mol \% CO2 in N2. The pseudo-first-order constant k' = k\_f c\_OH is then about 1 s\textasciicircum{}-1: the reaction does not complete inside the film (Ha = sqrt(k' D)/k\_L about 0.15) and the liquid holdup cannot keep the bulk at equilibrium either (Da\_b = k' h\_L/(k\_L a\_e) about 2).}
 \tutreadme{The run exits 2 and prints, at the first cell, "interface reactiveFilm; refused at cell 1 of 20" with "Ha = 0.1549 < 3 AND Da\_b = k' h\_L / (k\_L a\_e) = 2.112 < 10". No number is produced.}
 \tutreadme{The column's bulk is at FULL chemical equilibrium and only the film holds CO2aq + OH- $\to$ HCO3- kinetic (Theory Guide sec:reactiveFilmColumn). In the slow regime unreacted CO2aq would accumulate in the holdup, which this unit does not represent, so the hypothesis is checked in EVERY cell and refused with both numbers. The bound 10 on Da\_b is a declared modelling bound, printed with its reason.}
+
+\clearpage
+\tutentry{packedAbsorber96\_refusal\_two\_loci}{tutorials/steady/absorption/packedAbsorber96\_refusal\_two\_loci}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hydrolyser) at (0.0,-0.0) {\textbf{hydrolyser}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(hydrolyser.west)+(-1.05,-0.17)$) -- ($(hydrolyser.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(hydrolyser.west)+(-1.05,0.17)$) -- ($(hydrolyser.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(hydrolyser.east)+(0,-0.17)$) -- ($(hydrolyser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(hydrolyser.east)+(0,0.17)$) -- ($(hydrolyser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)}
+\begin{tutnarrative}
+a CATALYTIC packed bed (C715 R1b): methyl acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid ion-exchange resin held in the bed,
+
+methanol + aceticAcid $\rightleftharpoons$ methylAcetate + water (written as the esterification; here it runs backwards, water in large excess).
+
+THE LAW is Poepken, Goetze \& Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+r = k1 x\_HOAc x\_MeOH - k\_-1 x\_MeOAc x\_H2O [mol/(g s) = kmol/(kg s)] k1 = 1.648e4 exp(-47980/(R T)), k\_-1 = 1.161e5 exp(-58600/(R T))
+
+The paper's own mean relative error for this form is 14.6 \% (their better adsorption-based law needs activities this Henry package does not price); measured 303-333 K. The ideal-liquid form is the one the package's ideal activity model (required by `energy adiabatic;`) can honestly feed.
+
+THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the packing without changing them -- a statement, not a model). WHAT THE BED DOES: the source nu r m\_cat dz/Z enters the liquid row of every cell; no extent unknown, no heat-of-reaction term (the energy rows price on the elements datum, which already holds it). Theory Guide sec:packedAbsorberReaction. Nothing here was read off, or fitted to, any simulator's result.
+
+\end{tutnarrative}
+\tutreadme{The catalytic bed of packedAbsorber07\_catalytic with locus ( bulk catalyst ); instead of locus catalyst;.}
+\tutreadme{The run exits 2 and prints "a reaction record has ONE locus (bulk, catalyst or film); a reaction acting in two places is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
+\tutreadme{A reaction acts where its law says (the bulk liquid, a solid in the bed, or the film). One record, one place, one law: a reaction that acts in two places is written as two records. A list of loci would hide a second bookkeeping inside one row (Theory Guide sec:packedAbsorberReaction).}
+
+\clearpage
+\tutentry{packedAbsorber97\_refusal\_ka\_and\_rate}{tutorials/steady/absorption/packedAbsorber97\_refusal\_ka\_and\_rate}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hydrolyser) at (0.0,-0.0) {\textbf{hydrolyser}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(hydrolyser.west)+(-1.05,-0.17)$) -- ($(hydrolyser.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(hydrolyser.west)+(-1.05,0.17)$) -- ($(hydrolyser.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(hydrolyser.east)+(0,-0.17)$) -- ($(hydrolyser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(hydrolyser.east)+(0,0.17)$) -- ($(hydrolyser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Catalytic packed bed: methyl acetate from N2 absorbed into water and hydrolysed on Amberlyst 15 (Poepken 2000), adiabatic (C715 R1b)}
+\begin{tutnarrative}
+a CATALYTIC packed bed (C715 R1b): methyl acetate carried by nitrogen is absorbed into water and HYDROLYSED on an acid ion-exchange resin held in the bed,
+
+methanol + aceticAcid $\rightleftharpoons$ methylAcetate + water (written as the esterification; here it runs backwards, water in large excess).
+
+THE LAW is Poepken, Goetze \& Gmehling, Ind. Eng. Chem. Res. 39 (2000) 2601-2611, Table 11, the PSEUDOHOMOGENEOUS model with an IDEAL liquid (their Eq. 10 in mole fractions), Amberlyst 15, per gram of dry catalyst:
+
+r = k1 x\_HOAc x\_MeOH - k\_-1 x\_MeOAc x\_H2O [mol/(g s) = kmol/(kg s)] k1 = 1.648e4 exp(-47980/(R T)), k\_-1 = 1.161e5 exp(-58600/(R T))
+
+The paper's own mean relative error for this form is 14.6 \% (their better adsorption-based law needs activities this Henry package does not price); measured 303-333 K. The ideal-liquid form is the one the package's ideal activity model (required by `energy adiabatic;`) can honestly feed.
+
+THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's hydraulics are the Pall rings' (the catalyst is assumed to sit in the packing without changing them -- a statement, not a model). WHAT THE BED DOES: the source nu r m\_cat dz/Z enters the liquid row of every cell; no extent unknown, no heat-of-reaction term (the energy rows price on the elements datum, which already holds it). Theory Guide sec:packedAbsorberReaction. Nothing here was read off, or fitted to, any simulator's result.
+
+\end{tutnarrative}
+\tutreadme{The catalytic bed of packedAbsorber07\_catalytic with an equilibrium \{ Ka 1.0; \} block written beside its kinetics.}
+\tutreadme{The run exits 2 and prints "the reaction declares BOTH kinetics (a rate) and equilibrium (K\_a): one transformation has one law. Keep the rate or the equilibrium, not both (one locus and one law per reaction record)." No number is produced.}
+\tutreadme{A rate and a K\_a for the same reaction are two statements of the same transformation, and the engine does not choose between them silently. The case must keep one (Theory Guide sec:packedAbsorberReaction).}
 
 \clearpage
 \tutentry{stripper01\_NH3\_water}{tutorials/steady/absorption/stripper01\_NH3\_water}

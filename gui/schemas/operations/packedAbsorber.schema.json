@@ -32,6 +32,25 @@
         "b": { "type": "object", "description": "b_ion in m3/kmol, one entry per ion name." }
       }
     },
+    "catalyst": {
+      "type": "object",
+      "title": "Catalyst in the bed (reaction locus catalyst)",
+      "description": "The solid held in the packing, dry mass spread evenly over the cells (m_cat dz/Z per cell). Needed by, and only read with, `reaction { locus catalyst; }`. The bed's hydraulics stay the packing's.",
+      "properties": {
+        "mass": { "type": "number", "unit": "kg", "description": "Dry catalyst mass of the whole bed (> 0)." }
+      }
+    },
+    "reaction": {
+      "type": "object",
+      "title": "Reaction source in the liquid (C715 R1b)",
+      "description": "One reaction record: `locus bulk | catalyst | film;` (ONE word; a list is refused), `stoichiometry ( { component <name>; nu <n>; } ... );` and ONE law, `kinetics { model expression; ... }` (a rate) or `equilibrium { Ka | Ka298 + dHrxn | lnKa }` (K_a), never both. The source nu r (times m_cat dz/Z for the catalyst locus, times the bulk volume for the bulk locus) enters the liquid row of every cell; there is no extent unknown and no heat-of-reaction term (the energy rows price on the elements datum).",
+      "properties": {
+        "locus": { "type": "string", "enum": ["bulk", "catalyst", "film"], "description": "Where the reaction acts; exactly one." },
+        "stoichiometry": { "type": "array", "description": "Entries { component; nu } with nu < 0 for reactants." },
+        "kinetics": { "type": "object", "description": "A rate law (`model expression;` with `basis`, `rateOf`, `parameters`, `definitions`, `rate`, `validity`)." },
+        "equilibrium": { "type": "object", "description": "K_a form; not combined with `kinetics`." }
+      }
+    },
     "filmCells": {
       "type": "number",
       "title": "Film cells (interface reactiveFilm)",

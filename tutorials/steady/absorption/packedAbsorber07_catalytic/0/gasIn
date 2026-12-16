@@ -1,0 +1,11 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit. ---*/
+
+componentMolarFlows
+{
+    methylAcetate   1.0 kmol/h;
+    N2             36.0 kmol/h;
+    water           3.5 kmol/h;
+}
+
+T               323.15 K;
+P               130000 Pa;

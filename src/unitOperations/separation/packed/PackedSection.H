@@ -82,6 +82,17 @@ Description
     three cells), so Newton is quadratic to the difference's error.  The
     running totals are used (`dilute` must be false: a frozen total would not
     close the energy).  `thermal = false` is the S2 kernel, unchanged.
+
+    THE REACTION SOURCE (C715 slice R1b, design section 7b.2), thermal block
+    only: `source(k, Tbar_L, xbar, S)` returns the moles of species 0..n_s
+    (solutes, solvent) PRODUCED in the liquid of cell k per second, from the
+    cell's own box means only, and the liquid row becomes
+
+        L_k,i - L_k-1,i + W_k,i - S_k,i = 0.
+
+    No unknown is added and no energy term: the rows price on the elements
+    datum (h of formation), which already holds the heat of reaction.  An
+    empty `source` is the physical section, byte for byte.
 \*---------------------------------------------------------------------------*/
 
 #ifndef Choupo_PackedSection_H
@@ -135,6 +146,12 @@ struct SectionInput
     //  conductance carries Ackermann's Xi(sum_i W_i Cp_i / Gam_V); `drift` and
     //  `driftSolvent` must then be empty (HighFluxFilm.H).
     bool highFlux = false;
+
+    // ---- the reaction source (R1b); thermal block only, empty = none ------
+    // S[q], q = 0..n_s: kmol/s of species q produced in cell k's liquid at the
+    // box-mean liquid temperature and composition xbar [solutes, solvent, inert].
+    std::function<void(int k, double TL, const std::vector<double>& xbar,
+                       std::vector<double>& S)> source;
 };
 
 struct SectionResult
@@ -155,6 +172,7 @@ struct SectionResult
                                         //     liquid when > 0; REPORTED, not a term of any row
     std::vector<double> xIfull;        // [k*(n_s+2) + i] the interface liquid of Hbar^L
     std::vector<double> hBarLiq;       // [k*(n_s+2) + i] Hbar_i^L there
+    std::vector<double> source;        // [k*(n_s+1) + q] S of the answer, kmol/s (empty: none)
     std::vector<double> newtonHistory; // scaled residual inf-norm before each step
     std::vector<double> phiMass;       // [k] N_t / ky_solvent (high flux only)
     std::vector<double> phiHeat;       // [k] sum W Cp / Gam_V (Ackermann; high flux only)

@@ -66,6 +66,10 @@ struct FeedRecord
 
 enum class KaForm { vantHoff, records, formula };
 
+//  C715 R1a: where a PACKED-bed reaction acts (`locus` on the reaction record).  `none` = the
+//  column's reaction (catalyst mass per reactive stage), which declares no locus.
+enum class ReactionLocus { none, bulk, catalyst, film };
+
 //  The `reaction {}` block (reactive columns only; `reactive` false = all defaults).
 struct ColumnReaction
 {
@@ -82,6 +86,8 @@ struct ColumnReaction
     scalar  kfA = 0.0, kfEa = 0.0, krA = 0.0, krEa = 0.0, mCatPerStage = 0.0;
     sVector Kads;                          // adsorption equilibrium constants
     sVector order;                         // FORWARD order (kinetic mode only)
+    ReactionLocus locus = ReactionLocus::none;   // packed reader only
+    scalar  bedCatalystMass = 0.0;               // kg, bed-level `catalyst { mass }` (locus catalyst)
 };
 
 struct ColumnSpec
@@ -132,6 +138,14 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
 
 ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& thermo,
                                   bool fullMeshWord);
+
+//  C715 R1a: the PACKED-bed entry, sharing the column's parse.  `locus bulk | catalyst | film;`
+//  on the reaction record (required, one per record); a bulk or film law declares `basis
+//  reactorVolume` (r in kmol/(m3 s)); a catalyst-locus law declares `basis catalystMass` and the
+//  BED carries `catalyst { mass <kg>; }` (a sibling of `reaction` in `dict`).  No reactiveStages,
+//  no `kinetics.catalystMass`; Ka and a rate for one transformation are refused.
+ColumnReaction readPackedReaction(const DictPtr& dict, const ThermoPackage& thermo,
+                                  const std::string& who);
 
 //  C566 S4b: the refusals that depend on nothing but the declared dictionary and the
 //  reaction block (the Newton word, the seed word, the step caps, the Jacobian word,
