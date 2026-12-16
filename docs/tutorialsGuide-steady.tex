@@ -4771,6 +4771,70 @@ Compare with the rigorous column01 (Wang-Henke): FUG is a fast design estimate; 
 \end{tutgolden}
 
 \clearpage
+\tutentry{shortcut02\_klemola\_c4\_splitter}{tutorials/steady/distillation/shortcut02\_klemola\_c4\_splitter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny shortcutColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Shortcut (FUG) design of a benzene/toluene column}
+\begin{tutnarrative}
+the FUG shortcut on column14's FULL feed.
+
+The feed (nine components), pressure (658.6 kPa), thermodynamics, keys (i-butane light, n-butane heavy) and operating reflux R = 11.440296 are those of column14\_klemola\_c4\_splitter. The recoveries are what column14's full MESH delivered (engine products, not the paper's: the measured products do not close, 98.4 \% against 99.3 \%): D = 142.023556 kmol/h, x\_D(iC4) = 0.924342416, x\_D(nC4) = 1.12868e-4 recoveryLK = 142.023556 $\ast$ 0.924342416 / 132.567090 = 0.99027894 recoveryHK = 142.023556 $\ast$ 1.12868e-4 / 305.260832 = 5.2512e-05
+
+EXPECTED: the shortcut refuses this feed. 1-butene (Tb 266.84 K) and isobutene (266.15 K) boil between the keys (261.40 K and 272.65 K); the constant-relative-volatility method has no rule for a non-key between the keys and says so. The refusal is the lesson; the witness with the two butenes removed is shortcut02b\_klemola\_without\_butenes.
+
+\end{tutnarrative}
+\tutreadme{The full nine-component feed of column14\_klemola\_c4\_splitter (26234 kg/h, 658.6 kPa) cut by the FUG shortcut (shortcutColumn) with column14's keys (i-butane light, n-butane heavy) and column14's reflux, refluxRatio 11.440296;. The recoveries are what column14's full MESH delivered (engine products, not the paper's, whose products do not close): recoveryLK 0.99027894 (142.023556 kmol/h x 0.924342416 / 132.567090), recoveryHK 5.2512e-05.}
+\tutreadme{The run exits 2 and prints a sentence containing "a distributed non-key lies BETWEEN the keys":}
+\tutreadme{> ShortcutColumn: a distributed non-key lies BETWEEN the keys (relative volatility strictly between 1 and alpha\_LK = 1.318139): 1Butene (alpha = 1.284750), isoButene (alpha = 1.291429), trans2Butene (alpha = 1.038454). Underwood's equation then has a pole inside the bracket and needs one root per adjacent alpha pair, which this shortcut does not implement -- use model simultaneous; on a rigorous distillationColumn, or choose the keys adjacent in volatility.}
+\tutreadme{The shortcut's sharp-split, one-root Underwood needs the keys adjacent in volatility. The C4 cut carries three butenes (1-butene, isobutene, trans-2-butene) that boil between i-butane and n-butane; the method says so by name instead of answering. The rigorous column (column14) has no such limit. The numbers for the same cut without the butenes are in shortcut02b\_klemola\_without\_butenes. Run time 0.03 s.}
+\tutreadme{Feed, pressure, thermodynamics (UNIFAC + SRK), reflux: column14 (Klemola and Ilme, IECR 35 (1996) 4579, Table 2). FUG: Fenske 1932, Underwood 1948, Gilliland 1940 (Theory Guide, shortcut column).}
+
+\clearpage
+\tutentry{shortcut02b\_klemola\_without\_butenes}{tutorials/steady/distillation/shortcut02b\_klemola\_without\_butenes}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny shortcutColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Shortcut (FUG) design of a benzene/toluene column}
+\begin{tutnarrative}
+the FUG shortcut on column14's feed WITH THE THREE BUTENES REMOVED (a NAMED change).
+
+shortcut02\_klemola\_c4\_splitter is refused: 1-butene, isobutene and trans-2-butene boil between the keys. This witness deletes those three components (2.335548 kmol/h of 452.710957, 0.52 \%). The other six molar flows are KEPT UNCHANGED (no renormalisation: the keys' flows, and so column14's recoveries, are exactly those of shortcut02), so the feed total is 450.375409 kmol/h. Pressure, feed T, thermodynamics (UNIFAC + SRK), keys and R = 11.440296 are column14's.
+
+\end{tutnarrative}
+\tutreadme{The witness of shortcut02\_klemola\_c4\_splitter (which is refused). Named change: 1-butene, isobutene and trans-2-butene are deleted from the component list and the feed (2.335548 of 452.710957 kmol/h, 0.52 \%). The other six molar flows are kept unchanged -- not renormalised -- so the keys' flows, and with them column14's recoveries (0.99027894 / 5.2512e-05), are exactly those of shortcut02; the feed total is 450.375409 kmol/h. Pressure, feed temperature (329.5214 K), UNIFAC + SRK thermodynamics, keys and refluxRatio 11.440296; are column14's.}
+\tutreadme{Compare column14: 74 real trays + reboiler at E\_MV = 1.191 (about 88 theoretical-equivalent), feed on stage 37. The shortcut asks for 113 theoretical stages with the feed on stage 97: constant alpha at one temperature on a close-boiling pair at R/R\_min = 1.15 sits on the steep part of Gilliland's curve, so N is very sensitive to R\_min and the number is an order-of-magnitude check, not a design.}
+\tutreadme{Constant relative volatility at the feed bubble point; the butenes are absent (named change); the recoveries are the full MESH's of the column WITH butenes, so this is a consistency check, not an independent design; no efficiency, no hydraulics, no subcooled reflux.}
+\tutreadme{Column14 (Klemola and Ilme, IECR 35 (1996) 4579, Table 2). FUG: Fenske 1932, Underwood 1948, Gilliland 1940 (Theory Guide, shortcut column).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0861572104942}
+\goldrow{stream}{bottoms}{T}{335.091332751}
+\goldrow{stream}{distillate}{F}{0.0389470697836}
+\goldrow{stream}{distillate}{T}{317.993283171}
+\goldrow{stream}{feed}{F}{0.125104280278}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{kpi}{column}{B}{0.0861572104942}
+\goldrow{kpi}{column}{D}{0.0389470697836}
+\goldrow{kpi}{column}{N\_min}{52.4239819529}
+\goldrow{kpi}{column}{N\_theoretical}{113.062761988}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-8127.73236375}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{7908.63248499}
+\goldrow{kpi}{column}{R}{11.440296}
+\goldrow{kpi}{column}{R\_min}{9.92066471416}
+\goldmore{14}
+\end{tutgolden}
+
+\clearpage
 \tutentry{shortcut03\_c6c7\_34kPa}{tutorials/steady/distillation/shortcut03\_c6c7\_34kPa}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

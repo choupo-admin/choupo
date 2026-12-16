@@ -1,0 +1,37 @@
+/*---------------------------------------------------------------------------*\
+  shortcut02_klemola_c4_splitter -- the FUG shortcut on column14's FULL feed.
+
+  The feed (nine components), pressure (658.6 kPa), thermodynamics, keys
+  (i-butane light, n-butane heavy) and operating reflux R = 11.440296 are those
+  of column14_klemola_c4_splitter.  The recoveries are what column14's full
+  MESH delivered (engine products, not the paper's: the measured products do
+  not close, 98.4 % against 99.3 %):
+      D = 142.023556 kmol/h, x_D(iC4) = 0.924342416, x_D(nC4) = 1.12868e-4
+      recoveryLK = 142.023556 * 0.924342416 / 132.567090 = 0.99027894
+      recoveryHK = 142.023556 * 1.12868e-4  / 305.260832 = 5.2512e-05
+
+  EXPECTED: the shortcut refuses this feed.  1-butene (Tb 266.84 K) and
+  isobutene (266.15 K) boil between the keys (261.40 K and 272.65 K); the
+  constant-relative-volatility method has no rule for a non-key between the
+  keys and says so.  The refusal is the lesson; the witness with the two
+  butenes removed is shortcut02b_klemola_without_butenes.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        shortcutColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            lightKey      isoButane;
+            heavyKey      nButane;
+            recoveryLK    0.99027894;      // column14's distillate iC4 / feed iC4
+            recoveryHK    5.2512e-05;      // column14's distillate nC4 / feed nC4
+            refluxRatio   11.440296;       // column14's R, declared
+        }
+    }
+);
