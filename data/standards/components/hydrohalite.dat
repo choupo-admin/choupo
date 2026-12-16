@@ -11,6 +11,9 @@
 \*---------------------------------------------------------------------------*/
 name hydrohalite;
 formula "NaCl:2H2O";
+// MW from the formula: Na 22.990 + Cl 35.453 + 2 x H2O 18.015 = 94.473 g/mol (94.47).
+MW          94.47;
+role        nonvolatile;   // a salt hydrate: no vapour pressure, loads alone like NaCl.dat
 solidPhases
 {
     hydrohalite
