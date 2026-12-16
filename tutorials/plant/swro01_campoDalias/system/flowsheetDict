@@ -105,10 +105,10 @@
                              56.22 %); its concentrate recycled to the first
       product                4.9 mg/L of dissolved solids (target < 400),
                              boron 0.454 mg/L (< 0.5, a margin of 9 %)
-      energy recovery        flows balanced to 4e-5; 52.21 bar recovered on
-                             5272 m3/h, 7.57 MW; adiabatic, its 424 kW of
+      energy recovery        flows balanced to 6e-4; 52.21 bar recovered on
+                             5272 m3/h, 7.56 MW; adiabatic, its 424 kW of
                              dissipation warm both outlets by 0.035 K
-      pump shaft powers      HP pump 8582 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 425 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
+      pump shaft powers      HP pump 8583 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
                              pump 1612 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 947 kW, i.e.
                              2.66 kWh per m3 of product (shaft only: no
                              motor losses, no pretreatment or post-treatment

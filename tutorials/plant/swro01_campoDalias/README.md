@@ -117,8 +117,8 @@ stage are the ones inspected.
 
 ## Energy, first and second law
 
-Shaft work: HP pump 8582 kW (efficiency 0.85: Voutchkov 2012, p. 365), booster
-425 kW, second-pass pump 1612 kW, intake 328 kW (0.80 each, ASSUMED).  No motor
+Shaft work: HP pump 8583 kW (efficiency 0.85: Voutchkov 2012, p. 365), booster
+424 kW, second-pass pump 1612 kW, intake 328 kW (0.80 each, ASSUMED).  No motor
 losses, no pretreatment or post-treatment loads, no product delivery.
 
 The exchanger is ADIABATIC: it recovers 52.21 bar on 5272 m3/h (7569 kW), and
