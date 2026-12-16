@@ -851,6 +851,36 @@ A flash SPECIFIED by a pair other than (T, P): (P, H), (P, S), (T, V/F) or (P, V
 \quad (and 3 more)
 \end{tutoriallink}
 
+\paragraph{\code{freezePath}}\label{op:freezePath}
+An aqueous solution cooled along a temperature grid with ICE withdrawn from the speciation. The outer unknown is ln W, the kg of liquid water per kg of feed water, solved by Brent and seeded from the previous temperature; the inner solve is the ordinary speciation at molality n\_j/W with the admitted solids. Ice is present exactly where a\_w(W,T) equals ice's a\_w, ln(p\_ice/p\_liq) from the SolidPhase of water. Guards: (a) an invariant point (a\_w flat in W) is located by bisection on T and ends the path; (b) without ice, the water held by liquid plus hydrates must rise with W, else refused by name; (c) \code{crystallization fractional} removes every solid at each step and repeats the path at half the step; (d) \code{suppress} names solids kept out and prints their SI when above zero. Per temperature: liquid water, ice, hydrate water, each solid, every species' molality and gamma, a\_w, the pH when the network reports one, and the water and master balances.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{activityModel} & Aqueous activity model \\
+\code{activitySet} & Parameter set [-] \\
+\code{activitySetReason} & Reason for the parameter set [-] \\
+\code{analyticalTotals} & Analytical totals \\
+\code{composition} & Composition form \\
+\code{crystallization} & Crystallization mode \\
+\code{equilibrate} & Allowed precipitation \\
+\code{network} & Admitted chemistry records \\
+\code{networkScope} & Speciation network scope \\
+\code{output}\textbf{*} & CSV output \\
+\code{pH}\textbf{*} & Given pH [-] \\
+\code{reason} & Restriction reason \\
+\code{suppress} & Suppressed solids \\
+\code{temperature}\textbf{*} & Cooling grid \\
+\code{totals} & Analytical totals (synonym) \\
+\code{totalsBasis} & What the totals are \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/freeze01\_nacl\_ice\_path}
+\quad (and 1 more)
+\end{tutoriallink}
+
 \paragraph{\code{freezingPoint}}\label{op:freezingPoint}
 Freezing-point curve T\_f(m) of a single salt in water, solved as chemical-potential equality between an actual crystallising SolidPhase (ice) and the Pitzer surface's water activity: f\_solid(T) = a\_w(m,T)*Psat(T). The first case-reachable consumer of the crystal; its announced approximations (no dCp term, sub-freezing Psat extrapolation) fire on every run. Diagnostics: T\_f and depression at the grid end, the dilute-limit slope against nu*K\_f (the derived cryoscopic constant), and the depression AAD against a measured dataset via the standard validation block.
 
