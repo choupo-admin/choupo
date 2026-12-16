@@ -323,7 +323,8 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
     title: "Packed column of the engine",
     body: "The engine computes a packed height in the distillation column, for a "
       + "binary bed at total reflux; its absorber unit counts theoretical stages by "
-      + "the Kremser method (Absorber.H) and carries no packed height.  The film "
+      + "the Kremser method (Absorber.H); the packed absorber (PackedAbsorber.H) integrates "
+      + "a plug-flow packed bed of a given height and diameter, cell by cell.  The film "
       + "coefficients, the effective area, the holdup and the pressure drop come from "
       + "the correlation named in the case's packing block: Rocha, Bravo and Fair "
       + "(the default for a structured packing), the Delft model, or Billet and "

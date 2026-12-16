@@ -292,7 +292,8 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       + "or foaming systems. The engine's rating and design of hydraulics covers sieve "
       + "trays (TrayHydraulics.H), and the column sizer prices a tower with sieve trays "
       + "(ColumnSize.cpp, Turton.cpp). Packings exist in the engine as asset records "
-      + "(PackingRecord.H); the column sizer sizes and prices trays only, so the comparison "
+      + "(PackingRecord.H), read by the packed absorber (PackedAbsorber.H) and the rate-based "
+      + "column; the column sizer sizes and prices trays only, so the comparison "
       + "of a packed tower against a trayed one is outside the record.",
     note: "Every diameter, height and cost of this chapter is that of a sieve-tray tower "
       + "whose geometry (tray spacing, weir height, hole area, downcomer area) the case "

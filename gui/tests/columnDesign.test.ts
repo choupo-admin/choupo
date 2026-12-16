@@ -430,6 +430,8 @@ describe("the lesson", () => {
       ] },
       "TrayEfficiency.H": { file: D + "TrayEfficiency.H", has: ["efficiency { model AIChE | ChanFair | SyedaChuang; }"] },
       "PackingRecord.H": { file: D + "PackingRecord.H", has: ["A PACKING IS AN ASSET RECORD"] },
+      "PackedAbsorber.H": { file: "src/unitOperations/separation/packed/PackedAbsorber.H", has: [
+        "The packed gas-liquid contactor", "The\n    hardware is the `packing {}` block"] },
       "MinimumReflux.H": { file: D + "MinimumReflux.H", has: [
         "MINIMUM REFLUX BY THE BOUNDARY VALUE METHOD", "constant molar overflow (CMO)"] },
       "ColumnSize.cpp": { file: "src/postProcessing/sizing/ColumnSize.cpp", has: [

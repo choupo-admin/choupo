@@ -650,10 +650,13 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-rate-based",
     title: "Scope of the engine's rate-based model.",
-    body: "The engine's rate-based column is a binary packed bed at total reflux.  "
+    body: "The engine's rate-based column is a binary packed bed at total reflux; its "
+      + "packed absorber (PackedAbsorber.H) is rate-based too, for gas-liquid "
+      + "absorption and stripping in a packed bed.  "
       + "Statements about rate-based models of tray columns, of columns with a feed, of "
-      + "three or more components and of reaction in the liquid film are taken from the "
-      + "papers cited.  Component efficiencies that differ within one mixture are "
+      + "three or more components are taken from the papers cited; a fast reaction in the "
+      + "liquid film is computed only in the packed absorber (packedAbsorber05, CO2 into "
+      + "NaOH).  Component efficiencies that differ within one mixture are "
       + "outside what the engine computes.",
   },
   {
