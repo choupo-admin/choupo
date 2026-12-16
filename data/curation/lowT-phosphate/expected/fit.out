@@ -25,27 +25,27 @@
         0.00  4.7100 hyd fit    solid -4.04 (-1.122 K)
        25.00  8.0000 hyd fit    solid +1.65 (+0.379 K)
 
-== Na-HPO4  (solid Na2HPO4.12H2O)  points 16  params 2  chi2 394.378  chi2/dof 28.17  cond(scaled J) 14.16
-   beta1_T  0.03792672966  sd 0.00463
-   lnK25    -4.195551972  sd 0.025
-   dH       100200  FIXED (Scharge 2013 Table 3-4)
-   correlation -0.753
-   model eutectic -0.46 C  0.1095 mol/kg
+== Na-HPO4  (solid Na2HPO4.12H2O)  points 16  params 2  chi2 522.434  chi2/dof 37.32  cond(scaled J) 2.356
+   lnK25    -4.161611271  sd 0.0269
+   dH       91504.78068  sd 1.35e+03
+   dH third-law (Scharge 2013 Table 3-4, not imposed) 100200: fitted minus third-law -8695 J/mol = -6.4 sd
+   correlation 0.674
+   model eutectic -0.49 C  0.1106 mol/kg
    points (T_C, m, phase, use, residual/sigma per kind, residual in K):
-       -0.48  0.1090 eut fit    ice +2.15 (+0.022 K)  solid -0.61 (-0.041 K)
-       -0.47  0.1020 eut fit    ice +0.39 (+0.039 K)  solid -7.69 (-0.921 K)
-        0.00  0.1148 hyd fit    solid +2.38 (+0.157 K)
-       18.00  0.4482 hyd fit    solid -1.10 (-0.069 K)
-       25.00  0.8551 hyd fit    solid +6.78 (+0.357 K)
-        0.65  0.1200 hyd fit    solid +0.73 (+0.088 K)
-       10.31  0.2500 hyd fit    solid +0.87 (+0.104 K)
-       15.11  0.3700 hyd fit    solid +3.39 (+0.402 K)
-       20.24  0.5550 hyd fit    solid +2.50 (+0.291 K)
-       25.15  0.8450 hyd fit    solid +0.74 (+0.084 K)
-        6.00  0.1900 hyd fit    solid +6.61 (+0.790 K)
-       19.95  0.5100 hyd fit    solid -3.71 (-0.434 K)
-       22.77  0.6300 hyd fit    solid -6.57 (-0.759 K)
-       24.15  0.6700 hyd fit    solid -12.54 (-1.443 K)
+       -0.48  0.1090 eut fit    ice -0.51 (-0.005 K)  solid -2.97 (-0.215 K)
+       -0.47  0.1020 eut fit    ice +0.14 (+0.014 K)  solid -9.59 (-1.185 K)
+        0.00  0.1148 hyd fit    solid +0.68 (+0.049 K)
+       18.00  0.4482 hyd fit    solid +4.24 (+0.252 K)
+       25.00  0.8551 hyd fit    solid +1.37 (+0.065 K)
+        0.65  0.1200 hyd fit    solid +0.28 (+0.034 K)
+       10.31  0.2500 hyd fit    solid +4.89 (+0.587 K)
+       15.11  0.3700 hyd fit    solid +7.08 (+0.831 K)
+       20.24  0.5550 hyd fit    solid +3.86 (+0.440 K)
+       25.15  0.8450 hyd fit    solid -1.77 (-0.196 K)
+        6.00  0.1900 hyd fit    solid +9.57 (+1.162 K)
+       19.95  0.5100 hyd fit    solid -1.84 (-0.211 K)
+       22.77  0.6300 hyd fit    solid -6.46 (-0.730 K)
+       24.15  0.6700 hyd fit    solid -13.12 (-1.476 K)
 
 == K-H2PO4  (solid KH2PO4)  points 13  params 2  chi2 81.7522  chi2/dof 7.432  cond(scaled J) 12.65
    beta0_T  0.00134560657  sd 0.000124
@@ -95,20 +95,98 @@
 
 == sd(ln gamma_pm) at the targets
    Na-H2PO4  -9.90 C 4.00 mol/kg  ln gamma -1.2867  sd 0.0367
-   Na-HPO4   -10.00 C 1.00 mol/kg  ln gamma -1.8713  sd 0.0378
+   Na-HPO4   -10.00 C 1.00 mol/kg  ln gamma -1.5621  sd 0.0000
    K-H2PO4   -15.00 C 1.30 mol/kg  ln gamma -1.0680  sd 0.0129
    K-HPO4    -16.70 C 2.70 mol/kg  ln gamma -1.7446  sd 0.0163
 
-== HOLDOUT van den Berg & Rose 1959a Table I (p. 322); density estimate where unprinted: rho = 1 + 0.6462 * (g salt/mL)
+== HOLDOUT van den Berg & Rose 1959a Table I (p. 322), mixing H2PO4-HPO4 of Scharge 2014 Table 2 at 25 C (the P1 basis); density estimate where unprinted: rho = 1 + 0.6462 * (g salt/mL)
    point  T_vdB  T_ice(model)  dT_ice  log10 SI of each listed solid at T_vdB   pH25 vdB / model   pH(T) model
    B   -9.7   -10.36   -0.66  NaH2PO4.2H2O +0.009   3.3 /   -    -   rho 1.260  m: Na 4.025 H2PO4 4.025
-   D   -0.5    -0.47   +0.03  Na2HPO4.12H2O +0.020   8.9 /   -    -   rho 1.000  m: Na 0.223 HPO4 0.112
+   D   -0.5    -0.50   +0.00  Na2HPO4.12H2O +0.011   8.9 /   -    -   rho 1.000  m: Na 0.223 HPO4 0.112
    G   -2.7    -2.55   +0.15  KH2PO4 -0.006   4.1 /   -    -   rho 1.080  m: K 0.964 H2PO4 0.964
    J  -13.7   -13.35   +0.35  K2HPO4.6H2O +0.009   9.3 /   -    -   rho 1.350  m: K 6.678 HPO4 3.339
    K  -16.7   -23.93   -7.23  KH2PO4 +0.585 K2HPO4.6H2O +0.244   7.5 / 6.81  7.47  rho 1.410  m: K 8.783 H2PO4 1.704 HPO4 3.540
-   E   -9.9   -10.73   -0.83  NaH2PO4.2H2O +0.022 Na2HPO4.12H2O -0.159   3.6 / 3.59  3.45  rho 1.250  m: Na 4.259 H2PO4 4.115 HPO4 0.072
+   E   -9.9   -10.76   -0.86  NaH2PO4.2H2O +0.023 Na2HPO4.12H2O +0.138   3.6 / 3.59  3.96  rho 1.250  m: Na 4.259 H2PO4 4.115 HPO4 0.072
    P  -11.2   -10.99   +0.21  KH2PO4 -0.109 NaH2PO4.2H2O -0.013   3.4 /   -    -   rho 1.304 (est.)  m: Na 3.910 K 0.696 H2PO4 4.606
-   L   -4.3    -4.25   +0.05  KH2PO4 +0.027 Na2HPO4.12H2O +0.201   5.5 / 5.58  5.73  rho 1.158 (est.)  m: Na 0.788 K 1.554 H2PO4 1.554 HPO4 0.394
-   Q  -14.4   -14.66   -0.26  K2HPO4.6H2O +0.034 Na2HPO4.12H2O +0.341   9.3 /   -    -   rho 1.334 (est.)  m: Na 0.392 K 6.953 HPO4 3.672
-   M  -11.4   -11.32   +0.08  KH2PO4 -0.100 Na2HPO4.12H2O +0.113 NaH2PO4.2H2O -0.009   3.6 / 3.78  3.73  rho 1.300  m: Na 4.157 K 0.719 H2PO4 4.632 HPO4 0.122
-   N  -17.2   -21.62   -4.42  KH2PO4 +0.339 Na2HPO4.12H2O +0.359 K2HPO4.6H2O +0.192   7.5 / 7.01  7.64  rho 1.420  m: Na 0.432 K 8.216 H2PO4 1.221 HPO4 3.714
+   L   -4.3    -4.29   +0.01  KH2PO4 +0.014 Na2HPO4.12H2O +0.213   5.5 / 5.58  5.83  rho 1.158 (est.)  m: Na 0.788 K 1.554 H2PO4 1.554 HPO4 0.394
+   Q  -14.4   -14.67   -0.27  K2HPO4.6H2O +0.034 Na2HPO4.12H2O +0.522   9.3 /   -    -   rho 1.334 (est.)  m: Na 0.392 K 6.953 HPO4 3.672
+   M  -11.4   -11.35   +0.05  KH2PO4 -0.110 Na2HPO4.12H2O +0.350 NaH2PO4.2H2O -0.006   3.6 / 3.78  4.19  rho 1.300  m: Na 4.157 K 0.719 H2PO4 4.632 HPO4 0.122
+   N  -17.2   -21.63   -4.43  KH2PO4 +0.332 Na2HPO4.12H2O +0.511 K2HPO4.6H2O +0.195   7.5 / 7.01  7.66  rho 1.420  m: Na 0.432 K 8.216 H2PO4 1.221 HPO4 3.714
+
+== MIXING H2PO4-HPO4 fitted to the SDS-31 ternaries (lowT P2); K-Na terms held at Scharge 2014
+   points 32 used (8 K at 0 C, 17 K at 25 C, 7 Na at 25 C), 17 reported; residuals 32  chi2 4577.05  chi2/dof 163.5  cond(scaled J) 13.22
+   theta    -0.1257780943  sd 0.0189   (Scharge 2014: -0.32361)
+   psiK     -0.01772401  sd 0.00472   (Scharge 2014: 0.0632)
+   psiNa    0.01442525018  sd 0.00602   (Scharge 2014: 0.03781)
+   psiK_T   -0.0002763498017  sd 8.6e-05   (Scharge 2014: 0)
+   correlation -0.937 -0.566 -0.108 0.531 0.368 0.061
+   T-term test (P0 rule: cond < 1e3 and sd < half its scale; and F = dchi2 / (chi2/dof of the larger form) > 4.2):
+   on top of [theta psiK psiNa]:
+     + theta_T  -0.0008324880888  sd 0.000418 (0.42 of scale)  cond 11.55  chi2 5792.71 -> 5187.01  F 3.27  -> not admitted
+     + psiK_T   -0.0002763498017  sd 8.6e-05 (0.43 of scale)  cond 13.22  chi2 5792.71 -> 4577.05  F 7.44  -> ADMITTED
+   on top of [theta psiK psiNa psiK_T]:
+     + theta_T  0.004121820996  sd 0.00133 (1.33 of scale)  cond 71.39  chi2 4577.05 -> 3374.04  F 9.63  -> not admitted
+   points (id T_C cation M/P I use: per solid residual/sigma and ln IAP - ln K):
+     R25    0.0 K  1.189   1.83 fit    KH2PO4 +7.71 (+0.042)
+     R26    0.0 K  1.307   2.73 fit    KH2PO4 +17.18 (+0.080)
+     R27    0.0 K  1.515   6.19 fit    KH2PO4 +7.13 (+0.024)
+     R28    0.0 K  1.528   6.82 fit    KH2PO4 +10.78 (+0.037)
+     R29    0.0 K  1.607  10.51 fit    KH2PO4 +9.20 (+0.047)
+     R30    0.0 K  1.657  11.69 fit    KH2PO4 -14.28 (-0.079)
+     R31    0.0 K  1.702  16.62 report KH2PO4 +19.60 (+0.243)
+     R32    0.0 K  1.737  17.26 report KH2PO4 +6.26 (+0.077)  K2HPO4.6H2O -20.13 (-0.184)
+     R41    0.0 K  1.771  16.51 report K2HPO4.6H2O -20.07 (-0.189)
+     R42    0.0 K  1.879  15.18 report K2HPO4.6H2O -15.11 (-0.142)
+     R43    0.0 K  1.995  14.09 report K2HPO4.6H2O -10.23 (-0.094)
+     K1     0.0 K  1.198   1.88 fit    KH2PO4 +7.84 (+0.042)
+     K2     0.0 K  1.058   1.28 fit    KH2PO4 +7.11 (+0.042)
+     K7    25.0 K  1.290   4.47 fit    KH2PO4 +1.74 (+0.009)
+     K8    25.0 K  1.169   2.99 fit    KH2PO4 -3.16 (-0.017)
+     K9    25.0 K  1.128   2.51 fit    KH2PO4 -12.41 (-0.068)
+     K10   25.0 K  1.047   2.08 report KH2PO4 -2.62 (-0.015)
+     K11   25.0 K  1.025   1.89 report KH2PO4 -8.02 (-0.047)
+     B55   25.0 K  1.774  26.48 report KH2PO4 +34.84 (+1.117)
+     B56   25.0 K  1.773  25.14 report KH2PO4 +29.07 (+0.822)
+     B57   25.0 K  1.739  22.78 report KH2PO4 +29.10 (+0.714)
+     B58   25.0 K  1.638  15.71 report KH2PO4 +19.90 (+0.272)
+     B59   25.0 K  1.541   9.59 fit    KH2PO4 -15.62 (-0.102)
+     B60   25.0 K  1.469   7.72 fit    KH2PO4 -10.09 (-0.058)
+     B61   25.0 K  1.347   5.42 fit    KH2PO4 +2.98 (+0.016)
+     B62   25.0 K  1.314   4.09 fit    KH2PO4 -30.25 (-0.150)
+     B63   25.0 K  1.091   2.19 fit    KH2PO4 -17.05 (-0.097)
+     P1    25.0 K  1.256   3.80 fit    KH2PO4 -8.28 (-0.043)
+     P2    25.0 K  1.312   4.58 fit    KH2PO4 -7.31 (-0.037)
+     P3    25.0 K  1.360   5.84 fit    KH2PO4 +8.29 (+0.045)
+     P4    25.0 K  1.403   6.29 fit    KH2PO4 -5.49 (-0.029)
+     P5    25.0 K  1.491   9.02 fit    KH2PO4 +6.35 (+0.043)
+     P6    25.0 K  1.611  14.88 fit    KH2PO4 +24.15 (+0.317)
+     P7    25.0 K  1.601  15.57 report KH2PO4 +34.38 (+0.518)
+     P8    25.0 K  1.663  17.62 report KH2PO4 +25.26 (+0.419)
+     P9    25.0 K  1.729  22.94 report KH2PO4 +33.60 (+0.867)
+     P10   25.0 K  1.735  27.12 report KH2PO4 +48.28 (+1.852)
+     F1    25.0 K  1.159   2.83 fit    KH2PO4 -7.30 (-0.039)
+     F2    25.0 K  1.312   4.84 fit    KH2PO4 +3.03 (+0.016)
+     F3    25.0 K  1.471   8.76 fit    KH2PO4 +13.60 (+0.093)
+     F4    25.0 K  1.678  19.29 report KH2PO4 +31.03 (+0.612)
+     D1    25.0 Na 1.489   4.00 fit    Na2HPO4.12H2O -4.07 (-0.056)
+     D2    25.0 Na 1.421   5.81 fit    Na2HPO4.12H2O +1.62 (+0.022)
+     D3    25.0 Na 1.311  10.48 fit    Na2HPO4.12H2O -20.18 (-0.281)
+     D4    25.0 Na 1.456  14.90 fit    Na2HPO4.12H2O +1.33 (+0.023)
+     D5    25.0 Na 1.288  17.96 report NaH2PO4.2H2O +39.60 (+0.766)
+     D6    25.0 Na 1.175  12.81 fit    NaH2PO4.2H2O +18.47 (+0.257)
+     D7    25.0 Na 1.141  11.26 fit    NaH2PO4.2H2O +7.99 (+0.098)
+     D8    25.0 Na 1.070   9.23 fit    NaH2PO4.2H2O -1.46 (-0.015)
+
+== HOLDOUT van den Berg & Rose 1959a Table I (p. 322), mixing H2PO4-HPO4 FITTED in P2 to the SDS-31 ternaries; density estimate where unprinted: rho = 1 + 0.6462 * (g salt/mL)
+   point  T_vdB  T_ice(model)  dT_ice  log10 SI of each listed solid at T_vdB   pH25 vdB / model   pH(T) model
+   B   -9.7   -10.36   -0.66  NaH2PO4.2H2O +0.009   3.3 /   -    -   rho 1.260  m: Na 4.025 H2PO4 4.025
+   D   -0.5    -0.50   +0.00  Na2HPO4.12H2O +0.011   8.9 /   -    -   rho 1.000  m: Na 0.223 HPO4 0.112
+   G   -2.7    -2.55   +0.15  KH2PO4 -0.006   4.1 /   -    -   rho 1.080  m: K 0.964 H2PO4 0.964
+   J  -13.7   -13.35   +0.35  K2HPO4.6H2O +0.009   9.3 /   -    -   rho 1.350  m: K 6.678 HPO4 3.339
+   K  -16.7   -15.69   +1.01  KH2PO4 +0.075 K2HPO4.6H2O -0.045   7.5 / 7.06  7.64  rho 1.410  m: K 8.783 H2PO4 1.704 HPO4 3.540
+   E   -9.9   -10.87   -0.97  NaH2PO4.2H2O +0.028 Na2HPO4.12H2O +0.656   3.6 / 4.11  4.48  rho 1.250  m: Na 4.259 H2PO4 4.115 HPO4 0.072
+   P  -11.2   -10.99   +0.21  KH2PO4 -0.109 NaH2PO4.2H2O -0.013   3.4 /   -    -   rho 1.304 (est.)  m: Na 3.910 K 0.696 H2PO4 4.606
+   L   -4.3    -4.44   -0.14  KH2PO4 +0.040 Na2HPO4.12H2O +0.371   5.5 / 5.70  5.96  rho 1.158 (est.)  m: Na 0.788 K 1.554 H2PO4 1.554 HPO4 0.394
+   Q  -14.4   -14.67   -0.27  K2HPO4.6H2O +0.034 Na2HPO4.12H2O +0.522   9.3 /   -    -   rho 1.334 (est.)  m: Na 0.392 K 6.953 HPO4 3.672
+   M  -11.4   -11.45   -0.05  KH2PO4 -0.114 Na2HPO4.12H2O +0.831 NaH2PO4.2H2O +0.001   3.6 / 4.25  4.67  rho 1.300  m: Na 4.157 K 0.719 H2PO4 4.632 HPO4 0.122
+   N  -17.2   -15.72   +1.48  KH2PO4 -0.101 Na2HPO4.12H2O +0.646 K2HPO4.6H2O -0.013   7.5 / 7.31  7.85  rho 1.420  m: Na 0.432 K 8.216 H2PO4 1.221 HPO4 3.714
