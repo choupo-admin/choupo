@@ -10707,21 +10707,59 @@ $\theta_{ij}=0$.  It is built from a single integral $J(x)$:
      - \tfrac12 x_{ii}J'(x_{ii}) - \tfrac12 x_{jj}J'(x_{jj})\,\Bigr].
    \label{eq:etheta-prime}
 \end{equation}
-The single integral $J(x)$ Choupo evaluates is Pitzer's published
-closed-form approximation (the same one used by the USGS PHRQPITZ /
-Plummer et al.\ 1988),
+The function $J(x)$ is Pitzer's integral, which Choupo evaluates
+\emph{exactly} (to double precision), not by a fitted approximation:
 \begin{equation}
-   J(x) \;=\; \frac{x}{\,4 + C_1\,x^{-C_2}\exp\!\bigl(C_3\,x^{C_4}\bigr)\,},
-   \qquad
-   \begin{aligned}
-     &C_1=4.581,\;\; C_2=0.7237,\\
-     &C_3=0.0120,\;\; C_4=0.528,
-   \end{aligned}
+   J(x) \;=\; \frac{x}{4} - 1 + \frac1x\int_0^\infty
+     \Bigl[1-e^{q}\Bigr]\,y^2\,dy,
+   \qquad q = -\frac{x}{y}\,e^{-y}.
    \label{eq:Jfunc}
 \end{equation}
-with $J'(x)$ taken \emph{analytically} (not by finite difference) from
-\eqref{eq:Jfunc}.  Two limits make $E_\theta$ harmless where it should
-be: as $x\to0$, $J\sim x^2$ so $E_\theta\to0$ and the Debye--H\"uckel
+Two representations of the same integral share one home
+(\code{PitzerForm::Jall}).  For $x\le2$, the Mellin transform of $xJ(x)$,
+$G(s)=-\Gamma(s)\,\Gamma(3+s)\,(-s)^{-(3+s)}$, closed over its double
+poles at $s=-n$ ($n\ge3$), gives a series that converges for every $x$:
+\begin{equation}
+   J(x) = \sum_{n\ge3} c_n\,x^{\,n-1}\bigl[A_n-\ln x\bigr],\quad
+   c_n=\frac{n^{\,n-3}}{n!\,(n-3)!},\quad
+   A_n=\psi(n+1)+\psi(n-2)-\ln n-\frac{n-3}{n},
+   \label{eq:Jseries}
+\end{equation}
+whose first term is $J\simeq\tfrac{x^2}{6}\,(-\ln x-0.41970)$.  For $x>2$
+the series cancels in floating point, and $J=x/4-1+R(x)$ with $R$ a
+40-term Chebyshev series in a variable linear in $x^{-0.1}$ over
+$2\le x\le10^{10}$ (above $10^{10}$, $R$ is below the last bit of $J$).
+Its coefficients are interpolated from a 40-digit quadrature of
+\eqref{eq:Jfunc} by \file{bin/curate/gen_pitzer_etheta_J.py}, which also
+regenerates them.  $J'$ and $J''$ are the exact derivatives of the same
+two representations.
+
+\paragraph{Verification.}  \code{gen\_pitzer\_etheta\_J.py --verify}
+compiles the engine's header and compares it with the quadrature at
+65 values of $x$ in $[10^{-6},10^{3}]$ (60 log-uniform random values, the
+switch at $x=2$, and the two ends).  The largest relative departures are
+$5.5\times10^{-15}$ for $J$, $6.1\times10^{-14}$ for $J'$ and
+$1.2\times10^{-12}$ for $J''$; the references for $J'$ and $J''$ are central
+differences of the quadrature, so the last two figures are mostly the
+difference's own truncation.  Every Pitzer-HMW run checks eight of these
+quadrature values (\code{PitzerForm::verifyJ}) and refuses above
+$10^{-12}$.  Spot values: $J(0.1)=0.0036027327$, $J(1)=0.1164372171$,
+$J(10)=2.0632842288$.
+
+\paragraph{What it replaced.}  Until 2026-12 the engine used Pitzer's
+1975 closed form $J\approx x/\bigl(4+4.581\,x^{-0.7237}e^{0.0120\,x^{0.528}}\bigr)$,
+which is low by 0.3--1.9\,\% over $x=0.1$--$50$ ($J(1)=0.11579$
+against $0.11644$).  The geochemical program of Plummer et al.\ (1988)
+\cite{Plummer1988} does not use that form: it uses Harvie's 21-term
+Chebyshev fits on $x\le1$ and $x>1$ (report p.~197, \code{DATA AK}; p.~250,
+\code{BDK}), whose own accuracy, measured against the same quadrature, is
+about $2\times10^{-9}$ relative near $x=1$ and $3\times10^{-10}$ near
+$x=10$; the table above supersedes both.  The change moves the
+$\ln\gamma$ of ions in unsymmetrical mixtures by a few $10^{-3}$ at
+moderate ionic strength; single salts and same-charge mixtures do not move.
+
+Two limits make $E_\theta$ harmless where it should
+be: as $x\to0$, $J\sim -\tfrac16x^2\ln x$ so $E_\theta\to0$ and the Debye--H\"uckel
 limiting law is untouched; as $x\to\infty$, $J\to x/4$.  The crucial
 algebraic fact is that for two ions of the \emph{same charge}
 ($z_i=z_j$) one has $x_{ij}=x_{ii}=x_{jj}$, so the bracket in
@@ -11149,10 +11187,9 @@ deviation across all binaries is $\sim 1.6\times10^{-14}$ ---
 floating-point reassociation only.  The same routine checks the
 Debye--H\"uckel limiting law (as $I\to0$,
 $\ln\gamma_M\to -3A_\phi z_M^2\sqrt I = -A_\gamma z_M^2\sqrt I$, ratio
-$\to1$) and the $J(x)$ kernel against the tabulated anchors
-$J(0.1)\approx0.00353$, $J(1)\approx0.1158$, $J(10)\approx2.040$ (the
-$\sim10^{-3}$ deviation there is the published accuracy of the
-approximation \eqref{eq:Jfunc} itself, not an error).
+$\to1$) and the $J(x)$ kernel against eight quadrature values of
+\eqref{eq:Jfunc} (refusing above $10^{-12}$ relative;
+\S\ref{sec:hmw-etheta}).
 
 \paragraph{One Pitzer surface for a package that declares
 \code{Pitzer}.}\label{par:pitzer-package-speciator}
@@ -11186,13 +11223,13 @@ $\text{Cl}^-$/$\text{SO}_4^{2-}$ ($z_i=-1$, $z_j=-2$), the arguments are
 $x_{ij}=6\cdot2\cdot0.391\sqrt{0.72}=3.98$,
 $x_{ii}=6\cdot1\cdot0.391\sqrt{0.72}=1.99$,
 $x_{jj}=6\cdot4\cdot0.391\sqrt{0.72}=7.96$.  From \eqref{eq:Jfunc},
-$J(3.98)\approx0.695$, $J(1.99)\approx0.291$, $J(7.96)\approx1.574$, so
+$J(3.98)=0.6987$, $J(1.99)=0.2923$, $J(7.96)=1.5892$, so
 \[
    E_{\theta} = \frac{(-1)(-2)}{4\times0.72}
-   \bigl[0.695 - \tfrac12(0.291) - \tfrac12(1.574)\bigr]
-   = 0.694\times(-0.238) \approx -0.17 .
+   \bigl[0.6987 - \tfrac12(0.2923) - \tfrac12(1.5892)\bigr]
+   = 0.694\times(-0.2421) \approx -0.168 .
 \]
-This $-0.17$ \emph{adds} to whatever constant $\theta_{\text{Cl,SO}_4}$
+(Pitzer's 1975 approximation gave $-0.165$.)  This $-0.17$ \emph{adds} to whatever constant $\theta_{\text{Cl,SO}_4}$
 the catalogue carries (typically $\sim 0.02$): the electrostatic part
 \emph{dominates} the fitted constant here.  Dropping $E_\theta$ --- the
 ``constant-theta'' shortcut --- would mis-state the
@@ -11229,11 +11266,8 @@ enthalpy of dilution $A_L=4RT^2\,\mathrm dA_\phi/\mathrm dT$ (about
 (\code{[aphi-span]}, category \code{validity}); no number moves.  The ion
 roster is the core seawater/brine system plus carbonates and, since the
 borate slice (\S\ref{sec:hmw-borate}), borate; $\text{H}_4\text{SiO}_4$,
-$\text{HSO}_4^-$ and the higher neutral system are intentionally out.  And $J(x)$ is Pitzer's \emph{approximation} to
-the defining integral (good to $\sim10^{-3}$), not the integral itself
---- accurate enough that the limiting law and the single-salt collapse
-hold to machine precision, but a Chebyshev-grade $J(x)$ would be the next
-refinement if sub-$0.1\%$ $E_\theta$ ever mattered.
+$\text{HSO}_4^-$ and the higher neutral system are intentionally out.  $J(x)$ is the defining integral itself, to double precision
+(\S\ref{sec:hmw-etheta}).
 
 \begin{tutoriallink}
 The HMW model is the \code{pitzer} \code{AqueousActivity} reached through
@@ -49692,10 +49726,16 @@ V.\ Effects of Higher-Order Electrostatic Terms'', \emph{J.\ Solution
 Chem.}, 4(3), 249--265 (1975). The unsymmetrical higher-order mixing
 term $E_\theta(I)$ and its integral $J(x)$ (Eqs.~\ref{eq:etheta},
 \ref{eq:Jfunc}) for like-sign ions of different charge, evaluated in
-\code{PitzerForm::Etheta}; the closed-form $J(x)$ approximation is the
-one tabulated in Pitzer (1991) ``Activity Coefficients in Electrolyte
-Solutions'', 2nd ed., CRC, ch.~3, and used by USGS PHRQPITZ (Plummer et
-al.\ 1988).
+\code{PitzerForm::Etheta}; the integral is evaluated exactly
+(series and Chebyshev table, \S\ref{sec:hmw-etheta}).
+
+\bibitem{Plummer1988} Plummer, L. N., Parkhurst, D. L., Fleming, G. W.,
+\& Dunkle, S. A., ``A computer program incorporating Pitzer's equations
+for calculation of geochemical reactions in brines'', U.S.\ Geological
+Survey Water-Resources Investigations Report 88-4153 (1988).  Harvie's
+Chebyshev coefficients for $J(x)$ (p.~197, \code{DATA AK}) and their
+evaluation (p.~250, \code{BDK}); read and measured against the quadrature
+of \S\ref{sec:hmw-etheta}, not used.
 
 \bibitem{KimFrederick1988} Kim, H.-T., \& Frederick, W. J., Jr., ``Evaluation of Pitzer Ion Interaction Parameters of Aqueous Electrolytes at 25~$^\circ$C. 1. Single Salt Parameters'', J.\ Chem.\ Eng.\ Data \textbf{33} (1988) 177--184. Source of the 25~$^\circ$C single-salt pair records of Section~\ref{sec:pitzer-kim-frederick}.
 
