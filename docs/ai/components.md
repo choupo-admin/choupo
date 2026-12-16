@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (658 entries)
+## Components (659 entries)
 
 ### Volatile (curated for VLE)
 
@@ -821,6 +821,7 @@ level up.)
 | `celestite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `chrysotile` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `diopside` | — | (volatile) | — | — | — | — | — | — | — | — |   |
+| `disodiumHydrogenPhosphateDodecahydrate` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `dolomite` | 184.40 | (volatile) | — | — | — | — | — | — | — | — |   |
 | `enstatite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `epsomite` | — | (volatile) | — | — | — | — | — | — | — | — |   |

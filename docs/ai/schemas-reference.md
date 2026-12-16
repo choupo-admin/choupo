@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*135 of 135 registered operations carry a schema and are documented below.*
+*136 of 136 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -727,6 +727,29 @@ A flash SPECIFIED by a pair other than (T, P): (P, H), (P, S), (T, V/F) or (P, V
 | `spec` | ✓ | object | — | `pair` names the two variables fixed; the held one (P, or T for TVF) and the specified value (H, S or vaporFraction) — or, for PH / PS, `… |
 | `window` |   | object | — | Defaults 50-1500 K and 100 Pa - 1000 bar. A target the window cannot reach is refused naming both ends. |
 | `convergence` |   | object | — | Defaults per pair: 1e-6 J/mol (PH), 1e-9 J/(mol K) (PS), 1e-11 on the vapour fraction; maxIter 100. Announced when defaulted. |
+
+## `freezePath`  (Freeze path (ice withdrawn from the speciation))
+
+An aqueous solution cooled along a temperature grid with ICE withdrawn from the speciation. The outer unknown is ln W, the kg of liquid water per kg of feed water, solved by Brent and seeded from the previous temperature; the inner solve is the ordinary speciation at molality n_j/W with the admitted solids. Ice is present exactly where a_w(W,T) equals ice's a_w, ln(p_ice/p_liq) from the SolidPhase of water. Guards: (a) an invariant point (a_w flat in W) is located by bisection on T and ends the path; (b) without ice, the water held by liquid plus hydrates must rise with W, else refused by name; (c) `crystallization fractional` removes every solid at each step and repeats the path at half the step; (d) `suppress` names solids kept out and prints their SI when above zero. Per temperature: liquid water, ice, hydrate water, each solid, every species' molality and gamma, a_w, the pH when the network reports one, and the water and master balances.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `totals` |   | object | — | Synonym of `analyticalTotals`. |
+| `analyticalTotals` |   | object | — | `{ Na 0.486 mol/kg; Cl 0.566 mol/kg; ... }` — the element/master totals the solution is made of. `totals` is accepted as a synonym. |
+| `composition` |   | object | — | Alternative to the totals block for a case that states the solution as a composition. |
+| `pH` | ✓ | number | - | Fixes the proton balance. Read on the single-ion convention of the activity parameterisation in use — a meter reading is NBS and the run … |
+| `totalsBasis` |   | string | — | `analytical` (default): a measured ion analysis, where a feed charge imbalance is evidence of lab error and the solved-pH advisory says s… |
+| `activityModel` |   | string | — | Which per-ion model prices the gammas, e.g. davies or pitzerHMW. The model is the experiment's subject here, which is why a props BENCH m… |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
+| `networkScope` |   | string | — | full (default): every curated chemistry record reachable from the feed. restricted: only the records admitted in network ( ... ) -- requi… |
+| `network` |   | array[string] | — | Record file stems (e.g. water-dissociation) admitted when networkScope is restricted. Every name must resolve to a loaded chemistry recor… |
+| `reason` |   | string | — | Required with networkScope restricted: WHY the network is deliberately smaller (e.g. HMW theta/psi were fitted to a non-pairing treatment… |
+| `temperature` | ✓ | object | — | `{ from <K>; to <K>; n <int>; }` -- the path cools from `from` to `to` (to < from) in n points. |
+| `equilibrate` |   | object | — | Present = let the named solids precipitate to SI = 0. `minerals` is the ONLY key accepted inside; an empty list is refused, and so is any… |
+| `suppress` |   | array[string] | — | Minerals of the network kept out of the solid set; the SI of each is printed whenever it rises above zero on the path. A name that is not… |
+| `crystallization` |   | string | — | `equilibrium` (default): every solid stays in contact with the liquid. `fractional`: every solid, ice included, is removed at each step; … |
+| `output` | ✓ | object | — | `{ file <name>.csv; }` -- one row per temperature. |
 
 ## `freezingPoint`  (Freezing-point curve (ice witness))
 
