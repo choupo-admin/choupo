@@ -6,7 +6,10 @@ schema, their convention and their source page (C715 E4-0b, design note S2-5).
 
     bin/curate/check_set_records.py
 
-A set directory is any SUBDIRECTORY of data/standards/parameters/eNRTL/ (the
+A Pitzer set directory (parameters/Pitzer/<Name>/ with set.dat: closed, admits,
+aPhi, member convention) is judged by check_pitzer_set; a built-in negative covers it.
+
+An eNRTL set directory is any SUBDIRECTORY of data/standards/parameters/eNRTL/ (the
 flat <cation>-<anion>.dat files are single-salt pair records, judged by
 check_electrolyte_records and are not touched here).  Its records are read
 together; mixing a record of another convention into the set is the hybrid the
@@ -36,7 +39,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ENRTL = ROOT / "data" / "standards" / "parameters" / "eNRTL"
-SCAN_ROOTS = ("data/standards/parameters/eNRTL/*/*.dat",)
+PITZER = ROOT / "data" / "standards" / "parameters" / "Pitzer"
+FIXTURE = ROOT / "test" / "fixtures" / "pitzerSet" / "constant" / "parameters" / "Pitzer" / "Synth2"
+SCAN_ROOTS = ("data/standards/parameters/eNRTL/*/*.dat", "data/standards/parameters/Pitzer/*/set.dat",
+              "data/standards/parameters/Pitzer/*/*/*.dat")
+PITZER_MEMBERS = ("pairs", "theta", "psi", "lambda", "zeta")
 NUM = r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
 
 
@@ -106,6 +113,47 @@ def check_set(d):
     return errs
 
 
+def check_pitzer_set(d):
+    """A Pitzer set (low-T L1a): set.dat closed/admits/aPhi, and every member
+    record under pairs/ theta/ psi/ lambda/ zeta/ carrying the set's convention."""
+    errs = []
+    sp = d / "set.dat"
+    if not sp.exists():
+        return [f"Pitzer/{d.name}: no set.dat (R-P4)"]
+    st = strip_comments(sp.read_text())
+    where = f"Pitzer/{d.name}/set.dat"
+    if key(st, "recordType") != "pitzerSet":
+        errs.append(f"{where}: recordType is not pitzerSet")
+    if key(st, "name") != d.name:
+        errs.append(f"{where}: name is not the directory's")
+    conv = key(st, "convention")
+    if not conv:
+        errs.append(f"{where}: no convention")
+    closed = key(st, "closed")
+    if closed not in ("yes", "no"):
+        errs.append(f"{where}: `closed yes|no;` is required")
+    if closed == "no" and re.search(r"(?m)^\s*admits\b", st):
+        errs.append(f"{where}: `admits` belongs to a closed set only")
+    if closed == "yes" and not re.search(r"(?m)^\s*admits\s*\(", st):
+        errs.append(f"{where}: a closed set declares `admits ( ... );` (possibly empty)")
+    if not re.search(r"aPhi\s*\{[^}]*?value\s+" + NUM + r"\s*;", st, flags=re.S):
+        errs.append(f"{where}: no aPhi {{ value <A_phi at 298.15 K>; }}")
+    members = 0
+    for sub in PITZER_MEMBERS:
+        for f in sorted((d / sub).glob("*.dat")) if (d / sub).is_dir() else []:
+            members += 1
+            t = strip_comments(f.read_text())
+            w = f"Pitzer/{d.name}/{sub}/{f.name}"
+            c = key(t, "convention")
+            if c is None:
+                errs.append(f"{w}: NO `convention` (R-P2: the set loader requires it on every member)")
+            elif conv and c != conv:
+                errs.append(f"{w}: convention {c} is not the set's {conv} (R-P2)")
+    if members == 0:
+        errs.append(f"Pitzer/{d.name}: no member record under pairs/ theta/ psi/ lambda/ zeta/")
+    return errs
+
+
 def main():
     sets = [d for d in sorted(ENRTL.iterdir()) if d.is_dir()]
     if not sets:
@@ -114,6 +162,23 @@ def main():
     errs = []
     for d in sets:
         errs += check_set(d)
+    psets = [d for d in sorted(PITZER.iterdir()) if d.is_dir() and (d / "set.dat").exists()] if PITZER.is_dir() else []
+    for d in psets:
+        errs += check_pitzer_set(d)
+    # Pitzer sets: the synthetic fixture must itself pass, and a copy without
+    # `convention` on one member must FAIL.
+    if FIXTURE.is_dir():
+        errs += check_pitzer_set(FIXTURE)
+        with tempfile.TemporaryDirectory() as tmp:
+            dd = Path(tmp) / FIXTURE.name
+            # C421 exception: a parameter-set directory fixture, not a case; the negative edits one record.
+            shutil.copytree(FIXTURE, dd)
+            victim = sorted((dd / "pairs").glob("*.dat"))[0]
+            victim.write_text(re.sub(r"(?m)^convention\s+[^;]+;\n", "", victim.read_text()))
+            if not any("NO `convention`" in e for e in check_pitzer_set(dd)):
+                errs.append("SELF-TEST: a Pitzer member missing `convention` was NOT caught")
+    else:
+        errs.append("SELF-TEST: the Pitzer fixture test/fixtures/pitzerSet/.../Synth2 is missing")
     # built-in negative: remove `convention` from one record of a copy, must FAIL
     with tempfile.TemporaryDirectory() as tmp:
         dd = Path(tmp) / sets[0].name
@@ -129,7 +194,7 @@ def main():
             print("  - " + e)
         return 1
     n = sum(len(list(d.glob("*.dat"))) for d in sets)
-    print(f"check_set_records: OK -- ({len(sets)} set(s), {n} records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry")
+    print(f"check_set_records: OK -- ({len(sets)} eNRTL set(s), {n} records; {len(psets)} Pitzer set(s) shipped; the missing-convention negatives, eNRTL and Pitzer, fail as they must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry")
     return 0
 
 
