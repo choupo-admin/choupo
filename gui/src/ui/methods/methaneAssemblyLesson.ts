@@ -73,7 +73,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "eighths of the step by the dense output, with \\(\\tau\\) the midpoint of the interval of "
       + "largest slope (the IgnitionTracker of src/applications/choupoBatch/main.cpp); where a run "
       + "lacks the dense output the value is read on the write grid, the line "
-      + "`if (d > best)` at src/applications/choupoBatch/main.cpp:2507, and it is printed but not "
+      + "`if (d > best)` at src/applications/choupoBatch/main.cpp:2509, and it is printed but not "
       + "published.  The log line states which of the two was used.  The sensitivity analysis of "
       + "the last sections uses a third definition, the time at which the temperature first "
       + "exceeds its starting value by a declared rise (400 K when the case gives none), "

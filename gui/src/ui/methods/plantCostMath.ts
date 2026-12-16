@@ -580,7 +580,7 @@ export const ENGINE_SOURCES: readonly EngineSource[] = [
   { file: "src/postProcessing/costing/CostingModel.H", line: 69,
     needle: "inline constexpr scalar contingencyAndFee = 1.18;",
     says: "C_TM = 1.18 C_BM, contingency and fee" },
-  { file: "src/postProcessing/costing/Turton.cpp", line: 755,
+  { file: "src/postProcessing/costing/Turton.cpp", line: 767,
     needle: "const scalar C_TM       = costing::contingencyAndFee * C_BM;",
     says: "each item's total module cost is 1.18 times its bare-module cost" },
   { file: "src/postProcessing/EconomicsPass.cpp", line: 280,
