@@ -50,6 +50,10 @@ REQUIRED = (
     "R-P3 control:",
     "R-P4: an unknown set refuses by name",
     "missing reason: select() with an empty reason refuses",
+    "D6: ice toner32ToAnalytic vs ColdChem log K",
+    "D6: ice toner32ToAnalytic vs eq 32 as printed",
+    "D6: halite toner32ToAnalytic vs ColdChem log K",
+    "D6: halite toner32ToAnalytic vs eq 32 as printed",
 )
 
 
@@ -81,6 +85,33 @@ def main() -> int:
             print("  - required row did not PASS:", n)
         if p.returncode != 0 and not bad:
             print("  - exit", p.returncode, (p.stderr or p.stdout)[-400:])
+        return 1
+    #  low-T L1b: the set-owned solids fixture, read from a run of choupoProps.
+    with tempfile.TemporaryDirectory(prefix="psc_s_") as td:
+        fx = Path(td) / "fx"
+        shutil.copytree(ROOT / "test/fixtures/pitzerSetSolids", fx)
+        env = dict(__import__("os").environ, CHOUPO_HOME=str(ROOT))
+        q = subprocess.run([str(LIB / "choupoProps")], cwd=fx, env=env,
+                           capture_output=True, text=True, timeout=300)
+    out = q.stdout
+    si = [ln for ln in out.splitlines() if ln.startswith("  SI:")]
+    names_ok = bool(si) and all(
+        [t for t in ln.split()[1:] if not re.match(r"[-+]?\d", t)]
+        == ["glauberite", "hydrohalite", "leonhardite"] for ln in si)
+    l1b = {
+        "the run exits 0": q.returncode == 0,
+        "SI rows are exactly glauberite, hydrohalite, leonhardite (no other solid)": names_ok,
+        "glauberite takes the set's log K(25 C) -5.2115": "SI_glauberite is on the constant of the Pitzer set Synth3: log K(25 C) -5.2115" in out,
+        "leonhardite answers to the alias starkeyite": "(the set's name: starkeyite)" in out,
+        "hydrohalite enters under the set (identity-only record)": "SI_hydrohalite is on the constant of the Pitzer set Synth3" in out,
+        "no pH row under reportsPH no": "no pH -- the Pitzer set Synth3" in out,
+        "an empty `complexes ( );` forms no complex": "no complex is formed" in out,
+    }
+    badl = [k for k, v in l1b.items() if not v]
+    if badl:
+        print("check_pitzer_set: FAIL -- L1b fixture (pitzerSetSolids):")
+        for k in badl:
+            print("  -", k)
         return 1
     pin = [ln for ln in passed if ln.startswith("pinned:")]
     worst = max(float(ln.split()[-2]) for ln in pin)
