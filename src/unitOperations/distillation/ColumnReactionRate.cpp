@@ -69,7 +69,8 @@ scalar rate(const columnInternal::ColumnReaction& rx, const ThermoPackage& therm
         if (rx.nu[i]  >  0.0) ar *= std::pow(a, rx.nu[i]);
     }
     scalar r = kf * af - kr * ar;
-    if (rx.adsorption) r /= std::max(sumA * sumA, 1.0e-300);
+    // sumA == 0 only when every activity is zero, and then af = ar = 0: the rate is zero.
+    if (rx.adsorption) r = (sumA > 0.0) ? r / (sumA * sumA) : 0.0;
     return r;
 }
 
