@@ -167,7 +167,7 @@ describe("equilibrium-or-rate-based: the three engine sweeps", () => {
   });
   it("the three correlations span more than twenty points at the comparison load", () => {
     const at = sweepsOf().map((s) => atFs(s!, COMPARE_FS)!.overall);
-    expect(at[0]).toBeCloseTo(0.7337, 3);   // AIChE (0.7349 before C398 d2: Wilke-Chang's V_A at Tb)
+    expect(at[0]).toBeCloseTo(0.6934, 3);   // AIChE (0.7337 before C735: liquid rate per weir length; 0.7349 before C398 d2)
     expect(at[1]).toBeCloseTo(0.8994, 3);   // Chan & Fair (0.9012 before C398 d2)
     expect(at[2]).toBeCloseTo(0.6225, 3);   // Syeda & Chuang
     const spread = Math.max(...at) - Math.min(...at);
@@ -224,7 +224,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
         "E_a = E_MV / (1 + E_MV psi/(1 - psi))",
         "one slope per",
         "Weeping is not",
-        "is an OPEN uncertainty",
+        "THE LIQUID TERM IS PER UNIT WEIR LENGTH (C735)",
       ],
       "RateBasedSegment.H": [
         "Per segment 5n + 5 unknowns (n = 2: 15)",
