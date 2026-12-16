@@ -1193,3 +1193,8 @@ reducer `progressOnChunk` (`runProgress.ts`) records `sequence` and `tearIters`
 and the C115 pulse (`SolvingHalo`) lights a node after `FRAME_MS` = 33 ms.
 Durations are the engine's (`ms`), never the page's clock; `replayAt` indexes
 the record for a slow replay.  Goldens do not read these lines.
+A Newton finite-difference sweep prints ONE `<<<Choupo:probe var= units= ms=
+after=>>>` line (the Newton's `onJacobianBegin/End` hooks label the sweep), not
+a pair per unit (cavett01 log 611 KB -> 157 KB).  After the run
+`ui/RunReplay.tsx` (in the run-summary strip) replays the recorded sequence
+through `replayAt`: read-only, no left tree; the speed is only the hold time.
