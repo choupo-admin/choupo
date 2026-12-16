@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2102,
+  "cases": 2103,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 49
+  "anchored": 50
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24829,6 +24829,16 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/lowT01_toner_check": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/mea01_austgen1989": {
    "application": "choupoProps",
    "ops": [
@@ -35923,6 +35933,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
@@ -42929,6 +42940,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",
