@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "Wang (2015) packed-bed hydraulics anchor (Appendix C, Table C.1): air-water properties for pressure drop, holdup and flood";
+description   "Wang (2015) packed-bed hydraulics anchor (Appendix C, Table C.1): air-water properties for pressure drop, holdup and flood; pressure drop, holdup and flood evaluated by the props op packingCorrelation";
 verbosity     2;
