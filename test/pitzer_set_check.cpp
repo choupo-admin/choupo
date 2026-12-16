@@ -32,7 +32,10 @@
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/electrolyte/PitzerSet.H"
 #include "thermo/electrolyte/PitzerTemperatureSeries.H"
+#include "thermo/electrolyte/SpeciationSolver.H"
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <functional>
@@ -233,6 +236,54 @@ int main(int argc, char** argv)
     rowTrue("R-P3: a second, different set refuses",
             refuses([&] { PitzerSet::select("SynthB", "other", "check3"); }, {"R-P3", "SynthB"}));
     PitzerSet::resetSelectionForTest();
+
+    // ---- D6 (low-T L1b): the eq-32 loader against ColdChem.dat, 4 temperatures
+    //  Toner & Catling 2017b (J. Chem. Eng. Data 62, 3151) Table 11, journal
+    //  p. 3163 (page M of the ASAP PDF; read on the page image, 200 dpi):
+    //  ln K = a0 + a1(1/T-1/Tr) + a2 ln(T/Tr) + a3(T-Tr) + a4(T^2-Tr^2)
+    //         + a5(1/T^2-1/Tr^2).  ColdChem.dat prints the same row as PHREEQC
+    //  -analytic A1..A6 (log10 K = A1 + A2 T + A3/T + A4 log10 T + A5/T^2 + A6 T^2).
+    //  The limit is the PAGE's precision: Table 11 prints 7 significant digits
+    //  and ColdChem was built from the unrounded fit, so each A_i differs from
+    //  the page-derived one by up to 3e-7 relative (measured: ice 1e-8..9e-8,
+    //  halite up to 3e-7).  The loader's exactness is the eq-32 row (1e-12); the
+    //  ColdChem row is the independent check at the page's digits, 1e-6, taken
+    //  relative to the sum of the absolute terms.
+    {
+        struct Probe { const char* name; std::vector<double> a; std::array<double,6> cc; };
+        const std::vector<Probe> probes = {
+            {"ice", {2.378262e-01, 8.033261e+02, 3.654094e+00, 1.178913e-02, -1.173369e-05, -1.731021e+04},
+             {-1.10976341E+01, 5.11995404E-03, 3.48880086E+02, 3.65409383E+00, -7.51772938E+03, -5.09587694E-06}},
+            {"halite", {3.659521e+00, 3.252065e+03, 4.375405e+01, -1.642877e-01, 7.855043e-05, -1.660947e+05},
+             {-9.23625740E+01, -7.13492206E-02, 1.41235386E+03, 4.37540523E+01, -7.21340330E+04, 3.41140194E-05}}};
+        const double Ts[4] = {298.15, 273.15, 248.15, 223.15};
+        for (const auto& pr : probes)
+        {
+            KTcorrection kt;  double lk25 = 0.0;
+            toner32ToAnalytic(pr.a, kt, lk25);
+            double worst = 0.0, worstEq = 0.0;
+            for (double T : Ts)
+            {
+                const double l10 = std::log(10.0), Tr = 298.15;
+                auto ana = [&](const std::array<double,6>& c)
+                { return c[0] + c[1]*T + c[2]/T + c[3]*std::log10(T) + c[4]/(T*T) + c[5]*T*T; };
+                auto mag = [&](const std::array<double,6>& c)
+                { return std::fabs(c[0]) + std::fabs(c[1]*T) + std::fabs(c[2]/T)
+                       + std::fabs(c[3]*std::log10(T)) + std::fabs(c[4]/(T*T)) + std::fabs(c[5]*T*T); };
+                const double engine = ana(kt.a);
+                worst = std::max(worst, std::fabs(engine - ana(pr.cc)) / mag(pr.cc));
+                const auto& a = pr.a;
+                const double eq32 = (a[0] + a[1]*(1/T - 1/Tr) + a[2]*std::log(T/Tr) + a[3]*(T - Tr)
+                                    + a[4]*(T*T - Tr*Tr) + a[5]*(1/(T*T) - 1/(Tr*Tr))) / l10;
+                worstEq = std::max(worstEq, std::fabs(engine - eq32));
+            }
+            row(std::string("D6: ") + pr.name + " toner32ToAnalytic vs ColdChem log K, 4 T (rel to term sum)",
+                worst, 1e-6);
+            row(std::string("D6: ") + pr.name + " toner32ToAnalytic vs eq 32 as printed, 4 T (abs log10)",
+                worstEq, 1e-12);
+            row(std::string("D6: ") + pr.name + " logK25 == a0/ln10", lk25 - pr.a[0] / std::log(10.0), 1e-15);
+        }
+    }
 
     std::cerr.rdbuf(oldBuf);
     std::printf("%s  %d PASS  %d FAIL\n", n_fail == 0 ? "PITZER_SET_OK" : "PITZER_SET_FAIL",
