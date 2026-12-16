@@ -47628,6 +47628,47 @@ product: AAD 125.9\,\%, every point above). The deviation is a film coefficient 
 (or the area of Tsai's fit too low there), and the law is not conservative at low load. Source: Wang (2015), Eqs.~5-8 to 5-10, 5-16 to 5-22,
 Table~5.3; Valenz et al.\ (2011); Tsai et al.\ (2011), Eq.~21.
 
+\paragraph{The packing laws at a list of points: the props operation \texttt{packingCorrelation}.}\label{sec:packing-correlation-op}
+The \texttt{choupoProps} operation \texttt{packingCorrelation} evaluates the correlations of this chapter
+without a column: at a list of points $(L, u_G \text{ or } F, T, P)$ it returns, for one packing (a record of the assets
+home or inline geometry), the effective area $a_e$, the film coefficients $k_L$, $k_G$, the products $k_La$, $k_Ga$,
+the heights $H_G$, $H_L$, $H_{OG}$, the holdup, the pressure drop and the flood fraction.  The laws are the ones the
+packed units use, chosen by the same words as a unit's \texttt{packing \{\}} block:
+\texttt{model} Rocha--Bravo--Fair (\ref{sec:packing-rbf}), Delft (\ref{sec:packing-delft}), Billet--Schultes
+(\ref{sec:billetSchultes}) or Onda (\ref{sec:packing-onda}); \texttt{effectiveArea Tsai} (\ref{sec:packing-tsai});
+\texttt{filmCoefficients Wang} (\ref{sec:packing-wang-films}); \texttt{hydraulics GPDC} (\ref{sec:packing-gpdc}).
+The liquid density, viscosity and surface tension come from the package's single liquid-property door, the gas
+density and viscosity from the package's equation of state and gas transport, so the operation and the unit print the
+same number for the same state.  \emph{Diffusivities are never defaulted}: $D_L$ is either the package's liquid
+diffusivity of a named solute in the liquid or a declared value (or a value per point), and $D_G$ is the package's
+gas diffusivity of a named solute, Fuller's equation with declared volumes and molar masses, or a declared value;
+a case that gives none is refused by name.
+
+Where a point carries a measured value (inline, or read by column from a data file) the operation prints the signed
+deviation per point and the absolute average deviation (AAD) per quantity, the figure the gates of
+sections~\ref{sec:packing-anchor} and \ref{sec:packing-hydraulics-anchor} pin.  \emph{Flooding}: a point is
+left out of every AAD (and of the transfer-unit quantities) when the model itself says it floods (Rocha--Bravo--Fair's
+drop above \texttt{floodDrop}, the GPDC's flood line, Billet--Schultes' flood fraction), and it is listed as
+\texttt{FLOODED}; \texttt{floodDrop} (Pa/m) replaces the model's flood-defining drop where the experiment states its
+own (Wang: 1630~Pa/m), and \texttt{floodCriterion} (Pa/m) additionally leaves out every point whose \emph{measured}
+drop is at or above it.  The counts are published, so what was excluded is never silent.
+
+\emph{Transfer units.}  Given $\lambda = mG/L$ (or $m$, $G$, $L$), the operation combines the two film heights as
+\begin{align}
+H_{OG} &= H_G + \lambda H_L, \label{eq:packop-hog}\\
+\mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda-1}, \qquad \mathrm{HETP}\to H_{OG}\ (\lambda\to1), \label{eq:packop-hetp}\\
+f_L &= \frac{\lambda H_L}{H_{OG}}, \label{eq:packop-share}
+\end{align}
+the liquid-film share $f_L$ of the height of a transfer unit; \texttt{lambdaSweep} tabulates the three over a list of
+$\lambda$.  With \texttt{heights \{ HG, HL \}} and no bed only these relations are evaluated.  Validity: the
+equilibrium line and the operating line are both straight over the bed (constant $m$ and $\lambda$: dilute
+absorption or stripping, or a stage of a column where both slopes are nearly constant); for curved lines $\lambda$ is
+a local value and Eq.~\eqref{eq:packop-hetp} is not the HETP of the whole bed.  Example ($H_G = 0.45$~m,
+$H_L = 0.30$~m): $\lambda = 0.8$ gives $H_{OG} = 0.69$~m, HETP $= 0.770$~m and $f_L = 0.348$; $\lambda = 1$ gives
+HETP $= H_{OG} = 0.75$~m.  Source: Rocha, Bravo and Fair (1996, Eqs.~16--17)\cite{RochaBravoFair1996}, the standard
+two-film combination of Treybal and of Seader, Henley and Roper.  The cases \texttt{packingAnchor01}--\texttt{03} and
+\texttt{packingHydraulics01}--\texttt{02} read their AADs from this operation.
+
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
 stages: gas rising, liquid falling, both in plug flow, with the transferring solutes crossing two films.
