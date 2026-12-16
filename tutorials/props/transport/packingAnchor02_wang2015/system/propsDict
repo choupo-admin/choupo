@@ -230,4 +230,136 @@ operations
         state       { T 319.15 K;  P 1 bar;  composition { water 1.0;  toluene 0.0; } }
         properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_toluene_in_water );
     }
+    {
+        name        wang_MP250Y_RBF;
+        type        packingCorrelation;
+        // MP250Y: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D1 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { ae_over_ap (14); } }
+            { file "constant/wang2015_appendixD.dat"; select ( D2 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kL (13 1e-05); } }
+        );
+    }
+    {
+        name        wang_MP250Y_Tsai;
+        type        packingCorrelation;
+        // MP250Y, Tsai area: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; effectiveArea Tsai; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D1 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { ae_over_ap (14); } }
+            { file "constant/wang2015_appendixD.dat"; select ( D2 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kL (13 1e-05); } }
+        );
+    }
+    {
+        name        wang_MP250Y_TsaiWangGeometry;
+        type        packingCorrelation;
+        // MP250Y, Tsai area with Wang's B and h: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; effectiveArea Tsai; installed { corrugationBase 0.03016 m; corrugationHeight 0.0111 m; source "Wang 2015 Table 5.1"; } diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D1 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { ae_over_ap (14); } }
+            { file "constant/wang2015_appendixD.dat"; select ( D2 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kL (13 1e-05); } }
+        );
+    }
+    {
+        name        wang_MP250Y_WangFilms;
+        type        packingCorrelation;
+        // MP250Y, Wang films (fit-consistency, not validation): Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; filmCoefficients Wang; installed { corrugationBase 0.03016 m; corrugationHeight 0.0111 m; source "Wang 2015 Table 5.1"; } diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D2 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kL (13 1e-05); } }
+        );
+    }
+    {
+        name        wang_RSR03_BS;
+        type        packingCorrelation;
+        // RSR#0.3: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record RaschigSuperRing-metal-No0.3; model BilletSchultes; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D1 "RSR#0.3" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { ae_over_ap (14); } }
+            { file "constant/wang2015_appendixD.dat"; select ( D2 "RSR#0.3" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kL (13 1e-05); } }
+        );
+    }
+    {
+        name        wang_RSR03_WangFilms;
+        type        packingCorrelation;
+        // RSR#0.3, Wang films: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record RaschigSuperRing-metal-No0.3; model BilletSchultes; filmCoefficients Wang; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D2 "RSR#0.3" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kL (13 1e-05); } }
+        );
+    }
+    {
+        name        wang_RSR05_BS;
+        type        packingCorrelation;
+        // RSR#0.5: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record RaschigSuperRing-metal-No0.5; model BilletSchultes; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { solute toluene; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D1 "RSR#0.5" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { ae_over_ap (14); } }
+        );
+    }
+
 );

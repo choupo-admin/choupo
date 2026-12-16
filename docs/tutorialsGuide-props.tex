@@ -8454,9 +8454,30 @@ The golden master locks every computed value at reltol 1e-4.
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_293K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{valenz\_RBF}\\[-1pt]{\tiny packingCorrelation}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{valenz\_Tsai}\\[-1pt]{\tiny packingCorrelation}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{valenz\_TsaiWang}\\[-1pt]{\tiny packingCorrelation}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{hetp\_example}\\[-1pt]{\tiny packingCorrelation}};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Water at 20 C as this package returns it: density, viscosity, surface tension and the infinite-dilution diffusivity of O2; read by bin/curate/check\_packing\_anchor.py to evaluate the packing correlations at the conditions of Valenz et al. (2011)}
+\begin{tutgolden}
+\goldrow{diag}{valenz\_RBF}{aad\_ae}{74.0785745085}
+\goldrow{diag}{valenz\_RBF}{aad\_kLa}{49.1961450143}
+\goldrow{diag}{valenz\_RBF}{meanDev\_ae}{-74.0785745085}
+\goldrow{diag}{valenz\_RBF}{meanDev\_kLa}{-49.1961450143}
+\goldrow{diag}{valenz\_RBF}{nAboveFloodCriterion}{0}
+\goldrow{diag}{valenz\_RBF}{nFlooded}{0}
+\goldrow{diag}{valenz\_RBF}{nPoints}{18}
+\goldrow{diag}{valenz\_RBF}{n\_ae}{10}
+\goldrow{diag}{valenz\_RBF}{n\_kLa}{8}
+\goldrow{diag}{valenz\_Tsai}{aad\_ae}{7.51846356524}
+\goldrow{diag}{valenz\_Tsai}{aad\_kLa}{125.94697388}
+\goldrow{diag}{valenz\_Tsai}{meanDev\_ae}{6.90168006305}
+\goldrow{diag}{valenz\_Tsai}{meanDev\_kLa}{125.94697388}
+\goldrow{diag}{valenz\_Tsai}{nAboveFloodCriterion}{0}
+\goldmore{48}
+\end{tutgolden}
 
 \clearpage
 \tutentry{packingAnchor02\_wang2015}{tutorials/props/transport/packingAnchor02\_wang2015}
@@ -8477,6 +8498,23 @@ The golden master locks every computed value at reltol 1e-4.
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Wang (2015) packing anchor, liquid side: water and toluene in water, 10-46 C}
+\begin{tutgolden}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_ae}{75.064435879}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_kL}{157.862016545}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_ae}{-75.064435879}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_kL}{157.862016545}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nAboveFloodCriterion}{0}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nFlooded}{0}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nPoints}{29}
+\goldrow{diag}{wang\_MP250Y\_RBF}{n\_ae}{22}
+\goldrow{diag}{wang\_MP250Y\_RBF}{n\_kL}{7}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{aad\_ae}{7.34517771487}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{aad\_kL}{157.862016545}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{meanDev\_ae}{-6.55287555443}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{meanDev\_kL}{157.862016545}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{nAboveFloodCriterion}{0}
+\goldmore{40}
+\end{tutgolden}
 
 \clearpage
 \tutentry{packingAnchor03\_wang2015\_gas}{tutorials/props/transport/packingAnchor03\_wang2015\_gas}
@@ -8497,6 +8535,23 @@ The golden master locks every computed value at reltol 1e-4.
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Wang (2015) packing anchor, gas side: viscosity of air with 0.1 mol \% SO2 at 1 atm, 10-46 C}
+\begin{tutgolden}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_kG}{27.2383969302}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_kG}{-27.2383969302}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nAboveFloodCriterion}{0}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nFlooded}{0}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nPoints}{6}
+\goldrow{diag}{wang\_MP250Y\_RBF}{n\_kG}{6}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{aad\_kG}{27.2383969302}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{meanDev\_kG}{-27.2383969302}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{nAboveFloodCriterion}{0}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{nFlooded}{0}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{nPoints}{6}
+\goldrow{diag}{wang\_MP250Y\_Tsai}{n\_kG}{6}
+\goldrow{diag}{wang\_MP250Y\_TsaiWangGeometry}{aad\_kG}{27.2383969302}
+\goldrow{diag}{wang\_MP250Y\_TsaiWangGeometry}{meanDev\_kG}{-27.2383969302}
+\goldmore{22}
+\end{tutgolden}
 
 \clearpage
 \tutentry{packingHydraulics01\_wang2015}{tutorials/props/transport/packingHydraulics01\_wang2015}
@@ -8517,6 +8572,23 @@ The golden master locks every computed value at reltol 1e-4.
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Wang (2015) packed-bed hydraulics anchor: water and air properties, 5-46 C, for the pressure drop, holdup and flood of Table C.1}
+\begin{tutgolden}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_dPdz\_dry}{11.6828257907}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_dPdz\_low}{16.6234942393}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_dPdz\_wet}{22.9448957334}
+\goldrow{diag}{wang\_MP250Y\_RBF}{aad\_holdup}{37.026927336}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_dPdz\_dry}{11.6828257907}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_dPdz\_low}{15.7945441241}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_dPdz\_wet}{2.71938463771}
+\goldrow{diag}{wang\_MP250Y\_RBF}{meanDev\_holdup}{-37.026927336}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nAboveFloodCriterion}{5}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nFlooded}{0}
+\goldrow{diag}{wang\_MP250Y\_RBF}{nPoints}{67}
+\goldrow{diag}{wang\_MP250Y\_RBF}{n\_dPdz\_dry}{14}
+\goldrow{diag}{wang\_MP250Y\_RBF}{n\_dPdz\_low}{38}
+\goldrow{diag}{wang\_MP250Y\_RBF}{n\_dPdz\_wet}{48}
+\goldmore{25}
+\end{tutgolden}
 
 \clearpage
 \tutentry{packingHydraulics02\_raschig\_superring}{tutorials/props/transport/packingHydraulics02\_raschig\_superring}
@@ -8524,9 +8596,28 @@ The golden master locks every computed value at reltol 1e-4.
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_20C}\\[-1pt]{\tiny propertyPoint}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gas\_20C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{sheet\_RSR03\_BS}\\[-1pt]{\tiny packingCorrelation}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{sheet\_RSR05\_BS}\\[-1pt]{\tiny packingCorrelation}};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Wang (2015) packed-bed hydraulics anchor: water and air properties, 5-46 C, for the pressure drop, holdup and flood of Table C.1}
+\begin{tutgolden}
+\goldrow{diag}{sheet\_RSR03\_BS}{aad\_dPdz\_dry}{10.8388541652}
+\goldrow{diag}{sheet\_RSR03\_BS}{aad\_dPdz\_wet}{10.2097893038}
+\goldrow{diag}{sheet\_RSR03\_BS}{meanDev\_dPdz\_dry}{10.8388541652}
+\goldrow{diag}{sheet\_RSR03\_BS}{meanDev\_dPdz\_wet}{-3.04321230681}
+\goldrow{diag}{sheet\_RSR03\_BS}{nAboveFloodCriterion}{0}
+\goldrow{diag}{sheet\_RSR03\_BS}{nFlooded}{0}
+\goldrow{diag}{sheet\_RSR03\_BS}{nPoints}{60}
+\goldrow{diag}{sheet\_RSR03\_BS}{n\_dPdz\_dry}{14}
+\goldrow{diag}{sheet\_RSR03\_BS}{n\_dPdz\_wet}{46}
+\goldrow{diag}{sheet\_RSR05\_BS}{aad\_dPdz\_dry}{7.40243833805}
+\goldrow{diag}{sheet\_RSR05\_BS}{aad\_dPdz\_wet}{10.0074653864}
+\goldrow{diag}{sheet\_RSR05\_BS}{meanDev\_dPdz\_dry}{7.40243833805}
+\goldrow{diag}{sheet\_RSR05\_BS}{meanDev\_dPdz\_wet}{-1.83415145026}
+\goldrow{diag}{sheet\_RSR05\_BS}{nAboveFloodCriterion}{0}
+\goldmore{4}
+\end{tutgolden}
 
 \clearpage
 \tutentry{purelaws01\_methanol\_isopropanol\_water}{tutorials/props/transport/purelaws01\_methanol\_isopropanol\_water}

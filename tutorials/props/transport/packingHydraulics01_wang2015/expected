@@ -1,0 +1,44 @@
+# Reference KPIs of the packingCorrelation rows (recorded by hand from a run; runTests --record skips a case with no kpis block).
+# The rows pin what the op PUBLISHES: the AAD (aad_*) and mean signed deviation (meanDev_*) of the engine against the measured
+# points the case carries, point counts (n_*), flooded-point counts.  The measured values are the primary's (see the case header);
+# a deviation is a COMPARISON, not an agreement, so no row is an `anchor`: the model is 20-200 %% off on several of them, said so.
+# kind   name      key         expected        reltol
+diag    wang_MP250Y_RBF              aad_dPdz_dry           11.6828257907  1e-6
+diag    wang_MP250Y_RBF              aad_dPdz_low           16.6234942393  1e-6
+diag    wang_MP250Y_RBF              aad_dPdz_wet           22.9448957334  1e-6
+diag    wang_MP250Y_RBF              aad_holdup             37.026927336  1e-6
+diag    wang_MP250Y_RBF              meanDev_dPdz_dry       11.6828257907  1e-6
+diag    wang_MP250Y_RBF              meanDev_dPdz_low       15.7945441241  1e-6
+diag    wang_MP250Y_RBF              meanDev_dPdz_wet       2.71938463771  1e-6
+diag    wang_MP250Y_RBF              meanDev_holdup         -37.026927336  1e-6
+diag    wang_MP250Y_RBF              nAboveFloodCriterion   5  1e-6
+diag    wang_MP250Y_RBF              nFlooded               0  1e-6
+diag    wang_MP250Y_RBF              nPoints                67  1e-6
+diag    wang_MP250Y_RBF              n_dPdz_dry             14  1e-6
+diag    wang_MP250Y_RBF              n_dPdz_low             38  1e-6
+diag    wang_MP250Y_RBF              n_dPdz_wet             48  1e-6
+diag    wang_MP250Y_RBF              n_holdup               48  1e-6
+diag    wang_MP250Y_GPDC             aad_dPdz_low           72.064340167  1e-6
+diag    wang_MP250Y_GPDC             aad_dPdz_wet           63.6417440409  1e-6
+diag    wang_MP250Y_GPDC             meanDev_dPdz_low       72.064340167  1e-6
+diag    wang_MP250Y_GPDC             meanDev_dPdz_wet       60.151159263  1e-6
+diag    wang_MP250Y_GPDC             nAboveFloodCriterion   5  1e-6
+diag    wang_MP250Y_GPDC             nFlooded               0  1e-6
+diag    wang_MP250Y_GPDC             nPoints                67  1e-6
+diag    wang_MP250Y_GPDC             n_dPdz_low             38  1e-6
+diag    wang_MP250Y_GPDC             n_dPdz_wet             48  1e-6
+diag    wang_RSR03_BS                aad_dPdz_dry           37.3347087396  1e-6
+diag    wang_RSR03_BS                aad_dPdz_low           22.5677849941  1e-6
+diag    wang_RSR03_BS                aad_dPdz_wet           28.6289529382  1e-6
+diag    wang_RSR03_BS                aad_holdup             24.8786759635  1e-6
+diag    wang_RSR03_BS                meanDev_dPdz_dry       37.3347087396  1e-6
+diag    wang_RSR03_BS                meanDev_dPdz_low       -22.5677849941  1e-6
+diag    wang_RSR03_BS                meanDev_dPdz_wet       -28.5354498253  1e-6
+diag    wang_RSR03_BS                meanDev_holdup         -24.8786759635  1e-6
+diag    wang_RSR03_BS                nAboveFloodCriterion   8  1e-6
+diag    wang_RSR03_BS                nFlooded               0  1e-6
+diag    wang_RSR03_BS                nPoints                63  1e-6
+diag    wang_RSR03_BS                n_dPdz_dry             12  1e-6
+diag    wang_RSR03_BS                n_dPdz_low             17  1e-6
+diag    wang_RSR03_BS                n_dPdz_wet             43  1e-6
+diag    wang_RSR03_BS                n_holdup               43  1e-6

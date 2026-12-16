@@ -1,0 +1,59 @@
+# Reference KPIs of the packingCorrelation rows (recorded by hand from a run; runTests --record skips a case with no kpis block).
+# The rows pin what the op PUBLISHES: the AAD (aad_*) and mean signed deviation (meanDev_*) of the engine against the measured
+# points the case carries, point counts (n_*), flooded-point counts.  The measured values are the primary's (see the case header);
+# a deviation is a COMPARISON, not an agreement, so no row is an `anchor`: the model is 20-200 %% off on several of them, said so.
+# kind   name      key         expected        reltol
+diag    wang_MP250Y_RBF              aad_ae                 75.064435879  1e-6
+diag    wang_MP250Y_RBF              aad_kL                 157.862016545  1e-6
+diag    wang_MP250Y_RBF              meanDev_ae             -75.064435879  1e-6
+diag    wang_MP250Y_RBF              meanDev_kL             157.862016545  1e-6
+diag    wang_MP250Y_RBF              nAboveFloodCriterion   0  1e-6
+diag    wang_MP250Y_RBF              nFlooded               0  1e-6
+diag    wang_MP250Y_RBF              nPoints                29  1e-6
+diag    wang_MP250Y_RBF              n_ae                   22  1e-6
+diag    wang_MP250Y_RBF              n_kL                   7  1e-6
+diag    wang_MP250Y_Tsai             aad_ae                 7.34517771487  1e-6
+diag    wang_MP250Y_Tsai             aad_kL                 157.862016545  1e-6
+diag    wang_MP250Y_Tsai             meanDev_ae             -6.55287555443  1e-6
+diag    wang_MP250Y_Tsai             meanDev_kL             157.862016545  1e-6
+diag    wang_MP250Y_Tsai             nAboveFloodCriterion   0  1e-6
+diag    wang_MP250Y_Tsai             nFlooded               0  1e-6
+diag    wang_MP250Y_Tsai             nPoints                29  1e-6
+diag    wang_MP250Y_Tsai             n_ae                   22  1e-6
+diag    wang_MP250Y_Tsai             n_kL                   7  1e-6
+diag    wang_MP250Y_TsaiWangGeometry aad_ae                 6.42227222801  1e-6
+diag    wang_MP250Y_TsaiWangGeometry aad_kL                 157.862016545  1e-6
+diag    wang_MP250Y_TsaiWangGeometry meanDev_ae             -4.28983974468  1e-6
+diag    wang_MP250Y_TsaiWangGeometry meanDev_kL             157.862016545  1e-6
+diag    wang_MP250Y_TsaiWangGeometry nAboveFloodCriterion   0  1e-6
+diag    wang_MP250Y_TsaiWangGeometry nFlooded               0  1e-6
+diag    wang_MP250Y_TsaiWangGeometry nPoints                29  1e-6
+diag    wang_MP250Y_TsaiWangGeometry n_ae                   22  1e-6
+diag    wang_MP250Y_TsaiWangGeometry n_kL                   7  1e-6
+diag    wang_MP250Y_WangFilms        aad_kL                 16.4531529201  1e-6
+diag    wang_MP250Y_WangFilms        meanDev_kL             -11.6137317734  1e-6
+diag    wang_MP250Y_WangFilms        nAboveFloodCriterion   0  1e-6
+diag    wang_MP250Y_WangFilms        nFlooded               0  1e-6
+diag    wang_MP250Y_WangFilms        nPoints                7  1e-6
+diag    wang_MP250Y_WangFilms        n_kL                   7  1e-6
+diag    wang_RSR03_BS                aad_ae                 62.953515345  1e-6
+diag    wang_RSR03_BS                aad_kL                 215.788713719  1e-6
+diag    wang_RSR03_BS                meanDev_ae             -62.953515345  1e-6
+diag    wang_RSR03_BS                meanDev_kL             215.788713719  1e-6
+diag    wang_RSR03_BS                nAboveFloodCriterion   0  1e-6
+diag    wang_RSR03_BS                nFlooded               0  1e-6
+diag    wang_RSR03_BS                nPoints                27  1e-6
+diag    wang_RSR03_BS                n_ae                   17  1e-6
+diag    wang_RSR03_BS                n_kL                   10  1e-6
+diag    wang_RSR03_WangFilms         aad_kL                 7.92099281162  1e-6
+diag    wang_RSR03_WangFilms         meanDev_kL             -4.64664149929  1e-6
+diag    wang_RSR03_WangFilms         nAboveFloodCriterion   0  1e-6
+diag    wang_RSR03_WangFilms         nFlooded               0  1e-6
+diag    wang_RSR03_WangFilms         nPoints                10  1e-6
+diag    wang_RSR03_WangFilms         n_kL                   10  1e-6
+diag    wang_RSR05_BS                aad_ae                 57.8542573602  1e-6
+diag    wang_RSR05_BS                meanDev_ae             -57.8542573602  1e-6
+diag    wang_RSR05_BS                nAboveFloodCriterion   0  1e-6
+diag    wang_RSR05_BS                nFlooded               0  1e-6
+diag    wang_RSR05_BS                nPoints                18  1e-6
+diag    wang_RSR05_BS                n_ae                   18  1e-6

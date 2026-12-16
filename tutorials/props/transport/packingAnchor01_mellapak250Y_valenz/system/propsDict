@@ -14,4 +14,108 @@ operations
         state       { T 293.15 K;  P 1 bar;  composition { water 1.0;  O2 0.0; } }
         properties  ( rho_liquid_kernel viscosity_liquid surface_tension D_L_inf_O2_in_water );
     }
+    {
+        name        valenz_RBF;
+        type        packingCorrelation;
+        packing     { record Mellapak-250Y; model RochaBravoFair;  diameter 0.43 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 1.0; } }
+        liquidDiffusivity { solute O2; }
+        gasDiffusivity    { value 1.6e-5; }     // k_G is not compared here: not read
+        P           1.01325 bar;
+        points
+        (
+            { L 5; uG 0.5; T 293.15 K; measured { ae 177; } }
+            { L 10; uG 0.5; T 293.15 K; measured { ae 177; } }
+            { L 20; uG 0.5; T 293.15 K; measured { ae 191; } }
+            { L 40; uG 0.5; T 293.15 K; measured { ae 216; } }
+            { L 60; uG 0.5; T 293.15 K; measured { ae 208; } }
+            { L 5; uG 1; T 293.15 K; measured { ae 160; } }
+            { L 10; uG 1; T 293.15 K; measured { ae 187; } }
+            { L 20; uG 1; T 293.15 K; measured { ae 209; } }
+            { L 40; uG 1; T 293.15 K; measured { ae 220; } }
+            { L 60; uG 1; T 293.15 K; measured { ae 243; } }
+            { L 2.5; uG 0.03; T 293.15 K; measured { kLa 0.004370914103; } }
+            { L 5; uG 0.03; T 293.15 K; measured { kLa 0.006944809046; } }
+            { L 10; uG 0.03; T 293.15 K; measured { kLa 0.01103439042; } }
+            { L 20; uG 0.03; T 293.15 K; measured { kLa 0.01753219866; } }
+            { L 40; uG 0.03; T 293.15 K; measured { kLa 0.02785636345; } }
+            { L 60; uG 0.03; T 293.15 K; measured { kLa 0.03652190154; } }
+            { L 80; uG 0.03; T 293.15 K; measured { kLa 0.04426010678; } }
+            { L 100; uG 0.03; T 293.15 K; measured { kLa 0.05137458728; } }
+        );
+    }
+    {
+        name        valenz_Tsai;
+        type        packingCorrelation;
+        packing     { record Mellapak-250Y; model RochaBravoFair; effectiveArea Tsai; diameter 0.43 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 1.0; } }
+        liquidDiffusivity { solute O2; }
+        gasDiffusivity    { value 1.6e-5; }     // k_G is not compared here: not read
+        P           1.01325 bar;
+        points
+        (
+            { L 5; uG 0.5; T 293.15 K; measured { ae 177; } }
+            { L 10; uG 0.5; T 293.15 K; measured { ae 177; } }
+            { L 20; uG 0.5; T 293.15 K; measured { ae 191; } }
+            { L 40; uG 0.5; T 293.15 K; measured { ae 216; } }
+            { L 60; uG 0.5; T 293.15 K; measured { ae 208; } }
+            { L 5; uG 1; T 293.15 K; measured { ae 160; } }
+            { L 10; uG 1; T 293.15 K; measured { ae 187; } }
+            { L 20; uG 1; T 293.15 K; measured { ae 209; } }
+            { L 40; uG 1; T 293.15 K; measured { ae 220; } }
+            { L 60; uG 1; T 293.15 K; measured { ae 243; } }
+            { L 2.5; uG 0.03; T 293.15 K; measured { kLa 0.004370914103; } }
+            { L 5; uG 0.03; T 293.15 K; measured { kLa 0.006944809046; } }
+            { L 10; uG 0.03; T 293.15 K; measured { kLa 0.01103439042; } }
+            { L 20; uG 0.03; T 293.15 K; measured { kLa 0.01753219866; } }
+            { L 40; uG 0.03; T 293.15 K; measured { kLa 0.02785636345; } }
+            { L 60; uG 0.03; T 293.15 K; measured { kLa 0.03652190154; } }
+            { L 80; uG 0.03; T 293.15 K; measured { kLa 0.04426010678; } }
+            { L 100; uG 0.03; T 293.15 K; measured { kLa 0.05137458728; } }
+        );
+    }
+    {
+        name        valenz_TsaiWang;
+        type        packingCorrelation;
+        packing     { record Mellapak-250Y; model RochaBravoFair; effectiveArea Tsai; filmCoefficients Wang; diameter 0.43 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 1.0; } }
+        liquidDiffusivity { solute O2; }
+        gasDiffusivity    { value 1.6e-5; }     // k_G is not compared here: not read
+        P           1.01325 bar;
+        points
+        (
+            { L 5; uG 0.5; T 293.15 K; measured { ae 177; } }
+            { L 10; uG 0.5; T 293.15 K; measured { ae 177; } }
+            { L 20; uG 0.5; T 293.15 K; measured { ae 191; } }
+            { L 40; uG 0.5; T 293.15 K; measured { ae 216; } }
+            { L 60; uG 0.5; T 293.15 K; measured { ae 208; } }
+            { L 5; uG 1; T 293.15 K; measured { ae 160; } }
+            { L 10; uG 1; T 293.15 K; measured { ae 187; } }
+            { L 20; uG 1; T 293.15 K; measured { ae 209; } }
+            { L 40; uG 1; T 293.15 K; measured { ae 220; } }
+            { L 60; uG 1; T 293.15 K; measured { ae 243; } }
+            { L 2.5; uG 0.03; T 293.15 K; measured { kLa 0.004370914103; } }
+            { L 5; uG 0.03; T 293.15 K; measured { kLa 0.006944809046; } }
+            { L 10; uG 0.03; T 293.15 K; measured { kLa 0.01103439042; } }
+            { L 20; uG 0.03; T 293.15 K; measured { kLa 0.01753219866; } }
+            { L 40; uG 0.03; T 293.15 K; measured { kLa 0.02785636345; } }
+            { L 60; uG 0.03; T 293.15 K; measured { kLa 0.03652190154; } }
+            { L 80; uG 0.03; T 293.15 K; measured { kLa 0.04426010678; } }
+            { L 100; uG 0.03; T 293.15 K; measured { kLa 0.05137458728; } }
+        );
+    }
+
+    {
+        name        hetp_example;
+        type        packingCorrelation;
+        // R9, no bed: H_G and H_L given.  A worked example, not a measurement: H_OG = H_G + lambda H_L,
+        // HETP = H_OG ln(lambda)/(lambda - 1) (limit H_OG at lambda = 1), liquid share = lambda H_L / H_OG
+        // (Rocha, Bravo & Fair 1996 Eqs 16-17).
+        heights     { HG 0.45 m; HL 0.30 m; }
+        lambda      0.8;
+        lambdaSweep ( 0.2 0.5 0.8 1.0 1.25 2.0 5.0 );
+    }
 );

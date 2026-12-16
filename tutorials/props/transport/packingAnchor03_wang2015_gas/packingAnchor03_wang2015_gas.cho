@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "Wang (2015) packing anchor, gas side: viscosity of air with 0.1 mol % SO2 at 1 atm, 10-46 C";
+description   "Wang (2015) packing anchor, gas side: viscosity of air with 0.1 mol % SO2 at 1 atm, 10-46 C; evaluated by the props op packingCorrelation";
 verbosity     2;

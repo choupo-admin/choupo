@@ -512,4 +512,62 @@ operations
         state       { T 319.15 K;  P 1.01325 bar;  composition { N2 0.79;  O2 0.21;  water 0.0; } }
         properties  ( viscosity_gas );
     }
+    {
+        name        wang_MP250Y_RBF;
+        type        packingCorrelation;
+        packing     { record Mellapak-250Y; model RochaBravoFair; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        floodCriterion 1630;
+        floodDrop      1630;
+        lowDropCut 300;
+        tables
+        (
+            { file "constant/wang2015_appendixC.dat"; select ( C1 "MP250Y" );
+              columns  { L (5); F (6); T_C (8); }
+              measured { dPdz (10); holdup (11); } }
+        );
+    }
+    {
+        name        wang_MP250Y_GPDC;
+        type        packingCorrelation;
+        packing     { record Mellapak-250Y; model RochaBravoFair; hydraulics GPDC; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        floodCriterion 1630;
+        floodDrop      1630;
+        lowDropCut 300;
+        tables
+        (
+            { file "constant/wang2015_appendixC.dat"; select ( C1 "MP250Y" );
+              columns  { L (5); F (6); T_C (8); }
+              measured { dPdz (10); holdup (11); } }
+        );
+    }
+    {
+        name        wang_RSR03_BS;
+        type        packingCorrelation;
+        packing     { record RaschigSuperRing-metal-No0.3; model BilletSchultes; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        floodCriterion 1630;
+        floodDrop      1630;
+        lowDropCut 300;
+        tables
+        (
+            { file "constant/wang2015_appendixC.dat"; select ( C1 "RSR#0.3" );
+              columns  { L (5); F (6); T_C (8); }
+              measured { dPdz (10); holdup (11); } }
+        );
+    }
+
 );

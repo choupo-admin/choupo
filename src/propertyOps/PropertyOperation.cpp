@@ -43,6 +43,7 @@ License
 #include "HansenMixture.H"
 #include "HeatTransferBench.H"
 #include "BellDelawareBench.H"
+#include "PackingCorrelation.H"
 #include "PetroleumCuts.H"
 #include "Kinetics1D.H"
 #include "Exergy.H"
@@ -289,6 +290,7 @@ void PropertyOperation::registerBuiltins()
     reg("heatCapacityFit", []{ return std::make_unique<HeatCapacityFit>(); });
     reg("heatTransferBench", []{ return std::make_unique<HeatTransferBench>(); });
     reg("bellDelawareBench", []{ return std::make_unique<BellDelawareBench>(); });
+    reg("packingCorrelation", []{ return std::make_unique<PackingCorrelation>(); });
     reg("frictionBench", []{ return std::make_unique<FrictionBench>(); });
     //  A TBP CURVE CUT INTO PSEUDO-COMPONENTS (DEV.md 4c C228): Tb per cut, SG by
     //  constant Watson K, then the RiaziDaubert estimator per cut; one ESTIMATE

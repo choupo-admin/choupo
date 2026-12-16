@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "Wang (2015) packing anchor, liquid side: water and toluene in water, 10-46 C";
+description   "Wang (2015) packing anchor, liquid side: water and toluene in water, 10-46 C; evaluated by the props op packingCorrelation";
 verbosity     2;

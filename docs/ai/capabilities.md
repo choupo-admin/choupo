@@ -140,6 +140,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 
 Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties.md
 
+- A packed-bed correlation at a list of points, held against ...
 - Where a unit's liquid properties come from (liquid density source ...)
 - A case that references the catalogue instead of carrying copies ...
 - One property dictionary with named variants (per-unit property choice, a ...)

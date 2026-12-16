@@ -649,6 +649,39 @@ The Bell-Delaware shell-side rating run at DECLARED fluid properties and geometr
 \quad (and 1 more)
 \end{tutoriallink}
 
+\paragraph{\code{packingCorrelation}}\label{op:packingCorrelation}
+Evaluates the packed-bed correlations of a packing (record or inline geometry; model, effectiveArea, filmCoefficients, hydraulics as in a unit's packing block) at a list of points (L, u\_G or F, T, P) with the liquid and gas properties of the case's package: per point a\_e, k\_L, k\_G, k\_L a, k\_G a, H\_G, H\_L, H\_OG, holdup, pressure drop and flood fraction; where measured values are given (inline or by column from a data file) the deviation per point and the AAD per quantity. Given lambda (or m, G, L) it also publishes H\_OG = H\_G + lambda H\_L, HETP = H\_OG ln(lambda)/(lambda - 1) and the liquid-film share, and a lambda sweep. With heights \{HG, HL\} and no bed it publishes only the transfer-unit quantities.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{G} & Gas rate \\
+\code{L} & Liquid rate \\
+\code{P} & Default pressure \\
+\code{T} & Default temperature \\
+\code{floodCriterion} & Measured drop at or above which a point is left out of the AAD (Pa/m) \\
+\code{floodDrop} & Flood pressure drop for Rocha-Bravo-Fair and the GPDC (Pa/m) \\
+\code{gas} & Gas \\
+\code{gasDiffusivity} & Gas diffusivity \\
+\code{heights} & H\_G, H\_L given (no bed) \\
+\code{lambda} & lambda = m G/L \\
+\code{lambdaSweep} & lambda sweep \\
+\code{liquid} & Liquid \\
+\code{liquidDiffusivity} & Liquid diffusivity \\
+\code{lowDropCut} & Extra AAD key dPdz\_low below this measured drop (Pa/m) \\
+\code{m} & Equilibrium slope \\
+\code{packing} & Packing \\
+\code{points} & Points \\
+\code{table} & Point table \\
+\code{tables} & Point tables \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/transport/packingAnchor01\_mellapak250Y\_valenz}
+\quad (and 4 more)
+\end{tutoriallink}
+
 \paragraph{\code{isothermEval}}\label{op:isothermEval}
 Evaluates a curated adsorption isotherm — the loading of one adsorbate on one adsorbent as a function of pressure and temperature — from the adsorbent record's own parameters. The glass-box surface of what a fixed-bed or TSA unit uses internally, so the isotherm a breakthrough case runs on can be plotted and checked before the bed is ever solved.
 
