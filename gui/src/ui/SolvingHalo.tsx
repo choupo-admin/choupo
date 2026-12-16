@@ -44,6 +44,10 @@ export function SolvingHalo({ nodeName }: { nodeName: string }) {
   const flowsheet = useStore((s) => s.caseFiles.flowsheet);
   const rawFiles = useStore((s) => s.caseFiles.rawFiles);
   const reduceMotion = !!useReducedMotion();
+  //  C568: the replay control's cursor lights the unit the ENGINE ran at that
+  //  point of the recorded sequence (same halo, same node mapping).
+  const replayUnit = useStore((s) =>
+    s.replayCursor !== null && s.runReplay ? s.runReplay.sequence[s.replayCursor]?.name ?? null : null);
 
   const target = useMemo(
     () => (unit ? solvingTargetOf(unit, solvingTargets(flowsheet, rawFiles)) : null),
@@ -52,6 +56,18 @@ export function SolvingHalo({ nodeName }: { nodeName: string }) {
 
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => (mine ? watchSolving(since, setNow, Date.now, FRAME_MS) : undefined), [mine, since]);
+
+  const replayTarget = useMemo(
+    () => (replayUnit ? solvingTargetOf(replayUnit, solvingTargets(flowsheet, rawFiles)) : null),
+    [replayUnit, flowsheet, rawFiles]);
+  if (!running && replayTarget && replayTarget.node === nodeName) {
+    return (
+      <div data-solving={nodeName} data-replay="" className="choupo-solving-halo choupo-solving-halo--static">
+        <div className="choupo-solving-ring" />
+        <span className="choupo-solving-chip">{replayTarget.inSector ? `replay ${replayUnit}` : "replay"}</span>
+      </div>
+    );
+  }
 
   const view = mine
     ? solvingHaloView(solvingSeconds(since, now, FRAME_MS), unit, target, reduceMotion)
