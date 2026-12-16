@@ -247,7 +247,7 @@ describe("the rendered sheet (computed efficiency, in-sample)", () => {
   const html = sheetOf(TE6);
   it("prints the model header's in-sample statement, cited by file:line", () => {
     expect(html).toContain("In-sample.");
-    expect(html).toContain("TrayEfficiency.H:136-139");
+    expect(html).toContain("TrayEfficiency.H:138-141");
     expect(html).toContain("Tray efficiency COMPUTED by <b>SyedaChuang</b>");
     expect(html).toContain("Murphree E_MV");
   });
