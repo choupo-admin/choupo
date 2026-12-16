@@ -385,7 +385,7 @@ run, ALARM does not), NOT_JUDGED (reason per row), NOT_APPLICABLE, PARTIAL,
 CREDITED, KNOWN_OPEN (`etc/knownOpenEnergyClosure.txt`).  A reason is per row:
 `NO_ENERGY_BALANCE` no longer erases a judged mass row.
 A unit's `headline()` (C736 S1a, `src/unitOperations/UnitOperation.H`) returns
-POINTERS (`result/HeadlinePointer.H`: its own KPI, or a key of its own outlet
+POINTERS (`src/result/HeadlinePointer.H`: its own KPI, or a key of its own outlet
 stream by position in `outputs`), built after the solve from what the path
 published, at most 4; `views::resolveHeadlines` copies the published value
 (`result.headlines`, the `[headline]` log lines).  Columns, flashes and the
