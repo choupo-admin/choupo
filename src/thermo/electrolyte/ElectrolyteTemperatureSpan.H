@@ -73,8 +73,10 @@ struct TemperatureSpan
         else
             consequence =
                 "the record carries no temperature dependence of its own, so beta0, beta1 and"
-                " Cphi stay at their 25 C values at every T (only the Debye-Hueckel slope"
-                " follows T)";
+                " Cphi stay at their 25 C values at every T (only the Debye-Hueckel part"
+                " follows T, and only between 273.15 and 573.15 K: below 0 C the"
+                " Debye-Hueckel factor is held at its 0 C value with zero slope, see"
+                " the [aphi-span] line)";
         if (!declared && !tFunction)
             consequence += "; the record declares no span, so the temperature of its data,"
                            " 298.15 K, is taken";
