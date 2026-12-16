@@ -156,6 +156,8 @@ export function groupAnnouncements(log: string): AnnouncementGroup[] {
  *      <<<Choupo:unit-end name=N type=T phase=P pass=K ms=D ok=1>>>
  *  and, once per outer iteration of a Wegstein / direct-substitution recycle,
  *      <<<Choupo:tear-iter iter=K residual=R tears=M after=S>>>
+ *    and, once per Newton finite-difference sweep (instead of a pair per unit),
+ *      <<<Choupo:probe var=J units=N ms=T after=S>>>
  *  phase: single | iterate | probe | final.  The reader below is the only
  *  parser of them; what it returns is what the engine did, in the order it
  *  did it. */
@@ -164,9 +166,11 @@ export type SequencePhase = "single" | "iterate" | "probe" | "final";
 export type SequenceLine =
   | { kind: "start"; name: string; type: string; phase: SequencePhase; pass: number }
   | { kind: "end"; name: string; type: string; phase: SequencePhase; pass: number; ms: number; ok: boolean }
-  | { kind: "tear"; iter: number; residual: number; tears: number; after: number };
+  | { kind: "tear"; iter: number; residual: number; tears: number; after: number }
+  /** one Newton finite-difference sweep (the engine counts its units, not lists them) */
+  | { kind: "probe"; variable: number; units: number; ms: number; after: number };
 
-const SEQ = /^<<<Choupo:(unit-start|unit-end|tear-iter)\s+(.*?)>>>\s*$/;
+const SEQ = /^<<<Choupo:(unit-start|unit-end|tear-iter|probe)\s+(.*?)>>>\s*$/;
 
 export function parseSequenceLine(line: string): SequenceLine | null {
   const m = SEQ.exec(line);
@@ -175,6 +179,12 @@ export function parseSequenceLine(line: string): SequenceLine | null {
   for (const t of m[2]!.split(/\s+/)) {
     const i = t.indexOf("=");
     if (i > 0) kv[t.slice(0, i)] = t.slice(i + 1);
+  }
+  if (m[1] === "probe") {
+    const variable = parseInt(kv["var"] ?? "", 10), units = parseInt(kv["units"] ?? "", 10);
+    const ms = parseFloat(kv["ms"] ?? ""), after = parseInt(kv["after"] ?? "", 10);
+    if (![variable, units, ms, after].every(Number.isFinite)) return null;
+    return { kind: "probe", variable, units, ms, after };
   }
   if (m[1] === "tear-iter") {
     const iter = parseInt(kv["iter"] ?? "", 10);
