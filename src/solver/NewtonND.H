@@ -291,6 +291,11 @@ struct NDOptions
     JacobianAuditLedger* auditLedger = nullptr;
     std::function<std::string()> auditPhase = nullptr;
     std::function<void(const NDTrace&)> onIter;
+    //- The dense finite-difference Jacobian is about to run at x / has run
+    //  (C568): lets a caller label the residual calls that belong to it.
+    //  Unset, nothing changes.
+    std::function<void(const sVector&)> onJacobianBegin;
+    std::function<void()> onJacobianEnd;
 
     //  ---- The globalisation contract (C245).  Every field below is EMPTY
     //  or `legacy` by default, and then the solve is bit-for-bit what it
