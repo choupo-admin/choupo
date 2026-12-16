@@ -95,7 +95,7 @@ export const GLASS_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "A steady state, animated",
-    body: "The engine solves the column at steady state: every flow and temperature is constant in time.  The "
+    body: "The engine solves the column at {@steady-state|steady state}: every flow and temperature is constant in time.  The "
       + "motion in the view animates that state; it shows where the flows go and how large they are relative "
       + "to one another.  It is not a start-up, a disturbance or a response in time, and no time scale of the "
       + "animation is a time scale of the column.  A dynamic column is a different model, not drawn here.",

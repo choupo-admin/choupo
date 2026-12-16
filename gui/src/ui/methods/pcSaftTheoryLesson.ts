@@ -59,7 +59,7 @@ export const PCSAFT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Residual Helmholtz energy",
-    body: "An {@activity-coefficient|activity-coefficient} model (Wilson, {@nrtl|NRTL}, UNIQUAC, {@unifac|UNIFAC}, COSMO-SAC) builds an excess "
+    body: "An {@activity-coefficient|activity-coefficient} model ({@wilson-equation|Wilson}, {@nrtl|NRTL}, {@uniquac|UNIQUAC}, {@unifac|UNIFAC}, {@cosmo-sac|COSMO-SAC}) builds an excess "
       + "Gibbs energy of the liquid and differentiates it for \\(\\gamma\\); the vapour is priced "
       + "by a separate model, and a dissolved supercritical gas needs a Henry standard state "
       + "within a gamma-phi calculation. An {@equation-of-state|equation of state} is written for the whole fluid. "
@@ -227,13 +227,13 @@ X^{A}_{i} &= \frac{1}{1 + \rho\sum_{j} x_{j}\sum_{B} X^{B}_{j}\,\Delta_{ij}}\\[6
     title: "Pressure, density roots and fugacity coefficient",
     body: "The properties are derivatives of \\(\\tilde{a}\\). The compressibility factor and the "
       + "pressure follow from the derivative with respect to density at fixed temperature and "
-      + "composition. The residual chemical potential of component \\(i\\), and with it its {@fugacity|fugacity} "
+      + "composition. The residual {@chemical-potential|chemical potential} of component \\(i\\), and with it its {@fugacity|fugacity} "
       + "coefficient, follows from the derivative of \\(N\\tilde{a}\\) with respect to the amount of "
       + "\\(i\\) at fixed \\(T\\) and \\(V\\). The engine takes both derivatives numerically, by central "
       + "differences of the analytic \\(\\tilde{a}\\) (PCSAFT.cpp, daRes_dRho and the chemical-potential "
       + "derivative; one-sided for a trace component), where the paper's appendix gives analytic "
-      + "forms; a verification at construction checks the ideal-gas limit, the Gibbs-Duhem "
-      + "identity between \\(\\sum x_{i}\\ln\\varphi_{i}\\) and the residual Gibbs energy, and the "
+      + "forms; a verification at construction checks the ideal-gas limit, the {@gibbs-duhem|Gibbs-Duhem} "
+      + "identity between \\(\\sum x_{i}\\ln\\varphi_{i}\\) and the residual {@gibbs-energy|Gibbs energy}, and the "
       + "step convergence of \\(\\ln\\varphi\\). At a given \\(T\\) and \\(P\\) the engine scans the packing "
       + "fraction from near zero to 0.74 on 400 intervals for the sign changes of "
       + "\\(P(\\rho) - P\\), refines each by Newton steps, and finds one root or three. The smallest "

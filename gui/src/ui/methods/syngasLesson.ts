@@ -105,7 +105,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Equilibrium reformer and its duty",
     body: "The Gibbs reactor is given a temperature, a pressure, the elements and the list of species allowed "
-      + "to exist, and returns the composition of lowest Gibbs energy that conserves the atoms of the feed; "
+      + "to exist, and returns the composition of lowest {@gibbs-energy|Gibbs energy} that conserves the atoms of the feed; "
       + "no reaction list and no rate enter.  This is the model of a reformer whose catalyst brings the gas "
       + "close to equilibrium at the tube exit; the departure of a real outlet from equilibrium is the temperature "
       + "approach of the chapter on the Gibbs reactor, and the minimisation itself is the subject of the "
@@ -175,7 +175,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "the methane conversion at 5 and 25 bar and at 25 bar and 1200 K.",
     derivation: [
       { step: "Equilibrium of an ideal-gas reaction: the product of the "
-        + "partial pressures, each over the standard pressure and raised to "
+        + "{@partial-pressure|partial pressures}, each over the standard pressure and raised to "
         + "its stoichiometric coefficient, equals the equilibrium constant.",
         eq: String.raw`K(T) = \prod_i \left(\frac{y_i P}{P^\circ}\right)^{\nu_i}` },
       { step: "For steam reforming the coefficients are -1, -1, +1, +3, so the "
@@ -343,7 +343,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "Module and the atoms of the feed",
-    body: "The element balances of a reformer fed methane, CO2, oxygen, steam and hydrogen give the module "
+    body: "The {@element-balance|element balances} of a reformer fed methane, CO2, oxygen, steam and hydrogen give the module "
       + "directly, and the steam cancels.  The shift moves H2/CO and cannot move the module: it adds one "
       + "hydrogen and one CO2 to the numerator and exchanges one CO for one CO2 in the denominator.  Once the "
       + "methane is converted, the module of any of these gases is fixed by what was fed and not by the "

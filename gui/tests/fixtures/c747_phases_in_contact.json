@@ -1,0 +1,103 @@
+{
+ "_comment": "REAL ENGINE OUTPUT, primary build, 2026-12-15 (C747 P4 phases-in-contact): (1) choupoProps on props/thermo/flashSpec04_benzene_toluene_bubble_dew: the operationResults of the three flashSpec operations.  The pair of states of water is the fixture c747_gibbs_chemical_potential.json..  The pair of states of water is the fixture c747_gibbs_chemical_potential.json.",
+ "bubbleDew": {
+  "operationResults": [
+   {
+    "name": "bubble",
+    "type": "flashSpec",
+    "diagnostics": {
+     "H": 40666.5295265,
+     "H_per_mass": 477.713189352,
+     "P": 101325,
+     "S": 232.900436821,
+     "S_per_mass": 2.73590128714,
+     "T": 365.26602489,
+     "flashes": 39,
+     "iterations": 35,
+     "onSaturationPlateau": 0,
+     "residual": 7.96784493315e-13,
+     "target": 0,
+     "vaporFraction": 0,
+     "x_benzene": 0.5,
+     "x_toluene": 0.5,
+     "y_benzene": 0.713580207796,
+     "y_toluene": 0.286419792204
+    },
+    "headline": [
+     "T",
+     "P",
+     "vaporFraction",
+     "H",
+     "S"
+    ],
+    "provenance": {
+     "source": "undeclared"
+    }
+   },
+   {
+    "name": "dew",
+    "type": "flashSpec",
+    "diagnostics": {
+     "H": 74436.9562692,
+     "H_per_mass": 874.417271378,
+     "P": 101325,
+     "S": 324.21915597,
+     "S_per_mass": 3.80863006631,
+     "T": 371.924182094,
+     "flashes": 39,
+     "iterations": 35,
+     "onSaturationPlateau": 0,
+     "residual": 7.82520520523e-13,
+     "target": 1,
+     "vaporFraction": 1,
+     "x_benzene": 0.291003317895,
+     "x_toluene": 0.708996682105,
+     "y_benzene": 0.5,
+     "y_toluene": 0.5
+    },
+    "headline": [
+     "T",
+     "P",
+     "vaporFraction",
+     "H",
+     "S"
+    ],
+    "provenance": {
+     "source": "undeclared"
+    }
+   },
+   {
+    "name": "between",
+    "type": "flashSpec",
+    "diagnostics": {
+     "H": 57366.973374,
+     "H_per_mass": 673.894727015,
+     "P": 101325,
+     "S": 278.262713181,
+     "S_per_mass": 3.26877581487,
+     "T": 368.639739126,
+     "flashes": 16,
+     "iterations": 4,
+     "onSaturationPlateau": 0,
+     "residual": 0,
+     "target": 0.5,
+     "vaporFraction": 0.5,
+     "x_benzene": 0.38919352329,
+     "x_toluene": 0.61080647671,
+     "y_benzene": 0.61080647671,
+     "y_toluene": 0.38919352329
+    },
+    "headline": [
+     "T",
+     "P",
+     "vaporFraction",
+     "H",
+     "S"
+    ],
+    "provenance": {
+     "source": "undeclared"
+    }
+   }
+  ]
+ }
+}

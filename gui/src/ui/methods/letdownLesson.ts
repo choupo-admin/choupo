@@ -206,8 +206,8 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "the phase state the inlet stream actually has (single phase or its own equilibrium "
       + "split), and then solves a pressure-enthalpy flash for the state at \\(P_2\\) with that "
       + "enthalpy, to a residual of 1e-6 J/mol.  A pure fluid throttled into its saturation "
-      + "plateau is answered in closed form: the saturation temperature at \\(P_2\\) and the "
-      + "vapour fraction from the lever rule on the saturated enthalpies.  The unit carries no "
+      + "plateau is answered in closed form: the {@saturation|saturation temperature} at \\(P_2\\) and the "
+      + "vapour fraction from the {@lever-rule|lever rule} on the saturated enthalpies.  The unit carries no "
       + "kinetic-energy term and no velocity; it returns one outlet stream of unchanged overall "
       + "composition, with the phases not separated; and it refuses an outlet pressure above the "
       + "inlet pressure, since an isenthalpic pressure rise would lower the entropy.",
@@ -231,7 +231,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Flashing of a liquid and the vapour fraction at the outlet",
     body: "A liquid let down to a pressure below its bubble pressure partly vaporises.  The "
-      + "latent heat is supplied by the liquid itself, which cools to the two-phase equilibrium "
+      + "{@latent-heat|latent heat} is supplied by the liquid itself, which cools to the two-phase equilibrium "
       + "temperature at the outlet pressure.  For a pure liquid the isenthalpic balance gives the "
       + "vapour fraction as the lever rule on the saturated enthalpies at the outlet pressure; "
       + "with a constant liquid heat capacity and latent heat it reduces to the sensible heat "
@@ -493,7 +493,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
       + "fluids implementation says its liquid sizing model does not officially apply to liquid "
       + "mixtures).  Because the drum liquid is in equilibrium with its gas, any pressure below "
       + "the drum pressure releases dissolved gas, which leaves carrying ammonia vapour at its "
-      + "partial pressure: the engine's outlet shows a small vapour fraction with the storage "
+      + "{@partial-pressure|partial pressure}: the engine's outlet shows a small vapour fraction with the storage "
       + "pressure above P_v as well.  A bubble of permanent gas does not collapse on pressure "
       + "recovery as a vapour bubble does.",
   },

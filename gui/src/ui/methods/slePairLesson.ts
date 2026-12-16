@@ -90,12 +90,12 @@ export const SLE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Saturation condition of a solid in a liquid",
-    body: "A crystal in contact with a solution is at equilibrium when the chemical potential of the "
+    body: "A crystal in contact with a solution is at equilibrium when the {@chemical-potential|chemical potential} of the "
       + "solute is the same in the two phases.  The liquid-phase potential is written from a "
       + "reference that is convenient to reason about: the pure solute as a liquid at the same "
       + "temperature and pressure, even below its melting point, where this liquid is "
       + "hypothetical (subcooled).  The pressure dependence of the crystal is neglected.  The "
-      + "difference of the two pure potentials is the Gibbs energy of fusion, and the condition "
+      + "difference of the two pure potentials is the {@gibbs-energy|Gibbs energy} of fusion, and the condition "
       + "becomes one line: the activity of the solute equals the ratio of the crystal's {@fugacity|fugacity} "
       + "to that of the pure liquid.  The solvent does not appear on the right-hand side; "
       + "whatever it does to the solubility passes through \\(\\gamma_1\\), which is why a "
@@ -136,7 +136,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
     formula: String.raw`-\frac{\Delta G_\mathrm{fus}(T)}{R\,T} = -\frac{\Delta H_\mathrm{fus}}{R}\left(\frac{1}{T}-\frac{1}{T_\mathrm{fus}}\right) + \frac{\Delta C_p}{R}\left(\frac{T_\mathrm{fus}}{T}-1+\ln\frac{T}{T_\mathrm{fus}}\right)`,
     where: [
       { sym: "\\Delta H_\\mathrm{fus}", means: "The molar enthalpy of fusion of the crystal, measured at its melting point.", unit: "J/mol" },
-      { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its triple point; the difference is a few millikelvin).", unit: "K" },
+      { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its {@triple-point|triple point}; the difference is a few millikelvin).", unit: "K" },
       { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol·K)" },
       { sym: "\\Delta H", means: "The enthalpy of melting at T (liquid minus crystal), along the path of the derivation.", unit: "J/mol" },
       { sym: "\\Delta S", means: "The entropy of melting at T, along the same path.", unit: "J/(mol·K)" },

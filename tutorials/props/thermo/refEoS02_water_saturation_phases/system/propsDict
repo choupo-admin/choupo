@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  refEoS02_water_saturation_phases --- the two phases of water on the
+  saturation line at 450 K, each as its own state of IAPWS-95.
+
+  refEoS01 finds the saturation state by the Maxwell criterion (`saturation`).
+  Here the saturation pressure it found (932 203.563628 Pa at 450 K) is GIVEN
+  as an ordinary (T, p) state twice, once on the declared liquid branch and
+  once on the declared vapour branch.  At that one (T, p) the equation of
+  state has two stable roots, the liquid and the vapour, and each state
+  publishes its specific Gibbs energy g and its fugacity coefficient phi:
+
+      g_liquid = g_vapour   and   phi_liquid = phi_vapour,
+
+  to the digits of the saturation solve: equal chemical potential in the two
+  phases is what "on the saturation line" means.  refEoS01 and its golden are
+  not touched; this case only reads the same equation through two states.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name     liquid450;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 450 K; p 932203.563628 Pa; branch liquid; }
+        output   { file IAPWS95_liquid450.csv; }
+    }
+    {
+        name     vapour450;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 450 K; p 932203.563628 Pa; branch vapour; }
+        output   { file IAPWS95_vapour450.csv; }
+    }
+);

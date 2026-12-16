@@ -319,7 +319,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       tool: "breakthrough", toolLabel: "Fixed-bed adsorption: the breakthrough curve",
       stepTitle: "Breakthrough curve",
       body: "A packed bed of adsorbent, held still below u_mf: the same particles used as a "
-        + "fixed contactor, and why it never reaches a steady state.",
+        + "fixed contactor, and why it never reaches a {@steady-state|steady state}.",
     },
   },
 ];

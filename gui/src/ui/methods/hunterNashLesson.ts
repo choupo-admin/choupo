@@ -65,14 +65,14 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     note: "The engine works in moles: every flow of this chapter is a molar flow and every point "
       + "of the diagram a mole fraction.  Handbook diagrams of extraction are commonly drawn in "
       + "mass fractions with mass flows.  The constructions are the same in either basis, provided "
-      + "the flows and the fractions share it; a tie line or a binodal curve read from a "
+      + "the flows and the fractions share it; a {@tie-line|tie line} or a binodal curve read from a "
       + "mass-fraction chart is a different curve from the one drawn here.",
   },
   {
     n: 2,
     title: "Lever rule and the mixing point",
     body: "The mixture of two streams lies on the straight line that joins them, because each "
-      + "component balance is linear in the flows.  For the feed \\(F\\) and the solvent \\(S\\) of an "
+      + "{@component-balance|component balance} is linear in the flows.  For the feed \\(F\\) and the solvent \\(S\\) of an "
       + "extractor the mixture is the mixing point \\(M\\); it divides the segment FS in inverse "
       + "proportion to the two flows, so it lies nearer the larger stream.  The same rule applies to "
       + "any stream that separates into two: the three points are collinear and the two arms are "
@@ -92,8 +92,8 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
         + "proportional to", unit: "a length on the triangle" },
     ],
     note: "The extractor of the engine takes exactly two inlets, the feed and then the solvent "
-      + "(src/unitOperations/separation/Extractor.cpp).  The page locates M twice: by the lever "
-      + "rule from the two inlet flows and compositions, and as the crossing of the line FS with "
+      + "(src/unitOperations/separation/Extractor.cpp).  The page locates M twice: by the {@lever-rule|lever "
+      + "rule} from the two inlet flows and compositions, and as the crossing of the line FS with "
       + "the line that joins the two products.  The two agree to the overall balance of the run.",
   },
   {
@@ -124,7 +124,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "(1 − β) Σ x_i^α (ln x_i^α + ln γ_i^α) + β Σ x_i^β (ln x_i^β + ln γ_i^β), by a simplex "
       + "search from several starting points, and then finishes with a {@newton-method|Newton iteration} on the "
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
-      + "distinct and the Gibbs energy is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
+      + "distinct and the {@gibbs-energy|Gibbs energy} is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
       + "A direct minimisation is used because successive substitution on the equal-activity "
       + "equations can converge to the trivial root in which both liquids equal the feed.  The "
       + "map of the diagram is the ternary scan (PropertyScanTernary.cpp): this flash at every "
@@ -147,7 +147,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "curve allows, and near the plait point the two liquids differ too little to be separated "
       + "by settling.",
     note: "The engine locates no plait point: the scan classifies grid nodes and the flash solves "
-      + "tie lines, and neither solves the critical-point conditions.  Close to it the Newton "
+      + "tie lines, and neither solves the {@critical-point|critical-point} conditions.  Close to it the Newton "
       + "iteration of the flash returns the trivial root, which the engine recognises by a "
       + "composition difference below 1e-6 between the two liquids and discards "
       + "(LiquidLiquidSplit.H).  The page reports the shortest tie line the scan published, which "

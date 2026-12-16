@@ -73,7 +73,7 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
       + "the stripping line before it, is shorter than the step the other line allows, so the "
       + "largest separation for a given number of stages is obtained when the staircase changes "
       + "line at the step that crosses the intersection. The engine's simultaneous column "
-      + "(DistillationColumn.cpp, model simultaneous) solves the component balances and the "
+      + "(DistillationColumn.cpp, model simultaneous) solves the {@component-balance|component balances} and the "
       + "equilibrium relations of every stage with these constant flows. It adds the liquid part "
       + "of the feed, \\(qF\\), to the liquid of stage \\(N_F\\), so the liquid leaving the feed "
       + "stage is already on the stripping line: in the engine's count the optimum feed stage is "
@@ -126,9 +126,9 @@ x_{N_F} &\le x_I < x_{N_F - 1}
     n: 2,
     title: "Feed condition and the q-line",
     body: "The feed quality \\(q\\) is the fraction of a mole of feed that joins the liquid on "
-      + "the feed stage. A saturated liquid has \\(q = 1\\), a saturated vapour \\(q = 0\\); a "
-      + "subcooled liquid has \\(q > 1\\), because it condenses vapour on the feed stage, and a "
-      + "superheated vapour has \\(q < 0\\). The locus of the intersections of the two operating "
+      + "the feed stage. A {@saturation|saturated liquid} has \\(q = 1\\), a saturated vapour \\(q = 0\\); a "
+      + "{@subcooling|subcooled} liquid has \\(q > 1\\), because it condenses vapour on the feed stage, and a "
+      + "{@superheat|superheated} vapour has \\(q < 0\\). The locus of the intersections of the two operating "
       + "lines, as the reflux varies, is the q-line: it passes through the point \\((z, z)\\) on "
       + "the diagonal with slope \\(q/(q-1)\\), vertical for a saturated liquid and horizontal for "
       + "a saturated vapour. The feed condition therefore moves the intersection, and with it the "

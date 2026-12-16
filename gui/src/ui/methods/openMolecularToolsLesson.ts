@@ -562,8 +562,8 @@ export const OT_STEPS: readonly LessonStep[] = [
     title: "Activity coefficients from the sigma-profile: COSMO-SAC",
     body: "A COSMO calculation places each molecule in a conductor and records the screening-charge density \\(\\sigma\\) "
       + "on every segment of its cavity surface.  The histogram of the surface area over \\(\\sigma\\) is the "
-      + "sigma-profile \\(p_i(\\sigma)\\), with the cavity area \\(A_i\\) and volume.  COSMO-SAC (Lin and Sandler, "
-      + "2002) writes the {@activity-coefficient|activity coefficient} as the sum of a combinatorial part, from the sizes of the "
+      + "sigma-profile \\(p_i(\\sigma)\\), with the cavity area \\(A_i\\) and volume.  {@cosmo-sac|COSMO-SAC} (Lin and Sandler, "
+      + "2002) writes the {@activity-coefficient|activity coefficient} as the sum of a {@uniquac|combinatorial part}, from the sizes of the "
       + "molecules, and a residual part, from the contact of surface segments: a segment of charge \\(\\sigma_m\\) "
       + "meets segments of charge \\(\\sigma_n\\) with an exchange energy \\(\\Delta W\\), and the probability of "
       + "each meeting is weighted by the Boltzmann factor, which leads to a self-consistent equation for the "
@@ -583,12 +583,6 @@ export const OT_STEPS: readonly LessonStep[] = [
       { sym: "\\sigma_m", means: "screening-charge density of segment class m", unit: "e/angstrom^2" },
       { sym: "\\Gamma_{\\mathrm{S}}", means: "segment activity coefficient in the mixture" },
       { sym: "\\Gamma_i", means: "segment activity coefficient in pure component i" },
-      { sym: "\\Gamma", means: "segment activity coefficient of a fluid of profile p" },
-      { sym: "p", means: "sigma-profile of the fluid the segment sits in (the mixture's, or a pure component's)" },
-      { sym: "\\sigma_n", means: "screening-charge density of the neighbouring segment class n", unit: "e/angstrom^2" },
-      { sym: "\\Delta W", means: "exchange energy of a segment pair, from the electrostatic misfit and hydrogen bonding", unit: "J/mol" },
-      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
-      { sym: "T", means: "temperature", unit: "K" },
       { sym: "z", means: "coordination number, 10" },
       { sym: "r_i", means: "volume of component i divided by 66.69 angstrom^3" },
       { sym: "q_i", means: "area of component i divided by 79.53 angstrom^2" },
@@ -596,17 +590,8 @@ export const OT_STEPS: readonly LessonStep[] = [
       { sym: "x_j", means: "mole fraction of component j" },
       { sym: "\\Phi_i", means: "volume ratio of component i, r_i divided by the sum of x_j r_j" },
       { sym: "\\Theta_i", means: "area ratio of component i, q_i divided by the sum of x_j q_j" },
-      { sym: "\\alpha'", means: "misfit constant of the variant", unit: "J angstrom^2/(mol e^2)" },
-      { sym: "c_{\\mathrm{HB}}", means: "hydrogen-bond constant of the variant", unit: "J angstrom^2/(mol e^2)" },
-      { sym: "\\sigma_{\\mathrm{HB}}", means: "hydrogen-bond threshold of the charge density", unit: "e/angstrom^2" },
-      { sym: "\\sigma_{\\mathrm{acc}}", means: "the larger of the two charge densities of the pair", unit: "e/angstrom^2" },
-      { sym: "\\sigma_{\\mathrm{don}}", means: "the smaller of the two charge densities of the pair", unit: "e/angstrom^2" },
     ],
     derivation: [
-      { step: "The segment activity coefficient of class m in a fluid of profile p is the inverse of the Boltzmann-weighted sum over the neighbours it can have (self-consistent in Gamma):",
-        eq: String.raw`\ln\Gamma(\sigma_m) = -\ln\sum_n p(\sigma_n)\,\Gamma(\sigma_n)\exp\!\left[-\frac{\Delta W(\sigma_m,\sigma_n)}{R T}\right]` },
-      { step: "The exchange energy of two segments is the electrostatic misfit plus a hydrogen-bond term that acts only between an acceptor above the threshold and a donor below its negative:",
-        eq: String.raw`\Delta W = \frac{\alpha'}{2}(\sigma_m + \sigma_n)^{2} + c_{\mathrm{HB}}\,\max(0, \sigma_{\mathrm{acc}} - \sigma_{\mathrm{HB}})\,\min(0, \sigma_{\mathrm{don}} + \sigma_{\mathrm{HB}})` },
       { step: "The combinatorial part is the Staverman-Guggenheim form with z = 10, r_i and q_i the volume and area of the cavity over the normalisation constants:",
         eq: String.raw`\ln\gamma_i^{\mathrm{comb}} = \ln\Phi_i + \frac{z}{2}\,q_i\ln\frac{\Theta_i}{\Phi_i} + l_i - \Phi_i\sum_j x_j l_j, \qquad l_i = \frac{z}{2}(r_i - q_i) - (r_i - 1)` },
     ],
@@ -618,11 +603,8 @@ export const OT_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Activity coefficients from group counts: UNIFAC",
-    body: "{@unifac|UNIFAC} (Fredenslund, Jones and Prausnitz, 1975) treats a molecule as a set of functional groups and a "
-      + "mixture as a solution of groups.  The activity coefficient is the sum of a combinatorial part, from the "
-      + "sizes of the molecules, and a residual part, from the group interactions: the residual of component i is "
-      + "the sum over the groups k that it contains, \\(\\nu_k^{(i)}\\) times the difference of the group "
-      + "activity coefficient in the mixture and in the pure component.  The original model uses "
+    body: "{@unifac|UNIFAC} (Fredenslund, Jones and Prausnitz, 1975) is the original model of the family; the formula below is written for it and for its Dortmund modification.  "
+      + "The original model uses "
       + "\\(\\Psi_{mn} = \\exp(-a_{mn}/T)\\); the Dortmund modification (Weidlich and Gmehling, 1987) makes the "
       + "interaction a quadratic function of the temperature inside the exponent, and replaces the volume ratio "
       + "of the combinatorial part by one built from \\(r_i^{3/4}\\), so that large molecules in small ones are "
@@ -657,8 +639,6 @@ export const OT_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Dortmund combinatorial part (the r^3/4 form of Gmehling and co-workers):",
         eq: String.raw`\ln\gamma_i^{\mathrm{C}} = 1 - V'_i + \ln V'_i - 5 q_i\left(1 - \frac{V_i}{F_i} + \ln\frac{V_i}{F_i}\right)` },
-      { step: "Group activity coefficient (the same form in both models, with Psi_mn of each):",
-        eq: String.raw`\ln\Gamma_k = Q_k\left[1 - \ln\sum_m \Theta_m\Psi_{mk} - \sum_m \frac{\Theta_m\Psi_{km}}{\sum_n \Theta_n\Psi_{nm}}\right]` },
       { step: "The group interaction of each model:",
         eq: String.raw`\Psi_{mn}^{\mathrm{original}} = \exp\!\left(-\frac{a_{mn}}{T}\right), \qquad \Psi_{mn}^{\mathrm{Dortmund}} = \exp\!\left(-\frac{a_{mn} + b_{mn}T + c_{mn}T^{2}}{T}\right)` },
     ],
@@ -674,8 +654,8 @@ export const OT_STEPS: readonly LessonStep[] = [
     body: "A force field assigns every configuration of N molecules an energy U, and Monte Carlo samples the "
       + "Boltzmann distribution.  Two ensembles serve the properties of a process model.  In the Gibbs ensemble "
       + "two boxes at the same temperature exchange volume and molecules, so that at equilibrium the pressures "
-      + "and chemical potentials of the coexisting phases are equal; the densities of the two boxes are the "
-      + "saturated liquid and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
+      + "and {@chemical-potential|chemical potentials} of the coexisting phases are equal; the densities of the two boxes are the "
+      + "{@saturation|saturated liquid} and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
       + "1987).  In the grand-canonical ensemble a single box exchanges molecules with a reservoir of fixed "
       + "chemical potential; the mean number of molecules in a pore gives one point of an adsorption isotherm.  "
       + "The acceptance rule of a molecule transfer in the Gibbs ensemble follows from the statistical weight "

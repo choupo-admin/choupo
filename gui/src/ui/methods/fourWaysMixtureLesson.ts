@@ -77,7 +77,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
         + "the liquid, from the activity model at (T, x)" },
       { sym: "P_i^{\\mathrm{sat}}", means: "the vapour pressure of pure "
         + "component i, from its component record", unit: "Pa" },
-      { sym: "T", means: "the bubble temperature", unit: "K" },
+      { sym: "T", means: "the {@bubble-point|bubble temperature}", unit: "K" },
       { sym: "P", means: "the total pressure, 101 325 Pa here", unit: "Pa" },
       { sym: "y_i", means: "the mole fraction of component i in the "
         + "equilibrium vapour" },
@@ -87,7 +87,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Thermodynamic consistency of the measured data",
     body: "A measured T-x-y set over-determines the binary: γ_1 and γ_2 "
-      + "follow from each point separately, and the Gibbs-Duhem equation "
+      + "follow from each point separately, and the {@gibbs-duhem|Gibbs-Duhem} equation "
       + "ties them together.  The engine's vleConsistency operation "
       + "(src/propertyOps/VleConsistency.cpp) takes γ_i = y_i P/(x_i "
       + "P_i^sat(T)) at every measured point with 0 < x_1 < 1 (ideal-gas "
@@ -144,16 +144,10 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Wilson equation",
-    body: "Two energy constants per pair, A_ij and A_ji (J/mol), and the "
-      + "liquid molar volumes of the pure components "
-      + "(src/thermo/activityCoefficient/Wilson.cpp).  The engine takes the "
-      + "volumes from the component records as volumes at 25 °C and holds "
-      + "their ratio constant in temperature, the convention under which "
-      + "Wilson constants are regressed; the constants themselves are "
-      + "independent of temperature, so the whole temperature dependence is "
-      + "the exponential.  The equation cannot represent two liquid phases, "
-      + "whatever the constants.  The constants this chapter's case reads "
+    title: "Wilson record of the case",
+    body: "{@wilson-equation|Wilson's equation} takes two energy constants per pair, A_ij and A_ji (J/mol), "
+      + "and the liquid molar volumes of the pure components "
+      + "(src/thermo/activityCoefficient/Wilson.cpp).  The constants this chapter's case reads "
       + "are the case's own record "
       + "(constant/parameters/Wilson/ethanol-water.dat), whose provenance "
       + "is declared as assumed: the case names no source for them, and "
@@ -186,8 +180,8 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "NRTL equation",
-    body: "Per pair, the dimensionless interaction parameters τ_ij and "
+    title: "NRTL record of the pair",
+    body: "The {@nrtl|NRTL} equation takes, per pair, the dimensionless interaction parameters τ_ij and "
       + "τ_ji and one non-randomness constant α "
       + "(src/thermo/activityCoefficient/NRTL.cpp).  The engine writes "
       + "τ_ij = a_ij + b_ij/T, with a_ij a pure number and b_ij in kelvin, "
@@ -237,11 +231,11 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "UNIFAC",
+    title: "UNIFAC on the pair",
     body: "The original {@unifac|UNIFAC} method "
       + "(src/thermo/activityCoefficient/UNIFAC.cpp): the activity "
       + "coefficient is the product of a combinatorial part, in the "
-      + "Staverman-Guggenheim form, computed from the volume and surface "
+      + "{@uniquac|Staverman-Guggenheim form}, computed from the volume and surface "
       + "parameters R_k and Q_k of the groups of each molecule, and a "
       + "residual part computed from the interaction parameters a_mn of "
       + "the main groups.  The information required is the group "
@@ -264,11 +258,11 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
-    title: "COSMO-SAC",
+    title: "COSMO-SAC and the profiles of the public tree",
     body: "The activity coefficient follows from the σ-profile of each "
       + "molecule, the distribution of screening charge density over its "
       + "surface obtained from a quantum-chemical calculation, through the "
-      + "statistics of contacting surface segments "
+      + "{@cosmo-sac|statistics of contacting surface segments} "
       + "(src/thermo/activityCoefficient/CosmoSac.cpp).  Neither pair data "
       + "nor group tables are required; the quality of a prediction "
       + "depends on the profiles and on the universal constants of the "
@@ -303,7 +297,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
-    title: "Azeotrope",
+    title: "Azeotrope of the pair seen by four models",
     body: "At an azeotrope the vapour has the composition of the liquid, "
       + "y_i = x_i, and at fixed pressure the bubble temperature is "
       + "stationary in composition.  With the relation of the first "

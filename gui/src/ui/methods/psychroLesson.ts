@@ -92,7 +92,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "multiplied by \\(\\mathrm{Le}^{2/3}\\); they are drawn only where the gas diffusivity and the "
       + "thermal conductivity of the pair can be estimated.  The marker is the state point set in "
       + "the controls by its dry-bulb temperature and relative humidity; the table beside the "
-      + "chart lists what the engine reports for it.  Every curve ends where the partial pressure "
+      + "chart lists what the engine reports for it.  Every curve ends where the {@partial-pressure|partial pressure} "
       + "of the vapour would reach 0.65 P.",
     note: "Every relation of this chapter is stated as the engine evaluates it, in "
       + "src/propertyOps/PsychrometricChart.cpp (PsychrometricChart::run); where the textbook "
@@ -164,7 +164,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
   },
   {
     n: 4,
-    title: "Dew point",
+    title: "Dew point of humid air",
     body: "The dew point \\(T_\\mathrm{dp}\\) is the temperature at which the gas becomes saturated "
       + "when it is cooled at constant total pressure and constant \\(Y\\), that is at constant "
       + "\\(p_v\\).  On the chart it is the abscissa of the point where the horizontal line through "
@@ -189,7 +189,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "exchanged with the surroundings, the liquid being supplied at \\(T_\\mathrm{as}\\).  It is a "
       + "thermodynamic property of the state.  The energy balance, per kilogram of dry gas, "
       + "between the state \\((T, Y)\\) and the saturated outlet equates the sensible heat given "
-      + "up by the humid gas to the latent heat of the vapour added: the first relation below.  As "
+      + "up by the humid gas to the {@latent-heat|latent heat} of the vapour added: the first relation below.  As "
       + "the engine evaluates it for the state point, \\(T_\\mathrm{as}\\) is the root of that "
       + "relation found by bisection between the dew point and the dry-bulb temperature, with the "
       + "latent heat \\(\\lambda\\) and both heat capacities evaluated at \\(T_\\mathrm{as}\\), and with "
@@ -335,7 +335,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
         unit: "J/kg dry gas" },
       { sym: "G", means: "Mass flow of dry carrier gas in a stream.", unit: "kg dry gas/s" },
     ],
-    note: "The mixing relation is the lever rule: the mixed state divides the segment in the "
+    note: "The mixing relation is the {@lever-rule|lever rule}: the mixed state divides the segment in the "
       + "inverse ratio of the two dry-gas flows.  A convective dryer is two of these paths in "
       + "series: sensible heating of the intake, then adiabatic humidification over the wet solid.",
   },

@@ -152,31 +152,21 @@ export const GAS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Friction factor",
-    body: "\\(f\\) is the Darcy (Moody) friction factor, defined by the wall loss "
-      + "\\(f\\,(L/D)\\,\\rho u^2/2\\); the Fanning factor of many texts is one quarter of it, and "
-      + "the friction term then reads \\(4 f_F L/D\\).  The {@reynolds-number|Reynolds number} of a gas line is "
+    title: "Friction factor along a gas line",
+    body: "\\(f\\) is the Darcy {@friction-factor|friction factor} of the line.  "
+      + "The {@reynolds-number|Reynolds number} of a gas line is "
       + "\\(\\mathrm{Re} = G D/\\mu\\).  \\(G\\) and \\(D\\) are constant, and the viscosity of a gas "
       + "at moderate pressure depends on temperature only, so in isothermal flow Re is the same at "
       + "every section although the velocity changes, and one friction factor serves the whole "
       + "line.  The engine evaluates the gas viscosity once, at the inlet state, from the case's "
       + "transport model, and \\(f\\) from the correlation the case names; the default is "
-      + "Churchill's, a single explicit expression for every Re and relative roughness that "
-      + "contains the laminar law \\(64/\\mathrm{Re}\\) as its limit.  Between Re = 2300 and 4000 "
-      + "the engine announces that the value is an interpolation.  The textbook route is the "
-      + "Moody chart or the implicit Colebrook equation in the turbulent range; Churchill's "
-      + "expression is explicit and is a correlation of its own, not that equation.  In adiabatic flow the "
+      + "Churchill's.  Between Re = 2300 and 4000 "
+      + "the engine announces that the value is an interpolation.  In adiabatic flow the "
       + "temperature falls along the line, the viscosity with it, and Re rises slightly; the usual "
       + "practice, followed in the adiabatic section of this chapter, takes \\(f\\) constant.",
-    formula: String.raw`f = 8\left[\left(\frac{8}{\mathrm{Re}}\right)^{12} + \frac{1}{(A+B)^{3/2}}\right]^{1/12} \qquad A = \left[-2.457\,\ln\!\left(\left(\frac{7}{\mathrm{Re}}\right)^{0.9} + 0.27\,\frac{\epsilon}{D}\right)\right]^{16} \qquad B = \left(\frac{37530}{\mathrm{Re}}\right)^{16}`,
     where: [
       { sym: "\\mathrm{Re}", means: "Reynolds number, G D / mu.", unit: "-" },
       { sym: "\\mu", means: "Viscosity of the gas at the temperature of the line.", unit: "Pa s" },
-      { sym: "f_F", means: "Fanning friction factor, f/4.", unit: "-" },
-      { sym: "A", means: "Turbulent term of Churchill's expression (smooth and rough wall).",
-        unit: "-" },
-      { sym: "B", means: "Transition term of Churchill's expression.", unit: "-" },
-      { sym: "\\epsilon", means: "Absolute roughness of the wall.", unit: "m" },
     ],
     note: "Because Re is proportional to the flow, the flow control of the figure changes f; the "
       + "length control leaves it unchanged.",

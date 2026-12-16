@@ -371,11 +371,11 @@ describe("the page", () => {
     const h4 = [...h.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((m) => m[1]!.replace(/<[^>]*>/g, "").replace(/&#x27;/g, "'"));
     expect(h4).toEqual([...GAS_STEPS.map((s) => s.title), "Problems", "Limits and sources"]);
     expect(GAS_STEPS.map((s) => s.title)).toEqual([
-      "Isothermal flow", "Friction factor", "Mean-density formula", "Mach number and choked flow",
+      "Isothermal flow", "Friction factor along a gas line", "Mean-density formula", "Mach number and choked flow",
       "Adiabatic flow", "Validity of the engine's gas line",
     ]);
     expect(GAS_STEPS.map((s) => chapterSlug(s.title))).toEqual([
-      "isothermal-flow", "friction-factor", "mean-density-formula", "mach-number-and-choked-flow",
+      "isothermal-flow", "friction-factor-along-a-gas-line", "mean-density-formula", "mach-number-and-choked-flow",
       "adiabatic-flow", "validity-of-the-engine-s-gas-line",
     ]);
     for (const id of ["isothermal", "friction-factor", "mean-density", "choking", "adiabatic", "validity"])

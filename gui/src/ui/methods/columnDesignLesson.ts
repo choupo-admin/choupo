@@ -68,7 +68,7 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
       + "the light key, the more volatile of the pair whose separation is wanted, and the "
       + "heavy key, the other. The overall and the light-key balances fix the amount of "
       + "each product: feed, distillate and bottoms lie on one straight line in composition, "
-      + "and the amounts follow the lever rule. Whether the two products are reachable is a "
+      + "and the amounts follow the {@lever-rule|lever rule}. Whether the two products are reachable is a "
       + "property of the mixture. For two components the only barrier is an {@azeotrope|azeotrope}, a "
       + "composition at which the equilibrium vapour has the composition of the liquid "
       + "({@relative-volatility|relative volatility} of one), so a further stage changes nothing: at fixed pressure "
@@ -95,7 +95,7 @@ F\,z &= D\,x_D + B\,x_B\\
       { sym: "x_B", means: "Mole fraction of the light key in the bottoms.",
         unit: "dimensionless" },
     ],
-    note: "Validity: steady state, one feed, two products, two components. For three "
+    note: "Validity: {@steady-state|steady state}, one feed, two products, two components. For three "
       + "components the same balance is drawn on a triangle and the regions are bounded by "
       + "distillation boundaries found from residue curves.",
     leadsTo: {
@@ -201,7 +201,7 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
         unit: "dimensionless" },
       { sym: "\\theta", means: "Underwood's root, between one and the light key's volatility.",
         unit: "dimensionless" },
-      { sym: "q", means: "Liquid fraction of the feed (one for a saturated liquid).",
+      { sym: "q", means: "Liquid fraction of the feed (one for a {@saturation|saturated liquid}).",
         unit: "dimensionless" },
       { sym: "X", means: "Gilliland's abscissa, the excess of reflux over the minimum.",
         unit: "dimensionless" },
@@ -286,13 +286,14 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       + "capacity relation. Trays hold the liquid on a plate and pass the vapour through it; "
       + "a stage is then a tray corrected by an efficiency. Packing spreads the liquid over "
       + "a surface; a stage is then a height of packing, the height equivalent to a "
-      + "theoretical plate (HETP). Handbooks give trays to large diameters, high liquid "
+      + "theoretical plate ({@hetp|HETP}). Handbooks give trays to large diameters, high liquid "
       + "rates, fouling services and columns with side draws, and packing to small "
       + "diameters, vacuum service (its pressure drop per stage is lower) and corrosive "
       + "or foaming systems. The engine's rating and design of hydraulics covers sieve "
       + "trays (TrayHydraulics.H), and the column sizer prices a tower with sieve trays "
       + "(ColumnSize.cpp, Turton.cpp). Packings exist in the engine as asset records "
-      + "(PackingRecord.H); the column sizer sizes and prices trays only, so the comparison "
+      + "(PackingRecord.H), read by the packed absorber (PackedAbsorber.H) and the rate-based "
+      + "column; the column sizer sizes and prices trays only, so the comparison "
       + "of a packed tower against a trayed one is outside the record.",
     note: "Every diameter, height and cost of this chapter is that of a sieve-tray tower "
       + "whose geometry (tray spacing, weir height, hole area, downcomer area) the case "
@@ -605,7 +606,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
       + "area, downcomer area, the flooding fraction) the case declares, so the "
       + "diameter and the five costs are those of trays. A packed column replaces "
       + "stages by a height of packing through the height equivalent to a "
-      + "theoretical plate (HETP); the engine holds packings for its rate-based column, "
+      + "theoretical plate ({@hetp|HETP}); the engine holds packings for its rate-based column, "
       + "and the costs of this chapter are those of trays alone.",
   },
   {

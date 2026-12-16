@@ -94,7 +94,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "engine does not weight by \\(1/\\sigma_k\\); it weights by \\(1/U_k\\), the expanded uncertainty as "
       + "the file states it, with \\(U_k = k_{\\mathrm{c}}\\,\\sigma_k\\).  Its sum of squares is "
       + "\\(\\chi^{2}/k_{\\mathrm{c}}^{2}\\), which has the same minimiser and an expected value "
-      + "\\(\\nu/k_{\\mathrm{c}}^{2}\\) for an exact model.  The residual is the bubble temperature at the "
+      + "\\(\\nu/k_{\\mathrm{c}}^{2}\\) for an exact model.  The residual is the {@bubble-point|bubble temperature} at the "
       + "measured composition and pressure, so the composition is treated as exact.  The reported rms residual "
       + "and the largest residual are plain residuals in kelvin, without weights; only the sum of squares carries the weights.  "
       + "A fit adjusts the model to the points it sees, so every number of this section is in-sample.",

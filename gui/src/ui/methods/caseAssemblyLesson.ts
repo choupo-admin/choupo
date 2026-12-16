@@ -158,7 +158,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     note: "A third intensive value beside T and P on a mixture is either redundant (it agrees with "
       + "the (T, P) flash) or contradictory (it differs), and the engine rejects it instead of "
       + "choosing which to believe (" + at("overSpecified") + ").  The exception is kept on purpose: "
-      + "a pure component in two phases lies on its saturation curve, where T and P are not "
+      + "a pure component in two phases lies on its {@saturation|saturation curve}, where T and P are not "
       + "independent, so it keeps `vaporFraction q;`.",
   },
   {

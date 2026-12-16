@@ -1,0 +1,26 @@
+# C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
+# tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
+# kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
+# D1 (1)
+heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
+# D2 (16)
+fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
+four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
+four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
+database-to-parameters	nrtl-form-of-the-regression	nrtl	D2	restated	no	the regression residual is computed with the binary form (tau = b/T, a held at 0, alpha at 0.30), which the home now prints as its derivation row; marked
+bjerrum	electroneutrality-and-the-ph	speciation	D2	other-equation	no	electroneutrality, a balance every electrolyte chapter writes
+methane-assembly	rate-constant-of-an-elementary-reaction	arrhenius-law	D2	restated	no	the chapter reads the three numbers of a library record into k = A T^b exp(-Ea/RT), the modified form of the home; marked in the body
+correlation-simplicity	laminar-flow-a-group-drops-out-the-other-enters-as-a-power	friction-factor	D2	restated	yes	another argument for f = 64/Re (a group drops out of the dimensional analysis), derived from the momentum balance; marked
+thermometer-trust	gas-thermometer-and-compressibility-factor	equation-of-state	D2	other-equation	yes	B = bP/RT is an auxiliary of the cubic, not the concept
+transfer-unit	film-coefficients-and-the-overall-coefficient	overall-mass-transfer-coefficient	D2	restated	yes	the chapter keeps 1/K_y = 1/k_y + m/k_x as the restatement it divides by G/a into the heights H_OG = H_G + lambda H_L; marked, derived in the home
+wegstein	fixed-point-form-of-a-recycle	tear-stream	D2	restated	no	the formula x = G(x), r(x) = G(x) - x stays: every later step is written on G and r; the derivation rows are deleted and the body marks the home
+standard-state	standard-reaction-enthalpy-at-298-15-k-and-at-the-process-temperature	kirchhoff-relation	D2	restated	no	step 8 prints the relation as the restatement of the two ways to organise a reactor balance (its subject is the choice of route, not the relation); marked, home in reaction-enthalpy step 2
+four-ways-mixture	wilson-record-of-the-case	wilson-equation	D2	restated	no	the chapter evaluates four models on one record and prints the home's Lambda and ln gamma; marked
+unifac-theory	combinatorial-part	uniquac	D2	restated	no	the hand calculation of the chapter computes with the Staverman-Guggenheim formula of the home; marked
+cosmo-sac-theory	combinatorial-part	uniquac	D2	restated	no	the same formula with r and q taken from the cavity; the chapter keeps it for its own sources of r and q; marked
+open-molecular-tools	activity-coefficients-from-the-sigma-profile-cosmo-sac	uniquac	D2	restated	yes	row 3 of the derivation, kept because the question l-size computes l from it; marked
+four-ways-mixture	unifac-on-the-pair	cosmo-sac	D2	other-equation	no	UNIFAC's split ln gamma = combinatorial + residual, of the same form as COSMO-SAC's, not COSMO-SAC
+methane-assembly	pressure-dependent-recombination-of-methyl-radicals	fall-off	D2	restated	no	the same blend and Troe broadening as the home; the formula stays because both its equations are the home's and the chapter reads the record of reaction A1 into them; the clause on F_cent is deleted; marked
+ponchon-savarit	tie-lines	tie-line	D1	debt	no	C747 P4: retitle by what is local when the chapter is next edited; the section is the engine's tie lines of the enthalpy-concentration diagram of this chapter (where the two ends are read on the h-x plane), not the definition of the concept
+sour-water	k-values-of-a-reactive-stage	partial-pressure	D2	restated	no	the reactive stage's K-value computes with the partial pressure y_i P of the home (C747 P4)
+sour-water	k-values-of-a-reactive-stage	k-value	D2	restated	no	the reactive stage's K-value is the ratio y_i/x_i of the home (C747 P4, move M4)

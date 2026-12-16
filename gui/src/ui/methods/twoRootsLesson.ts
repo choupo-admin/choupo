@@ -142,7 +142,7 @@ Z &= \frac{P\,v}{R\,T},\qquad A = \frac{a\,P}{(R\,T)^{2}},\qquad B = \frac{b\,P}
       + "(CubicEoS.cpp, pickRoot): with the reduced volume \\(u = v/b\\) and the reduced "
       + "attraction \\(\\beta = a/(bRT)\\), zero slope reads \\(\\beta = h(u)\\). The function "
       + "\\(h\\) has one minimum on \\(u > 1\\), at \\((u_{c}, \\beta_{c})\\), which is the "
-      + "critical point of the cubic. For \\(\\beta \\le \\beta_{c}\\) the isotherm is "
+      + "{@critical-point|critical point} of the cubic. For \\(\\beta \\le \\beta_{c}\\) the isotherm is "
       + "monotone. For \\(\\beta > \\beta_{c}\\) the line of constant \\(\\beta\\) cuts \\(h\\) "
       + "at two reduced volumes \\(u_{L} < u_{c} < u_{V}\\), the liquid and vapour spinodals; "
       + "the engine finds the minimum by a golden-section search and each spinodal by "
@@ -172,15 +172,15 @@ u &= \frac{v}{b} = \frac{Z}{B},\qquad \beta = \frac{a}{b\,R\,T} = \frac{A}{B},\q
           + "the least value of h.", unit: "dimensionless" },
     ],
     note: "Mechanical stability is a condition on one homogeneous phase. A state that "
-      + "meets it can still have a higher Gibbs energy than a second phase at the same "
+      + "meets it can still have a higher {@gibbs-energy|Gibbs energy} than a second phase at the same "
       + "temperature and pressure; such states are treated under Metastable states.",
   },
   {
     n: 3,
     title: "Saturation pressure of the equation of state",
     body: "Every pressure between the two spinodal pressures gives a liquid root and a "
-      + "vapour root. The two phases coexist at the one pressure at which the chemical "
-      + "potential is the same on both, which for a pure fluid is the same {@fugacity|fugacity} "
+      + "vapour root. The two phases coexist at the one pressure at which the {@chemical-potential|chemical "
+      + "potential} is the same on both, which for a pure fluid is the same {@fugacity|fugacity} "
       + "coefficient on the two roots. That pressure is the {@vapour-pressure|vapour pressure} the equation of "
       + "state itself predicts, \\(P^{\\mathrm{sat}}\\). The fugacity coefficient is the "
       + "generalised-cubic form of the engine's header (CubicEoS.H), here for one component. "
@@ -213,7 +213,7 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
         unit: "dimensionless" },
       { sym: "P^{\\mathrm{sat}}", means: "The saturation (vapour) pressure the "
           + "equation of state predicts at this temperature.", unit: "Pa" },
-      { sym: "v_{L}", means: "Molar volume of the saturated liquid: the smallest "
+      { sym: "v_{L}", means: "Molar volume of the {@saturation|saturated liquid}: the smallest "
           + "root at the saturation pressure.", unit: "m3/mol" },
       { sym: "v_{V}", means: "Molar volume of the saturated vapour: the largest "
           + "root at the saturation pressure.", unit: "m3/mol" },

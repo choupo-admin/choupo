@@ -73,7 +73,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Perfectly mixed tank",
-    body: "In a perfectly mixed tank at steady state the composition is uniform and equal to that of the "
+    body: "In a perfectly mixed tank at {@steady-state|steady state} the composition is uniform and equal to that of the "
       + "outlet, so every mole fed reacts at the single rate \\((-r_A)_\\mathrm{exit}\\).  The mole balance of "
       + "A over the tank is \\(F_{A0}\\,X_\\mathrm{exit} = (-r_A)_\\mathrm{exit}\\,V_\\mathrm{CSTR}\\), exact "
       + "for the ideal tank and not an approximation: on the Levenspiel plot it is the rectangle of width "

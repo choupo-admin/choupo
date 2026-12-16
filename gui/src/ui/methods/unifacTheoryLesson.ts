@@ -61,10 +61,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       { id: "unifac", name: "UNIFAC",
         terms: ["UNIFAC"] },
     ],
-    body: "The {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) of component \\(i\\) is the ratio of its activity to its "
-      + "mole fraction \\(x_i\\) in the liquid (dimensionless); it is 1 in an ideal solution and tends to 1 "
-      + "as \\(x_i \\to 1\\), the pure liquid at the same temperature being the standard state.  UNIFAC "
-      + "writes its logarithm as the sum of a combinatorial part \\(\\ln\\gamma_i^{C}\\) and a residual part "
+    body: "UNIFAC writes the logarithm of the {@activity-coefficient|activity coefficient} \\(\\gamma_i\\) as the sum of a combinatorial part \\(\\ln\\gamma_i^{C}\\) and a residual part "
       + "\\(\\ln\\gamma_i^{R}\\).  The inputs are the temperature, the composition, the count of each group "
       + "in each molecule, and two published tables: the group parameters and the main-group interaction "
       + "parameters.  A binary parameter fitted to the mixture is absent from the list of inputs, which is "
@@ -108,7 +105,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
     title: "Combinatorial part",
     body: "The combinatorial part accounts for the difference in size and shape of the molecules; it holds "
       + "only \\(r_i\\), \\(q_i\\) and the composition, and is independent of temperature.  It is the "
-      + "Staverman-Guggenheim expression, in the volume fraction \\(\\phi_i\\) and the area fraction "
+      + "{@uniquac|Staverman-Guggenheim expression}, in the volume fraction \\(\\phi_i\\) and the area fraction "
       + "\\(\\theta_i\\) of each molecule, with a lattice coordination number \\(z = 10\\).  The engine "
       + "evaluates the two ratios \\(\\phi_i/x_i = r_i/\\sum_j x_j r_j\\) and "
       + "\\(\\theta_i/\\phi_i = (q_i/\\sum_j x_j q_j)\\,/\\,(r_i/\\sum_j x_j r_j)\\) directly, so the "
@@ -217,7 +214,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       + "parameter set.  A component whose record declares no groups stops the run with a message "
       + "naming it.  Where the case authorises the approximation, such a component is given "
       + "\\(\\gamma = 1\\) and the others are evaluated at the composition restricted to the components "
-      + "with groups and renormalised, which keeps the model consistent with the Gibbs-Duhem relation.",
+      + "with groups and renormalised, which keeps the model consistent with the {@gibbs-duhem|Gibbs-Duhem} relation.",
   },
 ];
 

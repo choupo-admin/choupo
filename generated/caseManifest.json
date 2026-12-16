@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2121,
+  "cases": 2127,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 49
@@ -23578,6 +23578,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/ctrl/ctrl24_tank_two_feeds_step": {
+   "application": "choupoCtrl",
+   "unitTypes": [
+    "Signal",
+    "dynamicTank",
+    "step"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/plant/ChemicalPlantTutorial": {
    "application": "choupoSolve",
    "thermo": {
@@ -24610,6 +24626,14 @@
    "hasGolden": true
   },
   "tutorials/props/electrolyte/composition01_nacl": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/composition02_nacl_dilute": {
    "application": "choupoProps",
    "ops": [
     "speciate"
@@ -26629,6 +26653,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/heavyWater01_isotope_effect": {
    "application": "choupoProps",
    "ops": [
@@ -26697,6 +26735,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/refEoS02_water_saturation_phases": {
+   "application": "choupoProps",
+   "ops": [
+    "referenceEoS"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/stability01_ethanol_water": {
    "application": "choupoProps",
    "ops": [
@@ -26732,6 +26784,20 @@
    ],
    "thermo": {
     "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
    },
    "roles": [],
    "hasGolden": true
@@ -30960,6 +31026,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flowsheets/tank01_two_feeds": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flowsheets/twoSectorDemo": {
    "application": "choupoSolve",
    "thermo": {
@@ -34899,7 +34979,8 @@
     "tutorials/ctrl/ctrl20_bode_cstr",
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
-    "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015"
+    "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step"
    ],
    "choupoProps": [
     "data/curation/batches/henry_sander",
@@ -36227,6 +36308,7 @@
     "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/citricAcid01_speciation",
     "tutorials/props/electrolyte/composition01_nacl",
+    "tutorials/props/electrolyte/composition02_nacl_dilute",
     "tutorials/props/electrolyte/davies01_band_edge",
     "tutorials/props/electrolyte/edwards01_sour_water_activity",
     "tutorials/props/electrolyte/edwards02_table7_vle",
@@ -36374,14 +36456,17 @@
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
     "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
+    "tutorials/props/thermo/refEoS02_water_saturation_phases",
     "tutorials/props/thermo/stability01_ethanol_water",
     "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
+    "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
@@ -36683,6 +36768,7 @@
     "tutorials/steady/flowsheets/recycle02_dominant_eigenvalue",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/flowsheets/table05_sector_table_pins",
+    "tutorials/steady/flowsheets/tank01_two_feeds",
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_R",
     "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_S",
@@ -36958,7 +37044,8 @@
     "tutorials/ctrl/ctrl20_bode_cstr",
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
-    "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015"
+    "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step"
    ],
    "absorber": [
     "tutorials/plant/acetonePlant",
@@ -37333,6 +37420,7 @@
    ],
    "dynamicTank": [
     "tutorials/ctrl/ctrl21_tank_level_control",
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step",
     "tutorials/unsteady/unsteady05_tank_valve_drain"
    ],
    "electricLoad": [
@@ -37646,6 +37734,7 @@
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/flowsheets/recycle02_dominant_eigenvalue",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
+    "tutorials/steady/flowsheets/tank01_two_feeds",
     "tutorials/steady/gibbs/claus01_thermal_stage",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
@@ -37933,7 +38022,8 @@
    "step": [
     "tutorials/ctrl/ctrl09_stream_disturbance",
     "tutorials/ctrl/ctrl21_tank_level_control",
-    "tutorials/ctrl/ctrl22_reactor_level_and_temperature"
+    "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step"
    ],
    "stoichReactor": [
     "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_R"
@@ -40387,6 +40477,7 @@
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
     "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step",
     "tutorials/plant/hda",
     "tutorials/plant/lithiumBrinePlant",
     "tutorials/plant/polycaprolactonePlant",
@@ -40502,9 +40593,12 @@
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
+    "tutorials/props/thermo/refEoS02_water_saturation_phases",
+    "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
@@ -40639,6 +40733,7 @@
     "tutorials/steady/flowsheets/recycle02_dominant_eigenvalue",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/flowsheets/table05_sector_table_pins",
+    "tutorials/steady/flowsheets/tank01_two_feeds",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
     "tutorials/steady/gas-solid/bagFilter01_dust",
     "tutorials/steady/gas-solid/cyclone01_dust_removal",
@@ -41919,6 +42014,7 @@
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/piston01_adiabatic_n2"
    ],
    "freezingPoint": [
@@ -42307,6 +42403,7 @@
     "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
+    "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -43265,7 +43362,8 @@
     "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused"
    ],
    "referenceEoS": [
-    "tutorials/props/thermo/refEoS01_iapws95_verification"
+    "tutorials/props/thermo/refEoS01_iapws95_verification",
+    "tutorials/props/thermo/refEoS02_water_saturation_phases"
    ],
    "scalingScan": [
     "tutorials/props/electrolyte/evaporite01_major_salts",
@@ -43294,6 +43392,7 @@
     "tutorials/props/electrolyte/borate01_felmyWeare",
     "tutorials/props/electrolyte/citricAcid01_speciation",
     "tutorials/props/electrolyte/composition01_nacl",
+    "tutorials/props/electrolyte/composition02_nacl_dilute",
     "tutorials/props/electrolyte/davies01_band_edge",
     "tutorials/props/electrolyte/edwards01_sour_water_activity",
     "tutorials/props/electrolyte/edwards02_table7_vle",

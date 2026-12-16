@@ -61,7 +61,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
     title: "The system: one feed, two products",
     body: "The system is the membrane module with its feed channel and its permeate channel.  One stream "
       + "enters, the feed, and two leave, the retentate along the feed channel and the permeate through the "
-      + "barrier.  At steady state nothing accumulates, so the mass flow of the feed equals the sum of the "
+      + "barrier.  At {@steady-state|steady state} nothing accumulates, so the mass flow of the feed equals the sum of the "
       + "mass flows of the two outlets, and so does the mass flow of every component that is neither "
       + "created nor consumed, which includes every component of a physical separation.  These balances "
       + "hold without any model of the barrier: they are the check that a measured or a computed split "
@@ -97,7 +97,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "is not a number that can be used.  Recovery and rejection are not independent of the retentate: "
       + "with a given rejection, a higher recovery leaves the retained component in less retentate, and "
       + "the retentate concentration rises with it.  The concentration of the retentate follows from the "
-      + "component balance, for outlets of equal density.",
+      + "{@component-balance|component balance}, for outlets of equal density.",
     formula: String.raw`R_\mathrm{obs} = 1 - \frac{c_P}{c_F}`,
     derivation: [
       { step: "Recovery and stage cut are the permeate fraction of the feed, by volume or by moles.",
@@ -136,7 +136,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "proportional to the driving force acting on it, with a coefficient that belongs to the membrane "
       + "and the species.  This is the one law common to all variants.  In the solution-diffusion model "
       + "(Wijmans and Baker, 1995) the species dissolves in the barrier, diffuses across it under a "
-      + "gradient of chemical potential, and leaves on the other side; each variant is that gradient "
+      + "gradient of {@chemical-potential|chemical potential}, and leaves on the other side; each variant is that gradient "
       + "written in its own measurable form.  In reverse osmosis and nanofiltration the driving force "
       + "for water is the pressure difference across the membrane less the difference of osmotic pressure "
       + "between the wall and the permeate; the solute crosses by its own concentration difference and the "
@@ -156,7 +156,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { step: "Ultrafiltration and microfiltration: Darcy's law with the resistance of the membrane and "
         + "of the deposit in series.",
         eq: String.raw`J_v = \frac{\Delta p}{\mu\,(R_m + R_f)}` },
-      { step: "Gas separation: permeability over thickness, times the difference of partial pressure, "
+      { step: "Gas separation: permeability over thickness, times the difference of {@partial-pressure|partial pressure}, "
         + "feed side against permeate side.",
         eq: String.raw`J_i = \frac{\Pi_i}{\ell}\,(p_F\,x_i - p_P\,y_i)` },
       { step: "Pervaporation: the same form with the feed-side activity, written through the saturation "
@@ -190,7 +190,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { sym: "x_i", means: "Mole fraction of \\(i\\) in the feed liquid or gas.", unit: "mol/mol" },
       { sym: "y_i", means: "Mole fraction of \\(i\\) in the permeate.", unit: "mol/mol" },
       { sym: "\\gamma_i", means: "{@activity-coefficient|Activity coefficient} of \\(i\\) in the feed liquid.", unit: "dimensionless" },
-      { sym: "p_i^{\\mathrm{sat}}", means: "Saturation pressure of pure \\(i\\) at the feed temperature.", unit: "Pa" },
+      { sym: "p_i^{\\mathrm{sat}}", means: "{@saturation|Saturation pressure} of pure \\(i\\) at the feed temperature.", unit: "Pa" },
       { sym: "n_\\mathrm{ion}", means: "Molar flow of ion pairs moved from diluate to concentrate.", unit: "mol/s" },
       { sym: "\\xi", means: "Current efficiency: the fraction of the current carried by the ion considered.",
         unit: "dimensionless" },

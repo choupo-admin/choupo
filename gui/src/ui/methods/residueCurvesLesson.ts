@@ -87,7 +87,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       { sym: "W_0", means: "moles charged at the start", unit: "mol" },
       { sym: "x_i", means: "mole fraction of component i in the pot liquid" },
       { sym: "y_i^{*}", means: "mole fraction of i in the vapour in equilibrium with that liquid, at "
-        + "the bubble temperature and the pressure of the still; the star marks equilibrium" },
+        + "the {@bubble-point|bubble temperature} and the pressure of the still; the star marks equilibrium" },
       { sym: "\\xi", means: "the warped time: the logarithm of the charge over what is left in the pot; "
         + "it starts at 0 and grows as the pot empties" },
       { sym: "x", means: "the whole liquid composition (x_1, x_2, x_3), on which y* depends" },
@@ -131,7 +131,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       { sym: "y_i^{*}", means: "mole fraction of i in the equilibrium vapour" },
       { sym: "T_\\mathrm{b}", means: "the bubble temperature of the liquid at the pressure P", unit: "K" },
       { sym: "\\gamma_i", means: "activity coefficient of i in the liquid, from NRTL at T_b and x" },
-      { sym: "P_i^\\mathrm{sat}", means: "saturation pressure of pure i at T_b, from the component record", unit: "Pa" },
+      { sym: "P_i^\\mathrm{sat}", means: "{@saturation|saturation pressure} of pure i at T_b, from the component record", unit: "Pa" },
       { sym: "P", means: "pressure of the still, set by the pressure control", unit: "bar" },
     ],
     note: "The engine is asked once per grid composition, through one propertyPoint operation that "
@@ -231,7 +231,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "region, the glycol its stable node, so no boundary blocks the split.  Whether the entrainer then "
       + "separates the water in a column depends on the {@relative-volatility|relative volatility} it raises, a property "
       + "outside the map.  A heterogeneous entrainer splits into two liquids, and a decanter carries "
-      + "the composition across the boundary along a tie line; that needs the liquid-liquid split "
+      + "the composition across the boundary along a {@tie-line|tie line}; that needs the liquid-liquid split "
       + "inside the map, which the section on the heterogeneous map computes for water, ethanol "
       + "and benzene (the preset maps are one-liquid maps).  Pressure moves azeotropes and can remove "
       + "one, which the pressure control reruns on the engine.  A recycle mixed into the feed moves the "
@@ -284,12 +284,12 @@ export const RCM_STEPS: readonly LessonStep[] = [
           + "still: the pot of \\(W\\) moles loses \\(\\mathrm{d}W\\) as vapour \\(y^{*}\\), and \\(x\\) is "
           + "the overall composition.  With the warped time \\(\\xi\\) of the first section:",
         eq: String.raw`\frac{\mathrm{d}x_i}{\mathrm{d}\xi} = x_i - y_i^{*}(x)` },
-      { step: "The overall liquid is the lever-rule sum of the two liquids, with \\(\\beta\\) the fraction "
+      { step: "The overall liquid is the {@lever-rule|lever-rule} sum of the two liquids, with \\(\\beta\\) the fraction "
           + "of liquid II; the vapour is the same from either liquid, which is the condition of "
           + "phase equilibrium between the three phases (equal fugacity of every component):",
         eq: String.raw`x_i = (1-\beta)\,x_i^{\mathrm{I}} + \beta\,x_i^{\mathrm{II}}, \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}` },
       { step: "The vapour fractions sum to one, which closes the problem and fixes \\(T_\\mathrm{b}\\) "
-          + "(three components, three phases, a fixed pressure: one {@degrees-of-freedom|degree of freedom}, the position "
+          + "(three components, three phases, a fixed pressure: one {@phase-rule|degree of freedom}, the position "
           + "along the family of tie lines):",
         eq: String.raw`\sum_{i=1}^{3} y_i^{*} = 1` },
     ],

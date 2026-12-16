@@ -223,7 +223,11 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "HETP of a packed bed",
-    body: "Definition. The height equivalent to a theoretical plate is the packed height "
+    defines: [
+      { id: "hetp", name: "HETP (height equivalent to a theoretical plate)",
+        terms: ["HETP", "height equivalent to a theoretical plate"] },
+    ],
+    body: "Definition. The HETP, the height equivalent to a theoretical plate, is the packed height "
       + "divided by the number of equilibrium stages that give the same separation. It "
       + "is the packed-bed counterpart of the overall efficiency, and like it a property "
       + "of the packing, the system and the flows together. For a straight equilibrium "
@@ -241,7 +245,17 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "volatilities at the two ends. The packing model of the transfer-unit bed "
       + "(PackingDelft.cpp) also evaluates the first relation at each point of the bed "
       + "from its own film heights, taking the factor as exactly 1 where "
-      + "\\(|\\lambda - 1| < 10^{-9}\\).",
+      + "\\(|\\lambda - 1| < 10^{-9}\\).  "
+      + "When the packed height is N_t times the HETP. The product holds for one section of the "
+      + "column at a time, with one \\(\\lambda\\): the rectifying and the stripping section each "
+      + "need their own HETP, because \\(\\lambda = mV/L\\) differs between them. The HETP equals "
+      + "\\(H_{OG}\\) only at \\(\\lambda = 1\\), and it is not a constant of the packing: it moves "
+      + "with \\(\\lambda\\), with the load and with the system. A catalogue value is measured for a "
+      + "test system, usually at total reflux, so using it for another system is an assumption. "
+      + "Distributors, redistributors, the bottom sump and the disengagement space add height "
+      + "that N_t times the HETP does not contain. Where the equilibrium line is curved, or the "
+      + "liquid reacts (reactive absorption), a theoretical stage loses a clean meaning, and the "
+      + "rate-based model of the next step (RateBasedSegment.cpp), with its transfer units, is the route.",
     formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1} \\ H_{OG} &= H_G + \lambda\,H_L \\ \mathrm{HETP} &= \frac{Z_b}{N_t}, \qquad N_t = \frac{\ln\left[\dfrac{x_T/(1 - x_T)}{x_B/(1 - x_B)}\right]}{\ln\bar{\alpha}} \end{aligned}`,
     where: [
       { sym: "\\mathrm{HETP}", means: "height equivalent to a theoretical plate", unit: "m" },
@@ -273,7 +287,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "the two bulk compositions, the two interface compositions, the transfer rate of "
       + "each component, the temperatures of the bulk vapour, the bulk liquid and the "
       + "interface, and the two flows: 5n + 5 for n components, 15 for a binary. The "
-      + "equations are the component balances of each phase, the summations, the "
+      + "equations are the {@component-balance|component balances} of each phase, the summations, the "
       + "interface equilibrium with the K-values of the property package, one film "
       + "relation per phase (the first two relations below, each with a convective term "
       + "proportional to the total transfer rate), the energy balances of the two bulk "
@@ -636,10 +650,13 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-rate-based",
     title: "Scope of the engine's rate-based model.",
-    body: "The engine's rate-based column is a binary packed bed at total reflux.  "
+    body: "The engine's rate-based column is a binary packed bed at total reflux; its "
+      + "packed absorber (PackedAbsorber.H) is rate-based too, for gas-liquid "
+      + "absorption and stripping in a packed bed.  "
       + "Statements about rate-based models of tray columns, of columns with a feed, of "
-      + "three or more components and of reaction in the liquid film are taken from the "
-      + "papers cited.  Component efficiencies that differ within one mixture are "
+      + "three or more components are taken from the papers cited; a fast reaction in the "
+      + "liquid film is computed only in the packed absorber (packedAbsorber05, CO2 into "
+      + "NaOH).  Component efficiencies that differ within one mixture are "
       + "outside what the engine computes.",
   },
   {
@@ -762,6 +779,22 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
     feedback: "One efficiency is applied to every component.  In mixtures of three or "
       + "more components the component efficiencies differ and vary along the column; "
       + "the published rate-based studies compute them.",
+  },
+  {
+    id: "hetp-times-stages", steps: [4],
+    q: "A catalogue gives the HETP of a packing. Can one multiply it by the number of stages of the whole column to get the packed height?",
+    options: [
+      "Yes: the HETP is a property of the packing",
+      "Only per section, with the HETP at the lambda of that section, and the heights of the distributors, the sump and the disengagement space are added",
+      "Yes, if the column runs at total reflux",
+      "No: the packed height comes only from the number of trays",
+    ],
+    correct: 1,
+    hint: "Ask what changes between the rectifying and the stripping section, and which heights lie outside the packing.",
+    hintStep: 4,
+    feedback: "Z = N_t HETP holds for a section with one lambda. Lambda = mV/L differs between the "
+      + "sections, so each has its own HETP, and the catalogue value was measured for a test "
+      + "system. The internals that are not packing add their own height.",
   },
   {
     id: "hetp", steps: [4],

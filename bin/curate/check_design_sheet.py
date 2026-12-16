@@ -645,9 +645,19 @@ def _ancestor_inputs(h, d):
 def _input_key(d):
     h = hashlib.sha256()
     _ancestor_inputs(h, d)
-    for q in sorted(d.rglob("*")):
+    #  The output folders are pruned BEFORE the walk descends into them: the
+    #  full sweep runs the same case in place on another job, which deletes and
+    #  rewrites postProcessing/ while this walk lists it (2026-12-15: rglob
+    #  raised FileNotFoundError on column09's postProcessing mid-sweep).  The
+    #  key is unchanged: those folders were already skipped file by file.
+    files = []
+    for root, dirs, names in os.walk(d):
+        if Path(root) == Path(d):
+            dirs[:] = [x for x in dirs if x not in _OUTPUT_DIRS]
+        files += [Path(root) / n for n in names]
+    for q in sorted(files):
         rel = q.relative_to(d)
-        if rel.parts[0] in _OUTPUT_DIRS or not q.is_file():
+        if not q.is_file():
             continue
         h.update(str(rel).encode() + b"\0" + q.read_bytes() + b"\0")
     return h.hexdigest()

@@ -43,6 +43,15 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
 * Validation sized by reach runs without asking Vítor; the full sweep is
   announced to him in one line before it starts (Vítor, 2026-12-10; replaces
   the 05-12 rule "gates only with Vítor's yes").
+* **Preflight before every full sweep** (Vítor, 2026-12-16), both sessions:
+  on the merged, built lote run every `PRE` gate of
+  `bin/curate/suite_lanes.txt`, `cd gui && npx vitest run`,
+  `generated_artefacts.py --check`, `check_backlog` and
+  `check_property_route_bench`; launch the sweep only when all are green, and
+  again after any fix that touches `src/`.  The sweep is for case failures.
+  `bin/integrate --preflight <branch>` does this once it lands; until then by
+  hand.  The main line belongs to one session at a time: the other writes
+  nothing to `main` until the first writes LANDED in `SESSIONS.md`.
 * **Precision (Aristotle).**  A number is judged against its own uncertainty;
   a difference far inside it is not a defect and not a re-record.
   Bit-equality is for identities and closures.

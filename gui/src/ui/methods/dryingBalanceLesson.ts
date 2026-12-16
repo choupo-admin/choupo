@@ -94,14 +94,14 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Heat requirement",
-    body: "Evaporating the water takes its latent heat at the temperature \\(T_e\\) at which it evaporates.  "
+    body: "Evaporating the water takes its {@latent-heat|latent heat} at the temperature \\(T_e\\) at which it evaporates.  "
       + "Before that, the wet solid is brought from its feed temperature \\(T_f\\) to \\(T_e\\).  The sum is "
       + "the least heat that any dryer delivers to the solid for this duty, whatever its type: the energy "
       + "floor.  The latent term dominates; for water it is 2 257 kJ/kg at 100 °C and rises as the "
       + "evaporation temperature falls.  The temperature \\(T_e\\) is set by the vapour destination, treated "
-      + "in the sections below: the {@wet-bulb-temperature|wet-bulb temperature} of the gas, the saturation temperature at the "
+      + "in the sections below: the {@wet-bulb-temperature|wet-bulb temperature} of the gas, the {@saturation|saturation temperature} at the "
       + "chamber pressure, or the saturation temperature at the steam pressure.  A real dryer supplies more "
-      + "than the floor: the product leaves hotter than \\(T_e\\), the vapour leaves superheated, a carrier "
+      + "than the floor: the product leaves hotter than \\(T_e\\), the vapour leaves {@superheat|superheated}, a carrier "
       + "gas leaves warm, and the casing loses heat.  The ratio of the floor to the heat supplied is the "
       + "thermal efficiency of the dryer.",
     formula: String.raw`Q_\mathrm{min} = m_w\,\lambda(T_e) + m_s\,(c_s + X_\mathrm{in}\,c_w)\,(T_e - T_f)`,
@@ -193,12 +193,12 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       + "temperature.  Humidity plays no part.  The chamber pressure \\(P\\) fixes the temperature of the "
       + "wet solid: free water evaporates at its saturation temperature at \\(P\\), 60 °C at 20 kPa and "
       + "46 °C at 10 kPa, so the pressure is chosen from the temperature the product tolerates.  The "
-      + "balance closes on the condenser: at steady state the condensate is the water removed, and the "
-      + "condenser duty is its latent heat, with a small sensible term where the condensate is subcooled.  "
+      + "balance closes on the condenser: at {@steady-state|steady state} the condensate is the water removed, and the "
+      + "condenser duty is its latent heat, with a small sensible term where the condensate is {@subcooling|subcooled}.  "
       + "The heat through the wall is the energy floor of the section Heat requirement, with \\(T_e\\) the "
       + "saturation temperature at \\(P\\), plus the losses of the casing.  The vacuum pump removes only "
       + "the gas that does not condense: the air that leaks in and the vapour that saturates it at the "
-      + "condenser temperature.  Below the triple-point pressure of water, 0.61 kPa, the moisture is ice "
+      + "condenser temperature.  Below the {@triple-point|triple-point} pressure of water, 0.61 kPa, the moisture is ice "
       + "and sublimes: the freeze dryer, with the heat of sublimation in place of \\(\\lambda\\).",
     formula: String.raw`m_c = m_s\,(X_\mathrm{in} - X_\mathrm{out}), \qquad Q_c = m_c\,\lambda(T_e), \qquad T_e = T_\mathrm{sat}(P)`,
     where: [

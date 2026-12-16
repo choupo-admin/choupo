@@ -126,7 +126,7 @@ export const DR_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Balance constraints",
-    body: "At steady state each node neither gains nor loses mass, so what "
+    body: "At {@steady-state|steady state} each node neither gains nor loses mass, so what "
       + "flows in equals what flows out.  The incidence matrix has one row per node and one "
       + "column per stream, +1 where the stream enters and -1 where it "
       + "leaves; the four balances "
@@ -690,7 +690,7 @@ export const DR_LIMITS: readonly LessonLimit[] = [
     id: "linear",
     title: "Linear mass balances",
     body: "Every constraint here is a total mass balance on flows, which is "
-      + "linear.  A component balance multiplies a flow by a composition and "
+      + "linear.  A {@component-balance|component balance} multiplies a flow by a composition and "
       + "an energy balance a flow by an enthalpy -- both bilinear, both "
       + "needing an iterative reconciliation that the engine does not build.",
   },

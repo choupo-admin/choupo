@@ -1,0 +1,93 @@
+{
+ "_comment": "REAL ENGINE OUTPUT of tutorials/steady/flowsheets/tank01_two_feeds run with choupoSolve (primary build, 2026-12-15, C747 P1 process-formulation): the three stream rows, the unit's KPIs, the energy boundary and the three balance reports unedited; and the first ERROR line of two damaged copies (exit 2): the file 0/outlet deleted, and the temperature line of 0/feedA deleted.",
+ "streams": {
+  "feedA": {
+   "F": 0.000277777777778,
+   "T": 300,
+   "P": 101325,
+   "vf": 0,
+   "H": -286260.288579,
+   "H_kW": -79.5167468275,
+   "F_mass": 0.00500416666667,
+   "F_solid_mass": 0,
+   "composition": {
+    "ethanol": 0,
+    "water": 1
+   }
+  },
+  "feedB": {
+   "F": 0.000277777777778,
+   "T": 340,
+   "P": 101325,
+   "vf": 0,
+   "H": -277214.11088,
+   "H_kW": -77.003919689,
+   "F_mass": 0.00967983333333,
+   "F_solid_mass": 0,
+   "composition": {
+    "ethanol": 0.6,
+    "water": 0.4
+   }
+  },
+  "outlet": {
+   "F": 0.000555555555556,
+   "T": 322.550745227,
+   "P": 101325,
+   "vf": 0,
+   "H": -281737.19973,
+   "H_kW": -156.520666516,
+   "F_mass": 0.014684,
+   "F_solid_mass": 0,
+   "composition": {
+    "ethanol": 0.3,
+    "water": 0.7
+   }
+  }
+ },
+ "componentMolarMass": {
+  "ethanol": 46.069,
+  "water": 18.015
+ },
+ "kpis": {
+  "tank": {
+   "F_out": 0.000555555555556,
+   "P_out": 101325,
+   "T_out": 322.550745227,
+   "n_in": 2,
+   "vf": 0
+  }
+ },
+ "globalEnergyBoundary": {
+  "H_feeds_kW": -156.520666516,
+  "Q_boundary_kW": 0,
+  "Q_heat_kW": 0,
+  "W_shaft_kW": 0,
+  "H_products_kW": -156.520666516,
+  "residual_kW": 0,
+  "residual_pct": null,
+  "residual_pct_available": false,
+  "residual_denom_kW": null,
+  "residual_basis": "UNAVAILABLE -- this plant declares no duty and carries no boundary heat, so there is no exchanged-energy scale to express the residual as a fraction of; read residual_kW",
+  "n_feeds": 2,
+  "n_products": 1,
+  "n_gap": 0,
+  "noBoundary": false,
+  "datum": "elements"
+ },
+ "converged": true,
+ "reportFiles": {
+  "reports/balances/massBalance.csv": "component,in_kg_per_h,out_kg_per_h,net_kg_per_h\nethanol,27.6414,27.6414,0.0000\nwater,25.2210,25.2210,0.0000\nTOTAL,52.8624,52.8624,0.0000\nclosure_pct,,,100.0000\n",
+  "reports/balances/elementBalance.csv": "element,in_kmol_atom_h,out_kmol_atom_h,residual_kmol_atom_h,closure_pct\nC,1.200000e+00,1.200000e+00,0.000000e+00,100.0000\nH,6.400000e+00,6.400000e+00,0.000000e+00,100.0000\nO,2.000000e+00,2.000000e+00,0.000000e+00,100.0000\n",
+  "reports/balances/elementBalance.meta": "key,value\nstatus,FULL\n"
+ },
+ "refusals": {
+  "noOutletFile": {
+   "exit": 2,
+   "error": "ERROR: Flowsheet: 0/ COMPLETENESS violated BEFORE the solve (graph stream IDs != 0/ state files):\n  MISSING  0/outlet  (graph stream, no state file)"
+  },
+  "noTemperature": {
+   "exit": 2,
+   "error": "ERROR: stream state 'feedA': declares P but no T.  A stream's state is T AND P; an absent value is never defaulted (it would reach the units as T = 0 K).  Remedy: declare T in the file (for example `T 25 degC;`); if the other specification is a vapour fraction, a `flashSpec` operation of choupoProps (pair TVF or PVF) gives the missing value."
+  }
+ }
+}

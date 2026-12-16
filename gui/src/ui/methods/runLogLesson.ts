@@ -88,7 +88,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     body: "Inside a unit's block the unit reports its own solve.  The isothermal flash prints its feed, "
       + "its {@k-value|K-values} from the vapour pressures, a phase test, and then the Rachford-Rice {@newton-method|Newton "
       + "iteration}: on each row the vapour fraction V, the residual g(V), its slope g'(V) and the "
-      + "step.  The equation is derived from the component balances with K_i = y_i / x_i (Rachford "
+      + "step.  The equation is derived from the {@component-balance|component balances} with K_i = y_i / x_i (Rachford "
       + "and Rice 1952; Seader, Henley and Roper, Separation Process Principles, isothermal flash "
       + "chapter).  The residual is strictly decreasing in V, so one root lies in the interval "
       + "between the bounds on V, and the Newton step uses the two printed numbers.  Near the root "
@@ -200,8 +200,8 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Balances and the two end blocks",
     body: "After a converged solve the reports run, each printing one line with the file it wrote and "
-      + "its headline number: the mass balance with its global closure in percent, the element "
-      + "balance with its worst element, and the first law at the plant boundary as a residual in kW.  "
+      + "its headline number: the mass balance with its global closure in percent, the {@element-balance|element "
+      + "balance} with its worst element, and the first law at the plant boundary as a residual in kW.  "
       + "The solved state is then written to converged/.  Two blocks close the log, in a fixed "
       + "order: first whether the problem solved is the problem posed, then every caveat about the "
       + "answer.  The order reflects the dependence: the quality of an answer is stated only after "

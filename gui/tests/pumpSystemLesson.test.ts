@@ -33,6 +33,7 @@ import {
 import {
   PUMP_LIMITS, PUMP_OPENING, PUMP_QUIZ, PUMP_STEPS,
 } from "../src/ui/methods/pumpSystemLesson.js";
+import { LINE_STEPS } from "../src/ui/methods/flowInALineLesson.js";
 import { witnessOutput } from "./witnessRead.js";
 import { readCaseRecord } from "./caseRecordRead.js";
 
@@ -404,12 +405,18 @@ describe("the engine is as the chapter states it", () => {
     expect(pipeCpp).toContain("sumK += K * count;");
   });
 
-  it("Churchill's expression and the regime limits are those of the Friction factor section", () => {
-    const s3 = PUMP_STEPS.find((s) => s.n === 3)!;
+  it("Churchill's expression is the home's (Flow in a line, step 3), and the regime limits are those of the Friction factor section", () => {
+    //  C720 F2: this section no longer writes the expression; the Friction factor section of
+    //  the chapter Flow in a line does, and the engine's constants are held against it there.
+    const home = LINE_STEPS.find((s) => s.n === 3)!;
+    const homeEq = home.formula + home.derivation!.map((d) => d.eq).join("");
     for (const c of ["2.457", "37530", "0.27", "0.9"]) {
-      expect(s3.formula).toContain(c);
+      expect(homeEq).toContain(c);
       expect(fricCpp).toContain(c);
     }
+    const s3 = PUMP_STEPS.find((s) => s.n === 3)!;
+    expect(prose(s3.body)).toContain("the case of the figure declares Churchill's");
+    expect(s3.body).toContain("{@friction-factor|");
     expect(fricCpp).toContain("r.f = 8.0 * std::pow(term, 1.0 / 12.0);");
     expect(pipeCpp).toMatch(/Re_laminar = 2300\.0;/);
     expect(pipeCpp).toMatch(/Re_turb\s+= 4000\.0;/);

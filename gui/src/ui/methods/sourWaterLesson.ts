@@ -130,7 +130,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "package the call returns the ordinary K.  For a package with reactive equilibrium it solves the "
       + "equilibrium of the stage at its own temperature, pressure and overall composition, and returns an "
       + "effective K of every apparent component: the ratio of apparent vapour to apparent liquid mole fraction "
-      + "where the trial state is two-phase, and the equilibrium partial pressure over the speciated liquid "
+      + "where the trial state is two-phase, and the equilibrium {@partial-pressure|partial pressure} over the speciated liquid "
       + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its {@bubble-point|bubble "
       + "point}.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
       + "stage, the unknowns of the column are the apparent components alone, and the dimension of the {@jacobian|Jacobian} "
@@ -267,7 +267,7 @@ export const SOURWATER_LIMITS: readonly LessonLimit[] = [
   {
     id: "feed-state",
     title: "Declared feed state",
-    body: "The feed stream declares a saturated liquid at 360 K and 1 atm.  The equilibrium of that composition at "
+    body: "The feed stream declares a {@saturation|saturated liquid} at 360 K and 1 atm.  The equilibrium of that composition at "
       + "those conditions is two-phase, as the case README records, so the declared state is the author's charge and "
       + "not the flash of the feed.  Deleting the declaration lets the engine resolve the feed and moves the answer.",
   },

@@ -157,7 +157,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Gibbs reactor over the same species",
     body: "The Gibbs reactor is given the elements, a list of species with their atom counts, and no reaction.  "
-      + "Its outlet minimises the Gibbs energy of the mixture subject to conservation of every element of the "
+      + "Its outlet minimises the {@gibbs-energy|Gibbs energy} of the mixture subject to conservation of every element of the "
       + "feed, solved in the engine through one element potential per element (GibbsReactor.cpp, solve; "
       + "gibbsMethod/ElementPotential.cpp).  The reactions the model can express are those that the species list "
       + "allows: the number of independent reactions is the number of species minus the rank of the atom matrix, "

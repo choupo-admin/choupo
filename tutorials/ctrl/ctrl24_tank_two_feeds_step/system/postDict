@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ctrl24_tank_two_feeds_step / postDict -- the case's ONE figure.
+
+    ethanol  "How does the tank's ethanol inventory answer a step in one
+             feed?"  The moles of ethanol in the tank against time: flat until
+             the step at 600 s, then rising towards the new steady state with
+             a time constant of holdup over throughput.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    ethanol;
+        type    series;
+        title   "How does the tank answer a step in the ethanol feed?";
+        note    "The ethanol feed steps up by a third at 600 s; the ethanol held in the tank rises towards its new steady value with a time constant of about holdup over throughput, and the level follows because the drain is a valve.";
+        xAxis   { label "time"; unit "s"; scale linear; }
+        yAxis   { label "ethanol held"; unit "kmol"; scale linear; }
+        yAxis2  { label "level"; unit "m"; scale linear; }
+        series
+        (
+            { name nEtOH; label "ethanol in the tank"; unitOp tank; table trajectory; x t; y n_ethanol; style lines; }
+            { name level; label "level"; unitOp tank; table trajectory; x t; y level; style lines; axis right; }
+        );
+    }
+);

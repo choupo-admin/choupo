@@ -164,7 +164,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "time \\(\\tau\\); its product with a first-order rate constant is the {@damkohler-number|Damköhler number}.",
     formula: String.raw`V = \frac{F_{A0}\,X}{(-r_A)_\mathrm{out}}`,
     derivation: [
-      { step: "The balance of the first section at steady state with a uniform rate.",
+      { step: "The balance of the first section at {@steady-state|steady state} with a uniform rate.",
         eq: String.raw`F_{A0} - F_A + r_A\,V = 0` },
       { step: "First-order rate in a liquid, \\(-r_A = k\\,C_{A0}(1 - X)\\), and \\(F_{A0} = v_0\\,C_{A0}\\).",
         eq: String.raw`X = \frac{\mathrm{Da}}{1 + \mathrm{Da}}, \qquad \mathrm{Da} = k\,\tau, \qquad \tau = \frac{V}{v_0}` },

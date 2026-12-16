@@ -1,0 +1,34 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    liquid450              T                450                1e-4
+diag    liquid450              checkValues      81                 1e-4
+diag    liquid450              checksReproduced 81                 1e-4
+diag    liquid450              cp               4392.72623929      1e-4
+diag    liquid450              cv               3407.67749764      1e-4
+diag    liquid450              g                -199734.716086     1e-4
+diag    liquid450              h                749161.585012      1e-4
+diag    liquid450              nRoots           2                  1e-4
+diag    liquid450              p                932203.563628      1e-4
+diag    liquid450              phi              0.939388980131     1e-4
+diag    liquid450              rho              890.341249762      1e-4
+diag    liquid450              s                2108.65844688      1e-4
+diag    liquid450              u                748114.566733      1e-4
+diag    liquid450              w                1400.3716679       1e-4
+diag    liquid450              worstCheckRelDev 4.99275183559e-07  1e-4
+diag    vapour450              T                450                1e-4
+diag    vapour450              checkValues      81                 1e-4
+diag    vapour450              checksReproduced 81                 1e-4
+diag    vapour450              cp               2674.22614128      1e-4
+diag    vapour450              cv               1907.37264067      1e-4
+diag    vapour450              g                -199734.716086     1e-4
+diag    vapour450              h                2774410.77989      1e-4
+diag    vapour450              nRoots           2                  1e-4
+diag    vapour450              p                932203.563628      1e-4
+diag    vapour450              phi              0.93938898013      1e-4
+diag    vapour450              rho              4.81200360126      1e-4
+diag    vapour450              s                6609.21221328      1e-4
+diag    vapour450              u                2580686.16103      1e-4
+diag    vapour450              w                500.412283835      1e-4
+diag    vapour450              worstCheckRelDev 4.99275183559e-07  1e-4

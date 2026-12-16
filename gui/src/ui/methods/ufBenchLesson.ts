@@ -205,7 +205,7 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "not-modelled",
     title: "What the model leaves out",
-    body: "The pressure drop along the channel (both gauges read the same), the time to reach steady state, "
+    body: "The pressure drop along the channel (both gauges read the same), the time to reach {@steady-state|steady state}, "
       + "fouling during the session, the temperature dependence of the flux, the osmotic pressure of the polymer "
       + "and the conductivity meter (the bench shows salt concentrations).  The salt rejection is a declared "
       + "sieving coefficient, so it is the same at every point; the real one moves with concentration.",

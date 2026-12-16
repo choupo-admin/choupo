@@ -121,7 +121,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "differences on a uniform grid of an odd number of nodes; at the centre the singular term is removed by "
       + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the residual "
       + "is multiplied by \\(h^2\\) so that its entries are of order one, and {@newton-method|Newton's method} with a "
-      + "finite-difference {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
+      + "{@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
       + "truncation error scales as \\((\\phi_c h)^2\\), and the engine announces when \\(\\phi_c h\\) exceeds "
       + "0.25, the boundary layer of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
       + "below are evaluated with rescaled exponentials and, for \\(I_0\\) and \\(I_1\\), with the ascending "

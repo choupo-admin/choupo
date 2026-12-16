@@ -184,7 +184,7 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
       + "{@degrees-of-freedom|degrees of freedom}, and only then the columns. The two plants show the two ways "
       + "the count can end. In the pressure-swing pair (acetone and methanol, two "
       + "azeotropes at two pressures) the balance around the high-pressure column is a "
-      + "lever rule between three compositions, the low-pressure distillate, the "
+      + "{@lever-rule|lever rule} between three compositions, the low-pressure distillate, the "
       + "high-pressure distillate and the high-pressure bottoms, and it fixes the recycle "
       + "once those are chosen. In the extractive plant (ethanol and water with a glycol "
       + "solvent that circulates between two columns) the balance is satisfied by any "
@@ -205,7 +205,7 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
       { sym: "S", means: "Circulating solvent flow entering the extractive column's mixer "
           + "(the {@tear-stream|tear stream}'s flow).", unit: "kmol/h" },
       { sym: "S^{+}", means: "The same flow one pass of the loop later, the tear's new value; "
-          + "a steady state is a flow with S^{+} = S.", unit: "kmol/h" },
+          + "a {@steady-state|steady state} is a flow with S^{+} = S.", unit: "kmol/h" },
       { sym: "F", means: "Fresh ethanol-water feed to the extractive plant.", unit: "kmol/h" },
       { sym: "M", means: "Solvent make-up stream joining the recycle.", unit: "kmol/h" },
       { sym: "D_\\mathrm{E}", means: "Distillate rate of the extractive column (the ethanol "

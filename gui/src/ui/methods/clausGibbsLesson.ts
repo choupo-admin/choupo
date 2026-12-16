@@ -65,7 +65,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "in the ratio one to one consumes oxygen in the proportion one half of a mole per mole of "
       + "\\(\\mathrm{H_2S}\\) fed, so the air rate is the single manipulated variable of the furnace.  The sulfur "
       + "vapour is a mixture of molecules \\(\\mathrm{S}_x\\) from \\(\\mathrm{S}_2\\) to \\(\\mathrm{S}_8\\) "
-      + "whose proportions depend on temperature.  The atom balance closes for any \\(x\\), since \\(3/x\\) "
+      + "whose proportions depend on temperature.  The {@element-balance|atom balance} closes for any \\(x\\), since \\(3/x\\) "
       + "moles of \\(\\mathrm{S}_x\\) carry three moles of sulfur atoms, but the mole count does not: it changes "
       + "the flow of every stream downstream.  A hand calculation therefore fixes \\(x\\) by assumption and "
       + "fixes it again at each temperature of the plant.  In the case the acid gas is 90 mol % hydrogen "
@@ -81,12 +81,12 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Gibbs-energy minimisation with element balances",
-    body: "At fixed temperature and pressure a closed system is at equilibrium when its Gibbs energy is a "
+    body: "At fixed temperature and pressure a closed system is at equilibrium when its {@gibbs-energy|Gibbs energy} is a "
       + "minimum over the compositions that conserve every element.  The elements are declared in the case "
       + "(C, H, N, O and S, in that order) and each candidate species carries its atoms per molecule in an "
       + "atom matrix \\(A\\); the feed fixes the element totals \\(b_j\\).  No reaction, stoichiometric "
       + "coefficient or conversion appears.  The gas is ideal in this case ({@fugacity|fugacity} coefficients equal to 1), "
-      + "so the chemical potential of species \\(i\\) is its standard-state Gibbs energy at \\(T\\) plus "
+      + "so the {@chemical-potential|chemical potential} of species \\(i\\) is its standard-state Gibbs energy at \\(T\\) plus "
       + "\\(RT\\ln(y_iP/P^\\circ)\\) with \\(P^\\circ = 10^5\\) Pa.  The engine (GibbsReactor.cpp, "
       + "GibbsMethod.cpp) takes \\(\\ln(P/P^\\circ)\\) with the standard pressure of 1 bar, not the pressure "
       + "in pascal.  The result depends on the list of species: a species left out cannot form, however "
@@ -118,7 +118,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(N\\) unknown amounts reduce to \\(M + 1\\) unknowns, the \\(M\\) potentials and \\(\\ln n_t\\), "
       + "where \\(M\\) is the number of elements.  Substitution into the \\(M\\) element balances and into "
       + "\\(\\sum_i n_i = n_t\\) leaves \\(M + 1\\) equations.  The engine (GibbsMethod.cpp) solves them by a "
-      + "{@newton-method|Newton iteration} with a finite-difference {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
+      + "{@newton-method|Newton iteration} with a {@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
       + "to the feed composition, with a residual tolerance of \\(10^{-8}\\) of the feed's moles; the "
       + "exponent of every amount is limited to \\(\\pm 50\\) inside the residual so that a trial point "
       + "cannot overflow.  The reactor publishes \\(\\lambda_j = \\pi_j RT\\) among its "

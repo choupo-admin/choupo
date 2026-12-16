@@ -155,7 +155,7 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
       + "and other instruments measure on it: platinum-rhodium thermocouples, for one, are used "
       + "well above the silver point, calibrated on the radiation-defined scale.  The overlaps "
       + "allow two instruments to be compared where both apply, and a scale that handed over at "
-      + "single points would offer no check at the joins.  Above the triple point of water the "
+      + "single points would offer no check at the joins.  Above the {@triple-point|triple point} of water the "
       + "defining fixed points are the melting and freezing points of metals, phase transitions of "
       + "pure substances that a laboratory in another country can realise.  The table lists them "
       + "and stops at copper, 1357.77 K: ITS-90 defines no fixed point above it.  The values are "

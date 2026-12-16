@@ -108,9 +108,10 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "balances", title: "1. Process formulation and balances",
       line: "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
+      entry: "process-formulation",
       accent: "Modelling & scale-up",
       children: [
-        { toWrite: "process-formulation", title: "Entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet)" },
+        { tool: "process-formulation", label: "Process formulation", why: "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet." },
         {
           id: "balance-equations", title: "Mass, species, element and energy balances",
           children: [
@@ -144,13 +145,14 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "thermometer-trust", label: "Thermometry", why: "Gas thermometer, ITS-90 and the limits of agreement as validation." },
             { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
             { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden." },
-            { toWrite: "gibbs-chemical-potential", title: "Gibbs energy and chemical potential" },
+            { tool: "gibbs-chemical-potential", label: "Gibbs energy", why: "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair." },
           ],
         },
         {
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
+          intro: "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
           children: [
-            { toWrite: "pure-fluid-states", title: "Entry: the P-v-T surface, saturation, quality" },
+            { tool: "pure-fluid-states", label: "Pure fluid states", why: "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water." },
             { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
           ],
         },
@@ -167,9 +169,9 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "phase-equilibrium", title: "Phase equilibrium",
-              intro: "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+              intro: "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
               children: [
-                { toWrite: "phases-in-contact", title: "Entry: equal chemical potential, the first bubble of an ideal binary" },
+                { tool: "phases-in-contact", label: "Phases in contact", why: "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them." },
                 { tool: "how-many-phases", label: "Stability", why: "Gibbs energy of mixing, the tangent-plane distance and the liquid-liquid split of a binary mixture." },
                 { tool: "sle-pair", label: "Solid-liquid", why: "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for." },
               ],

@@ -64,7 +64,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Species list and reaction list",
     body: "A Gibbs reactor is specified by the candidate species with their atom counts, a temperature and a "
-      + "pressure.  It returns the composition of least Gibbs energy that conserves every atom of the feed, "
+      + "pressure.  It returns the composition of least {@gibbs-energy|Gibbs energy} that conserves every atom of the feed, "
       + "and every transformation the species list permits is open to it (the atom inventory is built from "
       + "the feed in GibbsReactor.cpp).  An equilibrium reactor is specified by a list of reaction names from "
       + "constant/reactions, each a stoichiometry.  The outlet moves only along those reactions, "
@@ -127,8 +127,8 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
     where: [
       { sym: "R", means: "the number of independent reactions a species set admits" },
       { sym: "N", means: "the number of species in the list" },
-      { sym: "\\mathrm{rank}", means: "the rank of a matrix: here, the number of independent element "
-        + "balances" },
+      { sym: "\\mathrm{rank}", means: "the rank of a matrix: here, the number of independent {@element-balance|element "
+        + "balances}" },
     ],
   },
   {
@@ -251,7 +251,7 @@ export const PATHWAYS_LIMITS: readonly LessonLimit[] = [
       + "whether the solid appears as the Gibbs reactor does: it solves first without the solid, reads the "
       + "carbon activity \\(a_C\\) that the gas leaves, and deposits graphite only if \\(a_C > 1\\) "
       + "(EquilibriumReactor.cpp).  Here \\(a_C = \\exp[(\\mu_C - g_C)/RT]\\), with \\(\\mu_C\\) the "
-      + "chemical potential of carbon implied by the equilibrated gas, \\(g_C\\) the molar Gibbs energy of "
+      + "{@chemical-potential|chemical potential} of carbon implied by the equilibrated gas, \\(g_C\\) the molar Gibbs energy of "
       + "pure graphite, \\(R\\) the gas constant and \\(T\\) the reactor temperature; above one, "
       + "depositing carbon lowers the Gibbs energy.  With Boudouard and cracking left off the list, "
       + "keeping reforming and the shift, no graphite forms and the gas leaves \\(a_C = 1.580\\), published "

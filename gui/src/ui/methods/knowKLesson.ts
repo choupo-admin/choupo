@@ -185,6 +185,9 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Pressure dependence: Lindemann and Troe fall-off",
+    defines: [
+      { id: "fall-off", name: "Fall-off of a rate constant", terms: ["fall-off", "Lindemann", "Troe"] },
+    ],
     body: "The decomposition H2O2 + M = 2 OH + M needs a third body M to energise the molecule, so its "
       + "first-order constant depends on pressure.  In Lindemann's picture a collision with M energises "
       + "the molecule at a rate proportional to \\([\\mathrm{M}]\\), and the energised molecule is either "

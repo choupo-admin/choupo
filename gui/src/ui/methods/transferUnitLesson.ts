@@ -128,9 +128,9 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
     n: 2,
     title: "Film coefficients and the overall coefficient",
     body: "The {@two-film-model|two-film model} places the whole resistance in a gas film and a liquid "
-      + "film in series, with equilibrium at the interface.  The flux is the same "
-      + "through both films; where the equilibrium line has the local slope \\(m\\) the "
-      + "two resistances add, the liquid one multiplied by \\(m\\).  Dividing by the gas "
+      + "film in series, with equilibrium at the interface.  The "
+      + "{@overall-mass-transfer-coefficient|overall coefficient} adds the two resistances, the liquid "
+      + "one multiplied by the local slope \\(m\\) of the equilibrium line.  Dividing by the gas "
       + "flux turns the sum of resistances into a sum of heights, "
       + "\\(H_{OG} = H_G + \\lambda H_L\\), with \\(\\lambda = mG/L\\) the ratio of the slope "
       + "of the equilibrium line to that of the operating line.  The liquid film's share "
@@ -145,13 +145,8 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       + "\\(y^*(x)\\) at the segment's bulk liquid, by a central difference along the "
       + "{@bubble-point|bubble-point} curve, so \\(\\lambda\\) changes along the bed.",
     derivation: [
-      { step: "The same flux crosses the gas film and the liquid film; the interface "
-          + "is at equilibrium.",
-        eq: String.raw`N_A = k_y\,(y - y_i) = k_x\,(x_i - x)` },
-      { step: "With the equilibrium line of local slope m between the interface and "
-          + "the bulk liquid, y_i - y* = m (x_i - x), so the driving forces add.",
-        eq: String.raw`y - y^* = (y - y_i) + m\,(x_i - x) = N_A\left(\frac{1}{k_y} + \frac{m}{k_x}\right)` },
-      { step: "The bracket is the overall resistance 1/K_y.  Multiply by G/a.",
+      { step: "The bracket of the sum of resistances is the overall resistance 1/K_y (derived in the "
+          + "overall coefficients of the film-model chapter).  Multiply by G/a.",
         eq: String.raw`\frac{G}{K_y a} = \frac{G}{k_y a} + \frac{mG}{L}\,\frac{L}{k_x a}` },
     ],
     formula: String.raw`\frac{1}{K_y} = \frac{1}{k_y} + \frac{m}{k_x},\qquad
@@ -278,8 +273,9 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
   {
     n: 6,
     title: "HETP and its relation to the height of a transfer unit",
-    body: "The height equivalent to a theoretical plate, HETP, is the packed height "
-      + "divided by the number of equilibrium stages that perform the same separation.  "
+    body: "The {@hetp|HETP}, defined in the chapter of the same name of the lesson on equilibrium or "
+      + "rate-based models, is the packed height divided by the number of equilibrium stages.  "
+      + "Here it is derived from the transfer unit.  "
       + "For two straight lines the Kremser stage count and Colburn's \\(N_{OG}\\) carry "
       + "the same logarithm, so their ratio depends on \\(\\lambda\\) alone and "
       + "\\(\\mathrm{HETP} = H_{OG}\\ln\\lambda/(\\lambda - 1)\\).  At \\(\\lambda = 1\\) the two "
@@ -327,7 +323,8 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
     title: "Packed column of the engine",
     body: "The engine computes a packed height in the distillation column, for a "
       + "binary bed at total reflux; its absorber unit counts theoretical stages by "
-      + "the Kremser method (Absorber.H) and carries no packed height.  The film "
+      + "the Kremser method (Absorber.H); the packed absorber (PackedAbsorber.H) integrates "
+      + "a plug-flow packed bed of a given height and diameter, cell by cell.  The film "
       + "coefficients, the effective area, the holdup and the pressure drop come from "
       + "the correlation named in the case's packing block: Rocha, Bravo and Fair "
       + "(the default for a structured packing), the Delft model, or Billet and "
@@ -338,7 +335,7 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
       + "\\(\\mathrm{d}y/\\mathrm{d}z = (y^* - y)/H_{OG}(z)\\) up the bed with \\(y = x\\) "
       + "on every cross-section, the operating line of total reflux.  The rate-based "
       + "bed (model rateBased) does not integrate that equation: in each segment it "
-      + "solves the component balances of the two bulk phases, the two film "
+      + "solves the {@component-balance|component balances} of the two bulk phases, the two film "
       + "equations, the interface equilibrium and the energy balances, with plug flow "
       + "in both phases.  Equimolar counter-diffusion is not imposed and the vapour "
       + "flow changes along the bed.  After convergence it publishes, per segment, "
