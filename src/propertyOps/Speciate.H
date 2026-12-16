@@ -127,7 +127,15 @@ public:
     std::map<std::string, scalar> diagnostics() const override { return diag_; }
 
     std::vector<std::string> headline() const override
-    { return { "pH", "I", "aw" }; }
+    {
+        //  low-T D4: a Pitzer set with `reportsPH no;` writes no pH row, so
+        //  the headline names pH only when this run published it.
+        std::vector<std::string> h;
+        if (diag_.count("pH")) h.push_back("pH");
+        h.push_back("I");
+        h.push_back("aw");
+        return h;
+    }
 
     // T_K, the amounts and masses precipitated, and the saturation indices
     // carry their units so a propsDict view can draw them across operations
