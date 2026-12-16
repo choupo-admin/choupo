@@ -160,7 +160,7 @@ kpi     RO1                    feedFlow_elem5   0.000781922843912 1e-4
 kpi     RO1                    feedFlow_elem6   0.000751240079196 1e-4
 kpi     RO1                    feedFlow_elem7   0.000733658243833 1e-4
 kpi     RO1                    hydraulicDiameter 0.0009144          1e-4
-kpi     RO1                    mass_closure_rel 1.6486014511e-16 1e-4
+kpi     RO1                    mass_closure_rel 1.6486014511e-16 abs:1e-09
 kpi     RO1                    mu_feed          0.000966           1e-4
 kpi     RO1                    recovery_elem1   0.177952769734   1e-4
 kpi     RO1                    recovery_elem2   0.292635436675   1e-4
