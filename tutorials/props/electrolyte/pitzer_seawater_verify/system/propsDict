@@ -65,12 +65,12 @@
   longer a hand calculation in a header.  Against the bands in
   data/standards/parameters/electrolyte/VALIDATION.md:
 
-      NaCl    0.6646   band 0.66-0.69   IN
-      KCl     0.6381   band 0.62-0.65   IN
-      MgCl2   0.4608   band 0.47-0.50   BELOW
-      CaCl2   0.4459   band 0.46-0.50   BELOW
-      Na2SO4  0.3489   band 0.36-0.40   BELOW
-      MgSO4   0.1460   band 0.15-0.20   BELOW
+      NaCl    0.6644   band 0.66-0.69   IN
+      KCl     0.6379   band 0.62-0.65   IN
+      MgCl2   0.4604   band 0.47-0.50   BELOW
+      CaCl2   0.4454   band 0.46-0.50   BELOW
+      Na2SO4  0.3485   band 0.36-0.40   BELOW
+      MgSO4   0.1455   band 0.15-0.20   BELOW
 
   Four of six are outside, by 2-4 %.  VALIDATION.md still says all six are
   inside, still lists the PRE-E_theta numbers as Choupo's, and still describes
@@ -94,9 +94,9 @@
 
   E_theta(I) BEFORE -> AFTER (constant-theta -> higher-order mixing active),
   all pins STILL in their published band:
-    gamma_pm(NaCl)  0.6714 -> 0.6646   (band 0.66-0.68; 1:1, E_theta=0 for Na-Cl,
+    gamma_pm(NaCl)  0.6714 -> 0.6644   (band 0.66-0.68; 1:1, E_theta=0 for Na-Cl,
                                         shift via coupling) -- IN BAND
-    gamma_pm(KCl)   0.6447 -> 0.6381   (band 0.62-0.64) -- E_theta moved it INTO band
+    gamma_pm(KCl)   0.6447 -> 0.6379   (band 0.62-0.64) -- E_theta moved it INTO band
     gamma_Ca        0.2141 -> 0.1856   (2+ ion; E_theta acts via Ca-Na/Ca-K/Ca-Mg)
     gamma_SO4       0.1227 -> 0.1040   (2- ion; E_theta acts via SO4-Cl/SO4-OH)
     gamma_Mg        0.2363 -> 0.2049
