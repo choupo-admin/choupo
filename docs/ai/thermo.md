@@ -671,7 +671,7 @@ outside it, EVERY route (the `pitzerActivity` op, the package route the units
 use, the `pitzerHMW` speciation route, and the eNRTL package) prints ONE
 `[pair-span]` line per pair per run and records it in the caveat block; no
 number changes.  Two things to tell a user: 96 of the 99 Pitzer pair records
-have no temperature dependence (only the Debye-Hueckel slope follows T), and
+have no temperature dependence (only the Debye-Hueckel part follows T, and only inside 273.15-573.15 K: below 0 C the water factor is held at its 0 C value with zero slope, A_L = 0, announced once as `[aphi-span]`), and
 the eNRTL temperature rule is the engine's own `tau(T) = tau(25 C) x 298.15/T`,
 NOT a fitted law -- against Archer (1992) NaCl it is off by tens of per cent at
 273 K and 373 K at 3-6 mol/kg while Pitzer stays within 2.1 % (Theory Guide,
