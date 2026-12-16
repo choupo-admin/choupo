@@ -2,4 +2,6 @@ recordType aqueousSpeciation;
 schemaVersion 1;
 
 species H3PO4aq; ion "H3PO4"; z 0; masters ( { ion PO4; nu 1; } { ion H; nu 3; } );
-      logK25 21.721; dH -10100; source "USGS PHREEQC phreeqc.dat (public domain)";
+      logK25 21.721; dH -11253.5;   // = R ln10 (A2 T^2 - A3) at 298.15 K of the analytic below (lowT P1; was -10100 from phreeqc.dat)
+      analytic ( -9.9076 0.033326 3550.2745 ); validC ( 0 60 );   // logK25 kept: the analytic gives the T-SHAPE only (anchored); pK1(T) of Bates 1951, J. Res. Natl. Bur. Stand. 47, 127-134, doi:10.6028/jres.047.017 (eq 15, pp. 133-134: -log K1 = 799.31/T - 4.5535 + 0.013486 T, 0-60 C) plus the pK2(T) of Bates & Acree 1943 plus the van't Hoff pK3 of HPO4-formation; below 0 C an extrapolation, announced by the engine (pK2 +-0.03 below -20 C, p0-study sec. 5)
+      source "USGS PHREEQC phreeqc.dat (public domain)";

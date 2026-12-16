@@ -1,0 +1,84 @@
+// Copyright (C) 2026 Vitor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+// HPO4(2-)/H2PO4(-) mixtures with a common cation, saturated with one solid (lowT P2 fit set for theta(H2PO4,HPO4) and
+// psi(H2PO4,HPO4,M)).  Every row is an SDS-31 primary (IUPAC Solubility Data Series vol. 31, 1988), cited by the BOOK page
+// with the PDF page of Handbooks-DataCompilations/iupac-sds31-alkali-metal-orthophosphates-1988.pdf in brackets.
+// None is van den Berg & Rose 1959 or a copy of it: every source predates 1959 (the latest is Flatt 1956), and SDS-31
+// nowhere cites van den Berg (P0 sec. 1).
+//
+// Columns: id  T_C  cation  kind  a  b  c  solid  "source"
+//   kind oxide   : a = M2O mass%, b = P2O5 mass%, c = H2O mass% (as printed)
+//   kind oxmol   : a = M2O, b = P2O5 in mol per 1000 mol H2O (as printed; c unused)
+//   kind acidsalt: a = M3PO4 mass%, b = H3PO4 mass%, c = H2O mass% (0 = by difference, the source prints none)
+// The script converts to molalities of M+, HPO4(2-), H2PO4(-) by stoichiometry (no speciation, as in P1), and USES a row
+// only when 1.05 <= M/P <= 1.98 (both anions present, no free H3PO4 or PO4(3-)) and I <= 15 mol/kg (the strength of the
+// holdout, I 12-13, plus a margin); the other rows are printed as `report`.  The rule is set before the fit.
+//
+// Not used, with the reason:
+//   Jaenecke 1927 (book 186-187 [202-203]), 0 and 25 C: no solid phase per row is printed.
+//   D'Ans & Schreiner 1911, K system (book 175 [191]), 25 C: the solid-phase column is not legible on the text layer
+//     (dittos of K3PO4 down to the acid side); not read on the page image in P2.
+//   Wendrow & Kobe 1952 (book 31-36 [47-52]), 0-100 C: at 0 C only Na/P 2 (B12) and acid (C2) rows; no mixed row.
+//   Beremzhanov et al. 1978 Na2HPO4-H3PO4 (book 23 [39]): rejected by the evaluator (book 13 [29], ignores NaH2PO4).
+//   Beremzhanov et al. 1978 KH2PO4-H3PO4, Paravano & Mieli 1908, Lilich 1971, Orekhov 1969: acid side (M/P < 1).
+//   Marshall 1982, Ravich & Shcherbakova 1955, Broadbent 1977, Panson: above 150 C.
+//   Solids with no K in this fit (K2HPO4.3H2O, K5H4(PO4)3.H2O, Na2HPO4.7H2O, double salts): rows not used.
+data
+(
+ // Ravich 1936 (Kaliy 10, 33-7) and 1938 (Izv. Akad. Nauk SSSR 167-76), isotherm at 0 C, book 195-196 [211-212], isothermal, Schreinemakers
+ R25 0.0  K oxide  6.35  8.05 85.60 KH2PO4      "Ravich 1936/1938, 0 C, soln. 25; SDS-31 p. 196 [212]"
+ R26 0.0  K oxide  8.50  9.80 81.70 KH2PO4      "Ravich 1936/1938, 0 C, soln. 26; SDS-31 p. 196 [212]"
+ R27 0.0  K oxide 15.18 15.10 69.72 KH2PO4      "Ravich 1936/1938, 0 C, soln. 27; SDS-31 p. 196 [212]"
+ R28 0.0  K oxide 16.20 15.98 67.82 KH2PO4      "Ravich 1936/1938, 0 C, soln. 28; SDS-31 p. 196 [212]"
+ R29 0.0  K oxide 21.18 19.86 58.96 KH2PO4      "Ravich 1936/1938, 0 C, soln. 29; SDS-31 p. 196 [212]"
+ R30 0.0  K oxide 22.49 20.45 57.06 KH2PO4      "Ravich 1936/1938, 0 C, soln. 30; SDS-31 p. 196 [212]"
+ R31 0.0  K oxide 27.10 24.00 48.90 KH2PO4      "Ravich 1936/1938, 0 C, soln. 31; SDS-31 p. 196 [212]"
+ R32 0.0  K oxide 27.63 23.97 48.40 KH2PO4+K2HPO4.6H2O "Ravich 1936/1938, 0 C, soln. 32 (C + F invariant); SDS-31 p. 196 [212]"
+ R41 0.0  K oxide 27.05 23.01 49.94 K2HPO4.6H2O "Ravich 1936/1938, 0 C, soln. 41; SDS-31 p. 196 [212]"
+ R42 0.0  K oxide 25.94 20.80 53.26 K2HPO4.6H2O "Ravich 1936/1938, 0 C, soln. 42; SDS-31 p. 196 [212]"
+ R43 0.0  K oxide 24.91 18.82 56.27 K2HPO4.6H2O "Ravich 1936/1938, 0 C, soln. 43; SDS-31 p. 196 [212]"
+ // Krasil'shtschikov 1933 (Izv. In-ta Fiz.-khim. An. 6, 159-68), KH2PO4 + KOH, book 188-189 [204-205], Part 1 as printed
+ // (the compiler's Part 2 labels the excess K as KOH; it is K2HPO4 at these K/P)
+ K1  0.0  K oxmol 14.5 12.1 0   KH2PO4         "Krasil'shtschikov 1933, 0 C, soln. 1; SDS-31 p. 188 [204]"
+ K2  0.0  K oxmol 10.9 10.3 0   KH2PO4         "Krasil'shtschikov 1933, 0 C, soln. 2; SDS-31 p. 188 [204]"
+ K7  25.0 K oxmol 32.9 25.5 0   KH2PO4         "Krasil'shtschikov 1933, 25 C, soln. 7; SDS-31 p. 188 [204]"
+ K8  25.0 K oxmol 23.5 20.1 0   KH2PO4         "Krasil'shtschikov 1933, 25 C, soln. 8; SDS-31 p. 188 [204]"
+ K9  25.0 K oxmol 20.3 18.0 0   KH2PO4         "Krasil'shtschikov 1933, 25 C, soln. 9; SDS-31 p. 188 [204]"
+ K10 25.0 K oxmol 17.9 17.1 0   KH2PO4         "Krasil'shtschikov 1933, 25 C, soln. 10; SDS-31 p. 188 [204]"
+ K11 25.0 K oxmol 16.6 16.2 0   KH2PO4         "Krasil'shtschikov 1933, 25 C, soln. 11; SDS-31 p. 188 [204]"
+ // Berg 1933/1938 (Izv. Akad. Nauk SSSR), isotherm at 25 C, solid E = KH2PO4, book 191 [207]
+ B55 25.0 K oxide 33.32 28.30 38.38 KH2PO4      "Berg 1933/1938, 25 C, soln. 55; SDS-31 p. 191 [207]"
+ B56 25.0 K oxide 32.65 27.75 39.60 KH2PO4      "Berg 1933/1938, 25 C, soln. 56; SDS-31 p. 191 [207]"
+ B57 25.0 K oxide 31.30 27.12 41.58 KH2PO4      "Berg 1933/1938, 25 C, soln. 57; SDS-31 p. 191 [207]"
+ B58 25.0 K oxide 26.33 24.23 49.44 KH2PO4      "Berg 1933/1938, 25 C, soln. 58; SDS-31 p. 191 [207]"
+ B59 25.0 K oxide 20.12 19.67 60.21 KH2PO4      "Berg 1933/1938, 25 C, soln. 59; SDS-31 p. 191 [207]"
+ B60 25.0 K oxide 17.68 18.13 64.19 KH2PO4      "Berg 1933/1938, 25 C, soln. 60; SDS-31 p. 191 [207]"
+ B61 25.0 K oxide 14.20 15.89 69.91 KH2PO4      "Berg 1933/1938, 25 C, soln. 61; SDS-31 p. 191 [207]"
+ B62 25.0 K oxide 11.66 13.37 74.97 KH2PO4      "Berg 1933/1938, 25 C, soln. 62; SDS-31 p. 191 [207]"
+ B63 25.0 K oxide  7.77 10.73 81.50 KH2PO4      "Berg 1933/1938, 25 C, soln. 63; SDS-31 p. 191 [207]"
+ // Parker 1914 (J. Phys. Chem. 18, 653-61), 25 C, solid B = KH2PO4, book 184 [200]
+ P1  25.0 K acidsalt 16.34 10.48 73.18 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P2  25.0 K acidsalt 18.46 10.97 70.57 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P3  25.0 K acidsalt 21.65 12.05 66.30 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P4  25.0 K acidsalt 22.64 11.89 65.47 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P5  25.0 K acidsalt 28.16 13.16 58.68 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P6  25.0 K acidsalt 36.93 14.70 48.37 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P7  25.0 K acidsalt 37.71 15.22 47.07 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P8  25.0 K acidsalt 40.11 14.89 45.00 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P9  25.0 K acidsalt 45.14 15.32 39.54 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ P10 25.0 K acidsalt 48.11 16.20 35.69 KH2PO4   "Parker 1914, 25 C; SDS-31 p. 184 [200]"
+ // Flatt, Brunisholz & Bourgeois 1956 (Helv. Chim. Acta 39, 841-53), 25 C, solid C = KH2PO4, book 176-177 [192-193]
+ F1  25.0 K acidsalt 13.5 9.9 76.6 KH2PO4       "Flatt et al. 1956, 25 C (K+ 38.6 eq%); SDS-31 p. 176 [192]"
+ F2  25.0 K acidsalt 19.2 11.4 69.4 KH2PO4      "Flatt et al. 1956, 25 C (K+ 43.6 eq%); SDS-31 p. 176 [192]"
+ F3  25.0 K acidsalt 27.7 13.3 59.0 KH2PO4      "Flatt et al. 1956, 25 C (K+ 49.0 eq%); SDS-31 p. 176 [192]"
+ F4  25.0 K acidsalt 41.8 15.2 43.0 KH2PO4      "Flatt et al. 1956, 25 C (K+ 56.0 eq%); SDS-31 p. 176 [192]"
+ // D'Ans & Schreiner 1911 (Z. Anorg. Chem. 75, 95-102), Na system at 25 C, book 26-27 [42-43]; B = Na2HPO4.12H2O, E = NaH2PO4.2H2O
+ D1  25.0 Na acidsalt 13.02  7.90 0 Na2HPO4.12H2O "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D2  25.0 Na acidsalt 17.40 11.56 0 Na2HPO4.12H2O "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D3  25.0 Na acidsalt 25.44 19.60 0 Na2HPO4.12H2O "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D4  25.0 Na acidsalt 30.80 19.53 0 Na2HPO4.12H2O "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D5  25.0 Na acidsalt 32.88 26.13 0 NaH2PO4.2H2O  "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D6  25.0 Na acidsalt 28.01 26.00 0 NaH2PO4.2H2O  "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D7  25.0 Na acidsalt 26.32 25.64 0 NaH2PO4.2H2O  "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+ D8  25.0 Na acidsalt 23.86 25.74 0 NaH2PO4.2H2O  "D'Ans & Schreiner 1911, 25 C; SDS-31 p. 26 [42]"
+);

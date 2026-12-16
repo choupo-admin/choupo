@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary Na-HPO4 for the low-temperature phosphate set (lowT P1), INTERIM.
+  REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case
+  data/curation/lowT-phosphate): the 25 C values are Scharge, Munoz & Moog 2013
+  (J. Chem. Thermodyn. 64, 249-256, doi:10.1016/j.jct.2013.05.013, Table 2,
+  accepted manuscript p. 10), HELD FIXED; the temperature terms below are fitted
+  to Menzel & Gabler 1928 and Hammick et al. 1920 cryohydric points and solubility; Shiomi 1908 solubility (IUPAC SDS-31 pp. 103-106); dH of Na2HPO4.12H2O fitted (apparent), the third-law 100.2 kJ/mol of Scharge 2013 Table 3-4 compared, not imposed.
+  A_phi(T) and ln K(ice) are the Toner2017 set's (the set this one extends).
+  ANNOUNCED: below 0 C measured ONLY to 0.11 mol/kg: at the freeze-concentrate strength (I 4-8) the pair is an EXTRAPOLATION; lowT P2 carries NO Pitzer T-term (beta0, beta1, Cphi at 25 C, beta1 stays 1.21 > 0) and an APPARENT dH of the dodecahydrate, 8.7 kJ/mol below the third-law 100.2 kJ/mol: the P1 form (dH 100.2 fixed, beta1_T +0.038 /K) drove beta1 negative below -5 C, and with dH free a beta1 T-term is not significant on this fit set (F 4.2 < 4.67); the two forms differ by 0.31 in ln gamma_pm at -10 C, 1 mol/kg: that is the band below 0 C above 0.11 mol/kg; chi2/dof 37 is inter-laboratory scatter (Hammick 1920 above 20 C lies 12-16 % below Menzel & Gabler and Shiomi).
+  Salts fully dissociated in the fit (no H2PO4- disproportionation, no HPO4(2-)
+  hydrolysis).  Held out and never fitted: van den Berg & Rose 1959a/b and every
+  table copied from them (Murase & Franks 1989 Table I, Okada 2019 literature
+  columns); the validation is printed by the script.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+convention toner2017;
+
+pair { cation Na; anion HPO4; }
+
+parameters
+{
+    beta0  -0.0172;
+    beta1  1.2116;
+    beta2  0;
+    Cphi   0.00585;
+    alpha1 2.0;
+    alpha2 12;
+}
+
+// no temperatureSeries: every Pitzer term held at its 25 C value (lowT P2)
+
+source "25 C: Scharge, Munoz & Moog 2013, Table 2 (p. 10); temperature terms: regressed in Choupo to Menzel & Gabler 1928 and Hammick et al. 1920 cryohydric points and solubility; Shiomi 1908 solubility (IUPAC SDS-31 pp. 103-106); dH of Na2HPO4.12H2O fitted (apparent), the third-law 100.2 kJ/mol of Scharge 2013 Table 3-4 compared, not imposed";
+
+solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK25 - dH/R (1/T - 1/298.15), dCp 0
+{
+    name  Na2HPO4.12H2O;
+    lnK25 -4.161611271; sd 0.02687;
+    dH 91504.78068; sd 1354; origin fitted;
+}
+
+provenance
+{
+    origin        fitted;   // regressed in Choupo; interim until reviewed
+    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice) and ln IAP - ln K(solid); sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
+    fittedInCase  "data/curation/lowT-phosphate";
+    reviewStatus  interim;
+    heldAt25C     ( beta0 beta1 Cphi );
+    fit
+    {
+        nResiduals 16;
+        nParameters 2;
+        chi2       522.434;
+        chi2PerDof 37.32;
+        sdBasis    "Fisher matrix at the fitted point, scaled by chi2/dof when above 1";
+    }
+    evidence
+    (
+        { role fit; dataset "data/curation/lowT-phosphate/constant/experiments/Na-HPO4.dat"; provenance measured; }
+        { role holdout; dataset "data/curation/lowT-phosphate/constant/experiments/holdout-vandenBerg1959.dat"; provenance measured; }
+    );
+    validity
+    {
+        temperature { min 272.65 K; max 298.15 K; }
+        molality    { min 0; max 0.86; }   // mol/kg
+        note        "-0.5 to 25 C; molality to 0.86 mol/kg (sub-zero ONLY to 0.11 mol/kg)";
+    }
+    review { by none; }
+}
