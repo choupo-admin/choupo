@@ -44,7 +44,7 @@ def run_case(name, scratch):
     if not exe.exists():
         exe = ROOT / "bin" / "choupoProps"
     p = subprocess.run([str(exe)], cwd=dst, capture_output=True, text=True,
-                       env=dict(os.environ, CHOUPO_ROOT=str(ROOT)))
+                       env=dict(os.environ, CHOUPO_HOME=str(ROOT)))
     if p.returncode != 0:
         sys.exit("check_freeze_path: FAIL -- %s did not run:\n%s" % (name, p.stderr[-2000:]))
     return dst, p.stdout + p.stderr

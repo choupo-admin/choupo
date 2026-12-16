@@ -138,7 +138,19 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
         propertyOps::resolveAqueousSetReason(dict, authoredV2()));
     solver.applyNetworkScope(dict);
 
+    //  The analysis is the `speciate` grammar, read by its own reader.  That
+    //  reader takes `temperature` as the scalar of ONE equilibrium; here it
+    //  is the cooling grid, so the block is held aside while the analysis is
+    //  read and put back (the same block, read below, so the unread-key
+    //  audit sees every key of the op as read).
+    if (!dict->found("temperature"))
+        throw std::runtime_error(who + ": needs `temperature { from <K>; to"
+            " <K>; n <points>; }` -- the cooling grid.");
+    const DictPtr tg = dict->subDict("temperature");
+    dict->erase("temperature");
     SpeciationInput base = propertyOps::readAnalysis(dict);
+    dict->insert("temperature", tg);
+    dict->found("temperature");
     const auto admitted = propertyOps::readEquilibrate(dict);
     if (!base.atmosphere.empty())
         throw std::runtime_error(who + ": `atmosphere {}` is not supported on"
@@ -162,7 +174,6 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
             " step).");
     const bool fractional = (mode == "fractional");
 
-    auto tg = dict->subDict("temperature");
     const double Tfrom = tg->lookupScalar("from");
     const double Tto   = tg->lookupScalar("to");
     const int    nT    = static_cast<int>(tg->lookupScalar("n"));
@@ -239,9 +250,21 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
         else
         {
             in.sinksFor = admitted;
-            auto oc = solidEq::SolidEquilibriumService::equilibrateMinerals(
-                solver, in, admitted, 0,
-                solidEq::SolidEquilibriumService::Route::coupled, false);
+            solidEq::SolidEquilibriumService::Outcome oc;
+            try
+            {
+                oc = solidEq::SolidEquilibriumService::equilibrateMinerals(
+                    solver, in, admitted, 0,
+                    solidEq::SolidEquilibriumService::Route::coupled, false);
+            }
+            catch (const std::exception& e)
+            {
+                std::ostringstream at;
+                at << std::setprecision(12) << "W = " << W << " kg, T = " << T
+                   << " K";
+                throw std::runtime_error(std::string(e.what())
+                    + " [freezePath inner solve at " + at.str() + "]");
+            }
             out.res = oc.aqueous;
             out.formed = oc.formed;
             for (const auto& s : oc.aqueous.sinks)
@@ -278,7 +301,7 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
                 " the speciation) is the named later item.");
     };
 
-    struct PathOut { std::vector<Row> rows; double Tonset = NAN, Te = NAN; };
+    struct PathOut { std::vector<Row> rows; double Tonset = NAN, Te = NAN, Tend = NAN; };
 
     auto path = [&](int n, bool narrate) -> PathOut
     {
@@ -313,6 +336,8 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
 
         for (int i = 0; i < n; ++i)
         {
+          try
+          {
             const double T = Tfrom + (Tto - Tfrom) * i / (n - 1);
             Row row; row.T = T; row.feedW = W0;
             double W = Wsys;
@@ -347,11 +372,33 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
                 if (!(fhi > 0.0)) { hi = std::log(W); fhi = sol.lnr; }
                 double lo = hi, flo = fhi;
                 Inner atLo = sol;
+                //  The bracket steps DOWN in ln W from the seed.  A step whose
+                //  inner solve fails (the active set of the admitted solids
+                //  cycling at a concentration far past the root) is halved
+                //  from the last good point, never skipped.
+                double step = std::log(0.85);
                 for (int k = 0; k < 200 && flo > 0.0; ++k)
                 {
                     hi = lo; fhi = flo;
-                    lo += std::log(0.85);
-                    atLo = inner(N, std::exp(lo), T);
+                    for (;;)
+                    {
+                        try
+                        {
+                            atLo = inner(N, std::exp(hi + step), T);
+                            break;
+                        }
+                        catch (const std::exception& e)
+                        {
+                            step *= 0.5;
+                            if (std::fabs(step) < 1e-6)
+                                throw std::runtime_error(who + ": at T = "
+                                    + std::to_string(T) + " K the inner"
+                                    " speciation fails just below W = "
+                                    + std::to_string(std::exp(hi)) + " kg while"
+                                    " a_w is still above ice's: " + e.what());
+                        }
+                    }
+                    lo = hi + step;
                     flo = atLo.lnr;
                     bool saturated = false;
                     for (const auto& [p, nn] : atLo.formed)
@@ -471,6 +518,25 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
             Wprev = W;
             Tlast = T;
             po.rows.push_back(std::move(row));
+          }
+          catch (const std::exception& e)
+          {
+              //  A failure past the first point ENDS the path by name; the
+              //  rows already solved stand (each closed its own balances).
+              if (i == 0) throw;
+              const double T = Tfrom + (Tto - Tfrom) * i / (n - 1);
+              po.Tend = T;
+              if (narrate)
+              {
+                  std::cout << "  [freezePath] the path ENDS before T = "
+                            << std::setprecision(8) << T << " K (" << T - 273.15
+                            << " C): " << e.what() << "\n";
+                  AdvisoryLog::instance().add("thermo", "warning", who,
+                      "the path ends before T = " + std::to_string(T)
+                      + " K: the inner speciation failed (" + e.what() + ").");
+              }
+              return po;
+          }
         }
         return po;
     };
@@ -578,6 +644,7 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
     diag_["masterBalanceMaxRel"] = mMax;
     if (!std::isnan(po.Tonset)) diag_["T_iceOnset_K"] = po.Tonset;
     if (!std::isnan(po.Te))     diag_["T_invariant_K"] = po.Te;
+    if (!std::isnan(po.Tend))   diag_["T_pathEnd_K"] = po.Tend;
     if (!std::isnan(halving))   diag_["halvingDiffRel"] = halving;
     if (!po.rows.empty())
     {
