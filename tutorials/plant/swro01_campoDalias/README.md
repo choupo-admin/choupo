@@ -123,7 +123,7 @@ losses, no pretreatment or post-treatment loads, no product delivery.
 
 The exchanger is ADIABATIC: it recovers 52.21 bar on 5272 m3/h (7569 kW), and
 the 424 kW it dissipates warm both outlets by 0.035 K.  Flows balanced to
-4e-5; leakage 52.7 m3/h; the membrane feed's salinity up 1.8 %.
+6e-6; leakage 52.7 m3/h; the membrane feed's salinity up 1.8 %.
 
 THE MEMBRANES ARE ISOTHERMAL -- a stated hypothesis.  The pressure energy
 dissipated in each module appears as HEAT REMOVED (RO1 6843 kW, RO2a 894 kW,
