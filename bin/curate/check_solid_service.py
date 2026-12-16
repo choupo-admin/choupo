@@ -42,6 +42,7 @@ import sys
 
 ROOT  = pathlib.Path(__file__).resolve().parents[2]
 import case_records  # noqa: E402  (the probe copy has one home)
+from check_ice_freezing import mk_ratio  # noqa: E402  (the ice law, transcribed once)
 SRC   = ROOT / "bin" / "curate" / "_solidServiceProbe.cpp"
 SVC   = ROOT / "src" / "thermo" / "solidEquilibrium" / "SolidEquilibriumService.cpp"
 PROBE = ROOT / "build" / "linux64Gcc" / "_solidServiceProbe"
@@ -228,8 +229,12 @@ def main() -> int:
     # live from a copy of the flash21 witness.  Three claims: the SLE branch
     # (not a refusal) answers; the answer satisfies the closed-form
     # freezing-point-depression identity gamma_w * x_w = exp(-dG_fus/RT),
-    # recomputed HERE from the record's own Hfus/Tfus (never from the
-    # engine's aEq echo alone); and the duty IS published, finite and
+    # recomputed HERE (never from the engine's aEq echo alone) -- since
+    # lowT E1 (2026-12-16) from the ice law of water, Murphy & Koop 2005
+    # eqs. (7) p. 1542 and (10) p. 1543, p_ice/p_liq, transcribed once in
+    # check_ice_freezing.mk_ratio and held there to the paper's Table C1
+    # (p. 1561); it carries the heat-capacity term the record's dHfus law
+    # omits (a_w 0.86399 against 0.85743 at 258.15 K); and the duty IS published, finite and
     # NEGATIVE (warm feed frozen = cooling: sensible + fusion, priced on
     # the solid formation rung -- the S4b withhold is CLOSED by R-E3/R-E4).
     with tempfile.TemporaryDirectory() as td:
@@ -249,18 +254,14 @@ def main() -> int:
                         "LIQUID+SOLID branch (rc=%d)" % r.returncode)
         else:
             ma = re.search(r'"a_water":\s*([0-9.eE+-]+)', log)
-            wat = (ROOT / "data/standards/components/water.dat").read_text()
-            hfus = float(re.search(r"Hfus\s+([0-9.]+)", wat).group(1))
-            tfus = float(re.search(r"triplePoint\s*\{[^}]*?\bT\s+([0-9.]+)",
-                                   wat, re.S).group(1))
             T = 258.15
-            a_eq = math.exp(-hfus * (1.0 - T / tfus) / (8.31446 * T))
+            a_eq = mk_ratio(T)
             if not ma:
                 fail.append("A10: flash21 published no a_water KPI")
             elif abs(float(ma.group(1)) - a_eq) > 1e-6:
                 fail.append("A10: the SLE answer is off the closed-form "
-                            "identity: a_water=%s vs exp(-dG_fus/RT)=%.9f"
-                            % (ma.group(1), a_eq))
+                            "identity: a_water=%s vs p_ice/p_liq (Murphy & "
+                            "Koop eqs. 7/10)=%.9f" % (ma.group(1), a_eq))
             #  Parse the unit's OWN KPI dict ('"freezer01": { ... }').  The
             #  old withhold arm sliced from the first 'freezer01' mention to
             #  the first '}' -- which lands in the result JSON's seal block,
@@ -359,8 +360,8 @@ def main() -> int:
           "vapour and two liquids) refuses by name as the S4c gap, and two "
           "authorities refuse.  THE SLE BRANCH SERVES (A10): flash21's "
           "liquid+crystal answer sits on the closed-form identity gamma_w * "
-          "x_w = exp(-dG_fus/RT) recomputed here from water.dat's own "
-          "Hfus/Tfus, and the warm feed's duty is PUBLISHED, finite and "
+          "x_w = exp(-dG_fus/RT) = p_ice/p_liq recomputed here from Murphy & "
+          "Koop 2005 eqs. (7)/(10), and the warm feed's duty is PUBLISHED, finite and "
           "negative (sensible + fusion on the solid formation rung -- the "
           "S4b withhold closed by tp-stream-energy-coherence slice 1).  "
           "ONE SOLID RUNG (A11): flash19's by-unit energy closure sits at "
