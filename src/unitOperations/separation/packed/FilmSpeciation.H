@@ -77,6 +77,8 @@ Description
 #include "core/Types.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
 
+#include <functional>
+#include <limits>
 #include <map>
 #include <memory>
 #include <string>
@@ -87,17 +89,37 @@ namespace Choupo {
 namespace packed {
 
 //  One formation held kinetic and the pathway its rate is written on.
+//  `H2O` may appear in a pathway (the solvent: activity a_w, concentration
+//  kgwPerM3 / M_w, formally one water on the master basis); it is never
+//  transported.
 struct KineticStep
 {
-    std::string heldRecord;     // chemistry stem held kinetic (CO2aq-formation)
+    //  chemistry stem held kinetic (CO2aq-formation); EMPTY: the network's
+    //  one record that forms `heldSpecies` (a parameter set names its records
+    //  by its paper's numbering, 4a-CO2-dissociation), found at construction.
+    std::string heldRecord;
     std::string heldSpecies;    // the species it forms (CO2aq)
     //  The rate pathway, forward: reactants -> products (species names).
     //  The held species must be among the reactants.
     std::vector<std::pair<std::string, scalar>> reactants;
     std::vector<std::pair<std::string, scalar>> products;
+    //  Further FORWARD terms of the same step (C715 E4a, a termolecular law):
+    //  r = (kf prod_reactants c^nu + sum_t kExtra_t prod_(term t) c^nu)(1 - Omega).
+    //  Each term is the list of its concentration orders; its constant is the
+    //  caller's (ElectrolyteFilmProblem::kfExtra), in mol/m3 units.
+    std::vector<std::vector<std::pair<std::string, scalar>>> extraTerms;
 
     //  CO2aq + OH- -> HCO3-  (Pohorecki & Moniuk; the CO2-NaOH film).
     static KineticStep co2Hydroxide();
+    //  CO2aq + 2 MEA -> MEACOO- + HMEA+ on the termolecular law of Aboudheir
+    //  et al. 2003 eq (41): k_RNH2 c_CO2 c_MEA^2 + k_H2O c_CO2 c_MEA c_H2O
+    //  (the second the extra term).  Holds CO2aq.
+    static KineticStep co2Carbamate();
+    //  MEACOO- + H2O -> MEA + HCO3-, the carbamate reversion, HELD so the
+    //  carbamate formed in the film is not reverted there by equilibrium
+    //  (E4-0a design: the MEA film holds CO2aq and MEACOO).  Its kf is the
+    //  caller's (0: frozen inside the film, a declared hypothesis).
+    static KineticStep carbamateReversion();
 };
 
 //  A species written on masters: log10 a = logK + sum nu log10 a_m
@@ -128,6 +150,12 @@ struct FilmNodeTotals
 {
     std::map<std::string, scalar> masters;  // mol/kg water, H excluded
     std::vector<scalar>           held;     // mol/kg water, one per step
+    //  C715 E4a, a true-water activity model (a parameter set): the oxygen of
+    //  the water the node's totals are written on, mol O per kg water, a
+    //  CONSTANT of the film (water is the solvent, never transported; the
+    //  transported quantities carry their own O).  split() sets it so that
+    //  the bulk node's apparent oxygen is the bulk's; NaN on the tree path.
+    scalar waterO = std::numeric_limits<scalar>::quiet_NaN();
 };
 
 class FilmSpeciation
@@ -145,9 +173,17 @@ public:
     //  ---- the twin (the master's network, film-owned) --------------------
     const electrolyte::SpeciationSolver& twin() const { return *twin_; }
     //  Solve totals (mol/kg water, master basis, H ignored) with pH solved.
+    //  `apparentOxygen` (mol O per kg water, SpeciationInput's) is required by
+    //  a true-water set and ignored otherwise; apparentOxygen(s) of the state
+    //  the totals were collapsed from gives it.
     electrolyte::SpeciationResult solveTwin(
         const std::map<std::string, scalar>& totals, scalar T_K,
-        const electrolyte::SpeciationResult* seed = nullptr) const;
+        const electrolyte::SpeciationResult* seed = nullptr,
+        scalar apparentOxygen = std::numeric_limits<scalar>::quiet_NaN()) const;
+    //  The O of a solved state's apparent material per kg water: r_w 1000/M_w
+    //  + sum_j m_j O_j over its species (NaN when the model is not on true
+    //  water, r_w = 1 and no set).
+    scalar apparentOxygen(const electrolyte::SpeciationResult& s) const;
     //  A solved state collapsed back on the twin's masters (H excluded): the
     //  totals that, solved again, give the same state.
     std::map<std::string, scalar> collapse(
@@ -179,11 +215,25 @@ public:
                  scalar T_K) const;
     //  r [mol/(m3 s)] = kf prod c^nu (1 - Omega); kf in (m3/mol)^(n-1)/s,
     //  kgwPerM3 the kg of water per m3 of solution at the node.
+    //  kExtra: one constant per KineticStep::extraTerms entry (may be empty
+    //  when the step has none).
     scalar rate(std::size_t k, const electrolyte::SpeciationResult& node,
-                scalar T_K, scalar kf, scalar kgwPerM3) const;
+                scalar T_K, scalar kf, scalar kgwPerM3,
+                const std::vector<scalar>& kExtra = {}) const;
+    //  The forward pseudo-first-order constant k' [1/s] of step k on its held
+    //  species at a node: (kf prod_(others) c^nu + sum_t kExtra_t prod ...),
+    //  the held species' own order taken out (order 1 assumed, checked).
+    scalar kprime(std::size_t k, const electrolyte::SpeciationResult& node,
+                  scalar kf, scalar kgwPerM3,
+                  const std::vector<scalar>& kExtra = {}) const;
+    //  The species' concentration at a node, mol/m3 (H2O: kgwPerM3 / M_w).
+    static scalar concentration(const electrolyte::SpeciationResult& node,
+                                const std::string& species, scalar kgwPerM3);
 
 private:
     std::string                                  model_;
+    std::string                                  set_;   // a parameter set (Austgen1989): the twin is built on it
+    std::map<std::string, std::function<double(double)>> density_;   // the master's solvent densities
     std::vector<std::string>                     masterRecords_; // when restricted
     std::string                                  masterReason_;
     std::vector<KineticStep>                     steps_;

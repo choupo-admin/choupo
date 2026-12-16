@@ -234,6 +234,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
+| `certifyLiquids` |   | string | — | Opt-in, information only (C550 S2c). After an accepted solve (printed pass), each stage's published liquid (the two liquids of a split st… |
 | `liquidPhases` |   | string | — | `one` (default): every stage holds one liquid. `two`: a stage liquid that splits into two liquids is solved as two (simultaneous or fullM… |
 | `seed` |   | string | — | Starting profile of the simultaneous / full MESH Newton: `default` (the feed-temperature ramp and the feed composition on every stage) or… |
 | `feedQuality` |   | number | — | Feed thermal condition: q = 1 saturated liquid, q = 0 saturated vapour. |
@@ -247,7 +248,6 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `efficiency` |   | object | — | Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlation… |
 | `packing` |   | object | — | Under `model totalReflux;` replaces the trays by a packed bed: Rocha-Bravo-Fair holdup, pressure drop and flooding (IECR 32 (1993) 641, E… |
 | `refluxReturn` |   | array[object] | — | `( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages abov… |
-| `certifyLiquids` |   | string | — | Opt-in, information only (C550 S2c). After an accepted solve (printed pass), each stage's published liquid (the two liquids of a split st… |
 
 ## `compactionFit`  (compactionFit operation)
 
@@ -963,6 +963,7 @@ A CO2-loaded amine solution on the package's own reactive surface: the equilibri
 | `pPoints` |   | array[object] | — |  |
 | `heatPoints` |   | array[object] | — |  |
 | `output` | ✓ | object | — | `{ file <name>.csv; }` -- per-point results, relative to the case directory. |
+| `speciesPoints` |   | array[object] | — | Measured mole fractions of the speciated liquid (NMR lumps) against the model's, per loading and temperature. |
 
 ## `membraneSW`  (membraneSW operation)
 
@@ -1070,6 +1071,8 @@ Packed gas absorber solved in space by the two-film packed-section kernel (box s
 | `interface` |   | string | — | `molecularHenry` (default): the film law reads the package's Henry surface. `speciatedBulk`: the bulk liquid of every cell is speciated o… |
 | `solutes` |   | array[string] | — | With `interface speciatedBulk`: the declared volatile(s) that cross the films, by component name (one in this slice). Ignored by `molecul… |
 | `kinetics` |   | object | — | The rate constant of the film reaction CO2aq + OH- -> HCO3-: `model PohoreckiMoniuk1988; A; B (K); b { <ion> <m3/kmol>; }` with log10 k =… |
+| `catalyst` |   | object | — | The solid held in the packing, dry mass spread evenly over the cells (m_cat dz/Z per cell). Needed by, and only read with, `reaction { lo… |
+| `reaction` |   | object | — | One reaction record: `locus bulk \| catalyst \| film;` (ONE word; a list is refused), `stoichiometry ( { component <name>; nu <n>; } ... … |
 | `filmCells` |   | number | — | Number of cells of the graded film grid of the electrolyte film (default 40). |
 | `filmGrading` |   | number | — | Exponential grading beta of the film grid, s = delta (e^(beta xi) - 1)/(e^beta - 1), refined towards the gas-liquid interface (default 4). |
 | `energy` |   | string | — | `isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solv… |

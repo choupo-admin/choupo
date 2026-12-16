@@ -111,14 +111,14 @@ export const IN_SAMPLE_STATEMENTS: {
   [model: string]: { cite: string; text: string };
 } = {
   ChanFair: {
-    cite: "src/unitOperations/distillation/TrayEfficiency.H:124-127",
+    cite: "src/unitOperations/distillation/TrayEfficiency.H:126-129",
     text: "IN-SAMPLE: Table I of the paper lists Yanagi & Sakata 1982 (14 %) "
       + "and Sakata & Yanagi 1979 (8 %) in the data bank the model was fitted "
       + "on; p. 818 says the 14 % pressure runs (165 and 1138 kPa) did not fit "
       + "and are shown apart (Fig. 3).",
   },
   SyedaChuang: {
-    cite: "src/unitOperations/distillation/TrayEfficiency.H:136-139",
+    cite: "src/unitOperations/distillation/TrayEfficiency.H:138-141",
     text: "C'' = 0.16 is the paper's constant, FITTED (p. 273) to seven FRI "
       + "data sets that include Yanagi & Sakata 1982 and Sakata & Yanagi 1979: "
       + "every Yanagi comparison with this model is IN-SAMPLE.",

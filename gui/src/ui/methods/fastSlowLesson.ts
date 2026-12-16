@@ -358,14 +358,14 @@ export const SIMPLE_LAWS: readonly SimpleLaw[] = [
       + "tank it is fed from.",
     where: "tutorials/unsteady/unsteady03_nf_feed_and_bleed_startup wraps the module as "
       + "quasiSteady; the engine announces such a unit as solved at the SAME INSTANT as "
-      + "its inlet (DynamicDriver.cpp:836).",
+      + "its inlet (DynamicDriver.cpp:838).",
     price: "Nothing accumulates in the module, so the transient has the tank's time "
       + "constant alone; a module with real holdup would need its own.",
   },
   {
     law: "A loop with a vessel on none of its units",
     slaved: "Everything: every unit on the loop has been made quasi-steady.",
-    where: "The engine refuses to integrate it (DynamicDriver.cpp:878-881): \"form a "
+    where: "The engine refuses to integrate it (DynamicDriver.cpp:880-883): \"form a "
       + "loop in which NO unit holds an inventory (all quasiSteady) -- such a loop has "
       + "no time constant and is a steady recycle.  Put a vessel (e.g. dynamicCSTR) on "
       + "the loop, or solve it with choupoSolve's tear machinery.\"",

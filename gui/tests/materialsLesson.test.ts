@@ -250,7 +250,7 @@ describe("materials: the bench's sentences, against the engine's arithmetic", ()
   });
   it("a vessel is costed on its volume, so the weight moves no euro", () => {
     const t = tree("src/postProcessing/costing/Turton.cpp").split("\n");
-    expect(t[275]).toContain('if (equipType == "vessel")       return vesselCoeffs;');
+    expect(t[285]).toContain('if (equipType == "vessel")       return vesselCoeffs;');
     expect(t[79]).toContain('"V_R"');
     expect(tree(`${CASE}/expected`)).toMatch(/^equipment\s+converter\s+values\.V_R/m);
   });

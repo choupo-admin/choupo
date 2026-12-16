@@ -68,6 +68,34 @@ License
     * 1/d_s = sum_s w_s / d_s;  M_s = sum_s x'_s M_s (solvent-only mole
       fractions);
     * A_phi = (1/3)(2 pi N_A d_s)^(1/2) (e^2 / (4 pi eps0 D_s k T))^(3/2).
+  SECOND CONVENTION (C715 E4-H), `derivative = refinedBollas2008`: the
+  refined eNRTL of Bollas, Chen & Barton (2008) as Hessen, Haug-Warberg &
+  Svendsen, Chem. Eng. Sci. 65 (2010) 3638, pp. 3640-3641 and Appendix A
+  apply it.  Same G expression (p. 3640); the short-range term is
+  differentiated with Y, G_cm, G_am, alpha_cm, alpha_am LIVE; the PDH and
+  Born terms keep D_s, d_s, M_s undifferentiated (p. 3641); the unsymmetric
+  reference is the x_w -> 1 limit of the REFINED short-range derivative at
+  the current ion ratios (Appendix A eqs 30, 32), subtracted from the
+  derivative.  G* carries that reference, so Euler and H^ex still come from
+  ONE G*.  The limit: the same derivative at n_w = 1, n_i = delta r_i,
+  three-point Richardson over delta = 1e-6, 2e-6, 4e-6 (measured against
+  an independent ratio-10 extrapolation: 1e-9 relative).  Eqs 22-25 use
+  alpha_cm where this kernel uses alpha_ca,m; they agree when each
+  molecule's ion pairs share one alpha, and the refined switch refuses a
+  parameter set where they do not.
+  The refined ln gamma exists on the ELECTRONEUTRAL compositions only
+  (C715, 2026-12-15): the Y-live derivative carries X_a / sum_c' X_c' and
+  X_c / sum_a' X_a' (Bollas et al. 2008 eq 6, p. 1611, the 1/sum X_c'' terms),
+  which equal Y_a and Y_c when the charges balance and grow without bound when
+  one sign is missing.  Measured at a speciation cold start (HCO3- 4.97 mol/kg,
+  H+ 1e-7 the only cation, MEAH+ 0): ln gamma(MEAH+) = -3.20e6, scaling exactly
+  as sum X_a / sum X_c (-3.20e4 at H+ 1e-5); at the same state made neutral it
+  is -1.07, so an ABSENT ion is not the cause and its limit is already right.
+  At a state whose relative charge imbalance |sum z n| / sum |z| n exceeds
+  kRefinedNeutrality the served ln gamma is the Chen-Evans (Y-held) derivative
+  of the same G expression, a seed for the solver that calls there, never an
+  answer: a speciation converges on a neutral state, where the refined value
+  is served.  The adapter announces every such call.
   The ion pair-ion pair parameters are zero, as Austgen fixes them (p. 1064,
   "Following Chen and Evans (1986), all ion pair-ion pair parameters were
   fixed at zero"); the kernel does not carry them.
@@ -102,10 +130,18 @@ struct ENRTLMixedAqueousSpecies
 // Everything the kernel needs besides T, n and the solvent properties.
 // Species 0 MUST be water (the reference solvent).  Index maps are dense over
 // the species list; entries for pairs that do not exist are never read.
+// Which derivative of the one G* is served (see the header).
+enum class ENRTLDerivative
+{
+    chenEvans1986,       // Y held: the regression convention of Austgen 1989 (default)
+    refinedBollas2008    // Y live in the short range: Hessen et al. 2010
+};
+
 struct ENRTLMixedAqueousParameters
 {
     std::vector<ENRTLMixedAqueousSpecies> species;
     double rho = 14.9;                       // closest approach (p. 1064)
+    ENRTLDerivative derivative = ENRTLDerivative::chenEvans1986;
 
     // molecule-molecule: tau_{i,j}, alpha_{i,j}  [i*nS + j]
     std::vector<ENRTLTau> tauMM;
@@ -173,6 +209,22 @@ public:
     void lnGammaExact(double T, const std::vector<double>& n, const ENRTLSolventState& s,
                       std::vector<double>& lnGamma) const;
 
+    // Relative charge imbalance |sum z_i n_i| / sum |z_i| n_i (0 when no ion is present).
+    double chargeImbalance(const std::vector<double>& n) const;
+    // Above this imbalance the refined ln gamma is not defined; see the header.
+    static constexpr double kRefinedNeutrality = 1.0e-3;
+    // True when lnGammaServed returns the refined derivative at n.
+    bool servesRefined(const std::vector<double>& n) const
+    {
+        return p_.derivative == ENRTLDerivative::refinedBollas2008
+               && chargeImbalance(n) <= kRefinedNeutrality;
+    }
+
+    // Refined convention only: the two short-range pieces of the served ln gamma,
+    // d(n g_NRTL)/dn_i with Y live, and its x_w -> 1 limit (the unsymmetric reference).
+    void refinedPieces(double T, const std::vector<double>& n,
+                       std::vector<double>& dNrtl, std::vector<double>& lnInf) const;
+
     // d(n G* / RT)/dT at fixed n [1/K]; reads dDdT and dDensitydT.
     double dnGstarRTdT(double T, const std::vector<double>& n, const ENRTLSolventState& s) const;
 
@@ -191,6 +243,16 @@ private:
     S evaluate(const S& T, const std::vector<S>& n, const ENRTLSolventState& s,
                const std::vector<S>& D, const std::vector<S>& dens, bool frozen,
                ENRTLMixedAqueousTerms* out) const;
+
+    // n g_NRTL with the charge fractions live (eq 9 / Hessen eq 16).
+    template<class S>
+    S nrtlExtensive(const S& T, const std::vector<S>& n) const;
+    // d(n g_NRTL)/dn_k, every k, Y live (second-order numbers inside).
+    template<class S>
+    std::vector<S> refinedDerivative(const S& T, const std::vector<S>& n) const;
+    // Its x_w -> 1 limit at the current solute ratios (Richardson in delta).
+    template<class S>
+    std::vector<S> refinedReference(const S& T, const std::vector<S>& n) const;
 
     // Eq 9's local terms differentiated with Y held (the Chen-Evans form):
     // C_i [ sum_{sites s centred on i} w_s S_s + sum_s W_s G_is (tau_is - S_s)/D_s ].

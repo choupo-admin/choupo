@@ -508,7 +508,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "src/unitOperations/batch/BatchReactor.H", line: 384, contains: "kSparseAutoRows = 100" },
   { file: "src/solver/ODE/AdaptiveTimeStep.H", line: 259, contains: 'getenv("CHOUPO_ODE_STATS")' },
   { file: "src/solver/ODE/Seulex.H", line: 56, contains: "J is rebuilt only when theta" },
-  { file: "src/applications/choupoBatch/main.cpp", line: 2373, contains: ": h00 * yPrev[u][i] + h10 * hTaken" },
+  { file: "src/applications/choupoBatch/main.cpp", line: 2375, contains: ": h00 * yPrev[u][i] + h10 * hTaken" },
   { file: "src/unitOperations/batch/BatchReactor.cpp", line: 149, contains: 'lookupScalarOrDefault("threads"' },
   { file: R + "seulex/README.md", line: 24, contains: "Cantera 2137 steps, 38 J, 239 factorisations" },
   { file: R + "seulex/README.md", line: 50, contains: "| Rodas4 | 1e-8 | 0.278" },

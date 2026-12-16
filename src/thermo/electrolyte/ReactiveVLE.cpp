@@ -26,6 +26,7 @@
 #include <iostream>
 #include <memory>
 #include <stdexcept>
+#include <tuple>
 
 namespace Choupo {
 
@@ -381,7 +382,13 @@ bool ReactiveVLE::carriesExcessEnthalpy() const
 //  state (n_w = 0); a single species alone is exactly 0 by the reference.
 scalar ReactiveVLE::saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) const
 {
-    if (!carriesExcessEnthalpy()) return 0.0;
+    return saltFreeExcess(T_K, nApp).first;
+}
+
+std::pair<scalar, scalar>
+ReactiveVLE::saltFreeExcess(scalar T_K, const sVector& nApp) const
+{
+    if (!carriesExcessEnthalpy()) return { 0.0, 0.0 };
     const auto& model = dynamic_cast<const ENRTLActivity&>(spec_->activity());
     std::vector<std::string> species{ "H2O" };
     std::vector<int> charge{ 0 };
@@ -406,8 +413,9 @@ scalar ReactiveVLE::saltFreeExcessEnthalpy(scalar T_K, const sVector& nApp) cons
             else n[static_cast<std::size_t>(it - species.begin())] += nu * q;
         }
     }
-    if (present < 2) return 0.0;
-    return model.excessEnthalpy(T_K, species, charge, n);
+    if (present < 2) return { 0.0, 0.0 };
+    return { model.excessEnthalpy(T_K, species, charge, n),
+             model.nGstarRT(T_K, species, charge, n) };
 }
 
 ReactiveVLE::AqueousHeat
@@ -447,7 +455,7 @@ ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
     //  nothing is said, as for (6).
     if (!(nW > 0.0))
     {
-        out.excess = saltFreeExcessEnthalpy(T_K, nApp);
+        std::tie(out.excess, out.excessGRT) = saltFreeExcess(T_K, nApp);
         return out;
     }
     if (nW < num::reactionHeatSolventBound * nTot)
@@ -470,7 +478,7 @@ ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
                           << " is its SALT-FREE G* on the apparent molecular"
                              " composition (continuous to x_w -> 0); its ionic"
                              " part steps at the bound with the reaction heat\n";
-            out.excess = saltFreeExcessEnthalpy(T_K, nApp);
+            std::tie(out.excess, out.excessGRT) = saltFreeExcess(T_K, nApp);
         }
         return out;
     }
@@ -525,6 +533,67 @@ ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
         out.excess = kgw * model.excessEnthalpy(st, T_K);
         if (!std::isfinite(out.excess))
             throw std::runtime_error("excess enthalpy: non-finite H^ex at " + locus());
+
+        //  C715 E4-0g: sum_i n_i ln a_i of each apparent component's
+        //  reference form at the SAME solved state, on the rung's rational
+        //  basis.  The adapter serves m gamma' = x gamma for a symmetric set
+        //  solvent and (1000/M_w) x gamma* for an unsymmetric solute
+        //  (ENRTLActivity.H), and a_w = gamma_w x_w on true water.
+        static thread_local std::map<std::string, std::vector<std::string>> solventsOf;
+        auto sit = solventsOf.find(cfg_.activitySet);
+        if (sit == solventsOf.end())
+        {
+            //  set.dat names its solvents as components (water,
+            //  monoethanolamine); the solved rows carry species (H2O, MEA).
+            std::vector<std::string> sps;
+            for (const auto& w : SpeciationSolver::setSolventComponents(cfg_.activitySet))
+                sps.push_back(setLabelSpecies(w));
+            sit = solventsOf.emplace(cfg_.activitySet, std::move(sps)).first;
+        }
+        const auto& solvents = sit->second;
+        auto lnA = [&](const std::string& sp) -> scalar
+        {
+            if (sp == "H2O") return std::log(res.aw);
+            for (const auto& row : res.rows)
+                if (row.name == sp)
+                {
+                    const scalar a = row.molality * row.gamma;
+                    if (!(a > 0.0))
+                        throw std::runtime_error("entropy of the set liquid: species '"
+                            + sp + "' has no positive activity at " + locus());
+                    const bool sym = std::find(solvents.begin(), solvents.end(), sp)
+                                   != solvents.end();
+                    return sym ? std::log(a)
+                               : std::log(a * ENRTLActivity::Mw / 1000.0);
+                }
+            throw std::logic_error("entropy of the set liquid: reference-form species '"
+                + sp + "' is not in the solved state");
+        };
+        const scalar nTotApp = nTot;
+        for (std::size_t i = 0; i < nApp.size(); ++i)
+        {
+            if (!(nApp[i] > 0.0)) continue;
+            scalar la = 0.0;
+            bool found = false;
+            if (i == cfg_.solventIdx) { la = std::log(res.aw); found = true; }
+            else if (i < refForms_.size() && !refForms_[i].empty())
+            {
+                for (const auto& [sp, nu] : refForms_[i]) la += nu * lnA(sp);
+                found = true;
+            }
+            else
+                for (const auto& fam : cfg_.families)
+                    if (fam.apparentIdx == i)
+                    {
+                        for (const auto& [m, nu] : fam.mapping) la += nu * lnA(m.key);
+                        found = true;
+                        break;
+                    }
+            //  A component with no aqueous form (an inert trace): ideal.
+            if (!found) la = std::log(nApp[i] / nTotApp);
+            out.lnActivity += nApp[i] * la;
+        }
+        out.hasActivity = true;
     }
     return out;
 }

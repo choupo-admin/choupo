@@ -193,8 +193,8 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "fractional entrainment \\(\\psi\\) is a function of the approach to flood. "
       + "Differences from the textbook treatment: the chord-average slope of the "
       + "equilibrium curve is replaced by the local slope; the AIChE liquid-rate term is "
-      + "read per length of liquid travel, as Treybal prints it, where another handbook "
-      + "prints it per weir length, a difference TrayEfficiency.H records as open; "
+      + "read per unit weir length, as Perry prints it, where Treybal prints it per length of "
+      + "liquid travel, a choice TrayEfficiency.H records with its sources; "
       + "weeping is outside all three models; the hole area enters the AIChE result only "
       + "through the hydraulics.",
     formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,\theta_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,

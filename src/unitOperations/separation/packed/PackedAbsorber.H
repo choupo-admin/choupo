@@ -96,6 +96,12 @@ public:
 
     std::vector<ProcessStream>    producedStreams() const override { return produced_; }
     std::map<std::string, scalar> kpis()            const override { return kpis_; }
+
+    //  THE HEADLINE (C736 S1a): for each transferring solute the recovery the
+    //  unit already publishes (`recovery_<solute>`, never a second copy) and its
+    //  H_OG, then the bed's largest flood fraction.  Read from the keys the
+    //  solve published, so a solute with no inlet flow (no recovery) is left out.
+    std::vector<HeadlinePointer> headline() const override;
     std::optional<UnitProfile>    profile()         const override { return profile_; }
 
     UnitAcceptance acceptance() const override;

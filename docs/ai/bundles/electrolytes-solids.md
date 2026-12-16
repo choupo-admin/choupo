@@ -364,6 +364,7 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electr
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
 | CO2 partial pressure and heat of absorption of a loaded amine (30 wt % MEA) | Austgen 1989 eNRTL set on the reactive package (`activityModel { ionic eNRTL; set Austgen1989; }`, registered as `eNRTL/Austgen1989`), op `loadedSolvent` | `tutorials/props/electrolyte/mea01_austgen1989`: model ABOVE Jou 1995 by 1.2-7x at 40 C; 120 C extrapolates three windows |
+| The same amine on the Zhang, Que & Chen 2011 set (independent against Boettinger 2008 NMR speciation) | the registered key `eNRTL/Zhang2011` (`activityModel { ionic eNRTL; set Zhang2011; }`), op `loadedSolvent` with `speciesPoints` | `tutorials/props/electrolyte/mea03_zhang2011`; Theory Guide `sec:enrtl-zhang`. Stand-ins named in its README. |
 
 Outside a Pitzer pair record's temperature window every route prints one advisory.
 

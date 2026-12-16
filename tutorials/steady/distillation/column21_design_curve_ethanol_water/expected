@@ -19,6 +19,7 @@ kpi     column                 T_bottom         370.607770697    1e-4
 kpi     column                 T_top            351.33794539     1e-4
 kpi     column                 dP_column_kPa    26.5599035361    1e-4
 kpi     column                 diameter         0.843545069206   1e-4
+kpi     column                 traySpacing      0.5              1e-4
 kpi     column                 diameterDesigned 1                1e-4
 kpi     column                 diameter_rectifying 0.843545069206   1e-4
 kpi     column                 diameter_stripping 0.784130710105   1e-4

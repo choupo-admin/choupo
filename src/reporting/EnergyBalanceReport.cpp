@@ -29,6 +29,7 @@ License
 #include "EnergyBalanceReport.H"
 #include "thermo/PropertyDomainError.H"
 #include "BalanceAlarm.H"
+#include "LawVerdicts.H"
 #include "core/Advisory.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
 #include "BalanceMath.H"
@@ -518,6 +519,12 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
     //  written where every unit is seen and read where the banner prints.
     std::map<std::string, std::string> impossibleOf;
 
+    //  C736 S0: the energy decision of THIS pass, counted where it is taken
+    //  (below), copied by reporting::writeLawVerdicts.
+    int enHold = 0, enViol = 0, enCred = 0, enUndeclared = 0;
+    std::string enViolNames, enCredNames;
+    std::string enWorst;  scalar enWorstPct = 0.0;
+
     for (const auto& r : rows)
     {
         if (r.kind == 1) { f << r.name << ",n/a,n/a,n/a,n/a,n/a,gap,"
@@ -744,6 +751,23 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         //  step is accounted for.  A unit with no such boundary has step 0,
         //  so its verdict, its band and its message are byte-identical to
         //  what they were before this existed.
+        if (r.declares)
+        {
+            const bool out = std::abs(adjClosure - 100.0) > reporting::energyBandPct;
+            if (out)
+            {
+                ++enViol;
+                if (enViolNames.size() < 120) enViolNames += (enViolNames.empty() ? "" : " ") + r.name;
+                if (std::abs(adjClosure - 100.0) > std::abs(enWorstPct)) { enWorstPct = adjClosure - 100.0; enWorst = r.name; }
+            }
+            else if (credited && std::abs(r.closure - 100.0) > reporting::energyBandPct)
+            {
+                ++enCred;
+                if (enCredNames.size() < 120) enCredNames += (enCredNames.empty() ? "" : " ") + r.name;
+            }
+            else ++enHold;
+        }
+        else ++enUndeclared;
         if (r.declares && std::abs(adjClosure - 100.0) > reporting::energyBandPct)
         {
             //  The commonest cause deserves its name (2026-08-23 LLM
@@ -821,6 +845,45 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
                       << le->upstreamWorld << "  ->  " << le->downstreamWorld
                       << "); remaining " << le->remaining_kW << " kW, "
                       << le->criterion << "\n";
+    }
+
+    {
+        reporting::LawDecision d;
+        d.law = "energy"; d.severity = "ALARM"; d.binary = "choupoSolve";
+        d.band = "100 +- 0.5 %"; d.scope = "per unit that declares its duties (alarm only)";
+        d.nHolds = enHold + enCred; d.nViolates = enViol; d.nNotJudged = enUndeclared;
+        std::ostringstream v; v << std::fixed << std::setprecision(2);
+        if ((enViol > 0 || enCred > 0)
+            && reporting::energyClosureKnownOpen(std::filesystem::current_path()))
+        {
+            if (enViol > 0) { v << "worst " << enWorstPct << " % (unit " << enWorst << ")"; d.value = v.str(); }
+            d.verdict = "KNOWN_OPEN"; d.reason = "KNOWN_OPEN_ENERGY_CLOSURE";
+            d.detail = "a pinned open closure (etc/knownOpenEnergyClosure.txt, check_energy_closure KNOWN_OPEN); "
+                + std::string(enViol > 0 ? "unit(s) outside the band: " + enViolNames
+                                         : "the engine credited a model-boundary step in: " + enCredNames);
+        }
+        else if (enViol > 0)
+        {
+            v << "worst " << enWorstPct << " % (unit " << enWorst << ")";
+            d.value = v.str();
+            {
+                d.verdict = "VIOLATES";
+                d.detail = std::to_string(enViol) + " unit(s) outside the band: " + enViolNames
+                         + "; an alarm, the exit code is unchanged";
+            }
+        }
+        else if (enCred > 0)
+        {
+            d.verdict = "CREDITED"; d.reason = "MODEL_BOUNDARY_STEP";
+            d.detail = "raw imbalance EXPLAINED by a reproduced model-boundary step in: " + enCredNames;
+        }
+        else if (enHold + enCred == 0)
+        {
+            d.verdict = "NOT_JUDGED"; d.reason = "NO_UNIT_DECLARES_DUTIES";
+            d.detail = "no unit declares an energy duty, so no first-law closure is claimed";
+        }
+        else d.verdict = "HOLDS";
+        reporting::recordLawDecision(d);
     }
 
     //  THE SECOND LAW (C532 slice 1): entropy and exergy balances of every
@@ -1077,6 +1140,14 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
                 std::cout << "  [report] globalEnergyBoundary -> REFUSED ("
                           << nGap << " boundary stream(s) with no enthalpy "
                              "datum)\n";
+            {
+                reporting::LawDecision d;
+                d.law = "energy"; d.severity = "ALARM"; d.binary = "choupoSolve";
+                d.verdict = "NOT_JUDGED"; d.reason = "NO_ENTHALPY_DATUM";
+                d.band = "100 +- 0.5 %"; d.scope = "per unit";
+                d.detail = std::to_string(nGap) + " boundary stream(s) with no enthalpy datum";
+                reporting::recordLawDecision(d);
+            }
             return;
         }
 

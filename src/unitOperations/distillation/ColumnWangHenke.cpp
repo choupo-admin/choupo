@@ -729,7 +729,7 @@ int DistillationColumn::solveWangHenke(const DictPtr& dict,
             bool okk = true;
             Kk[j] = stageVapourK(thermo, T[j], P, x[j], nullptr, &okk);
         }
-        publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Kk);
+        publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Kk, &keyNames_);
     }
     kpis_["iterations"] = static_cast<scalar>(outerIt);
     //  Published whenever the trays are REAL, on either side of 1 -- the guard

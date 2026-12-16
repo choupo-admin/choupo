@@ -245,6 +245,16 @@ struct TrayCoeffs
 
 const TrayCoeffs sieveTrayCoeffs { 2.9949, 0.4465, 0.3961, 0.07, 12.3 };
 
+//  THE VALVE-TRAY ROW (C737 S4a, review S1-3).  Turton, Bailie, Whiting, Shaeiwitz and Bhattacharyya,
+//  Analysis, Synthesis and Design of Chemical Processes, 3rd ed., Appendix A, Table A.1 p. 851 (PDF
+//  p. 851, read on the page image 2026-12-15), "Trays", row "Valve": K1 3.3322, K2 0.4838, K3 0.3434,
+//  area 0.70-10.50 m2.  The "Sieve" row of the same table (2.9949 / 0.4465 / 0.3961, 0.07-12.30) is
+//  `sieveTrayCoeffs` to the last digit.  The bare-module factors are the SAME for a valve and a sieve
+//  stack: Table A.5 p. 868 ("Sieve trays, valve trays, and demister pads": C_BM = C_p N F_BM F_q) and
+//  Table A.6 p. 870, IDs 60-62 "Sieve and valve trays" (CS / SS / Ni alloy), so `sieveTrayFBM` and
+//  `trayQuantityFactor` serve both.
+const TrayCoeffs valveTrayCoeffs { 3.3322, 0.4838, 0.3434, 0.70, 10.5 };
+
 //  F_BM by the tray's MATERIAL CLASS.  The case DECLARES the class
 //  (`trayMaterial` in the column's designRules): trays are often a different
 //  material from the shell -- CAPCOST's own example is stainless trays in a
@@ -503,7 +513,7 @@ CostBreakdown Turton::cost(const EquipmentSizing& dim, const Material& mat) cons
     //  costing pass's INCOMPLETE mechanism names the item under the total --
     //  the same home the catalyst charge uses; there is no default class,
     //  because F_BM moves the stack's cost by a factor of up to 5.6.
-    if (dim.equipmentType == "sieveTrays")
+    if (dim.equipmentType == "sieveTrays" || dim.equipmentType == "valveTrays")
     {
         auto need = [&](const char* k) -> scalar {
             auto it = dim.values.find(k);
@@ -549,12 +559,13 @@ CostBreakdown Turton::cost(const EquipmentSizing& dim, const Material& mat) cons
                 + registryRefusal::message("tray material class", word,
                                            accepted, "Accepted"));
 
-        const auto& t = sieveTrayCoeffs;
+        const bool valveStack = (dim.equipmentType == "valveTrays");
+        const auto& t = valveStack ? valveTrayCoeffs : sieveTrayCoeffs;
         if (A < t.Amin || A > t.Amax)
         {
             std::ostringstream v;
             v << std::defaultfloat << std::setprecision(4)
-              << "  [validity] WARNING: sieveTrays '" << dim.unitName
+              << "  [validity] WARNING: " << dim.equipmentType << " '" << dim.unitName
               << "': tray area A = " << A << " m2 is OUTSIDE the correlation"
                  " range [" << t.Amin << ", " << t.Amax << "] -- cost"
                  " EXTRAPOLATED, treat with caution.\n";
@@ -564,7 +575,7 @@ CostBreakdown Turton::cost(const EquipmentSizing& dim, const Material& mat) cons
               << A << " m2 is OUTSIDE the correlation's fitted range [" << t.Amin
               << ", " << t.Amax << "] m2: the tray cost is EXTRAPOLATED";
             AdvisoryLog::instance().add("validity", "warning",
-                "sieveTrays '" + dim.unitName + "'", m.str());
+                dim.equipmentType + " '" + dim.unitName + "'", m.str());
         }
 
         const scalar lA       = std::log10(A);
@@ -597,6 +608,7 @@ CostBreakdown Turton::cost(const EquipmentSizing& dim, const Material& mat) cons
         out.factors["cepci2001"]      = cepci2001_;
         out.factors["usdToEur"]       = usdToEur_;
         out.factors["year"]           = year_;
+        if (valveStack) out.factors["valveTray"] = 1.0;   // the cost sheet names Table A.1's valve row
         out.sizeKey     = "A";
         out.correlation = "tray-stack";
         out.material    = word;

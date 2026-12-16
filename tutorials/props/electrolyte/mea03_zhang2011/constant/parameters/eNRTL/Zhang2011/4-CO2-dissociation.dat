@@ -1,0 +1,38 @@
+// [imported] origin "data/standards/parameters/eNRTL/Zhang2011/4-CO2-dissociation.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Zhang2011/4-CO2-dissociation.dat -- a record of the Zhang, Que & Chen 2011 eNRTL set
+  (Fluid Phase Equilib. 311 (2011) 67-75) that the paper does NOT print.
+  ASSUMED STAND-IN: the paper derives this K from standard-state Gibbs
+  energies of a commercial databank (Table 6, p. 70; eq 6, p. 68) and prints
+  none of them for this reaction; the set carries the same reaction's
+  Edwards et al. (1978) constant as Austgen 1989 Table I prints it.
+  Read ONLY through the Zhang2011 set.
+\*-----------------------------------------------------------------------------*/
+recordType aqueousSpeciation;
+schemaVersion 1;
+
+convention  Zhang2011-x;
+basis       moleFraction;
+set         Zhang2011;
+reaction    "4: CO2 + 2 H2O = H3O+ + HCO3-";
+
+// the paper's Table I row 4a: C1 C2 C3 C4
+lnK         ( 231.465 -12092.1 -36.7816 0.0 );
+
+// Table I "temp range, C" column: 0-225 C, here in K.  A window, never a refusal:
+// the engine announces a run outside it.
+Trange      ( 273.15 498.15 );
+
+provenance
+{
+    lnK
+    {
+        origin        literature;
+        source        "ASSUMED STAND-IN for Zhang, Que & Chen, Fluid Phase Equilib. 311 (2011) 67-75 (Table 6, p. 70: value not printed): Austgen, Rochelle, Peng & Chen, Ind. Eng. Chem. Res. 28 (1989) 1060-1073, Table I (p. 1063), row 4a, columns C1-C4 and temp range; the table's own source letter is (b): Edwards et al., 1978";
+        page          1063;
+        table         I;
+        printedRange  "0-225 C";
+        reviewStatus  interim;
+        method        "transcribed from the text layer, then read again on the 200 dpi page image by a second pass (2026-12-15); no value differed";
+    }
+}

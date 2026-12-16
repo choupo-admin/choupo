@@ -1,0 +1,107 @@
+// [imported] origin "data/standards/assets/PohoreckiMoniuk1988-CO2-OH.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -----------------------*\
+  FILM KINETICS: CO2 + OH- -> HCO3-, apparent rate constant in electrolyte solutions
+
+  WHAT THIS RECORD IS.  The second-order rate constant of CO2(aq) + OH- -> HCO3- as a
+  function of temperature and of the ions present, for a column's
+  `kinetics { record PohoreckiMoniuk1988-CO2-OH; }` under `interface reactiveFilm;`
+  (src/unitOperations/separation/packed/ReactiveFilmInterface.cpp; Theory Guide
+  sec:reactiveFilmColumn).  The constant is APPARENT, on CONCENTRATIONS (the activity
+  effects are folded into eq 33), so the film's rate is k c_CO2 c_OH (1 - Q_a/K).
+
+  SOURCE, read on the page images 2026-12-15: R. Pohorecki and W. Moniuk, Kinetics of
+  reaction between carbon dioxide and hydroxyl ions in aqueous electrolyte solutions,
+  Chem. Eng. Sci. 43 (1988) 1677-1684, p. 1682-1683:
+    eq (34)   log10 k_OH^inf = 11.916 - 2382/T            (m3/(kmol s), T in K)
+    eq (33)   log10 (k_OH / k_OH^inf) = sum_ion b_ion I_ion
+    I_ion = (1/2) c_ion z_ion^2, kmol/m3 (the ion's own share of the ionic strength).
+  Table 6 (p. 1682), b_ion in m3/kmol: K+ 0.220, Na+ 0.120, Li+ -0.050; OH- 0.220,
+  CO3-- 0.085, Br- -0.217, Cl- -0.061, NO3- -0.082, SO4-- -0.006.
+
+  WHAT IS NOT HERE, ON PURPOSE.  The paper prints no b for HCO3-.  The record carries none;
+  the unit refuses a bulk in which an ion with no b holds more than 0.1 % of the ionic
+  strength, unless the case states a value (with its reason) under `kinetics { b { } }`.
+  This record is a PAPER's correlation and is NOT adjusted: Tontiwachwuthikul et al. (1992,
+  p. 382) used the earlier form log10 k = 11.895 - 2382/T of the same authors (1976), about
+  5 % lower.
+
+  CHECK ROWS (`checks`).  Table 5 (p. 1682): the k_OH the paper MEASURED at 20 C (laminar
+  jet) in 26 mixed solutions (the scan prints 26 rows), with the solution's ions in kmol/m3
+  (a normality N of a salt is its equivalents per m3: Na2CO3 0.970 N = 0.485 kmol/m3).  The
+  engine's report evaluates eq (33)-(34) on every row and prints the deviation and the AAD:
+  the correlation is a regression of these very rows (the paper's Fig. 5), so the rows
+  hold the engine's EVALUATION of the equations against the paper's scatter (AAD 15 %, the
+  worst row -41 to +48 %); they are not a test of the physics.  `tolerance` is the log10
+  band that contains every printed row.
+\*-----------------------------------------------------------------*/
+
+name              PohoreckiMoniuk1988-CO2-OH;
+kind              filmKinetics;
+reaction          "CO2aq + OH- -> HCO3-";
+
+A                 11.916;       // eq (34), log10 k_inf with k in m3/(kmol s)
+B                 2382;         // K, eq (34)
+b                 // m3/kmol, Table 6 (p. 1682); the ion names are the species records'
+{
+    K     0.220;
+    Na    0.120;
+    Li   -0.050;
+    OH    0.220;
+    CO3   0.085;
+    Br   -0.217;
+    Cl   -0.061;
+    NO3  -0.082;
+    SO4  -0.006;
+}
+
+z                 // valence |z| of each ion in the table (the I_ion weight; Table 6's b+ and b- columns)
+{
+    K 1;  Na 1;  Li 1;  OH 1;  CO3 2;  Br 1;  Cl 1;  NO3 1;  SO4 2;
+}
+
+validity { T (288.15 313.15); note "the laminar-jet measurements are at 20 C (Table 5); eq (34) is the same authors' fit of the infinite-dilution constant over their temperature range, which the page does not state"; }
+
+checks
+{
+    T          293.15;      // K, Table 5 heading "20 C"
+    tolerance  0.20;        // log10 units
+    kUnit      "m3/(kmol s)";
+    rows
+    (
+        { k 1.319e+04; ions { Na 1.918; OH 0.948; CO3 0.485; } }
+        { k 1.911e+04; ions { Na 2.942; OH 1.918; CO3 0.512; } }
+        { k 2.816e+04; ions { Na 3.92; OH 2.92; CO3 0.5; } }
+        { k 3.088e+04; ions { Na 4.028; OH 1.612; CO3 1.208; } }
+        { k 3.273e+04; ions { Na 4.055; OH 0.955; CO3 1.55; } }
+        { k 1.105e+04; ions { Na 2.896; OH 0.931; Cl 1.965; } }
+        { k 1.104e+04; ions { Na 2.68; OH 1.68; Cl 1; } }
+        { k 9910; ions { Na 2.833; OH 0.965; NO3 1.868; } }
+        { k 9960; ions { Na 2.722; OH 1.823; NO3 0.899; } }
+        { k 1.551e+04; ions { Na 3.08; OH 0.98; SO4 1.05; } }
+        { k 1.319e+04; ions { Na 2.739; OH 1.767; SO4 0.486; } }
+        { k 1.56e+04; ions { K 2.882; OH 0.857; Cl 2.025; } }
+        { k 1.473e+04; ions { K 2.773; OH 1.753; Cl 1.02; } }
+        { k 1.461e+04; ions { K 2.946; OH 0.818; NO3 2.128; } }
+        { k 1.766e+04; ions { K 2.781; OH 1.707; NO3 1.074; } }
+        { k 1.862e+04; ions { K 2.704; OH 1.725; NO3 0.979; } }
+        { k 1.021e+04; ions { K 1.476; OH 0.806; SO4 0.335; } }
+        { k 1.471e+04; ions { K 2.097; OH 1.713; SO4 0.192; } }
+        { k 1.644e+04; ions { K 2.81; OH 0.86; Br 1.95; } }
+        { k 1.572e+04; ions { K 1.923; OH 0.833; Br 1.09; } }
+        { k 2.067e+04; ions { K 3.43; OH 1.03; CO3 1.2; } }
+        { k 2.365e+04; ions { K 2.84; OH 1.72; CO3 0.56; } }
+        { k 1.244e+04; ions { K 0.967; OH 0.967; Na 1.278; SO4 0.639; } }
+        { k 1.426e+04; ions { Na 2.275; OH 2.275; K 0.74; Br 0.74; } }
+        { k 1.714e+04; ions { Na 2.13; OH 2.13; K 1.12; CO3 0.56; } }
+        { k 9240; ions { Li 1.5; OH 1.5; K 1.055; Cl 1.055; } }
+    );
+}
+
+provenance
+{
+    source  "R. Pohorecki, W. Moniuk, Chem. Eng. Sci. 43 (1988) 1677-1684, eq (33)-(34) p. 1682-1683, Table 6 p. 1682, Table 5 p. 1682";
+    A  { origin literature; method "eq (34), p. 1683"; }
+    B  { origin literature; method "eq (34), p. 1683"; }
+    b  { origin literature; method "Table 6, p. 1682; b of HCO3- is not printed and is absent"; }
+    checks { origin literature; method "Table 5, p. 1682, read on the page image; ion concentrations derived from the printed normalities"; }
+}

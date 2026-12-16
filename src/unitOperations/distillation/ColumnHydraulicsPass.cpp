@@ -49,16 +49,19 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
 {
     if (!operDict->found("hydraulics")) return;
 
-    const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"),
-                                                  operDict->found("efficiency"));
-    if (geo.notRated())
+    const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
+    if (geo.valve)
     {
-        //  C734 S5: no valve or multi-pass correlation exists; the efficiency alone read this tray.
-        if (verbosity >= 1)
-            std::cout << "  [hydraulics] " << unitName << ": NOT RATED: nobody checked this tray's hydraulic"
-                         " feasibility (flooding, weeping, pressure drop, downcomer) -- the tray is"
-                         " a " << (geo.valve ? "valve" : "two-pass") << " tray and only the computed efficiency reads it.\n";
-        return;
+        //  A valve tray declared for the computed efficiency alone (no Klein keys) is not asked to be
+        //  rated: say which keys the rating needs, publish nothing.
+        const std::string missing = TrayHydraulics::valveKeysMissing(geo);
+        if (!missing.empty())
+        {
+            if (verbosity >= 1)
+                std::cout << "  [hydraulics] " << unitName << ": valve tray, hydraulics not run -- Klein's rating needs "
+                          << missing << " (the computed efficiency reads this geometry without them).\n";
+            return;
+        }
     }
     const auto res =
         TrayHydraulics::evaluate(thermo, P, T, x, y, V, L, geo, feedStage, split);
@@ -80,6 +83,10 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
     scalar      droppedMax = res.liquidDensityDroppedMax;
 
     kpis_["diameter"]          = res.diameter;
+    //  THE TRAY SPACING, ONE HOME (C737 S4a, review S2-1).  It is the case's `hydraulics {}` value or
+    //  the assumed 0.50 m; it sets the flood capacity and the tower height, so the sizing pass reads it
+    //  from here and refuses a `designRules traySpacing` that disagrees.
+    kpis_["traySpacing"]       = geo.traySpacing;
     //  HOW MANY TRAYS THERE ACTUALLY ARE, from the pass that ENUMERATES them.
     //  `nStages` counts equilibrium stages and the two conventions do not
     //  agree: this solver's stage list carries the reboiler and not the
@@ -111,10 +118,35 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         kpis_["diameter_stripping"]  = res.diameterStripping;
     kpis_["floodApproach_max"] = res.floodApproachMax;
     kpis_["floodStage"]        = static_cast<scalar>(res.floodStage);
-    kpis_["dP_column_kPa"]     = res.dPColumn / 1000.0;
-    kpis_["downcomerBackup_max_mm"] = res.backupMax;
-    kpis_["downcomerFloodStages"]   = static_cast<scalar>(res.nDcFlood);
+    //  A valve tray without `aerationFactor` has NO stage dP and no downcomer backup (C737 S2b): the
+    //  KPIs are not published, never zero.
+    if (!geo.valve || res.wetComputed)
+    {
+        kpis_["dP_column_kPa"]     = res.dPColumn / 1000.0;
+        kpis_["downcomerBackup_max_mm"] = res.backupMax;
+        kpis_["downcomerFloodStages"]   = static_cast<scalar>(res.nDcFlood);
+    }
     if (res.weepChecked) kpis_["weepingStages"] = static_cast<scalar>(res.nWeeping);
+    if (geo.valve)
+    {
+        //  Fair's approach on the NET area, averaged over the trays (a vendor's published column figure
+        //  may be another definition -- the report says so).  Weeping is NOT checked: the counts below
+        //  are Klein's regimes, not a weep verdict.
+        kpis_["trayTypeValve"]          = 1.0;
+        //  The valves per tray: the declared count, or the one the open area gives at the tower
+        //  diameter (holeAreaFraction x A_a / (pi d^2/4)), rounded up to a whole valve.
+        {
+            const scalar Ah = TrayHydraulics::layout(geo, res.diameter).Ah;
+            const scalar a1 = 0.25 * constant::pi * geo.holeDiameter * geo.holeDiameter;
+            if (geo.holeDiameter > 0.0 && a1 > 0.0)
+                kpis_["valvesPerTray"] = (geo.numberOfValves > 0.0) ? geo.numberOfValves
+                                                                    : std::ceil(Ah / a1 - 1e-9);
+        }
+        kpis_["floodApproach_mean"]     = res.floodApproachMean;
+        kpis_["valvesClosedStages"]     = static_cast<scalar>(res.valvesClosedStages);
+        kpis_["valvesFullyOpenStages"]  = static_cast<scalar>(res.valvesFullyOpenStages);
+        kpis_["U_CBP_min"]              = res.U_CBPmin;
+    }
 
     //  THE OVERHEAD CONDENSATE, AS A VOLUME PER SECOND -- what a reflux drum
     //  is sized on (2026-09-07).
@@ -247,6 +279,33 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         hb[st.index - 1] = st.h_b;
         sg[st.index - 1] = st.sigma;
         su[st.index - 1] = st.sigmaUnpriced;
+    }
+    if (geo.valve)
+    {
+        //  The valve tray's per-tray report (C737 S2b); a tray with no stage dP leaves no dP column.
+        auto& rg = profile_.columns["valveRegime"];
+        auto& uc = profile_.columns["uOverCBP"];
+        auto& hd = profile_.columns["h_d_mm"];
+        auto& fv = profile_.columns["F_va"];
+        rg.assign(N, 0.0); uc.assign(N, 0.0); hd.assign(N, 0.0); fv.assign(N, 0.0);
+        for (const auto& st : res.stages)
+        {
+            rg[st.index - 1] = static_cast<scalar>(st.valveRegime);
+            uc[st.index - 1] = st.uOverCBP;
+            hd[st.index - 1] = st.h_d;
+            fv[st.index - 1] = st.F_va;
+        }
+        if (res.wetComputed)
+        {
+            auto& hw = profile_.columns["h_wet_mm"];
+            hw.assign(N, 0.0);
+            for (const auto& st : res.stages) hw[st.index - 1] = st.h_wet;
+        }
+        else
+        {
+            profile_.columns.erase("dP_Pa");
+            profile_.columns.erase("h_backup_mm");
+        }
     }
 }
 

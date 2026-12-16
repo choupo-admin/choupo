@@ -1,0 +1,425 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-16";
+    importerVersion    "3";
+    records
+    {
+        "assets/PohoreckiMoniuk1988-CO2-OH.dat"
+        {
+            type          imported;
+            sha256        "972a3925141b5fea39832f5797a7963bf6dbf5b18d070c07ba2a3f56093c014e";
+            computationalSha256 "cfd44438c3f27faa219106db03559a19aee9b465fd9caff5c11b9d5b9a45a845";
+            origin        "data/standards/assets/PohoreckiMoniuk1988-CO2-OH.dat";
+            originSha256  "8a41303c920c5da8f1495ca13d53adf5eb0c26e0cf64d156218aebdfb2e03abd";
+            release       Choupo-2608;
+        }
+        "chemistry/CO2-dissolution.dat"
+        {
+            type          imported;
+            sha256        "90cb294cda4295f7031ecb88f827e7fd04b6b52ca169b624be6ed6a626439070";
+            computationalSha256 "59a090d031015b3a2aa290e9d3c704025fd05a4d5e9fa9f2a6b6d994982c0923";
+            origin        "data/standards/chemistry/CO2-dissolution.dat";
+            originSha256  "3f587f2db61068e2e08619a0a6dea3800d6d01f2f83aa333f00a04df9c392326";
+            release       Choupo-2608;
+        }
+        "chemistry/CO2aq-formation.dat"
+        {
+            type          imported;
+            sha256        "f69137953ef414489ef19f53f30c11a04e6dba6ef888d969cf3e3876ad996674";
+            computationalSha256 "397e6b7932ce2cea42a683af87bfde75872eb68d1ced992e2d9ad03e4a1c83ca";
+            origin        "data/standards/chemistry/CO2aq-formation.dat";
+            originSha256  "f0f209e6dd7cca9e6999c19d30394b0a088d9f0710ac0c6dd6145bae31612f8e";
+            release       Choupo-2608;
+        }
+        "chemistry/CO3-formation.dat"
+        {
+            type          imported;
+            sha256        "ef47bb00658243b2ff0e836ed6942922e4bf26ec34a35e7d59a076d153c23fdc";
+            computationalSha256 "456cfa93c424f63aa3af4f8351a88ed25d9189c3bd5cf5055b4a136f5a36d09d";
+            origin        "data/standards/chemistry/CO3-formation.dat";
+            originSha256  "d08e8abdea3dfaaa57ed2fed4204f8be4a6aeda5712a75c6963be0569dd5fc90";
+            release       Choupo-2608;
+        }
+        "chemistry/N2-dissolution.dat"
+        {
+            type          imported;
+            sha256        "9aedc50cd38e3b5b4d32e1d785285f85ef93e93682b82e4b16a66cdbfc069cf8";
+            computationalSha256 "accd3ec10a1efc828b6b38fb8b607570d18eb4e1f2905d0e1a3ec881dec3136b";
+            origin        "data/standards/chemistry/N2-dissolution.dat";
+            originSha256  "494641d91a4e8bbd78f749ae67d4a58199f5922a750184fb7c82bca0e1ce5fa5";
+            release       Choupo-2608;
+        }
+        "chemistry/NaHCO3aq-formation.dat"
+        {
+            type          imported;
+            sha256        "5dcc79602c202f6df9750452b5850a9281843de638051f12743831d5ab57639f";
+            computationalSha256 "40251f90ed0654b74eb1c9bae34881eff4ee62c64200cae62e570d28897c590c";
+            origin        "data/standards/chemistry/NaHCO3aq-formation.dat";
+            originSha256  "194407c5d0ca494c9b4bc392cd6a2e150459450cdca1650b115bc41d7bfe5918";
+            release       Choupo-2608;
+        }
+        "chemistry/water-dissociation.dat"
+        {
+            type          imported;
+            sha256        "e5e166abb5a1f1482bd50c50caf65cfaa46d725422cc78f6ab04786c8891f58f";
+            computationalSha256 "a4bf1f8f902f95e740a3100399b149894b8d380a82c9dfb17c6e81362ff91c89";
+            origin        "data/standards/chemistry/water-dissociation.dat";
+            originSha256  "b2ae1698798cd472c4e75d1c4b186e1ac762852b40512a998ba247a22a0b9a80";
+            release       Choupo-2608;
+        }
+        "chemistry/water-vapour-equilibrium.dat"
+        {
+            type          imported;
+            sha256        "be4ddfaa9b41a3f0b0974eccda10c1addf73ae31fb055692294acc16a18c5c94";
+            computationalSha256 "41abc0f8e6b8c852f109f077759c3a3dab39ef5077b014e266b9e90c60c81248";
+            origin        "data/standards/chemistry/water-vapour-equilibrium.dat";
+            originSha256  "357e2e4196fb188ca8c725f6c3af3b8b71dc001e69853af3d352f298713c941f";
+            release       Choupo-2608;
+        }
+        "components/CO2.dat"
+        {
+            type          imported;
+            sha256        "4627fedaf024d6ae54dd91c19e12bdffd2d657a9f1f15a52fda7f094e3bf11c2";
+            computationalSha256 "d3f0aed5182384187b60745f71f93cc3062a4ccc6c5542f6fe6d3d222b22eee0";
+            origin        "data/standards/components/CO2.dat";
+            originSha256  "79de10b1878bae724fb4be4251683e8e49346577e83ce7cc591c351fec88aa18";
+            release       Choupo-2608;
+        }
+        "components/N2.dat"
+        {
+            type          imported;
+            sha256        "e964096d6e202bf02ce787e59b5575fe61c0df3a7845fead949e5d269213bdea";
+            computationalSha256 "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
+            origin        "data/standards/components/N2.dat";
+            originSha256  "9d572ad998ea68d1d67b220a3aa1c9a9ab14007dc4509b4d524ee5af5167ab9d";
+            release       Choupo-2608;
+        }
+        "components/NaHCO3.dat"
+        {
+            type          imported;
+            sha256        "207644cd0bc1cb628af295848b3577777afa24e3176e6677e6f64231d9c21b38";
+            computationalSha256 "c2ff0e5f08ced5ee2e47d167f6b5fbd335b3bfbdf2163f490ec83bd1bc10951a";
+            origin        "data/standards/components/NaHCO3.dat";
+            originSha256  "40bfedd6fd695b87a033012b2688b7bda74fa8913224048613605417a9a85f21";
+            release       Choupo-2608;
+        }
+        "components/NaOH.dat"
+        {
+            type          imported;
+            sha256        "ed57fdd5db0ed73201d653614d6d97c533c8fd40b3b87f6ffd782679b39252aa";
+            computationalSha256 "76ba64b9b1ecb8487caa6b74ff9090de2170f66fb9cf56be3958e492b2f07710";
+            origin        "data/standards/components/NaOH.dat";
+            originSha256  "4aa98e8b15c298056d25e6a33cd83cdf33ea228d9811a121c3f618ba67f43716";
+            release       Choupo-2608;
+        }
+        "components/natron.dat"
+        {
+            type          imported;
+            sha256        "52d1fa7dad3cc1c8c895870f5ed0a425979c52e419456704f7abfc29d01be957";
+            computationalSha256 "afbcd12842154095b2f1d34e9eb94d735bd56a5ba317e2a825226ca7e2b5c6e6";
+            origin        "data/standards/components/natron.dat";
+            originSha256  "d1df4cc6c503f7de095e8867120254659cbedf3eb9ca1319578abd563383e542";
+            release       Choupo-2608;
+        }
+        "components/trona.dat"
+        {
+            type          imported;
+            sha256        "0be240454fb2f13a776b29727c6936b9c0d0eafab164017d2f78a9ff94e4e22e";
+            computationalSha256 "143606c2cf6146e170b259155010ebc30f289c277d3447e3eccefc37125c2a36";
+            origin        "data/standards/components/trona.dat";
+            originSha256  "53c1056fd1a22d4671edf73fa3ea952bf8b20452cf40e3abee80e2429f207f0e";
+            release       Choupo-2608;
+        }
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "25bf69009cfd888ce942836e328576a99992e2b610d0aac6a57f9a9f0ed46b5f";
+            computationalSha256 "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+            origin        "data/standards/components/water.dat";
+            originSha256  "9f6221937f57e9f2846297c2594d81343cf9c438cb94eb17358642b2cdc0add9";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/Span2000.dat"
+        {
+            type          imported;
+            sha256        "ed79b1fb118c19a369e616cf6ec9e859f5a7f8ab6f4de9dcaf074ef0c7e6c076";
+            computationalSha256 "ff57a1c162fb3e3d2b93332832d5472106b988a43db93d6537f5a1e8751dd032";
+            origin        "data/standards/parameters/Helmholtz/Span2000.dat";
+            originSha256  "d7c7e5479e5cc9dd0b5923cb2ab96a581cc49ebaed571f140054892688015fa5";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/SpanWagner1996.dat"
+        {
+            type          imported;
+            sha256        "7dd05425eef032ddaaae05d6bad0578b6ab9747cd42381df9710f2eb3bfd8333";
+            computationalSha256 "45e5b08168038ca401f0a99ec275378fa7fec8658671fc3c954dd201e1bff76a";
+            origin        "data/standards/parameters/Helmholtz/SpanWagner1996.dat";
+            originSha256  "b195dccec77ebca47f470255fb4de939126a1432b059a4752ee1e7fecfa447f5";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/lambda/CO2aq-Na.dat"
+        {
+            type          imported;
+            sha256        "f2ed97429acf0e8178a15b46a2a07d7efab8ebc6607d02b5d5f9ebe80ed620f1";
+            computationalSha256 "0b0699761bdc4be2fcb0e7637e02ce493b2a00e9dd4c6351847224096dedc9b3";
+            origin        "data/standards/parameters/Pitzer/lambda/CO2aq-Na.dat";
+            originSha256  "f070d0e25b060ab55e1f11f5d0caac284b6dfe00ed3a8b0ff82b9e58013efcd7";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Na-CO3.dat"
+        {
+            type          imported;
+            sha256        "774c783961c53f8f088bfc06c65e5c3224920ba221d39a7c4f46e6ec16a96ef7";
+            computationalSha256 "c765cc66eb388da8f9835452fae4b714c2a4d7bc640351bb5bf3fdd3f2d265dd";
+            origin        "data/standards/parameters/Pitzer/pairs/Na-CO3.dat";
+            originSha256  "ddaef02f314621780d3dfe75589d698c65c9d60c9d1abaf4c7048caf105a9d4a";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Na-HCO3.dat"
+        {
+            type          imported;
+            sha256        "ab0c91bb2c49a07755092d96422f45893887f17952341a2deb067f143ca48c5f";
+            computationalSha256 "c770556499fac918c1bc1e877593c23aed2c24deabc42bec46015bea506230a6";
+            origin        "data/standards/parameters/Pitzer/pairs/Na-HCO3.dat";
+            originSha256  "b996c5b9b79961f64e58dd5d66038754e3284f55b15c06b9eeff4d52bee5c384";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/pairs/Na-OH.dat"
+        {
+            type          imported;
+            sha256        "f0b29f65c4511e83a65eedda6098a1accb471661db38dc03f0ecca4150d21c07";
+            computationalSha256 "57979e4c042841cda719760e43d8b17c94f9c8a64dee630d2ee30ff0de5d88e2";
+            origin        "data/standards/parameters/Pitzer/pairs/Na-OH.dat";
+            originSha256  "1e3d9848129147d6f208abaeed35958c709a6b5a5ec48cb7cd3438120a0eedd9";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/psi/CO3-HCO3-Na.dat"
+        {
+            type          imported;
+            sha256        "33fb4a361e4eea9e00b1b270f78db3ca9763ed25259698d2a3780e71a86e49fb";
+            computationalSha256 "54579fc4f947bfb055fadeff66df0ddf788412d7d77b37fcc45f213fc2bc317e";
+            origin        "data/standards/parameters/Pitzer/psi/CO3-HCO3-Na.dat";
+            originSha256  "a52b7b2269f0da6d463dc0cabef3385d4ad99c6d6a09bbc0e1e3f2a232f77ac1";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/psi/CO3-OH-Na.dat"
+        {
+            type          imported;
+            sha256        "4db6a9b23ea58d981c2c94c82e8460357f0264c0d3e8c305973ac7fe9aab2ef4";
+            computationalSha256 "9e8dd0360d64ae42c04d432746b407798694c54a5472c734c5624403f6093c44";
+            origin        "data/standards/parameters/Pitzer/psi/CO3-OH-Na.dat";
+            originSha256  "70c1d9ed12ec680fa469224d03bad91068b086baca3a601a16054945ecc9b6c5";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/theta/CO3-HCO3.dat"
+        {
+            type          imported;
+            sha256        "55a88432ba951b984cfe26e430c18d58f85a9778a5bfd50bbab5215d7fb4c777";
+            computationalSha256 "4b13a3fe2f7ebdd5fb9d63c02bf173cd44c23eb2ee373f837530e2abf827fd21";
+            origin        "data/standards/parameters/Pitzer/theta/CO3-HCO3.dat";
+            originSha256  "aaf0189f7df949a3891108f9466208aa3c1cbf7769ddc20acd35f2094fa40721";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/theta/CO3-OH.dat"
+        {
+            type          imported;
+            sha256        "0d4fe99b4a71683521ecc25e98f592e18999b9be91f508f197105aa635f08bc1";
+            computationalSha256 "63860f42da90ccc7f176b1b7b7d64493a7ee0b3d75e7d6e0f2956e5fbfbfbc6e";
+            origin        "data/standards/parameters/Pitzer/theta/CO3-OH.dat";
+            originSha256  "9c267536b6e3127031fd0d800971143e4f2cb72479c1ac942af4e28f94b0bda8";
+            release       Choupo-2608;
+        }
+        "parameters/Pitzer/theta/H-Na.dat"
+        {
+            type          imported;
+            sha256        "80266c87943f84bf3124dd3c2a3638806a6641400a18417f5bfc1e6983733301";
+            computationalSha256 "bc8a72f5b9709a8c6912d895ae50bd271c176bdce5ea8ed4e7201aba9b06f1fa";
+            origin        "data/standards/parameters/Pitzer/theta/H-Na.dat";
+            originSha256  "3db25595f4759a372696ea3ca49dad74ca3b7930dbf44ff3b92c769924dc9475";
+            release       Choupo-2608;
+        }
+        "species/CO2aq.dat"
+        {
+            type          imported;
+            sha256        "d5d12e012ea577ebb7f4bbfdcdc6de9a00c950a96edea1e670b2aa8dd1b9b265";
+            computationalSha256 "96c07565307037fb39c2b9729badb6977ea8d1b10ed3044ea760263f3de38039";
+            origin        "data/standards/species/CO2aq.dat";
+            originSha256  "d5d12e012ea577ebb7f4bbfdcdc6de9a00c950a96edea1e670b2aa8dd1b9b265";
+            release       Choupo-2608;
+        }
+        "species/CO3.dat"
+        {
+            type          imported;
+            sha256        "1ee399da101ffaddeb9ce6aaa3d1fbd32ab4194078aa0a439de1959571ae815c";
+            computationalSha256 "60a1afb399f1feb78c9c9e17462cc22a5ad30e09c044713d1d7460ba883d730f";
+            origin        "data/standards/species/CO3.dat";
+            originSha256  "1ee399da101ffaddeb9ce6aaa3d1fbd32ab4194078aa0a439de1959571ae815c";
+            release       Choupo-2608;
+        }
+        "species/H.dat"
+        {
+            type          imported;
+            sha256        "251cb57a580a05f0d11f3bcb9f9ae39738bd433fa01364f375b9acc6514db1a8";
+            computationalSha256 "91d27f6438da14beb4022237be81f2622a3b49c053a023dbf02cc355a7dc57cb";
+            origin        "data/standards/species/H.dat";
+            originSha256  "251cb57a580a05f0d11f3bcb9f9ae39738bd433fa01364f375b9acc6514db1a8";
+            release       Choupo-2608;
+        }
+        "species/HCO3.dat"
+        {
+            type          imported;
+            sha256        "5b115fafd681a57ffa5b1518f17d9e49f41ca42ec822cd80fbf852f7106495f9";
+            computationalSha256 "e8f2fd6ce1b6f14ec6aad1aeba46cbdeaccc60df4de080a4cfc51c2ba4d0b9a3";
+            origin        "data/standards/species/HCO3.dat";
+            originSha256  "5b115fafd681a57ffa5b1518f17d9e49f41ca42ec822cd80fbf852f7106495f9";
+            release       Choupo-2608;
+        }
+        "species/N2.dat"
+        {
+            type          imported;
+            sha256        "04e635ceb38c0bd2e71cc6d4148c25a496dc7e6a6af134ff0786b65c8dae0d81";
+            computationalSha256 "52c4f57276186b9f82ce26478c1bdff11cf62a0e1f079fed95ded04073f99302";
+            origin        "data/standards/species/N2.dat";
+            originSha256  "04e635ceb38c0bd2e71cc6d4148c25a496dc7e6a6af134ff0786b65c8dae0d81";
+            release       Choupo-2608;
+        }
+        "species/Na.dat"
+        {
+            type          imported;
+            sha256        "20f052707ffeabf26f801d925834b27bbe88c46a0e93b95f63287fe3ba6ed527";
+            computationalSha256 "f402eae059145592ac7fcbf4ef1b37f93e0181e3e8278c49f28fd146dee217a9";
+            origin        "data/standards/species/Na.dat";
+            originSha256  "20f052707ffeabf26f801d925834b27bbe88c46a0e93b95f63287fe3ba6ed527";
+            release       Choupo-2608;
+        }
+        "species/OH.dat"
+        {
+            type          imported;
+            sha256        "7386fc1eb790e807e50cd94246d0a8a9148bef5c9c257a569a5a25ffbc5a5b04";
+            computationalSha256 "98259ca11eab721d7ea066607140c389b6b7f946e6df0d7c435c6ea1ee5fd0c5";
+            origin        "data/standards/species/OH.dat";
+            originSha256  "7386fc1eb790e807e50cd94246d0a8a9148bef5c9c257a569a5a25ffbc5a5b04";
+            release       Choupo-2608;
+        }
+        "utilities/chilledWater.dat"
+        {
+            type          imported;
+            sha256        "3a631c806ee544023f967143520b8959b25e6c8e8f6d15b6d1a7b149ba3471ed";
+            computationalSha256 "45e32a30481fb659c48caedfb7fc045fb4a392bb50aceeab759741d6af652f94";
+            origin        "data/standards/utilities/chilledWater.dat";
+            originSha256  "246f442657a0157c6e07637bdf84f6c450a69edac5c7a9eeff1e68cf22e0b2cb";
+            release       Choupo-2608;
+        }
+        "utilities/coolingWater.dat"
+        {
+            type          imported;
+            sha256        "57807fedad75239be16c283fc60b2a3465a722d35cdaa467d1749e9111dab6ae";
+            computationalSha256 "1a102e5d6af04d64dad773826b58c3ceb20d872d98c2cfb39be5641d0aa0f153";
+            origin        "data/standards/utilities/coolingWater.dat";
+            originSha256  "15cb5bdc27ff328665c32278a9dbc3424cdf07cd4fc222131c0aa818fc0b9929";
+            release       Choupo-2608;
+        }
+        "utilities/dowthermA.dat"
+        {
+            type          imported;
+            sha256        "6946df63df964d5b1c11c018b88d679d0ed91f9042cee01e66317485e888326d";
+            computationalSha256 "12506102a30c8fa002ba8b67eeaca1d2fbc62ba66527e4e89f84295c80f20c30";
+            origin        "data/standards/utilities/dowthermA.dat";
+            originSha256  "b8c3aace25528747beeb629f3dc92a11f27b9644938a317e9f019b93011c3858";
+            release       Choupo-2608;
+        }
+        "utilities/electricity.dat"
+        {
+            type          imported;
+            sha256        "53c1f3ac16090f8b69eed5e3d540e32ed13d0d6f1564dd646c59571f07c3d546";
+            computationalSha256 "a9370d7fd9c469a44e3c7abae696d68bdf305eeb8cb3db0292acc391bf45c36d";
+            origin        "data/standards/utilities/electricity.dat";
+            originSha256  "0e3bf9bd984287a6fa010033b55b59e6949293a835551a74bb6d49810c5dad9c";
+            release       Choupo-2608;
+        }
+        "utilities/hitecSalt.dat"
+        {
+            type          imported;
+            sha256        "c6d282d6dca50a738023751ea66d2a2c551575b9cd27c4dbf0e11d71b418d689";
+            computationalSha256 "e684e2ff958cd7846cda3d0737b9f93864a19f872ac814e9a065b05de1ccc862";
+            origin        "data/standards/utilities/hitecSalt.dat";
+            originSha256  "ad46a5f1db7f0e4f23f5c6077bed90afd967deddddf45070309c0767845ee047";
+            release       Choupo-2608;
+        }
+        "utilities/refrigerationNH3.dat"
+        {
+            type          imported;
+            sha256        "84d952b1fbb7642ad9b931cbdbb2651b1b7de1757cc680eae021e2bfe6054b78";
+            computationalSha256 "5e9fa617e6cce5d10229ee73526a0e11bcb170ae7c9d8e53336f0db427cd0c78";
+            origin        "data/standards/utilities/refrigerationNH3.dat";
+            originSha256  "72a26c1c6f8346d952d664b14355ebe7776113b782b4ccd8c287f86b65110a5a";
+            release       Choupo-2608;
+        }
+        "utilities/refrigerationPG.dat"
+        {
+            type          imported;
+            sha256        "7cd290d6e1bcef9ccc59d4be510a82273fec571ed688ceb5ff012d6c12a9be8e";
+            computationalSha256 "80244c1a1cbc1c4ea709fec700220777ac14f1b1ab243eefa895b2bb0647d406";
+            origin        "data/standards/utilities/refrigerationPG.dat";
+            originSha256  "8aa488999277f94fe31f93c8d2cf959218e626996ca3335d017d945e7655b5f0";
+            release       Choupo-2608;
+        }
+        "utilities/steamHP.dat"
+        {
+            type          imported;
+            sha256        "b5f7af18eae9da5799a37a8dccd6b85ba05895fb576b7b6ce385ff1acf4f6ab5";
+            computationalSha256 "cea1c5d08e2ec25691a9122ef766f0597f4b35c7ed87092b9039df367fff804d";
+            origin        "data/standards/utilities/steamHP.dat";
+            originSha256  "a0e74824ed7058dd396faf8c7dbec145c5ab14f03a96e4d0821fe49882a4afcd";
+            release       Choupo-2608;
+        }
+        "utilities/steamLP.dat"
+        {
+            type          imported;
+            sha256        "b3aa1a94238fa6eaf5002717c4dc69e63640968e23dac58ecf28878cb8936de1";
+            computationalSha256 "f55087a7273dcc1026a7081a48460d476f940159d6d6c7febeb0eb704b05b56e";
+            origin        "data/standards/utilities/steamLP.dat";
+            originSha256  "dbdbb2c27fc17a2cb380ff4624f79380f85c37636b4642dff94ab9c38bb3bc22";
+            release       Choupo-2608;
+        }
+        "utilities/steamMP.dat"
+        {
+            type          imported;
+            sha256        "be99a52975832ce2520bc47d5638a375bf8053509908512ae4e8a026bfb67d54";
+            computationalSha256 "397d022f731fcbebdf25283c0f0ff4025eb098bc0c5bf484fb88c59e44d8ed6d";
+            origin        "data/standards/utilities/steamMP.dat";
+            originSha256  "4d25a447e0fdaaecf1b7c7b352f68fc1e181754925ab4120a3d8cbab15f37883";
+            release       Choupo-2608;
+        }
+    }
+}

@@ -882,7 +882,7 @@ export function trainSchematicSvg(sheets: readonly DesignSheet[],
  *  condenser and reboiler among them -- is sized by area alone, and drawing a
  *  bundle from `A` would invent the very numbers nobody computed.
  *
- *  `sieveTrays` is the word that identifies a distillation TOWER, and the
+ *  `sieveTrays` (and, since C737 S4a, `valveTrays`) is the word that identifies a distillation TOWER, and the
  *  tower is drawn from the tray sheet TOGETHER WITH its `shell` sibling.  The
  *  shell's own word is `vessel` -- the same word a flash drum and this
  *  column's own reflux drum carry -- so keying the tower on `vessel` would
@@ -892,7 +892,7 @@ export function trainSchematicSvg(sheets: readonly DesignSheet[],
  *  `pressureExchanger` (DEV.md 4c C192) is drawn from its one sheet alone by
  *  `pressureExchangerSvg`: the rotor nominal, the four ports with the
  *  pressures the run wrote, the rotor count and rated flow, the booster box. */
-export const SCHEMATIC_KINDS: readonly string[] = ["sieveTrays", "pressureExchanger", "membraneBank"];
+export const SCHEMATIC_KINDS: readonly string[] = ["sieveTrays", "valveTrays", "pressureExchanger", "membraneBank"];
 
 /** Whether this module has a real drawing for an equipment word. */
 export function hasSchematic(equipment: string): boolean {

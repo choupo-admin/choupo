@@ -522,7 +522,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     //  The DECLARED condenser kind, published for the sizer (C589 S1): present (1) only for `partial`.
     if (condenser == CondenserType::partial) kpis_["condenserPartial"] = 1.0;
     kpis_["T_bottom"]   = T[N-1];
-    publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Keq);
+    publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Keq, &keyNames_);
     kpis_["iterations"] = static_cast<scalar>(res.iterations);
     if (splitRan)
     {
@@ -1018,6 +1018,29 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     }
 
     return res.converged ? 0 : 1;
+}
+
+//  THE HEADLINE (C736 S1a), asked after solve(): built from what THIS model and
+//  path published.  The purities are keys of the products' own streams (outputs
+//  position 0 = distillate, 1 = bottoms, the order of produced_), never a
+//  KPI copy; the duties are the unit's KPIs where the path published them.
+std::vector<UnitOperation::HeadlinePointer> DistillationColumn::headline() const
+{
+    std::vector<HeadlinePointer> out;
+    if (kpis_.count("x_D_LK") && kpis_.count("x_B_HK")
+        && !keyNames_.first.empty() && !keyNames_.second.empty())
+    {
+        out.push_back(HeadlinePointer::ofOutlet(0, "distillate", "x_" + keyNames_.first,
+                      "light key (" + keyNames_.first + ") in the distillate"));
+        out.push_back(HeadlinePointer::ofOutlet(1, "bottoms", "x_" + keyNames_.second,
+                      "heavy key (" + keyNames_.second + ") in the bottoms"));
+    }
+    if (kpis_.count("Q_reboiler_kW"))
+        out.push_back(HeadlinePointer::ofKpi("Q_reboiler_kW", "reboiler duty"));
+    if (kpis_.count("Q_condenser_kW"))
+        out.push_back(HeadlinePointer::ofKpi("Q_condenser_kW", "condenser duty"));
+    if (out.size() > kMaxHeadline) out.resize(kMaxHeadline);
+    return out;
 }
 
 }   // namespace Choupo
