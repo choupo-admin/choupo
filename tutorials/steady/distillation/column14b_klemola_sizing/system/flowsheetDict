@@ -11,11 +11,13 @@
   74 real trays, 2.9 m diameter, run on its own measured specification.
 
   WHAT 14b ADDS (C754 S0a).  The separation below is column14's, unchanged; the ONE
-  declared change is a `hydraulics {}` block in design mode plus the sizing and costing
-  of postDict.  Three things the case says plainly: a SIEVE tray stands in for the built
-  two-pass Ballast V-1 VALVE tray; ONE pass stands in for the built TWO; and the design
-  flood fraction (0.80) is the case's choice, not the plant's.  The plant's geometry and
-  efficiencies are in constant/reference/klemola1996_geometry_efficiency.csv.  Its
+  declared change is a `hydraulics {}` block that RATES the plant's own tray (two-pass
+  Ballast V-1 valve, Table 1) at the built 2.9 m, plus the sizing and costing of postDict.
+  Every geometry number is Table 1's.  Four values are NOT in Table 1 and are the case's
+  declared choices: the valve thickness (1.88 mm, 14 gauge), the three-leg valve (R_vw),
+  carbon-steel valves, and Klein's aeration factor 0.6 (Perry Fig. 14-38b upper curve); the
+  valve orifice is the engine's assumed sharp.  The plant's geometry and efficiencies are in
+  constant/reference/klemola1996_geometry_efficiency.csv.  Its
   `transport { interface { surfaceTension } }` entry (thermoPhysPropDict) is the only
   other addition: the hydraulics pass refuses without one.
 
@@ -57,10 +59,8 @@
 
   Table 1's tray geometry (2.900 m diameter, 0.600 m spacing, 4.9 m2 active
   area, 772 valves, 18.82 % free hole area, ...) is transcribed in the record
-  for the reader and is used by NOTHING here: no hydraulics block is declared,
-  because the anchor is the separation, not the rating.  Ballast V-1 valve
-  trays are not the sieve tray Choupo's hydraulics pass models, and rating them
-  with a sieve correlation would be a number with no source behind it.
+  and is read ONLY by the hydraulics block of this case (the rating of the built tray);
+  the separation reads none of it, because the anchor is the separation, not the rating.
 
   ---------------------------------------------------------------------------
   2.  STAGE COUNT AND FEED STAGE -- and one AMBIGUITY, declared
@@ -536,25 +536,31 @@ units
 
             murphreeEfficiency 1.191;           // MEASURED, p.4580 (11)
 
-            //  THE ONE DECLARED CHANGE FROM column14 (C754 S0a): a hydraulics block in
-            //  DESIGN mode (no `diameter`).  Everything above is column14's, byte for byte.
-            //  A SIEVE tray stands in for the built two-pass Ballast V-1 VALVE tray, and ONE
-            //  pass for the built TWO; see README.md.  From the plant (Klemola & Ilme 1996,
-            //  Table 1): the tray spacing 0.600 m, the outlet weir height 51 mm and the
-            //  downcomer area 0.86 m2 over the tower's 6.61 m2 (= pi/4 x 2.9^2).  The rest is
-            //  the CASE'S choice, the sieve set of column09_tray_hydraulics, not the plant's.
+            //  THE ONE DECLARED CHANGE FROM column14 (C754 S0a): a hydraulics block that RATES
+            //  the built tray.  Everything above is column14's, byte for byte.  The tray is the
+            //  plant's own, Klemola & Ilme 1996 Table 1: two-pass Ballast V-1 valve, at the built
+            //  2.9 m (a two-pass tray is RATED at a declared diameter; DESIGN is not implemented).
             hydraulics
             {
-                trayType               sieve;
-                traySpacing            0.600;    // m      Table 1
-                weirHeight             0.051;    // m      Table 1 (outlet weir 51 mm)
-                holeDiameter           5.0e-3;   // m      case's choice (sieve stand-in; the plant's valves are 39 mm)
-                holeAreaFraction       0.10;     // case's choice
-                downcomerAreaFraction  0.1301;   // 0.86 / 6.61, Table 1 (one downcomer)
-                weirLengthFraction     0.78;     // l_weir / D: the chord whose circular segment is 13 % of the tower
-                orificeCoefficient     0.84;     // case's choice (Liebson chart, as column09)
-                floodFraction          0.80;     // DESIGN TARGET, the case's choice, not the plant's
-                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm, as column09
+                trayType         valve;     // Ballast V-1, moving valves: RATED by Klein (Perry 14-101..14-109)
+                passes           2;         // Table 1
+                diameter         2.900;     // m, Table 1
+                activeArea       4.9;       // m2, Table 1
+                flowPathLength   0.967;     // m per pass, Table 1
+                sideWeirLength   1.859;     // m, Table 1
+                centreWeirLength 2.885;     // m, Table 1
+                weirHeight       0.051;     // m, Table 1
+                traySpacing      0.600;     // m, Table 1
+                holeDiameter     0.039;     // m, Table 1 (valve orifice in the deck)
+                numberOfValves   772;       // Table 1 (per tray)
+                deckThickness    0.002;     // m, Table 1 (t_t)
+                sideDowncomerArea   0.86;   // m2, SUM of the two side downcomers (Table 1)
+                centreDowncomerArea 0.86;   // m2, the one centre downcomer (Table 1)
+                //  DECLARED by the case, NOT in Table 1 (same three as column38):
+                valveThickness   0.00188;   // m, t_u: 14 gauge
+                valveLegs        threeLegs; // R_vw, Perry Table 14-11
+                valveMaterial    carbonSteel;
+                aerationFactor   0.6;       // Klein beta, Perry Fig. 14-38b UPPER curve
             }
         }
 

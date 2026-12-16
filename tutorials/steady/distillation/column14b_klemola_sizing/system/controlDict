@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "Column14 with a sizing pass: the same Klemola-Ilme industrial C4 splitter, plus a sieve-tray hydraulics design (diameter, flood approach) and the Turton cost of shell, trays, condenser, reboiler and drum";
+description   "Column14 with a sizing pass: the same Klemola-Ilme industrial C4 splitter, plus a rating of the plant's two-pass valve trays at the built 2.9 m (flood approach, downcomer backup, pressure drop) and the Turton cost of shell, trays, condenser, reboiler and drum";
 verbosity     3;
