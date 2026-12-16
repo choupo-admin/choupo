@@ -2945,6 +2945,47 @@ jou40 CO2 partial pressure over 30 wt \% MEA at 40 C against Jou, Mather \& Otto
 \end{tutgolden}
 
 \clearpage
+\tutentry{mea03\_zhang2011}{tutorials/props/electrolyte/mea03\_zhang2011}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{jou40}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{jou120}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{heat40}\\[-1pt]{\tiny loadedSolvent}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{boettinger40}\\[-1pt]{\tiny loadedSolvent}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Zhang, Que \& Chen (2011) eNRTL for MEA-CO2-H2O: CO2 partial pressure against Jou et al. (1995) and heat of absorption against Kim \& Svendsen (2007) as FIT CONSISTENCY (both regressed by the authors), true-species mole fractions against Boettinger et al. (2008) as the INDEPENDENT check.}
+\begin{tutnarrative}
+see README.md. Four operations on the Zhang, Que \& Chen (2011) eNRTL set (parameters/eNRTL/Zhang2011/):
+
+jou40 CO2 partial pressure over 30 wt \% MEA at 40 C against Jou, Mather \& Otto (1995) Table 2 (GC loading, p\_CO2 column), total pressure <= 300 kPa (the ideal-vapour limit of the package) in group within40, rows above in above40 (printed, not in the AAD). jou120 the same at 120 C. heat40 the differential heat of CO2 absorption at 40 C against Kim \& Svendsen (2007) Table 1. jou40, jou120 and heat40 are FIT CONSISTENCY: Zhang et al. regressed Jou 1995 (124 points) and Kim \& Svendsen 2007 (84 points), Table 9 p. 72. boettinger40 the true-species mole fractions at 40 C against Boettinger, Maiwald \& Hasse (2008) Table 3: INDEPENDENT (excluded by Zhang, p. 72).
+
+\end{tutnarrative}
+\tutreadme{What it is. The reactive package of 30 wt \% monoethanolamine (MEA) + CO2 + water on the parameter SET of Zhang, Que \& Chen, Fluid Phase Equilib. 311 (2011) 67-75 (registered key eNRTL/Zhang2011, data/standards/parameters/eNRTL/Zhang2011/), run through the loadedSolvent operation of choupoProps on the same kernel as mea01 (Austgen 1989). Four operations: jou40, jou120, heat40 (FIT CONSISTENCY) and boettinger40 (INDEPENDENT). Nothing is tuned here.}
+\tutreadme{$\ast$ FIT CONSISTENCY. Zhang et al. regressed Jou, Mather \& Otto 1995 (124 points) and Kim \& Svendsen 2007 (84 points), Table 9 p. 72. Agreement with those data says the set was loaded as printed; it is not a test of the model. $\ast$ INDEPENDENT. Boettinger, Maiwald \& Hasse 2008 (NMR speciation) was EXCLUDED from their regression (p. 72). Their Table 3 (p. 137), 313.15 K, 0.30 g/g MEA, 13 loadings, is a test the set did not see.}
+\tutreadme{AAD of ln p over the 9 rows within 300 kPa: 0.167 (Austgen: 0.997); the 2 rows above 300 kPa: 0.220 (Austgen 0.961).}
+\tutreadme{AAD of ln p over the 3 rows within 300 kPa: 0.677 (Austgen 0.591); the 6 rows above 300 kPa: 0.588 (Austgen 0.526). Three rows only: thin. Zhang's set is closer than Austgen's at 40 C and 0.9 to 1.3 in ln p above 0 at the lowest loadings at 120 C; its model p\_CO2 at 120 C is 2.0 to 3.5 times high at low loading and 0.56 low at the highest. At 120 C the Zhang set is NOT better than Austgen's within 300 kPa (0.677 against 0.591): the carbamate of the derived K is less stable at high T (+1.35 in ln K at 393 K). Its fit window includes these data, so the engine's gap to the paper's own fit is the declared stand-ins and the missing mixed-solvent Henry constant, not a tuned difference.}
+\tutreadme{Against Kim's own uncertainty (+-2.2 \%) none of the four Zhang heats agrees (+7.2 \%, +12.1 \%, -17.3 \%, -11.9 \%); Austgen's two agree. The heat is a prediction from K(T), the Henry constant and the temperature derivative of the activity model; the derived ln K of reactions 2-3 sets the Zhang heat of reaction, and the paper regressed these heats with its own databank values and mixed-solvent Henry constant, which are not here. No row is an anchor.}
+\tutreadme{NMR sees MEA + MEAH+ as one signal and HCO3- + CO3-- as one. The 2-oxazolidone column (x <= 0.0033) is not a model species and is left out; 0.0000 = not detected. The Austgen columns come from a scratch copy of mea01 with the same boettinger40 operation added (mea01's own record is unmoved); they are not pinned by this case.}
+\begin{tutgolden}
+\goldrow{diag}{jou40}{AADlnp\_above40}{0.220202913777}
+\goldrow{diag}{jou40}{AADlnp\_within40}{0.166862324285}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_dlnp}{0.254896929288}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_p\_kPa}{1281.2963186}
+\goldrow{diag}{jou40}{j40\_P1000\_a0p844\_ratio}{1.29032861893}
+\goldrow{diag}{jou40}{j40\_P110\_a0p646\_dlnp}{-0.411874313893}
+\goldrow{diag}{jou40}{j40\_P110\_a0p646\_p\_kPa}{68.2279752031}
+\goldrow{diag}{jou40}{j40\_P110\_a0p646\_ratio}{0.662407526244}
+\goldrow{diag}{jou40}{j40\_P200\_a0p0888\_dlnp}{-0.135047135334}
+\goldrow{diag}{jou40}{j40\_P200\_a0p0888\_p\_kPa}{0.00128430185276}
+\goldrow{diag}{jou40}{j40\_P200\_a0p0888\_ratio}{0.873674729767}
+\goldrow{diag}{jou40}{j40\_P200\_a0p203\_dlnp}{-0.0852816448899}
+\goldrow{diag}{jou40}{j40\_P200\_a0p203\_p\_kPa}{0.00822755249377}
+\goldrow{diag}{jou40}{j40\_P200\_a0p203\_ratio}{0.918253626537}
+\goldmore{122}
+\end{tutgolden}
+
+\clearpage
 \tutentry{meissner\_q\_curves}{tutorials/props/electrolyte/meissner\_q\_curves}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8450,7 +8491,7 @@ The golden master locks every computed value at reltol 1e-4.
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gas\_20C}\\[-1pt]{\tiny propertyPoint}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Raschig Super-Ring \#0.3 and \#0.5: the manufacturer's measured pressure-drop curves (Product Bulletin 250, p.~7) digitised, and the air and water properties at 20 C that Billet--Schultes is compared against; AAD pinned by check\_packing\_hydraulics}
+\tutwhat{Wang (2015) packed-bed hydraulics anchor: water and air properties, 5-46 C, for the pressure drop, holdup and flood of Table C.1}
 
 \clearpage
 \tutentry{purelaws01\_methanol\_isopropanol\_water}{tutorials/props/transport/purelaws01\_methanol\_isopropanol\_water}
