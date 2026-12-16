@@ -1641,3 +1641,25 @@ models (gamma-phi) keep the search and the announced march: no critical point ex
 between them.  Theory: `sec:saturation-continuation`, `sec:saturation-on-envelope`,
 `sec:saturationStabilityCertificate`, `sec:mixture-envelope-traced`.  Witnesses:
 `bubbleT03_ch4_ethane_near_critical`, `envelope05_natural_gas_phiphi`.
+
+## The freeze path: ice withdrawn from the speciation (low-T L3, 2026-12-16)
+
+Operation `freezePath` (props, `src/propertyOps/FreezePath.cpp`) cools an
+aqueous analysis (the `speciate` grammar: `totals`, `pH`, `equilibrate`, the
+activity model or a Pitzer set) along `temperature { from; to; n; }` and
+withdraws ICE by an outer loop on ln W, the kg of liquid water per kg of feed
+water (Brent, seeded from the previous T).  The inner solve is the ordinary
+speciation at molality n_j/W; ice is present exactly where ln a_w equals
+ln(p_ice/p_liq) of the SolidPhase of water (Murphy & Koop 2005), the same
+crystal as `freezingPoint`, so the ice onset of a NaCl path equals fpd01's
+freezing point.  Water balance W + ice + hydrate water = feed water, per row,
+to 1e-10.  Guards: (a) an invariant point (a_w flat in W) is located by
+bisection on T and ENDS the path; (b) a non-monotone liquid-plus-hydrate water
+is refused by name; (c) `crystallization fractional` repeats the path at half
+the step and prints the change; (d) `suppress ( ... )` prints the SI of each
+suppressed solid above zero.  Ice is never an inner mineral, so a run without
+ice is a plain speciation.  On the catalogue network hydrohalite is
+identity-only, so NaCl has no eutectic there; admitting halite gives a
+metastable ice-halite invariant.  Theory Guide `sec:freeze-path`; cases
+`freeze01_nacl_ice_path`, `freeze02_phosphate_buffer` (not validated); gate
+`check_freeze_path.py`.

@@ -11462,7 +11462,62 @@ of the water activity.  Outside 123--332\,K water also falls back to the
 $\Delta H_\mathrm{fus}$ law.  Witness: \code{fpd01\_nacl\_freezing} reaches
 7.006\,K at 2\,mol/kg against 6.984\,K of Hall \emph{et al.}~\cite{HallSternerBodnar1988}
 eq.~(2) (a regression of their measured ice liquidus, $\pm0.030$\,K); before
-the two corrections it was 6.835\,K (1.9\,\% low).  The ion
+the two corrections it was 6.835\,K (1.9\,\% low).
+
+\label{sec:freeze-path}%
+\emph{The freeze path: ice withdrawn from the speciation} (operation
+\code{freezePath}, \file{src/propertyOps/FreezePath.cpp}).  A solution cooled
+below its freezing point gives up water as ice, and every solute concentrates
+in what is left.  Ice is not an inner mineral of the speciation (it has no
+master leg); it is withdrawn by an OUTER loop whose unknown is $\ln W$, the kg
+of liquid water per kg of feed water.  At each temperature the inner problem is
+the ordinary speciation
+at molality $m_j=n_j/W$ with the admitted solids, and ice is present exactly
+where
+\begin{equation}
+r(W,T)\;=\;\ln a_w(W,T)-\ln\frac{f_\mathrm{ice}(T)}{p_\mathrm{sat,liq}(T)}\;=\;0,
+\label{eq:freeze-path-residual}
+\end{equation}
+the right-hand term from the same \code{SolidPhase} of water as
+\code{freezingPoint} (Murphy \& Koop, eq.~\ref{eq:murphy-koop-ice}).  With no
+ice the liquid water solves the water balance alone,
+\begin{equation}
+g(W)\;=\;W\Big(1+M_w\sum_p \nu_{w,p}\,n_p(W)\Big)\;=\;W_\mathrm{feed},
+\label{eq:freeze-path-hydrates}
+\end{equation}
+($n_p$ in mol per kg of liquid water, $\nu_{w,p}$ the hydrate's water), and ice
+appears when $r>0$ there; the liquidus temperature between two grid points is
+found by bisection on $T$.  With ice, $r(W)=0$ is solved by Brent's method on
+$\ln W$, bracketed downward from the previous temperature's $W$, and the ice is
+the balance, $W_\mathrm{ice}=W_\mathrm{feed}-g(W)$.  The water and the master
+balances are printed on every row (the water to $10^{-10}$, the masters from
+the species table and the solids, independently of the solver's ledger).
+\emph{Guards.}  (a)~At an invariant point (ice and a salt saturated together)
+the liquid composition is fixed by $T$, so $a_w$ is flat in $W$ and no root
+exists below it; the path detects the flat $r$ with a solid saturated, locates
+$T_e$ by bisection on $T$, reports the jump (the liquid vanishes at $T_e$) and
+ends.  (b)~$g(W)$ has slope $1-m_\mathrm{sat}/m_\mathrm{hyd}$ per hydrate and
+can turn near a congruently melting hydrate; at every point with a hydrate
+formed the slope is checked and a non-monotone $g$ is refused by name.
+(c)~\code{crystallization fractional} removes every solid, ice included, at
+each step, so the answer depends on the step: the run repeats the path at half
+the step and prints the change in the final liquid water.  (d)~\code{suppress}
+keeps named solids out and prints their saturation index whenever it is above
+zero.  \emph{Validity.}  The ice law holds over 123--332\,K; the activity
+model's own validity decides the rest, and below 0\,\textdegree C a catalogue
+pair with no temperature term is a 25\,\textdegree C number.  Hydrohalite,
+which fixes the NaCl--ice eutectic at $-21.2$\,\textdegree C, is identity-only
+in the catalogue, so on the catalogue network the NaCl liquid has no eutectic
+and admitting halite gives a metastable ice--halite invariant instead.
+Witnesses: \file{freeze01\_nacl\_ice\_path} (the ice onset equals
+\file{fpd01}'s freezing point; the liquid against Hall
+\emph{et al.}~\cite{HallSternerBodnar1988} eq.~(2)) and
+\file{freeze02\_phosphate\_buffer} (direction of the pH shift only, not
+validated).  Why not water inside the inner Newton (an ice ``mineral''
+$\mathrm{H_2O(s)}=\mathrm{H_2O}$)?  It is the well-posed long-term form, but it
+changes the Newton every speciation case uses; the outer loop changes no run
+without ice.
+  The ion
 roster is the core seawater/brine system plus carbonates and, since the
 borate slice (\S\ref{sec:hmw-borate}), borate; $\text{H}_4\text{SiO}_4$,
 $\text{HSO}_4^-$ and the higher neutral system are intentionally out.  $J(x)$ is the defining integral itself, to double precision

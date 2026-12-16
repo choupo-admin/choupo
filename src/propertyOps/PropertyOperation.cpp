@@ -68,6 +68,7 @@ License
 #include "StabilityCertificateOp.H"
 #include "IsothermEval.H"
 #include "FreezingPoint.H"
+#include "FreezePath.H"
 #include "LoadedSolvent.H"
 #include "PitzerActivity.H"
 #include "AqueousIonActivity.H"
@@ -247,6 +248,9 @@ void PropertyOperation::registerBuiltins()
     //  The ice witness: the freezing-point curve solved THROUGH SolidPhase,
     //  making the crystallising phase case-reachable for the first time.
     reg("freezingPoint", []{ return std::make_unique<FreezingPoint>(); });
+    //  The freeze path (low-T L3): ice withdrawn from the speciation by an
+    //  outer loop on the liquid water, ln W (design D7).
+    reg("freezePath", []{ return std::make_unique<FreezePath>(); });
     //  A CO2-loaded reactive solvent: incipient CO2 partial pressure and the
     //  differential heat of absorption beside the case's measurements (C715 E4-0f).
     reg("loadedSolvent", []{ return std::make_unique<LoadedSolvent>(); });
