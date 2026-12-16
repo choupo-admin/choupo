@@ -745,6 +745,7 @@ level up.)
 | `CaCl2` | 110.98 | nonvolatile | — | — | — | — | — | — | — | — | ν=3 |
 | `calciumNitrate` | 164.086 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `CS2` | 76.131 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `disodiumHydrogenPhosphateDodecahydrate` | 358.14 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `dowthermA` | 165.8 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `glucose` | 180.16 | nonvolatile | — | — | ✓ | ✓ | — | — | — | ✓ |   |
 | `glutamicAcid` | 147.130 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
@@ -822,7 +823,6 @@ level up.)
 | `celestite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `chrysotile` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `diopside` | — | (volatile) | — | — | — | — | — | — | — | — |   |
-| `disodiumHydrogenPhosphateDodecahydrate` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `dolomite` | 184.40 | (volatile) | — | — | — | — | — | — | — | — |   |
 | `enstatite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
 | `epsomite` | — | (volatile) | — | — | — | — | — | — | — | — |   |
