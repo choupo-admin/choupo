@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2127,
+  "cases": 2128,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 49
@@ -28210,6 +28210,23 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column14b_klemola_sizing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column15_klemola_ideal_trays": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -36590,6 +36607,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
+    "tutorials/steady/distillation/column14b_klemola_sizing",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
@@ -37324,6 +37342,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
+    "tutorials/steady/distillation/column14b_klemola_sizing",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
@@ -39079,6 +39098,7 @@
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/column05_reactive_methylacetate",
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
+    "tutorials/steady/distillation/column14b_klemola_sizing",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",

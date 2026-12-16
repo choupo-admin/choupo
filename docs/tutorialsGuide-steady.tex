@@ -2734,6 +2734,209 @@ That shape is worth more than a single number. At 74 trays and R = 11.4 this col
 \end{tutgolden}
 
 \clearpage
+\tutentry{column14b\_klemola\_sizing}{tutorials/steady/distillation/column14b\_klemola\_sizing}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitter) at (0.0,-0.0) {\textbf{splitter}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(splitter.west)+(-1.05,0.00)$) -- ($(splitter.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(splitter.east)+(0,-0.17)$) -- ($(splitter.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(splitter.east)+(0,0.17)$) -- ($(splitter.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Column14 with a sizing pass: the same Klemola-Ilme industrial C4 splitter, plus a sieve-tray hydraulics design (diameter, flood approach) and the Turton cost of shell, trays, condenser, reboiler and drum}
+\begin{tutnarrative}
+column14\_klemola\_c4\_splitter with a sizing pass; an INDUSTRIAL i-butane/n-butane fractionator, 74 real trays, 2.9 m diameter, run on its own measured specification.
+
+WHAT 14b ADDS (C754 S0a). The separation below is column14's, unchanged; the ONE declared change is a `hydraulics \{\}` block in design mode plus the sizing and costing of postDict. Three things the case says plainly: a SIEVE tray stands in for the built two-pass Ballast V-1 VALVE tray; ONE pass stands in for the built TWO; and the design flood fraction (0.80) is the case's choice, not the plant's. The plant's geometry and efficiencies are in constant/reference/klemola1996\_geometry\_efficiency.csv. Its `transport \{ interface \{ surfaceTension \} \}` entry (thermoPhysPropDict) is the only other addition: the hydraulics pass refuses without one.
+
+PRIMARY, and the only source used for any number below:
+
+Klemola, K. T.; Ilme, J. K. Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 1996, 35 (12), 4579-4586. IE960390R.
+
+The transcription record -- Tables 1 and 2 number by number, the efficiency results, and the four things the paper does NOT publish -- is docs/design/klemola-c4-splitter-reference-case.md. No number in this case is absent from that record; where the record says the paper is silent, this header DECLARES an assumption and says it is one.
+
+WHY THIS CASE EXISTS. The corpus's other distillation tutorials are pinned on self-recorded goldens; the closest thing to an external anchor (acetone06/07) compares Choupo against another SIMULATION. This is the first column anchored on a measured plant. What it puts under test is the COLUMN MODEL -- the MESH solve, the declared tray efficiency, the material balance -- not an activity model: the system is nearly ideal, so a disagreement here cannot be blamed on thermodynamics and then forgotten.
+
+1. WHAT IS TRANSCRIBED, PER NUMBER (record Sections 2 and 3, Tables 1 / 2)
+
+number of trays 74 Table 1 $\to$ nStages 75 (see 2) feed tray 37 Table 2 $\to$ feedStage 37 (see 2) column top pressure 658.6 kPa Table 2 $\to$ P (see A2) feed pressure 892.67 kPa Table 2 $\to$ used in A1 only feed flow rate 26234 kg/h Table 2 $\to$ 0/feed (see 3) distillate flow rate 8115 kg/h Table 2 $\to$ distillateRate (see 4) reflux flow rate 92838 kg/h Table 2 $\to$ refluxRatio (see 5) bottoms flow rate 18119 kg/h Table 2 $\to$ NOT an input (see 6) Murphree tray efficiency 119.1 \% text p.4580 $\to$ murphreeEfficiency reflux temperature 18.5 C Table 2 $\to$ refluxTemperature (7) boiler duty 10.240 MW Table 2 $\to$ NOT an input (see 8)
+
+Table 1's tray geometry (2.900 m diameter, 0.600 m spacing, 4.9 m2 active area, 772 valves, 18.82 \% free hole area, ...) is transcribed in the record for the reader and is used by NOTHING here: no hydraulics block is declared, because the anchor is the separation, not the rating. Ballast V-1 valve trays are not the sieve tray Choupo's hydraulics pass models, and rating them with a sieve correlation would be a number with no source behind it.
+
+2. STAGE COUNT AND FEED STAGE -- and one AMBIGUITY, declared
+
+Choupo's column cascade numbers stage 1 = TOP TRAY and stage N = REBOILER; the total condenser sits outside the stage list (the distillate is y\_1, the vapour leaving the top tray, condensed). So 74 real trays plus the reboiler gives
+
+nStages 75 (= 74 trays + 1 reboiler) feedStage 37 (Table 2, taken as counted from the TOP)
+
+ASSUMPTION A0 -- the paper prints "feed tray 37" and does not state the direction of its tray numbering; the record does not either, and the primary text was checked. Counted from the bottom instead, the feed would sit on tray 38 of 74 as Choupo numbers them: 37 vs 38 rectifying trays out of 74. Stage 1 = top is taken because it is Choupo's own convention and because the difference is one tray in the middle of a 74-tray column. Anyone who establishes the paper's direction should change this line and say so.
+
+3. THE FEED -- wt \% to mole flows, arithmetic shown
+
+Table 2 gives the feed as 26234 kg/h at these wt \% (the paper's own units and its own rounding to 0.1 wt \%). THE COLUMN SUMS TO 100.1, NOT 100 -- that is the rounding, and it has to be resolved before anything can be converted. It is resolved by NORMALISING the wt \% to unity and applying them to the measured 26234 kg/h, so that the total mass flow -- which the paper's own overall balance closes exactly (18119 + 8115 = 26234) -- is preserved. The alternative (applying the raw wt \% literally) would invent 26 kg/h of feed.
+
+MW from each component's own data/standards record. kmol/h = kg/h / MW.
+
+component wt\% wt\% norm kg/h MW kmol/h x
+
+propane 1.5 1.49850 393.1169 44.0960 8.915024 0.0196925 isoButane 29.4 29.37063 7705.0909 58.1222 132.567090 0.2928294 nButane 67.7 67.63237 17742.6753 58.1230 305.260832 0.6742952 1Butene 0.2 0.19980 52.4156 56.1063 0.934219 0.0020636 isoButene 0.2 0.19980 52.4156 56.1063 0.934219 0.0020636 trans2Butene 0.1 0.09990 26.2078 56.1063 0.467110 0.0010318 neopentane 0.1 0.09990 26.2078 72.1488 0.363246 0.0008024 isopentane 0.8 0.79920 209.6623 72.1488 2.905971 0.0064190 nPentane 0.1 0.09990 26.2078 72.1488 0.363246 0.0008024
+
+TOTAL 100.1 100.00000 26234.0000 452.710957 1.0000000
+
+mean feed MW = 26234 / 452.710957 = 57.94867 kg/kmol
+
+Those kmol/h are what 0/feed carries.
+
+ASSUMPTION A1 -- THE FEED THERMAL STATE. Table 2 gives the feed PRESSURE (892.67 kPa) and no feed temperature; record Section 5.2 names this gap and names "saturated liquid at the feed pressure" as the natural assumption. That is what is assumed here, and it has a consequence the case must carry rather than hide: a liquid saturated at 892.67 kPa is NOT saturated on a tray at 658.6 kPa -- it flashes on the way in. Both steps were computed with THIS CASE'S OWN thermo (the dict in constant/, no other model), by two throwaway runs whose numbers are reproduced here so a reader can repeat them:
+
+bubbleT of the feed composition at 892.67 kPa $\to$ T = 342.4354 K adiabaticFlash of that stream to 658.6 kPa $\to$ V/F = 0.113955 T = 329.5214 K
+
+feedQuality q = 1 - V/F = 0.886045
+
+and 0/feed carries the COLUMN-INLET state (329.5214 K, 658600 Pa; the V/F is not declared -- a mixture's (T, P) fix it, and the engine resolves it), not the line state. The paper's 892.67 kPa therefore appears in this case only as the premise of A1, stated above. A `feedQuality` key would be a CROSS-CHECK against the feed stream's resolved state, which the column reads (2026-09-12): a key that contradicts it is refused by name. None is declared since 2026-11-07 (C235): the old 0.9070666555 was this engine's own A1 flash under a one-sided liquid reference, not Klemola's number, and the A1 numbers above were RE-DERIVED under the corrected reference (phi\_sat and Poynting; before it: bubble T 334.4218 K, V/F 0.0929333445, inlet T 323.5875148 K). (Until 2026-10-03 the stream file also declared `vaporFraction`, a third state variable beside T and P, which the reader refuses as over-specified.)
+
+Sensitivity, MEASURED rather than asserted -- the competing assumption was run. Declaring instead "saturated liquid AT THE COLUMN PRESSURE" gives T = 323.2706 K (bubble point at 658.6 kPa) and q = 1.0 exactly, and the whole column moves by:
+
+x\_D(i-butane) 0.92571 $\to$ 0.92576 (+5e-5) x\_B(i-butane) 0.00352 $\to$ 0.00350 (-2e-5)
+
+i.e. below the resolution of anything this case compares against. A1 is therefore chosen on FIDELITY TO THE RECORD, not on the answer, and the simpler assumption is available to anyone who prefers one derived number to three.
+
+4. DISTILLATE RATE -- a mass spec the engine takes in moles
+
+Table 2 gives 8115 kg/h; `distillateRate` is a MOLAR flow. The conversion needs a mean MW, and the only one available is the one from the paper's own MEASURED top composition (top wt \% of Table 2, which sums to 100.0 exactly):
+
+component wt\% kg/h MW kmol/h y
+
+propane 5.3 430.0950 44.0960 9.753606 0.0686760 isoButane 93.5 7587.5250 58.1222 130.544353 0.9191740 nButane 0.2 16.2300 58.1230 0.279235 0.0019661 1Butene 0.4 32.4600 56.1063 0.578545 0.0040736 trans2Butene 0.6 48.6900 56.1063 0.867817 0.0061104 i-butene / neopentane / i-pentane / n-pentane: 0 wt \% as printed
+
+TOTAL 100.0 8115.0000 142.023556 1.0000000
+
+mean distillate MW = 8115 / 142.023556 = 57.13841 kg/kmol $\to$ distillateRate 142.023556 kmol/h
+
+SAID PLAINLY: this input therefore borrows the measured distillate COMPOSITION, which is one of the quantities the case then predicts. A fully self-consistent conversion would iterate the mean MW against the predicted composition. It is not iterated here, and the size of what is left on the table is MEASURED rather than waved at: the run's own converged/distillate comes out at mean MW 57.2147, i.e. +0.13 \% on the 57.13841 used above, so the distillate leaves at 8126.0 kg/h against the Table-2 8115 kg/h. One iteration would close that; it is left open because the residue is smaller than the 0.1 wt \% resolution of the composition it came from. If a future edit moves the distillate composition materially, this number must be recomputed with it.
+
+5. REFLUX RATIO -- why the MASS ratio IS the MOLAR ratio here
+
+Table 2 gives reflux 92838 kg/h and distillate 8115 kg/h, both MASS. The condenser is TOTAL, so the reflux and the distillate are drawn from one condensed stream and have IDENTICAL composition, hence identical mean MW. L/D in moles = (L\_mass/MW)/(D\_mass/MW) = L\_mass/D\_mass exactly -- no composition-weighted conversion is needed, and none is done:
+
+R = 92838 / 8115 = 11.440296 (11.4402957...)
+
+A NOTE ON A NUMBER IN CIRCULATION: 11.4441 has been quoted for this ratio. It is not what the division gives. 8115 x 11.4441 = 92859.9 kg/h, 22 kg/h above the Table-2 reflux. This case uses 11.440296.
+
+6. BOTTOMS -- an OUTPUT, and it does not land on 18119 kg/h
+
+B = F - D is the engine's mole balance: 452.710957 - 142.023556 = 310.687401 kmol/h. Priced at the PREDICTED bottoms composition that comes out at 18108.0 kg/h, 0.06 \% under the Table-2 18119 kg/h. It cannot land on it exactly: F's molar total is fixed by the feed mass and the feed's measured composition, D's by the distillate mass and the distillate's measured composition, and the paper's three compositions do not close per component (record Section 5.4 -- the wt \% columns sum to 100.1, 100.0 and 100.3). The mass residue is the printing, not the column. 18119 kg/h is therefore transcribed above and used by nothing.
+
+7. REFLUX TEMPERATURE 18.5 C -- DECLARED (`refluxTemperature`)
+
+18.5 C is about 26 K below the bubble point of the overhead at 658.6 kPa (the run prints the figure). The plant's condenser therefore SUBCOOLS its reflux, and the case declares it: `refluxTemperature 18.5 degC;`.
+
+What the engine does with it, in one line: the cold reflux is heated to saturation on the top tray by condensing vapour there, so the liquid that runs down the rectifying section is the pumped reflux times (1 + phi), phi = sensible heat of the reflux / latent heat of the overhead. On the full MESH (10) the subcooling sits INSIDE stage 1's energy row, no phi loop: the run prints L\_1/(R D) = 1.222<!--golden: kpi splitter refluxInternalToExternal-$\to$, i.e. the internal reflux is that much larger than the external 11.44 the flow meters give; the overhead is 26.40<!--golden: kpi splitter refluxSubcooling\_K-$\to$ K below its bubble point. `refluxRatio` stays the EXTERNAL ratio of Table 2. The distillate leaves the same drum, so it is published at 18.5 C too.
+
+Until 2026-11-09 this number was transcribed and NOT USED (the column had no such keyword), and the case ran a column with 18 \% less internal traffic than the plant's. That was the larger part of the boiler-duty gap in (8).
+
+8. BOILER DUTY 10.240 MW -- compared, and NOT claimed as an anchor
+
+The full MESH (10) solves one energy balance per stage, so the run reports ONE reboiler duty, and the reboiler's own envelope on the solved traffic agrees with it (the run prints both, to 1e-9 kW):
+
+Q\_reboiler\_kW 9.76 MW<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ against the Table-2 10.240 MW: -4.7 \%
+
+The condenser duty of 10.15 MW<!--golden: kpi splitter Q\_condenser\_kW $\ast$-1e-3-$\to$ is split by the run into the latent heat of the overhead, 8.33 MW<!--golden: kpi splitter Q\_condenserCondensing\_kW $\ast$-1e-3-$\to$, and the sensible heat of taking the reflux down to 18.5 C, 1.82 MW<!--golden: kpi splitter Q\_condenserSubcooling\_kW $\ast$-1e-3-$\to$. (On Wang-Henke, until 2026-12, the same column gave a BRACKET -- one duty from the overall balance and a higher one from the reboiler's envelope on constant-molar-overflow traffic -- because that path solves no stage energy balance. The full MESH replaces the bracket by one number; the price is that it is a prediction that can miss, and it misses.)
+
+The duty is a COMPARISON, not an anchor, and the budget of the gap is this, each line MEASURED or stated as unknown: the feed state is an assumption (A1: Table 2 prints no feed temperature). Declaring the feed a saturated liquid at the column pressure instead (q = 1, the variant S3 ran) gives 10019 kW, so the feed state alone is worth 257 kW of the 478; that variant is NOT adopted here, it is the measured size of the assumption. the remaining 221 kW to 10240 kW lies inside what the paper leaves unknown: the origin of its duty figure (a steam-meter reading or a reconciled / simulated number is not stated), and A2 (one column pressure; a 74-tray valve column puts the reboiler above the top pressure, which raises the reboiler enthalpy). the 119.1 \% efficiency is a TWO-KEY average (p. 4580, defined on the pseudo-binary key fraction) that this model applies to every component: an extrapolation, stated in (11). Nothing was adjusted to bring the number closer.
+
+9. THERMO -- mirroring the paper, not substituting for it
+
+The paper states its own model: liquid activity by UNIFAC, vapour pressure by Antoine, vapour fugacity by the original Soave-Redlich-Kwong. All three are public in this tree, so constant/thermoPhysPropDict declares exactly that and no comparison here hides a model swap. All nine components carry a UNIFAC group decomposition in data/standards/components/, and the only main-group pair the mixture needs (CH2 <$\to$ C=C, for the three butenes) is in data/standards/parameters/UNIFAC/interactions.dat. There is no approximations\{\} block and none is needed: every component is priced by the model that is declared.
+
+TWO CAVEATS THE RUN ANNOUNCES FOR ITSELF, repeated here so they are read before the numbers and not after: seven of the nine component records carry `reviewStatus interim` (imported from CoolProp 7.2.0, not yet checked against primaries). The thermodynamics under this anchor is not itself anchored. propane's Antoine fit is declared valid to 320.7 K and the stripping section runs to about 329 K, so its Psat is EXTRAPOLATED there. Propane is 1.5 wt \% of the feed and leaves overhead; the extrapolation is announced by the engine on every run and is not corrected here.
+
+10. METHOD -- the full MESH (C603), and it is not a preference
+
+`model fullMESH;` solves, per stage, the material and energy balances and the equilibrium together, with the Murphree efficiency inside the vapour rows (y\_j = y\_\{j+1\} + E (K\_j x\_j - y\_\{j+1\})). What it adds over the Wang-Henke path this case ran on until 2026-12: ONE reboiler duty, from the stage energy balances, not a bracket (8); the subcooled reflux inside stage 1's energy row (7), and the condenser duty split by the run into condensing and subcooling (8); traffic that is solved, not constant molar overflow. Its Newton starts from the constant-molar-overflow solution at the internal reflux (announced by the run) and converges in 5 full-MESH iterations after the 31 of that start, with the Jacobian of the Murphree map by the chain rule (announced). Measured on one thread (the browser has no threads): 6.5 s, about half the time of the Wang-Henke run of the same column, which is why the case ships on the full MESH and the home page can run it in the browser. (Earlier, `model simultaneous` did not converge this 75-stage column from the default start, E = 1 included, measured 2026-11-29; the seed is what changed.) The companion column15 stays on Wang-Henke, with the efficiency folded into an effective K; it is the E = 1 control of (15) and the representative of that path.
+
+11. E\_MV = 1.191 IS A MEASURED INPUT, AND IT IS ABOVE 1
+
+The paper back-calculates a Murphree TRAY efficiency of 119.1 \% (74 real trays behaving as 88 ideal ones; overall column efficiency 118.9 \%). Above 100 \% is not an error: E\_MV compares the vapour leaving a tray with equilibrium against that tray's OUTLET liquid, and on a 2.9 m cross-flow tray the liquid enters rich and leaves lean, so the vapour has met liquid richer than the outlet. Nothing anywhere exceeds equilibrium. The engine ADMITS the value and announces it, and states what it does not check (the plug-flow ceiling, which needs the point efficiency and mV/L -- neither is declared).
+
+It is an INPUT. Predicting it needs a tray efficiency computed for a MULTICOMPONENT column with feeds and products. Choupo computes a tray efficiency (AIChE, Chan \& Fair, Syeda-Afacan-Chuang: `efficiency \{\}`, C329) only for a BINARY column at TOTAL REFLUX, and its one rate-based (non-equilibrium) model, `model rateBased;`, is a binary PACKED bed at total reflux: nothing for trays, feeds or nine components (C329 part 2, slices B2-B4a); the paper spends its own length on that difficulty and its Table 4 shows ten published methods disagreeing across a factor of five. This case reads the measurement; it does not reproduce it.
+
+The companion case column15\_klemola\_ideal\_trays is this column with murphreeEfficiency 1.0 and nothing else changed. The gap between the two is the pedagogical payload: how much of this separation the efficiency carries.
+
+12. HAND ESTIMATE -- what the specs imply, before the engine is trusted
+
+Relative volatility of the keys from the same Antoine constants the case uses, at 325 K (mid-column):
+
+Psat(i-C4) = 7.2334 bar, Psat(n-C4) = 5.1636 bar $\to$ alpha = 1.4008
+
+FENSKE, on the measured key split (moles from the tables above):
+
+S = (d\_iC4/b\_iC4)(b\_nC4/d\_nC4) = (130.544/0.932)(304.898/0.279) = 1.5287e5 N\_min = ln S / ln alpha = 11.937 / 0.33698 = 35.4 ideal stages
+
+UNDERWOOD, on the four real components (q = 1 for this estimate):
+
+theta = 1.2483 R\_min = 7.626 R / R\_min = 11.440296 / 7.626 = 1.500
+
+That last line is the strongest check available on the transcription: the reflux and distillate rates, taken from two separate lines of Table 2 and converted independently, land on exactly 1.5 x R\_min -- the textbook design point. Two mistranscribed numbers do not do that.
+
+GILLILAND then gives X = 0.3066, Y = 0.3761, N = 57.4 ideal stages -- fewer than the 74 trays present, and fewer than the 88 ideal trays the paper's own rigorous fit needs. The disagreement is expected and is not evidence against either: Gilliland is a correlation fitted across many systems and is known to be optimistic at high N/N\_min on close-boiling pairs, and 88 is a fitted rigorous simulation, not a measurement. What the estimate establishes is the ORDER: this separation needs tens of stages, not five and not five hundred, and the declared reflux is comfortably above minimum. If the engine returned a near-perfect split on ten trays, or failed to separate at all on 74, the hand estimate would have caught it.
+
+13. THE ANCHOR -- and what a PASS on it does NOT mean
+
+Compared: i-butane and n-butane, in BOTH products, against the Table-2 measurements. Only the keys. Record Section 5.4 forbids a trace-component anchor before this case was built -- 0.1 wt \% resolution on a 0.2 wt \% number is +/-25 \% before anything physical happens, and the traces do not close at all (propane +23 \%, i-butene -100 \%). The keys close to about 1 \%, which is what a key-component anchor needs. The band on any anchor row belongs to the table's own rounding, not to the solver's tolerance.
+
+This is an ENDPOINT anchor. The paper publishes no measured tray temperature profile and no measured tray composition profile -- its figures are EFFICIENCY profiles from the back-calculation -- so nothing here tests what the column model predicts INSIDE. The internals stay unanchored; the natural second case is a different primary (Vogelpohl's total-reflux profiles), never blended into this one.
+
+What a PASS would mean: that the MESH solve plus a declared efficiency reproduces an industrial column's products from its own specification, on public thermodynamics. What it would NOT mean: that the internals are right (nothing here measures them), nor that Choupo could have PREDICTED the efficiency, nor that the trace components are modelled well.
+
+14. THE ANCHOR TABLE -- observed, and it does NOT all agree
+
+RE-MEASURED 2026-11-08 (C239) on the current engine. The table this section carried before (i-butane 94.033 / n-butane 0.0015 wt \% overhead) was taken BEFORE the C235 real-vapour liquid reference and had gone stale, which is why the table is no longer copied here. `expected` carries the anchor rows (header block "THE KLEMOLA ANCHORS"); this section is the reading.
+
+THE COMPARISON IS DRAWN BY THE RUN, NOT TYPED HERE (C271). `system/postDict` declares the views of this case -- a parity of the measured composition of both products against Choupo's (wt \%, log axes), a table (Table 2 | Choupo | difference | relative: the four key compositions, the product flows and the boiler duty) and the stage profile -- over `constant/reference/ klemola1996\_table2.csv` (Table 2 as the paper prints it). Every Choupo number in them is read from the run and converted by the engine (a mass fraction in wt \%, kg/s in kg/h, kW in MW); they are the first thing the app shows after a run (Plots > Case views) and are written to postProcessing/. The anchor rows in `expected` are the same comparison in mole fractions, with a band.
+
+What the views show, in words (the numbers are theirs): the two anchored keys (i-butane overhead, n-butane in the bottoms) agree with Table 2 at the 1 \% level the source itself supports; the two minor keys do not.
+
+TWO OF THE FOUR KEY ROWS AGREE, AT THE 1 \% LEVEL THE SOURCE ITSELF SUPPORTS; TWO DO NOT, AND THEY MISS IN OPPOSITE SENSES: the rectifying section is too clean (n-butane overhead 0.011 wt \% against 0.2) while the stripping section is not clean enough (i-butane in the bottoms 38 \% high). The first WIDENED when the subcooled reflux was declared (7): the internal reflux rose by 22 \% and the overhead got cleaner still (it was 0.11 wt \% on saturated reflux). The traffic is now the plant's and the overhead is cleaner than the plant's, so the open question sits in the separating power itself -- the relative volatility near the top, or the 119 \% efficiency, which the paper back-calculated with its own model. Neither is a rounding effect at the printing-resolution band. They are recorded, not tuned. What can be said without guessing: The efficiency does not explain the pair. Column15 (E\_MV = 1) gives 0.076 wt \% n-butane overhead and 0.444 wt \% i-butane in the bottoms -- the plant's 0.2 lies ABOVE both arms and its 0.3 BELOW both. The paper's own balance cannot resolve either number. Feed i-butane (7712.8 kg/h) less the printed distillate i-butane (7587.5) leaves 125 kg/h for the bottoms, 0.69 wt \% of 18119 kg/h, against the printed 0.3: the printed bottoms value contradicts the printed feed and distillate, and the model (0.41) lies between them. For n-butane the feed minus the printed bottoms is -15 kg/h for the distillate, so the printed 16 kg/h is inside the table's own 30 kg/h closure error. Two of the four measured numbers are therefore not usable as a target below \textasciitilde{}1 \%. Candidate model gaps acting on exactly these minors: the single column pressure (A2: the stripping section runs colder than the plant), the tray-numbering direction (A0), the single feed-state assumption (A1, 8), seven interim component records.
+
+THE OTHER FIVE COMPONENTS ARE NOT ANCHOR ROWS and are listed only so nobody reads their absence as concealment: propane 4.84 vs 5.3 wt \% overhead and 0.00 vs 0.3 in the bottoms; trans-2-butene 0.001 vs 0.6 overhead; 1-butene / i-butene 0.63 / 0.63 against the printed 0.4 / 0.0. Record section 5.4 already showed these do not close in the SOURCE -- propane +23 \%, i-butene -100 \%, trans-2-butene +155 \% between the feed and the two products as printed -- so a number computed here has nothing to be compared against. Anchoring on them would be measuring the printing.
+
+15. THE TWO ARMS, side by side
+
+column14 (E\_MV = 1.191) against column15 (E\_MV = 1.0), everything else identical but the solution method (10) (column14 on the full MESH, re-run 2026-12-08; column15 on Wang-Henke, run 2026-11-09; subcooled reflux declared in both):
+
+quantity E\_MV 1.191 E\_MV 1.0 measured
+
+distillate i-butane, wt \% 93.898 93.831 93.5 distillate n-butane, wt \% 0.0115 0.0755 0.2 bottoms i-butane, wt \% 0.414 0.444 0.3 bottoms n-butane, wt \% 97.977 97.949 98.1 reboiler temperature, K 335.085 335.081 -- reboiler duty, MW 9.762<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 9.756<!--golden: @steady/distillation/column15\_klemola\_ideal\_trays kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 10.24 Newton / outer iterations 5 (+31 CMO) 711 outer --
+
+WHAT THE EFFICIENCY BUYS, read off that table: the major components move by less than 0.1 wt \% and the MINOR key overhead by a factor of 7 (n-butane, 0.076 $\to$ 0.011 wt \%, a factor of 7 across the two paths); i-butane in the bottoms moves by 7 \%. With the plant's internal reflux BOTH arms are cleaner overhead than the plant (0.2 wt \%). On saturated reflux the two arms bracketed that number, and the case read the bracket as support for the measured efficiency; that reading rested on a column with 18 \% too little traffic and is withdrawn. What stands: the efficiency acts on the impurity, not on the major split.
+
+That shape is worth more than a single number. At 74 trays and R = 11.4 this column is far past the point where separating power limits the major components; extra power goes almost entirely into the impurity that is left, which is exactly where a plant's money is. A student who expects a 19 \% efficiency bonus to show up as a 19 \% anything will not find it, and finding out why is the lesson.
+
+\end{tutnarrative}
+\tutreadme{A sibling of column14\_klemola\_c4\_splitter, which stays the measured specification, untouched. The separation block is column14's, line for line (75 stages, feed stage 37, 658.6 kPa, distillate rate, reflux ratio 11.440296, subcooled reflux at 18.5 degC, Murphree efficiency 1.191 on the full MESH). One change is declared: a hydraulics block in design mode on the unit, and sizing and costing blocks in system/postDict, so the run answers the question column14 does not ask: what tower would pass this traffic, and what would it cost.}
+\tutreadme{From the plant (Klemola \& Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579, Table 1): the tray spacing 0.600 m, the outlet weir height 51 mm, the downcomer area 0.86 m2 over a tower area of 6.61 m2 (downcomerAreaFraction 0.86/6.61). The plant's geometry and efficiencies are in constant/reference/klemola1996\_geometry\_efficiency.csv, with the table or page each value is read from.}
+\tutreadme{1. A sieve tray stands in for the built valve tray. The plant has two-pass Ballast V-1 valve trays (39 mm valves, 772 per tray); the hydraulics pass models sieve trays. Hole diameter, hole-area fraction, orifice coefficient and weep constant are the sieve set of column09\_tray\_hydraulics, not the plant's. 2. One pass stands in for the built two. The plant has side and centre downcomers (0.86 m2 each); the pass sizes one downcomer of 13.0 \% of the tower area, with the weir-length fraction 0.78 of the chord that cuts that segment. 3. The design flood fraction (0.80) is the case's choice, not the plant's. The diameter the run reports is the one that holds the worst tray at 80 \% of flooding; it is not a prediction of the built 2.9 m, and the plant's flood approach is not published.}
+\tutreadme{The condenser, reboiler and drum sides (U, LMTD, design pressure) are the case's declarations; the paper prints none.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0863020558333}
+\goldrow{stream}{bottoms}{T}{335.085238048}
+\goldrow{stream}{distillate}{F}{0.0394509877778}
+\goldrow{stream}{distillate}{T}{291.65}
+\goldrow{stream}{feed}{F}{0.125753043611}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{kpi}{splitter}{B}{0.0863020558333}
+\goldrow{kpi}{splitter}{D}{0.0394509877778}
+\goldrow{kpi}{splitter}{Q\_condensate\_m3\_s}{0.0541608027288}
+\goldrow{kpi}{splitter}{Q\_condenserCondensing\_kW}{-8332.02398618}
+\goldrow{kpi}{splitter}{Q\_condenserSubcooling\_kW}{-1820.94403183}
+\goldrow{kpi}{splitter}{Q\_condenser\_kW}{-10152.968018}
+\goldrow{kpi}{splitter}{Q\_reboiler\_kW}{9762.21885039}
+\goldrow{kpi}{splitter}{Q\_reboiler\_ownEnvelope\_kW}{9762.21885039}
+\goldmore{105}
+\end{tutgolden}
+
+\clearpage
 \tutentry{column15\_klemola\_ideal\_trays}{tutorials/steady/distillation/column15\_klemola\_ideal\_trays}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
