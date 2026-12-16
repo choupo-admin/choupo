@@ -289,6 +289,7 @@ export function propsTheoryLink(group: string): string | null {
 // SEE / TEST / FIT) so F1 always lands somewhere useful.
 const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   // THEORY-FIRST (F1 = the thermophysics + the numerical method of what runs):
+  packingCorrelation: { pdf: "theoryGuide.pdf", dest: "sec:packing-correlation-op" },  // the packing laws at a point list, AAD, H_OG/HETP (C733 R1+R9)
   speciate:          { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // mass action + charge balance + Newton in log-molality; its `titrant {}` form (C629) is sec:dose-to-ph of the same chapter
   scalingScan:       { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // + the speciation->SI scaling link
   exchange:          { pdf: "theoryGuide.pdf", dest: "ch:ion-exchange" },  // Gaines-Thomas mass action
