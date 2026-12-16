@@ -47486,6 +47486,29 @@ comes 11\,\% late at 12~m/h and 82\,\% late at 73~m/h; its dry drop is 37\,\% hi
 the flood 29\,\% low.  Neither model is held by these data to better than tens of percent; the Super-Ring
 constants of Table~2a are in-sample by the paper's own fit, the Mellapak geometry is the record's.
 
+\emph{A second, independent anchor: the manufacturer's own curves (C715 S4i).}  RASCHIG Product Bulletin~250
+(v20250106), p.~7, prints measured $\Delta P/H$ against $F_V$ in air and water at $u_L=0,10,20,30,40$~m$^3$/m$^2$h
+for metal Super-Ring \#0.3 and \#0.5 (0.288~m column, 1.0~m of packing).  The charts are vector drawings: the curves
+were read from the polylines of the PDF, calibrated on the printed log gridlines and sampled at 17 values of $F_V$
+from 0.4 to 3.2 (log--log interpolation; resolution of the drawing, about 0.3\,\%) up to 1500~Pa/m
+(\code{constant/raschig\_bulletin250\_dp.dat} of \code{tutorials/props/transport/packingHydraulics02\_raschig\_superring},
+128 points).  The bulletin prints no temperature: the gate takes air and water at 20~$^\circ$C, 1.01325~bar, with the
+properties through the liquid-property door (an assumption of the gate, not of the sheet).  Billet--Schultes, with
+Billet's 1999 constants and $d_S=0.288$~m, deviates from them by: dry $\Delta P/H$ $+10.8$\,\% (\#0.3, 14 points) and
+$+7.4$\,\% (\#0.5, 16); irrigated $\Delta P/H$ AAD 10.2\,\% (mean $-3.1$\,\%, 46 points) and 10.0\,\% (mean $-1.9$\,\%, 52).
+The mean hides the shape: the model is 10--25\,\% high at $F_V<0.8$ and falls below the sheet from about
+$F_V=1.2$ (to $-30$\,\% to $-40$\,\% at the top of the loaded curves, where the sheet's drop is climbing steeply).  This
+is far closer than Wang's data give for the same packing (dry $+37$\,\%, irrigated $-29$\,\%, above): the two
+measurements of Super-Ring \#0.3 disagree with each other by about the margin by which the model disagrees with
+either, so the model is held to the order of 10 to 30\,\% by the better of the two and no better than that.  Neither
+anchor says which is right (different columns, 0.288 against 0.428~m, a different temperature convention).
+\emph{No packing factor is printed in the bulletin} (its nomenclature lists $F$ as a symbol only), and Perry's Table~14-13
+leaves $F_P$ blank for metal Super-Ring \#0.3, \#0.5 and \#0.7: the GPDC has no Super-Ring row and none is invented;
+a factor back-calculated from these curves would be a fit of the very data it was then checked against, so none is
+stored in the records.  Record geometry against the bulletin's Table~1: \#0.3 315~m$^2$/m$^3$ and 96\,\% agree with
+Billet's Table~2a; \#0.5 250~m$^2$/m$^3$ agrees and the void is 97\,\% in the bulletin, 0.975 in Billet's table (and 98\,\%
+in Perry); Perry's \#0.7 area is 175 where the bulletin prints 180 (no \#0.7 record is held).
+
 Not comparable, and why: Delft on Mellapak 250Y (no element height $h_{pe}$ in the sources of the record);
 Billet--Schultes on Mellapak 250Y (Table~2b leaves $C_L$, $C_V$ blank) and on Super-Ring \#0.7 (no row in
 Table~2a); Table~C.1 has no Super-Ring \#0.5 block, though Table~2a has its constants; the loading point (the thesis

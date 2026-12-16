@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2102,
+  "cases": 2103,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 49
@@ -26929,6 +26929,20 @@
    "roles": [],
    "hasGolden": false
   },
+  "tutorials/props/transport/packingHydraulics02_raschig_superring": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
    "ops": [
@@ -36075,6 +36089,7 @@
     "tutorials/props/transport/packingAnchor02_wang2015",
     "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -40158,6 +40173,7 @@
     "tutorials/props/transport/packingAnchor02_wang2015",
     "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
@@ -41945,6 +41961,7 @@
     "tutorials/props/transport/packingAnchor02_wang2015",
     "tutorials/props/transport/packingAnchor03_wang2015_gas",
     "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring",
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",

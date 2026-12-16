@@ -1,0 +1,26 @@
+/*  packingHydraulics02_raschig_superring -- the properties behind the manufacturer's-curve comparison
+    of bin/curate/check_packing_hydraulics.py (Billet-Schultes dry and irrigated dP of Raschig Super-Ring
+    #0.3 and #0.5 against the pressure-drop charts of RASCHIG Product Bulletin 250, p. 7;
+    constant/raschig_bulletin250_dp.dat, digitised from the vector charts, method in its header).
+    The bulletin prints no temperature: water and air at 20 C, 1.01325 bar, the liquid density,
+    viscosity and surface tension through the liquid-property door and the viscosity of air
+    (N2 0.79, O2 0.21, Chung); the air density is the ideal-gas one, computed in the gate.
+    Nothing flashes.  Not sealed.  */
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water N2 O2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid { activityModel { model ideal; } }
+    vapour { fugacityModel idealGas; }
+}
+
+transport
+{
+    vapour { viscosity { model Chung; } }
+    interface { surfaceTension { } }
+    liquid { viscosity { } }
+}
