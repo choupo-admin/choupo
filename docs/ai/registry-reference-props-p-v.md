@@ -284,6 +284,8 @@ analyticalTotals o
 totals o
 pH ?
 temperature n [K] >0
+activitySet s
+activitySetReason s
 activityModel s
 atmosphere o
 equilibrate o
@@ -319,6 +321,8 @@ pH* n
 temperature n [K] >0
 totalsBasis s {analytical|stoichiometric}
 atmosphere o
+activitySet s
+activitySetReason s
 activityModel s
 equilibrate o
 equilibrate.minerals* a<s>

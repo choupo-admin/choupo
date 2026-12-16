@@ -1,0 +1,8 @@
+// SYNTHETIC fixture of test/pitzer_set_check.cpp (low-T L1a): numbers invented to be
+// round, not data.  25 C values only (no temperature slots).
+recordType electrolytePairParameters;
+schemaVersion 1;
+model pitzer;
+convention synthA;
+pair { cation K; anion Cl; }
+parameters { beta0 0.04835; beta1 0.2122; beta2 0.0; Cphi -0.00084; alpha1 2.0; alpha2 12.0; }

@@ -2249,7 +2249,7 @@ def main():
         vp_grades = ", ".join(f"{VP_GRADE_COUNT.get(g, 0)} {g}" for g in VP_GRADES[:3])
         span_held = check_span_announcement(tmp, fails)
         import electrolyte_span_arms   # arms (m)-(o): electrolyte pairs, EL-01/EL-02
-        el_rec, el_routes, el_grade = electrolyte_span_arms.run_arms(tmp, fails)
+        el_rec, el_routes, el_grade, _el_cold = electrolyte_span_arms.run_arms(tmp, fails)
         import molecular_span_arms     # arms (p)-(r): PO-01 / PO-02 / PO-03
         mol_arms = molecular_span_arms.run_arms(tmp, fails)
         ll_held = check_ll_arm(tmp, fails)

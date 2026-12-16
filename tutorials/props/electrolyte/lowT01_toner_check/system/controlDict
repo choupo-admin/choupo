@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  lowT01_toner_check / system/controlDict
+
+  WHAT THIS CASE IS: the Pitzer set Toner2017 (closed low-T set of Toner &
+  Catling 2017b) on the paper's Table 1 solution (Na, K, Ca, Mg 1 mol/kg;
+  Cl, SO4 2 mol/kg) at 298.15, 273.15, 248.15 and 223.15 K.  Anchored to the
+  page at 298.15 K; below it the engine is held to PHREEQC run on the set's
+  records and the page is a named comparison (system/propsDict header).
+
+  Narrative: system/propsDict header.  Run log: log.choupoProps.
+\*---------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "Toner2017 low-T Pitzer set on Toner & Catling 2017b Table 1: page at 298.15 K, PHREEQC on the records at 273/248/223 K";
+
+verbosity     3;

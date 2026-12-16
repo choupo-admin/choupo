@@ -155,7 +155,8 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
     // builtin; an unknown name is refused with the available list).
     const std::string activityModel = propertyOps::resolveAqueousActivity(dict, authoredV2());
     electrolyte::SpeciationSolver solver(activityModel,
-                                         propertyOps::resolveAqueousSet(dict, authoredV2()));
+                                         propertyOps::resolveAqueousSet(dict, authoredV2()),
+                                         propertyOps::resolveAqueousSetReason(dict, authoredV2()));
 
     // Optional per-ion gamma columns (the MECHANISM plot): `diagSpecies ( Ca SO4
     // ... );` emits one gamma_<ion> CSV column per named species, taken from the

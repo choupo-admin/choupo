@@ -283,6 +283,7 @@ BASIS = {
     "invTminusT0": (lambda T, T0: 1.0 / (T - T0), True),
     "invT0minusT": (lambda T, T0: 1.0 / (T0 - T), True),
     "lnTminusT0": (lambda T, T0: math.log(T - T0), True),
+    "invT2": (lambda T, T0: 1.0 / (T * T), False),   # low-T L1a: eq-32 sixth term
 }
 
 

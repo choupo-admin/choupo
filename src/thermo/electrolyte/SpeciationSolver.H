@@ -157,6 +157,7 @@ namespace Choupo {
 namespace electrolyte {
 
 class AqueousActivity;   // the per-ion aqueous gamma model (default: Davies)
+class PitzerSet;       // low-T L1a: a Pitzer parameter set (PitzerSet.H)
 
 // ---- catalogue rows ---------------------------------------------------------
 
@@ -189,6 +190,17 @@ struct KTcorrection
     //  as a solvent (ln gamma^inf(T) from the set's own taus).  Empty: none.
     std::function<double(double)> extraLog10;
 };
+
+//  THE EQ-32 LOADER, ONE FUNCTION (low-T D6, slice L1b).  Toner & Catling
+//  2017 eq 32 as printed, ln K = a0 + a1 (1/T - 1/Tr) + a2 ln(T/Tr)
+//  + a3 (T - Tr) + a4 (T^2 - Tr^2) + a5 (1/T^2 - 1/Tr^2), Tr = 298.15 K,
+//  becomes the engine's analytic log10 K (A1 + A2 T + A3/T + A4 log10 T
+//  + A5/T^2 + A6 T^2) EXACTLY: logK25 = a0/ln10, A2 = a3/ln10, A3 = a1/ln10,
+//  A4 = a2 (NOT divided: a2 ln T = a2 ln10 log10 T), A5 = a5/ln10,
+//  A6 = a4/ln10, and A1 the constant that makes the analytic curve equal
+//  logK25 at Tr (the anchored form logK25 + ana(T) - ana(Tr) does not read
+//  it; ColdChem.dat prints it).  Defined beside setAnalyticK.
+void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& logK25);
 
 struct SpeciationReaction
 {
@@ -251,6 +263,9 @@ struct MineralEntry
     //  on that solid's entry records whose constant is in use.
     std::string sameSolidAs;
     std::string constantOf;
+    //  low-T D3: an IDENTITY-ONLY phase (no `equilibrium` in its record), a
+    //  mineral only under a Pitzer set whose solids.dat owns it.
+    bool        identityOnly = false;
 };
 
 //  The resolved TRANSFER STOICHIOMETRY of one mineral (migration S2a, ruled
@@ -433,7 +448,10 @@ struct SpeciationResult
     //  titrant supplies it mole for mole of its own charge at that pH.
     double                        chargeNet      = 0.0;
     bool                          chargeImposed  = false;  // true iff pH solved
-    std::map<std::string, double> SI;       // mineral -> log10(IAP/K)  (available only;
+    //  low-T D4: false under a Pitzer set declaring `reportsPH no;` (its H
+    //  and OH are trace ions with zero terms; no pH row is written).
+    bool                          reportsPH      = true;
+    std::map<std::string, double> SI;      // mineral -> log10(IAP/K)  (available only;
                                             //   POST-equilibration when equilibrate set:
                                             //   0.000 for precipitated phases, free-water
                                             //   value otherwise)
@@ -522,8 +540,13 @@ public:
     //  R-A7 a set with another model's word; R-A2 a hybrid record; R-A3 a
     //  record without the set's `convention` (and the tree loader refuses an
     //  Austgen1989-x record).  Empty set: today's path, byte-identical.
+    //  Low-T L1a: with `activityModel pitzerHMW` the set is a PITZER set
+    //  (PitzerSet.H): the model is built on it, `setReason` is required, the
+    //  selection is written once per process (R-P3), and the network stays
+    //  the tree's (the set's own network is slice L1b).
     explicit SpeciationSolver(const std::string& activityModel = "davies",
-                              const std::string& set = "");
+                              const std::string& set = "",
+                              const std::string& setReason = "");
     const std::string& set() const { return set_; }
     //  The COMPONENT names a set declares as its symmetric solvents (set.dat
     //  `solvents`, e.g. water monoethanolamine): read by the builder for the
@@ -662,8 +685,21 @@ private:
         std::string solid, phase, pair;
         double logK = 0.0, logKcatalogue = 0.0;
         std::vector<std::string> masters;
+        //  low-T D3: a Pitzer set's own solid (pair empty): the set, the
+        //  set's name for it when it differs (starkeyite for leonhardite),
+        //  and whether the catalogue had a constant at all (an identity-only
+        //  hydrate has none).
+        std::string set, alias;
+        bool        catalogueHad = true;
     };
     std::vector<SetConstant>        setConstants_;
+    //  low-T D4/D3 under a closed Pitzer set: the network's complexes the set
+    //  does not admit, and the catalogue solids within the set's ions that it
+    //  does not own (each said once in the run header); the count of the
+    //  other catalogue solids, which carry an ion foreign to the set.
+    std::vector<std::string>        setDroppedComplexes_;
+    std::vector<std::string>        setExcludedSolids_;
+    std::size_t                     setExcludedForeign_ = 0;
     bool                            restricted_ = false;   // D-R1 declared scope
     std::string                     restrictionReason_;    // the declared why
     mutable std::map<std::string, double> masterCharge_;  // ions.dat cache (lazy)
@@ -673,6 +709,7 @@ private:
     std::string                     activityName_;  // its registered name (announce)
     std::string                     set_;           // C715 E4-0d: set-owned network ("" = tree)
     std::map<std::string, std::function<double(double)>> solventDensity_;   // as forwarded
+    std::shared_ptr<const PitzerSet> pitzerSet_;    // low-T L1a: a Pitzer set (null = tree)
 };
 
 } // namespace electrolyte

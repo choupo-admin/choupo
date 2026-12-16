@@ -11,12 +11,14 @@
     validated 25 C surface is never moved (the doctrine of the linear slopes
     and of the Silvester-Pitzer 1977 form, which are two special cases).
 
-    The eight basis words are the whole vocabulary (an unknown word refuses
+    The nine basis words are the whole vocabulary (an unknown word refuses
     with the list):
 
         T      T              T2   T^2             T3   T^3
         invT   1/T            lnT  ln T
         invTminusT0  1/(T-T0)    invT0minusT  1/(T0-T)    lnTminusT0  ln(T-T0)
+        invT2  1/T^2  (low-T design D6, slice L1a: the sixth term of the
+               PHREEQC / Toner eq-32 Pitzer row, a5 (1/T^2 - 1/Tr^2))
         (the last three carry a pole temperature T0 [K] in the record)
 
     The conversion of each printed form (Silvester-Pitzer, Holmes-Mesmer,
@@ -47,15 +49,15 @@ namespace electrolyte
 
 enum class SeriesBasis
 {
-    T, T2, T3, invT, lnT, invTminusT0, invT0minusT, lnTminusT0
+    T, T2, T3, invT, lnT, invTminusT0, invT0minusT, lnTminusT0, invT2
 };
 
-constexpr int kSeriesBasisCount = 8;
+constexpr int kSeriesBasisCount = 9;
 
 inline const char* seriesBasisWord(SeriesBasis b)
 {
     static const char* w[kSeriesBasisCount] =
-        {"T", "T2", "T3", "invT", "lnT", "invTminusT0", "invT0minusT", "lnTminusT0"};
+        {"T", "T2", "T3", "invT", "lnT", "invTminusT0", "invT0minusT", "lnTminusT0", "invT2"};
     return w[static_cast<int>(b)];
 }
 
@@ -71,7 +73,7 @@ inline SeriesBasis seriesBasisFromWord(const std::string& word, const std::strin
         if (word == seriesBasisWord(static_cast<SeriesBasis>(i)))
             return static_cast<SeriesBasis>(i);
     throw std::runtime_error(who + ": unknown temperature basis '" + word
-        + "' (legal: T | T2 | T3 | invT | lnT | invTminusT0 | invT0minusT | lnTminusT0)");
+        + "' (legal: T | T2 | T3 | invT | lnT | invTminusT0 | invT0minusT | lnTminusT0 | invT2)");
 }
 
 inline double seriesPhi(SeriesBasis b, double T, double T0)
@@ -86,6 +88,7 @@ inline double seriesPhi(SeriesBasis b, double T, double T0)
         case SeriesBasis::invTminusT0: return 1.0 / (T - T0);
         case SeriesBasis::invT0minusT: return 1.0 / (T0 - T);
         case SeriesBasis::lnTminusT0:  return std::log(T - T0);
+        case SeriesBasis::invT2:       return 1.0 / (T * T);
     }
     return 0.0;
 }
@@ -102,6 +105,7 @@ inline double seriesDPhi(SeriesBasis b, double T, double T0)
         case SeriesBasis::invTminusT0: return -1.0 / ((T - T0) * (T - T0));
         case SeriesBasis::invT0minusT: return 1.0 / ((T0 - T) * (T0 - T));
         case SeriesBasis::lnTminusT0:  return 1.0 / (T - T0);
+        case SeriesBasis::invT2:       return -2.0 / (T * T * T);
     }
     return 0.0;
 }
@@ -118,6 +122,7 @@ inline double seriesD2Phi(SeriesBasis b, double T, double T0)
         case SeriesBasis::invTminusT0: return 2.0 / ((T - T0) * (T - T0) * (T - T0));
         case SeriesBasis::invT0minusT: return 2.0 / ((T0 - T) * (T0 - T) * (T0 - T));
         case SeriesBasis::lnTminusT0:  return -1.0 / ((T - T0) * (T - T0));
+        case SeriesBasis::invT2:       return 6.0 / (T * T * T * T);
     }
     return 0.0;
 }
@@ -134,7 +139,7 @@ struct TemperatureSeries
         double      T0;         // pole [K] (pole words only)
         double      phiRef;     // phi(298.15)
     };
-    std::vector<Term> terms;    // <= 8, one per basis word
+    std::vector<Term> terms;    // <= 9, one per basis word
 
     bool empty() const { return terms.empty(); }
 

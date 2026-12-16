@@ -19,9 +19,16 @@
   liquid/solid heat-capacity term, the sub-freezing Psat extrapolation) all
   fire on a real run.  The dilute-limit KPI closes the K_f loop: the derived
   cryoscopic constant against the slope this same phase produces.
-  ANCHOR HONESTY: the validation dataset carries ONE measured point with an
-  INTERIM citation (see its header) -- a thin anchor, said plainly, and the
-  enrichment path (a primary FPD table read) is on the curation ledger.
+  ANCHOR: Hall, Sterner & Bodnar (1988) eq. (2), the authors' regression of
+  their measured NaCl-H2O ice liquidus (+-0.030 K), evaluated at 0.5, 1, 1.5
+  and 2 mol/kg (constant/experiments/fpd_nacl_hall1988.dat).  The engine
+  (Pitzer surface, A_phi continued below 0 C on Archer & Wang 1990, ice law of
+  Murphy & Koop 2005 with its heat-capacity term) agrees to 0.62 % AAD
+  there; with A_phi frozen at 0 C and the ice without Delta Cp (before the
+  low-T slices) the same four points were 1.9 % low (depression 6.835 K at 2
+  mol/kg against Hall's 6.984 K).  The earlier 0.046 % against "3.37 K at 1
+  mol/kg" compared the engine with a Bodnar (1993) regression value, 0.06 K
+  below Hall, and the engine's two errors happened to cancel there.
 \*---------------------------------------------------------------------------*/
 operations
 (
@@ -30,7 +37,7 @@ operations
         type      freezingPoint;
         cation    Na;   anion Cl;
         molality  { from 0.1; to 2.0; n 20; }
-        validation { dataset "constant/experiments/fpd_nacl_interim.dat"; series nacl; }
+        validation { dataset "constant/experiments/fpd_nacl_hall1988.dat"; series nacl; }
         output    { file fpd_nacl.csv; }
     }
 );

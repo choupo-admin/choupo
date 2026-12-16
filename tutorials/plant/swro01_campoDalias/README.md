@@ -23,13 +23,13 @@ iteration from the seeds in `0/`, about seven seconds); `expected` is the author
 
 | quantity | run | the document |
 |---|---|---|
-| product | 98 665.1 m3/day | 98 664 |
-| first-pass recovery, the document's bookkeeping (permeate at 1000 over feed at 1025 kg/m3) | 47.199 % (46.048 % by mass) | 47.2 % |
-| second-pass recovery | 86.61 % (stage a 69.33 %, stage b 56.22 %) | 84-90 % |
-| intake | 9448 m3/h at 1026.51 kg/m3; 42.29 % of it becomes product (mass) | -- |
-| product boron | 0.454 mg/L | < 0.5 |
+| product | 98 705 m3/day (product mass 1139.62 kg/s at 997.5 kg/m3) | 98 664 |
+| first-pass recovery, the document's bookkeeping (permeate at 1000 over feed at 1025 kg/m3) | 47.189 % (46.038 % by mass) | 47.2 % |
+| second-pass recovery | 86.66 % (stage a 69.39 %, stage b 56.43 %; 1 - (1 - a)(1 - b)) | 84-90 % |
+| intake | 9448 m3/h at 1026.51 kg/m3; 42.30 % of it becomes product (mass) | -- |
+| product boron | 0.455 mg/L | < 0.5 |
 | product dissolved solids (every solute component) | 4.9 mg/L | < 400 |
-| pump shaft work | 10 947 kW = 2.663 kWh per m3 of product | not stated |
+| pump shaft work | 10 940 kW<!--golden: boundary global W_shaft_kW--> = 2.660 kWh per m3 of product | not stated |
 
 The knobs that give it, solved together: first pass 56.5565 bar (HP pump,
 booster, exchanger target), second pass 10.7737 bar, split 0.477297 to the HP
@@ -66,7 +66,7 @@ kg of permeate; ASSUMED strength).
 | RO2b | 10.441 | 0.946 | 9.195 | 0.973 | 0.956 |
 
 Boron: 5.30 mg/L in the intake, 6.41 at the first-pass inlet (the recycle
-returns it), 3.36 in the first-pass permeate, 0.454 in the product.  The
+returns it), 3.36 in the first-pass permeate, 0.455 in the product.  The
 sheet's 91 % (pH 8) and 95 % (pH 10) are manufacturer's test figures; the
 case does not use them, and with 50 % for the acid the product passes the
 0.5 mg/L target with a margin of 9 %.  The apparent pKa at seawater strength,
@@ -77,28 +77,28 @@ never tuned.  Chloride's observed rejection is 0.99672 in the first pass.
 
 | mineral | first element, bulk | last element, bulk | last element, WALL |
 |---|---|---|---|
-| calcite | +0.803 | +1.039 | **+1.050** |
-| aragonite | +0.659 | +0.895 | **+0.906** |
-| gypsum | -0.592 | -0.365 | -0.346 |
-| anhydrite | -0.924 | -0.685 | -0.664 |
-| celestite | -0.871 | -0.659 | -0.641 |
+| calcite | +0.802 | +1.038 | **+1.048** |
+| aragonite | +0.658 | +0.894 | **+0.904** |
+| gypsum | -0.595 | -0.368 | -0.349 |
+| anhydrite | -0.925 | -0.687 | -0.667 |
+| celestite | -0.873 | -0.663 | -0.645 |
 | fluorite | -1.264 | -0.987 | -0.975 |
-| brucite | -2.910 | -2.937 | -2.948 |
-| barite (Monnin 1999) | -0.710 | -0.533 | -0.518 |
+| brucite | -2.911 | -2.938 | -2.950 |
+| barite (Monnin 1999) | -0.713 | -0.537 | -0.522 |
 | amorphous silica (Marshall & Chen 1982) | -2.543 | -2.298 | -2.286 |
 
 What to read.  (1) At the last station the wall is more saturated than the
-bulk for every mineral except brucite (wall -2.948, bulk -2.937: left as
+bulk for every mineral except brucite (wall -2.950, bulk -2.938: left as
 measured; the wall is more concentrated in magnesium but its solved pH is
 lower).  (2) Calcium carbonate is the ONLY scale above saturation in the first
-pass (calcite +1.05, aragonite +0.91 at the wall): the plant needs an
+pass (calcite +1.05, aragonite +0.90 at the wall): the plant needs an
 antiscalant or an acid dose for carbonate, and nothing for sulfate, fluoride,
 barium or silica at 46 % recovery.  Gypsum and barite are each ONE row, judged
 on the constant fitted with this case's Pitzer coefficients (gypsum log K
 -4.6006, Appelo 2015; barite -10.005, Monnin 1999), as the run prints; with
 the ion pairs of the ion-pairing database no longer counted beside those
 coefficients (C697) the sulfates sit 0.3 to 0.4 nearer saturation than this
-table said before (gypsum -0.737 -> -0.346 at the last wall).  (3) The table's first element already sits at 8 % recovery, so it
+table said before (gypsum -0.737 -> -0.349 at the last wall).  (3) The table's first element already sits at 8 % recovery, so it
 is the module's feed as the plant solves it.  At the INTAKE's own totals the pH
 solves to 7.804 in this run's stream table.  A separate properties run at the
 intake's totals is not quoted (its earlier values predate C697 and were
@@ -106,8 +106,8 @@ removed); for seawater at pH 8.2 given, calcite reads inside the published
 +0.6 to +0.8 of surface seawater in
 `tutorials/props/electrolyte/pitzer_calcite_brine`.
 (4) THE SECOND PASS IS SUPERSATURATED IN BRUCITE: at pH 10.5 to 10.7 the
-second stage's bulk reads +0.41 at its inlet and +1.14 at its end (+1.23 at
-the wall), and calcite reaches +0.06 at the last wall.  The magnesium that
+second stage's bulk reads +0.42 at its inlet and +1.15 at its end (+1.24 at
+the wall), and calcite reaches +0.07 at the last wall.  The magnesium that
 leaks through the first pass meets the caustic.  The document does not
 mention it; the run shows it.  This is the practical reason a boron-removal
 pass is watched for magnesium hydroxide scaling: the pH that turns boric acid
@@ -117,13 +117,13 @@ stage are the ones inspected.
 
 ## Energy, first and second law
 
-Shaft work: HP pump 8582 kW (efficiency 0.85: Voutchkov 2012, p. 365), booster
-425 kW, second-pass pump 1612 kW, intake 328 kW (0.80 each, ASSUMED).  No motor
+Shaft work: HP pump 8577 kW<!--golden: kpi HPpump W_shaft_kW--> (efficiency 0.85: Voutchkov 2012, p. 365), booster
+424 kW, second-pass pump 1611 kW, intake 328 kW (0.80 each, ASSUMED).  No motor
 losses, no pretreatment or post-treatment loads, no product delivery.
 
-The exchanger is ADIABATIC: it recovers 52.21 bar on 5272 m3/h (7569 kW), and
+The exchanger is ADIABATIC: it recovers 52.21 bar on 5270 m3/h<!--golden: kpi PX Q_HPin_m3h--> (7567 kW<!--golden: kpi PX recoveredPower_kW-->), and
 the 424 kW it dissipates warm both outlets by 0.035 K.  Flows balanced to
-4e-5; leakage 52.7 m3/h; the membrane feed's salinity up 1.8 %.
+6e-6; leakage 52.7 m3/h; the membrane feed's salinity up 1.8 %.
 
 THE MEMBRANES ARE ISOTHERMAL -- a stated hypothesis.  The pressure energy
 dissipated in each module appears as HEAT REMOVED (RO1 6843 kW, RO2a 894 kW,
@@ -132,19 +132,19 @@ warmer (6843 kW on 1315 kg/s of permeate).
 
 | unit | exergy destroyed, kW | | unit | exergy destroyed, kW |
 |---|---|---|---|---|
-| RO1 | 2701 | | Pass2Pump | 323 |
-| HPpump | 1296 | | RO2b | 202 |
-| RO2a | 953 | | Booster | 85 |
-| FeedMix | 518 | | IntakePump | 66 |
+| RO1 | 2698 | | Pass2Pump | 322 |
+| HPpump | 1295 | | RO2b | 202 |
+| RO2a | 952 | | Booster | 85 |
+| FeedMix | 514 | | IntakePump | 66 |
 | PX | 500 | | CausticDoser | 19 |
 
-All 19 units are JUDGED and hold.  PLANT: work in 10 947 kW, destroyed
-6661 kW, minimum work of separation 4241 kW = 1.032 kWh/m3, second-law
-efficiency 0.387.
+All 19 units are JUDGED and hold.  PLANT: work in 10 940 kW, destroyed
+6653 kW, minimum work of separation 4242 kW = 1.032 kWh/m3, second-law
+efficiency 0.388.
 
 Closures of that run: mass 100.000 % (the three module remainders verified by
 their second route); every element 100.0000 %; energy at the boundary
-+0.04 kW of 21 665 kW exchanged; two unit residuals, both named: FeedMix
++0.11 kW of 21 650 kW exchanged; two unit residuals, both named: FeedMix
 -0.19 kW of 231 kW (recycle lag, see `system/solverDict`) and PX +0.15 kW.
 
 ## Four plots to read the plant by

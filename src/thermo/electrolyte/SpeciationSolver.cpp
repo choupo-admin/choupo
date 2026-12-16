@@ -33,6 +33,7 @@ License
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include <array>
+#include <memory>
 #include <set>
 #include "solver/NewtonND.H"
 #include "thermo/RecordResolver.H"
@@ -236,6 +237,29 @@ void setAnalyticK(const std::vector<double>& C, double s, double shiftLog10,
     }
     logK25 = SpeciationSolver::analyticLogK(kt.a, 298.15);
 }
+
+} // namespace
+
+//  THE EQ-32 LOADER (low-T D6; declared and derived in SpeciationSolver.H).
+//  Toner's Q(T) is ln K on the anchored deviation form at Tr = 298.15 K; the
+//  engine's analytic is log10 K on absolute bases.  Term by term, exact:
+//  a1 (1/T - 1/Tr) -> A3 = a1/ln10; a2 ln(T/Tr) = a2 ln10 log10 T - const ->
+//  A4 = a2; a3 (T - Tr) -> A2 = a3/ln10; a4 (T^2 - Tr^2) -> A6 = a4/ln10;
+//  a5 (1/T^2 - 1/Tr^2) -> A5 = a5/ln10; every Tr constant goes into A1.
+void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& logK25)
+{
+    if (a.size() != 6)
+        throw std::runtime_error("toner2017eq32: needs six coefficients a0..a5 as printed");
+    const double l10 = std::log(10.0);
+    const double Tr  = 298.15;
+    kt.hasAnalytic = true;
+    kt.a = { (a[0] - a[1] / Tr - a[2] * std::log(Tr) - a[3] * Tr - a[4] * Tr * Tr
+              - a[5] / (Tr * Tr)) / l10,
+             a[3] / l10, a[1] / l10, a[2], a[5] / l10, a[4] / l10 };
+    logK25 = a[0] / l10;
+}
+
+namespace {
 
 //  "6a: MEAH+ + H2O = MEA + H3O+" -> species -> net nu (products +).
 //  H3O+ is the engine's bare H plus one H2O (design 2.2).
@@ -475,9 +499,30 @@ bool isStandardsFile(const fs::path& f, const std::string& sub)
 } // namespace
 
 SpeciationSolver::SpeciationSolver(const std::string& activityModel,
-                                   const std::string& set)
+                                   const std::string& set,
+                                   const std::string& setReason)
     : set_(set)
 {
+    //  Low-T L1a: a PITZER set is a parameter family of the pitzerHMW model,
+    //  not a registered key and not a set-owned network (C715's eNRTL): load
+    //  it (R-P4, R-P2), select it once (R-P3, `reason` required), and keep the
+    //  tree network (set_ cleared, so the eNRTL legs below never see it).
+    //  A name that is a registered set of ANOTHER model (Austgen1989 is eNRTL's)
+    //  is not a Pitzer set: it falls through to R-A7 below, as before L1a.
+    bool otherModelsSet = false;
+    if (activityModel == "pitzerHMW" && !set.empty())
+    {
+        AqueousActivity::registerBuiltins();
+        for (const auto& k : AqueousActivity::availableTypes())
+            if (k.size() > set.size() + 1
+                && k.compare(k.size() - set.size() - 1, std::string::npos, "/" + set) == 0)
+                otherModelsSet = true;
+    }
+    if (activityModel == "pitzerHMW" && !set.empty() && !otherModelsSet)
+    {
+        pitzerSet_ = PitzerSet::select(set, setReason, "speciation (activityModel pitzerHMW)");
+        set_.clear();
+    }
     // The aqueous per-ion gamma model.  Selected by name (default "davies",
     // the only S1 builtin); AqueousActivity::New refuses an unknown name with
     // the available list.  The registry is filled by the explicit
@@ -516,7 +561,10 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 " for the activity model '" + activityModel + "'.");
         }
     }
-    activity_     = AqueousActivity::New(modelKey);
+    if (pitzerSet_)
+        activity_ = std::make_unique<PitzerHMW>(pitzerSet_);
+    else
+        activity_ = AqueousActivity::New(modelKey);
     activityName_ = activity_->modelName();
 
     // Pitzer HMW: run the TIER-1 self-check ONCE (mirrors IF97::verify() in the
@@ -753,6 +801,26 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                         + " is formed by the set " + set_ + " and by the tree record "
                         + t.record + ".");
             reactions_.push_back(r);
+        }
+        //  THE NETWORK OF A PITZER SET (low-T D4).  A set declaring
+        //  `complexes ( ... );` owns its network: a network species it does
+        //  not name is not formed (every association it fitted is in its
+        //  virial terms), except the trace ions it admits (OH from water
+        //  dissociation: H and OH stay, with zero interaction terms).  Each
+        //  dropped complex is said once in the run header.
+        if (pitzerSet_ && pitzerSet_->complexesDeclared)
+        {
+            std::vector<SpeciationReaction> kept;
+            for (auto& r : reactions_)
+            {
+                const auto& c = pitzerSet_->complexes;
+                if (std::find(c.begin(), c.end(), r.species) != c.end()
+                    || pitzerSet_->admitsIon(r.species))
+                    kept.push_back(std::move(r));
+                else
+                    setDroppedComplexes_.push_back(r.species);
+            }
+            reactions_ = std::move(kept);
         }
         //  ONE ASSOCIATION, ONE HOME (C697).  A virial parameter set fitted
         //  on complete dissociation holds a cation-anion pair's association in
@@ -1018,8 +1086,12 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                     for (const auto& phase : sps->keys())
                     {
                         auto ph = sps->subDict(phase);
-                        if (!ph->found("equilibrium")) continue;   // needs a Ksp model
-                        auto eq = ph->subDict("equilibrium");
+                        //  A phase with no `equilibrium` is IDENTITY ONLY
+                        //  (low-T D3: a hydrate whose constant only a Pitzer
+                        //  set holds): a mineral only under a set that owns
+                        //  it, so a default run never sees it.
+                        const bool setOwns = pitzerSet_ && pitzerSet_->solid(phase);
+                        if (!ph->found("equilibrium") && !setOwns) continue;
                         const DictPtr rxn = ph->found("dissolutionReaction")
                             ? ph->subDict("dissolutionReaction") : ph;
                         MineralEntry m;
@@ -1027,11 +1099,20 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                         m.formula = d->lookupWordOrDefault("formula", "");
                         m.masters = readMasters(rxn);
                         m.nuWater = rxn->lookupScalarOrDefault("nuWater", 0.0);
-                        m.logK25  = eq->lookupScalar("logK25");
-                        m.hasDH   = eq->found("dH");
-                        if (m.hasDH) m.dH = eq->lookupScalar("dH");
-                        m.kt      = readKT(eq);
-                        m.source  = eq->lookupWordOrDefault("source", "undeclared");
+                        if (ph->found("equilibrium"))
+                        {
+                            auto eq = ph->subDict("equilibrium");
+                            m.logK25  = eq->lookupScalar("logK25");
+                            m.hasDH   = eq->found("dH");
+                            if (m.hasDH) m.dH = eq->lookupScalar("dH");
+                            m.kt      = readKT(eq);
+                            m.source  = eq->lookupWordOrDefault("source", "undeclared");
+                        }
+                        else
+                        {
+                            m.source       = "identity only";
+                            m.identityOnly = true;   // its constant: the set's (below)
+                        }
                         m.sameSolidAs =
                             ph->lookupWordOrDefault("sameSolidAs", "");
                         refuseUnlessChargeBalanced(
@@ -1052,18 +1133,22 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
         //  prints ONE saturation index for the solid, under the solid's name.
         for (const auto& v : minerals_)
         {
-            if (v.sameSolidAs.empty() || v.masters.size() != 2) continue;
-            const std::string& a = v.masters[0].first;
-            const std::string& b = v.masters[1].first;
+            //  Any number of masters (low-T D3: before, a phase without
+            //  exactly two was skipped in silence): every ordered pair of its
+            //  masters is asked whether its record names the phase.
+            if (v.sameSolidAs.empty() || v.masters.size() < 2) continue;
             std::string pair;
-            for (int pass = 0; pass < 2 && pair.empty(); ++pass)
-            {
-                const auto pc = pass == 0 ? activity_->pairComplexes(a, b)
-                                          : activity_->pairComplexes(b, a);
-                if (std::find(pc.solidPhases.begin(), pc.solidPhases.end(),
-                              v.mineral) != pc.solidPhases.end())
-                    pair = pass == 0 ? a + "-" + b : b + "-" + a;
-            }
+            for (std::size_t i = 0; i < v.masters.size() && pair.empty(); ++i)
+                for (std::size_t j = 0; j < v.masters.size() && pair.empty(); ++j)
+                {
+                    if (i == j) continue;
+                    const std::string& a = v.masters[i].first;
+                    const std::string& b = v.masters[j].first;
+                    const auto pc = activity_->pairComplexes(a, b);
+                    if (std::find(pc.solidPhases.begin(), pc.solidPhases.end(),
+                                  v.mineral) != pc.solidPhases.end())
+                        pair = a + "-" + b;
+                }
             if (pair.empty()) continue;
             MineralEntry* base = nullptr;
             for (auto& m : minerals_)
@@ -1080,12 +1165,94 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
             SetConstant sc;
             sc.solid = base->mineral;  sc.phase = v.mineral;  sc.pair = pair;
             sc.logK = v.logK25;        sc.logKcatalogue = base->logK25;
-            sc.masters = { a, b };
+            for (const auto& mm : v.masters) sc.masters.push_back(mm.first);
             setConstants_.push_back(std::move(sc));
             base->logK25 = v.logK25;   base->hasDH  = v.hasDH;
             base->dH     = v.dH;       base->dHmark = v.dHmark;
             base->kt     = v.kt;       base->source = v.source;
             base->constantOf = v.mineral;
+        }
+        //  A PITZER SET OWNS ITS SOLIDS' CONSTANTS (low-T D3).  Every solid of
+        //  the set's solids.dat, whatever its number of masters, takes the
+        //  set's constant (eq 32 through toner32ToAnalytic, the one loader):
+        //  keyed by the catalogue's phase name or by an alias (the set's own
+        //  name, starkeyite for leonhardite).  The stoichiometry stays the
+        //  catalogue component's.  A set solid with no catalogue phase has no
+        //  stoichiometry and refuses.  A CLOSED set is closed over solids: a
+        //  catalogue solid it does not own leaves the run (said once).
+        if (pitzerSet_ && pitzerSet_->hasSolids)
+        {
+            std::set<std::string> found;
+            for (auto& m : minerals_)
+            {
+                const PitzerSet::Solid* ss = pitzerSet_->solid(m.mineral);
+                if (!ss || !m.sameSolidAs.empty()) continue;
+                if (!found.insert(ss->name).second)
+                    throw std::runtime_error("speciation: Pitzer set "
+                        + pitzerSet_->name + " solid '" + ss->name + "' matches two"
+                          " catalogue phases (by name and by alias); one solid, one"
+                          " constant -- remove the alias or the duplicate phase.");
+                SetConstant sc;
+                sc.solid = m.mineral;   sc.phase = ss->name;
+                sc.set   = pitzerSet_->name;
+                sc.alias = (ss->name != m.mineral) ? ss->name : std::string();
+                if (sc.alias.empty())
+                    for (const auto& al : ss->aliases)
+                        sc.alias += (sc.alias.empty() ? "" : ", ") + al;
+                sc.logKcatalogue = m.logK25;
+                sc.catalogueHad  = !m.identityOnly;
+                for (const auto& mm : m.masters) sc.masters.push_back(mm.first);
+                m.hasDH = false;  m.dH = 0.0;  m.dHmark = DatumMark{};
+                m.kt    = KTcorrection{};
+                toner32ToAnalytic(ss->coefficients, m.kt, m.logK25);
+                m.source     = "Pitzer set " + pitzerSet_->name + " solids.dat"
+                             + (ss->source.empty() ? "" : ": " + ss->source);
+                m.constantOf = pitzerSet_->name;
+                sc.logK      = m.logK25;
+                setConstants_.push_back(std::move(sc));
+            }
+            for (const auto& [k, ss] : pitzerSet_->solids)
+                if (!found.count(k))
+                    throw std::runtime_error("speciation: Pitzer set "
+                        + pitzerSet_->name + " owns the solid '" + k + "', but no"
+                          " catalogue component has a solid phase of that name or of"
+                          " its aliases -- the set holds the constant, the component"
+                          " holds the stoichiometry (an identity-only record:"
+                          " formula and `dissolutionReaction`, no `equilibrium`).");
+            if (pitzerSet_->closed)
+            {
+                std::vector<MineralEntry> kept;
+                for (auto& m : minerals_)
+                {
+                    if (pitzerSet_->solid(m.mineral) && m.sameSolidAs.empty())
+                    {
+                        kept.push_back(std::move(m));
+                        continue;
+                    }
+                    bool inside = true;
+                    for (const auto& mm : m.masters)
+                        if (!pitzerSet_->admitsIon(mm.first)) { inside = false; break; }
+                    if (inside && m.sameSolidAs.empty())
+                        setExcludedSolids_.push_back(m.mineral);
+                    else
+                        ++setExcludedForeign_;
+                }
+                minerals_ = std::move(kept);
+            }
+        }
+        else if (pitzerSet_ && pitzerSet_->closed)
+        {
+            //  A closed set with no solids.dat owns no solid: no catalogue
+            //  constant is priced against its liquid (each said once).
+            for (const auto& m : minerals_)
+            {
+                bool inside = m.sameSolidAs.empty();
+                for (const auto& mm : m.masters)
+                    if (!pitzerSet_->admitsIon(mm.first)) { inside = false; break; }
+                if (inside) setExcludedSolids_.push_back(m.mineral);
+                else        ++setExcludedForeign_;
+            }
+            minerals_.clear();
         }
         if (caseLocal && thermoAnnounce())
             std::cerr << "[overlay] minerals: case-local " << cl.string()
@@ -1770,12 +1937,71 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                          " in the " << activityName_ << " pair coefficients"
                          " (the pair record names the complexes its fit"
                          " assumed): " << off << "\n";
+        if (pitzerSet_ && pitzerSet_->complexesDeclared)
+        {
+            std::cout << "  [chemistry] Pitzer set " << pitzerSet_->name
+                      << " owns its network (`complexes ( ... );` in set.dat): ";
+            if (pitzerSet_->complexes.empty())
+                std::cout << "no complex is formed, every association is in its"
+                             " virial terms";
+            else
+                for (std::size_t i = 0; i < pitzerSet_->complexes.size(); ++i)
+                    std::cout << (i ? ", " : "the complexes it names: ")
+                              << pitzerSet_->complexes[i];
+            std::cout << "; trace ions admitted with zero terms:";
+            for (const auto& t : {"H", "OH"})
+                if (pitzerSet_->admitsIon(t)) std::cout << " " << t;
+            std::cout << "\n";
+            if (!setDroppedComplexes_.empty())
+            {
+                std::cout << "  [chemistry] not formed under " << pitzerSet_->name
+                          << " (network records the set does not name):";
+                for (std::size_t i = 0; i < setDroppedComplexes_.size(); ++i)
+                    std::cout << (i ? ", " : " ") << setDroppedComplexes_[i];
+                std::cout << "\n";
+            }
+        }
+        if (pitzerSet_ && pitzerSet_->closed
+            && (!setExcludedSolids_.empty() || setExcludedForeign_ > 0))
+        {
+            std::cout << "  [chemistry] Pitzer set " << pitzerSet_->name
+                      << " is closed over solids: "
+                      << (pitzerSet_->hasSolids ? "a catalogue solid it does not own"
+                                                : "it declares no solids.dat, so a"
+                                                  " catalogue solid")
+                      << " is not priced against its liquid";
+            if (!setExcludedSolids_.empty())
+            {
+                std::cout << "; within its ions:";
+                for (std::size_t i = 0; i < setExcludedSolids_.size(); ++i)
+                    std::cout << (i ? ", " : " ") << setExcludedSolids_[i];
+            }
+            std::cout << " (" << setExcludedForeign_
+                      << " other catalogue solid(s) carry an ion foreign to the set)\n";
+        }
         for (const auto& sc : setConstants_)
         {
             bool here = true;
             for (const auto& m : sc.masters)
                 if (masterIndex(m) < 0) { here = false; break; }
             if (!here) continue;
+            if (!sc.set.empty())
+            {
+                std::ostringstream os;
+                os << std::fixed << std::setprecision(4)
+                   << "  [chemistry] SI_" << sc.solid << " is on the constant of the"
+                      " Pitzer set " << sc.set
+                   << (sc.alias.empty() ? std::string()
+                                        : " (the set's name: " + sc.alias + ")")
+                   << ": log K(25 C) " << sc.logK << ", eq 32 through"
+                      " toner32ToAnalytic; ";
+                if (sc.catalogueHad)
+                    os << "not the catalogue's " << sc.logKcatalogue << ".\n";
+                else
+                    os << "the catalogue holds its identity only.\n";
+                std::cout << os.str();
+                continue;
+            }
             std::ostringstream os;
             os << std::fixed << std::setprecision(4)
                << "  [chemistry] SI_" << sc.solid << " is on the constant"
@@ -1868,7 +2094,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     if (activityName_ == "pitzerHMW"
         && pitzerVerified_.find(stateIons) == pitzerVerified_.end())
     {
-        const double dev = PitzerHMW::verify(0, &stateIons);
+        const double dev = PitzerHMW::verify(0, &stateIons, pitzerSet_.get());
         if (!(dev < 1.0e-9))
             throw std::runtime_error("speciation: PitzerHMW self-check FAILED "
                 "(single-salt reduction vs PitzerSingleSalt, max rel deviation"
@@ -2188,7 +2414,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             // The glass-box self-check echo: single-salt reduction vs the
             // closed kernel + the I -> 0 limiting law -- the CASE's pairs
             // only (the full-catalogue sweep is verifyGlobal's job).
-            if (verbosity >= 3) PitzerHMW::verify(3, &stateIons);
+            if (verbosity >= 3) PitzerHMW::verify(3, &stateIons, pitzerSet_.get());
         }
         else if (activityName_ == "edwardsPitzer")
             //  A THIRD branch, not the Davies default.  This banner used to be
@@ -3333,6 +3559,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         //  holds in BOTH directions: a GIVEN pH is being READ on this scale,
         //  which is the more dangerous case (a meter reading is NBS).
         out.pHScale = activity_ ? activity_->pHScale() : std::string();
+        if (pitzerSet_ && !pitzerSet_->reportsPH) out.reportsPH = false;
         out.rows.push_back(std::move(r));
     }
     for (const auto& a : act)
@@ -3538,7 +3765,11 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                           << out.imbalancePct << "% absorbed";
             std::cout << ")\n" << std::defaultfloat;
         }
-        if (!out.pHScale.empty())
+        if (!out.reportsPH)
+            std::cout << "  speciation: no pH -- the Pitzer set " << pitzerSet_->name
+                      << " carries no H+ of its own (`reportsPH no;`); H and OH are"
+                         " trace ions with zero interaction terms\n";
+        else if (!out.pHScale.empty())
             std::cout << "  speciation: pH scale = " << out.pHScale
                       << (solveH ? "\n"
                                  : "  -- the GIVEN pH is READ on this scale;"

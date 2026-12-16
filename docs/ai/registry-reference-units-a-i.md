@@ -462,6 +462,8 @@ resin* s
 resinDose n >0
 bedVolume n [m3] >0
 pH n
+activitySet s
+activitySetReason s
 activityModel s
 ```
 

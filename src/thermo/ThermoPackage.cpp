@@ -218,7 +218,7 @@ const electrolyte::SpeciationSolver& ThermoPackage::speciator() const
             aqueous_.activityModel == "Pitzer" ? std::string("pitzerHMW")
                                                : aqueous_.activityModel;
         speciator_ = std::make_unique<electrolyte::SpeciationSolver>(
-            kernelModel, aqueous_.activitySet);
+            kernelModel, aqueous_.activitySet, aqueous_.activitySetReason);
         //  D-R1: a declared `networkScope restricted` travels with the case's
         //  speciation{} block; the parse (and its four refusals) lives in the
         //  solver -- one home, both callers.

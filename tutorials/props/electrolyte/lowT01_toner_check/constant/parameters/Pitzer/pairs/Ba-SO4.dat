@@ -1,0 +1,42 @@
+// [imported] origin "data/standards/parameters/Pitzer/pairs/Ba-SO4.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Ba(2+) / SO4(2-): ZERO by the
+  model's declaration.
+  Monnin (1999) carries NO Ba-SO4 virial coefficient: "no Ba-SO4 or Sr-SO4
+  interaction parameters or association constants are included in the model"
+  (p. 193, section 4.1) except the neutral ion pair BaSO4(aq), which takes
+  all of the association (chemistry/BaSO4aq-formation.dat).  Pitzer's
+  expression then reduces to the Debye-Hueckel term for this pair.  Putting a
+  nonzero beta here AND the ion pair would count the association twice; this
+  record exists so the zero is an explicit, cited statement and not a silent
+  default.  Monnin (1988, Chem. Geol. 71, 283-296, pp. 291-292) reached the
+  same conclusion without an ion pair ("setting the beta(BaSO4) parameters to
+  zero is a very satisfactory approximation").
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation Ba; anion SO4; }
+
+//  The complexes these (zero) coefficients go WITH: the neutral ion pair
+//  BaSO4(aq) of Monnin (1999), Eq. (15) -- chemistry/BaSO4aq-formation.dat.
+complexes ( BaSO4aq );
+
+//  The solid phase whose solubility constant was fitted WITH this set:
+//  on it SI_barite is judged on bariteMonnin1999 (components/barite.dat,
+//  log Ksp -10.005), not on the catalogue's -9.88.
+solidPhases ( bariteMonnin1999 );
+
+parameters
+{
+    beta0 0.0;
+    beta1 0.0;
+    beta2 0.0;
+    Cphi 0.0;
+    alpha1 1.4;
+    alpha2 12.0;
+}
+
+source "Monnin, Chem. Geol. 153 (1999) 187-209, p. 193 (section 4.1): no Ba-SO4 interaction parameters; Monnin, Chem. Geol. 71 (1988) 283-296, pp. 291-292";

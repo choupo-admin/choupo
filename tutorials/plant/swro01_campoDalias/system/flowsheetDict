@@ -92,36 +92,36 @@
   (150 psi) beside the elements' flow and rejection, which are test figures.
   The first pass here needs 56.56 bar (HP pump and booster discharge) for
   47.2 % in the document's bookkeeping; the second pass runs at 10.77 bar,
-  which puts its recovery at 86.6 % (the document's 84-90 %).
+  which puts its recovery in the document's 84-90 % (README).
 
   WHAT THE RUN SAYS (2026-12-13, C697, the ion basis; the golden is the authority,
   README.md carries the tables):
-      product                98 665 m3/day (the document's 98 664)
-      intake                 9448 m3/h; 42.29 % of it becomes product (mass)
-      first pass             46.05 % recovery by mass, which the document's
+      product                98 705 m3/day at 997.5 kg/m3 (the document's 98 664)
+      intake                 9448 m3/h; 42.30 % of it becomes product (mass, README)
+      first pass             46.04 % recovery by mass, which the document's
                              bookkeeping (permeate volume at 1000 over feed
-                             volume at 1025) reads as 47.20 %
-      second pass            86.61 % recovery (stage a 69.33 %, stage b
-                             56.22 %); its concentrate recycled to the first
+                             volume at 1025) reads as 47.19 %
+      second pass            86.66 % recovery (stage a 69.39 %, stage b
+                             56.43 %); its concentrate recycled to the first
       product                4.9 mg/L of dissolved solids (target < 400),
-                             boron 0.454 mg/L (< 0.5, a margin of 9 %)
-      energy recovery        flows balanced to 4e-5; 52.21 bar recovered on
-                             5272 m3/h, 7.57 MW; adiabatic, its 424 kW of
+                             boron 0.455 mg/L (< 0.5, a margin of 9 %)
+      energy recovery        flows balanced to 6e-6; 52.21 bar recovered on
+                             5270 m3/h<!--golden: kpi PX Q_HPin_m3h-->, 7.57 MW; adiabatic, its 424 kW of
                              dissipation warm both outlets by 0.035 K
-      pump shaft powers      HP pump 8582 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 425 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
-                             pump 1612 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 947 kW, i.e.
+      pump shaft powers      HP pump 8577 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
+                             pump 1611 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 940 kW<!--golden: boundary global W_shaft_kW-->, i.e.
                              2.66 kWh per m3 of product (shaft only: no
                              motor losses, no pretreatment or post-treatment
                              loads, no product delivery)
       second law             19 units judged, all hold; minimum work of
-                             separation 4241 kW = 1.03 kWh/m3, second-law
-                             efficiency 0.387
+                             separation, second-law
+                             efficiency: reports/balances/exergyBalance_byUnit.csv
       scaling                first pass: calcium carbonate is the only scale
                              above saturation (calcite +1.05 at the last
-                             wall); second pass: brucite +1.23 at the last
+                             wall); second pass: brucite +1.24 at the last
                              wall, at pH 10.5 to 10.7
       closures               mass 100.000 %, every element 100.0000 %,
-                             energy at the boundary +0.04 kW
+                             energy at the boundary +0.11 kW
 
   THE LOOP IS A KNIFE-EDGE, AND 0/ HOLDS SEEDS.  The exchanger returns 99 % of
   the brine's volume to the membrane feed, so the first pass is a loop of gain
@@ -133,7 +133,7 @@
   the run closes the loop from it in one iteration, about seven seconds.
   The intake flow, the split, and the two pass pressures were solved together
   on an open-loop copy (both tears cut, one flowsheet pass per step) for the
-  product, 47.2 %, 86.6 % and a balanced exchanger; changing one moves the
+  product, 47.2 %, the second pass's recovery and a balanced exchanger; changing one moves the
   others and 0/ must then be solved again.  recycleTol is 2e-6, measured
   (system/solverDict).
 
@@ -200,7 +200,7 @@ units
         type        splitter;
         in          feed1;
         outputs     ( toHPpump  toPX );
-        operation   { fractions ( 0.477297  0.522703 ); }   // SOLVED (C661, ion basis; again at C697 with the ion pairs corrected): the fraction that balances the exchanger's two flows (imbalance -3.7e-5) on the package's densities; 0.473983 on the lumped basis
+        operation   { fractions ( 0.477197  0.522803 ); }   // SOLVED (C661, ion basis; again at C697 with the ion pairs corrected): the fraction that balances the exchanger's two flows (imbalance -3.7e-5 at C697; re-solved after lowT E0 moved the densities: +6e-6) on the package's densities; 0.473983 on the lumped basis
     }
     {
         name        HPpump;

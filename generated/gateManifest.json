@@ -2190,6 +2190,11 @@
       "exit": 0,
       "claim": "check_set_records: OK -- (1 set(s), 9 records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry",
       "seconds": 0.0
+    },
+    "check_pitzer_set": {
+      "exit": 0,
+      "claim": "check_pitzer_set: OK -- 21 rows: PitzerHMW(set) equals the hand-built 1:1 single-salt kernel within 1.1e-16 (limit 1e-13) on a synthetic two-record closed set with an invT + invT2 A_phi; I1 (nine bases, invT2 against its closed form and Richardson) and I2 (A_phi(298.15 K) exact); R-P1, R-P2, R-P3, R-P4 and the missing reason each fire once.  NOT checked: any measured value; theta/psi under a set; a shipped set.",
+      "seconds": 0.9
     }
   }
 }

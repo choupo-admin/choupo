@@ -1,0 +1,16 @@
+// SYNTHETIC two-record closed set of test/pitzer_set_check.cpp.
+recordType pitzerSet;
+name Synth2;
+model pitzerHMW;
+convention synthA;
+closed yes;
+admits ( H OH );
+aPhi
+{
+    value 0.391475;
+    temperatureSeries
+    (
+        { basis invT;  coefficient -70.0; }
+        { basis invT2; coefficient 3000.0; }
+    );
+}
