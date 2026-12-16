@@ -2,4 +2,6 @@ recordType aqueousSpeciation;
 schemaVersion 1;
 
 species H2PO4; masters ( { ion PO4; nu 1; } { ion H; nu 2; } );
-      logK25 19.553; dH -18911.7; source "USGS PHREEQC phreeqc.dat (public domain); phosphate 1st+2nd protonation";
+      logK25 19.553; dH -18902.0;   // = R ln10 (A2 T^2 - A3) at 298.15 K of the analytic below (lowT P1; was -18911.7 from phreeqc.dat)
+      analytic ( -5.3541 0.019840 2750.9645 ); validC ( 0 60 );   // logK25 kept: the analytic gives the T-SHAPE only (anchored); pK2(T) of Bates & Acree 1943, J. Res. Natl. Bur. Stand. 30, 129-155, doi:10.6028/jres.030.012 (abstract p. 129: pK2 = 1979.5/T - 5.3541 + 0.019840 T, 0-60 C) added to the van't Hoff pK3 of HPO4-formation (dH -14769.5, A3 += 771.4645); below 0 C an extrapolation, announced by the engine (pK2 +-0.03 below -20 C, p0-study sec. 5)
+      source "USGS PHREEQC phreeqc.dat (public domain); phosphate 1st+2nd protonation";
