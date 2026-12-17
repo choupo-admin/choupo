@@ -1,0 +1,17 @@
+/*--- column44: the splitter's overhead vapour V1, declared at the column's own top state
+      (distillate composition x (R+1)); see system/flowsheetDict. ---*/
+componentMolarFlows
+{
+    propane        110.9055 kmol/h;
+    isoButane      1633.142 kmol/h;
+    nButane        0.1994164 kmol/h;
+    1Butene        11.23699 kmol/h;
+    isoButene      11.32954 kmol/h;
+    trans2Butene   0.001475954 kmol/h;
+    neopentane     0 kmol/h;
+    isopentane     0 kmol/h;
+    nPentane       0 kmol/h;
+}
+T 340 K;
+P               658600 Pa;
+phase liquid;

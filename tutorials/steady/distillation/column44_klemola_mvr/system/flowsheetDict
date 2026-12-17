@@ -1,0 +1,114 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column44_klemola_mvr -- the SAME industrial i-butane/n-butane splitter as
+  column14_klemola_c4_splitter (Klemola & Ilme, Ind. Eng. Chem. Res. 1996, 35,
+  4579; the column block below is column14's, unchanged: 74 trays, R = 11.44,
+  E_MV = 1.191), with a HEAT PUMP by mechanical vapour recompression (MVR) and
+  the exergy of the plant read before and after.  Backlog C759.
+
+  WHAT IS BUILT.  The overhead vapour is compressed until it condenses in the
+  reboiler coil hotter than the reboiler boils:
+      ovhVapour -> mvrCompressor -> ovhHot -> reboilerCoil (condenses to the
+      bubble point) -> mvrValve (let-down to the top pressure) ->
+      refluxSubcooler (to the plant's 18.5 C reflux) -> ovhReflux.
+  The coil's duty is a result; the reboiler steam trim is what the column
+  needs beyond it (README).
+
+  WHAT THE ENGINE CANNOT DO YET (named, not hidden).  A distillationColumn
+  publishes only its products and side draws (ColumnPublish.cpp:488-509):
+  not its top vapour V1 = (R+1) D, not its reflux, and its reboiler duty
+  cannot be fed by a stream (docs/ai/energy.md sec. 4: the reboiler is a
+  heat PORT that cools a supplier, one duty, no partial supply).  So the
+  loop is built beside the column: the stream ovhVapour (0/) is DECLARED at
+  the column's own top state -- the distillate composition (a total condenser
+  has y1 = x_D), V1 = (11.440296 + 1) x 142.023556 = 1766.8 kmol/h,
+  T = 319.767 K (the column's T_top), 658.6 kPa -- and the reader checks it
+  against the splitter's R, D and T_top (README).  It is a feed and its
+  condensate a product of the plant boundary, equal flows, so mass and
+  elements close; the column's own internal condenser stays in the column's
+  ledger and the heat pump's loop is balanced beside it.
+
+  CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler
+    efficiency 0.85, electricity conversion 0.42 (README primary energy).
+  ASSUMED (not in Kiss 2012, which gives COPs and dTlift, no machine
+  efficiency and no exchanger approach):
+    compressor isentropic efficiency 0.75 (typical centrifugal machine);
+    approach dTmin = 5 K between the condensing vapour and the reboiler
+    boiling temperature T_bottom = 335.085 K (column14): the discharge
+    pressure is chosen so that the coil's outlet (the bubble point of the
+    condensate) is at least 5 K above T_bottom, as reboilerCoil prints;
+    the reboiler is taken at its single bottoms temperature (one duty).
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        splitter;
+        type        distillationColumn;
+        model       fullMESH;                   // see 10
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            //  Keys (C504): the paper's two keys, i-butane in the distillate and n-butane in the bottoms (Klemola & Ilme 1996, Table 2)
+            lightKey isoButane;  heavyKey nButane;
+            nStages        75;                  // 74 real trays + reboiler (2)
+            feedStage      37;                  // Table 2, from the top (A0)
+            P              658.6 kPa;           // Table 2 top pressure (A2)
+
+            distillateRate 142.023556 kmol/h;   // 8115 kg/h / 57.13841 (4)
+            refluxRatio    11.440296;           // 92838 / 8115 (5)
+            refluxTemperature 18.5 degC;        // Table 2 (7): subcooled reflux
+            //  feedQuality 0.9070666555 REMOVED (C235): a derived cross-check of the
+            //  engine's own A1 flash, not Klemola's number (the paper gives no feed T).
+            //  The stream's resolved state decides; 0/feed T is the old derivation.
+
+            murphreeEfficiency 1.191;           // MEASURED, p.4580 (11)
+        }
+
+        compositionTol  1e-7;
+        maxOuterIter    2000;                   // 74 trays is a long cascade (10)
+    }
+
+    //  ---- THE HEAT PUMP (C759) ------------------------------------------
+    {
+        name        mvrCompressor;
+        type        compressor;
+        in          ovhVapour;
+        outputs     ( ovhHot );
+        operation   { P_out 1100 kPa; eta 0.75; }   // ASSUMED, not in Kiss 2012, header
+    }
+    {
+        //  the reboiler's heat source: the hot overhead condenses to its bubble point
+        name        reboilerCoil;
+        type        phaseChanger;
+        in          ovhHot;
+        outputs     ( ovhCondensed );
+        operation   { outletQuality 0; }
+    }
+    {
+        name        mvrValve;
+        type        valve;
+        in          ovhCondensed;
+        outputs     ( ovhLetdown );
+        operation   { P 658.6 kPa; }
+    }
+    {
+        //  the subcooling the plant's reflux needs (18.5 C, Table 2), by chilled water.  Its duty is the enthalpy difference
+        //  of the let-down stream to the reflux state (a heater takes its Q; the
+        //  phaseChanger's own duty for a two-phase mixture inlet reads 2768 kW, 670 kW
+        //  short of the package's enthalpy, so it is not used here)
+        name        refluxSubcooler;
+        type        heater;
+        in          ovhLetdown;
+        outputs     ( ovhReflux );
+        operation   { Q -3438.3 kW; }   // = H(ovhReflux at 18.5 C) - H(ovhLetdown): T_out printed 291.65 K
+    }
+);
