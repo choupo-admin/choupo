@@ -1,0 +1,12 @@
+//  The case summary (C736): the numbers that matter, by pointer to what the run
+//  publishes; the sentence has no number of its own.
+summary
+{
+    headline
+    (
+        { name product; label "aniline product";    stream anilineProduct; key F_mass;    unit "t/h"; }
+        { name purity;  label "aniline in product"; stream anilineProduct; key w_aniline; unit "wt%"; }
+        { name steam;   label "steam raised";       unitOp boiler;         key Q_kW;      unit "MW_power"; }
+    );
+    sentence "Nitrobenzene to aniline: {product} of product at {purity} aniline; the reactor heat raises {steam} of steam.";
+}
