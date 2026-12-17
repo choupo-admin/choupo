@@ -1832,6 +1832,9 @@
   "Manipulate": [
    "src/outerDriver/DesignSpec.H"
   ],
+  "Mark": [
+   "src/unitOperations/flowsheet/UnitSequence.H"
+  ],
   "MassBalanceReport": [
    "src/reporting/MassBalanceReport.H"
   ],
@@ -2371,6 +2374,9 @@
   ],
   "PricedState": [
    "src/unitOperations/reactor/ReactorOutlet.H"
+  ],
+  "ProbeScope": [
+   "src/unitOperations/flowsheet/UnitSequence.H"
   ],
   "Problem": [
    "src/unitOperations/distillation/ColumnPhasePolicy.H"
@@ -3102,7 +3108,8 @@
    "src/thermo/equationOfState/ReferenceFluid.H",
    "src/unitOperations/distillation/PackingRBF.H",
    "src/unitOperations/distillation/TrayEfficiency.H",
-   "src/unitOperations/flash/LiquidLiquidSplit.H"
+   "src/unitOperations/flash/LiquidLiquidSplit.H",
+   "src/unitOperations/flowsheet/UnitSequence.H"
   ],
   "Stats": [
    "src/propertyOps/LleResidual.H"
@@ -18672,6 +18679,7 @@
    "src/unitOperations/flowsheet/MemberFolder.H",
    "src/unitOperations/flowsheet/ModelBoundaryAudit.H",
    "src/unitOperations/flowsheet/UnitInputs.H",
+   "src/unitOperations/flowsheet/UnitSequence.H",
    "src/unitOperations/flowsheet/VariantSelection.H"
   ],
   "src/unitOperations/flowsheet/FlowsheetAcceptance.cpp": [
@@ -39257,6 +39265,9 @@
    "src/unitOperations/flowsheet/Flowsheet.cpp",
    "src/unitOperations/flowsheet/FlowsheetAcceptance.cpp",
    "src/unitOperations/flowsheet/UnitInputs.cpp"
+  ],
+  "src/unitOperations/flowsheet/UnitSequence.H": [
+   "src/unitOperations/flowsheet/Flowsheet.cpp"
   ],
   "src/unitOperations/flowsheet/VariantSelection.H": [
    "src/applications/choupoSolve/main.cpp",
