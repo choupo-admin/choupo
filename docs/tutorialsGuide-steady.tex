@@ -4093,6 +4093,60 @@ Compare column06 (same column, uniform 1.01325 bar), whose numbers are in its ow
 \end{tutgolden}
 
 \clearpage
+\tutentry{column44\_klemola\_mvr}{tutorials/steady/distillation/column44\_klemola\_mvr}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitter) at (0.0,-0.0) {\textbf{splitter}\\[-1pt]{\tiny distillationColumn}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mvrCompressor) at (0.0,-1.7) {\textbf{mvrCompressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reboilerCoil) at (2.9,-0.0) {\textbf{reboilerCoil}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mvrValve) at (5.8,-0.0) {\textbf{mvrValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refluxSubcooler) at (8.7,-0.0) {\textbf{refluxSubcooler}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(splitter.west)+(-1.05,0.00)$) -- ($(splitter.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(mvrCompressor.west)+(-1.05,0.00)$) -- ($(mvrCompressor.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {ovhVapour};
+  \draw[->] (mvrCompressor) -- (reboilerCoil) node[midway, above, font=\tiny] {ovhHot};
+  \draw[->] (reboilerCoil) -- (mvrValve) node[midway, above, font=\tiny] {ovhCondensed};
+  \draw[->] (mvrValve) -- (refluxSubcooler) node[midway, above, font=\tiny] {ovhLetdown};
+  \draw[->] ($(splitter.east)+(0,-0.17)$) -- ($(splitter.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(splitter.east)+(0,0.17)$) -- ($(splitter.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \draw[->] ($(refluxSubcooler.east)+(0,0.00)$) -- ($(refluxSubcooler.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {ovhReflux};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Klemola-Ilme C4 splitter with a mechanical-vapour-recompression heat pump and the exergy before and after (C759)}
+\begin{tutnarrative}
+the SAME industrial i-butane/n-butane splitter as column14\_klemola\_c4\_splitter (Klemola \& Ilme, Ind. Eng. Chem. Res. 1996, 35, 4579; the column block below is column14's, unchanged: 74 trays, R = 11.44, E\_MV = 1.191), with a HEAT PUMP by mechanical vapour recompression (MVR) and the exergy of the plant read before and after. Backlog C759.
+
+WHAT IS BUILT. The overhead vapour is compressed until it condenses in the reboiler coil hotter than the reboiler boils: ovhVapour $\to$ mvrCompressor $\to$ ovhHot $\to$ reboilerCoil (condenses to the bubble point) $\to$ mvrValve (let-down to the top pressure) $\to$ refluxSubcooler (to the plant's 18.5 C reflux) $\to$ ovhReflux. The coil's duty is a result; the reboiler steam trim is what the column needs beyond it (README).
+
+WHAT THE ENGINE CANNOT DO YET (named, not hidden). A distillationColumn publishes only its products and side draws (ColumnPublish.cpp:488-509): not its top vapour V1 = (R+1) D, not its reflux, and its reboiler duty cannot be fed by a stream (docs/ai/energy.md sec. 4: the reboiler is a heat PORT that cools a supplier, one duty, no partial supply). So the loop is built beside the column: the stream ovhVapour (0/) is DECLARED at the column's own top state -- the distillate composition (a total condenser has y1 = x\_D), V1 = (11.440296 + 1) x 142.023556 = 1766.8 kmol/h, T = 319.767 K (the column's T\_top), 658.6 kPa -- and the reader checks it against the splitter's R, D and T\_top (README). It is a feed and its condensate a product of the plant boundary, equal flows, so mass and elements close; the column's own internal condenser stays in the column's ledger and the heat pump's loop is balanced beside it.
+
+ASSUMED (the paper is silent; no cited MVR source in the literature folder): compressor isentropic efficiency 0.75 (typical centrifugal machine); approach dTmin = 5 K between the condensing vapour and the reboiler boiling temperature T\_bottom = 335.085 K (column14): the discharge pressure is chosen so that the coil's outlet (the bubble point of the condensate) is at least 5 K above T\_bottom, as reboilerCoil prints; the reboiler is taken at its single bottoms temperature (one duty).
+
+\end{tutnarrative}
+\tutreadme{The industrial i-butane/n-butane splitter of column14\_klemola\_c4\_splitter (Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579; the column block is column14's, unchanged) with a mechanical-vapour-recompression (MVR) heat pump: the overhead vapour is compressed until it condenses in the reboiler coil hotter than the reboiler boils. Backlog C759.}
+\tutreadme{$\ast$ compressor isentropic efficiency 0.75; approach dTmin = 5 K between the coil's outlet (its cold end, bubble point) and the reboiler's boiling temperature 335.085 K; the discharge pressure (1100 kPa) is the one that gives 340.16 K at that end. $\ast$ primary energy: steam from a boiler at 0.85, electricity from a grid at 0.40 (primary factor 2.5). $\ast$ exergy of the purchased steam at the steamLP record's own temperature, 400.3 K, T0 = 298.15 K.}
+\tutreadme{A column publishes only its products and side draws (ColumnPublish.cpp lines 488-509): not its top vapour V1 = (R+1) D, not its reflux. Its reboiler duty is a heat PORT that cools one supplier (docs/ai/energy.md sec. 4), so a stream cannot supply a part of it. The loop is therefore built BESIDE the column: 0/ovhVapour is declared at the column's own top state (distillate composition, V1 = 1766.8 kmol/h, T\_top, P\_top) and the first law of the loop is checked against the column's own condenser (below). The steam trim is computed here, not wired.}
+\tutreadme{W\_sep\_min = 188.6 kW is the engine's least work of separation of the feed into the two products (exergyBalance\_byUnit.csv, PLANT row). The PLANT row of THIS run also prints eta\_II = 0.250: that is W\_sep\_min over the SHAFT work only, blind to the steam trim; the 14.1 \% above counts both.}
+\tutreadme{The engine's ledger takes each heat at the stream temperature that favours the unit, so every value is a LOWER BOUND, and a negative one is a violation: the coil's -46.9 kW (-157 W/K) is the package's entropy of condensing this mixture at 11 bar being 0.7 \% larger than its enthalpy allows at the coil's cold end (the same value with a heater in the coil's place: the phase changer is not the cause). Open engine finding, not hidden. By hand, the temperature-difference loss of the coil is T0 Q (1/T\_reboiler - 1/T\_coil) = 99 kW; and the loss of steam condensing at 400.3 K against the reboiler's 335.1 K, which the engine's ledger does not see because the steam is a utility, not a unit, is 1415 kW before and 332 kW after. That is where the heat pump pays: it takes the purchase of grade out of a step that destroyed more exergy than the whole column.}
+\tutreadme{$\ast$ The column destroys 1137 kW against 9762 kW of reboiler heat (11.6 \%): the distillation itself is not the villain. Most of the exergy of the steam is lost earlier, in the drop from 400 K to the 335 K at which the reboiler boils. $\ast$ The lift is small (pressure ratio 1.67, 21.7 K) because the splitter's top and bottom differ by 15 K: COP 9.9. $\ast$ The heat pump covers 76.5 \% of the reboiler. The rest cannot come from the overhead: of the 10153 kW the condenser removes, 3438 kW is subcooling the reflux to 18.5 C and flash recondensation at 318 K, below the reboiler's temperature.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0863020558333}
+\goldrow{stream}{bottoms}{T}{335.085238048}
+\goldrow{stream}{distillate}{F}{0.0394509877778}
+\goldrow{stream}{distillate}{T}{291.65}
+\goldrow{stream}{feed}{F}{0.125753043611}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{stream}{ovhCondensed}{F}{0.490781922876}
+\goldrow{stream}{ovhCondensed}{T}{340.160715447}
+\goldrow{stream}{ovhHot}{F}{0.490781922876}
+\goldrow{stream}{ovhHot}{T}{341.516340374}
+\goldrow{stream}{ovhLetdown}{F}{0.490781922876}
+\goldrow{stream}{ovhLetdown}{T}{318.551392543}
+\goldrow{stream}{ovhReflux}{F}{0.490781922876}
+\goldrow{stream}{ovhReflux}{T}{291.649999483}
+\goldmore{107}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
