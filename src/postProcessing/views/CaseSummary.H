@@ -58,6 +58,7 @@ Description
 #include "postProcessing/views/Views.H"
 #include "result/SimulationResult.H"
 
+#include <map>
 #include <string>
 #include <vector>
 
