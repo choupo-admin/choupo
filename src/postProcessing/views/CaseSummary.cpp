@@ -51,6 +51,7 @@ Description
 #include <fstream>
 #include <iomanip>
 #include <locale>
+#include <map>
 #include <set>
 #include <sstream>
 #include <stdexcept>
