@@ -42,7 +42,7 @@ manipulate
 (
     { variable f_PX;  complement f_HP;   min 0.45;  max 0.60; }     // starts at the case's value (flowsheetDict variables)
     { variable streams.seawater.F;
-      initial 529508.854314 kmol/h;  min 500000 kmol/h;  max 560000 kmol/h; }   // the sum of 0/seawater's componentMolarFlows
+      initial 529316.28 kmol/h;  min 500000 kmol/h;  max 560000 kmol/h; }   // the SOLVED intake (147.0323 kmol/s, run of 2026-12-16): the spec starts at its own answer, so a run whose physics did not move converges at the first evaluation; 0/seawater's sum is 529508.85
 );
 
 targets
