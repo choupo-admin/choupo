@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column42_pressure_profile_linear
+  ================================
+
+  The column06_fullMESH benzene/toluene column with a PRESSURE PER STAGE:
+  `pressureProfile { model linear; trayDrop 0.5 kPa; }` beside `P 1.01325 bar;`
+  (the pressure of stage 1).  Stage 1 is the top tray (total condenser), every
+  tray below adds 0.5 kPa, so the reboiler (stage 15) is at 1.01325 bar + 14 x
+  0.5 kPa = 1.08325 bar.  The drop per tray is an INPUT of this tutorial (a
+  round number of the order of a sieve tray's), not a measurement.  Each stage
+  prices its K values, its enthalpies and its stability test at its own
+  pressure; the distillate leaves at stage 1's pressure (no condenser drop).
+
+  Compare column06 (same column, uniform 1.01325 bar), run values: T_bottom
+  385.06 K against 382.72 K (+2.34 K: the liquid boils at a higher pressure);
+  reboiler duty 1330.36 kW against 1325.09 kW (+5.27 kW), condenser duty
+  -1308.08 kW against -1307.91 kW.  `trayDrop 0 kPa` reproduces column06 to
+  the last digit.
+  Theory Guide: sec:column-pressure-profile.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column42;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            // feedQuality deleted (C169): the CMO q is the stream's, from its
+            // enthalpy -- a declared 1.0 contradicted this subcooled feed.
+            P              1.01325 bar;
+            pressureProfile { model linear; trayDrop 0.5 kPa; }
+        }
+    }
+);

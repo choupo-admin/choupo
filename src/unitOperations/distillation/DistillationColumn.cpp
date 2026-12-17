@@ -468,6 +468,7 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     // to the legacy `method` key inside operation for old cases.
     const std::string method = dict->lookupWordOrDefault(
         "model", operDict->lookupWordOrDefault("method", "WangHenke"));
+    refusePressureProfile(dict, method);   // C765 S1b: before any solver reads the block
 
     //  A BLOCK ONLY `totalReflux` READS IS REFUSED ELSEWHERE (RB-03, 2026-11-12).
     //  `efficiency { model AIChE|ChanFair|SyedaChuang; }` and `packing { ... }`
@@ -1211,6 +1212,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  AND ON NOTHING ELSE (C231): every species that reacts must carry its
     //  formation datum, or the energy rows would silently lose the reaction
     //  heat (the sensible-datum fallback deletes it).  Refused by name here.
+    if (spec.hasPressureProfile && !hs.formation)
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `pressureProfile` is refused"
+            " on the sensible-datum enthalpy surface (a species without a formation datum, see the"
+            " enthalpy-GAP announcement above): that surface prices H(T, x) with no pressure, so only"
+            " the K values would see the stage pressure and the energy rows would not.  Supply"
+            " `standardThermochemistry` for every species, or remove the block.");
     if (reactive && fullMeshWord)
     {
         if (!hs.formation)
@@ -4306,7 +4313,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         splitIn, splitCtx, feedRecords, extentOf, rxStages, feedQualityPublished,
         decSpec, decSeed, hs, operDict,
         applyMurphree, lnKaAt, rateAt, decanterReflux,
-        res.converged, res.iterations, res.residual, murphreeJacobianRan};
+        res.converged, res.iterations, res.residual, murphreeJacobianRan, spec.hasPressureProfile};
     const int published = publishSimultaneous(dict, thermo, verbosity, pubIn);
     //  C734 S3: the computed efficiency's profile columns and KPIs (design 2.2).  E_MV is the
     //  value the published rows were solved at; E_OG, Pe, F_active and sigma are the kernel's on

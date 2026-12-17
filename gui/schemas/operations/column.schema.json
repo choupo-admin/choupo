@@ -277,6 +277,32 @@
       "description": "Fraction of the equilibrium change each tray actually achieves; defaults to 1 (equilibrium stages). Any value other than 1 makes the stages REAL trays and is announced. Values ABOVE 1 are admitted and are physical on a large cross-flow tray whose liquid is not well mixed — the vapour meets liquid richer than the tray outlet — and are measured on industrial columns (Klemola & Ilme, IECR 35 (1996) 4579: 119.1 %). No upper bound is imposed: the plug-flow ceiling needs the point efficiency and mV/L, neither of which a declared efficiency carries.",
       "unit": "-"
     },
+    "pressureProfile": {
+      "type": "object",
+      "title": "Pressure profile (per-stage pressure)",
+      "description": "How the pressure rises down the trays, with `P` the pressure of stage 1 (REQUIRED beside this block; the feed's pressure is NOT a fallback). `model linear;` with exactly one of `trayDrop` (pressure drop per tray) or `bottom` (the reboiler's pressure, greater than `P`); `trayDrop 0` is the uniform column and prints the same numbers as a single pressure. Stage 1 (a partial condenser: stages 1 and 2) carries P; each tray below adds one drop; the reboiler (stage N) is the bottom of the last drop. No condenser or reboiler drop: the distillate leaves at stage 1's pressure. Read by `model fullMESH;` and `model simultaneous;` only; refused by name on Wang-Henke, total reflux and rate-based columns, on a column with `reaction {}`, beside a computed `efficiency {}` or `hydraulics {}`, on the sensible-datum enthalpy surface, for a stream feed whose own pressure is below its stage's, and by the sizer when `pressureDesign` is below the reboiler pressure (C765 S1b; `model hydraulic;` is not built yet, S3). Publishes the profile's `P` column [kPa] and the KPIs `P_top_bar`, `P_bottom_bar`.",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "enum": ["linear"],
+          "title": "Profile model"
+        },
+        "trayDrop": {
+          "type": "number",
+          "minimum": 0,
+          "title": "Pressure drop per tray",
+          "unit": "kPa"
+        },
+        "bottom": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Reboiler pressure (stage N)",
+          "unit": "kPa"
+        }
+      },
+      "required": ["model"]
+    },
     "condenser": {
       "type": "object",
       "title": "Condenser",

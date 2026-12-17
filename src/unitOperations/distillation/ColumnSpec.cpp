@@ -149,6 +149,66 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     if (decant) decSpec = readDecanterFn();
     const bool partialCond = (condenser == CondenserType::partial);
     const bool murphreeTopIsDevice = partialCond;   // a decanter, like a total condenser, sits above tray 1
+    //  C765 S1b: THE PRESSURE PROFILE.  `operation.P` is the pressure of stage 1; a block
+    //  `pressureProfile { model linear; trayDrop <dP>; }` (or `bottom <P_N>;`) says how it rises
+    //  down the trays.  Stage 1 .. the first tray carry P itself (a total condenser: stage 1 IS
+    //  the first tray; a partial condenser: stage 2); every tray below adds one drop; the reboiler
+    //  (stage N) is the bottom of the last tray's drop.  `bottom` is ASSIGNED to stage N, never
+    //  recomputed from the sum.  Absent: every entry is the SAME double P (bit-equal to a scalar).
+    sVector Pstage(N, P);
+    bool hasPressureProfile = false;
+    if (operDict->found("pressureProfile"))
+    {
+        const std::string who = "DistillationColumn '" + dict->name() + "': `pressureProfile`: ";
+        hasPressureProfile = true;
+        if (!operDict->found("P"))
+            throw std::runtime_error(who + "`operation.P` is REQUIRED with a profile (it is the"
+                " pressure of stage 1; without it the top would fall back to the feed's pressure).");
+        const DictPtr pp = operDict->subDict("pressureProfile");
+        for (const auto& k : pp->keys())
+            if (k != "model" && k != "trayDrop" && k != "bottom")
+                throw std::runtime_error(who + "`" + k + "` is not a key the profile reads"
+                    " (model, trayDrop, bottom); there is no condenserDrop or reboilerDrop: no"
+                    " source gives either, the distillate leaves at the pressure of stage 1.");
+        if (!pp->found("model"))
+            throw std::runtime_error(who + "`model` is required (`linear`; `hydraulic` is not built yet).");
+        const std::string pm = pp->lookupWord("model");
+        if (pm == "hydraulic")
+            throw std::runtime_error(who + "`model hydraulic;` (the pressure from the tray hydraulics)"
+                " is not built yet (C765 S3); declare `model linear;` with `trayDrop` or `bottom`.");
+        if (pm != "linear")
+            throw std::runtime_error(who + "`model` must be `linear` (or `hydraulic`, not built yet), got '" + pm + "'.");
+        const bool hasDrop = pp->found("trayDrop"), hasBot = pp->found("bottom");
+        if (hasDrop == hasBot)
+            throw std::runtime_error(who + (hasDrop
+                ? "both `trayDrop` and `bottom` are declared; they are ONE choice, keep one."
+                : "`model linear;` takes exactly one of `trayDrop` or `bottom`; neither is declared."));
+        const std::size_t jT0 = partialCond ? 1 : 0;      // 0-based first tray
+        if (N < jT0 + 2)
+            throw std::runtime_error(who + "needs at least one tray above the reboiler (nStages "
+                + std::to_string(N) + ").");
+        const std::size_t nDrops = N - 1 - jT0;
+        scalar drop = 0.0, bottom = 0.0;
+        if (hasDrop)
+        {
+            drop = pp->lookupScalar("trayDrop", Dims::pressure);
+            if (!(drop >= 0.0))
+                throw std::runtime_error(who + "`trayDrop` must be >= 0 (0 is the uniform column), got "
+                    + std::to_string(drop) + " Pa.");
+        }
+        else
+        {
+            bottom = pp->lookupScalar("bottom", Dims::pressure);
+            if (!(bottom > P))
+                throw std::runtime_error(who + "`bottom` (" + std::to_string(bottom * 1.0e-3)
+                    + " kPa) must be GREATER than `operation.P` (" + std::to_string(P * 1.0e-3)
+                    + " kPa); pressure rises down a column.  A flat column is `trayDrop 0;`.");
+            drop = (bottom - P) / static_cast<scalar>(nDrops);
+        }
+        for (std::size_t k = jT0 + 1; k < N; ++k)
+            Pstage[k] = P + static_cast<scalar>(k - jT0) * drop;
+        if (hasBot) Pstage[N - 1] = bottom;
+    }
     //  TWO LIQUIDS ON A STAGE (C538 P3a): `liquidPhases one;` (default, the path every column has)
     //  or `two;` -- solve one liquid first, test every stage, carry the flagged stages as two liquids.
     const std::string liqWord = operDict->lookupWordOrDefault("liquidPhases", "one");
@@ -372,6 +432,30 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     //  MESH as a liquid -- not live on the corpus that day (measured, see
     //  DEV.md D1).
 
+    //  A feed's pressure: its own when the stream carries one, else the pressure of the stage
+    //  that receives it (uniform column: P itself).  On a profile column a stream feed whose own
+    //  pressure is BELOW the stage's is refused: the stage cannot take a feed that cannot flow in.
+    auto feedPressure = [&](const DictPtr& sd, const std::string& sName, std::size_t j0,
+                            const Split& split) -> scalar
+    {
+        if (!sd->found("P")) return Pstage[j0];
+        const scalar Pf = sd->lookupScalar("P", Dims::pressure);
+        if (hasPressureProfile)
+        {
+            std::vector<std::size_t> at;
+            if (split.empty()) at.push_back(j0);
+            else for (const auto& sp : split) if (sp.second > 0.0) at.push_back(sp.first);
+            for (std::size_t j : at)
+                if (Pf < Pstage[j])
+                    throw std::runtime_error("DistillationColumn '" + dict->name() + "': feed '" + sName
+                        + "' arrives at " + std::to_string(Pf * 1.0e-3) + " kPa, BELOW the pressure of"
+                        " stage " + std::to_string(j + 1) + " (" + std::to_string(Pstage[j] * 1.0e-3)
+                        + " kPa) on the declared `pressureProfile`: it cannot flow into that stage."
+                        "  Raise the feed pressure or feed a stage higher up.");
+        }
+        return Pf;
+    };
+
     if (multiFeed)   // ---- feeds are flowsheet streams, mapped to stages ----------
     {
         std::map<std::string, DictPtr> byName;
@@ -408,7 +492,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             // branch).  A redundant operation.feeds.quality that DISAGREES is
             // exactly the column08-class silent bug (a vapour feed declared
             // liquid) -> REFUSE it loudly.
-            const scalar Pfe = sd->lookupScalarOrDefault("P", P, Dims::pressure);
+            const scalar Pfe = feedPressure(sd, sName, st - 1, split);
             const FeedThermalState fst =
                 resolveFeedThermalState(sd, Tfe, Pfe, zf, thermo, dict->name());
             //  q is set below, from the feed's enthalpy (C169), and a declared
@@ -434,7 +518,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
         //  SAME RULE AS WANG-HENKE, and the same one home reached from both --
         //  this branch used to read `feedQuality` with its own default, which
         //  is how one defect came to have two transcriptions.
-        const scalar Pfp = feedDict->lookupScalarOrDefault("P", P, Dims::pressure);
+        const scalar Pfp = feedPressure(feedDict, "the feed", NF - 1, Split{});
         const FeedThermalState primaryFeedState =
             resolveFeedThermalState(feedDict, Tf, Pfp, z, thermo, dict->name());
         //  Cross-checked below, against the q the column uses (C169).
@@ -571,7 +655,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     s.murphreeMesh = murphreeMesh;  s.multiFeed = multiFeed;
     s.feedDict = feedDict;  s.compDict = compDict;  s.P = P;  s.N = N;
     s.EmvStage.assign(N, EmvMesh);
-    s.Pstage.assign(N, P);              // C765 S1a: uniform, the same double in every entry
+    s.Pstage = Pstage;  s.hasPressureProfile = hasPressureProfile;   // C765 S1b (uniform unless declared)
     s.hasR = hasR;  s.hasD = hasD;  s.hasBr = hasBr;  s.hasBu = hasBu;  s.specBoil = specBoil;
     s.condenser = condenser;  s.decant = decant;  s.decSpec = decSpec;
     s.partialCond = partialCond;  s.murphreeTopIsDevice = murphreeTopIsDevice;
@@ -896,6 +980,34 @@ ColumnReaction readPackedReaction(const DictPtr& dict, const ThermoPackage& ther
                                   const std::string& who)
 {
     return readReactionImpl(dict, thermo, true, true, who);
+}
+
+void refusePressureProfile(const DictPtr& dict, const std::string& method)
+{
+    const DictPtr operDict = dict->subDict("operation");
+    if (!operDict->found("pressureProfile")) return;
+    const std::string who = "DistillationColumn '" + dict->name() + "': `pressureProfile`: ";
+    const bool mesh = (method == "fullMESH" || method == "MESH" || method == "NaphtaliSandholm"
+                       || method == "simultaneous");
+    if (!mesh)
+        throw std::runtime_error(who + "is read only by `model fullMESH;` and `model simultaneous;`"
+            " (C765 S1b); this column runs `model " + method + ";`"
+            + (method == "WangHenke" ? std::string(", which reads one pressure until its slice (S5)")
+               : (method == "totalReflux" || method == "rateBased")
+                   ? std::string(", which prices its own pressure (the packed bed computes its profile;"
+                                 " the trayed march reads one pressure until S2y)")
+                   : std::string(""))
+            + ".  Select the full MESH, or remove the block.");
+    if (dict->found("reaction"))
+        throw std::runtime_error(who + "is refused on a column with `reaction {}` (reactive or kinetic):"
+            " the equilibrium constant is a function of T alone and the rate takes no stage, so a"
+            " per-stage pressure would reach only the K values and leave the reaction rows at one"
+            " pressure.  Remove the block.");
+    if (operDict->found("efficiency") || operDict->found("hydraulics"))
+        throw std::runtime_error(who + "is refused beside a computed `efficiency {}` or `hydraulics {}`"
+            " until the hydraulic pressure slice (C765 S3): those blocks rate every tray at one"
+            " pressure, so the profile and the trays would disagree.  Use `murphreeEfficiency <E>;`"
+            " or remove the block.");
 }
 
 void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,

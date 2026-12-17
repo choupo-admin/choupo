@@ -259,6 +259,10 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             profile_.columns["y_" + thermo.comp(i).name()].push_back(yPub[j][i]);
         }
     }
+    //  C765 S1b: the pressure per stage [kPa], ONLY when the column declares a profile (a column
+    //  without the block publishes exactly what it did before).
+    if (in.pressureProfile)
+        for (std::size_t j = 0; j < N; ++j) profile_.columns["P"].push_back(Pstage[j] * 1.0e-3);
     profile_.markers.push_back({static_cast<scalar>(NF), "feed"});
     if (splitRan)
     {
@@ -525,6 +529,17 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     //  The DECLARED condenser kind, published for the sizer (C589 S1): present (1) only for `partial`.
     if (condenser == CondenserType::partial) kpis_["condenserPartial"] = 1.0;
     kpis_["T_bottom"]   = T[N-1];
+    if (in.pressureProfile)
+    {
+        kpis_["P_top_bar"]    = Pstage[0] * 1.0e-5;
+        kpis_["P_bottom_bar"] = Pstage[N-1] * 1.0e-5;
+        if (verbosity >= 1)
+            std::cout << "  [pressure] pressureProfile: stage 1 at " << std::setprecision(8) << Pstage[0] * 1.0e-3
+                      << " kPa, the reboiler (stage " << N << ") at " << Pstage[N-1] * 1.0e-3 << " kPa = "
+                      << Pstage[N-1] * 1.0e-5 << " bar (column drop " << (Pstage[N-1] - Pstage[0]) * 1.0e-3
+                      << " kPa); the distillate leaves at stage 1's pressure (no condenser drop)\n"
+                      << std::setprecision(6);
+    }
     publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Keq, &keyNames_);
     kpis_["iterations"] = static_cast<scalar>(res.iterations);
     if (splitRan)

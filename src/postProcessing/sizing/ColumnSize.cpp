@@ -518,6 +518,22 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
 
     const scalar pressureDesign = designRules->lookupScalarIn("pressureDesign", Dims::pressure, "bar"); // bar
 
+    //  C765 S1b: a column that declares a `pressureProfile` is under its HIGHEST pressure at the
+    //  reboiler (stage N); the design pressure (gauge, as declared) below it is refused by name.
+    //  Only the profile publishes `P_top_bar` beside `P_bottom_bar` (the packed paths publish
+    //  the bottom alone), so the test reads nothing else.
+    if (const scalar* Ptop = have("P_top_bar"))
+        if (const scalar* Pbot = have("P_bottom_bar"))
+        {
+            const scalar PbotGauge = *Pbot - 1.01325;
+            if (pressureDesign < PbotGauge)
+                throw std::runtime_error("ColumnSize: unit '" + unitName + "' declares pressureDesign "
+                    + std::to_string(pressureDesign) + " bar (gauge), BELOW the pressure of its reboiler:"
+                    " the declared pressureProfile puts stage N at " + std::to_string(*Pbot)
+                    + " bar absolute (" + std::to_string(PbotGauge) + " bar gauge; the top is "
+                    + std::to_string(*Ptop) + " bar).  Raise `pressureDesign` above the bottom pressure.");
+        }
+
     //  THE TRAY COUNT IS THE HYDRAULICS' OWN, NOT `nStages` ARITHMETIC.
     //  This sizer first computed `nStages - 2` -- "the condenser and the
     //  reboiler are stages, not trays" -- and it was WRONG BY ONE on the

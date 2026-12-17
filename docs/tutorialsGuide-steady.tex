@@ -4052,6 +4052,47 @@ What the design does NOT guarantee: D comes from entrainment flooding alone. At 
 \end{tutgolden}
 
 \clearpage
+\tutentry{column42\_pressure\_profile\_linear}{tutorials/steady/distillation/column42\_pressure\_profile\_linear}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column42) at (0.0,-0.0) {\textbf{column42}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column42.west)+(-1.05,0.00)$) -- ($(column42.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column42.east)+(0,-0.17)$) -- ($(column42.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column42.east)+(0,0.17)$) -- ($(column42.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Full-MESH column with a linear pressure profile: stage 1 at 1.01325 bar, 0.5 kPa per tray, reboiler at 1.08325 bar (benzene/toluene; compare column06)}
+\begin{tutnarrative}
+The column06\_fullMESH benzene/toluene column with a PRESSURE PER STAGE: `pressureProfile \{ model linear; trayDrop 0.5 kPa; \}` beside `P 1.01325 bar;` (the pressure of stage 1). Stage 1 is the top tray (total condenser), every tray below adds 0.5 kPa, so the reboiler (stage 15) is at 1.01325 bar + 14 x 0.5 kPa = 1.08325 bar. The drop per tray is an INPUT of this tutorial (a round number of the order of a sieve tray's), not a measurement. Each stage prices its K values, its enthalpies and its stability test at its own pressure; the distillate leaves at stage 1's pressure (no condenser drop).
+
+Compare column06 (same column, uniform 1.01325 bar), run values: T\_bottom 385.06 K against 382.72 K (+2.34 K: the liquid boils at a higher pressure); reboiler duty 1330.36 kW against 1325.09 kW (+5.27 kW), condenser duty -1308.08 kW against -1307.91 kW. `trayDrop 0 kPa` reproduces column06 to the last digit. Theory Guide: sec:column-pressure-profile.
+
+\end{tutnarrative}
+\tutreadme{Stage 1 is the top tray (total condenser) at P; every tray below adds one trayDrop; the reboiler (stage 15) lies at P + 14 $\ast$ trayDrop = 1.08325 bar. The alternative is bottom <P\_N>; (the reboiler's pressure; the drop per tray is then (P\_N - P) / 14). Exactly one of the two.}
+\tutreadme{The feed is declared at 1.1 bar (a pumped feed): a stream feed whose own pressure is below its stage's (stage 8: 1.04825 bar) is refused.}
+\tutreadme{What it changes: every stage's K values, enthalpies and liquid-stability test use the stage's own pressure; the bottoms leave at the reboiler's pressure; the distillate, the reflux and the decanter stay at stage 1's pressure (no condenser drop: no source gives one). trayDrop 0 kPa is column06, to the last digit.}
+\tutreadme{What it publishes (only when declared): the profile's P column [kPa] and the KPIs P\_top\_bar, P\_bottom\_bar.}
+\tutreadme{What it refuses, by name: model hydraulic; (not built), Wang-Henke / total reflux / rate-based, a reaction \{\}, a computed efficiency \{\} or hydraulics \{\}, the sensible-datum enthalpy surface, a stream feed below its stage's pressure, and a pressureDesign below the reboiler's pressure.}
+\tutreadme{Against column06 (uniform pressure): T\_bottom 385.06 K against 382.72 K, reboiler duty 1330.36 kW against 1325.09 kW.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{385.060368819}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.717072238}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{kpi}{column42}{B}{0.0138888888889}
+\goldrow{kpi}{column42}{D}{0.0138888888889}
+\goldrow{kpi}{column42}{P\_bottom\_bar}{1.08325}
+\goldrow{kpi}{column42}{P\_top\_bar}{1.01325}
+\goldrow{kpi}{column42}{Q\_condenser\_kW}{-1308.08159553}
+\goldrow{kpi}{column42}{Q\_reboiler\_kW}{1330.35845792}
+\goldrow{kpi}{column42}{Q\_reboiler\_ownEnvelope\_kW}{1330.35845792}
+\goldrow{kpi}{column42}{R}{2}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

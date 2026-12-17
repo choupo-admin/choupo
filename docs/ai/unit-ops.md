@@ -1647,6 +1647,16 @@ units ( { ... inputs ( feed feed2 );  outputs ( distillate bottoms intermediateC
 ```
 (A single feed keeps the legacy `in feed;` + `feedStage`.)
 
+**Pressure per stage** (optional `operation { P <p1>; pressureProfile { model linear; trayDrop <dP>; } }`
+or `bottom <P_N>;` -- exactly one; C765 S1b; Theory Guide `sec:column-pressure-profile`).  `operation.P` is the
+pressure of stage 1 and is REQUIRED with the block; stage 1 (partial condenser: stages 1-2) carries P, each tray
+below adds one drop, the reboiler is stage N; `bottom` is assigned to stage N.  No condenser or reboiler drop: the
+distillate leaves at P_1.  Read by `model fullMESH;` (+ aliases) and `model simultaneous;`; REFUSED by name on
+Wang-Henke / totalReflux / rateBased, with `reaction {}`, beside `efficiency {}` or `hydraulics {}`, with
+`model hydraulic;` (not built), on the sensible-datum surface, for a stream feed below its stage's pressure, and
+by the sizer when `pressureDesign` (gauge) is below P_N.  Published only when declared: profile column `P` [kPa],
+KPIs `P_top_bar`, `P_bottom_bar`.  `trayDrop 0` prints what a single pressure prints.
+
 **Murphree tray efficiency** (optional `operation { murphreeEfficiency <E>; }`, E > 0,
 every model: `WangHenke`, `simultaneous`, `fullMESH`).
 `y_j = E·K_j·x_j + (1−E)·y_{j+1}`, folded into an effective K with `y_{j+1}` lagged one

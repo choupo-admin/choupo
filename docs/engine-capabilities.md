@@ -33,6 +33,9 @@ records for itself.  What belongs here is the SHAPE, never the size:
   aqueous species, Henry pairs (van't Hoff), NRTL/UNIQUAC/Pitzer/eNRTL
   pair tables, materials, membranes, adsorbents, utilities — the per-kind
   tallies are in the inventory JSON.
+* **A pressure per stage** (C765 S1b): `operation { P ...; pressureProfile { model linear; trayDrop | bottom; } }`
+  on the full MESH and the CMO MESH -- K, enthalpies, stability and the bottoms at each stage's own
+  pressure, `trayDrop 0` equal to a single pressure; Theory Guide `sec:column-pressure-profile`.
 * **Columns from their internals** (2026-11-12, DEV.md 4c C329): a
   distillation column at TOTAL REFLUX (`model totalReflux;`, closed by the
   boil-up and the reboiler liquid, every stage energy balance solved); the
