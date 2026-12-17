@@ -7831,6 +7831,30 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/headernum.$$
+    #  C765 S2/S2y: the per-stage pressure of the trayed total-reflux march and
+    #  the MESH, against a closed form (column40) and against the measured tray
+    #  drops of Yanagi & Sakata 1982 Table III (runs 625, 628).
+    if gate_exec "$ROOT/bin/curate/check_pressure_profile_hand.py" > /tmp/pphand.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pressure-profile-hand-gate" "$(gate_claim check_pressure_profile_hand /tmp/pphand.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pressure_profile_hand.py)\n" "pressure-profile-hand-gate"
+        cat /tmp/pphand.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pphand.$$
+    #  C765 S2/S2y: the per-stage pressure of the trayed total-reflux march and
+    #  the MESH, against a closed form (column40) and against the measured tray
+    #  drops of Yanagi & Sakata 1982 Table III (runs 625, 628).
+    if gate_exec "$ROOT/bin/curate/check_yanagi_pressure_profile.py" > /tmp/yanpp.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "yanagi-pressure-profile-gate" "$(gate_claim check_yanagi_pressure_profile /tmp/yanpp.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_yanagi_pressure_profile.py)\n" "yanagi-pressure-profile-gate"
+        cat /tmp/yanpp.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/yanpp.$$
 
     #  ITS SIBLING, AND THE HALF THE TIER GATE DELIBERATELY DOES NOT CHECK.
     #  `check_case_tiers` states in its own blind-spot list that it does NOT
