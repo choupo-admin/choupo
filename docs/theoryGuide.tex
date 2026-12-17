@@ -47195,17 +47195,33 @@ is the mean over the trays of that approach on the \emph{net} area ($A_T$ less t
 definition (a vendor's active-area F-factor approach, or a mean over a section), so comparing a number
 to a paper's requires its definition first.
 
-\paragraph{Weeping: not checked.}  Perry prints no weep correlation for a valve tray.  What it gives is
-Bolles' statement (p.~14-45): in a \emph{well-designed} valve tray the weep point lies below the gas load
-at which the valves open; too many valves, or valves too light, and weeping can be troublesome.  The run
-reports the count of trays below the closed balance point ($u_h\le U_{h,\mathrm{CBP}}$) and the premise;
-a tray above its CBP is clear of weeping only if the tray is well designed in Bolles' sense, which this
-pass does not check.  No \code{weepingStages} KPI is published for a valve tray; \code{K2} is refused.
+\paragraph{Weeping: the closing point, not a weep correlation.}\label{sec:valve-tray-closing-point}  Perry prints no weep
+correlation for a valve tray.  What it gives is Bolles' statement (p.~14-45): in a \emph{well-designed} valve
+tray the weep point lies below the gas load at which the valves open; too many valves, or valves too light, and
+weeping can be troublesome.  The limit the run publishes is the one Klein's own regimes contain: the load
+below which \emph{all} valves rest closed on their legs, where the liquid can drain through the residual gap.
+It is Klein's closed balance point, Eq.~14-104,
+\[
+U_{h,\mathrm{CBP}}=\sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C\,\rho_V}},\qquad
+F_{\mathrm{CBP}}=U_{h,\mathrm{CBP}}\sqrt{\rho_V}=\sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C}},
+\]
+so that, in SI, the closing point is the \emph{same} gas factor (Pa$^{1/2}$) on every tray of the column and
+the tray's ratio to it is $u_h/U_{h,\mathrm{CBP}}$.  The run prints $F_{\mathrm{CBP}}$ on the hole area and on
+the active area ($\times A_h/A_a$, the basis of the Fa of Brahem et al.\ 2013), publishes the KPIs
+\code{F\_CBP\_hole\_Pa05}, \code{F\_CBP\_active\_Pa05} and \code{uOverCBP\_min}, the profile columns
+\code{U\_CBP} and \code{uOverCBP}, and, for each tray with $u_h\le U_{h,\mathrm{CBP}}$, an ADVISORY (not a
+refusal: operating there is legal but poor): ``all valves closed: the tray drains through the leg gap;
+efficiency falls''.  A tray above its CBP is clear of weeping only if the tray is well designed in Bolles'
+sense, which this pass does not check.  Fixed valves weep like sieve trays; \code{trayType fixedValve} is
+refused by name, so no weep check is made for them.  No \code{weepingStages} KPI is published for a valve tray;
+\code{K2} is refused.  \emph{Anchor:} Brahem et al.\ (Chem.\ Eng.\ Sci.\ 100 (2013) 23--32) mark the closing
+point of their Glitsch V-4 trays in Fig.~3 only, with no correlation or table (their Eq.~10 is the OPEN balance
+point), so the CBP is held to Klein's transition alone; Bolles (CEP 72(9) 1976, 43--49) is the missing anchor.
 
 \paragraph{The report.}  The header reads ``Tray hydraulics (valve, two-pass)''; below it the F-factor
 range, the beta line (declared, and which curve), the regime counts (closed, partly open on the plateau,
 fully open) and $U_{h,\mathrm{CBP}}$ smallest, the worst and mean flood, the column $\Delta p$ and backup.
-Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{h\_d\_mm},
+Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{U\_CBP}, \code{h\_d\_mm},
 \code{F\_va}, \code{h\_wet\_mm}): regime, $u_h/U_{h,\mathrm{CBP}}$, $h_d$, $\beta(h_w+h_{ow})$, $F_{va}$,
 flood, $\Delta p$ and backup.  For two passes the stage $\Delta p$ is the mean of the two tray kinds, the
 flood and backup the worse.  A valve tray declared without the Klein keys (the computed efficiency alone
