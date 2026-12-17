@@ -433,7 +433,7 @@
     },
     "check_doc_references": {
       "exit": 0,
-      "claim": "check_doc_references: OK -- 1342 path mention(s) and 356 case name(s) across 53 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
+      "claim": "check_doc_references: OK -- 1354 path mention(s) and 368 case name(s) across 52 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
       "seconds": 2.6
     },
     "check_doctrine": {
@@ -1178,7 +1178,7 @@
     },
     "check_origin_vocabulary": {
       "exit": 0,
-      "claim": "check_origin_vocabulary: OK -- 273 `origin <word>;` forms in 119 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
+      "claim": "check_origin_vocabulary: OK -- 277 `origin <word>;` forms in 121 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
       "seconds": 1.6
     },
     "check_overlay_aad_pinned": {
@@ -2190,6 +2190,16 @@
       "exit": 0,
       "claim": "check_set_records: OK -- (1 set(s), 9 records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry",
       "seconds": 0.0
+    },
+    "check_pitzer_set": {
+      "exit": 0,
+      "claim": "check_pitzer_set: OK -- 27 rows: PitzerHMW(set) equals the hand-built 1:1 single-salt kernel within 1.1e-16 (limit 1e-13) on a synthetic two-record closed set with an invT + invT2 A_phi; I1 (nine bases, invT2 against its closed form and Richardson) and I2 (A_phi(298.15 K) exact); R-P1, R-P2, R-P3, R-P4 and the missing reason each fire once.  NOT checked: any measured value; theta/psi under a set; a shipped set.",
+      "seconds": 0.9
+    },
+    "check_freeze_path": {
+      "exit": 0,
+      "claim": "check_freeze_path: OK -- 40 points, 36 with ice; water balance <= 1e-10 and a_w = a_w,ice to 1e-9 on every ice row, no ice row above ice's a_w; the ice appears at 271.4597807 K, fpd01's freezing point at 0.5 mol/kg is 271.4597810 K (3.0e-07 K apart); liquid at -20.00 C: 4.9166 mol/kg Na, Hall 1988 eq. 2 depression differs by at most 0.062 K over the ice rows (printed, not pinned); both sabotages (1e-3 kg of ice withdrawn wrongly; ice planted on an ice-free row) fail; freeze02: 36 points, water balance and hydrate water hold, path ends at the invariant point T_e = 262.99165 K (last row -10.00 C).",
+      "seconds": 1.2
     }
   }
 }

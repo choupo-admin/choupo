@@ -59,7 +59,7 @@ struct SplitCtx
 };
 
 //  K at a stage on a Newton trial; a refusal after the seed is priced is an InfeasibleTrial.
-sVector stageKOnTrial(const columnState::ColumnEval& ev, scalar Tj, const sVector& xj);
+sVector stageKOnTrial(const columnState::ColumnEval& ev, std::size_t j, scalar Tj, const sVector& xj);
 
 //  The kinetic extent of a stage on a Newton trial (kmol/(kg s)).
 scalar rateOnTrial(const columnState::ColumnEval& ev, const sVector& xj, scalar Tj);

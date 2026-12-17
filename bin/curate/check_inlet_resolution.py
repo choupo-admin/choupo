@@ -609,9 +609,10 @@ SAT_READ_ALLOWED = {
     #  formulation ... is not wired natively").
     "src/thermo/ThermoPackageBuilder.cpp",
     #  props ops on a BARE record (no package): the speciate op's solvent
-    #  leg and the freezing-point op's own ice phase.
+    #  leg and the freezing-point and freeze-path ops' own ice phase.
     "src/propertyOps/Speciate.cpp",
     "src/propertyOps/FreezingPoint.cpp",
+    "src/propertyOps/FreezePath.cpp",   # the same ice phase, on a bare record
     #  the heater's and the phase changer's dome bisection for a dominant
     #  component that is NOT effectively pure; a flagged component there
     #  takes `pureFluid(dom).T_sat` when pure, and a mixed flagged phase is

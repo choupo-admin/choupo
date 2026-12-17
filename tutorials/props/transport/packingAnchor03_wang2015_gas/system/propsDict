@@ -230,4 +230,107 @@ operations
         state       { T 319.15 K;  P 1.01325 bar;  composition { N2 0.789;  O2 0.21;  SO2 0.001; } }
         properties  ( viscosity_gas );
     }
+    {
+        name        wang_MP250Y_RBF;
+        type        packingCorrelation;
+        // Fuller, Schettler & Giddings 1966 (Geankoplis 5ed Table 18.2-2) for D(SO2 in air); MP250Y: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.789; O2 0.21; SO2 0.001; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { fuller { soluteVolume 41.1; soluteMW 64.066; carrierVolume 20.1; carrierMW 28.887; } }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D3 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kG (13 0.01); } }
+        );
+    }
+    {
+        name        wang_MP250Y_Tsai;
+        type        packingCorrelation;
+        // MP250Y, Tsai area: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; effectiveArea Tsai; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.789; O2 0.21; SO2 0.001; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { fuller { soluteVolume 41.1; soluteMW 64.066; carrierVolume 20.1; carrierMW 28.887; } }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D3 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kG (13 0.01); } }
+        );
+    }
+    {
+        name        wang_MP250Y_TsaiWangGeometry;
+        type        packingCorrelation;
+        // Fuller, Schettler & Giddings 1966 (Geankoplis 5ed Table 18.2-2) for D(SO2 in air); MP250Y: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; effectiveArea Tsai; installed { corrugationBase 0.03016 m; corrugationHeight 0.0111 m; source "Wang 2015 Table 5.1"; } diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.789; O2 0.21; SO2 0.001; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { fuller { soluteVolume 41.1; soluteMW 64.066; carrierVolume 20.1; carrierMW 28.887; } }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D3 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kG (13 0.01); } }
+        );
+    }
+    {
+        name        wang_MP250Y_WangFilms;
+        type        packingCorrelation;
+        // MP250Y, Wang films: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record Mellapak-250Y; model RochaBravoFair; filmCoefficients Wang; installed { corrugationBase 0.03016 m; corrugationHeight 0.0111 m; source "Wang 2015 Table 5.1"; } diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.789; O2 0.21; SO2 0.001; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { fuller { soluteVolume 41.1; soluteMW 64.066; carrierVolume 20.1; carrierMW 28.887; } }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D3 "MP250Y" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kG (13 0.01); } }
+        );
+    }
+    {
+        name        wang_RSR03_BS;
+        type        packingCorrelation;
+        // RSR#0.3: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record RaschigSuperRing-metal-No0.3; model BilletSchultes; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.789; O2 0.21; SO2 0.001; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { fuller { soluteVolume 41.1; soluteMW 64.066; carrierVolume 20.1; carrierMW 28.887; } }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D3 "RSR#0.3" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kG (13 0.01); } }
+        );
+    }
+    {
+        name        wang_RSR03_WangFilms;
+        type        packingCorrelation;
+        // RSR#0.3, Wang films: Wang 2015 Appendix D, the engine at each point's own L, uG, T
+        packing     { record RaschigSuperRing-metal-No0.3; model BilletSchultes; filmCoefficients Wang; diameter 0.428 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.789; O2 0.21; SO2 0.001; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { fuller { soluteVolume 41.1; soluteMW 64.066; carrierVolume 20.1; carrierMW 28.887; } }
+        P           1.01325 bar;
+        tables
+        (
+            { file "constant/wang2015_appendixD.dat"; select ( D3 "RSR#0.3" );
+              columns  { L (5); uG (6); T_C (7); }
+              measured { kG (13 0.01); } }
+        );
+    }
+
 );

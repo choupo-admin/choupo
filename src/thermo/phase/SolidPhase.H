@@ -107,6 +107,14 @@ public:
     const std::string& crystalComponent() const { return crystalName_; }
     std::size_t        crystalIndex()     const { return crystalIdx_; }
 
+    //  The fusion Gibbs energy dG_fus(T) = mu_liquid - mu_crystal of the pure
+    //  component, J/mol: ONE home, read by fEffective and by the flash's
+    //  published closed-form activity aEq = exp(-dG_fus/(R T)).  Water inside
+    //  123-332 K: Murphy & Koop 2005 eqs. (7) and (10), -R T ln(p_ice/p_liq),
+    //  heat-capacity term included; any other crystal: dHfus (1 - T/Tfus).
+    scalar fusionGibbs(scalar T) const;
+    bool   onIceLaw(scalar T)    const;   // true where Murphy & Koop is the law
+
 private:
     std::string name_;
     inline static const std::string typeName_ = "solid";

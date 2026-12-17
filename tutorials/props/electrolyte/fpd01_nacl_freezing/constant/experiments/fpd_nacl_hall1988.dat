@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Freezing-point depression of NaCl(aq): theta = T_fus(water) - T_f(solution)
+  [K] at molality m [mol/kg].
+
+  SOURCE: Hall, D.L.; Sterner, S.M.; Bodnar, R.J. (1988), Economic Geology
+  83(1), 197-202, eq. (2) with X = 1 (pure NaCl):
+      theta = c S + e S^3,   c = 0.6037, e = 5.812e-4,
+  S = wt % NaCl = 100 m M/(1000 + m M), M = 58.443 g/mol.  Eq. (2) is
+  the authors' regression of their OWN measured ice-liquidus data
+  (brine sampled in equilibrium with ice; 103 points), +-0.030 K as stated on
+  p. 198; the paper's check value (theta 5.0 C -> S 7.82 wt %, Table 2) is
+  reproduced by these constants.  These rows are the EVALUATED fit, not the
+  raw Table 1 readings (Table 1 is not printed in the article).  Read on the
+  page 2026-12-16.
+  Independent check: Bodnar (1993), Geochim. Cosmochim. Acta 57, 683-684,
+  eq. 1 / Table 1 is a regression of the SAME data (not independent) and sits
+  0.06 K below Hall at 1 mol/kg (3.37 K).  The 3.37 K that this file carried
+  before (an in-tree number with a pending citation) is that Bodnar value.
+  Range 0.5-2 mol/kg: below it the cubic's linear term, not the data, sets
+  the dilute limit.
+\*-----------------------------------------------------------------------------*/
+recordType    experimentSeries;
+schemaVersion 1;
+reviewStatus  transcribed;
+
+nacl
+(
+    { m 0.500; theta 1.727; }
+    { m 1.000; theta 3.431; }
+    { m 1.500; theta 5.170; }
+    { m 2.000; theta 6.984; }
+);

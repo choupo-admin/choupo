@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Mineral: hydrohalite (NaCl:2H2O) -- IDENTITY ONLY (low-T design D3).
+  The dihydrate of sodium chloride, stable below 0.1 C.  This record holds
+  its identity and dissolution stoichiometry only, and NO `equilibrium`:
+  its solubility constant belongs to the Pitzer set fitted with it (a
+  set's solids.dat, e.g. Toner & Catling 2017b Table 11), so a default
+  run never prices it (SpeciationSolver: a phase without `equilibrium` is
+  a mineral only under a set that owns it).
+  Identity: NaCl.2H2O, Toner & Catling, J. Chem. Eng. Data 62 (2017)
+  3151-3168, Table 4.
+\*---------------------------------------------------------------------------*/
+name hydrohalite;
+formula "NaCl:2H2O";
+// MW from the formula: Na 22.990 + Cl 35.453 + 2 x H2O 18.015 = 94.473 g/mol (94.47).
+MW          94.47;
+role        nonvolatile;   // a salt hydrate: no vapour pressure, loads alone like NaCl.dat
+solidPhases
+{
+    hydrohalite
+    {
+        dissolutionReaction { masters ( { ion Na; nu 1; } { ion Cl; nu 1; } ); nuWater 2; }
+    }
+}

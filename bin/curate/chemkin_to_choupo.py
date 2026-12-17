@@ -922,7 +922,9 @@ def roundtrip_witness(check, tmp):
     outs = {}
     for label, c in (("original", ref), ("imported", case)):
         r = subprocess.run([exe, c], capture_output=True, text=True, cwd=ROOT)
-        outs[label] = (r.returncode, r.stdout.replace(c, "CASE"))
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import gatekit                                   # the one stdout-identity filter
+        outs[label] = (r.returncode, gatekit.without_telemetry(r.stdout).replace(c, "CASE"))
     for o, n in zip(orig, back):                      # the only other difference: the reaction names
         outs["original"] = (outs["original"][0], outs["original"][1].replace("'%s'" % o["name"], "'%s'" % n["name"]))
     check(all(v[0] == 0 for v in outs.values()), "engine run: original and imported cases exit 0")

@@ -10909,21 +10909,59 @@ $\theta_{ij}=0$.  It is built from a single integral $J(x)$:
      - \tfrac12 x_{ii}J'(x_{ii}) - \tfrac12 x_{jj}J'(x_{jj})\,\Bigr].
    \label{eq:etheta-prime}
 \end{equation}
-The single integral $J(x)$ Choupo evaluates is Pitzer's published
-closed-form approximation (the same one used by the USGS PHRQPITZ /
-Plummer et al.\ 1988),
+The function $J(x)$ is Pitzer's integral, which Choupo evaluates
+\emph{exactly} (to double precision), not by a fitted approximation:
 \begin{equation}
-   J(x) \;=\; \frac{x}{\,4 + C_1\,x^{-C_2}\exp\!\bigl(C_3\,x^{C_4}\bigr)\,},
-   \qquad
-   \begin{aligned}
-     &C_1=4.581,\;\; C_2=0.7237,\\
-     &C_3=0.0120,\;\; C_4=0.528,
-   \end{aligned}
+   J(x) \;=\; \frac{x}{4} - 1 + \frac1x\int_0^\infty
+     \Bigl[1-e^{q}\Bigr]\,y^2\,dy,
+   \qquad q = -\frac{x}{y}\,e^{-y}.
    \label{eq:Jfunc}
 \end{equation}
-with $J'(x)$ taken \emph{analytically} (not by finite difference) from
-\eqref{eq:Jfunc}.  Two limits make $E_\theta$ harmless where it should
-be: as $x\to0$, $J\sim x^2$ so $E_\theta\to0$ and the Debye--H\"uckel
+Two representations of the same integral share one home
+(\code{PitzerForm::Jall}).  For $x\le2$, the Mellin transform of $xJ(x)$,
+$G(s)=-\Gamma(s)\,\Gamma(3+s)\,(-s)^{-(3+s)}$, closed over its double
+poles at $s=-n$ ($n\ge3$), gives a series that converges for every $x$:
+\begin{equation}
+   J(x) = \sum_{n\ge3} c_n\,x^{\,n-1}\bigl[A_n-\ln x\bigr],\quad
+   c_n=\frac{n^{\,n-3}}{n!\,(n-3)!},\quad
+   A_n=\psi(n+1)+\psi(n-2)-\ln n-\frac{n-3}{n},
+   \label{eq:Jseries}
+\end{equation}
+whose first term is $J\simeq\tfrac{x^2}{6}\,(-\ln x-0.41970)$.  For $x>2$
+the series cancels in floating point, and $J=x/4-1+R(x)$ with $R$ a
+40-term Chebyshev series in a variable linear in $x^{-0.1}$ over
+$2\le x\le10^{10}$ (above $10^{10}$, $R$ is below the last bit of $J$).
+Its coefficients are interpolated from a 40-digit quadrature of
+\eqref{eq:Jfunc} by \file{bin/curate/gen\_pitzer\_etheta\_J.py}, which also
+regenerates them.  $J'$ and $J''$ are the exact derivatives of the same
+two representations.
+
+\paragraph{Verification.}  \code{gen\_pitzer\_etheta\_J.py --verify}
+compiles the engine's header and compares it with the quadrature at
+65 values of $x$ in $[10^{-6},10^{3}]$ (60 log-uniform random values, the
+switch at $x=2$, and the two ends).  The largest relative departures are
+$5.5\times10^{-15}$ for $J$, $6.1\times10^{-14}$ for $J'$ and
+$1.2\times10^{-12}$ for $J''$; the references for $J'$ and $J''$ are central
+differences of the quadrature, so the last two figures are mostly the
+difference's own truncation.  Every Pitzer-HMW run checks eight of these
+quadrature values (\code{PitzerForm::verifyJ}) and refuses above
+$10^{-12}$.  Spot values: $J(0.1)=0.0036027327$, $J(1)=0.1164372171$,
+$J(10)=2.0632842288$.
+
+\paragraph{What it replaced.}  Until 2026-12 the engine used Pitzer's
+1975 closed form $J\approx x/\bigl(4+4.581\,x^{-0.7237}e^{0.0120\,x^{0.528}}\bigr)$,
+which is low by 0.3--1.9\,\% over $x=0.1$--$50$ ($J(1)=0.11579$
+against $0.11644$).  The geochemical program of Plummer et al.\ (1988)
+\cite{Plummer1988} does not use that form: it uses Harvie's 21-term
+Chebyshev fits on $x\le1$ and $x>1$ (report p.~197, \code{DATA AK}; p.~250,
+\code{BDK}), whose own accuracy, measured against the same quadrature, is
+about $2\times10^{-9}$ relative near $x=1$ and $3\times10^{-10}$ near
+$x=10$; the table above supersedes both.  The change moves the
+$\ln\gamma$ of ions in unsymmetrical mixtures by a few $10^{-3}$ at
+moderate ionic strength; single salts and same-charge mixtures do not move.
+
+Two limits make $E_\theta$ harmless where it should
+be: as $x\to0$, $J\sim -\tfrac16x^2\ln x$ so $E_\theta\to0$ and the Debye--H\"uckel
 limiting law is untouched; as $x\to\infty$, $J\to x/4$.  The crucial
 algebraic fact is that for two ions of the \emph{same charge}
 ($z_i=z_j$) one has $x_{ij}=x_{ii}=x_{jj}$, so the bracket in
@@ -11126,8 +11164,8 @@ mol of CaSO$_4$ per kg of water):
 \toprule
 NaCl, mol/kg & 0 & 0.5 & 1 & 2 & 3 & 4 & 6\\
 \midrule
-pair and coefficients together & 0.0204 & 0.0520 & 0.0701 & 0.0921 & 0.1029 & 0.1074 & 0.1084\\
-coefficients alone             & 0.0165 & 0.0381 & 0.0483 & 0.0585 & 0.0609 & 0.0589 & 0.0495\\
+pair and coefficients together & 0.0204 & 0.0521 & 0.0704 & 0.0926 & 0.1036 & 0.1082 & 0.1093\\
+coefficients alone             & 0.0165 & 0.0382 & 0.0486 & 0.0590 & 0.0615 & 0.0596 & 0.0502\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -11351,10 +11389,9 @@ deviation across all binaries is $\sim 1.6\times10^{-14}$ ---
 floating-point reassociation only.  The same routine checks the
 Debye--H\"uckel limiting law (as $I\to0$,
 $\ln\gamma_M\to -3A_\phi z_M^2\sqrt I = -A_\gamma z_M^2\sqrt I$, ratio
-$\to1$) and the $J(x)$ kernel against the tabulated anchors
-$J(0.1)\approx0.00353$, $J(1)\approx0.1158$, $J(10)\approx2.040$ (the
-$\sim10^{-3}$ deviation there is the published accuracy of the
-approximation \eqref{eq:Jfunc} itself, not an error).
+$\to1$) and the $J(x)$ kernel against eight quadrature values of
+\eqref{eq:Jfunc} (refusing above $10^{-12}$ relative;
+\S\ref{sec:hmw-etheta}).
 
 \paragraph{One Pitzer surface for a package that declares
 \code{Pitzer}.}\label{par:pitzer-package-speciator}
@@ -11388,13 +11425,13 @@ $\text{Cl}^-$/$\text{SO}_4^{2-}$ ($z_i=-1$, $z_j=-2$), the arguments are
 $x_{ij}=6\cdot2\cdot0.391\sqrt{0.72}=3.98$,
 $x_{ii}=6\cdot1\cdot0.391\sqrt{0.72}=1.99$,
 $x_{jj}=6\cdot4\cdot0.391\sqrt{0.72}=7.96$.  From \eqref{eq:Jfunc},
-$J(3.98)\approx0.695$, $J(1.99)\approx0.291$, $J(7.96)\approx1.574$, so
+$J(3.98)=0.6987$, $J(1.99)=0.2923$, $J(7.96)=1.5892$, so
 \[
    E_{\theta} = \frac{(-1)(-2)}{4\times0.72}
-   \bigl[0.695 - \tfrac12(0.291) - \tfrac12(1.574)\bigr]
-   = 0.694\times(-0.238) \approx -0.17 .
+   \bigl[0.6987 - \tfrac12(0.2923) - \tfrac12(1.5892)\bigr]
+   = 0.694\times(-0.2421) \approx -0.168 .
 \]
-This $-0.17$ \emph{adds} to whatever constant $\theta_{\text{Cl,SO}_4}$
+(Pitzer's 1975 approximation gave $-0.165$.)  This $-0.17$ \emph{adds} to whatever constant $\theta_{\text{Cl,SO}_4}$
 the catalogue carries (typically $\sim 0.02$): the electrostatic part
 \emph{dominates} the fitted constant here.  Dropping $E_\theta$ --- the
 ``constant-theta'' shortcut --- would mis-state the
@@ -11420,14 +11457,150 @@ the heats of dilution.
 HMW base set; the full $\beta(T)$, $\theta(T)$ temperature surface is
 deferred (the dominant temperature dependence enters only through
 $A_\phi(T)$, scaled by the Born--Bjerrum factor, and through the
-single-salt $\partial\beta/\partial T$ calorimetric slots).  The ion
+single-salt $\partial\beta/\partial T$ calorimetric slots).
+\emph{The water factor below 0\,\textdegree C.}\label{sec:aphi-below-zero}
+Above 273.15\,K $A_\phi(T)/A_\phi(25\,^\circ\mathrm{C})$
+is the curated quintic of Silvester \& Pitzer~\cite{SilvesterPitzer1977} (Table~II,
+0--300\,\textdegree C), and every electrolyte kernel (Davies, Pitzer, Bromley,
+Meissner, eNRTL, Edwards) reads it.  Between 238.15 and 273.15\,K the same
+factor is the water of Archer \& Wang~\cite{ArcherWang1990},
+\begin{equation}\label{eq:aphi-archer-wang}
+A_\phi=\frac{e^3\,(2\pi N_A\rho)^{1/2}}{3\,(4\pi\,\varepsilon\,\varepsilon_0 k_B T)^{3/2}},
+\end{equation}
+(their Table~1, 0.1\,MPa) with the permittivity $\varepsilon$ from the
+Kirkwood relation, eq.~(1a) (p.~373), and the correlation factor $g(T)$ of
+eq.~(3) (p.~374) with the nine parameters of Table~2 (p.~375;
+$b_6=-1246.311$\,K).  The density is Kell's polynomial extended below
+0\,\textdegree C (the paper used Hill's equation above 250\,K and Speedy \&
+Angell below; neither is carried here, and the extension reproduces their
+Table~5, p.~383, at 263.15, 268.15, 273.15 and 278.15\,K to $3\times10^{-6}$
+relative: $A_\phi(263.15\,\mathrm K)=0.370881$ against 0.37088).  The engine
+uses the ratio $A_\phi(T)/A_\phi(298.15\,\mathrm K)$ of this one formula plus a
+smooth offset $(c_0+(c_1-c_0/\tau)\,\Delta T)\,e^{\Delta T/\tau}$,
+$\Delta T=T-273.15$\,K, $\tau=10$\,K, chosen so that the factor and its slope
+join the quintic with continuity $C^1$ at 273.15\,K.  The raw jumps the offset
+removes are $9.8\times10^{-4}$ in the factor (0.1\,\%) and $5.3\times10^{-5}$
+per K in its slope (3.9\,\%); the offset decays to 0.1\,\% of itself by
+263\,K.  0.1\,\% is of the order of the spread between published $A_\phi$ values at 273\,K (not re-derived here), so no number in the dilute range is asked to carry more than its own uncertainty.  The
+validity edge is 238.15\,K; below it the factor is held at its 238.15\,K value
+with zero slope, the Debye--H\"uckel enthalpy of dilution
+$A_L=4RT^2\,\mathrm dA_\phi/\mathrm dT$ (about 1.3\,kJ/mol just above
+0\,\textdegree C, now continued below it) vanishes, and the run says so once
+(\code{[aphi-span]}, category \code{validity}).
+\label{sec:ice-law-murphy-koop}%
+\emph{The ice law.}  The crystal of water in a freezing-point or
+freeze-concentration run is a \code{SolidPhase} whose equality of chemical
+potential with the liquid is $\ln a_w=\ln(p_\mathrm{ice}/p_\mathrm{liq})$ at
+equilibrium.  The default law is Murphy \& Koop~\cite{MurphyKoop2005}, eq.~(7)
+(p.~1542) for ice and eq.~(10) (p.~1543) for supercooled liquid, valid
+123--332\,K:
+\begin{align}
+\ln p_\mathrm{ice} &= 9.550426-\tfrac{5723.265}{T}+3.53068\ln T-0.00728332\,T,\label{eq:murphy-koop-ice}\\
+\ln p_\mathrm{liq} &= 54.842763-\tfrac{6763.22}{T}-4.210\ln T+0.000367\,T
+ +\tanh\!\big(0.0415\,(T-218.8)\big)\,\big(53.878-\tfrac{1331.22}{T}-9.44523\ln T+0.014025\,T\big),\label{eq:murphy-koop-liq}
+\end{align}
+($p$ in Pa).  Unlike the constant-$\Delta H_\mathrm{fus}$ law kept for every
+other crystal, $\Delta G_\mathrm{fus}=-RT\ln(p_\mathrm{ice}/p_\mathrm{liq})$
+here carries the liquid/solid heat-capacity term
+$-\Delta C_p\,[(T-T_\mathrm{fus})/T+\ln(T_\mathrm{fus}/T)]/R$ that the
+constant law omits: 0.014 in $\ln a_w$ at $-20$\,\textdegree C, i.e.\ 1.4\,\%
+of the water activity.  Outside 123--332\,K water also falls back to the
+$\Delta H_\mathrm{fus}$ law.  Witness: \code{fpd01\_nacl\_freezing} reaches
+7.006\,K at 2\,mol/kg against 6.984\,K of Hall \emph{et al.}~\cite{HallSternerBodnar1988}
+eq.~(2) (a regression of their measured ice liquidus, $\pm0.030$\,K); before
+the two corrections it was 6.835\,K (1.9\,\% low).
+
+\paragraph{The freeze path: ice withdrawn from the speciation.}\label{sec:freeze-path}
+Operation \code{freezePath} (\file{src/propertyOps/FreezePath.cpp}) cools an
+aqueous analysis along \code{temperature \{ from; to; n; \}}.  A solution cooled
+below its freezing point gives up water as ice, and every solute concentrates
+in what is left.  Ice is not an inner mineral of the speciation (it has no
+master leg); it is withdrawn by an OUTER loop whose unknown is $\ln W$, the kg
+of liquid water per kg of feed water, solved by Brent's method and seeded from
+the previous temperature's $W$ (bracketed downward, the step halving when the
+inner solve fails).  The INNER problem is the ordinary speciation of
+\S\ref{ch:speciation} at molality $m_j=n_j/W$ with the admitted solids, so a
+run without ice is a plain speciation and no existing case changes.
+
+\emph{Ice.}  Ice is present exactly where the liquid water activity equals that
+of the crystal,
+\begin{equation}
+r(W,T)\;=\;\ln a_w(W,T)-\ln\frac{p_\mathrm{ice}(T)}{p_\mathrm{liq}(T)}\;=\;0,
+\label{eq:freeze-path-residual}
+\end{equation}
+with the right-hand term from the same \code{SolidPhase} of water as
+\code{freezingPoint}: Murphy \& Koop (eqs.~\ref{eq:murphy-koop-ice},
+\ref{eq:murphy-koop-liq}), valid 123--332\,K.  With no ice the liquid water
+solves the water balance alone,
+\begin{equation}
+g(W)\;=\;W\Big(1+M_w\sum_p \nu_{w,p}\,n_p(W)\Big)\;=\;W_\mathrm{feed},
+\label{eq:freeze-path-hydrates}
+\end{equation}
+where $n_p$ is the hydrate $p$ formed (mol per kg of liquid water) and
+$\nu_{w,p}$ its water of crystallisation: HYDRATE WATER is withdrawn from the
+liquid exactly as ice water is.  Ice appears when $r>0$ at that $W$; the
+liquidus temperature between two grid points is found by bisection on $T$.
+With ice, $r(W)=0$ is solved on $\ln W$ and the ice is the balance
+$W_\mathrm{ice}=W_\mathrm{feed}-g(W)$.  Every row prints the water balance
+(closed to $10^{-10}$ relative) and the master balances, from the species table
+and the solids, independently of the solver's ledger.
+
+\emph{Guards.}  (a)~At an invariant point (ice and a salt saturated together)
+the liquid composition is fixed by $T$, so $a_w$ is flat in $W$ and no root
+exists below it; the path detects the flat $r$ with a solid saturated, locates
+$T_e$ by bisection on $T$, reports the jump (the liquid vanishes at $T_e$) and
+ends.  (b)~$g(W)$ has slope $1-m_\mathrm{sat}/m_\mathrm{hyd}$ per hydrate and
+can turn near a congruently melting hydrate; at every point with a hydrate
+formed the slope is checked and a non-monotone $g$ is refused by name.
+(c)~\code{crystallization fractional} removes every solid, ice included, at
+each step, so the answer depends on the step: the run repeats the path at half
+the step and prints the change in the final liquid water.  (d)~\code{suppress}
+keeps named solids out and prints their saturation index whenever it is above
+zero.  An inner solve that fails past the first point ENDS the path by name
+(diagnostic \code{T\_pathEnd\_K}, an advisory), never a silent last row.
+
+\emph{Witnesses.}  \file{freeze01\_nacl\_ice\_path}: NaCl 0.5\,mol/kg, 0 to
+$-20$\,\textdegree C, 40 points on Pitzer-HMW.  The ice onset is 271.4597807\,K
+against 271.4597810\,K of \file{fpd01\_nacl\_freezing} for the same molality
+(the same ice and the same surface; the gap, $3\times10^{-7}$\,K, is the two
+bisections' tolerance), and the liquid lies within 0.062\,K of Hall
+\emph{et al.}~\cite{HallSternerBodnar1988} eq.~(2) over every ice row.  A second
+operation admits halite and cools to $-40$\,\textdegree C: guard~(a) locates the
+\emph{metastable} ice--halite invariant and ends the path, because hydrohalite,
+which fixes the real $-21.2$\,\textdegree C eutectic, is identity-only in the
+catalogue.  Further operations of the case exercise guards~(c) and~(d); guard~(c)
+prints $9\times10^{-16}$ there, a weak witness, since an ice-and-halite path is
+path-independent at the invariant.
+
+\emph{Where \file{freeze02\_phosphate\_buffer} ends.}  A sodium phosphate buffer
+(0.1\,mol/kg phosphate, pH near 7) cooled from 25\,\textdegree C with
+Na$_2$HPO$_4\cdot$12H$_2$O and NaH$_2$PO$_4\cdot$2H$_2$O admitted, on the
+low-temperature phosphate set regressed in Choupo (Na--HPO$_4$ and Na--H$_2$PO$_4$
+pairs with their temperature terms, the H$_2$PO$_4$--HPO$_4$ mixing terms, and the
+two solubility constants moved to the PO$_4$ master by the formation records of
+H$_2$PO$_4^-$ and HPO$_4^{2-}$; interim, not reviewed), shows the pH falling from
+6.96 at 25\,\textdegree C to 3.86 at $-10$\,\textdegree C as the dodecahydrate takes
+HPO$_4^{2-}$ out.  The grid asks for $-20$\,\textdegree C; the run ends at the
+invariant point ice + Na$_2$HPO$_4\cdot$12H$_2$O + NaH$_2$PO$_4\cdot$2H$_2$O
+(guard~(a)), $T_e=-10.13$\,\textdegree C, against the measured
+$-9.9$\,\textdegree C of van den Berg \& Rose (1959), which is a holdout: it
+was compared and never fitted, and the model sits 0.23\,K below it.  Their pH of
+3.6 is read after thawing at 25\,\textdegree C and is not the pH of the cold
+liquid printed here.  The Na--HPO$_4$ pair is measured below 0\,\textdegree C only to
+0.11\,mol/kg; at the ionic strength of this path (1--4) it is an extrapolation.
+
+\emph{Validity.}  The ice law holds over 123--332\,K; the activity model's own
+validity decides the rest, and below 0\,\textdegree C a catalogue pair with no
+temperature term is a 25\,\textdegree C number.  A eutectic whose hydrate has
+no record is missed (the liquid goes metastable).  Why not water
+inside the inner Newton (an ice ``mineral'' $\mathrm{H_2O(s)}=\mathrm{H_2O}$)?
+It is the well-posed long-term form, but it changes the Newton every
+speciation case uses; the outer loop changes no run without ice.
+  The ion
 roster is the core seawater/brine system plus carbonates and, since the
 borate slice (\S\ref{sec:hmw-borate}), borate; $\text{H}_4\text{SiO}_4$,
-$\text{HSO}_4^-$ and the higher neutral system are intentionally out.  And $J(x)$ is Pitzer's \emph{approximation} to
-the defining integral (good to $\sim10^{-3}$), not the integral itself
---- accurate enough that the limiting law and the single-salt collapse
-hold to machine precision, but a Chebyshev-grade $J(x)$ would be the next
-refinement if sub-$0.1\%$ $E_\theta$ ever mattered.
+$\text{HSO}_4^-$ and the higher neutral system are intentionally out.  $J(x)$ is the defining integral itself, to double precision
+(\S\ref{sec:hmw-etheta}).
 
 \begin{tutoriallink}
 The HMW model is the \code{pitzer} \code{AqueousActivity} reached through
@@ -31667,6 +31840,66 @@ above the topmost share (it would run up a stage with no liquid), and the
 hydraulics' diameter) are refused by name until each is built and tested
 with dry stages.  Every other column model refuses the keys.
 
+\subsection{The pressure of each stage: a declared linear profile}\label{sec:column-pressure-profile}
+
+A column is not at one pressure: every tray costs a pressure drop, and the
+reboiler is under the sum of them.  By default Choupo's column has ONE pressure,
+\code{operation.P}, for every stage.  Declaring
+\begin{verbatim}
+P                1.01325 bar;
+pressureProfile  { model linear;  trayDrop 0.5 kPa; }     // or  bottom 108 kPa;
+\end{verbatim}
+gives each stage $j$ its own pressure $P_j$.  \code{operation.P} is the pressure
+of stage 1 and is REQUIRED beside the block (the feed's pressure is not a
+fallback: it would put the top at the feed's pressure).  \code{model linear;}
+takes exactly one of \code{trayDrop} ($\Delta P_\text{tray}\ge 0$) or
+\code{bottom} ($P_N > P_1$).
+
+\paragraph{As implemented.}  Let $j_T$ be the first tray: $1$ with a total
+condenser (stage 1 is the top tray) and $2$ when stage 1 is a partial condenser.
+Then
+\begin{equation}
+  P_j = P_1 \;(j\le j_T), \qquad P_j = P_1 + (j-j_T)\,\Delta P_\text{tray}\;\;(j_T<j\le N),
+\end{equation}
+the reboiler (stage $N$) lying at the foot of the last tray's drop; with
+\code{bottom} the drop is $(P_N-P_1)/(N-j_T)$ and $P_N$ is ASSIGNED, never
+recomputed from the sum.  Without the block every $P_j$ is the SAME number
+$P_1$, so a column that does not declare a profile is solved to the last bit as
+before, and \code{trayDrop 0} prints the same numbers as a single pressure.
+The stage rows take $K_{j}(T_j,P_j,\xv_j)$ and the enthalpies at $P_j$; the
+distillate, the reflux and the decanter stay at $P_1$: there is NO condenser or
+reboiler drop, because no source in the corpus gives one (the reflux-drum drop
+is a limit of this model).  The bottoms leave at $P_N$, so the reboiler exchanger
+sizing and the bottoms stream carry $P_N$ with no further code.  The liquid
+stability test and its certificate use each stage's own pressure.
+
+\paragraph{Feeds.}  A feed stream keeps its own pressure and the stage flashes
+it; the McCabe--Thiele $q$ of a stage is taken at that stage's pressure.  An
+inline feed, or a stream with no pressure, takes the pressure of its stage.  A
+stream feed whose own pressure is BELOW its stage's is refused by name.
+
+\paragraph{What is published, and what is refused.}  Only when the block is
+declared: the profile's \code{P} column [kPa], the KPIs \code{P\_top\_bar} and
+\code{P\_bottom\_bar} ($P_N$), and one line printing $P_N$ in kPa and bar.  A
+\code{pressureDesign} (gauge) below the reboiler's pressure is refused by the
+sizing report; that check is unreachable until the hydraulic slice (S3): the sizer needs
+a diameter, only \code{hydraulics \{\}} publishes one, and a profile refuses
+\code{hydraulics \{\}} until then.  The block is read by \code{model fullMESH;} (and its aliases)
+and \code{model simultaneous;} only.  Refused by name, never ignored:
+\code{model hydraulic;} (the pressure from the tray hydraulics, not built
+yet); Wang-Henke, total reflux and rate-based columns (the packed bed computes
+its own profile); a column with a \code{reaction \{\}} (the equilibrium
+constant is a function of $T$ alone and the rate takes no stage); a computed
+\code{efficiency \{\}} or a \code{hydraulics \{\}} block (those rate every tray
+at one pressure) until the hydraulic slice; the sensible-datum enthalpy surface
+(whose $H(T,\xv)$ takes no pressure).
+
+\paragraph{Validity and source.}  A linear drop is a modelling choice, not a
+measurement: the drop per tray is an INPUT (measured on a rig, or computed by
+the tray hydraulics of Section~\ref{sec:hydraulics-round} and entered).  The
+vapour pressure is evaluated at $P_j$ and the Poynting and fugacity corrections
+of the package follow it.
+
 \subsection{Wang-Henke bubble-point method}
 
 The algorithm (Wang \& Henke 1966, \cite{WH}) breaks the coupled system
@@ -32982,6 +33215,145 @@ $0.03360$ (SO$_4$), $1.1706$ (CO$_2$aq) at 298.15~K to $0.4415$, $0.4297$,
 $0.4176$, $0.02874$, $1.1863$ at 323.15~K, the move of the whole model
 (the Debye--H\"uckel slope and the pair series included), not of the mixing
 series alone.  The case proves the arithmetic and the wiring, not the physics.
+
+\subsubsection{Pitzer parameter sets: one family, one $A_\phi$, closed or open}\label{sec:pitzer-parameter-sets}
+The Pitzer parameters of the catalogue tree are individual records, each
+fitted by its author against \emph{that author's} Debye--H\"uckel slope.  A
+\emph{parameter set} is a family of records fitted together, with the
+$A_\phi(T)$ they were fitted with, read together and never mixed silently
+with the tree.  It is a directory
+\file{parameters/Pitzer/<Name>/} holding \file{set.dat} and the member records
+under \file{pairs/}, \file{theta/}, \file{psi/}, \file{lambda/} and
+\file{zeta/}, in the tree's own record forms; the case's own
+\file{constant/parameters/Pitzer/<Name>/} is read before the standards.  A
+directory is a set if and only if it holds \file{set.dat}; the flat tree globs
+never see it.  \file{set.dat} carries \code{recordType pitzerSet;}, \code{name},
+\code{model pitzerHMW;}, \code{convention <word>;}, \code{closed yes|no;} (required),
+\code{admits ( ... );} (closed only) and
+\begin{verbatim}
+aPhi { value 0.391475;      // A_phi at 298.15 K
+       temperatureSeries ( { basis invT;  coefficient -70.0; }
+                           { basis invT2; coefficient 3000.0; } ); }
+\end{verbatim}
+Every member record carries \code{convention <the set's word>;}.
+
+\paragraph{Selection.}  One word, the one the eNRTL sets use:
+\begin{verbatim}
+activityModel { model pitzerHMW; set Name; reason "why this set, for this run"; }
+\end{verbatim}
+or, on a \code{speciate}, \code{scalingScan} or \code{ionExchanger} operation,
+\code{activitySet Name;} with \code{activitySetReason "...";}.  The
+\code{reason} is required for a Pitzer set: a missing or empty one refuses by
+name (an eNRTL set stays backward compatible and only prints a line).  One
+selection per process, written once.
+
+\paragraph{The set's $A_\phi$.}  Under a set
+\begin{equation}\label{eq:pitzer-set-aphi}
+A_\phi(T)=A_\phi(T_{\!0})+\sum_k c_k\,[\varphi_k(T)-\varphi_k(T_{\!0})],
+\end{equation}
+the deviation form of \eqref{eq:pitzer-series}, exactly \code{value} at
+$T_{\!0}=298.15$~K, and it \emph{replaces} the solvent's Born--Bjerrum
+$A_\phi$ at every $A$ site of both kernels: the osmotic and $\gamma$ sums, the
+electrostatic unsymmetrical term $E\theta$ and its derivatives, the single-salt
+verification and its limiting law.  Mixing the set's $\beta$ with another
+$A_\phi$ would be wrong by construction.  The word \code{invT2} ($\varphi=1/T^2$,
+$\varphi'=-2/T^3$, $\varphi''=6/T^4$) is the ninth basis word of
+\file{PitzerTemperatureSeries.H}; the series gate differences it against
+Richardson extrapolation.  Source: the dependence is the set's own, as
+published with it (Toner and Catling style fits use $1/T$ and $1/T^2$ terms).
+
+\paragraph{Closed and open.}  \code{closed yes}: the set owns the whole
+liquid; no tree record is read, a charged species in play that is neither a
+member ion nor \code{admits}-listed refuses (R-P1; the admitted trace ions
+carry zero terms), and the set's $A_\phi$ is the only one.  \code{closed no}:
+the set's records replace the tree's where it holds them, every other term is
+the tree's, and the first use of a tree term is printed (\code{[set-open]}).
+Validity: the set's own fitted temperature span, which is the member records'
+\code{provenance.validity}.
+
+\paragraph{Refusals.}  R-P1: a foreign ion in a closed set.  R-P2: a member
+record without the set's \code{convention} (a hybrid).  R-P3: a second,
+different set selected in one process.  R-P4: an unknown set (no
+\file{set.dat}).  And the missing \code{reason}.  All name the set, the ion or
+record, and the way out.
+
+\paragraph{The set's solids, its closed network and the eq-32 loader.}\label{par:pitzer-set-solids}
+\emph{Solids.}  A set that fitted its solubility constants with its virials
+carries them: \file{<Name>/solids.dat} (\code{recordType pitzerSetSolids;},
+the set's \code{convention}, and one block per solid with its
+\code{aliases ( ... )}, its $\ln K(T)$ and its \code{source}).  A solid is
+named by the catalogue's phase name or by an alias (the paper's name:
+leonhardite is Toner's starkeyite); the stoichiometry stays the catalogue
+component's, so a set solid with no catalogue phase refuses, as does a name
+or alias used twice or matching two catalogue phases.  Every solid the set
+names takes the set's constant, whatever its number of masters, and every
+ordered pair of phases that \code{sameSolidAs} declares is applied (a solid
+with two or more masters was once skipped silently); the saturation-index
+line says \code{SI\_x is on the constant of the Pitzer set S}.  A
+\emph{closed} set is closed over solids too: a catalogue solid it does not
+own leaves the run (said once, with the count of those carrying an ion foreign
+to the set), and a closed set with no \file{solids.dat} prices no solid
+against its liquid.  A catalogue phase without an \code{equilibrium}
+(hydrohalite carries only its composition) is admitted if and only if the set
+owns it.
+
+\emph{The closed network.}  \code{complexes ( ... );} in \file{set.dat} lists
+the aqueous associations the set's fit contains; \code{complexes ( );} says
+that none is formed, every association being inside the virial terms (Toner
+and Catling's model has no ion pairs).  The network records the set does not
+name are dropped and listed (\code{not formed under Toner2017: HClaq}).
+$\mathrm{H^+}$ and $\mathrm{OH^-}$ stay as trace ions with zero interaction
+terms, so the autoprotolysis is still solved, but \code{reportsPH no;} removes
+the pH from the run's diagnostics: the set has no $\mathrm{H^+}$ of its own
+(2017b, p.~B).  Toner's Table 1 solution then carries nothing beyond its six
+ions and the traces $m_{\mathrm H}=5\times10^{-7}$,
+$m_{\mathrm{OH}}=4\times10^{-7}$~mol/kg.
+
+\emph{The eq-32 loader.}  Toner and Catling print every solubility constant
+and the ice row as six numbers $a_0\ldots a_5$ of
+\begin{equation}\label{eq:toner-eq32}
+\ln K(T)=a_0+a_1\Big(\frac1T-\frac1{T_r}\Big)+a_2\ln\frac T{T_r}+a_3(T-T_r)
++a_4(T^2-T_r^2)+a_5\Big(\frac1{T^2}-\frac1{T_r^2}\Big),\qquad T_r=298.15~\mathrm K,
+\end{equation}
+and the engine's analytic form is $\log_{10}K=A_1+A_2T+A_3/T+A_4\log_{10}T
++A_5/T^2+A_6T^2$ on absolute bases.  One function (\code{toner32ToAnalytic})
+converts them, term by term and exactly: $A_3=a_1/\ln10$, $A_4=a_2$,
+$A_2=a_3/\ln10$, $A_6=a_4/\ln10$, $A_5=a_5/\ln10$, and every $T_r$ constant
+goes into $A_1=\big(a_0-a_1/T_r-a_2\ln T_r-a_3T_r-a_4T_r^2-a_5/T_r^2\big)/\ln10$,
+so that $\log_{10}K(T_r)=a_0/\ln10$.  A record states
+\code{lnK \{ form toner2017eq32; coefficients (a0 a1 a2 a3 a4 a5); \}}; any
+other form or a count other than six refuses.  The ice row converted this way
+equals ColdChem's \code{-analytic} line to the seven printed digits (gate
+\code{check\_pitzer\_set}, D6 rows; halite from Table 11, p.~M).
+
+\emph{What Toner's Tables 1 and 2 are, and the rule that follows.}\label{par:pitzer-set-toner-table1}
+The printed Tables 8--11 are the parameters of ColdChem.dat term by term (the
+set's records equal it to the seventh digit; \code{bin/curate/compare\_coldchem.py}).
+The \emph{results} of Tables 1 and 2 come from another iteration of the same
+fit: equal to the parameters at 298.15~K and apart below it.  On Table 1's
+solution (Na, K, Ca, Mg 1~mol/kg; Cl, SO$_4$ 2~mol/kg) the engine, PHREEQC on
+the set's records and PHREEQC on ColdChem.dat agree with one another and miss
+the page by the same amounts: at 223.15~K $\gamma_{\mathrm{Mg}}$ by $-3.3$ and
+$\gamma_{\mathrm{Cl}}$ by $-9.7$ units of the last printed digit ($-0.16$~\%
+and $-0.07$~\%), and $a_w$ by $+0.6$ at 273.15~K; Table 2's $\log K$ imply
+differences of up to $85\times10^{-4}$ per phase, zero at 298.15~K and
+different for each.  No correct Pitzer code, with the exact $J$ (the 1975 form
+misses 298.15~K by 19 digits in $\gamma_{\mathrm{Cl}}$), meets the page below
+298.15~K.  The rule (F1): at 298.15~K the page is an \emph{anchor}, every
+printed digit (worst cell 0.42 of a digit); at 273.15, 248.15 and 223.15~K the
+engine is held to PHREEQC run on the records ($\gamma$ to $5\times10^{-8}$,
+$a_w$ to $2.4\times10^{-6}$, the last being the water record's $M=18.015$
+against PHREEQC's 18.0153), and the page is a named comparison with its known
+misses, never a gate.  The same rule holds for Table 2's saturation indices.
+Case: \code{lowT01\_toner\_check}.
+
+\paragraph{Not the same as \file{PairSets.H}.}  The engine has two kinds of
+``set'': the electrolyte \emph{families} of this section, which carry
+set-level physics ($A_\phi$, closure), and the molecular \emph{pair
+alternatives} (NRTL, UNIQUAC, Wilson) chosen inside one model, which carry
+none.  The gate \code{check\_set\_records} reads both kinds of directory;
+\code{check\_pitzer\_set} runs the probe that proves a pinned set equals a
+hand-built kernel to $10^{-13}$ and fires each refusal once.
 
 \subsubsection{Pitzer temperature forms: the series, the printed forms and the rule that converts them}\label{sec:pitzer-temperature-forms}
 A Pitzer pair record gives $\beta^{(0)}$, $\beta^{(1)}$, $\beta^{(2)}$ and
@@ -47787,6 +48159,47 @@ product: AAD 125.9\,\%, every point above). The deviation is a film coefficient 
 (or the area of Tsai's fit too low there), and the law is not conservative at low load. Source: Wang (2015), Eqs.~5-8 to 5-10, 5-16 to 5-22,
 Table~5.3; Valenz et al.\ (2011); Tsai et al.\ (2011), Eq.~21.
 
+\paragraph{The packing laws at a list of points: the props operation \texttt{packingCorrelation}.}\label{sec:packing-correlation-op}
+The \texttt{choupoProps} operation \texttt{packingCorrelation} evaluates the correlations of this chapter
+without a column: at a list of points $(L, u_G \text{ or } F, T, P)$ it returns, for one packing (a record of the assets
+home or inline geometry), the effective area $a_e$, the film coefficients $k_L$, $k_G$, the products $k_La$, $k_Ga$,
+the heights $H_G$, $H_L$, $H_{OG}$, the holdup, the pressure drop and the flood fraction.  The laws are the ones the
+packed units use, chosen by the same words as a unit's \texttt{packing \{\}} block:
+\texttt{model} Rocha--Bravo--Fair (\ref{sec:packing-rbf}), Delft (\ref{sec:packing-delft}), Billet--Schultes
+(\ref{sec:billetSchultes}) or Onda (\ref{sec:packing-onda}); \texttt{effectiveArea Tsai} (\ref{sec:packing-tsai});
+\texttt{filmCoefficients Wang} (\ref{sec:packing-wang-films}); \texttt{hydraulics GPDC} (\ref{sec:packing-gpdc}).
+The liquid density, viscosity and surface tension come from the package's single liquid-property door, the gas
+density and viscosity from the package's equation of state and gas transport, so the operation and the unit print the
+same number for the same state.  \emph{Diffusivities are never defaulted}: $D_L$ is either the package's liquid
+diffusivity of a named solute in the liquid or a declared value (or a value per point), and $D_G$ is the package's
+gas diffusivity of a named solute, Fuller's equation with declared volumes and molar masses, or a declared value;
+a case that gives none is refused by name.
+
+Where a point carries a measured value (inline, or read by column from a data file) the operation prints the signed
+deviation per point and the absolute average deviation (AAD) per quantity, the figure the gates of
+sections~\ref{sec:packing-anchor} and \ref{sec:packing-hydraulics-anchor} pin.  \emph{Flooding}: a point is
+left out of every AAD (and of the transfer-unit quantities) when the model itself says it floods (Rocha--Bravo--Fair's
+drop above \texttt{floodDrop}, the GPDC's flood line, Billet--Schultes' flood fraction), and it is listed as
+\texttt{FLOODED}; \texttt{floodDrop} (Pa/m) replaces the model's flood-defining drop where the experiment states its
+own (Wang: 1630~Pa/m), and \texttt{floodCriterion} (Pa/m) additionally leaves out every point whose \emph{measured}
+drop is at or above it.  The counts are published, so what was excluded is never silent.
+
+\emph{Transfer units.}  Given $\lambda = mG/L$ (or $m$, $G$, $L$), the operation combines the two film heights as
+\begin{align}
+H_{OG} &= H_G + \lambda H_L, \label{eq:packop-hog}\\
+\mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda-1}, \qquad \mathrm{HETP}\to H_{OG}\ (\lambda\to1), \label{eq:packop-hetp}\\
+f_L &= \frac{\lambda H_L}{H_{OG}}, \label{eq:packop-share}
+\end{align}
+the liquid-film share $f_L$ of the height of a transfer unit; \texttt{lambdaSweep} tabulates the three over a list of
+$\lambda$.  With \texttt{heights \{ HG, HL \}} and no bed only these relations are evaluated.  Validity: the
+equilibrium line and the operating line are both straight over the bed (constant $m$ and $\lambda$: dilute
+absorption or stripping, or a stage of a column where both slopes are nearly constant); for curved lines $\lambda$ is
+a local value and Eq.~\eqref{eq:packop-hetp} is not the HETP of the whole bed.  Example ($H_G = 0.45$~m,
+$H_L = 0.30$~m): $\lambda = 0.8$ gives $H_{OG} = 0.69$~m, HETP $= 0.770$~m and $f_L = 0.348$; $\lambda = 1$ gives
+HETP $= H_{OG} = 0.75$~m.  Source: Rocha, Bravo and Fair (1996, Eqs.~16--17)\cite{RochaBravoFair1996}, the standard
+two-film combination of Treybal and of Seader, Henley and Roper.  The cases \texttt{packingAnchor01}--\texttt{03} and
+\texttt{packingHydraulics01}--\texttt{02} read their AADs from this operation.
+
 \subsubsection{The packed absorber, solved in space (\code{packedAbsorber})}\label{sec:packedAbsorber}
 The unit \code{packedAbsorber} solves a packed bed of height $Z$ and diameter $D_T$ in space, not by
 stages: gas rising, liquid falling, both in plug flow, with the transferring solutes crossing two films.
@@ -50463,12 +50876,35 @@ V.\ Effects of Higher-Order Electrostatic Terms'', \emph{J.\ Solution
 Chem.}, 4(3), 249--265 (1975). The unsymmetrical higher-order mixing
 term $E_\theta(I)$ and its integral $J(x)$ (Eqs.~\ref{eq:etheta},
 \ref{eq:Jfunc}) for like-sign ions of different charge, evaluated in
-\code{PitzerForm::Etheta}; the closed-form $J(x)$ approximation is the
-one tabulated in Pitzer (1991) ``Activity Coefficients in Electrolyte
-Solutions'', 2nd ed., CRC, ch.~3, and used by USGS PHRQPITZ (Plummer et
-al.\ 1988).
+\code{PitzerForm::Etheta}; the integral is evaluated exactly
+(series and Chebyshev table, \S\ref{sec:hmw-etheta}).
+
+\bibitem{Plummer1988} Plummer, L. N., Parkhurst, D. L., Fleming, G. W.,
+\& Dunkle, S. A., ``A computer program incorporating Pitzer's equations
+for calculation of geochemical reactions in brines'', U.S.\ Geological
+Survey Water-Resources Investigations Report 88-4153 (1988).  Harvie's
+Chebyshev coefficients for $J(x)$ (p.~197, \code{DATA AK}) and their
+evaluation (p.~250, \code{BDK}); read and measured against the quadrature
+of \S\ref{sec:hmw-etheta}, not used.
 
 \bibitem{KimFrederick1988} Kim, H.-T., \& Frederick, W. J., Jr., ``Evaluation of Pitzer Ion Interaction Parameters of Aqueous Electrolytes at 25~$^\circ$C. 1. Single Salt Parameters'', J.\ Chem.\ Eng.\ Data \textbf{33} (1988) 177--184. Source of the 25~$^\circ$C single-salt pair records of Section~\ref{sec:pitzer-kim-frederick}.
+
+\bibitem{ArcherWang1990} Archer, D. G., \& Wang, P., ``The Dielectric
+Constant of Water and Debye--H\"uckel Limiting Law Slopes'', \emph{J.\ Phys.\
+Chem.\ Ref.\ Data}, 19(2), 371--411 (1990). Eqs.~(1a) and (3), Tables~1, 2
+and~5: the permittivity and the Debye--H\"uckel slopes $A_\phi$, $A_H$, $A_J$
+of water between 238 and 573\,K at 0.1\,MPa or the saturation pressure.
+
+\bibitem{MurphyKoop2005} Murphy, D. M., \& Koop, T., ``Review of the vapour
+pressures of ice and supercooled water for atmospheric applications'',
+\emph{Q.\ J.\ R.\ Meteorol.\ Soc.}, 131, 1539--1565 (2005). Eq.~(7), p.~1542,
+for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
+
+\bibitem{HallSternerBodnar1988} Hall, D. L., Sterner, S. M., \& Bodnar, R. J.,
+``Freezing point depression of NaCl--KCl--H$_2$O solutions'', \emph{Econ.\
+Geol.}, 83(1), 197--202 (1988). Eq.~(2), p.~198: $\theta=cS+eS^3$
+($\pm0.030$\,K), the regression of their measured ice liquidus; for pure NaCl
+$c=0.6037$, $e=5.812\times10^{-4}$, $S$ in wt\,\%.
 
 \bibitem{Bromley1973} Bromley, L. A., ``Thermodynamic properties of strong
 electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)

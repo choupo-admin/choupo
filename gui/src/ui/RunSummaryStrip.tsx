@@ -101,6 +101,8 @@ function Products({ s, noStreamStates, declared }: {
   );
 }
 
+import { RunReplay } from "./RunReplay.js";
+
 export function RunSummaryStrip() {
   const runResult: RunResult | null | undefined = useStore((s) => s.runResult);
   const runStatus = useStore((s) => s.runStatus);
@@ -122,6 +124,7 @@ export function RunSummaryStrip() {
         style={{ flex: "0 0 auto" }}>
         {sentence}
       </Text>
+      {phase === "done" && <RunReplay />}
       {phase === "idle" && (
         <Text size="xs" c="dimmed">
           The canvas shows the case's declared inputs and, on produced streams, the seeds of

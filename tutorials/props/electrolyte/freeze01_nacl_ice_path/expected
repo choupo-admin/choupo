@@ -1,0 +1,45 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    nacl_path              I_last           4.91662776237      1e-4
+diag    nacl_path              T_iceOnset_K     271.459780655      1e-4
+diag    nacl_path              W_last_kg        0.101695720089     1e-4
+diag    nacl_path              aw_last          0.822701459329     1e-4
+diag    nacl_path              ice_last_kg      0.898304279911     1e-4
+diag    nacl_path              masterBalanceMaxRel 2.22044604925e-16  1e-4
+diag    nacl_path              nPoints          40                 1e-4
+diag    nacl_path              pH_first         7.42818006378      1e-4
+diag    nacl_path              pH_last          7.57646948869      1e-4
+diag    nacl_path              waterBalanceMaxRel 0                  1e-4
+diag    nacl_metastable_invariant I_last           6.38508539912      1e-4
+diag    nacl_metastable_invariant T_invariant_K    243.659361055      1e-4
+diag    nacl_metastable_invariant W_last_kg        0.0783074883009    1e-4
+diag    nacl_metastable_invariant aw_last          0.7535326163       1e-4
+diag    nacl_metastable_invariant ice_last_kg      0.921692511699     1e-4
+diag    nacl_metastable_invariant masterBalanceMaxRel 2.22044604925e-16  1e-4
+diag    nacl_metastable_invariant nPoints          25                 1e-4
+diag    nacl_metastable_invariant n_halite_last    0                  1e-4
+diag    nacl_metastable_invariant pH_first         7.45978350236      1e-4
+diag    nacl_metastable_invariant pH_last          7.7443956944       1e-4
+diag    nacl_metastable_invariant waterBalanceMaxRel 0                  1e-4
+diag    nacl_fractional        I_last           6.38508539912      1e-4
+diag    nacl_fractional        T_invariant_K    243.659361055      1e-4
+diag    nacl_fractional        W_last_kg        0.0783074883009    1e-4
+diag    nacl_fractional        aw_last          0.7535326163       1e-4
+diag    nacl_fractional        halvingDiffRel   8.86108602698e-16  1e-4
+diag    nacl_fractional        ice_last_kg      0.921692511699     1e-4
+diag    nacl_fractional        masterBalanceMaxRel 2.22044604925e-16  1e-4
+diag    nacl_fractional        nPoints          25                 1e-4
+diag    nacl_fractional        n_halite_last    0                  1e-4
+diag    nacl_fractional        pH_first         7.45978350236      1e-4
+diag    nacl_fractional        pH_last          7.7443956944       1e-4
+diag    nacl_fractional        waterBalanceMaxRel 2.22044604925e-16  1e-4
+diag    nacl_halite_suppressed I_last           7.16457578666      1e-4
+diag    nacl_halite_suppressed W_last_kg        0.0697878025121    1e-4
+diag    nacl_halite_suppressed aw_last          0.711427869867     1e-4
+diag    nacl_halite_suppressed ice_last_kg      0.930212197488     1e-4
+diag    nacl_halite_suppressed masterBalanceMaxRel 2.22044604925e-16  1e-4
+diag    nacl_halite_suppressed nPoints          31                 1e-4
+diag    nacl_halite_suppressed pH_first         7.45978350236      1e-4
+diag    nacl_halite_suppressed pH_last          7.89203474675      1e-4
+diag    nacl_halite_suppressed waterBalanceMaxRel 0                  1e-4

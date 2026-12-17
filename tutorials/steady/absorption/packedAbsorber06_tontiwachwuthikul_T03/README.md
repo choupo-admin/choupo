@@ -34,4 +34,4 @@ AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every 
 Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the
 same profile).  The bulk-reaction regime is design stage R (section 7b), not built.  The five high-Ha runs (T7, T8, T10, T11, T12) converge
 since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at
-the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run.  Theory Guide `sec:reactiveFilmColumn`.
+the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run.  Theory Guide `sec:reactiveFilmColumn`.

@@ -306,13 +306,16 @@ describe("the engine's ice (the witness the chapter runs live)", () => {
     expect(iceRows("a,b\n1,2")).toEqual([]);
   });
 
-  it("the relation of step 2, without the heat-capacity term, reproduces the engine's saturation value", () => {
+  it("the engine's saturation value is Murphy & Koop; the dHfus relation of step 2 differs from it by the heat-capacity term", () => {
     const rows = iceRows(witnessOutput(ICE_WITNESS_DIR, ICE_CSV));
     const withIce = rows.filter((x) => x.solidFraction > 0);
     expect(withIce.length).toBeGreaterThan(5);
     for (const x of withIce) {
       const rel = Math.exp(lnIdealSolubility(x.T, WATER_FUSION));
-      expect(Math.abs(rel - x.aEq)).toBeLessThan(1e-9);        // the engine's SolidPhase, same two numbers (measured 5e-12)
+      // aEq is Murphy & Koop 2005 (SolidPhase::fusionGibbs); the dHfus relation lacks the dCp term, so ln a_w differs
+      expect(Math.abs(Math.log(rel) - Math.log(x.aEq))).toBeLessThan(0.03);
+      expect(Math.abs(Math.log(rel) - Math.log(x.aEq))).toBeGreaterThan(1e-4);
+      if (Math.abs(x.T - 253.15) < 0.01) expect(Math.abs(Math.log(rel) - Math.log(x.aEq))).toBeCloseTo(0.0139, 3);
       expect(Math.abs(x.aWater - x.aEq)).toBeLessThan(1e-8);   // gamma_w x_w sits on the saturation line
     }
   });

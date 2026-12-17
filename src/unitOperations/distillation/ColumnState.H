@@ -105,7 +105,9 @@ struct TrialRecorder
 struct ColumnEval
 {
     const ThermoPackage&          thermo;
-    const scalar&                 P;
+    //  C765 S1a: the pressure of each stage [Pa] (ColumnSpec::Pstage, size N); the scalar P
+    //  is gone so that every reader names its stage.
+    const sVector&                Pstage;
     const columnLayout::Layout&   lay;
     TrialRecorder&                rec;
     Traffic&                      traffic;

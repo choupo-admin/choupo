@@ -430,13 +430,26 @@ private:
                     cur_ = tk_.next();
                     continue;
                 }
+                //  A `$var` inside a scalar list (C767): `( $f_HP $f_PX )` or
+                //  `( 0.3 $f_PX )`.  Such a list is kept as the WORDS it was
+                //  written in (each number by its own token text) and
+                //  lookupList resolves it at lookup time, LIVE, through the
+                //  one resolver a scalar `$var` uses (resolveReference_).
+                //  A list with no `$` takes exactly the paths it took before.
+                const auto isRef = [](const Token& t)
+                { return t.kind == TokKind::Word && !t.text.empty() && t.text.front() == '$'; };
                 if (cur_.kind == TokKind::Number)
                 {
                     std::vector<scalar> list;
+                    std::vector<std::string> written;   // token texts, for a list with a `$`
+                    bool hasRef = false;
                     while (cur_.kind != TokKind::RParen)
                     {
+                        written.push_back(cur_.text);
                         if (cur_.kind == TokKind::Number)
                             list.push_back(cur_.number);
+                        else if (isRef(cur_))
+                            hasRef = true;
                         else if (cur_.kind == TokKind::Word)
                         {
                             try { list.push_back(std::stod(cur_.text)); }
@@ -453,19 +466,31 @@ private:
                     expect(TokKind::RParen, "')' to close list '" + key + "'");
                     cur_ = tk_.next();
                     expect(TokKind::Semi, "';' after list '" + key + "'");
-                    dict.insert(key, list);
+                    if (hasRef) dict.insert(key, written);
+                    else        dict.insert(key, list);
                 }
                 else if (cur_.kind == TokKind::Word)
                 {
                     std::vector<std::string> list;
+                    std::string firstNumberAt;   // a number is a word list's error unless a `$` makes it a scalar list
+                    bool hasRef = false;
                     while (cur_.kind != TokKind::RParen)
                     {
-                        if (cur_.kind != TokKind::Word)
+                        if (cur_.kind == TokKind::Number)
+                        {
+                            if (firstNumberAt.empty()) firstNumberAt = tk_.loc();
+                        }
+                        else if (cur_.kind != TokKind::Word)
                             throw std::runtime_error(tk_.loc() +
                                 ": expected word or ')' in word list");
+                        else if (isRef(cur_))
+                            hasRef = true;
                         list.push_back(cur_.text);
                         cur_ = tk_.next();
                     }
+                    if (!firstNumberAt.empty() && !hasRef)
+                        throw std::runtime_error(firstNumberAt +
+                            ": expected word or ')' in word list");
                     expect(TokKind::RParen, "')' to close list '" + key + "'");
                     cur_ = tk_.next();
                     expect(TokKind::Semi, "';' after list '" + key + "'");
@@ -892,6 +917,25 @@ const EntryValue& Dictionary::entryValue(const std::string& key) const
     return it->second;
 }
 
+//  ONE resolver of a `$name` reference, for a scalar entry and for an element
+//  of a scalar list alike (C767): LIVE against the root's variables block, and
+//  refused BY NAME when there is no block or the variable is undeclared.
+scalar Dictionary::resolveReference_(const std::string& key,
+                                     const std::string& ref) const
+{
+    if (!varsDict_)
+        throw std::runtime_error("Dictionary '" + name_ + "' (" + source_ +
+            "): entry '" + key + "' references $" + ref +
+            " but the case file has no top-level `variables {... }`"
+            " block to resolve it against");
+    if (!varsDict_->found(ref))
+        throw std::runtime_error("Dictionary '" + name_ + "' (" + source_ +
+            "): entry '" + key + "' references undeclared variable $" +
+            ref + " (add `" + ref + " <value>;` to the case's"
+            " `variables {... }` block)");
+    return varsDict_->lookupScalar(ref);
+}
+
 scalar Dictionary::lookupScalar(const std::string& key) const
 {
     note(key);
@@ -904,20 +948,7 @@ scalar Dictionary::lookupScalar(const std::string& key) const
     if (std::holds_alternative<scalar>(it->second))
         return std::get<scalar>(it->second);
     if (std::holds_alternative<Reference>(it->second))
-    {
-        const std::string& ref = std::get<Reference>(it->second).name;
-        if (!varsDict_)
-            throw std::runtime_error("Dictionary '" + name_ + "' (" + source_ +
-                "): entry '" + key + "' references $" + ref +
-                " but the case file has no top-level `variables {... }`"
-                " block to resolve it against");
-        if (!varsDict_->found(ref))
-            throw std::runtime_error("Dictionary '" + name_ + "' (" + source_ +
-                "): entry '" + key + "' references undeclared variable $" +
-                ref + " (add `" + ref + " <value>;` to the case's"
-                " `variables {... }` block)");
-        return varsDict_->lookupScalar(ref);
-    }
+        return resolveReference_(key, std::get<Reference>(it->second).name);
     if (std::holds_alternative<std::string>(it->second))
     {
         try { return std::stod(std::get<std::string>(it->second)); }
@@ -949,6 +980,45 @@ std::vector<scalar> Dictionary::lookupList(const std::string& key) const
             "': missing list entry '" + key + "'");
     if (std::holds_alternative<std::vector<scalar>>(it->second))
         return std::get<std::vector<scalar>>(it->second);
+    //  A scalar list that names a `$var` (C767) is stored as the words it was
+    //  written in; each element is a number or a reference, resolved here on
+    //  every lookup so a driver's write to variables.X is seen live.  A word
+    //  list with no `$` is not a scalar list, exactly as before.
+    if (std::holds_alternative<std::vector<std::string>>(it->second))
+    {
+        const auto& words = std::get<std::vector<std::string>>(it->second);
+        const bool hasRef = std::any_of(words.begin(), words.end(),
+            [](const std::string& w) { return !w.empty() && w.front() == '$'; });
+        if (hasRef)
+        {
+            std::vector<scalar> out;
+            out.reserve(words.size());
+            for (const auto& w : words)
+            {
+                if (!w.empty() && w.front() == '$')
+                {
+                    const std::string ref = w.substr(1);
+                    const bool plain = !ref.empty() && std::all_of(ref.begin(), ref.end(),
+                        [](char c) { return std::isalnum(static_cast<unsigned char>(c)) || c == '_'; });
+                    if (!plain)
+                        throw std::runtime_error("Dictionary '" + name_ + "' (" + source_ +
+                            "): list '" + key + "' holds '" + w + "'; a reference name"
+                            " must be a plain identifier (letters / digits / underscore only)");
+                    out.push_back(resolveReference_(key, ref));
+                    continue;
+                }
+                std::size_t used = 0;
+                scalar v = 0.0;
+                try { v = std::stod(w, &used); } catch (...) { used = 0; }
+                if (used == 0 || used != w.size())
+                    throw std::runtime_error("Dictionary '" + name_ + "' (" + source_ +
+                        "): list '" + key + "' holds '" + w + "', which is neither"
+                        " a number nor a `$variable`");
+                out.push_back(v);
+            }
+            return out;
+        }
+    }
     throw std::runtime_error("Dictionary '" + name_ +
         "': entry '" + key + "' is not a list of scalars");
 }

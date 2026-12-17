@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*134 of 134 registered operations carry a schema and are documented below.*
+*136 of 136 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -242,6 +242,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `feeds` |   | array[object] | — | Maps each input stream to a stage — REQUIRED once the column has more than one input, since positional binding cannot say which stream en… |
 | `sideDraws` |   | array[object] | — | Product withdrawn between the ends. A draw's phase decides which internal traffic it removes, so it is a separation decision, not just a … |
 | `murphreeEfficiency` |   | number | - | Fraction of the equilibrium change each tray actually achieves; defaults to 1 (equilibrium stages). Any value other than 1 makes the stag… |
+| `pressureProfile` |   | object | — | How the pressure rises down the trays, with `P` the pressure of stage 1 (REQUIRED beside this block; the feed's pressure is NOT a fallbac… |
 | `condenser` |   | object | — | The condenser's own block. `type` decides what stage 1 IS, the same in every method: `total` (the default, announced when used) -- nStage… |
 | `hydraulics` |   | object | — | Present = run a hydraulic RATING on the converged profile, which the stage equations never do: can the trays pass the traffic? Give `diam… |
 | `totalReflux` |   | object | — | Read only under `model totalReflux;`: no feed, no products. The c open degrees of freedom are closed by the boil-up (exactly one of `boil… |
@@ -427,6 +428,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `feeds` |   | array[object] | — | Maps each input stream to a stage — REQUIRED once the column has more than one input, since positional binding cannot say which stream en… |
 | `sideDraws` |   | array[object] | — | Product withdrawn between the ends. A draw's phase decides which internal traffic it removes, so it is a separation decision, not just a … |
 | `murphreeEfficiency` |   | number | - | Fraction of the equilibrium change each tray actually achieves; defaults to 1 (equilibrium stages). Any value other than 1 makes the stag… |
+| `pressureProfile` |   | object | — | How the pressure rises down the trays, with `P` the pressure of stage 1 (REQUIRED beside this block; the feed's pressure is NOT a fallbac… |
 | `condenser` |   | object | — | The condenser's own block. `type` decides what stage 1 IS, the same in every method: `total` (the default, announced when used) -- nStage… |
 | `hydraulics` |   | object | — | Present = run a hydraulic RATING on the converged profile, which the stage equations never do: can the trays pass the traffic? Give `diam… |
 | `totalReflux` |   | object | — | Read only under `model totalReflux;`: no feed, no products. The c open degrees of freedom are closed by the boil-up (exactly one of `boil… |
@@ -728,6 +730,29 @@ A flash SPECIFIED by a pair other than (T, P): (P, H), (P, S), (T, V/F) or (P, V
 | `window` |   | object | — | Defaults 50-1500 K and 100 Pa - 1000 bar. A target the window cannot reach is refused naming both ends. |
 | `convergence` |   | object | — | Defaults per pair: 1e-6 J/mol (PH), 1e-9 J/(mol K) (PS), 1e-11 on the vapour fraction; maxIter 100. Announced when defaulted. |
 
+## `freezePath`  (Freeze path (ice withdrawn from the speciation))
+
+An aqueous solution cooled along a temperature grid with ICE withdrawn from the speciation. The outer unknown is ln W, the kg of liquid water per kg of feed water, solved by Brent and seeded from the previous temperature; the inner solve is the ordinary speciation at molality n_j/W with the admitted solids. Ice is present exactly where a_w(W,T) equals ice's a_w, ln(p_ice/p_liq) from the SolidPhase of water. Guards: (a) an invariant point (a_w flat in W) is located by bisection on T and ends the path; (b) without ice, the water held by liquid plus hydrates must rise with W, else refused by name; (c) `crystallization fractional` removes every solid at each step and repeats the path at half the step; (d) `suppress` names solids kept out and prints their SI when above zero. Per temperature: liquid water, ice, hydrate water, each solid, every species' molality and gamma, a_w, the pH when the network reports one, and the water and master balances.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `totals` |   | object | — | Synonym of `analyticalTotals`. |
+| `analyticalTotals` |   | object | — | `{ Na 0.486 mol/kg; Cl 0.566 mol/kg; ... }` — the element/master totals the solution is made of. `totals` is accepted as a synonym. |
+| `composition` |   | object | — | Alternative to the totals block for a case that states the solution as a composition. |
+| `pH` | ✓ | number | - | Fixes the proton balance. Read on the single-ion convention of the activity parameterisation in use — a meter reading is NBS and the run … |
+| `totalsBasis` |   | string | — | `analytical` (default): a measured ion analysis, where a feed charge imbalance is evidence of lab error and the solved-pH advisory says s… |
+| `activityModel` |   | string | — | Which per-ion model prices the gammas, e.g. davies or pitzerHMW. The model is the experiment's subject here, which is why a props BENCH m… |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
+| `networkScope` |   | string | — | full (default): every curated chemistry record reachable from the feed. restricted: only the records admitted in network ( ... ) -- requi… |
+| `network` |   | array[string] | — | Record file stems (e.g. water-dissociation) admitted when networkScope is restricted. Every name must resolve to a loaded chemistry recor… |
+| `reason` |   | string | — | Required with networkScope restricted: WHY the network is deliberately smaller (e.g. HMW theta/psi were fitted to a non-pairing treatment… |
+| `temperature` | ✓ | object | — | `{ from <K>; to <K>; n <int>; }` -- the path cools from `from` to `to` (to < from) in n points. |
+| `equilibrate` |   | object | — | Present = let the named solids precipitate to SI = 0. `minerals` is the ONLY key accepted inside; an empty list is refused, and so is any… |
+| `suppress` |   | array[string] | — | Minerals of the network kept out of the solid set; the SI of each is printed whenever it rises above zero on the path. A name that is not… |
+| `crystallization` |   | string | — | `equilibrium` (default): every solid stays in contact with the liquid. `fractional`: every solid, ice included, is removed at each step; … |
+| `output` | ✓ | object | — | `{ file <name>.csv; }` -- one row per temperature. |
+
 ## `freezingPoint`  (Freezing-point curve (ice witness))
 
 Freezing-point curve T_f(m) of a single salt in water, solved as chemical-potential equality between an actual crystallising SolidPhase (ice) and the Pitzer surface's water activity: f_solid(T) = a_w(m,T)*Psat(T). The first case-reachable consumer of the crystal; its announced approximations (no dCp term, sub-freezing Psat extrapolation) fire on every run. Diagnostics: T_f and depression at the grid end, the dilute-limit slope against nu*K_f (the derived cryoscopic constant), and the depression AAD against a measured dataset via the standard validation block.
@@ -898,6 +923,8 @@ Ion-exchange contactor on a flowsheet stream: the feed's ions equilibrate with a
 | `resinDose` |   | number | - | Bed volume contacted per mass of water (X_total = CEC × dose); the announce shows the arithmetic. |
 | `bedVolume` |   | number | m3 | Alternative dosing form: the absolute bed volume. |
 | `pH` |   | number | - | Fixes the proton balance; omit to have the pH SOLVED from the network. |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
 | `activityModel` |   | string | — | Per-ion gamma model for the equilibrium, where the case's declared system does not already fix it. |
 
 ## `isothermEval`  (isothermEval operation)
@@ -1078,6 +1105,32 @@ Packed gas absorber solved in space by the two-film packed-section kernel (box s
 | `energy` |   | string | — | `isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solv… |
 | `packing` | ✓ | object | — | A packing record (`record`) or the geometry and constants written out. The column diameter and bed height are the case's. |
 | `limit` |   | string | — | `dilute` is the check mode; absent means none. |
+
+## `packingCorrelation`  (packingCorrelation operation)
+
+Evaluates the packed-bed correlations of a packing (record or inline geometry; model, effectiveArea, filmCoefficients, hydraulics as in a unit's packing block) at a list of points (L, u_G or F, T, P) with the liquid and gas properties of the case's package: per point a_e, k_L, k_G, k_L a, k_G a, H_G, H_L, H_OG, holdup, pressure drop and flood fraction; where measured values are given (inline or by column from a data file) the deviation per point and the AAD per quantity. Given lambda (or m, G, L) it also publishes H_OG = H_G + lambda H_L, HETP = H_OG ln(lambda)/(lambda - 1) and the liquid-film share, and a lambda sweep. With heights {HG, HL} and no bed it publishes only the transfer-unit quantities.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `packing` |   | object | — | As a unit's packing block: record or inline geometry, model, effectiveArea, filmCoefficients, hydraulics, diameter, height. |
+| `liquid` |   | object | — | composition { <component> <fraction>; } -- priced through liquidProperty::evaluate. |
+| `gas` |   | object | — | composition { <component> <fraction>; } -- density, viscosity from the package. |
+| `liquidDiffusivity` |   | object | — | solute <name>; (the package's door) or value <m2/s>; |
+| `gasDiffusivity` |   | object | — | solute <name>; or fuller { soluteVolume; soluteMW; carrierVolume; carrierMW; } or value <m2/s>; |
+| `points` |   | array[?] | — | { L m3/m2h; uG m/s \| F Pa^0.5; T K \| T_C; P; DL; lambda; measured { ae kL kG kLa kGa dPdz holdup HG HL HOG floodFraction ae_over_ap } } |
+| `table` |   | object | — | file; select (first words of the rows); columns { name (col scale); }; measured { name (col scale); } |
+| `tables` |   | array[?] | — | A list of table blocks. |
+| `T` |   | number | — |  |
+| `P` |   | number | — |  |
+| `lambda` |   | number | — |  |
+| `m` |   | number | — |  |
+| `G` |   | number | — |  |
+| `L` |   | number | — |  |
+| `lambdaSweep` |   | array[?] | — |  |
+| `heights` |   | object | — |  |
+| `floodCriterion` |   | number | — |  |
+| `floodDrop` |   | number | — |  |
+| `lowDropCut` |   | number | — |  |
 
 ## `pairLookup`  (pairLookup operation)
 
@@ -1461,6 +1514,8 @@ Concentration scan of a water analysis, the RO/evaporator scaling audit: the dec
 | `totals` |   | object | — |  |
 | `pH` |   | ? | — | A number to fix it, or `solve` to compute it per point. |
 | `temperature` |   | number | K |  |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
 | `activityModel` |   | string | — | Which per-ion gamma model prices the scan, e.g. davies or pitzerHMW — the model is the experiment's subject here (the reference case runs… |
 | `atmosphere` |   | object | — | As in `speciate`: `{ pCO2 4.2e-4 atm; }` caps the pH through the gas equilibrium; each value must carry a pressure unit. |
 | `equilibrate` |   | object | — | As in `speciate`: the NAMED minerals may precipitate to SI = 0 along the scan. |
@@ -1545,6 +1600,8 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 | `temperature` |   | number | K | Defaults to 298.15 K. |
 | `totalsBasis` |   | string | — | `analytical` (default): a measured ion analysis, where a feed charge imbalance is evidence of lab error and the solved-pH advisory says s… |
 | `atmosphere` |   | object | — | `{ pCO2 4.2e-4 atm; ... }` — every key is a gas the solution equilibrates WITH, so the system is open to it. Each value MUST carry a pres… |
+| `activitySet` |   | string | - | Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the s… |
+| `activitySetReason` |   | string | - | Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses. |
 | `activityModel` |   | string | — | Which per-ion model prices the gammas, e.g. davies or pitzerHMW. The model is the experiment's subject here, which is why a props BENCH m… |
 | `equilibrate` |   | object | — | Present = let the named solids precipitate to SI = 0. `minerals` is the ONLY key accepted inside; an empty list is refused, and so is any… |
 | `diagSpecies` |   | array[string] | — | Their activity coefficients are emitted as named KPIs, so a golden test can lock them. These are SINGLE-ION coefficients, which are conve… |

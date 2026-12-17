@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set Toner2017 -- psi(Ca,Mg,Cl) and its temperature function.
+  Source: Toner & Catling, J. Chem. Eng. Data 62 (2017) 3151-3168, doi:10.1021/acs.jced.7b00265,
+  Table 9 (p. L of the ASAP PDF = journal p. 3162), row psi_Ca,Mg,Cl.
+  Form (2017a eq 32, p. D, the one form of the whole fit): Q(T) = a0
+  + a1 (1/T - 1/Tr) + a2 ln(T/Tr) + a3 (T - Tr) + a4 (T^2 - Tr^2)
+  + a5 (1/T^2 - 1/Tr^2), Tr = 298.15 K.  It IS the engine's deviation series
+  term by term (value a0; invT a1, lnT a2, T a3, T2 a4, invT2 a5): no
+  arithmetic between the page and this record (D6/S1-6).
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind psi;
+convention toner2017;
+a Ca;
+b Mg;
+c Cl;
+value -1.090275e-02;
+temperatureSeries
+(
+    { basis invT; coefficient -4.108190e+02; }
+    { basis lnT; coefficient -3.627548e+00; }
+    { basis T; coefficient 1.310706e-02; }
+    { basis T2; coefficient -8.262081e-06; }
+    { basis invT2; coefficient 7.971795e+03; }
+);
+source "Toner & Catling, J. Chem. Eng. Data 62 (2017) 3151-3168, doi:10.1021/acs.jced.7b00265, Table 9, p. L (journal p. 3162), row psi_Ca,Mg,Cl; eq 32 of Toner & Catling, J. Chem. Eng. Data 62 (2017) 995-1010, doi:10.1021/acs.jced.6b00812, p. D";
+
+provenance
+{
+    origin        literature;
+    source        "Toner & Catling, J. Chem. Eng. Data 62 (2017) 3151-3168, doi:10.1021/acs.jced.7b00265, Table 9, p. L (journal p. 3162)";
+    method        "a0..a5 of eq 32 transcribed as printed (7 significant digits); value a0, series invT a1, lnT a2, T a3, T2 a4, invT2 a5, no arithmetic";
+    readings      "text layer of the PDF (pdftotext -layout), page image at 200 dpi seen; second reader: ColdChem.dat (the authors' own PHREEQC database, header: Toner and Catling) term by term, bin/curate/compare_coldchem.py";
+    fitBasis      inSample;
+    printed       { form toner2017eq32; coefficients ( -1.090275e-02 -4.108190e+02 -3.627548e+00 1.310706e-02 -8.262081e-06 7.971795e+03 ); }
+    validity
+    {
+        temperature { min 200 K; max 298.15 K; }
+    }
+}

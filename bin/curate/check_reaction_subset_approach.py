@@ -317,7 +317,11 @@ def reaction_sign_298(case: Path, rxn: str) -> int:
 
 
 def neutral(out: str, path: Path) -> str:
-    return out.replace(str(path), "CASE")
+    # The case path and the wall-clock of each unit (`ms=` on the
+    # `<<<Choupo:unit-end ...>>>` marker) are not the run's answer: the
+    # same case run twice differs in the second, so it is neutralised.
+    out = out.replace(str(path), "CASE")
+    return re.sub(r"\bms=[0-9.eE+-]+", "ms=T", out)
 
 
 # ---- (m)-(r): the pure solid in a declared set (C14 slice 2) ---------------

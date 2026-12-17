@@ -1,0 +1,26 @@
+// SYNTHETIC closed set of bin/curate/check_pitzer_set.py (low-T slice L1b):
+// Toner2017's six Na/Ca/Mg-Cl/SO4 binaries and A_phi under another convention,
+// no mixing terms, and the solids of solids.dat beside it.  Its numbers test the
+// set's solids and network, not a measurement.
+recordType pitzerSet;
+name Synth3;
+model pitzerHMW;
+convention synth3;
+closed yes;
+admits ( H OH );
+complexes ( );
+reportsPH no;   // Toner's model carries no H+ (2017b p. B); the set prints no pH
+
+aPhi
+{
+    value 3.914750e-01;
+    temperatureSeries
+    (
+        { basis invT; coefficient 5.715406e+02; }
+        { basis lnT; coefficient 1.409425e+00; }
+        { basis T; coefficient 1.425910e-03; }
+        { basis T2; coefficient -1.431259e-06; }
+        { basis invT2; coefficient -2.388202e+04; }
+    );
+}
+

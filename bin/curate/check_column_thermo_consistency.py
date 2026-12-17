@@ -406,17 +406,32 @@ def check_column(case, name, block, d, info, log=""):
         return out
     P = dist["P"]
     TD = dist["T"]
+    #  A PRESSURE PER STAGE (C765): a column with a declared
+    #  `pressureProfile` publishes the profile column `P`, one value per
+    #  stage in kPa (ColumnPublish.cpp, Pstage * 1e-3), and every stage is
+    #  solved at its OWN pressure; the distillate leaves at stage 1's.  Each
+    #  stage's K and enthalpies are re-evaluated at that P.  Without the
+    #  column the stages share the distillate's P (the old reading, which
+    #  priced column42's reboiler 7 kPa low: ln K off by 6.7e-2 at stage 15).
+    if "P" in cols:
+        Pj = [cols["P"][j] * 1.0e3 for j in range(N)]
+        if abs(Pj[0] - P) > 1.0e-6 * P:
+            return [("a", False, "%s: the published stage-1 pressure %.6f kPa"
+                     " is not the distillate's %.6f kPa" % (name, Pj[0] * 1e-3,
+                                                            P * 1e-3))]
+    else:
+        Pj = [P] * N
 
     pr = Probe(case, comps)
-    iHL = [pr.add("HL", T[j], P, x[j]) for j in range(N)]
-    iHV = [pr.add("HV", T[j], P, y[j]) for j in range(N)]
+    iHL = [pr.add("HL", T[j], Pj[j], x[j]) for j in range(N)]
+    iHV = [pr.add("HV", T[j], Pj[j], y[j]) for j in range(N)]
     iHLD = pr.add("HL", TD, P, xRefl)
     #  The two liquids of a split stage: enthalpy of each, K of each at the
     #  published y (the vapour is in equilibrium with BOTH).
-    iHLs = {j: (pr.add("HL", T[j], P, xI[j]), pr.add("HL", T[j], P, xII[j]))
+    iHLs = {j: (pr.add("HL", T[j], Pj[j], xI[j]), pr.add("HL", T[j], Pj[j], xII[j]))
             for j in range(N) if split[j]}
-    iKs = {j: (pr.add("K", T[j], P, xI[j], y[j]),
-               pr.add("K", T[j], P, xII[j], y[j]))
+    iKs = {j: (pr.add("K", T[j], Pj[j], xI[j], y[j]),
+               pr.add("K", T[j], Pj[j], xII[j], y[j]))
            for j in range(N) if split[j]}
     #  The distillate PRICED AS THE STREAM IT IS (2026-11-03).  The result
     #  JSON does not say whether a stream is pinned, so the gate reads it off
@@ -425,7 +440,7 @@ def check_column(case, name, block, d, info, log=""):
     #  point at P (a non-condensable fraction) or at another temperature is
     #  UNPINNED and means its own equilibrium, which is what the report
     #  prices.  Where the two readings price the same state they agree.
-    iK = [pr.add("K", T[j], P, x[j], y[j]) for j in range(N)]
+    iK = [pr.add("K", T[j], Pj[j], x[j], y[j]) for j in range(N)]
     res = pr.run()
     for i in iK:
         if isinstance(res[i], str):

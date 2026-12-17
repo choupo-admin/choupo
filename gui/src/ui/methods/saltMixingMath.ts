@@ -67,10 +67,10 @@ export interface PitzerSaltRecord {
 
 const TR = 298.15;
 
-// ---- the temperatureSeries form (PitzerTemperatureSeries.H, same eight words)
+// ---- the temperatureSeries form (PitzerTemperatureSeries.H, same nine words)
 
 export const SERIES_BASIS_WORDS = [
-  "T", "T2", "T3", "invT", "lnT", "invTminusT0", "invT0minusT", "lnTminusT0",
+  "T", "T2", "T3", "invT", "lnT", "invTminusT0", "invT0minusT", "lnTminusT0", "invT2",
 ] as const;
 export type SeriesBasisWord = typeof SERIES_BASIS_WORDS[number];
 const POLE_WORDS: readonly string[] = ["invTminusT0", "invT0minusT", "lnTminusT0"];
@@ -91,6 +91,7 @@ export function seriesDelta(terms: readonly SeriesTerm[], T: number): number {
       case "T2": s += t.c * (T * T - TR * TR); break;
       case "T3": s += t.c * (T * T * T - TR * TR * TR); break;
       case "invT": s += t.c * (1 / T - 1 / TR); break;
+      case "invT2": s += t.c * (1 / (T * T) - 1 / (TR * TR)); break;
       case "lnT": s += t.c * Math.log(T / TR); break;
       case "invTminusT0": s += t.c * (1 / (T - T0) - 1 / (TR - T0)); break;
       case "invT0minusT": s += t.c * (1 / (T0 - T) - 1 / (T0 - TR)); break;

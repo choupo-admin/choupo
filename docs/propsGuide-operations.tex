@@ -316,6 +316,8 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 \begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
 \hline
 \code{activityModel} & Aqueous activity model \\
+\code{activitySet} & Parameter set [-] \\
+\code{activitySetReason} & Reason for the parameter set [-] \\
 \code{analyticalTotals} & Analytical totals \\
 \code{atmosphere} & Open-system gas partial pressures \\
 \code{compareWith} & Compare with an engineering family [-] \\
@@ -341,7 +343,7 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 
 \begin{tutoriallink}
 \file{tutorials/props/electrolyte/borate01\_felmyWeare}
-\quad (and 16 more)
+\quad (and 17 more)
 \end{tutoriallink}
 
 \paragraph{\code{pitzerActivity}}\label{op:pitzerActivity}
@@ -424,6 +426,8 @@ Concentration scan of a water analysis, the RO/evaporator scaling audit: the dec
 \begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
 \hline
 \code{activityModel} & Aqueous activity model \\
+\code{activitySet} & Parameter set [-] \\
+\code{activitySetReason} & Reason for the parameter set [-] \\
 \code{analyticalTotals} & Water analysis \\
 \code{atmosphere} & Open-system gas pins \\
 \code{compareWith} & Compare with an engineering family [-] \\
@@ -649,6 +653,39 @@ The Bell-Delaware shell-side rating run at DECLARED fluid properties and geometr
 \quad (and 1 more)
 \end{tutoriallink}
 
+\paragraph{\code{packingCorrelation}}\label{op:packingCorrelation}
+Evaluates the packed-bed correlations of a packing (record or inline geometry; model, effectiveArea, filmCoefficients, hydraulics as in a unit's packing block) at a list of points (L, u\_G or F, T, P) with the liquid and gas properties of the case's package: per point a\_e, k\_L, k\_G, k\_L a, k\_G a, H\_G, H\_L, H\_OG, holdup, pressure drop and flood fraction; where measured values are given (inline or by column from a data file) the deviation per point and the AAD per quantity. Given lambda (or m, G, L) it also publishes H\_OG = H\_G + lambda H\_L, HETP = H\_OG ln(lambda)/(lambda - 1) and the liquid-film share, and a lambda sweep. With heights \{HG, HL\} and no bed it publishes only the transfer-unit quantities.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{G} & Gas rate \\
+\code{L} & Liquid rate \\
+\code{P} & Default pressure \\
+\code{T} & Default temperature \\
+\code{floodCriterion} & Measured drop at or above which a point is left out of the AAD (Pa/m) \\
+\code{floodDrop} & Flood pressure drop for Rocha-Bravo-Fair and the GPDC (Pa/m) \\
+\code{gas} & Gas \\
+\code{gasDiffusivity} & Gas diffusivity \\
+\code{heights} & H\_G, H\_L given (no bed) \\
+\code{lambda} & lambda = m G/L \\
+\code{lambdaSweep} & lambda sweep \\
+\code{liquid} & Liquid \\
+\code{liquidDiffusivity} & Liquid diffusivity \\
+\code{lowDropCut} & Extra AAD key dPdz\_low below this measured drop (Pa/m) \\
+\code{m} & Equilibrium slope \\
+\code{packing} & Packing \\
+\code{points} & Points \\
+\code{table} & Point table \\
+\code{tables} & Point tables \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/transport/packingAnchor01\_mellapak250Y\_valenz}
+\quad (and 4 more)
+\end{tutoriallink}
+
 \paragraph{\code{isothermEval}}\label{op:isothermEval}
 Evaluates a curated adsorption isotherm — the loading of one adsorbate on one adsorbent as a function of pressure and temperature — from the adsorbent record's own parameters. The glass-box surface of what a fixed-bed or TSA unit uses internally, so the isotherm a breakthrough case runs on can be plotted and checked before the bed is ever solved.
 
@@ -812,6 +849,36 @@ A flash SPECIFIED by a pair other than (T, P): (P, H), (P, S), (T, V/F) or (P, V
 \begin{tutoriallink}
 \file{tutorials/props/heat/table02\_water\_liquid\_cp\_points}
 \quad (and 4 more)
+\end{tutoriallink}
+
+\paragraph{\code{freezePath}}\label{op:freezePath}
+An aqueous solution cooled along a temperature grid with ICE withdrawn from the speciation. The outer unknown is ln W, the kg of liquid water per kg of feed water, solved by Brent and seeded from the previous temperature; the inner solve is the ordinary speciation at molality n\_j/W with the admitted solids. Ice is present exactly where a\_w(W,T) equals ice's a\_w, ln(p\_ice/p\_liq) from the SolidPhase of water. Guards: (a) an invariant point (a\_w flat in W) is located by bisection on T and ends the path; (b) without ice, the water held by liquid plus hydrates must rise with W, else refused by name; (c) \code{crystallization fractional} removes every solid at each step and repeats the path at half the step; (d) \code{suppress} names solids kept out and prints their SI when above zero. Per temperature: liquid water, ice, hydrate water, each solid, every species' molality and gamma, a\_w, the pH when the network reports one, and the water and master balances.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{activityModel} & Aqueous activity model \\
+\code{activitySet} & Parameter set [-] \\
+\code{activitySetReason} & Reason for the parameter set [-] \\
+\code{analyticalTotals} & Analytical totals \\
+\code{composition} & Composition form \\
+\code{crystallization} & Crystallization mode \\
+\code{equilibrate} & Allowed precipitation \\
+\code{network} & Admitted chemistry records \\
+\code{networkScope} & Speciation network scope \\
+\code{output}\textbf{*} & CSV output \\
+\code{pH}\textbf{*} & Given pH [-] \\
+\code{reason} & Restriction reason \\
+\code{suppress} & Suppressed solids \\
+\code{temperature}\textbf{*} & Cooling grid \\
+\code{totals} & Analytical totals (synonym) \\
+\code{totalsBasis} & What the totals are \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/freeze01\_nacl\_ice\_path}
+\quad (and 1 more)
 \end{tutoriallink}
 
 \paragraph{\code{freezingPoint}}\label{op:freezingPoint}

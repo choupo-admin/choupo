@@ -121,8 +121,10 @@ Description
 #pragma once
 
 #include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/PitzerSet.H"
 
 #include <map>
+#include <memory>
 #include <set>
 #include <string>
 
@@ -132,6 +134,13 @@ namespace electrolyte {
 class PitzerHMW : public AqueousActivity
 {
 public:
+    PitzerHMW() = default;
+    //  Low-T L1a: the model under a Pitzer parameter SET (PitzerSet.H).  The
+    //  set's records replace the tree's (all of them for a closed set), and
+    //  the set's A_phi replaces the solvent's at every A site (F, the osmotic
+    //  sum, E-theta).  Null: the tree, byte-identical to the default model.
+    explicit PitzerHMW(std::shared_ptr<const PitzerSet> set) : set_(std::move(set)) {}
+    const PitzerSet* pitzerSet() const { return set_.get(); }
     const std::string& modelName() const override;
 
     //  The HMW parameters are regressed against MEAN activity coefficients
@@ -182,15 +191,18 @@ public:
     // per-run gate checks the CASE's ions only (an NaCl run must not depend
     // on the other 54 catalogue pairs); the FULL sweep lives in the dedicated
     // validation case (pitzer_hmw_hot_agreement, verifyGlobal).
+    //  `set` (low-T L1a): the oracle runs on the SET's pairs, with the set's
+    //  A_phi in both kernels.
     static double verify(int verbosity = 0,
-                         const std::set<std::string>* onlyIons = nullptr);
+                         const std::set<std::string>* onlyIons = nullptr,
+                         const PitzerSet* set = nullptr);
 
     // C696 S2a-4a: every analytic dX/dT against a Richardson central difference
     // (h = 1 K and 0.5 K) of its own value function, at five temperatures
     // (298.15 K among them): the three pair forms (linear slots, Silvester-
     // Pitzer 1977, temperatureSeries; synthetic records AND every catalogue pair
     // that carries a form, restricted to `onlyIons` like verify()), the
-    // TemperatureSeries of the mixing terms (all eight bases), the
+    // TemperatureSeries of the mixing terms (all nine bases), the
     // single-salt kernel's own slopes, daPhi_dT against aPhi, and dEtheta_dA
     // against a difference in A (I = 0.5 and 3; charge pairs (1,2) and (1,3)).
     // Returns the worst relative departure (verify() throws above 1e-5 per run, 1e-8 in the full verifyGlobal sweep).
@@ -236,6 +248,8 @@ public:
         std::map<std::string, double> theta_;   // "a|b", a < b
         std::map<std::string, double> psi_;     // "a|b|opposite", a < b
     };
+private:
+    std::shared_ptr<const PitzerSet> set_;
 };
 
 } // namespace electrolyte

@@ -219,10 +219,13 @@ struct ColumnEnthalpy
     bool                 formation = true;   // false: the announced sensible fallback
 
     //  [J/mol] a liquid of composition x at T.
-    scalar hL(const sVector& x, scalar T) const
+    scalar hL(const sVector& x, scalar T) const { return hLat(x, T, P); }
+    //  C765: the same liquid at a DECLARED pressure Pj (a stage's own; `hL` is it at P, the
+    //  top, for the streams of the condenser).  The sensible fallback takes no pressure.
+    scalar hLat(const sVector& x, scalar T, scalar Pj) const
     {
         columnwork::countH();
-        return formation ? thermo->H_stream_formation(T, P, 0.0, x)
+        return formation ? thermo->H_stream_formation(T, Pj, 0.0, x)
                          : thermo->Hliquid(T, x);
     }
     //  [J/mol of the amounts in y] a vapour.  A Newton trial's y = K x need
@@ -230,7 +233,8 @@ struct ColumnEnthalpy
     //  NORMALISED composition, so the vapour is priced at y / sum(y) and
     //  scaled back by sum(y) -- at a converged stage sum(y) = 1 and this is
     //  exactly the published vapour's enthalpy.
-    scalar hV(const sVector& y, scalar T) const
+    scalar hV(const sVector& y, scalar T) const { return hVat(y, T, P); }
+    scalar hVat(const sVector& y, scalar T, scalar Pj) const
     {
         columnwork::countH();
         if (!formation) return thermo->Hvapour(T, y);
@@ -239,15 +243,16 @@ struct ColumnEnthalpy
         if (!(s > 0.0)) return 0.0;
         sVector yn(y);
         for (auto& v : yn) v /= s;
-        return s * thermo->H_stream_formation(T, P, 1.0, yn);
+        return s * thermo->H_stream_formation(T, Pj, 1.0, yn);
     }
     //  [J/mol] a state at a DECLARED quality vf and one composition z -- a
     //  quality blend, used only for a product of a single phase (vf 0 or 1,
     //  where it is that phase's own enthalpy) and for an inline `feeds`
     //  entry, which is a dict declaration with no state to resolve.
-    scalar hQuality(scalar vf, const sVector& z, scalar T) const
+    scalar hQuality(scalar vf, const sVector& z, scalar T) const { return hQualityAt(vf, z, T, P); }
+    scalar hQualityAt(scalar vf, const sVector& z, scalar T, scalar Pj) const
     {
-        if (formation) return thermo->H_stream_formation(T, P, vf, z);
+        if (formation) return thermo->H_stream_formation(T, Pj, vf, z);
         if (vf >= 1.0) return thermo->Hvapour(T, z);
         if (vf <= 0.0) return thermo->Hliquid(T, z);
         return (1.0 - vf) * thermo->Hliquid(T, z) + vf * thermo->Hvapour(T, z);

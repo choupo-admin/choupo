@@ -20,4 +20,39 @@ operations
         state       { T 293.15 K;  P 1.01325 bar;  composition { N2 0.79;  O2 0.21;  water 0.0; } }
         properties  ( viscosity_gas );
     }
+    {
+        name        sheet_RSR03_BS;
+        type        packingCorrelation;
+        packing     { record RaschigSuperRing-metal-No0.3; model BilletSchultes; diameter 0.288 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        T           293.15 K;     // the bulletin prints no temperature: 20 C is the case's assumption
+        tables
+        (
+            { file "constant/raschig_bulletin250_dp.dat"; select ( R2 "0.3" );
+              columns  { L (3); F (4); }
+              measured { dPdz (5); } }
+        );
+    }
+    {
+        name        sheet_RSR05_BS;
+        type        packingCorrelation;
+        packing     { record RaschigSuperRing-metal-No0.5; model BilletSchultes; diameter 0.288 m; height 1 m; }
+        liquid      { composition { water 1.0; } }
+        gas         { composition { N2 0.79; O2 0.21; } }
+        liquidDiffusivity { value 1.0e-9; }
+        gasDiffusivity    { value 1.6e-5; }
+        P           1.01325 bar;
+        T           293.15 K;     // the bulletin prints no temperature: 20 C is the case's assumption
+        tables
+        (
+            { file "constant/raschig_bulletin250_dp.dat"; select ( R2 "0.5" );
+              columns  { L (3); F (4); }
+              measured { dPdz (5); } }
+        );
+    }
+
 );

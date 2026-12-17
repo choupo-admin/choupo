@@ -254,6 +254,16 @@
    "reads": [],
    "writes": []
   },
+  "freezePath": {
+   "reads": [],
+   "writes": [
+    {
+     "key": "output.file",
+     "kind": "file",
+     "default": ""
+    }
+   ]
+  },
   "freezingPoint": {
    "reads": [
     {
@@ -412,6 +422,10 @@
    "writes": []
   },
   "mixingRules": {
+   "reads": [],
+   "writes": []
+  },
+  "packingCorrelation": {
    "reads": [],
    "writes": []
   },

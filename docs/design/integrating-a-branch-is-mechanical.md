@@ -108,6 +108,18 @@ it alone, touching nothing).
   read, or more than 150 cases in all: the verdict names the path and the
   reason and ends "BLOCKED on a decision that is Vítor's" (§0.4: a full
   regression needs a written reason and his authorisation).
+  (Since C607 the sweep is launched with the plan's reasons as its written
+  one; see the tool's help, step 6.)
+* **The preflight (2026-12-16, lote 37).**  Before ANY case walk -- `--fast`
+  or the sweep -- the tool runs `bin/runTests --gates-pre`: the sweep's own
+  PRE section (every gate before the walk, in its `suite_lanes.txt` lanes,
+  SERIAL and unlisted gates alone), the GUI tests and `generated_artefacts
+  --check`, and nothing else.  A red stops the integration before the walk
+  ("PREFLIGHT RED -- no case walk was launched: <gates>").  It reuses
+  runTests' runner rather than a second list, so a PRE gate missing from
+  `suite_lanes.txt` is still in it.  `bin/integrate --preflight <branch>`
+  is merge + build + preflight alone, recorded `unvalidated` on a pass; in
+  its own `--worktree` it locks only that worktree.
 
 ## 4. Decisions, and what was rejected
 

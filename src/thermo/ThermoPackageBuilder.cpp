@@ -241,6 +241,7 @@ struct AqueousActivityDeclaration
     std::string ionic;              // "" = none named (reader decides)
     std::string molecular;          // "" = no backbone declared
     std::string set;                // C715 E4-0d: a set-owned model's set ("" = none)
+    std::string reason;             // low-T L1a: why the set (required for a Pitzer set)
 };
 
 AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
@@ -270,6 +271,7 @@ AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
     else if (hasIonic) d.ionic = am->lookupWord("ionic");
     if (am->found("molecular")) d.molecular = am->lookupWord("molecular");
     if (am->found("set"))       d.set       = am->lookupWord("set");
+    if (am->found("reason"))    d.reason    = am->lookupWord("reason");
     return d;
 }
 
@@ -2276,6 +2278,7 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
                 aq.activityModel =
                     decl.ionic.empty() ? std::string("davies") : decl.ionic;
             aq.activitySet = decl.set;
+            aq.activitySetReason = decl.reason;
             if (a->found("speciation"))
             {
                 auto sp = a->subDict("speciation");

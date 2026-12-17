@@ -222,7 +222,7 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     "NewtonND.H:232": ["src/solver/NewtonND.H", 232, undefined, "scalar    fdStep           = 1.0e-7"],
     "NewtonND.H:234": ["src/solver/NewtonND.H", 234, undefined, "scalar    minAlpha         = 1.0e-4"],
     "NewtonND.H:246": ["src/solver/NewtonND.H", 246, undefined, "int       maxStalledSteps  = 25"],
-    "NewtonND.H:300-304": ["src/solver/NewtonND.H", 300, 304, /typX: the typical magnitude of each unknown[\s\S]*sVector   typX/],
+    "NewtonND.H:305-309": ["src/solver/NewtonND.H", 305, 309, /typX: the typical magnitude of each unknown[\s\S]*sVector   typX/],
     "SQP.cpp:30": ["src/solver/SQP.cpp", 30, undefined, "line-search SQP, damped-BFGS, L1 merit"],
     "SQP.cpp:248-258": ["src/solver/SQP.cpp", 248, 258, /fdStep \* std::max\(std::abs\(x\[j\]\), typX\[j\]\)/],
     "SQP.cpp:315-316": ["src/solver/SQP.cpp", 315, 316, /typX\.assign\(n, 1\.0\)/],

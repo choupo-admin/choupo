@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  pitzerSetSolids -- fixture of bin/curate/check_pitzer_set.py (low-T L1b).
+  The synthetic closed set Synth3 at 298.15 and 263.15 K on Na, Ca, Mg 1 mol/kg,
+  Cl 2, SO4 1.5 mol/kg: every SI row printed is a solid of the set (glauberite,
+  three masters; leonhardite, alias starkeyite; hydrohalite, identity only), on
+  the set's constant; no complex is formed and no pH is written.
+\*-----------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        synth3_298K;
+        type        speciate;
+        temperature 298.15;
+        activitySet Synth3;
+        activitySetReason "fixture: the set's own solids and network";
+        analyticalTotals { Na 1.0 mol/kg; Ca 1.0 mol/kg; Mg 1.0 mol/kg; Cl 2.0 mol/kg; SO4 1.5 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Ca Mg Cl SO4 );
+        output      { file synth3_298K.csv; }
+    }
+    {
+        name        synth3_263K;
+        type        speciate;
+        temperature 263.15;
+        activitySet Synth3;
+        activitySetReason "fixture: the set's own solids and network";
+        analyticalTotals { Na 1.0 mol/kg; Ca 1.0 mol/kg; Mg 1.0 mol/kg; Cl 2.0 mol/kg; SO4 1.5 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Ca Mg Cl SO4 );
+        output      { file synth3_263K.csv; }
+    }
+);

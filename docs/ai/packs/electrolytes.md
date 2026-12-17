@@ -1,6 +1,6 @@
 # Pack: electrolytes (salts in water: activity, speciation, precipitation, evaporation and crystallisation of brines)
 
-budget: 1650 words (~2650 tokens)
+budget: 1750 words (~2800 tokens)
 
 Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (`speciate`). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 
@@ -10,7 +10,7 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 |---|---|---|
 | gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`); `ionActivity` bromley, meissner | NaCl-water: Pitzer, not eNRTL, off 25 C |
 | a salt in a flowsheet (evaporator, crystalliser, membrane concentrate) | `formulation electrolyteGammaPhi;` with `activityModel { model Pitzer; }` | single salt, water volatile |
-| the same ion-basis flowsheet under the engineering rung (C698 S4) | `ionic bromley;` in `constant/thermoPhysPropDict` (twin cases `tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer` and `..._bromley`: recovery 44.716 % vs 44.646 %) | seawater strength; the heat of dilution is NOT in H and its sign is unreliable (announced); not a substitute for Pitzer where mixing terms matter |
+| the same ion-basis flowsheet under the engineering rung (C698 S4) | `ionic bromley;` in `constant/thermoPhysPropDict` (twin cases `tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer` and `..._bromley`: recovery 44.728 % vs 44.646 %) | seawater strength; the heat of dilution is NOT in H and its sign is unreliable (announced); not a substitute for Pitzer where mixing terms matter |
 | Pitzer against Bromley on one speciated state (C698 S5) | `compareWith bromley;` in a `speciate` or `scalingScan` op (`tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side`: CaCl2 25 C +1.2 %, 60 C +4.0 %, NaCl 60 C -3.7 %) | a reading, moves no number; WARNING above 25 % on a pair above 1 % of I; opt-in (the case pins the Bromley records); nothing printed unless the model is pitzerHMW |
 | speciation, pH, complexes, precipitation to saturation | `speciate` op (`choupoProps`); ionic rung `davies` (teaching) or `PitzerHMW` (a 2 mol/kg brine) | named species, a `chemistry` and `species` record per ion |
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
@@ -22,7 +22,9 @@ Outside a Pitzer pair record's temperature window every route prints one advisor
 
 Ten pairs carry linear slopes (278.15-318.15 K): L_phi holds for MgCl2 at 40 C (1.4 %), misses for KCl (55 %) and Na2SO4 (365 %); stay near 25 C .
 
-A pair may declare `tCorrelationForm temperatureSeries;`: basis words `T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0` (pole words take `T0`), a REQUIRED `provenance.validity.temperature` and `provenance.printed`. The 25 C value is the printed form at 298.15 K; `use deviation;` marks a hybrid. Refused: a bad or repeated word, `sp_q*` or `dbeta*_dT` beside it, no span, a pole within 5 K. `pitzer_tseries_nacl_equivalence`; `sec:pitzer-temperature-forms`. Mixing records (theta, psi, lambda, zeta) take it as a LIST; never from per-isotherm values: `pitzer_tseries_mixing_identity`, `sec:pitzer-mixing-temperature`.
+A pair may declare `tCorrelationForm temperatureSeries;`: basis words `T T2 T3 invT invT2 lnT invTminusT0 invT0minusT lnTminusT0` (pole words take `T0`), a REQUIRED `provenance.validity.temperature` and `provenance.printed`. The 25 C value is the printed form at 298.15 K; `use deviation;` marks a hybrid. Refused: a bad or repeated word, `sp_q*` or `dbeta*_dT` beside it, no span, a pole within 5 K. `pitzer_tseries_nacl_equivalence`; `sec:pitzer-temperature-forms`. Mixing records (theta, psi, lambda, zeta) take it as a LIST; never from per-isotherm values: `pitzer_tseries_mixing_identity`, `sec:pitzer-mixing-temperature`.
+
+A Pitzer SET (`parameters/Pitzer/<Name>/set.dat`, `closed yes|no`, own A_phi): `activityModel { model pitzerHMW; set X; reason "..."; }` (op: `activitySet`, `activitySetReason`); refusals R-P1..R-P4; set solids `solids.dat` (aliases, eq-32 `lnK`, closed over solids), `complexes ( )`, `reportsPH no`; case `lowT01_toner_check` (page anchored at 298.15 K only); `sec:pitzer-parameter-sets`.
 
 Lithium carbonate: solid `zabuyelite` (standard-state K(T), log K -3.1006 at 25 C) with the pair Li-CO3 (`origin fitted`: beta1 0.218036 - 0.0224225 (T - 298.15), beta0 = Cphi = 0 held), 293.15-363.15 K, carbonate below 0.2 mol/kg; solubility in water within 2 % of two laboratories (`lithium03_li2co3_solubility_T`, `sec:lithium-brine-pitzer-set`).  Declare a carbonate total as `HCO3` (the master), with `totalsBasis stoichiometric;` for a dissolved salt: a total written `CO3` is an inert ion, no bicarbonate, pH 7.
 

@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2127,
+  "cases": 2131,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 49
+  "anchored": 50
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24809,6 +24809,22 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/freeze01_nacl_ice_path": {
+   "application": "choupoProps",
+   "ops": [
+    "freezePath"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/freeze02_phosphate_buffer": {
+   "application": "choupoProps",
+   "ops": [
+    "freezePath"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/goodsBuffers01_hepes_mes": {
    "application": "choupoProps",
    "ops": [
@@ -24844,6 +24860,16 @@
    "hasGolden": true
   },
   "tutorials/props/electrolyte/lithium03_li2co3_solubility_T": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/lowT01_toner_check": {
    "application": "choupoProps",
    "ops": [
     "speciate"
@@ -26957,6 +26983,7 @@
   "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26966,11 +26993,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingAnchor02_wang2015": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26980,11 +27008,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingAnchor03_wang2015_gas": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26994,11 +27023,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingHydraulics01_wang2015": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -27008,11 +27038,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingHydraulics02_raschig_superring": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -27022,7 +27053,7 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
@@ -28702,6 +28733,24 @@
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column42_pressure_profile_linear": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -36322,10 +36371,13 @@
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
+    "tutorials/props/electrolyte/freeze01_nacl_ice_path",
+    "tutorials/props/electrolyte/freeze02_phosphate_buffer",
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/mea03_zhang2011",
     "tutorials/props/electrolyte/meissner_q_curves",
@@ -36619,6 +36671,7 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37353,6 +37406,7 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40645,6 +40699,7 @@
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -42017,6 +42072,10 @@
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/piston01_adiabatic_n2"
    ],
+   "freezePath": [
+    "tutorials/props/electrolyte/freeze01_nacl_ice_path",
+    "tutorials/props/electrolyte/freeze02_phosphate_buffer"
+   ],
    "freezingPoint": [
     "tutorials/props/electrolyte/fpd01_nacl_freezing"
    ],
@@ -42086,6 +42145,13 @@
     "tutorials/props/gibbs/landscape05_thermal_no",
     "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways",
     "tutorials/props/gibbs/nh3_equilibrium_map"
+   ],
+   "packingCorrelation": [
+    "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz",
+    "tutorials/props/transport/packingAnchor02_wang2015",
+    "tutorials/props/transport/packingAnchor03_wang2015_gas",
+    "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring"
    ],
    "pairLookup": [
     "data/curation/batches/henry_sander",
@@ -43403,6 +43469,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",

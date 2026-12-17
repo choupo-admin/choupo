@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Mineral: NaH2PO4:2H2O (sodium dihydrogen phosphate dihydrate) -- IDENTITY ONLY
+  (low-T design D3, as hydrohalite.dat).  The stable solid of the acid side of
+  the sodium phosphate system.  This record holds its identity and dissolution
+  stoichiometry only, and NO `equilibrium`: its solubility constant is regressed
+  with the Pitzer set that owns it (a set's solids.dat), so a default run never
+  prices it.
+  Dissolution written on the PO4 master with its protons, as
+  disodiumHydrogenPhosphateDodecahydrate.dat writes it:
+      NaH2PO4:2H2O(cr) = Na+ + 2 H+ + PO4(3-) + 2 H2O
+\*---------------------------------------------------------------------------*/
+name sodiumDihydrogenPhosphateDihydrate;
+formula "NaH2PO4:2H2O";
+MW          156.01;    // 22.990 + 3(1.008) + 30.974 + 4(15.999) + 2(18.015) = 156.01 g/mol, from the formula
+role        nonvolatile;   // a salt hydrate: no vapour pressure, loads alone like NaCl.dat
+
+solidPhases
+{
+    sodiumDihydrogenPhosphateDihydrate
+    {
+        dissolutionReaction { masters ( { ion Na; nu 1; } { ion H; nu 2; } { ion PO4; nu 1; } ); nuWater 2; }
+    }
+}

@@ -80,6 +80,9 @@ describe("temperatureSeries evaluator (C696 S2a-1G)", () => {
     expect(seriesDelta([{ basis: "lnTminusT0", c: 3, T0 }], T))
       .toBeCloseTo(3 * Math.log((T - T0) / (298.15 - T0)), 14);
     expect(seriesDelta([{ basis: "T3", c: 1 }], T)).toBeCloseTo(T ** 3 - 298.15 ** 3, 6);
+    // invT2 (low-T L1a): c [1/T^2 - 1/T0^2], zero at 298.15 K, as PitzerTemperatureSeries.H
+    expect(seriesDelta([{ basis: "invT2", c: 3000 }], T)).toBeCloseTo(3000 * (1 / (T * T) - 1 / (298.15 * 298.15)), 12);
+    expect(seriesDelta([{ basis: "invT2", c: 3000 }], 298.15)).toBe(0);
   });
 
   it("throws by word and file on an unknown tCorrelationForm", () => {

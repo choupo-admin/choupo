@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/packingCorrelation.schema.json",
+  "title": "packingCorrelation operation",
+  "x-choupo": { "discipline": "Transport", "activity": "compare" },
+  "description": "Evaluates the packed-bed correlations of a packing (record or inline geometry; model, effectiveArea, filmCoefficients, hydraulics as in a unit's packing block) at a list of points (L, u_G or F, T, P) with the liquid and gas properties of the case's package: per point a_e, k_L, k_G, k_L a, k_G a, H_G, H_L, H_OG, holdup, pressure drop and flood fraction; where measured values are given (inline or by column from a data file) the deviation per point and the AAD per quantity. Given lambda (or m, G, L) it also publishes H_OG = H_G + lambda H_L, HETP = H_OG ln(lambda)/(lambda - 1) and the liquid-film share, and a lambda sweep. With heights {HG, HL} and no bed it publishes only the transfer-unit quantities.",
+  "type": "object",
+  "properties": {
+    "packing": { "type": "object", "title": "Packing", "description": "As a unit's packing block: record or inline geometry, model, effectiveArea, filmCoefficients, hydraulics, diameter, height." },
+    "liquid": { "type": "object", "title": "Liquid", "description": "composition { <component> <fraction>; } -- priced through liquidProperty::evaluate." },
+    "gas": { "type": "object", "title": "Gas", "description": "composition { <component> <fraction>; } -- density, viscosity from the package." },
+    "liquidDiffusivity": { "type": "object", "title": "Liquid diffusivity", "description": "solute <name>; (the package's door) or value <m2/s>;" },
+    "gasDiffusivity": { "type": "object", "title": "Gas diffusivity", "description": "solute <name>; or fuller { soluteVolume; soluteMW; carrierVolume; carrierMW; } or value <m2/s>;" },
+    "points": { "type": "array", "title": "Points", "description": "{ L m3/m2h; uG m/s | F Pa^0.5; T K | T_C; P; DL; lambda; measured { ae kL kG kLa kGa dPdz holdup HG HL HOG floodFraction ae_over_ap } }" },
+    "table": { "type": "object", "title": "Point table", "description": "file; select (first words of the rows); columns { name (col scale); }; measured { name (col scale); }" },
+    "tables": { "type": "array", "title": "Point tables", "description": "A list of table blocks." },
+    "T": { "type": "number", "title": "Default temperature" },
+    "P": { "type": "number", "title": "Default pressure" },
+    "lambda": { "type": "number", "title": "lambda = m G/L" },
+    "m": { "type": "number", "title": "Equilibrium slope" },
+    "G": { "type": "number", "title": "Gas rate" },
+    "L": { "type": "number", "title": "Liquid rate" },
+    "lambdaSweep": { "type": "array", "title": "lambda sweep" },
+    "heights": { "type": "object", "title": "H_G, H_L given (no bed)" },
+    "floodCriterion": { "type": "number", "title": "Measured drop at or above which a point is left out of the AAD (Pa/m)" },
+    "floodDrop": { "type": "number", "title": "Flood pressure drop for Rocha-Bravo-Fair and the GPDC (Pa/m)" },
+    "lowDropCut": { "type": "number", "title": "Extra AAD key dPdz_low below this measured drop (Pa/m)" }
+  },
+  "additionalProperties": false
+}

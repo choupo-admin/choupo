@@ -146,16 +146,16 @@ describe("one number: the pair counts of the catalogue", () => {
 describe("one number: the RO twins, read from their expected files", () => {
   it("chapter 5 prints the recoveries and the differences of the expected rows, and the maximum is at element 3", () => {
     const pts = RO_ELEMENTS.map(roPoints);
-    expect(pts.map((p) => p.toFixed(3))).toEqual(["-0.055", "-0.079", "-0.084", "-0.082", "-0.077", "-0.074", "-0.071"]);
+    expect(pts.map((p) => p.toFixed(3))).toEqual(["-0.061", "-0.088", "-0.095", "-0.094", "-0.090", "-0.086", "-0.083"]);
     expect(pts.indexOf(Math.min(...pts))).toBe(2);
     for (const e of RO_SHOWN) {
       expect(PAGES.sideBySide, `element ${e}`).toContain((100 * roRecovery("pitzer", e)).toFixed(3));
       expect(PAGES.sideBySide, `element ${e}`).toContain((100 * roRecovery("bromley", e)).toFixed(3));
       expect(PAGES.sideBySide, `element ${e}`).toContain(roPoints(e).toFixed(3));
     }
-    expect((100 * roWaterRecovery("pitzer")).toFixed(3)).toBe("44.716");
+    expect((100 * roWaterRecovery("pitzer")).toFixed(3)).toBe("44.728");
     expect((100 * roWaterRecovery("bromley")).toFixed(3)).toBe("44.646");
-    expect(count(PAGES.sideBySide, "44.716")).toBeGreaterThan(0);
+    expect(count(PAGES.sideBySide, "44.728")).toBeGreaterThan(0);
   });
 });
 

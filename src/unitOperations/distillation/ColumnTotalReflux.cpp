@@ -465,7 +465,8 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
         ts.Vtop = V[0];  ts.T1 = T[0];  ts.Tcond = TD;  ts.refluxF = Lreflux;
         publishColumnTop(parts_, ts);
         ColumnBottomStates bs;
-        bs.P = P;  bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+        bs.Psump = P;  bs.Pboil = P;  // C765: one P on this path until S2y
+        bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
         bs.Vb = V[N-1];  bs.Tb = T[N-1];  bs.yb = y[N-1];
         publishColumnBottom(parts_, bs);
     }

@@ -125,7 +125,21 @@ def run_case(case: Path):
         if case == CASE else None
     if t is not None:
         return t, 0
-    r = subprocess.run([str(ROOT / "choupoSolve"), str(case)], capture_output=True, text=True, env=ENV)
+    #  A tracked fixture is never solved IN PLACE: the run writes converged/ and
+    #  reports/ beside the case (git-visibility gate, C421 rule).  Run a copy.
+    scratch = None
+    if "fixtures" in case.parts:
+        scratch = Path(tempfile.mkdtemp(prefix="check_fixture_run_"))
+        run_dir = scratch / case.name
+        case_records.copytree(case, run_dir, ignore=shutil.ignore_patterns(
+            "converged", "design", "reports", "iterations", "log.*", "*.json"))
+    else:
+        run_dir = case
+    try:
+        r = subprocess.run([str(ROOT / "choupoSolve"), str(run_dir)], capture_output=True, text=True, env=ENV)
+    finally:
+        if scratch is not None:
+            shutil.rmtree(scratch, ignore_errors=True)
     return r.stdout + r.stderr, r.returncode
 
 
