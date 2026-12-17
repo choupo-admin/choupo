@@ -620,6 +620,12 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
             else if (vd.regime == 1) ++res.valvesPartlyOpenStages;
             else                     ++res.valvesFullyOpenStages;
             if (res.U_CBPmin == 0.0 || vd.U_CBP < res.U_CBPmin) res.U_CBPmin = vd.U_CBP;
+            //  C764: the closing point as a gas factor.  U_CBP ~ 1/sqrt(rho_V), so U_CBP sqrt(rho_V) =
+            //  sqrt(C_vw t_u R_vw rho_M / K_C) is the same on every tray (Pa^0.5, SI); on the active area it
+            //  scales with A_h/A_a.
+            s.F_CBP = vd.U_CBP * std::sqrt(s.rhoV);
+            s.F_CBPactive = s.F_CBP * Ah / Aa;
+            if (res.uOverCBPmin == 0.0 || vd.uOverCBP < res.uOverCBPmin) res.uOverCBPmin = vd.uOverCBP;
             if (res.FvaMax == 0.0) res.FvaMin = res.FvaMax = s.F_va;
             res.FvaMin = std::min(res.FvaMin, s.F_va);
             res.FvaMax = std::max(res.FvaMax, s.F_va);
@@ -830,7 +836,19 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
                              " rises steeply: one column-wide beta is not safe there; read the beta curve (not the"
                              " froth-density curve, Perry Fig. 14-38b) at each F_va\n";
         }
-        std::cout << "  weeping NOT CHECKED (no valve weep correlation).  Reported instead: " << r.valvesClosedStages
+        {
+            const auto& s0 = r.stages.front();
+            std::cout << "  closing point (Klein 14-104): all valves closed below U_CBP = F_CBP / sqrt(rho_V), F_CBP = "
+                      << std::setprecision(3) << s0.F_CBP << " Pa^0.5 on the hole area (" << s0.F_CBPactive
+                      << " Pa^0.5 on the active area, Brahem's Fa basis); smallest u_h/U_CBP " << r.uOverCBPmin << "\n";
+            for (const auto& s : r.stages)
+                if (s.valveRegime == 0)
+                    std::cout << "  ADVISORY stage " << s.index << ": all valves closed (u_h/U_CBP " << std::setprecision(3)
+                              << s.uOverCBP << "): the tray drains through the leg gap; efficiency falls.  Legal, but poor"
+                                 " -- raise the gas load, or use fewer or lighter valves\n";
+            std::cout << "  fixed valves (weep like a sieve tray) are NOT rated here: `trayType fixedValve` is refused by name\n";
+        }
+        std::cout << "  weeping NOT CHECKED by a correlation (no valve weep correlation).  Reported instead: " << r.valvesClosedStages
                   << " tray(s) below the closed balance point (u_h <= U_CBP).  Bolles (Perry p. 14-45): in a well-designed"
                      " valve tray the weep point is below the gas load at which the valves open; a tray above its CBP"
                      " is clear of weeping only if the tray is well designed in that sense (valve count and weight),"

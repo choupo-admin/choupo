@@ -384,6 +384,8 @@ public:
         //  Valve tray (C737 S2a): Klein's regime (0 closed, 1 partly open, 2 fully open), u_h/U_CBP.
         int    valveRegime = -1;         // -1 = not a valve tray
         scalar uOverCBP = 0.0, U_CBP = 0.0, U_OBP = 0.0;
+        scalar F_CBP = 0.0;              // C764: U_CBP sqrt(rho_V), Pa^0.5 on the TOTAL hole area (the closing point; constant in a column)
+        scalar F_CBPactive = 0.0;        // C764: the same load on the ACTIVE area, Pa^0.5 (Brahem's Fa basis)
         scalar F_va = 0.0;               // valve F-factor u_a sqrt(rho_V), u_a on the active area, chart units (Fig. 14-38b)
         scalar h_wet = 0.0;              // mm liquid, beta (h_w + h_ow), valve tray with `aerationFactor`
         //  Two pass (C737 S1): the two tray kinds (C-S, S-C), the two downcomers, the one that governs.
@@ -451,6 +453,7 @@ public:
         //  Valve tray (C737 S2a): trays in each Klein regime, and the smallest U_CBP.
         std::size_t valvesClosedStages = 0, valvesPartlyOpenStages = 0, valvesFullyOpenStages = 0;
         scalar      U_CBPmin = 0.0;
+        scalar      uOverCBPmin = 0.0;   // C764: the smallest u_h/U_CBP over the trays (< 1 = all valves closed there)
         //  C737 S2b: the wet head ran (`aerationFactor` declared); the trays' F_va range, chart units,
         //  and how many sit below 0.4 where Klein's beta curve rises steeply.
         bool        wetComputed = false;
