@@ -1562,7 +1562,12 @@ try
     if (!postProcessingBlock.empty())
         std::cout << ",\n  \"postProcessing\": " << postProcessingBlock;
     if (!summaryBlock.empty())
-        std::cout << ",\n  \"summary\": " << summaryBlock;
+    {
+        //  Indented: the result's outer "}" stays the one column-0 brace the readers key on.
+        std::string indented;
+        for (char c : summaryBlock) { indented += c; if (c == '\n') indented += "  "; }
+        std::cout << ",\n  \"summary\": " << indented;
+    }
 
     std::cout << "\n}\n<<<Choupo:result-end>>>\n";
 
