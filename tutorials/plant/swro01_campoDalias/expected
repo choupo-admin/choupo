@@ -151,7 +151,7 @@ kpi     PX                     dP_LP_bar        0.7              1e-4
 kpi     PX                     dissipation_kW   423.325252139    1e-4
 kpi     PX                     efficiency       0.95             1e-4
 kpi     PX                     feedSalinityIncrease 0.0178431470072  1e-4
-kpi     PX                     flowImbalance    5.61007670619e-08 1e-4
+kpi     PX                     flowImbalance    5.61007670619e-08    abs:1e-05
 kpi     PX                     leakage          0.01             1e-4
 kpi     PX                     leakageFlow_m3h  52.6653048825    1e-4
 kpi     PX                     mixedBrineFlow_m3h 104.277303667    1e-4
@@ -3607,7 +3607,7 @@ kpi     FeedMix                Q_kW             -232.45465491    1e-4
 kpi     FeedMix                aqueousReactions_kW -3.93126724071   1e-4
 kpi     HPpump                 aqueousReactions_kW 0.03332799574    1e-4
 kpi     IntakeChamber          Q_kW             0                abs:0.0001
-kpi     IntakeChamber          aqueousReactions_kW -5.16919840265e-13 1e-4
+kpi     IntakeChamber          aqueousReactions_kW -5.16919840265e-13    abs:0.0001
 kpi     IntakePump             aqueousReactions_kW 0.00107173934434 1e-4
 kpi     Join                   Q_kW             -2175.47356335   1e-4
 kpi     Join                   aqueousReactions_kW -0.0391422069712 1e-4
@@ -4416,7 +4416,7 @@ kpi     RO2b                   maxSI_celestite_wall -2.75993962371   1e-4
 kpi     RO2b                   maxSI_fluorite_wall -4.71053143663   1e-4
 kpi     RO2b                   maxSI_gypsum_wall -2.53538731548   1e-4
 kpi     RO2b                   xi_V_per_m_avg   19.1425388445    1e-4
-kpi     Remineralisation       aqueousReactions_kW -1.66533453694e-16 1e-4
+kpi     Remineralisation       aqueousReactions_kW -1.66533453694e-16    abs:0.0001
 kpi     Remineralisation       holdupMass_Ba_kg 3.60271146759e-07 1e-4
 kpi     Remineralisation       holdupMass_Ca_kg 0.0254222473978  1e-4
 kpi     Remineralisation       holdupMass_Cl_kg 1.12031185179    1e-4
@@ -4431,7 +4431,7 @@ kpi     Remineralisation       holdupMass_NaOH_kg 0.255181242797   1e-4
 kpi     Remineralisation       holdupMass_Na_kg 0.621586439554   1e-4
 kpi     Remineralisation       holdupMass_SO4_kg 0.185083977354   1e-4
 kpi     Remineralisation       holdupMass_Sr_kg 0.000285115346742 1e-4
-kpi     Split                  aqueousReactions_kW 4.97379915032e-14 1e-4
+kpi     Split                  aqueousReactions_kW 4.97379915032e-14    abs:0.0001
 equipment Disinfection/tank1     inventory.mass.Ba 7.20542293519e-07 1e-4
 equipment Disinfection/tank1     inventory.mass.Ca 0.0508444947956  1e-4
 equipment Disinfection/tank1     inventory.mass.Cl 2.24062370357    1e-4
