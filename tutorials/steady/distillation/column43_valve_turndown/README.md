@@ -1,4 +1,4 @@
-# column40: column39's valve-tray tower at one fifth of its load
+# column43: column39's valve-tray tower at one fifth of its load
 
 column39 designs a benzene/toluene tower on 39 mm moving valves (D = 1.222 m).
 Here the diameter is FIXED at that value (rating mode) and the feed and the

@@ -4052,46 +4052,6 @@ What the design does NOT guarantee: D comes from entrainment flooding alone. At 
 \end{tutgolden}
 
 \clearpage
-\tutentry{column40\_valve\_turndown}{tutorials/steady/distillation/column40\_valve\_turndown}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column40) at (0.0,-0.0) {\textbf{column40}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column40.west)+(-1.05,0.00)$) -- ($(column40.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column40.east)+(0,-0.17)$) -- ($(column40.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column40.east)+(0,0.17)$) -- ($(column40.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Moving valve trays at one fifth of column39's load: the valves close, Klein's closing point and a named advisory per closed tray (low-vapour-load limit)}
-\begin{tutnarrative}
-column39's tower at one fifth of its load: the LOW-VAPOUR-LOAD limit of moving valve trays (C764).
-
-The diameter is fixed at column39's design value, 1.222 m (RATING mode), and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at the same reflux ratio. The vapour load falls with them and the moving valves close: Klein's closed balance point, U\_CBP = sqrt(C\_vw t\_u R\_vw rho\_M / (K\_C rho\_V)) (Perry 14-104), is a gas factor F\_CBP = U\_CBP sqrt(rho\_V) that is the same on every tray, 0.374<!--golden: kpi column40 F\_CBP\_active\_Pa05-$\to$ Pa\textasciicircum{}0.5 on the active area (Brahem's Fa basis). Below it ALL valves rest on their legs and the liquid can drain through the residual gap. 7<!--golden: kpi column40 valvesClosedStages-$\to$ trays sit below it, the lowest at u\_h/U\_CBP = 0.676<!--golden: kpi column40 uOverCBP\_min-$\to$; the run prints a NAMED advisory on each ("all valves closed: the tray drains through the leg gap; efficiency falls"). It is an advisory, not a refusal: operating there is legal but poor. Run column39 beside it: at full load every tray has its valves open.
-
-What is NOT claimed: the closing point is held to Klein's transition only. Brahem et al. 2013 mark the closed balance point of their V-4 trays in a figure with no number or correlation, and Bolles 1976 (CEP 72(9) 43-49) is not in hand. Fixed valves weep like sieve trays and are refused by name. The efficiency of the closed trays is NOT reduced by this pass: the advisory warns, it does not correct. The valve thickness (14 gauge), three legs and carbon steel are hypotheses of the case, as in column39.
-
-\end{tutnarrative}
-\tutreadme{column39 designs a benzene/toluene tower on 39 mm moving valves (D = 1.222 m). Here the diameter is FIXED at that value (rating mode) and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at the same reflux ratio (R = 2). The vapour load falls to a fifth and the valves close.}
-\tutreadme{$\ast$ Klein's closed balance point (Perry Eq. 14-104) as a gas factor, F\_CBP = U\_CBP sqrt(rho\_V) = 0.374 Pa\textasciicircum{}0.5 on the active area (3.74 on the hole area): the same on every tray, because U\_CBP goes as 1/sqrt(rho\_V). $\ast$ 7 of 14 trays below it (stripping section), the lowest at u\_h/U\_CBP = 0.676. Each gets a named ADVISORY: "all valves closed: the tray drains through the leg gap; efficiency falls". It is an advisory, not a refusal. $\ast$ The other 7 trays sit on Klein's plateau (partly open); none is fully open.}
-\tutreadme{$\ast$ The closing point is held to Klein's own transition. Brahem et al. (2013) show the CBP of their Glitsch V-4 trays in a figure only (no number), and Bolles (1976) is not in hand. $\ast$ The efficiency of the closed trays is not reduced by this pass. $\ast$ Fixed valves weep like sieve trays and are refused by name.}
-\begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.00277777777778}
-\goldrow{stream}{bottoms}{T}{381.514100302}
-\goldrow{stream}{distillate}{F}{0.00277777777778}
-\goldrow{stream}{distillate}{T}{354.247899371}
-\goldrow{stream}{feed}{F}{0.00555555555556}
-\goldrow{stream}{feed}{T}{370}
-\goldrow{kpi}{column40}{B}{0.00277777777778}
-\goldrow{kpi}{column40}{D}{0.00277777777778}
-\goldrow{kpi}{column40}{F\_CBP\_active\_Pa05}{0.374429502885}
-\goldrow{kpi}{column40}{F\_CBP\_hole\_Pa05}{3.74429502885}
-\goldrow{kpi}{column40}{L\_rect}{0.00555555555556}
-\goldrow{kpi}{column40}{L\_strip}{0.00723754502674}
-\goldrow{kpi}{column40}{Q\_condensate\_m3\_s}{0.000807596727285}
-\goldrow{kpi}{column40}{Q\_condenser\_kW}{-263.018538431}
-\goldmore{112}
-\end{tutgolden}
-
-\clearpage
 \tutentry{column42\_pressure\_profile\_linear}{tutorials/steady/distillation/column42\_pressure\_profile\_linear}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4130,6 +4090,46 @@ Compare column06 (same column, uniform 1.01325 bar), whose numbers are in its ow
 \goldrow{kpi}{column42}{Q\_reboiler\_ownEnvelope\_kW}{1330.35845792}
 \goldrow{kpi}{column42}{R}{2}
 \goldmore{30}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column43\_valve\_turndown}{tutorials/steady/distillation/column43\_valve\_turndown}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column40) at (0.0,-0.0) {\textbf{column40}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column40.west)+(-1.05,0.00)$) -- ($(column40.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column40.east)+(0,-0.17)$) -- ($(column40.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column40.east)+(0,0.17)$) -- ($(column40.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Moving valve trays at one fifth of column39's load: the valves close, Klein's closing point and a named advisory per closed tray (low-vapour-load limit)}
+\begin{tutnarrative}
+column39's tower at one fifth of its load: the LOW-VAPOUR-LOAD limit of moving valve trays (C764).
+
+The diameter is fixed at column39's design value, 1.222 m (RATING mode), and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at the same reflux ratio. The vapour load falls with them and the moving valves close: Klein's closed balance point, U\_CBP = sqrt(C\_vw t\_u R\_vw rho\_M / (K\_C rho\_V)) (Perry 14-104), is a gas factor F\_CBP = U\_CBP sqrt(rho\_V) that is the same on every tray, 0.374<!--golden: kpi column40 F\_CBP\_active\_Pa05-$\to$ Pa\textasciicircum{}0.5 on the active area (Brahem's Fa basis). Below it ALL valves rest on their legs and the liquid can drain through the residual gap. 7<!--golden: kpi column40 valvesClosedStages-$\to$ trays sit below it, the lowest at u\_h/U\_CBP = 0.676<!--golden: kpi column40 uOverCBP\_min-$\to$; the run prints a NAMED advisory on each ("all valves closed: the tray drains through the leg gap; efficiency falls"). It is an advisory, not a refusal: operating there is legal but poor. Run column39 beside it: at full load every tray has its valves open.
+
+What is NOT claimed: the closing point is held to Klein's transition only. Brahem et al. 2013 mark the closed balance point of their V-4 trays in a figure with no number or correlation, and Bolles 1976 (CEP 72(9) 43-49) is not in hand. Fixed valves weep like sieve trays and are refused by name. The efficiency of the closed trays is NOT reduced by this pass: the advisory warns, it does not correct. The valve thickness (14 gauge), three legs and carbon steel are hypotheses of the case, as in column39.
+
+\end{tutnarrative}
+\tutreadme{column39 designs a benzene/toluene tower on 39 mm moving valves (D = 1.222 m). Here the diameter is FIXED at that value (rating mode) and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at the same reflux ratio (R = 2). The vapour load falls to a fifth and the valves close.}
+\tutreadme{$\ast$ Klein's closed balance point (Perry Eq. 14-104) as a gas factor, F\_CBP = U\_CBP sqrt(rho\_V) = 0.374 Pa\textasciicircum{}0.5 on the active area (3.74 on the hole area): the same on every tray, because U\_CBP goes as 1/sqrt(rho\_V). $\ast$ 7 of 14 trays below it (stripping section), the lowest at u\_h/U\_CBP = 0.676. Each gets a named ADVISORY: "all valves closed: the tray drains through the leg gap; efficiency falls". It is an advisory, not a refusal. $\ast$ The other 7 trays sit on Klein's plateau (partly open); none is fully open.}
+\tutreadme{$\ast$ The closing point is held to Klein's own transition. Brahem et al. (2013) show the CBP of their Glitsch V-4 trays in a figure only (no number), and Bolles (1976) is not in hand. $\ast$ The efficiency of the closed trays is not reduced by this pass. $\ast$ Fixed valves weep like sieve trays and are refused by name.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00277777777778}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.00277777777778}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.00555555555556}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column40}{B}{0.00277777777778}
+\goldrow{kpi}{column40}{D}{0.00277777777778}
+\goldrow{kpi}{column40}{F\_CBP\_active\_Pa05}{0.374429502885}
+\goldrow{kpi}{column40}{F\_CBP\_hole\_Pa05}{3.74429502885}
+\goldrow{kpi}{column40}{L\_rect}{0.00555555555556}
+\goldrow{kpi}{column40}{L\_strip}{0.00723754502674}
+\goldrow{kpi}{column40}{Q\_condensate\_m3\_s}{0.000807596727285}
+\goldrow{kpi}{column40}{Q\_condenser\_kW}{-263.018538431}
+\goldmore{112}
 \end{tutgolden}
 
 \clearpage

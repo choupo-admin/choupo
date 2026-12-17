@@ -28743,10 +28743,14 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/distillation/column40_valve_turndown": {
+  "tutorials/steady/distillation/column42_pressure_profile_linear": {
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -28757,14 +28761,10 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/distillation/column42_pressure_profile_linear": {
+  "tutorials/steady/distillation/column43_valve_turndown": {
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
-   ],
-   "unitModels": [
-    "fullMESH",
-    "linear"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -36685,8 +36685,8 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
-    "tutorials/steady/distillation/column40_valve_turndown",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37421,8 +37421,8 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
-    "tutorials/steady/distillation/column40_valve_turndown",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40715,8 +40715,8 @@
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column39_valve_trays_design",
-    "tutorials/steady/distillation/column40_valve_turndown",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
