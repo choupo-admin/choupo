@@ -31887,8 +31887,8 @@ a diameter, only \code{hydraulics \{\}} publishes one, and a profile refuses
 \code{hydraulics \{\}} until then.  The block is read by \code{model fullMESH;} (and its aliases)
 and \code{model simultaneous;} only.  Refused by name, never ignored:
 \code{model hydraulic;} (the pressure from the tray hydraulics, not built
-yet); Wang-Henke, total reflux and rate-based columns (the packed bed computes
-its own profile); a column with a \code{reaction \{\}} (the equilibrium
+yet); Wang-Henke and rate-based columns (the packed bed computes
+its own profile; the trayed total-reflux march accepts the block since C765); a column with a \code{reaction \{\}} (the equilibrium
 constant is a function of $T$ alone and the rate takes no stage); a computed
 \code{efficiency \{\}} or a \code{hydraulics \{\}} block (those rate every tray
 at one pressure) until the hydraulic slice; the sensible-datum enthalpy surface
@@ -31899,6 +31899,37 @@ measurement: the drop per tray is an INPUT (measured on a rig, or computed by
 the tray hydraulics of Section~\ref{sec:hydraulics-round} and entered).  The
 vapour pressure is evaluated at $P_j$ and the Poynting and fugacity corrections
 of the package follow it.
+
+\paragraph{Anchor: the measured tray drops of Yanagi \& Sakata (1982).}
+The trayed total-reflux march prices every stage at its own $P_j$.  Yanagi \&
+Sakata, Table III p.~716 (FRI 1.2~m column, cyclohexane/n-heptane, ten
+sieve trays), give the measured drop per tray (0.858~kPa on run 625, 0.393~kPa
+on run 628) and the tray-4 vapour density, but not the top pressure: the
+34~kPa of the table is the system's test pressure and the paper does not state
+where it was measured.  The top is therefore DERIVED from the density at tray~4
+($P_4 = \rho_V R T/\bar M$ on the ideal-gas vapour, then $P_1 = P_4 - 6\,
+\Delta P_\text{tray}$), an input read from a measured row and not tuned to the
+temperatures tested.  The comparison needs no tray efficiency: the bubble point
+of a MEASURED liquid at its tray's pressure against the measured temperature.
+The reboiler liquid, with the top derived from the tray-4 density (and, in the
+last two columns, with the nominal 34~kPa as the top):
+\begin{center}\begin{tabular}{lrrrrr}
+\hline
+run & measured [$^\circ$C] & linear profile & one pressure & profile, 34 kPa top & one P, 34 kPa top\\
+\hline
+625 & 64.3 & 62.25 & 55.28 & 65.58 & 59.32\\
+628 & 60.2 & 59.08 & 55.74 & 62.51 & 59.51\\
+\hline
+\end{tabular}\end{center}
+Tray by tray the misses of the profile span 0.52~K (run 625) and 0.34~K
+(run 628), against 6.74~K and 3.35~K on one pressure: the profile captures the
+SHAPE.  A constant offset of 1--2~K remains, set by the unknown top pressure
+(on the nominal 34~kPa arm the profile overshoots by 1.3 and 2.3~K, and on
+run 628 one pressure happens to be closer than the profile, by cancellation of
+two errors).  Source: Yanagi \& Sakata, Ind.\ Eng.\ Chem.\ Process Des.\ Dev.\
+21 (1982) 712, Table III p.~716.  Cases: totalReflux01\_c6c7\_yanagiRun628,
+totalReflux02\_c6c7\_yanagiRun625; gates \code{check\_yanagi\_pressure\_profile}
+and, for the closed form, \code{check\_pressure\_profile\_hand} (column40).
 
 \subsection{Wang-Henke bubble-point method}
 

@@ -32,11 +32,19 @@
     MEASURED INPUTS -- Yanagi & Sakata, Ind. Eng. Chem. Process Des. Dev. 21
     (1982) 712, Table III, run 628 (cyclohexane / n-heptane, 34 kPa):
       reboiler liquid           28.4 mol % cyclohexane
-      vapour rate               1.69 kg/s at vapour density 1.03 kg/m3
-                                -> u = 1.69/(1.03 x 1.131 m2) = 1.451 m/s on
-                                   the 1.2 m tower, F = u sqrt(rho_V) = 1.47
+      vapour load               F = 1.47 (m/s)(kg/m3)^0.5 (README: Table III
+                                vapour rate and density on the tower area)
       column                    1.2 m diameter, 10 trays (Table III numbers
-                                the samples up to tray 10), top 34 kPa
+                                the samples up to tray 10; tray 1 is the
+                                LOWEST, so engine stage s is tray 11 - s)
+      tray pressure drop        0.393 kPa per tray (Table III, measured)
+
+    THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y).  The paper's 34 kPa is
+    the system's test pressure and is placed nowhere; the top pressure is
+    taken from Table III's tray-4 vapour density.  The worked table is in
+    README.md; the nominal 34 kPa as the top is the second arm, run by the
+    gate bin/curate/check_yanagi_pressure_profile.py.
+
     ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung,
       Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict.
     FITTED PARAMETERS: none.
@@ -54,10 +62,13 @@
   70.8 %.  The ideal column here separates MORE than that, as it must.  The
   computed efficiency of the same trays is trayEfficiency01_yanagi14.
 
-  NOT MODELLED: the pressure drop (0.393 kPa per tray measured) is not fed
-  back, so every stage sits at 34 kPa and the reboiler is cooler than the
-  measured 60.2 C; the reflux returns saturated (the run's was subcooled,
-  38.3 C).
+  THE PRESSURE PROFILE: `pressureProfile { model linear; trayDrop 0.393
+  kPa; }` puts each stage at its own pressure, so each bubble point is taken
+  there.  The reboiler comparison and the tray-by-tray comparison (the
+  measured x at each tray's own pressure against the measured T) are in
+  README.md and in the gate.  NOT MODELLED: the reflux returns saturated (the
+  run's was subcooled); the hydraulics rate the trays at the top's pressure
+  until C765 S3.
 
   THE HYDRAULICS here run on the default pressure-drop route (Sinnott) and
   print about 0.79 kPa per tray against the measured 0.393: Sinnott's residual
@@ -76,7 +87,8 @@ units
         operation
         {
             nStages        11;          // 10 trays + the reboiler
-            P              34 kPa;
+            P              29.546 kPa;  // the TOP tray, derived from Table III's tray-4 density (header)
+            pressureProfile { model linear; trayDrop 0.393 kPa; }   // Table III, measured
             condenser      { type total; }
 
             totalReflux

@@ -24,8 +24,8 @@ last digit.
 What it publishes (only when declared): the profile's `P` column [kPa] and the
 KPIs `P_top_bar`, `P_bottom_bar`.
 
-What it refuses, by name: `model hydraulic;` (not built), Wang-Henke / total
-reflux / rate-based, a `reaction {}`, a computed `efficiency {}` or
+What it refuses, by name: `model hydraulic;` (not built), Wang-Henke / packed /
+rate-based (total reflux on trays is accepted since C765), a `reaction {}`, a computed `efficiency {}` or
 `hydraulics {}`, the sensible-datum enthalpy surface, a stream feed below its
 stage's pressure, and a `pressureDesign` below the reboiler's pressure.
 
