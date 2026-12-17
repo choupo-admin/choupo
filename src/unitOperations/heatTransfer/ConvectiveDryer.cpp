@@ -29,6 +29,7 @@ Description
     ConvectiveDryer implementation -- see ConvectiveDryer.H.
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "ConvectiveDryer.H"
 #include "thermo/PropertyDomainError.H"
 #include "DryingCurve.H"
@@ -280,7 +281,7 @@ int ConvectiveDryer::solve(const DictPtr& dict,
     auto Hsolid = [&](scalar X, scalar T) -> scalar            // kW
     {
         const scalar Fw = X * S / Mv;                          // kmol/s
-        scalar H = solidMol * sol.h_formation(T, "solid");
+        scalar H = solidMol * PurePhase::of(sol, "solid").h(T);
         if (Fw > 0.0) H += Fw * thermo.H_stream_formation(T, P, 0.0, zWater);
         return H;
     };
