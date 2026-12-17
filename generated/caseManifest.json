@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2131,
+  "cases": 2132,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 50
@@ -28743,6 +28743,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column40_valve_turndown": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column42_pressure_profile_linear": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -36671,6 +36685,7 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_valve_turndown",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
@@ -37406,6 +37421,7 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_valve_turndown",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
@@ -40699,6 +40715,7 @@
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_valve_turndown",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",

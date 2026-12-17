@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column40_valve_turndown  --  column39's tower at one fifth of its load: the
+  LOW-VAPOUR-LOAD limit of moving valve trays (C764).
+
+  The diameter is fixed at column39's design value, 1.222 m (RATING mode),
+  and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at
+  the same reflux ratio.  The vapour load falls with them and the moving
+  valves close: Klein's closed balance point, U_CBP = sqrt(C_vw t_u R_vw rho_M
+  / (K_C rho_V)) (Perry 14-104), is a gas factor F_CBP = U_CBP sqrt(rho_V)
+  that is the same on every tray, 0.374<!--golden: kpi column40 F_CBP_active_Pa05--> Pa^0.5 on the active area (Brahem's Fa
+  basis).  Below it ALL valves rest on their legs and the liquid can drain
+  through the residual gap.  7<!--golden: kpi column40 valvesClosedStages--> trays sit below it, the lowest at
+  u_h/U_CBP = 0.676<!--golden: kpi column40 uOverCBP_min-->; the run prints a NAMED advisory on each ("all valves
+  closed: the tray drains through the leg gap; efficiency falls").  It is an
+  advisory, not a refusal: operating there is legal but poor.  Run column39
+  beside it: at full load every tray has its valves open.
+
+  What is NOT claimed: the closing point is held to Klein's transition only.
+  Brahem et al. 2013 mark the closed balance point of their V-4 trays in a
+  figure with no number or correlation, and Bolles 1976 (CEP 72(9) 43-49) is
+  not in hand.  Fixed valves weep like sieve trays and are refused by name.
+  The efficiency of the closed trays is NOT reduced by this pass: the
+  advisory warns, it does not correct.  The valve thickness (14 gauge),
+  three legs and carbon steel are hypotheses of the case, as in column39.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column40;
+        type        distillationColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 10.0 kmol/h;
+            P              1.01325 bar;
+
+            hydraulics
+            {
+                trayType               valve;    // moving valves (Perry 14-11 .. 14-43), not a sieve deck
+                diameter               1.222;    // m -- column39 design diameter: RATING mode
+                traySpacing            0.50;     // m -- the ONE home of the spacing (sizing reads it)
+                weirHeight             0.050;    // m
+                holeDiameter           0.039;    // m -- the valve orifice in the deck (39 mm)
+                holeAreaFraction       0.10;     // A_orifices / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                floodFraction          0.80;     // design target
+                valveThickness         0.00188;  // m, t_u: 14 gauge (a hypothesis; dry head scales with it)
+                deckThickness          0.002;    // m
+                valveLegs              threeLegs; // R_vw, Perry Table 14-11
+                valveMaterial          carbonSteel;
+                aerationFactor         0.6;      // Klein beta, Perry Fig. 14-38b UPPER curve (p. 14-43), F_va ~1.15 ft/s (lb/ft3)^0.5
+                //  No K2: the weep point is NOT CHECKED here (the run says so).
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);
