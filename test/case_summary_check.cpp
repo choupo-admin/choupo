@@ -20,7 +20,8 @@
 //    g++ -std=c++17 -Wall -Wextra -Wpedantic -I src test/case_summary_check.cpp
 //        src/postProcessing/views/CaseSummary.cpp src/postProcessing/views/RunPublications.cpp
 //        src/postProcessing/views/HeadlineResolve.cpp src/result/LawDecisions.cpp
-//        src/core/Units.cpp src/core/Dictionary.cpp ... -o <out>   (see the Makefile objects)
+//        src/core/Units.cpp src/core/Dictionary.cpp src/core/Dimensions.cpp src/core/Formula.cpp
+//        src/core/DictAudit.cpp -o <out>   (verified 2026-12-17 against the built .o files, all passed)
 
 #include "postProcessing/views/CaseSummary.H"
 
