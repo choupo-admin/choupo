@@ -2499,7 +2499,13 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
         os << ",\n  \"postProcessing\": " << r.postProcessingBlock;
     //  C736 S2a: the case summary, a proven copy of published numbers.
     if (!r.summaryBlock.empty())
-        os << ",\n  \"summary\": " << r.summaryBlock;
+    {
+        //  Indented so that no line of the block starts at column 0: the result's
+        //  outer closing brace stays the ONE column-0 "}" the readers key on.
+        std::string indented;
+        for (char c : r.summaryBlock) { indented += c; if (c == '\n') indented += "  "; }
+        os << ",\n  \"summary\": " << indented;
+    }
 
     os << "\n}\n";
     os << "<<<Choupo:result-end>>>\n";
