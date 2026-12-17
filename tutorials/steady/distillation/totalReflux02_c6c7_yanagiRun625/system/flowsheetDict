@@ -10,7 +10,8 @@
   totalReflux02_c6c7_yanagiRun625  --  the sibling of totalReflux01 on FRI
   run 625, the run of Table III with the larger vapour load and the larger
   tray pressure drop (0.858 kPa per tray against run 628's 0.393): the run in
-  which the pressure profile is worth most.  The total-reflux mode, its
+  which the pressure profile is worth most.  Table III lists it as a flooding
+  run, which matches the flooding WARNING the engine prints at stage 10.  The total-reflux mode, its
   degrees of freedom and the canvas are explained in totalReflux01.
 
     MEASURED INPUTS -- Yanagi & Sakata, Ind. Eng. Chem. Process Des. Dev. 21
