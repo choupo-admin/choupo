@@ -7,32 +7,35 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  freeze02_phosphate_buffer -- a sodium phosphate buffer on the freeze path.
-  NOT VALIDATED.  This case shows the machinery and the DIRECTION of the pH
-  shift; its numbers below 0 C are not to be quoted.  The catalogue's
-  phosphate Pitzer pairs are Choupo regressions to Goldberg (1981) at 25 C
-  only, carried below 0 C with no temperature term; no H+ interaction term
-  below 25 C exists in hand; the Na2HPO4.12H2O constant is Scharge, Munoz &
-  Moog (2013) Table 3, fitted on THEIR Pitzer set, carried below 25 C by a
-  constant van't Hoff enthalpy.  The phosphate low-T fit (design P1)
-  replaces all three.
+  freeze02_phosphate_buffer -- a sodium phosphate buffer on the freeze path,
+  on the FITTED low-temperature phosphate set.  INTERIM, NOT REVIEWED.
   FEED: NaH2PO4 0.039 + Na2HPO4 0.061 mol/kg (0.1 mol/kg phosphate), pH
   near 7 at 25 C (printed as pH_first), cooled from 25 to -20 C.
-  WHAT TO LOOK FOR: van den Berg & Rose (1959, Arch. Biochem. Biophys. 81,
-  319) measured the pH of sodium phosphate buffers DROP on freezing as
-  Na2HPO4.12H2O precipitates: the solid takes HPO4(2-) out, the liquid
-  turns to H2PO4-.  The CSV carries pH, m_HPO4, m_H2PO4 and the solid
-  against T; the printed ratio HPO4/H2PO4 follows from them.
-  WHERE THE PATH ENDS, AND WHY (a named end, not a result).  The grid asks
-  for -20 C; the run ENDS BEFORE -14 C (T_pathEnd_K = 259.15 K), the last
-  row at -13 C.  Reason: past W about 0.0073 kg (ionic strength about 5,
-  H2PO4 about 5 mol/kg) the solid-equilibrium service admits and evicts
-  Na2HPO4.12H2O in turn and its active set does not settle (a kernel
-  finding, not fixed here).  The REAL end of this system is the
-  NaH2PO4.2H2O eutectic near -9.9 C (van den Berg & Rose 1959); that solid
-  has no record, so nothing in this network stops the liquid there, and
-  the rows below about -10 C describe a metastable liquid.  The phosphate
-  parameters are the 25 C ones until P1/P2.
+  WHAT IS FITTED (regressed in Choupo, bin/curate/fit_phosphate_lowT.py, case
+  data/curation/lowT-phosphate, carried here in constant/parameters/Pitzer/):
+  the Na-H2PO4 and Na-HPO4 Pitzer pairs with their temperature terms, the
+  H2PO4-HPO4 mixing terms theta and psi(Na), and the two solubility
+  constants of constant/electrolyte/minerals.dat (NaH2PO4.2H2O: ln K25
+  0.986 +- 0.013, dH 18.8 +- 1.4 kJ/mol; Na2HPO4.12H2O: ln K25 -4.16 +- 0.03,
+  dH 91.5 +- 1.4 kJ/mol), each moved to the engine's PO4 master by the
+  H2PO4 / HPO4 formation records (derivation in that file's header).  Fit
+  data: Shpunt 1940 and the IUPAC SDS-31 solubility tables.  The K-phosphate
+  pairs ride along unused (no K in the feed).
+  WHAT IS COMPARED, NEVER FITTED (a HOLDOUT): van den Berg & Rose (1959,
+  Arch. Biochem. Biophys. 81, 319) Table I: the NaH2PO4 + Na2HPO4 eutectic
+  at -9.9 C, and the measured pH DROP of a frozen sodium phosphate buffer
+  as Na2HPO4.12H2O precipitates (the solid takes HPO4(2-) out, the liquid
+  turns to H2PO4-).  Their pH 3.6 is read after thawing at 25 C: this run
+  prints the pH of the cold liquid, a different quantity, not compared.
+  WHAT IS ANNOUNCED: the path ends at a NAMED point, not a result below it.
+  With both solids admitted the kernel finds the INVARIANT POINT ice +
+  Na2HPO4.12H2O + NaH2PO4.2H2O at T_e = -10.13 C (T_invariant_K 263.025; the
+  model's eutectic against the measured -9.9 C: -0.23 K) and stops; the grid
+  asks for -20 C and ends at -10 C (pH 3.86 there).  Na-HPO4 is measured below 0 C only to
+  0.11 mol/kg (to -0.5 C): at this strength (I 1-4) its terms are an
+  extrapolation with a band of 0.3 in ln gamma (fit header); the mixing
+  terms carry no T term.  Sub-zero Debye-Hueckel and ln K(ice) are the
+  Toner & Catling 2017 set's.
 \*---------------------------------------------------------------------------*/
 operations
 (
@@ -43,7 +46,7 @@ operations
         pH          solve;
         totalsBasis stoichiometric;   // salts on the PO4 master: the formal charge is no lab error
         temperature { from 298.15; to 253.15; n 46; }
-        equilibrate { minerals ( disodiumHydrogenPhosphateDodecahydrate ); }
+        equilibrate { minerals ( disodiumHydrogenPhosphateDodecahydrate sodiumDihydrogenPhosphateDihydrate ); }
         crystallization equilibrium;
         output      { file freeze_buffer.csv; }
     }

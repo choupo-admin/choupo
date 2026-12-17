@@ -658,8 +658,8 @@ def write_record(res):
     for nme, q in RECORD_TERMS.items():
         if nme in th:
             series.append("    %s ( { basis T; coefficient %s; } );   // sd %.3g K^-1 (Fisher, at the fitted point)" % (q, fmt(th[nme]), sd[nme]))
-    dHline = ("dH %s; sd %.4g; origin fitted;" % (fmt(th["dH"]), sd["dH"]) if "dH" in th
-              else "dH %s; origin \"Scharge 2013 Table 3 (p. 25) with Table 4 (p. 26), third-law\"; fixed;" % fmt(res["p"]["dH"]))
+    dHline = ("dH %s; sdDH %.4g; origin fitted;" % (fmt(th["dH"]), sd["dH"]) if "dH" in th
+              else "dH %s; origin \"Scharge 2013 Table 3 (p. 25) with Table 4 (p. 26), third-law\"; fixed true;" % fmt(res["p"]["dH"]))
     txt = f"""/*--------------------------------*- Choupo -*--------------------------------*\\
   Pitzer binary {cat}-{an} for the low-temperature phosphate set (lowT P1), INTERIM.
   REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case
@@ -703,7 +703,7 @@ source "25 C: Scharge, Munoz & Moog 2013, Table 2 (p. 10); temperature terms: re
 solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK25 - dH/R (1/T - 1/298.15), dCp 0
 {{
     name  {solid};
-    lnK25 {fmt(th['lnK25'])}; sd {sd['lnK25']:.4g};
+    lnK25 {fmt(th['lnK25'])}; sdLnK25 {sd['lnK25']:.4g};
     {dHline}
 }}
 

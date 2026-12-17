@@ -41,8 +41,8 @@ source "25 C: Scharge, Munoz & Moog 2013, Table 2 (p. 10); temperature terms: re
 solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK25 - dH/R (1/T - 1/298.15), dCp 0
 {
     name  K2HPO4.6H2O;
-    lnK25 0.6068220086; sd 0.02197;
-    dH 29111.78675; sd 729.7; origin fitted;
+    lnK25 0.6068220086; sdLnK25 0.02197;
+    dH 29111.78675; sdDH 729.7; origin fitted;
 }
 
 provenance

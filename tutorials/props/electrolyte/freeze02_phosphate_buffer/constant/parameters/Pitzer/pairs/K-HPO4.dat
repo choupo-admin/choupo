@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary K-HPO4 for the low-temperature phosphate set (lowT P1), INTERIM.
+  REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case
+  data/curation/lowT-phosphate): the 25 C values are Scharge, Munoz & Moog 2013
+  (J. Chem. Thermodyn. 64, 249-256, doi:10.1016/j.jct.2013.05.013, Table 2,
+  accepted manuscript p. 10), HELD FIXED; the temperature terms below are fitted
+  to Ravich 1938 (Izv. AN SSSR Ser. Khim. 141-6) ice line, eutectic and K2HPO4.6H2O solubility (IUPAC SDS-31 p. 280).
+  A_phi(T) and ln K(ice) are the Toner2017 set's (the set this one extends).
+  ANNOUNCED: ONE source (Ravich 1938) for every point below 25 C; no independent enthalpy of K2HPO4.6H2O; dCp not determined (taken 0); beta1, Cphi held at 25 C.
+  Salts fully dissociated in the fit (no H2PO4- disproportionation, no HPO4(2-)
+  hydrolysis).  Held out and never fitted: van den Berg & Rose 1959a/b and every
+  table copied from them (Murase & Franks 1989 Table I, Okada 2019 literature
+  columns); the validation is printed by the script.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+variationOf K-HPO4;
+variationReason "low-temperature phosphate set fitted in Choupo (data/curation/lowT-phosphate), interim; replaces the catalogue's 25 C record for this case";
+
+model pitzer;
+convention toner2017;
+tCorrelationForm temperatureSeries;
+
+pair { cation K; anion HPO4; }
+
+parameters
+{
+    beta0  0.05884;
+    beta1  1.06932;
+    beta2  0;
+    Cphi   0.00012;
+    alpha1 2.0;
+    alpha2 12;
+}
+
+temperatureSeries   // deviation form: P(T) = P(298.15 K) + coefficient (T - 298.15 K)
+{
+    beta0 ( { basis T; coefficient 0.0003578103492; } );   // sd 5.44e-05 K^-1 (Fisher, at the fitted point)
+}
+
+source "25 C: Scharge, Munoz & Moog 2013, Table 2 (p. 10); temperature terms: regressed in Choupo to Ravich 1938 (Izv. AN SSSR Ser. Khim. 141-6) ice line, eutectic and K2HPO4.6H2O solubility (IUPAC SDS-31 p. 280)";
+
+solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK25 - dH/R (1/T - 1/298.15), dCp 0
+{
+    name  K2HPO4.6H2O;
+    lnK25 0.6068220086; sdLnK25 0.02197;
+    dH 29111.78675; sdDH 729.7; origin fitted;
+}
+
+provenance
+{
+    origin        fitted;   // regressed in Choupo; interim until reviewed
+    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice) and ln IAP - ln K(solid); sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
+    fittedInCase  "data/curation/lowT-phosphate";
+    reviewStatus  interim;
+    heldAt25C     ( beta1 Cphi );
+    fit
+    {
+        nResiduals 10;
+        nParameters 3;
+        chi2       6.65843;
+        chi2PerDof 0.9512;
+        sdBasis    "Fisher matrix at the fitted point, scaled by chi2/dof when above 1";
+    }
+    evidence
+    (
+        { role fit; dataset "data/curation/lowT-phosphate/constant/experiments/K-HPO4.dat"; provenance measured; }
+        { role holdout; dataset "data/curation/lowT-phosphate/constant/experiments/holdout-vandenBerg1959.dat"; provenance measured; }
+    );
+    validity
+    {
+        temperature { min 259.65 K; max 287.45 K; }
+        molality    { min 0; max 7.9; }   // mol/kg
+        note        "-13.5 to 14.3 C; molality to 7.9 mol/kg (sub-zero to 3.33 mol/kg)";
+    }
+    review { by none; }
+}
