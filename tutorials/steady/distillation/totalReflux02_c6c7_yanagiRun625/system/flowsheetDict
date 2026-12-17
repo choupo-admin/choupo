@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  totalReflux02_c6c7_yanagiRun625  --  the sibling of totalReflux01 on FRI
+  run 625, the run of Table III with the larger vapour load and the larger
+  tray pressure drop (0.858 kPa per tray against run 628's 0.393): the run in
+  which the pressure profile is worth most.  The total-reflux mode, its
+  degrees of freedom and the canvas are explained in totalReflux01.
+
+    MEASURED INPUTS -- Yanagi & Sakata, Ind. Eng. Chem. Process Des. Dev. 21
+    (1982) 712, Table III p. 716, run 625 (cyclohexane / n-heptane, 34 kPa):
+      reboiler liquid           29.4 mol % cyclohexane
+      vapour rate               2.82 kg/s at vapour density 1.12 kg/m3
+                                -> u = 2.82/(1.12 x 1.131 m2) = 2.226 m/s on
+                                   the 1.2 m tower, F = u sqrt(rho_V) = 2.356
+      tray pressure drop        0.858 kPa per tray (measured)
+      column                    1.2 m diameter, 10 trays (tray 1 the LOWEST,
+                                so engine stage s is tray 11 - s)
+    ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung,
+      Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict.
+    FITTED PARAMETERS: none.
+    HELD-OUT POINTS: the measured temperatures and compositions of the run.
+
+    THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y).  The paper's "34 kPa"
+    is the SYSTEM's test pressure and is placed nowhere.  Table III gives the
+    conditions "based on tray no. 4": vapour density 1.12 kg/m3 at the tray-4
+    outlet temperature 55.4 C.  The vapour leaving tray 4 is, at total
+    reflux, the liquid leaving tray 5 (y_4 = x_5), which Table III does not
+    give for this run: it is taken midway between trays 6 and 4,
+    (76.5 + 63.55)/2 = 70.03 mol % cyclohexane (an interpolation; 5 mol % on
+    it moves M by 0.8 kg/kmol and the pressure by 0.3 kPa),
+    M = 0.70025 x 84.1595 + 0.29975 x 100.2020 = 88.968 kg/kmol.  On this
+    package's vapour (fugacityModel idealGas, so rho = P M / (R T) exactly):
+        P_tray4 = 1.12 x 8.314463 x 328.55 / 0.088968 = 34.389 kPa
+    Tray 4 is stage 7, six trays below the top, so
+        P_top   = 34.389 - 6 x 0.858 = 29.241 kPa
+    and the reboiler (stage 11) is at 29.241 + 10 x 0.858 = 37.821 kPa.  An
+    input DERIVED from a measured row, not tuned to the temperatures it is
+    tested on.  The nominal 34 kPa as the top is the second arm, run by the
+    gate bin/curate/check_yanagi_pressure_profile.py, which prints both.
+
+  The trays are declared IDEAL (no efficiency): the ideal column separates
+  more than the real one (overall tray efficiency 41.1 % on this run), so its
+  tray compositions are not the measured ones.  What does NOT depend on the
+  efficiency is the bubble point of a MEASURED liquid at its tray's pressure:
+  the reboiler liquid (declared) boils at 62.25 C on the profile against the
+  measured 64.3 C, and at 55.28 C on one pressure (29.241 kPa).  The gate
+  makes the same comparison on every tray where Table III gives both x and T
+  (trays 9, 8, 7, 6, 4, 3).
+
+  NOT MODELLED: the reflux returns saturated (the run's was subcooled,
+  36.5 C); the hydraulics rate the trays at the top's pressure until C765 S3
+  (and on Sinnott's route they over-predict the drop, as totalReflux01 says).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        distillationColumn;
+        model       totalReflux;
+
+        operation
+        {
+            nStages        11;          // 10 trays + the reboiler
+            P              29.241 kPa;  // the TOP tray, derived from Table III's tray-4 density (header)
+            pressureProfile { model linear; trayDrop 0.858 kPa; }   // Table III, measured
+            condenser      { type total; }
+
+            totalReflux
+            {
+                fFactor        2.356;    // (m/s)(kg/m3)^0.5, reboiler vapour on the tower area
+                specifiedAt    reboiler;
+                composition
+                {
+                    cyclohexane    0.294;
+                    nHeptane       0.706;
+                }
+            }
+
+            hydraulics
+            {
+                trayType               sieve;
+                diameter               1.2;      // m  (Table I)
+                traySpacing            0.610;    // m  (Table I)
+                weirHeight             0.0508;   // m  (Table I, efficiency runs)
+                holeDiameter           0.0127;   // m  (Table I)
+                holeAreaFraction       0.1387;   // 0.118 m2 holes / 0.851 m2 active (Table I)
+                downcomerAreaFraction  0.1238;   // 0.14 m2 / 1.131 m2 (Table I)
+                weirLengthFraction     0.7833;   // 0.940 m / 1.2 m (Table I)
+                orificeCoefficient     0.693;    // Perry 9ed Eq 14-102a: 0.74(0.137) + exp(0.29(1.5/12.7) - 0.56)
+            }
+        }
+    }
+);
