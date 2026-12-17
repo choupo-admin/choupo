@@ -17,7 +17,7 @@
   Poynting factor are exactly 1 and the equilibrium is y_i P = x_i Psat_i(T).
   The pressure rises 20 kPa per tray from 101.325 kPa at the top:
 
-      stage 1   101.325 kPa      stage 2   121.325 kPa      stage 3   141.325 kPa
+      stage 1   P_1      stage 2   P_1 + 20 kPa      stage 3   P_1 + 40 kPa
 
   The drop is an INPUT, chosen large (forty times a sieve tray's) so that a
   stage priced at the wrong pressure cannot hide: the bubble-point sum of
