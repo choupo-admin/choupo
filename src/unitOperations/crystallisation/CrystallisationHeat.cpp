@@ -30,6 +30,7 @@ License
     byte-identical; only the SatState fields it read became parameters.
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "CrystallisationHeat.H"
 
 #include "thermo/Component.H"
@@ -116,7 +117,7 @@ scalar crystallisationHeatPerMol(const ThermoPackage& thermo,
             if (c.hasCpSolid() && c.hasCpLiquid())
             {
                 const scalar cpAq    = c.cpLiquid().Cp(T_op);   // dissolved-solute Cp
-                const scalar cpSolid = c.cpSolid().Cp(T_op);
+                const scalar cpSolid = PurePhase::of(c, "solid").cp(T_op);
                 cpCorr = (cpAq - cpSolid) * (T_op - 298.15);
             }
             source = "solution tier (dH_cryst = +dHsoln + (cp_aq-cp_solid)*(T-298), "
