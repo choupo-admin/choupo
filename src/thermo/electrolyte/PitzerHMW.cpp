@@ -344,13 +344,26 @@ static void noteMixingMeta(const std::string& kind, const std::string& name,
 
 // The reader found its value in record `kind/name`: remember which record
 // answered memo key `memoKey` (no-op for a record that declares nothing).
+//  Bumped whenever the in-play map gains or rewrites an entry, so a cache of
+//  what the map answers for an ion list (evaluate()'s announcement list) knows
+//  when to read it again.
+static std::size_t& mixingInPlayGeneration()
+{
+    static std::size_t g = 0;
+    return g;
+}
+
 static void noteMixingInPlay(const std::string& kind, const std::string& name,
                              const std::string& memoKey)
 {
     const auto& all = mixingMetaByRecord();
     if (all.empty()) return;
     auto it = all.find(kind + "/" + name);
-    if (it != all.end()) mixingMetaInPlay()[kind + ":" + memoKey] = &it->second;
+    if (it != all.end())
+    {
+        mixingMetaInPlay()[kind + ":" + memoKey] = &it->second;
+        ++mixingInPlayGeneration();
+    }
 }
 
 // One record, used at (T, I) with its ions present: say what it declares.
@@ -769,6 +782,17 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         // LAZY: the slope arrays are filled only when a caller sets this (the future
         // L^E path); the value path of every evaluate() pays nothing for them.
         bool needSlopes = false;
+        // The mixing records IN PLAY for this name list, in the order the
+        // announcement walk below visits them, each with the species that
+        // must carry molality for it to be "in use" (npos = no third/fourth).
+        // A function of the names and of the in-play map only, so it is built
+        // once per name list and map generation; per call the walk is then a
+        // few molality tests instead of thousands of concatenated keys looked
+        // up in a string map (swro01: about three quarters of the run).
+        struct Note { const MixingMeta* meta; std::size_t i, j, k; };
+        std::vector<Note> notes;
+        std::size_t notesGen = 0;
+        bool notesBuilt = false;
         // out of line: keeps the value path's lambdas small enough to inline
         [[gnu::noinline]] static void putSlope(std::vector<double>& v, std::size_t size, std::size_t k, const MixVal& mv, double T)
         {
@@ -781,6 +805,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             if (needSlopes) { dtheta.clear(); dpsi.clear(); dlambda.clear(); dzeta.clear(); }
             names = nm;  T = T_;  n = nm.size();  set = s;
+            notes.clear();  notesBuilt = false;
             pair.assign(n * n, Pair());        pairSet.assign(n * n, 0);
             theta.assign(n * n, 0.0);          thetaSet.assign(n * n, 0);
             psi.assign(n * n * n, 0.0);        psiSet.assign(n * n * n, 0);
@@ -1154,58 +1179,86 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     if (!mixingMetaInPlay().empty() && !activeMixingOverride)
     {
         const auto& inPlay = mixingMetaInPlay();
-        auto note = [&](const std::string& k1, const std::string& k2)
+        constexpr std::size_t none = static_cast<std::size_t>(-1);
+        //  The list of (record, species that must be present), in the walk's
+        //  order, for this name list; rebuilt when the names or the in-play
+        //  map change.  Only the kept table caches it (keep is true whenever
+        //  activeMixingOverride is null and a species is named, so always here
+        //  with nsp > 0); the announcement order and conditions are the
+        //  per-call walk's exactly.
+        std::vector<ParamTable::Note> local;
+        std::vector<ParamTable::Note>* notes = &local;
+        const bool cache = keep;
+        if (cache && tab.notesBuilt && tab.notesGen == mixingInPlayGeneration())
+            notes = &tab.notes;
+        else
         {
-            auto it = inPlay.find(k1);
-            if (it == inPlay.end()) it = inPlay.find(k2);
-            if (it != inPlay.end()) announceMixingUse(*it->second, T, I);
-        };
-        auto walk = [&](const std::vector<std::size_t>& like,
-                        const std::vector<std::size_t>& opp)
-        {
-            for (std::size_t p = 0; p < like.size(); ++p)
-                for (std::size_t q = p + 1; q < like.size(); ++q)
-                {
-                    const std::size_t i = like[p], j = like[q];
-                    if (!(st.molality[i] > 0.0 && st.molality[j] > 0.0)) continue;
-                    const std::string& ni = st.name[i];
-                    const std::string& nj = st.name[j];
-                    note("theta:" + ni + "|" + nj, "theta:" + nj + "|" + ni);
-                    for (std::size_t o : opp)
-                    {
-                        if (!(st.molality[o] > 0.0)) continue;
-                        const std::string& no = st.name[o];
-                        note("psi:" + ni + "|" + nj + "|" + no,
-                             "psi:" + nj + "|" + ni + "|" + no);
-                    }
-                }
-        };
-        walk(cats, ans);
-        walk(ans, cats);
-        //  Neutral legs (C696 S2a-2E): each neutral present with each ion, and
-        //  with each cation-anion pair present.
-        for (std::size_t ni : neus)
-        {
-            if (!(st.molality[ni] > 0.0)) continue;
-            const std::string& nn = st.name[ni];
-            for (const std::vector<std::size_t>* g : {&cats, &ans})
-                for (std::size_t io : *g)
-                {
-                    if (!(st.molality[io] > 0.0)) continue;
-                    const std::string k = "lambda:" + nn + "|" + st.name[io];
-                    note(k, k);
-                }
-            for (std::size_t ci : cats)
+            if (cache) { tab.notes.clear(); notes = &tab.notes; }
+            auto find = [&](const std::string& k1, const std::string& k2)
+                -> const MixingMeta*
             {
-                if (!(st.molality[ci] > 0.0)) continue;
-                for (std::size_t ai : ans)
-                {
-                    if (!(st.molality[ai] > 0.0)) continue;
-                    const std::string k = "zeta:" + nn + "|" + st.name[ci] + "|"
-                                        + st.name[ai];
-                    note(k, k);
-                }
+                auto it = inPlay.find(k1);
+                if (it == inPlay.end()) it = inPlay.find(k2);
+                return it != inPlay.end() ? it->second : nullptr;
+            };
+            auto walk = [&](const std::vector<std::size_t>& like,
+                            const std::vector<std::size_t>& opp)
+            {
+                for (std::size_t p = 0; p < like.size(); ++p)
+                    for (std::size_t q = p + 1; q < like.size(); ++q)
+                    {
+                        const std::size_t i = like[p], j = like[q];
+                        const std::string& ni = st.name[i];
+                        const std::string& nj = st.name[j];
+                        if (const MixingMeta* m = find("theta:" + ni + "|" + nj,
+                                                       "theta:" + nj + "|" + ni))
+                            notes->push_back({m, i, j, none});
+                        for (std::size_t o : opp)
+                        {
+                            const std::string& no = st.name[o];
+                            if (const MixingMeta* m = find("psi:" + ni + "|" + nj + "|" + no,
+                                                           "psi:" + nj + "|" + ni + "|" + no))
+                                notes->push_back({m, i, j, o});
+                        }
+                    }
+            };
+            walk(cats, ans);
+            walk(ans, cats);
+            //  Neutral legs (C696 S2a-2E): each neutral present with each ion, and
+            //  with each cation-anion pair present.
+            for (std::size_t ni : neus)
+            {
+                const std::string& nn = st.name[ni];
+                for (const std::vector<std::size_t>* g : {&cats, &ans})
+                    for (std::size_t io : *g)
+                    {
+                        const std::string k = "lambda:" + nn + "|" + st.name[io];
+                        if (const MixingMeta* m = find(k, k))
+                            notes->push_back({m, ni, io, none});
+                    }
+                for (std::size_t ci : cats)
+                    for (std::size_t ai : ans)
+                    {
+                        const std::string k = "zeta:" + nn + "|" + st.name[ci] + "|"
+                                            + st.name[ai];
+                        if (const MixingMeta* m = find(k, k))
+                            notes->push_back({m, ni, ci, ai});
+                    }
             }
+            if (cache)
+            {
+                tab.notesGen   = mixingInPlayGeneration();
+                tab.notesBuilt = true;
+            }
+        }
+        //  "In use" = every named species carries molality (the walk's own
+        //  conditions: both like-sign ions, and the opposite ion for psi; the
+        //  neutral and its ion or pair).
+        for (const ParamTable::Note& e : *notes)
+        {
+            if (!(st.molality[e.i] > 0.0 && st.molality[e.j] > 0.0)) continue;
+            if (e.k != none && !(st.molality[e.k] > 0.0)) continue;
+            announceMixingUse(*e.meta, T, I);
         }
     }
 
