@@ -32,29 +32,19 @@
     MEASURED INPUTS -- Yanagi & Sakata, Ind. Eng. Chem. Process Des. Dev. 21
     (1982) 712, Table III, run 628 (cyclohexane / n-heptane, 34 kPa):
       reboiler liquid           28.4 mol % cyclohexane
-      vapour rate               1.69 kg/s at vapour density 1.03 kg/m3
-                                -> u = 1.69/(1.03 x 1.131 m2) = 1.451 m/s on
-                                   the 1.2 m tower, F = u sqrt(rho_V) = 1.47
+      vapour load               F = 1.47 (m/s)(kg/m3)^0.5 (README: Table III
+                                vapour rate and density on the tower area)
       column                    1.2 m diameter, 10 trays (Table III numbers
                                 the samples up to tray 10; tray 1 is the
                                 LOWEST, so engine stage s is tray 11 - s)
       tray pressure drop        0.393 kPa per tray (Table III, measured)
 
-    THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y).  The paper's "34 kPa"
-    is the SYSTEM's test pressure (Table II, Table III's title) and is placed
-    nowhere: not top, bottom or condenser.  Table III gives the conditions
-    "based on tray no. 4": vapour density 1.03 kg/m3 at the tray-4 outlet
-    temperature 51.2 C.  The vapour leaving tray 4 is, at total reflux, the
-    liquid leaving tray 5 (y_4 = x_5 on the cut): 81.9 mol % cyclohexane,
-    M = 0.819 x 84.1595 + 0.181 x 100.2020 = 87.063 kg/kmol.  On this
-    package's vapour (fugacityModel idealGas, so rho = P M / (R T) exactly):
-        P_tray4 = 1.03 x 8.314463 x 324.35 / 0.087063 = 31.904 kPa
-    Tray 4 is stage 7, six trays below the top, so
-        P_top   = 31.904 - 6 x 0.393 = 29.546 kPa
-    and the reboiler (stage 11) is at 29.546 + 10 x 0.393 = 33.476 kPa.  An
-    input DERIVED from a measured row, not tuned to the temperatures it is
-    tested on.  The nominal 34 kPa as the top is the second arm, run by the
-    gate bin/curate/check_yanagi_pressure_profile.py, which prints both.
+    THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y).  The paper's 34 kPa is
+    the system's test pressure and is placed nowhere; the top pressure is
+    taken from Table III's tray-4 vapour density.  The worked table is in
+    README.md; the nominal 34 kPa as the top is the second arm, run by the
+    gate bin/curate/check_yanagi_pressure_profile.py.
+
     ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung,
       Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict.
     FITTED PARAMETERS: none.
@@ -74,12 +64,10 @@
 
   THE PRESSURE PROFILE: `pressureProfile { model linear; trayDrop 0.393
   kPa; }` puts each stage at its own pressure, so each bubble point is taken
-  there.  The reboiler liquid (28.4 % cyclohexane, declared) then boils at
-  59.08 C against the measured 60.2 C; on one pressure (29.546 kPa) it would
-  boil at 55.74 C.  The tray-by-tray comparison, which needs no efficiency
-  (the measured x at each tray's own pressure against the measured T), is the
-  gate's.  NOT MODELLED: the reflux returns saturated (the run's was
-  subcooled, 38.3 C); the hydraulics rate the trays at the top's pressure
+  there.  The reboiler comparison and the tray-by-tray comparison (the
+  measured x at each tray's own pressure against the measured T) are in
+  README.md and in the gate.  NOT MODELLED: the reflux returns saturated (the
+  run's was subcooled); the hydraulics rate the trays at the top's pressure
   until C765 S3.
 
   THE HYDRAULICS here run on the default pressure-drop route (Sinnott) and
