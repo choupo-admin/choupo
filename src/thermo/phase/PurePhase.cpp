@@ -1,0 +1,126 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+-------------------------------------------------------------------------------
+Class
+Class
+    Choupo::PurePhase (implementation) -- see PurePhase.H
+\*---------------------------------------------------------------------------*/
+
+#include "thermo/phase/PurePhase.H"
+#include "thermo/ThermoPackage.H"
+#include "thermo/heatCapacity/HeatCapacityModel.H"
+
+#include <stdexcept>
+
+namespace Choupo {
+
+namespace {
+
+//  The rung of the record that a phase word reads (Component.H hasRung).
+const char* rungOf(const std::string& phase)
+{
+    if (phase == "gas")    return "idealGas";
+    if (phase == "liquid") return "pureLiquid";
+    if (phase == "solid")  return "pureSolid";
+    return "";
+}
+
+//  Both S1a laws forward to Component, unchanged.
+class ForwardingLaw : public PurePhaseLaw
+{
+public:
+    explicit ForwardingLaw(const char* a) : anchor_(a) {}
+    scalar h(const Component& c, const std::string& p, scalar T, scalar) const override
+    { return c.h_formation(T, p); }
+    scalar s(const Component& c, const std::string& p, scalar T, scalar) const override
+    { return c.s_formation(T, p); }
+    scalar g(const Component& c, const std::string& p, scalar T, scalar) const override
+    { return c.g_formation(T, p); }
+    const char* anchor() const override { return anchor_; }
+private:
+    const char* anchor_;
+};
+
+const ForwardingLaw& datumLaw()
+{ static const ForwardingLaw l("datum"); return l; }
+const ForwardingLaw& legacyCrossingLaw()
+{ static const ForwardingLaw l("legacyCrossing"); return l; }
+
+} // namespace
+
+scalar PurePhaseLaw::cp(const Component& c, const std::string& phase, scalar T, scalar) const
+{
+    if (phase == "solid")
+    {
+        if (!c.hasCpSolid())
+            throw std::runtime_error("PurePhase: component '" + c.name()
+                + "' has no solid heat-capacity law (solidHeatCapacity {})");
+        return c.cpSolid().Cp(T);
+    }
+    if (phase == "liquid")
+    {
+        if (!c.hasCpLiquid())
+            throw std::runtime_error("PurePhase: component '" + c.name()
+                + "' has no liquid heat-capacity law");
+        return c.cpLiquid().Cp(T);
+    }
+    if (phase == "gas")
+    {
+        if (!c.hasCpIdealGas())
+            throw std::runtime_error("PurePhase: component '" + c.name()
+                + "' has no ideal-gas heat-capacity law");
+        return c.cpIdealGas().Cp(T);
+    }
+    throw std::runtime_error("PurePhase: unknown phase '" + phase + "' for component '"
+        + c.name() + "'");
+}
+
+scalar PurePhaseLaw::v(const Component& c, const std::string& phase, scalar, scalar) const
+{
+    throw std::runtime_error("PurePhase: the " + std::string(anchor()) + " law of component '"
+        + c.name() + "' (" + phase + ") carries no molar volume");
+}
+
+PurePhase PurePhase::of(const Component& c, const std::string& phase)
+{
+    const char* r = rungOf(phase);
+    const bool datum = (r[0] != '\0') && c.hasRung(r);
+    return PurePhase(c, datum ? static_cast<const PurePhaseLaw&>(datumLaw())
+                              : static_cast<const PurePhaseLaw&>(legacyCrossingLaw()), phase);
+}
+
+PurePhase ThermoPackage::purePhase(const PhaseId& id) const
+{
+    return PurePhase::of(comp(id.comp), id.name);
+}
+
+PurePhase ThermoPackage::purePhase(std::size_t i, const std::string& phase) const
+{
+    return PurePhase::of(comp(i), phase);
+}
+
+} // namespace Choupo
