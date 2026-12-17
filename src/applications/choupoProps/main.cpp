@@ -62,6 +62,7 @@ Description
 #include "core/Dictionary.H"
 #include "result/ResultEmitter.H"
 #include "postProcessing/views/Views.H"
+#include "postProcessing/views/CaseSummary.H"
 #include "core/ThermoResolution.H"
 #include "core/Units.H"
 #include "curation/AqueousGraph.H"
@@ -1228,6 +1229,21 @@ try
     std::string postProcessingBlock;
     postProcessingBlock = viewReader->evaluate(publications, verbosity);
 
+    //  C736 S2a: THE CASE SUMMARY, built last from the operations' publications.
+    std::string summaryBlock, summaryLog;
+    const std::string summaryRunId = summary::newRunId();
+    {
+        summary::PropsInput si;
+        si.propsDict = propsDict;  si.description = description;  si.runId = summaryRunId;
+        si.converged = (overallRc == 0);
+        si.publications = publications;
+        for (const auto& orr : opResults) si.headlines.push_back({ orr.name, orr.head });
+        si.logOut = &summaryLog;
+        summaryBlock = summary::buildProps(si);
+        summary::writeFile(fs::current_path().string(), summaryBlock);
+        if (verbosity >= 1) std::cout << "\n" << summaryLog;
+    }
+
     // --- Structured result emitter (JSON) -------------------------------
     // D-c (forum #67/#73): announced BEFORE the JSON stream opens -- an
     // announcement inside the result block corrupts the machine channel.
@@ -1545,6 +1561,8 @@ try
     //  postProcessing/<op>/.  Absent when the run has no view.
     if (!postProcessingBlock.empty())
         std::cout << ",\n  \"postProcessing\": " << postProcessingBlock;
+    if (!summaryBlock.empty())
+        std::cout << ",\n  \"summary\": " << summaryBlock;
 
     std::cout << "\n}\n<<<Choupo:result-end>>>\n";
 

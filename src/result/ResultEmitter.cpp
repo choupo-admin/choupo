@@ -2497,6 +2497,9 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
     //  The body views::Reader returned; empty -> nothing is written.
     if (!r.postProcessingBlock.empty())
         os << ",\n  \"postProcessing\": " << r.postProcessingBlock;
+    //  C736 S2a: the case summary, a proven copy of published numbers.
+    if (!r.summaryBlock.empty())
+        os << ",\n  \"summary\": " << r.summaryBlock;
 
     os << "\n}\n";
     os << "<<<Choupo:result-end>>>\n";
