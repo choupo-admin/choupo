@@ -75,7 +75,7 @@
   THE PRESSURE PROFILE: `pressureProfile { model linear; trayDrop 0.393
   kPa; }` puts each stage at its own pressure, so each bubble point is taken
   there.  The reboiler liquid (28.4 % cyclohexane, declared) then boils at
-  59.09 C against the measured 60.2 C; on one pressure (29.546 kPa) it would
+  59.08 C against the measured 60.2 C; on one pressure (29.546 kPa) it would
   boil at 55.74 C.  The tray-by-tray comparison, which needs no efficiency
   (the measured x at each tray's own pressure against the measured T), is the
   gate's.  NOT MODELLED: the reflux returns saturated (the run's was
