@@ -110,6 +110,7 @@ def run_arm(case_dir, top, dP, profile):
     tmp = tempfile.mkdtemp(prefix="choupo_yanagipp_")
     try:
         case = os.path.join(tmp, "case")
+        # C421 exception: the copy's flowsheetDict is rewritten per arm (debt_registry.OWN_CASE_COPY)
         shutil.copytree(case_dir, case, ignore=shutil.ignore_patterns(
             "converged", "reports", "postProcessing", "expected"))
         fd = os.path.join(case, "system", "flowsheetDict")

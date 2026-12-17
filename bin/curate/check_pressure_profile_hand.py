@@ -83,6 +83,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="choupo_pphand_")
     try:
         case = os.path.join(tmp, "column40")
+        # C421 exception: the copy's flowsheetDict is edited for the sabotage arm (debt_registry.OWN_CASE_COPY)
         shutil.copytree(CASE, case, ignore=shutil.ignore_patterns("converged", "reports",
                                                                   "postProcessing", "expected"))
         if sabotage:
