@@ -41,6 +41,7 @@ License
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 
@@ -316,6 +317,14 @@ int DesignSpec::run()
     csv << ",normF,alpha\n";
 
     int evalCounter = 0;
+    //  The last CONVERGED evaluation, kept with the point it was taken at.
+    //  The Newton's accepted point is almost always the last one it
+    //  evaluated, and the inputs are a function of x alone
+    //  (applyVariables_), so the "replay at the design point" below re-solved
+    //  a flowsheet whose answer was already in hand: on swro01 one full
+    //  recycle (27 Wegstein iterations, about 80 s) of a run's seven.
+    std::optional<sVector>          lastX;
+    std::optional<SimulationResult> lastResult;
     auto residual = [&](const sVector& x) -> sVector
     {
         ++evalCounter;
@@ -323,6 +332,7 @@ int DesignSpec::run()
         StreamOverrides ov;
         applyVariables_(x, *clone, ov);
         SimulationResult r = simulator_(clone, ov);
+        lastX.reset();  lastResult.reset();
         //  A target is never read off an unconverged simulation (DEV.md 4c
         //  C186, docs/design/a-tear-has-a-pressure.md): the residual of the
         //  design problem would be the last iterate's, and Newton would
@@ -339,6 +349,7 @@ int DesignSpec::run()
                 + std::to_string(evalCounter) + " FAILED at (" + pt.str()
                 + ") -- " + why);
         }
+        lastX = x;  lastResult = r;
         sVector F(n, 0.0);
         for (std::size_t j = 0; j < n; ++j)
         {
@@ -418,11 +429,24 @@ int DesignSpec::run()
 
     csv.close();
 
-    std::cout << "\n[replaying simulator at design point]\n";
-    auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
-    StreamOverrides ov;
-    applyVariables_(R.x, *clone, ov);
-    auto finalResult = simulator_(clone, ov);
+    //  The design point's result: the last evaluation when it was taken at
+    //  exactly R.x (bit-equal; the same inputs give the same run), else a
+    //  replay (a Newton that restored an earlier best iterate).
+    SimulationResult finalResult;
+    if (lastX && lastResult && *lastX == R.x)
+    {
+        std::cout << "\n[design point = evaluation " << evalCounter
+                  << ", its result reused; no replay]\n";
+        finalResult = std::move(*lastResult);
+    }
+    else
+    {
+        std::cout << "\n[replaying simulator at design point]\n";
+        auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
+        StreamOverrides ov;
+        applyVariables_(R.x, *clone, ov);
+        finalResult = simulator_(clone, ov);
+    }
     if (const std::string why = simulationFailure(finalResult); !why.empty())
         throw std::runtime_error("DesignSpec: the replay at the design point"
             " FAILED -- " + why + ".  The design point is not reported.");
