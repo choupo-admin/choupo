@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column40_valve_turndown  --  column39's tower at one fifth of its load: the
+  column43_valve_turndown  --  column39's tower at one fifth of its load: the
   LOW-VAPOUR-LOAD limit of moving valve trays (C764).
 
   The diameter is fixed at column39's design value, 1.222 m (RATING mode),

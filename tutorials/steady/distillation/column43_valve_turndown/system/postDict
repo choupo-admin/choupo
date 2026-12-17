@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column40_valve_turndown -- post-processing chain: ONE UNIT, FIVE ITEMS.
+  column43_valve_turndown -- post-processing chain: ONE UNIT, FIVE ITEMS.
 
   This is the first case in the corpus where a single flowsheet unit is sized
   as several physical objects.  A `distillationColumn` is one MATHEMATICAL
