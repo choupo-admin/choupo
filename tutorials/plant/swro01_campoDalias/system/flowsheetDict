@@ -58,7 +58,7 @@
   THE SEAWATER IS ITS ANALYSIS (C661).  Table 2's eleven ions, boron as boric
   acid and silica as silicic acid are components on Pitzer-HMW
   (constant/thermoPhysPropDict); no lumped NaCl.  0/seawater carries Table 2
-  at 9444.3 m3/h and 1026.5 kg/m3, with three departures written in that
+  at 9440.6 m3/h and 1026.5 kg/m3, with three departures written in that
   file: the carbonate (7.2 mg/L) enters as the same moles of bicarbonate plus
   the same moles of hydroxide (CO3-2 + H2O = HCO3- + OH-), the analysis' own
   charge imbalance (4e-5 of the total) is closed on chloride, and barium is
@@ -97,16 +97,16 @@
   WHAT THE RUN SAYS (2026-12-13, C697, the ion basis; the golden is the authority,
   README.md carries the tables):
       product                98 652 m3/day at 997.5 kg/m3 (the document's 98 664)
-      intake                 9444 m3/h; the share that becomes product, the
+      intake                 9440.6 m3/h; the share that becomes product, the
                              first- and second-pass recoveries: README.md
                              (kpi RO1/RO2a/RO2b water_recovery in expected)
       product                4.9 mg/L of dissolved solids (target < 400),
                              boron 0.455 mg/L (< 0.5, a margin of 9 %)
       energy recovery        flows balanced to 6e-6; 52.21 bar recovered on
-                             5268 m3/h<!--golden: kpi PX Q_HPin_m3h-->, 7.56 MW; adiabatic, its 424 kW of
+                             5267 m3/h<!--golden: kpi PX Q_HPin_m3h-->, 7.56 MW; adiabatic, its 424 kW of
                              dissipation warm both outlets by 0.035 K
-      pump shaft powers      HP pump 8584 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
-                             pump 1613 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 949 kW<!--golden: boundary global W_shaft_kW-->, i.e.
+      pump shaft powers      HP pump 8591 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
+                             pump 1614 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 956 kW<!--golden: boundary global W_shaft_kW-->, i.e.
                              2.66 kWh per m3 of product (shaft only: no
                              motor losses, no pretreatment or post-treatment
                              loads, no product delivery)

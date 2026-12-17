@@ -246,7 +246,9 @@ def arm_a(res):
     if rel(prod_m3d, PDF_PRODUCT_M3D) > 1e-5:
         fails.append("(a) the product is %.1f m3/day, the PDF's %.0f (rel %.2e)" % (prod_m3d, PDF_PRODUCT_M3D, rel(prod_m3d, PDF_PRODUCT_M3D)))
     r1 = (m("perm1") / m("roFeed")) * (RHO_SEA / RHO_PERM)
-    if rel(r1, PDF_R1) > 1e-3:
+    #  the PDF prints 47.2 %: its rounding is +-0.05 points = 1.06e-3 relative, so 1.2e-3 is the sheet's own
+    #  precision (C767: the design spec moved the engine's 0.4720 to 0.4725, inside the rounding)
+    if rel(r1, PDF_R1) > 1.2e-3:
         fails.append("(a) the first-pass recovery is %.5f, the PDF's %.3f" % (r1, PDF_R1))
     r2 = m("perm2") / m("dosed")
     if not (PDF_R2[0] <= r2 <= PDF_R2[1]):
