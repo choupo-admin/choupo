@@ -471,7 +471,9 @@ std::string formatDisplay(double v, const std::string& unit)
         o << std::fixed << std::setprecision(dec) << v;
     }
     const std::string s = o.str();
-    return unit.empty() || unit == "-" ? s : s + " " + unit;
+    //  "MW_power" is a unit WORD that disambiguates from MPa (Units.cpp); a person reads "MW"
+    const std::string shown = unit == "MW_power" ? std::string("MW") : unit;
+    return unit.empty() || unit == "-" ? s : s + " " + shown;
 }
 
 void checkSentence(const std::string& text, const std::string& where)
