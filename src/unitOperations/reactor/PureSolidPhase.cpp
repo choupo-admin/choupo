@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "PureSolidPhase.H"
 #include "thermo/PropertyDomainError.H"
 
@@ -53,12 +54,12 @@ bool isPureSolid(const Component& c)
 
 scalar gOverRT(const Component& c, scalar T)
 {
-    return c.g_formation(T, "solid") / (constant::R * T);
+    return PurePhase::of(c, "solid").g(T) / (constant::R * T);
 }
 
 scalar enthalpy(const Component& c, scalar T)
 {
-    return c.h_formation(T, "solid");
+    return PurePhase::of(c, "solid").h(T);
 }
 
 scalar speciesEnthalpy(const Component& c, scalar T)
