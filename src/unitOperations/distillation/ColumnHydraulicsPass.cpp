@@ -146,6 +146,9 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         kpis_["valvesClosedStages"]     = static_cast<scalar>(res.valvesClosedStages);
         kpis_["valvesFullyOpenStages"]  = static_cast<scalar>(res.valvesFullyOpenStages);
         kpis_["U_CBP_min"]              = res.U_CBPmin;
+        kpis_["F_CBP_hole_Pa05"]        = res.stages.empty() ? 0.0 : res.stages.front().F_CBP;
+        kpis_["F_CBP_active_Pa05"]      = res.stages.empty() ? 0.0 : res.stages.front().F_CBPactive;
+        kpis_["uOverCBP_min"]           = res.uOverCBPmin;
     }
 
     //  THE OVERHEAD CONDENSATE, AS A VOLUME PER SECOND -- what a reflux drum
@@ -285,13 +288,15 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
         //  The valve tray's per-tray report (C737 S2b); a tray with no stage dP leaves no dP column.
         auto& rg = profile_.columns["valveRegime"];
         auto& uc = profile_.columns["uOverCBP"];
+        auto& ucb = profile_.columns["U_CBP"];
         auto& hd = profile_.columns["h_d_mm"];
         auto& fv = profile_.columns["F_va"];
-        rg.assign(N, 0.0); uc.assign(N, 0.0); hd.assign(N, 0.0); fv.assign(N, 0.0);
+        rg.assign(N, 0.0); uc.assign(N, 0.0); ucb.assign(N, 0.0); hd.assign(N, 0.0); fv.assign(N, 0.0);
         for (const auto& st : res.stages)
         {
             rg[st.index - 1] = static_cast<scalar>(st.valveRegime);
             uc[st.index - 1] = st.uOverCBP;
+            ucb[st.index - 1] = st.U_CBP;
             hd[st.index - 1] = st.h_d;
             fv[st.index - 1] = st.F_va;
         }
