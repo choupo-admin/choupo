@@ -10,14 +10,23 @@ coil hotter than the reboiler boils.  Backlog C759.
 ovhVapour -> mvrCompressor -> reboilerCoil -> mvrValve -> refluxSubcooler -> ovhReflux
 ```
 
-## Declared assumptions (the paper is silent; no cited MVR source in the literature folder)
+## Declared values: cited and assumed
 
-* compressor isentropic efficiency 0.75; approach dTmin = 5 K between the
-  coil's outlet (its cold end, bubble point) and the reboiler's boiling
-  temperature 335.085 K; the discharge pressure (1100 kPa) is the one that
-  gives 340.16 K at that end.
-* primary energy: steam from a boiler at 0.85, electricity from a grid at
-  0.40 (primary factor 2.5).
+Kiss, Flores Landaeta and Infante Ferreira, Energy 47 (2012) 531-542 (the
+review of heat-pump distillation, in the literature folder), gives two of the
+four:
+
+* CITED, Table 3 note (p. 539): boiler efficiency 0.85 and efficiency of
+  electricity conversion 0.42 (primary factor 2.38).  Used here: steam
+  duty / 0.85 and shaft work / 0.42.  The earlier grid factor 0.40 was an
+  assumption and is replaced.
+* ASSUMED, not in Kiss 2012: compressor isentropic efficiency 0.75 (the paper
+  gives no machine efficiency, only the resulting COP) and approach
+  dTmin = 5 K between the coil's outlet (its cold end, bubble point) and the
+  reboiler's boiling temperature 335.085 K (the paper gives the boiling-point
+  difference dTb and the lift dTlift of each case, not a heat-exchanger
+  approach); the discharge pressure (1100 kPa) is the one that gives 340.16 K
+  at that end.
 * exergy of the purchased steam at the steamLP record's own temperature,
   400.3 K, T0 = 298.15 K.
 
@@ -42,7 +51,7 @@ trim is computed here, not wired.
 | column condenser duty | 10153.0 kW<!--golden: kpi splitter Q_condenser_kW *-1 --> | to cooling: 3438.3 kW<!--golden: kpi refluxSubcooler Q_kW *-1 --> (the rest went into the coil) |
 | compressor shaft work | 0 | 754.4 kW<!--golden: kpi mvrCompressor W_shaft_kW --> |
 | COP (coil duty / work) | -- | 9.90 |
-| primary energy (steam/0.85, electricity/0.40) | 11485 kW | 4584 kW (-60 %) |
+| primary energy (steam/0.85, electricity/0.42, Kiss 2012) | 11485 kW | 4494 kW (-60.9 %) |
 | exergy purchased (steam at 400.3 K, shaft work) | 2491 kW | 1340 kW (-46 %) |
 | exergy efficiency, W_sep_min / purchased | 7.6 % | 14.1 % |
 
@@ -74,6 +83,23 @@ temperature-difference loss of the coil is T0 Q (1/T_reboiler - 1/T_coil) =
 utility, not a unit, is 1415 kW before and 332 kW after.  That is where the
 heat pump pays: it takes the purchase of grade out of a step that destroyed
 more exergy than the whole column.
+
+## Against Kiss 2012 (a comparison, not an anchor)
+
+Table 3 of the review (p. 539) lists MVR on close-boiling splits: butane /
+isobutane dTb 15 K, lift 20 K, COP 6.4, primary-energy saving 69 %; dTb 12.9
+K, lift 35.8 K, COP 7.2, 72 %; 1-butene / n-butane dTb 10 K, COP 5.5, 63 %;
+propane / propylene dTlift 24.9 K, COP 7.5, 73 %.  Table 2 (p. 538) quotes
+COP about 6.44 with 29 % utility savings and 33 % energy savings for two
+butane splitters.  Ours: dTb 15 K, lift 21.7 K, COP 9.90, primary-energy
+saving 60.9 % (steam trim 23.5 %).  The COP is above the published 6.4-7.5
+because it is coil duty over the isentropic-at-0.75 shaft work with a 5 K
+approach and no driver or heat-exchanger losses, while the published figures
+are of heat-pump designs with their own definitions of lift; the saving is at
+the low end because the loop covers only 76.5 % of the reboiler (the rest of
+the overhead heat is below the reboiler's temperature).  The two agree in
+kind, not in number, and the paper's own cases differ among themselves by
+more than the difference of ours.
 
 ## Reading
 

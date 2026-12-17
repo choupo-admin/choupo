@@ -35,7 +35,10 @@
   elements close; the column's own internal condenser stays in the column's
   ledger and the heat pump's loop is balanced beside it.
 
-  ASSUMED (the paper is silent; no cited MVR source in the literature folder):
+  CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler
+    efficiency 0.85, electricity conversion 0.42 (README primary energy).
+  ASSUMED (not in Kiss 2012, which gives COPs and dTlift, no machine
+  efficiency and no exchanger approach):
     compressor isentropic efficiency 0.75 (typical centrifugal machine);
     approach dTmin = 5 K between the condensing vapour and the reboiler
     boiling temperature T_bottom = 335.085 K (column14): the discharge
@@ -80,7 +83,7 @@ units
         type        compressor;
         in          ovhVapour;
         outputs     ( ovhHot );
-        operation   { P_out 1100 kPa; eta 0.75; }   // ASSUMED, header
+        operation   { P_out 1100 kPa; eta 0.75; }   // ASSUMED, not in Kiss 2012, header
     }
     {
         //  the reboiler's heat source: the hot overhead condenses to its bubble point
