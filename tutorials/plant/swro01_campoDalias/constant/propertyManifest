@@ -872,6 +872,7 @@ propertyManifest
         "components/sepiolite_d.dat"  "007d74f6eab81f5cdb631d4fc3a307c6735babfe5db93ffdbf77bc5f9c12032e";
         "components/siderite.dat"  "c6ad693ea0361101df9ebe8a4be7f3599f73fee322f67333cd7be3d8645ddb20";
         "components/silica.dat"  "fd56271b9d77d5ab62534d6324355e0571dcc4f74ec6ab1602f7842161fe70b4";
+        "components/sodiumDihydrogenPhosphateDihydrate.dat"  "c6dd4a88f21f42781bc9bd9c60601c8fbbab2635b3a9ecc17c32889fe055b82f";
         "components/squalane.dat"  "e6245425c4dd4a14d77132f7b01eb07f8f54dc38e258acbb0c5b97f620a4f77e";
         "components/strontianite.dat"  "f1eef95d505a52108acb067b696e701ac9e07dfd8fe6685c16e15a7408e8774b";
         "components/styrene.dat"  "f2429dd3f546d13790a0d409660b70211fd6cc62562b015553ff803cd653c761";
