@@ -6512,6 +6512,36 @@ efficiency is printed only where a driving exergy is named: one minus
 destroyed over the work and heat exergy supplied, or, for a unit that
 delivers work, work over work plus destroyed.
 
+\paragraph{Worked example: a heat pump on a distillation column.}
+\label{sec:mvr-heat-pump}
+\code{tutorials/steady/distillation/column44\_klemola\_mvr} puts a
+mechanical-vapour-recompression loop beside the measured i-butane /
+n-butane splitter of \code{column14\_klemola\_c4\_splitter}: the overhead
+vapour (at the column's own top state, $V_1=(R+1)D$) is compressed
+(\code{compressor}, isentropic efficiency $\eta_s$), condensed in a coil
+that heats the reboiler (\code{phaseChanger}), let down through a
+\code{valve} and subcooled to the reflux temperature.  The coefficient of
+performance is $\mathrm{COP}=\dot Q_{\mathrm{coil}}/\dot W_{\mathrm{shaft}}$
+(Kiss, Flores Landaeta and Infante Ferreira, \emph{Energy} \textbf{47}
+(2012) 531--542, p.~535); the steam still bought is the reboiler duty less
+the coil's.  Primary energy counts steam over the boiler efficiency 0.85
+and shaft work over the electricity conversion 0.42 (their Table~3 note,
+p.~539).  The exergy argument is that steam condensing at 400~K to boil a
+liquid at 335~K destroys $T_0 Q(1/T_{\mathrm{reb}}-1/T_{\mathrm{steam}})$,
+more than the whole column, and the heat pump removes most of that purchase
+of grade: here COP 9.9, steam $-76.5\,\%$, primary energy $-60.9\,\%$,
+exergy purchased $-46\,\%$, against $63$--$73\,\%$ primary-energy saving and
+COP $5.5$--$7.5$ for close-boiling MVR cases in their Table~3 (a
+comparison, not an anchor).  Compressor efficiency (0.75) and the 5~K
+approach are \emph{assumed}: the review gives neither.  Validity and
+defects, each named in the case's README: the loop is built beside the
+column because a column publishes neither its top vapour nor a reboiler
+that a stream can feed (\code{ColumnPublish.cpp}); the coil's entropy of
+condensing the mixture at 11~bar makes the second-law ledger report a small
+negative destruction (alarm); the \code{phaseChanger} duty for a two-phase
+inlet differs from the package $\Delta H$, so the subcooler is a
+\code{heater}.
+
 \paragraph{Severity and validity.}  The second law is an \emph{alarm}:
 the run prints the count once, writes the verdict of each unit in
 \code{reports/laws/units.csv} and the count per law in
