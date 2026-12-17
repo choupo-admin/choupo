@@ -379,7 +379,7 @@ const TRICKS_NEWTON: readonly Trick[] = [
     what: "A declared typical size of each unknown replaces the absolute floor of 1 in the finite-difference step of that unknown.",
     why: "An unknown of order 1e-6 and one of order 1e6 need different probe sizes to give a derivative worth using.",
     hides: "With nothing declared the floor is 1, which is a wrong scale for an unknown that is always small.",
-    log: "Announced in no log line today; the rule is described at NewtonND.cpp:153-171 and the declaration at NewtonND.H:300-304." },
+    log: "Announced in no log line today; the rule is described at NewtonND.cpp:153-171 and the declaration at NewtonND.H:305-309." },
   { name: "Finite-difference step",
     what: "Each column of J is measured by moving one unknown by h = fdStep × max(|x|, 1), with fdStep = 1e-7, and reading both sides (central difference).",
     why: "The residuals are computed by models with no formula for their derivatives.",
