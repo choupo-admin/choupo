@@ -224,6 +224,10 @@ sideDraws[].stage* i >=1
 sideDraws[].rate* n [kmol/s] >0
 sideDraws[].phase s {liquid|vapour|vapor|V}
 murphreeEfficiency n >0
+pressureProfile o
+pressureProfile.model* s {linear}
+pressureProfile.trayDrop n [kPa] >=0
+pressureProfile.bottom n [kPa] >0
 condenser o
 condenser.type s {total|partial}
 hydraulics o
