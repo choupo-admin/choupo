@@ -4052,6 +4052,49 @@ What the design does NOT guarantee: D comes from entrainment flooding alone. At 
 \end{tutgolden}
 
 \clearpage
+\tutentry{column40\_pressure\_profile\_hand}{tutorials/steady/distillation/column40\_pressure\_profile\_hand}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column40) at (0.0,-0.0) {\textbf{column40}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column40.west)+(-1.05,0.00)$) -- ($(column40.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column40.east)+(0,-0.17)$) -- ($(column40.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column40.east)+(0,0.17)$) -- ($(column40.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Three-stage benzene/toluene column, 20 kPa per tray from 101.325 kPa: every stage boils at its own pressure, proved in closed form by check\_pressure\_profile\_hand}
+\begin{tutnarrative}
+THE PRESSURE PROFILE PROVED BY HAND. Three stages (a total condenser above stage 1, so stage 1 is the top tray; stage 2 the feed tray; stage 3 the reboiler), benzene/toluene on an IDEAL package: Raoult's law with an ideal liquid AND an ideal-gas vapour, so the vapour fugacity coefficient and the Poynting factor are exactly 1 and the equilibrium is y\_i P = x\_i Psat\_i(T). The pressure rises 20 kPa per tray from 101.325 kPa at the top:
+
+stage 1 P\_1 stage 2 P\_1 + 20 kPa stage 3 P\_1 + 40 kPa
+
+The drop is an INPUT, chosen large (forty times a sieve tray's) so that a stage priced at the wrong pressure cannot hide: the bubble-point sum of stage 3 read at stage 1's pressure misses by about 40 \%.
+
+The gate bin/curate/check\_pressure\_profile\_hand.py reads this run's FULL-PRECISION state (converged/) and checks, in closed form with the Antoine law of the two catalogue records (log10 Psat[bar] = A - B/(T + C)), that every stage's liquid boils at its OWN pressure:
+
+sum\_i x\_ij Psat\_i(T\_j) / P\_j - 1 = 0 (to the run's own residual)
+
+and that the published P column is the formula above exactly. Its sabotage prices every stage at P\_1 and must turn it red. Theory Guide: sec:column-pressure-profile.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{385.198204331}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{358.799360747}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{kpi}{column40}{B}{0.0138888888889}
+\goldrow{kpi}{column40}{D}{0.0138888888889}
+\goldrow{kpi}{column40}{P\_bottom\_bar}{1.41325}
+\goldrow{kpi}{column40}{P\_top\_bar}{1.01325}
+\goldrow{kpi}{column40}{Q\_condenser\_kW}{-1363.37685753}
+\goldrow{kpi}{column40}{Q\_reboiler\_kW}{1393.72199567}
+\goldrow{kpi}{column40}{Q\_reboiler\_ownEnvelope\_kW}{1393.72199573}
+\goldrow{kpi}{column40}{R}{2}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
 \tutentry{column42\_pressure\_profile\_linear}{tutorials/steady/distillation/column42\_pressure\_profile\_linear}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4072,7 +4115,7 @@ Compare column06 (same column, uniform 1.01325 bar), whose numbers are in its ow
 \tutreadme{The feed is declared at 1.1 bar (a pumped feed): a stream feed whose own pressure is below its stage's (stage 8: 1.04825 bar) is refused.}
 \tutreadme{What it changes: every stage's K values, enthalpies and liquid-stability test use the stage's own pressure; the bottoms leave at the reboiler's pressure; the distillate, the reflux and the decanter stay at stage 1's pressure (no condenser drop: no source gives one). trayDrop 0 kPa is column06, to the last digit.}
 \tutreadme{What it publishes (only when declared): the profile's P column [kPa] and the KPIs P\_top\_bar, P\_bottom\_bar.}
-\tutreadme{What it refuses, by name: model hydraulic; (not built), Wang-Henke / total reflux / rate-based, a reaction \{\}, a computed efficiency \{\} or hydraulics \{\}, the sensible-datum enthalpy surface, a stream feed below its stage's pressure, and a pressureDesign below the reboiler's pressure.}
+\tutreadme{What it refuses, by name: model hydraulic; (not built), Wang-Henke / packed / rate-based (total reflux on trays is accepted since C765), a reaction \{\}, a computed efficiency \{\} or hydraulics \{\}, the sensible-datum enthalpy surface, a stream feed below its stage's pressure, and a pressureDesign below the reboiler's pressure.}
 \tutreadme{Against column06 (uniform pressure): T\_bottom 385.06 K against 382.72 K, reboiler duty 1330.36 kW against 1325.09 kW.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
@@ -4676,7 +4719,7 @@ DATA SCOPE: sealed (bin/choupo-import); records mirrored under constant/ and sha
   \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Total reflux: a 10-tray cyclohexane/n-heptane column at 34 kPa on the conditions of FRI run 628 (Yanagi \& Sakata 1982, Table III), ideal trays}
+\tutwhat{Total reflux: a 10-tray cyclohexane/n-heptane column on the conditions of FRI run 628 (Yanagi \& Sakata 1982, Table III), ideal trays, top 29.546 kPa (derived) + 0.393 kPa per tray (measured)}
 \begin{tutnarrative}
 a column at TOTAL REFLUX: no feed, no products, every mole of overhead vapour back as reflux. This is how tray efficiency is measured on a test column, and it is the mode every later tray-efficiency comparison (C329: an efficiency computed from mass-transfer correlations and applied to equilibrium stages, not a rate-based model) stands on.
 
@@ -4684,33 +4727,83 @@ ON THE CANVAS the unit is one box with two duty wires and no stream, because non
 
 WHAT IS SPECIFIED, AND WHY THESE NUMBERS (the degrees of freedom). With no stream crossing the column boundary the component balances, summed over the stages, read 0 = 0: c of them are dependent, and what is left open is how much of each component circulates -- a test column fixes it by its charge and hold-up, which a steady stage model does not have. So the case gives c numbers: the boil-up (one) and the liquid composition at one point (c - 1). Both come from a measured run:
 
-MEASURED INPUTS -- Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III, run 628 (cyclohexane / n-heptane, 34 kPa): reboiler liquid 28.4 mol \% cyclohexane vapour rate 1.69 kg/s at vapour density 1.03 kg/m3 $\to$ u = 1.69/(1.03 x 1.131 m2) = 1.451 m/s on the 1.2 m tower, F = u sqrt(rho\_V) = 1.47 column 1.2 m diameter, 10 trays (Table III numbers the samples up to tray 10), top 34 kPa ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung, Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict. FITTED PARAMETERS: none. HELD-OUT POINTS: the measured profile of the same run, below.
+MEASURED INPUTS -- Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III, run 628 (cyclohexane / n-heptane, 34 kPa): reboiler liquid 28.4 mol \% cyclohexane vapour load F = 1.47 (m/s)(kg/m3)\textasciicircum{}0.5 (README: Table III vapour rate and density on the tower area) column 1.2 m diameter, 10 trays (Table III numbers the samples up to tray 10; tray 1 is the LOWEST, so engine stage s is tray 11 - s) tray pressure drop 0.393 kPa per tray (Table III, measured)
+
+THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y). The paper's 34 kPa is the system's test pressure and is placed nowhere; the top pressure is taken from Table III's tray-4 vapour density. The worked table is in README.md; the nominal 34 kPa as the top is the second arm, run by the gate bin/curate/check\_yanagi\_pressure\_profile.py.
+
+ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung, Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict. FITTED PARAMETERS: none. HELD-OUT POINTS: the measured profile of the same run, below.
 
 The trays are declared IDEAL here (no `murphreeEfficiency`, no `efficiency` block): this case is the total-reflux mode itself, and its own check is that ideal trays give an overall efficiency of 1 by the paper's own definition (the Fenske slope of ln(x/(1-x)) per tray over ln alpha) -- printed as the KPI `overallTrayEfficiency`, not 1 to the last digit only because alpha varies from the top tray to the bottom one.
 
 What the real trays did on that run (Table III): reflux 98.8 \%, tray 10 97.4 \%, tray 8 93.7 \%, tray 5 81.9 \%, tray 4 73.2 \%; overall tray efficiency 70.8 \%. The ideal column here separates MORE than that, as it must. The computed efficiency of the same trays is trayEfficiency01\_yanagi14.
 
-NOT MODELLED: the pressure drop (0.393 kPa per tray measured) is not fed back, so every stage sits at 34 kPa and the reboiler is cooler than the measured 60.2 C; the reflux returns saturated (the run's was subcooled, 38.3 C).
+THE PRESSURE PROFILE: `pressureProfile \{ model linear; trayDrop 0.393 kPa; \}` puts each stage at its own pressure, so each bubble point is taken there. The reboiler comparison and the tray-by-tray comparison (the measured x at each tray's own pressure against the measured T) are in README.md and in the gate. NOT MODELLED: the reflux returns saturated (the run's was subcooled); the hydraulics rate the trays at the top's pressure until C765 S3.
 
 THE HYDRAULICS here run on the default pressure-drop route (Sinnott) and print about 0.79 kPa per tray against the measured 0.393: Sinnott's residual head and full weir head do not see how aerated a froth at 34 kPa is. The trayEfficiency cases declare `pressureDropModel BollesFair;` (Perry 9ed 14-100..14-109), which prints 0.44 kPa on this run.
 
 \end{tutnarrative}
+\tutreadme{Worked table behind the pressureProfile of this case (C765 S2y). Source of every measured value: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III p. 716, run 628 (cyclohexane / n-heptane). Tray 1 is the lowest tray, so engine stage s is tray 11 - s; the reboiler is stage 11.}
+\tutreadme{The paper's 34 kPa is the system's test pressure; Yanagi \& Sakata do not say where it was measured, so it is not read as the top. The top is derived from a measured row (the tray-4 density), not tuned to the temperatures it is then tested on.}
+\tutreadme{The measured reboiler liquid boils, at its own pressure, at 59.08 C on the linear profile and at 55.74 C on one pressure, against the measured 60.2 C. The profile captures the SHAPE (the tray-by-tray spread of the misses), and a constant offset of 1-2 K remains, set by the unknown top pressure. The tray-by-tray table and the arm at the nominal 34 kPa are printed by bin/curate/check\_yanagi\_pressure\_profile.py.}
+\tutreadme{Measured on the real trays: reflux 98.8 \%, tray 10 97.4 \%, tray 8 93.7 \%, tray 5 81.9 \%, tray 4 73.2 \% (Table III); the ideal trays here separate more.}
 \begin{tutgolden}
 \goldrow{kpi}{column}{E\_MV\_mean}{1}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00225852939182}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-641.496486142}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{641.496486142}
-\goldrow{kpi}{column}{T\_bottom}{332.656731849}
-\goldrow{kpi}{column}{T\_reflux}{321.598526034}
-\goldrow{kpi}{column}{T\_top}{321.623028645}
-\goldrow{kpi}{column}{V\_boilup}{0.019072520418}
-\goldrow{kpi}{column}{V\_top}{0.0201729509249}
-\goldrow{kpi}{column}{alpha\_mean}{1.9004637869}
-\goldrow{kpi}{column}{dP\_column\_kPa}{7.88237055294}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00222548344931}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-638.582515005}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{638.582515005}
+\goldrow{kpi}{column}{T\_bottom}{332.234743457}
+\goldrow{kpi}{column}{T\_reflux}{317.902753774}
+\goldrow{kpi}{column}{T\_top}{317.925627849}
+\goldrow{kpi}{column}{V\_boilup}{0.0189375902328}
+\goldrow{kpi}{column}{V\_top}{0.0199706151985}
+\goldrow{kpi}{column}{alpha\_mean}{1.9172072892}
+\goldrow{kpi}{column}{dP\_column\_kPa}{8.13375134318}
 \goldrow{kpi}{column}{diameter}{1.2}
 \goldrow{kpi}{column}{diameterDesigned}{0}
-\goldrow{kpi}{column}{downcomerBackup\_max\_mm}{180.6984657}
-\goldmore{33}
+\goldrow{kpi}{column}{downcomerBackup\_max\_mm}{184.458032756}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
+\tutentry{totalReflux02\_c6c7\_yanagiRun625}{tutorials/steady/distillation/totalReflux02\_c6c7\_yanagiRun625}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Total reflux: a 10-tray cyclohexane/n-heptane column on the conditions of FRI run 625 (Yanagi \& Sakata 1982, Table III), ideal trays, top 29.241 kPa (derived) + 0.858 kPa per tray (measured)}
+\begin{tutnarrative}
+the sibling of totalReflux01 on FRI run 625, the run of Table III with the larger vapour load and the larger tray pressure drop (0.858 kPa per tray against run 628's 0.393): the run in which the pressure profile is worth most. Table III lists it as a flooding run, which matches the flooding WARNING the engine prints at stage 10. The total-reflux mode, its degrees of freedom and the canvas are explained in totalReflux01.
+
+MEASURED INPUTS -- Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III p. 716, run 625 (cyclohexane / n-heptane, 34 kPa): reboiler liquid 29.4 mol \% cyclohexane vapour load F = 2.356 (m/s)(kg/m3)\textasciicircum{}0.5 (README: Table III vapour rate and density on the tower area) tray pressure drop 0.858 kPa per tray (measured) column 1.2 m diameter, 10 trays (tray 1 the LOWEST, so engine stage s is tray 11 - s) ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung, Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict. FITTED PARAMETERS: none. HELD-OUT POINTS: the measured temperatures and compositions of the run.
+
+THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y). The paper's 34 kPa is the system's test pressure and is placed nowhere; the top pressure is taken from Table III's tray-4 vapour density. The worked table is in README.md; the nominal 34 kPa as the top is the second arm, run by the gate bin/curate/check\_yanagi\_pressure\_profile.py.
+
+The trays are declared IDEAL (no efficiency): the ideal column separates more than the real one, so its tray compositions are not the measured ones. What does not depend on the efficiency is the bubble point of a MEASURED liquid at its tray's pressure: the reboiler comparison and the tray-by-tray one are in README.md and in the gate.
+
+NOT MODELLED: the reflux returns saturated (the run's was subcooled); the hydraulics rate the trays at the top's pressure until C765 S3 (and on Sinnott's route they over-predict the drop, as totalReflux01 says).
+
+\end{tutnarrative}
+\tutreadme{Worked table behind the pressureProfile of this case (C765 S2y). Source of every measured value: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III p. 716, run 625 (cyclohexane / n-heptane). Tray 1 is the lowest tray, so engine stage s is tray 11 - s; the reboiler is stage 11.}
+\tutreadme{The paper's 34 kPa is the system's test pressure; Yanagi \& Sakata do not say where it was measured, so it is not read as the top. The top is derived from a measured row (the tray-4 density), not tuned to the temperatures it is then tested on.}
+\tutreadme{The measured reboiler liquid boils, at its own pressure, at 62.25 C on the linear profile and at 55.28 C on one pressure, against the measured 64.3 C. The profile captures the SHAPE (the tray-by-tray spread of the misses), and a constant offset of 1-2 K remains, set by the unknown top pressure. The tray-by-tray table and the arm at the nominal 34 kPa are printed by bin/curate/check\_yanagi\_pressure\_profile.py.}
+\tutreadme{Table III lists run 625 as a flooding run; the engine prints a flooding WARNING at stage 10.}
+\begin{tutgolden}
+\goldrow{kpi}{column}{E\_MV\_mean}{1}
+\goldrow{kpi}{column}{P\_bottom\_bar}{0.37821}
+\goldrow{kpi}{column}{P\_top\_bar}{0.29241}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00375887152572}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-1079.36391246}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1079.36391246}
+\goldrow{kpi}{column}{T\_bottom}{335.397274447}
+\goldrow{kpi}{column}{T\_reflux}{317.634050811}
+\goldrow{kpi}{column}{T\_top}{317.657320572}
+\goldrow{kpi}{column}{V\_boilup}{0.032134275649}
+\goldrow{kpi}{column}{V\_top}{0.0337414628186}
+\goldrow{kpi}{column}{alpha\_mean}{1.90835536695}
+\goldrow{kpi}{column}{dP\_column\_kPa}{12.8499993567}
+\goldrow{kpi}{column}{diameter}{1.2}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
