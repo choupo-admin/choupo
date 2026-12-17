@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2135,
+  "cases": 2136,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 50
@@ -28807,6 +28807,27 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column44_klemola_mvr": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "distillationColumn",
+    "heater",
+    "phaseChanger",
+    "valve"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -36741,6 +36762,7 @@
     "tutorials/steady/distillation/column40_pressure_profile_hand",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37315,6 +37337,7 @@
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/plant/ammonia02_full_plant",
     "tutorials/plant/aniline01_gas_phase",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/power/brayton01_gas_turbine",
@@ -37479,6 +37502,7 @@
     "tutorials/steady/distillation/column40_pressure_profile_hand",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37701,6 +37725,7 @@
    ],
    "heater": [
     "tutorials/plant/aniline01_gas_phase",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -37952,6 +37977,7 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
@@ -38220,6 +38246,7 @@
    "valve": [
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/flash/valve02_wet_letdown_water",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
@@ -39210,6 +39237,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
     "tutorials/steady/flash/flash19_organic_and_precipitate",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
