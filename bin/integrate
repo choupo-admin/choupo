@@ -33,6 +33,7 @@ USAGE
     bin/integrate <branch> [options]
     bin/integrate --plan <branch> [--base REF]
     bin/integrate --preflight <branch> [--base REF] [--worktree DIR]
+    bin/integrate --amend <branch> [--base-log FILE] [--worktree DIR]
 
     <branch>   `claude/x`, `origin/claude/x`, or any commit-ish.  A bare name
                is looked up as `origin/<name>` first.
@@ -63,6 +64,30 @@ OPTIONS
                       reads as validated (recorded `unvalidated` on a pass).
                       With its own --worktree it takes a lock of that
                       worktree only, so it may run beside an integration.
+    --amend           validate a small FIX after a full sweep on its DELTA
+                      (Vítor, 2026-12-17: lote 38 ran three sweeps of 1 h 40
+                      in one day, each red only on counts and pins).  Needs
+                      the recorded validation of a previous integration of
+                      the SAME branch whose sweep ran, merged onto the SAME
+                      base (origin/main) -- its verdict is read from
+                      <git-common-dir>/integrate-verdicts/<tree>.txt, or from
+                      --base-log FILE (a bin/integrate log of that run) for a
+                      run older than that store.  It merges, regenerates and
+                      rebuilds the guides as usual, then computes the DELTA
+                      (files that differ between that base tree and this one)
+                      and REFUSES, naming the file, when the delta touches
+                      src/, the build (make/, Makefile, etc/, thirdParty/),
+                      bin/runTests, any file under data/ or tutorials/ other
+                      than a case's `expected`, its constant/propertyManifest
+                      or a .md -- a case's inputs or a record the engine reads
+                      -- or reaches --gui, --fast or the sweep.  Otherwise it
+                      runs ONLY: the base run's failed checks (the inner FAIL
+                      rows of its sweep by their runTests label), the gates
+                      that read the delta (reach, as below), `runTests
+                      --scope` on the cases whose expected or propertyManifest
+                      changed, and generated_artefacts --check; green records
+                      the tree `ok` as "--amend of <base tree>: <delta>".
+                      It never pushes.
     --plan            print the validation the diff REACHES (cases, gates,
                       tiers) and touch nothing: no worktree, no merge, no
                       build.  Reads this checkout's generated maps.
@@ -1399,7 +1424,7 @@ def record_split(want, observed, tree_changed):
 
 
 def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results,
-                     tree_changed=False):
+                     tree_changed=False, branch_changed=True):
     man_p = wt / "generated" / "gateManifest.json"
     if not man_p.is_file():
         return []
@@ -1419,7 +1444,11 @@ def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results,
         except json.JSONDecodeError:
             return {}
     before, theirs = entries(mb), entries(br_sha)
-    want |= {g for g in theirs if theirs[g] != before.get(g) and g in names}
+    #  (--amend passes branch_changed=False: the base run's manifest, which
+    #  already holds these observations, was carried over)
+    if branch_changed:
+        want |= {g for g in theirs
+                 if theirs[g] != before.get(g) and g in names}
     #  (b) gates new to the tree
     want |= {g for g in names if g not in have}
     #  (c) gates whose claim moved in the validation run
@@ -1515,7 +1544,7 @@ def changed_paths(wt):
 def parse(argv):
     opts = dict(branch=None, base="origin/main", worktree=None, jobs=2,
                 validate=True, plan=False, discard=False, full=True,
-                preflight=False)
+                preflight=False, amend=False, base_log=None)
     it = iter(argv)
     for a in it:
         if a in ("-h", "--help"):
@@ -1533,6 +1562,10 @@ def parse(argv):
             opts["plan"] = True
         elif a == "--preflight":
             opts["preflight"] = True
+        elif a == "--amend":
+            opts["amend"] = True
+        elif a == "--base-log":
+            opts["base_log"] = next(it, None)
         elif a == "--discard":
             opts["discard"] = True
         elif a == "--no-full":
@@ -1549,6 +1582,14 @@ def parse(argv):
     if opts["preflight"] and (opts["plan"] or not opts["validate"]):
         print("bin/integrate: --preflight is merge + build + the preflight; "
               "it takes neither --plan nor --no-validate")
+        sys.exit(2)
+    if opts["amend"] and (opts["plan"] or opts["preflight"] or
+                          not opts["validate"] or not opts["full"]):
+        print("bin/integrate: --amend validates a delta; it takes none of "
+              "--plan, --preflight, --no-validate, --no-full")
+        sys.exit(2)
+    if opts["base_log"] and not opts["amend"]:
+        print("bin/integrate: --base-log goes with --amend")
         sys.exit(2)
     if not opts["branch"] or not opts["base"]:
         print("usage: bin/integrate <branch> [--base REF] [--worktree DIR] "
@@ -1570,7 +1611,7 @@ def main(argv):
     #  run takes an exclusive lock and a second one refuses, naming the
     #  holder; --plan only reads and needs no lock.
     default_wt = repo / ".claude" / "worktrees" / "integ"
-    own_wt = (o["preflight"] and o["worktree"] and
+    own_wt = ((o["preflight"] or o["amend"]) and o["worktree"] and
               Path(o["worktree"]).resolve() != default_wt.resolve())
     if not o["plan"]:
         import fcntl
@@ -1648,6 +1689,9 @@ def main(argv):
                "commits": [], "plan": None, "movedEngine": []}
     code = 0
     try:
+        if o["amend"]:
+            verdict["amend"] = amend_base(repo, wt, label, br_sha, base_sha,
+                                          o["base_log"])
         prepare_worktree(repo, wt, slug, base_sha, o["discard"])
         if o["validate"]:
             check_free_space(wt)
@@ -1682,6 +1726,8 @@ def main(argv):
 
         if o["preflight"]:
             build_why = "--preflight: the preflight runs on the built tree"
+        elif o["amend"]:
+            build_why = None   # decided on the DELTA, after the guides
         elif o["validate"]:
             files0 = sorted(set(touched) | set(changed_paths(wt)))
             build_why = build_reason(wt, files0, reach(wt, base_sha, files0),
@@ -1697,7 +1743,9 @@ def main(argv):
             stale = hide_stale_binaries(wt)
             if stale:
                 verdict["notes"].append(stale)
-            skip = ("make all SKIPPED: no touched file is an input of the "
+            skip = ("make all SKIPPED here: --amend decides the build on "
+                    "the DELTA, after the guides" if o["amend"] else
+                    "make all SKIPPED: no touched file is an input of the "
                     "build or the engine, the plan reaches no case, --gui, "
                     "--fast or sweep, and every planned gate is a PAR gate "
                     "whose code names no binary; the build- and engine-phase "
@@ -1725,6 +1773,9 @@ def main(argv):
             red = run_preflight(wt, logdir, verdict["results"])
             verdict["preflight"] = red
             code = 1 if red else 0
+        elif o["amend"]:
+            code = run_amend(o, wt, label, br_sha, base_sha, conflicted, reg,
+                             logdir, verdict)
         elif o["validate"]:
             files = (git(wt, "diff", "--name-only", base_sha, "HEAD") or
                      "").split()
@@ -1812,10 +1863,350 @@ def main(argv):
     return code
 
 
+
+# --------------------------------------------------------------------------
+#  --amend: a fix after a sweep, validated on its DELTA (Vítor, 2026-12-17)
+# --------------------------------------------------------------------------
+#
+#  THE REAL DEFECT: on 2026-12-17 lote 38 ran three full sweeps of about
+#  1 h 40 each; each was red only on text the previous fix had moved (a
+#  component count 659 -> 660 in generated files, BRAIN.md's FACTS, a manifest
+#  pin), and each fix forced the next sweep because the pre-push hook accepts
+#  only a tree recorded `ok`.  Validation by reach applies to the delta since
+#  the last sweep: what the sweep already held and the fix cannot move is not
+#  run again.  The reason in full: operating-rules-long-form.md, "--amend".
+
+#  Where every verdict is kept, by tree, so a later --amend can read the
+#  inner FAIL rows of a sweep (the record's `failed` column names only the
+#  tier, "runTests (full sweep)").  Common git dir: every worktree sees it.
+def verdict_store(repo_or_wt: Path) -> Path:
+    d = git(repo_or_wt, "rev-parse", "--path-format=absolute",
+            "--git-common-dir")
+    return Path(d) / "integrate-verdicts"
+
+
+#  A delta file under these is refused: the engine, the build, the runner.
+AMEND_REFUSED = ("src/", "make/", "Makefile", "etc/", "thirdParty/",
+                 "bin/runTests")
+#  The result rows that are TIERS of runTests: their failures are re-run by
+#  the inner FAIL rows they list, never as a whole (that is the sweep).
+TIER_ROWS = ("runTests (full sweep)", "runTests --fast", "runTests --gui",
+             "preflight (runTests --gates-pre)")
+
+
+def amend_refusal(path):
+    """None when a delta file may be validated on the delta, else why not."""
+    if path.startswith(AMEND_REFUSED):
+        return "the engine, the build or bin/runTests"
+    if path.startswith(("data/", "tutorials/")):
+        name = path.rsplit("/", 1)[-1]
+        if name == "expected" or path.endswith("/constant/propertyManifest") \
+                or name.endswith(".md"):
+            return None
+        return "a case's input or a record the engine reads"
+    return None
+
+
+def amend_cases(delta):
+    """The case directories whose golden (`expected`) or pin
+    (constant/propertyManifest) the delta changed."""
+    out = set()
+    for f in delta:
+        if f.endswith("/expected"):
+            out.add(f.rsplit("/", 1)[0])
+        elif f.endswith("/constant/propertyManifest"):
+            out.add(f.rsplit("/", 2)[0])
+    return sorted(out)
+
+
+def parse_verdict_checks(text):
+    """-> [(name, ok, [inner FAIL labels])] from a printed verdict's
+    `checks:` block (the format print_verdict writes)."""
+    rows, cur, inside = [], None, False
+    for ln in text.splitlines():
+        if ln.startswith("checks:"):
+            inside = True
+            continue
+        if not inside:
+            continue
+        m = re.match(r"^  (PASS|FAIL|N/A ) {2}(.+?)(?: {2,}|$)", ln)
+        if m:
+            cur = [m.group(2).strip(), m.group(1) == "PASS", []]
+            rows.append(cur)
+            continue
+        m = re.match(r"^\s{4,}(?:FAIL|REFUSED)\s+(\S+)", ln)
+        if m and cur is not None:
+            cur[2].append(m.group(1))
+            continue
+        if not ln.startswith(" "):
+            break
+    return [tuple(r) for r in rows]
+
+
+def verdict_text_for(repo, tree, base_log):
+    """The printed verdict of the run that recorded `tree`."""
+    stored = verdict_store(repo) / f"{tree}.txt"
+    if stored.is_file():
+        return stored.read_text(), str(stored)
+    if not base_log:
+        raise Stop(f"--amend: no stored verdict for the base tree {tree[:10]} "
+                   f"({stored} is absent: the run predates the store).  Give "
+                   "its log with --base-log FILE, or run a full integrate.")
+    text = Path(base_log).read_text(errors="replace")
+    #  the verdict block whose record line names this tree
+    blocks = text.split("INTEGRATION VERDICT")
+    for b in reversed(blocks[1:]):
+        m = re.search(r"validation recorded: \w+, .*\(tree ([0-9a-f]+)\)", b)
+        if m and tree.startswith(m.group(1)):
+            return "INTEGRATION VERDICT" + b, base_log
+    raise Stop(f"--amend: {base_log} holds no verdict recorded for the base "
+               f"tree {tree[:10]}")
+
+
+def amend_base(repo, wt, label, br_sha, base_sha, base_log):
+    """The base of an --amend: the LAST recorded validation of a full
+    integration of `label` (`bin/integrate <label>`), its integration commit
+    (found by tree in the worktree's reflog), checked to sit on `base_sha`,
+    and the checks to re-run from its verdict.  Refuses otherwise."""
+    vr = load("integ_vr", TOOL_ROOT / "bin" / "curate" / "validation_record.py")
+    cwd = os.getcwd()
+    try:
+        os.chdir(repo)
+        rows = [r for r in vr.rows() if len(r) >= 4
+                and r[3] == f"bin/integrate {label}"]
+    finally:
+        os.chdir(cwd)
+    if not rows:
+        raise Stop(f"--amend: no validation of `bin/integrate {label}` is "
+                   "recorded; run a full integrate first")
+    when, tree, rverdict = rows[-1][0], rows[-1][1], rows[-1][2]
+    if rverdict not in ("ok", "fail", "blocked"):
+        raise Stop(f"--amend: the last integration of {label} ({when}) is "
+                   f"recorded `{rverdict}`; a base must be a validation run")
+    #  its commit: by tree, in the reflog of the integration worktree (the
+    #  merge was amended in place; no branch keeps it)
+    commit_sha = None
+    for w in [wt, repo / ".claude" / "worktrees" / "integ"]:
+        if not w.exists():
+            continue
+        log = git(w, "log", "-g", "--format=%H %T", "HEAD", check=False) or ""
+        for ln in log.splitlines():
+            h, t = ln.split()
+            if t == tree:
+                commit_sha = h
+                break
+        if commit_sha:
+            break
+    if not commit_sha:
+        raise Stop(f"--amend: the base tree {tree[:10]} ({when}) is in no "
+                   "integration worktree's reflog; run a full integrate")
+    parents = (git(repo, "rev-parse", f"{commit_sha}^@") or "").split()
+    if not parents or parents[0] != base_sha:
+        raise Stop(f"--amend: the base run merged onto "
+                   f"{parents[0][:10] if parents else '?'}, the base is now "
+                   f"{base_sha[:10]}: origin/main moved; run a full integrate")
+    #  EARLY REFUSAL, before any worktree is touched: main has not moved,
+    #  so what the branch changed since the base run's branch head is the
+    #  delta's source half (the regenerated half is judged after the merge).
+    if len(parents) < 2:
+        raise Stop(f"--amend: the base commit {commit_sha[:10]} is not a merge")
+    early = (git(repo, "diff", "--name-only", parents[1], br_sha) or "").split()
+    bad = [(f, amend_refusal(f)) for f in early if amend_refusal(f)]
+    if bad:
+        raise Stop("--amend REFUSED: since the base run's head "
+                   f"{parents[1][:10]} the branch changed "
+                   + "; ".join(f"{f} ({why})" for f, why in bad[:10])
+                   + (f" (+{len(bad) - 10})" if len(bad) > 10 else "")
+                   + f".  Run a full integrate: `bin/integrate {label}`")
+    text, src = verdict_text_for(repo, tree, base_log)
+    checks = parse_verdict_checks(text)
+    sweep = [c for c in checks if c[0] == "runTests (full sweep)"]
+    if not sweep or not re.search(r"runTests \(full sweep\)\s+PASS \d+ / "
+                                  r"FAIL \d+", text):
+        raise Stop(f"--amend: the base run ({when}) ran no full sweep to a "
+                   "tally; an --amend stands on a sweep.  Run a full integrate.")
+    rerun = []
+    for name, ok, inner in checks:
+        if ok:
+            continue
+        if name in TIER_ROWS or name.startswith("runTests"):
+            m = re.search(re.escape(name) + r"\s+PASS \d+ / FAIL (\d+)", text)
+            nfail = int(m.group(1)) if m else -1
+            if not inner or nfail != len(inner):
+                raise Stop(f"--amend: the base run's `{name}` failed and its "
+                           f"failed rows are not all listed ({len(inner)} of "
+                           f"{nfail if nfail >= 0 else '?'}); run a full "
+                           "integrate")
+            rerun += inner
+        else:
+            rerun.append(name)
+    say(f"[{stamp()}] --amend base: {when}, tree {tree[:10]} (commit "
+        f"{commit_sha[:10]}, recorded {rverdict}), verdict from {src}; "
+        f"its failed checks: {', '.join(rerun) or 'none'}")
+    return dict(tree=tree, commit=commit_sha, when=when, rerun=rerun)
+
+
+def runtests_label_argv(wt, label):
+    """The argv bin/runTests runs for its row `label`, read from its source:
+    the `bin/curate/<x>.py [args]` the row's printf follows, or the
+    "<label> <script> [args]" entry of a gate loop.  None when unknown."""
+    lines = (wt / "bin" / "runTests").read_text(errors="replace").splitlines()
+    q = re.escape(label)
+    for i, ln in enumerate(lines):
+        m = re.search(r'"' + q + r'\s+(\w+\.py)((?:\s+--?[\w-]+)*)\s*"', ln)
+        if m:
+            return [sys.executable, f"bin/curate/{m.group(1)}"] + \
+                m.group(2).split()
+        if re.search(r'printf\s+"FAIL[^"]*"\s+"' + q + r'"', ln):
+            for j in range(i - 1, max(0, i - 40), -1):
+                m = re.search(r'bin/curate/(\w+\.py)"?((?:\s+--?[\w-]+'
+                              r'(?:[ =][\w./-]+)?)*)', lines[j])
+                if m:
+                    return [sys.executable, f"bin/curate/{m.group(1)}"] + \
+                        m.group(2).split()
+            return None
+    return None
+
+
+def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
+              verdict):
+    """Steps 6-7 for --amend: the delta, its refusals, and the short run."""
+    base = verdict["amend"]
+    delta = sorted(set((git(wt, "diff", "--name-only", base["commit"], "HEAD")
+                        or "").split()))
+    #  The gate manifest is the tool's OWN step-7 product: the base run had
+    #  re-observed the claims of the gates the branch changed (on the built
+    #  tree: check_freeze_path runs a case), this run has not.  When the
+    #  branch did not touch the manifest since the base run, the base's
+    #  manifest IS this tree's (the delta moves no engine input), so it is
+    #  carried over, and step 7 records only the gates run below.
+    MANIFEST = "generated/gateManifest.json"
+    branch_man = MANIFEST in (git(wt, "diff", "--name-only",
+                                  git(wt, "rev-parse", f"{base['commit']}^2"),
+                                  br_sha) or "").split()
+    carried = False
+    if MANIFEST in delta and not branch_man:
+        git(wt, "checkout", base["commit"], "--", MANIFEST)
+        sha = commit(wt, [MANIFEST], f"integrate {label}: gate manifest "
+                     f"carried from the base run {base['commit'][:10]} "
+                     "(--amend: the delta moves no engine input)")
+        if sha:
+            verdict["commits"].append(sha)
+        delta = [f for f in delta if f != MANIFEST]
+        carried = True
+        verdict["notes"].append(f"{MANIFEST} carried from the base run (its "
+                                "re-observed claims; the delta moves no "
+                                "engine input)")
+    #  A guide PDF is rebuilt with `make -B` on every run and its bytes are
+    #  never the same twice (2026-12-17: four guides, identical pdftotext
+    #  output, different bytes): one whose TEXT equals the base's is not
+    #  part of what the fix changed.
+    same = []
+    for f in [f for f in delta if f.endswith(".pdf")]:
+        raw = subprocess.run(["git", "-C", str(wt), "show",
+                              f"{base['commit']}:{f}"], capture_output=True)
+        if raw.returncode != 0 or not (wt / f).is_file():
+            continue
+        old_t = subprocess.run(["pdftotext", "-q", "-", "-"], input=raw.stdout,
+                               capture_output=True)
+        new_t = subprocess.run(["pdftotext", "-q", str(wt / f), "-"],
+                               capture_output=True)
+        if old_t.returncode == 0 and new_t.returncode == 0 and \
+                old_t.stdout == new_t.stdout:
+            same.append(f)
+    if same:
+        delta = [f for f in delta if f not in same]
+        verdict["notes"].append("rebuilt guide(s) with the base's text "
+                                "(pdftotext equal, bytes differ), not in the "
+                                "delta: " + ", ".join(same))
+    verdict["amend"]["delta"] = delta
+    say(f"[{stamp()}] --amend DELTA against the base tree {base['tree'][:10]}: "
+        f"{len(delta)} file(s): {', '.join(delta) or '(none)'}")
+    bad = [(f, amend_refusal(f)) for f in delta if amend_refusal(f)]
+    if bad:
+        raise Stop("--amend REFUSED: the delta touches "
+                   + "; ".join(f"{f} ({why})" for f, why in bad)
+                   + ".  Run a full integrate: `bin/integrate "
+                   + label + "`")
+    plan = reach(wt, base["commit"], delta) if delta else dict(
+        cases=[], gates={}, scoped_gates=[], gui=[], fast=[], full=[],
+        why=[], generators={}, nightly_deferred={})
+    verdict["plan"] = plan
+    print_plan(plan)
+    for k in ("full", "fast", "gui"):
+        if plan[k]:
+            raise Stop(f"--amend REFUSED: the delta reaches {'the sweep' if k == 'full' else '--' + k}"
+                       f" ({plan[k][0]}).  Run a full integrate: "
+                       f"`bin/integrate {label}`")
+    cases = amend_cases(delta)
+    extra = [c for c in plan["cases"] if c not in cases]
+    if extra:
+        raise Stop("--amend REFUSED: the delta reaches cases beyond the "
+                   f"goldens it changed ({', '.join(extra[:5])}).  Run a full "
+                   f"integrate: `bin/integrate {label}`")
+    #  the base's failed rows: a gate stem runs as a gate, a runTests label
+    #  by the argv runTests gives it, a case path through --scope
+    stems, labelled = set(), []
+    for name in base["rerun"]:
+        if re.fullmatch(r"check_\w+", name):
+            stems.add(name)
+        elif name == "generated_artefacts --check":
+            pass                        # runs below in any case
+        elif (wt / name).is_dir():
+            cases = sorted(set(cases) | {name})
+        else:
+            argv = runtests_label_argv(wt, name)
+            if not argv:
+                raise Stop(f"--amend: the base run's failed check `{name}` "
+                           "cannot be found in bin/runTests to run alone; run "
+                           f"a full integrate: `bin/integrate {label}`")
+            labelled.append((name, argv))
+    gates = sorted(set(plan["gates"]) | stems | {"check_doc_references"})
+    late = build_reason(wt, delta, dict(plan, cases=cases), conflicted, reg)
+    if late:
+        make_all(wt, o, logdir, verdict, f"--amend: {late}")
+    observed, cache = {}, None
+    if cases:
+        cache = run_scope(wt, cases, logdir, verdict["results"],
+                          verdict["moved"])
+    for name, argv in labelled:
+        say(f"[{stamp()}] base failure re-run: {name}  ({' '.join(argv[1:])})")
+        t = time.monotonic()
+        rc, out = run(argv, wt, env=tree_env(wt, cache), timeout=GATE_TIMEOUT,
+                      log=logdir / f"amend-{name}.log")
+        verdict["results"].append((
+            f"{name} (base failure)", rc == 0,
+            f"{' '.join(argv[1:])}  [{time.monotonic() - t:.1f}s]"
+            + ("" if rc == 0 else "\n" + tail(out, 15))))
+    run_gates(wt, gates, logdir, verdict["results"], observed, cache=cache)
+    head_gates = git(wt, "rev-parse", "HEAD")
+    rc, out = run([sys.executable, "bin/curate/generated_artefacts.py",
+                   "--check"], wt, env=tree_env(wt))
+    verdict["results"].append(("generated_artefacts --check", rc == 0,
+                               out.strip()[:300]))
+    verdict["manifest"] = refresh_manifest(
+        wt, base_sha, br_sha, observed, logdir, verdict["results"],
+        tree_changed=git(wt, "rev-parse", "HEAD") != head_gates
+        or not tree_is_clean(wt), branch_changed=not carried)
+    sha = commit(wt, ["generated/gateManifest.json"]
+                 if verdict["manifest"] else [],
+                 f"integrate {label}: gate-manifest claims re-observed "
+                 f"({', '.join(verdict['manifest'])})")
+    if sha:
+        verdict["commits"].append(sha)
+    return 0 if all(ok is True for _, ok, _ in verdict["results"]) else 1
+
+
 def record_validation(o, label, wt, v, code):
     """One row in the automatic validation record (C485), keyed by the tree
     of the integration HEAD, which bin/curate/validation_record.py reads and
-    bin/hooks/pre-push checks before a push to main."""
+    bin/hooks/pre-push checks before a push to main.  Nothing is recorded
+    when the run stopped BEFORE its merge: the worktree's HEAD is then
+    another run's tree, and a `fail` row would be written against it (an
+    --amend refused early named exactly that tree)."""
+    if not v.get("merged"):
+        say("validation not recorded: the run stopped before its merge")
+        return None
     try:
         tree = git(wt, "rev-parse", "HEAD^{tree}")
         failed = [n for n, ok, _ in v["results"] if ok is not True]
@@ -1823,13 +2214,20 @@ def record_validation(o, label, wt, v, code):
                    (o.get("preflight") and code == 0) else
                    "ok" if code == 0 else "blocked" if code == 3 else "fail")
         n = len(v["results"])
+        what = f"bin/integrate {label}"
+        if v.get("amend") and "delta" in v["amend"]:
+            d = v["amend"]["delta"]
+            what = (f"--amend of {v['amend']['tree'][:10]}: "
+                    + (", ".join(d[:12]) + (f" (+{len(d) - 12})" if len(d) > 12
+                                            else "") if d else "no delta"))
         subprocess.run([sys.executable, str(TOOL_ROOT / "bin/curate/validation_record.py"),
                         "add", "--tree", tree, "--verdict", verdict,
-                        "--what", f"bin/integrate {label}", "--checks", str(n),
+                        "--what", what, "--checks", str(n),
                         "--failed", ",".join(failed) or ("stopped" if "stop" in v else "")],
                        cwd=wt, check=True)
         say(f"validation recorded: {verdict}, {n} checks, {len(failed)} failed "
             f"(tree {tree[:10]})")
+        return tree
     except Exception as e:  # the record is a convenience, never the verdict
         say(f"validation NOT recorded: {e}")
 
@@ -1840,6 +2238,14 @@ def print_verdict(o, label, br_sha, base_sha, wt, v, code):
              "=" * 76, f"worktree   {wt}"]
     if v["merged"]:
         lines.append(f"merged     integ HEAD {v['merged']}")
+    if v.get("amend"):
+        a = v["amend"]
+        lines.append(f"--amend    of the run of {a['when']} (tree {a['tree'][:10]}, "
+                     f"commit {a['commit'][:10]}); its failed checks re-run: "
+                     f"{', '.join(a['rerun']) or 'none'}")
+        if "delta" in a:
+            lines.append(f"delta      {len(a['delta'])} file(s): "
+                         + (", ".join(a["delta"]) or "(none)"))
     if v["regenerated"]:
         lines.append("regenerated  " + ", ".join(v["regenerated"]))
     if v["pdfs"]:
@@ -1903,7 +2309,15 @@ def print_verdict(o, label, br_sha, base_sha, wt, v, code):
                      "pushed.")
     text = "\n".join(lines)
     say(text)
-    record_validation(o, label, wt, v, code)
+    tree = record_validation(o, label, wt, v, code)
+    if tree:
+        #  kept by tree for a later --amend (the logdir is reset per run)
+        try:
+            vs = verdict_store(wt)
+            vs.mkdir(exist_ok=True)
+            (vs / f"{tree}.txt").write_text(text + "\n")
+        except (OSError, Stop):
+            pass
     if LOGDIR[0] is not None:
         try:
             (LOGDIR[0] / "verdict.txt").write_text(text + "\n")

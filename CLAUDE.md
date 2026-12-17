@@ -48,6 +48,12 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   sweep re-runs the preflight first.  Both sessions.  The main line belongs
   to one session at a time: the other writes nothing to `main` until the
   first writes LANDED in `SESSIONS.md`.
+* **A fix after a sweep is validated on its delta** (Vítor, 2026-12-17):
+  `bin/integrate --amend` re-runs the base run's failed checks, the gates
+  that read the changed files and the cases whose goldens or pins changed;
+  it refuses (full integrate) if the delta touches src/, a case's inputs or
+  a record the engine reads.  After a green preflight the lote is FROZEN;
+  new work goes to the next lote.
 * **One validation lane, on the laptop** (Vítor, 2026-12-16): preflight,
   integration and full sweep of both sessions run on the laptop; the cloud
   session builds, commits and writes `READY <sha>` in `SESSIONS.md`; Main
