@@ -89,7 +89,7 @@ SALTS = {
 FREE = {
     "Na-H2PO4": ["beta0_T", "Cphi_T", "lnK25", "dH"],
     "Na-HPO4": ["lnK25", "dH"],   # P2: dH free, no Pitzer T-term (the P1 form beta1_T + third-law dH drove beta1 negative)
-    "K-H2PO4": ["beta0_T", "lnK25"],
+    "K-H2PO4": ["beta0_T", "beta1_T", "lnK25", "dH"],   # lowT P3: Egan & Luff 1963 heats; dH free (fixed at Scharge 20000 gives chi2/dof 56-126)
     "K-HPO4": ["beta0_T", "lnK25", "dH"],
 }
 SCALE = {"beta0_T": 1e-3, "beta1_T": 1e-2, "Cphi_T": 1e-4, "lnK25": 0.5, "dH": 2e4}
@@ -151,6 +151,37 @@ def read_points(pair):
     return head, pts
 
 
+CAL = 4.184   # J per defined calorie (Egan & Luff 1963, p. 181)
+
+
+def read_heat(pair):
+    """Integral heats of solution at 25 C (constant/experiments/<pair>-heat.dat): rows 'm dH_cal sigma_frac use "src"'."""
+    path = os.path.join(EXP, pair + "-heat.dat")
+    if not os.path.exists(path):
+        return []
+    pts = []
+    for line in open(path).read().split("data", 1)[1].splitlines():
+        mm = re.match(r'\s*([\d.]+)\s+([\d.]+)\s+([\d.eE+-]+)\s+(fit|report|exclude)\s+"(.*)"', line)
+        if mm:
+            pts.append(dict(m=float(mm.group(1)), dH=float(mm.group(2)) * CAL, sig=float(mm.group(3)) * float(mm.group(2)) * CAL,
+                            use=mm.group(4), src=mm.group(5)))
+    return pts
+
+
+def phi_L(pair, p, T, m, nu=2):
+    """Apparent relative molal enthalpy (J/mol): phi_L = -nu R T^2 d(1 - phi + ln gamma_pm)/dT (H_ex = -T^2 d(G_ex/T)/dT, per mol salt)."""
+    def g(TT):
+        lng, phi, _ = single_salt(pair, p, TT, m)
+        return 1 - phi + lng
+    return -nu * R * T * T * (g(T + 1e-2) - g(T - 1e-2)) / 2e-2
+
+
+def heat_residual(pair, p, hp):
+    """Integral heat of solution to the free ions = dH(solid, infinite dilution) + phi_L(m); weighted by the point's own sigma."""
+    mod = p["dH"] + phi_L(pair, p, TR, hp["m"])
+    return (mod - hp["dH"]) / hp["sig"], mod - hp["dH"]
+
+
 def residual_terms(pair, p, pt):
     """[(kind, weighted residual)] of one point: ice -> ln a_w - ln K_ice, solid -> ln IAP - ln K."""
     sT, sm = SIGMA[pt["method"]]
@@ -180,18 +211,21 @@ def full_p(pair, theta, names, head):
     return p
 
 
-def resid_vec(pair, theta, names, head, pts):
+def resid_vec(pair, theta, names, head, pts, heat=()):
     p = full_p(pair, theta, names, head)
-    return np.array([t[1] for pt in pts if pt["use"] == "fit" for t in residual_terms(pair, p, pt)])
+    r = [t[1] for pt in pts if pt["use"] == "fit" for t in residual_terms(pair, p, pt)]
+    r += [heat_residual(pair, p, hp)[0] for hp in heat if hp["use"] == "fit"]
+    return np.array(r)
 
 
-def fit(pair):
+def fit(pair, names=None, use_heat=True):
     head, pts = read_points(pair)
-    names = FREE[pair]
+    heat = read_heat(pair) if use_heat else []
+    names = list(names or FREE[pair])
     sc = np.array([SCALE[n] for n in names])
     theta = np.array([0.0 if n != "lnK25" else 0.0 for n in names])
     if "dH" in names:
-        theta[names.index("dH")] = head.get("dHthirdLaw", 2e4)
+        theta[names.index("dH")] = head.get("dHthirdLaw", head.get("dHfixed", 2e4))
     # start lnK25 at the 25 C point of the data (closest point to 298 K)
     fitp = [pt for pt in pts if pt["use"] == "fit" and pt["phase"] != "ice"]
     near = min(fitp, key=lambda q: abs(q["T"] - TR))
@@ -199,13 +233,13 @@ def fit(pair):
     theta[names.index("lnK25")] = ln_iap(pair, p0, near["T"], near["m"])
     lam = 1e-3
     def jac(th):
-        r0 = resid_vec(pair, th, names, head, pts)
+        r0 = resid_vec(pair, th, names, head, pts, heat)
         J = np.zeros((len(r0), len(th)))
         for j in range(len(th)):
             h = sc[j] * 1e-6
             tp = th.copy(); tp[j] += h
             tm = th.copy(); tm[j] -= h
-            J[:, j] = (resid_vec(pair, tp, names, head, pts) - resid_vec(pair, tm, names, head, pts)) / (2 * h)
+            J[:, j] = (resid_vec(pair, tp, names, head, pts, heat) - resid_vec(pair, tm, names, head, pts, heat)) / (2 * h)
         return r0, J
     for _ in range(200):
         r, J = jac(theta)
@@ -213,7 +247,7 @@ def fit(pair):
         g = J.T @ r
         step = np.linalg.solve(A + lam * np.diag(np.diag(A)), -g)
         trial = theta + step
-        rt = resid_vec(pair, trial, names, head, pts)
+        rt = resid_vec(pair, trial, names, head, pts, heat)
         if rt @ rt < r @ r:
             theta, lam = trial, lam / 10
             if np.max(np.abs(step / sc)) < 1e-12:
@@ -231,7 +265,7 @@ def fit(pair):
     Js = J * sc
     cond = np.linalg.cond(Js)
     return dict(pair=pair, names=names, theta=theta, cov=cov_s, chi2=chi2, n=n, k=k, red=red,
-                cond=cond, head=head, pts=pts, p=full_p(pair, theta, names, head))
+                cond=cond, head=head, pts=pts, heat=heat, p=full_p(pair, theta, names, head))
 
 
 def lng_sd(res, T, m):
@@ -582,6 +616,29 @@ def holdout_lines(P, label):
     return L
 
 
+def kh2po4_fisher():
+    """P0 Fisher test of the K-H2PO4 first-order terms with the Egan & Luff heats in the objective (dH free)."""
+    import itertools
+    L = ["", "== K-H2PO4 T-term selection (Egan & Luff 1963 heats in; P0 rule: cond(scaled J) < 1e3 and every sd < half its scale; F = dchi2 / (chi2/dof of the larger form) > 4.2)"]
+    T = ["beta0_T", "beta1_T", "Cphi_T"]
+    prev = {}
+    for k in range(0, 4):
+        for sub in itertools.combinations(T, k):
+            names = list(sub) + ["lnK25", "dH"]
+            r = fit("K-H2PO4", names)
+            prev[sub] = r
+            sd = np.sqrt(np.diag(r["cov"]))
+            ok = r["cond"] < 1e3 and all(sd[j] < 0.5 * SCALE[n] for j, n in enumerate(names) if n in T)
+            L.append("   %-28s chi2 %10.5g  chi2/dof %9.4g  cond %8.4g  %s  %s" % (
+                "+".join(sub) or "(none)", r["chi2"], r["red"], r["cond"], "P0-ok" if ok else "P0-fail",
+                " ".join("%s %.4g(sd %.2g)" % (n, t, s_) for n, t, s_ in zip(names, r["theta"], sd) if n in T)))
+    big, small = prev[tuple(T)], prev[("beta0_T", "beta1_T")]
+    L.append("   F(Cphi_T on top of beta0_T+beta1_T) = %.3g  (%s); every one-term form has chi2/dof >= 50: not adequate"
+             % ((small["chi2"] - big["chi2"]) / big["red"], "admitted" if (small["chi2"] - big["chi2"]) / big["red"] > F_CRIT else "not admitted"))
+    L.append("   the P1 form for reference: beta0_T alone on the solubility, dH fixed 20000: beta0_T 0.00134560657, chi2/dof 7.432 (no heats)")
+    return L
+
+
 def report(results, P):
     L = []
     L.append("# fit_phosphate_lowT report (lowT P1).  A_phi and ln K(ice): Toner2017 set; 25 C: Scharge 2013 Table 2.")
@@ -601,6 +658,13 @@ def report(results, P):
                         (res["p"]["dH"] - res["head"]["dHthirdLaw"]) / math.sqrt(res["cov"][j, j])))
         sdm = res["cov"] / np.sqrt(np.outer(np.diag(res["cov"]), np.diag(res["cov"])))
         L.append("   correlation " + " ".join("%.3f" % sdm[i, j] for i in range(res["k"]) for j in range(i + 1, res["k"])))
+        if res.get("heat"):
+            L.append("   heats of solution at 25 C (Egan & Luff 1963 Table I), m, model - measured J/mol, residual/sigma, sigma J/mol, phi_L J/mol:")
+            for hp in res["heat"]:
+                z, d = heat_residual(pair, res["p"], hp)
+                L.append("     %7.4f %+8.2f %+6.2f %6.2f %8.2f %-6s" % (hp["m"], d, z, hp["sig"], phi_L(pair, res["p"], TR, hp["m"]), hp["use"]))
+            L.append("   dH(m=0) of the fit %s J/mol = %.1f cal/mol; Egan & Luff eq 1 intercept 4704.81 cal/mol = %.1f J/mol"
+                     % (fmt(res["p"]["dH"]), res["p"]["dH"] / CAL, 4704.81 * CAL))
         Te, me = eutectic(pair, res["p"])
         L.append("   model eutectic %.2f C  %.4f mol/kg" % (Te - 273.15, me))
         L.append("   points (T_C, m, phase, use, residual/sigma per kind, residual in K):")
@@ -610,6 +674,7 @@ def report(results, P):
             terms = residual_terms(pair, res["p"], pt)
             L.append("     %7.2f %7.4f %-3s %-6s %s" % (pt["T"] - 273.15, pt["m"], pt["phase"], pt["use"],
                      "  ".join("%s %+.2f (%+.3f K)" % (t[0], t[1], -t[2] / t[4]) for t in terms)))
+    L += kh2po4_fisher()
     L.append("")
     L.append("== sd(ln gamma_pm) at the targets")
     targets = {"Na-H2PO4": (263.25, 4.0), "Na-HPO4": (263.15, 1.0), "K-H2PO4": (258.15, 1.3), "K-HPO4": (256.45, 2.7)}
@@ -631,7 +696,7 @@ RECORD_TERMS = {"beta0_T": "beta0", "beta1_T": "beta1", "Cphi_T": "Cphi"}
 SOURCES = {
     "Na-H2PO4": "Shpunt 1940a (Zh. Prikl. Khim. 13, 9-18) ice line and eutectic; Imadsu 1911-12 and Apfel 1911 NaH2PO4.2H2O solubility (IUPAC SDS-31 pp. 43-44, 56-57)",
     "Na-HPO4": "Menzel & Gabler 1928 and Hammick et al. 1920 cryohydric points and solubility; Shiomi 1908 solubility (IUPAC SDS-31 pp. 103-106); dH of Na2HPO4.12H2O fitted (apparent), the third-law 100.2 kJ/mol of Scharge 2013 Table 3-4 compared, not imposed",
-    "K-H2PO4": "Menzel & Gabler 1929, Krasil'shtschikov 1933, Kazantsev 1938, Bergman & Bochkarev 1938 KH2PO4 solubility 0-25 C (IUPAC SDS-31 pp. 214-217); dH of KH2PO4(cr) from Scharge 2013 Table 3-4",
+    "K-H2PO4": "Egan & Luff 1963 (J. Chem. Eng. Data 8, 181-182, Table I p. 181) integral heats of solution of KH2PO4(c) at 25 C, and Menzel & Gabler 1929, Krasil'shtschikov 1933, Kazantsev 1938, Bergman & Bochkarev 1938 KH2PO4 solubility 0-25 C (IUPAC SDS-31 pp. 214-217); dH of KH2PO4(cr) fitted, Scharge 2013 Table 3-4 third-law compared",
     "K-HPO4": "Ravich 1938 (Izv. AN SSSR Ser. Khim. 141-6) ice line, eutectic and K2HPO4.6H2O solubility (IUPAC SDS-31 p. 280)",
 }
 VALID = {"Na-H2PO4": (263.25, 298.15, 8.0, "-9.9 to 25 C; molality to 8 mol/kg (sub-zero to 4.0 mol/kg)"),
@@ -641,9 +706,13 @@ VALID = {"Na-H2PO4": (263.25, 298.15, 8.0, "-9.9 to 25 C; molality to 8 mol/kg (
 ANNOUNCE = {
     "Na-H2PO4": "every sub-zero point is from ONE laboratory (Shpunt 1940); dCp of NaH2PO4.2H2O dissolution not determined (taken 0); NaH2PO4.4H2O not carried; beta1 held at 25 C",
     "Na-HPO4": "below 0 C measured ONLY to 0.11 mol/kg: at the freeze-concentrate strength (I 4-8) the pair is an EXTRAPOLATION; lowT P2 carries NO Pitzer T-term (beta0, beta1, Cphi at 25 C, beta1 stays 1.21 > 0) and an APPARENT dH of the dodecahydrate, 8.7 kJ/mol below the third-law 100.2 kJ/mol: the P1 form (dH 100.2 fixed, beta1_T +0.038 /K) drove beta1 negative below -5 C, and with dH free a beta1 T-term is not significant on this fit set (F 4.2 < 4.67); the two forms differ by 0.31 in ln gamma_pm at -10 C, 1 mol/kg: that is the band below 0 C above 0.11 mol/kg; chi2/dof 37 is inter-laboratory scatter (Hammick 1920 above 20 C lies 12-16 % below Menzel & Gabler and Shiomi)",
-    "K-H2PO4": "the slope is carried by the 0-25 C solubility and Scharge's dH; the visual polythermal ice points (0.7-2.5 K depressions read to 0.1-0.2 K) are reported, not fitted; Egan & Luff 1963 not in hand; beta1, Cphi held at 25 C",
+    "K-H2PO4": "lowT P3: beta0_T and beta1_T are determined by Egan & Luff 1963 heats of solution at 25 C (18 points, 0.05 % each) beside the 0-25 C solubility; Cphi_T is not determined (F 0.9, cond 4e3) and Cphi is held at 25 C; dH of KH2PO4(cr) is FITTED (19 424 J/mol, calorimetric intercept 19 686) and sits 0.6 kJ/mol below Scharge's third-law 20 000 (fixing it gives chi2/dof 56-126); dCp of dissolution taken 0 (the 266 J/mol between the van't Hoff dH and the calorimetric one is about dCp -21 J/K/mol); the visual polythermal ice points are reported, not fitted, and lie above the calorimetric model",
     "K-HPO4": "ONE source (Ravich 1938) for every point below 25 C; no independent enthalpy of K2HPO4.6H2O; dCp not determined (taken 0); beta1, Cphi held at 25 C",
 }
+
+
+HEATEV = """
+        { role fit; dataset "data/curation/lowT-phosphate/constant/experiments/K-H2PO4-heat.dat"; provenance measured; }"""
 
 
 def write_record(res):
@@ -710,7 +779,7 @@ solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK
 provenance
 {{
     origin        fitted;   // regressed in Choupo; interim until reviewed
-    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice) and ln IAP - ln K(solid); sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
+    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice), ln IAP - ln K(solid) and (K-H2PO4) the integral heat of solution at 25 C; sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
     fittedInCase  "data/curation/lowT-phosphate";
     reviewStatus  interim;
     heldAt25C     ( {" ".join(held)} );
@@ -724,7 +793,7 @@ provenance
     }}
     evidence
     (
-        {{ role fit; dataset "data/curation/lowT-phosphate/constant/experiments/{pair}.dat"; provenance measured; }}
+        {{ role fit; dataset "data/curation/lowT-phosphate/constant/experiments/{pair}.dat"; provenance measured; }}{HEATEV if pair == "K-H2PO4" else ""}
         {{ role holdout; dataset "data/curation/lowT-phosphate/constant/experiments/holdout-vandenBerg1959.dat"; provenance measured; }}
     );
     validity
@@ -765,9 +834,9 @@ def write_mixing(mres):
   Scharge 2014 (J. Chem. Thermodyn.) 25 C value, which its authors rate valid only to 1.1-1.6 mol/kg.
   Fit: theta, psi(K), psi(Na) jointly; {mres['n']} ternary points; chi2/dof {mres['red']:.4g} (old data, inter-laboratory
   scatter); sd scaled by it.  Rows used: 1.05 <= M/P <= 1.98, I <= 15 mol/kg.  K-Na mixing terms not refitted.
-  Held out and never fitted: van den Berg & Rose 1959a Table I (mixed eutectics K and N moved from -7.2 / -4.4 K
-  to +1.0 / +1.5 K); the Na acid side (vdB E, M) moves the other way (Na2HPO4.12H2O log SI +0.66 / +0.83, pH at
-  25 C 4.1 / 4.25 against 3.6): the D'Ans & Schreiner 1911 Na ternary and van den Berg disagree there.
+  Held out and never fitted: van den Berg & Rose 1959a Table I (mixed eutectics K and N moved from -9.5 / -5.9 K
+  to +1.7 / +2.1 K); the Na acid side (vdB E, M) moves the other way (Na2HPO4.12H2O log SI up to +0.57, pH at
+  25 C 4.2 against 3.6): the D'Ans & Schreiner 1911 Na ternary and van den Berg disagree there.
 \\*-----------------------------------------------------------------------------*/
 recordType electrolyteMixingParameter;
 schemaVersion 1;
@@ -792,7 +861,7 @@ provenance
     {{
         temperature {{ min 273.15 K; max 298.15 K; }}
         molality    {{ min 0; max 15; }}   // ionic strength, mol/kg
-        note        "fitted at 0 C (K only) and 25 C; below 0 C an extrapolation: the K2HPO4 + KH2PO4 eutectics of the holdout sit 1.0-1.9 K warm across admissible forms, band +-2 K; the Na-rich acid side carries +-0.5 in log SI of Na2HPO4.12H2O and in pH";
+        note        "fitted at 0 C (K only) and 25 C; below 0 C an extrapolation: the K2HPO4 + KH2PO4 eutectics of the holdout sit 1.7-2.1 K warm across admissible forms, band +-2 K; the Na-rich acid side carries +-0.5 in log SI of Na2HPO4.12H2O and in pH";
     }}
     review {{ by none; }}
 }}
