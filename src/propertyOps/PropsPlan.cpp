@@ -70,7 +70,7 @@ const std::map<std::string, OpSlots>& table()
                                 "propertyScan2D", "propertyScanBinary",
                                 "propertyScanTernary", "psychrometricChart",
                                 "purePhaseDiagram", "referenceEoS", "scalingScan",
-                                "solubilityParameter", "speciate",
+                                "solubilityParameter", "solventScreen", "speciate",
                                 "steamTables" })
             m[ty] = { {}, outFile };
         //  ops that name no file by a key

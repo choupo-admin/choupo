@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*136 of 136 registered operations carry a schema and are documented below.*
+*137 of 137 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1585,6 +1585,23 @@ The Hildebrand solubility parameter, delta = sqrt((dHvap(T) - R T) / V_m), for e
 |---|:-:|---|---|---|
 | `T` |   | number | K | Where to evaluate delta; defaults to 298.15 K, and the default is ANNOUNCED. The temperature is part of the answer rather than a detail: … |
 | `output` |   | object | — | Optional. Writes one row per priced substance: delta (MPa^0.5), the latent heat and molar volume it was derived from, and the published v… |
+
+## `solventScreen`  (Which solvent for any solute: the catalogue ranked by Hansen RED)
+
+For ONE solute, ranks every candidate solvent of the catalogue by the Hansen relative energy difference RED = Ra/R0, Ra^2 = 4(dD - dD,t)^2 + (dP - dP,t)^2 + (dH - dH,t)^2, and scans every pair (`blends 2`) and every triple (`blends 3`) of the pool over a volume-fraction grid for the blends nearest the solute, the blend's triple being the volume-fraction average of its solvents' (stated on every run as an approximation: no excess volume, each solvent keeps its own split). The default pool is every catalogue record carrying a MEASURED `hansen {}` block; `estimated yes` adds the group-contribution estimates of data/groupEstimative/hansenEstimates.csv, each flagged `estimated` in the run, the CSV and the result block; `solvents ( ... )` replaces the pool by a list. The radius R0 is declared in the op or read from the target record's `hansen.R0`; with neither the op refuses (a cut-off nobody measured is not invented). Whether a blend is ONE liquid is answered by Michelsen's tangent-plane test where every solvent of the blend is a component of the case's package under a non-ideal liquid model (a twoPhase blend is refused and skipped); elsewhere the word is `notChecked` and the run names the debt. Parameters are held at each record's Tref (no correction exists); T decides the phase check alone. Ra is an affinity, never a saturation concentration. Output: one CSV (kind pure|blend2|blend3, rank, solvents, volume fractions, source measured|estimated, dD/dP/dH, Ra, RED, one_liquid), diagnostics (pool counts, R0, best RED per kind, RED of the top solvents) and the top-level result block `solventScreens`. Refuses by name: no target, a target with no hansen block and no estimate row, no R0, an unknown blend count, a step that does not divide 1, a listed solvent with no triple, an empty pool.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `target` | ✓ | string | — | The solute: a record (case-local or catalogue) carrying `hansen { dD; dP; dH; Tref; [R0]; }`, or a catalogue substance of the estimates t… |
+| `R0` |   | number | Pa^0.5 | Pa^0.5 (7159.2 = 7.159 MPa^0.5). Defaults to the target record's hansen.R0; one of the two is required. |
+| `estimated` |   | string | — | yes adds the group-contribution (Stefanis-Panayiotou first-order) estimates, each flagged. Default no. |
+| `solvents` |   | array[string] | — | Replaces the default pool (every record with a measured triple) by a declared list. |
+| `blends` |   | integer | — | 2 scans pairs; 3 scans pairs and triples. Default 0 (pure ranking only). |
+| `step` |   | number | - | Must divide 1 (0.1 default, 0.02 to 0.333). |
+| `top` |   | integer | — | Default 10; the CSV keeps the whole pure ranking and the best 50 blends of each size. |
+| `T` | ✓ | number | K | Required. Stated beside every Tref; decides the phase check only. |
+| `P` |   | number | Pa | Defaults to 1 atm. |
+| `output` | ✓ | object | — | Required. |
 
 ## `speciate`  (speciate operation)
 

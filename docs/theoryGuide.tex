@@ -10539,6 +10539,24 @@ EduTool \emph{Choosing a solvent, or a solvent mixture} draws them; the
 \code{hansenMixture} operation computes them (its grammar is in the
 Properties Guide's operations reference).
 
+\paragraph{Every solvent of the catalogue, and blends of two and three.}
+\label{sec:hansen-screen}
+The \code{solventScreen} operation asks the question for \emph{any} solute
+rather than for a declared list: it ranks every catalogue record that carries
+a measured triple by Eq.~\eqref{eq:hansen-ra}, $\mathrm{RED}=R_a/R_0$ with
+$R_0$ declared in the operation or read from the solute's record (with
+neither it refuses: no cut-off is invented), and then scans every pair and
+every triple of that pool over a volume-fraction grid, keeping for each set
+of solvents the point of lowest RED under the volume-fraction rule
+Eq.~\eqref{eq:hansen-mix}.  Estimated triples (group contribution, first
+order \cite{Stefanis2008}) join only on request and every row they touch is
+flagged.  Whether a blend is one liquid is answered by the tangent-plane test
+above only where every solvent of the blend is a component of the case's
+package; elsewhere the word is \emph{notChecked} and the run names that debt.
+A triple with a target inside its triangle reaches RED $\approx 0$ on a
+fine grid for many sets, so the blend ranking is a shortlist for the bench,
+not a recommendation; $R_a$ remains an affinity and never a solubility.
+
 \subsection{How Choupo evaluates it}
 
 \declaredanchor{ch:solubility-parameter}
@@ -50895,6 +50913,8 @@ fractional-parameter ternary plot of Eq.~\eqref{eq:teas}.  Cited for the
 CONSTRUCTION only: no Hansen parameter value is taken from this paper.  (The
 catalogue holds none; the few the tree carries are case-local and come from
 \cite{Hansen1967}, with the citation on each value.)
+
+\bibitem{Stefanis2008} Stefanis, E. and Panayiotou, C., Prediction of Hansen solubility parameters with a new group-contribution method, \emph{Int. J. Thermophys.} \textbf{29} (2008) 568--585.
 
 \bibitem{Hansen1967} Hansen, C. M., \emph{The Three Dimensional Solubility
 Parameter and Solvent Diffusion Coefficient: Their Importance in Surface

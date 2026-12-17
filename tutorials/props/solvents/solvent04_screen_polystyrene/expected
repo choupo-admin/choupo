@@ -1,0 +1,21 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    screen                 R0_MPa05         7.1592             1e-4
+diag    screen                 RED_1Chlorobutane 0.476388430176     1e-4
+diag    screen                 RED_Dichloroethane 0.361374765659     1e-4
+diag    screen                 RED_anisole      0.472065133077     1e-4
+diag    screen                 RED_best_blend2  0.0283203213191    1e-4
+diag    screen                 RED_best_blend3  0.0063879089695    1e-4
+diag    screen                 RED_best_pure    0.337375286687     1e-4
+diag    screen                 RED_chloroform   0.486549912632     1e-4
+diag    screen                 RED_cyclohexanone 0.346414309716     1e-4
+diag    screen                 RED_dichloromethane 0.337375286687     1e-4
+diag    screen                 RED_diethylSulfide 0.552551157829     1e-4
+diag    screen                 RED_monochlorobenzene 0.546566331002     1e-4
+diag    screen                 RED_oDichlorobenzene 0.444463938538     1e-4
+diag    screen                 RED_trichloroethylene 0.472898279015     1e-4
+diag    screen                 n_estimated      0                  1e-4
+diag    screen                 n_inside_pure    29                 1e-4
+diag    screen                 n_measured       69                 1e-4
+diag    screen                 n_pool           69                 1e-4

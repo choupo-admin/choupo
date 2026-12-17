@@ -310,6 +310,23 @@ output.file* s
 ```
 
 
+### solventScreen
+For ONE solute, ranks every candidate solvent of the catalogue by the Hansen relative energy difference RED =... [`src/propertyOps/SolventScreen.H`]
+```
+target* s
+R0 n [Pa^0.5] >0
+estimated s {yes|no}
+solvents a<s>
+blends i {0|2|3}
+step n >0
+top i >=1
+T* n [K] >0
+P n [Pa] >0
+output* o
+output.file* s
+```
+
+
 ### speciate
 Aqueous speciation: distributes the declared analytical totals over the curated equilibrium network and... [`src/propertyOps/Speciate.H`]
 ```

@@ -324,6 +324,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   reactiveFilm:       { pdf: "theoryGuide.pdf", dest: "sec:linear-reactive-film" }, // linear reactive liquid film
   reactionCurve:      { pdf: "theoryGuide.pdf", dest: "sec:reactioncurve" },  // open-loop identification
   hansenMixture:      { pdf: "theoryGuide.pdf", dest: "ch:hansen-mixture" },
+  solventScreen:      { pdf: "theoryGuide.pdf", dest: "sec:hansen-screen" },
   solubilityParameter: { pdf: "theoryGuide.pdf", dest: "ch:solubility-parameter" },
   enthalpyConcentration: { pdf: "theoryGuide.pdf", dest: "ch:ponchon" },
   rateLawBench:       { pdf: "theoryGuide.pdf", dest: "eq:ratelaw" },
