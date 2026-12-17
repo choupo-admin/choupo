@@ -86,9 +86,9 @@ struct SteadyInput
     std::string             description;
     std::string             runId;
     std::string             driver = "direct";
-    std::string             failure;        // the engine's last ERROR line
+    std::string             failure = "";   // the engine's last ERROR line
     bool                    verdictsOnly = false;   // sweep / fit
-    std::string             verdictsOnlyReason;
+    std::string             verdictsOnlyReason = "";
     //  when true a case pointer that names nothing published is refused (a
     //  converged direct pass); otherwise it is kept as NOT_PUBLISHED
     bool                    refuseUnpublished = true;
