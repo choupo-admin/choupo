@@ -69,6 +69,7 @@ import os
 import re
 import shutil
 import case_records  # noqa: E402
+import gatekit  # noqa: E402
 import subprocess
 import sys
 import tempfile
@@ -362,7 +363,7 @@ def finish(tmp):
 
 
 def norm(out, case):
-    return out.replace(str(case), "<case>")
+    return gatekit.without_telemetry(out).replace(str(case), "<case>")
 
 
 def refuse(tmp, label, edits, must, tiers_edit=True):
