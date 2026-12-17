@@ -676,7 +676,7 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
     const std::function<sVector(const sVector&)> FsmoothCount = [&](const sVector& w)
         { fdCalls.fetch_add(1, std::memory_order_relaxed); return opts.fdResidual(w); };
     auto countedFD = [&]() {
-        const long before = fdCalls.load();
+        const long before = fdCalls.load(); if (opts.onJacobianBegin) opts.onJacobianBegin(x);   // C568 (one line: lessons cite this file by line)
         std::vector<sVector> Jd;
         if (opts.fdResidual)
         {
@@ -686,7 +686,7 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
         }
         else
             Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);
-        jacEvals += fdCalls.load() - before;
+        jacEvals += fdCalls.load() - before; if (opts.onJacobianEnd) opts.onJacobianEnd();
         return Jd;
     };
 

@@ -149,3 +149,56 @@ export function groupAnnouncements(log: string): AnnouncementGroup[] {
   }
   return [...by.values()].sort((a, b) => b.count - a.count || a.lines[0]! - b.lines[0]!);
 }
+
+/*  THE SEQUENCE LINES (C568).  `Flowsheet.cpp`'s runUnit -- the ONE home --
+ *  prints, for EVERY unit it runs (a recycle's quiet sweeps included):
+ *      <<<Choupo:unit-start name=N type=T phase=P pass=K>>>
+ *      <<<Choupo:unit-end name=N type=T phase=P pass=K ms=D ok=1>>>
+ *  and, once per outer iteration of a Wegstein / direct-substitution recycle,
+ *      <<<Choupo:tear-iter iter=K residual=R tears=M after=S>>>
+ *    and, once per Newton finite-difference sweep (instead of a pair per unit),
+ *      <<<Choupo:probe var=J units=N ms=T after=S>>>
+ *  phase: single | iterate | probe | final.  The reader below is the only
+ *  parser of them; what it returns is what the engine did, in the order it
+ *  did it. */
+export type SequencePhase = "single" | "iterate" | "probe" | "final";
+
+export type SequenceLine =
+  | { kind: "start"; name: string; type: string; phase: SequencePhase; pass: number }
+  | { kind: "end"; name: string; type: string; phase: SequencePhase; pass: number; ms: number; ok: boolean }
+  | { kind: "tear"; iter: number; residual: number; tears: number; after: number }
+  /** one Newton finite-difference sweep (the engine counts its units, not lists them) */
+  | { kind: "probe"; variable: number; units: number; ms: number; after: number };
+
+const SEQ = /^<<<Choupo:(unit-start|unit-end|tear-iter|probe)\s+(.*?)>>>\s*$/;
+
+export function parseSequenceLine(line: string): SequenceLine | null {
+  const m = SEQ.exec(line);
+  if (!m) return null;
+  const kv: Record<string, string> = {};
+  for (const t of m[2]!.split(/\s+/)) {
+    const i = t.indexOf("=");
+    if (i > 0) kv[t.slice(0, i)] = t.slice(i + 1);
+  }
+  if (m[1] === "probe") {
+    const variable = parseInt(kv["var"] ?? "", 10), units = parseInt(kv["units"] ?? "", 10);
+    const ms = parseFloat(kv["ms"] ?? ""), after = parseInt(kv["after"] ?? "", 10);
+    if (![variable, units, ms, after].every(Number.isFinite)) return null;
+    return { kind: "probe", variable, units, ms, after };
+  }
+  if (m[1] === "tear-iter") {
+    const iter = parseInt(kv["iter"] ?? "", 10);
+    const after = parseInt(kv["after"] ?? "", 10);
+    const residual = parseFloat(kv["residual"] ?? "");
+    if (!Number.isFinite(iter) || !Number.isFinite(after) || !Number.isFinite(residual)) return null;
+    return { kind: "tear", iter, residual, tears: parseInt(kv["tears"] ?? "0", 10) || 0, after };
+  }
+  const pass = parseInt(kv["pass"] ?? "", 10);
+  if (!Number.isFinite(pass)) return null;
+  const name = kv["name"], type = kv["type"], phase = kv["phase"] as SequencePhase | undefined;
+  if (!name || !type || !phase) return null;
+  if (m[1] === "unit-start") return { kind: "start", name, type, phase, pass };
+  const ms = parseFloat(kv["ms"] ?? "");
+  if (!Number.isFinite(ms)) return null;
+  return { kind: "end", name, type, phase, pass, ms, ok: kv["ok"] !== "0" };
+}

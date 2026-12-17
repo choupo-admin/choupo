@@ -37,7 +37,10 @@
 import { parse, toJson } from "../dict/index.js";
 import type { JsonDict } from "../dict/index.js";
 import { compositeMembers, memberFolder } from "./toGraph.js";
-import { endsUnitPhase, parseUnitBanner } from "./unitBanner.js";
+import {
+  endsUnitPhase, parseSequenceLine, parseUnitBanner,
+  type SequencePhase,
+} from "./unitBanner.js";
 
 // ---------------------------------------------------------------- reducer
 
@@ -53,10 +56,66 @@ export interface RunProgress {
   visit: number;
   /** a partial line still waiting for its newline */
   carry: string;
+  /** C568: THE SEQUENCE the engine did, every unit run it printed (fast ones
+   *  included), in order; `ms` is the ENGINE's own clock, never ours.  Also
+   *  the recycle's tear iterations with their residuals.  Kept so the run can
+   *  be replayed slower with a cursor (`replayAt`). */
+  sequence: SequenceEvent[];
+  tearIters: TearIteration[];
+  /** the Newton's finite-difference sweeps, one line each (the engine counts
+   *  their units rather than printing a pair per unit) */
+  probes: ProbeSweep[];
+}
+export interface ProbeSweep { variable: number; units: number; ms: number; after: number }
+
+export interface SequenceEvent {
+  name: string; type: string; phase: SequencePhase; pass: number;
+  /** the engine's duration for this run of the unit; null while still running */
+  ms: number | null;
+  ok: boolean;
+}
+export interface TearIteration { iter: number; residual: number; tears: number; after: number }
+
+/** A unit lights when its run outlasts one frame (33 ms at 30 fps). */
+export const FRAME_MS = 33;
+/** Cap on the recorded sequence (a Newton probe sweep prints one pair per
+ *  unit per probe); the oldest events go first. */
+export const SEQUENCE_CAP = 20000;
+
+/** What a finished run keeps for the replay: the engine's recorded sequence,
+ *  or null when it printed none (a run of a single unit with no sequence). */
+export interface RunReplayData {
+  sequence: SequenceEvent[]; tearIters: TearIteration[]; probes: ProbeSweep[];
+}
+export function replayDataOf(p: RunProgress): RunReplayData | null {
+  return p.sequence.length > 0
+    ? { sequence: p.sequence, tearIters: p.tearIters, probes: p.probes } : null;
+}
+
+/** The ENGINE's verdict on one event: lit if it lasted more than a frame. */
+export function wasLit(e: SequenceEvent): boolean {
+  return e.ms !== null && e.ms > FRAME_MS;
+}
+
+/** The sequence up to and including event `cursor`, for a slow replay: the
+ *  unit at the cursor, the recycle pass and the latest tear residual so far.
+ *  Pure; it invents nothing -- it indexes what the engine printed. */
+export function replayAt(p: Pick<RunProgress, "sequence" | "tearIters"> & { probes?: ProbeSweep[] }, cursor: number): {
+  event: SequenceEvent | null; tear: TearIteration | null; probes: number;
+} {
+  const i = Math.min(Math.max(cursor, 0), p.sequence.length - 1);
+  const event = p.sequence[i] ?? null;
+  if (!event) return { event: null, tear: null, probes: 0 };
+  let tear: TearIteration | null = null;
+  for (const t of p.tearIters) if (t.after <= event.pass) tear = t;
+  let probes = 0;
+  for (const q of p.probes ?? []) if (q.after <= event.pass) probes++;
+  return { event, tear, probes };
 }
 
 export const IDLE_RUN_PROGRESS: RunProgress = Object.freeze({
   unit: null, type: null, since: null, visit: 0, carry: "",
+  sequence: [], tearIters: [], probes: [],
 }) as RunProgress;
 
 /** Feed one log chunk (any number of lines, possibly a partial one) that
@@ -68,11 +127,42 @@ export function progressOnChunk(p: RunProgress, chunk: string, now: number): Run
   const parts = text.split("\n");
   const carry = parts.pop() ?? "";
   let next = p;
+  let owned = false;   // the sequence array is copied once per CHUNK, not per line
+  const own = () => {
+    if (!owned) { next = { ...next, sequence: next.sequence.slice() }; owned = true; }
+    return next.sequence;
+  };
   for (const line of parts) {
+    const q = parseSequenceLine(line);
+    if (q) {
+      if (q.kind === "start") {
+        const seq = own();
+        if (seq.length >= SEQUENCE_CAP) seq.splice(0, seq.length - SEQUENCE_CAP + 1);
+        seq.push({ name: q.name, type: q.type, phase: q.phase, pass: q.pass, ms: null, ok: true });
+        next = { ...next, unit: q.name, type: q.type, since: now,
+                 visit: next.visit + 1 };
+      } else if (q.kind === "end") {
+        const seq = own();
+        for (let k = seq.length - 1; k >= 0; k--) {
+          const e = seq[k]!;
+          if (e.ms === null && e.name === q.name && e.pass === q.pass && e.phase === q.phase) {
+            seq[k] = { ...e, ms: q.ms, ok: q.ok };
+            break;
+          }
+        }
+        if (next.unit === q.name) next = { ...next, unit: null, type: null, since: null };
+      } else if (q.kind === "probe") {
+        next = { ...next, probes: [...next.probes, { variable: q.variable, units: q.units, ms: q.ms, after: q.after }] };
+      } else {
+        next = { ...next, tearIters: [...next.tearIters, { iter: q.iter, residual: q.residual, tears: q.tears, after: q.after }] };
+      }
+      continue;
+    }
     const b = parseUnitBanner(line);
     if (b) {
       next = { unit: b.qualifiedName, type: b.type, since: now,
-               visit: next.visit + 1, carry: next.carry };
+               visit: next.visit + 1, carry: next.carry,
+               sequence: next.sequence, tearIters: next.tearIters, probes: next.probes };
     } else if (next.unit !== null && endsUnitPhase(line)) {
       next = { ...next, unit: null, type: null, since: null };
     }
@@ -212,5 +302,6 @@ export function solvingHaloView(
 ): SolvingHaloView | null {
   if (seconds === null || unit === null || target === null) return null;
   const what = target.inSector ? `solving ${unit}` : "solving";
-  return { motion: reduceMotion ? "static" : "pulse", label: `${what} · ${seconds} s` };
+  return { motion: reduceMotion ? "static" : "pulse",
+           label: seconds < 1 ? what : `${what} · ${seconds} s` };
 }
