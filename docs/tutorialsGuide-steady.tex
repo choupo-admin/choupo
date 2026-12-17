@@ -4065,7 +4065,7 @@ What the design does NOT guarantee: D comes from entrainment flooding alone. At 
 \begin{tutnarrative}
 The column06\_fullMESH benzene/toluene column with a PRESSURE PER STAGE: `pressureProfile \{ model linear; trayDrop 0.5 kPa; \}` beside `P 1.01325 bar;` (the pressure of stage 1). Stage 1 is the top tray (total condenser), every tray below adds 0.5 kPa, so the reboiler (stage 15) is at 1.01325 bar + 14 x 0.5 kPa = 1.08325 bar. The drop per tray is an INPUT of this tutorial (a round number of the order of a sieve tray's), not a measurement. Each stage prices its K values, its enthalpies and its stability test at its own pressure; the distillate leaves at stage 1's pressure (no condenser drop).
 
-Compare column06 (same column, uniform 1.01325 bar), run values: T\_bottom 385.06 K against 382.72 K (+2.34 K: the liquid boils at a higher pressure); reboiler duty 1330.36 kW against 1325.09 kW (+5.27 kW), condenser duty -1308.08 kW against -1307.91 kW. `trayDrop 0 kPa` reproduces column06 to the last digit. Theory Guide: sec:column-pressure-profile.
+Compare column06 (same column, uniform 1.01325 bar), whose numbers are in its own golden: this run's T\_bottom is 385.06 K, hotter than column06's (the liquid boils at a higher pressure), and its reboiler duty 1330.36 kW is larger. `trayDrop 0 kPa` reproduces column06 to the last digit. Theory Guide: sec:column-pressure-profile.
 
 \end{tutnarrative}
 \tutreadme{Stage 1 is the top tray (total condenser) at P; every tray below adds one trayDrop; the reboiler (stage 15) lies at P + 14 $\ast$ trayDrop = 1.08325 bar. The alternative is bottom <P\_N>; (the reboiler's pressure; the drop per tray is then (P\_N - P) / 14). Exactly one of the two.}
