@@ -89,7 +89,7 @@ vapour, the boiling envelope and tie lines published).  Grammar and how to read 
 | minimum reflux, stages and feed stage of a declared product pair BEFORE a column (homogeneous binary or ternary; also the verdict "no reflux makes these products") | `minimumReflux` | `compare/minReflux01_benzene_toluene`, `compare/minReflux03_benzene_toluene_xylene` |
 | LLE tie lines against measurement, extraction shortcut | `lleTieLines`, `extractionShortcut` | `compare/lle01_acetic_mibk_perry` |
 | VLE thermodynamic consistency; H surface identity | `vleConsistency`; `hConsistency` | `compare/compare_vle_etoh_water`; `thermoTest/h_surface_identity` |
-| mixing rules, exergy, solubility parameter, Hansen | `mixingRules`, `exergy`, `solubilityParameter`, `hansenMixture` | `molecular/mixrules01_natural_gas`, `molecular/exergy01_air_dead_state`, `molecular/solubility01_hildebrand_ladder`, `solvents/solvent01_synthetic_mixture` |
+| mixing rules, exergy, solubility parameter, Hansen | `mixingRules`, `exergy`, `solubilityParameter`, `hansenMixture`, `solventScreen` | `molecular/mixrules01_natural_gas`, `molecular/exergy01_air_dead_state`, `molecular/solubility01_hildebrand_ladder`, `solvents/solvent01_synthetic_mixture`, `solvents/solvent04_screen_polystyrene` |
 | psychrometrics (`state { T 30; RH 50; }` = one point's dew point) | `psychrometricChart` | `heat/psychro02_air_water` |
 | friction factor, Nusselt, Bell-Delaware | `frictionBench`, `heatTransferBench`, `bellDelawareBench` | `hydraulics/moody02_correlation_sweeps`, `heat/bellDelaware01_hewitt_example62` |
 | transport properties | `transportBench` | `transport/transport02_chapman_enskog` |
