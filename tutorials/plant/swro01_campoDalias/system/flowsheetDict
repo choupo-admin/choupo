@@ -153,8 +153,8 @@
 //  98 664 m3/day at the tank's own density.  The values below are the start.
 variables
 {
-    f_PX     0.522484;      // SOLVED by system/outerDict: the Split's share to the pressure exchanger
-    f_HP     0.477516;      // = 1 - f_PX, written by the driver beside it (`complement f_HP;`)
+    f_PX     0.522215;      // SOLVED by system/outerDict: the Split's share to the pressure exchanger
+    f_HP     0.477785;      // = 1 - f_PX, written by the driver beside it (`complement f_HP;`)
 }
 
 tearStreams ( brine  conc2 );
