@@ -28,8 +28,15 @@
                                                    / 86 400 s, priced at the product
                                                    tank's own density -- the one
                                                    home of the product's volume;
-                                                   tol 1e-6 m3/s (0.09 m3/day,
-                                                   below the document's last digit)
+                                                   tol 5e-6 m3/s (0.43 m3/day,
+                                                   half the document's last digit).
+                                                   Not tighter: the recycle closes
+                                                   to |dtear| ~1e-6, and the same
+                                                   point solved from two seeds gave
+                                                   volumes 1.2e-6 m3/s apart, so a
+                                                   1e-6 tol made the Newton take a
+                                                   Jacobian (four probe solves) and
+                                                   a step at its own answer.
 
   The pass pressures stay inputs (system/flowsheetDict, Pass2Pump P_out,
   HPpump P_out): the first pass's 47.2 % and the second pass's 84-90 % are a
@@ -48,7 +55,7 @@ manipulate
 targets
 (
     { path  PX.flowImbalance;                value 0;              tol 1.0e-5; }
-    { path  ProductTank.volumetricFlow_m3_s; value 1.141944 m3/s;  tol 1.0e-6 m3/s; }
+    { path  ProductTank.volumetricFlow_m3_s; value 1.141944 m3/s;  tol 5.0e-6 m3/s; }
 );
 
 options
