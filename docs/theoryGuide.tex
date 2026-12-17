@@ -11560,7 +11560,11 @@ the two corrections it was 6.835\,K (1.9\,\% low).
 
 \paragraph{The freeze path: ice withdrawn from the speciation.}\label{sec:freeze-path}
 Operation \code{freezePath} (\file{src/propertyOps/FreezePath.cpp}) cools an
-aqueous analysis along \code{temperature \{ from; to; n; \}}.  A solution cooled
+aqueous analysis along \code{temperature \{ from; to; n; \}}.  The
+equilibrium at each temperature (the ice law, the ice-free liquid, the $\ln W$
+solve and guards (a) and (b)) is one shared routine,
+\file{src/thermo/solidEquilibrium/FreezeEquilibrium.cpp}, which this operation
+calls and a flowsheet unit may call, so both price the same ice.  A solution cooled
 below its freezing point gives up water as ice, and every solute concentrates
 in what is left.  Ice is not an inner mineral of the speciation (it has no
 master leg); it is withdrawn by an OUTER loop whose unknown is $\ln W$, the kg
