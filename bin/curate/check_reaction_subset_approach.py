@@ -321,6 +321,9 @@ def neutral(out: str, path: Path) -> str:
     # `<<<Choupo:unit-end ...>>>` marker) are not the run's answer: the
     # same case run twice differs in the second, so it is neutralised.
     out = out.replace(str(path), "CASE")
+    #  C736 S2a: the run id (UTC second + pid) stamps the "Run id:" line and
+    #  the summary block; it is a per-run label, not the run's answer.
+    out = re.sub(r"\b\d{8}T\d{6}Z-\d+\b", "RUNID", out)
     return re.sub(r"\bms=[0-9.eE+-]+", "ms=T", out)
 
 
