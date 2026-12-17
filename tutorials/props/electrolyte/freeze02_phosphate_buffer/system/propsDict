@@ -15,7 +15,7 @@
   data/curation/lowT-phosphate, carried here in constant/parameters/Pitzer/):
   the Na-H2PO4 and Na-HPO4 Pitzer pairs with their temperature terms, the
   H2PO4-HPO4 mixing terms theta and psi(Na), and the two solubility
-  constants of constant/electrolyte/minerals.dat (NaH2PO4.2H2O: ln K25
+  constants of the set's solids.dat (NaH2PO4.2H2O: ln K25
   0.986 +- 0.013, dH 18.8 +- 1.4 kJ/mol; Na2HPO4.12H2O: ln K25 -4.16 +- 0.03,
   dH 91.5 +- 1.4 kJ/mol), each moved to the engine's PO4 master by the
   H2PO4 / HPO4 formation records (derivation in that file's header).  Fit
@@ -29,8 +29,8 @@
   prints the pH of the cold liquid, a different quantity, not compared.
   WHAT IS ANNOUNCED: the path ends at a NAMED point, not a result below it.
   With both solids admitted the kernel finds the INVARIANT POINT ice +
-  Na2HPO4.12H2O + NaH2PO4.2H2O at T_e = -10.13 C (T_invariant_K 263.025; the
-  model's eutectic against the measured -9.9 C: -0.23 K) and stops; the grid
+  Na2HPO4.12H2O + NaH2PO4.2H2O at T_e = -10.16 C (T_invariant_K 262.992; the
+  model's eutectic against the measured -9.9 C: -0.26 K) and stops; the grid
   asks for -20 C and ends at -10 C (pH 3.86 there).  Na-HPO4 is measured below 0 C only to
   0.11 mol/kg (to -0.5 C): at this strength (I 1-4) its terms are an
   extrapolation with a band of 0.3 in ln gamma (fit header); the mixing
@@ -42,6 +42,8 @@ operations
     {
         name        buffer_path;
         type        freezePath;
+        activitySet PhosphateLowT;
+        activitySetReason "the fitted low-temperature phosphate terms and hydrate constants of this case (constant/parameters/Pitzer/PhosphateLowT)";
         totals      { Na 0.161 mol/kg; PO4 0.1 mol/kg; }
         pH          solve;
         totalsBasis stoichiometric;   // salts on the PO4 master: the formal charge is no lab error

@@ -1,19 +1,19 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # FITTED (regressed in Choupo, interim): Na-H2PO4, Na-HPO4 pairs + T terms, H2PO4-HPO4 theta/psi(Na), both Na-phosphate solubility constants (data/curation/lowT-phosphate).
-# COMPARED, not fitted (holdout): van den Berg & Rose 1959 eutectic -9.9 C vs T_invariant_K 263.025 K (-10.13 C), -0.23 K.
+# COMPARED, not fitted (holdout): van den Berg & Rose 1959 eutectic -9.9 C vs T_invariant_K 262.992 K (-10.16 C), -0.26 K.  Moved from 263.025 K by the set (own A_phi of the fit, Toner 2017a, instead of the solvent default).
 # ANNOUNCED: the path ENDS at the ice + Na2HPO4.12H2O + NaH2PO4.2H2O invariant point (T_invariant_K); the grid's -20 C is not reached.  A golden pins what the run prints.
 # kind   name      key         expected        reltol
-diag    buffer_path            I_last           3.91796266665      1e-4
-diag    buffer_path            T_iceOnset_K     272.755546058      1e-4
-diag    buffer_path            T_invariant_K    263.024729378      1e-4
-diag    buffer_path            W_last_kg        0.00998300016422   1e-4
-diag    buffer_path            aw_last          0.907276900868     1e-4
-diag    buffer_path            ice_last_kg      0.976825793002     1e-4
-diag    buffer_path            masterBalanceMaxRel 7.90478793533e-13  1e-4
-diag    buffer_path            nPoints          36                 1e-4
-diag    buffer_path            n_disodiumHydrogenPhosphateDodecahydrate_last 0.0610195523811    1e-4
-diag    buffer_path            n_sodiumDihydrogenPhosphateDihydrate_last 0                  1e-4
-diag    buffer_path            pH_first         6.96467878307      1e-4
-diag    buffer_path            pH_last          3.85842450264      1e-4
-diag    buffer_path            waterBalanceMaxRel 0                  1e-4
+diag    buffer_path            I_last           3.92198920327    1e-4
+diag    buffer_path            T_iceOnset_K     272.755556843    1e-4
+diag    buffer_path            T_invariant_K    262.991646159    1e-4
+diag    buffer_path            W_last_kg        0.00997578664697 1e-4
+diag    buffer_path            aw_last          0.907276900868   1e-4
+diag    buffer_path            ice_last_kg      0.97683398857    1e-4
+diag    buffer_path            masterBalanceMaxRel 8.17124146124e-13 1e-4
+diag    buffer_path            nPoints          36               1e-4
+diag    buffer_path            n_disodiumHydrogenPhosphateDodecahydrate_last 0.0610150096379  1e-4
+diag    buffer_path            n_sodiumDihydrogenPhosphateDihydrate_last 0                1e-4
+diag    buffer_path            pH_first         6.96471239119    1e-4
+diag    buffer_path            pH_last          3.86143618916    1e-4
+diag    buffer_path            waterBalanceMaxRel 0                1e-4

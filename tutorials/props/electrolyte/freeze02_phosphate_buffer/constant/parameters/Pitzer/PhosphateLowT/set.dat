@@ -1,0 +1,29 @@
+// The low-temperature sodium/potassium phosphate Pitzer set of freeze02, fitted in
+// Choupo (bin/curate/fit_phosphate_lowT.py, case data/curation/lowT-phosphate): the
+// Na-H2PO4 and Na-HPO4 pairs with their temperature terms, the H2PO4-HPO4 mixing
+// terms, and the two hydrates' solubility constants (solids.dat).  INTERIM.
+// OPEN (closed no): every term the set does not hold (H+, OH-, the catalogue's other
+// pairs, A_phi) is the catalogue's, announced at first use.  The convention is
+// Toner & Catling's (eq 32 series, alpha1 2.0), the one the fit extends.
+recordType pitzerSet;
+name PhosphateLowT;
+model pitzerHMW;
+convention toner2017;
+closed no;
+reason "fitted low-temperature Na/K phosphate terms and hydrate solubilities of this case, on the catalogue's Pitzer tree for everything else";
+
+// The Debye-Hueckel slope the pairs were fitted against: Toner & Catling 2017a,
+// J. Chem. Eng. Data 62, 995-1010, Table 11 row A_phi (eq 32 deviation form),
+// the same slope as data/standards/parameters/Pitzer/Toner2017/set.dat.
+aPhi
+{
+    value 3.914750e-01;
+    temperatureSeries
+    (
+        { basis invT; coefficient 5.715406e+02; }
+        { basis lnT; coefficient 1.409425e+00; }
+        { basis T; coefficient 1.425910e-03; }
+        { basis T2; coefficient -1.431259e-06; }
+        { basis invT2; coefficient -2.388202e+04; }
+    );
+}
