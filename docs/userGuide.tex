@@ -302,7 +302,11 @@ inherits  "../../../constant";   // (in a thermoPhysPropDict) build on the
 by several units --- the heat-transfer area common to three evaporator
 effects, say --- is written once and referenced, rather than copied
 three times and then edited twice.  It is the same one-fact-one-home
-rule as the file layout, applied inside a file.  \code{inherits} lets a
+rule as the file layout, applied inside a file.  A reference may also
+stand for an element of a list of numbers ---
+\code{fractions ( \$f\_HP \$f\_PX );} or \code{( 0.3 \$f\_PX )} ---
+and resolves exactly as a scalar reference does, live; an undeclared
+name in a list is refused by name.  \code{inherits} lets a
 sector's thermophysical system build on its plant's instead of repeating
 it (\S\ref{sec:thermo}).
 
@@ -4095,7 +4099,12 @@ for that variable (one home for a starting point), and the run prints
 both numbers.  A \code{streams.} knob has no case value and keeps its
 \code{initial}.  A \code{manipulate}
 variable may also be a stream field (as above --- the steam flow the
-plant must supply).  After convergence the simulator is replayed once
+plant must supply).  The two fractions of a two-way split are ONE
+unknown: \code{\{ variable f\_PX; complement f\_HP; min 0.45; max 0.6; \}}
+writes $f_\mathrm{HP} = 1 - f_\mathrm{PX}$ beside every $f_\mathrm{PX}$ it
+tries, the splitter reading \code{fractions ( \$f\_HP \$f\_PX );}; the
+case's two values must already sum to one (\file{swro01\_campoDalias}).
+After convergence the simulator is replayed once
 at the design point so the case ends with full converged output.
 Canonical cases: \file{compressor02\_designspec\_pout} ($1\times1$),
 \file{designSpec01\_triple\_equal\_areas} ($2\times2$: one area + one

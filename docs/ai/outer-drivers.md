@@ -168,6 +168,14 @@ report  { file designspec_history.csv; }    // optional; iteration history
   outerDict initial (the case holds <value>)`.  A `streams.` channel has no
   case value to start from and still needs `initial`.  The variable MUST exist in the
   flowsheetDict's `variables {}` block or the driver refuses loudly.
+* `complement <name>;` (C767) on a case variable: the driver writes
+  `variables.<name> = 1 - x` beside every `x` it writes, so the two fractions
+  of a two-way split are ONE unknown (`{ variable f_PX; complement f_HP; }`,
+  the splitter reading `fractions ( $f_HP $f_PX );`, a `$var` list,
+  dict-syntax.md).  The complement must be declared and the case's two
+  values must sum to 1 (else refused: a run without the driver would split
+  on fractions the driver never writes).  Not allowed on a `streams.`
+  channel.  Witness: `tutorials/plant/swro01_campoDalias`.
 * `targets` entries are either a **value spec**
   `{ path <result-path>; value <X> <unit>; tol <X> <unit>; }` or an
   **equality** `{ lhs <pathA>; rhs <pathB>; tol <X>; }` (enforces

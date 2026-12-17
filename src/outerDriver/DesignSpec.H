@@ -49,6 +49,7 @@ Description
             { variable A;    initial 17;   min 5;   max 30;  unit m2;  }
             { variable B;                  min 1;   max 9;  }   // no `initial`: starts at the case's B
             { variable P_1;  initial 100;  min 50;  max 160; unit kPa; }
+            { variable f_PX; complement f_HP; min 0.3; max 0.7; }   // writes f_HP = 1 - f_PX too (C767)
         );
 
         targets
@@ -143,11 +144,15 @@ public:
 private:
     inline static const std::string type_ = "designSpec";
 
+    void applyVariables_(const sVector& x, Dictionary& clone,
+                         StreamOverrides& ov) const;
+
     struct Manipulate
     {
         std::string variable;   // name in the case's `variables {... }` block
         scalar      initial = 0;   // canonical SI (post unit-suffix conversion)
         bool        hasInitial = false;   // else the case's value (C435)
+        std::string complement;          // C767: a case variable the driver sets to 1 - x
         scalar      lo;
         scalar      hi;
     };

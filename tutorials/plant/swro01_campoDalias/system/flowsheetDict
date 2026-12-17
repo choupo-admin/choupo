@@ -58,7 +58,7 @@
   THE SEAWATER IS ITS ANALYSIS (C661).  Table 2's eleven ions, boron as boric
   acid and silica as silicic acid are components on Pitzer-HMW
   (constant/thermoPhysPropDict); no lumped NaCl.  0/seawater carries Table 2
-  at 9444.3 m3/h and 1026.5 kg/m3, with three departures written in that
+  at 9440.6 m3/h and 1026.5 kg/m3, with three departures written in that
   file: the carbonate (7.2 mg/L) enters as the same moles of bicarbonate plus
   the same moles of hydroxide (CO3-2 + H2O = HCO3- + OH-), the analysis' own
   charge imbalance (4e-5 of the total) is closed on chloride, and barium is
@@ -97,16 +97,16 @@
   WHAT THE RUN SAYS (2026-12-13, C697, the ion basis; the golden is the authority,
   README.md carries the tables):
       product                98 652 m3/day at 997.5 kg/m3 (the document's 98 664)
-      intake                 9444 m3/h; the share that becomes product, the
+      intake                 9440.6 m3/h; the share that becomes product, the
                              first- and second-pass recoveries: README.md
                              (kpi RO1/RO2a/RO2b water_recovery in expected)
       product                4.9 mg/L of dissolved solids (target < 400),
                              boron 0.455 mg/L (< 0.5, a margin of 9 %)
       energy recovery        flows balanced to 6e-6; 52.21 bar recovered on
-                             5268 m3/h<!--golden: kpi PX Q_HPin_m3h-->, 7.56 MW; adiabatic, its 424 kW of
+                             5267 m3/h<!--golden: kpi PX Q_HPin_m3h-->, 7.56 MW; adiabatic, its 424 kW of
                              dissipation warm both outlets by 0.035 K
-      pump shaft powers      HP pump 8584 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
-                             pump 1613 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 949 kW<!--golden: boundary global W_shaft_kW-->, i.e.
+      pump shaft powers      HP pump 8591 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 424 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
+                             pump 1614 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 956 kW<!--golden: boundary global W_shaft_kW-->, i.e.
                              2.66 kWh per m3 of product (shaft only: no
                              motor losses, no pretreatment or post-treatment
                              loads, no product delivery)
@@ -145,6 +145,17 @@
   THE PLOT PLAN (system/layoutDict) is Choupo's design of a plant of this
   scale up to the fence, NOT the real site: the document gives no site plan.
 \*---------------------------------------------------------------------------*/
+
+//  THE TWO DESIGN SPECIFICATIONS (C767).  The exchanger's share of the first
+//  pass's feed and the intake flow were solved by hand; they are now SOLVED by
+//  the run (system/outerDict, a designSpec): f_PX until the exchanger's two
+//  flows balance, the intake until the product tank delivers the document's
+//  98 664 m3/day at the tank's own density.  The values below are the start.
+variables
+{
+    f_PX     0.522215;      // SOLVED by system/outerDict: the Split's share to the pressure exchanger
+    f_HP     0.477785;      // = 1 - f_PX, written by the driver beside it (`complement f_HP;`)
+}
 
 tearStreams ( brine  conc2 );
 
@@ -197,7 +208,7 @@ units
         type        splitter;
         in          feed1;
         outputs     ( toHPpump  toPX );
-        operation   { fractions ( 0.477516  0.522484 ); }   // SOLVED (C661, ion basis; again at C697 with the ion pairs corrected): the fraction that balances the exchanger's two flows (imbalance -3.7e-5 at C697; re-solved after lowT E0 moved the densities, then with the intake re-solved to the document's product: +4e-6) on the package's densities; 0.473983 on the lumped basis
+        operation   { fractions ( $f_HP  $f_PX ); }   // SOLVED by system/outerDict (C767): the share that balances the exchanger's two flows on the package's densities (0.473983 on the lumped basis)
     }
     {
         name        HPpump;

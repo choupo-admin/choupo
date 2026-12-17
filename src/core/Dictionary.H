@@ -373,6 +373,10 @@ private:
     //  for an empty dict -- there is nothing to suggest and nothing to list.
     std::string missingKeyHint_(const std::string& key) const;
 
+    //  The one resolver of a `$name` reference (scalar entry or scalar-list
+    //  element, C767); throws naming the entry and the variable.
+    scalar resolveReference_(const std::string& key, const std::string& ref) const;
+
     //  Record one consultation.  Called by every public lookup; `mutable`
     //  because consulting a dict does not change what it MEANS.
     void note(const std::string& key) const;
