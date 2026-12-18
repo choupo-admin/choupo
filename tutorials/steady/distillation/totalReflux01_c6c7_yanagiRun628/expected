@@ -30,7 +30,7 @@ kpi     column                 x_reboiler_LK    0.284            1e-4
 kpi     column                 x_reflux_LK      0.99812224779    1e-4
 kpi     column                 x_topTray_LK     0.996325863252   1e-4
 boundary global                 H_feeds_kW       0                1e-4
-boundary global                 Q_boundary_kW    1.13686837722e-13 1e-4
+boundary global                 Q_boundary_kW    1.13686837722e-13    abs:0.0001
 boundary global                 H_products_kW    0                1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 1277.16503001    1e-4
