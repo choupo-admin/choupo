@@ -97,7 +97,7 @@ const ForwardingLaw& legacyCrossingLaw()
 class FusionAnchorLaw : public ForwardingLaw
 {
 public:
-    FusionAnchorLaw() : ForwardingLaw("fusion") {}
+    FusionAnchorLaw() : ForwardingLaw("fusion", false) {}
     scalar cp(const Component& c, const std::string&, scalar T, scalar) const override
     {
         if (!c.hasCpLiquid())
