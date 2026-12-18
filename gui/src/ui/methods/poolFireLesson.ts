@@ -272,11 +272,11 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { step: "Per kilogram, by the record's molar mass:",
         eq: String.raw`\Delta h_\mathrm{c} = \frac{\Delta H_\mathrm{c}^\mathrm{liq}}{M}` },
     ],
-    note: "The rules are the engine's: Watson at src/thermo/Component.cpp:1476-1482 "
+    note: "The rules are the engine's: Watson at src/thermo/Component.cpp:1551-1557 "
       + "(Component::Hvap_latent), whose exponent 0.38 is the one home "
       + "closures::watsonLatent at src/thermo/DerivedClosures.H:85, and the "
       + "gas-to-liquid crossing at "
-      + "Component.cpp:1323-1324.  The chapter's Watson reproduces the "
+      + "Component.cpp:1364-1365.  The chapter's Watson reproduces the "
       + "24 076.63 J/mol the engine prints for acetone at 399.46 K in the "
       + "relief02 witness's pinned golden, to the last digit.",
   },
