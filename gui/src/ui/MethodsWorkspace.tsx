@@ -498,6 +498,9 @@ const PureFluidStatesTool = lazy(() =>
 const PhasesInContactTool = lazy(() =>
   import("./methods/PhasesInContactTool.js")
     .then((m) => ({ default: m.PhasesInContactTool })));
+const ColumnCaseStudyTool = lazy(() =>
+  import("./methods/ColumnCaseStudyTool.js")
+    .then((m) => ({ default: m.ColumnCaseStudyTool })));
 const ColumnSystemTool = lazy(() =>
   import("./methods/ColumnSystemTool.js")
     .then((m) => ({ default: m.ColumnSystemTool })));
@@ -808,6 +811,7 @@ export function MethodsWorkspace() {
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
+              : tool === "column-case-study" ? <ColumnCaseStudyTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />
