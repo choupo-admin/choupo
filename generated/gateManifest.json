@@ -2203,8 +2203,8 @@
     },
     "check_phase_transitions": {
       "exit": 0,
-      "claim": "check_phase_transitions: OK -- arm (c): 2245 records read, 763 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3883 (record, phase, T) points, 827 refused by name, 907 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name.  NOT checked here: the transitions' G (arm a), second routes (b), crystal Cp > 0 (e): slice S3",
-      "seconds": 6.5
+      "claim": "check_phase_transitions: OK -- arm (c): 2245 records read, 763 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3883 (record, phase, T) points, 827 refused by name, 907 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1178 V-L points on 402 volatiles: 8 within 1.0 J/mol, 1170 KNOWN_OPEN pinned; 0 S-L triple points read; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1081 phase heat capacities positive over their scanned range.  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
+      "seconds": 12.7
     }
   }
 }
