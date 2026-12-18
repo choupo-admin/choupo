@@ -136,6 +136,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Judging where a fitted activity model may be trusted (the ...)
 - Open programs that compute a property from the molecule (quantum ...)
 - A gas dissolved in a mixed solvent (hydrogen in aniline ...)
+- Enthalpy, entropy and heat of fusion of ice against temperature ...
 
 ## Property sources, measured data and case views (residue curves, petroleum cuts, estimates)
 
