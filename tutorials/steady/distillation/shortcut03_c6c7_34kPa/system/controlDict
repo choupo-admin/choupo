@@ -8,7 +8,7 @@
 \*-----------------------------------------------------------------------------*/
 tier          tutorial;
 application   choupoSolve;
-description   "Shortcut (FUG) design of a benzene/toluene column";
+description   "Shortcut (FUG) design of the cyclohexane / n-heptane column37 separation at 34 kPa";
 
 verbosity     3;
 

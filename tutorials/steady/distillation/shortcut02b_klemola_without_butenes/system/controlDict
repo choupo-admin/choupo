@@ -8,7 +8,7 @@
 \*-----------------------------------------------------------------------------*/
 tier          tutorial;
 application   choupoSolve;
-description   "Shortcut (FUG) design of a benzene/toluene column";
+description   "Shortcut (FUG) design of the Klemola C4 splitter with the three butenes removed";
 
 verbosity     3;
 

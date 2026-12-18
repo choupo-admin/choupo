@@ -2,11 +2,11 @@
   shortcut03_c6c7_34kPa -- the FUG shortcut of the column37 separation.
 
   The feed, pressure (34 kPa), keys and operating reflux (R = 5) are those of
-  column37_yanagi_efficiency_fullMESH.  The recoveries are what column37's full MESH
-  delivered (x_D = 0.89538, D = B = 12.5 of 25 kmol/h, so 0.8954 of the cyclohexane
-  overhead and 0.1046 of the n-heptane with it): the question the shortcut answers is
-  "how many theoretical stages does that split need at R = 5, and how near is R to
-  R_min?".  Constant relative volatility, evaluated once at the feed's bubble point.
+  column37_yanagi_efficiency_fullMESH.  The recoveries are what column37's full
+  MESH delivered (the distillate split, README.md): the question the shortcut
+  answers is "how many theoretical stages does that split need at R = 5, and
+  how near is R to R_min?".  Constant relative volatility, evaluated once at the
+  feed's bubble point.
 \*---------------------------------------------------------------------------*/
 
 units

@@ -8,7 +8,7 @@
 \*-----------------------------------------------------------------------------*/
 tier          tutorial;
 application   choupoSolve;
-description   "Shortcut (FUG) design of a benzene/toluene column";
+description   "Shortcut (FUG) of the Klemola C4 splitter feed: refused, a non-key boils between the keys";
 
 verbosity     3;
 
