@@ -5947,6 +5947,20 @@
           }
         }
       ]
+    },
+    "column-case-study": {
+      "references": [
+        {
+          "text": "Klemola, K. T.; Ilme, J. K. (1996). Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 35(12), 4579–4586.",
+          "doi": "10.1021/ie960390r",
+          "note": "The measured plant of the chapter: product compositions and flows (Table 2), column geometry (Table 1) and the efficiencies; the paper's tables are transcribed in the case's reference files, the paper itself is not reproduced.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie960390r: authors, title, container, volume, issue, pages and year matched (C754 K1)",
+            "date": "2026-12-18"
+          }
+        }
+      ]
     }
   }
 }
