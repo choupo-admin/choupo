@@ -389,7 +389,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             {
               id: "distillation", title: "Distillation",
-              intro: "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+              intro: "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
               entry: "column-system",
               children: [
                 { tool: "column-system", label: "System", why: "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant." },
@@ -404,6 +404,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
                 { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
+                { tool: "column-case-study", label: "Case study", why: "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's." },
               ],
               seeAlso: [
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },

@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   The chapter "One column, every decision: an industrial butane splitter", as
   DATA (tool id `column-case-study`; BACKLOG C754, design
-  docs/design/c754-holistic-distillation.md, section 8, slice K1: steps 1-6).
+  docs/design/c754-holistic-distillation.md, section 8, slice K1: steps 1-6; slice K2: steps 7-12, problems, quiz).
 
   THE TASK, in one sentence: take one measured plant column from the feed to the
   money, in the order an engineer decides, and at each decision say what the
@@ -30,14 +30,16 @@
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
+import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
 export const CASE_STUDY_OPENING = "An industrial splitter takes a feed of nine components and delivers i-butane overhead and n-butane "
   + "from the bottom, in a column of seventy-four trays that a published study measured.  The chapter makes the decisions "
   + "that built it, in the order an engineer takes them: what the separation asks, which model prices the equilibrium, "
-  + "what is left to choose, a first estimate by shortcut, the stage-by-stage answer, and what the reflux costs.  Each "
-  + "step shows the numbers the engine gives for this column, the number the plant gave, and hands on to the chapter "
-  + "that teaches the method.";
+  + "what is left to choose, a first estimate by shortcut, the stage-by-stage answer, what the reflux costs, how real a tray "
+  + "is, whether the shell carries the flows, what the two duties are, how the products are held, what happens when the "
+  + "cooling fails, and what a column that does not converge says.  Each step shows the numbers the engine gives for this "
+  + "column, the number the plant gave, and hands on to the chapter that teaches the method.";
 
 export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
@@ -144,6 +146,138 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       body: "That chapter puts annual cost against reflux and finds the optimum; here the plant's single point on that curve is priced.",
     },
   },
+  {
+    n: 7,
+    title: "Trays or packing, and how real a stage is",
+    body: "Every stage so far is an equilibrium stage; a real tray is not one.  The plant measured the "
+      + "Murphree efficiency of its trays and the case takes it as an input, above one, as a tray whose "
+      + "liquid is not mixed can show; the engine does not compute it.  The card puts the column at the measured "
+      + "efficiency beside the same column at an efficiency of one: at this reflux the products and the duty hardly "
+      + "move, because the column is far from its minimum reflux and the stages are not what limits it.  Packing would "
+      + "replace the trays by a height from the {@hetp|HETP}.  The full choice between trays and packing is a later "
+      + "chapter of this family; this one keeps the plant's trays.",
+    leadsTo: {
+      tool: "equilibrium-or-rate-based",
+      toolLabel: "Equilibrium or rate-based",
+      stepTitle: "Murphree vapour efficiency",
+      body: "That chapter defines the efficiency the plant measured, relates it to the overall efficiency, and gives the HETP of a packed bed.",
+    },
+  },
+  {
+    n: 8,
+    title: "Diameter and height: does the shell carry the flows",
+    body: "The sibling case rates the plant's own two-pass valve tray at the diameter the plant built and reports how "
+      + "close to flooding the busiest stage runs, the largest backup of liquid in a downcomer against the limit the "
+      + "engine applies, and the pressure drop of the whole column.  The diameters the two sections ask for bracket the "
+      + "built one, and no stage has a downcomer beyond its limit.  The case holds one pressure for every stage, so the "
+      + "drop is reported and not fed back to the equilibrium.  The plant's height and the shell height the costing "
+      + "prices are both on the card.",
+    leadsTo: {
+      tool: "column-design",
+      toolLabel: "Column design",
+      stepTitle: "Column diameter from flooding",
+      body: "That chapter derives the diameter from the flooding velocity; here the engine rates a tray that already exists.",
+    },
+  },
+  {
+    n: 9,
+    title: "The two duties, and what could supply them",
+    body: "The reboiler takes heat at the bottom temperature and the condenser gives it up near the top temperature; "
+      + "the condenser duty is two parts, the heat of condensing the vapour and the heat of "
+      + "{@subcooling|subcooling} the reflux below its bubble point.  The two duties and the products' enthalpies "
+      + "close the boundary, and the card shows the sum of the duties beside the heat the engine reports crossing it.  "
+      + "The steam and the cooling water are the utilities the case names, and the plant's own boiler duty is a "
+      + "comparison.  A heat pump that lifts the overhead heat to the reboiler is another way to supply the same "
+      + "duties, and it is the subject of its own case, not of this step.",
+    leadsTo: {
+      tool: "utilities-heat-quality",
+      toolLabel: "Heating and cooling utilities",
+      stepTitle: "Utility levels and the choice by temperature",
+      body: "That chapter says which utility level a duty at a given temperature can take.",
+    },
+  },
+  {
+    n: 10,
+    title: "Holding the products: where the temperature moves",
+    body: "A column is held at its purities by a controller that cannot measure composition on every tray, so it "
+      + "reads a temperature.  The engine's profile of the sibling case runs from the top tray to the reboiler, and the "
+      + "card gives what a tray choice starts from: the span of temperature, the mean change per tray, and the steepest "
+      + "change between two stages.  The steepest change at the very top is where the reflux enters, and is not where a "
+      + "sensor is usually put; the card gives the steepest change away from it as well.  The case carries no control "
+      + "scheme, so the choice itself is left to the chapter that makes it.",
+    leadsTo: {
+      tool: "column-control",
+      toolLabel: "Distillation column control",
+      stepTitle: "Choice of the temperature-sensing tray",
+      body: "That chapter chooses the tray whose temperature stands for composition and says what the choice depends on.",
+    },
+  },
+  {
+    n: 11,
+    title: "When the cooling fails: the relief load",
+    body: "If the cooling water stops, the vapour that was condensed has nowhere to go and the pressure rises; the "
+      + "relief device is sized for the vapour the overhead line carries.  The card gives that flow as the page's "
+      + "arithmetic on the distillate and the reflux ratio, the heat the condenser removes, the top pressure of the "
+      + "plant, and the reflux drum with the time it is sized for.  The engine's relief sizing evaluates a blocked "
+      + "outlet and a fire; for a failure of cooling it stops with a message that names the scenario, so the chapter sizes no device.",
+    leadsTo: {
+      tool: "overpressure",
+      toolLabel: "Overpressure and relief",
+      stepTitle: "Cooling or reflux failure",
+      body: "That chapter treats the failure of cooling as a relief scenario and says what its load depends on.",
+    },
+  },
+  {
+    n: 12,
+    title: "A column that does not converge",
+    body: "A column that will not solve is, most often, a column that was told something impossible, and the engine "
+      + "checks the {@degrees-of-freedom|specification} before it iterates.  The card runs three damaged copies of the "
+      + "measured case live: a feed on a stage beyond the last tray, a feed on the top stage, where the reflux "
+      + "returns, and a distillate larger than the feed.  Each stops in a fraction of a second with the sentence on "
+      + "the card, printed as the engine wrote it.  A run that passes the check and then fails to converge is a "
+      + "different problem, and the chapters named here diagnose it from the residuals.  The variants of the column "
+      + "in other plants are in the last step of the system chapter.",
+    leadsTo: {
+      tool: "fault-diagnosis",
+      toolLabel: "Fault diagnosis",
+      stepTitle: "Balance residuals",
+      body: "That chapter reads balance residuals as evidence of a fault; the data-reconciliation chapter then adjusts the measured flows so that they close.",
+    },
+  },
+];
+
+export const CASE_STUDY_PROBLEMS: readonly { n: number; title: string; statement: string }[] = [
+  { n: 1, title: "An efficiency above one",
+    statement: "A column of 60 real trays gives the products of 70 ideal stages.  Calculate its overall efficiency, say whether a value above one hundred per cent is possible, and whether it can be carried to a second column." },
+  { n: 2, title: "A boundary that does not close",
+    statement: "A column report gives the feed enthalpy flow as -12000 kW, the products' as -12350 kW, a reboiler duty of 4000 kW and a condenser duty of -3700 kW.  Calculate the energy residual of the boundary and say what it means." },
+  { n: 3, title: "The pressure of the bottom",
+    statement: "A column of 40 trays runs at 500 kPa at the top and loses 0.5 kPa on each tray.  Calculate the pressure at the bottom and say what a model with one pressure on every stage does to the bottom temperature." },
+  { n: 4, title: "The vapour of a failed condenser",
+    statement: "A column delivers 50 kmol/h of distillate at a reflux ratio of 3, and its overhead vapour has a molar mass of 58 kg/kmol.  Calculate the vapour that reaches the condenser, in kmol/h and in kg/h, and say why it is not a sized relief device." },
+];
+
+export const CASE_STUDY_QUIZ: readonly QuizQuestion[] = [
+  { id: "stop-first", q: "A column is run with its feed on a stage beyond the last tray.  What does the engine do?", steps: [12],
+    options: ["It stops at the specification check, before any iteration, and names the stage count", "It iterates until it reaches the maximum number of iterations and reports the best answer", "It moves the feed to the nearest stage and runs", "It runs a shortcut column instead"],
+    correct: 0,
+    feedback: "The specification is checked before the solve, so an impossible request ends at once with its own sentence; the run ends with that sentence in place of an approximate answer." },
+  { id: "efficiency-effect", q: "At the plant's reflux, setting the tray efficiency to one changes the two key purities by a small fraction of a per cent.  What does that say?", steps: [5, 7],
+    options: ["The column works far from its minimum reflux, so the stage efficiency is not what limits the separation", "The efficiency is not used by the engine", "The plant's efficiency measurement is wrong", "The shortcut column is exact for this feed"],
+    correct: 0,
+    feedback: "A large reflux ratio buys separation with energy, not with stages; the same change of efficiency would matter much more near the minimum reflux." },
+  { id: "subcooling-coolant", q: "The reflux leaves the condenser colder than the cooling water that is supplied.  Which statement holds?", steps: [2, 9],
+    options: ["The subcooling part of the duty needs a coolant colder than the reflux, and the engine does not yet check it against the utility", "The engine raises the reflux temperature to the water's", "The subcooling duty is zero when the water is warmer", "The condenser duty is then split equally"],
+    correct: 0,
+    feedback: "Heat cannot flow to a coolant warmer than the stream being cooled; the case declares the water and the reflux and the engine's cross check does not read the subcooled reflux." },
+  { id: "relief-load", q: "What is the relief load of a column whose cooling stops, as this chapter gives it?", steps: [11],
+    options: ["The vapour the overhead line carries, the distillate and the reflux together, as arithmetic and not as a sized device", "The distillate rate alone", "The feed rate", "The reboiler duty divided by the condenser duty"],
+    correct: 0,
+    feedback: "All the vapour that was condensed is now to be vented, reflux included; the engine does not size that scenario, so the number is a page figure."},
+  { id: "closure-first", q: "What does the energy closure of the boundary compare?", steps: [1, 9],
+    options: ["The enthalpy flows of the feed and the products with the two duties", "The reflux with the distillate", "The steam cost with the cooling-water cost", "The stage count with the plant's tray count"],
+    correct: 0,
+    feedback: "The boundary is drawn around the column; what enters with the feed and the heat must leave with the products and the heat removed." },
 ];
 
 export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -153,25 +287,46 @@ export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: stri
     body: "Every number is read from a table written from the tracked files of five cases: the measured splitter, its "
       + "rated and costed sibling, the same column with ideal trays, the shortcut that stops, and the shortcut on the "
       + "feed without the butenes.  The splitter takes longer than a page waits, so the page does not run it; the test "
-      + "of the chapter holds the table equal to the cases' own goldens.",
+      + "of the chapter holds the table equal to the cases' own goldens.  The temperature profile of step 10 is a "
+      + "recorded run of the sibling case, held equal to the golden at its two ends.  Only the damaged copies of step 12 "
+      + "run live.",
   },
   {
     id: "arithmetic",
     title: "Arithmetic of the page",
     body: "The page converts kmol/s to kmol/h, adds the engine's products and subtracts its feed, forms the ratio of the "
-      + "reflux to the shortcut's minimum, and the relative differences of the engine's numbers from the plant's.  Nothing "
-      + "else is computed.",
+      + "reflux to the shortcut's minimum, the relative differences of the engine's numbers from the plant's, the sum of "
+      + "the two duties, the vapour D (1 + R), the differences of the profile's neighbouring stages, and the arithmetic "
+      + "of the four problems.  Nothing else is computed.",
   },
   {
     id: "shortcut-witness",
     title: "The shortcut's witness is a different feed",
     body: "The shortcut answers only after the butenes are removed from the feed list, and its recoveries are the rigorous "
-      + "column's, so it is a consistency check and not an independent design.",
+      + "column's, so it is a consistency check and not an independent design.  Near the minimum reflux the stage count "
+      + "of Gilliland's correlation is unreliable, and this reflux is near it.",
   },
   {
     id: "valve-tray",
     title: "Two cases share the column",
-    body: "The costs are read from the sibling case that rates the built column on one pressure for every stage; the "
-      + "specification rows it shares with the measured case are equal to it.",
+    body: "The costs and the hydraulics are read from the sibling case that rates the built column on one pressure for every "
+      + "stage; the specification rows it shares with the measured case are equal to it.  The engine does not check valve "
+      + "weeping: a valve tray closes at low load, and the case reports only how many stages sit below the closed balance "
+      + "point of the valves.",
+  },
+  {
+    id: "minor-keys",
+    title: "The plant's own balance on the minor keys",
+    body: "The plant's flows close, and its key compositions agree with the engine's within the rounding of the paper, "
+      + "but the two minor keys miss in opposite senses and the paper's own component balance does not close on them.  "
+      + "The chapter compares only the two keys and says so.",
+  },
+  {
+    id: "cost-and-coolant",
+    title: "Cost and coolant are declared, not measured",
+    body: "The condenser is larger than the range its cost correlation was fitted on, so its bare-module cost is "
+      + "extrapolated and the engine says so.  The cross check of the utility allocation does not yet read a subcooled "
+      + "reflux, so the subcooling part of the duty is shown apart and the coolant that could take it is not checked.",
   },
 ];
+

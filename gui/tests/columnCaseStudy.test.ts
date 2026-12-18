@@ -13,10 +13,10 @@
 
 
 /*---------------------------------------------------------------------------*\
-  columnCaseStudy -- the chapter "One column, every decision" (C754 K1).
+  columnCaseStudy -- the chapter "One column, every decision" (C754 K1 and K2).
 
   WHAT IS HELD, and the defect each arm would have caught.
-    (a) the chapter as data: six steps, no `defines` (rule K-1), no result
+    (a) the chapter as data: twelve steps, no `defines` (rule K-1), no result
         number typed in the prose, every step hands on to a chapter;
     (b) THE TABLE EQUALS THE CASES: the generated table is what
         bin/curate/c754_case_study_table.py writes now, and each golden row the
@@ -27,7 +27,8 @@
     (d) the numbers: the engine's products add up to the feed, the plant's
         flows close, the shortcut's R over R_min, the stop sentence is the
         engine's own (run log of shortcut02), the condenser flagged extrapolated;
-    (e) the wiring: registry entry NOT live, in no node of the tree, rendered.
+    (e) the wiring: registry entry live, the last child of the Distillation node, rendered,
+        the three damaged copies one-edit each; (f) the numbers of steps 7-12 and the four problems.
 \*---------------------------------------------------------------------------*/
 
 import { execFileSync } from "node:child_process";
@@ -42,9 +43,9 @@ import { describe, expect, it } from "vitest";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
-import { CASE_STUDY_LIMITS, CASE_STUDY_OPENING, CASE_STUDY_STEPS } from "../src/ui/methods/columnCaseStudyLesson.js";
-import { ColumnCaseStudyTool, caseStudyBlocks } from "../src/ui/methods/ColumnCaseStudyTool.js";
-import { CASE_STUDY_TABLE, SHORTCUT_REFUSAL, anchor, declared, flowKmolH, gold, plant2, rOverRmin, stepRows } from "../src/ui/methods/columnCaseStudyFacts.js";
+import { CASE_STUDY_LIMITS, CASE_STUDY_OPENING, CASE_STUDY_PROBLEMS, CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "../src/ui/methods/columnCaseStudyLesson.js";
+import { CASE_STUDY_BREAKS, ColumnCaseStudyTool, caseStudyBlocks } from "../src/ui/methods/ColumnCaseStudyTool.js";
+import { CASE_STUDY_TABLE, CS_PROBLEM, PROFILE_T, SHORTCUT_REFUSAL, anchor, caseStudyProblemSolutions, declared, flowKmolH, gold, heatSum, overheadVapour, plant2, plantGeom, rOverRmin, steepest, stepRows } from "../src/ui/methods/columnCaseStudyFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
@@ -54,10 +55,10 @@ const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g
 const draw = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(ColumnCaseStudyTool))));
 
 describe("(a) the chapter as data", () => {
-  it("has six steps, each a decision with a hand-off", () => {
-    expect(CASE_STUDY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+  it("has twelve steps, each a decision with a hand-off", () => {
+    expect(CASE_STUDY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     for (const s of CASE_STUDY_STEPS) { expect(s.leadsTo, String(s.n)).toBeDefined(); expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(140); }
-    expect(caseStudyBlocks().map((b) => b.title)).toEqual(CASE_STUDY_STEPS.map((s) => s.title));
+    expect(caseStudyBlocks().map((b) => b.title)).toEqual([...CASE_STUDY_STEPS.map((s) => s.title), "Open problems with worked solutions"]);
     expect(CASE_STUDY_OPENING.trim().endsWith("?")).toBe(false);
   });
   it("defines nothing (K-1)", () => {
@@ -65,7 +66,7 @@ describe("(a) the chapter as data", () => {
   });
   it("types no engine result in the prose", () => {
     const prose = [CASE_STUDY_OPENING, ...CASE_STUDY_STEPS.map((s) => s.body + (s.note ?? "")), ...CASE_STUDY_LIMITS.map((l) => l.body)].join(" ");
-    for (const n of ["11.44", "9.76", "10.15", "52.42", "9.92", "113.06", "0.9243", "0.9824", "335.08", "319.76", "1015", "1.222", "6.225"]) expect(prose).not.toContain(n);
+    for (const n of ["11.44", "9.76", "10.15", "52.42", "9.92", "113.06", "0.9243", "0.9824", "335.08", "319.76", "1015", "1.222", "6.225", "1.191", "0.833", "225.4", "37.8", "8332", "1821", "2.9", "46.6", "0.738", "1766", "1934"]) expect(prose).not.toContain(n);
   });
 });
 
@@ -162,18 +163,93 @@ describe("(d) the numbers of the steps", () => {
 
 describe("(e) the wiring", () => {
   const entry = METHOD_TOOLS.find((m) => m.id === "column-case-study")!;
-  it("is registered, not live, and in no node of the tree", () => {
+  it("is registered, live, and the last child of the Distillation node", () => {
     expect(entry).toBeDefined();
-    expect(entry.status).toBe("planned");
+    expect(entry.status).toBe("live");
     expect(entry.theory).toBe("sec:column-case-study");
-    expect(JSON.stringify(CURRICULUM_TREE)).not.toContain("column-case-study");
+    const find = (n: any): any => { if (n.id === "distillation") return n; for (const c of n.children ?? []) { const r = find(c); if (r) return r; } return undefined; };
+    const node = find(CURRICULUM_TREE as any);
+    expect(node.children[node.children.length - 1].tool).toBe("column-case-study");
+    expect(node.intro).not.toMatch(/\b(twelve|thirteen|\d+) chapters/);
+  });
+  it("the three damaged copies edit one line each, of a file the case has, once", () => {
+    const flow = read(D + "column14_klemola_c4_splitter/system/flowsheetDict");
+    expect(CASE_STUDY_BREAKS.length).toBe(3);
+    for (const b of CASE_STUDY_BREAKS) expect(flow.split(b.edit.find).length - 1, b.id).toBe(1);
   });
   it("renders every step, every card and the refusal, and marks the extrapolated cost", () => {
     const h = text(draw());
     for (const s of CASE_STUDY_STEPS) expect(h).toContain(s.title);
-    for (let n = 1; n <= 6; n++) expect(draw()).toContain(`data-table="step${n}"`);
+    for (let n = 1; n <= 12; n++) expect(draw()).toContain(`data-table="step${n}"`);
     expect(h).toContain("a distributed non-key lies BETWEEN the keys");
     expect(h).toContain("EXTRAPOLATED");
     expect(h).toContain("UNIFAC");
+  });
+});
+
+describe("(f) the numbers of steps 7-12 and the problems", () => {
+  const v = (n: number, what: string): number => stepRows(n).find((r) => r.what === what)!.value!;
+  it("step 7: the efficiency as measured is the plant's input, above one, and the column at one barely moves", () => {
+    expect(v(7, "Murphree efficiency of the plant, an input of the case")).toBe(declared("murphreeEfficiency"));
+    expect(declared("murphreeEfficiency")!).toBeGreaterThan(1);
+    expect(Math.abs(v(7, "i-butane in the distillate: efficiency one against the plant") - (gold("measured", "kpi", "splitter", "x_D_LK")! / anchor("distillate", "isoButane")! - 1) * 100)).toBeLessThan(0.2);
+    for (const k of ["x_D_LK", "x_B_HK", "Q_reboiler_kW"]) expect(Math.abs(gold("ideal", "kpi", "splitter", k)! / gold("measured", "kpi", "splitter", k)! - 1), k).toBeLessThan(0.002);
+    expect(v(7, "ideal trays over real trays, plant")).toBeCloseTo(plantGeom("overallEfficiency")!, 0);
+  });
+  it("step 8: the rated diameter is the plant's, the sections bracket it, the flood approach is below one, no downcomer is beyond its limit", () => {
+    expect(v(8, "diameter at which the tray is rated")).toBe(plantGeom("diameter"));
+    expect(v(8, "diameter the rectifying flows ask for")).toBeGreaterThan(v(8, "diameter at which the tray is rated"));
+    expect(v(8, "diameter the stripping flows ask for")).toBeGreaterThan(v(8, "diameter at which the tray is rated"));
+    expect(v(8, "largest approach to flooding")).toBeLessThan(1);
+    expect(v(8, "stages whose downcomer backup exceeds its limit")).toBe(0);
+    expect(v(8, "stages below the closed balance point of the valves")).toBe(0);
+    expect(v(8, "valves per tray (the case's transcription of Table 1)")).toBe(772);
+  });
+  it("step 9: the duties and the boundary heat are one number, the condenser is the sum of its two zones", () => {
+    expect(heatSum()!).toBeCloseTo(gold("sized", "boundary", "global", "Q_boundary_kW")!, 6);
+    expect(v(9, "reboiler duty")).toBe(gold("measured", "kpi", "splitter", "Q_reboiler_kW"));
+    expect(v(9, "subcooling part over the total condenser duty")).toBeGreaterThan(0);
+    expect(v(9, "subcooling part over the total condenser duty")).toBeLessThan(50);
+  });
+  it("step 10: the profile's two ends are the golden temperatures, and the steepest pair is read from the profile", () => {
+    expect(PROFILE_T.length).toBe(75);
+    expect(PROFILE_T[0]! + 273.15).toBeCloseTo(gold("measured", "kpi", "splitter", "T_top")!, 6);
+    expect(PROFILE_T[74]! + 273.15).toBeCloseTo(gold("measured", "kpi", "splitter", "T_bottom")!, 6);
+    for (let k = 1; k < 75; k++) expect(PROFILE_T[k]!, String(k)).toBeGreaterThan(PROFILE_T[k - 1]!);
+    const a = steepest(false), b = steepest(true);
+    expect(a.dT).toBeGreaterThanOrEqual(b.dT);
+    expect(b.stage).toBeGreaterThan(1);
+    expect(v(10, "steepest change between two stages")).toBe(a.dT);
+    expect(a.dT).toBeGreaterThan(v(10, "mean change of temperature per tray"));
+  });
+  it("step 11: the overhead vapour is D (1 + R), the drum volume over the condensate flow is the residence time, the refusal is in the engine", () => {
+    expect(overheadVapour()!).toBeCloseTo(flowKmolH("distillate")! * (1 + gold("sized", "kpi", "splitter", "R")!), 9);
+    expect(v(11, "drum volume over condensate flow")).toBeCloseTo(v(11, "residence time the drum is sized for"), 1);
+    const src = read("src/postProcessing/sizing/ReliefValveSize.cpp");
+    expect(src).toContain('const std::vector<std::string> implemented = { "blockedOutlet", "fire" };');
+    expect(src).toContain('w == "coolingFailure"');
+  });
+  it("step 12: the three refusals are in the engine's own source", () => {
+    const col = read("src/unitOperations/distillation/ColumnSpec.cpp") + read("src/unitOperations/distillation/ColumnDiagnosis.cpp");
+    expect(col).toContain("must be 2..nStages");
+    expect(col).toContain("is physically infeasible");
+  });
+  it("the problems: the solutions are the arithmetic of the statements", () => {
+    expect(CASE_STUDY_PROBLEMS.map((p) => p.n)).toEqual([1, 2, 3, 4]);
+    const sol = caseStudyProblemSolutions();
+    expect(sol[1]!.lines[0]).toContain("116.7 %");
+    expect(sol[2]!.lines[0]).toContain("650.0 kW");
+    expect(sol[3]!.lines[1]).toContain("520.0 kPa");
+    expect(sol[4]!.lines[0]).toContain("200.0 kmol/h");
+    expect(sol[4]!.lines[1]).toContain("11600.0 kg/h");
+    for (const p of CASE_STUDY_PROBLEMS) expect(Object.keys(sol[p.n]!).sort()).toEqual(["error", "lines"]);
+    expect(CS_PROBLEM.efficiency.ideal).toBe(70);
+    for (const n of [1, 2, 3, 4]) expect(draw()).toContain(`data-problem="${n}"`);
+  });
+  it("the quiz has five questions, and the chapter draws them and the problems", () => {
+    expect(CASE_STUDY_QUIZ.length).toBe(5);
+    const h = text(draw());
+    expect(h).toContain("Three damaged copies");
+    for (const q of CASE_STUDY_QUIZ) expect(h).toContain(q.q.replace(/\s+/g, " "));
   });
 });

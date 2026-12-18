@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 144,
+      "chapterCount": 145,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -465,6 +465,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
         },
         {
           "tool": "phase-contact",
@@ -2227,7 +2233,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 47,
+      "chapterCount": 48,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2366,6 +2372,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
         },
         {
           "tool": "phase-contact",
@@ -2658,7 +2670,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 34,
+      "chapterCount": 35,
       "chapters": [
         {
           "tool": "column-system",
@@ -2731,6 +2743,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
         },
         {
           "tool": "phase-contact",
@@ -2878,12 +2896,12 @@
         "distillation"
       ],
       "line": null,
-      "intro": "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
       "entry": "column-system",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 12,
+      "chapterCount": 13,
       "chapters": [
         {
           "tool": "column-system",
@@ -2956,6 +2974,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
         }
       ],
       "toWrite": [],
@@ -4650,6 +4674,12 @@
       "id": "phases-in-contact",
       "home": "phase-equilibrium",
       "family": "phase-equilibrium",
+      "referencedFrom": []
+    },
+    {
+      "id": "column-case-study",
+      "home": "distillation",
+      "family": "distillation",
       "referencedFrom": []
     },
     {

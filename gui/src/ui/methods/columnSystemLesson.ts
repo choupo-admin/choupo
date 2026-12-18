@@ -240,7 +240,14 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     body: "The balances above are written on the boundary and do not depend on what is inside it, so they "
       + "hold for every variant.  What a variant changes is the term that is added, the stage model inside, "
       + "or the meaning of the products.  The table lists the variants of industry by what each changes "
-      + "and by the chapter of this family that treats it; a variant that no chapter treats is named as such.",
+      + "and by the chapter of this family that treats it; a variant that no chapter treats is named as such.  One "
+      + "column of the plain kind, measured at a plant, is taken through every decision in the case study.",
+    leadsTo: {
+      tool: "column-case-study",
+      toolLabel: "One column, every decision",
+      stepTitle: "What the separation asks and what must close",
+      body: "That chapter takes one industrial butane splitter from the feed to the money, step by step, with the engine's numbers beside the plant's.",
+    },
   },
 ];
 
