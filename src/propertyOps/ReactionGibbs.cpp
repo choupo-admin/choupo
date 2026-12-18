@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "ReactionGibbs.H"
 
 #include "core/Advisory.H"
@@ -95,7 +96,8 @@ Potential price(const Component& c, scalar T, const PhaseWord& ph)
     //  `integrated` = the record's own rung with its heat capacity integrated
     //  from 298.15 K; `crossing` = a phase change taken at 298.15 K on the way.
     const bool ownRung = (c.referenceStateWord() == ph.rung);
-    return { c.h_formation(T, ph.phase), c.s_formation(T, ph.phase),
+    const PurePhase door = PurePhase::of(c, ph.phase);
+    return { door.h(T), door.s(T),
              ownRung ? "integrated" : "crossing" };
 }
 

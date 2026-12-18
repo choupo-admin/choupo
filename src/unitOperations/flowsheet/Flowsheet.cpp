@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "Flowsheet.H"
 #include "core/PropertySourceLog.H"
 #include "core/DictAudit.H"
@@ -5133,7 +5134,7 @@ int Flowsheet::solve(const DictPtr& dict,
             scalar solidH = 0.0;            // kW
             for (std::size_t i = 0; i < s.s.size() && i < thermo.n(); ++i)
                 if (s.s[i] > 0.0)
-                    solidH += s.s[i] * thermo.comp(i).h_formation(s.T, "solid");
+                    solidH += s.s[i] * thermo.purePhase(i, "solid").h(s.T);
             s.H_flow_kW = (s.H_valid ? s.F * s.H : 0.0) + solidH;
             s.H_flow_valid = std::isfinite(s.H_flow_kW)
                           && (s.H_valid || solidH != 0.0);

@@ -136,6 +136,7 @@ by two variables; a case is self-contained.  Detail: `docs/ai/case-layout.md`.
 * The repository is English (US); conversation with Vítor is Portuguese.
 * Factories explicit (`registerType`, `New`, `registerBuiltins()` in
   `main.cpp`); no macro registration.
+* A pure phase's h, s, g, cp, v (vapour, liquid, a named solid) is read through `ThermoPackage::purePhase` only; contract in `docs/architecture/settled-contracts.md` (grep "NAMED PHASES"); gate `check_phase_transitions`.
 * New unit operation: `src/unitOperations/<category>/`, one `reg(...)` line,
   WASM rebuild, rule §3.  A liquid density, viscosity, surface tension or
   diffusivity comes ONLY from `liquidProperty::evaluate`.

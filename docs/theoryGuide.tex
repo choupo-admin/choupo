@@ -5288,6 +5288,73 @@ under \file{<case>/constant/components/<name>.dat} follow the same
 rule: a non-gas datum must declare its \code{referenceState} so the
 datum is unambiguous at the source of truth.
 
+\subsection{One door for a pure phase: \code{purePhase}}
+\label{sec:pure-phase-door}
+
+A substance has one enthalpy datum (the elements, Section~\ref{sec:elements-reference})
+and, in its record, several phases: the vapour and the liquid named by the
+record's own heat-capacity and vapour-pressure blocks, and a crystal.  Every
+unit that prices a stream reads these phases; the named-phases design gives
+them \emph{one} door, so that two units can never price one crystal on two
+surfaces.  \code{ThermoPackage::purePhase(i, phase)}
+(\file{src/thermo/ThermoPackage.H:186}) returns a cheap handle
+(\file{src/thermo/phase/PurePhase.H}) with five \emph{separate} questions,
+$h$, $s$, $g$, $c_p$ and $v$.  The door is \emph{lazy}: a quantity nobody asks
+for is never formed, so a record with an enthalpy datum and no entropy datum
+answers $h$ and refuses $s$ by name, exactly as before.
+
+\paragraph{What it computes today.}  The door registers two laws, and both
+\emph{forward} to the existing arithmetic (\file{src/thermo/phase/PurePhase.cpp:53-71}),
+so no number moves:
+\begin{equation}
+  h_i^{\phi}(T) = \texttt{Component::h\_formation}(T,\phi),\quad
+  s_i^{\phi}(T) = \texttt{Component::s\_formation}(T,\phi),\quad
+  g_i^{\phi}(T) = \texttt{Component::g\_formation}(T,\phi),
+\end{equation}
+with $\phi\in\{\text{gas},\text{liquid},\text{solid}\}$
+(\file{src/thermo/Component.cpp:1262, 1397, 1471}).  The law is
+\code{datum} when the record carries the phase's own rung
+(\code{standardThermochemistry}, top level or sub-block; chosen at
+\file{src/thermo/phase/PurePhase.cpp:108-114}) and \code{legacyCrossing}
+otherwise: the phase is reached from the 298.15~K datum by the crossing
+$\Delta h = \int c_p\,dT$ the engine has always walked.  The heat capacity
+$c_p$ is read from the phase's own model and refused by name when the record
+has none (\file{PurePhase.cpp:75-100}); the molar volume $v$ is refused by name
+(\file{PurePhase.cpp:102-106}) because no law carries one yet.
+
+\paragraph{The identity the door must keep.}  $g = h - Ts$ is the Gibbs
+energy of the phase on its own datum, so the Gibbs--Helmholtz relations
+\begin{equation}
+  h + T^2\,\frac{\partial (g/T)}{\partial T} = 0,
+  \qquad
+  s + \frac{\partial g}{\partial T} = 0
+\end{equation}
+hold exactly when $h$ and $s$ are built from \emph{one} heat capacity.  The
+gate \code{check\_phase\_transitions} (arm~d) evaluates both by central
+difference ($\pm0.01$~K) for every catalogue record and phase word, to the
+absolute tolerance $\max(10^{-3}\,\mathrm{J/mol},\,10^{-8}\max(|g|,|h|,T|s|))$.  It does
+\emph{not} test that two phases meet at their transition: that is arm~(a), from
+the door's $g$, and it needs the first record that names a solid.
+
+\paragraph{Anchors, and the legality the gate holds.}  Every phase other than
+the datum is anchored by one preferred law of five kinds: \code{datum},
+\code{legacyCrossing}, \code{fusion} (to the liquid), \code{dissolution} (to
+the aqueous species) and \code{sublimationPressure} (to the vapour).  Only the
+first two exist in the engine; the others land with their first case.  Arm~(c)
+of the gate already refuses, by name, an anchor tree with a cycle or a missing
+target, two anchors on one phase with no \code{preferred}, a
+\code{sublimationPressure} solid on a record that has a liquid not declared on saturation,
+a \code{pureSolid} rung beside a \code{fusion} or \code{sublimationPressure}
+solid, and an equation-of-state limit passed off as a triple point.
+
+\paragraph{Validity and limits.}  A pure condensed phase has activity~1 and no
+mixing term (a solid solution is a future anchor kind, never a pure column).
+The door moves no arithmetic, so the 298~K crossing keeps its known residue at
+the water liquid--vapour transition ($-97$~J/mol at 373.15~K); it is measured
+and removed by later slices, not hidden here.  The contract is
+\file{docs/architecture/settled-contracts.md}, entry \emph{A substance is ONE
+component; its states are NAMED PHASES on ONE Gibbs surface}.
+
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}
 \label{sec:data-provenance-questions}

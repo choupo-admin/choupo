@@ -101,6 +101,7 @@ class LiquidDiffusivityModel;
 class LiquidViscosityModel; class LiquidViscosityMixingRule;
 class Phase;
 class PureFluidModel;
+class PurePhase; struct PhaseId;
 class SurfaceTensionModel; class SurfaceTensionMixingRule; struct LiquidMixingContext;
 class ThermalConductivityModel;
 class TransportModel;
@@ -178,6 +179,12 @@ public:
 
     std::size_t n() const { return components_.size(); }
     const Component& comp(std::size_t i) const { return components_.at(i); }
+
+    //  The ONE door for a component's pure-phase properties (named-phases
+    //  slice S1a).  Lazy: h(), s(), g(), cp(), v() each compute only what is
+    //  asked.  See thermo/phase/PurePhase.H (include it to use the handle).
+    PurePhase purePhase(const PhaseId& id) const;
+    PurePhase purePhase(std::size_t i, const std::string& phase) const;
     std::size_t indexOf(const std::string& name) const;
 
     // ----- Single-phase access (legacy VLE convenience) -------------------
