@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2136,
+  "cases": 2141,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 50
@@ -27273,6 +27273,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "RochaBravoFair"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -28255,6 +28269,23 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column14b_klemola_sizing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column15_klemola_ideal_trays": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -29038,6 +29069,48 @@
    "hasGolden": true
   },
   "tutorials/steady/distillation/shortcut01_benzene_toluene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "shortcutColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/shortcut02_klemola_c4_splitter": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "shortcutColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/distillation/shortcut02b_klemola_without_butenes": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "shortcutColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/shortcut03_c6c7_34kPa": {
    "application": "choupoSolve",
    "unitTypes": [
     "shortcutColumn"
@@ -36671,6 +36744,7 @@
     "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
     "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic",
     "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
+    "tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood",
     "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
@@ -36730,6 +36804,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
+    "tutorials/steady/distillation/column14b_klemola_sizing",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
@@ -36775,6 +36850,9 @@
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
+    "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
+    "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
+    "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
@@ -37470,6 +37548,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
+    "tutorials/steady/distillation/column14b_klemola_sizing",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
@@ -37907,6 +37986,7 @@
     "tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal",
     "tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic",
     "tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y",
+    "tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood",
     "tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated",
     "tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T01",
@@ -38065,7 +38145,10 @@
     "tutorials/plant/hda",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
-    "tutorials/steady/distillation/shortcut01_benzene_toluene"
+    "tutorials/steady/distillation/shortcut01_benzene_toluene",
+    "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
+    "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
+    "tutorials/steady/distillation/shortcut03_c6c7_34kPa"
    ],
    "sinusoidal": [
     "tutorials/ctrl/ctrl06_sine_disturbance",
@@ -39234,10 +39317,13 @@
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
     "tutorials/steady/distillation/column05_reactive_methylacetate",
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
+    "tutorials/steady/distillation/column14b_klemola_sizing",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
+    "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
     "tutorials/steady/flash/flash19_organic_and_precipitate",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
@@ -40817,6 +40903,7 @@
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
+    "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",

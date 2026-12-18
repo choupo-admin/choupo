@@ -1,0 +1,162 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column14b_klemola_sizing -- column14_klemola_c4_splitter with a sizing pass; an INDUSTRIAL i-butane/n-butane fractionator,
+  74 real trays, 2.9 m diameter, run on its own measured specification.
+
+  WHAT 14b ADDS (C754 S0a).  The separation below is column14's, unchanged; the ONE
+  declared change is a `hydraulics {}` block that RATES the plant's own tray (two-pass
+  Ballast V-1 valve, Table 1) at the built 2.9 m, plus the sizing and costing of postDict.
+  Every geometry number is Table 1's.  Four values are NOT in Table 1 and are the case's
+  declared choices: the valve thickness (1.88 mm, 14 gauge), the three-leg valve (R_vw),
+  carbon-steel valves, and Klein's aeration factor 0.6 (Perry Fig. 14-38b upper curve); the
+  valve orifice is the engine's assumed sharp.  The plant's geometry and efficiencies are in
+  constant/reference/klemola1996_geometry_efficiency.csv.  Its
+  `transport { interface { surfaceTension } }` entry (thermoPhysPropDict) is the only
+  other addition: the hydraulics pass refuses without one.
+
+  PRIMARY, and the only source used for any number below:
+
+      Klemola, K. T.; Ilme, J. K.  Distillation Efficiencies of an
+      Industrial-Scale i-Butane/n-Butane Fractionator.
+      Ind. Eng. Chem. Res. 1996, 35 (12), 4579-4586.  IE960390R.
+
+  The transcription record -- Tables 1 and 2 number by number, the efficiency
+  results, and the four things the paper does NOT publish -- is
+  docs/design/klemola-c4-splitter-reference-case.md.  No number in this case is
+  absent from that record; where the record says the paper is silent, this
+  header DECLARES an assumption and says it is one.
+
+  WHY THIS CASE EXISTS.  The corpus's other distillation tutorials are pinned
+  on self-recorded goldens; the closest thing to an external anchor
+  (acetone06/07) compares Choupo against another SIMULATION.  This is the first
+  column anchored on a measured plant.  What it puts under test is the COLUMN
+  MODEL -- the MESH solve, the declared tray efficiency, the material balance --
+  not an activity model: the system is nearly ideal, so a disagreement here
+  cannot be blamed on thermodynamics and then forgotten.
+
+  ---------------------------------------------------------------------------
+  1.  WHAT IS TRANSCRIBED, PER NUMBER  (record Sections 2 and 3, Tables 1 / 2)
+  ---------------------------------------------------------------------------
+
+      number of trays            74            Table 1  -> nStages 75 (see 2)
+      feed tray                  37            Table 2  -> feedStage 37 (see 2)
+      column top pressure        658.6 kPa     Table 2  -> P (see A2)
+      feed pressure              892.67 kPa    Table 2  -> used in A1 only
+      feed flow rate             26234 kg/h    Table 2  -> 0/feed (see 3)
+      distillate flow rate        8115 kg/h    Table 2  -> distillateRate (see 4)
+      reflux flow rate           92838 kg/h    Table 2  -> refluxRatio (see 5)
+      bottoms flow rate          18119 kg/h    Table 2  -> NOT an input (see 6)
+      Murphree tray efficiency   119.1 %       text p.4580 -> murphreeEfficiency
+      reflux temperature         18.5 C        Table 2  -> refluxTemperature (7)
+      boiler duty                10.240 MW     Table 2  -> NOT an input (see 8)
+
+  Table 1's tray geometry (2.900 m diameter, 0.600 m spacing, 4.9 m2 active
+  area, 772 valves, 18.82 % free hole area, ...) is transcribed in the record
+  and is read ONLY by the hydraulics block of this case (the rating of the built tray);
+  the separation reads none of it, because the anchor is the separation, not the rating.
+
+  ---------------------------------------------------------------------------
+  2.  STAGE COUNT AND FEED STAGE -- and one AMBIGUITY, declared
+  ---------------------------------------------------------------------------
+
+  Choupo's column cascade numbers stage 1 = TOP TRAY and stage N =
+  REBOILER; the total condenser sits outside the stage list (the distillate is
+  y_1, the vapour leaving the top tray, condensed).  So 74 real trays plus the
+  reboiler gives
+
+      nStages   75      (= 74 trays + 1 reboiler)
+      feedStage 37      (Table 2, taken as counted from the TOP)
+
+  ASSUMPTION A0 -- the paper prints "feed tray 37" and does not state the
+  direction of its tray numbering; the record does not either, and the primary
+  text was checked.  Counted from the bottom instead, the feed would sit on
+  tray 38 of 74 as Choupo numbers them: 37 vs 38 rectifying trays out of 74.
+  Stage 1 = top is taken because it is Choupo's own convention and because the
+  difference is one tray in the middle of a 74-tray column.  Anyone who
+  establishes the paper's direction should change this line and say so.
+
+  Sections 3 onward (the feed in moles, the thermal state of the feed, the distillate
+  rate, the reflux ratio and the remaining declared assumptions, with their
+  arithmetic) are in README.md, section "Derivations moved from the dictionary header".
+
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        splitter;
+        type        distillationColumn;
+        model       fullMESH;                   // see 10
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            //  Keys (C504): the paper's two keys, i-butane in the distillate and n-butane in the bottoms (Klemola & Ilme 1996, Table 2)
+            lightKey isoButane;  heavyKey nButane;
+            nStages        75;                  // 74 real trays + reboiler (2)
+            feedStage      37;                  // Table 2, from the top (A0)
+            P              658.6 kPa;           // Table 2 top pressure (A2)
+
+            distillateRate 142.023556 kmol/h;   // 8115 kg/h / 57.13841 (4)
+            refluxRatio    11.440296;           // 92838 / 8115 (5)
+            refluxTemperature 18.5 degC;        // Table 2 (7): subcooled reflux
+            //  feedQuality 0.9070666555 REMOVED (C235): a derived cross-check of the
+            //  engine's own A1 flash, not Klemola's number (the paper gives no feed T).
+            //  The stream's resolved state decides; 0/feed T is the old derivation.
+
+            murphreeEfficiency 1.191;           // MEASURED, p.4580 (11)
+
+            //  THE ONE DECLARED CHANGE FROM column14 (C754 S0a): a hydraulics block that RATES
+            //  the built tray.  Everything above is column14's, byte for byte.  The tray is the
+            //  plant's own, Klemola & Ilme 1996 Table 1: two-pass Ballast V-1 valve, at the built
+            //  2.9 m (a two-pass tray is RATED at a declared diameter; DESIGN is not implemented).
+            hydraulics
+            {
+                trayType         valve;     // Ballast V-1, moving valves: RATED by Klein (Perry 14-101..14-109)
+                passes           2;         // Table 1
+                diameter         2.900;     // m, Table 1
+                activeArea       4.9;       // m2, Table 1
+                flowPathLength   0.967;     // m per pass, Table 1
+                sideWeirLength   1.859;     // m, Table 1
+                centreWeirLength 2.885;     // m, Table 1
+                weirHeight       0.051;     // m, Table 1
+                traySpacing      0.600;     // m, Table 1
+                holeDiameter     0.039;     // m, Table 1 (valve orifice in the deck)
+                numberOfValves   772;       // Table 1 (per tray)
+                deckThickness    0.002;     // m, Table 1 (t_t)
+                sideDowncomerArea   0.86;   // m2, SUM of the two side downcomers (Table 1)
+                centreDowncomerArea 0.86;   // m2, the one centre downcomer (Table 1)
+                //  DECLARED by the case, NOT in Table 1 (same three as column38):
+                valveThickness   0.00188;   // m, t_u: 14 gauge
+                valveLegs        threeLegs; // R_vw, Perry Table 14-11
+                valveMaterial    carbonSteel;
+                aerationFactor   0.6;       // Klein beta, Perry Fig. 14-38b UPPER curve
+            }
+        }
+
+        compositionTol  1e-7;
+        maxOuterIter    2000;                   // 74 trays is a long cascade (10)
+    }
+);
+
+/*---------------------------------------------------------------------------*\
+  ASSUMPTION A2 -- THE COLUMN PRESSURE.  Table 2 gives ONLY the column TOP
+  pressure, 658.6 kPa; record Section 5.3 names the gap (there is no
+  tray-by-tray profile, and the 892.67 kPa feed pressure is a LINE pressure,
+  not a tray pressure).  A real 74-tray valve column carries a measurable
+  pressure drop from bottom to top.  This case declares ONE pressure, the
+  measured top pressure, applied to every stage -- because the case's `P` is one number and because inventing a drop would mean inventing
+  a per-tray dry-plate and froth model that no number in the paper constrains.
+
+  The consequence, stated: the stripping section is modelled at a LOWER
+  pressure than it runs at, so the bottom temperatures this case reports are
+  below the plant's.  That is a declared approximation, not a fitted one.
+\*---------------------------------------------------------------------------*/

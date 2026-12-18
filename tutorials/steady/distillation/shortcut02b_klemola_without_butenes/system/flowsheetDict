@@ -1,0 +1,30 @@
+/*---------------------------------------------------------------------------*\
+  shortcut02b_klemola_without_butenes -- the FUG shortcut on column14's feed
+  WITH THE THREE BUTENES REMOVED (a NAMED change).
+
+  shortcut02_klemola_c4_splitter is refused: 1-butene, isobutene and
+  trans-2-butene boil between the keys.  This witness deletes those three
+  components and keeps the other six molar flows unchanged (no renormalisation),
+  so the keys' flows, and column14's recoveries, are those of shortcut02.
+  Pressure, feed T, thermodynamics (UNIFAC + SRK), keys and reflux are
+  column14's.  The totals and the results are in README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        shortcutColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            lightKey      isoButane;
+            heavyKey      nButane;
+            recoveryLK    0.99027894;      // column14's distillate iC4 / feed iC4
+            recoveryHK    5.2512e-05;      // column14's distillate nC4 / feed nC4
+            refluxRatio   11.440296;       // column14's R, declared
+        }
+    }
+);

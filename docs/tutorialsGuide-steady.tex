@@ -428,6 +428,40 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber03c\_gpdc\_near\_flood}{tutorials/steady/absorption/packedAbsorber03c\_gpdc\_near\_flood}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (scrubber) at (0.0,-0.0) {\textbf{scrubber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(scrubber.west)+(-1.05,-0.17)$) -- ($(scrubber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(scrubber.west)+(-1.05,0.17)$) -- ($(scrubber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(scrubber.east)+(0,-0.17)$) -- ($(scrubber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(scrubber.east)+(0,0.17)$) -- ($(scrubber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed absorber near flood: packedAbsorber03 at 30 times the gas load with hydraulics GPDC}
+\tutreadme{The tower of packedAbsorber03 (1.0 m diameter, 4 m of Mellapak 250Y, 2160 kmol/h of water at the top, 30 bar, 298.15 K, Tsai area, Wang films) with two declared changes that belong together: hydraulics GPDC; (pressure drop and flood from the generalised chart, Wang 2015 Eq 6-22, with the Kister-Gill flood drop, Perry 9th Eq 14-142; holdup, area and films stay Rocha-Bravo-Fair/Tsai/Wang) and a gas load 30 times packedAbsorber03's (1080 kmol/h of 10 mol \% CO2 in N2 instead of 36), which moves the bed from 3e-4 of flood to 0.83 of flood. The packing factor of the chart (66 1/m) is the record's: only Mellapak-250Y.dat carries one.}
+\tutreadme{For contrast, packedAbsorber03 itself prints a flood fraction of 3e-4 and a pressure drop of 1.1 Pa (Rocha-Bravo-Fair, a gas load far below its data); its F\_LV is far from the chart's centre, which is why this witness raises the gas load instead of reading the base case's chart value. At 100 times the base gas load the bed FLOODS and the run is refused by name (C\_P 2.97 against the flood value 1.43, flood drop 801.7 Pa/m); at 30 times it is 0.83 of flood.}
+\tutreadme{$\ast$ The flood fraction is the chart's: the bed floods where the capacity parameter reaches the Kister-Gill flood value for the flood drop of 801.7 Pa/m; 0.83 is the largest cell's ratio. $\ast$ The recovery is small by construction (L/V = 2 against 60 in packedAbsorber03): the case is a hydraulics witness, not a design; do not read its H\_OG against packedAbsorber03's (the gas film and the Henry-driving force are no longer those of a light gas). $\ast$ The chart is a correlation with a stated scatter; the Wang 2015 appendix compares it with measured data (the chart floods 5.3 \% early and overstates the irrigated drop by 60 \% on the data she reports). $\ast$ The case does not run packedAbsorber03's Rocha-Bravo-Fair hydraulics at the same load: the one declared change is the chart.}
+\tutreadme{Mellapak-250Y record: Tsai et al., AIChE J. 57 (2011) 1173, Table 2; Rocha et al., Ind. Eng. Chem. Res. 35 (1996) 1660. GPDC: C. Wang, PhD dissertation, UT Austin (2015), Eq 6-22; Kister and Gill (1991); Perry 9th ed. Eq 14-142. Henry constant and diffusivity of CO2 in water: as packedAbsorber01.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.3}
+\goldrow{stream}{gasIn}{T}{298.15}
+\goldrow{stream}{gasOut}{F}{0.298900892128}
+\goldrow{stream}{gasOut}{T}{298.15}
+\goldrow{stream}{liquidIn}{F}{0.6}
+\goldrow{stream}{liquidIn}{T}{298.15}
+\goldrow{stream}{liquidOut}{F}{0.601099107872}
+\goldrow{stream}{liquidOut}{T}{298.15}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.298900892128}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.601099107872}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{14.9321831803}
+\goldrow{kpi}{scrubber}{L\_in}{0.6}
+\goldrow{kpi}{scrubber}{L\_over\_V}{2}
+\goldrow{kpi}{scrubber}{N\_OG\_CO2}{0.267877774584}
+\goldmore{40}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber04\_NH3\_water\_speciated}{tutorials/steady/absorption/packedAbsorber04\_NH3\_water\_speciated}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2734,6 +2768,71 @@ That shape is worth more than a single number. At 74 trays and R = 11.4 this col
 \end{tutgolden}
 
 \clearpage
+\tutentry{column14b\_klemola\_sizing}{tutorials/steady/distillation/column14b\_klemola\_sizing}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitter) at (0.0,-0.0) {\textbf{splitter}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(splitter.west)+(-1.05,0.00)$) -- ($(splitter.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(splitter.east)+(0,-0.17)$) -- ($(splitter.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(splitter.east)+(0,0.17)$) -- ($(splitter.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Column14 with a sizing pass: the same Klemola-Ilme industrial C4 splitter, plus a rating of the plant's two-pass valve trays at the built 2.9 m (flood approach, downcomer backup, pressure drop) and the Turton cost of shell, trays, condenser, reboiler and drum}
+\begin{tutnarrative}
+column14\_klemola\_c4\_splitter with a sizing pass; an INDUSTRIAL i-butane/n-butane fractionator, 74 real trays, 2.9 m diameter, run on its own measured specification.
+
+WHAT 14b ADDS (C754 S0a). The separation below is column14's, unchanged; the ONE declared change is a `hydraulics \{\}` block that RATES the plant's own tray (two-pass Ballast V-1 valve, Table 1) at the built 2.9 m, plus the sizing and costing of postDict. Every geometry number is Table 1's. Four values are NOT in Table 1 and are the case's declared choices: the valve thickness (1.88 mm, 14 gauge), the three-leg valve (R\_vw), carbon-steel valves, and Klein's aeration factor 0.6 (Perry Fig. 14-38b upper curve); the valve orifice is the engine's assumed sharp. The plant's geometry and efficiencies are in constant/reference/klemola1996\_geometry\_efficiency.csv. Its `transport \{ interface \{ surfaceTension \} \}` entry (thermoPhysPropDict) is the only other addition: the hydraulics pass refuses without one.
+
+PRIMARY, and the only source used for any number below:
+
+Klemola, K. T.; Ilme, J. K. Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 1996, 35 (12), 4579-4586. IE960390R.
+
+The transcription record -- Tables 1 and 2 number by number, the efficiency results, and the four things the paper does NOT publish -- is docs/design/klemola-c4-splitter-reference-case.md. No number in this case is absent from that record; where the record says the paper is silent, this header DECLARES an assumption and says it is one.
+
+WHY THIS CASE EXISTS. The corpus's other distillation tutorials are pinned on self-recorded goldens; the closest thing to an external anchor (acetone06/07) compares Choupo against another SIMULATION. This is the first column anchored on a measured plant. What it puts under test is the COLUMN MODEL -- the MESH solve, the declared tray efficiency, the material balance -- not an activity model: the system is nearly ideal, so a disagreement here cannot be blamed on thermodynamics and then forgotten.
+
+1. WHAT IS TRANSCRIBED, PER NUMBER (record Sections 2 and 3, Tables 1 / 2)
+
+number of trays 74 Table 1 $\to$ nStages 75 (see 2) feed tray 37 Table 2 $\to$ feedStage 37 (see 2) column top pressure 658.6 kPa Table 2 $\to$ P (see A2) feed pressure 892.67 kPa Table 2 $\to$ used in A1 only feed flow rate 26234 kg/h Table 2 $\to$ 0/feed (see 3) distillate flow rate 8115 kg/h Table 2 $\to$ distillateRate (see 4) reflux flow rate 92838 kg/h Table 2 $\to$ refluxRatio (see 5) bottoms flow rate 18119 kg/h Table 2 $\to$ NOT an input (see 6) Murphree tray efficiency 119.1 \% text p.4580 $\to$ murphreeEfficiency reflux temperature 18.5 C Table 2 $\to$ refluxTemperature (7) boiler duty 10.240 MW Table 2 $\to$ NOT an input (see 8)
+
+Table 1's tray geometry (2.900 m diameter, 0.600 m spacing, 4.9 m2 active area, 772 valves, 18.82 \% free hole area, ...) is transcribed in the record and is read ONLY by the hydraulics block of this case (the rating of the built tray); the separation reads none of it, because the anchor is the separation, not the rating.
+
+2. STAGE COUNT AND FEED STAGE -- and one AMBIGUITY, declared
+
+Choupo's column cascade numbers stage 1 = TOP TRAY and stage N = REBOILER; the total condenser sits outside the stage list (the distillate is y\_1, the vapour leaving the top tray, condensed). So 74 real trays plus the reboiler gives
+
+nStages 75 (= 74 trays + 1 reboiler) feedStage 37 (Table 2, taken as counted from the TOP)
+
+ASSUMPTION A0 -- the paper prints "feed tray 37" and does not state the direction of its tray numbering; the record does not either, and the primary text was checked. Counted from the bottom instead, the feed would sit on tray 38 of 74 as Choupo numbers them: 37 vs 38 rectifying trays out of 74. Stage 1 = top is taken because it is Choupo's own convention and because the difference is one tray in the middle of a 74-tray column. Anyone who establishes the paper's direction should change this line and say so.
+
+Sections 3 onward (the feed in moles, the thermal state of the feed, the distillate rate, the reflux ratio and the remaining declared assumptions, with their arithmetic) are in README.md, section "Derivations moved from the dictionary header".
+
+\end{tutnarrative}
+\tutreadme{A sibling of column14\_klemola\_c4\_splitter, which stays the measured specification, untouched. The separation block is column14's, line for line (75 stages, feed stage 37, 658.6 kPa, distillate rate, reflux ratio 11.440296, subcooled reflux at 18.5 degC, Murphree efficiency 1.191 on the full MESH). One change is declared: a hydraulics block that RATES the plant's own tray at the built 2.9 m, and sizing and costing blocks in system/postDict, so the run answers the question column14 does not ask: how close to flood is the built column, and what would it cost.}
+\tutreadme{From the plant (Klemola \& Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579, Table 1), every geometry number of the hydraulics block: two-pass Ballast V-1 valve tray, diameter 2.900 m, active area 4.9 m2, flow path 0.967 m per pass, side weir 1.859 m, centre weir 2.885 m, downcomers 0.86 m2 (sum of the two sides) and 0.86 m2 (centre), tray spacing 0.600 m, outlet weir 51 mm, 772 valves of 39 mm, deck 2 mm. The plant's geometry and efficiencies are in constant/reference/klemola1996\_geometry\_efficiency.csv, with the table or page each value is read from.}
+\tutreadme{The paper does not publish these; they are the case's declared choices (the same three as column38\_klemola\_computed\_efficiency):}
+\tutreadme{1. Valve thickness 1.88 mm (14 gauge): the dry head scales with it. 2. Three-leg valve, carbon steel (R\_vw of Perry Table 14-11, density of carbon steel). The valve orifice is the engine's assumed sharp. 3. Klein's aeration factor 0.6, the upper curve of Perry Fig. 14-38b. The weep point is NOT checked (the engine has no valve weep correlation); the run reports only how many trays sit below the closed balance point.}
+\tutreadme{A two-pass tray is RATED at a declared diameter; DESIGN of a two-pass tray is not implemented, so no flood fraction is chosen here. The comparison with the plant is the flood approach the engine computes at the built diameter. The plant's own flood approach is not published.}
+\tutreadme{The condenser, reboiler and drum sides (U, LMTD, design pressure) are the case's declarations; the paper prints none.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0863020558333}
+\goldrow{stream}{bottoms}{T}{335.085238048}
+\goldrow{stream}{distillate}{F}{0.0394509877778}
+\goldrow{stream}{distillate}{T}{291.65}
+\goldrow{stream}{feed}{F}{0.125753043611}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{kpi}{splitter}{B}{0.0863020558333}
+\goldrow{kpi}{splitter}{D}{0.0394509877778}
+\goldrow{kpi}{splitter}{F\_CBP\_active\_Pa05}{0.704709907119}
+\goldrow{kpi}{splitter}{F\_CBP\_hole\_Pa05}{3.74429502885}
+\goldrow{kpi}{splitter}{Q\_condensate\_m3\_s}{0.0541608027288}
+\goldrow{kpi}{splitter}{Q\_condenserCondensing\_kW}{-8332.02398618}
+\goldrow{kpi}{splitter}{Q\_condenserSubcooling\_kW}{-1820.94403183}
+\goldrow{kpi}{splitter}{Q\_condenser\_kW}{-10152.968018}
+\goldmore{115}
+\end{tutgolden}
+
+\clearpage
 \tutentry{column15\_klemola\_ideal\_trays}{tutorials/steady/distillation/column15\_klemola\_ideal\_trays}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4706,6 +4805,110 @@ Compare with the rigorous column01 (Wang-Henke): FUG is a fast design estimate; 
 \goldrow{kpi}{column}{theta}{1.42716041594}
 \goldrow{kpi}{column}{x\_B\_HK}{0.99}
 \goldrow{kpi}{column}{x\_D\_LK}{0.99}
+\goldmore{13}
+\end{tutgolden}
+
+\clearpage
+\tutentry{shortcut02\_klemola\_c4\_splitter}{tutorials/steady/distillation/shortcut02\_klemola\_c4\_splitter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny shortcutColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Shortcut (FUG) of the Klemola C4 splitter feed: refused, a non-key boils between the keys}
+\begin{tutnarrative}
+the FUG shortcut on column14's FULL feed.
+
+The feed (nine components), pressure, thermodynamics, keys (i-butane light, n-butane heavy) and operating reflux are those of column14\_klemola\_c4\_splitter; the recoveries below are column14's full MESH products, not the paper's. How they are derived, and why the run is refused, is in README.md.
+
+EXPECTED: the shortcut refuses this feed (a non-key boils between the keys); the witness with the butenes removed is shortcut02b\_klemola\_without\_butenes.
+
+\end{tutnarrative}
+\tutreadme{The full nine-component feed of column14\_klemola\_c4\_splitter (26234 kg/h, 658.6 kPa) cut by the FUG shortcut (shortcutColumn) with column14's keys (i-butane light, n-butane heavy) and column14's reflux, refluxRatio 11.440296;. The recoveries are what column14's full MESH delivered (engine products, not the paper's, whose products do not close): recoveryLK 0.99027894 (142.023556 kmol/h x 0.924342416 / 132.567090), recoveryHK 5.2512e-05.}
+\tutreadme{Column14's full MESH does not close the paper's products (98.4 \% against 99.3 \%), so the engine's own are used: D = 142.023556 kmol/h, x\_D(iC4) = 0.924342416, x\_D(nC4) = 1.12868e-4, hence recoveryLK = 142.023556 x 0.924342416 / 132.567090 = 0.99027894 and recoveryHK = 142.023556 x 1.12868e-4 / 305.260832 = 5.2512e-05.}
+\tutreadme{Why the shortcut refuses: 1-butene (Tb 266.84 K) and isobutene (266.15 K) boil between the keys (261.40 K and 272.65 K).}
+\tutreadme{The run exits 2 and prints a sentence containing "a distributed non-key lies BETWEEN the keys":}
+\tutreadme{ShortcutColumn: a distributed non-key lies BETWEEN the keys (relative volatility strictly between 1 and alpha\_LK = 1.318139): 1Butene (alpha = 1.284750), isoButene (alpha = 1.291429), trans2Butene (alpha = 1.038454). Underwood's equation then has a pole inside the bracket and needs one root per adjacent alpha pair, which this shortcut does not implement -- use model simultaneous; on a rigorous distillationColumn, or choose the keys adjacent in volatility.}
+\tutreadme{The shortcut's sharp-split, one-root Underwood needs the keys adjacent in volatility. The C4 cut carries three butenes (1-butene, isobutene, trans-2-butene) that boil between i-butane and n-butane; the method says so by name instead of answering. The rigorous column (column14) has no such limit. The numbers for the same cut without the butenes are in shortcut02b\_klemola\_without\_butenes. Run time 0.03 s.}
+
+\clearpage
+\tutentry{shortcut02b\_klemola\_without\_butenes}{tutorials/steady/distillation/shortcut02b\_klemola\_without\_butenes}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny shortcutColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Shortcut (FUG) design of the Klemola C4 splitter with the three butenes removed}
+\begin{tutnarrative}
+the FUG shortcut on column14's feed WITH THE THREE BUTENES REMOVED (a NAMED change).
+
+shortcut02\_klemola\_c4\_splitter is refused: 1-butene, isobutene and trans-2-butene boil between the keys. This witness deletes those three components and keeps the other six molar flows unchanged (no renormalisation), so the keys' flows, and column14's recoveries, are those of shortcut02. Pressure, feed T, thermodynamics (UNIFAC + SRK), keys and reflux are column14's. The totals and the results are in README.md.
+
+\end{tutnarrative}
+\tutreadme{The witness of shortcut02\_klemola\_c4\_splitter (which is refused). Named change: 1-butene, isobutene and trans-2-butene are deleted from the component list and the feed (2.335548 of 452.710957 kmol/h, 0.52 \%). The other six molar flows are kept unchanged -- not renormalised -- so the keys' flows, and with them column14's recoveries (0.99027894 / 5.2512e-05), are exactly those of shortcut02; the feed total is 450.375409 kmol/h. Pressure, feed temperature (329.5214 K), UNIFAC + SRK thermodynamics, keys and refluxRatio 11.440296; are column14's.}
+\tutreadme{Compare column14: 74 real trays + reboiler at E\_MV = 1.191 (about 88 theoretical-equivalent), feed on stage 37. The shortcut asks for 113 theoretical stages with the feed on stage 97: constant alpha at one temperature on a close-boiling pair at R/R\_min = 1.15 sits on the steep part of Gilliland's curve, so N is very sensitive to R\_min and the number is an order-of-magnitude check, not a design.}
+\tutreadme{Constant relative volatility at the feed bubble point; the butenes are absent (named change); the recoveries are the full MESH's of the column WITH butenes, so this is a consistency check, not an independent design; no efficiency, no hydraulics, no subcooled reflux.}
+\tutreadme{Column14 (Klemola and Ilme, IECR 35 (1996) 4579, Table 2). FUG: Fenske 1932, Underwood 1948, Gilliland 1940 (Theory Guide, shortcut column).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0861572104942}
+\goldrow{stream}{bottoms}{T}{335.091332751}
+\goldrow{stream}{distillate}{F}{0.0389470697836}
+\goldrow{stream}{distillate}{T}{317.993283171}
+\goldrow{stream}{feed}{F}{0.125104280278}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{kpi}{column}{B}{0.0861572104942}
+\goldrow{kpi}{column}{D}{0.0389470697836}
+\goldrow{kpi}{column}{N\_min}{52.4239819529}
+\goldrow{kpi}{column}{N\_theoretical}{113.062761988}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-8127.73236375}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{7908.63248499}
+\goldrow{kpi}{column}{R}{11.440296}
+\goldrow{kpi}{column}{R\_min}{9.92066471416}
+\goldmore{14}
+\end{tutgolden}
+
+\clearpage
+\tutentry{shortcut03\_c6c7\_34kPa}{tutorials/steady/distillation/shortcut03\_c6c7\_34kPa}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny shortcutColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Shortcut (FUG) design of the cyclohexane / n-heptane column37 separation at 34 kPa}
+\begin{tutnarrative}
+the FUG shortcut of the column37 separation.
+
+The feed, pressure (34 kPa), keys and operating reflux (R = 5) are those of column37\_yanagi\_efficiency\_fullMESH. The recoveries are what column37's full MESH delivered (the distillate split, README.md): the question the shortcut answers is "how many theoretical stages does that split need at R = 5, and how near is R to R\_min?". Constant relative volatility, evaluated once at the feed's bubble point.
+
+\end{tutnarrative}
+\tutreadme{The cyclohexane / n-heptane feed of column37\_yanagi\_efficiency\_fullMESH (25 kmol/h equimolar liquid at 320 K, 34 kPa; the FRI system of Yanagi \& Sakata 1982) cut by the FUG shortcut (shortcutColumn) instead of the full MESH. The ONE declared difference from column37 is the method: the keys, pressure and operating reflux (R = 5, refluxRatio 5;) are column37's, and the recoveries are what column37's full MESH delivered (0.8954 of the cyclohexane and 0.1046 of the n-heptane to the distillate: x\_D = 0.89538, D = B = 12.5 kmol/h).}
+\tutreadme{Compare column37: 11 stages (10 trays + reboiler) at Murphree efficiencies 0.71-0.91 (mean 0.80), feed on stage 6. The shortcut asks for 8.9 theoretical stages; the 11 physical stages of column37 are 8.9 only if the overall efficiency is about 0.8 -- the order of the mean E\_MV, no more: constant alpha at the feed bubble point, sharp split, and Gilliland's correlation are each a few-percent approximation.}
+\tutreadme{Constant relative volatility at one temperature (the column's range is 323-336 K); the recoveries are the full MESH's, so this is a consistency check of the shortcut against the rigorous column, not an independent design; no tray efficiency, no hydraulics.}
+\tutreadme{Feed, pressure, reflux: column37 (assumed there, no source). Antoine/ideal-gas thermodynamics as column37. FUG: Fenske 1932, Underwood 1948, Gilliland 1940 (Theory Guide, shortcut column).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00347222222222}
+\goldrow{stream}{bottoms}{T}{336.1951832}
+\goldrow{stream}{distillate}{F}{0.00347222222222}
+\goldrow{stream}{distillate}{T}{322.95062303}
+\goldrow{stream}{feed}{F}{0.00694444444444}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{kpi}{column}{B}{0.00347222222222}
+\goldrow{kpi}{column}{D}{0.00347222222222}
+\goldrow{kpi}{column}{N\_min}{6.80884949873}
+\goldrow{kpi}{column}{N\_theoretical}{8.88264648382}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-668.064548641}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{682.739660559}
+\goldrow{kpi}{column}{R}{5}
+\goldrow{kpi}{column}{R\_min}{1.59031956812}
 \goldmore{13}
 \end{tutgolden}
 

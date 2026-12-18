@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber03c_gpdc_near_flood
+
+  WHAT IT IS.  packedAbsorber03 (CO2 into water on 1.0 m x 4.0 m of Mellapak 250Y at 30 bar,
+  Tsai area, Wang films) with ONE declared change: `hydraulics GPDC;` (the generalised
+  pressure-drop chart, Kister-Gill flood drop) and a gas load 30 times larger, so the bed
+  runs near its flood point (flood fraction 0.83) where the base case runs at 3e-4.  The
+  water rate, the diameter and the height are packedAbsorber03's.
+
+  TARGET.  A witness of the hydraulics at a loading a designer would use: the flow
+  parameter F_LV is INSIDE the chart (0.005-5), the flood fraction is a live number.
+
+  NOT A VALIDATION.  The chart is a correlation; the gas side is no longer the dilute
+  light-gas case of packedAbsorber03 and the recovery is small (L/V = 2).  See README.md.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Packed absorber near flood: packedAbsorber03 at 30 times the gas load with hydraulics GPDC";
+verbosity     3;

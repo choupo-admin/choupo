@@ -1,0 +1,30 @@
+/*---------------------------------------------------------------------------*\
+  shortcut02_klemola_c4_splitter -- the FUG shortcut on column14's FULL feed.
+
+  The feed (nine components), pressure, thermodynamics, keys (i-butane light,
+  n-butane heavy) and operating reflux are those of column14_klemola_c4_splitter;
+  the recoveries below are column14's full MESH products, not the paper's.  How
+  they are derived, and why the run is refused, is in README.md.
+
+  EXPECTED: the shortcut refuses this feed (a non-key boils between the keys);
+  the witness with the butenes removed is shortcut02b_klemola_without_butenes.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        shortcutColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            lightKey      isoButane;
+            heavyKey      nButane;
+            recoveryLK    0.99027894;      // column14's distillate iC4 / feed iC4
+            recoveryHK    5.2512e-05;      // column14's distillate nC4 / feed nC4
+            refluxRatio   11.440296;       // column14's R, declared
+        }
+    }
+);
