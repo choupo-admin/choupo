@@ -23,7 +23,7 @@
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;
 
-components ( N2 O2 SO2 );
+components ( water N2 O2 SO2 );
 
 equilibrium
 {
@@ -38,4 +38,6 @@ transport
     {
         viscosity   { model Chung; }
     }
+    interface { surfaceTension { } }
+    liquid { viscosity { } }
 }

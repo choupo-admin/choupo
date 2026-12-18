@@ -102,7 +102,7 @@ propertyManifest
         "chemistry/H2Maln-formation.dat"  "ad917cb34e6ea98f27ee5b702318f63ec749043540334e81c512e390cdade32a";
         "chemistry/H2Ox-formation.dat"  "5221edb7001ed2c31610c2759f98ccb186b7ccaba650d1b6b6fc5a65deb545ca";
         "chemistry/H2P2O7-formation.dat"  "de24ed87d817352e29a53e2e5c1aabcb43d5252eb44ce6eea36b3d29a13fe8cd";
-        "chemistry/H2PO4-formation.dat"  "550f59a895a6aefbd8110d78b538782aafa3dd33c53ef40c230fb44ec461f71e";
+        "chemistry/H2PO4-formation.dat"  "a1c43c94c82830f63e3d03ac4daa179247509b91dffda5cfbead00d5f5843f0c";
         "chemistry/H2Phth-formation.dat"  "996799ef4fdb5518d0fa42d6f6f7b0f5b51d249a719ff19738c196ce297b4537";
         "chemistry/H2Piz-formation.dat"  "023656ee240755762ace7f45f95d6812d0dbfc9f9ba8d627716c92ace55c353b";
         "chemistry/H2S-dissolution.dat"  "bd45bb1b41ac993102b8da7056eb07ca48e44eedb4d301e37153e927b8fae694";
@@ -120,7 +120,7 @@ propertyManifest
         "chemistry/H3Glu-formation.dat"  "46ef1b88bb8129cf38060a6b8ee7e4d5d7519f6af33d9f0efae088f30ec35cff";
         "chemistry/H3His-formation.dat"  "21f3cc4c0fa4a281d02b5b3b16321d7197e6869e3ab15758b3caccc81878ec6d";
         "chemistry/H3P2O7-formation.dat"  "483c8f8e96a28fca55f5f747cfc4013aca6001be682b84d4a54ce5417898bd72";
-        "chemistry/H3PO4aq-formation.dat"  "9671d57defe2ef6ef8fa2badbaab7c87cc5dd418e44e9ebf857ca1d584664455";
+        "chemistry/H3PO4aq-formation.dat"  "104ce8f3fab895feb77cb661feb2c624d364f3040cc64ecc9d0ccd7fb989751e";
         "chemistry/H3SiO4-formation.dat"  "146aeae66a71d15c2a4b1fff9445fc73f75103d4d8e0a720e5ea48f89bb4acba";
         "chemistry/H4P2O7-formation.dat"  "303f13ac875dec9a03feffb322d23c726f30e646e543b1bc9bd0b1124d7b99cd";
         "chemistry/HACES-formation.dat"  "3989485157f775121eae76e18646229d197a15cc5078a818762bf5edfcc3f292";
@@ -600,6 +600,7 @@ propertyManifest
         "components/diopside.dat"  "7ce2ad55fbf4122772aca9228d2cc9764ffe2ced0a9c70356163f08bef482ffa";
         "components/diphenylDisulfide.dat"  "2565f56fa88c0015d73ca41e892dc5636cdc11270d150ff4705cb8ebf3307739";
         "components/diphenylmethane.dat"  "e7bfd8a917fe2fa146ef46a3128133f1bb766700c709b79e9a51dd52d60ffec1";
+        "components/disodiumHydrogenPhosphateDodecahydrate.dat"  "5a3a11755f1f22c893105f19651a599910a73290a40e6eac328b978232454662";
         "components/dolomite.dat"  "f1656fde7e020c59a02c1e3b77cc4935da3ab7f0a24927ca3c1a23d4ae5c0510";
         "components/dowthermA.dat"  "8c89b51f82fa74449316b2032b968fdc4e1f72f8f12508568e8b3b3e523392c1";
         "components/enstatite.dat"  "2e7ff94a685e8ba4994f701e21ea30e34303878cfaf923a0558340e0440afccd";
@@ -659,6 +660,7 @@ propertyManifest
         "components/hitecSalt.dat"  "4a3839b7cb4cead7fcf61590fe153ede3050932457288a697316a14f468d718c";
         "components/huntite.dat"  "cafd0d092b3c204a33fd98cb1dd6d767db04bc7fef9d492f305b2144855463f4";
         "components/hydrogenIodide.dat"  "e590ef6d6307226ad7264be9c08f2d53e2a46790fd71f81cd9561fed2808a69d";
+        "components/hydrohalite.dat"  "a0e2a309e583da11ce9ad4a073a309d6395ae34564fb47c890eaf724a723f539";
         "components/hydroxyapatite.dat"  "6aee15bd1b1fb8aaf733ef6462c67c824410cce1813c6617fe949260d249efaa";
         "components/indane.dat"  "5da9f53fc204d7411b814f58343d1b521b35820ff936cb3cab52a3d0373f4fa0";
         "components/indene.dat"  "9a654251a2a9a28f9333bec9e6ebeb1693260e251113381d925e043202110a11";
@@ -866,6 +868,7 @@ propertyManifest
         "components/sepiolite_d.dat"  "007d74f6eab81f5cdb631d4fc3a307c6735babfe5db93ffdbf77bc5f9c12032e";
         "components/siderite.dat"  "c6ad693ea0361101df9ebe8a4be7f3599f73fee322f67333cd7be3d8645ddb20";
         "components/silica.dat"  "fd56271b9d77d5ab62534d6324355e0571dcc4f74ec6ab1602f7842161fe70b4";
+        "components/sodiumDihydrogenPhosphateDihydrate.dat"  "c6dd4a88f21f42781bc9bd9c60601c8fbbab2635b3a9ecc17c32889fe055b82f";
         "components/squalane.dat"  "e6245425c4dd4a14d77132f7b01eb07f8f54dc38e258acbb0c5b97f620a4f77e";
         "components/strontianite.dat"  "f1eef95d505a52108acb067b696e701ac9e07dfd8fe6685c16e15a7408e8774b";
         "components/styrene.dat"  "f2429dd3f546d13790a0d409660b70211fd6cc62562b015553ff803cd653c761";

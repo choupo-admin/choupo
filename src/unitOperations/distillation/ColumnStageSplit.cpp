@@ -183,7 +183,7 @@ StepOut implicitStageStep(const LiquidModel& m, const StepIn& in, scalar Tguess,
             rows = splitRows(m, T, x, xII, v[2 * n - 1], xI);
             xeq = xI;
         }
-        const sVector K = m.K(T, xeq);
+        const sVector K = m.K(in.stage, T, xeq);
         sVector g(nu, 0.0);
         scalar sy = 0.0;
         for (std::size_t i = 0; i < n; ++i)
@@ -219,7 +219,7 @@ StepOut implicitStageStep(const LiquidModel& m, const StepIn& in, scalar Tguess,
         splitRows(m, out.T, out.x, out.s.xII, out.s.beta, out.s.xI);
         xeq = out.s.xI;
     }
-    const sVector K = m.K(out.T, xeq);
+    const sVector K = m.K(in.stage, out.T, xeq);
     out.y.assign(n, 0.0);
     for (std::size_t i = 0; i < n; ++i) out.y[i] = K[i] * xeq[i];
     return out;

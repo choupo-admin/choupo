@@ -653,7 +653,10 @@ inline double aqueousSpeciesMW(const std::string& species)
 
 // Build a configured PitzerSingleSalt for the salt M(nu_c) X(nu_a) named by its
 // cation/anion species keys.  Throws (loudly) if either ion or the pair is absent.
-inline PitzerSingleSalt loadSalt(const std::string& cation, const std::string& anion)
+//  `setPair` (low-T L1a): the member pair of a Pitzer SET, read in place of
+//  the tree's (PitzerSet::pair); null = the tree, as always.
+inline PitzerSingleSalt loadSalt(const std::string& cation, const std::string& anion,
+                                 const DictPtr& setPair = nullptr)
 {
     const int zc = ionCharge(SpeciesId(cation));   // > 0 (declared ref)
     const int za = ionCharge(SpeciesId(anion));    // < 0 (declared ref)
@@ -667,7 +670,7 @@ inline PitzerSingleSalt loadSalt(const std::string& cation, const std::string& a
     s.nu_c = (-za) / g;                         // nu_c*zc = nu_a*|za| (electroneutral)
     s.nu_a = zc / g;
 
-    auto p = findPitzerPair(cation, anion);
+    auto p = setPair ? setPair : findPitzerPair(cation, anion);
     if (!p)
         throw std::runtime_error("electrolyte: no Pitzer pair (" + cation + ", " + anion
             + ") in constant/electrolyte/pairs.dat (case) or "

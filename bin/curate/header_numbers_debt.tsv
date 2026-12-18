@@ -78,7 +78,6 @@ tutorials/ctrl/ctrl22_reactor_level_and_temperature	1
 tutorials/plant/acetonePlant	7
 tutorials/plant/ammonia02_full_plant	7
 tutorials/plant/aniline01_gas_phase	3
-tutorials/plant/swro01_campoDalias	4
 tutorials/props/adsorption/isotherm01_eval_13x_co2	1
 tutorials/props/curation/curate01_water_evidence_partition	1
 tutorials/props/electrolyte/pitzer02_nacl_package	1
@@ -128,7 +127,7 @@ tutorials/steady/distillation/packing03_schulz_delft_0p10bar	1
 tutorials/steady/distillation/packing04_schulz_delft_0p02bar	1
 tutorials/steady/distillation/ratebased06_onda_pall25_c6c7	1
 tutorials/steady/distillation/stripper01_sour_water	4
-tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628	12
+tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628	5
 tutorials/steady/distillation/trayEfficiency01_yanagi14	8
 tutorials/steady/distillation/trayEfficiency02_yanagi08	4
 tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa	7

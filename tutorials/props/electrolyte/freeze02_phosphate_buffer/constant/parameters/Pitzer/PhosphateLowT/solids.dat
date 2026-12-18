@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Solids of the Pitzer set PhosphateLowT: the two sodium phosphate hydrates
+  fitted with the set's Na-H2PO4 and Na-HPO4 pairs (regressed in Choupo,
+  bin/curate/fit_phosphate_lowT.py, case data/curation/lowT-phosphate).  INTERIM.
+  The constants are those of the case's former constant/electrolyte/minerals.dat,
+  moved here and written in the eq-32 form (Tr = 298.15 K):
+      ln K(T) = a0 + a1 (1/T - 1/Tr) + a3 (T - Tr)
+  of the dissolution on the PO4 master with its protons,
+      NaH2PO4:2H2O(cr) = Na+ + 2 H+ + PO4(3-) + 2 H2O
+      Na2HPO4:12H2O(cr) = 2 Na+ + H+ + PO4(3-) + 12 H2O.
+  CONVERSION from the fit: the fit's reactions are written on H2PO4- and HPO4(2-);
+  the engine's H2PO4 / HPO4 formation records are subtracted (logK25 19.553, dH
+  -18 902, analytic -5.3541 + 0.019840 T + 2750.9645/T; HPO4 logK25 12.346, dH
+  -14 769.5).
+  NaH2PO4:2H2O: ln K25 0.9864 +- 0.013 and dH 18 797 +- 1 385 J/mol on the Na-H2PO4
+    pair give logK25 -19.1246, A3 -3732.78, A2 -0.019840, hence
+    a0 = -19.1246 ln10, a1 = -3732.78 ln10, a3 = -0.019840 ln10.
+  Na2HPO4:12H2O: ln K25 -4.1616 +- 0.027, dH 91 505 +- 1 354 J/mol give logK25
+    -14.1534 and dH 106 274.3 J/mol (dCp 0): a0 = -14.1534 ln10, a1 = -dH/R.
+  Both are the NEGATIVES of formation constants only in the sense of the dissolution
+  direction; they belong to this set's pairs and to no other.
+\*-----------------------------------------------------------------------------*/
+recordType pitzerSetSolids;
+convention toner2017;
+solids
+{
+    sodiumDihydrogenPhosphateDihydrate
+    {
+        lnK { form toner2017eq32; coefficients ( -44.0360188695 -8595.04358343 0 -0.0456832882 0 0 ); }
+        source "regressed in Choupo (fit_phosphate_lowT.py, case data/curation/lowT-phosphate; ln K25 0.9864 +- 0.013, dH 18797 +- 1385 J/mol on the Na-H2PO4 low-T pair) to Shpunt 1940, Imadsu 1911-12, Apfel 1911, converted to the PO4 master by the engine's H2PO4 formation record; interim";
+    }
+    disodiumHydrogenPhosphateDodecahydrate
+    {
+        lnK { form toner2017eq32; coefficients ( -32.5894078552 -12781.860342 0 0 0 0 ); }
+        source "regressed in Choupo (fit_phosphate_lowT.py, Na-HPO4 pair, P2; ln K25 -4.1616 +- 0.027, dH 91505 +- 1354 J/mol), converted to the PO4 master by the HPO4 formation record (-4.161611/ln10 - 12.346; 91504.8 + 14769.5); interim";
+    }
+}

@@ -92,7 +92,7 @@ License
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 #include "thermo/liquidProperty/ExperimentsFile.H"
 #include "thermo/henrysLaw/HenrysLawRegistry.H"
-
+#include "UnitSequence.H"   // C568
 namespace Choupo {
 
 bool g_trialFailureBudgetActive = false;   // E43: set by choupoSolve under an outer driver
@@ -1172,7 +1172,7 @@ void runUnit(const DictPtr&                                          udict,
              const std::vector<Flowsheet::CompanionWorld>*            companions = nullptr)
 {
     const std::string uname  = udict->lookupWord("name");
-    const std::string utype  = udict->lookupWord("type");
+    const std::string utype  = udict->lookupWord("type"); const unitSequence::Mark sequenceMark(uname, utype);   // C568
     // Some unit ops (the passive shaft sinks like `electricLoad`) carry
     // no process streams across their boundary — only an energy wire.
     // Missing `outputs` is harmless for those: the producedStreams()
@@ -3518,7 +3518,7 @@ int Flowsheet::solve(const DictPtr& dict,
     // ===================  Single-pass mode  =============================
     if (tears.empty() && feedbackEnergy.empty())
     {
-        int unitIdx = 0;
+        int unitIdx = 0; unitSequence::beginSingle();   // C568
         for (const auto& udict : units)
         {
             auto wires = resolveEnergyInputs(udict, units, unitKpis_);
@@ -3655,7 +3655,7 @@ int Flowsheet::solve(const DictPtr& dict,
         g_trialPressureFirst.clear();
         auto sweep = [&](bool quiet)
         {
-            energyWires_.clear();   // re-accumulate per sweep
+            energyWires_.clear(); unitSequence::beginSweep(quiet);   // re-accumulate per sweep; C568
             int unitIdx = 0;
             for (const auto& udict : units)
             {
@@ -3936,7 +3936,7 @@ int Flowsheet::solve(const DictPtr& dict,
                 //  Every other kmol/h print in this file converts (see the
                 //  stream table and the plan banner); this one did not.
                 scalar Ftear = 0.0;
-                for (const auto& t : tears) Ftear += streams_[t].F * 3600.0;
+                for (const auto& t : tears) { Ftear += streams_[t].F * 3600.0; } unitSequence::tearIter(outerIt, lastDelta, tears.size());   // C568
                 std::cout << "  " << std::setw(4) << outerIt
                           << "  " << std::scientific << std::setprecision(3) << std::setw(11) << lastDelta
                           << "  " << std::fixed << std::setprecision(4) << std::setw(10) << Ftear << "  kmol/h";
@@ -4178,7 +4178,7 @@ int Flowsheet::solve(const DictPtr& dict,
                 //  reported below by name.
                 if (trialFailures > trialFailureBudget)
                     throw InfeasibleTrial("recycle trial-failure budget spent");
-                try { sweep(/*quiet=*/true); }
+                try { if (unitSequence::state().fdActive) { unitSequence::ProbeScope probeScope(xin); sweep(/*quiet=*/true); } else sweep(/*quiet=*/true); }   // C568
                 catch (const InfeasibleTrial& e)
                 { ++trialFailures; lastTrialCause = e.what(); throw; }
                 catch (const std::exception& e)
@@ -4198,7 +4198,7 @@ int Flowsheet::solve(const DictPtr& dict,
             };
             solver::NDOptions ndo;
             ndo.tolerance = tearTol;
-            ndo.maxIter   = maxOuter;
+            ndo.maxIter   = maxOuter; ndo.onJacobianBegin = [&](const sVector& x) { unitSequence::fdBegin(x); }; ndo.onJacobianEnd = []() { unitSequence::fdEnd(); };   // C568
             //  THE TEAR NEWTON TAKES THE ARMIJO CONTRACT (C245 slice 2): the
             //  residual's own scale is typX, flows and P are boxed at >= 0
             //  (P at a positive floor when it was seeded positive), T at a
@@ -4294,7 +4294,7 @@ int Flowsheet::solve(const DictPtr& dict,
                         energyWires_.clear();
                         analytic::clearChainViews();
                         analytic::setChainRecording(true);
-                        int unitIdx = 0;
+                        int unitIdx = 0; unitSequence::beginProbe();   // C568
                         for (const auto& udict : units)
                         {
                             const std::string uname = udict->lookupWord("name");
@@ -4532,13 +4532,13 @@ int Flowsheet::solve(const DictPtr& dict,
                         const scalar h = 1.0e-6 * std::max(std::abs(xin[j]), scale[j]);
                         sVector xp = xin, xm = xin;
                         xp[j] += h; xm[j] = std::max(xin[j] - h, 0.0);
-                        const sVector rp = residual(xp), rm = residual(xm);
+                        unitSequence::fdBegin(xin); const sVector rp = residual(xp), rm = residual(xm); unitSequence::fdEnd();   // C568
                         for (std::size_t i = 0; i < nx; ++i)
                             J[i][j] = (rp[i] - rm[i]) / (xp[j] - xm[j]);
                     }
                 };
             }
-            ndo.onIter = [&](const solver::NDTrace& tr) {
+            ndo.onIter = [&](const solver::NDTrace& tr) { unitSequence::tearIter(tr.iteration, tr.normF, tears.size());   // C568
                 //  alpha = the backtracking factor newtonND applied to the
                 //  step taken FROM this iterate (1 = the full Newton step).
                 //  Dropped here until 2026-09-27 (DEV.md §5 A3).

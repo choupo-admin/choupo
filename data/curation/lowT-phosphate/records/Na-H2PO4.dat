@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary Na-H2PO4 for the low-temperature phosphate set (lowT P1), INTERIM.
+  REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case
+  data/curation/lowT-phosphate): the 25 C values are Scharge, Munoz & Moog 2013
+  (J. Chem. Thermodyn. 64, 249-256, doi:10.1016/j.jct.2013.05.013, Table 2,
+  accepted manuscript p. 10), HELD FIXED; the temperature terms below are fitted
+  to Shpunt 1940a (Zh. Prikl. Khim. 13, 9-18) ice line and eutectic; Imadsu 1911-12 and Apfel 1911 NaH2PO4.2H2O solubility (IUPAC SDS-31 pp. 43-44, 56-57).
+  A_phi(T) and ln K(ice) are the Toner2017 set's (the set this one extends).
+  ANNOUNCED: every sub-zero point is from ONE laboratory (Shpunt 1940); dCp of NaH2PO4.2H2O dissolution not determined (taken 0); NaH2PO4.4H2O not carried; beta1 held at 25 C.
+  Salts fully dissociated in the fit (no H2PO4- disproportionation, no HPO4(2-)
+  hydrolysis).  Held out and never fitted: van den Berg & Rose 1959a/b and every
+  table copied from them (Murase & Franks 1989 Table I, Okada 2019 literature
+  columns); the validation is printed by the script.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+convention toner2017;
+tCorrelationForm temperatureSeries;
+
+pair { cation Na; anion H2PO4; }
+
+parameters
+{
+    beta0  -0.0436;
+    beta1  -0.03389;
+    beta2  0;
+    Cphi   0.00605;
+    alpha1 2.0;
+    alpha2 12;
+}
+
+temperatureSeries   // deviation form: P(T) = P(298.15 K) + coefficient (T - 298.15 K)
+{
+    beta0 ( { basis T; coefficient 0.001127760919; } );   // sd 0.000281 K^-1 (Fisher, at the fitted point)
+    Cphi ( { basis T; coefficient -0.0002727778695; } );   // sd 5.51e-05 K^-1 (Fisher, at the fitted point)
+}
+
+source "25 C: Scharge, Munoz & Moog 2013, Table 2 (p. 10); temperature terms: regressed in Choupo to Shpunt 1940a (Zh. Prikl. Khim. 13, 9-18) ice line and eutectic; Imadsu 1911-12 and Apfel 1911 NaH2PO4.2H2O solubility (IUPAC SDS-31 pp. 43-44, 56-57)";
+
+solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK25 - dH/R (1/T - 1/298.15), dCp 0
+{
+    name  NaH2PO4.2H2O;
+    lnK25 0.9864313552; sdLnK25 0.01271;
+    dH 18796.60383; sdDH 1385; origin fitted;
+}
+
+provenance
+{
+    origin        fitted;   // regressed in Choupo; interim until reviewed
+    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice), ln IAP - ln K(solid) and (K-H2PO4) the integral heat of solution at 25 C; sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
+    fittedInCase  "data/curation/lowT-phosphate";
+    reviewStatus  interim;
+    heldAt25C     ( beta1 );
+    fit
+    {
+        nResiduals 17;
+        nParameters 4;
+        chi2       55.3729;
+        chi2PerDof 4.259;
+        sdBasis    "Fisher matrix at the fitted point, scaled by chi2/dof when above 1";
+    }
+    evidence
+    (
+        { role fit; dataset "data/curation/lowT-phosphate/constant/experiments/Na-H2PO4.dat"; provenance measured; }
+        { role holdout; dataset "data/curation/lowT-phosphate/constant/experiments/holdout-vandenBerg1959.dat"; provenance measured; }
+    );
+    validity
+    {
+        temperature { min 263.25 K; max 298.15 K; }
+        molality    { min 0; max 8.0; }   // mol/kg
+        note        "-9.9 to 25 C; molality to 8 mol/kg (sub-zero to 4.0 mol/kg)";
+    }
+    review { by none; }
+}

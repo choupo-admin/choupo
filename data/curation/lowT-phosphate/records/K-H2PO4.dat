@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary K-H2PO4 for the low-temperature phosphate set (lowT P1), INTERIM.
+  REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case
+  data/curation/lowT-phosphate): the 25 C values are Scharge, Munoz & Moog 2013
+  (J. Chem. Thermodyn. 64, 249-256, doi:10.1016/j.jct.2013.05.013, Table 2,
+  accepted manuscript p. 10), HELD FIXED; the temperature terms below are fitted
+  to Egan & Luff 1963 (J. Chem. Eng. Data 8, 181-182, Table I p. 181) integral heats of solution of KH2PO4(c) at 25 C, and Menzel & Gabler 1929, Krasil'shtschikov 1933, Kazantsev 1938, Bergman & Bochkarev 1938 KH2PO4 solubility 0-25 C (IUPAC SDS-31 pp. 214-217); dH of KH2PO4(cr) fitted, Scharge 2013 Table 3-4 third-law compared.
+  A_phi(T) and ln K(ice) are the Toner2017 set's (the set this one extends).
+  ANNOUNCED: lowT P3: beta0_T and beta1_T are determined by Egan & Luff 1963 heats of solution at 25 C (18 points, 0.05 % each) beside the 0-25 C solubility; Cphi_T is not determined (F 0.9, cond 4e3) and Cphi is held at 25 C; dH of KH2PO4(cr) is FITTED (19 424 J/mol, calorimetric intercept 19 686) and sits 0.6 kJ/mol below Scharge's third-law 20 000 (fixing it gives chi2/dof 56-126); dCp of dissolution taken 0 (the 266 J/mol between the van't Hoff dH and the calorimetric one is about dCp -21 J/K/mol); the visual polythermal ice points are reported, not fitted, and lie above the calorimetric model.
+  Salts fully dissociated in the fit (no H2PO4- disproportionation, no HPO4(2-)
+  hydrolysis).  Held out and never fitted: van den Berg & Rose 1959a/b and every
+  table copied from them (Murase & Franks 1989 Table I, Okada 2019 literature
+  columns); the validation is printed by the script.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+convention toner2017;
+tCorrelationForm temperatureSeries;
+
+pair { cation K; anion H2PO4; }
+
+parameters
+{
+    beta0  -0.11116;
+    beta1  0.04699;
+    beta2  0;
+    Cphi   0.0197;
+    alpha1 2.0;
+    alpha2 12;
+}
+
+temperatureSeries   // deviation form: P(T) = P(298.15 K) + coefficient (T - 298.15 K)
+{
+    beta0 ( { basis T; coefficient 0.0004299288851; } );   // sd 2.7e-05 K^-1 (Fisher, at the fitted point)
+    beta1 ( { basis T; coefficient 0.003382405168; } );   // sd 0.000151 K^-1 (Fisher, at the fitted point)
+}
+
+source "25 C: Scharge, Munoz & Moog 2013, Table 2 (p. 10); temperature terms: regressed in Choupo to Egan & Luff 1963 (J. Chem. Eng. Data 8, 181-182, Table I p. 181) integral heats of solution of KH2PO4(c) at 25 C, and Menzel & Gabler 1929, Krasil'shtschikov 1933, Kazantsev 1938, Bergman & Bochkarev 1938 KH2PO4 solubility 0-25 C (IUPAC SDS-31 pp. 214-217); dH of KH2PO4(cr) fitted, Scharge 2013 Table 3-4 third-law compared";
+
+solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK25 - dH/R (1/T - 1/298.15), dCp 0
+{
+    name  KH2PO4;
+    lnK25 -1.017624053; sdLnK25 0.004683;
+    dH 19424.1219; sdDH 24.58; origin fitted;
+}
+
+provenance
+{
+    origin        fitted;   // regressed in Choupo; interim until reviewed
+    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice), ln IAP - ln K(solid) and (K-H2PO4) the integral heat of solution at 25 C; sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
+    fittedInCase  "data/curation/lowT-phosphate";
+    reviewStatus  interim;
+    heldAt25C     ( Cphi );
+    fit
+    {
+        nResiduals 31;
+        nParameters 4;
+        chi2       165.699;
+        chi2PerDof 6.137;
+        sdBasis    "Fisher matrix at the fitted point, scaled by chi2/dof when above 1";
+    }
+    evidence
+    (
+        { role fit; dataset "data/curation/lowT-phosphate/constant/experiments/K-H2PO4.dat"; provenance measured; }
+        { role fit; dataset "data/curation/lowT-phosphate/constant/experiments/K-H2PO4-heat.dat"; provenance measured; }
+        { role holdout; dataset "data/curation/lowT-phosphate/constant/experiments/holdout-vandenBerg1959.dat"; provenance measured; }
+    );
+    validity
+    {
+        temperature { min 273.15 K; max 298.15 K; }
+        molality    { min 0; max 1.85; }   // mol/kg
+        note        "0 to 25 C by the fitted points; the ice line to -2.5 C, 0.96 mol/kg is reported, not fitted";
+    }
+    review { by none; }
+}

@@ -99,6 +99,12 @@ struct ColumnSpec
     //  the residual's map, the chain-rule Jacobian and the publication read it.  Written only
     //  between Newtons (the coloured probes read it concurrently), never during one.
     sVector EmvStage;
+    //  C765 S1a: the pressure PER STAGE [Pa] (size N; stage 1 the top, stage N the reboiler).
+    //  Every entry ASSIGNED the same double P until a `pressureProfile` is read (S1b); the
+    //  stage rows, the K values, the stability tests and the published states read it.
+    //  Written only between Newtons, as EmvStage.
+    sVector Pstage;
+    bool    hasPressureProfile = false;   // C765 S1b: an `operation.pressureProfile {}` was read
     bool    murphreeMesh = false;
     bool    multiFeed = false;
     DictPtr feedDict, compDict;            // null for a multi-feed column
@@ -151,6 +157,16 @@ ColumnReaction readPackedReaction(const DictPtr& dict, const ThermoPackage& ther
 //  reaction block (the Newton word, the seed word, the step caps, the Jacobian word,
 //  the pseudoTransient block, two liquids with a reaction).  Called right after
 //  readColumnReaction, so a refused column says so before any work is printed.
+//  C765 S1b: the refusals of a declared `operation.pressureProfile {}` that depend on the MODEL
+//  and on the blocks beside it (what the grammar alone cannot see).  A block a solver would not
+//  read is refused by name, never ignored.  Called at dispatch, before any solver reads the dict.
+void refusePressureProfile(const DictPtr& dict, const std::string& method);
+
+//  C765: the pressure of every stage from `operation.P` and the declared `pressureProfile {}`
+//  (absent: every entry the SAME double P).  `partialCond` moves the first tray to stage 2.
+sVector readPressureProfile(const DictPtr& dict, const DictPtr& operDict, std::size_t N,
+                            bool partialCond, scalar P, bool& hasPressureProfile);
+
 void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,
                               const ColumnSpec& spec);
 

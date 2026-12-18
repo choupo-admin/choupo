@@ -67,11 +67,12 @@ namespace Choupo::columnLadder {
 //  (the MESH residual is a pure function, thread-safe).
 solver::NDOptions baseNewtonOptions(int maxIter);
 
-//  The coldest and hottest pure saturation temperature at P of the components fed
-//  (0, 0 when none has a saturation curve).
+//  The coldest pure saturation temperature at the TOP's pressure and the hottest at the
+//  SUMP's (C765; the same P on a uniform column) of the components fed (0, 0 when none has a
+//  saturation curve).
 struct SaturationRange { scalar tsMin = 0.0; scalar tsMax = 0.0; };
 
-SaturationRange feedSaturationRange(const ThermoPackage& thermo, scalar P, std::size_t N,
+SaturationRange feedSaturationRange(const ThermoPackage& thermo, scalar Ptop, scalar Pbottom, std::size_t N,
                                     std::size_t n, const std::vector<scalar>& Ffeed,
                                     const std::vector<sVector>& zfeed);
 

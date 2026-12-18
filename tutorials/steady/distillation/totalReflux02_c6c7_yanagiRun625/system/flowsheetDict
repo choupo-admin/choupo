@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  totalReflux02_c6c7_yanagiRun625  --  the sibling of totalReflux01 on FRI
+  run 625, the run of Table III with the larger vapour load and the larger
+  tray pressure drop (0.858 kPa per tray against run 628's 0.393): the run in
+  which the pressure profile is worth most.  Table III lists it as a flooding
+  run, which matches the flooding WARNING the engine prints at stage 10.  The total-reflux mode, its
+  degrees of freedom and the canvas are explained in totalReflux01.
+
+    MEASURED INPUTS -- Yanagi & Sakata, Ind. Eng. Chem. Process Des. Dev. 21
+    (1982) 712, Table III p. 716, run 625 (cyclohexane / n-heptane, 34 kPa):
+      reboiler liquid           29.4 mol % cyclohexane
+      vapour load               F = 2.356 (m/s)(kg/m3)^0.5 (README: Table III
+                                vapour rate and density on the tower area)
+      tray pressure drop        0.858 kPa per tray (measured)
+      column                    1.2 m diameter, 10 trays (tray 1 the LOWEST,
+                                so engine stage s is tray 11 - s)
+    ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung,
+      Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict.
+    FITTED PARAMETERS: none.
+    HELD-OUT POINTS: the measured temperatures and compositions of the run.
+
+    THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y).  The paper's 34 kPa is
+    the system's test pressure and is placed nowhere; the top pressure is
+    taken from Table III's tray-4 vapour density.  The worked table is in
+    README.md; the nominal 34 kPa as the top is the second arm, run by the
+    gate bin/curate/check_yanagi_pressure_profile.py.
+
+  The trays are declared IDEAL (no efficiency): the ideal column separates
+  more than the real one, so its tray compositions are not the measured
+  ones.  What does not depend on the efficiency is the bubble point of a
+  MEASURED liquid at its tray's pressure: the reboiler comparison and the
+  tray-by-tray one are in README.md and in the gate.
+
+  NOT MODELLED: the reflux returns saturated (the run's was subcooled); the hydraulics rate the trays at the top's pressure until C765 S3
+  (and on Sinnott's route they over-predict the drop, as totalReflux01 says).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        distillationColumn;
+        model       totalReflux;
+
+        operation
+        {
+            nStages        11;          // 10 trays + the reboiler
+            P              29.241 kPa;  // the TOP tray, derived from Table III's tray-4 density (header)
+            pressureProfile { model linear; trayDrop 0.858 kPa; }   // Table III, measured
+            condenser      { type total; }
+
+            totalReflux
+            {
+                fFactor        2.356;    // (m/s)(kg/m3)^0.5, reboiler vapour on the tower area
+                specifiedAt    reboiler;
+                composition
+                {
+                    cyclohexane    0.294;
+                    nHeptane       0.706;
+                }
+            }
+
+            hydraulics
+            {
+                trayType               sieve;
+                diameter               1.2;      // m  (Table I)
+                traySpacing            0.610;    // m  (Table I)
+                weirHeight             0.0508;   // m  (Table I, efficiency runs)
+                holeDiameter           0.0127;   // m  (Table I)
+                holeAreaFraction       0.1387;   // 0.118 m2 holes / 0.851 m2 active (Table I)
+                downcomerAreaFraction  0.1238;   // 0.14 m2 / 1.131 m2 (Table I)
+                weirLengthFraction     0.7833;   // 0.940 m / 1.2 m (Table I)
+                orificeCoefficient     0.693;    // Perry 9ed Eq 14-102a: 0.74(0.137) + exp(0.29(1.5/12.7) - 0.56)
+            }
+        }
+    }
+);

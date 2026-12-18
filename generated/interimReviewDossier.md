@@ -16,9 +16,9 @@ temperature, convention, fit purpose, status.
 
 ## Coverage -- disjoint categories
 
-Totals: **488 unique gas-liquid families** ((gas, solvent) after
-typed normalisation), **495 parameterisations**
-(486 H_xp pair records + 9 network gas-liquid records).
+Totals: **490 unique gas-liquid families** ((gas, solvent) after
+typed normalisation), **497 parameterisations**
+(488 H_xp pair records + 9 network gas-liquid records).
 A physical family and a parameterisation are NOT the same count.
 
 * **A. directly comparable** (same typed gas, dissolved identity and solvent -- token-equal or equivalent through a declared mapping): 6
@@ -31,14 +31,14 @@ A physical family and a parameterisation are NOT the same count.
 * **B. both homes exist, equilibrium identities differ**: 1
     * H2S in water: `parameters/Henry/H2S-water.dat` (H2S) vs `chemistry/H2S-dissolution.dat` (H+ + HS-)
         * composite/fused equilibrium (gas dissolution + aqueous reaction in one constant): direct Henry comparison unavailable; a future comparison requires explicit thermodynamic decomposition through the molecular species' formation equilibrium, never labels
-* **C. only the H_xp (Sander-convention) pair**: 479
+* **C. only the H_xp (Sander-convention) pair**: 481
 * **D. only a PHREEQC/network equilibrium**: 2
     * C2H4O2(g) -> CH3COOH in water (Henry / infinite-dilution solute)
     * water(g) -> H2O in water (condensable solvent vapour equilibrium)
 * **E. identity unresolved or ambiguous**: 0
 
 Routes represented (a family's physical situation, NOT all 'Henry'):
-* Henry / infinite-dilution solute: 484 parameterisation(s)
+* Henry / infinite-dilution solute: 486 parameterisation(s)
 * composite gas-liquid + aqueous reaction: 1 parameterisation(s)
 * condensable solvent vapour equilibrium: 1 parameterisation(s)
 * reactive molecular gas-liquid equilibrium: 9 parameterisation(s)
@@ -433,8 +433,9 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/HCN.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L10: individual literature values, primary re-citation pending (IST review).
     * L42: // `chemicals` 1.5.2 data distribution; INTERIM pending primary review
-* `components/HCl.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
-    * L45: // MIT-licensed `chemicals` 1.5.2 data distribution; INTERIM pending
+* `components/HCl.dat` -- **reviewStatus interim**
+    * L27: // INTERIM until the owner's review of this line.
+    * L56: // MIT-licensed `chemicals` 1.5.2 data distribution; INTERIM pending
 * `components/HOCl.dat` -- **reviewStatus interim**
 * `components/HONO.dat` -- **reviewStatus interim**
 * `components/He.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
@@ -443,6 +444,8 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/KCl.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L14: proxy: primary re-citation pending (IST review).
 * `components/KNO3.dat` -- **reviewStatus interim**
+* `components/KOH.dat` -- **reviewStatus interim**
+    * L26: // there.  Added 2026-12-06 (C631 S3a); the record is INTERIM until the
 * `components/LiCl.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L13: re-citation pending (candidate: Linke & Seidell, Solubilities, 4th ed.);
 * `components/MD3M.dat` -- **reviewStatus interim**
@@ -499,7 +502,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/Xe.dat` -- **reviewStatus interim**
 * `components/acenaphthene.dat` -- **reviewStatus interim**
 * `components/acetaldehyde.dat` -- **reviewStatus interim**
-* `components/aceticAcid.dat` -- **reviewStatus autoPromoted**
+* `components/aceticAcid.dat` -- **reviewStatus interim**
     * L11: re-citation pending (IST review).  UNIQUAC r,q are the van der
 * `components/aceticAnhydride.dat` -- **reviewStatus interim**
 * `components/acetone.dat` -- **reviewStatus interim**
@@ -862,85 +865,293 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/vinylAcetate.dat` -- **reviewStatus interim**
 * `components/vinylChloride.dat` -- **reviewStatus interim**
 * `components/vinylPropionate.dat` -- **reviewStatus autoPromoted**
-* `components/water.dat` -- **reviewStatus autoPromoted**
+* `components/water.dat` -- **reviewStatus interim**
     * L25: values -- primary re-citation pending (IST review).  K_b/K_f
     * L120: // Reference: individual literature values -- primary re-citation pending (IST review).
 * `conventions/MilleroConventional-v1.dat` -- **reviewStatus interim**
-* `kinetics/C2H5+CH4=CH3+ethane.dat` -- **reviewStatus interim**
-* `kinetics/C2H5+H2=H+ethane.dat` -- **reviewStatus interim**
-* `kinetics/C2H5+H=CH3+CH3.dat` -- **reviewStatus interim**
-* `kinetics/C2H5+O2=HO2+ethylene.dat` -- **reviewStatus interim**
-* `kinetics/C2H5+OH=O+ethane.dat` -- **reviewStatus interim**
-* `kinetics/C2H5+water=OH+ethane.dat` -- **reviewStatus interim**
-* `kinetics/CH2+CO2=CO+HCHO.dat` -- **reviewStatus interim**
-* `kinetics/CH2+H2=CH3+H.dat` -- **reviewStatus interim**
-* `kinetics/CH2+O2=CO+H+OH.dat` -- **reviewStatus interim**
-* `kinetics/CH2+O2=CO+water.dat` -- **reviewStatus interim**
-* `kinetics/CH2+O2=CO2+H2.dat` -- **reviewStatus interim**
-* `kinetics/CH2+O2=HCHO+O.dat` -- **reviewStatus interim**
-* `kinetics/CH2+O2=HCO+OH.dat` -- **reviewStatus interim**
-* `kinetics/CH2+O=CO+H2.dat` -- **reviewStatus interim**
-* `kinetics/CH2+OH=H+HCHO.dat` -- **reviewStatus interim**
-* `kinetics/CH2+water=CH3+OH.dat` -- **reviewStatus interim**
-* `kinetics/CH3+CH3(+M)=ethane(+M).dat` -- **reviewStatus interim**
-* `kinetics/CH3+H(+M)=CH4(+M).dat` -- **reviewStatus interim**
-* `kinetics/CH3+H2=CH4+H.dat` -- **reviewStatus interim**
-* `kinetics/CH3+H2O2=CH4+HO2.dat` -- **reviewStatus interim**
-* `kinetics/CH3+HO2=CH3O+OH.dat` -- **reviewStatus interim**
-* `kinetics/CH3+HO2=CH4+O2.dat` -- **reviewStatus interim**
-* `kinetics/CH3+O2=CH3O+O.dat` -- **reviewStatus interim**
-* `kinetics/CH3+O=H+HCHO.dat` -- **reviewStatus interim**
-* `kinetics/CH3+OH=CH3O+H.dat` -- **reviewStatus interim**
-* `kinetics/CH3+OH=CH4+O.dat` -- **reviewStatus interim**
-* `kinetics/CH3+water=CH4+OH.dat` -- **reviewStatus interim**
-* `kinetics/CH3O+H=H2+HCHO.dat` -- **reviewStatus interim**
-* `kinetics/CH3O+M=H+HCHO+M.dat` -- **reviewStatus interim**
-* `kinetics/CH3O+O2=HCHO+HO2.dat` -- **reviewStatus interim**
-* `kinetics/CH3O+O=HCHO+OH.dat` -- **reviewStatus interim**
-* `kinetics/CH3O+OH=HCHO+water.dat` -- **reviewStatus interim**
-* `kinetics/CO+H+M=HCO+M.dat` -- **reviewStatus interim**
-* `kinetics/CO+H2=H+HCO.dat` -- **reviewStatus interim**
-* `kinetics/CO+HO2=CO2+OH.dat` -- **reviewStatus interim**
-* `kinetics/CO+HO2=HCO+O2.dat` -- **reviewStatus interim**
-* `kinetics/CO+O+M=CO2+M.dat` -- **reviewStatus interim**
-* `kinetics/CO+O2=CO2+O.dat` -- **reviewStatus interim**
-* `kinetics/CO+OH=CO2+H.dat` -- **reviewStatus interim**
-* `kinetics/CO+OH=HCO+O.dat` -- **reviewStatus interim**
-* `kinetics/CO+water=HCO+OH.dat` -- **reviewStatus interim**
-* `kinetics/CO2+H=HCO+O.dat` -- **reviewStatus interim**
-* `kinetics/H+H+M=H2+M.dat` -- **reviewStatus interim**
-* `kinetics/H+H2O2=H2+HO2.dat` -- **reviewStatus interim**
-* `kinetics/H+H2O2=OH+water.dat` -- **reviewStatus interim**
-* `kinetics/H+HCHO=H2+HCO.dat` -- **reviewStatus interim**
-* `kinetics/H+HCO+M=HCHO+M.dat` -- **reviewStatus interim**
-* `kinetics/H+HO2=H2+O2.dat` -- **reviewStatus interim**
-* `kinetics/H+HO2=OH+OH.dat` -- **reviewStatus interim**
-* `kinetics/H+N2O=N2+OH.dat` -- **reviewStatus interim**
-* `kinetics/H+N2O=NH+NO.dat` -- **reviewStatus interim**
-* `kinetics/H+NO=N+OH.dat` -- **reviewStatus interim**
-* `kinetics/H+O+M=OH+M.dat` -- **reviewStatus interim**
-* `kinetics/H+O2(+M)=HO2(+M).dat` -- **reviewStatus interim**
-* `kinetics/H+O2=O+OH.dat` -- **reviewStatus interim**
-* `kinetics/H+OH+M=water+M.dat` -- **reviewStatus interim**
-* `kinetics/H+OH=H2+O.dat` -- **reviewStatus interim**
-* `kinetics/H+water=H2+OH.dat` -- **reviewStatus interim**
-* `kinetics/H2O2(+M)=OH+OH(+M).dat` -- **reviewStatus interim**
-* `kinetics/H2O2+O2=HO2+HO2@1.dat` -- **reviewStatus interim**
-* `kinetics/H2O2+O2=HO2+HO2@2.dat` -- **reviewStatus interim**
-* `kinetics/H2O2+O=HO2+OH.dat` -- **reviewStatus interim**
-* `kinetics/H2O2+OH=HO2+water@1.dat` -- **reviewStatus interim**
-* `kinetics/H2O2+OH=HO2+water@2.dat` -- **reviewStatus interim**
-* `kinetics/HCHO+O=HCO+OH.dat` -- **reviewStatus interim**
-* `kinetics/HCHO+OH=HCO+water.dat` -- **reviewStatus interim**
-* `kinetics/HO2+O=O2+OH.dat` -- **reviewStatus interim**
-* `kinetics/HO2+OH=O2+water.dat` -- **reviewStatus interim**
-* `kinetics/N+NO=N2+O.dat` -- **reviewStatus interim**
-* `kinetics/N+O2=NO+O.dat` -- **reviewStatus interim**
-* `kinetics/N2+O(+M)=N2O(+M).dat` -- **reviewStatus interim**
-* `kinetics/N2+O2=N2O+O.dat` -- **reviewStatus interim**
-* `kinetics/N2O+O=NO+NO.dat` -- **reviewStatus interim**
-* `kinetics/O+O+M=O2+M.dat` -- **reviewStatus interim**
-* `kinetics/O+water=OH+OH.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+CH4=CH3+CH3/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+CO=H+HCCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+H2=CH3+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+H=CH2+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+M=CH2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+NO=HCN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+O2=CO+H+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+acetylene=C3H3_1propynl+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/1CH2+ethane=C2H5+CH3/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+CH2=C2H+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+CH3=H+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+H2=CH+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+N2=CN+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+NO=CN+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+O2=CO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C+OH=CO+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+C2H3_vinyl=acetylene+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+H+M=acetylene+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+H2=H+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+HCHO=C3H3_1propynl+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+O2=CO+CO+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+O=CH+CO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+OH=H+HCCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+OH=O+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+acetylene=C4H2+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H+water=OH+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl(+M)=H+acetylene(+M)/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+CH2=CH3+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+CH=CH2+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+CO=CH2+HCCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+H+M=ethylene+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+H2=H+ethylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+H=CH+CH3/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+H=H2+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+N=CH2+HCN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+O2=HCHO+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+O=CH2CO+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+OH=acetylene+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H3_vinyl+water=OH+ethylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5(+M)=H+ethylene(+M)/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5+CH4=CH3+ethane/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5+H2=H+ethane/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5+H=CH3+CH3/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5+O2=HO2+ethylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5+OH=O+ethane/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2H5+water=OH+ethane/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2N2+H=CN+HCN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2N2+O=CN+NCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C2N2+OH=CN+HOCN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H2+CO=C4H2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H2+H=CH+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H2+HCO=C4H2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H2+O2=HCCO+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H2+water=C3H3_1propynl+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H3_1propynl+H=CH2+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H3_1propynl+N=HCN+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C3H3_1propynl+O2=CH2CO+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C4H2+H+M=C4H3+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/C4H3+H=acetylene+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+CH2=H+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+CH4=H+ethylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+CO2=CO+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+H2=CH2+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+HCCO=CO+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+HCHO=CH2CO+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+N2=HCN+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+N=CN+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+NO=HCN+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+O2=HCO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+O=CO+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+OH=H+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+water=CH2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH+water=H+HCHO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+CH2=H2+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+CH3=H+ethylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+CO(+M)=CH2CO(+M)/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+CO2=CH2CO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+CO2=CO+HCHO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+CO=O+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+H2=CH3+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+N2=H2CN+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+N2=HCN+NH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+N=H+HCN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+NO=H+HCNO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O2=CO+H+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O2=CO+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O2=CO2+H+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O2=CO2+H2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O2=HCHO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O2=HCO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O=CO+H+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+O=CO+H2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+OH=H+HCHO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2+water=CH3+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2CO+H=CH3+CO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2CO+H=H+HCCOH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2CO+H=H2+HCCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2CO+H=OH+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2CO+O=HCCO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2CO+OH=HCCO+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2OH+H=CH3+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2OH+H=H2+HCHO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2OH+M=H+HCHO+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2OH+O2=HCHO+HO2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2OH+O=HCHO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH2OH+OH=HCHO+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+CH3(+M)=ethane(+M)/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+CO=OH+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+H(+M)=CH4(+M)/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+H2=CH4+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+H2O2=CH4+HO2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+HCO=O+ethylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+HO2=CH3O+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+HO2=CH4+O2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+N=H+H2CN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+NO=H2CN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+NO=HCN+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+O2=CH3O+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+O=H+HCHO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+OH=CH3O+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+OH=CH4+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3+water=CH4+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3O+H=H2+HCHO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3O+M=H+HCHO+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3O+O2=HCHO+HO2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3O+O=HCHO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CH3O+OH=HCHO+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+H2=H+HCN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+N2O=N2+NCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+NO2=NCO+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+O2=NCO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+O=CO+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+OH=H+NCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+OH=HCN+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CN+water=HCN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+CO+H=HCCO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+CO+OH=HCCO+O2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+CO+acetylene=HCCO+HCCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+H+M=HCO+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+H+NO=NCO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+H2=H+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+HCN=HCCO+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+HCNO=HCCO+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+HO2=CO2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+HO2=HCO+O2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+N+M=NCO+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+N2=N+NCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+N2O=NCO+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+NH2=H+HNCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+NH2=HCN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+NH=H+NCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+NH=HCN+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+NO=CO2+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+NO=NCO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+O+M=CO2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+O2=CO2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+OH=CO2+H/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+OH=HCO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO+water=HCO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO2+H+H=CO2+H2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/CO2+H=HCO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H+H2=H2+H2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H+M=H2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H+M=H2+M/MillerBowman1989_B.dat` -- **reviewStatus interim**
+* `kinetics/H+H+M=H2+M/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+H+N2=N+NH2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H+N2=NH+NH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H+water=H2+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H2O2=H2+HO2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+H2O2=H2+HO2/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+H2O2=OH+water/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+HCCO=O+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HCCOH=OH+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HCHO=H2+HCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HCN+M=H2CN+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HCNO=HCN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HCO+M=HCHO+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HNCO=H+HOCN/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HNCO=H2+NCO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HNCO=HCN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HNO=H2+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HNO=NH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HNO=NH2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HO2=H2+O2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HO2=H2+O2/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+HO2=OH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+HO2=OH+OH/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+HOCN=HCN+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2=N+NH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2=NNH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2H2=H2+NNH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2H2=NH+NH2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2O=N2+OH/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/H+N2O=N2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2O=NH+NO/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/H+N2O=NH+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+N2O=NNH+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NCO=HCN+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NH2=H2+NH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NH3=H2+NH2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NH=H2+N/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NNH+M=N2H2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NNH=H2+N2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NO+M=HNO+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NO2=NO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NO=N+OH/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/H+NO=N+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+NO=NH+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+O+M=OH+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+O+M=OH+M/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+O2(+M)=HO2(+M)/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+O2+M=HO2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+O2+M=HO2+M/MillerBowman1989_B.dat` -- **reviewStatus interim**
+* `kinetics/H+O2=O+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+O2=O+OH/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+OH+M=water+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+OH+M=water+M/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+OH=H2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+OH=H2+O/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H+water=H2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H+water=H2+OH/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H2+N2H2=NH2+NH2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H2+O2=OH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H2+acetylene+M=ethylene+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H2O2(+M)=OH+OH(+M)/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+M=OH+OH+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+O2=HO2+HO2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+O2=HO2+HO2@1/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+O2=HO2+HO2@2/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+O=HO2+OH/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+OH=HO2+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+OH=HO2+water@1/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/H2O2+OH=HO2+water@2/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/HCCO+OH=O2+acetylene/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HCHO+O=HCO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HCHO+OH=HCO+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+HNO=N2O+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+N2=NNH+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+NH2=NH3+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+NO=N2O+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+O=NH+O2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+OH=NH2+O2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HNO+OH=NO+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HO2+N2=N2O+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HO2+NO=NO2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HO2+O=O2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HO2+O=O2+OH/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/HO2+OH=O2+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/HO2+OH=O2+water/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/N+NO=N2+O/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/N+NO=N2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N+O2=NO+O/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/N+O2=NO+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N+water=NH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2+NH2=NH+NNH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2+NH3=NH2+NNH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2+O(+M)=N2O(+M)/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/N2+O+M=N2O+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2+O+M=N2O+M/MillerBowman1989_B.dat` -- **reviewStatus interim**
+* `kinetics/N2+O2=N2O+O/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/N2+O2=N2O+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2+water=NH2+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2+water=NNH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2H2+NH2=NH3+NNH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2H2+NH=NH2+NNH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2H2+NO=N2O+NH2/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2H2+O=NH2+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2H2+O=NNH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2H2+OH=NNH+water/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/N2O+O=NO+NO/Glarborg2018.dat` -- **reviewStatus interim**
+* `kinetics/N2O+O=NO+NO/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NH+O2=NO+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NH+OH=NH2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NH+water=NH2+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NH2+NO=NNH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NH2+OH=NH3+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NH2+water=NH3+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NO+O+M=NO2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/NO+O2=NO2+O/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/O+O+M=O2+M/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/O+O+M=O2+M/OConaire2004.dat` -- **reviewStatus interim**
+* `kinetics/O+water=OH+OH/MillerBowman1989.dat` -- **reviewStatus interim**
+* `kinetics/O+water=OH+OH/OConaire2004.dat` -- **reviewStatus interim**
 * `parameters/Henry/1122Tetrachloroethane-water.dat` -- **reviewStatus autoPromoted**
 * `parameters/Henry/112Trichloroethane-water.dat` -- **reviewStatus autoPromoted**
 * `parameters/Henry/11Dichloroethane-water.dat` -- **reviewStatus autoPromoted**
@@ -1003,6 +1214,8 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/Henry/CO2-cyclohexanol.dat` -- **reviewStatus autoPromoted**
 * `parameters/Henry/CO2-methylChloride.dat` -- **reviewStatus autoPromoted**
 * `parameters/Henry/CS2-water.dat` -- **reviewStatus autoPromoted**
+* `parameters/Henry/H2-aniline.dat` -- **reviewStatus interim**
+* `parameters/Henry/H2-nitrobenzene.dat` -- **reviewStatus interim**
 * `parameters/Henry/H2O2-water.dat` -- **reviewStatus autoPromoted**
 * `parameters/Henry/HOCl-water.dat` -- **reviewStatus autoPromoted**
 * `parameters/Henry/HONO-water.dat` -- **reviewStatus autoPromoted**
@@ -1637,6 +1850,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/NRTL/benzene-nNonane.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/benzene-oXylene.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/benzene-thiophene.dat` -- **reviewStatus autoPromoted**
+* `parameters/NRTL/benzene-water.dat` -- **reviewStatus interim**
 * `parameters/NRTL/benzoBThiophene-nDodecane.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/bromobenzene-dimethylSulfoxide.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/bromobenzene-nHeptane.dat` -- **reviewStatus autoPromoted**
@@ -1803,6 +2017,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/NRTL/ethanol-phenol.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethanol-tetrahydrofuran.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethanol-tetrahydropyran.dat` -- **reviewStatus autoPromoted**
+* `parameters/NRTL/ethanol-water.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethylAcetate-ethylLactate.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethylAcetate-hexamethyldisiloxane.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethylAcetate-isopropanol.dat` -- **reviewStatus autoPromoted**
@@ -3219,6 +3434,15 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/Wilson/tetrahydrofuran-trichloroethylene.dat` -- **reviewStatus autoPromoted**
 * `parameters/Wilson/thiophene-toluene.dat` -- **reviewStatus autoPromoted**
 * `parameters/Wilson/vinylAcetate-vinylPropionate.dat` -- **reviewStatus autoPromoted**
+* `parameters/eNRTL/Austgen1989/1a-water-autoprotolysis.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/4a-CO2-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/5a-bicarbonate-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/6a-MEAH-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/7a-carbamate-reversion.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/CO2-henry.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/MEA-vapour.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/pairs.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Austgen1989/set.dat` -- **reviewStatus interim**
 * `parameters/eNRTL/Ba-Br.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/Ba-Cl.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/Ca-Cl.dat` -- **reviewStatus autoPromoted**
@@ -3232,6 +3456,15 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/eNRTL/Cs-OH.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/Cs-SO4.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/H-NO3.dat` -- **reviewStatus autoPromoted**
+* `parameters/eNRTL/Hessen2010/1-water-autoprotolysis.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/2-CO2-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/3-bicarbonate-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/4-MEAH-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/5-carbamate-reversion.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/CO2-henry.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/MEA-vapour.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/pairs.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Hessen2010/set.dat` -- **reviewStatus interim**
 * `parameters/eNRTL/K-Acetate.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/K-Br.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/K-F.dat` -- **reviewStatus autoPromoted**
@@ -3264,6 +3497,15 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/eNRTL/Rb-NO3.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/Rb-SO4.dat` -- **reviewStatus autoPromoted**
 * `parameters/eNRTL/Sr-Cl.dat` -- **reviewStatus autoPromoted**
+* `parameters/eNRTL/Zhang2011/1-water-autoprotolysis.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/2-MEAH-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/3-carbamate-reversion.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/4-CO2-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/5-bicarbonate-dissociation.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/CO2-henry.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/MEA-vapour.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/pairs.dat` -- **reviewStatus interim**
+* `parameters/eNRTL/Zhang2011/set.dat` -- **reviewStatus interim**
 * `species/Acetate.dat` -- **reviewStatus interim**
 * `species/Ag.dat` -- **reviewStatus interim**
 * `species/Al.dat` -- **reviewStatus interim**
@@ -4230,4 +4472,4 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `thermoTables/RRHO-computed/HOCN.dat` -- **reviewStatus interim**
 * `thermoTables/RRHO-computed/NNH.dat` -- **reviewStatus interim**
 
-Totals: 3921 record(s) with structured review metadata, 31 detected by text marker only (legacy fallback -- migrate on touch/review).
+Totals: 4162 record(s) with structured review metadata, 30 detected by text marker only (legacy fallback -- migrate on touch/review).

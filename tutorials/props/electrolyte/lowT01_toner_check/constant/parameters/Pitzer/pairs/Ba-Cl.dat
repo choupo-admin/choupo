@@ -1,0 +1,40 @@
+// [imported] origin "data/standards/parameters/Pitzer/pairs/Ba-Cl.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Ba(2+) / Cl(-) in aqueous
+  solution, 25 C.
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the Ba-Cl pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source (C661, 2026-12-09): Monnin, Chem. Geol. 153 (1999) 187-209, Appendix
+  A, Table 3 (p. 205, row BaCl2, set (e) = Monnin 1995), evaluated at 298.15 K
+  from his ten-term temperature function Eq. (A1) (p. 205).  Printed
+  constants: beta0 a1..a6 = 34.383140, 6.375e-4, -1336.53, -5.302131, 0,
+  4.608725e-6; beta1 = -104.2305, 3.225e-3, 4374.11, 15.87517, 0,
+  -6.77403e-6; Cphi = -24.12012, -1.537e-4, 787.1978, 3.903953, 0, -1.10262e-5,
+  a9 8.76150e-9.  This set belongs WITH Monnin's barite Ksp (barite.dat,
+  bariteMonnin1999): a barite saturation index is only as good as the pair
+  of numbers is consistent (Monnin 1988, p. 290: "the Ksp is to be used with
+  the activity coefficients it was derived with").
+  Replaces (C661) the earlier Appelo (2015) set 0.5268 / 0.687 / -0.143, whose
+  partner Ksp is PHREEQC's; no shipped case used the pair.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation Ba; anion Cl; }
+
+parameters
+{
+    beta0 0.29075;
+    beta1 1.25002;
+    beta2 0.0;
+    Cphi -0.030467;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Monnin, Chem. Geol. 153 (1999) 187-209, Appendix A, Table 3 (p. 205, BaCl2 row, Monnin 1995 set) evaluated at 298.15 K with Eq. (A1)";

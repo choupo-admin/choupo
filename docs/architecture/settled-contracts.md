@@ -989,6 +989,13 @@ claim line because the campaign TIMELINE is what will draw it.  Gates:
 `check_utility_allocation_pinned` · `check_campaign_ledger_pinned`.  Record:
 [`docs/design/which-result-blocks-a-golden-can-read.md`](docs/design/which-result-blocks-a-golden-can-read.md).
 
+**THE PROVEN-COPY EXEMPTION (C736 S2a, 2026-12-15).**  A block whose every
+number is a COPY of a pinned original, carrying the original's ref, and proven
+identical to it by `check_one_number` arm (d) on every run, needs no golden
+rows of its own; the proof replaces the pin.  `summary` and `verdicts` are such
+blocks.  The exemption holds ONLY while arm (d) (S4a) is in the same lote: a
+`summary` landed without it is an unpinned number.
+
 ### THE `aad` ROW (2026-08-12)
 
 **THE `aad` ROW (2026-08-12).**  An overlay's AAD against a MEASURED dataset is

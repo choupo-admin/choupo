@@ -12,18 +12,18 @@ liquid inventory — the one ledger.
 **The acceptance is a closed form, not a golden alone.**  At equilibrium the
 K = 1 condition collapses to the freezing-point-depression identity
 
-    gamma_w · x_w = exp(−dG_fus / (R T)),   dG_fus = dHfus · (1 − T/Tfus)
+    gamma_w · x_w = p_ice(T) / p_liq(T) = exp(−dG_fus(T) / (R T))
 
-with every quantity from the record's own data (`water.dat` Hfus 6008 J/mol,
-triple point 273.16 K).  At 258.15 K the right side is 0.857434120855; the
-run publishes the liquor's activity as KPI `a_water` = 0.857434120931 —
-agreement to 9e-11.  `check_solid_service` arm A10 recomputes the closed
+with dG_fus(T) the ice law of Murphy & Koop 2005 (eqs. 7 and 10; it carries
+the liquid/solid heat-capacity term).  At 258.15 K the right side is
+0.863992499849; the run publishes the liquor's activity as KPI `a_water` =
+0.863992499896 — agreement to 5e-11.  `check_solid_service` arm A10 recomputes the closed
 form independently in Python on every suite run.
 
 **The numbers:** feed 90/10 water/ethanol (mol) at 25 °C, 1 atm; the
-freezer operates at −15 °C.  Ice forms at `solidFraction` 0.476 mol per mol
+freezer operates at −15 °C.  Ice forms at `solidFraction` 0.342 mol per mol
 of feed — a function of the operating (T, P) alone, not of the feed
-temperature; the liquor concentrates to x_ethanol ≈ 0.19, exactly where the
+temperature; the liquor concentrates to x_ethanol ≈ 0.152, exactly where the
 NRTL water activity meets the saturation value.  The liquor and crystal
 leave through ONE outlet (`liquor`): its overall material equals the feed
 and the `phases {}` block decomposes it; `vent` is the
@@ -46,8 +46,9 @@ finite and negative.
   extrapolation CANCELS in the SLE identity (both phases share the same
   Psat call), so the equilibrium is exact in the model even where Psat is
   not.
-* dG_fus omits the liquid/solid heat-capacity term (announced with
-  |T − Tfus| = 15 K); the NRTL pair (DECHEMA, validity 298–373 K) is used
+* dG_fus is the Murphy & Koop fit, which already holds the heat-capacity
+  term (the dHfus relation alone would differ in ln a_w by 0.0139 at
+  253.15 K); the NRTL pair (DECHEMA, validity 298–373 K) is used
   below its fitted window (announced).  No number in this case is anchored
   to a measured freezing-point datum — it is a STRUCTURAL witness; a
   published-curve anchor would be a separate validation act.

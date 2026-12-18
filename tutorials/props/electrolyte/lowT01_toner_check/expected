@@ -1,0 +1,98 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    toner_table1_298K      I                10.0000004641      1e-4
+diag    toner_table1_298K      T_K              298.15             1e-4
+diag    toner_table1_298K      aw               0.869522840408     1e-4
+diag    toner_table1_298K      chargeImposed    0                  1e-4
+diag    toner_table1_298K      chargeResidual   5.39887668013e-09  abs:1e-12
+diag    toner_table1_298K      gamma_Ca         0.0529583017133    1e-4
+diag    toner_table1_298K      gamma_Cl         1.54057301989      1e-4
+diag    toner_table1_298K      gamma_K          0.276725151443     1e-4
+diag    toner_table1_298K      gamma_Mg         0.21696506915      1e-4
+diag    toner_table1_298K      gamma_Na         0.549507631823     1e-4
+diag    toner_table1_298K      gamma_SO4        0.0198054357294    1e-4
+diag    toner_table1_298K      m_Ca             1                  1e-4
+diag    toner_table1_298K      m_Cl             2                  1e-4
+diag    toner_table1_298K      m_K              1                  1e-4
+diag    toner_table1_298K      m_Mg             1                  1e-4
+diag    toner_table1_298K      m_Na             1                  1e-4
+diag    toner_table1_298K      m_SO4            2                  1e-4
+diag    toner_table1_273K      I                10.0000002434      1e-4
+diag    toner_table1_273K      T_K              273.15             1e-4
+diag    toner_table1_273K      aw               0.868261373232     1e-4
+diag    toner_table1_273K      chargeImposed    0                  1e-4
+diag    toner_table1_273K      chargeResidual   3.32671883595e-08  abs:3.327e-12
+diag    toner_table1_273K      gamma_Ca         0.0578937811265    1e-4
+diag    toner_table1_273K      gamma_Cl         1.60315683319      1e-4
+diag    toner_table1_273K      gamma_K          0.235898033049     1e-4
+diag    toner_table1_273K      gamma_Mg         0.252972888979     1e-4
+diag    toner_table1_273K      gamma_Na         0.466523014661     1e-4
+diag    toner_table1_273K      gamma_SO4        0.0196685380401    1e-4
+diag    toner_table1_273K      m_Ca             1                  1e-4
+diag    toner_table1_273K      m_Cl             2                  1e-4
+diag    toner_table1_273K      m_K              1                  1e-4
+diag    toner_table1_273K      m_Mg             1                  1e-4
+diag    toner_table1_273K      m_Na             1                  1e-4
+diag    toner_table1_273K      m_SO4            2                  1e-4
+diag    toner_table1_248K      I                10.0000002052      1e-4
+diag    toner_table1_248K      T_K              248.15             1e-4
+diag    toner_table1_248K      aw               0.878585176725     1e-4
+diag    toner_table1_248K      chargeImposed    0                  1e-4
+diag    toner_table1_248K      chargeResidual   3.38057044022e-08  abs:3.381e-12
+diag    toner_table1_248K      gamma_Ca         0.0478694115939    1e-4
+diag    toner_table1_248K      gamma_Cl         1.55706082503      1e-4
+diag    toner_table1_248K      gamma_K          0.169393694101     1e-4
+diag    toner_table1_248K      gamma_Mg         0.248871982375     1e-4
+diag    toner_table1_248K      gamma_Na         0.322466570178     1e-4
+diag    toner_table1_248K      gamma_SO4        0.015132511654     1e-4
+diag    toner_table1_248K      m_Ca             1                  1e-4
+diag    toner_table1_248K      m_Cl             2                  1e-4
+diag    toner_table1_248K      m_K              1                  1e-4
+diag    toner_table1_248K      m_Mg             1                  1e-4
+diag    toner_table1_248K      m_Na             1                  1e-4
+diag    toner_table1_248K      m_SO4            2                  1e-4
+diag    toner_table1_223K      I                10.0000001963      1e-4
+diag    toner_table1_223K      T_K              223.15             1e-4
+diag    toner_table1_223K      aw               0.895999614087     1e-4
+diag    toner_table1_223K      chargeImposed    0                  1e-4
+diag    toner_table1_223K      chargeResidual   3.27028204876e-08  abs:3.27e-12
+diag    toner_table1_223K      gamma_Ca         0.0364169330519    1e-4
+diag    toner_table1_223K      gamma_Cl         1.34492621227      1e-4
+diag    toner_table1_223K      gamma_K          0.112598611332     1e-4
+diag    toner_table1_223K      gamma_Mg         0.210570696031     1e-4
+diag    toner_table1_223K      gamma_Na         0.181034866251     1e-4
+diag    toner_table1_223K      gamma_SO4        0.0108328525774    1e-4
+diag    toner_table1_223K      m_Ca             1                  1e-4
+diag    toner_table1_223K      m_Cl             2                  1e-4
+diag    toner_table1_223K      m_K              1                  1e-4
+diag    toner_table1_223K      m_Mg             1                  1e-4
+diag    toner_table1_223K      m_Na             1                  1e-4
+diag    toner_table1_223K      m_SO4            2                  1e-4
+#
+#  THE PAGE, AND WHAT IS AND IS NOT CLAIMED (F1, architect's ruling 2026-12-16).
+#  Rows marked `anchor` below are Toner & Catling 2017b Table 1 (p. C) at 298.15 K,
+#  to its printed digits (band = half the last printed digit; the worst cell sits at 0.42).
+#  At 273.15, 248.15 and 223.15 K the page is NOT an anchor: Tables 1 and 2 of the paper
+#  come from another iteration of the fit than its printed Tables 8-11 (= ColdChem.dat),
+#  equal at 298.15 K and apart below; no correct Pitzer code meets the page there.  The rows
+#  above pin the engine, which equals PHREEQC run on the set's records to 1e-6 relative
+#  (bin/curate/compare_coldchem.py --engine).  The cells that differ from the page are named
+#  here as COMPARISON (model - page, last printed digit; not gated):
+#    comparison  toner_table1_273K  aw         page 0.8682  engine 0.868261  (+0.61 digit)
+#    comparison  toner_table1_223K  gamma_Na   page 0.1811  engine 0.181035  (-0.65 digit)
+#    comparison  toner_table1_223K  gamma_Ca   page 0.0365  engine 0.0364169  (-0.83 digit)
+#    comparison  toner_table1_273K  gamma_Mg   page 0.2531  engine 0.252973  (-1.27 digit)
+#    comparison  toner_table1_248K  gamma_Mg   page 0.2491  engine 0.248872  (-2.28 digit)
+#    comparison  toner_table1_223K  gamma_Mg   page 0.2109  engine 0.210571  (-3.29 digit)
+#    comparison  toner_table1_273K  gamma_Cl   page 1.6035  engine 1.60316  (-3.43 digit)
+#    comparison  toner_table1_248K  gamma_Cl   page 1.5577  engine 1.55706  (-6.39 digit)
+#    comparison  toner_table1_223K  gamma_Cl   page 1.3459  engine 1.34493  (-9.74 digit)
+#
+diag    toner_table1_298K    aw           0.8695     abs:5.0e-05    anchor
+diag    toner_table1_298K    gamma_Na     0.5495     abs:5.0e-05    anchor
+diag    toner_table1_298K    gamma_K      0.2767     abs:5.0e-05    anchor
+diag    toner_table1_298K    gamma_Ca     0.0530     abs:5.0e-05    anchor
+diag    toner_table1_298K    gamma_Mg     0.2170     abs:5.0e-05    anchor
+diag    toner_table1_298K    gamma_Cl     1.5406     abs:5.0e-05    anchor
+diag    toner_table1_298K    gamma_SO4    0.0198     abs:5.0e-05    anchor

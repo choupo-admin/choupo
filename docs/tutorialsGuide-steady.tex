@@ -517,19 +517,19 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.00277777777778}
 \goldrow{stream}{gasIn}{T}{298.15}
-\goldrow{stream}{gasOut}{F}{0.00276533253987}
+\goldrow{stream}{gasOut}{F}{0.00276533253995}
 \goldrow{stream}{gasOut}{T}{298.15}
 \goldrow{stream}{liquidIn}{F}{0.0280080555556}
 \goldrow{stream}{liquidIn}{T}{298.15}
-\goldrow{stream}{liquidOut}{F}{0.0280205007935}
+\goldrow{stream}{liquidOut}{F}{0.0280205007934}
 \goldrow{stream}{liquidOut}{T}{298.15}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{11873.0941297}
-\goldrow{kpi}{scrubber}{E\_max}{12.1958049378}
-\goldrow{kpi}{scrubber}{E\_min}{11.5174569415}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253987}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007935}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683277575}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{11873.0938078}
+\goldrow{kpi}{scrubber}{E\_max}{12.1958048891}
+\goldrow{kpi}{scrubber}{E\_min}{11.517456768}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253995}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007934}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683282151}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -548,23 +548,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000127594833333}
 \goldrow{stream}{gasIn}{T}{291.9}
-\goldrow{stream}{gasOut}{F}{0.000117401977756}
+\goldrow{stream}{gasOut}{F}{0.000117401976475}
 \goldrow{stream}{gasOut}{T}{291.9}
 \goldrow{stream}{liquidIn}{F}{0.00165881155556}
 \goldrow{stream}{liquidIn}{T}{291.9}
-\goldrow{stream}{liquidOut}{F}{0.00166900441113}
+\goldrow{stream}{liquidOut}{F}{0.00166900441241}
 \goldrow{stream}{liquidOut}{T}{291.9}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{2795.93108591}
-\goldrow{kpi}{scrubber}{E\_max}{44.1327041985}
-\goldrow{kpi}{scrubber}{E\_min}{10.8793198713}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000117401977756}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00166900441113}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.48117559539}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2795.96326462}
+\goldrow{kpi}{scrubber}{E\_max}{44.1327049806}
+\goldrow{kpi}{scrubber}{E\_min}{10.8794070944}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000117401976475}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00166900441241}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.4811748601}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -583,7 +583,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T03}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T03}
@@ -601,7 +601,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T04}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T04}
@@ -619,23 +619,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000127875555556}
 \goldrow{stream}{gasIn}{T}{294.65}
-\goldrow{stream}{gasOut}{F}{0.000116629004491}
+\goldrow{stream}{gasOut}{F}{0.00011662900303}
 \goldrow{stream}{gasOut}{T}{294.65}
 \goldrow{stream}{liquidIn}{F}{0.00166040638889}
 \goldrow{stream}{liquidIn}{T}{294.65}
-\goldrow{stream}{liquidOut}{F}{0.00167165293995}
+\goldrow{stream}{liquidOut}{F}{0.00167165294141}
 \goldrow{stream}{liquidOut}{T}{294.65}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{2200.9528911}
-\goldrow{kpi}{scrubber}{E\_max}{48.3745696203}
-\goldrow{kpi}{scrubber}{E\_min}{9.51381616771}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116629004491}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00167165293995}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.31845242351}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{2201.02802428}
+\goldrow{kpi}{scrubber}{E\_max}{48.37457076}
+\goldrow{kpi}{scrubber}{E\_min}{9.51403859665}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.00011662900303}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00167165294141}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.31845093426}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -654,7 +654,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It is REFUSED by the slow-regime bound of the reactive film (Ha < 3 AND Da\_b < 10) near the bottom, where the measured liquid has lost its hydroxide (0.05 to 0.2 kmol/m3 at the last tap). The bulk-equilibrium hypothesis of the film model does not hold there; the bulk-reaction regime is not built (design stage R, section 7b). The bound is not lowered. The run exits 2 and the shipped case carries .expect-refusal.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T06}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T06}
@@ -672,7 +672,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS: the outer iteration on W = A J0 reached 2e-6 against its tolerance in 40 passes and the unit says the column's transfer is not the film's. Not a slow-regime refusal; the profile of OH- is depleted at the bottom (0.07 kmol/m3), like T5.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 
 \clearpage
 \tutentry{packedAbsorber06\_tontiwachwuthikul\_T07}{tutorials/steady/absorption/packedAbsorber06\_tontiwachwuthikul\_T07}
@@ -690,23 +690,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137479472222}
 \goldrow{stream}{gasIn}{T}{298.45}
-\goldrow{stream}{gasOut}{F}{0.000116690285318}
+\goldrow{stream}{gasOut}{F}{0.000116690186866}
 \goldrow{stream}{gasOut}{T}{298.45}
 \goldrow{stream}{liquidIn}{F}{0.00119537666667}
 \goldrow{stream}{liquidIn}{T}{298.45}
-\goldrow{stream}{liquidOut}{F}{0.00121616585357}
+\goldrow{stream}{liquidOut}{F}{0.00121616595202}
 \goldrow{stream}{liquidOut}{T}{298.45}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{575.413182321}
-\goldrow{kpi}{scrubber}{E\_max}{113.665530769}
-\goldrow{kpi}{scrubber}{E\_min}{4.09502064931}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116690285318}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00121616585357}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.18182614108}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{577.212171504}
+\goldrow{kpi}{scrubber}{E\_max}{113.665652507}
+\goldrow{kpi}{scrubber}{E\_min}{4.10292088251}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116690186866}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00121616595202}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.18175654035}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -725,23 +725,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000142975277778}
 \goldrow{stream}{gasIn}{T}{300.25}
-\goldrow{stream}{gasOut}{F}{0.000116767037312}
+\goldrow{stream}{gasOut}{F}{0.000116766709949}
 \goldrow{stream}{gasOut}{T}{300.25}
 \goldrow{stream}{liquidIn}{F}{0.00120660333333}
 \goldrow{stream}{liquidIn}{T}{300.25}
-\goldrow{stream}{liquidOut}{F}{0.0012328115738}
+\goldrow{stream}{liquidOut}{F}{0.00123281190116}
 \goldrow{stream}{liquidOut}{T}{300.25}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{181.044614538}
-\goldrow{kpi}{scrubber}{E\_max}{139.987604372}
-\goldrow{kpi}{scrubber}{E\_min}{2.90976113031}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116767037312}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0012328115738}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.17114779938}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{182.177250957}
+\goldrow{kpi}{scrubber}{E\_max}{139.988027883}
+\goldrow{kpi}{scrubber}{E\_min}{2.91717879003}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116766709949}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00123281190116}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.17095373678}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -760,23 +760,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It RUNS: see the row of the table below. Model recovery against the measured value, nothing tuned; the model removes more CO2 than the column did.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000142536972222}
 \goldrow{stream}{gasIn}{T}{296.75}
-\goldrow{stream}{gasOut}{F}{0.000116451472582}
+\goldrow{stream}{gasOut}{F}{0.000116451472491}
 \goldrow{stream}{gasOut}{T}{296.75}
 \goldrow{stream}{liquidIn}{F}{0.00169869388889}
 \goldrow{stream}{liquidIn}{T}{296.75}
-\goldrow{stream}{liquidOut}{F}{0.00172477938853}
+\goldrow{stream}{liquidOut}{F}{0.00172477938862}
 \goldrow{stream}{liquidOut}{T}{296.75}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{17470.8424879}
-\goldrow{kpi}{scrubber}{E\_max}{94.6899168167}
-\goldrow{kpi}{scrubber}{E\_min}{27.5167025668}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116451472582}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00172477938853}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.944591530131}
-\goldmore{53}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{17470.8881155}
+\goldrow{kpi}{scrubber}{E\_max}{94.6899168742}
+\goldrow{kpi}{scrubber}{E\_min}{27.5167532127}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116451472491}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00172477938862}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.944591442774}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -795,23 +795,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137074166667}
 \goldrow{stream}{gasIn}{T}{294.75}
-\goldrow{stream}{gasOut}{F}{0.000116543617311}
+\goldrow{stream}{gasOut}{F}{0.000116543616924}
 \goldrow{stream}{gasOut}{T}{294.75}
 \goldrow{stream}{liquidIn}{F}{0.00168273972222}
 \goldrow{stream}{liquidIn}{T}{294.75}
-\goldrow{stream}{liquidOut}{F}{0.00170327027158}
+\goldrow{stream}{liquidOut}{F}{0.00170327027197}
 \goldrow{stream}{liquidOut}{T}{294.75}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{7244.17507318}
-\goldrow{kpi}{scrubber}{E\_max}{74.026579023}
-\goldrow{kpi}{scrubber}{E\_min}{17.0890971542}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116543617311}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170327027158}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.07268296464}
-\goldmore{51}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{7244.2390279}
+\goldrow{kpi}{scrubber}{E\_max}{74.026579317}
+\goldrow{kpi}{scrubber}{E\_min}{17.0892047747}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116543616924}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170327027197}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{1.07268262998}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -830,23 +830,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137560833333}
 \goldrow{stream}{gasIn}{T}{299.58}
-\goldrow{stream}{gasOut}{F}{0.000116252454469}
+\goldrow{stream}{gasOut}{F}{0.000116252454439}
 \goldrow{stream}{gasOut}{T}{299.58}
 \goldrow{stream}{liquidIn}{F}{0.00168369833333}
 \goldrow{stream}{liquidIn}{T}{299.58}
-\goldrow{stream}{liquidOut}{F}{0.0017050067122}
+\goldrow{stream}{liquidOut}{F}{0.00170500671223}
 \goldrow{stream}{liquidOut}{T}{299.58}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{8255.86357022}
-\goldrow{kpi}{scrubber}{E\_max}{80.668482382}
-\goldrow{kpi}{scrubber}{E\_min}{18.6614927861}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116252454469}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0017050067122}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.915741848877}
-\goldmore{51}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{8255.97297899}
+\goldrow{kpi}{scrubber}{E\_max}{80.6684824113}
+\goldrow{kpi}{scrubber}{E\_min}{18.6616624547}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116252454439}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.00170500671223}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.915741560624}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -865,23 +865,23 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{It STOPS at cell 1: the electrolyte film's Newton does not converge in 60 passes (scaled residual 5e-6 to 9e-6, Ha 70 to 140, the near-instantaneous fast-reaction regime). A limit of the film solver, named by the unit; no number is produced. Not tuned.}
 \tutreadme{These are COMPARISON rows, not anchors: nothing is tuned and the bound is not lowered. The packing is a case-local STAND-IN (constant/assets/Berl-ceramic-13-hydraulics-standin.dat): the Berl saddle's C\_S, C\_Fl, C\_P0 are blank in Billet and Schultes Table 2a and are borrowed from 25 mm ceramic Raschig rings (estimated, unverified); they touch holdup, flood and pressure drop, not Onda's area and film coefficients. Liquid density 1000 + 41.5 c kg/m3 and the water balance 40 kg/kmol NaOH are inputs of this case.}
 \tutreadme{AAD 5.5 points over 8 runs; the model removes more CO2 than the column in every run that gives a number below 100 \% (by 3.7 to 14.2 points); T11 and T12 are measured at 100 \% and the model is within 0.06 point of it}
-\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.9e-9 and W vs A J0 7.9e-10 and 5.1e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
+\tutreadme{Where OH- is depleted the film model's bulk-equilibrium assumption fails and the engine refuses (T2, T3, T5; T6 stops on the same profile). The bulk-reaction regime is design stage R (section 7b), not built. The five high-Ha runs (T7, T8, T10, T11, T12) converge since C715 E1c (the film's molality step for a decreasing held solute is floored, Theory Guide); T7 and T8 end their outer iteration at the 40-pass cap with the last change of the transfer 1.2e-10 and 8.6e-9 and W vs A J0 7.7e-10 and 5.0e-8, accepted and said so in the run. Theory Guide sec:reactiveFilmColumn.}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.000137398222222}
 \goldrow{stream}{gasIn}{T}{299.58}
-\goldrow{stream}{gasOut}{F}{0.000116244974752}
+\goldrow{stream}{gasOut}{F}{0.000116244974751}
 \goldrow{stream}{gasOut}{T}{299.58}
 \goldrow{stream}{liquidIn}{F}{0.00169550416667}
 \goldrow{stream}{liquidIn}{T}{299.58}
 \goldrow{stream}{liquidOut}{F}{0.00171665741414}
 \goldrow{stream}{liquidOut}{T}{299.58}
-\goldrow{kpi}{scrubber}{Da\_b\_min}{37160.2351457}
-\goldrow{kpi}{scrubber}{E\_max}{94.8856625219}
-\goldrow{kpi}{scrubber}{E\_min}{43.3591008591}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116244974752}
+\goldrow{kpi}{scrubber}{Da\_b\_min}{37160.2485627}
+\goldrow{kpi}{scrubber}{E\_max}{94.8856625214}
+\goldrow{kpi}{scrubber}{E\_min}{43.3591121859}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.000116244974751}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.00171665741414}
-\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.825256000513}
-\goldmore{51}
+\goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{0.825255993674}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -4291,6 +4291,184 @@ What the design does NOT guarantee: D comes from entrainment flooding alone. At 
 \end{tutgolden}
 
 \clearpage
+\tutentry{column40\_pressure\_profile\_hand}{tutorials/steady/distillation/column40\_pressure\_profile\_hand}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column40) at (0.0,-0.0) {\textbf{column40}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column40.west)+(-1.05,0.00)$) -- ($(column40.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column40.east)+(0,-0.17)$) -- ($(column40.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column40.east)+(0,0.17)$) -- ($(column40.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Three-stage benzene/toluene column, 20 kPa per tray from 101.325 kPa: every stage boils at its own pressure, proved in closed form by check\_pressure\_profile\_hand}
+\begin{tutnarrative}
+THE PRESSURE PROFILE PROVED BY HAND. Three stages (a total condenser above stage 1, so stage 1 is the top tray; stage 2 the feed tray; stage 3 the reboiler), benzene/toluene on an IDEAL package: Raoult's law with an ideal liquid AND an ideal-gas vapour, so the vapour fugacity coefficient and the Poynting factor are exactly 1 and the equilibrium is y\_i P = x\_i Psat\_i(T). The pressure rises 20 kPa per tray from 101.325 kPa at the top:
+
+stage 1 P\_1 stage 2 P\_1 + 20 kPa stage 3 P\_1 + 40 kPa
+
+The drop is an INPUT, chosen large (forty times a sieve tray's) so that a stage priced at the wrong pressure cannot hide: the bubble-point sum of stage 3 read at stage 1's pressure misses by about 40 \%.
+
+The gate bin/curate/check\_pressure\_profile\_hand.py reads this run's FULL-PRECISION state (converged/) and checks, in closed form with the Antoine law of the two catalogue records (log10 Psat[bar] = A - B/(T + C)), that every stage's liquid boils at its OWN pressure:
+
+sum\_i x\_ij Psat\_i(T\_j) / P\_j - 1 = 0 (to the run's own residual)
+
+and that the published P column is the formula above exactly. Its sabotage prices every stage at P\_1 and must turn it red. Theory Guide: sec:column-pressure-profile.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{385.198204331}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{358.799360747}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{kpi}{column40}{B}{0.0138888888889}
+\goldrow{kpi}{column40}{D}{0.0138888888889}
+\goldrow{kpi}{column40}{P\_bottom\_bar}{1.41325}
+\goldrow{kpi}{column40}{P\_top\_bar}{1.01325}
+\goldrow{kpi}{column40}{Q\_condenser\_kW}{-1363.37685753}
+\goldrow{kpi}{column40}{Q\_reboiler\_kW}{1393.72199567}
+\goldrow{kpi}{column40}{Q\_reboiler\_ownEnvelope\_kW}{1393.72199573}
+\goldrow{kpi}{column40}{R}{2}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column42\_pressure\_profile\_linear}{tutorials/steady/distillation/column42\_pressure\_profile\_linear}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column42) at (0.0,-0.0) {\textbf{column42}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column42.west)+(-1.05,0.00)$) -- ($(column42.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column42.east)+(0,-0.17)$) -- ($(column42.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column42.east)+(0,0.17)$) -- ($(column42.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Full-MESH column with a linear pressure profile: stage 1 at 1.01325 bar, 0.5 kPa per tray, reboiler at 1.08325 bar (benzene/toluene; compare column06)}
+\begin{tutnarrative}
+The column06\_fullMESH benzene/toluene column with a PRESSURE PER STAGE: `pressureProfile \{ model linear; trayDrop 0.5 kPa; \}` beside `P 1.01325 bar;` (the pressure of stage 1). Stage 1 is the top tray (total condenser), every tray below adds 0.5 kPa, so the reboiler (stage 15) is at 1.01325 bar + 14 x 0.5 kPa = 1.08325 bar. The drop per tray is an INPUT of this tutorial (a round number of the order of a sieve tray's), not a measurement. Each stage prices its K values, its enthalpies and its stability test at its own pressure; the distillate leaves at stage 1's pressure (no condenser drop).
+
+Compare column06 (same column, uniform 1.01325 bar), whose numbers are in its own golden: this run's T\_bottom is 385.06 K, hotter than column06's (the liquid boils at a higher pressure), and its reboiler duty 1330.36 kW is larger. `trayDrop 0 kPa` reproduces column06 to the last digit. Theory Guide: sec:column-pressure-profile.
+
+\end{tutnarrative}
+\tutreadme{Stage 1 is the top tray (total condenser) at P; every tray below adds one trayDrop; the reboiler (stage 15) lies at P + 14 $\ast$ trayDrop = 1.08325 bar. The alternative is bottom <P\_N>; (the reboiler's pressure; the drop per tray is then (P\_N - P) / 14). Exactly one of the two.}
+\tutreadme{The feed is declared at 1.1 bar (a pumped feed): a stream feed whose own pressure is below its stage's (stage 8: 1.04825 bar) is refused.}
+\tutreadme{What it changes: every stage's K values, enthalpies and liquid-stability test use the stage's own pressure; the bottoms leave at the reboiler's pressure; the distillate, the reflux and the decanter stay at stage 1's pressure (no condenser drop: no source gives one). trayDrop 0 kPa is column06, to the last digit.}
+\tutreadme{What it publishes (only when declared): the profile's P column [kPa] and the KPIs P\_top\_bar, P\_bottom\_bar.}
+\tutreadme{What it refuses, by name: model hydraulic; (not built), Wang-Henke / packed / rate-based (total reflux on trays is accepted since C765), a reaction \{\}, a computed efficiency \{\} or hydraulics \{\}, the sensible-datum enthalpy surface, a stream feed below its stage's pressure, and a pressureDesign below the reboiler's pressure.}
+\tutreadme{Against column06 (uniform pressure): T\_bottom 385.06 K against 382.72 K, reboiler duty 1330.36 kW against 1325.09 kW.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{385.060368819}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.717072238}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{kpi}{column42}{B}{0.0138888888889}
+\goldrow{kpi}{column42}{D}{0.0138888888889}
+\goldrow{kpi}{column42}{P\_bottom\_bar}{1.08325}
+\goldrow{kpi}{column42}{P\_top\_bar}{1.01325}
+\goldrow{kpi}{column42}{Q\_condenser\_kW}{-1308.08159553}
+\goldrow{kpi}{column42}{Q\_reboiler\_kW}{1330.35845792}
+\goldrow{kpi}{column42}{Q\_reboiler\_ownEnvelope\_kW}{1330.35845792}
+\goldrow{kpi}{column42}{R}{2}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column43\_valve\_turndown}{tutorials/steady/distillation/column43\_valve\_turndown}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column40) at (0.0,-0.0) {\textbf{column40}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column40.west)+(-1.05,0.00)$) -- ($(column40.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column40.east)+(0,-0.17)$) -- ($(column40.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column40.east)+(0,0.17)$) -- ($(column40.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Moving valve trays at one fifth of column39's load: the valves close, Klein's closing point and a named advisory per closed tray (low-vapour-load limit)}
+\begin{tutnarrative}
+column39's tower at one fifth of its load: the LOW-VAPOUR-LOAD limit of moving valve trays (C764).
+
+The diameter is fixed at column39's design value, 1.222 m (RATING mode), and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at the same reflux ratio. The vapour load falls with them and the moving valves close: Klein's closed balance point, U\_CBP = sqrt(C\_vw t\_u R\_vw rho\_M / (K\_C rho\_V)) (Perry 14-104), is a gas factor F\_CBP = U\_CBP sqrt(rho\_V) that is the same on every tray, 0.374<!--golden: kpi column40 F\_CBP\_active\_Pa05-$\to$ Pa\textasciicircum{}0.5 on the active area (Brahem's Fa basis). Below it ALL valves rest on their legs and the liquid can drain through the residual gap. 7<!--golden: kpi column40 valvesClosedStages-$\to$ trays sit below it, the lowest at u\_h/U\_CBP = 0.676<!--golden: kpi column40 uOverCBP\_min-$\to$; the run prints a NAMED advisory on each ("all valves closed: the tray drains through the leg gap; efficiency falls"). It is an advisory, not a refusal: operating there is legal but poor. Run column39 beside it: at full load every tray has its valves open.
+
+What is NOT claimed: the closing point is held to Klein's transition only. Brahem et al. 2013 mark the closed balance point of their V-4 trays in a figure with no number or correlation, and Bolles 1976 (CEP 72(9) 43-49) is not in hand. Fixed valves weep like sieve trays and are refused by name. The efficiency of the closed trays is NOT reduced by this pass: the advisory warns, it does not correct. The valve thickness (14 gauge), three legs and carbon steel are hypotheses of the case, as in column39.
+
+\end{tutnarrative}
+\tutreadme{column39 designs a benzene/toluene tower on 39 mm moving valves (D = 1.222 m). Here the diameter is FIXED at that value (rating mode) and the feed and the distillate are cut from 100 / 50 to 20 / 10 kmol/h at the same reflux ratio (R = 2). The vapour load falls to a fifth and the valves close.}
+\tutreadme{$\ast$ Klein's closed balance point (Perry Eq. 14-104) as a gas factor, F\_CBP = U\_CBP sqrt(rho\_V) = 0.374 Pa\textasciicircum{}0.5 on the active area (3.74 on the hole area): the same on every tray, because U\_CBP goes as 1/sqrt(rho\_V). $\ast$ 7 of 14 trays below it (stripping section), the lowest at u\_h/U\_CBP = 0.676. Each gets a named ADVISORY: "all valves closed: the tray drains through the leg gap; efficiency falls". It is an advisory, not a refusal. $\ast$ The other 7 trays sit on Klein's plateau (partly open); none is fully open.}
+\tutreadme{$\ast$ The closing point is held to Klein's own transition. Brahem et al. (2013) show the CBP of their Glitsch V-4 trays in a figure only (no number), and Bolles (1976) is not in hand. $\ast$ The efficiency of the closed trays is not reduced by this pass. $\ast$ Fixed valves weep like sieve trays and are refused by name.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00277777777778}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.00277777777778}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.00555555555556}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column40}{B}{0.00277777777778}
+\goldrow{kpi}{column40}{D}{0.00277777777778}
+\goldrow{kpi}{column40}{F\_CBP\_active\_Pa05}{0.374429502885}
+\goldrow{kpi}{column40}{F\_CBP\_hole\_Pa05}{3.74429502885}
+\goldrow{kpi}{column40}{L\_rect}{0.00555555555556}
+\goldrow{kpi}{column40}{L\_strip}{0.00723754502674}
+\goldrow{kpi}{column40}{Q\_condensate\_m3\_s}{0.000807596727285}
+\goldrow{kpi}{column40}{Q\_condenser\_kW}{-263.018538431}
+\goldmore{112}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column44\_klemola\_mvr}{tutorials/steady/distillation/column44\_klemola\_mvr}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitter) at (0.0,-0.0) {\textbf{splitter}\\[-1pt]{\tiny distillationColumn}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mvrCompressor) at (0.0,-1.7) {\textbf{mvrCompressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reboilerCoil) at (2.9,-0.0) {\textbf{reboilerCoil}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mvrValve) at (5.8,-0.0) {\textbf{mvrValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refluxSubcooler) at (8.7,-0.0) {\textbf{refluxSubcooler}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(splitter.west)+(-1.05,0.00)$) -- ($(splitter.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(mvrCompressor.west)+(-1.05,0.00)$) -- ($(mvrCompressor.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {ovhVapour};
+  \draw[->] (mvrCompressor) -- (reboilerCoil) node[midway, above, font=\tiny] {ovhHot};
+  \draw[->] (reboilerCoil) -- (mvrValve) node[midway, above, font=\tiny] {ovhCondensed};
+  \draw[->] (mvrValve) -- (refluxSubcooler) node[midway, above, font=\tiny] {ovhLetdown};
+  \draw[->] ($(splitter.east)+(0,-0.17)$) -- ($(splitter.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(splitter.east)+(0,0.17)$) -- ($(splitter.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \draw[->] ($(refluxSubcooler.east)+(0,0.00)$) -- ($(refluxSubcooler.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {ovhReflux};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Klemola-Ilme C4 splitter with a mechanical-vapour-recompression heat pump and the exergy before and after (C759)}
+\begin{tutnarrative}
+the SAME industrial i-butane/n-butane splitter as column14\_klemola\_c4\_splitter (Klemola \& Ilme, Ind. Eng. Chem. Res. 1996, 35, 4579; the column block below is column14's, unchanged: 74 trays, R = 11.44, E\_MV = 1.191), with a HEAT PUMP by mechanical vapour recompression (MVR) and the exergy of the plant read before and after. Backlog C759.
+
+WHAT IS BUILT. The overhead vapour is compressed until it condenses in the reboiler coil hotter than the reboiler boils: ovhVapour $\to$ mvrCompressor $\to$ ovhHot $\to$ reboilerCoil (condenses to the bubble point) $\to$ mvrValve (let-down to the top pressure) $\to$ refluxSubcooler (to the plant's 18.5 C reflux) $\to$ ovhReflux. The coil's duty is a result; the reboiler steam trim is what the column needs beyond it (README).
+
+WHAT THE ENGINE CANNOT DO YET (named, not hidden). A distillationColumn publishes only its products and side draws (ColumnPublish.cpp:488-509): not its top vapour V1 = (R+1) D, not its reflux, and its reboiler duty cannot be fed by a stream (docs/ai/energy.md sec. 4: the reboiler is a heat PORT that cools a supplier, one duty, no partial supply). So the loop is built beside the column: the stream ovhVapour (0/) is DECLARED at the column's own top state -- the distillate composition (a total condenser has y1 = x\_D), V1 = (11.440296 + 1) x 142.023556 = 1766.8 kmol/h, T = 319.767 K (the column's T\_top), 658.6 kPa -- and the reader checks it against the splitter's R, D and T\_top (README). It is a feed and its condensate a product of the plant boundary, equal flows, so mass and elements close; the column's own internal condenser stays in the column's ledger and the heat pump's loop is balanced beside it.
+
+CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler efficiency 0.85, electricity conversion 0.42 (README primary energy). ASSUMED (not in Kiss 2012, which gives COPs and dTlift, no machine efficiency and no exchanger approach): compressor isentropic efficiency 0.75 (typical centrifugal machine); approach dTmin = 5 K between the condensing vapour and the reboiler boiling temperature T\_bottom = 335.085 K (column14): the discharge pressure is chosen so that the coil's outlet (the bubble point of the condensate) is at least 5 K above T\_bottom, as reboilerCoil prints; the reboiler is taken at its single bottoms temperature (one duty).
+
+\end{tutnarrative}
+\tutreadme{The industrial i-butane/n-butane splitter of column14\_klemola\_c4\_splitter (Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579; the column block is column14's, unchanged) with a mechanical-vapour-recompression (MVR) heat pump: the overhead vapour is compressed until it condenses in the reboiler coil hotter than the reboiler boils. Backlog C759.}
+\tutreadme{Kiss, Flores Landaeta and Infante Ferreira, Energy 47 (2012) 531-542 (the review of heat-pump distillation, in the literature folder), gives two of the four:}
+\tutreadme{$\ast$ CITED, Table 3 note (p. 539): boiler efficiency 0.85 and efficiency of electricity conversion 0.42 (primary factor 2.38). Used here: steam duty / 0.85 and shaft work / 0.42. The earlier grid factor 0.40 was an assumption and is replaced. $\ast$ ASSUMED, not in Kiss 2012: compressor isentropic efficiency 0.75 (the paper gives no machine efficiency, only the resulting COP) and approach dTmin = 5 K between the coil's outlet (its cold end, bubble point) and the reboiler's boiling temperature 335.085 K (the paper gives the boiling-point difference dTb and the lift dTlift of each case, not a heat-exchanger approach); the discharge pressure (1100 kPa) is the one that gives 340.16 K at that end. $\ast$ exergy of the purchased steam at the steamLP record's own temperature, 400.3 K, T0 = 298.15 K.}
+\tutreadme{A column publishes only its products and side draws (ColumnPublish.cpp lines 488-509): not its top vapour V1 = (R+1) D, not its reflux. Its reboiler duty is a heat PORT that cools one supplier (docs/ai/energy.md sec. 4), so a stream cannot supply a part of it. The loop is therefore built BESIDE the column: 0/ovhVapour is declared at the column's own top state (distillate composition, V1 = 1766.8 kmol/h, T\_top, P\_top) and the first law of the loop is checked against the column's own condenser (below). The steam trim is computed here, not wired.}
+\tutreadme{W\_sep\_min = 188.6 kW is the engine's least work of separation of the feed into the two products (exergyBalance\_byUnit.csv, PLANT row). The PLANT row of THIS run also prints eta\_II = 0.250: that is W\_sep\_min over the SHAFT work only, blind to the steam trim; the 14.1 \% above counts both.}
+\tutreadme{The engine's ledger takes each heat at the stream temperature that favours the unit, so every value is a LOWER BOUND, and a negative one is a violation: the coil's -46.9 kW (-157 W/K) is the package's entropy of condensing this mixture at 11 bar being 0.7 \% larger than its enthalpy allows at the coil's cold end (the same value with a heater in the coil's place: the phase changer is not the cause). Open engine finding, not hidden. By hand, the temperature-difference loss of the coil is T0 Q (1/T\_reboiler - 1/T\_coil) = 99 kW; and the loss of steam condensing at 400.3 K against the reboiler's 335.1 K, which the engine's ledger does not see because the steam is a utility, not a unit, is 1415 kW before and 332 kW after. That is where the heat pump pays: it takes the purchase of grade out of a step that destroyed more exergy than the whole column.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0863020558333}
+\goldrow{stream}{bottoms}{T}{335.085238048}
+\goldrow{stream}{distillate}{F}{0.0394509877778}
+\goldrow{stream}{distillate}{T}{291.65}
+\goldrow{stream}{feed}{F}{0.125753043611}
+\goldrow{stream}{feed}{T}{329.5214}
+\goldrow{stream}{ovhCondensed}{F}{0.490781922876}
+\goldrow{stream}{ovhCondensed}{T}{340.160715447}
+\goldrow{stream}{ovhHot}{F}{0.490781922876}
+\goldrow{stream}{ovhHot}{T}{341.516340374}
+\goldrow{stream}{ovhLetdown}{F}{0.490781922876}
+\goldrow{stream}{ovhLetdown}{T}{318.551392543}
+\goldrow{stream}{ovhReflux}{F}{0.490781922876}
+\goldrow{stream}{ovhReflux}{T}{291.649999483}
+\goldmore{107}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4977,7 +5155,7 @@ DATA SCOPE: sealed (bin/choupo-import); records mirrored under constant/ and sha
   \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Total reflux: a 10-tray cyclohexane/n-heptane column at 34 kPa on the conditions of FRI run 628 (Yanagi \& Sakata 1982, Table III), ideal trays}
+\tutwhat{Total reflux: a 10-tray cyclohexane/n-heptane column on the conditions of FRI run 628 (Yanagi \& Sakata 1982, Table III), ideal trays, top 29.546 kPa (derived) + 0.393 kPa per tray (measured)}
 \begin{tutnarrative}
 a column at TOTAL REFLUX: no feed, no products, every mole of overhead vapour back as reflux. This is how tray efficiency is measured on a test column, and it is the mode every later tray-efficiency comparison (C329: an efficiency computed from mass-transfer correlations and applied to equilibrium stages, not a rate-based model) stands on.
 
@@ -4985,33 +5163,83 @@ ON THE CANVAS the unit is one box with two duty wires and no stream, because non
 
 WHAT IS SPECIFIED, AND WHY THESE NUMBERS (the degrees of freedom). With no stream crossing the column boundary the component balances, summed over the stages, read 0 = 0: c of them are dependent, and what is left open is how much of each component circulates -- a test column fixes it by its charge and hold-up, which a steady stage model does not have. So the case gives c numbers: the boil-up (one) and the liquid composition at one point (c - 1). Both come from a measured run:
 
-MEASURED INPUTS -- Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III, run 628 (cyclohexane / n-heptane, 34 kPa): reboiler liquid 28.4 mol \% cyclohexane vapour rate 1.69 kg/s at vapour density 1.03 kg/m3 $\to$ u = 1.69/(1.03 x 1.131 m2) = 1.451 m/s on the 1.2 m tower, F = u sqrt(rho\_V) = 1.47 column 1.2 m diameter, 10 trays (Table III numbers the samples up to tray 10), top 34 kPa ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung, Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict. FITTED PARAMETERS: none. HELD-OUT POINTS: the measured profile of the same run, below.
+MEASURED INPUTS -- Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III, run 628 (cyclohexane / n-heptane, 34 kPa): reboiler liquid 28.4 mol \% cyclohexane vapour load F = 1.47 (m/s)(kg/m3)\textasciicircum{}0.5 (README: Table III vapour rate and density on the tower area) column 1.2 m diameter, 10 trays (Table III numbers the samples up to tray 10; tray 1 is the LOWEST, so engine stage s is tray 11 - s) tray pressure drop 0.393 kPa per tray (Table III, measured)
+
+THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y). The paper's 34 kPa is the system's test pressure and is placed nowhere; the top pressure is taken from Table III's tray-4 vapour density. The worked table is in README.md; the nominal 34 kPa as the top is the second arm, run by the gate bin/curate/check\_yanagi\_pressure\_profile.py.
+
+ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung, Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict. FITTED PARAMETERS: none. HELD-OUT POINTS: the measured profile of the same run, below.
 
 The trays are declared IDEAL here (no `murphreeEfficiency`, no `efficiency` block): this case is the total-reflux mode itself, and its own check is that ideal trays give an overall efficiency of 1 by the paper's own definition (the Fenske slope of ln(x/(1-x)) per tray over ln alpha) -- printed as the KPI `overallTrayEfficiency`, not 1 to the last digit only because alpha varies from the top tray to the bottom one.
 
 What the real trays did on that run (Table III): reflux 98.8 \%, tray 10 97.4 \%, tray 8 93.7 \%, tray 5 81.9 \%, tray 4 73.2 \%; overall tray efficiency 70.8 \%. The ideal column here separates MORE than that, as it must. The computed efficiency of the same trays is trayEfficiency01\_yanagi14.
 
-NOT MODELLED: the pressure drop (0.393 kPa per tray measured) is not fed back, so every stage sits at 34 kPa and the reboiler is cooler than the measured 60.2 C; the reflux returns saturated (the run's was subcooled, 38.3 C).
+THE PRESSURE PROFILE: `pressureProfile \{ model linear; trayDrop 0.393 kPa; \}` puts each stage at its own pressure, so each bubble point is taken there. The reboiler comparison and the tray-by-tray comparison (the measured x at each tray's own pressure against the measured T) are in README.md and in the gate. NOT MODELLED: the reflux returns saturated (the run's was subcooled); the hydraulics rate the trays at the top's pressure until C765 S3.
 
 THE HYDRAULICS here run on the default pressure-drop route (Sinnott) and print about 0.79 kPa per tray against the measured 0.393: Sinnott's residual head and full weir head do not see how aerated a froth at 34 kPa is. The trayEfficiency cases declare `pressureDropModel BollesFair;` (Perry 9ed 14-100..14-109), which prints 0.44 kPa on this run.
 
 \end{tutnarrative}
+\tutreadme{Worked table behind the pressureProfile of this case (C765 S2y). Source of every measured value: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III p. 716, run 628 (cyclohexane / n-heptane). Tray 1 is the lowest tray, so engine stage s is tray 11 - s; the reboiler is stage 11.}
+\tutreadme{The paper's 34 kPa is the system's test pressure; Yanagi \& Sakata do not say where it was measured, so it is not read as the top. The top is derived from a measured row (the tray-4 density), not tuned to the temperatures it is then tested on.}
+\tutreadme{The measured reboiler liquid boils, at its own pressure, at 59.08 C on the linear profile and at 55.74 C on one pressure, against the measured 60.2 C. The profile captures the SHAPE (the tray-by-tray spread of the misses), and a constant offset of 1-2 K remains, set by the unknown top pressure. The tray-by-tray table and the arm at the nominal 34 kPa are printed by bin/curate/check\_yanagi\_pressure\_profile.py.}
+\tutreadme{Measured on the real trays: reflux 98.8 \%, tray 10 97.4 \%, tray 8 93.7 \%, tray 5 81.9 \%, tray 4 73.2 \% (Table III); the ideal trays here separate more.}
 \begin{tutgolden}
 \goldrow{kpi}{column}{E\_MV\_mean}{1}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00225852939182}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-641.496486142}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{641.496486142}
-\goldrow{kpi}{column}{T\_bottom}{332.656731849}
-\goldrow{kpi}{column}{T\_reflux}{321.598526034}
-\goldrow{kpi}{column}{T\_top}{321.623028645}
-\goldrow{kpi}{column}{V\_boilup}{0.019072520418}
-\goldrow{kpi}{column}{V\_top}{0.0201729509249}
-\goldrow{kpi}{column}{alpha\_mean}{1.9004637869}
-\goldrow{kpi}{column}{dP\_column\_kPa}{7.88237055294}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00222548344931}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-638.582515005}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{638.582515005}
+\goldrow{kpi}{column}{T\_bottom}{332.234743457}
+\goldrow{kpi}{column}{T\_reflux}{317.902753774}
+\goldrow{kpi}{column}{T\_top}{317.925627849}
+\goldrow{kpi}{column}{V\_boilup}{0.0189375902328}
+\goldrow{kpi}{column}{V\_top}{0.0199706151985}
+\goldrow{kpi}{column}{alpha\_mean}{1.9172072892}
+\goldrow{kpi}{column}{dP\_column\_kPa}{8.13375134318}
 \goldrow{kpi}{column}{diameter}{1.2}
 \goldrow{kpi}{column}{diameterDesigned}{0}
-\goldrow{kpi}{column}{downcomerBackup\_max\_mm}{180.6984657}
-\goldmore{33}
+\goldrow{kpi}{column}{downcomerBackup\_max\_mm}{184.458032756}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
+\tutentry{totalReflux02\_c6c7\_yanagiRun625}{tutorials/steady/distillation/totalReflux02\_c6c7\_yanagiRun625}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Total reflux: a 10-tray cyclohexane/n-heptane column on the conditions of FRI run 625 (Yanagi \& Sakata 1982, Table III), ideal trays, top 29.241 kPa (derived) + 0.858 kPa per tray (measured)}
+\begin{tutnarrative}
+the sibling of totalReflux01 on FRI run 625, the run of Table III with the larger vapour load and the larger tray pressure drop (0.858 kPa per tray against run 628's 0.393): the run in which the pressure profile is worth most. Table III lists it as a flooding run, which matches the flooding WARNING the engine prints at stage 10. The total-reflux mode, its degrees of freedom and the canvas are explained in totalReflux01.
+
+MEASURED INPUTS -- Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III p. 716, run 625 (cyclohexane / n-heptane, 34 kPa): reboiler liquid 29.4 mol \% cyclohexane vapour load F = 2.356 (m/s)(kg/m3)\textasciicircum{}0.5 (README: Table III vapour rate and density on the tower area) tray pressure drop 0.858 kPa per tray (measured) column 1.2 m diameter, 10 trays (tray 1 the LOWEST, so engine stage s is tray 11 - s) ESTIMATED PROPERTIES: everything else (Antoine, ideal liquid, Chung, Fuller, Brock-Bird, Rackett) -- see constant/thermoPhysPropDict. FITTED PARAMETERS: none. HELD-OUT POINTS: the measured temperatures and compositions of the run.
+
+THE TOP PRESSURE IS DERIVED, NOT READ (C765 S2y). The paper's 34 kPa is the system's test pressure and is placed nowhere; the top pressure is taken from Table III's tray-4 vapour density. The worked table is in README.md; the nominal 34 kPa as the top is the second arm, run by the gate bin/curate/check\_yanagi\_pressure\_profile.py.
+
+The trays are declared IDEAL (no efficiency): the ideal column separates more than the real one, so its tray compositions are not the measured ones. What does not depend on the efficiency is the bubble point of a MEASURED liquid at its tray's pressure: the reboiler comparison and the tray-by-tray one are in README.md and in the gate.
+
+NOT MODELLED: the reflux returns saturated (the run's was subcooled); the hydraulics rate the trays at the top's pressure until C765 S3 (and on Sinnott's route they over-predict the drop, as totalReflux01 says).
+
+\end{tutnarrative}
+\tutreadme{Worked table behind the pressureProfile of this case (C765 S2y). Source of every measured value: Yanagi \& Sakata, Ind. Eng. Chem. Process Des. Dev. 21 (1982) 712, Table III p. 716, run 625 (cyclohexane / n-heptane). Tray 1 is the lowest tray, so engine stage s is tray 11 - s; the reboiler is stage 11.}
+\tutreadme{The paper's 34 kPa is the system's test pressure; Yanagi \& Sakata do not say where it was measured, so it is not read as the top. The top is derived from a measured row (the tray-4 density), not tuned to the temperatures it is then tested on.}
+\tutreadme{The measured reboiler liquid boils, at its own pressure, at 62.25 C on the linear profile and at 55.28 C on one pressure, against the measured 64.3 C. The profile captures the SHAPE (the tray-by-tray spread of the misses), and a constant offset of 1-2 K remains, set by the unknown top pressure. The tray-by-tray table and the arm at the nominal 34 kPa are printed by bin/curate/check\_yanagi\_pressure\_profile.py.}
+\tutreadme{Table III lists run 625 as a flooding run; the engine prints a flooding WARNING at stage 10.}
+\begin{tutgolden}
+\goldrow{kpi}{column}{E\_MV\_mean}{1}
+\goldrow{kpi}{column}{P\_bottom\_bar}{0.37821}
+\goldrow{kpi}{column}{P\_top\_bar}{0.29241}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00375887152572}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-1079.36391246}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1079.36391246}
+\goldrow{kpi}{column}{T\_bottom}{335.397274447}
+\goldrow{kpi}{column}{T\_reflux}{317.634050811}
+\goldrow{kpi}{column}{T\_top}{317.657320572}
+\goldrow{kpi}{column}{V\_boilup}{0.032134275649}
+\goldrow{kpi}{column}{V\_top}{0.0337414628186}
+\goldrow{kpi}{column}{alpha\_mean}{1.90835536695}
+\goldrow{kpi}{column}{dP\_column\_kPa}{12.8499993567}
+\goldrow{kpi}{column}{diameter}{1.2}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -8380,15 +8608,15 @@ On the NRTL backbone the feed's bubble pressure is \textasciitilde{}1.1 atm (gam
 \tutwhat{Reactive calcite/carbonate flash: the FIRST component whose aqueous bridge spans TWO master families (CaCO3 $\to$ Ca+2 AND HCO3-), so the component-to-species map is a matrix, not a renaming}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0275033888889}
-\goldrow{stream}{liquid}{F}{0.0269197611327}
+\goldrow{stream}{liquid}{F}{0.0269193431623}
 \goldrow{stream}{vapor}{F}{0.000584045726593}
-\goldrow{kpi}{flash01}{F\_alpha}{0.0269197611327}
+\goldrow{kpi}{flash01}{F\_alpha}{0.0269193431623}
 \goldrow{kpi}{flash01}{F\_beta}{0.000584045726593}
 \goldrow{kpi}{flash01}{F\_in}{0.0275033888889}
 \goldrow{kpi}{flash01}{P}{101325}
 \goldrow{kpi}{flash01}{T}{313.15}
 \goldrow{kpi}{flash01}{V\_over\_F}{0.0212354095327}
-\goldrow{kpi}{flash01}{pH}{6.01561221041}
+\goldrow{kpi}{flash01}{pH}{6.01592255028}
 \goldrow{kpi}{flash01}{p\_eq\_sum\_atm}{1}
 \goldrow{kpi}{flash01}{phaseSet}{0}
 \goldrow{stream}{feed}{T}{313.15}
@@ -8632,18 +8860,18 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{liquid}{F}{0.0271904240052}
+\goldrow{stream}{liquid}{F}{0.027190036577}
 \goldrow{stream}{vapor}{F}{0.00058774120073}
-\goldrow{kpi}{flash01}{F\_alpha}{0.0271904240052}
+\goldrow{kpi}{flash01}{F\_alpha}{0.027190036577}
 \goldrow{kpi}{flash01}{F\_beta}{0.00058774120073}
 \goldrow{kpi}{flash01}{F\_in}{0.0277777777778}
-\goldrow{kpi}{flash01}{K\_CO2}{3299.5218183}
+\goldrow{kpi}{flash01}{K\_CO2}{3299.52542811}
 \goldrow{kpi}{flash01}{K\_NaCl}{0}
 \goldrow{kpi}{flash01}{K\_water}{0.0702928017108}
 \goldrow{kpi}{flash01}{P}{101325}
 \goldrow{kpi}{flash01}{T}{313.15}
 \goldrow{kpi}{flash01}{V\_over\_F}{0.0211586832263}
-\goldrow{kpi}{flash01}{pH}{3.83985178539}
+\goldrow{kpi}{flash01}{pH}{3.83999167166}
 \goldrow{kpi}{flash01}{p\_eq\_sum\_atm}{1}
 \goldmore{4}
 \end{tutgolden}
@@ -8661,9 +8889,9 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \tutwhat{Freeze-concentration SLE flash: ice crystallises from a water/ethanol liquor at -15 C; the liquor concentrates until gamma\_w $\ast$ x\_w = exp(-dG\_fus/RT)}
 \tutreadme{What this witnesses (migration S4b, 2026-08-09): the flash's LIQUID+SOLID branch. A C3 uniform phases ( ? ) declaration --- one liquid, one crystallizing solid (component water;), no vapour --- dispatches to the SLE solve, where the ice phase becomes a SolidCandidate on THE ONE solid-equilibrium mechanism (solidEq::equilibrate, ruling R1's active-set + simultaneous damped Newton). The candidate's lnSI is ln(x\_w $\cdot$ fEff\_liq / fEff\_solid) and its remove pulls water from the liquid inventory --- the one ledger.}
 \tutreadme{The acceptance is a closed form, not a golden alone. At equilibrium the K = 1 condition collapses to the freezing-point-depression identity}
-\tutreadme{gamma\_w $\cdot$ x\_w = exp(-dG\_fus / (R T)), dG\_fus = dHfus $\cdot$ (1 - T/Tfus)}
-\tutreadme{with every quantity from the record's own data (water.dat Hfus 6008 J/mol, triple point 273.16 K). At 258.15 K the right side is 0.857434120855; the run publishes the liquor's activity as KPI a\_water = 0.857434120931 --- agreement to 9e-11. check\_solid\_service arm A10 recomputes the closed form independently in Python on every suite run.}
-\tutreadme{The numbers: feed 90/10 water/ethanol (mol) at 25 $^\circ$C, 1 atm; the freezer operates at -15 $^\circ$C. Ice forms at solidFraction 0.476 mol per mol of feed --- a function of the operating (T, P) alone, not of the feed temperature; the liquor concentrates to x\_ethanol $\approx$ 0.19, exactly where the NRTL water activity meets the saturation value. The liquor and crystal leave through ONE outlet (liquor): its overall material equals the feed and the phases \{\} block decomposes it; vent is the structurally-required second outlet and carries F = 0 (no vapour phase is declared).}
+\tutreadme{gamma\_w $\cdot$ x\_w = p\_ice(T) / p\_liq(T) = exp(-dG\_fus(T) / (R T))}
+\tutreadme{with dG\_fus(T) the ice law of Murphy \& Koop 2005 (eqs. 7 and 10; it carries the liquid/solid heat-capacity term). At 258.15 K the right side is 0.863992499849; the run publishes the liquor's activity as KPI a\_water = 0.863992499896 --- agreement to 5e-11. check\_solid\_service arm A10 recomputes the closed form independently in Python on every suite run.}
+\tutreadme{The numbers: feed 90/10 water/ethanol (mol) at 25 $^\circ$C, 1 atm; the freezer operates at -15 $^\circ$C. Ice forms at solidFraction 0.342 mol per mol of feed --- a function of the operating (T, P) alone, not of the feed temperature; the liquor concentrates to x\_ethanol $\approx$ 0.152, exactly where the NRTL water activity meets the saturation value. The liquor and crystal leave through ONE outlet (liquor): its overall material equals the feed and the phases \{\} block decomposes it; vent is the structurally-required second outlet and carries F = 0 (no vapour phase is declared).}
 \tutreadme{The duty (gap closed 2026-08-09 by docs/design/tp-stream-energy-coherence.md slice 1, R-E3/R-E4): h\_formation gained its gas-natural $\to$ solid view (Hf - Hvap(298) - Hfus + ?cp\_solid, from the record's own declared transition data), and the flash prices every crystallised mole on that solid formation rung --- the SAME leg the balance report reads. The warm feed makes the duty visible as physics: Q $\approx$ -167.4 kW = sensible cooling of 100 kmol/h by 40 K ($\approx$ -88 kW) + fusion of 47.6 kmol/h of ice ($\approx$ -79 kW). Cooling is negative by the sign convention; gate arm A10 asserts the published Q is finite and negative.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
@@ -8673,12 +8901,12 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \goldrow{kpi}{freezer01}{F\_beta}{0}
 \goldrow{kpi}{freezer01}{F\_in}{0.0277777777778}
 \goldrow{kpi}{freezer01}{P}{101325}
-\goldrow{kpi}{freezer01}{Q}{-150679.195579}
-\goldrow{kpi}{freezer01}{Q\_kW}{-150.679195579}
+\goldrow{kpi}{freezer01}{Q}{-145049.594448}
+\goldrow{kpi}{freezer01}{Q\_kW}{-145.049594448}
 \goldrow{kpi}{freezer01}{T}{258.15}
 \goldrow{kpi}{freezer01}{V\_over\_F}{0}
-\goldrow{kpi}{freezer01}{aEq\_water}{0.857434120855}
-\goldrow{kpi}{freezer01}{a\_water}{0.857434120902}
+\goldrow{kpi}{freezer01}{aEq\_water}{0.863992499849}
+\goldrow{kpi}{freezer01}{a\_water}{0.863992499896}
 \goldrow{kpi}{freezer01}{phaseSet}{0}
 \goldmore{14}
 \end{tutgolden}
@@ -14552,11 +14780,11 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
 \tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
 \tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
 \begin{tutgolden}
-\goldrow{stream}{brine}{F}{0.0802872641334}
+\goldrow{stream}{brine}{F}{0.080269214413}
 \goldrow{stream}{brine}{T}{298.494266428}
 \goldrow{stream}{hpFeed}{F}{0.147146755434}
 \goldrow{stream}{hpFeed}{T}{298.494266428}
-\goldrow{stream}{perm1}{F}{0.0668594913009}
+\goldrow{stream}{perm1}{F}{0.0668775410213}
 \goldrow{stream}{perm1}{T}{298.494266428}
 \goldrow{stream}{seawater}{F}{0.147146755434}
 \goldrow{stream}{seawater}{T}{298.15}

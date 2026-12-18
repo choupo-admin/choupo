@@ -188,8 +188,8 @@
     },
     "check_capability_index": {
       "exit": 0,
-      "claim": "check_capability_index: OK: 364 typed name(s) resolved against their registries, 334 path(s) present (252 witness case(s)), 393 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
-      "seconds": 29.2
+      "claim": "check_capability_index: OK: 369 typed name(s) resolved against their registries, 350 path(s) present (266 witness case(s)), 420 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
+      "seconds": 4.0
     },
     "check_carried_kinds": {
       "exit": 0,
@@ -198,8 +198,8 @@
     },
     "check_case_records": {
       "exit": 0,
-      "claim": "check_case_records: OK -- 687 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (2072 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
-      "seconds": 4.4
+      "claim": "check_case_records: OK -- 728 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (2136 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
+      "seconds": 3.8
     },
     "check_case_tiers": {
       "exit": 0,
@@ -433,8 +433,8 @@
     },
     "check_doc_references": {
       "exit": 0,
-      "claim": "check_doc_references: OK -- 1342 path mention(s) and 356 case name(s) across 53 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
-      "seconds": 2.6
+      "claim": "check_doc_references: OK -- 1357 path mention(s) and 369 case name(s) across 52 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
+      "seconds": 2.5
     },
     "check_doctrine": {
       "exit": 0,
@@ -468,8 +468,8 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 14051 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
-      "seconds": 4.7
+      "claim": "check_duplicate_keys: OK -- each of 15471 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "seconds": 5.1
     },
     "check_duty_inversion": {
       "exit": 0,
@@ -808,8 +808,8 @@
     },
     "check_golden_bands": {
       "exit": 0,
-      "claim": "check_golden_bands: OK -- all 203778 golden row(s) have a class (condition 4115, count 8347, direct 144430, noise_roundoff 405, objective 42883, parameter 756, residual_boundary 90, residual_charge 172, residual_closure 575, residual_energy_closure 35, residual_hx 20, residual_identity 153, residual_identity_books 36, residual_ledger 35, residual_mass_abs 112, residual_newton 35, residual_pore 215, residual_saturation 506, zero_balance 38, zero_dH 28, zero_duty 781, zero_pressure_drop 11); the 1984 closure-residual row(s) carry the absolute form on disk (21 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
-      "seconds": 556.5
+      "claim": "check_golden_bands: OK -- all 206725 golden row(s) have a class (condition 4115, count 8350, direct 147276, noise_roundoff 437, objective 42883, parameter 756, residual_boundary 93, residual_charge 177, residual_closure 580, residual_energy_closure 36, residual_hx 20, residual_identity 153, residual_identity_books 36, residual_ledger 36, residual_mass_abs 113, residual_newton 35, residual_pore 215, residual_saturation 507, zero_balance 38, zero_dH 28, zero_duty 830, zero_pressure_drop 11); the 2001 closure-residual row(s) carry the absolute form on disk (93 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
+      "seconds": 235.5
     },
     "check_golden_comparator": {
       "exit": 0,
@@ -1148,8 +1148,8 @@
     },
     "check_no_unit_chemistry": {
       "exit": 0,
-      "claim": "no_unit_chemistry: OK -- no unit op selects thermodynamics; 0 inline unit thermo fragment(s) in the tree and 0 engine reader(s) of one; 72 case(s) declare an aqueous activity model, all implemented; the engine's refusals (check 4) ran through choupoSolve.  Not verified: a unit's operation keys outside the refused words, and whether a declared model's parameters are the ones its case needs.",
-      "seconds": 1.7
+      "claim": "no_unit_chemistry: OK -- no unit op selects thermodynamics; 0 inline unit thermo fragment(s) in the tree and 0 engine reader(s) of one; 74 case(s) declare an aqueous activity model, all implemented; 7 still construct a solver directly; the engine's refusals (check 4) ran through choupoSolve.  Not verified: a unit's operation keys outside the refused words, and whether a declared model's parameters are the ones its case needs.",
+      "seconds": 1.5
     },
     "check_ode_block_structure": {
       "exit": 0,
@@ -1178,7 +1178,7 @@
     },
     "check_origin_vocabulary": {
       "exit": 0,
-      "claim": "check_origin_vocabulary: OK -- 273 `origin <word>;` forms in 119 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
+      "claim": "check_origin_vocabulary: OK -- 277 `origin <word>;` forms in 121 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
       "seconds": 1.6
     },
     "check_overlay_aad_pinned": {
@@ -1663,8 +1663,8 @@
     },
     "check_source_licence": {
       "exit": 0,
-      "claim": "check_source_licence: OK -- restricted-notice arm: all 5 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5710 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 0 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 12089 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5711 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 4476 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 22005 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
-      "seconds": 13.7
+      "claim": "check_source_licence: OK -- restricted-notice arm: all 5 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5781 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 0 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 13402 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5782 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 5616 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 23757 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
+      "seconds": 12.9
     },
     "check_species_c373": {
       "exit": 0,
@@ -1903,8 +1903,8 @@
     },
     "check_utility_allocation_pinned": {
       "exit": 0,
-      "claim": "check_utility_allocation_pinned: OK -- 2226 utility-allocation quantit(ies) pinned across 275 emitting case(s), in both directions (published implies pinned, pinned implies published), with the chosen utility's NAME in each row's key so a different pick reports MISSING rather than shifting a number.  1 emitting case(s) ship no golden and are exempt: tutorials/steady/economics/sugarPlantEconomicsSweep.  NOT CHECKED: whether a choice is GOOD (an expensive utility pins as happily as a cheap one), and whether a catalogue price may be quoted as a cost at all -- that is check_economics_honesty's.",
-      "seconds": 1182.0
+      "claim": "check_utility_allocation_pinned: OK -- 2383 utility-allocation quantit(ies) pinned across 297 emitting case(s), in both directions (published implies pinned, pinned implies published), with the chosen utility's NAME in each row's key so a different pick reports MISSING rather than shifting a number.  1 emitting case(s) ship no golden and are exempt: tutorials/steady/economics/sugarPlantEconomicsSweep.  NOT CHECKED: whether a choice is GOOD (an expensive utility pins as happily as a cheap one), and whether a catalogue price may be quoted as a cost at all -- that is check_economics_honesty's.",
+      "seconds": 890.5
     },
     "check_utility_tag_symmetry": {
       "exit": 0,
@@ -2190,6 +2190,26 @@
       "exit": 0,
       "claim": "check_set_records: OK -- (1 set(s), 9 records; the missing-convention negative fails as it must).  NOT CHECKED: that any value is right (the second reader holds that), the engine loader, the 1a-7a stoichiometry",
       "seconds": 0.0
+    },
+    "check_pitzer_set": {
+      "exit": 0,
+      "claim": "check_pitzer_set: OK -- 27 rows: PitzerHMW(set) equals the hand-built 1:1 single-salt kernel within 1.1e-16 (limit 1e-13) on a synthetic two-record closed set with an invT + invT2 A_phi; I1 (nine bases, invT2 against its closed form and Richardson) and I2 (A_phi(298.15 K) exact); R-P1, R-P2, R-P3, R-P4 and the missing reason each fire once.  NOT checked: any measured value; theta/psi under a set; a shipped set.",
+      "seconds": 0.9
+    },
+    "check_freeze_path": {
+      "exit": 0,
+      "claim": "check_freeze_path: OK -- 40 points, 36 with ice; water balance <= 1e-10 and a_w = a_w,ice to 1e-9 on every ice row, no ice row above ice's a_w; the ice appears at 271.4597807 K, fpd01's freezing point at 0.5 mol/kg is 271.4597810 K (3.0e-07 K apart); liquid at -20.00 C: 4.9166 mol/kg Na, Hall 1988 eq. 2 depression differs by at most 0.062 K over the ice rows (printed, not pinned); both sabotages (1e-3 kg of ice withdrawn wrongly; ice planted on an ice-free row) fail; freeze02: 36 points, water balance and hydrate water hold, path ends at the invariant point T_e = 262.99165 K (last row -10.00 C).",
+      "seconds": 1.2
+    },
+    "check_pressure_profile_hand": {
+      "exit": 0,
+      "claim": "check_pressure_profile_hand: OK -- column40, 3 stages at 101.325/121.325/141.325 kPa: published P equals the declared profile (worst 0.0e+00 kPa); every stage boils at its OWN pressure in closed form (Antoine, ideal liquid and vapour): worst |sum x Psat/P_j - 1| = 1.34e-11 (<= 1e-09; the run's ||F|| = 2.802e-12)",
+      "seconds": 0.0
+    },
+    "check_yanagi_pressure_profile": {
+      "exit": 0,
+      "claim": "check_yanagi_pressure_profile: OK -- the trayed total-reflux march on the measured tray drops of Yanagi & Sakata 1982 Table III, derived top; engine reboiler T = closed-form bubble at P_N on 8 arms (<= 1e-6 K); run 625: reboiler 62.25 C (profile) / 55.28 C (one P) vs 64.3 C, span 0.52 K; run 628: reboiler 59.08 C (profile) / 55.74 C (one P) vs 60.2 C, span 0.34 K (ceilings 2.5 K and 1.0 K); NOT checked: the hydraulics, the tray compositions",
+      "seconds": 0.2
     }
   }
 }

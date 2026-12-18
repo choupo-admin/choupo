@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (657 entries)
+## Components (660 entries)
 
 ### Volatile (curated for VLE)
 
@@ -745,6 +745,7 @@ level up.)
 | `CaCl2` | 110.98 | nonvolatile | — | — | — | — | — | — | — | — | ν=3 |
 | `calciumNitrate` | 164.086 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `CS2` | 76.131 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `disodiumHydrogenPhosphateDodecahydrate` | 358.14 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `dowthermA` | 165.8 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `glucose` | 180.16 | nonvolatile | — | — | ✓ | ✓ | — | — | — | ✓ |   |
 | `glutamicAcid` | 147.130 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
@@ -753,6 +754,7 @@ level up.)
 | `hitecSalt` | 87.4 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `HOCl` | 52.457 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `HONO` | 47.013 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `hydrohalite` | 94.47 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `KBr` | 119.002 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `KNO3` | 101.102 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `lacticAcid` | 90.078 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
@@ -774,6 +776,7 @@ level up.)
 | `PVC` | 62.5 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `S2` | 64.12 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `SO3` | 80.057 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `sodiumDihydrogenPhosphateDihydrate` | 156.01 | nonvolatile | — | — | — | — | — | — | — | — |   |
 
 ### Crystallising solute
 

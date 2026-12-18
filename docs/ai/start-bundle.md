@@ -715,7 +715,9 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Engineering electrolyte activity, Meissner reduced-activity-coefficient (q) method (gamma+- and phi ...)
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
+- Pitzer parameter set (a family of Pitzer records with its ...)
 - Solubility of lithium carbonate against temperature (Li2CO3 retrograde solubility, zabuyelite ...)
+- Cooling an aqueous solution into the ice field (freezing path ...)
 - CO2 partial pressure over a loaded amine and its heat ...
 - Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner ...
 - Liquid density a pump or a CSTR uses (water at ...)
@@ -727,6 +729,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 
 Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties.md
 
+- A packed-bed correlation at a list of points, held against ...
 - Where a unit's liquid properties come from (liquid density source ...)
 - A case that references the catalogue instead of carrying copies ...
 - One property dictionary with named variants (per-unit property choice, a ...)
@@ -793,6 +796,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Minimum reflux, stage count and feed stage of a DECLARED ...
 - The feed stage of a column of fixed height (the ...)
 - Designing a PLANT of columns with a recycle, from the ...
+- Heat pump on a column (MVR loop and its exergy ...)
 
 <!--INDEX:END-->
 

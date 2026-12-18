@@ -1,0 +1,7 @@
+// SYNTHETIC second set of test/pitzer_set_check.cpp (R-P3: a second, different selection).
+recordType pitzerSet;
+name SynthB;
+model pitzerHMW;
+convention synthB;
+closed yes;
+aPhi { value 0.4; }

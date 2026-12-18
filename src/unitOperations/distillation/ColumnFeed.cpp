@@ -169,13 +169,13 @@ CmoFeedQuality cmoFeedQuality(const FeedThermalState& st, scalar T,
         if (!dew.converged || !(dew.T >= Tb - 1.0e-6))
             throw std::runtime_error("its dew point did not converge");
         const scalar HF = feedEnthalpy(st, 1.0, T, Pfeed, z, thermo, h);
-        const scalar HL = h.hL(z, Tb);
-        scalar HV = h.hV(zV, dew.T);                 // extensive: sV mol of vapour
+        const scalar HL = h.hLat(z, Tb, P);            // C765: at the receiving stage's P
+        scalar HV = h.hVat(zV, dew.T, P);                 // extensive: sV mol of vapour
         if (sN > 0.0)
         {
             sVector zNn = zN;
             for (auto& v : zNn) v /= sN;
-            HV += sN * h.hL(zNn, dew.T);             // what cannot vaporise, as liquid
+            HV += sN * h.hLat(zNn, dew.T, P);             // what cannot vaporise, as liquid
         }
         if (!(HV - HL > 0.0))
             throw std::runtime_error("its saturated vapour is not above its"

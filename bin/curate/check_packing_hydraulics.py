@@ -81,6 +81,22 @@ PIN = {
 }
 
 
+def op_diag(case, failures):
+    """The packingCorrelation ops of a props case: {op name: published diagnostics}.  ONE value: the AAD the
+    case PUBLISHES (the op, pinned in the case's golden) is what this gate cross-checks its own computation to."""
+    import json
+    with gatekit.probe_copy(case, strip=("expected", "converged", "iterations", "reports")) as c:
+        rc, out = gatekit.run(gatekit.binary("choupoProps"), c, timeout=600)
+    if rc != 0:
+        failures.append("%s exited %d: %s" % (case, rc, " | ".join(out.strip().splitlines()[-2:])[:300]))
+        return {}
+    return {m.group(1): json.loads(m.group(2)) for m in re.finditer(
+        r'"name": "(\w+)", "type": "packingCorrelation", "diagnostics": (\{[^{}]*\})', out)}
+
+
+OP_BAND = 0.3     # percentage points: this gate's own harness against the op's published AAD (inputs identical but for the table interpolation of T)
+
+
 def props(failures, case=CASE):
     import json
     with gatekit.probe_copy(case, strip=("expected", "converged", "iterations", "reports")) as c:
@@ -101,7 +117,8 @@ def interp(ops, prefix, key, tc):
 
 
 def air_rho(tc):
-    return 101325.0 * 0.028967 / (8.314462618 * (tc + 273.15))
+    #  air as the case's package prices it: N2 0.79, O2 0.21 (M = 28.846 g/mol), the composition the op reads
+    return 101325.0 * 0.0288458 / (8.314462618 * (tc + 273.15))
 
 
 def run(exe, text):
@@ -299,6 +316,20 @@ def main():
         if key in PIN and abs(aad - PIN[key]) > BAND:
             failures.append("%s %s %s: AAD %.1f %%, pinned %.1f %% (+-%.1f): the model or its inputs moved; "
                             "re-read the deviation before re-pinning" % (key + (aad, PIN[key], BAND)))
+    OPMAP = {"dP dry": "aad_dPdz_dry", "dP irrigated": "aad_dPdz_wet", "dP irr. <300": "aad_dPdz_low", "holdup": "aad_holdup"}
+    opd, opd2 = op_diag(CASE, failures), op_diag(CASE2, failures)
+    OPNAMES = {("RBF", "MP250Y"): (opd, "wang_MP250Y_RBF"), ("GPDC", "MP250Y"): (opd, "wang_MP250Y_GPDC"),
+               ("BS", "RSR#0.3"): (opd, "wang_RSR03_BS"), ("BS", "SR#0.3 sheet"): (opd2, "sheet_RSR03_BS"),
+               ("BS", "SR#0.5 sheet"): (opd2, "sheet_RSR05_BS")}
+    for key, dv in res.items():
+        if key[2] not in OPMAP or key[:2] not in OPNAMES:
+            continue
+        src, opn = OPNAMES[key[:2]]
+        opv = src.get(opn, {}).get(OPMAP[key[2]])
+        aad = sum(abs(x) for x in dv) / len(dv)
+        if opv is None or abs(opv - aad) > OP_BAND:
+            failures.append("%s %s %s: the case's op %s publishes AAD %s, this gate computes %.2f (band %.1f): one number, one value"
+                            % (key + (opn, opv, aad, OP_BAND)))
     for key in PIN:
         if key not in res:
             failures.append("%s %s %s: no points evaluated" % key)

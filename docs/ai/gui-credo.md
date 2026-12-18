@@ -1182,3 +1182,19 @@ component itself and `CLAUDE.md`.
 L+L (pink) or, with vapour, V+L+L (lime); `classifyPhase` in
 `gui/src/ui/plotting/palette.ts` reads only that published field, never the
 composition.  The legend lists them when a run has such a stream.
+
+**The sequence of the calculation (C568).**  `Flowsheet::runUnit` is the ONE
+home of the sequence lines `<<<Choupo:unit-start|unit-end name= type= phase=
+pass= [ms= ok=]>>>` (every unit run, quiet sweeps and Newton probes included;
+phase single/iterate/probe/final) and `<<<Choupo:tear-iter pass= residual=
+tears=>>>` (Wegstein / direct substitution).  No unit prints them.  The GUI's
+only reader is `parseSequenceLine` in `gui/src/case/unitBanner.ts`; the
+reducer `progressOnChunk` (`runProgress.ts`) records `sequence` and `tearIters`
+and the C115 pulse (`SolvingHalo`) lights a node after `FRAME_MS` = 33 ms.
+Durations are the engine's (`ms`), never the page's clock; `replayAt` indexes
+the record for a slow replay.  Goldens do not read these lines.
+A Newton finite-difference sweep prints ONE `<<<Choupo:probe var= units= ms=
+after=>>>` line (the Newton's `onJacobianBegin/End` hooks label the sweep), not
+a pair per unit (cavett01 log 611 KB -> 157 KB).  After the run
+`ui/RunReplay.tsx` (in the run-summary strip) replays the recorded sequence
+through `replayAt`: read-only, no left tree; the speed is only the hold time.

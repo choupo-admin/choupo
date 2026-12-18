@@ -34,7 +34,7 @@ export const SBS_CITATIONS: readonly { file: string; line: number; contains: str
   { file: "src/thermo/electrolyte/SideBySide.cpp", line: 25, contains: "kMajor" },
   { file: "src/thermo/electrolyte/SideBySide.cpp", line: 26, contains: "kBand" },
   { file: "src/thermo/electrolyte/SideBySide.cpp", line: 118, contains: "T < sp.lo - 0.01" },
-  { file: "src/propertyOps/Speciate.cpp", line: 437, contains: 'dict->found("compareWith")' },
+  { file: "src/propertyOps/Speciate.cpp", line: 438, contains: 'dict->found("compareWith")' },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
 ];
 

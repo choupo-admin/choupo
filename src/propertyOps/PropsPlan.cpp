@@ -70,13 +70,13 @@ const std::map<std::string, OpSlots>& table()
                                 "propertyScan2D", "propertyScanBinary",
                                 "propertyScanTernary", "psychrometricChart",
                                 "purePhaseDiagram", "referenceEoS", "scalingScan",
-                                "solubilityParameter", "speciate",
+                                "solubilityParameter", "solventScreen", "speciate",
                                 "steamTables" })
             m[ty] = { {}, outFile };
         //  ops that name no file by a key
         for (const char* ty : { "bellDelawareBench", "elementalComposition", "exergy",
                                 "flashSpec",
-                                "explainProperty", "extractionShortcut", "hConsistency",
+                                "explainProperty", "extractionShortcut", "hConsistency", "packingCorrelation",
                                 "minimumReflux", "mixingRules", "stabilityCertificate", "pairLookup", "componentLookup", "propertyPoint",
                                 "transportBench" })
             m[ty] = {};
@@ -101,6 +101,7 @@ const std::map<std::string, OpSlots>& table()
         }
         //  FreezingPoint.cpp, PitzerActivity.cpp: `validation { dataset; }`.
         m["freezingPoint"]  = { { F("validation.dataset") }, outFile };
+        m["freezePath"]     = { {}, outFile };
         m["pitzerActivity"] = { { F("validation.dataset") }, outFile };
         m["ionActivity"]    = { { F("validation.dataset") }, outFile };
         //  ReynoldsSweep.H (both benches): `sweep { file ...; }`.

@@ -64,11 +64,11 @@ export function runNative(files: Record<string, string>): { status: number | nul
 }
 
 /** The values of design section 2.2 (docs/design/c704-electrolyte-models-section.md), measured with the primary binary on
- *  2026-12-14, to the digits the design printed; and the Theory Guide table for A and B (four digits). */
+ *  2026-12-14 and re-read after the exact E-theta of lowT E0 (2026-12-16), to the digits the design printed; and the Theory Guide table for A and B (four digits). */
 const DESIGN: Record<"A" | "B" | "C", readonly number[]> = {
-  A: [0.02041, 0.05198, 0.07011, 0.09212, 0.10292, 0.10739, 0.10840],
-  B: [0.01651, 0.03806, 0.04832, 0.05849, 0.06085, 0.05886, 0.04952],
-  C: [0.01505, 0.03549, 0.04519, 0.05484, 0.05712, 0.05530, 0.04656],
+  A: [0.02041, 0.05212, 0.07039, 0.09264, 0.10361, 0.10819, 0.10929],
+  B: [0.01651, 0.03820, 0.04859, 0.05898, 0.06147, 0.05956, 0.05022],
+  C: [0.01505, 0.03562, 0.04544, 0.05530, 0.05770, 0.05595, 0.04722],
 };
 const DESIGN_DAVIES_WATER = 0.01527;
 

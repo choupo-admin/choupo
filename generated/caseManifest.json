@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2132,
+  "cases": 2141,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 49
+  "anchored": 50
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24809,6 +24809,22 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/freeze01_nacl_ice_path": {
+   "application": "choupoProps",
+   "ops": [
+    "freezePath"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/freeze02_phosphate_buffer": {
+   "application": "choupoProps",
+   "ops": [
+    "freezePath"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/goodsBuffers01_hepes_mes": {
    "application": "choupoProps",
    "ops": [
@@ -24844,6 +24860,16 @@
    "hasGolden": true
   },
   "tutorials/props/electrolyte/lithium03_li2co3_solubility_T": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/lowT01_toner_check": {
    "application": "choupoProps",
    "ops": [
     "speciate"
@@ -26536,6 +26562,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/solvents/solvent04_screen_polystyrene": {
+   "application": "choupoProps",
+   "ops": [
+    "solventScreen"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/steam/steam01_if97_verification": {
    "application": "choupoProps",
    "ops": [
@@ -26957,6 +26997,7 @@
   "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26966,11 +27007,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingAnchor02_wang2015": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26980,11 +27022,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingAnchor03_wang2015_gas": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -26994,11 +27037,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingHydraulics01_wang2015": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -27008,11 +27052,12 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/packingHydraulics02_raschig_superring": {
    "application": "choupoProps",
    "ops": [
+    "packingCorrelation",
     "propertyPoint"
    ],
    "thermo": {
@@ -27022,7 +27067,7 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/props/transport/purelaws01_methanol_isopropanol_water": {
    "application": "choupoProps",
@@ -28743,6 +28788,77 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column40_pressure_profile_hand": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column42_pressure_profile_linear": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column43_valve_turndown": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column44_klemola_mvr": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "distillationColumn",
+    "heater",
+    "phaseChanger",
+    "valve"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -29051,6 +29167,26 @@
     "total"
    ],
    "unitModels": [
+    "linear",
+    "totalReflux"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "linear",
     "totalReflux"
    ],
    "thermo": {
@@ -36395,10 +36531,13 @@
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
+    "tutorials/props/electrolyte/freeze01_nacl_ice_path",
+    "tutorials/props/electrolyte/freeze02_phosphate_buffer",
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/mea03_zhang2011",
     "tutorials/props/electrolyte/meissner_q_curves",
@@ -36521,6 +36660,7 @@
     "tutorials/props/solvents/solvent01_synthetic_mixture",
     "tutorials/props/solvents/solvent02_polystyrene_hexane_blends",
     "tutorials/props/solvents/solvent03_polystyrene_observed",
+    "tutorials/props/solvents/solvent04_screen_polystyrene",
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
@@ -36694,6 +36834,10 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_pressure_profile_hand",
+    "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -36712,6 +36856,7 @@
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -37270,6 +37415,7 @@
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/plant/ammonia02_full_plant",
     "tutorials/plant/aniline01_gas_phase",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/power/brayton01_gas_turbine",
@@ -37432,6 +37578,10 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_pressure_profile_hand",
+    "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37446,6 +37596,7 @@
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -37653,6 +37804,7 @@
    ],
    "heater": [
     "tutorials/plant/aniline01_gas_phase",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -37905,6 +38057,7 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
@@ -38140,6 +38293,7 @@
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -38175,6 +38329,7 @@
    "valve": [
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/flash/valve02_wet_letdown_water",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
@@ -39166,6 +39321,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
     "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
@@ -40671,6 +40827,7 @@
     "tutorials/props/scan/ternary02_bubbleT_benzene_toluene_water",
     "tutorials/props/solvents/solvent01_synthetic_mixture",
     "tutorials/props/solvents/solvent03_polystyrene_observed",
+    "tutorials/props/solvents/solvent04_screen_polystyrene",
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
@@ -40731,6 +40888,9 @@
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_pressure_profile_hand",
+    "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40745,6 +40905,7 @@
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -42104,6 +42265,10 @@
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
     "tutorials/props/thermo/piston01_adiabatic_n2"
    ],
+   "freezePath": [
+    "tutorials/props/electrolyte/freeze01_nacl_ice_path",
+    "tutorials/props/electrolyte/freeze02_phosphate_buffer"
+   ],
    "freezingPoint": [
     "tutorials/props/electrolyte/fpd01_nacl_freezing"
    ],
@@ -42173,6 +42338,13 @@
     "tutorials/props/gibbs/landscape05_thermal_no",
     "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways",
     "tutorials/props/gibbs/nh3_equilibrium_map"
+   ],
+   "packingCorrelation": [
+    "tutorials/props/transport/packingAnchor01_mellapak250Y_valenz",
+    "tutorials/props/transport/packingAnchor02_wang2015",
+    "tutorials/props/transport/packingAnchor03_wang2015_gas",
+    "tutorials/props/transport/packingHydraulics01_wang2015",
+    "tutorials/props/transport/packingHydraulics02_raschig_superring"
    ],
    "pairLookup": [
     "data/curation/batches/henry_sander",
@@ -43472,6 +43644,9 @@
    "solubilityParameter": [
     "tutorials/props/molecular/solubility01_hildebrand_ladder"
    ],
+   "solventScreen": [
+    "tutorials/props/solvents/solvent04_screen_polystyrene"
+   ],
    "speciate": [
     "data/curation/electrolytes/Li-CO3",
     "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
@@ -43490,6 +43665,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",

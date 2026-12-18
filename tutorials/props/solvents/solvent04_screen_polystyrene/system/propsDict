@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+/*---------------------------------------------------------------------------*\
+  solvent04 -- WHICH SOLVENT, FOR A SOLUTE, OUT OF THE WHOLE CATALOGUE (C766).
+
+  The `solventScreen` op takes ONE solute and ranks every catalogue solvent
+  that carries MEASURED Hansen numbers (68 records; the solute's own record
+  is left out) by RED = Ra / R0, then scans every pair and every triple of
+  them over the volume-fraction grid (step 0.1) for the blends that fall
+  inside the sphere.  Polystyrene is Hansen's solute G, Hansen (1967)
+  Table 4.1 row G (centre 8.6 / 3.0 / 2.0 and radius R_A0 = 3.5
+  (cal/cm3)^0.5 = 7.159 MPa^0.5), carried by constant/components/polystyrene.dat.
+
+  The comparison with the source (solvent03's thirteen solvents and the
+  thesis's Table 2.3 ratings, kept in constant/experimental/) is a COMPARISON,
+  not an anchor: the sphere was drawn through those observations.  The
+  `estimated yes;` switch adds 246 group-contribution estimates, each
+  flagged; it is off here.
+
+  The liquid is `ideal` in constant/thermoPhysPropDict and the catalogue is not
+  in the package, so every blend's "one liquid?" answer is `notChecked` and the
+  run says so (the debt of C766: the miscibility of a catalogue-wide pool).
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name       screen;
+        type       solventScreen;
+        target     polystyrene;
+        T          298.15 K;
+        blends     3;
+        step       0.1;
+        top        10;
+        output     { file "solvent_screen.csv"; }
+    }
+);

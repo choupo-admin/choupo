@@ -37,7 +37,8 @@ WHAT THIS GATE CHECKS (every run is RUN here):
   (a) SINGLE FORM == LIST OF ONE.  membrane15, membrane16 and membrane25,
       each run twice on copies that differ ONLY in the record's form
       (`ratedTest { ... }` vs `ratedTests ( { ... } );`): stdout and stderr
-      must be byte-identical (the copy's directory name normalised).
+      must be byte-identical (the copy's directory name normalised; the
+      calculation sequence's timing lines dropped by gatekit.without_telemetry).
   (b) BOTH FORMS REFUSE: a record declaring `ratedTest {}` AND `ratedTests`
       refuses by name ("declares BOTH").
   (c) TWO SOLUTES, PRINTED APART, THE RIGHT ONE CHOSEN.  Hypothetical-4040
@@ -109,6 +110,7 @@ import sys as _sys_cr  # noqa: E402
 from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent))
 import case_records  # noqa: E402  (C420: the probe copy has one home)
+import gatekit  # noqa: E402  (the one stdout-identity filter)
 
 ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "choupoSolve"
@@ -390,6 +392,9 @@ def main():
                 if form == "list":
                     to_list_form(rec)
                 rc, so, se = run(d)
+                #  identity of the ANSWER: the sequence lines carry the engine's
+                #  milliseconds (C568) and are filtered by gatekit's one helper.
+                so = gatekit.without_telemetry(so)
                 outs.append((rc, so.replace(str(d), "<CASE>").replace(d.name, "<CASE>"),
                              se.replace(str(d), "<CASE>").replace(d.name, "<CASE>")))
             if outs[0][0] != 0:

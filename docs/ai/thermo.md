@@ -671,7 +671,7 @@ outside it, EVERY route (the `pitzerActivity` op, the package route the units
 use, the `pitzerHMW` speciation route, and the eNRTL package) prints ONE
 `[pair-span]` line per pair per run and records it in the caveat block; no
 number changes.  Two things to tell a user: 96 of the 99 Pitzer pair records
-have no temperature dependence (only the Debye-Hueckel slope follows T), and
+have no temperature dependence (only the Debye-Hueckel part follows T, and only inside 238.15-573.15 K: 238.15-273.15 K is Archer & Wang 1990 (eq. 1a/3, Table 2) joined C1 to the quintic at 273.15 K by a decaying offset, tau 10 K, 0.1 % in the factor; below 238.15 K the factor is held with zero slope, A_L = 0, announced once as `[aphi-span]`; Theory `sec:aphi-below-zero`; the default ice law of water is Murphy & Koop 2005 eqs. 7 and 10, `sec:ice-law-murphy-koop`), and
 the eNRTL temperature rule is the engine's own `tau(T) = tau(25 C) x 298.15/T`,
 NOT a fitted law -- against Archer (1992) NaCl it is off by tens of per cent at
 273 K and 373 K at 3-6 mol/kg while Pitzer stays within 2.1 % (Theory Guide,
@@ -701,6 +701,26 @@ ln(K*/m0) = -19.7556 (total scale, molality, +-0.004); the engine is 0.044 highe
 partly independent.  Evidence: `data/curation/batches/boron_c198/readings.tsv`; regenerate
 the records with `bin/curate/boron_c198.py`.  Theory Guide, section "Borate in
 the HMW model".
+
+**A Pitzer parameter SET (low-T L1a).**  A directory `parameters/Pitzer/<Name>/set.dat`
+(`closed yes|no`, `admits ( ... )`, `convention`, `aPhi { value; temperatureSeries ( ... ); }`) with
+member records under `pairs/ theta/ psi/ lambda/ zeta/`, each carrying the set's `convention`.
+Select it once: `activityModel { model pitzerHMW; set Name; reason "..."; }` (a `speciate`,
+`scalingScan` or `ionExchanger` op: `activitySet`, `activitySetReason`); the `reason` is required.
+The set's A_phi(T) replaces the solvent's at every A site (E-theta included); `invT2` (1/T^2) is the
+ninth series word.  Closed: a foreign ion refuses (R-P1); R-P2 a member without the convention; R-P3
+a second, different set; R-P4 an unknown set.  Not `PairSets.H` (molecular pair alternatives).
+Set solids (L1b): `<Name>/solids.dat` (`recordType pitzerSetSolids;`, one block per solid with `aliases`,
+`lnK { form toner2017eq32; coefficients (a0 ... a5); }`, `source`): a solid takes the set's constant by
+catalogue name or alias; a closed set is closed over solids (a catalogue solid it does not own leaves the run).
+eq 32 of Toner and Catling (a0 + a1 (1/T-1/Tr) + a2 ln(T/Tr) + a3 (T-Tr) + a4 (T^2-Tr^2) + a5 (1/T^2-1/Tr^2),
+Tr 298.15 K) is converted exactly by ONE loader into the analytic log10 K form (A3=a1/ln10, A4=a2,
+A2=a3/ln10, A6=a4/ln10, A5=a5/ln10, A1 carries every Tr constant).  Closed network: `complexes ( );` (none
+formed, the catalogue's others listed "not formed"), H and OH trace ions with zero terms, `reportsPH no;`
+(no pH column).  The paper's Tables 1-2 come from another iteration of the fit (equal at 298.15 K, apart
+below: Mg -3.3 and Cl -9.7 last digits at 223.15 K): the page is an anchor at 298.15 K only, a named
+comparison below, the engine equals PHREEQC on the records (case `lowT01_toner_check`).
+Gates `check_set_records`, `check_pitzer_set`; Theory Guide `sec:pitzer-parameter-sets`.
 
 **A water analysis as ION components on the reactive package (C661 R, 2026-12-09).**
 A stream may carry the ions themselves (`Na`, `K`, `Mg`, `Ca`, `Sr`, `Cl`,
@@ -1621,3 +1641,25 @@ models (gamma-phi) keep the search and the announced march: no critical point ex
 between them.  Theory: `sec:saturation-continuation`, `sec:saturation-on-envelope`,
 `sec:saturationStabilityCertificate`, `sec:mixture-envelope-traced`.  Witnesses:
 `bubbleT03_ch4_ethane_near_critical`, `envelope05_natural_gas_phiphi`.
+
+## The freeze path: ice withdrawn from the speciation (low-T L3, 2026-12-16)
+
+Operation `freezePath` (props, `src/propertyOps/FreezePath.cpp`) cools an
+aqueous analysis (the `speciate` grammar: `totals`, `pH`, `equilibrate`, the
+activity model or a Pitzer set) along `temperature { from; to; n; }` and
+withdraws ICE by an outer loop on ln W, the kg of liquid water per kg of feed
+water (Brent, seeded from the previous T).  The inner solve is the ordinary
+speciation at molality n_j/W; ice is present exactly where ln a_w equals
+ln(p_ice/p_liq) of the SolidPhase of water (Murphy & Koop 2005), the same
+crystal as `freezingPoint`, so the ice onset of a NaCl path equals fpd01's
+freezing point.  Water balance W + ice + hydrate water = feed water, per row,
+to 1e-10.  Guards: (a) an invariant point (a_w flat in W) is located by
+bisection on T and ENDS the path; (b) a non-monotone liquid-plus-hydrate water
+is refused by name; (c) `crystallization fractional` repeats the path at half
+the step and prints the change; (d) `suppress ( ... )` prints the SI of each
+suppressed solid above zero.  Ice is never an inner mineral, so a run without
+ice is a plain speciation.  On the catalogue network hydrohalite is
+identity-only, so NaCl has no eutectic there; admitting halite gives a
+metastable ice-halite invariant.  freeze01: ice onset 271.4597807 K against fpd01's 271.4597810 K, Hall eq. 2 within 0.062 K.  freeze02 ENDS before -14 C by name (`T_pathEnd_K`): kernel active-set cycle near W 0.0073 kg, no NaH2PO4.2H2O record, 25 C parameters.  Theory Guide `sec:freeze-path`; cases
+`freeze01_nacl_ice_path`, `freeze02_phosphate_buffer` (not validated); gate
+`check_freeze_path.py`.

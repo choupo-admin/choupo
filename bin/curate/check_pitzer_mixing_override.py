@@ -126,11 +126,19 @@ def seam(failures):
 HEADS = re.compile(r"^\s*(UNVERIFIED DATA|EXTRAPOLATIONS AND VALIDITY)\s+\(\d+\)\s*$")
 
 
+#  C736 S2a: the summary block echoes the added record's provenance and validity
+#  warnings as counted advisories (screen line and JSON entry); they ARE the
+#  announcements, seen once more, and nothing else carries this phrase.
+ADVISORY = re.compile(r"\d+ (?:provenance|validity)/warning advisory; first:")
+
+
 def is_announcement(line):
     """A line the two blocks are EXPECTED to add or renumber: the two announcements and
     their entries in the caveat block (all name theta(K,Na)), the caveat block's counted
     headings, and the seal's own notice that the record file was edited."""
-    return ("theta(K,Na)" in line or line.startswith("[seal]") or HEADS.match(line) is not None)
+    return ("theta(K,Na)" in line or line.startswith("[seal]") or HEADS.match(line) is not None
+            or gatekit._RUN_ID.search(line) is not None
+            or ADVISORY.search(line) is not None)  # C736 S2a: the per-run id
 
 
 def kept(out):

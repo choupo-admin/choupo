@@ -39,6 +39,15 @@ SINGLE PLACE a layout change is repaired.
   verdict(label, failures, ok_text, ...)
                          print the gate's claim (or its FAILED block) and return
                          the exit code.
+  without_telemetry(text)
+                         `text` (a run's stdout) without the calculation
+                         sequence's lines (`<<<Choupo:unit-start|unit-end|probe|
+                         tear-iter ...>>>`, src/unitOperations/flowsheet/
+                         UnitSequence.H, C568): they carry the engine's own
+                         milliseconds, a stopwatch like wall seconds, so two runs
+                         of one answer never print them alike.  EVERY gate that
+                         holds two runs' stdout byte-identical compares through
+                         this one filter.
 
 Python standard library only.
 """
@@ -55,6 +64,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_records  # noqa: E402
 
 repo = Path(__file__).resolve().parents[2]
+
+
+#  The calculation sequence's lines (UnitSequence.H): runtime telemetry, never
+#  part of an identity.  The result block's markers are NOT matched.
+_SEQUENCE_LINE = re.compile(
+    r"^<<<Choupo:(?:unit-start|unit-end|probe|tear-iter)\b[^\n]*>>>\n?", re.M)
+
+
+#  C736 S2a: the run id (UTC second + pid) stamps the "Run id:" line and the
+#  summary block; a per-run label, never part of an identity.
+_RUN_ID = re.compile(r"\b\d{8}T\d{6}Z-\d+\b")
+
+
+def without_telemetry(text):
+    """A run's stdout with the sequence lines (and their milliseconds) removed
+    and the per-run id neutralised."""
+    return _RUN_ID.sub("RUNID", _SEQUENCE_LINE.sub("", text))
 
 
 class GateRefusal(Exception):

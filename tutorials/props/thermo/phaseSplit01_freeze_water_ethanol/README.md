@@ -37,12 +37,14 @@ between, recorded as an `appeared` event in the result block, pinned as
 `diag first_ice`.  From there down the liquor concentrates exactly along the
 freezing-point-depression identity
 
-    γ_w · x_w  =  exp(−ΔH_fus (1 − T/T_t) / (R T)),   ΔH_fus = 6008 J/mol, T_t = 273.16 K
+    γ_w · x_w  =  p_ice(T) / p_liq(T)  =  exp(−ΔG_fus(T) / (R T))
 
-with every quantity from `water.dat`'s own data — published at every point
+with ΔG_fus(T) the ice law of Murphy & Koop (2005, eqs. 7 and 10), which
+carries the liquid/solid heat-capacity term (at 253.15 K it is worth 0.0139
+in ln a_w against the ΔH_fus relation alone) — published at every point
 as `a_water` beside `aEq_water`, equal to 1e-10 wherever ice is present, and
-recomputed independently by the gate from the record.  By −20 °C 54 % of the
-feed is ice and the liquor is 22 mol% ethanol.
+recomputed independently by the gate from the record.  By −20 °C 50 % of the
+feed is ice and the liquor is 20 mol% ethanol.
 
 **What is published.**  `freeze.csv` (T first, then `solved`, `nPhases`, the
 amount of each phase — `L1`, `ice` — their compositions, the flash's own
@@ -62,8 +64,8 @@ all of it: the golden carries the diagnostics and ten authored CSV cells
   excipient like it cannot crystallise until it carries a solubility solid
   like halite's `solidPhases {}`), a precipitate needs a `chemistryDict`
   solid its component owns.
-* Ice is pure (no solute inclusion); ΔG_fus omits the liquid/solid
-  heat-capacity term (announced, |T − T_t| up to 20 K here).
+* Ice is pure (no solute inclusion); ΔG_fus is the Murphy & Koop
+  fit (published uncertainty: their Table C1), not a measurement made here.
 * Both Antoine fits are extrapolated below 273 K (announced at 272.15 K, the
   first point below their window; the extrapolation CANCELS in the SLE
   identity, both phases sharing one Psat); the NRTL pair is used below its

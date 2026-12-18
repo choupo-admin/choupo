@@ -196,7 +196,12 @@
 #                                       (tutorials/FASTSET) + 4 conservation
 #                                       gates scoped to that same pass
 #      runTests --gui                 # the gui/-ONLY path (no C++, no case)
-#      runTests --nightly             # the sweep PLUS the NIGHTLY tier (CI's full
+#      runTests --gates-pre           # THE PREFLIGHT: the sweep's PRE section
+#                                       only (every gate before the case walk,
+#                                       GUI tests, generated_artefacts --check);
+#                                       no case, no POST gate.  bin/integrate
+#                                       runs it before any --fast or sweep.
+#      runTests --nightly            # the sweep PLUS the NIGHTLY tier (CI's full
 #                                       tier, a release); any other run prints
 #                                       each nightly gate DEFERRED, counted in
 #                                       the tally.  `--list-nightly` names them.
@@ -822,6 +827,24 @@ if [ -z "${CHOUPO_SUITE_TIMED:-}" ]; then
 fi
 
 TIMING_REPLAY="${CHOUPO_TIMING_REPLAY:-}"; unset CHOUPO_TIMING_REPLAY
+
+#  --gates-pre: THE PREFLIGHT (2026-12-16, lote 37).  The full sweep's PRE
+#  section -- every gate before the case walk, in its suite_lanes.txt lanes
+#  (PAR and ISO N-wide, SERIAL and unlisted alone at their sites), the GUI
+#  tests and generated_artefacts --check among them -- and then STOP: no
+#  case, no POST gate.  The same text the sweep runs, so there is ONE runner.
+#  WHY: on 2026-12-16 a full sweep (about 1 h 40) ended FAIL 4, and all four
+#  reds were PRE gates of a few seconds and the GUI tests: no case run was
+#  needed to find them, and fixing them cost a third sweep.  bin/integrate
+#  runs this before any --fast or sweep, and `bin/integrate --preflight`
+#  runs only merge + build + this.
+GATES_PRE=""
+if [ "${1:-}" = "--gates-pre" ]; then
+    shift
+    [ "$#" -eq 0 ] || { echo "usage: runTests --gates-pre  (takes no cases -- it is the PRE section of the sweep)"; exit 2; }
+    GATES_PRE=1
+    echo "[gates-pre] the PREFLIGHT: the full sweep's PRE gates (lanes of bin/curate/suite_lanes.txt), the GUI tests and generated_artefacts --check; no case walk, no POST gate"
+fi
 
 # --- PREFLIGHT: is the build a build OF this tree? ------------------------
 #
@@ -2104,7 +2127,7 @@ SUITE_OUT_DIR=""
 #  the pass this run made and nothing else, or check_mass_closure alone would
 #  run the 200-odd steady cases the tier deliberately skipped -- 222 s,
 #  measured, against a tier whose whole budget is under 20 s.
-if { [ "$#" -eq 0 ] || [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; } && [ -z "$RECORD" ]; then
+if { { [ "$#" -eq 0 ] && [ -z "$GATES_PRE" ]; } || [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; } && [ -z "$RECORD" ]; then
     SUITE_OUT_DIR="$ROOT/build/suiteOutputs"
     rm -rf "$SUITE_OUT_DIR"; mkdir -p "$SUITE_OUT_DIR"
     #  THE STAMP (C607 S2): what makes this directory readable by a later hand-over.
@@ -2952,6 +2975,56 @@ if [ -n "$RECORD" ]; then
     exit 0
 fi
 
+#  suite_tally -- the leak row, the named KNOWN-BROKEN / EXPECTED-FAIL
+#  lists, the pool's times, the golden-band line and the `PASS n / FAIL n`
+#  tally with its REUSED / DEFERRED notes.  ONE home, called at the end of
+#  every check run and by --gates-pre after the PRE section.
+suite_tally() {
+    if [ -n "$GATE_LEAKS" ]; then
+        printf "FAIL  %-40s  (an ISO gate wrote into the real tree: make it SERIAL in bin/curate/suite_lanes.txt)\n" "gate-isolation-leak"
+        printf '%s' "$GATE_LEAKS" | head -20 | sed 's/^/    /'
+        fail=$((fail+1))
+    fi
+    [ "${#GATE_LANE[@]}" -gt 0 ] && python3 "$ROOT/bin/curate/gate_pool.py" clean --root "$ROOT" || true   # the ISO slot trees
+    echo "--------------------------------------------------------------------"
+    # The known-broken and expected-fail cases are NAMED, not just counted -- the
+    # breakage stays visible in the summary, never masked as green.
+    if [ "$known_broken" -gt 0 ]; then
+        echo "KNOWN-BROKEN (bugs to fix -- see TUTORIAL-QA-2026-06-22.md):"
+        for n in "${KB_NAMES[@]}"; do echo "    - $n"; done
+    fi
+    if [ "$expected_fail" -gt 0 ]; then
+        echo "EXPECTED-FAIL (deliberate teaching non-convergence):"
+        for n in "${EF_NAMES[@]}"; do echo "    - $n"; done
+    fi
+    pool_times_commit
+    GB_N=$(sort -u "$GB_LOG" 2>/dev/null | grep -c . || true)
+    if [ "$GB_N" -gt 0 ] || [ "${GB_TOP%%$'\t'*}" = cross ]; then
+        echo "[golden bands] cross-platform bands: $GB_N golden file(s); $(printf '%s' "$GB_TOP" | cut -f2)"
+    else
+        echo "[golden bands] strict: every golden was compared as written; $(printf '%s' "$GB_TOP" | cut -f2)"
+    fi
+    rm -f "$GB_LOG"
+    #  REUSED is counted APART and appended after the four words every reader of
+    #  this line parses (`^PASS n / FAIL n`), so no reader mistakes it for a PASS.
+    _tally="PASS $pass / FAIL $fail / KNOWN-BROKEN $known_broken / EXPECTED-FAIL $expected_fail"
+    [ "${reused:-0}" -gt 0 ] && _tally="$_tally / REUSED $reused"
+    [ "${deferred:-0}" -gt 0 ] && _tally="$_tally / DEFERRED $deferred"
+    echo "$_tally"
+    if [ "${reused:-0}" -gt 0 ]; then
+        echo "  ^ $reused item(s) were NOT RUN by this sweep: REUSED, each with the key of"
+        echo "    its inputs and the date its PASS was taken (bin/curate/suite_reuse.py)."
+        echo "    \`bin/runTests --no-reuse\` runs them."
+    fi
+    if [ "${deferred:-0}" -gt 0 ]; then
+        echo "  ^ $deferred gate(s) were NOT RUN by this run: DEFERRED to the nightly tier"
+        echo "    (each named above; bin/curate/suite_lanes.txt, NIGHTLY lines).  \`bin/runTests --nightly\` runs them."
+    fi
+    if [ -n "${SWEEP_WITHOUT_FAST:-}" ]; then
+        echo "  ^ AND THIS SWEEP STARTED WITHOUT A --fast PASS ON ITS TREE (overridden)."
+    fi
+}
+
 # --- check mode -----------------------------------------------------------
 pass=0; fail=0; known_broken=0; expected_fail=0
 KB_NAMES=(); EF_NAMES=()
@@ -2992,7 +3065,7 @@ fi
 #  build/suiteTimings.csv, the last sweep's measurement.  Here the run only
 #  says which way it started.
 SWEEP_WITHOUT_FAST=""
-if [ "$#" -eq 0 ]; then
+if [ "$#" -eq 0 ] && [ -z "$GATES_PRE" ]; then
     if [ -n "${CHOUPO_SWEEP_WITHOUT_FAST:-}" ] && [ "${CHOUPO_SWEEP_WITHOUT_FAST}" != 0 ]; then
         SWEEP_WITHOUT_FAST=1
         echo "[fast first] OVERRIDDEN (CHOUPO_SWEEP_WITHOUT_FAST / --no-fast-stamp): this sweep starts WITHOUT a --fast pass on its tree"
@@ -7758,6 +7831,30 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/headernum.$$
+    #  C765 S2/S2y: the per-stage pressure of the trayed total-reflux march and
+    #  the MESH, against a closed form (column40) and against the measured tray
+    #  drops of Yanagi & Sakata 1982 Table III (runs 625, 628).
+    if gate_exec "$ROOT/bin/curate/check_pressure_profile_hand.py" > /tmp/pphand.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pressure-profile-hand-gate" "$(gate_claim check_pressure_profile_hand /tmp/pphand.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pressure_profile_hand.py)\n" "pressure-profile-hand-gate"
+        cat /tmp/pphand.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pphand.$$
+    #  C765 S2/S2y: the per-stage pressure of the trayed total-reflux march and
+    #  the MESH, against a closed form (column40) and against the measured tray
+    #  drops of Yanagi & Sakata 1982 Table III (runs 625, 628).
+    if gate_exec "$ROOT/bin/curate/check_yanagi_pressure_profile.py" > /tmp/yanpp.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "yanagi-pressure-profile-gate" "$(gate_claim check_yanagi_pressure_profile /tmp/yanpp.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_yanagi_pressure_profile.py)\n" "yanagi-pressure-profile-gate"
+        cat /tmp/yanpp.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/yanpp.$$
 
     #  ITS SIBLING, AND THE HALF THE TIER GATE DELIBERATELY DOES NOT CHECK.
     #  `check_case_tiers` states in its own blind-spot list that it does NOT
@@ -8211,6 +8308,20 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/hmix.$$
+
+    # low-T L1a: the Pitzer parameter-SET home.  Catches the set's A_phi missing at
+    # one A site, a wrong invT2 derivative, a closed set that reads a tree record,
+    # and a refusal (R-P1..R-P4, missing reason) that never fires; none moves a closure.
+    if gate_exec "$ROOT/bin/curate/check_pitzer_set.py" > /tmp/pset.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "check_pitzer_set" "$(tail -1 /tmp/pset.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (the Pitzer set leg left its hand-built kernel)\n" \
+            "check_pitzer_set"
+        cat /tmp/pset.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pset.$$
 
     # C729 S2: a package built from the `solutes` group grammar serves the
     # mixed-solvent Henry rule (K of the solute, the solvents' partner term,
@@ -9696,6 +9807,17 @@ PYEOF
     rm -f /tmp/hsurface.$$
     gate_prefetch_close
 fi
+#  --gates-pre STOPS HERE: the PRE section ran exactly as the sweep runs it
+#  (same sites, same lanes, the GUI tests and generated_artefacts --check
+#  among them); no case was walked and no POST gate ran.
+if [ -n "$GATES_PRE" ]; then
+    suite_tally
+    echo "  ^ AND THIS WAS --gates-pre (the PREFLIGHT): the full sweep's PRE section"
+    echo "    only -- every gate before the case walk, the GUI tests and"
+    echo "    generated_artefacts --check, in the sweep's own lanes.  No case was"
+    echo "    run, no POST gate ran: it authorises no commit, only the walk."
+    [ "$fail" -eq 0 ]; exit $?
+fi
 
 #  ONE CASE'S CHECK -- run, guards, golden rows, its result lines and its
 #  tally.  The walk below calls it in order, or prints what the pool's call
@@ -11078,49 +11200,7 @@ if [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; then
     done
 fi
 
-if [ -n "$GATE_LEAKS" ]; then
-    printf "FAIL  %-40s  (an ISO gate wrote into the real tree: make it SERIAL in bin/curate/suite_lanes.txt)\n" "gate-isolation-leak"
-    printf '%s' "$GATE_LEAKS" | head -20 | sed 's/^/    /'
-    fail=$((fail+1))
-fi
-[ "${#GATE_LANE[@]}" -gt 0 ] && python3 "$ROOT/bin/curate/gate_pool.py" clean --root "$ROOT" || true   # the ISO slot trees
-echo "--------------------------------------------------------------------"
-# The known-broken and expected-fail cases are NAMED, not just counted -- the
-# breakage stays visible in the summary, never masked as green.
-if [ "$known_broken" -gt 0 ]; then
-    echo "KNOWN-BROKEN (bugs to fix -- see TUTORIAL-QA-2026-06-22.md):"
-    for n in "${KB_NAMES[@]}"; do echo "    - $n"; done
-fi
-if [ "$expected_fail" -gt 0 ]; then
-    echo "EXPECTED-FAIL (deliberate teaching non-convergence):"
-    for n in "${EF_NAMES[@]}"; do echo "    - $n"; done
-fi
-pool_times_commit
-GB_N=$(sort -u "$GB_LOG" 2>/dev/null | grep -c . || true)
-if [ "$GB_N" -gt 0 ] || [ "${GB_TOP%%$'\t'*}" = cross ]; then
-    echo "[golden bands] cross-platform bands: $GB_N golden file(s); $(printf '%s' "$GB_TOP" | cut -f2)"
-else
-    echo "[golden bands] strict: every golden was compared as written; $(printf '%s' "$GB_TOP" | cut -f2)"
-fi
-rm -f "$GB_LOG"
-#  REUSED is counted APART and appended after the four words every reader of
-#  this line parses (`^PASS n / FAIL n`), so no reader mistakes it for a PASS.
-_tally="PASS $pass / FAIL $fail / KNOWN-BROKEN $known_broken / EXPECTED-FAIL $expected_fail"
-[ "${reused:-0}" -gt 0 ] && _tally="$_tally / REUSED $reused"
-[ "${deferred:-0}" -gt 0 ] && _tally="$_tally / DEFERRED $deferred"
-echo "$_tally"
-if [ "${reused:-0}" -gt 0 ]; then
-    echo "  ^ $reused item(s) were NOT RUN by this sweep: REUSED, each with the key of"
-    echo "    its inputs and the date its PASS was taken (bin/curate/suite_reuse.py)."
-    echo "    \`bin/runTests --no-reuse\` runs them."
-fi
-if [ "${deferred:-0}" -gt 0 ]; then
-    echo "  ^ $deferred gate(s) were NOT RUN by this run: DEFERRED to the nightly tier"
-    echo "    (each named above; bin/curate/suite_lanes.txt, NIGHTLY lines).  \`bin/runTests --nightly\` runs them."
-fi
-if [ -n "${SWEEP_WITHOUT_FAST:-}" ]; then
-    echo "  ^ AND THIS SWEEP STARTED WITHOUT A --fast PASS ON ITS TREE (overridden)."
-fi
+suite_tally
 #  THE FAST STAMP (C394 decision 2): a clean --fast pass on an unchanged tree
 #  is what lets the sweep start on it.
 if [ -n "${FAST:-}" ] && [ "$fail" -eq 0 ] && [ -n "${FAST_TREE_KEY:-}" ] && [ "$FAST_TREE_KEY" != - ]; then

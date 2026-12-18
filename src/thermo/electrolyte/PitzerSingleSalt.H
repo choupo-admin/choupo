@@ -187,7 +187,16 @@ public:
     // linear slots or SP77 functions, as a deviation that vanishes at
     // 298.15 K; a record declaring neither keeps them at their 25 C values,
     // and then A_phi(T) is the ONLY temperature dependence of the model.
-    double aPhi(double T) const { return A_phi * SolventProperties::debyeHuckelFactor(T); }
+    //  Under a Pitzer SET (low-T L1a, PitzerSet.H) A_phi is the set's own:
+    //  A_phi = setAPhi25 + setAPhiSeries->delta(T), exactly setAPhi25 at
+    //  298.15 K.  Null (every run without a set): the solvent's, unchanged.
+    const electrolyte::TemperatureSeries* setAPhiSeries = nullptr;
+    double setAPhi25 = 0.0;
+    double aPhi(double T) const
+    {
+        if (setAPhiSeries) return setAPhi25 + setAPhiSeries->delta(T);
+        return A_phi * SolventProperties::debyeHuckelFactor(T);
+    }
 
     // Virial parameters at T (linear Silvester-Pitzer correction; see above).
     double beta0T(double T) const
@@ -245,6 +254,7 @@ public:
     }
     double daPhi_dT(double T) const
     {
+        if (setAPhiSeries) return setAPhiSeries->dDelta(T);
         return A_phi * SolventProperties::dDebyeHuckelFactorDT(T);
     }
 

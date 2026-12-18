@@ -21,6 +21,7 @@
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <iostream>
 #include <string>
@@ -54,7 +55,12 @@ std::string num(double v)
 {
     if (std::isnan(v)) return "NaN";
     if (std::isinf(v)) return v > 0 ? "Infinity" : "-Infinity";
-    return std::to_string(v);
+    //  Fifteen significant digits, not std::to_string's six decimals: the
+    //  gate holds the ice law to Murphy & Koop's equations at 1e-9, which a
+    //  six-decimal K (0.952569) cannot show.
+    char b[32];
+    std::snprintf(b, sizeof b, "%.15g", v);
+    return std::string(b);
 }
 
 std::string esc(const std::string& s)
@@ -229,7 +235,7 @@ int main()
             //  absorb an error.
             sVector x(2, 0.0); x[0] = 1.0;
             bool f2 = true;
-            for (scalar T : {268.15, 273.15, 278.15})
+            for (scalar T : {253.15, 268.15, 273.15, 278.15})
             {
                 const scalar fs = ice.fEffective(T, 101325.0, x)[0];
                 const scalar fl = liq.fEffective(T, 101325.0, x)[0];
@@ -244,6 +250,41 @@ int main()
         catch (const std::exception& e) { what = e.what(); }
         emit("crystalVsLiquid",
              "{\"result\": \"" + esc(what) + "\", \"rows\": [" + rows + "]}");
+    }
+
+    // ---- (2b) A CRYSTAL STILL ON THE dHfus LAW ------------------------------
+    //
+    //  Since lowT E1 the crystal of WATER (by CAS) is priced by Murphy & Koop
+    //  2005 eqs. (7) and (10), heat-capacity term included, and says nothing
+    //  about an omission it no longer makes.  Every OTHER crystal keeps
+    //  dG_fus = dHfus (1 - T/Tfus) and must still announce that the term is
+    //  missing.  No catalogue record but water carries a heat of fusion, so
+    //  the subject is synthesised here (formula H2O, no CAS, name synth: NOT
+    //  water by identity), never curated into the catalogue.
+    {
+        std::string what = "ok";
+        double K = 0.0;
+        try
+        {
+            Component c;
+            c.readFromDict(Dictionary::fromString(
+                base + "triplePoint { T 273.16; }\nsublimation { Hfus 6008.0; }\n",
+                "synth.dat"));
+            std::vector<std::string> n4{"synth"};
+            std::vector<Component>   c4;
+            c4.push_back(std::move(c));
+            SolidPhase s(Dictionary::fromString(
+                "name synthCrystal; mode crystallizing; component synth;",
+                "probe.dict"), n4, c4);
+            LiquidPhase l(Dictionary::fromString(
+                "name liquid; activity { model ideal; }", "probe.dict"), n4, c4);
+            sVector x(1, 1.0);
+            K = s.fEffective(268.15, 101325.0, x)[0]
+              / l.fEffective(268.15, 101325.0, x)[0];
+        }
+        catch (const std::exception& e) { what = e.what(); }
+        emit("dHfusCrystal", "{\"result\": \"" + esc(what) + "\", \"T\": 268.15"
+             ", \"Hfus\": 6008.0, \"Tfus\": 273.16, \"K\": " + num(K) + "}");
     }
 
     // ---- (3) THE PURITY CLAIM ---------------------------------------------

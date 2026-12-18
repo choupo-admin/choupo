@@ -1,0 +1,7 @@
+/*---------------------------------------------------------------------------*\
+  pitzerSetSolids / system/controlDict -- fixture of bin/curate/check_pitzer_set.py
+  (low-T slice L1b): the synthetic closed set Synth3 and its own solids.
+\*---------------------------------------------------------------------------*/
+application   choupoProps;
+description   "low-T L1b fixture: a closed Pitzer set's own solids (three masters, an alias, an identity-only hydrate) and its network";
+verbosity     3;

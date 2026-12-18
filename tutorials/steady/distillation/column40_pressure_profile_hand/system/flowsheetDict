@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column40_pressure_profile_hand
+  ==============================
+
+  THE PRESSURE PROFILE PROVED BY HAND.  Three stages (a total condenser above
+  stage 1, so stage 1 is the top tray; stage 2 the feed tray; stage 3 the
+  reboiler), benzene/toluene on an IDEAL package: Raoult's law with an ideal
+  liquid AND an ideal-gas vapour, so the vapour fugacity coefficient and the
+  Poynting factor are exactly 1 and the equilibrium is y_i P = x_i Psat_i(T).
+  The pressure rises 20 kPa per tray from 101.325 kPa at the top:
+
+      stage 1   P_1      stage 2   P_1 + 20 kPa      stage 3   P_1 + 40 kPa
+
+  The drop is an INPUT, chosen large (forty times a sieve tray's) so that a
+  stage priced at the wrong pressure cannot hide: the bubble-point sum of
+  stage 3 read at stage 1's pressure misses by about 40 %.
+
+  The gate bin/curate/check_pressure_profile_hand.py reads this run's
+  FULL-PRECISION state (converged/) and checks, in closed form with the
+  Antoine law of the two catalogue records (log10 Psat[bar] = A - B/(T + C)),
+  that every stage's liquid boils at its OWN pressure:
+
+      sum_i x_ij Psat_i(T_j) / P_j - 1 = 0    (to the run's own residual)
+
+  and that the published P column is the formula above exactly.  Its
+  sabotage prices every stage at P_1 and must turn it red.
+  Theory Guide: sec:column-pressure-profile.
+\*---------------------------------------------------------------------------*/
+
+
+units
+(
+    {
+        name        column40;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        3;
+            feedStage      2;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              101.325 kPa;
+            pressureProfile { model linear; trayDrop 20 kPa; }
+        }
+    }
+);

@@ -345,6 +345,9 @@ private:
     //  The phase policy's last verdict per stage on the state it ACCEPTED (liquidPhases two; C566
     //  S12): the published stage-stability verdict.  Empty when no policy accepted this solve.
     std::vector<solver::StabilityResult> phaseVerdict_;
+    //  C765: the pressure per stage the rigorous body solved at (empty on the other paths, which
+    //  carry one P); the post-solve stability check reads it.
+    sVector stagePressure_;
     ColumnParts                    parts_;       // C589; reset at the head of solve()
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):
     //  `Q_reboiler_kW = dH - Q_condenser`, so the column's closure verifies

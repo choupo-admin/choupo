@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Mineral: Na2HPO4:12H2O (disodium hydrogen phosphate dodecahydrate),
+  the stable sodium-phosphate solid below 35.4 C (IUPAC SDS-31, ch. 5
+  evaluation, p. 98).  It is the solid whose precipitation drives the pH
+  drop of a frozen sodium phosphate buffer (van den Berg & Rose 1959).
+  Dissolution written on the PO4 master with its proton:
+      Na2HPO4:12H2O(cr) = 2 Na+ + H+ + PO4(3-) + 12 H2O
+  logK25 -14.17 and dH +114.8 kJ/mol are the NEGATIVES of the formation
+  values printed in Scharge, Munoz & Moog, J. Chem. Thermodyn. 64 (2013)
+  249-256, Table 3 (accepted manuscript p. 25): log10 K 14.17 ("this work",
+  from their solubility mean 0.833 +- 0.013 mol/kg at 25 C on their own
+  Pitzer set) and DrH -114.8 kJ/mol (from DfH(cr) -5309.8 kJ/mol and their
+  Table 4 ion data; checked by hand: -5309.8 - [2(-240.34) - 1284.4
+  + 12(-285.83)] = -114.76).  The constant belongs to Scharge's Pitzer set;
+  on the catalogue's 25 C phosphate pairs (Choupo regressions to Goldberg
+  1981) it is an approximation, and dH is a constant van't Hoff term
+  carried below 0 C.  The phosphate low-T fit (design P1) replaces both.
+  READ AGAINST THE PAGE (2026-12-16): Table 3 is printed on p. 25 of the
+  accepted manuscript, row 2Na+ + H+ + PO4(3-) + 12H2O(l) -> Na2HPO4:12H2O(cr):
+  DfG -4476.0, DfH -5309.8, DrG -80.88, DrH -114.8 kJ/mol, log10 K 14.17
+  ("this work").  Check: -DrG/(R T ln10) = 80880/(8.31446 x 298.15 x 2.302585)
+  = 14.17.  Both record numbers are that row with the sign of dissolution.
+\*---------------------------------------------------------------------------*/
+name disodiumHydrogenPhosphateDodecahydrate;
+formula "Na2HPO4:12H2O";
+MW          358.14;    // 2(22.990) + 1.008 + 30.974 + 4(15.999) + 12(18.015) = 358.138 g/mol, from the formula
+role        nonvolatile;   // a salt hydrate: no vapour pressure, loads alone like NaCl.dat
+
+solidPhases
+{
+    disodiumHydrogenPhosphateDodecahydrate
+    {
+        dissolutionReaction { masters ( { ion Na; nu 2; } { ion H; nu 1; } { ion PO4; nu 1; } ); nuWater 12; }
+        equilibrium { logK25 -14.17; dH 114800; source "Scharge, Munoz & Moog 2013, J. Chem. Thermodyn. 64, 249-256, Table 3 (formation log10 K 14.17, DrH -114.8 kJ/mol; signs reversed for dissolution)"; }
+    }
+}

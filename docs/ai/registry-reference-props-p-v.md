@@ -284,6 +284,8 @@ analyticalTotals o
 totals o
 pH ?
 temperature n [K] >0
+activitySet s
+activitySetReason s
 activityModel s
 atmosphere o
 equilibrate o
@@ -308,6 +310,23 @@ output.file* s
 ```
 
 
+### solventScreen
+For ONE solute, ranks every candidate solvent of the catalogue by the Hansen relative energy difference RED =... [`src/propertyOps/SolventScreen.H`]
+```
+target* s
+R0 n [Pa^0.5] >0
+estimated s {yes|no}
+solvents a<s>
+blends i {0|2|3}
+step n >0
+top i >=1
+T* n [K] >0
+P n [Pa] >0
+output* o
+output.file* s
+```
+
+
 ### speciate
 Aqueous speciation: distributes the declared analytical totals over the curated equilibrium network and... [`src/propertyOps/Speciate.H`]
 ```
@@ -319,6 +338,8 @@ pH* n
 temperature n [K] >0
 totalsBasis s {analytical|stoichiometric}
 atmosphere o
+activitySet s
+activitySetReason s
 activityModel s
 equilibrate o
 equilibrate.minerals* a<s>

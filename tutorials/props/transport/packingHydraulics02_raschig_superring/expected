@@ -1,0 +1,23 @@
+# Reference KPIs of the packingCorrelation rows (recorded by hand from a run; runTests --record skips a case with no kpis block).
+# The rows pin what the op PUBLISHES: the AAD (aad_*) and mean signed deviation (meanDev_*) of the engine against the measured
+# points the case carries, point counts (n_*), flooded-point counts.  The measured values are the primary's (see the case header);
+# a deviation is a COMPARISON, not an agreement, so no row is an `anchor`: the model is 20-200 %% off on several of them, said so.
+# kind   name      key         expected        reltol
+diag    sheet_RSR03_BS               aad_dPdz_dry           10.8388541652  1e-6
+diag    sheet_RSR03_BS               aad_dPdz_wet           10.2097893038  1e-6
+diag    sheet_RSR03_BS               meanDev_dPdz_dry       10.8388541652  1e-6
+diag    sheet_RSR03_BS               meanDev_dPdz_wet       -3.04321230681  1e-6
+diag    sheet_RSR03_BS               nAboveFloodCriterion   0  1e-6
+diag    sheet_RSR03_BS               nFlooded               0  1e-6
+diag    sheet_RSR03_BS               nPoints                60  1e-6
+diag    sheet_RSR03_BS               n_dPdz_dry             14  1e-6
+diag    sheet_RSR03_BS               n_dPdz_wet             46  1e-6
+diag    sheet_RSR05_BS               aad_dPdz_dry           7.40243833805  1e-6
+diag    sheet_RSR05_BS               aad_dPdz_wet           10.0074653864  1e-6
+diag    sheet_RSR05_BS               meanDev_dPdz_dry       7.40243833805  1e-6
+diag    sheet_RSR05_BS               meanDev_dPdz_wet       -1.83415145026  1e-6
+diag    sheet_RSR05_BS               nAboveFloodCriterion   0  1e-6
+diag    sheet_RSR05_BS               nFlooded               0  1e-6
+diag    sheet_RSR05_BS               nPoints                68  1e-6
+diag    sheet_RSR05_BS               n_dPdz_dry             16  1e-6
+diag    sheet_RSR05_BS               n_dPdz_wet             52  1e-6

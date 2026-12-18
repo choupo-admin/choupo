@@ -30,6 +30,18 @@
       "description": "Fixes the proton balance; omit to have the pH SOLVED from the network.",
       "unit": "-"
     },
+    "activitySet": {
+      "type": "string",
+      "title": "Parameter set",
+      "description": "Low-T L1a: names a parameter SET (directory `parameters/Pitzer/<Name>/` with `set.dat`) that replaces the tree's Pitzer records AND the solvent's A_phi for this run; also read from `activityModel { model pitzerHMW; set <Name>; reason \"...\"; }`. One selection per process (R-P3). Needs `activitySetReason`.",
+      "unit": "-"
+    },
+    "activitySetReason": {
+      "type": "string",
+      "title": "Reason for the parameter set",
+      "description": "Low-T L1a: REQUIRED when a Pitzer set is selected; the case says why the set replaces the tree (printed in the run). Empty refuses.",
+      "unit": "-"
+    },
     "activityModel": {
       "type": "string",
       "title": "Aqueous activity model",

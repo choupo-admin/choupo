@@ -41,8 +41,10 @@ License
 #include "TransportBench.H"
 #include "SolubilityParameter.H"
 #include "HansenMixture.H"
+#include "SolventScreen.H"
 #include "HeatTransferBench.H"
 #include "BellDelawareBench.H"
+#include "PackingCorrelation.H"
 #include "PetroleumCuts.H"
 #include "Kinetics1D.H"
 #include "Exergy.H"
@@ -67,6 +69,7 @@ License
 #include "StabilityCertificateOp.H"
 #include "IsothermEval.H"
 #include "FreezingPoint.H"
+#include "FreezePath.H"
 #include "LoadedSolvent.H"
 #include "PitzerActivity.H"
 #include "AqueousIonActivity.H"
@@ -246,6 +249,9 @@ void PropertyOperation::registerBuiltins()
     //  The ice witness: the freezing-point curve solved THROUGH SolidPhase,
     //  making the crystallising phase case-reachable for the first time.
     reg("freezingPoint", []{ return std::make_unique<FreezingPoint>(); });
+    //  The freeze path (low-T L3): ice withdrawn from the speciation by an
+    //  outer loop on the liquid water, ln W (design D7).
+    reg("freezePath", []{ return std::make_unique<FreezePath>(); });
     //  A CO2-loaded reactive solvent: incipient CO2 partial pressure and the
     //  differential heat of absorption beside the case's measurements (C715 E4-0f).
     reg("loadedSolvent", []{ return std::make_unique<LoadedSolvent>(); });
@@ -289,6 +295,7 @@ void PropertyOperation::registerBuiltins()
     reg("heatCapacityFit", []{ return std::make_unique<HeatCapacityFit>(); });
     reg("heatTransferBench", []{ return std::make_unique<HeatTransferBench>(); });
     reg("bellDelawareBench", []{ return std::make_unique<BellDelawareBench>(); });
+    reg("packingCorrelation", []{ return std::make_unique<PackingCorrelation>(); });
     reg("frictionBench", []{ return std::make_unique<FrictionBench>(); });
     //  A TBP CURVE CUT INTO PSEUDO-COMPONENTS (DEV.md 4c C228): Tb per cut, SG by
     //  constant Watson K, then the RiaziDaubert estimator per cut; one ESTIMATE
@@ -305,6 +312,9 @@ void PropertyOperation::registerBuiltins()
     //  C128): the Hansen distance along a composition sweep, with the
     //  pair's phase checked by the case's own activity model.
     reg("hansenMixture",   []{ return std::make_unique<HansenMixture>();   });
+    //  WHICH SOLVENT FOR ANY SOLUTE OF THE DATABASE (C766): the catalogue ranked by
+    //  the Hansen RED, and the best blends of two and three.
+    reg("solventScreen",   []{ return std::make_unique<SolventScreen>();   });
     reg("estimateComponent", []{ return std::make_unique<EstimateComponent>(); });
     reg("elementalComposition", []{ return std::make_unique<ElementCompositionOp>(); });
     reg("polarisationIndex", []{ return std::make_unique<PolarisationIndex>(); });

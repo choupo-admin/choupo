@@ -1,0 +1,30 @@
+// Copyright (C) 2026 Vitor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Integral heat of solution of KH2PO4(c) in water at 25 C: Egan & Luff 1963 (J. Chem. Eng. Data 8, 181-182), Table I (p. 181).
+// Calorimetric, 18 runs, 0.0852-1.7586 mol/kg.  Column 2: delta H in cal/mol (defined calorie, 4.1840 J); column 3: sigma as a FRACTION
+// of delta H.  The paper states the points are represented by its eq 1 (4704.81 - 302.4488 m + 44.7608 m^2) with an AVERAGE deviation of
+// +-0.05 %; that is the sigma of every point (the individual deviations of Table I run to -0.32 %, run 9).  The intercept
+// 4705 cal/mol = 19 686 J/mol is the paper's value at infinite dilution; the fit lets the solid's dH of dissolution take it.
+// Model: delta H(m) = dH(solid, infinite dilution) + phi_L(m), phi_L from the Pitzer terms (script heat_residual).
+salt K-H2PO4;
+data
+(
+ 0.0852  4684.2  5e-4 fit "Egan & Luff 1963 Table I run 1, p. 181"
+ 0.1492  4660.2  5e-4 fit "Egan & Luff 1963 Table I run 10, p. 181"
+ 0.2140  4627.2  5e-4 fit "Egan & Luff 1963 Table I run 9, p. 181 (dev -0.32 % from their eq 1)"
+ 0.2827  4625.1  5e-4 fit "Egan & Luff 1963 Table I run 11, p. 181"
+ 0.3367  4615.8  5e-4 fit "Egan & Luff 1963 Table I run 2, p. 181"
+ 0.4620  4574.8  5e-4 fit "Egan & Luff 1963 Table I run 12, p. 181"
+ 0.5567  4553.0  5e-4 fit "Egan & Luff 1963 Table I run 3, p. 181"
+ 0.7048  4513.1  5e-4 fit "Egan & Luff 1963 Table I run 13, p. 181"
+ 0.7704  4499.7  5e-4 fit "Egan & Luff 1963 Table I run 4, p. 181"
+ 0.9582  4454.3  5e-4 fit "Egan & Luff 1963 Table I run 14, p. 181"
+ 0.9738  4453.0  5e-4 fit "Egan & Luff 1963 Table I run 5, p. 181"
+ 1.1765  4411.3  5e-4 fit "Egan & Luff 1963 Table I run 6, p. 181"
+ 1.2045  4403.1  5e-4 fit "Egan & Luff 1963 Table I run 15, p. 181"
+ 1.3855  4370.1  5e-4 fit "Egan & Luff 1963 Table I run 16, p. 181"
+ 1.4447  4362.8  5e-4 fit "Egan & Luff 1963 Table I run 7, p. 181"
+ 1.5613  4341.6  5e-4 fit "Egan & Luff 1963 Table I run 17, p. 181"
+ 1.7125  4318.9  5e-4 fit "Egan & Luff 1963 Table I run 8, p. 181"
+ 1.7586  4311.5  5e-4 fit "Egan & Luff 1963 Table I run 18, p. 181"
+);

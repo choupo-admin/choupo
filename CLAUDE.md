@@ -40,24 +40,27 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   goes through = the full sweep, alone, with a written reason.  If the plan
   runs checks the diff cannot change, fix the plan first; never launch and
   justify.
+* **Preflight before any sweep** (Vítor, 2026-12-16, after lote 37 lost
+  3.5 h to text reds): every PRE gate of `suite_lanes.txt`, the GUI vitest
+  suite and `generated_artefacts --check` run green on the merged, built
+  lote (`bin/integrate --preflight`) before any case walk; `bin/integrate`
+  refuses the walk on a preflight red; a fix that touches `src/` after a
+  sweep re-runs the preflight first.  Both sessions.  The main line belongs
+  to one session at a time: the other writes nothing to `main` until the
+  first writes LANDED in `SESSIONS.md`.
+* **A fix after a sweep is validated on its delta** (Vítor, 2026-12-17):
+  `bin/integrate --amend` re-runs the base run's failed checks, the gates
+  that read the changed files and the cases whose goldens or pins changed;
+  it refuses (full integrate) if the delta touches src/, a case's inputs or
+  a record the engine reads.  After a green preflight the lote is FROZEN;
+  new work goes to the next lote.
+* **One validation lane, on the laptop** (Vítor, 2026-12-16): preflight,
+  integration and full sweep of both sessions run on the laptop; the cloud
+  session builds, commits and writes `READY <sha>` in `SESSIONS.md`; Main
+  integrates, pushes and writes LANDED.
 * Validation sized by reach runs without asking Vítor; the full sweep is
   announced to him in one line before it starts (Vítor, 2026-12-10; replaces
   the 05-12 rule "gates only with Vítor's yes").
-* **Preflight before every full sweep** (Vítor, 2026-12-16), both sessions:
-  on the merged, built lote run every `PRE` gate of
-  `bin/curate/suite_lanes.txt`, `cd gui && npx vitest run`,
-  `generated_artefacts.py --check`, `check_backlog` and
-  `check_property_route_bench`; launch the sweep only when all are green, and
-  again after any fix that touches `src/`.  The sweep is for case failures.
-  `bin/integrate --preflight <branch>` does this once it lands; until then by
-  hand.  The main line belongs to one session at a time: the other writes
-  nothing to `main` until the first writes LANDED in `SESSIONS.md`.
-* **All validation runs on the laptop** (Vítor, 2026-12-16; the cloud
-  container restarts every few hours): preflight, integration and full sweep
-  of BOTH sessions.  A cloud session builds and commits on its branch with
-  light checks of the files it touched only (their tests, the lesson gates),
-  then writes `READY <sha>` in `SESSIONS.md` and messages the laptop session,
-  which validates, pushes to `main` and returns the reds that are its.
 * **Precision (Aristotle).**  A number is judged against its own uncertainty;
   a difference far inside it is not a defect and not a re-record.
   Bit-equality is for identities and closures.

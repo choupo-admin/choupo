@@ -72,7 +72,28 @@ PIN_WANG = {
     ("WANG", "RSR#0.7", "k_G"): 11.2, ("WANG", "RSR#0.7", "k_L"): 18.7,
     ("TSAIW", "MP250Y", "a_e"): 6.4, ("TSAIW", "MP250Y", "k_G"): 27.2, ("TSAIW", "MP250Y", "k_L"): 157.9,
 }
+OPS01, OPS02, OPS03 = {}, {}, {}
+# (model, packing) -> the op of packingAnchor02 / 03 that evaluates it (RSR#0.7 has no packing record: gate only)
+OPNAME = {("RBF", "MP250Y"): "wang_MP250Y_RBF", ("TSAI", "MP250Y"): "wang_MP250Y_Tsai", ("TSAIW", "MP250Y"): "wang_MP250Y_TsaiWangGeometry",
+          ("WANG", "MP250Y"): "wang_MP250Y_WangFilms", ("BS", "RSR#0.3"): "wang_RSR03_BS", ("WANG", "RSR#0.3"): "wang_RSR03_WangFilms",
+          ("BS", "RSR#0.5"): "wang_RSR05_BS"}
 TABLE2 = [(5, 177, 160), (10, 177, 187), (20, 191, 209), (40, 216, 220), (60, 208, 243)]
+
+
+def op_diag(case, failures):
+    """The packingCorrelation ops of a props case: {op name: published diagnostics}.  ONE value: the AAD the
+    case PUBLISHES (the op, pinned in the case's golden) is what this gate cross-checks its own computation to."""
+    import json
+    with gatekit.probe_copy(case, strip=("expected", "converged", "iterations", "reports")) as c:
+        rc, out = gatekit.run(gatekit.binary("choupoProps"), c, timeout=600)
+    if rc != 0:
+        failures.append("%s exited %d: %s" % (case, rc, " | ".join(out.strip().splitlines()[-2:])[:300]))
+        return {}
+    return {m.group(1): json.loads(m.group(2)) for m in re.finditer(
+        r'"name": "(\w+)", "type": "packingCorrelation", "diagnostics": (\{[^{}]*\})', out)}
+
+
+OP_BAND = 0.3     # percentage points: this gate's own harness against the op's published AAD (inputs identical but for the table interpolation of T)
 
 
 def read_water(failures):
@@ -177,6 +198,9 @@ def main():
     cxx = shutil.which("g++") or shutil.which("clang++")
     if not cxx:
         return gatekit.verdict(NAME, ["no C++ compiler"], "")
+    OPS01.update(op_diag(CASE, failures))
+    OPS02.update(op_diag(PROPS_LIQ, failures))
+    OPS03.update(op_diag(PROPS_GAS, failures))
     w = read_water(failures)
     if failures:
         return gatekit.verdict(NAME, failures, "")
@@ -239,6 +263,11 @@ def main():
                 if abs(v - pin) > BAND:
                     failures.append("%s: AAD of %s is %.1f %%, pinned %.1f %% (+-%.1f): the model or its inputs "
                                     "moved; re-read the deviation before re-pinning" % (tag, nm, v, pin, BAND))
+            for q, v in (("ae", aad_a), ("kLa", aad_k)):
+                opv = OPS01.get({"RBF": "valenz_RBF", "Tsai": "valenz_Tsai", "TsaiWang": "valenz_TsaiWang"}[tag], {}).get("aad_" + q)
+                if opv is None or abs(opv - v) > OP_BAND:
+                    failures.append("%s: the case's packingCorrelation op publishes AAD(%s) %s, this gate computes %.2f (band %.1f): one number, one value"
+                                    % (tag, q, opv, v, OP_BAND))
             if tag == "TsaiWang":
                 # the sign pattern is part of the finding: low at small B, crossing zero near B 80-100
                 if not (dk[0] < -40.0 and dk[-1] > -10.0):
@@ -260,6 +289,13 @@ def main():
             aad = sum(abs(x) for x in dv) / len(dv)
             lines.append("    %-6s %-8s %-4s  n %2d  AAD %6.1f %%  mean %+7.1f %%   pinned %s" % (
                 key[0], key[1], key[2], len(dv), aad, sum(dv) / len(dv), PIN_WANG.get(key)))
+            opn = OPNAME.get(key[:2])
+            if opn is not None:
+                src = OPS03 if key[2] == "k_G" else OPS02
+                opv = src.get(opn, {}).get({"a_e": "aad_ae", "k_L": "aad_kL", "k_G": "aad_kG"}[key[2]])
+                if opv is None or abs(opv - aad) > OP_BAND:
+                    failures.append("Wang %s %s %s: the case's op %s publishes AAD %s, this gate computes %.2f (band %.1f): one number, one value"
+                                    % (key + (opn, opv, aad, OP_BAND)))
             if key in PIN_WANG and abs(aad - PIN_WANG[key]) > BAND:
                 failures.append("Wang %s %s %s: AAD %.1f %%, pinned %.1f %% (+-%.1f)" % (key + (aad, PIN_WANG[key], BAND)))
         for key in PIN_WANG:

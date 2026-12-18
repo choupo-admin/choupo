@@ -289,8 +289,10 @@ export function propsTheoryLink(group: string): string | null {
 // SEE / TEST / FIT) so F1 always lands somewhere useful.
 const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   // THEORY-FIRST (F1 = the thermophysics + the numerical method of what runs):
+  packingCorrelation: { pdf: "theoryGuide.pdf", dest: "sec:packing-correlation-op" },  // the packing laws at a point list, AAD, H_OG/HETP (C733 R1+R9)
   speciate:          { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // mass action + charge balance + Newton in log-molality; its `titrant {}` form (C629) is sec:dose-to-ph of the same chapter
   scalingScan:       { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // + the speciation->SI scaling link
+  freezePath:        { pdf: "theoryGuide.pdf", dest: "sec:freeze-path" },  // ice withdrawn from the speciation by an outer loop on ln W (low-T L3)
   exchange:          { pdf: "theoryGuide.pdf", dest: "ch:ion-exchange" },  // Gaines-Thomas mass action
   pitzerActivity:    { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },  // ionic strength, phi, Pitzer 1:1
   ionActivity:       { pdf: "theoryGuide.pdf", dest: "sec:bromley-engineering" },  // gamma+-/phi of one salt by a per-ion model (Bromley)
@@ -322,6 +324,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   reactiveFilm:       { pdf: "theoryGuide.pdf", dest: "sec:linear-reactive-film" }, // linear reactive liquid film
   reactionCurve:      { pdf: "theoryGuide.pdf", dest: "sec:reactioncurve" },  // open-loop identification
   hansenMixture:      { pdf: "theoryGuide.pdf", dest: "ch:hansen-mixture" },
+  solventScreen:      { pdf: "theoryGuide.pdf", dest: "sec:hansen-screen" },
   solubilityParameter: { pdf: "theoryGuide.pdf", dest: "ch:solubility-parameter" },
   enthalpyConcentration: { pdf: "theoryGuide.pdf", dest: "ch:ponchon" },
   rateLawBench:       { pdf: "theoryGuide.pdf", dest: "eq:ratelaw" },
@@ -515,6 +518,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
   "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
+  "distillationColumn.operation.pressureProfile":                  { guide: "theory", dest: "sec:column-pressure-profile" },
   //  The subcooled reflux (C603): under fullMESH inside stage 1's energy row; the section links
   //  back to the Wang-Henke phi loop (sec:subcooled-reflux) it replaces there.
   "distillationColumn.operation.refluxTemperature":                { guide: "theory", dest: "sec:fullmesh-subcooled-reflux" },

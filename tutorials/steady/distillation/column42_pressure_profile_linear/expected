@@ -1,0 +1,47 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  bottoms                F                0.0138888888889    1e-4
+stream  bottoms                T                385.060368819      1e-4
+stream  distillate             F                0.0138888888889    1e-4
+stream  distillate             T                353.717072238      1e-4
+stream  feed                   F                0.0277777777778    1e-4
+stream  feed                   T                365                1e-4
+kpi     column42               B                0.0138888888889    1e-4
+kpi     column42               D                0.0138888888889    1e-4
+kpi     column42               P_bottom_bar     1.08325            1e-4
+kpi     column42               P_top_bar        1.01325            1e-4
+kpi     column42               Q_condenser_kW   -1308.08159553     1e-4
+kpi     column42               Q_reboiler_kW    1330.35845792      1e-4
+kpi     column42               Q_reboiler_ownEnvelope_kW 1330.35845792      1e-4
+kpi     column42               R                2                  1e-4
+kpi     column42               T_bottom         385.060368819      1e-4
+kpi     column42               T_top            354.425653522      1e-4
+kpi     column42               V_boilup_kmol_h  138.24419936       1e-4
+kpi     column42               boilupRatio      2.76488398721      1e-4
+kpi     column42               feedStage        8                  1e-4
+kpi     column42               feed_feed_T_bubble 366.423387525      1e-4
+kpi     column42               feed_feed_T_dew  373.074963933      1e-4
+kpi     column42               feed_feed_q      1.00616634944      1e-4
+kpi     column42               nFeeds           1                  1e-4
+kpi     column42               nSideDraws       0                  1e-4
+kpi     column42               nStages          15                 1e-4
+kpi     column42               stagesUnstable   0                  1e-4
+kpi     column42               tpdMin           0                  1e-4
+kpi     column42               tpdMinStage      1                  1e-4
+kpi     column42               tpdTested        1                  1e-4
+kpi     column42               x_B_HK           0.97695141012      1e-4
+kpi     column42               x_D_LK           0.97695141012      1e-4
+boundary global               H_feeds_kW       1128.55244189      1e-4
+boundary global               Q_boundary_kW    22.2768623901      1e-4
+boundary global               H_products_kW    1150.82930428      1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 2638.44005346      1e-4
+utility column42               heating.steamLP.duty_kW 1330.35845792      1e-4
+utility column42               heating.steamLP.T 385.060368819      1e-4
+utility column42               heating.steamLP.kg_s 0.608581179288     1e-4
+utility column42               heating.steamLP.eur_h 57.4714853823      1e-4
+utility column42               cooling.coolingWater.duty_kW -1308.08159553     1e-4
+utility column42               cooling.coolingWater.T 354.425653522      1e-4
+utility column42               cooling.coolingWater.kg_s 31.293818075       1e-4
+utility column42               cooling.coolingWater.eur_h 1.88363749757      1e-4

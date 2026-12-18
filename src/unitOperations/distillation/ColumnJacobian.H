@@ -166,7 +166,7 @@ struct CmoTerms
 {
     std::size_t N = 0, n = 0, nv = 0, nDec = 0;
     const ThermoPackage* thermo = nullptr;
-    scalar P = 0.0;
+    const sVector* Pstage = nullptr;     // C765: the pressure per stage (ColumnSpec::Pstage, size N)
     const std::vector<scalar>* L = nullptr;
     const std::vector<scalar>* V = nullptr;
     const std::vector<scalar>* Udraw = nullptr;

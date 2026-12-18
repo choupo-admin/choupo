@@ -995,6 +995,24 @@ Corollaries, each paid for:
     - a change to a path every case goes through (a solver, the thermo
       package, the flowsheet, a report, `ResultEmitter`): the full sweep,
       launched only with Vítor's authorisation while §0.4 requires it.
+    - THE PREFLIGHT before ANY case walk (2026-12-16, lote 37): before
+      `--fast` or the full sweep, `bin/integrate` runs `bin/runTests
+      --gates-pre` on the merged, built tree -- the sweep's own PRE section
+      (every gate before the walk, in its `suite_lanes.txt` lanes), the GUI
+      tests and `generated_artefacts --check` -- and a red STOPS the
+      integration before the walk, naming the gates.  A lote's general runs
+      `bin/integrate --preflight <branch>` (merge + build + preflight only)
+      as the last step of its brief.  The defect: integration 2 of lote 37
+      ran a 1 h 40 sweep that ended FAIL 4, all four reds PRE ratchet gates
+      of seconds and three stale GUI line citations; their fix moved two
+      `src/` lines and needed a third sweep -- about 3.5 h lost to reds that
+      take minutes to find.  A fix that touches `src/` after a sweep
+      re-runs the preflight before the next walk (the fix itself can turn
+      a ratchet or a line citation red).  It binds both sessions, the
+      laptop's and the cloud's (CLAUDE.md §2, "Preflight before any
+      sweep").  The preflight runs the whole PRE section, so a PRE gate
+      not yet listed in `suite_lanes.txt` (it runs SERIAL) is in it too:
+      `check_source_headers`, one of the four reds, is such a gate.
   Evidence already taken is REUSED while it still describes what enters
   `main` -- a merge whose executable content equals what was tested needs
   no new run -- and is RETAKEN when something invalidates it: a fix after
@@ -1099,7 +1117,7 @@ domains like membranes).
 | Where the suite's wall clock goes | `build/suiteTimings.csv` — written by every check-mode `bin/runTests` (item, kind, seconds); the ten slowest are printed after the tally.  A measurement, not a gate: the item's seconds are the gap since the previous result line |
 | A change confined to `gui/` | `bin/runTests --gui` — the app's tests + typecheck + every gate that READS `gui/` (list DERIVED from the gate sources, never hand-kept).  ~3 min against ~30: no corpus case is CHECKED and no C++ is compiled, so it says nothing about the solver.  It does need a native build of this tree (gate zero aborts without one): the GUI test files listed in `gui/tests/witnessOutputs.ts` read engine run outputs (gitignored, never committed) that `npm test`'s globalSetup generates by running their witnesses, and a test that cannot get one REFUSES by name with the remedy rather than fail like a regression.  A commit that also touches `src/`, `tutorials/` or `data/` adds the cases that exercise what it touched; the full sweep only when it changes a path every case goes through (§10) |
 | Where the gates run side by side | `bin/curate/gate_pool.py` + `bin/curate/suite_lanes.txt` (the ONE list): the full sweep and `--gui` run the gates in a pool of `-j N` (`--jobs`, CHOUPO_JOBS).  Lane PAR = writes nothing; ISO = runs a case in place, in a private copy of the tree (a write that escapes it FAILS as `gate-isolation-leak`); SERIAL = alone, in order, with its reason in the file (make and probe builds, gates with their own pool, data/local writers, nested runTests, git readers, the self-test).  No gate starts under 2 GB available; `ISO*2` counts a many-case gate as two slots.  `-j 1` or CHOUPO_GATE_ISO=0 is the serial walk.  `--fast`/`--scope` run their six conservation gates live (seconds, read the pass's cache) |
-| Integrate a general's branch | `bin/integrate <branch>` — merge into a reusable worktree off `origin/main`; a conflict in a GENERATED file (the one list: `bin/curate/generated_artefacts.py`) is resolved by regeneration and any other conflict stops the run; touched guides are rebuilt with `make -B` and read back; build; the validation the diff reaches (`bin/runTests --scope <cases>`, i.e. the cases plus the conservation gates scoped to that pass; the gates whose source names a touched file; `--gui`/`--fast` on their triggers; a full sweep never, reported as Vítor's decision); moved gate-manifest claims re-observed with `--only`; one verdict.  Never pushes main, never re-records.  `--plan` prints the reach alone |
+| Integrate a general's branch | `bin/integrate <branch>` — merge into a reusable worktree off `origin/main`; a conflict in a GENERATED file (the one list: `bin/curate/generated_artefacts.py`) is resolved by regeneration and any other conflict stops the run; touched guides are rebuilt with `make -B` and read back; build; the validation the diff reaches (`bin/runTests --scope <cases>`, i.e. the cases plus the conservation gates scoped to that pass; the gates whose source names a touched file; `--gui`/`--fast` on their triggers; a full sweep never, reported as Vítor's decision); moved gate-manifest claims re-observed with `--only`; one verdict.  Before any `--fast` or sweep it runs THE PREFLIGHT, `bin/runTests --gates-pre` (the sweep's PRE section, GUI tests, `generated_artefacts --check`; no case), and a red stops it before the walk.  Never pushes main, never re-records.  `--plan` prints the reach alone; `--preflight` runs merge + build + preflight only (a lote's general's last step; with its own `--worktree` it may run beside an integration); `--amend` validates a fix after a sweep on its DELTA (section "A fix after a sweep is validated on its delta") |
 | Hygiene machines (C485) | pre-commit hook `bin/hooks/pre-commit` (once per clone: `git config core.hooksPath bin/hooks`) refuses a staged future date, a doctrine finding or a missing source header in seconds; `bin/integrate` warns of unmanaged `file:line` citations, refuses a merged JSON/TSV that lost a key or row and refuses under 15 GB free; after every push to main run `bin/curate/after_push.sh` to read main's CI |
 | Materialise a case's `0/` | `bin/choupo-init0 <case>` (propagates from authored inlets + tear seeds; `--force` regenerates estimates; refuses $variable streams{}) |
 | Validate a case WITHOUT solving | `bin/choupo-lint <case>` (read-only: load+compose+0/-completeness+unit-type/duplicate checks + topology-inferred stream roles; bails at the same `Flowsheet::solve` seam as `-init0`) |
@@ -1253,3 +1271,42 @@ suite, `generated_artefacts.py --check`, `check_backlog` and
 only on green; repeat after a fix that touches `src/`.  The same night the two
 sessions pushed to `main` over each other's running integration; hence the
 second sentence: one session owns the main line until it writes LANDED.
+
+### A fix after a sweep is validated on its delta (Vítor, 2026-12-17)
+
+The defect: on 2026-12-17 lote 38 ran three full sweeps of about 1 h 40
+each.  None found a physics or engine defect: each was red only on text the
+previous fix had moved -- the component count 659 -> 660 in generated files,
+the FACTS block of BRAIN.md, a manifest pin -- and each fix forced the next
+sweep, because the push hook (`bin/hooks/pre-push`, reading
+`bin/curate/validation_record.py`) accepts only a tree recorded `ok`, and
+the only way to record one was a whole integration.  The sweep had already
+held every case and every gate of the base tree; the fix could move only the
+few files it touched.  Validation by reach (§2) applies to the delta since
+the last sweep, not to the lote since main.
+
+The rule: `bin/integrate --amend <branch>` finds the last recorded full
+integration of the same branch (its commit by tree in the integration
+worktree's reflog, merged onto the same `origin/main`, with a sweep that ran
+to a tally and every failed row listed -- read from
+`<git-common-dir>/integrate-verdicts/<tree>.txt`, or `--base-log` for an
+older run), merges the new head as usual, and computes the delta between the
+two integration trees.  It refuses, naming the file, when the delta touches
+`src/`, the build, `bin/runTests`, or any file under `data/` or `tutorials/`
+other than a case's `expected`, its `constant/propertyManifest` or a `.md`,
+or when the delta's reach is `--gui`, `--fast` or the sweep.  Otherwise it
+runs only the base run's failed rows (a runTests row by the argv runTests
+gives it), the gates `reach` finds for the delta, `--scope` on the cases
+whose golden or pin changed, and `generated_artefacts --check`; green
+records the tree `ok` as `--amend of <base tree>: <delta>`.  It never
+pushes.  The second sentence of the rule -- a lote is FROZEN after a green
+preflight -- is what keeps the delta small: work added to a lote under
+validation turns every fix into new reach.
+
+The hole found with it: `generated_artefacts --check` printed OK on a branch
+whose `generated/releaseInventory.json` said 659 components against 660 in
+the tree.  It judged only the registry's shape, while its name and its PASS
+row in every preflight and verdict read as "the generated files are
+current"; and `bin/integrate` regenerates stale artefacts in ITS worktree
+before any check, so the branch stayed stale.  Since 2026-12-17 its arm (f)
+runs the own check of every pure-text (`pre`) entry, about 10 s.

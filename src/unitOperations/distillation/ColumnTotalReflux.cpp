@@ -29,6 +29,7 @@ License
 //  C566 S3: moved VERBATIM out of DistillationColumn.cpp.
 
 #include "unitOperations/distillation/ColumnInternal.H"
+#include "unitOperations/distillation/ColumnSpec.H"
 #include "unitOperations/distillation/ColumnTrayEfficiency.H"
 #include "unitOperations/distillation/ColumnLayout.H"
 #include "unitOperations/distillation/ColumnMurphreeJacobian.H"
@@ -89,9 +90,17 @@ using namespace columnInternal;
 //   march is repeated on the efficiencies of the previous march until they
 //   stop moving (announced, with the count).
 //
-//   NOT MODELLED, said in the output: the tray pressure drop is not fed back
-//   (every stage at the declared P; the hydraulics pass reports the drop);
-//   the composition can be fixed only at the reboiler.
+//   THE PRESSURE (C765 S2y).  Without `pressureProfile {}` every stage sits at
+//   the declared P and the output says the drop is not fed back (the
+//   hydraulics pass only reports it).  With `pressureProfile { model linear;
+//   trayDrop | bottom; }` stage j sits at P_j (stage 1 = the top tray = P, the
+//   reboiler = the bottom of the last tray's drop): each bubble point, K value,
+//   vapour density and enthalpy is taken at its own stage's pressure, and the
+//   reflux at P_1 (no condenser drop).  A computed `efficiency {}` beside a
+//   profile is refused until S3 (its kernel rates every tray at one P).
+//
+//   NOT MODELLED, said in the output: the composition can be fixed only at
+//   the reboiler.
 // ===========================================================================
 int DistillationColumn::solveTotalReflux(const DictPtr& dict,
                                          const ThermoPackage& thermo,
@@ -131,6 +140,10 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
             " needs at least two trays above the reboiler (nStages >= 3).");
     const std::size_t N = static_cast<std::size_t>(Nint);
     const scalar P = operDict->lookupScalar("P", Dims::pressure);
+    //  C765 S2y: the pressure of each stage (every entry the same double P when no profile is
+    //  declared, so the uniform column is bit-equal); a total condenser, so stage 1 is the top tray.
+    bool hasProfile = false;
+    const sVector Pst = readPressureProfile(dict, operDict, N, /*partialCond=*/false, P, hasProfile);
     if (readCondenserType(operDict, unit, verbosity) != CondenserType::total)
         throw std::runtime_error("DistillationColumn '" + unit + "': total reflux"
             " is modelled with a TOTAL condenser (every mole of overhead vapour"
@@ -201,17 +214,20 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     E[N-1] = 1.0;                                   // the reboiler is an equilibrium stage
     bool bubbleOk = true, clipped = false;
 
-    auto bubble = [&](const sVector& xl, scalar Tg)
+    auto bubbleAt = [&](const sVector& xl, scalar Tg, scalar Pj)
     {
         bool ok = true;
-        const scalar Tb = bubbleTWithItsVapour(thermo, xl, P, Tg, 1.0e-12, &ok);
+        const scalar Tb = bubbleTWithItsVapour(thermo, xl, Pj, Tg, 1.0e-12, &ok);
         bubbleOk = bubbleOk && ok;
         return Tb;
     };
-    auto equilibriumVapour = [&](const sVector& xl, scalar Tl)
+    auto equilibriumVapourAt = [&](const sVector& xl, scalar Tl, scalar Pj)
     {
-        return normalisedVapour(stageVapourK(thermo, Tl, P, xl), xl);
+        return normalisedVapour(stageVapourK(thermo, Tl, Pj, xl), xl);
     };
+    //  At the declared P: the computed-efficiency kernel's callbacks (refused beside a profile).
+    auto bubble = [&](const sVector& xl, scalar Tg) { return bubbleAt(xl, Tg, P); };
+    auto equilibriumVapour = [&](const sVector& xl, scalar Tl) { return equilibriumVapourAt(xl, Tl, P); };
     auto vapourMW = [&](const sVector& yv)
     {
         scalar m = 0.0;
@@ -223,14 +239,14 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     {
         bubbleOk = true; clipped = false;
         x[N-1] = xN;
-        T[N-1] = bubble(xN, 350.0);
-        ys[N-1] = equilibriumVapour(xN, T[N-1]);
+        T[N-1] = bubbleAt(xN, 350.0, Pst[N-1]);
+        ys[N-1] = equilibriumVapourAt(xN, T[N-1], Pst[N-1]);
         y[N-1]  = ys[N-1];
         if (hasRate)
             V[N-1] = tr->lookupScalar("boilupRate", Dims::molarFlow);
         else
         {
-            const scalar rhoV = thermo.density(T[N-1], P, y[N-1], DensityPhase::Vapour);
+            const scalar rhoV = thermo.density(T[N-1], Pst[N-1], y[N-1], DensityPhase::Vapour);
             //  F = u sqrt(rho_V),  u = m_V/(rho_V A_T)  =>  m_V = F A_T sqrt(rho_V)
             V[N-1] = tr->lookupScalar("fFactor") * A_T * std::sqrt(rhoV) / vapourMW(y[N-1]);
         }
@@ -240,13 +256,13 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
         L[N-1] = 0.0;                               // no bottoms product
         //  The liquid falling into the reboiler: y = x on the cut.
         x[N-2] = y[N-1];
-        T[N-2] = bubble(x[N-2], T[N-1]);
+        T[N-2] = bubbleAt(x[N-2], T[N-1], Pst[N-2]);
         L[N-2] = V[N-1];
-        QR = V[N-1] * (hs.hV(y[N-1], T[N-1]) - hs.hL(x[N-2], T[N-2]));
+        QR = V[N-1] * (hs.hVat(y[N-1], T[N-1], Pst[N-1]) - hs.hLat(x[N-2], T[N-2], Pst[N-2]));
         for (std::size_t jj = N - 1; jj-- > 0; )
         {
             const std::size_t j = jj;
-            ys[j] = equilibriumVapour(x[j], T[j]);
+            ys[j] = equilibriumVapourAt(x[j], T[j], Pst[j]);
             scalar s = 0.0;
             for (std::size_t i = 0; i < n; ++i)
             {
@@ -256,14 +272,16 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
             }
             for (auto& v : y[j]) v /= s;
             //  The liquid on the cut above this tray carries y_j, at its own
-            //  bubble point (for j = 0 that liquid is the saturated reflux).
+            //  bubble point (for j = 0 that liquid is the saturated reflux), at the
+            //  pressure of the stage it sits on (the reflux at P_1: no condenser drop).
+            const scalar  Pa = Pst[j > 0 ? j - 1 : 0];
             const sVector xa = y[j];
-            const scalar  Ta = bubble(xa, T[j]);
-            V[j] = QR / (hs.hV(y[j], T[j]) - hs.hL(xa, Ta));
+            const scalar  Ta = bubbleAt(xa, T[j], Pa);
+            V[j] = QR / (hs.hVat(y[j], T[j], Pst[j]) - hs.hLat(xa, Ta, Pa));
             if (j > 0) { x[j-1] = xa; T[j-1] = Ta; L[j-1] = V[j]; }
             else       { xD = xa; TD = Ta; Lreflux = V[0]; }
         }
-        QC = Lreflux * hs.hL(xD, TD) - V[0] * hs.hV(y[0], T[0]);
+        QC = Lreflux * hs.hLat(xD, TD, Pst[0]) - V[0] * hs.hVat(y[0], T[0], Pst[0]);
     };
 
     //  ---- The computed efficiency of one tray on the current march -----
@@ -381,7 +399,7 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     {
         auto alphaAt = [&](std::size_t j)
         {
-            const sVector K = stageVapourK(thermo, T[j], P, x[j]);
+            const sVector K = stageVapourK(thermo, T[j], Pst[j], x[j]);
             return K[lk] / K[hk];
         };
         alphaMean = std::sqrt(alphaAt(0) * alphaAt(N - 2));
@@ -394,8 +412,16 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     {
     std::ostringstream rep;
     rep << "\n=================  DistillationColumn (total reflux)  =================\n"
-              << "  No feed, no products; " << nTrays << " trays + reboiler at "
-              << std::fixed << std::setprecision(3) << P * 1.0e-5 << std::defaultfloat << " bar (pressure drop NOT fed back to the stages).\n"
+              << "  No feed, no products; " << nTrays << " trays + reboiler at ";
+    if (hasProfile)
+        rep << "a DECLARED linear pressure profile: tray 1 (top) "
+            << std::fixed << std::setprecision(4) << Pst[0] * 1.0e-3 << " kPa, +"
+            << (Pst[1] - Pst[0]) * 1.0e-3 << " kPa per tray, reboiler " << Pst[N-1] * 1.0e-3
+            << " kPa (every bubble point at its own stage's pressure; reflux at the top's).\n"
+            << std::defaultfloat;
+    else
+        rep << std::fixed << std::setprecision(3) << P * 1.0e-5 << std::defaultfloat << " bar (pressure drop NOT fed back to the stages).\n";
+    rep
               << "  Specified: reboiler liquid ";
     for (std::size_t i = 0; i < n; ++i)
         rep << thermo.comp(i).name() << "=" << std::setprecision(5) << xN[i] << " ";
@@ -461,13 +487,19 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
         //  the sump liquid is the boil-up (y = x on the cut).
         parts_.atTotalReflux = true;
         ColumnTopStates ts;
-        ts.variant = "total";  ts.P = P;  ts.xD = xD;
+        ts.variant = "total";  ts.P = Pst[0];  ts.xD = xD;
         ts.Vtop = V[0];  ts.T1 = T[0];  ts.Tcond = TD;  ts.refluxF = Lreflux;
         publishColumnTop(parts_, ts);
         ColumnBottomStates bs;
-        bs.P = P;  bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+        bs.Psump = Pst[N-2];  bs.Pboil = Pst[N-1];  // C765 S2y
+        bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
         bs.Vb = V[N-1];  bs.Tb = T[N-1];  bs.yb = y[N-1];
         publishColumnBottom(parts_, bs);
+    }
+    if (hasProfile)
+    {
+        kpis_["P_top_bar"]    = Pst[0] * 1.0e-5;
+        kpis_["P_bottom_bar"] = Pst[N-1] * 1.0e-5;
     }
     kpis_["alpha_mean"]     = alphaMean;
     kpis_["theoreticalStages_trays"] = Nt;
@@ -476,14 +508,14 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     {
         auto fOf = [&](std::size_t j)
         {
-            const scalar rhoV = thermo.density(T[j], P, y[j], DensityPhase::Vapour);
+            const scalar rhoV = thermo.density(T[j], Pst[j], y[j], DensityPhase::Vapour);
             return V[j] * vapourMW(y[j]) / (rhoV * A_T) * std::sqrt(rhoV);
         };
         kpis_["fFactor_reboilerVapour"] = fOf(N - 1);
         kpis_["fFactor_topTray"]        = fOf(0);
         //  The superficial velocity of the bottom tray's vapour on the tower
         //  area -- the abscissa of a test report's pressure-drop plot.
-        const scalar rhoVb = thermo.density(T[N-2], P, y[N-2], DensityPhase::Vapour);
+        const scalar rhoVb = thermo.density(T[N-2], Pst[N-2], y[N-2], DensityPhase::Vapour);
         kpis_["u_bottomTray"] = V[N-2] * vapourMW(y[N-2]) / (rhoVb * A_T);
     }
     {
@@ -530,6 +562,7 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
         profile_.columns["T"].push_back(T[j]);
         profile_.columns["E_MV"].push_back(E[j]);
         profile_.columns["V_kmol_h"].push_back(V[j] * 3600.0);
+        if (hasProfile) profile_.columns["P"].push_back(Pst[j] * 1.0e-3);   // kPa, declared profile only
         for (std::size_t i = 0; i < n; ++i)
         {
             profile_.columns["x_" + thermo.comp(i).name()].push_back(x[j][i]);
@@ -578,6 +611,10 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     {
         std::vector<scalar> Vt(V);
         Vt[N-1] = 0.0;                          // the reboiler is not a tray
+        if (hasProfile && operDict->found("hydraulics") && verbosity >= 1)
+            std::cout << "  [hydraulics] " << unit << ": the trays are rated at stage 1's pressure ("
+                      << std::setprecision(6) << P * 1.0e-3 << " kPa) until the per-stage hydraulics"
+                      " (C765 S3); the stages themselves sit on the declared profile.\n";
         hydraulicsPass(operDict, unit, thermo, P, T, x, y, Vt, L, 0, verbosity);
     }
     return bubbleOk ? 0 : 1;

@@ -86,8 +86,15 @@ def verdict(case, timeout=900):
 
     for phrase in _DECLINED:
         if phrase in out:
+            #  THE CAUSE, not only the phrase: the lines the harness printed
+            #  before it declined name WHICH precondition failed (workspace
+            #  truth, build freshness, the fast stamp).  A bare "ABORTED" sent
+            #  the 2026-12-16 preflight's reader to a gate that was innocent.
+            head = [ln.strip() for ln in out.splitlines()
+                    if ln.strip()][:6]
             return "could-not-run", out, (
-                f"bin/runTests declined to run (it printed \"{phrase}\")")
+                f"bin/runTests declined to run (it printed \"{phrase}\"); "
+                "its first lines: " + " | ".join(h[:200] for h in head))
     return "could-not-run", out, (
         "bin/runTests printed no verdict line for this case and no reason "
         "this helper recognises -- it did not compare anything, so nothing "

@@ -1,0 +1,35 @@
+// Copyright (C) 2026 Vitor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+// KH2PO4 below 25 C: ice line, eutectics and KH2PO4(cr) solubility (lowT P1).  Same conventions as Na-H2PO4.dat.
+// lowT P3: dH of KH2PO4(cr) is FITTED with the Egan & Luff heats (K-H2PO4-heat.dat); Scharge 2013 third-law value, compared not imposed, +20.0 kJ/mol: Scharge 2013 Table 3 (p. 25, -38.23) with Table 4 (p. 26, 2H+ + PO4 -> H2PO4 -18.2).
+// use "report": the visual polythermal ice and eutectic points are NOT in the objective (they would set the slope alone,
+// p0-study sec. 2.2); they are printed beside the fit as residuals.
+salt K-H2PO4; solid KH2PO4; nHydrate 0; dHthirdLaw 20000;
+data
+(
+ -0.7  0.30 ice poly report "Bergman & Bochkarev 1938, Izv. Akad. Nauk SSSR 237-65, visual polythermal; SDS-31 p. 216 [232]"
+ -1.5  0.63 ice poly report "Bergman & Bochkarev 1938; SDS-31 p. 216 [232]"
+ -2.1  0.81 ice poly report "Bergman & Bochkarev 1938; SDS-31 p. 216 [232]"
+ -0.8  0.30 ice poly report "Bel'tschev 1953, Trudy Belorus. S.-Kh. Akad. 19, 145-9; SDS-31 p. 218 [234] (page image)"
+ -1.6  0.63 ice poly report "Bel'tschev 1953; SDS-31 p. 218 [234]"
+ -2.0  0.81 ice poly report "Bel'tschev 1953; SDS-31 p. 218 [234]"
+ -2.5  0.96 eut poly report "Babenko & Vorob'eva 1975, Part 2; SDS-31 p. 71 [87]"
+ -2.4  0.94 eut poly report "Bel'tschev 1953 (KH2PO4-K2SO4), binary end; SDS-31 p. 239 [255]"
+  0.0  1.047 hyd iso fit "Menzel & Gabler 1929; SDS-31 p. 214 [230]"
+ 15.0  1.481 hyd iso fit "Menzel & Gabler 1929; SDS-31 p. 214 [230]"
+ 18.0  1.583 hyd iso fit "Menzel & Gabler 1929; SDS-31 p. 214 [230]"
+ 25.0  1.845 hyd iso fit "Menzel & Gabler 1929; SDS-31 p. 214 [230]"
+  0.0  1.06  hyd iso fit "Krasil'shtschikov 1933; SDS-31 p. 215 [231]"
+ 25.0  1.82  hyd iso fit "Krasil'shtschikov 1933; SDS-31 p. 215 [231]"
+  5.0  1.196 hyd iso fit "Kazantsev 1938; SDS-31 p. 217 [233]"
+ 10.0  1.357 hyd iso fit "Kazantsev 1938; SDS-31 p. 217 [233]"
+ 20.0  1.662 hyd iso fit "Kazantsev 1938; SDS-31 p. 217 [233]"
+ 25.0  1.841 hyd iso fit "Kazantsev 1938; SDS-31 p. 217 [233]"
+  0.8  1.00  hyd poly fit "Bergman & Bochkarev 1938; SDS-31 p. 216 [232]"
+ 13.6  1.39  hyd poly fit "Bergman & Bochkarev 1938; SDS-31 p. 216 [232]"
+ 19.8  1.61  hyd poly fit "Bergman & Bochkarev 1938; SDS-31 p. 216 [232]"
+ -2.75 1.08  eut poly exclude "Menzel & Gabler 1929; SDS-31 p. 214 [230]: authors doubt their analysis; above their own 0 C solubility"
+ -0.2  1.00  ice poly exclude "Bel'tschev 1953; SDS-31 p. 218: above the 0 C solubility, non-monotonic"
+ -7.8  1.19  ice poly exclude "Bel'tschev 1953; SDS-31 p. 218: above the 0 C solubility, non-monotonic"
+  0.0  0.86  hyd iso exclude "Apfel 1911; SDS-31 p. 213 [229]: weight 0 in the evaluation (p. 207)"
+);

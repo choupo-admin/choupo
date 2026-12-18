@@ -1,13 +1,13 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-diag    nacl_0C                aw_1m            0.967382054689   1e-4
-diag    nacl_0C                gamma_AAD_pct    1.05461170236    1e-4
+diag    nacl_0C                aw_1m            0.967380795991   1e-4
+diag    nacl_0C                gamma_AAD_pct    1.06955177564    1e-4
 diag    nacl_0C                gamma_nMeas      5                1e-4
-diag    nacl_0C                gamma_pm_1m      0.641839583122   1e-4
-diag    nacl_0C                gamma_pm_3m      0.664861748786   1e-4
-diag    nacl_0C                phi_1m           0.920393250284   1e-4
-diag    nacl_0C                phi_AAD_pct      0.370645531615   1e-4
+diag    nacl_0C                gamma_pm_1m      0.641929777419   1e-4
+diag    nacl_0C                gamma_pm_3m      0.664990471483   1e-4
+diag    nacl_0C                phi_1m           0.920429362961   1e-4
+diag    nacl_0C                phi_AAD_pct      0.3724006324     1e-4
 diag    nacl_0C                phi_nMeas        5                1e-4
 diag    nacl_25C               aw_1m            0.966828534868   1e-4
 diag    nacl_25C               gamma_AAD_pct    0.186509289297   1e-4

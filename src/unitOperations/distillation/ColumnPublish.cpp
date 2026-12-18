@@ -68,7 +68,7 @@ sVector normalisedY(const sVector& y)
     return v;
 }
 
-Vapours stageVapours(const ThermoPackage& thermo, scalar P, const sVector& T,
+Vapours stageVapours(const ThermoPackage& thermo, const sVector& Pstage, const sVector& T,
                      const std::vector<sVector>& x, bool splitRan, const std::vector<char>& splitIn,
                      const columnResidual::SplitCtx& splitCtx, bool murphreeMesh,
                      const std::function<void(std::vector<sVector>&)>& applyMurphree)
@@ -85,7 +85,7 @@ Vapours stageVapours(const ThermoPackage& thermo, scalar P, const sVector& T,
         {
             //  the vapour is in equilibrium with liquid I (equal activities: liquid II gives the
             //  same y); K_eff = y / x_overall keeps every published `K x` the true vapour
-            const sVector KI = stageVapourK(thermo, T[j], P, splitCtx.xI[j], nullptr, &okj);
+            const sVector KI = stageVapourK(thermo, T[j], Pstage[j], splitCtx.xI[j], nullptr, &okj);
             v.K[j].assign(n, 0.0);
             for (std::size_t i = 0; i < n; ++i)
             {
@@ -95,7 +95,7 @@ Vapours stageVapours(const ThermoPackage& thermo, scalar P, const sVector& T,
         }
         else
         {
-            v.K[j] = stageVapourK(thermo, T[j], P, x[j], nullptr, &okj);
+            v.K[j] = stageVapourK(thermo, T[j], Pstage[j], x[j], nullptr, &okj);
             for (std::size_t i = 0; i < n; ++i) v.y[j][i] = v.K[j][i] * x[j][i];
         }
         v.allOk = v.allOk && okj;
@@ -129,7 +129,10 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     const auto& NF = in.NF;
     const auto& nDraws = in.nDraws;
     const auto& nRx = in.nRx;
-    const auto& P = in.P;
+    //  C765: every stage's own pressure; the condenser's streams (distillate, reflux, decanter,
+    //  the top envelope) are at the TOP's, Pstage[0] (no condenser drop).
+    const auto& Pstage = in.Pstage;
+    const scalar Ptop = Pstage[0];
     const auto& R = in.R;
     const auto& D = in.D;
     const auto& Bf = in.Bf;
@@ -191,7 +194,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     //  stage's own vapour (C169 item 2).
     //  C566 S16: ONE body for "which liquid the vapour leaves, and Murphree" (stageVapours); the
     //  published K is derived from the vapour y once, and every `K x` below reads y itself.
-    const columnPublish::Vapours pv = columnPublish::stageVapours(thermo, P, T, x, splitRan, splitIn,
+    const columnPublish::Vapours pv = columnPublish::stageVapours(thermo, Pstage, T, x, splitRan, splitIn,
                                                                   splitCtx, murphreeMesh, applyMurphree);
     if (!pv.allOk) announceUnconvergedVapour(dict->name());
     const std::vector<sVector>& Keq = pv.Keq;      // THE EQUILIBRIUM K (what the key choice reads)
@@ -256,6 +259,10 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             profile_.columns["y_" + thermo.comp(i).name()].push_back(yPub[j][i]);
         }
     }
+    //  C765 S1b: the pressure per stage [kPa], ONLY when the column declares a profile (a column
+    //  without the block publishes exactly what it did before).
+    if (in.pressureProfile)
+        for (std::size_t j = 0; j < N; ++j) profile_.columns["P"].push_back(Pstage[j] * 1.0e-3);
     profile_.markers.push_back({static_cast<scalar>(NF), "feed"});
     if (splitRan)
     {
@@ -362,7 +369,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     }
 
     produced_.clear();
-    ProcessStream dStream = makeDistillate(thermo, xD, D, P, T[0], condenser);
+    ProcessStream dStream = makeDistillate(thermo, xD, D, Ptop, T[0], condenser);
     bool   subcooledReflux = false;
     scalar T_bubReflux = 0.0, T_Reflux = 0.0;
     //  C603 S1: SUBCOOLED REFLUX ON THE FULL MESH.  Stage 1's energy row priced the reflux
@@ -454,7 +461,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         dStream.vf          = 0.0;
         dStream.phasePinned = true;
         if (verbosity >= 1)
-            columnDecanter::print(thermo, decSpec, P, decRes, decC, R * D, D, xDist);
+            columnDecanter::print(thermo, decSpec, Ptop, decRes, decC, R * D, D, xDist);
     }
     if (verbosity >= 2)
     {
@@ -474,7 +481,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     }
     produced_.push_back(dStream);
     ProcessStream bStream;
-    bStream.name = "bottoms"; bStream.F = Bf; bStream.T = T[N-1]; bStream.P = P;
+    bStream.name = "bottoms"; bStream.F = Bf; bStream.T = T[N-1]; bStream.P = Pstage[N-1];
     bStream.z = x[N-1]; bStream.vf = 0.0;
     bStream.phasePinned = true;          // equilibrium stage -- see makeDistillate
     produced_.push_back(bStream);
@@ -484,7 +491,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         if (Udraw[j] > 0.0)
         {
             ProcessStream s; s.name = "liquidDraw_" + std::to_string(j + 1);
-            s.F = Udraw[j]; s.T = T[j]; s.P = P; s.z = x[j]; s.vf = 0.0;
+            s.F = Udraw[j]; s.T = T[j]; s.P = Pstage[j]; s.z = x[j]; s.vf = 0.0;
             produced_.push_back(s);
         }
         if (Wdraw[j] > 0.0)
@@ -494,7 +501,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             for (std::size_t i = 0; i < n; ++i) { yj[i] = yK[i]; sy += yj[i]; }
             if (sy > 0.0) for (auto& v : yj) v /= sy;
             ProcessStream s; s.name = "vaporDraw_" + std::to_string(j + 1);
-            s.F = Wdraw[j]; s.T = T[j]; s.P = P; s.z = yj; s.vf = 1.0;
+            s.F = Wdraw[j]; s.T = T[j]; s.P = Pstage[j]; s.z = yj; s.vf = 1.0;
             produced_.push_back(s);
         }
     }
@@ -522,6 +529,17 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
     //  The DECLARED condenser kind, published for the sizer (C589 S1): present (1) only for `partial`.
     if (condenser == CondenserType::partial) kpis_["condenserPartial"] = 1.0;
     kpis_["T_bottom"]   = T[N-1];
+    if (in.pressureProfile)
+    {
+        kpis_["P_top_bar"]    = Pstage[0] * 1.0e-5;
+        kpis_["P_bottom_bar"] = Pstage[N-1] * 1.0e-5;
+        if (verbosity >= 1)
+            std::cout << "  [pressure] pressureProfile: stage 1 at " << std::setprecision(8) << Pstage[0] * 1.0e-3
+                      << " kPa, the reboiler (stage " << N << ") at " << Pstage[N-1] * 1.0e-3 << " kPa = "
+                      << Pstage[N-1] * 1.0e-5 << " bar (column drop " << (Pstage[N-1] - Pstage[0]) * 1.0e-3
+                      << " kPa); the distillate leaves at stage 1's pressure (no condenser drop)\n"
+                      << std::setprecision(6);
+    }
     publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Keq, &keyNames_);
     kpis_["iterations"] = static_cast<scalar>(res.iterations);
     if (splitRan)
@@ -533,9 +551,9 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             if (splitIn[j])
             {
                 nSplit += 1.0;
-                const scalar hSplit = (1.0 - splitCtx.beta[j]) * hs.hL(splitCtx.xI[j], T[j])
-                                    + splitCtx.beta[j] * hs.hL(splitCtx.xII[j], T[j]);
-                demix += L[j] * (hSplit - hs.hL(x[j], T[j]));
+                const scalar hSplit = (1.0 - splitCtx.beta[j]) * hs.hLat(splitCtx.xI[j], T[j], Pstage[j])
+                                    + splitCtx.beta[j] * hs.hLat(splitCtx.xII[j], T[j], Pstage[j]);
+                demix += L[j] * (hSplit - hs.hLat(x[j], T[j], Pstage[j]));
             }
         kpis_["stagesTwoLiquids"]      = nSplit;
         kpis_["twoLiquidIterations"]   = static_cast<scalar>(splitIters);
@@ -668,8 +686,8 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                           << " kW against Q_condenser " << Q_cond << " kW; difference "
                           << Qcnd + Qsub - Q_cond << " kW.\n";
         }
-        auto H = [&](scalar Fx, scalar Tx, scalar vfx, const sVector& zx) {
-            return Fx * hs.hQuality(vfx, zx, Tx);
+        auto H = [&](scalar Fx, scalar Tx, scalar vfx, const sVector& zx, scalar Px) {
+            return Fx * hs.hQualityAt(vfx, zx, Tx, Px);       // C765: at the stream's stage
         };
         // products out (distillate + bottoms + every side draw) minus feeds in.
         //  The DISTILLATE at the temperature this column PUBLISHES it at --
@@ -677,17 +695,17 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         //  the twin comment on the Wang-Henke duty block; one defect, two
         //  transcriptions, and a fix applied to either alone would have been
         //  right on half the corpus.
-        scalar Hout = Hdist + H(Bf, T[N-1], 0.0, x[N-1]);
+        scalar Hout = Hdist + H(Bf, T[N-1], 0.0, x[N-1], Pstage[N-1]);
         for (std::size_t j = 0; j < N; ++j)
         {
-            if (Udraw[j] > 0.0) Hout += H(Udraw[j], T[j], 0.0, x[j]);
+            if (Udraw[j] > 0.0) Hout += H(Udraw[j], T[j], 0.0, x[j], Pstage[j]);
             if (Wdraw[j] > 0.0)
             {
                 const auto& yK = yPub[j];
                 sVector yj(n, 0.0); scalar sy = 0.0;
                 for (std::size_t i = 0; i < n; ++i) { yj[i] = yK[i]; sy += yj[i]; }
                 if (sy > 0.0) for (auto& v : yj) v /= sy;
-                Hout += H(Wdraw[j], T[j], 1.0, yj);
+                Hout += H(Wdraw[j], T[j], 1.0, yj, Pstage[j]);
             }
         }
         scalar Hin = 0.0;
@@ -701,9 +719,9 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         {
             if (r.F <= 0.0) continue;
             if (r.state)
-                Hin += feedEnthalpy(*r.state, r.F, r.T, r.P > 0.0 ? r.P : P, r.z, thermo, hs);
+                Hin += feedEnthalpy(*r.state, r.F, r.T, r.P > 0.0 ? r.P : Pstage[r.j], r.z, thermo, hs);
             else
-                Hin += H(r.F, r.T, 1.0 - r.q, r.z);
+                Hin += H(r.F, r.T, 1.0 - r.q, r.z, Pstage[r.j]);
         }
         const scalar dH = Hout - Hin;
         //  decanter-split: the heat that warms a return from the decanter T to its `returnT`
@@ -724,7 +742,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                           << decSpec.returnTSplit << " K); a duty of its own, `Q_refluxHeater_kW`.\n";
         }
         if (decant && decRes.split)
-            columnDecanter::announceRefluxBoundary(dict->name(), thermo, decSpec, P / 1.0e5, T[0], decRes.xReflux, verbosity);
+            columnDecanter::announceRefluxBoundary(dict->name(), thermo, decSpec, Ptop / 1.0e5, T[0], decRes.xReflux, verbosity);
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
         //  THE TOP'S INTERNAL STREAMS (C589): the numbers this site holds,
@@ -732,7 +750,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         {
             ColumnTopStates ts;
             ts.variant = partialCond ? "partial" : (decant ? "decanter" : "total");
-            ts.P = P;  ts.D = D;  ts.R = R;  ts.xD = xD;
+            ts.P = Ptop;  ts.D = D;  ts.R = R;  ts.xD = xD;
             ts.Vtop = top.Vtop;  ts.T1 = T[0];  ts.Tcond = dStream.T;
             if (partialCond)
             {
@@ -795,19 +813,20 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             {
                 const std::size_t r = N - 1;
                 const sVector yN = normalisedY(yPub[r]);
-                const scalar hVN = V[r]  * hs.hV(yN, T[r]);
-                const scalar hBN = Bf    * hs.hL(x[r], T[r]);
-                const scalar hLN = L[r-1] * hs.hL(x[r-1], T[r-1]);
+                //  C765: the reboiler's streams at P_N; the sump liquid L_{N-1} from the bottom tray at ITS P.
+                const scalar hVN = V[r]  * hs.hVat(yN, T[r], Pstage[r]);
+                const scalar hBN = Bf    * hs.hLat(x[r], T[r], Pstage[r]);
+                const scalar hLN = L[r-1] * hs.hLat(x[r-1], T[r-1], Pstage[r-1]);
                 scalar hDr = 0.0;
-                if (Udraw[r] > 0.0) hDr += Udraw[r] * hs.hL(x[r], T[r]);
-                if (Wdraw[r] > 0.0) hDr += Wdraw[r] * hs.hV(yN, T[r]);
+                if (Udraw[r] > 0.0) hDr += Udraw[r] * hs.hLat(x[r], T[r], Pstage[r]);
+                if (Wdraw[r] > 0.0) hDr += Wdraw[r] * hs.hVat(yN, T[r], Pstage[r]);
                 scalar hFr = 0.0;
                 for (const auto& fr : feedRecords)
                 {
                     if (fr.j != r || fr.F <= 0.0) continue;
                     hFr += fr.state
-                        ? feedEnthalpy(*fr.state, fr.F, fr.T, fr.P > 0.0 ? fr.P : P, fr.z, thermo, hs)
-                        : fr.F * hs.hQuality(1.0 - fr.q, fr.z, fr.T);
+                        ? feedEnthalpy(*fr.state, fr.F, fr.T, fr.P > 0.0 ? fr.P : Pstage[r], fr.z, thermo, hs)
+                        : fr.F * hs.hQualityAt(1.0 - fr.q, fr.z, fr.T, Pstage[r]);
                 }
                 Q_own = hVN + hBN + hDr - hLN - hFr;
                 terms = std::abs(hVN) + std::abs(hBN) + std::abs(hDr)
@@ -830,7 +849,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                 if (!extra)
                 {
                     ColumnBottomStates bs;
-                    bs.P = P;  bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+                    bs.Psump = Pstage[N-2];  bs.Pboil = Pstage[N-1];  bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
                     bs.Vb = V[N-1];  bs.Tb = T[N-1];
                     bs.yb = normalisedY(yPub[N-1]);
                     bs.Q_env_kW = Q_own;
@@ -859,8 +878,9 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             {
                 const auto hLsp = [&](std::size_t j) {
                     return splitIn[j]
-                        ? (1.0 - splitCtx.beta[j]) * hs.hL(splitCtx.xI[j], T[j]) + splitCtx.beta[j] * hs.hL(splitCtx.xII[j], T[j])
-                        : hs.hL(x[j], T[j]);
+                        ? (1.0 - splitCtx.beta[j]) * hs.hLat(splitCtx.xI[j], T[j], Pstage[j])
+                          + splitCtx.beta[j] * hs.hLat(splitCtx.xII[j], T[j], Pstage[j])
+                        : hs.hLat(x[j], T[j], Pstage[j]);
                 };
                 scalar worst = 0.0, terms = 0.0;
                 for (std::size_t j = 1; j + 1 < N; ++j)
@@ -869,12 +889,12 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                     scalar hf = 0.0;
                     for (const auto& fr : feedRecords)
                         if (fr.j == j && fr.F > 0.0)
-                            hf += fr.state ? feedEnthalpy(*fr.state, fr.F, fr.T, fr.P > 0.0 ? fr.P : P, fr.z, thermo, hs)
-                                           : fr.F * hs.hQuality(1.0 - fr.q, fr.z, fr.T);
+                            hf += fr.state ? feedEnthalpy(*fr.state, fr.F, fr.T, fr.P > 0.0 ? fr.P : Pstage[j], fr.z, thermo, hs)
+                                           : fr.F * hs.hQualityAt(1.0 - fr.q, fr.z, fr.T, Pstage[j]);
                     const sVector yj = normalisedY(yPub[j]);
                     const sVector yp = normalisedY(yPub[j+1]);
-                    const scalar a = L[j-1] * hLsp(j-1), b = V[j+1] * hs.hV(yp, T[j+1]);
-                    const scalar d = (L[j] + Udraw[j]) * hLsp(j), e = (V[j] + Wdraw[j]) * hs.hV(yj, T[j]);
+                    const scalar a = L[j-1] * hLsp(j-1), b = V[j+1] * hs.hVat(yp, T[j+1], Pstage[j+1]);
+                    const scalar d = (L[j] + Udraw[j]) * hLsp(j), e = (V[j] + Wdraw[j]) * hs.hVat(yj, T[j], Pstage[j]);
                     worst = std::max(worst, std::abs(a + b + hf - d - e));
                     terms = std::max(terms, std::abs(a) + std::abs(b) + std::abs(hf) + std::abs(d) + std::abs(e));
                 }
@@ -1013,7 +1033,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             two.in = splitCtx.in;  two.xI = splitCtx.xI;  two.xII = splitCtx.xII;
             two.beta = splitCtx.beta;
         }
-        hydraulicsPass(operDict, dict->name(), thermo, P, T, x, yAll, Vs, Ls, NF, verbosity,
+        hydraulicsPass(operDict, dict->name(), thermo, Ptop, T, x, yAll, Vs, Ls, NF, verbosity,   // one P until S3
                        haveSplit ? &two : nullptr);
     }
 

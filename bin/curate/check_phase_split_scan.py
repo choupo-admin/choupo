@@ -26,10 +26,11 @@ runs it performs itself:
       golden (solidFraction, a_water; pH, V_over_F) to 1e-6 relative.  A scan
       that solved a different equilibrium from the unit would be a second
       flash under another name.
-  (b) THE FREEZING-POINT IDENTITY, recomputed here from the witness's OWN
-      water.dat (Hfus, triplePoint.T -- parsed, never typed): at every grid
-      point where ice is present `a_water` = exp(-dHfus (1 - T/Tt)/(R T)) to
-      1e-8, and where ice is absent `a_water` lies BELOW that value (lnSI =
+  (b) THE FREEZING-POINT IDENTITY, recomputed here from the ice law's
+      SOURCE (since lowT E1, 2026-12-16: Murphy & Koop 2005 eqs. (7) p. 1542
+      and (10) p. 1543, transcribed once in check_ice_freezing and held to the
+      paper's Table C1, p. 1561): at every grid point where ice is present
+      `a_water` = p_ice/p_liq to 1e-8, and where ice is absent `a_water` lies BELOW that value (lnSI =
       ln(a_w/aEq) <= 0: the declared crystal stays subsaturated).  Also the
       engine's own `aEq_water` column equals the recomputation.
   (c) THE APPEARANCE IS ANNOUNCED: the ice point found from the CSV (the
@@ -48,9 +49,10 @@ runs it performs itself:
       the run exits 0 because points were solved.
   (e) EVERY EXTRAPOLATION THE RECORDS ANNOUNCE reaches the block at the first
       point that raised it: the sub-273 K Antoine extrapolation (`validity`)
-      and the solid's missing dCp term (`thermo`) are in `firstRaised` on
-      exactly one point each, and that point is the first one below the
-      record's own lower bound.
+      is in `firstRaised` at the first point below the record's own lower
+      bound; the solid's missing-dCp caveat (`thermo`) is raised at NO point,
+      because the ice's law carries the term since lowT E1 (a crystal still
+      on the dHfus law and its caveat: check_ice_freezing (c')).
   (f) THE GRAMMAR REFUSES BY NAME: `state` carrying the swept axis; a
       variable that is not T or P; an empty composition; an unknown
       `phaseSet` word (refused by the flash unit's own reader).
@@ -101,6 +103,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bin" / "curate"))
 import case_records  # noqa: E402  (C413: a probe copy of a referencing case is materialised)
+from check_ice_freezing import mk_ratio  # noqa: E402  (the ice law, transcribed once)
 BIN = ROOT / "choupoProps"
 WITNESS = ROOT / "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol"
 FLASH = ROOT / "tutorials/steady/flash"
@@ -263,19 +266,25 @@ def main():
         diag = next(o for o in js["operationResults"]
                     if o["name"] == "freeze")["diagnostics"]
 
-        # ---- (b) the identity from the record's own numbers ------------
+        # ---- (b) the identity from the ice law's SOURCE -----------------
+        #  Since lowT E1 (2026-12-16) the crystal of water is Murphy & Koop
+        #  2005: a_w on the ice curve = p_ice/p_liq, eqs. (7) p. 1542 and (10)
+        #  p. 1543, transcribed once in check_ice_freezing.mk_ratio and held
+        #  there to the paper's Table C1 (p. 1561).  The record's dHfus law
+        #  (Hfus 6008 J/mol, Tt 273.16 K) omits the heat-capacity term and
+        #  is 0.0139 low in ln a_w at 253.15 K -- far outside 1e-8.
+        #  The triple point stays the record's (arm (d) splits at it).
         wat = (d / "constant/components/water.dat").read_text()
         Tt = float(re.search(r"triplePoint\s*\{[^}]*?\bT\s+([\d.]+)", wat, re.S).group(1))
-        Hfus = float(re.search(r"\bHfus\s+([\d.]+)", wat).group(1))
         n_ice = 0
         for row in rows:
             if row["solved"] != 1:
                 continue
             T = row["T"]
-            aEq = math.exp(-Hfus * (1.0 - T / Tt) / (R * T))
+            aEq = mk_ratio(T)
             if abs(row["aEq_water"] - aEq) > 1e-10:
                 fail(f"(b) T = {T}: the engine's aEq_water {row['aEq_water']:.12g}"
-                     f" is not exp(-dG_fus/RT) = {aEq:.12g} from water.dat")
+                     f" is not p_ice/p_liq = {aEq:.12g} (Murphy & Koop eqs. 7/10)")
             if row.get("ice", 0.0) > 0.0:
                 n_ice += 1
                 if abs(row["a_water"] - aEq) > 1e-8:
@@ -336,9 +345,15 @@ def main():
                 if abs(T - first_below) > 1e-9:
                     fail(f"(e) the Psat extrapolation of {rec.stem} was first raised at T = {T},"
                          f" not at the first point below its Trange ({first_below})")
-        if len(dcp) != 1:
-            fail(f"(e) the solid's missing-dCp announcement should be raised at"
-                 f" exactly one point, got {len(dcp)}")
+        #  The ice's law carries the heat-capacity term since lowT E1, so the
+        #  witness must raise the missing-dCp caveat at NO point: a false
+        #  caveat is as wrong as a missing one.  The caveat of a crystal still
+        #  on the dHfus law is held by check_ice_freezing (c'), on a
+        #  synthesised crystal (no catalogue record but water has an Hfus).
+        if dcp:
+            fail(f"(e) the ice announces a missing-dCp term at {len(dcp)} point(s)"
+                 " (first T = %s), but its law (Murphy & Koop eqs. 7/10) carries"
+                 " it" % dcp[0][0])
         if diag.get("n_announcements", 0) != len(raised):
             fail("(e) diag n_announcements disagrees with the block")
 
@@ -441,10 +456,11 @@ def main():
         return 1
     print("check_phase_split_scan: OK -- one flash home (flash21/16/19 goldens"
           " reproduced at their operating point), the freezing-point identity"
-          f" recomputed from water.dat at every point ({n_ice} ice points), the"
+          f" recomputed from Murphy & Koop eqs. 7/10 at every point ({n_ice} ice"
+          " points), the"
           " ice appearance announced between its grid values, a pure-water probe"
-          " refused by name below Tt and continued, the Psat/dCp announcements"
-          " at their first point, closure to 1e-9, 4 grammar refusals, source"
+          " refused by name below Tt and continued, the Psat announcement at its"
+          " first point and no false missing-dCp caveat, closure to 1e-9, 4 grammar refusals, source"
           " arm.  NOT checked: any measured freezing point; the reactive path"
           " along a sweep; `phaseSet auto` changing along a scan; `variable P`"
           " beyond the grammar.")

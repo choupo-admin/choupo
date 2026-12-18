@@ -260,6 +260,8 @@ PRE  | PAR    | bin/curate/check_convergence_residual.py           | traced: wri
 PRE  | PAR    | bin/curate/check_case_tiers.py                     | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_readme_numbers.py                 | reads README.md and expected only; writes nothing
 PRE  | PAR    | bin/curate/check_header_numbers.py                 | reads system/controlDict, system/flowsheetDict, dicts and expected only; writes nothing
+PRE  | PAR    | bin/curate/check_pressure_profile_hand.py | C765 S2: runs the engine on cases copied under /tmp; writes only unique /tmp names; no make, no pool
+PRE  | PAR    | bin/curate/check_yanagi_pressure_profile.py | C765 S2: runs the engine on cases copied under /tmp; writes only unique /tmp names; no make, no pool
 PRE  | PAR    | bin/curate/check_way_in.py                             | merged (DEV.md 4c C419) from start_here, first_path_agrees; lane = the strictest of the former lanes (PAR, PAR)
 PRE  | ISO      | bin/curate/check_gibbs_duhem.py                    | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes build/linux64Gcc/gdProbe
 PRE  | ISO    | bin/curate/check_gibbs_solid_phase.py              | ISO (private slot tree; measured: writes tutorials/steady/gibbs/gibbs02_steam_reforming/converged (+23 more))
@@ -284,6 +286,7 @@ PRE  | SERIAL | bin/curate/check_compile_clean.py                  | has its own
 PRE  | ISO    | bin/curate/check_kremser_stage_energy.py                 | temp-dir copies of the three cases; no write into the tree (C707 S2)
 PRE  | PAR    | bin/curate/check_henry_stationarity.py             | builds test/henry_stationarity_check.cpp into a private temp dir against build/ libchoupo; writes nothing in the tree (C707 S2)
 PRE  | PAR    | bin/curate/check_henry_mixture.py                  | builds test/henry_mixture_check.cpp + the kernel source into a private temp dir against build/ libchoupo; writes nothing in the tree (C729 S1)
+PRE  | PAR    | bin/curate/check_pitzer_set.py                     | builds test/pitzer_set_check.cpp against build/ libchoupo and runs it on the synthetic case tree test/fixtures/pitzerSet; writes nothing in the tree (low-T L1a)
 PRE  | PAR    | bin/curate/check_henry_mixed_package.py            | builds test/henry_mixed_package_check.cpp into a private temp dir against build/ libchoupo; reads test/fixtures/henry_mixed; writes nothing in the tree (C729 S2)
 PRE  | ISO    | bin/curate/check_kremser_inventory.py              | ISO (private slot tree; measured: writes tutorials/steady/absorption/absorber01_NH3_water/converged (+35 more))
 PRE  | PAR    | bin/regen-llm-docs --check                         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool

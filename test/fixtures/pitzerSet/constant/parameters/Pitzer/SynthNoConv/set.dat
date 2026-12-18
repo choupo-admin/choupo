@@ -1,0 +1,7 @@
+// SYNTHETIC set whose member lacks `convention` (R-P2).
+recordType pitzerSet;
+name SynthNoConv;
+model pitzerHMW;
+convention synthA;
+closed yes;
+aPhi { value 0.391475; }

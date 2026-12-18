@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "Raschig Super-Ring #0.3 and #0.5 manufacturer pressure-drop curves (Product Bulletin 250, p. 7): air-water properties at 20 C for the Billet-Schultes hydraulics comparison";
+description   "Raschig Super-Ring #0.3 and #0.5 manufacturer pressure-drop curves (Product Bulletin 250, p. 7): air-water properties at 20 C for the Billet-Schultes hydraulics comparison; evaluated by the props op packingCorrelation";
 verbosity     2;
