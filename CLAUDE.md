@@ -58,9 +58,9 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
   integration and full sweep of both sessions run on the laptop; the cloud
   session builds, commits and writes `READY <sha>` in `SESSIONS.md`; Main
   integrates, pushes and writes LANDED.
-* Validation sized by reach runs without asking Vítor; the full sweep is
-  announced to him in one line before it starts (Vítor, 2026-12-10; replaces
-  the 05-12 rule "gates only with Vítor's yes").
+* Validation sized by reach runs without asking Vítor; a full sweep runs
+  only with Vítor's explicit yes (`--full-sweep-approved`), proposed with its
+  reason and measured duration (Vítor, 2026-12-17).
 * **Precision (Aristotle).**  A number is judged against its own uncertainty;
   a difference far inside it is not a defect and not a re-record.
   Bit-equality is for identities and closures.

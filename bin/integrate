@@ -56,6 +56,10 @@ OPTIONS
                       mid-merge tree and a foreign commit are still refused.
     --no-full         when the diff reaches the full sweep, do NOT run it:
                       scope + gates + tiers, then exit 3 (BLOCKED).
+    --full-sweep-approved
+                      Vítor's explicit yes to a full sweep.  Without it a
+                      plan that reaches the sweep stops after the preflight
+                      (exit 5).
     --preflight       merge + regeneration + guides + build + THE PREFLIGHT
                       (step 6a) and nothing else: no scope, no --fast, no
                       sweep, no manifest.  A lote's general runs it as the
@@ -64,11 +68,15 @@ OPTIONS
                       reads as validated (recorded `unvalidated` on a pass).
                       With its own --worktree it takes a lock of that
                       worktree only, so it may run beside an integration.
-    --amend           validate a small FIX after a full sweep on its DELTA
+    --amend           validate a small FIX after a full sweep (or a reach
+                      plan completed with a tally) on its DELTA
                       (Vítor, 2026-12-17: lote 38 ran three sweeps of 1 h 40
                       in one day, each red only on counts and pins).  Needs
                       the recorded validation of a previous integration of
-                      the SAME branch whose sweep ran, merged onto the SAME
+                      the SAME branch that COMPLETED its plan with a tally --
+                      the full sweep, or, when the diff reached no sweep, its
+                      preflight + scope + gates; a base that STOPPED is
+                      refused -- merged onto the SAME
                       base (origin/main) -- its verdict is read from
                       <git-common-dir>/integrate-verdicts/<tree>.txt, or from
                       --base-log FILE (a bin/integrate log of that run) for a
@@ -165,6 +173,15 @@ a human, leaving the worktree where it stopped:
               Its gate observations are not collected, so step 7 re-runs the
               wanted gates with --only, and the verdict says so.  `--no-full`
               restores the old behaviour: scope + gates, then exit 3.
+              A FULL SWEEP NEEDS VÍTOR'S EXPLICIT YES (2026-12-17), whatever
+              the reason (reach, "the targeted gates are longer than the
+              sweep", unattributable files): integrate runs the preflight,
+              then STOPS with exit 5, printing the reasons and the measured
+              duration of the last full-sweep integrations (the median of
+              the last five in the verdict store, its source named; --plan
+              prints the same).  The sweep launches only when the command is
+              re-run with `--full-sweep-approved`.  A cheaper road is printed
+              as a RECOMMENDATION, never taken.
  7. GATE MANIFEST.  Every gate the branch changed, or whose claim moved in
     the validation run, is written to the manifest: from the claim run_gates already observed
     (`gate_manifest.py --record`, no second run), else re-observed with
@@ -184,7 +201,8 @@ WHAT IT NEVER DOES: push anything, re-record a golden, hand-merge a file,
 launch a full regression, or touch a worktree holding work it did not make.
 
 Exit: 0 ready, 1 a failure or a refusal, 3 blocked on a decision that is
-Vítor's (a full sweep reached AND --no-full).  Logs: <the worktree's git dir>/integrate/.
+Vítor's (a full sweep reached AND --no-full), 5 a full sweep reached and not
+approved (preflight done, sweep not launched; --full-sweep-approved).  Logs: <the worktree's git dir>/integrate/.
 Record: docs/design/integrating-a-branch-is-mechanical.md.
 """
 
@@ -210,10 +228,14 @@ TRAILER = "Integrated-by: bin/integrate"
 #  sweep needs a written reason and Vítor's authorisation (CLAUDE.md 0.4).
 MAX_CASES = 150
 GATE_TIMEOUT = 3600
-#  The full sweep's measured wall clock (2026-12-05, 10 cores: 51.8 min).  A
-#  targeted plan whose gates are ESTIMATED to take longer than this runs the
-#  sweep instead: it contains them, and it is the shorter road (C607).
-FULL_SWEEP_SECONDS = 3100
+#  FALLBACK ONLY, used when no recorded full-sweep run exists in the verdict
+#  store: the wall clock of the lote-40 integration of 2026-12-18 (preflight
+#  45 min + --fast + sweep, 10 cores, 8298 s).  The old constant, 3100 s
+#  (2026-12-05), was 52 min against 85-140 min real (2026-12-18); the
+#  estimate is now read from the recorded runs (full_sweep_estimate).
+FULL_SWEEP_SECONDS = 8300
+FULL_SWEEP_HISTORY = 5       # the last N recorded full-sweep integrations
+EXIT_NEEDS_APPROVAL = 5      # a full sweep is reached; Vítor's yes is missing
 #  Paths the build keeps across a reused worktree's reset (all gitignored).
 KEEP = ["/build/", "/gui/node_modules/", "/choupoSolve", "/choupoBatch",
         "/choupoCtrl", "/choupoProps", "/choupoSemiContinuous"]
@@ -1297,6 +1319,54 @@ def targeted_seconds(wt, plan):
     return alone + pooled / 4.0
 
 
+def full_sweep_estimate(repo):
+    """-> (seconds, source text): the wall clock of a validation that runs the
+    full sweep (preflight + --fast + sweep), as the MEDIAN of the last
+    FULL_SWEEP_HISTORY recorded integrations whose verdict carries a
+    `runTests (full sweep)` tally; the verdict header's `[<s>s]` is its wall
+    time.  Source: <git-common-dir>/integrate-verdicts/*.txt (the store
+    print_verdict writes).  No such run -> the fallback constant, named so."""
+    walls = []
+    try:
+        files = sorted(verdict_store(repo).glob("*.txt"),
+                       key=lambda p: p.stat().st_mtime)
+    except (OSError, Stop):
+        files = []
+    for f in files:
+        try:
+            t = f.read_text(errors="replace")
+        except OSError:
+            continue
+        m = re.search(r"INTEGRATION VERDICT .*\[([0-9.]+)s\]", t)
+        if m and re.search(r"runTests \(full sweep\)\s+PASS \d+ / FAIL \d+", t):
+            walls.append((f.stat().st_mtime, float(m.group(1))))
+    walls = [w for _, w in walls[-FULL_SWEEP_HISTORY:]]
+    if not walls:
+        return (float(FULL_SWEEP_SECONDS),
+                f"no recorded full-sweep run in the verdict store; fallback "
+                f"constant {FULL_SWEEP_SECONDS} s (the lote-40 run of "
+                "2026-12-18)")
+    walls.sort()
+    med = walls[len(walls) // 2]
+    return (med, f"median of the last {len(walls)} recorded full-sweep "
+            f"integration(s) in the verdict store ("
+            + ", ".join(f"{w / 60:.0f} min" for w in walls)
+            + "; wall = preflight + --fast + sweep)")
+
+
+def sweep_stop_text(plan, repo):
+    est, src = full_sweep_estimate(repo)
+    lines = ["A FULL SWEEP IS REACHED and runs only with Vítor's explicit yes "
+             "(CLAUDE.md 2, Vítor 2026-12-17); it is NOT launched.  Reasons:"]
+    lines += ["    " + w for w in plan["full"]]
+    lines.append(f"  Last measured duration of a full-sweep integration: "
+                 f"{est / 60:.0f} min ({src}).")
+    lines.append("  To approve: re-run the same command with "
+                 "--full-sweep-approved.  --no-full runs the targeted scope "
+                 "and gates instead (exit 3).")
+    return "\n".join(lines)
+
+
 def run_full(wt, logdir, results):
     """The full sweep, `bin/runTests` in its default mode (reuse on).
 
@@ -1310,8 +1380,10 @@ def run_full(wt, logdir, results):
         say(f"[{stamp()}] --fast did not pass: the full sweep is not launched")
         return
     say(f"[{stamp()}] bin/runTests (full sweep)")
+    t0 = time.monotonic()
     rc, out = run([str(wt / "bin" / "runTests")], wt, env=tree_env(wt),
                   timeout=GATE_TIMEOUT * 4, log=logdir / "runTests-full.log")
+    took = time.monotonic() - t0
     tally = re.findall(r"^PASS (\d+) / FAIL (\d+)", out, re.M)
     if not tally:
         results.append(("runTests (full sweep)", None, "COULD NOT RUN -- no "
@@ -1321,7 +1393,8 @@ def run_full(wt, logdir, results):
     fails = [ln.strip() for ln in out.splitlines()
              if ln.startswith(("FAIL ", "REFUSED "))]
     results.append(("runTests (full sweep)", f == 0 and rc == 0,
-                    f"PASS {p} / FAIL {f}" + ("" if f == 0 else "\n" + "\n".join(
+                    f"PASS {p} / FAIL {f}  ({took:.0f}s)"
+                    + ("" if f == 0 else "\n" + "\n".join(
                         "    " + x for x in fails[:20]))))
 
 
@@ -1544,7 +1617,8 @@ def changed_paths(wt):
 def parse(argv):
     opts = dict(branch=None, base="origin/main", worktree=None, jobs=2,
                 validate=True, plan=False, discard=False, full=True,
-                preflight=False, amend=False, base_log=None)
+                preflight=False, amend=False, base_log=None,
+                full_ok=False)
     it = iter(argv)
     for a in it:
         if a in ("-h", "--help"):
@@ -1570,6 +1644,8 @@ def parse(argv):
             opts["discard"] = True
         elif a == "--no-full":
             opts["full"] = False
+        elif a == "--full-sweep-approved":
+            opts["full_ok"] = True
         elif a.startswith("-"):
             print(f"bin/integrate: unknown option {a!r} -- nothing was done "
                   "(see --help)")
@@ -1587,6 +1663,11 @@ def parse(argv):
                           not opts["validate"] or not opts["full"]):
         print("bin/integrate: --amend validates a delta; it takes none of "
               "--plan, --preflight, --no-validate, --no-full")
+        sys.exit(2)
+    if opts["full_ok"] and (opts["plan"] or opts["preflight"] or
+                            opts["amend"] or not opts["full"]):
+        print("bin/integrate: --full-sweep-approved goes with a validation "
+              "run; it takes none of --plan, --preflight, --amend, --no-full")
         sys.exit(2)
     if opts["base_log"] and not opts["amend"]:
         print("bin/integrate: --base-log goes with --amend")
@@ -1642,6 +1723,12 @@ def main(argv):
         say(f"  (maps read from {TOOL_ROOT}; the merged tree may differ)")
         plan = reach(TOOL_ROOT, mb, files, head=br_sha)
         print_plan(plan)
+        if plan["full"]:
+            est, src = full_sweep_estimate(repo)
+            say(f"  full-sweep estimate: {est / 60:.0f} min -- {src}")
+            say("  A full sweep runs only with Vítor's explicit yes: "
+                "integrate stops after the preflight unless "
+                "--full-sweep-approved is given.")
         #  THE BUILD, as a validation run would decide it (no conflict known
         #  before the merge; the tool's tree stands in for the merged one).
         try:
@@ -1786,12 +1873,14 @@ def main(argv):
             print_plan(plan)
             observed = {}
             est = targeted_seconds(wt, plan)
-            if not plan["full"] and est > FULL_SWEEP_SECONDS:
+            sweep_est, sweep_src = full_sweep_estimate(repo)
+            if not plan["full"] and est > sweep_est:
                 plan["full"].append(
-                    f"the targeted gates are estimated at {est / 60:.0f} min "
-                    f"(their last recorded seconds; pooled ones 4-wide), "
-                    f"longer than the full sweep's {FULL_SWEEP_SECONDS / 60:.0f} "
-                    "min: the sweep contains them and is the shorter road")
+                    f"RECOMMENDATION (shorter road): the targeted gates are "
+                    f"estimated at {est / 60:.0f} min (their last recorded "
+                    f"seconds, gateManifest.json; pooled ones 4-wide), longer "
+                    f"than a full-sweep integration's {sweep_est / 60:.0f} min "
+                    f"({sweep_src}): the sweep contains them")
                 say(f"[{stamp()}] {plan['full'][-1]}")
             if not build_why:  # after the sweep escalation above
                 #  The final plan sees what the regenerations and the guides
@@ -1809,6 +1898,13 @@ def main(argv):
                     verdict["preflight"] = red
                     raise Stop("PREFLIGHT RED -- no case walk was launched "
                                "(no --fast, no sweep): " + ", ".join(red))
+            if sweep and not o["full_ok"]:
+                #  Vítor 2026-12-17: a full sweep needs his explicit yes, for
+                #  ANY reason (reach, the shorter road, unattributable
+                #  files).  The preflight has run; the sweep does not.
+                raise Stop(sweep_stop_text(plan, repo) + "\n  The preflight "
+                           "above is green; nothing else was run.",
+                           code=EXIT_NEEDS_APPROVAL)
             if sweep:
                 #  C607: a shared path reaches the full sweep.  It CONTAINS
                 #  scope, gates, --fast and the gui tests, so it runs INSTEAD
@@ -1963,6 +2059,29 @@ def verdict_text_for(repo, tree, base_log):
                f"tree {tree[:10]}")
 
 
+def base_run_kind(text, checks, when):
+    """'full sweep' or 'reach plan' for a base verdict that completed its
+    plan with a tally; Stop otherwise."""
+    #  A base is a run that COMPLETED its plan with a tally, whether the plan
+    #  was the full sweep or only what the diff reached (preflight + scope +
+    #  gates; Vítor 2026-12-18: lote 40's reach run was refused for "no full
+    #  sweep").  The delta's checks are then the base's failed checks plus
+    #  the delta's own reach.  A run that STOPPED (a refusal, a red preflight,
+    #  the sweep awaiting approval) completed nothing.
+    sweep = [c for c in checks if c[0] == "runTests (full sweep)"]
+    tally = re.search(r"^\s+(?:PASS|FAIL)\s+\S.*?\s+PASS \d+ / FAIL \d+", text,
+                      re.M)
+    if re.search(r"^STOPPED:", text, re.M):
+        raise Stop(f"--amend: the base run ({when}) STOPPED before it "
+                   "completed its plan; run a full integrate.")
+    if not checks or not (tally or any(c[0].startswith("check_")
+                                       for c in checks)):
+        raise Stop(f"--amend: the base run ({when}) recorded no check with a "
+                   "tally (neither a sweep nor a reach plan's scope or gates); "
+                   "run a full integrate.")
+    return "full sweep" if sweep else "reach plan"
+
+
 def amend_base(repo, wt, label, br_sha, base_sha, base_log):
     """The base of an --amend: the LAST recorded validation of a full
     integration of `label` (`bin/integrate <label>`), its integration commit
@@ -2020,11 +2139,7 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
                    + f".  Run a full integrate: `bin/integrate {label}`")
     text, src = verdict_text_for(repo, tree, base_log)
     checks = parse_verdict_checks(text)
-    sweep = [c for c in checks if c[0] == "runTests (full sweep)"]
-    if not sweep or not re.search(r"runTests \(full sweep\)\s+PASS \d+ / "
-                                  r"FAIL \d+", text):
-        raise Stop(f"--amend: the base run ({when}) ran no full sweep to a "
-                   "tally; an --amend stands on a sweep.  Run a full integrate.")
+    base_kind = base_run_kind(text, checks, when)
     rerun = []
     for name, ok, inner in checks:
         if ok:
@@ -2041,7 +2156,7 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
         else:
             rerun.append(name)
     say(f"[{stamp()}] --amend base: {when}, tree {tree[:10]} (commit "
-        f"{commit_sha[:10]}, recorded {rverdict}), verdict from {src}; "
+        f"{commit_sha[:10]}, recorded {rverdict}, a {base_kind}), verdict from {src}; "
         f"its failed checks: {', '.join(rerun) or 'none'}")
     return dict(tree=tree, commit=commit_sha, when=when, rerun=rerun)
 
@@ -2212,6 +2327,7 @@ def record_validation(o, label, wt, v, code):
         failed = [n for n, ok, _ in v["results"] if ok is not True]
         verdict = ("unvalidated" if not o["validate"] or
                    (o.get("preflight") and code == 0) else
+                   "unvalidated" if code == EXIT_NEEDS_APPROVAL else
                    "ok" if code == 0 else "blocked" if code == 3 else "fail")
         n = len(v["results"])
         what = f"bin/integrate {label}"
