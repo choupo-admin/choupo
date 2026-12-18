@@ -2210,6 +2210,11 @@
       "exit": 0,
       "claim": "check_yanagi_pressure_profile: OK -- the trayed total-reflux march on the measured tray drops of Yanagi & Sakata 1982 Table III, derived top; engine reboiler T = closed-form bubble at P_N on 8 arms (<= 1e-6 K); run 625: reboiler 62.25 C (profile) / 55.28 C (one P) vs 64.3 C, span 0.52 K; run 628: reboiler 59.08 C (profile) / 55.74 C (one P) vs 60.2 C, span 0.34 K (ceilings 2.5 K and 1.0 K); NOT checked: the hydraulics, the tray compositions",
       "seconds": 0.2
+    },
+    "check_phase_transitions": {
+      "exit": 0,
+      "claim": "check_phase_transitions: OK -- arm (c): 2246 records read, 764 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3883 (record, phase, T) points, 827 refused by name, 909 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1178 V-L points on 402 volatiles: 8 within 1.0 J/mol, 1170 KNOWN_OPEN pinned; 0 S-L triple points read; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1081 phase heat capacities positive over their scanned range.  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
+      "seconds": 3.7
     }
   }
 }
