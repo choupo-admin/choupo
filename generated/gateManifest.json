@@ -2200,6 +2200,11 @@
       "exit": 0,
       "claim": "check_freeze_path: OK -- 40 points, 36 with ice; water balance <= 1e-10 and a_w = a_w,ice to 1e-9 on every ice row, no ice row above ice's a_w; the ice appears at 271.4597807 K, fpd01's freezing point at 0.5 mol/kg is 271.4597810 K (3.0e-07 K apart); liquid at -20.00 C: 4.9166 mol/kg Na, Hall 1988 eq. 2 depression differs by at most 0.062 K over the ice rows (printed, not pinned); both sabotages (1e-3 kg of ice withdrawn wrongly; ice planted on an ice-free row) fail; freeze02: 36 points, water balance and hydrate water hold, path ends at the invariant point T_e = 262.99165 K (last row -10.00 C).",
       "seconds": 1.2
+    },
+    "check_phase_transitions": {
+      "exit": 0,
+      "claim": "check_phase_transitions: OK -- arm (c): 2245 records read, 763 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3883 (record, phase, T) points, 827 refused by name, 907 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name.  NOT checked here: the transitions' G (arm a), second routes (b), crystal Cp > 0 (e): slice S3",
+      "seconds": 6.5
     }
   }
 }

@@ -7439,6 +7439,22 @@ PYEOF
     fi
     rm -f /tmp/icefreeze.$$
 
+    # Named phases, one Gibbs surface (2026-12-18, design slice S1b): arm (c)
+    # reads every record's anchors for legality (five rules, each proved on a
+    # synthesised negative inside the gate); arm (d) asks the pure-phase door
+    # for h, s, g of every catalogue record and phase and holds the
+    # Gibbs-Helmholtz identities by central difference.  Sabotage-verified:
+    # a record with two anchors and no `preferred`; the door's s() scaled.
+    if gate_exec "$ROOT/bin/curate/check_phase_transitions.py" > /tmp/phtrans.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "phase-transitions-gate" "$(gate_claim check_phase_transitions /tmp/phtrans.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_phase_transitions.py)\n" "phase-transitions-gate"
+        cat /tmp/phtrans.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/phtrans.$$
+
     # Phase-split scan gate (2026-10-20, DEV.md 4c C118 stage 1): the
     # `phaseSplitScan` props op solves ONE isothermal flash per grid point
     # through the flash unit's own solver.  Single-point scans on copies of
