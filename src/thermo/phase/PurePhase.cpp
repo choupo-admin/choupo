@@ -34,6 +34,9 @@ Class
 #include "thermo/ThermoPackage.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 
+#include "core/Advisory.H"
+
+#include <iostream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -49,26 +52,43 @@ const char* rungOf(const std::string& phase)
     return "";
 }
 
+//  S1c: a solid priced by the legacy crossing says so, once per component
+//  (per process on the console, per pass in the advisory log).  The entry is
+//  raised where a crossing quantity is asked, never at construction.
+void announceLegacySolid(const Component& c)
+{
+    const std::string msg = "solid '" + c.name() + "' is priced by the legacy 298 K"
+        " phase-change crossing (the record names no solid phase with its own"
+        " thermochemistry); its enthalpy, entropy and Gibbs energy are not anchored"
+        " to a measured solid datum";
+    if (AdvisoryLog::instance().addAnnouncedOnce("legacySolid:" + c.name(),
+            "approximation", "warning", "component '" + c.name() + "'", msg))
+        std::cerr << "[approximation] component '" << c.name() << "': " << msg << "\n";
+}
+
 //  Both S1a laws forward to Component, unchanged.
 class ForwardingLaw : public PurePhaseLaw
 {
 public:
-    explicit ForwardingLaw(const char* a) : anchor_(a) {}
+    ForwardingLaw(const char* a, bool legacy) : anchor_(a), legacy_(legacy) {}
     scalar h(const Component& c, const std::string& p, scalar T, scalar) const override
-    { return c.h_formation(T, p); }
+    { note(c, p); return c.h_formation(T, p); }
     scalar s(const Component& c, const std::string& p, scalar T, scalar) const override
-    { return c.s_formation(T, p); }
+    { note(c, p); return c.s_formation(T, p); }
     scalar g(const Component& c, const std::string& p, scalar T, scalar) const override
-    { return c.g_formation(T, p); }
+    { note(c, p); return c.g_formation(T, p); }
     const char* anchor() const override { return anchor_; }
 private:
+    void note(const Component& c, const std::string& p) const
+    { if (legacy_ && p == "solid") announceLegacySolid(c); }
     const char* anchor_;
+    bool legacy_;
 };
 
 const ForwardingLaw& datumLaw()
-{ static const ForwardingLaw l("datum"); return l; }
+{ static const ForwardingLaw l("datum", false); return l; }
 const ForwardingLaw& legacyCrossingLaw()
-{ static const ForwardingLaw l("legacyCrossing"); return l; }
+{ static const ForwardingLaw l("legacyCrossing", true); return l; }
 
 } // namespace
 
