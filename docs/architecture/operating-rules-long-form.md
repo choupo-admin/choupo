@@ -1303,6 +1303,45 @@ pushes.  The second sentence of the rule -- a lote is FROZEN after a green
 preflight -- is what keeps the delta small: work added to a lote under
 validation turns every fix into new reach.
 
+Since 2026-12-18 the base may also be a run that completed a REACH plan, not
+a sweep: its preflight, scope and gates ran to a tally and its failed rows
+are listed (lote 40's reach run was refused with "ran no full sweep to a
+tally", and a sweep of 138 min was the only way forward).  The delta's checks
+are then the base's failed checks plus the delta's own reach.  A base that
+STOPPED (a refusal, a red preflight, the sweep awaiting approval) completed
+nothing and is still refused, and every refusal on `src/` and on a case's
+inputs stands.
+
+## A full sweep runs only with Vítor's explicit yes (2026-12-17; tool 2026-12-18)
+
+The defect: on 2026-12-18 `bin/integrate` CHOSE a full sweep by itself ("the
+targeted gates are estimated at 54 min ... longer than the full sweep's 52
+min: the sweep contains them and is the shorter road"), 138 minutes of the
+laptop that nobody had agreed to, on an estimate that was 52 min against 85-140
+min real.  Vítor's rule of 2026-12-17 had replaced the announcement of the
+sweep by his explicit yes.
+
+The rule: whenever the plan would run the sweep, for ANY reason -- a shared
+path, the cheaper-road estimate, files no case attributes -- `bin/integrate`
+runs the preflight and STOPS with exit 5, printing the reasons and the
+measured duration of the last full-sweep integrations; the sweep launches
+only with `--full-sweep-approved`.  The cheaper-road comparison stays, as a
+printed RECOMMENDATION.  `--no-full` still runs the targeted scope and gates
+(exit 3).  A stop is recorded `unvalidated`, never `blocked` (the push hook
+reads `blocked` as passing).  `--plan` prints the same estimate.
+
+The estimate is the median wall of the last five verdicts in
+`<git-common-dir>/integrate-verdicts/` that carry a `runTests (full sweep)`
+tally (the verdict header's `[<s>s]`: preflight + --fast + sweep), the source
+named in the line; with none recorded, a fallback constant (8300 s, the
+lote-40 run).  The sweep's own seconds are now written on its result row.
+
+A related hole, same day: a lote that ADDED case directories planned "cases
+(0)" when `--plan` was read from a checkout older than the lote, because a
+case was a directory that exists on disk.  `reach` now takes the case of a
+changed file from the diff's head commit as well, so every case directory the
+diff adds or changes (any file under it) is in the case set.
+
 The hole found with it: `generated_artefacts --check` printed OK on a branch
 whose `generated/releaseInventory.json` said 659 components against 660 in
 the tree.  It judged only the registry's shape, while its name and its PASS
