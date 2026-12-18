@@ -290,9 +290,9 @@ describe("the witness: benzoic acid in acetone (Long et al. 2010)", () => {
 describe("the engine's ice (the witness the chapter runs live)", () => {
   it("the ice data of the chapter are the catalogue record's", () => {
     const rec = readFileSync(`${REPO}/${WATER_FUSION.record}`, "utf-8");
-    expect(/Hfus\s+6008\.0;/.test(rec)).toBe(true);
+    expect(/check\s*\{[^}]*quantity\s+Hfus;\s*value\s+6008\s+J\/mol;/.test(rec)).toBe(true);
     expect(/triplePoint\s*\{\s*T\s+273\.16;/.test(rec)).toBe(true);
-    expect(WATER_FUSION.dHfus).toBe(6008);
+    expect(WATER_FUSION.dHfus).toBe(6008);  // read from that record's anchor, not typed
     expect(WATER_FUSION.Tfus).toBe(273.16);
   });
 
