@@ -783,6 +783,10 @@ AQUEOUS_SOLVENT_NAME_LITERALS = {
     "src/propertyOps/FreezePath.cpp": (1,
         "props-bench op whose SUBJECT is the ice of water: like FreezingPoint"
         " it loads water.dat as the crystal's own record (the same SolidPhase)"),
+    "src/thermo/solidEquilibrium/FreezeEquilibrium.cpp": (1,
+        "the ice law of the freeze path, moved out of FreezePath.cpp unchanged"
+        " (freeze S0): IceLawProvider takes the CALLER's component list and"
+        " finds the one named water in it, the crystal's own record"),
     "src/propertyOps/Speciate.cpp": (2,
         "props-bench speciation stack is water-only by construction (water"
         " Debye-Hueckel surface): one literal REFUSES a declared non-water"
@@ -1079,6 +1083,8 @@ OWN_CASE_COPY = {
     "check_batch_plan.py": "the copy goes to a nested bin/runTests --record; through case_records.copytree arms (g) and (l) failed (nothing recorded), observed 2026-11-17",
     "check_set_records.py": "not a case copy: the copy is an eNRTL parameter-set directory under data/standards, one record edited for the built-in negative",
     "check_carried_kinds.py": "not a catalogue case copy: the source is the fixture bin/curate/carried_kinds/mixsplit, a pinned case with no local record to declare",
+    "check_pressure_profile_hand.py": "the copy's flowsheetDict is edited (trayDrop zeroed for the sabotage arm) after the copy, then run in a scratch directory; not a shipped case run as it is",
+    "check_yanagi_pressure_profile.py": "the copy's flowsheetDict is rewritten per arm (top pressure set, pressureProfile block removed) before the run; not a shipped case run as it is",
     "check_pitzer_set.py": "not a catalogue case copy: the source is the fixture test/fixtures/pitzerSetSolids (a pinned set with its solids), copied to a scratch directory",
 }
 

@@ -796,6 +796,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Minimum reflux, stage count and feed stage of a DECLARED ...
 - The feed stage of a column of fixed height (the ...)
 - Designing a PLANT of columns with a recycle, from the ...
+- Heat pump on a column (MVR loop and its exergy ...)
 
 <!--INDEX:END-->
 

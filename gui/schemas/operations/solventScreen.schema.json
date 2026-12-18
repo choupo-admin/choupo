@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/solventScreen.schema.json",
+  "title": "Which solvent for any solute: the catalogue ranked by Hansen RED",
+  "x-choupo": {
+    "discipline": "Separation",
+    "activity": "evaluate",
+    "data": [
+      {
+        "key": "target",
+        "kind": "record",
+        "label": "target record",
+        "file": "constant/components/{}.dat"
+      }
+    ]
+  },
+  "description": "For ONE solute, ranks every candidate solvent of the catalogue by the Hansen relative energy difference RED = Ra/R0, Ra^2 = 4(dD - dD,t)^2 + (dP - dP,t)^2 + (dH - dH,t)^2, and scans every pair (`blends 2`) and every triple (`blends 3`) of the pool over a volume-fraction grid for the blends nearest the solute, the blend's triple being the volume-fraction average of its solvents' (stated on every run as an approximation: no excess volume, each solvent keeps its own split). The default pool is every catalogue record carrying a MEASURED `hansen {}` block; `estimated yes` adds the group-contribution estimates of data/groupEstimative/hansenEstimates.csv, each flagged `estimated` in the run, the CSV and the result block; `solvents ( ... )` replaces the pool by a list. The radius R0 is declared in the op or read from the target record's `hansen.R0`; with neither the op refuses (a cut-off nobody measured is not invented). Whether a blend is ONE liquid is answered by Michelsen's tangent-plane test where every solvent of the blend is a component of the case's package under a non-ideal liquid model (a twoPhase blend is refused and skipped); elsewhere the word is `notChecked` and the run names the debt. Parameters are held at each record's Tref (no correction exists); T decides the phase check alone. Ra is an affinity, never a saturation concentration. Output: one CSV (kind pure|blend2|blend3, rank, solvents, volume fractions, source measured|estimated, dD/dP/dH, Ra, RED, one_liquid), diagnostics (pool counts, R0, best RED per kind, RED of the top solvents) and the top-level result block `solventScreens`. Refuses by name: no target, a target with no hansen block and no estimate row, no R0, an unknown blend count, a step that does not divide 1, a listed solvent with no triple, an empty pool.",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "string",
+      "title": "Target record",
+      "description": "The solute: a record (case-local or catalogue) carrying `hansen { dD; dP; dH; Tref; [R0]; }`, or a catalogue substance of the estimates table."
+    },
+    "R0": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Interaction radius",
+      "description": "Pa^0.5 (7159.2 = 7.159 MPa^0.5). Defaults to the target record's hansen.R0; one of the two is required.",
+      "unit": "Pa^0.5"
+    },
+    "estimated": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "title": "Add estimated solvents",
+      "description": "yes adds the group-contribution (Stefanis-Panayiotou first-order) estimates, each flagged. Default no."
+    },
+    "solvents": {
+      "type": "array",
+      "title": "Candidate pool",
+      "description": "Replaces the default pool (every record with a measured triple) by a declared list.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "blends": {
+      "type": "integer",
+      "enum": [
+        0,
+        2,
+        3
+      ],
+      "title": "Blend size",
+      "description": "2 scans pairs; 3 scans pairs and triples. Default 0 (pure ranking only)."
+    },
+    "step": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Volume-fraction grid step",
+      "description": "Must divide 1 (0.1 default, 0.02 to 0.333).",
+      "unit": "-"
+    },
+    "top": {
+      "type": "integer",
+      "minimum": 1,
+      "title": "Rows printed per table",
+      "description": "Default 10; the CSV keeps the whole pure ranking and the best 50 blends of each size."
+    },
+    "T": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Temperature",
+      "description": "Required. Stated beside every Tref; decides the phase check only.",
+      "unit": "K"
+    },
+    "P": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Pressure of the phase check",
+      "description": "Defaults to 1 atm.",
+      "unit": "Pa"
+    },
+    "output": {
+      "type": "object",
+      "title": "CSV output",
+      "description": "Required.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "title": "File name"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "target",
+    "T",
+    "output"
+  ],
+  "additionalProperties": false
+}

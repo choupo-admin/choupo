@@ -613,6 +613,9 @@ SAT_READ_ALLOWED = {
     "src/propertyOps/Speciate.cpp",
     "src/propertyOps/FreezingPoint.cpp",
     "src/propertyOps/FreezePath.cpp",   # the same ice phase, on a bare record
+    #  the freeze equilibrium moved out of FreezePath.cpp unchanged (freeze S0):
+    #  IceLawProvider reads the ice-law water's own record, holding no package.
+    "src/thermo/solidEquilibrium/FreezeEquilibrium.cpp",
     #  the heater's and the phase changer's dome bisection for a dominant
     #  component that is NOT effectively pure; a flagged component there
     #  takes `pureFluid(dom).T_sat` when pure, and a mixed flagged phase is

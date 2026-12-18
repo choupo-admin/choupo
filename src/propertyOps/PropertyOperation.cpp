@@ -41,6 +41,7 @@ License
 #include "TransportBench.H"
 #include "SolubilityParameter.H"
 #include "HansenMixture.H"
+#include "SolventScreen.H"
 #include "HeatTransferBench.H"
 #include "BellDelawareBench.H"
 #include "PackingCorrelation.H"
@@ -311,6 +312,9 @@ void PropertyOperation::registerBuiltins()
     //  C128): the Hansen distance along a composition sweep, with the
     //  pair's phase checked by the case's own activity model.
     reg("hansenMixture",   []{ return std::make_unique<HansenMixture>();   });
+    //  WHICH SOLVENT FOR ANY SOLUTE OF THE DATABASE (C766): the catalogue ranked by
+    //  the Hansen RED, and the best blends of two and three.
+    reg("solventScreen",   []{ return std::make_unique<SolventScreen>();   });
     reg("estimateComponent", []{ return std::make_unique<EstimateComponent>(); });
     reg("elementalComposition", []{ return std::make_unique<ElementCompositionOp>(); });
     reg("polarisationIndex", []{ return std::make_unique<PolarisationIndex>(); });

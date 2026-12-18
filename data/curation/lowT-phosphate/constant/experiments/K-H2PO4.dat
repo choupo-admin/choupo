@@ -1,10 +1,10 @@
 // Copyright (C) 2026 Vitor Geraldes
 // SPDX-License-Identifier: GPL-3.0-or-later
 // KH2PO4 below 25 C: ice line, eutectics and KH2PO4(cr) solubility (lowT P1).  Same conventions as Na-H2PO4.dat.
-// dH of dissolution of KH2PO4(cr) FIXED at +20.0 kJ/mol: Scharge 2013 Table 3 (p. 25, -38.23) with Table 4 (p. 26, 2H+ + PO4 -> H2PO4 -18.2).
+// lowT P3: dH of KH2PO4(cr) is FITTED with the Egan & Luff heats (K-H2PO4-heat.dat); Scharge 2013 third-law value, compared not imposed, +20.0 kJ/mol: Scharge 2013 Table 3 (p. 25, -38.23) with Table 4 (p. 26, 2H+ + PO4 -> H2PO4 -18.2).
 // use "report": the visual polythermal ice and eutectic points are NOT in the objective (they would set the slope alone,
 // p0-study sec. 2.2); they are printed beside the fit as residuals.
-salt K-H2PO4; solid KH2PO4; nHydrate 0; dHfixed 20000;
+salt K-H2PO4; solid KH2PO4; nHydrate 0; dHthirdLaw 20000;
 data
 (
  -0.7  0.30 ice poly report "Bergman & Bochkarev 1938, Izv. Akad. Nauk SSSR 237-65, visual polythermal; SDS-31 p. 216 [232]"

@@ -162,6 +162,11 @@ ColumnReaction readPackedReaction(const DictPtr& dict, const ThermoPackage& ther
 //  read is refused by name, never ignored.  Called at dispatch, before any solver reads the dict.
 void refusePressureProfile(const DictPtr& dict, const std::string& method);
 
+//  C765: the pressure of every stage from `operation.P` and the declared `pressureProfile {}`
+//  (absent: every entry the SAME double P).  `partialCond` moves the first tray to stage 2.
+sVector readPressureProfile(const DictPtr& dict, const DictPtr& operDict, std::size_t N,
+                            bool partialCond, scalar P, bool& hasPressureProfile);
+
 void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,
                               const ColumnSpec& spec);
 

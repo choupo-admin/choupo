@@ -101,10 +101,10 @@ PostProcessor::buildChain(const DictPtr& postDict)
     std::vector<std::unique_ptr<PostProcessor>> chain;
     for (const auto& key : postDict->keys())
     {
-        //  `references`, `views` and `calibration` (C541: it expands into views) are NOT passes (C271): the case's declared
+        //  `references`, `views` and `calibration` (C541: it expands into views) and `summary` (C736: the case summary, read by CaseSummary) are NOT passes (C271): the case's declared
         //  figures and tables, read by views::Reader (choupoSolve's main), which
         //  arranges numbers the run published and adds none.
-        if (key == "references" || key == "views" || key == "calibration" || key == "ternary") continue;
+        if (key == "references" || key == "views" || key == "calibration" || key == "ternary" || key == "summary") continue;
         // Each top-level entry of postDict is the *type* of a pass; the
         // associated sub-dict is the pass-specific configuration.
         auto sub = postDict->subDict(key);

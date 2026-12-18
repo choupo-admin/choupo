@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2131,
+  "cases": 2136,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 50
@@ -26562,6 +26562,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/solvents/solvent04_screen_polystyrene": {
+   "application": "choupoProps",
+   "ops": [
+    "solventScreen"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/steam/steam01_if97_verification": {
    "application": "choupoProps",
    "ops": [
@@ -28743,6 +28757,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column40_pressure_profile_hand": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column42_pressure_profile_linear": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -28756,6 +28788,41 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column43_valve_turndown": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column44_klemola_mvr": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "distillationColumn",
+    "heater",
+    "phaseChanger",
+    "valve"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
     ]
    },
    "roles": [],
@@ -29027,6 +29094,26 @@
     "total"
    ],
    "unitModels": [
+    "linear",
+    "totalReflux"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "linear",
     "totalReflux"
    ],
    "thermo": {
@@ -36500,6 +36587,7 @@
     "tutorials/props/solvents/solvent01_synthetic_mixture",
     "tutorials/props/solvents/solvent02_polystyrene_hexane_blends",
     "tutorials/props/solvents/solvent03_polystyrene_observed",
+    "tutorials/props/solvents/solvent04_screen_polystyrene",
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
@@ -36671,7 +36759,10 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_pressure_profile_hand",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -36687,6 +36778,7 @@
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -37245,6 +37337,7 @@
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/plant/ammonia02_full_plant",
     "tutorials/plant/aniline01_gas_phase",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/power/brayton01_gas_turbine",
@@ -37406,7 +37499,10 @@
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_pressure_profile_hand",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37421,6 +37517,7 @@
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -37628,6 +37725,7 @@
    ],
    "heater": [
     "tutorials/plant/aniline01_gas_phase",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -37879,6 +37977,7 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
@@ -38111,6 +38210,7 @@
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -38146,6 +38246,7 @@
    "valve": [
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/flash/valve02_wet_letdown_water",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
@@ -39136,6 +39237,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
+    "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
     "tutorials/steady/flash/flash19_organic_and_precipitate",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
@@ -40639,6 +40741,7 @@
     "tutorials/props/scan/ternary02_bubbleT_benzene_toluene_water",
     "tutorials/props/solvents/solvent01_synthetic_mixture",
     "tutorials/props/solvents/solvent03_polystyrene_observed",
+    "tutorials/props/solvents/solvent04_screen_polystyrene",
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
@@ -40699,7 +40802,9 @@
     "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/column37_yanagi_efficiency_fullMESH",
     "tutorials/steady/distillation/column39_valve_trays_design",
+    "tutorials/steady/distillation/column40_pressure_profile_hand",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
+    "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40713,6 +40818,7 @@
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -43450,6 +43556,9 @@
    ],
    "solubilityParameter": [
     "tutorials/props/molecular/solubility01_hildebrand_ladder"
+   ],
+   "solventScreen": [
+    "tutorials/props/solvents/solvent04_screen_polystyrene"
    ],
    "speciate": [
     "data/curation/electrolytes/Li-CO3",

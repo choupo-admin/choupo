@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column40_pressure_profile_hand -- the figure the case's own question needs:
+  the declared pressure and the stage temperature it sets, stage by stage.
+  This declares how the run is DRAWN, over what the run already publishes; it
+  computes nothing and changes no number.  Grammar: docs/design/a-post-
+  processing-dictionary.md.
+\*---------------------------------------------------------------------------*/
+views
+(
+    {
+        name    pressure_by_stage;
+        type    profile;
+        title   "Declared pressure by stage";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "stage pressure"; unit "kPa"; scale linear; }
+        note    "Stage 1 is the top tray at 101.325 kPa; each tray below adds 20 kPa; stage 3 is the reboiler at 141.325 kPa.";
+        series
+        (
+            { name P; label "stage pressure"; unitOp column40; table profile; x stage; y P; style linesMarkers; }
+        );
+    }
+    {
+        name    temperature_by_stage;
+        type    profile;
+        title   "Bubble temperature by stage";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "stage temperature"; unit "K"; scale linear; }
+        note    "Each stage's liquid boils at its own pressure: the rise from top to bottom is the composition AND the 40 kPa the column gains.";
+        series
+        (
+            { name T; label "stage temperature"; unitOp column40; table profile; x stage; y T; style linesMarkers; }
+        );
+    }
+);

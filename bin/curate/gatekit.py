@@ -72,9 +72,15 @@ _SEQUENCE_LINE = re.compile(
     r"^<<<Choupo:(?:unit-start|unit-end|probe|tear-iter)\b[^\n]*>>>\n?", re.M)
 
 
+#  C736 S2a: the run id (UTC second + pid) stamps the "Run id:" line and the
+#  summary block; a per-run label, never part of an identity.
+_RUN_ID = re.compile(r"\b\d{8}T\d{6}Z-\d+\b")
+
+
 def without_telemetry(text):
-    """A run's stdout with the sequence lines (and their milliseconds) removed."""
-    return _SEQUENCE_LINE.sub("", text)
+    """A run's stdout with the sequence lines (and their milliseconds) removed
+    and the per-run id neutralised."""
+    return _RUN_ID.sub("RUNID", _SEQUENCE_LINE.sub("", text))
 
 
 class GateRefusal(Exception):

@@ -6512,6 +6512,36 @@ efficiency is printed only where a driving exergy is named: one minus
 destroyed over the work and heat exergy supplied, or, for a unit that
 delivers work, work over work plus destroyed.
 
+\paragraph{Worked example: a heat pump on a distillation column.}
+\label{sec:mvr-heat-pump}
+\code{tutorials/steady/distillation/column44\_klemola\_mvr} puts a
+mechanical-vapour-recompression loop beside the measured i-butane /
+n-butane splitter of \code{column14\_klemola\_c4\_splitter}: the overhead
+vapour (at the column's own top state, $V_1=(R+1)D$) is compressed
+(\code{compressor}, isentropic efficiency $\eta_s$), condensed in a coil
+that heats the reboiler (\code{phaseChanger}), let down through a
+\code{valve} and subcooled to the reflux temperature.  The coefficient of
+performance is $\mathrm{COP}=\dot Q_{\mathrm{coil}}/\dot W_{\mathrm{shaft}}$
+(Kiss, Flores Landaeta and Infante Ferreira, \emph{Energy} \textbf{47}
+(2012) 531--542, p.~535); the steam still bought is the reboiler duty less
+the coil's.  Primary energy counts steam over the boiler efficiency 0.85
+and shaft work over the electricity conversion 0.42 (their Table~3 note,
+p.~539).  The exergy argument is that steam condensing at 400~K to boil a
+liquid at 335~K destroys $T_0 Q(1/T_{\mathrm{reb}}-1/T_{\mathrm{steam}})$,
+more than the whole column, and the heat pump removes most of that purchase
+of grade: here COP 9.9, steam $-76.5\,\%$, primary energy $-60.9\,\%$,
+exergy purchased $-46\,\%$, against $63$--$73\,\%$ primary-energy saving and
+COP $5.5$--$7.5$ for close-boiling MVR cases in their Table~3 (a
+comparison, not an anchor).  Compressor efficiency (0.75) and the 5~K
+approach are \emph{assumed}: the review gives neither.  Validity and
+defects, each named in the case's README: the loop is built beside the
+column because a column publishes neither its top vapour nor a reboiler
+that a stream can feed (\code{ColumnPublish.cpp}); the coil's entropy of
+condensing the mixture at 11~bar makes the second-law ledger report a small
+negative destruction (alarm); the \code{phaseChanger} duty for a two-phase
+inlet differs from the package $\Delta H$, so the subcooler is a
+\code{heater}.
+
 \paragraph{Severity and validity.}  The second law is an \emph{alarm}:
 the run prints the count once, writes the verdict of each unit in
 \code{reports/laws/units.csv} and the count per law in
@@ -10539,6 +10569,24 @@ EduTool \emph{Choosing a solvent, or a solvent mixture} draws them; the
 \code{hansenMixture} operation computes them (its grammar is in the
 Properties Guide's operations reference).
 
+\paragraph{Every solvent of the catalogue, and blends of two and three.}
+\label{sec:hansen-screen}
+The \code{solventScreen} operation asks the question for \emph{any} solute
+rather than for a declared list: it ranks every catalogue record that carries
+a measured triple by Eq.~\eqref{eq:hansen-ra}, $\mathrm{RED}=R_a/R_0$ with
+$R_0$ declared in the operation or read from the solute's record (with
+neither it refuses: no cut-off is invented), and then scans every pair and
+every triple of that pool over a volume-fraction grid, keeping for each set
+of solvents the point of lowest RED under the volume-fraction rule
+Eq.~\eqref{eq:hansen-mix}.  Estimated triples (group contribution, first
+order \cite{Stefanis2008}) join only on request and every row they touch is
+flagged.  Whether a blend is one liquid is answered by the tangent-plane test
+above only where every solvent of the blend is a component of the case's
+package; elsewhere the word is \emph{notChecked} and the run names that debt.
+A triple with a target inside its triangle reaches RED $\approx 0$ on a
+fine grid for many sets, so the blend ranking is a shortlist for the bench,
+not a recommendation; $R_a$ remains an affinity and never a solubility.
+
 \subsection{How Choupo evaluates it}
 
 \declaredanchor{ch:solubility-parameter}
@@ -11512,7 +11560,11 @@ the two corrections it was 6.835\,K (1.9\,\% low).
 
 \paragraph{The freeze path: ice withdrawn from the speciation.}\label{sec:freeze-path}
 Operation \code{freezePath} (\file{src/propertyOps/FreezePath.cpp}) cools an
-aqueous analysis along \code{temperature \{ from; to; n; \}}.  A solution cooled
+aqueous analysis along \code{temperature \{ from; to; n; \}}.  The
+equilibrium at each temperature (the ice law, the ice-free liquid, the $\ln W$
+solve and guards (a) and (b)) is one shared routine,
+\file{src/thermo/solidEquilibrium/FreezeEquilibrium.cpp}, which this operation
+calls and a flowsheet unit may call, so both price the same ice.  A solution cooled
 below its freezing point gives up water as ice, and every solute concentrates
 in what is left.  Ice is not an inner mineral of the speciation (it has no
 master leg); it is withdrawn by an OUTER loop whose unknown is $\ln W$, the kg
@@ -31887,8 +31939,8 @@ a diameter, only \code{hydraulics \{\}} publishes one, and a profile refuses
 \code{hydraulics \{\}} until then.  The block is read by \code{model fullMESH;} (and its aliases)
 and \code{model simultaneous;} only.  Refused by name, never ignored:
 \code{model hydraulic;} (the pressure from the tray hydraulics, not built
-yet); Wang-Henke, total reflux and rate-based columns (the packed bed computes
-its own profile); a column with a \code{reaction \{\}} (the equilibrium
+yet); Wang-Henke and rate-based columns (the packed bed computes
+its own profile; the trayed total-reflux march accepts the block since C765); a column with a \code{reaction \{\}} (the equilibrium
 constant is a function of $T$ alone and the rate takes no stage); a computed
 \code{efficiency \{\}} or a \code{hydraulics \{\}} block (those rate every tray
 at one pressure) until the hydraulic slice; the sensible-datum enthalpy surface
@@ -31899,6 +31951,37 @@ measurement: the drop per tray is an INPUT (measured on a rig, or computed by
 the tray hydraulics of Section~\ref{sec:hydraulics-round} and entered).  The
 vapour pressure is evaluated at $P_j$ and the Poynting and fugacity corrections
 of the package follow it.
+
+\paragraph{Anchor: the measured tray drops of Yanagi \& Sakata (1982).}
+The trayed total-reflux march prices every stage at its own $P_j$.  Yanagi \&
+Sakata, Table III p.~716 (FRI 1.2~m column, cyclohexane/n-heptane, ten
+sieve trays), give the measured drop per tray (0.858~kPa on run 625, 0.393~kPa
+on run 628) and the tray-4 vapour density, but not the top pressure: the
+34~kPa of the table is the system's test pressure and the paper does not state
+where it was measured.  The top is therefore DERIVED from the density at tray~4
+($P_4 = \rho_V R T/\bar M$ on the ideal-gas vapour, then $P_1 = P_4 - 6\,
+\Delta P_\text{tray}$), an input read from a measured row and not tuned to the
+temperatures tested.  The comparison needs no tray efficiency: the bubble point
+of a MEASURED liquid at its tray's pressure against the measured temperature.
+The reboiler liquid, with the top derived from the tray-4 density (and, in the
+last two columns, with the nominal 34~kPa as the top):
+\begin{center}\begin{tabular}{lrrrrr}
+\hline
+run & measured [$^\circ$C] & linear profile & one pressure & profile, 34 kPa top & one P, 34 kPa top\\
+\hline
+625 & 64.3 & 62.25 & 55.28 & 65.58 & 59.32\\
+628 & 60.2 & 59.08 & 55.74 & 62.51 & 59.51\\
+\hline
+\end{tabular}\end{center}
+Tray by tray the misses of the profile span 0.52~K (run 625) and 0.34~K
+(run 628), against 6.74~K and 3.35~K on one pressure: the profile captures the
+SHAPE.  A constant offset of 1--2~K remains, set by the unknown top pressure
+(on the nominal 34~kPa arm the profile overshoots by 1.3 and 2.3~K, and on
+run 628 one pressure happens to be closer than the profile, by cancellation of
+two errors).  Source: Yanagi \& Sakata, Ind.\ Eng.\ Chem.\ Process Des.\ Dev.\
+21 (1982) 712, Table III p.~716.  Cases: totalReflux01\_c6c7\_yanagiRun628,
+totalReflux02\_c6c7\_yanagiRun625; gates \code{check\_yanagi\_pressure\_profile}
+and, for the closed form, \code{check\_pressure\_profile\_hand} (column40).
 
 \subsection{Wang-Henke bubble-point method}
 
@@ -47195,17 +47278,33 @@ is the mean over the trays of that approach on the \emph{net} area ($A_T$ less t
 definition (a vendor's active-area F-factor approach, or a mean over a section), so comparing a number
 to a paper's requires its definition first.
 
-\paragraph{Weeping: not checked.}  Perry prints no weep correlation for a valve tray.  What it gives is
-Bolles' statement (p.~14-45): in a \emph{well-designed} valve tray the weep point lies below the gas load
-at which the valves open; too many valves, or valves too light, and weeping can be troublesome.  The run
-reports the count of trays below the closed balance point ($u_h\le U_{h,\mathrm{CBP}}$) and the premise;
-a tray above its CBP is clear of weeping only if the tray is well designed in Bolles' sense, which this
-pass does not check.  No \code{weepingStages} KPI is published for a valve tray; \code{K2} is refused.
+\paragraph{Weeping: the closing point, not a weep correlation.}\label{sec:valve-tray-closing-point}  Perry prints no weep
+correlation for a valve tray.  What it gives is Bolles' statement (p.~14-45): in a \emph{well-designed} valve
+tray the weep point lies below the gas load at which the valves open; too many valves, or valves too light, and
+weeping can be troublesome.  The limit the run publishes is the one Klein's own regimes contain: the load
+below which \emph{all} valves rest closed on their legs, where the liquid can drain through the residual gap.
+It is Klein's closed balance point, Eq.~14-104,
+\[
+U_{h,\mathrm{CBP}}=\sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C\,\rho_V}},\qquad
+F_{\mathrm{CBP}}=U_{h,\mathrm{CBP}}\sqrt{\rho_V}=\sqrt{\frac{C_{vw}\,t_u\,R_{vw}\,\rho_M}{K_C}},
+\]
+so that, in SI, the closing point is the \emph{same} gas factor (Pa$^{1/2}$) on every tray of the column and
+the tray's ratio to it is $u_h/U_{h,\mathrm{CBP}}$.  The run prints $F_{\mathrm{CBP}}$ on the hole area and on
+the active area ($\times A_h/A_a$, the basis of the Fa of Brahem et al.\ 2013), publishes the KPIs
+\code{F\_CBP\_hole\_Pa05}, \code{F\_CBP\_active\_Pa05} and \code{uOverCBP\_min}, the profile columns
+\code{U\_CBP} and \code{uOverCBP}, and, for each tray with $u_h\le U_{h,\mathrm{CBP}}$, an ADVISORY (not a
+refusal: operating there is legal but poor): ``all valves closed: the tray drains through the leg gap;
+efficiency falls''.  A tray above its CBP is clear of weeping only if the tray is well designed in Bolles'
+sense, which this pass does not check.  Fixed valves weep like sieve trays; \code{trayType fixedValve} is
+refused by name, so no weep check is made for them.  No \code{weepingStages} KPI is published for a valve tray;
+\code{K2} is refused.  \emph{Anchor:} Brahem et al.\ (Chem.\ Eng.\ Sci.\ 100 (2013) 23--32) mark the closing
+point of their Glitsch V-4 trays in Fig.~3 only, with no correlation or table (their Eq.~10 is the OPEN balance
+point), so the CBP is held to Klein's transition alone; Bolles (CEP 72(9) 1976, 43--49) is the missing anchor.
 
 \paragraph{The report.}  The header reads ``Tray hydraulics (valve, two-pass)''; below it the F-factor
 range, the beta line (declared, and which curve), the regime counts (closed, partly open on the plateau,
 fully open) and $U_{h,\mathrm{CBP}}$ smallest, the worst and mean flood, the column $\Delta p$ and backup.
-Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{h\_d\_mm},
+Per tray (verbosity~3, and the profile columns \code{valveRegime}, \code{uOverCBP}, \code{U\_CBP}, \code{h\_d\_mm},
 \code{F\_va}, \code{h\_wet\_mm}): regime, $u_h/U_{h,\mathrm{CBP}}$, $h_d$, $\beta(h_w+h_{ow})$, $F_{va}$,
 flood, $\Delta p$ and backup.  For two passes the stage $\Delta p$ is the mean of the two tray kinds, the
 flood and backup the worse.  A valve tray declared without the Klein keys (the computed efficiency alone
@@ -50860,6 +50959,8 @@ dissolution ratings (Table~2.3) that the \code{tutorials/props/solvents/}
 witnesses transcribe, one citation per value, in the thesis's own
 $(\mathrm{cal/cm^3})^{1/2}$ converted to $\mathrm{Pa}^{1/2}$ by
 $\sqrt{4.184\times10^{6}}$.
+
+\bibitem{Stefanis2008} Stefanis, E. and Panayiotou, C., Prediction of Hansen solubility parameters with a new group-contribution method, \emph{Int. J. Thermophys.} \textbf{29} (2008) 568--585.
 
 \bibitem{HMW1984} Harvie, C. E., M\o ller, N., \& Weare, J. H., ``The
 prediction of mineral solubilities in natural waters: The

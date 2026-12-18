@@ -7414,6 +7414,47 @@ The package is `ideal` because no mixture is asked for: every row is one pure so
 \goldmore{48}
 \end{tutgolden}
 
+\clearpage
+\tutentry{solvent04\_screen\_polystyrene}{tutorials/props/solvents/solvent04\_screen\_polystyrene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{screen}\\[-1pt]{\tiny solventScreen}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The whole catalogue (every record with measured Hansen numbers) ranked by RED against polystyrene, and the best blends of two and three, beside the thesis's own dissolution ratings of thirteen solvents}
+\begin{tutnarrative}
+/$\ast$---------------------------------------------------------------------------$\ast$ solvent04 -- WHICH SOLVENT, FOR A SOLUTE, OUT OF THE WHOLE CATALOGUE (C766).
+
+The `solventScreen` op takes ONE solute and ranks every catalogue solvent that carries MEASURED Hansen numbers (68 records; the solute's own record is left out) by RED = Ra / R0, then scans every pair and every triple of them over the volume-fraction grid (step 0.1) for the blends that fall inside the sphere. Polystyrene is Hansen's solute G, Hansen (1967) Table 4.1 row G (centre 8.6 / 3.0 / 2.0 and radius R\_A0 = 3.5 (cal/cm3)\textasciicircum{}0.5 = 7.159 MPa\textasciicircum{}0.5), carried by constant/components/polystyrene.dat.
+
+The comparison with the source (solvent03's thirteen solvents and the thesis's Table 2.3 ratings, kept in constant/experimental/) is a COMPARISON, not an anchor: the sphere was drawn through those observations. The `estimated yes;` switch adds 246 group-contribution estimates, each flagged; it is off here.
+
+The liquid is `ideal` in constant/thermoPhysPropDict and the catalogue is not in the package, so every blend's "one liquid?" answer is `notChecked` and the run says so (the debt of C766: the miscibility of a catalogue-wide pool).
+
+\end{tutnarrative}
+\tutreadme{The solventScreen operation takes one solute and ranks every catalogue solvent that carries measured Hansen numbers (69 records) by the relative energy difference RED = Ra / R0, Ra$^2$ = 4 (dD - dD,t)$^2$ + (dP - dP,t)$^2$ + (dH - dH,t)$^2$, then scans every pair and every triple of that pool over a volume-fraction grid (step 0.1) for the blends nearest the solute, using the volume-fraction average of each parameter (stated on every run as an approximation). The solute is Hansen's solute G, polystyrene (Hansen 1967, doctoral dissertation, Table 4.1 row G: centre 8.6 / 3.0 / 2.0 and radius R\_A0 = 3.5 (cal/cm$^3$)\textasciicircum{}0.5 = 7.159 MPa\textasciicircum{}0.5), carried by constant/components/polystyrene.dat; R0 is read from that record.}
+\tutreadme{dichloromethane 0.337, cyclohexanone 0.346, dichloroethane 0.361, o-dichlorobenzene 0.444, anisole 0.472, trichloroethylene 0.473, 1-chlorobutane 0.476, chloroform 0.487, monochlorobenzene 0.547, diethyl sulfide 0.553. 29 of 69 solvents lie inside the sphere.}
+\tutreadme{Pairs: n-hexane 0.3 + pyridine 0.7 (RED 0.028), CS2 0.4 + acetone 0.6 (0.042), nitromethane 0.3 + styrene 0.7 (0.063). Triples: carbon tetrachloride 0.3 + cyclohexanone 0.6 + dimethylacetamide 0.1 (0.006), ethyl acetate 0.1 + MIBK 0.3 + o-dichlorobenzene 0.6 (0.006). Several of the best pairs combine two non-solvents that sit on opposite sides of the sphere, which is the observation the mixture rule was checked against; a triple reaches RED near 0 for many sets, so the list is a shortlist. Whether a blend is one liquid is NOT CHECKED here: the catalogue is not in the case's package and its liquid is ideal, so no tangent-plane test can decide. That is the named debt of the op (list the solvents in components ( ) under a non-ideal model to have each blend answered, twoPhase blends being refused).}
+\tutreadme{Hansen's Table 2.3 column G rates thirteen solvents (see solvent03, constant/experimental/). Their ranks among the 69 here: rated 1 soluble --- methyl ethyl ketone 16, toluene 18, benzene 20, ethyl acetate 29, cyclohexane 33; rated 6 no visible effect --- n-butanol 51, ethanol 60, methanol 66. Every solvent the thesis found to dissolve polystyrene ranks in the first half of the list and every rated-6 solvent in the last third. The sphere was drawn through those observations (thesis ?4.4), so this shows the arithmetic reproduces the placement; it does not predict solvents Hansen did not try, and the other 56 candidates have no observation here at all.}
+\tutreadme{estimated yes; would add the 246 group-contribution estimates (Stefanis \& Panayiotou 2008, first order), each flagged estimated; it is off here. Ra is an affinity, never a solubility.}
+\begin{tutgolden}
+\goldrow{diag}{screen}{R0\_MPa05}{7.1592}
+\goldrow{diag}{screen}{RED\_1Chlorobutane}{0.476388430176}
+\goldrow{diag}{screen}{RED\_Dichloroethane}{0.361374765659}
+\goldrow{diag}{screen}{RED\_anisole}{0.472065133077}
+\goldrow{diag}{screen}{RED\_best\_blend2}{0.0283203213191}
+\goldrow{diag}{screen}{RED\_best\_blend3}{0.0063879089695}
+\goldrow{diag}{screen}{RED\_best\_pure}{0.337375286687}
+\goldrow{diag}{screen}{RED\_chloroform}{0.486549912632}
+\goldrow{diag}{screen}{RED\_cyclohexanone}{0.346414309716}
+\goldrow{diag}{screen}{RED\_dichloromethane}{0.337375286687}
+\goldrow{diag}{screen}{RED\_diethylSulfide}{0.552551157829}
+\goldrow{diag}{screen}{RED\_monochlorobenzene}{0.546566331002}
+\goldrow{diag}{screen}{RED\_oDichlorobenzene}{0.444463938538}
+\goldrow{diag}{screen}{RED\_trichloroethylene}{0.472898279015}
+\goldmore{4}
+\end{tutgolden}
+
 \subsection{steam}
 \grouptheory{steam}
 \clearpage

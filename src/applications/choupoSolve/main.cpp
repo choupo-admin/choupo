@@ -88,6 +88,7 @@ Description
 #include "postProcessing/views/Calibration.H"
 #include "postProcessing/views/RunPublications.H"
 #include "postProcessing/views/HeadlineResolve.H"
+#include "postProcessing/views/CaseSummary.H"
 #include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
 #include "reporting/LawVerdicts.H"
@@ -1038,6 +1039,8 @@ try
     std::cout << "Application:       " << application << "\n";
     if (!description.empty())
         std::cout << "Description:       " << description << "\n";
+    const std::string summaryRunId = summary::newRunId();   // C736 S2a: stamped in the summary
+    std::cout << "Run id:            " << summaryRunId << "\n";
     std::cout << "Verbosity:         " << verbosity << "\n";
     std::cout << "outerDict:         "
               << (outerDict ? "loaded — outer driver active" : "not present (single pass)")
@@ -1716,6 +1719,19 @@ try
             printProblemDivergence(outerDivergences);
             printAdvisorySummary(outerAdvisories);
         }
+        //  C736 S2a: the optimiser's summary of the FINAL pass goes ONLY to the file;
+        //  the JSON carries a pointer to it (design 2.1, per driver).
+        if (haveRepresentative)
+        {
+            summary::SteadyInput si{ representative, postDict, description, summaryRunId };
+            si.driver = "optimiser";
+            si.refuseUnpublished = representative.converged;
+            representative.advisories = outerAdvisories;
+            const std::string js = summary::buildSteady(si);
+            summary::writeFile(fs::current_path().string(), js);
+            representative.summaryBlock = "{ \"runId\": \"" + summaryRunId + "\", \"driver\": \"optimiser\", "
+                "\"file\": \"reports/summary/summary.json\" }";
+        }
         if (haveRepresentative && !driver->emitsRepresentativeJson()) { representative.advisories = outerAdvisories; representative.divergences = outerDivergences; emitResultJson(std::cout, representative); }  // C66: the result block written AFTER the reports and the caveats, as on the direct path (OuterDriver.H, emitsRepresentativeJson)
         //  THE POSTDICT IS AUDITED UNDER AN OUTER DRIVER TOO (2026-09-26).
         //  The audit below the direct path was the ONLY site, so a postDict
@@ -1888,6 +1904,16 @@ try
         // browser GUI; a shell script with `awk`; a Python notebook)
         // can extract the result block from stdout between the two
         // marker lines without re-parsing the iteration log.
+        //  C736 S2a: THE CASE SUMMARY, built last from what the run made.
+        {
+            summary::SteadyInput si{ result, postDict, description, summaryRunId };
+            si.refuseUnpublished = result.converged;
+            std::string summaryLog;
+            si.logOut = &summaryLog;
+            result.summaryBlock = summary::buildSteady(si);
+            summary::writeFile(fs::current_path().string(), result.summaryBlock);
+            if (verbosity >= 1) std::cout << "\n" << summaryLog;
+        }
         emitResultJson(std::cout, result);
     }
 

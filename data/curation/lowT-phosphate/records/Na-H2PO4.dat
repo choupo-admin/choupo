@@ -49,7 +49,7 @@ solid   // the solid the same fit determines; ln K of dissolution, ln K(T) = lnK
 provenance
 {
     origin        fitted;   // regressed in Choupo; interim until reviewed
-    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice) and ln IAP - ln K(solid); sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
+    method        "weighted least squares (Levenberg-Marquardt) on ln a_w - ln K(ice), ln IAP - ln K(solid) and (K-H2PO4) the integral heat of solution at 25 C; sigma 0.1 K / 0.5 % isothermal, 0.2 K / 1 % polythermal";
     fittedInCase  "data/curation/lowT-phosphate";
     reviewStatus  interim;
     heldAt25C     ( beta1 );

@@ -3,11 +3,11 @@
   lowT P2, INTERIM.  REGRESSED IN CHOUPO by bin/curate/fit_phosphate_lowT.py (case data/curation/lowT-phosphate)
   on the SDS-31 ternaries, with the four lowT binaries and A_phi of the Toner2017 set; replaces, for this set, the
   Scharge 2014 (J. Chem. Thermodyn.) 25 C value, which its authors rate valid only to 1.1-1.6 mol/kg.
-  Fit: theta, psi(K), psi(Na) jointly; 32 ternary points; chi2/dof 163.5 (old data, inter-laboratory
+  Fit: theta, psi(K), psi(Na) jointly; 32 ternary points; chi2/dof 190.8 (old data, inter-laboratory
   scatter); sd scaled by it.  Rows used: 1.05 <= M/P <= 1.98, I <= 15 mol/kg.  K-Na mixing terms not refitted.
-  Held out and never fitted: van den Berg & Rose 1959a Table I (mixed eutectics K and N moved from -7.2 / -4.4 K
-  to +1.0 / +1.5 K); the Na acid side (vdB E, M) moves the other way (Na2HPO4.12H2O log SI +0.66 / +0.83, pH at
-  25 C 4.1 / 4.25 against 3.6): the D'Ans & Schreiner 1911 Na ternary and van den Berg disagree there.
+  Held out and never fitted: van den Berg & Rose 1959a Table I (mixed eutectics K and N moved from -9.5 / -5.9 K
+  to +1.7 / +2.1 K); the Na acid side (vdB E, M) moves the other way (Na2HPO4.12H2O log SI up to +0.57, pH at
+  25 C 4.2 against 3.6): the D'Ans & Schreiner 1911 Na ternary and van den Berg disagree there.
 \*-----------------------------------------------------------------------------*/
 recordType electrolyteMixingParameter;
 schemaVersion 1;
@@ -15,13 +15,8 @@ kind psi;
 a H2PO4;
 b HPO4;
 c K;
-value -0.01772401;   // sd 0.00472
+value -0.01178452446;   // sd 0.00512
 source "regressed in Choupo (lowT P2) to IUPAC SDS-31 (1988) ternary solubilities with KH2PO4, K2HPO4.6H2O, NaH2PO4.2H2O or Na2HPO4.12H2O as the solid: Ravich 1936/1938 (0 C, pp. 195-196), Krasil'shtschikov 1933 (0 and 25 C, p. 188), Berg 1933/1938 (25 C, p. 191), Parker 1914 (25 C, p. 184), Flatt et al. 1956 (25 C, p. 176), D'Ans & Schreiner 1911 (Na, 25 C, p. 26)";
-
-temperatureSeries   // set-member form (PitzerSet.cpp:290-295): value(T) = value + coefficient (T - 298.15 K)
-(
-    { basis T; coefficient -0.0002763498017; }   // sd 8.6e-05 K^-1 (Fisher, scaled)
-);
 
 provenance
 {
@@ -39,7 +34,7 @@ provenance
     {
         temperature { min 273.15 K; max 298.15 K; }
         molality    { min 0; max 15; }   // ionic strength, mol/kg
-        note        "fitted at 0 C (K only) and 25 C; below 0 C an extrapolation: the K2HPO4 + KH2PO4 eutectics of the holdout sit 1.0-1.9 K warm across admissible forms, band +-2 K; the Na-rich acid side carries +-0.5 in log SI of Na2HPO4.12H2O and in pH";
+        note        "fitted at 0 C (K only) and 25 C; below 0 C an extrapolation: the K2HPO4 + KH2PO4 eutectics of the holdout sit 1.7-2.1 K warm across admissible forms, band +-2 K; the Na-rich acid side carries +-0.5 in log SI of Na2HPO4.12H2O and in pH";
     }
     review { by none; }
 }

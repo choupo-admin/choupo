@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "Total reflux: a 10-tray cyclohexane/n-heptane column at 34 kPa on the conditions of FRI run 628 (Yanagi & Sakata 1982, Table III), ideal trays";
+description   "Total reflux: a 10-tray cyclohexane/n-heptane column on the conditions of FRI run 628 (Yanagi & Sakata 1982, Table III), ideal trays, top 29.546 kPa (derived) + 0.393 kPa per tray (measured)";
 verbosity     3;

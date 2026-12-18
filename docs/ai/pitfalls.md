@@ -391,6 +391,21 @@ published, at most 4; `views::resolveHeadlines` copies the published value
 (`result.headlines`, the `[headline]` log lines).  Columns, flashes and the
 packed absorber have one; an unpublished pointer is refused by name on a
 converged pass and reads "not published" on a failed one.
+The case SUMMARY (C736 S2a, `src/postProcessing/views/CaseSummary.{H,cpp}`) is
+the `summary` block of the result JSON and `reports/summary/summary.json`,
+built last from what the run published: `runId`, `kind`, `sentence`
+(`text` + `parts`), `headline` (at most 4) and `more` (each item: `ref`, the
+published `value` and `unit`, `display.text` made by ONE formatter), `verdicts`
+(a copy of the LawDecisions), `flags` (bad news first).  Case grammar in
+postDict/propsDict: `summary { headline ( { name; label; stream|unitOp|op; key;
+unit; } ); sentence "... {name} ..."; }`, at most 4, names words; the
+sentence refuses a standalone number outside a `{slot}` ("stage 37", "7 bar";
+CO2, H2, C4 pass).  Order: case block, the units' headlines (2 per unit that
+makes a product), rule 1 (each product's `F_mass` and dominant `w_<c>`), rule 2
+(boundary Q and W).  A pointer a failed run did not publish is `NOT_PUBLISHED`;
+on a converged pass it is refused by name.  The optimiser's JSON carries a
+pointer to the file.  `summary` and `verdicts` are PROVEN COPIES and carry no
+golden rows (`check_one_number` arm (d); settled-contracts).
 A run with no judged pass still writes
 `reports/laws/summary.csv`, every law `NOT_JUDGED` with a run-level `reason`:
 `NO_REPRESENTATIVE_PASS` (sweep, grid, Pareto, fit: no point is judged, run
