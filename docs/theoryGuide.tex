@@ -44921,6 +44921,28 @@ full-MESH pilot column whose run the chapter reads; see its \file{README.md} for
 numbers the run prints.
 \end{tutoriallink}
 
+\section{One measured column, every decision: what the case-study chapter reads}\label{sec:column-case-study}
+
+The chapter \code{tool=column-case-study} of the EduTools Guide takes one industrial i-butane/n-butane splitter, measured by Klemola and
+Ilme \cite{Klemola1996}, through the decisions of its design in order.  It runs no column: every number is read from a table written from the
+tracked golden rows of five cases (\code{column14\_klemola\_c4\_splitter}, its rated sibling \code{column14b\_klemola\_sizing}, the same
+column at a Murphree efficiency of one, and the shortcut on the full feed and on the feed without the butenes), and each row says whether it is the
+engine's, the plant's or the page's arithmetic.  The only live runs are three damaged copies of the measured case, which the specification
+check refuses before any iteration.  The page's own arithmetic is the following, and nothing else.  The reflux over its minimum,
+$r = R/R_\mathrm{min}$, with $R$ the plant's external reflux ratio and $R_\mathrm{min}$ the Underwood value of the shortcut.  The relative difference of an engine
+number from the plant's, $100\,(x_\mathrm{engine}/x_\mathrm{plant}-1)$.  The sum of the two duties, which the engine's boundary heat equals,
+\begin{equation}\label{eq:cs-duties}
+\dot Q_\mathrm{reb} + \dot Q_\mathrm{cond} = \dot Q_\mathrm{boundary},
+\end{equation}
+and the vapour sent to a total condenser, $\dot V_\mathrm{top} = D\,(1 + R)$ (the reflux $R\,D$ and the distillate $D$ leave the condenser
+together), which the chapter gives as the load of a failure of cooling.  The relief sizing of the engine evaluates a blocked outlet and a fire
+and refuses a failure of cooling by name (\file{src/postProcessing/sizing/ReliefValveSize.cpp}), so the chapter sizes no device.  The temperature
+profile of step~10 is a recorded run of the sibling case, held equal to the golden temperatures at its two ends.  \emph{Validity}: the rated tray
+is the plant's two-pass valve tray at the built diameter; the engine does not check valve weeping, and the case holds one pressure on every stage, so the
+pressure drop it reports is not fed back to the equilibrium.  The key compositions agree with the plant's within the rounding of its tables; the two minor
+keys do not, and the paper's own balance does not close on them.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579,
+Tables~1 and~2, transcribed in the case's \code{constant/reference/}.  Chapter: \code{tool=column-case-study} of the EduTools Guide.
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}

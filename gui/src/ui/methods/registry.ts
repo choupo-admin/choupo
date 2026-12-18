@@ -905,14 +905,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  C754 K1 (2026-12-18): the case-study chapter of the Distillation branch, steps 1-6 (the separation and its
   //  balances, the model and the pressure, what the plant fixed, the shortcut's refusal and estimate, the
   //  rigorous column against the plant, the utilities and the bare-module costs), read from the five Klemola
-  //  cases.  NOT LIVE until slice K2 lands (steps 7-12, problems, quiz): until then it is in no node of the tree.
+  //  cases.  LIVE since slice K2 (steps 7-12, problems, quiz), the last child of the Distillation node.
   {
     id: "column-case-study", level: "core",
     blurb: "One measured butane splitter, from the feed to the money.",
     label: "Case study",
-    discipline: "Separations & phase equilibria", kind: "construction", status: "planned",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "One industrial i-butane / n-butane splitter taken through the decisions of its design in order: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed and what is left to choose, a first estimate by shortcut (the engine's stop on the full feed and the answer on the feed without the butenes), the stage-by-stage column against the plant's measured products, and the utilities and bare-module costs; each step hands on to the chapter that teaches the method.",
+    teaches: "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that stop at the specification check.",
     theory: "sec:column-case-study",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
