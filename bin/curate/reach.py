@@ -269,6 +269,25 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     (bin/curate/check_reach.py reads one tree)."""
     git = git or _git
     curate_module = curate_module or _curate_module
+
+    def in_head(rel):
+        #  a path of the diff's own head commit, though this checkout lacks it
+        return git(root, "cat-file", "-e", f"{head}:{rel}", check=False) \
+            is not None if head else False
+
+    def case_here(f):
+        """The case directory a changed file sits in: on disk, or -- when the
+        planning checkout predates the diff (a NEW case: `--plan` read from an
+        older tree said "cases (0)", 2026-12-18) -- in the head commit's tree."""
+        c = case_of(root, f)
+        if c:
+            return c
+        p = Path(f).parent
+        while str(p) not in (".", ""):
+            if in_head(f"{p.as_posix()}/system/controlDict"):
+                return p.as_posix()
+            p = p.parent
+        return None
     cm = json.loads((root / "generated" / "codeMap.json").read_text())
     man = json.loads((root / "generated" / "caseManifest.json").read_text())
     registries = set(cm["factories"])
@@ -325,7 +344,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     for f in files:
         p = Path(f)
         if f.startswith("tutorials/"):
-            c = case_of(root, f)
+            c = case_here(f)
             if c:
                 cases.add(c)
         elif f.startswith("gui/"):
@@ -438,14 +457,14 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                 why.append(f"{f} -> {len(got)} case(s) naming "
                            f"{' + '.join(words)}")
         elif f.startswith("data/curation/") and \
-                case_of(root, f) is not None:
+                case_here(f) is not None:
             #  A curation case (a fit or a check run beside the catalogue) is
             #  self-contained: its files are read by that case and by the gates
             #  that name data/curation, never by the catalogue's other cases.
             #  The record it proposes lives in data/standards and has its own
             #  reach above (C696 S2b-1R: eight files under one fit case had
             #  called the full sweep).
-            c = case_of(root, f)
+            c = case_here(f)
             cases.add(c)
             why.append(f"{f} -> its own curation case {c}")
         elif f.startswith("data/"):
@@ -455,7 +474,8 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         full.append(f"the diff reaches {len(cases)} cases (> {max_cases}): "
                     "past that the targeted run is the sweep in all but name")
     cases = sorted(c for c in cases if (root / c / "system" /
-                                       "controlDict").is_file())
+                                       "controlDict").is_file()
+                   or in_head(f"{c}/system/controlDict"))
 
     #  GATES: every gate whose CODE (comments and docstrings stripped, see
     #  code_text) names a touched file -- by path, file name, or stem (a C++
@@ -499,7 +519,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         if f.startswith("bin/curate/") and len(parts) > 3:
             t.add(parts[2])
         if f.startswith("tutorials/"):
-            c = case_of(root, f)
+            c = case_here(f)
             if c:
                 t.add(Path(c).name)
         tokens[f] = t
@@ -507,8 +527,8 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         #  path literal, alone or as a path segment (`"flash01_x"`,
         #  `ROOT / "tutorials/steady/flash/flash01_x"`); a message or a
         #  docstring that cites it runs nothing (C660).
-        if f.startswith("tutorials/") and case_of(root, f):
-            case_only[f] = {Path(case_of(root, f)).name}
+        if f.startswith("tutorials/") and case_here(f):
+            case_only[f] = {Path(case_here(f)).name}
         #  A text file (TEXT_SUFFIXES) and bin/runTests are named by their
         #  path and file name only where a gate OPENS them: a path literal
         #  that IS the token or ends in `/<token>` (path_literals).
