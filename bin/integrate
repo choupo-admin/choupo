@@ -32,7 +32,8 @@ mechanical part, and print ONE verdict.  It never pushes main.
 USAGE
     bin/integrate <branch> [options]
     bin/integrate --plan <branch> [--base REF]
-    bin/integrate --preflight <branch> [--base REF] [--worktree DIR]
+    bin/integrate --preflight <branch> [--base REF] [--worktree DIR] [--full]
+    bin/integrate --plan --preflight <branch>
     bin/integrate --amend <branch> [--base-log FILE] [--worktree DIR]
 
     <branch>   `claude/x`, `origin/claude/x`, or any commit-ish.  A bare name
@@ -68,6 +69,25 @@ OPTIONS
                       reads as validated (recorded `unvalidated` on a pass).
                       With its own --worktree it takes a lock of that
                       worktree only, so it may run beside an integration.
+                      INCREMENTAL (Vítor, 2026-12-18: a text fix after a red
+                      re-ran the whole 20 min): when the verdict store holds
+                      an earlier preflight verdict of the SAME branch whose
+                      head is an ancestor of this one, only the checks that
+                      verdict recorded as failed, the gates reach maps to the
+                      files that differ from its tree, the GUI tests (only if
+                      gui/ moved or they failed) and generated_artefacts
+                      --check run; `make all` only if a rerun needs a binary.
+                      The rest is CARRIED from that verdict and the row says
+                      "incremental preflight on <sha>: N re-run, M carried".
+                      A delta touching src/, the build or bin/runTests, no
+                      earlier verdict, or an unlisted failed row runs the
+                      WHOLE preflight (said, with the reason).  --full forces
+                      the whole one.  `--plan --preflight <branch>` prints the
+                      incremental plan and touches nothing.  The walk-gate
+                      (the preflight before a --fast or a sweep) decides the
+                      same way.
+    --full            with --preflight: run the whole preflight, never the
+                      incremental one.
     --amend           validate a small FIX after a full sweep (or a reach
                       plan completed with a tally) on its DELTA
                       (Vítor, 2026-12-17: lote 38 ran three sweeps of 1 h 40
@@ -1398,7 +1418,7 @@ def run_full(wt, logdir, results):
                         "    " + x for x in fails[:20]))))
 
 
-def run_preflight(wt, logdir, results):
+def run_preflight_whole(wt, logdir, results):
     """THE PREFLIGHT (step 6a): `bin/runTests --gates-pre`, the sweep's PRE
     section on this tree -- every gate before the case walk, the GUI tests and
     generated_artefacts --check -- in runTests' own runner (ONE runner).
@@ -1429,6 +1449,177 @@ def run_preflight(wt, logdir, results):
                     f"PASS {p} / FAIL {f}  ({secs:.0f}s)" + ("" if not fails
                     else "\n" + "\n".join("    " + x for x in fails[:20]))))
     return names if (f or rc) else []
+
+
+PREFLIGHT_ROW = "preflight (runTests --gates-pre)"
+
+
+def preflight_base(repo, label, store=None):
+    """The LAST preflight verdict of `label` in the verdict store -> (base,
+    why).  base = dict(tree, head, failed, total) or None; why says what is
+    wrong with it.  The verdict file is keyed by the integration tree and
+    its header names the branch and its head; its `preflight` row carries the
+    tally and the failed rows by their runTests label."""
+    vs = store or verdict_store(repo)
+    files = sorted(vs.glob("*.txt"), key=lambda q: q.stat().st_mtime,
+                   reverse=True) if vs.is_dir() else []
+    for f in files:
+        text = f.read_text(errors="replace")
+        m = re.search(r"^INTEGRATION VERDICT  (\S+) \(([0-9a-f]+)\) onto",
+                      text, re.M)
+        if not m or m.group(1) != label:
+            continue
+        row = [c for c in parse_verdict_checks(text) if c[0] == PREFLIGHT_ROW]
+        if not row:
+            continue                    # a run that stopped before the preflight
+        _, ok, inner = row[0]
+        t = re.search(r"^  (?:PASS|FAIL|N/A )  " + re.escape(PREFLIGHT_ROW)
+                      + r".*?PASS (\d+) / FAIL (\d+)", text, re.M)
+        if not t:
+            return None, f"the last preflight ({f.stem[:10]}) did not run"
+        nfail = int(t.group(2))
+        if not ok and (not inner or len(inner) != nfail):
+            return None, (f"the last preflight ({f.stem[:10]}) failed rows "
+                          f"are not all listed ({len(inner)} of {nfail})")
+        return dict(tree=f.stem, head=m.group(2), failed=list(inner),
+                    total=int(t.group(1)) + nfail), None
+    return None, "no earlier preflight verdict of this branch in the store"
+
+
+def preflight_decide(repo, wt, label, br_sha, files=None, store=None,
+                     force_full=False):
+    """The incremental preflight's plan, or the reason it is the whole one.
+    `files` = the delta (default: what differs between the old verdict's
+    tree and the worktree's HEAD).  -> dict(mode 'incremental'|'full', why,
+    base, delta, gates, labelled, gui, plan)."""
+    base, why = preflight_base(repo, label, store)
+    full = lambda w: dict(mode="full", why=w, base=base, delta=[], gates=[],
+                          labelled=[], gui=True, plan=None)
+    if force_full:
+        return full("--full asked for the whole preflight")
+    if not base:
+        return full(why)
+    if git(repo, "merge-base", "--is-ancestor", base["head"], br_sha,
+           check=False) is None:
+        return full(f"the head of the last preflight ({base['head']}) is "
+                    f"not an ancestor of {br_sha[:10]}")
+    if git(repo, "cat-file", "-e", base["tree"] + "^{tree}",
+           check=False) is None:
+        return full(f"the tree of the last preflight ({base['tree'][:10]}) "
+                    "is gone from the repository")
+    if files is None:
+        files = (git(wt, "diff", "--name-only", base["tree"], "HEAD") or
+                 "").split()
+    delta = []
+    for f in sorted(set(files)):  # a guide PDF with the old text is no change
+        if f.endswith(".pdf") and (wt / f).is_file():
+            raw = subprocess.run(["git", "-C", str(wt), "show",
+                                  f"{base['tree']}:{f}"], capture_output=True)
+            if raw.returncode == 0:
+                a = subprocess.run(["pdftotext", "-q", "-", "-"],
+                                   input=raw.stdout, capture_output=True)
+                b = subprocess.run(["pdftotext", "-q", str(wt / f), "-"],
+                                   capture_output=True)
+                if a.returncode == 0 and b.returncode == 0 and \
+                        a.stdout == b.stdout:
+                    continue
+        delta.append(f)
+    bad = [f for f in delta if f.startswith(AMEND_REFUSED)]
+    if bad:
+        return full(f"the delta touches {bad[0]} (the engine, the build or "
+                    "bin/runTests)" + (f" (+{len(bad) - 1})" if len(bad) > 1
+                                       else ""))
+    plan = reach(wt, base["tree"], delta) if delta else dict(
+        cases=[], gates={}, scoped_gates=[], gui=[], fast=[], full=[],
+        why=[], generators={}, nightly_deferred={})
+    if plan["full"]:
+        return full(f"the delta reaches the full sweep ({plan['full'][0]})")
+    stems, labelled = set(), []
+    gui = bool(plan["gui"]) or any(f.startswith("gui/") for f in delta)
+    for name in base["failed"]:
+        if name == "gui-tests":
+            gui = True
+        elif name == "generated_artefacts --check":
+            pass                          # always runs
+        elif re.fullmatch(r"check_\w+", name):
+            stems.add(name)
+        else:
+            argv = runtests_label_argv(wt, name)
+            if not argv:
+                return full(f"the failed check `{name}` cannot be found in "
+                            "bin/runTests to run alone")
+            labelled.append((name, argv))
+    gates = sorted(set(plan["gates"]) | stems | {"check_doc_references"})
+    return dict(mode="incremental", why=None, base=base, delta=delta,
+                gates=gates, labelled=labelled, gui=gui, plan=plan)
+
+
+def preflight_counts(d):
+    n = len(d["gates"]) + len(d["labelled"]) + 1 + (1 if d["gui"] else 0)
+    return n, max(d["base"]["total"] - n, 0)
+
+
+def print_preflight_decision(d):
+    if d["mode"] == "full":
+        say(f"  preflight: WHOLE -- {d['why']}")
+        return
+    b = d["base"]
+    n, m = preflight_counts(d)
+    say(f"  preflight: INCREMENTAL on {b['head']} (tree {b['tree'][:10]}): "
+        f"{n} re-run, {m} carried")
+    say(f"    delta {len(d['delta'])} file(s): "
+        + (", ".join(d["delta"][:12]) + (f" (+{len(d['delta']) - 12})"
+           if len(d["delta"]) > 12 else "") if d["delta"] else "(none)"))
+    say(f"    failed before, re-run: {', '.join(b['failed']) or 'none'}")
+    say(f"    gates: {', '.join(d['gates'])}")
+    if d["labelled"]:
+        say("    runTests rows: " + ", ".join(n for n, _ in d["labelled"]))
+    say("    GUI tests: " + ("yes" if d["gui"] else "no (gui/ unchanged, "
+        "not failed)") + "; generated_artefacts --check: yes")
+
+
+def run_preflight_incr(wt, logdir, results, d):
+    """Run the delta of an incremental preflight; ONE result row under the
+    preflight's name, so a later run reads it as it reads a whole one."""
+    b = d["base"]
+    t0 = time.monotonic()
+    sub = []
+    run_gates(wt, d["gates"], logdir, sub, {})
+    for name, argv in d["labelled"]:
+        say(f"[{stamp()}] failed before, re-run: {name}  "
+            f"({' '.join(argv[1:])})")
+        rc, out = run(argv, wt, env=tree_env(wt), timeout=GATE_TIMEOUT,
+                      log=logdir / f"preflight-{name}.log")
+        sub.append((name, rc == 0, tail(out, 6)))
+    if d["gui"]:
+        if not (wt / "gui" / "node_modules").is_dir():
+            npm_ci(wt, logdir)
+        say(f"[{stamp()}] npm test in gui/ (gui/ moved or its tests failed)")
+        rc, out = run(["npm", "test"], wt / "gui", env=tree_env(wt),
+                      timeout=GATE_TIMEOUT * 2,
+                      log=logdir / "preflight-gui-tests.log")
+        sub.append(("gui-tests", rc == 0, tail(out, 6)))
+    rc, out = run([sys.executable, "bin/curate/generated_artefacts.py",
+                   "--check"], wt, env=tree_env(wt))
+    sub.append(("generated_artefacts --check", rc == 0, out.strip()[:300]))
+    reds = [n for n, ok, _ in sub if ok is not True]
+    n, carried = preflight_counts(d)
+    results.append((PREFLIGHT_ROW, not reds,
+        f"incremental preflight on {b['head']}: {n} re-run, {carried} carried"
+        f"  PASS {carried + n - len(reds)} / FAIL {len(reds)}  "
+        f"({time.monotonic() - t0:.0f}s)"
+        + "".join(f"\n    FAIL {x}" for x in reds)))
+    return reds
+
+
+def run_preflight(wt, logdir, results, decision=None):
+    """The preflight: the delta of an earlier one (`decision`, from
+    preflight_decide) or, said with its reason, the whole."""
+    if decision and decision["mode"] == "incremental":
+        return run_preflight_incr(wt, logdir, results, decision)
+    if decision:
+        say(f"[{stamp()}] preflight: WHOLE -- {decision['why']}")
+    return run_preflight_whole(wt, logdir, results)
 
 
 def tree_is_clean(wt):
@@ -1618,7 +1809,7 @@ def parse(argv):
     opts = dict(branch=None, base="origin/main", worktree=None, jobs=2,
                 validate=True, plan=False, discard=False, full=True,
                 preflight=False, amend=False, base_log=None,
-                full_ok=False)
+                full_ok=False, pf_full=False)
     it = iter(argv)
     for a in it:
         if a in ("-h", "--help"):
@@ -1644,6 +1835,8 @@ def parse(argv):
             opts["discard"] = True
         elif a == "--no-full":
             opts["full"] = False
+        elif a == "--full":
+            opts["pf_full"] = True
         elif a == "--full-sweep-approved":
             opts["full_ok"] = True
         elif a.startswith("-"):
@@ -1655,9 +1848,12 @@ def parse(argv):
         else:
             print(f"bin/integrate: one branch at a time (got {a!r} too)")
             sys.exit(2)
-    if opts["preflight"] and (opts["plan"] or not opts["validate"]):
+    if opts["preflight"] and not opts["validate"]:
         print("bin/integrate: --preflight is merge + build + the preflight; "
-              "it takes neither --plan nor --no-validate")
+              "it takes no --no-validate")
+        sys.exit(2)
+    if opts["pf_full"] and (not opts["preflight"] or opts["plan"]):
+        print("bin/integrate: --full goes with --preflight (not --plan)")
         sys.exit(2)
     if opts["amend"] and (opts["plan"] or opts["preflight"] or
                           not opts["validate"] or not opts["full"]):
@@ -1714,6 +1910,20 @@ def main(argv):
         lock_fh.seek(0); lock_fh.truncate()
         lock_fh.write(f"pid {os.getpid()}, {o['branch']}\n"); lock_fh.flush()
         globals()["_INTEGRATE_LOCK"] = lock_fh   # held until the process exits
+
+    if o["plan"] and o["preflight"]:
+        #  The incremental preflight's plan, from the BRANCH's own diff since
+        #  the last preflight's head (the merged tree may add regenerated
+        #  files; the run decides again on the merged tree).
+        say(f"PREFLIGHT PLAN for {label} ({br_sha[:10]}):")
+        base, why = preflight_base(repo, label)
+        files = None
+        if base:
+            files = (git(repo, "diff", "--name-only", base["head"], br_sha,
+                         check=False) or "").split()
+        d = preflight_decide(repo, TOOL_ROOT, label, br_sha, files=files)
+        print_preflight_decision(d)
+        return 0
 
     if o["plan"]:
         mb = git(repo, "merge-base", base_sha, br_sha)
@@ -1811,8 +2021,21 @@ def main(argv):
             wt, reg, ("pre", "node"), conflicted, touched, logdir,
             verdict["notes"], verdict["movedEngine"])
 
+        pf = None
         if o["preflight"]:
-            build_why = "--preflight: the preflight runs on the built tree"
+            pf = preflight_decide(repo, wt, label, br_sha,
+                                  force_full=o["pf_full"])
+            print_preflight_decision(pf)
+            if pf["mode"] == "incremental":
+                #  a build only if a gate it re-runs needs a binary (a delta
+                #  touching src/ is the whole preflight, above)
+                build_why = build_reason(
+                    wt, pf["delta"], dict(pf["plan"], gui=[]), conflicted,
+                    reg)
+                if build_why is None and pf["labelled"]:
+                    build_why = "a failed runTests row is re-run alone"
+            else:
+                build_why = "--preflight: the preflight runs on the built tree"
         elif o["amend"]:
             build_why = None   # decided on the DELTA, after the guides
         elif o["validate"]:
@@ -1857,7 +2080,7 @@ def main(argv):
             verdict["commits"].append(sha)
 
         if o["preflight"]:
-            red = run_preflight(wt, logdir, verdict["results"])
+            red = run_preflight(wt, logdir, verdict["results"], pf)
             verdict["preflight"] = red
             code = 1 if red else 0
         elif o["amend"]:
@@ -1893,7 +2116,9 @@ def main(argv):
             #  6a. THE PREFLIGHT, before ANY case walk (--fast or the sweep):
             #  a red here stops the integration; nothing is walked.
             if sweep or plan["fast"]:
-                red = run_preflight(wt, logdir, verdict["results"])
+                pfd = preflight_decide(repo, wt, label, br_sha)
+                print_preflight_decision(pfd)
+                red = run_preflight(wt, logdir, verdict["results"], pfd)
                 if red:
                     verdict["preflight"] = red
                     raise Stop("PREFLIGHT RED -- no case walk was launched "
