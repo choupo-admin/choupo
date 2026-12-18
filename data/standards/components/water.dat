@@ -196,7 +196,7 @@ solidPhases
             check    { T 273.15 K; quantity Hfus; value 6008 J/mol; tolerance 0.005; }
         }
         //  Feistel & Wagner (2006) / IAPWS R10-06: rho(ice Ih, 273.16 K, 611.657 Pa) = 916.709 kg/m3.
-        molarVolume { model constant; value 1.96528e-5 m3/mol; }
+        molarVolume { model constant; value 1.96528e-5; }   // m3/mol
     }
 }
 
