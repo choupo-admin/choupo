@@ -121,6 +121,11 @@ ENTRIES = [
        note="C579: one generator from gui/src/theme/tokens.json; also patches "
             "theme_color in gui/public/manifest.webmanifest and gui/index.html "
             "in place (hand-written files, so not listed)"),
+    _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
+       [PY, "bin/curate/c754_case_study_table.py"],
+       [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",
+       note="C754: the Klemola chapter's numbers, read from the cases' goldens "
+            "and reference files (the page does not run the 13 s column live)"),
     _e("designGuideIndex", ["generated/designGuideIndex.json"],
        [PY, "bin/curate/design_guide_index.py"],
        [PY, "bin/curate/design_guide_index.py", "--check"], "pre"),
