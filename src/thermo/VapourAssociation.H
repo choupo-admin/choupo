@@ -119,30 +119,67 @@ inline std::optional<Dimerisation> find(const std::string& gasSpecies)
         }
         files = scanFiles;
     }
+    //  A record is PARSED (and so recorded as consumed) only when its own
+    //  gas is the one asked for: the gas is read from the raw text first, so
+    //  a water-only case never reads the acetic-acid record (2026-12-18).
+    static std::map<std::string, std::string> fileGas;   // path -> gas word, "" = none
+    static std::mutex parseMutex;
+    std::lock_guard<std::mutex> parseLock(parseMutex);
     for (const auto& f : *files)
     {
         const std::string key = f.string();
+        auto g = fileGas.find(key);
+        if (g == fileGas.end())
+        {
+            std::string gas;
+            std::ifstream in(key);
+            std::stringstream ss;
+            ss << in.rdbuf();
+            const std::string txt = ss.str();
+            if (txt.find("vapourDimerisation") != std::string::npos)
+            {
+                for (const char* kw : { "gasSpecies", "gas" })
+                {
+                    std::size_t at = 0;
+                    while ((at = txt.find(kw, at)) != std::string::npos)
+                    {
+                        const bool lineStart = at == 0 || txt[at - 1] == '\n'
+                            || txt[at - 1] == ' ' || txt[at - 1] == '\t';
+                        std::size_t q = at + std::string(kw).size();
+                        if (lineStart && q < txt.size()
+                            && (txt[q] == ' ' || txt[q] == '\t'))
+                        {
+                            while (q < txt.size() && (txt[q] == ' ' || txt[q] == '\t')) ++q;
+                            std::size_t e = q;
+                            while (e < txt.size() && txt[e] != ';' && txt[e] != '\n'
+                                   && txt[e] != ' ' && txt[e] != '\t') ++e;
+                            gas = txt.substr(q, e - q);
+                            break;
+                        }
+                        at = q;
+                    }
+                    if (!gas.empty()) break;
+                }
+            }
+            g = fileGas.emplace(key, gas).first;
+        }
+        if (g->second.empty()) continue;            // no dimerisation block
+        if (g->second != gasSpecies) continue;
         auto it = cache.find(key);
         if (it == cache.end())
         {
             std::optional<std::pair<std::string, Dimerisation>> parsed;
-            std::ifstream in(key);
-            std::stringstream ss;
-            ss << in.rdbuf();
-            if (ss.str().find("vapourDimerisation") != std::string::npos)
+            auto e = Dictionary::fromFile(key);
+            if (e->lookupWordOrDefault("recordType", "")
+                    == "gasLiquidEquilibrium"
+                && e->found("vapourDimerisation"))
             {
-                auto e = Dictionary::fromFile(key);
-                if (e->lookupWordOrDefault("recordType", "")
-                        == "gasLiquidEquilibrium"
-                    && e->found("vapourDimerisation"))
-                {
-                    (void)checkHenryStamp(*e, key);
-                    const std::string gas = e->found("gasSpecies")
-                        ? e->lookupWord("gasSpecies") : e->lookupWord("gas");
-                    Dimerisation d = dimerisationFrom(e->subDict("vapourDimerisation"));
-                    d.record = key;
-                    parsed = std::make_pair(gas, d);
-                }
+                (void)checkHenryStamp(*e, key);
+                const std::string gas = e->found("gasSpecies")
+                    ? e->lookupWord("gasSpecies") : e->lookupWord("gas");
+                Dimerisation d = dimerisationFrom(e->subDict("vapourDimerisation"));
+                d.record = key;
+                parsed = std::make_pair(gas, d);
             }
             it = cache.emplace(key, parsed).first;
         }

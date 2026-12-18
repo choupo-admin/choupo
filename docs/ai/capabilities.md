@@ -136,6 +136,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Judging where a fitted activity model may be trusted (the ...)
 - Open programs that compute a property from the molecule (quantum ...)
 - A gas dissolved in a mixed solvent (hydrogen in aniline ...)
+- Enthalpy, entropy and heat of fusion of ice against temperature ...
 
 ## Property sources, measured data and case views (residue curves, petroleum cuts, estimates)
 
@@ -219,3 +220,4 @@ Unit keys: [`docs/ai/unit-ops.md`](https://github.com/choupo-admin/choupo/blob/m
 (the stable release, not the development line: check [`docs/ai/thermo.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/thermo.md)).
 Opening an assistant's answer in the app: File, Open Case from AI answer; the
 format is [`docs/ai/brief.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/brief.md) section 2.
+- Enthalpy and entropy of ice, heat of fusion of water, ice as DATA in water.dat (anchor `fusion`) ...

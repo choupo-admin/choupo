@@ -11625,6 +11625,72 @@ $\Delta H_\mathrm{fus}$ law.  Witness: \code{fpd01\_nacl\_freezing} reaches
 eq.~(2) (a regression of their measured ice liquidus, $\pm0.030$\,K); before
 the two corrections it was 6.835\,K (1.9\,\% low).
 
+\paragraph{The enthalpy and entropy of ice.}\label{sec:ice-enthalpy}
+The same law prices the crystal's enthalpy and entropy, so the equilibrium and
+the energy balance of a freezer are one law, \emph{carried by the record}:
+water's \code{solidPhases.iceIh.fusion} block holds the fourteen coefficients of
+eqs.~(\ref{eq:murphy-koop-ice}, \ref{eq:murphy-koop-liq}), their window and a
+\code{check} (6008\,J/mol), and the engine reads them through the pure-phase door
+(anchor \code{fusion}: \code{FusionLaw}, \code{SolidPhase::fusionGibbs},
+\code{Component::h\_formation} / \code{s\_formation}); no coefficient stands in
+the code.  The cryoscopic constant is derived from the same law,
+$K_f=RT_f^2M/\Delta H_\mathrm{fus}(T_f)$ with $T_f$ the record's triple point:
+$\Delta H_\mathrm{fus}(273.16)=6001.9$\,J/mol gives 1.862 against the declared
+anchor 1.853 (0.5\,\%; it was 1.8603 on the retired 6008).  With $r(T)=p_\mathrm{ice}/p_\mathrm{liq}$ from
+eqs.~(\ref{eq:murphy-koop-ice}, \ref{eq:murphy-koop-liq}), Gibbs--Helmholtz
+gives, with the derivatives taken analytically,
+\begin{equation}
+\Delta G_\mathrm{fus}=-RT\ln r,\qquad
+\Delta S_\mathrm{fus}=R\ln r+RT\,\frac{\mathrm d\ln r}{\mathrm dT},\qquad
+\Delta H_\mathrm{fus}=RT^2\,\frac{\mathrm d\ln r}{\mathrm dT},\label{eq:ice-fusion-h}
+\end{equation}
+and the crystal of water on the window $123<T<332$\,K is the liquid rung of the
+record less them:
+\begin{equation}
+h_\mathrm{ice}(T)=h_\mathrm{liq}(T)-\Delta H_\mathrm{fus}(T),\qquad
+s_\mathrm{ice}(T)=s_\mathrm{liq}(T)-\Delta S_\mathrm{fus}(T).\label{eq:ice-rung}
+\end{equation}
+The liquid leg stays the record's (water: $C_p=75.5$\,J/mol/K, constant), so the
+ice heat capacity is IMPLIED, $C_{p,\mathrm{ice}}=C_{p,\mathrm{liq}}-\mathrm d\Delta
+H_\mathrm{fus}/\mathrm dT$, with $\mathrm d\Delta H_\mathrm{fus}/\mathrm dT=RT\,(2\,\mathrm d\ln r/\mathrm dT+T\,\mathrm d^2\ln r/\mathrm dT^2)$:
+\begin{center}
+\begin{tabular}{lrrrr}
+$T$ / K & 273.15 & 263.15 & 258.15 & 253.15\\\hline
+$\Delta H_\mathrm{fus}$ / J\,mol$^{-1}$ & 6001.9 & 5620.5 & 5424.0 & 5218.8\\
+$\Delta S_\mathrm{fus}$ / J\,mol$^{-1}$K$^{-1}$ & 21.972 & 20.549 & 19.795 & 18.993\\
+implied $C_{p,\mathrm{ice}}$ / J\,mol$^{-1}$K$^{-1}$ & 37.9 & 36.7 & 35.5 & 33.2\\
+\end{tabular}
+\end{center}
+Before this rung, the crossing was taken at 298\,K with $C_{p,\mathrm{ice}}\approx
+C_{p,\mathrm{liq}}$, i.e.\ $\Delta H_\mathrm{fus}=6008$\,J/mol at every $T$: 789\,J/mol
+(15\,\%) high at $-20$\,\textdegree C.  A solid heat-capacity block on the record
+would not have fixed it, because the crossing is at 298\,K.  ANCHORS: at 273.15\,K,
+6001.9\,J/mol against the record's IAPWS 6008 ($-0.10$\,\%) and against
+Feistel \& Wagner~\cite{FeistelWagner2006}, 333.43\,kJ/kg = 6006.8\,J/mol
+($-0.08$\,\%).  Below the melting point the second source is the ice of
+Feistel \& Wagner (their Table~13, $c_p$ at 101\,325\,Pa, integrated) joined to
+the record's liquid: 5622.9 and 5225.8\,J/mol at 263.15 and 253.15\,K, against
+5620.5 and 5218.8 here ($-0.04$ and $-0.13$\,\%); their ice $c_p$ is 37.75,
+36.4 and 35.1\,J/mol/K at 273, 263 and 253\,K.  Identity (CT4):
+$\Delta H=\Delta G+T\Delta S$ and $\Delta H=-T^2\,\mathrm d(\Delta G/T)/\mathrm dT$
+hold to round-off on the window.  LIMITS: the record's liquid $C_p$ is
+constant, while supercooled water's rises steeply below about 243\,K; the
+implied ice $C_p$ is therefore 21.9 at 243\,K and 0.3 at 233\,K, which is wrong,
+and the ice enthalpy is to be trusted only down to about 250\,K.  Outside
+123--332\,K the law is refused by name (the retired \code{sublimation\{Hfus\}}
+fallback is gone from water); every other crystal keeps the crossing at 298\,K
+or its own \code{pureSolid} rung.  WEAK POINTS (2026-12-18).  (i) The sublimation
+line of the phase diagram takes $\Delta H_\mathrm{sub}=h_\mathrm{gas}-h_\mathrm{ice}$
+through the door, and the engine's liquid/ideal-gas datum of water gives 45\,624
+against 45\,054\,J/mol at 273.16\,K, so the line moved by up to 6.8\,\% in $P$
+(slice W1 fixes the datum).  (ii) The fusion line takes
+$\Delta V_\mathrm{fus}=V_\mathrm{liq}-V_\mathrm{ice}$ and the Rackett liquid is about
+2\,\% too dense near 0\,\textdegree C, so the line moved by up to 0.61\,\% in $T$.
+(iii) The 130 case-local copies of water that carry no \code{fusion} block fall
+to the announced constant-$\Delta H_\mathrm{fus}$ law (the freezer of flash21 on
+such a copy gives $-150.68$\,kW against $-139.50$\,kW on the record); slice~C
+refreshes them.
+
 \paragraph{The freeze path: ice withdrawn from the speciation.}\label{sec:freeze-path}
 Operation \code{freezePath} (\file{src/propertyOps/FreezePath.cpp}) cools an
 aqueous analysis along \code{temperature \{ from; to; n; \}}.  The

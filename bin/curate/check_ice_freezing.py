@@ -271,13 +271,21 @@ def main() -> int:
 
     # ---- the record's own numbers, read live ---------------------------
     wt = live(WATER.read_text())
-    Hfus = block_scalar(wt, "sublimation", "Hfus")
+    #  Since named-phases S2 the record carries no `sublimation { Hfus }`: the
+    #  calorimetric 6008 J/mol is the `check` of solidPhases.iceIh.fusion, and
+    #  the K_f below reads the heat of fusion the law implies at triplePoint.T.
+    mchk = re.search(r"fusion\s*\{.*?check\s*\{[^}]*value\s+([0-9.]+)\s*J/mol",
+                     wt, re.S)
+    Hfus = float(mchk.group(1)) if mchk else None
+    if re.search(r"^sublimation\s*$", wt, re.M):
+        fail.append("water.dat still carries a `sublimation {}` block: its "
+                    "Hfus is a second source beside solidPhases.iceIh.fusion")
     Tfus = block_scalar(wt, "triplePoint", "T")
     MW = scalar(wt, "MW")
     Kf_anchor = scalar(wt, "K_f")
     if None in (Hfus, Tfus, MW):
         print("check_ice_freezing: FAILED\n  water.dat no longer declares "
-              "sublimation.Hfus / triplePoint.T / MW -- the crystal reference "
+              "solidPhases.iceIh.fusion.check / triplePoint.T / MW -- the crystal reference "
               "cannot be formed, and the probe is stale, not the engine")
         return 1
 
@@ -383,7 +391,12 @@ def main() -> int:
                     "is present but contributes nothing")
 
     # ---- (e) K_f derived, and only where its inputs exist ------------------
-    want_Kf = R_GAS * Tfus * Tfus * (MW / 1000.0) / Hfus
+    #  dH_fus(Tfus) from the gate's own transcription of eqs. (7)/(10)
+    #  (Gibbs-Helmholtz, central difference), not from the engine.
+    _h = 1e-3
+    dH_law = R_GAS * Tfus * Tfus * (math.log(mk_ratio(Tfus + _h))
+                                    - math.log(mk_ratio(Tfus - _h))) / (2 * _h)
+    want_Kf = R_GAS * Tfus * Tfus * (MW / 1000.0) / dH_law
     w = d["Kf_water"]
     if w["result"] != "ok":
         fail.append("water's K_f could not be read: " + w["result"])
@@ -398,7 +411,7 @@ def main() -> int:
         if abs(w["K_f"] - want_Kf) > 1e-5:
             fail.append(
                 f"water's K_f is {w['K_f']:.6f}; R*Tf^2*M/dHfus from its own "
-                f"triplePoint.T={Tfus} MW={MW} Hfus={Hfus} gives "
+                f"triplePoint.T={Tfus} MW={MW} dHfus(law)={dH_law:.2f} gives "
                 f"{want_Kf:.6f}")
         if Kf_anchor and abs(w["anchor"] - Kf_anchor) > 1e-9:
             fail.append(
@@ -612,6 +625,55 @@ def main() -> int:
             fail.append(f"(g) control flash21 as shipped: exit {rc}, "
                         "announcement present = %s (it must run, and the aid "
                         "must not bind)" % ("limited to 90 %" in out))
+
+    # ---- (h) THE ICE ENTHALPY, freeze-unit S1 (Theory Guide sec:ice-enthalpy)
+    #  The engine's dH = h_liq - h_ice, dS = s_liq - s_ice (the ladders the
+    #  energy balance reads) and dG (the equilibrium) are three numbers of ONE
+    #  law.  Held: (1) dH = dG + T dS to 1e-12 relative; (2) Gibbs-Helmholtz,
+    #  dH = -T^2 d(dG/T)/dT, by central difference of the engine's own dG to
+    #  1e-9; (3) the anchor, dH(273.15) = 6001.9 against IAPWS 6008 J/mol
+    #  within 0.2 %, the source's own offset being -0.10 %.  The sabotage
+    #  (ice priced at the liquid Cp, dH constant at its 273.15 K value) must
+    #  fail (2) -- a gate that cannot fail proves nothing.
+    ie = d.get("iceEnthalpy", {})
+    if ie.get("result") != "ok" or not ie.get("rows"):
+        fail.append("(h) the ice-enthalpy probe did not run: "
+                    + str(ie.get("result")))
+    else:
+        def gh_err(T, dGp, dGm, dH):
+            hh = 1e-3
+            fd = -T * T * (dGp / (T + hh) - dGm / (T - hh)) / (2 * hh)
+            return abs(fd - dH) / abs(dH)
+
+        rows_h = {round(r["T"], 2): r for r in ie["rows"]}
+        for T, r in rows_h.items():
+            e1 = abs(r["dH"] - (r["dG"] + T * r["dS"])) / abs(r["dH"])
+            if e1 > 1e-12:
+                fail.append(f"(h) {T} K: dH != dG + T dS, relative {e1:.2e} "
+                            "(> 1e-12) -- the enthalpy and the equilibrium "
+                            "are two laws")
+            e2 = gh_err(T, r["dGp"], r["dGm"], r["dH"])
+            if e2 > 1e-9:
+                fail.append(f"(h) {T} K: Gibbs-Helmholtz by central difference"
+                            f" off by {e2:.2e} (> 1e-9)")
+        r0 = rows_h.get(273.15)
+        if r0 is None:
+            fail.append("(h) no 273.15 K row")
+        else:
+            if abs(r0["dH"] - 6001.9) > 0.1 or abs(r0["dH"] / 6008.0 - 1) > 2e-3:
+                fail.append(f"(h) dH_fus(273.15) = {r0['dH']:.2f} J/mol, "
+                            "expected 6001.9 (Murphy & Koop) and within 0.2 % "
+                            "of IAPWS 6008")
+            r1 = rows_h[253.15]
+            if gh_err(253.15, r1["dGp"], r1["dGm"], r0["dH"]) <= 1e-9:
+                fail.append("(h) SABOTAGE SURVIVES: dH held constant at its "
+                            "273.15 K value (ice at the liquid Cp) passes "
+                            "Gibbs-Helmholtz at 253.15 K")
+        notes.append("ice enthalpy: dH = dG + T dS to 1e-12 and Gibbs-"
+                     "Helmholtz to 1e-9 at 6 temperatures; dH_fus(273.15) = "
+                     f"{rows_h[273.15]['dH']:.1f} J/mol against IAPWS 6008 "
+                     f"({(rows_h[273.15]['dH']/6008.0-1)*100:.2f} %); ice at "
+                     "the liquid Cp is refused")
 
     if fail:
         print("check_ice_freezing: FAILED")
