@@ -77,7 +77,7 @@ public:
     virtual scalar g(const Component&, const std::string& phase, scalar T, scalar P) const = 0;
     virtual scalar cp(const Component&, const std::string& phase, scalar T, scalar P) const;
     virtual scalar v(const Component&, const std::string& phase, scalar T, scalar P) const;
-    virtual const char* anchor() const = 0;      // "datum" | "legacyCrossing"
+    virtual const char* anchor() const = 0;      // "datum" | "legacyCrossing" | "fusion"
 };
 
 //  A cheap value handle: component, phase name, the law that prices it.

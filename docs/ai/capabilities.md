@@ -217,3 +217,4 @@ Unit keys: [`docs/ai/unit-ops.md`](https://github.com/choupo-admin/choupo/blob/m
 (the stable release, not the development line: check [`docs/ai/thermo.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/thermo.md)).
 Opening an assistant's answer in the app: File, Open Case from AI answer; the
 format is [`docs/ai/brief.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/brief.md) section 2.
+- Enthalpy and entropy of ice, heat of fusion of water, ice as DATA in water.dat (anchor `fusion`) ...

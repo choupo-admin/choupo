@@ -30,6 +30,7 @@ License
 #include "CasePackage.H"
 #include "Speciate.H"
 #include "core/Advisory.H"
+#include <filesystem>
 #include "thermo/Component.H"
 #include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
@@ -185,12 +186,15 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
     //  -- water and its ice: the SAME SolidPhase the freezingPoint op uses
     std::vector<std::string> names{"water"};
     std::vector<Component> comps;
+    //  The CASE's water (case > standards): the package's own record when the
+    //  property dictionary lists water, else the resolved catalogue record
+    //  with the case overlay -- never a bare read of standards/.
     {
+        const std::filesystem::path wp = records::componentBase("water");
+        DictPtr wd = Dictionary::fromFile(wp.string());
+        wd = Database::applyCaseOverlay("water", wd, wp.string()).dict;
         Component w;
-        w.readFromDict(Dictionary::fromFile(
-            (Database::currentRoot().empty() ? std::string("data")
-                                             : Database::currentRoot())
-            + "/standards/components/water.dat"));
+        w.readFromDict(wd);
         comps.push_back(std::move(w));
     }
     SolidPhase ice(Dictionary::fromString(

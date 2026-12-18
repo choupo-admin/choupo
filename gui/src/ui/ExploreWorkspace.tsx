@@ -112,7 +112,6 @@ import { defaultMapMetric, gibbsMapAtoms, mapMetricCandidates, parseFormulaAtoms
 import { PURE_PROPS, isPureProp, scanPropertyKeys } from "../case/scanProperties.js";
 import { theoryUrl } from "../case/exploreTheory.js";
 import { hasPair } from "../case/pairsCatalogue.js";
-import { solidPhaseFor } from "../case/solidPhaseData.js";
 import { mergeTernaryCsvs, workerCount } from "../case/ternaryParallel.js";
 import {
   BJERRUM_FAMILIES, bjerrumChunks, bjerrumEngineNotes, bjerrumOutput, bjerrumPhGrid,
@@ -704,14 +703,14 @@ export function ExploreWorkspace() {
     if (plotType === "phase") {
       // Pure-compound P-T via the purePhaseDiagram engine op (Clapeyron physics
       // lives there).  Saturation uses AmbroseWalton (valid to Tc) via a
-      // case-local overlay; `solid` (if curated) adds sublimation + fusion.
+      // case-local overlay; a record with a `fusion` law (water: solidPhases.iceIh) adds sublimation + fusion, read by the engine through the pure-phase door.
       const c = selected[0] ?? "";
       return {
         components: [c],
         properties: [],
         axis: { variable: "T", from: 0, to: 1, n: 2 },   // unused
         state: { composition: { [c]: 1 } },
-        phaseDiagram: { grid: Math.max(20, Math.round(nPts)), solid: solidPhaseFor(c) },
+        phaseDiagram: { grid: Math.max(20, Math.round(nPts)) },
         componentFiles: {
           ...localComponentFiles,   // case-local components reach the run too
           //  A case copy that shadows a catalogue record must say what it is, or the

@@ -70,6 +70,33 @@ const ForwardingLaw& datumLaw()
 const ForwardingLaw& legacyCrossingLaw()
 { static const ForwardingLaw l("legacyCrossing"); return l; }
 
+//  The `fusion` anchor (named-phases S2): the crystal is the record's LIQUID
+//  minus dG_fus(T) of the record's fusion law.  h and s forward to Component,
+//  whose solid branch reads the same law (one arithmetic, no copy); cp is the
+//  liquid's less d(dH_fus)/dT; v is the record's crystal molar volume.
+class FusionAnchorLaw : public ForwardingLaw
+{
+public:
+    FusionAnchorLaw() : ForwardingLaw("fusion") {}
+    scalar cp(const Component& c, const std::string&, scalar T, scalar) const override
+    {
+        if (!c.hasCpLiquid())
+            throw std::runtime_error("PurePhase: fusion anchor of '" + c.name()
+                + "' needs the liquid heat-capacity law");
+        return c.cpLiquid().Cp(T) - c.fusionLaw().dCpfus(T);
+    }
+    scalar v(const Component& c, const std::string&, scalar, scalar) const override
+    {
+        if (!(c.fusionLaw().molarVolume() > 0.0))
+            throw std::runtime_error("PurePhase: solidPhases." + c.fusionPhase()
+                + " of '" + c.name() + "' declares no `molarVolume`");
+        return c.fusionLaw().molarVolume();
+    }
+};
+
+const FusionAnchorLaw& fusionLaw()
+{ static const FusionAnchorLaw l; return l; }
+
 } // namespace
 
 scalar PurePhaseLaw::cp(const Component& c, const std::string& phase, scalar T, scalar) const
@@ -107,6 +134,8 @@ scalar PurePhaseLaw::v(const Component& c, const std::string& phase, scalar, sca
 
 PurePhase PurePhase::of(const Component& c, const std::string& phase)
 {
+    if (phase == "solid" && c.hasFusionLaw() && !c.hasRung("pureSolid"))
+        return PurePhase(c, fusionLaw(), phase);
     const char* r = rungOf(phase);
     const bool datum = (r[0] != '\0') && c.hasRung(r);
     return PurePhase(c, datum ? static_cast<const PurePhaseLaw&>(datumLaw())

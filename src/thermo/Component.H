@@ -49,6 +49,7 @@ Description
 #include <map>
 #include <set>
 #include <memory>
+#include "thermo/phase/FusionLaw.H"
 #include <string>
 #include <utility>
 #include <vector>
@@ -703,6 +704,12 @@ public:
     //  consumes it.
     scalar K_f() const { return K_f_; }
 
+    //  The record's `solidPhases.<phase>.fusion` law (named-phases S2), or
+    //  null.  The crystal's Gibbs energy is the liquid's minus dG_fus(T).
+    bool hasFusionLaw() const { return static_cast<bool>(fusion_); }
+    const FusionLaw& fusionLaw() const { return *fusion_; }
+    const std::string& fusionPhase() const { return fusionPhase_; }
+
     //  The declared anchor, 0 if the record declares none, and whether K_b
     //  above came from the derivation or fell back to the anchor.  Both are
     //  for the glass-box report: a student must be able to see which.
@@ -929,6 +936,8 @@ private:
     scalar      K_b_anchor_ = 0.0;   // declared value, kept as a cross-check
     scalar      K_f_anchor_  = 0.0;  // ditto for the cryoscopic twin
     bool        K_f_derived_ = false;
+    std::shared_ptr<const FusionLaw> fusion_;   // solidPhases.<p>.fusion
+    std::string fusionPhase_;
     bool        K_b_derived_ = false; // true when K_b_ came from R Tb^2 M / dHvap
     std::string reviewStatus_;        // interim | reviewed | (absent = unmarked)
     bool   hansenSet_ = false;        // the `hansen {}` trio, all or none

@@ -30,6 +30,7 @@ License
 #include "thermo/PropertyDomainError.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/Component.H"
+#include "thermo/phase/PurePhase.H"
 
 #include <algorithm>
 #include <cmath>
@@ -88,6 +89,20 @@ int PurePhaseDiagram::run(const DictPtr& dict,
         Hfus = comp.subHfus();
         Hsub = comp.subHsub();
     }
+    //  A record with a `fusion` law (water: solidPhases.iceIh) gives the whole
+    //  solid block through the pure-phase door: the triple point from
+    //  `triplePoint`, dH_fus from the law, dH_sub = h_gas - h_ice, and the
+    //  fusion-line slope from the crystal's molar volume against the liquid's.
+    if (comp.hasFusionLaw() && comp.subTripleT() > 0.0)
+    {
+        Tt = comp.subTripleT();
+        Pt = comp.subTripleP();
+        const PurePhase ice = thermo.purePhase(0, "solid");
+        Hfus = comp.fusionLaw().dHfus(Tt);
+        Hsub = thermo.purePhase(0, "gas").h(Tt) - ice.h(Tt);
+        if (comp.fusionLaw().molarVolume() > 0.0)
+            dVfus = thermo.liquidMolarVolumeOf(0, Tt) - ice.v(Tt);
+    }
     if (dict->found("solid"))
     {
         // op-dict fills any gap the component left, and is the sole deltaVfus
@@ -97,7 +112,7 @@ int PurePhaseDiagram::run(const DictPtr& dict,
         if (Pt   <= 0.0) Pt   = s->lookupScalarOrDefault("tripleP", 0.0);
         if (Hfus <= 0.0) Hfus = s->lookupScalarOrDefault("Hfus", 0.0);
         if (Hsub <= 0.0) Hsub = s->lookupScalarOrDefault("Hsub", 0.0);
-        dVfus = s->lookupScalarOrDefault("deltaVfus", 0.0);
+        if (dVfus == 0.0) dVfus = s->lookupScalarOrDefault("deltaVfus", 0.0);
     }
     // The sublimation line needs the triple point + Hsub; the fusion line in
     // addition needs Hfus and deltaVfus.  Draw the sublimation curve + triple
