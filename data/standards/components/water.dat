@@ -118,6 +118,7 @@ liquidHeatCapacity
     model         polynomial;
     coefficients  (3163.68803744459  -52.18912802423  0.374262199485233  -0.00147469461451508  3.44293637308295e-06  -4.75412193473235e-09  3.58647148703227e-12  -1.13526101402812e-15);
     Trange        (273.16  523.15);
+    extrapolation linear;   // outside Trange: the tangent at the edge, announced (degree 7 diverges there)
     check { formulation IAPWS-95; }   // evaluated over Trange within R6-95's own cp uncertainty
 }
 
@@ -369,7 +370,7 @@ provenance
         fittedBy      "bin/curate/fit_water_liquid_cp.py";
         validity      (273.16 523.15);
         uncertainty   "fit residual vs IAPWS-95: RMS 0.006 %, max 0.033 % in cp; integrated H from 298.15 K within 0.1 J/mol; R6-95 states 0.1 % for liquid cp at these states (Fig. 3)";
-        notes         "IAPWS R6-95(2018) Sec. 6, Fig. 3: attribution to IAPWS; the polynomial is not claimed outside its Trange (the script prints the extrapolation)";
+        notes         "IAPWS R6-95(2018) Sec. 6, Fig. 3: attribution to IAPWS; nothing is claimed outside Trange, where cp continues along the tangent at the edge (extrapolation linear; the script prints it against the kernel)";
     }
     liquidThermalConductivity
     {
