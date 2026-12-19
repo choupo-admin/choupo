@@ -35,3 +35,8 @@ utility cryst                  cooling.chilledWater.T 298.15           1e-4
 utility cryst                  cooling.chilledWater.kg_s 0.293175030532   1e-4
 utility cryst                  cooling.chilledWater.eur_h 0.088656129233   1e-4
 source  cryst                  liquidDensity    idealMixing[anchoredRackett],idealMixing[referenceEquation.IAPWS95+anchoredRackett+massWithoutVolume] exact
+boundary global                 H_feeds_kW       -12921.9202382   1e-4
+boundary global                 Q_boundary_kW    -6.15667564118   1e-4
+boundary global                 H_products_kW    -12928.0769139   1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 6.15667564118    1e-4
