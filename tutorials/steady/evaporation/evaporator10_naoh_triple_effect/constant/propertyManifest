@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/NaOH.dat"  "76ba64b9b1ecb8487caa6b74ff9090de2170f66fb9cf56be3958e492b2f07710";
+        "components/NaOH.dat"  "b50dd2decb8c809585352f1f63b0d6ffa5e26ac6dd1870f365ac8c9847264b4c";
         "components/water.dat"  "55a662e42a7e043bcc930f784b95f7e273426bf0cc9784ac9f55e0faee60eafe";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

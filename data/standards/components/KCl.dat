@@ -65,3 +65,17 @@ solidPhases
         crystal { rho_p 1988.0; k_v 1.0; habit cube; }
     }
 }
+
+// CRYSTAL heat capacity (sylvite), in the published form: the T^-2 and T^-0.5
+// terms are why this is not a `polynomial`.
+solidHeatCapacity
+{
+    model         robieHemingway;      // Cp = A1 + A2 T + A3 T^-2 + A4 T^-0.5 + A5 T^2  [J/(mol*K)]
+    coefficients  ( -24.52  4.852e-2  -1.605e6  1.371e3  0 );
+    Trange        ( 298  1043 );       // K
+}
+
+provenance
+{
+    solidHeatCapacity { origin literature; method "Robie & Hemingway, U.S. Geological Survey Bulletin 2131 (1995) p. 53, sylvite A1 to A4 as printed (A5 is blank); Cp(298.15 K) 51.29 J/(mol K) is the value its p. 252 tabulates"; }
+}
