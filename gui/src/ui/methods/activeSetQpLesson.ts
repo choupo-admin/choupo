@@ -260,7 +260,7 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       { sym: "m_r", means: "the value the laboratory reported for quantity r" },
       { sym: "\\sigma_r", means: "the declared standard uncertainty of measurement r, in the units of the measurement" },
       { sym: "u_r", means: "the correction to row r in units of its own standard uncertainty" },
-      { sym: "C", means: "the coefficient rows of the enforced laws: charge per mole for electroneutrality, atoms per mole for conservation of an element" },
+      { sym: "C", means: "the coefficient rows of the enforced laws: charge per mole for {@electroneutrality|electroneutrality}, atoms per mole for conservation of an element" },
       { sym: "x", means: "the vector of reconciled values" },
       { sym: "t", means: "the value each law requires: zero net charge, the measured element total" },
     ],
@@ -337,7 +337,7 @@ export const QP_LIMITS: readonly LessonLimit[] = [
     id: "reconciliation-is-not-chemistry",
     title: "Reconciliation and chemistry",
     body: "Every number of the reconciliation table is a measurement, or the distance a measurement is "
-      + "moved to obtain an admissible inlet; none is a chemistry result. The ions, the solved pH and "
+      + "moved to obtain an admissible inlet; none is a chemistry result. The ions, the solved {@ph|pH} and "
       + "the phase split are computed afterwards in a separate layer. The engine keeps the two apart: "
       + "a corrected row carries the value the laboratory reported, corrections are quoted in sigma, and "
       + "the two use different key spaces. The data flow is one way, analysis to reconciliation to "

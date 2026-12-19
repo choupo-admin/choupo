@@ -76,7 +76,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "\\alpha_1, \\alpha_2", means: "ranges of the two terms", unit: "(kg/mol)^1/2" },
       { sym: "e", means: "the base of the natural logarithm" },
       { sym: "g(x)", means: "the function of the Pitzer expansion that decays from 1 at x = 0 to 0 for large x" },
-      { sym: "I", means: "ionic strength", unit: "mol/kg" },
+      { sym: "I", means: "{@ionic-strength|ionic strength}", unit: "mol/kg" },
     ],
     note: "In the engine: a Pitzer pair record declares the complexes its fit was made with, and on pitzerHMW "
       + "a complex made of exactly the two members of a pair that has a record is activated only if the record names it "
@@ -111,7 +111,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "with the coefficients in pure water because the ionic strength there is so low, and "
       + "parts from them as soon as salt is added: the engine says so in a note, because Davies "
       + "is trusted only to a fraction of a mol/kg.",
-    note: "In the engine: a speciate operation with equilibrate { minerals ( gypsum ); }, one per NaCl molality, "
+    note: "In the engine: a speciate operation with equilibrate { minerals ( gypsum ); }, one per NaCl {@molality|molality}, "
       + "per parameter set; the page subtracts the precipitated amount from the total. The shape of the curve "
       + "(a maximum near the middle of the range) is the check that the page can state without a measurement.",
   },
