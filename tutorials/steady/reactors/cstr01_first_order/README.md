@@ -24,7 +24,7 @@ reaction is only mildly exothermic; see lesson 4).
 4. **Isothermal means somebody removes the heat.**  The liquid-phase
    esterification is only mildly exothermic: calorimetry puts it at about
    −3 to −4 kJ/mol, and Choupo prices it from the four liquid formation
-   enthalpies at about −2.1 kJ/mol at 350 K (`dHrxn_kJ_per_mol` in the
+   enthalpies at about −2.4 kJ/mol at 350 K (`dHrxn_kJ_per_mol` in the
    log; `Q_kW = −0.148`).  Acetic acid's liquid is bridged to the
    ideal-gas monomer datum through the heat of vaporising to the MONOMER
    (the measured latent heat at Tb plus the dissociation of the dimers its

@@ -63,6 +63,17 @@ slice appends one function and one list entry):
       proportional to T.  The residue less that term is held to the record's
       tolerance.  The ideal-gas residue is printed beside it: it is the error
       of the ideal-vapour assumption, not of the liquid;
+      THE PINS OF THE EIGHT ORGANICS BRIDGED BY A DATUM (2026-12-19, W1e).
+      Fifteen of their 24 ideal-gas residues fell (2Butanol at Tb -543 -> +64,
+      2Methyl1Propanol -666 -> -191, ethylAcetate -141 -> -72); nine ROSE, the
+      three points each of ethanol, methanol and methylTertButylEther.  The
+      ideal-gas residue of a right liquid is not zero: it is RT ln phi_sat(T)
+      less the tie.  From Tsonopoulos that is, at Tb, -76 J/mol for ethanol
+      (was +19, now -69: closer, the old near-zero was a cancellation), -51
+      for methanol (was -65, now -96) and -66 for the ether (was -117, now
+      -128): these two are FARTHER from it, by 30 and 11 J/mol.  Their heat at
+      298.15 K is the measured one; what misses is the constant or fitted heat
+      capacities that carry it to Tb, and the vapour-pressure slope;
   (a, copies) a case's own copy of such a record is asked the same question.
       A copy without the block still prices its liquid on the Watson
       estimate: those are counted in GROUPS of equal residues, and a group

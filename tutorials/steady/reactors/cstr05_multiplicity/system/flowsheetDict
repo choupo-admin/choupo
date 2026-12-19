@@ -27,9 +27,9 @@
   This case was written for exactly that: a 300 K feed, a negligible rate
   there, and an ignited branch reached by `T_guess`.  It no longer shows it.
   After the acetic-acid correction (docs/design/acetic-acid-latent-heat-closure.md)
-  the liquid esterification is nearly thermoneutral (dH_rxn about -2.7 kJ/mol,
+  the liquid esterification is nearly thermoneutral (dH_rxn about -3.0 kJ/mol,
   where the engine used to print about -25.7), the complete-conversion
-  adiabatic temperature is only 310.7 K, and G(T) is far too small to cut the
+  adiabatic temperature is only 312.0 K, and G(T) is far too small to cut the
   removal line more than once: the scan finds ONE steady state, 300.04 K,
   whatever `T_guess` is (380 here, and the log says it landed from it).
 

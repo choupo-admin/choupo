@@ -83,16 +83,22 @@ remedy that does not work).
       aceticAcid / ethanol / ethylAcetate / water crossed gas -> liquid must
       land within a band of the liquid formation enthalpies (-484.3 +-5,
       -277.0 +-2, -479.3 +-2, -285.83 +-2 kJ/mol), and the esterification
-      heat they give within +-5 kJ/mol of -3.83.  Measured with the derived
-      bridge: acetic acid -484.06 (+0.24), ethanol -277.90, ethyl acetate
-      -478.22, water -285.83 (its record's vaporisation datum); reaction
-      -2.09 kJ/mol at 298 K against the references' -3.83.  Without it
+      heat they give within +-1 kJ/mol of the one MEASURED in a calorimeter,
+      -3.7 +-0.2 (hydrolysis of ethyl acetate, liquid, Wadso 1958, NIST
+      WebBook, ethyl acetate, reaction page).  Measured 2026-12-19: acetic
+      acid -484.06 (+0.24), ethanol -277.41, ethyl acetate -478.61, water
+      -285.83, the last three through their records' vaporisation data;
+      reaction -2.97 kJ/mol at 298 K, 0.73 short.  With the Watson estimate on
+      all of them it was -2.66, with water alone corrected -2.09: the 1 kJ/mol
+      band refuses both.  What is left is not the latent heats but the four GAS
+      formation enthalpies, which come from different evaluations.
+      THE MONOMER BRIDGE: acetic acid carries no vaporisation datum (its vapour
+      associates); the heat the engine derives from the dimer equilibrium,
+      liquid to ideal-gas monomer, is held to the measured quantity of the same
+      meaning, 51.6 +-1.5 kJ/mol (Konicek & Wadso 1970, NIST WebBook):
+      51.81.  Bridged without the dimer
       acetic acid sat at -460.43 (+23.87) and the reaction at -26.3 (cstr01
-      published Q = -1.879 kW at 0.07304 mol/s = -25.7 kJ/mol).  The band is
-      wide on purpose: the residual is Watson's extrapolation to 298 K for
-      the three organics, which this arm does not claim to fix.  (Water left
-      that list on 2026-12-19.  The sum moved AWAY from -3.83 by the 0.57
-      kJ/mol its error had been cancelling.)  SABOTAGE (by hand, 2026-11-02): the
+      published Q = -1.879 kW at 0.07304 mol/s = -25.7 kJ/mol).  SABOTAGE (by hand, 2026-11-02): the
       `vapourDimerisation` key of chemistry/aceticAcid-dissolution.dat
       renamed -> arm (j) FAILED naming aceticAcid +23.87 kJ/mol; record
       restored.  (Only the acetic-acid enthalpy band fires in that case; the
@@ -387,20 +393,33 @@ def main() -> int:
             ok_liq = False
     if ok_liq:
         rxn = hl["ethylAcetate"] + hl["water"] - hl["aceticAcid"] - hl["ethanol"]
-        REF_RXN = (-479.3 - 285.83 + 484.3 + 277.0) * 1e3     # -3.83 kJ/mol
-        if abs(rxn - REF_RXN) > 5.0e3:
+        REF_RXN, TOL_RXN = -3.7e3, 1.0e3     # Wadso 1958, +-0.2 kJ/mol
+        if abs(rxn - REF_RXN) > TOL_RXN:
             fail.append(f"(j) liquid esterification heat {rxn/1e3:.2f} kJ/mol "
-                        f"is {(rxn-REF_RXN)/1e3:+.2f} from the value the four "
-                        f"liquid formation enthalpies give ({REF_RXN/1e3:.2f}), "
-                        "band +-5 kJ/mol.  A bridge to the wrong vapour shifts "
-                        "this by the dimer dissociation heat (~26 kJ/mol).")
+                        f"is {(rxn-REF_RXN)/1e3:+.2f} from the calorimetric "
+                        f"{REF_RXN/1e3:.2f} (Wadso 1958), band "
+                        f"+-{TOL_RXN/1e3:g} kJ/mol.  A bridge to the wrong vapour "
+                        "shifts this by the dimer dissociation heat (~26 "
+                        "kJ/mol); a Watson bridge on one partner, by ~0.5.")
         else:
             checked.append(f"the liquid esterification heat is {rxn/1e3:.2f} "
-                           f"kJ/mol against {REF_RXN/1e3:.2f} from the liquid "
-                           "formation enthalpies (acetic acid bridged to the "
+                           f"kJ/mol against {REF_RXN/1e3:.2f} measured "
+                           "(acetic acid bridged to the "
                            "datum's monomer, "
                            f"{(hl['aceticAcid']+484.3e3)/1e3:+.2f} kJ/mol out)")
-
+    #  The monomer bridge itself: gas datum of the record less the liquid the
+    #  engine derives, against the calorimetric heat to the ideal-gas MONOMER.
+    if "aceticAcid" in hl:
+        gas = float(parse_file(ROOT / "data" / "standards" / "components" / "aceticAcid.dat")
+                    .get("standardThermochemistry").word("dHf_298"))
+        br = gas - hl["aceticAcid"]
+        if abs(br - 51600.0) > 1500.0:
+            fail.append(f"(j) aceticAcid: the bridge from the liquid to the ideal-gas "
+                        f"monomer is {br/1e3:.2f} kJ/mol at 298.15 K; measured 51.6 "
+                        "+-1.5 (Konicek & Wadso 1970)")
+        else:
+            checked.append(f"acetic acid's monomer bridge is {br/1e3:.2f} kJ/mol "
+                           "against 51.6 +-1.5 measured")
 
     # ---- (k) the ASSOCIATED VAPOUR: pure limit + latent heat at Tb --------
     fail_k, checked_k = arm_k()
