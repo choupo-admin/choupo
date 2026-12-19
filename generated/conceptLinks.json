@@ -2996,6 +2996,135 @@
       "linkedFrom": []
     },
     {
+      "id": "newton-method",
+      "name": "Newton's method",
+      "terms": [
+        "Newton's method",
+        "Newton method",
+        "Newton-Raphson",
+        "Newton iteration",
+        "Newton step"
+      ],
+      "not": [
+        "Gauss-Newton",
+        "quasi-Newton"
+      ],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "fixed-point-and-newton-scalar-and-vector",
+      "title": "Fixed point and Newton, scalar and vector",
+      "linkedFrom": [
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-isotherms",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "tear-streams",
+          "marks": 1
+        },
+        {
+          "tool": "linear-algebra-without-pain",
+          "marks": 1
+        },
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        },
+        {
+          "tool": "quasi-newton",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "order-of-convergence",
       "name": "Order of convergence",
       "terms": [
@@ -4903,135 +5032,6 @@
       ]
     },
     {
-      "id": "newton-method",
-      "name": "Newton's method",
-      "terms": [
-        "Newton's method",
-        "Newton method",
-        "Newton-Raphson",
-        "Newton iteration",
-        "Newton step"
-      ],
-      "not": [
-        "Gauss-Newton",
-        "quasi-Newton"
-      ],
-      "tool": "relaxation",
-      "toolLabel": "Relaxation (the first rung of recycle numerics)",
-      "key": "newton-s-method-and-the-line-search",
-      "title": "Newton's method and the line search",
-      "linkedFrom": [
-        {
-          "tool": "four-ways-mixture",
-          "marks": 1
-        },
-        {
-          "tool": "claus-gibbs",
-          "marks": 1
-        },
-        {
-          "tool": "sour-water",
-          "marks": 1
-        },
-        {
-          "tool": "flash-operating-line",
-          "marks": 1
-        },
-        {
-          "tool": "equations-to-result",
-          "marks": 1
-        },
-        {
-          "tool": "bjerrum",
-          "marks": 1
-        },
-        {
-          "tool": "equilibrium-or-rate-based",
-          "marks": 1
-        },
-        {
-          "tool": "rayleigh",
-          "marks": 1
-        },
-        {
-          "tool": "residue-curves",
-          "marks": 1
-        },
-        {
-          "tool": "column-design",
-          "marks": 1
-        },
-        {
-          "tool": "feed-stage",
-          "marks": 1
-        },
-        {
-          "tool": "levenspiel",
-          "marks": 1
-        },
-        {
-          "tool": "reactor-ladder",
-          "marks": 1
-        },
-        {
-          "tool": "syngas",
-          "marks": 1
-        },
-        {
-          "tool": "adsorption-isotherms",
-          "marks": 1
-        },
-        {
-          "tool": "hunter-nash",
-          "marks": 1
-        },
-        {
-          "tool": "thiele",
-          "marks": 1
-        },
-        {
-          "tool": "tear-streams",
-          "marks": 1
-        },
-        {
-          "tool": "linear-algebra-without-pain",
-          "marks": 1
-        },
-        {
-          "tool": "wegstein",
-          "marks": 1
-        },
-        {
-          "tool": "quasi-newton",
-          "marks": 1
-        },
-        {
-          "tool": "interior-point",
-          "marks": 1
-        },
-        {
-          "tool": "element-potential",
-          "marks": 1
-        },
-        {
-          "tool": "run-log",
-          "marks": 1
-        },
-        {
-          "tool": "route-screening",
-          "marks": 1
-        },
-        {
-          "tool": "gas-line",
-          "marks": 1
-        },
-        {
-          "tool": "how-many-phases",
-          "marks": 1
-        }
-      ]
-    },
-    {
       "id": "kkt-conditions",
       "name": "KKT conditions",
       "terms": [
@@ -6620,7 +6620,7 @@
     {
       "tool": "equations-to-result",
       "label": "From equations to a result",
-      "homes": 6,
+      "homes": 7,
       "marks": [
         {
           "concept": "bubble-point",
@@ -6628,10 +6628,6 @@
         },
         {
           "concept": "tear-stream",
-          "in": "Fixed point and Newton, scalar and vector"
-        },
-        {
-          "concept": "newton-method",
           "in": "Fixed point and Newton, scalar and vector"
         },
         {
@@ -9262,12 +9258,16 @@
     },
     {
       "tool": "relaxation",
-      "label": "Relaxation (the first rung of recycle numerics)",
-      "homes": 1,
+      "label": "relaxation",
+      "homes": 0,
       "marks": [
         {
           "concept": "tear-stream",
           "in": "Direct substitution and the loop gain"
+        },
+        {
+          "concept": "newton-method",
+          "in": "Newton's method and the line search"
         },
         {
           "concept": "mass-transfer-coefficient",

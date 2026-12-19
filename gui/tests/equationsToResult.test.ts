@@ -198,11 +198,12 @@ describe("(e) one quantity, one value", () => {
 });
 
 describe("(f) the wiring", () => {
-  it("eight steps, six homes, newton-method marked and not homed", () => {
+  it("eight steps, seven homes, newton-method homed in step 3 (M8)", () => {
     expect(EQUATIONS_STEPS.length).toBe(8);
     const ids = EQUATIONS_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
-    expect(ids.sort()).toEqual(["convergence-criterion", "fixed-point-iteration", "initial-estimate", "measurement-uncertainty", "order-of-convergence", "residual"]);
-    expect(EQUATIONS_STEPS[2]!.body).toContain("{@newton-method|");
+    expect(ids.sort()).toEqual(["convergence-criterion", "fixed-point-iteration", "initial-estimate", "measurement-uncertainty", "newton-method", "order-of-convergence", "residual"]);
+    expect(EQUATIONS_STEPS[2]!.body).toContain("Newton's method uses the slope");
+    expect(EQUATIONS_STEPS[2]!.body).not.toContain("{@newton-method|");
     expect(EQUATIONS_LIMITS.length).toBe(5);
     expect(EQUATIONS_VARIANTS.length).toBe(6);
   });

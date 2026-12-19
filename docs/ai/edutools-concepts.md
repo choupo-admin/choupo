@@ -65,6 +65,7 @@ There are 124 concepts, each with one home section, and 878 links to them from t
 | Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 0 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 0 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 0 chapters |
+| Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 27 chapters |
 | Order of convergence (`order-of-convergence`) | rate of convergence, convergence rate, quadratic convergence, linear convergence | `equations-to-result`: How fast: the order of convergence (`step=how-fast-the-order-of-convergence`) | 0 chapters |
 | Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 0 chapters |
 | Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 0 chapters |
@@ -121,7 +122,6 @@ There are 124 concepts, each with one home section, and 878 links to them from t
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 5 chapters |
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 16 chapters |
-| Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `relaxation`: Newton's method and the line search (`step=newton-s-method-and-the-line-search`) | 27 chapters |
 | KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
 | Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 6 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |

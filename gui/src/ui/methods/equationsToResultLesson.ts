@@ -24,8 +24,8 @@
   The chapter founds the concepts that every later chapter of the branch
   presupposes: the residual, the initial estimate, fixed-point iteration, the
   order of convergence, the convergence criterion and the uncertainty of a
-  measurement.  Newton's method is homed in the chapter on relaxation until the
-  move M8; the page marks it.
+  measurement.  Newton's method is homed in step 3 (the move M8 from the chapter on
+  relaxation).
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  The tables are read from the
   logs of live runs of steady/flash/bubbleT01_ethanol_water (one unknown) and
@@ -114,11 +114,14 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "fixed-point-iteration", name: "Fixed-point iteration",
         terms: ["fixed-point iteration", "fixed point iteration", "direct substitution", "successive substitution"] },
+      { id: "newton-method", name: "Newton's method",
+        terms: ["Newton's method", "Newton method", "Newton-Raphson", "Newton iteration", "Newton step"],
+        not: ["Gauss-Newton", "quasi-Newton"] },
     ],
     body: "Two families of iteration solve every model of the branch.  A fixed-point iteration rewrites the "
       + "equations as \\(x = G(x)\\), evaluates \\(G\\) at the current estimate and takes the result as the next one: the "
       + "recycle loop is its natural form, because the units of the loop, run once from a guessed {@tear-stream|tear stream}, "
-      + "return the tear stream they imply.  The residual of the loop is \\(G(x) - x\\).  {@newton-method|Newton's method} "
+      + "return the tear stream they imply.  The residual of the loop is \\(G(x) - x\\).  Newton's method "
       + "uses the slope of the residual: for one unknown the tangent of step 2, for \\(n\\) unknowns the linear "
       + "system \\(J\\,\\Delta x = -F\\) with the {@jacobian|Jacobian matrix} of the residuals, solved at every iteration.  The "
       + "engine runs the same flowsheet under both families: Newton on the six unknowns of the tear stream "

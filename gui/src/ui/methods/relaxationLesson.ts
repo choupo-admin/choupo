@@ -196,12 +196,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Newton's method and the line search",
-    defines: [
-      { id: "newton-method", name: "Newton's method",
-        terms: ["Newton's method", "Newton method", "Newton-Raphson", "Newton iteration", "Newton step"],
-        not: ["Gauss-Newton", "quasi-Newton"] },
-    ],
-    body: "Newton's method uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
+    body: "{@newton-method|Newton's method} uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
       + "linear loop, and lands on x* in one pass for any a other than 1.  On a nonlinear residual the "
       + "slope is a local model and the full step can overshoot.  A fixed factor would shorten every "
       + "step, including those that need no shortening; the line search tries the full step and shortens "
