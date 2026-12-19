@@ -4510,8 +4510,8 @@ MEASURED, ESTIMATED, FITTED: as packing01\_schulz\_0p10bar's header (the corruga
 \goldrow{kpi}{column}{HETP}{0.160598020389}
 \goldrow{kpi}{column}{HETP\_local\_mean}{0.160947826227}
 \goldrow{kpi}{column}{P\_bottom\_bar}{0.103017046518}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-437.950920391}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{437.950920391}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-442.372764642}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{442.372764642}
 \goldrow{kpi}{column}{T\_bottom}{346.932694405}
 \goldrow{kpi}{column}{T\_top}{342.76904077}
 \goldrow{kpi}{column}{V\_boilup}{0.0108481000904}
@@ -5413,14 +5413,14 @@ HYPOTHESES (announced on every run): the solid sits at the LOCAL wet bulb in bot
 \goldrow{stream}{airCo}{T}{420}
 \goldrow{stream}{airCounter}{F}{0.111111111115}
 \goldrow{stream}{airCounter}{T}{420}
-\goldrow{stream}{drySolidCo}{F}{0.00200069518906}
-\goldrow{stream}{drySolidCo}{T}{316.259701119}
-\goldrow{stream}{drySolidCounter}{F}{0.00151196295078}
+\goldrow{stream}{drySolidCo}{F}{0.00200069348432}
+\goldrow{stream}{drySolidCo}{T}{316.259701145}
+\goldrow{stream}{drySolidCounter}{F}{0.00151196075665}
 \goldrow{stream}{drySolidCounter}{T}{315.840399121}
-\goldrow{stream}{exhaustCo}{F}{0.115777094764}
-\goldrow{stream}{exhaustCo}{T}{360.352648806}
-\goldrow{stream}{exhaustCounter}{F}{0.116265827003}
-\goldrow{stream}{exhaustCounter}{T}{354.062418984}
+\goldrow{stream}{exhaustCo}{F}{0.115777096469}
+\goldrow{stream}{exhaustCo}{T}{360.352626514}
+\goldrow{stream}{exhaustCounter}{F}{0.116265829197}
+\goldrow{stream}{exhaustCounter}{T}{354.062390523}
 \goldrow{stream}{hotAir}{F}{0.222222222229}
 \goldrow{stream}{hotAir}{T}{420}
 \goldmore{33}
@@ -5454,19 +5454,19 @@ Air and solid enter at opposite ends (Mujumdar 2006 s.3.6.2.2, Eq. 3.12-3.21 wit
 \tutreadme{Overall water balance: S (X\_in - X\_out) = G (Y\_out - Y\_in) with S = 0.4754 kg/s, G = 3.153 kg/s, Y\_in = 0.0127. The driest solid meets the freshest air, so X\_out approaches the equilibrium moisture of the inlet air (0.0012 kg/kg); the book says counter-current "permits a very low final moisture content" (van 't Land p. 42). Band: X\_out between 0.0012 and 0.010; Y\_out = Y\_in + S (0.2 - X\_out)/G, i.e. 0.041-0.043.}
 \tutreadme{X\_out = 0.00466 (equal to convDryer01's counter-current unit on the same data), Y\_out = 0.04215, air out 354.1 K, solid out 315.8 K. Gate check\_dryer\_arrangements re-derives the profile's rate law and water balance outside the unit.}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.00151196295078}
+\goldrow{stream}{drySolid}{F}{0.00151196075665}
 \goldrow{stream}{drySolid}{T}{315.840399121}
-\goldrow{stream}{exhaust}{F}{0.116265827003}
-\goldrow{stream}{exhaust}{T}{354.062418984}
+\goldrow{stream}{exhaust}{F}{0.116265829197}
+\goldrow{stream}{exhaust}{T}{354.062390523}
 \goldrow{stream}{hotAir}{F}{0.111111111115}
 \goldrow{stream}{hotAir}{T}{420}
 \goldrow{stream}{wetSolid}{F}{0.00666667883889}
 \goldrow{stream}{wetSolid}{T}{330}
-\goldrow{kpi}{dryer}{T\_air\_out}{354.062418984}
+\goldrow{kpi}{dryer}{T\_air\_out}{354.062390523}
 \goldrow{kpi}{dryer}{T\_solid\_out}{315.840399121}
 \goldrow{kpi}{dryer}{X\_critical}{0.12}
 \goldrow{kpi}{dryer}{X\_equilibrium\_inlet\_air}{0.00116558884515}
-\goldrow{kpi}{dryer}{X\_final}{0.00466319356992}
+\goldrow{kpi}{dryer}{X\_final}{0.00466311042768}
 \goldrow{kpi}{dryer}{X\_initial}{0.199991235822}
 \goldmore{10}
 \end{tutgolden}
@@ -5504,20 +5504,20 @@ Driving force: operation.drivingForce logMean (default, Eq. 3.73: the air plugs 
 \tutreadme{Profiles X(xi), Y(xi), T(xi): in the cross-flow case Y and T are the state of the air LEAVING the element at xi (Mujumdar Fig. 3.9), not one air stream flowing along the length.}
 \tutreadme{Air recirculation; axial dispersion of the solid (Eq. 3.79-3.84); a two-dimensional bed (s.3.6.2.3.2); a non-uniform air distribution; too little air for the drying (an element that cannot supply the heat or would saturate). The solid's falling-rate warm-up is not modelled in any arrangement.}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.00162146531897}
+\goldrow{stream}{drySolid}{F}{0.00162146522964}
 \goldrow{stream}{drySolid}{T}{315.840399121}
-\goldrow{stream}{exhaust}{F}{0.116156324634}
-\goldrow{stream}{exhaust}{T}{355.484237303}
+\goldrow{stream}{exhaust}{F}{0.116156324724}
+\goldrow{stream}{exhaust}{T}{355.484236142}
 \goldrow{stream}{hotAir}{F}{0.111111111115}
 \goldrow{stream}{hotAir}{T}{420}
 \goldrow{stream}{wetSolid}{F}{0.00666667883889}
 \goldrow{stream}{wetSolid}{T}{330}
 \goldrow{kpi}{dryer}{T\_air\_element\_first}{320.078581947}
-\goldrow{kpi}{dryer}{T\_air\_out}{355.484237303}
+\goldrow{kpi}{dryer}{T\_air\_out}{355.484236142}
 \goldrow{kpi}{dryer}{T\_solid\_out}{315.840399121}
 \goldrow{kpi}{dryer}{X\_critical}{0.12}
 \goldrow{kpi}{dryer}{X\_equilibrium\_inlet\_air}{0.00116558884515}
-\goldrow{kpi}{dryer}{X\_final}{0.00881257515872}
+\goldrow{kpi}{dryer}{X\_final}{0.00881257177359}
 \goldmore{10}
 \end{tutgolden}
 
