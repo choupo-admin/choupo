@@ -876,6 +876,9 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
     //      enthalpy path (mixed-solvent / recycle cases) requires it.  Absence-tol.
     if (saltRec->found("liquidHeatCapacity"))
         comps[soluteIdx].setLiquidCp(saltRec->subDict("liquidHeatCapacity"));
+    //  ...and the crystal: its heat capacity and its anchor to the ions, so the
+    //  solid a stream carries is priced by the record (named-phases S4b).
+    comps[soluteIdx].readCrystalThermo(saltRec);
 
     // (d) property method -- the SELECTION is `model eNRTL|pitzer` in the case
     //     propDict; the EQUATIONS are this C++; the PARAMETERS are the pair

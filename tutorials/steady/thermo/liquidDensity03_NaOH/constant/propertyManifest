@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/NaOH.dat"  "b50dd2decb8c809585352f1f63b0d6ffa5e26ac6dd1870f365ac8c9847264b4c";
+        "components/NaOH.dat"  "09687db98b08b1f4f86e12e0cffa195fb48ac339bb520d6c8feaba26f9136733";
         "components/glucose.dat"  "db72cbe9d5a7e163c13152cb5e1bb33de8edf242703b689ac814fb5bdc0d432e";
         "components/sucrose.dat"  "0f672de68a751fafd5257f7c55a79aa9203ea02d8d641a03b44b506c12d96901";
         "components/water.dat"  "55a662e42a7e043bcc930f784b95f7e273426bf0cc9784ac9f55e0faee60eafe";

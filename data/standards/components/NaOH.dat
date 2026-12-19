@@ -76,5 +76,5 @@ solidHeatCapacity
 
 provenance
 {
-    solidHeatCapacity { origin literature; method "Binnewies & Milke, Thermochemical Data of Elements and Compounds, 2nd ed., Wiley-VCH (2002) p. 564, NaOH(s) alpha; the book prints no Cp(298.15 K), and its own H and S at 298 and 572 K differ by 19.0 kJ/mol and 44.5 J/(mol K), which this equation integrates to (19.07 and 44.49)"; }
+    solidHeatCapacity { origin literature; method "Binnewies & Milke, Thermochemical Data of Elements and Compounds, 2nd ed., Wiley-VCH (2002) p. 564, NaOH(s) alpha; the book prints no Cp(298.15 K), and its own H and S at 298 and 572 K differ by 19.0 kJ/mol and 44.5 J/(mol K), which this equation integrates to (19.07 and 44.48)"; }
 }

@@ -55,7 +55,9 @@ namespace {
 //  Used by ALL three models (equilibrium, MSMPR, FVM) so the multi-feed reading
 //  and the electrolyte/solubility-curve saturation are written ONCE.
 
-struct FeedState { scalar F = 0.0, T_feed = 0.0, P = 1.0e5; sVector z, s_in; };
+struct FeedInlet { scalar F = 0.0, T = 0.0, P = 0.0; sVector z; };
+struct FeedState { scalar F = 0.0, T_feed = 0.0, P = 1.0e5; sVector z, s_in;
+                   std::vector<FeedInlet> inlets; };
 
 // One input (`in feed;`) OR several (`inputs (a b);`, summed) -- so a crystalliser
 // (any model) can take a brine PLUS an antisolvent and combine them internally.
@@ -72,6 +74,7 @@ FeedState readCombinedFeed(const DictPtr& dict, const ThermoPackage& thermo)
         if (zs > 0.0) for (auto& v : zi) v /= zs;
         for (std::size_t i = 0; i < n; ++i) Fz[i] += Fi * zi[i];
         r.F += Fi;
+        r.inlets.push_back({ Fi, Ti, Pi, zi });
         if (Fi > 0.0 && r.T_feed == 0.0) r.T_feed = Ti;
         r.P = std::min(r.P, Pi);
         if (sol) { auto sf = sol->subDict("solidMolarFlows");
@@ -114,6 +117,34 @@ static scalar liquorVolumePerKmol(const ThermoPackage& thermo, scalar T, scalar 
     return Mbar / liquidProperty::density(ask).value;
 }
 
+// Heat given up by the inlets on cooling to T_op, before anything crystallises
+// [W].  An electrolyte liquor is priced by the enthalpy the stream table reads
+// (the dissolved salt has no pure-liquid Cp); a molecular one by its components'
+// liquid Cp at the mean temperature.  Each inlet cools from its OWN temperature.
+static scalar sensibleCooling(const ThermoPackage& thermo, const FeedState& fd,
+                              scalar T_op, scalar P_op, bool useElec)
+{
+    scalar Q = 0.0;
+    for (const FeedInlet& in : fd.inlets)
+    {
+        if (in.F <= 0.0) continue;
+        if (useElec && thermo.electrolyte().hasAqueousReference())
+        {
+            if (in.T == T_op && in.P == P_op) continue;
+            Q += in.F * 1000.0 * (thermo.H_stream_formation(in.T, in.P, 0.0, in.z)
+                                  - thermo.H_stream_formation(T_op, P_op, 0.0, in.z));
+            continue;
+        }
+        const scalar T_mean = 0.5 * (in.T + T_op);
+        scalar Cp = 0.0;                                  // J/(mol K)
+        for (std::size_t i = 0; i < in.z.size(); ++i)
+            if (in.z[i] > 0.0 && thermo.comp(i).hasCpLiquid())
+                Cp += in.z[i] * thermo.comp(i).cpLiquid().Cp(T_mean);
+        Q += in.F * 1000.0 * Cp * (in.T - T_op);
+    }
+    return Q;
+}
+
 // Heat RELEASED per mol of crystal leaving a saturated solution [J/mol].
 // The body lives in the SHARED crystallisationHeatPerMol resolver
 // (CrystallisationHeat.cpp, energy phase (d)) so the steady unit and the
@@ -121,11 +152,17 @@ static scalar liquorVolumePerKmol(const ThermoPackage& thermo, scalar T, scalar 
 // -- the reactionHeat precedent applied to solids.  This wrapper only
 // unpacks the SatState fields.
 static double crystHeatPerMol(const ThermoPackage& thermo, const SatState& sat,
+                              const FeedState& fd, double crystal_mol,
                               double T_op, double dHcrystConstant,
                               std::string& source)
 {
+    //  The liquor's molality before and after the crop [mol/kg solvent].
+    const double kgSolvent = fd.F * fd.z[sat.iSolv] * thermo.comp(sat.iSolv).MW();  // kg/s
+    const double nIn       = fd.F * fd.z[sat.iSolute];                              // kmol/s
+    const double mFrom = 1000.0 * nIn / kgSolvent;
+    const double mTo   = 1000.0 * (nIn - crystal_mol) / kgSolvent;
     return crystallisationHeatPerMol(thermo, sat.iSolute, sat.useElec,
-                                     sat.mixedSolvent, sat.m_sat,
+                                     sat.mixedSolvent, mFrom, mTo,
                                      T_op, dHcrystConstant, source);
 }
 
@@ -398,14 +435,9 @@ int Crystalliser::solveEquilibrium(const DictPtr& dict,
     }
 
     // ---- Cooling duty (RESULT): sensible cooling + heat of crystallisation
-    scalar Cp_feed = 0.0;   // J/(mol·K), liquid, present species
-    const scalar T_mean = 0.5 * (T_feed + T_op);
-    for (std::size_t i = 0; i < n; ++i)
-        if (z[i] > 0.0 && thermo.comp(i).hasCpLiquid())
-            Cp_feed += z[i] * thermo.comp(i).cpLiquid().Cp(T_mean);
-    const scalar Q_sensible = F * 1000.0 * Cp_feed * (T_feed - T_op);   // W (cooling)
+    const scalar Q_sensible = sensibleCooling(thermo, fd, T_op, P, useElec);
     std::string dHsource;
-    const scalar dHcrystEff = crystHeatPerMol(thermo, sat, T_op,
+    const scalar dHcrystEff = crystHeatPerMol(thermo, sat, fd, crystal_mol, T_op,
                               useElec ? elecDHcryst : sol.dHcryst(), dHsource);
     announceCrystHeat(dHcrystEff, dHsource, verbosity);
     const scalar Q_cryst    = crystal_mol * 1000.0 * dHcrystEff;        // W
@@ -523,7 +555,7 @@ int Crystalliser::solveMSMPR(const DictPtr& dict,
 
     // ---- Feed (one OR several inlets, summed) + saturation -- shared helpers.
     const FeedState fd = readCombinedFeed(dict, thermo);
-    const scalar F = fd.F, T_feed = fd.T_feed, P = fd.P;
+    const scalar F = fd.F, P = fd.P;
     const sVector& z = fd.z;
 
     auto oper = dict->subDict("operation");
@@ -715,14 +747,9 @@ int Crystalliser::solveMSMPR(const DictPtr& dict,
     produced_.push_back(magma);
 
     // ---- Cooling duty (RESULT): sensible + heat of crystallisation -----
-    scalar Cp_feed = 0.0;
-    const scalar T_mean = 0.5 * (T_feed + T_op);
-    for (std::size_t i = 0; i < n; ++i)
-        if (z[i] > 0.0 && thermo.comp(i).hasCpLiquid())
-            Cp_feed += z[i] * thermo.comp(i).cpLiquid().Cp(T_mean);
-    const scalar Q_sensible = F * 1000.0 * Cp_feed * (T_feed - T_op);
+    const scalar Q_sensible = sensibleCooling(thermo, fd, T_op, P, useElec);
     std::string dHsource;
-    const scalar dHcryst    = crystHeatPerMol(thermo, sat, T_op,
+    const scalar dHcryst    = crystHeatPerMol(thermo, sat, fd, crystal_mol, T_op,
         useElec ? oper->lookupScalarOrDefault("dHcryst", 0.0) : sol.dHcryst(), dHsource);
     announceCrystHeat(dHcryst, dHsource, verbosity);
     const scalar Q_cryst    = crystal_mol * 1000.0 * dHcryst;
@@ -814,7 +841,7 @@ int Crystalliser::solveDiscretizedPBE(const DictPtr& dict,
 
     // ---- Feed (one OR several inlets, summed) -- shared helper ----------
     const FeedState fd = readCombinedFeed(dict, thermo);
-    const scalar F = fd.F, T_feed = fd.T_feed, P = fd.P;
+    const scalar F = fd.F, P = fd.P;
     const sVector& z = fd.z;
 
     auto oper = dict->subDict("operation");
@@ -1046,14 +1073,9 @@ int Crystalliser::solveDiscretizedPBE(const DictPtr& dict,
     produced_.push_back(magma);
 
     // ---- Cooling duty --------------------------------------------------
-    scalar Cp_feed = 0.0;
-    const scalar T_mean = 0.5 * (T_feed + T_op);
-    for (std::size_t i = 0; i < n; ++i)
-        if (z[i] > 0.0 && thermo.comp(i).hasCpLiquid())
-            Cp_feed += z[i] * thermo.comp(i).cpLiquid().Cp(T_mean);
-    const scalar Q_sensible = F * 1000.0 * Cp_feed * (T_feed - T_op);
+    const scalar Q_sensible = sensibleCooling(thermo, fd, T_op, P, useElec);
     std::string dHsource;
-    const scalar dHcryst    = crystHeatPerMol(thermo, sat, T_op,
+    const scalar dHcryst    = crystHeatPerMol(thermo, sat, fd, crystal_mol, T_op,
         useElec ? oper->lookupScalarOrDefault("dHcryst", 0.0) : sol.dHcryst(), dHsource);
     announceCrystHeat(dHcryst, dHsource, verbosity);
     const scalar Q_cryst    = crystal_mol * 1000.0 * dHcryst;

@@ -36,7 +36,9 @@ Class
 
 #include "core/Advisory.H"
 
+#include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -117,6 +119,55 @@ public:
 const FusionAnchorLaw& fusionLaw()
 { static const FusionAnchorLaw l; return l; }
 
+//  The `dissolution` anchor (named-phases S4b): H and S at 298.15 K from the
+//  ions, carried to T by the CRYSTAL's own heat capacity.  A record without
+//  one is refused: neither the liquid's Cp nor zero stands in for it.
+class DissolutionAnchorLaw : public PurePhaseLaw
+{
+public:
+    scalar h(const Component& c, const std::string&, scalar T, scalar) const override
+    {
+        const HeatCapacityModel& cps = crystalCp(c);
+        const scalar h298 = c.dissolutionAnchor().h298();
+        announce(c, h298);
+        return h298 + cps.H(T, 298.15);
+    }
+    scalar s(const Component& c, const std::string&, scalar T, scalar) const override
+    {
+        const scalar s298 = c.dissolutionAnchor().s298();
+        return s298 + crystalCp(c).S(T, 298.15);
+    }
+    scalar g(const Component& c, const std::string& p, scalar T, scalar P) const override
+    { return h(c, p, T, P) - T * s(c, p, T, P); }
+    const char* anchor() const override { return "dissolution"; }
+private:
+    static const HeatCapacityModel& crystalCp(const Component& c)
+    {
+        if (!c.hasCpSolid())
+            throw std::runtime_error("Component '" + c.name() + "': the enthalpy and"
+                " entropy of solidPhases." + c.dissolutionAnchor().phase() + " are"
+                " anchored to its dissolved ions at 298.15 K and need the crystal's"
+                " `solidHeatCapacity {}`, which the record does not carry");
+        return c.cpSolid();
+    }
+    static void announce(const Component& c, scalar h298)
+    {
+        const DissolutionAnchor& a = c.dissolutionAnchor();
+        std::ostringstream o;
+        o << "crystal " << a.phase() << ": H(298.15 K) = Sum nu hfAq -"
+             " dissolutionEnthalpy = " << std::fixed << std::setprecision(3)
+          << h298 * 1.0e-3 << " kJ/mol, dissolutionEnthalpy = "
+          << a.dHdiss() * 1.0e-3 << " kJ/mol";
+        if (AdvisoryLog::instance().addAnnouncedOnce(
+                "dissolutionAnchor:" + c.name(), "thermo", "info",
+                "component '" + c.name() + "'", o.str()))
+            std::cerr << "[thermo] " << c.name() << " " << o.str() << "\n";
+    }
+};
+
+const DissolutionAnchorLaw& dissolutionLaw()
+{ static const DissolutionAnchorLaw l; return l; }
+
 } // namespace
 
 scalar PurePhaseLaw::cp(const Component& c, const std::string& phase, scalar T, scalar) const
@@ -156,6 +207,8 @@ PurePhase PurePhase::of(const Component& c, const std::string& phase)
 {
     if (phase == "solid" && c.hasFusionLaw() && !c.hasRung("pureSolid"))
         return PurePhase(c, fusionLaw(), phase);
+    if (phase == "solid" && c.hasDissolutionAnchor())
+        return PurePhase(c, dissolutionLaw(), phase);
     const char* r = rungOf(phase);
     const bool datum = (r[0] != '\0') && c.hasRung(r);
     return PurePhase(c, datum ? static_cast<const PurePhaseLaw&>(datumLaw())
