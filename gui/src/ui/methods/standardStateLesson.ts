@@ -189,7 +189,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta_r H^\\circ", means: "standard enthalpy of the reaction as "
         + "written, per mole of reaction", unit: "kJ/mol" },
-      { sym: "\\nu_i", means: "stoichiometric coefficient of species i, negative "
+      { sym: "\\nu_i", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of species i, negative "
         + "for a reactant, positive for a product", unit: "—" },
       { sym: "\\Delta_f H_i^\\circ", means: "standard enthalpy of formation of "
         + "species i", unit: "kJ/mol" },
@@ -335,7 +335,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     ],
     body: "Three derivatives with respect to temperature belong to three different quantities.  {@kirchhoff-relation|Kirchhoff's "
       + "relation} gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
-      + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "
+      + "change of the standard {@reaction-gibbs-energy|reaction Gibbs energy} divided by T, which is minus the reaction enthalpy over "
       + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
       + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
       + "dimensionless and defined through activities.  For a real gas the activity is the {@fugacity|fugacity} over the "
@@ -351,7 +351,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "R", means: "gas constant", unit: "kJ/(mol·K)" },
       { sym: "\\Delta_r G", means: "(derivation) Gibbs energy of reaction at the "
         + "actual composition", unit: "kJ/mol" },
-      { sym: "Q", means: "(derivation) reaction quotient: the activity product at the "
+      { sym: "Q", means: "(derivation) {@reaction-quotient|reaction quotient}: the activity product at the "
         + "actual composition", unit: "—" },
       { sym: "a_i", means: "(derivation) activity of species i", unit: "—" },
       { sym: "f_i", means: "(derivation) fugacity of species i in the mixture", unit: "bar" },

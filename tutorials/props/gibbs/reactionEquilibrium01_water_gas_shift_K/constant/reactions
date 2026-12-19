@@ -1,0 +1,15 @@
+
+/*---------------------------------------------------------------------------*\
+  The water-gas shift reaction, stoichiometry only (see the case header).
+\*---------------------------------------------------------------------------*/
+
+waterGasShift       // CO + H2O -> CO2 + H2
+{
+    stoichiometry
+    (
+        { component CO;       nu -1; }
+        { component water;    nu -1; }
+        { component CO2;      nu  1; }
+        { component H2;       nu  1; }
+    );
+}

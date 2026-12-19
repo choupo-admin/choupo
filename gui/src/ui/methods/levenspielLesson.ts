@@ -123,7 +123,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "reactor temperature, equal to the feed temperature", unit: "K" },
       { sym: "F_j", means: "molar flow of species j", unit: "mol/s" },
       { sym: "Q", means: "volumetric flow through the reactor", unit: "m³/s" },
-      { sym: "\\nu_A", means: "stoichiometric coefficient of A in the reaction as written; negative for a reactant" },
+      { sym: "\\nu_A", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of A in the reaction as written; negative for a reactant" },
     ],
     note: "The effect of the bulk-rate assumption is stated under the limits.",
   },

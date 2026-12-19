@@ -207,9 +207,10 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "chemical-equilibrium", title: "Chemical equilibrium",
+          entry: "reaction-equilibrium",
           intro: "The enthalpy and the standard state behind every equilibrium constant, the enthalpy of reaction and its temperature, the maps of equilibrium composition, equilibrium over declared reactions, the element potentials by which a Gibbs reactor solves, and two worked instances: the Claus furnace and synthesis gas.",
           children: [
-            { toWrite: "reaction-equilibrium", title: "Entry: extent of reaction and Gibbs energy" },
+            { tool: "reaction-equilibrium", label: "Reaction equilibrium", why: "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine." },
             { tool: "standard-state", label: "Standard state", why: "Enthalpy, standard state, zero of enthalpy and equilibrium constant." },
             { tool: "reaction-enthalpy", label: "Reaction enthalpy", why: "Standard reaction enthalpy at any temperature" },
             { tool: "equilibrium-landscapes", label: "Maps", why: "Equilibrium composition against T and P, and the approach temperature." },

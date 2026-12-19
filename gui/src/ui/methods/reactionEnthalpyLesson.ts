@@ -80,7 +80,7 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
         unit: "J per mole of reaction" },
       { sym: "T", means: "the temperature it is evaluated at, any "
         + "temperature and not only 298.15 K", unit: "K" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i, "
+      { sym: "\\nu_i", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i, "
         + "negative for a reactant and positive for a product", unit: "—" },
       { sym: "h_i^\\circ", means: "the molar enthalpy of species i in its "
         + "standard state, on the elements datum: its formation enthalpy at "

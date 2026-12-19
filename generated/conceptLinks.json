@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 118,
-  "linkCount": 872,
-  "chapterCount": 134,
+  "conceptCount": 122,
+  "linkCount": 901,
+  "chapterCount": 135,
   "concepts": [
     {
       "id": "exact-differential",
@@ -847,6 +847,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "ionic-solutions",
           "marks": 1
         },
@@ -1154,6 +1158,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "sle-pair",
           "marks": 1
         },
@@ -1250,6 +1258,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
           "marks": 1
         },
         {
@@ -1469,6 +1481,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
           "marks": 1
         },
         {
@@ -2256,6 +2272,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "which-towel-dries-first",
           "marks": 1
         },
@@ -2696,6 +2716,151 @@
       "toolLabel": "Packings",
       "key": "pressure-drop-holdup-and-the-flood-point",
       "title": "Pressure drop, holdup and the flood point",
+      "linkedFrom": []
+    },
+    {
+      "id": "stoichiometric-coefficient",
+      "name": "Stoichiometric coefficient",
+      "terms": [
+        "stoichiometric coefficient",
+        "stoichiometric coefficients",
+        "stoichiometric number",
+        "stoichiometric numbers"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "species-stoichiometry-and-the-extent",
+      "title": "Species, stoichiometry and the extent",
+      "linkedFrom": [
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "tree-of-chemistry",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reaction-gibbs-energy",
+      "name": "Reaction Gibbs energy",
+      "terms": [
+        "reaction Gibbs energy",
+        "Gibbs energy of reaction"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-gibbs-energy-along-the-extent",
+      "title": "The Gibbs energy along the extent",
+      "linkedFrom": [
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reaction-quotient",
+      "name": "Reaction quotient",
+      "terms": [
+        "reaction quotient",
+        "quotient of the activities"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-quotient-and-the-direction-of-change",
+      "title": "The quotient and the direction of change",
+      "linkedFrom": [
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "le-chatelier",
+      "name": "Le Chatelier's principle",
+      "terms": [
+        "Le Chatelier's principle",
+        "Le Chatelier"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-quotient-and-the-direction-of-change",
+      "title": "The quotient and the direction of change",
       "linkedFrom": []
     },
     {
@@ -4203,6 +4368,10 @@
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "levenspiel",
           "marks": 1
         },
@@ -4402,6 +4571,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -4478,6 +4651,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
           "marks": 1
         },
         {
@@ -5927,6 +6104,10 @@
           "in": "Gibbs-energy minimisation with element balances"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
           "concept": "fugacity",
           "in": "Gibbs-energy minimisation with element balances"
         },
@@ -5999,6 +6180,10 @@
         },
         {
           "concept": "equilibrium-constant",
+          "in": "Speciation equations and electroneutrality"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Speciation equations and electroneutrality"
         },
         {
@@ -6257,6 +6442,10 @@
           "in": "Open systems: what a mole of a component adds"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Equilibrium as the minimum of the Gibbs energy"
+        },
+        {
           "concept": "saturation",
           "in": "Equilibrium as the minimum of the Gibbs energy"
         },
@@ -6473,6 +6662,45 @@
       ]
     },
     {
+      "tool": "reaction-equilibrium",
+      "label": "Reaction equilibrium",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "extent-of-reaction",
+          "in": "Species, stoichiometry and the extent"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "The Gibbs energy along the extent"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "The Gibbs energy along the extent"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "The equilibrium constant from the chemical potentials"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "The equilibrium constant from the chemical potentials"
+        },
+        {
+          "concept": "vant-hoff-equation",
+          "in": "The equilibrium constant from the chemical potentials"
+        },
+        {
+          "concept": "element-balance",
+          "in": "Several reactions and the element balances"
+        },
+        {
+          "concept": "fugacity",
+          "in": "One reaction of ideal gases"
+        }
+      ]
+    },
+    {
       "tool": "ionic-solutions",
       "label": "Ionic solutions",
       "homes": 6,
@@ -6502,6 +6730,10 @@
         },
         {
           "concept": "component-balance",
+          "in": "Products and the overall balances"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Products and the overall balances"
         },
         {
@@ -8155,6 +8387,10 @@
       "homes": 6,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Stoichiometry, extent of reaction and conversion"
+        },
+        {
           "concept": "damkohler-number",
           "in": "Continuous stirred-tank reactor"
         },
@@ -8206,6 +8442,10 @@
           "in": "Rate law and concentration basis"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Rate law and concentration basis"
+        },
+        {
           "concept": "yield",
           "in": "Single reaction"
         },
@@ -8237,6 +8477,14 @@
           "in": "Conversion reactor"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Conversion reactor"
+        },
+        {
+          "concept": "reaction-quotient",
+          "in": "Equilibrium reactor"
+        },
+        {
           "concept": "newton-method",
           "in": "Equilibrium reactor"
         },
@@ -8246,6 +8494,10 @@
         },
         {
           "concept": "vant-hoff-equation",
+          "in": "Equilibrium reactor"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
           "in": "Equilibrium reactor"
         },
         {
@@ -8319,6 +8571,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Standard reaction enthalpy"
+        },
+        {
           "concept": "latent-heat",
           "in": "Kirchhoff's relation"
         },
@@ -8366,6 +8622,10 @@
           "in": "Zero of enthalpy"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Zero of enthalpy"
+        },
+        {
           "concept": "gibbs-energy",
           "in": "Enthalpy datum of the engine"
         },
@@ -8382,11 +8642,19 @@
           "in": "Temperature dependence of the equilibrium constant"
         },
         {
+          "concept": "reaction-gibbs-energy",
+          "in": "Temperature dependence of the equilibrium constant"
+        },
+        {
           "concept": "fugacity",
           "in": "Temperature dependence of the equilibrium constant"
         },
         {
           "concept": "partial-pressure",
+          "in": "Temperature dependence of the equilibrium constant"
+        },
+        {
+          "concept": "reaction-quotient",
           "in": "Temperature dependence of the equilibrium constant"
         }
       ]
@@ -8464,6 +8732,10 @@
           "in": "Global direction of the approach and a minor product"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Standard Gibbs energy of three routes to ammonia"
+        },
+        {
           "concept": "partial-pressure",
           "in": "Standard Gibbs energy of three routes to ammonia"
         },
@@ -8488,6 +8760,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Species list and reaction list"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Species list and reaction list"
         },
         {
@@ -8532,6 +8808,14 @@
         {
           "concept": "partial-pressure",
           "in": "Equilibrium of steam reforming: effect of temperature and pressure"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "Equilibrium of steam reforming: effect of temperature and pressure"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
+          "in": "Water-gas shift equilibrium"
         },
         {
           "concept": "element-balance",
@@ -9273,6 +9557,10 @@
           "in": "Newton iteration and line search"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Element potentials at the converged state"
+        },
+        {
           "concept": "equilibrium-constant",
           "in": "Element potentials at the converged state"
         },
@@ -9422,7 +9710,15 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Stoichiometric gross margin"
+        },
+        {
           "concept": "equilibrium-constant",
+          "in": "Equilibrium conversion"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
           "in": "Equilibrium conversion"
         },
         {
@@ -9464,6 +9760,10 @@
       "label": "tree-of-chemistry",
       "homes": 0,
       "marks": [
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "Atom balance of a route"
+        },
         {
           "concept": "limiting-reactant",
           "in": "Mass of each input per kilogram of product"

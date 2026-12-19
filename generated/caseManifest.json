@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2150,
+  "cases": 2151,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 51
@@ -25580,6 +25580,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/gibbs/reactionEquilibrium01_water_gas_shift_K": {
+   "application": "choupoProps",
+   "ops": [
+    "reactionGibbs"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/gibbs/thermoTable01_propane_radicals": {
    "application": "choupoProps",
    "ops": [
@@ -36737,6 +36751,7 @@
     "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways",
     "tutorials/props/gibbs/nh3_equilibrium_map",
     "tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff",
+    "tutorials/props/gibbs/reactionEquilibrium01_water_gas_shift_K",
     "tutorials/props/gibbs/thermoTable01_propane_radicals",
     "tutorials/props/heat/bellDelaware01_hewitt_example62",
     "tutorials/props/heat/bellDelaware02_serth_example61",
@@ -40956,6 +40971,7 @@
     "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways",
     "tutorials/props/gibbs/nh3_equilibrium_map",
     "tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff",
+    "tutorials/props/gibbs/reactionEquilibrium01_water_gas_shift_K",
     "tutorials/props/gibbs/thermoTable01_propane_radicals",
     "tutorials/props/heat/bellDelaware01_hewitt_example62",
     "tutorials/props/heat/bellDelaware02_serth_example61",
@@ -43795,6 +43811,7 @@
    "reactionGibbs": [
     "tutorials/props/gibbs/landscape06_nitrogen_fixation_routes",
     "tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff",
+    "tutorials/props/gibbs/reactionEquilibrium01_water_gas_shift_K",
     "tutorials/props/gibbs/thermoTable01_propane_radicals"
    ],
    "reactiveFilm": [

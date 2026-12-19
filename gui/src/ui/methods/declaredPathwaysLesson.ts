@@ -96,7 +96,7 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
         + "one column per species, negative for a reactant and positive for a product" },
       { sym: "\\xi", means: "the vector of reaction extents, one per declared reaction; negative for a "
         + "reaction that runs backward from the feed", unit: "mol/s" },
-      { sym: "\\nu_{ji}", means: "the stoichiometric coefficient of species i in reaction j" },
+      { sym: "\\nu_{ji}", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i in reaction j" },
       { sym: "i", means: "the species index" },
       { sym: "j", means: "the reaction index, over the declared reactions only" },
       { sym: "y_i", means: "the outlet mole fraction of species i" },

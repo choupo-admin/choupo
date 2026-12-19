@@ -113,7 +113,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       { sym: "K(T)", means: "equilibrium constant of that reaction at the temperature of the point" },
       { sym: "\\gamma_j", means: "activity coefficient of master species j" },
       { sym: "m_j", means: "molality of master species j", unit: "mol/kg" },
-      { sym: "\\nu_{ji}", means: "stoichiometric coefficient of master species j in species i" },
+      { sym: "\\nu_{ji}", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of master species j in species i" },
       { sym: "n_j", means: "total of master species j supplied by the apparent components, per kilogram of water", unit: "mol/kg" },
       { sym: "z_i", means: "charge number of species i" },
     ],

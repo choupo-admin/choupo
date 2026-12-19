@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "reaction-equilibrium"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -997,6 +997,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:packing-correlations-chapter",
   },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
+  //  C747 P5 (2026-12-19): the entry chapter of the node "Chemical equilibrium" of Thermodynamics.
+  //  How far a reaction goes at fixed temperature and pressure: the extent, the slope of the Gibbs
+  //  energy along it, the equilibrium constant, the quotient and the direction, the element
+  //  balances; read on the water-gas shift reaction by two routes of the engine
+  //  (steady/gibbs/gibbs01_water_gas_shift and props/gibbs/reactionEquilibrium01_water_gas_shift_K).
+  {
+    id: "reaction-equilibrium", level: "core",
+    blurb: "Extent of reaction, Gibbs energy slope, equilibrium constant, quotient.",
+    label: "Reaction equilibrium",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "How far a reaction goes at fixed temperature and pressure: the extent that replaces the amounts of all species, the slope of the Gibbs energy along it as the sum of the stoichiometric coefficient times the chemical potential, the equilibrium constant from the standard Gibbs energy, the reaction quotient and the direction of change with Le Chatelier's principle, and the element balances that count the independent reactions; read on the water-gas shift reaction solved by two independent routes of the engine that meet at one number; three open problems with worked solutions.",
+    theory: "sec:reaction-equilibrium-k",
+  },
   //  What an ion adds to a balance and to a scale of composition: the charge balance, the molality, the
   //  ionic strength, the mean activity coefficient and the pH, read on a dilute sodium chloride solution
   //  (props/electrolyte/composition02_nacl_dilute).  The models of the coefficient are the chapter on the

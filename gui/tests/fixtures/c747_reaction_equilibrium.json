@@ -1,0 +1,57 @@
+{
+ "_comment": "REAL ENGINE OUTPUT, primary build, 2026-12-19 (C747 P5 reaction-equilibrium): (1) choupoSolve on steady/gibbs/gibbs01_water_gas_shift: the kpis of the unit wgs; (2) choupoProps on props/gibbs/reactionEquilibrium01_water_gas_shift_K: the diagnostics of the operation shiftK.",
+ "gibbs01": {
+  "unit": "wgs",
+  "kpis": {
+   "F_in_kmol_h": 1,
+   "F_out_kmol_h": 1,
+   "N_in_mol_s": 0.277777777778,
+   "N_out_mol_s": 0.277777777778,
+   "P": 100000,
+   "Q_kW": -3.44038833106,
+   "T": 800,
+   "converged": 1,
+   "iterations": 6,
+   "lambda_C": 5549.05961227,
+   "lambda_H": -60095.3190791,
+   "lambda_O": -294758.913033,
+   "y_CO": 0.16409231685,
+   "y_CO2": 0.33590768315,
+   "y_H2": 0.33590768315,
+   "y_water": 0.16409231685
+  }
+ },
+ "shiftK": {
+  "name": "shiftK",
+  "diagnostics": {
+   "waterGasShift_T1000K_dG_kJ_mol": -2.93636153891,
+   "waterGasShift_T1000K_dH_kJ_mol": -34.7955838002,
+   "waterGasShift_T1000K_dS_J_molK": -31.8592222613,
+   "waterGasShift_T1000K_lnK": 0.353163117548,
+   "waterGasShift_T600K_dG_kJ_mol": -16.6514822647,
+   "waterGasShift_T600K_dH_kJ_mol": -38.9410707335,
+   "waterGasShift_T600K_dS_J_molK": -37.1493141148,
+   "waterGasShift_T600K_lnK": 3.33785497827,
+   "waterGasShift_T700K_dG_kJ_mol": -13.0165893501,
+   "waterGasShift_T700K_dH_kJ_mol": -37.9197210252,
+   "waterGasShift_T700K_dS_J_molK": -35.575902393,
+   "waterGasShift_T700K_lnK": 2.23647979399,
+   "waterGasShift_T750K_dG_kJ_mol": -11.2560325637,
+   "waterGasShift_T750K_dH_kJ_mol": -37.3963946726,
+   "waterGasShift_T750K_dS_J_molK": -34.8538161452,
+   "waterGasShift_T750K_lnK": 1.80505272653,
+   "waterGasShift_T800K_dG_kJ_mol": -9.53046531549,
+   "waterGasShift_T800K_dH_kJ_mol": -36.8714340669,
+   "waterGasShift_T800K_dS_J_molK": -34.1762109392,
+   "waterGasShift_T800K_lnK": 1.43281438521,
+   "waterGasShift_T850K_dG_kJ_mol": -7.83769491067,
+   "waterGasShift_T850K_dH_kJ_mol": -36.3480121892,
+   "waterGasShift_T850K_dS_J_molK": -33.5415497395,
+   "waterGasShift_T850K_lnK": 1.10900944121,
+   "waterGasShift_T900K_dG_kJ_mol": -6.17564458113,
+   "waterGasShift_T900K_dH_kJ_mol": -35.8277603585,
+   "waterGasShift_T900K_dS_J_molK": -32.9467953082,
+   "waterGasShift_T900K_lnK": 0.825288130771
+  }
+ }
+}

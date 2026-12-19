@@ -269,7 +269,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "the overall reaction as written, every species on its declared "
         + "standard state; negative is exergonic, the equilibrium permitting "
         + "it", unit: "J/mol" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i in "
+      { sym: "\\nu_i", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i in "
         + "the reaction as written, negative for a reactant, from the "
         + "`stoichiometry` block of the witness's constant/reactions",
         unit: "—" },

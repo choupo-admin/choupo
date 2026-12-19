@@ -487,6 +487,7 @@
         "solvent-screen",
         "database-to-parameters",
         "fitted-model-limits",
+        "reaction-equilibrium",
         "standard-state",
         "reaction-enthalpy",
         "equilibrium-landscapes",
@@ -566,8 +567,9 @@
         {
           "id": "chemical-equilibrium",
           "title": "Chemical equilibrium",
-          "entry": "standard-state",
+          "entry": "reaction-equilibrium",
           "tools": [
+            "reaction-equilibrium",
             "standard-state",
             "reaction-enthalpy",
             "equilibrium-landscapes",
@@ -1368,6 +1370,12 @@
       "intro": "The enthalpy and the standard state behind every equilibrium constant, the enthalpy of reaction and its temperature, the maps of equilibrium composition, equilibrium over declared reactions, the element potentials by which a Gibbs reactor solves, and two worked instances: the Claus furnace and synthesis gas.",
       "href": "/app/?workspace=methods&family=chemical-equilibrium",
       "steps": [
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
+        },
         {
           "tool": "standard-state",
           "label": "Standard state",
@@ -2219,8 +2227,8 @@
       ]
     }
   ],
-  "liveTools": 151,
-  "registryTools": 153,
+  "liveTools": 152,
+  "registryTools": 154,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2744,6 +2752,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=packing-correlations"
+    },
+    {
+      "id": "reaction-equilibrium",
+      "label": "Reaction equilibrium",
+      "blurb": "Extent of reaction, Gibbs energy slope, equilibrium constant, quotient.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "How far a reaction goes at fixed temperature and pressure: the extent that replaces the amounts of all species, the slope of the Gibbs energy along it as the sum of the stoichiometric coefficient times the chemical potential, the equilibrium constant from the standard Gibbs energy, the reaction quotient and the direction of change with Le Chatelier's principle, and the element balances that count the independent reactions; read on the water-gas shift reaction solved by two independent routes of the engine that meet at one number; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=reaction-equilibrium"
     },
     {
       "id": "ionic-solutions",
