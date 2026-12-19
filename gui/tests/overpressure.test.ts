@@ -507,10 +507,9 @@ describe("overpressure (C112 point 3): a liquid chokes at the vena contracta, as
   it("the flow chokes with the outlet still above the vapour pressure: 5.39 against 2.125 bar", () => {
     const P2ch = chokedLiquidOutletPressure(P1, Pv, Pc, 0.9);
     expect(P2ch).toBeGreaterThan(Pv);
-    const t = stepText(10);
-    expect(t).toContain(`${(P2ch / 1e5).toFixed(2)} bar`);
-    expect(t).toContain(`${(Pv / 1e5).toFixed(3)} bar`);
-    //  ... and the letdown page states the same two numbers.
+    //  The overpressure page names the pointer and types neither number;
+    //  the letdown page states them.
+    expect(stepText(10)).not.toContain(`${(P2ch / 1e5).toFixed(2)} bar`);
     const ld = prose(LETDOWN_STEPS.find((s) => s.n === 10)!.body);
     expect(ld).toContain((P2ch / 1e5).toFixed(2));
     expect(ld).toContain((Pv / 1e5).toFixed(3));

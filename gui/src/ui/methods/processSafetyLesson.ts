@@ -296,7 +296,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "read).  For a batch, whose mass does not change, M(t) = M_f and it "
       + "reduces to the familiar MTSR = T_p + X_ac ΔT_ad, the accumulation "
       + "taken at the failure instant.",
-    formula: String.raw`\Delta T_\mathrm{ad} = \frac{(-\Delta H_\mathrm{r})\, n_\mathrm{A}}{M_\mathrm{f}\, c_p}, \qquad T_\mathrm{cf}(t) = T_\mathrm{p} + X_\mathrm{ac}(t)\, \Delta T_\mathrm{ad}\, \frac{M_\mathrm{f}}{M(t)}, \qquad \mathrm{MTSR} = \max_t T_\mathrm{cf}(t)`,
+    formula: String.raw`\Delta T_\mathrm{ad} = \frac{(-\Delta H_\mathrm{r})\, n_\mathrm{B}}{M_\mathrm{f}\, c_p}, \qquad T_\mathrm{cf}(t) = T_\mathrm{p} + X_\mathrm{ac}(t)\, \Delta T_\mathrm{ad}\, \frac{M_\mathrm{f}}{M(t)}, \qquad \mathrm{MTSR} = \max_t T_\mathrm{cf}(t)`,
     where: [
       { sym: "\\Delta T_\\mathrm{ad}", means: "the adiabatic temperature "
         + "rise of the whole charge reacting from T_p, on the final mass",
@@ -304,7 +304,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta H_\\mathrm{r}", means: "the heat of reaction per "
         + "mole of the {@limiting-reactant|limiting reactant} (negative: exothermic)",
         unit: "J/mol" },
-      { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant "
+      { sym: "n_\\mathrm{B}", means: "the moles of the limiting reactant "
         + "the whole batch receives (reactant B in this chapter)", unit: "mol" },
       { sym: "M_\\mathrm{f}", means: "the final mass of the reaction mass: "
         + "everything the batch is given", unit: "kg" },
@@ -619,7 +619,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "partial inventory (the held fractions are the cases' own "
       + "assumptions: 40 % of the converter volume as gas, a quarter of the "
       + "separator as liquid and three quarters as gas).  The converter "
-      + "gas is 193 kg at 150 bar and 115 kg at 50 bar: 1.6 times the "
+      + "gas is 193 kg at 150 bar and 115 kg at 50 bar: a larger "
       + "volume at a third of the density holds less.  The separator's "
       + "liquid ammonia is 4.3 t at 150 bar and 23.4 t at 50 bar, because a "
       + "drum sized on vapour residence at a third of the pressure is a much "

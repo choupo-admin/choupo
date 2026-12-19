@@ -169,7 +169,7 @@ export const FOG_PARAS: readonly string[] = [
 export const QN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The valley in the fog",
+    title: "Curvature learnt from the steps taken",
     body: "A walker in thick fog who wants the lowest point of a valley can feel the shape of the ground by walking it: "
       + "the slope at one look, the slope again a step further, and the change of slope over the distance walked.  "
       + "Nothing is bought; the steps taken anyway are the measurements.  After steps in several directions the walker "

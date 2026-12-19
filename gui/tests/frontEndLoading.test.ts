@@ -354,6 +354,10 @@ describe("the stored results of the stage cases are their goldens", () => {
     expect(b / f).toBeLessThan(need);
     expect(r / f).toBeGreaterThan(need);
     expect(need).toBeCloseTo(2.142857, 5);
+    //  the ratios the problem types are these two, to its digits
+    const qq = FEL_QUIZ.find((x) => x.id === "stage-capital-ratio")!;
+    expect(qq.q).toContain(`${(b / f).toFixed(2)} times`);
+    expect(qq.feedback).toContain(`${(r / f).toFixed(2)} times`);
   });
 });
 

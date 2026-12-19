@@ -88,7 +88,7 @@ export const P2I_STEPS: readonly LessonStep[] = [
       + "economic test needs only the two lists and their prices.  The economic potential is the value of the products sold in "
       + "a year less the cost of the raw materials bought in the same year.  A process whose potential is negative loses money on "
       + "its materials alone, and each decision taken afterwards, the reactor, the separation, the heat exchangers, adds cost to "
-      + "that figure and never removes it: the verdict on the route is given at this level.  The engine prints the potential as "
+      + "that figure and never removes it: a negative potential ends the route at this level, and a positive one only lets it pass to the next.  The engine prints the potential as "
       + "the gross margin before any capital, the revenue less the raw-material bill, and a second margin that also takes "
       + "the utility bill.  In mass terms the potential is positive only when the mass of priced product made from each unit of mass "
       + "of feed exceeds the ratio of the price of the feed to the price of the product; the page forms both numbers from the "

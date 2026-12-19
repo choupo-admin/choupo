@@ -42,8 +42,8 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "What the column itself destroys",
     body: "The second-law ledger charges each unit with the exergy it destroys.  For the conventional column the card gives the "
       + "reboiler and condenser duties, the exergy the column destroys, that destruction as a share of the reboiler heat, the "
-      + "ledger efficiency, and the least work the engine says the separation needs.  The column destroys about a tenth of "
-      + "the heat it is given, counted as exergy: it is a small destroyer next to what the card shows in step 2.",
+      + "ledger efficiency, and the least work the engine says the separation needs.  Counted as exergy, the column "
+      + "is a small destroyer next to what the card shows in step 2.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Exergy destruction",
       body: "That chapter defines the exergy of a heat and of a stream, what an irreversibility destroys and the second-law efficiency used here." },
   },

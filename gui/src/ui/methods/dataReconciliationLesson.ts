@@ -519,7 +519,7 @@ export const DR_STEPS: readonly LessonStep[] = [
       + "readings.  The derivation below is frequentist: it is the "
       + "scatter of the reconciled flows over many snapshots of the same "
       + "plant.  With a flat prior, the same matrix is the width of the "
-      + "posterior of the posterior distribution: how uncertain the true flows of this snapshot "
+      + "posterior distribution: how uncertain the true flows of this snapshot "
       + "still are, given its readings.  On a linear Gaussian problem the two "
       + "numbers coincide; the two questions do not.",
     derivation: [

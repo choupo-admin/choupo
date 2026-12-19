@@ -318,7 +318,7 @@ export const SCREEN_LIMITS: readonly LessonLimit[] = [
     id: "hand-estimate",
     title: "Constant enthalpy and entropy in the hand estimate of K",
     body: "The estimate holds the enthalpy and entropy of reaction at their values at 298.15 K, so it omits the heat capacity of reaction. "
-      + "It is a bound on the {@order-of-magnitude|order of magnitude} of K, and the distance from the engine's value grows with the distance of the temperature from 298.15 K.",
+      + "It is an estimate of the {@order-of-magnitude|order of magnitude} of K, and the distance from the engine's value grows with the distance of the temperature from 298.15 K.",
   },
   {
     id: "mass-metrics",
