@@ -486,6 +486,9 @@ const GlassAdsorberTool = lazy(() =>
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
+const StagesToHardwareTool = lazy(() =>
+  import("./methods/StagesToHardwareTool.js")
+    .then((m) => ({ default: m.StagesToHardwareTool })));
 const ProcessFormulationTool = lazy(() =>
   import("./methods/ProcessFormulationTool.js")
     .then((m) => ({ default: m.ProcessFormulationTool })));
@@ -805,6 +808,7 @@ export function MethodsWorkspace() {
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
+              : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />

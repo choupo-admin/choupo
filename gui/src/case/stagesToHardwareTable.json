@@ -1,0 +1,86 @@
+{
+  "cases": {
+    "column21_design_curve_ethanol_water": {
+      "kpis": {
+        "column": {
+          "D": 0.00958994708995,
+          "Q_reboiler_kW": 1165.6401668,
+          "R": 1.92046650924,
+          "diameter": 0.843545069206,
+          "diameterDesigned": 1.0,
+          "feedStage": 27.0,
+          "floodApproach_max": 0.8,
+          "nStages": 30.0,
+          "x_B_HK": 0.99,
+          "x_D_LK": 0.85
+        }
+      },
+      "specText": "manipulate\n(\n    { variable R;  min 0.5;  max 400.0; }\n    { variable D;  min 20.0 kmol/h;  max 45.0 kmol/h; }\n);\n\ntargets\n(\n    { path  column.x_D_LK;   value 0.85;   tol 1.0e-5; }\n    { path  column.x_B_HK;   value 0.99;   tol 1.0e-5; }\n);\n"
+    },
+    "column37_yanagi_efficiency_fullMESH": {
+      "efficiencyText": "efficiency\n{\n    model            AIChE;\n    lightKey         cyclohexane;\n    entrainment      FairMedian;\n}",
+      "kpis": {
+        "column37": {
+          "E_MV_max": 0.909571615083,
+          "E_MV_mean": 0.798320704819,
+          "E_MV_min": 0.706930576589,
+          "Q_reboiler_kW": 684.526359286,
+          "dP_column_kPa": 4.33057996672,
+          "diameter": 1.2,
+          "diameterDesigned": 0.0,
+          "diameter_rectifying": 1.07174793049,
+          "diameter_stripping": 1.1352036539,
+          "efficiencyPasses": 8.0,
+          "feedStage": 6.0,
+          "floodApproach_max": 0.715937408791,
+          "nStages": 11.0,
+          "nTrays": 10.0,
+          "x_D_LK": 0.895378602227
+        }
+      },
+      "stageModelText": "operation\n{\n    nStages        11;          // 10 sieve trays + the reboiler\n    feedStage      6;\n    refluxRatio    5;\n    distillateRate 12.5 kmol/h;\n    P              34 kPa;\n    condenser      { type total; }\n}"
+    },
+    "packedAbsorber03_CO2_water_mellapak250Y": {
+      "kpis": {
+        "scrubber": {
+          "H_OG_CO2_m": 0.508039529602,
+          "L_over_V": 60.0,
+          "N_OG_CO2": 7.87340308566,
+          "dP_bed_Pa": 1.14858750859,
+          "diameter_m": 1.0,
+          "floodFraction_max": 0.000306438675919,
+          "height_m": 4.0,
+          "recovery_CO2": 0.935935670413,
+          "segments": 40.0
+        }
+      },
+      "packingText": "packing\n{\n    record     Mellapak-250Y;        // data/standards/assets (Tsai 2011 Table 2; Rocha 1996 Table 1)\n    model      RochaBravoFair;       // hydraulics; its films and area are replaced below\n    effectiveArea     Tsai;          // a_e: Tsai et al. 2011 Eq 21\n    filmCoefficients  Wang;          // k_L, k_G: Wang 2015 Eqs 5-16, 5-17\n    diameter   1.0 m;\n    height     4.0 m;\n    segments   40;\n}"
+    },
+    "ratebased05_billetSchultes_pall25_c6c7": {
+      "kpis": {
+        "column": {
+          "HETP": 0.465889690922,
+          "dP_bed_mbar_per_m": 1.81961233947,
+          "segments": 100.0,
+          "theoreticalStages_bed": 6.43929251592,
+          "uV_over_uVFl_max": 0.367400106587
+        }
+      },
+      "packingText": "packing\n{\n    record            PallRing-metal-25;   // data/standards/assets (Billet & Schultes 1999, Table 2a)\n    model             BilletSchultes;\n    diameter          0.5 m;\n    height            3.0 m;\n    lightKey          cyclohexane;\n    segments          100;\n}"
+    },
+    "shortcut03_c6c7_34kPa": {
+      "kpis": {
+        "column": {
+          "N_min": 6.80884949873,
+          "N_theoretical": 8.88264648382,
+          "Q_reboiler_kW": 682.739660559,
+          "R": 5.0,
+          "R_min": 1.59031956812,
+          "feed_stage": 4.44132324191,
+          "x_D_LK": 0.8954
+        }
+      }
+    }
+  },
+  "source": "tutorials/steady/*/expected (golden KPI rows) and the case text; nothing computed"
+}
