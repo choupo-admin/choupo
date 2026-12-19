@@ -105,6 +105,8 @@ describe("(b) one quantity, one value", () => {
   });
   it("the column destroys a tenth of the reboiler heat, and less than the steam's drop", () => {
     expect(columnShareOfHeatPct()).toBeGreaterThan(11); expect(columnShareOfHeatPct()).toBeLessThan(12);
+    //  the quiz answer "about a tenth" stands on this band
+    expect(NOT_VILLAIN_QUIZ.map((q) => q.options.join(" ")).join(" ")).toContain("About a tenth");
     expect(r.steamDrop_kW[0]).toBeGreaterThan(r.destroyed_kW.column);
     expect(r.destroyed_kW.coil).toBeLessThan(0);
     const rows = stepRows(1).concat(stepRows(2), stepRows(7)).filter((x) => /column|Column/.test(x.what) && x.unit === "kW" && /destroyed|^Column$/.test(x.what));

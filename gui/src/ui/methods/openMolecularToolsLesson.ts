@@ -659,7 +659,10 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "1987).  In the grand-canonical ensemble a single box exchanges molecules with a reservoir of fixed "
       + "chemical potential; the mean number of molecules in a pore gives one point of an adsorption isotherm.  "
       + "The acceptance rule of a molecule transfer in the Gibbs ensemble follows from the statistical weight "
-      + "of a configuration, and shows why the move favours the box with more molecules per unit volume.  The "
+      + "of a configuration.  Its prefactor, about the density of the box the molecule leaves over the density "
+      + "of the box it enters, favours a move out of the denser box; the Boltzmann factor of the energy change "
+      + "favours a move into the box where the molecule is more strongly bound.  Coexistence is the balance of "
+      + "the two.  The "
       + "engine runs no molecular simulation; the programs of the table deliver numbers that a Choupo "
       + "vapour-pressure record, a liquid-density record or an adsorption-isotherm record can be compared with.",
     formula: String.raw`P_{\mathrm{acc}} = \min\!\left[1,\ \frac{N_{\mathrm{I}}\,V_{\mathrm{II}}}{(N_{\mathrm{II}} + 1)\,V_{\mathrm{I}}}\exp\!\left(-\frac{\Delta U}{k_{\mathrm{B}} T}\right)\right]`,

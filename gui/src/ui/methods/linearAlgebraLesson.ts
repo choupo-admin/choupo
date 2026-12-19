@@ -627,7 +627,7 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "(100 − 1)/(100 + 1) = 0.980: 2% of the error is removed per step, so reducing it by 1e-6 may "
-      + "take about 680 steps. For κ = 10 the factor is 0.818. Conjugate gradient, at the same "
+      + "take about 690 steps. For κ = 10 the factor is 0.818. Conjugate gradient, at the same "
       + "κ, finishes an n-unknown problem in n steps in exact arithmetic.",
     steps: [8],
   },

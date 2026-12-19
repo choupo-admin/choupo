@@ -94,7 +94,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Controller sensing its own effect",
-    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. Warm air holds more water at saturation, so the same vapour reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller is wide compared with the error its sensor can make by sensing the controller's own effect.",
+    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. The saturation pressure of water rises with temperature, so the same vapour reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller must be wide compared with the error its sensor can make by sensing the controller's own effect.",
     formula: String.raw`\Delta\varphi \approx \varphi\left(1 - \frac{p_{\mathrm{sat}}(T)}{p_{\mathrm{sat}}(T+\Delta T)}\right)`,
     where: [
       { sym: "\\Delta\\varphi", means: "how much lower the sensor reads than the room, in points of relative humidity" },
@@ -106,7 +106,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Comparison on a common basis: absolute humidity",
+    title: "Comparison on a common basis: humidity ratio and absolute humidity",
     body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. (The mass of water is conserved when a parcel of air is heated at constant pressure, but the mass per volume is not: the volume grows and the density of the vapour falls by the ratio of the absolute temperatures. Heating from 18.4 to 22.3 C explains about 0.14 of the 0.43 g/m3 difference; a comparison of the mixing ratio, kg of water per kg of dry air, or of both densities reduced to one state, removes it.) In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet within half a gram per cubic metre of each other, which is compatible with the same air (about 0.14 of that difference is the heating itself; the rest needs the sensors' uncertainties, the pressure and a check that both see the same air). The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
     formula: String.raw`\rho_{\mathrm{v}} = \frac{\varphi\,p_{\mathrm{sat}}(T)}{R_s\,(T + 273.15)}`,
     where: [
@@ -290,7 +290,7 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     feedback: "A residual accuses the set of quantities in the balance, not one of "
       + "them. A third, independent piece of information (a pump curve, another meter) "
       + "is needed to choose. A flat level does not exclude a leak: with an inflow of 10, a "
-      + "measured outflow of 9 and a leak of 1 kg/s the accumulation is 10 - 9 - 1 = 0 and both meters are right.",
+      + "measured outflow of 9 and a leak of 1 m3/h the accumulation is 10 - 9 - 1 = 0 and both meters are right.",
     steps: [7, 10],
   },
   {

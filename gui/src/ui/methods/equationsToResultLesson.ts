@@ -197,15 +197,23 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "The initial estimate and failure",
+    title: "The initial estimate, and a run stopped by its iteration limit",
     body: "The initial estimate decides which answer an iteration finds, and whether it finds one.  Newton's "
       + "method converges from a start close enough to the answer, and may leave the region of validity of the "
       + "model or settle at another root from a start far away; a fixed-point iteration converges only where the map "
-      + "contracts, that is where the magnitude of the slope of \\(G\\) is below one.  The page shows the first of these "
-      + "outcomes on a live copy of the recycle case whose iteration limit is one: the loop runs one pass, the tolerance "
-      + "is unmet, and the engine reports a run that did not converge instead of a result.  Good initial estimates come "
+      + "contracts, that is where the magnitude of the slope of \\(G\\) is below one, which the chapter on "
+      + "relaxation measures on a recycle loop.  Good initial estimates come "
       + "from a simpler model of the same system, from the solution of a neighbouring case, or from the last "
-      + "converged state of a sequence of runs.",
+      + "converged state of a sequence of runs.  The page shows what the engine reports when an iteration stops "
+      + "short of its tolerance, on a live copy of the recycle case whose iteration limit is one: the loop runs one "
+      + "pass, the tolerance is unmet, and the engine reports a run that did not converge instead of a result.  "
+      + "That run is stopped by its limit alone.",
+    leadsTo: {
+      tool: "relaxation",
+      toolLabel: "Relaxation (the first rung of recycle numerics)",
+      stepTitle: "Direct substitution and the loop gain",
+      body: "That chapter measures, on engine runs, where the iteration of a recycle contracts and what a relaxation factor changes.",
+    },
     note: "Reading the limit of iterations from the case is part of the study of any divergent run; the chapter on "
       + "the run log lists the lines that announce it.",
   },

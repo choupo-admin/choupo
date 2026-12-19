@@ -362,7 +362,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     body: "To radiate, the flame needs a size, and the simplest shape that works is a cylinder on the "
       + "pool, as wide as the pool and as tall as the mean visible flame.  Thomas correlated the "
       + "height of flames over burning wood cribs with the burning flux made dimensionless by the air "
-      + "density and the speed a body falling through the diameter reaches.  Heskestad correlated it "
+      + "density and the velocity scale √(gD) of the diameter.  Heskestad correlated it "
       + "with the heat release rate alone, from pool fires and burners.  The two disagree, and "
       + "measurement decides between them: Example 4 sets both against the mean flame heights NIST "
       + "measured over 30 cm methanol and acetone pans and a 1 m methanol pan.  A methanol flame is "

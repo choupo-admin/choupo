@@ -497,7 +497,7 @@ export const STACK_LIMITS: readonly LessonLimit[] = [
     id: "averaging",
     title: "Averaging time",
     body: "The fits describe a plume averaged over about ten minutes to an "
-      + "hour.  A limit stated over a different averaging time, an hour or "
+      + "hour.  A limit stated over a different averaging time, a few minutes, a day or "
       + "a year, can be compared with the chapter's number only after a "
       + "correction that the chapter does not carry.",
   },

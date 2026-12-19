@@ -98,6 +98,10 @@ describe("tank-response: the runs", () => {
     expect(b.phaseDeg - b.phaseLawDeg).toBeCloseTo(-Math.abs(b.biasDeg), 3);
     expect(Math.abs(b.biasDeg)).toBeCloseTo(PHASE_BIAS_DEG_FOR_TEST, 9);
     expect(b.residual).toBeLessThan(1e-5);
+    //  the 0.18 degrees the prose types is the Bode chapter's constant
+    const typed = `${PHASE_BIAS_DEG_FOR_TEST.toFixed(2)}`;
+    expect(TANK_STEPS.map((s) => s.body).join(" ")).toContain(`by \\(${typed}^\\circ\\)`);
+    expect(TANK_QUIZ.map((q) => q.feedback).join(" ")).toContain(`${typed} degrees`);
   });
   it("(c) the pump keeps raising the level, the valve settles", () => {
     expect(pump[5]!.level).toBeGreaterThan(pump[3]!.level);
