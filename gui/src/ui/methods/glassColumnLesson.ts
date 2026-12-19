@@ -51,13 +51,16 @@ export const GLASS_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Reading a plate",
     body: "The card of a plate gives the temperature \\(T\\) of the stage, the mole fractions \\(x\\) of its liquid "
-      + "and \\(y\\) of its vapour for the more volatile component, and the molar flows of liquid \\(L\\) and "
-      + "vapour \\(V\\) leaving it.  \\(T\\), \\(x\\) and \\(y\\) are the engine's profile.  \\(L\\) and \\(V\\) "
-      + "are the engine's where it publishes them; otherwise they are the page's balance on the engine's "
-      + "compositions and product flows, and the card names which.  Down the column \\(T\\) rises and \\(x\\) "
-      + "falls, since the liquid grows richer in the less volatile component as it descends.  The rating of the "
-      + "plates (flood approach, weir crest, downcomer backup) is not on the card; it sets the height of the "
-      + "froth and the liquid in the downcomer that are drawn.  Where the page derives the flows, it cuts the "
+      + "and \\(y\\) of its vapour for each component, and the ratio \\(K = y/x\\) the page computes from them.  "
+      + "\\(T\\), \\(x\\) and \\(y\\) are the engine's profile.  The molar flows of liquid \\(L\\) and "
+      + "vapour \\(V\\) leaving the plate appear on the card only where the engine publishes them in its profile; "
+      + "where it does not, the card shows no flow, and the arrow widths of the 3D view then come from the page's "
+      + "balance on the engine's compositions and product flows, which the view marks.  Down the column \\(T\\) rises and "
+      + "\\(x\\) of the more volatile component falls, since the liquid grows richer in the less volatile "
+      + "component as it descends.  Where the case declares a hydraulic rating, the card also lists the flood "
+      + "approach, the pressure drop and the downcomer backup of the plate, and the figure draws the froth and the "
+      + "liquid in the downcomer from them.  The last stage is the reboiler: it carries no tray and no rating, "
+      + "and the figure numbers it on the reboiler.  Where the page derives the flows, it cuts the "
       + "column between plate \\(j\\) and plate \\(j+1\\) above the feed and balances the more volatile "
       + "component over the part above the cut, which gives the liquid leaving plate \\(j\\); the vapour "
       + "from plate \\(j+1\\) is that liquid plus the distillate.",

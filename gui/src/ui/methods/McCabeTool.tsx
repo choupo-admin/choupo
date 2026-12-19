@@ -305,7 +305,8 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
   const plotPane = (
     <Box style={{ minWidth: 0, height: 520, position: "relative" }}>
       {mccabeCsv ? (
-        <McCabePlot csv={mccabeCsv} compA={vA} compB={vB} P={P} allowWide />
+        <McCabePlot csv={mccabeCsv} compA={vA} compB={vB} P={P} allowWide
+          workedExample={{ multiple: MCCABE_REFERENCE_MULTIPLE }} />
       ) : (
         <Box style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {busy

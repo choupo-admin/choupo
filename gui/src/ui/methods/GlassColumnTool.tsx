@@ -45,14 +45,14 @@ export const GLASS_THEORY_LABEL = "sec:column-as-a-system";
 export type GlassCase = "pilot" | "industrial";
 
 export const GLASS_CASES: Readonly<Record<GlassCase, {
-  label: string; witness: string; hyd: DeclaredHydraulics;
+  label: string; witness: string; unit: string; hyd: DeclaredHydraulics;
 }>> = {
   pilot: {
-    label: "Pilot glass column", witness: "steady/distillation/column36_glass_pilot",
+    label: "Pilot glass column", witness: "steady/distillation/column36_glass_pilot", unit: "column36",
     hyd: { traySpacing_m: 0.30, weirHeight_m: 0.025, diameter_m: 0.18, downcomerAreaFraction: 0.12 },
   },
   industrial: {
-    label: "Industrial column (15 stages)", witness: "steady/distillation/column35_glass_column",
+    label: "Industrial column (15 stages)", witness: "steady/distillation/column35_glass_column", unit: "column35",
     hyd: { traySpacing_m: 0.50, weirHeight_m: 0.050, diameter_m: 1.35, downcomerAreaFraction: 0.12 },
   },
 };
@@ -97,7 +97,13 @@ export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunRes
   const run = useMethodRun(result === undefined ? c.witness : null, NO_OVERRIDES, which, "choupoSolve");
   const res = result === undefined ? run.result : result;
   const busy = result === undefined && run.busy;
-  const model = useMemo(() => readGlassColumn(res), [res]);
+  const read = useMemo(() => readGlassColumn(res), [res]);
+  //  ONE CASE AT A TIME (review 2026-12-18, 3.1 / B1): the selector changes at once, the run
+  //  answers later.  A result is shown only under the case it was computed for (its unit
+  //  name); until the run for the selected case arrives the page says it is computing and
+  //  shows no number, figure or provenance of the other case -- never a mix.
+  const model = read && read.unit === c.unit ? read : null;
+  const stale = read !== null && read.unit !== c.unit;
 
   const view = (
     <Stack gap="xs">
@@ -105,12 +111,15 @@ export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunRes
         data={(Object.keys(GLASS_CASES) as GlassCase[]).map((k) => ({ value: k, label: GLASS_CASES[k].label }))} />
       {model
         ? <GlassColumnView model={model} hyd={c.hyd} />
-        : run.err || result === null
+        : (run.err && !stale) || result === null
           ? <Text size="sm" c="red">The column did not run{run.err ? `: ${run.err}` : "."}</Text>
-          : <Group gap="xs"><Loader size="sm" /><Text size="sm">The engine is solving the column.</Text></Group>}
+          : <Group gap="xs" data-computing={which}><Loader size="sm" />
+              <Text size="sm">Computing {c.label}: the engine is solving the column.</Text></Group>}
       <Group gap={8}>
-        <Text size="xs" c="dimmed">Engine run of {c.witness.replace("steady/", "")}.</Text>
-        <OriginMark of={["engine", "page"]} run={liveRun(c.witness, busy, `${which}:${model?.N ?? "-"}`)} />
+        <Text size="xs" c="dimmed">{model
+          ? `Engine run of ${c.witness.replace("steady/", "")}.`
+          : `Run of ${c.witness.replace("steady/", "")} pending.`}</Text>
+        <OriginMark of={["engine", "page"]} run={liveRun(c.witness, busy || !model, `${which}:${model?.N ?? "-"}`)} />
       </Group>
     </Stack>
   );
@@ -122,8 +131,10 @@ export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunRes
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          {c.label}: {model?.N ?? "—"} stages, benzene and toluene, top {g(model?.T_top, 1)} K, bottom {g(model?.T_bottom, 1)} K,
-          reboiler {g(model?.Q_reboiler_kW, 2)} kW, condenser {g(model ? -model.Q_condenser_kW : null, 2)} kW removed.
+          {model
+            ? `${c.label}: ${model.N} stages, benzene and toluene, top ${g(model.T_top, 1)} K, bottom ${g(model.T_bottom, 1)} K, `
+              + `reboiler ${g(model.Q_reboiler_kW, 2)} kW, condenser ${g(-model.Q_condenser_kW, 2)} kW removed.`
+            : `${c.label}: computing; the numbers of the previous case are not shown.`}
         </Text>
         <OriginMark of={["engine"]} run={liveRun(c.witness, busy, `open:${which}`)} />
       </Group>
