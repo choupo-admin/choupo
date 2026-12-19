@@ -234,7 +234,7 @@ export function McCabePlot(
         return (
           <Group gap="xs" data-worked-example={same ? "current" : "changed"}>
             <Badge size="sm" variant="light" tt="none" color={same ? "teal" : "gray"}>
-              {same ? "Worked example" : "Values set here"}
+              {same ? "Worked example" : "Entered values"}
             </Badge>
             <Text size="xs" c="dimmed">
               {same

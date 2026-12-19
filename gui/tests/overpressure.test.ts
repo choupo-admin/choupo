@@ -588,7 +588,8 @@ describe("overpressure (C112 point 4): an accumulated ENERGY is not a released P
       .find((w) => w.sym === "X_\\mathrm{ac}")!.means;
     const core = "of all the limiting reactant the batch will receive";
     expect(prose(theirs)).toContain(core);
-    expect(prose(ours)).toContain(core);
+    //  a term may carry a concept link, {@id|words}: the reader sees the words
+    expect(prose(ours.replace(/\{@[^|}]+\|([^}]+)\}/g, "$1"))).toContain(core);
     //  ... and the classes are read as that page reads them.
     expect(stepText(14))
       .toMatch(/provided the condenser or vent it relies on is designed for that duty/);

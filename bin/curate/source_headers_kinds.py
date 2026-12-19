@@ -313,6 +313,8 @@ def code_kind(path: str, first_line: str = ""):
         return "web-tests"
     if path.startswith("gui/") and e in (".ts", ".mts", ".mjs", ".cjs", ".js"):
         return "web-script"
+    if path == "site/eduSearchCore.js":   # byte-equal to gui/src/search/ (C774)
+        return "web-src"
     if path == "site/sw.js":
         return "site-js"
     if path.startswith(("bin/", "test/")) and e == ".mjs":

@@ -151,6 +151,14 @@ describe("(d) the wiring", () => {
     for (const s of NOT_VILLAIN_STEPS) { expect(s.leadsTo, String(s.n)).toBeDefined(); expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(140); }
     expect(NOT_VILLAIN_QUIZ.length).toBe(5);
   });
+  it("the engine lines the first defect cites publish the side draws", () => {
+    const ANCHORS: [string, number, string][] = [
+      ["src/unitOperations/distillation/ColumnPublish.cpp", 493, "liquidDraw_"],
+      ["src/unitOperations/distillation/ColumnPublish.cpp", 503, "vaporDraw_"],
+    ];
+    for (const [path, line, needle] of ANCHORS)
+      expect(read(path).split("\n")[line - 1], `${path}:${line}`).toContain(needle);
+  });
   it("renders every step, every card and the three defects, with no NaN", () => {
     const h = draw();
     for (let n = 1; n <= 7; n++) expect(h).toContain(`data-table="step${n}"`);

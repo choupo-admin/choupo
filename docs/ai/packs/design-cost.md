@@ -58,9 +58,7 @@ Tray column details the engine prints (by-section table, `roundTo`, `assumed (de
 Utility and material names: `catalogue.md`, last section.
 
 Utility levels, selection and the case-local override: `heat.md` section 6.
-  A duty is always a
-result of the run.  If the student insists on a number of their own (a vendor's
-U), it is THEIR declared value with THEIR source, not a value supplied by the assistant.
+A duty is always a result of the run.  A number the student insists on (a vendor's U) is THEIR value with THEIR source.
 
 ## 2. `sizing { units ( ... ) }`
 
