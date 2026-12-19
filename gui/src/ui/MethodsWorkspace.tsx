@@ -498,6 +498,9 @@ const PureFluidStatesTool = lazy(() =>
 const PhasesInContactTool = lazy(() =>
   import("./methods/PhasesInContactTool.js")
     .then((m) => ({ default: m.PhasesInContactTool })));
+const PackingCorrelationsTool = lazy(() =>
+  import("./methods/PackingCorrelationsTool.js")
+    .then((m) => ({ default: m.PackingCorrelationsTool })));
 const ColumnCaseStudyTool = lazy(() =>
   import("./methods/ColumnCaseStudyTool.js")
     .then((m) => ({ default: m.ColumnCaseStudyTool })));
@@ -812,6 +815,7 @@ export function MethodsWorkspace() {
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
+              : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

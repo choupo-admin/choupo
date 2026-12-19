@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "packing-correlations" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -914,6 +914,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that stop at the specification check.",
     theory: "sec:column-case-study",
+  },
+  //  C733 (2026-12-19): the packing-correlations chapter, a child of Absorption and extraction (seeAlso in
+  //  Distillation): what a packed bed asks of a correlation, the packing as a record, two models on one bed, the
+  //  effective area, the two films, the pressure drop, the holdup and the flood point against measured points,
+  //  what the choice of law costs in bed height, and which law for which service.  Numbers are golden rows of
+  //  the five packing cases and recorded native runs.
+  {
+    id: "packing-correlations", level: "core",
+    blurb: "What the packing correlations say against what was measured.",
+    label: "Packings",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
+    theory: "sec:packing-correlations-chapter",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

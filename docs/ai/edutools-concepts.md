@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 102 concepts, each with one home section, and 776 links to them from the prose of 127 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 105 concepts, each with one home section, and 782 links to them from the prose of 128 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -48,16 +48,19 @@ There are 102 concepts, each with one home section, and 776 links to them from t
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 24 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 5 chapters |
+| Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 3 chapters |
+| Loading point and flood point of a packing (`loading-and-flooding`) | loading point, flood point of a packing | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
+| Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `column-system`: Degrees of freedom and the specifications (`step=degrees-of-freedom-and-the-specifications`) | 8 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 8 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 12 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 6 chapters |
-| HETP (height equivalent to a theoretical plate) (`hetp`) | HETP, height equivalent to a theoretical plate | `equilibrium-or-rate-based`: HETP of a packed bed (`step=hetp-of-a-packed-bed`) | 5 chapters |
+| HETP (height equivalent to a theoretical plate) (`hetp`) | HETP, height equivalent to a theoretical plate | `equilibrium-or-rate-based`: HETP of a packed bed (`step=hetp-of-a-packed-bed`) | 6 chapters |
 | Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 14 chapters |
-| Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 3 chapters |
-| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 16 chapters |
+| Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 4 chapters |
+| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 17 chapters |
 | Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 5 chapters |
 | Overall mass-transfer coefficient (`overall-mass-transfer-coefficient`) | overall mass-transfer coefficients, overall mass transfer coefficient | `one-flux-many-units`: Overall coefficients (`step=overall-coefficients`) | 2 chapters |
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |

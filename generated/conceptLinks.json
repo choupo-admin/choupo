@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 102,
-  "linkCount": 776,
-  "chapterCount": 127,
+  "conceptCount": 105,
+  "linkCount": 782,
+  "chapterCount": 128,
   "concepts": [
     {
       "id": "exact-differential",
@@ -2406,6 +2406,60 @@
       ]
     },
     {
+      "id": "effective-interfacial-area",
+      "name": "Effective interfacial area of a packing",
+      "terms": [
+        "effective interfacial area",
+        "effective area of a packing"
+      ],
+      "not": [],
+      "tool": "packing-correlations",
+      "toolLabel": "Packings",
+      "key": "what-a-packed-bed-asks-of-a-correlation",
+      "title": "What a packed bed asks of a correlation",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "loading-and-flooding",
+      "name": "Loading point and flood point of a packing",
+      "terms": [
+        "loading point",
+        "flood point of a packing"
+      ],
+      "not": [],
+      "tool": "packing-correlations",
+      "toolLabel": "Packings",
+      "key": "pressure-drop-holdup-and-the-flood-point",
+      "title": "Pressure drop, holdup and the flood point",
+      "linkedFrom": []
+    },
+    {
+      "id": "packing-factor",
+      "name": "Packing factor",
+      "terms": [
+        "packing factor"
+      ],
+      "not": [],
+      "tool": "packing-correlations",
+      "toolLabel": "Packings",
+      "key": "pressure-drop-holdup-and-the-flood-point",
+      "title": "Pressure drop, holdup and the flood point",
+      "linkedFrom": []
+    },
+    {
       "id": "degrees-of-freedom",
       "name": "Degrees of freedom",
       "terms": [
@@ -2662,6 +2716,10 @@
           "marks": 1
         },
         {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
           "tool": "phase-contact",
           "marks": 1
         },
@@ -2807,6 +2865,10 @@
       "title": "Two-film model of the interfacial flux",
       "linkedFrom": [
         {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 2
         },
@@ -2835,6 +2897,10 @@
       "key": "film-coefficients-and-their-driving-forces",
       "title": "Film coefficients and their driving forces",
       "linkedFrom": [
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
         {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
@@ -5670,6 +5736,25 @@
       ]
     },
     {
+      "tool": "packing-correlations",
+      "label": "Packings",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "two-film-model",
+          "in": "What a packed bed asks of a correlation"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "What a packed bed asks of a correlation"
+        },
+        {
+          "concept": "hetp",
+          "in": "Two models on one bed"
+        }
+      ]
+    },
+    {
       "tool": "column-system",
       "label": "The column as a system",
       "homes": 1,
@@ -6125,6 +6210,10 @@
           "in": "Rate-based model of a packed segment"
         },
         {
+          "concept": "effective-interfacial-area",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
           "concept": "azeotrope",
           "in": "Choice of model"
         },
@@ -6350,6 +6439,10 @@
           "in": "Film coefficients and the overall coefficient"
         },
         {
+          "concept": "effective-interfacial-area",
+          "in": "Film coefficients and the overall coefficient"
+        },
+        {
           "concept": "hetp",
           "in": "HETP and its relation to the height of a transfer unit"
         },
@@ -6406,6 +6499,10 @@
         },
         {
           "concept": "operating-line",
+          "in": "Flux laws of the engine's unit operations"
+        },
+        {
+          "concept": "effective-interfacial-area",
           "in": "Flux laws of the engine's unit operations"
         }
       ]

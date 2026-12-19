@@ -541,6 +541,7 @@
         "kremser",
         "transfer-unit",
         "one-flux-many-units",
+        "packing-correlations",
         "hunter-nash",
         "adsorption-operation",
         "adsorption-isotherms",
@@ -950,7 +951,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ]
@@ -1240,6 +1241,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -1674,8 +1681,8 @@
       ]
     }
   ],
-  "liveTools": 145,
-  "registryTools": 145,
+  "liveTools": 146,
+  "registryTools": 146,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2092,13 +2099,27 @@
       "blurb": "One measured butane splitter, from the feed to the money.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that the engine refuses by name.",
+      "teaches": "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that stop at the specification check.",
       "origins": [
         "engine",
         "page",
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=column-case-study"
+    },
+    {
+      "id": "packing-correlations",
+      "label": "Packings",
+      "blurb": "What the packing correlations say against what was measured.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=packing-correlations"
     },
     {
       "id": "column-system",
@@ -2248,7 +2269,7 @@
     {
       "id": "electrolyte-side-by-side",
       "label": "Two electrolyte models side by side",
-      "blurb": "Two electrolyte models on one state: the disagreement as an error bar.",
+      "blurb": "Two electrolyte models on one state: the range of the two predictions.",
       "level": "advanced",
       "discipline": "Property data & parameters",
       "teaches": "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",

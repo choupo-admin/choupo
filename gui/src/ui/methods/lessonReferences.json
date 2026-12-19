@@ -5961,6 +5961,60 @@
           }
         }
       ]
+    },
+    "packing-correlations": {
+      "references": [
+        {
+          "text": "Valenz, L.; Rejl, F. J.; Šíma, J.; Linek, V. (2011). Absorption Mass-Transfer Characteristics of Mellapak Packings Series. Ind. Eng. Chem. Res. 50(21), 12134–12142.",
+          "doi": "10.1021/ie200577k",
+          "note": "The first laboratory of steps 4 and 5: the effective area by chemisorption and the volumetric liquid-side coefficient by oxygen desorption on Mellapak 250Y.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie200577k: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Wang, C.; Song, Y.; Seibert, A. F.; Rochelle, G. T. (2016). Dimensionless Models for Predicting the Effective Area, Liquid-Film, and Gas-Film Mass-Transfer Coefficients of Packing. Ind. Eng. Chem. Res. 55(18), 5373–5384.",
+          "doi": "10.1021/acs.iecr.5b04635",
+          "note": "The journal paper of the second laboratory's film and area laws; the measured points of steps 4 to 7 are those of its author's dissertation (Appendices C and D, University of Texas at Austin, 2015), which carries no DOI and is cited in the Theory Guide, not verified here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/acs.iecr.5b04635: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Rocha, J. A.; Bravo, J. L.; Fair, J. R. (1996). Distillation Columns Containing Structured Packings: A Comprehensive Model for Their Performance. 2. Mass-Transfer Model. Ind. Eng. Chem. Res. 35(5), 1660–1667.",
+          "doi": "10.1021/ie940406i",
+          "note": "The area and film laws the first rows of steps 4 to 6 evaluate.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie940406i: authors, title (part 2), container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Tsai, R. E.; Seibert, A. F.; Eldridge, R. B.; Rochelle, G. T. (2011). A dimensionless model for predicting the mass-transfer area of structured packing. AIChE J. 57(5), 1173–1184.",
+          "doi": "10.1002/aic.12345",
+          "note": "The effective-area law of step 4 and its printed window (step 9).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.12345: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The model of the two ring packings of steps 3 to 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
     }
   }
 }

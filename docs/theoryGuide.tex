@@ -44961,6 +44961,38 @@ pressure drop it reports is not fed back to the equilibrium.  The key compositio
 keys do not, and the paper's own balance does not close on them.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579,
 Tables~1 and~2, transcribed in the case's \code{constant/reference/}.  Chapter: \code{tool=column-case-study} of the EduTools Guide.
 
+\section{The packing laws against measured points: what the packings chapter reads}\label{sec:packing-correlations-chapter}
+
+The chapter \code{tool=packing-correlations} of the EduTools Guide puts the packing laws of Sections~\ref{sec:packing-anchor},
+\ref{sec:packing-wang}, \ref{sec:packing-hydraulics-anchor} and~\ref{sec:packing-gpdc} beside the points that were measured.  It runs nothing:
+every number is a golden row of the five cases of \code{tutorials/props/transport} (\code{packingAnchor01} to \code{03},
+\code{packingHydraulics01} and \code{02}), a golden row of six steady cases (the bed of the first step and its near-flood sibling, the two
+random-packing columns of step~3 and the two structured-packing columns), or a recorded native run: the engine's area at each of the
+ten points of the first laboratory, the bed of step~8 run under four pairs of model words, and the sentences of the two refusals
+\code{packedAbsorber92} and \code{packedAbsorber93}.  The tables are written by \code{bin/curate/c733\_packing\_table.py} and
+\code{bin/curate/c733\_packing\_runs.py} and held equal to the cases by \code{gui/tests/packingCorrelations.test.ts}; the measured values are read from the
+case files and never typed.  The deviation of a law from a measurement is the one the operation prints,
+\begin{equation}\label{eq:packing-dev}
+\mathrm{dev} = 100\,\frac{x_\mathrm{engine}-x_\mathrm{measured}}{x_\mathrm{measured}},
+\end{equation}
+with the average absolute deviation over the points of a set (AAD) and the mean signed deviation beside it.  The page's own arithmetic is the following and nothing else.
+The ratio of two heights or two areas.  The height of one cell, $Z/N_\mathrm{cells}$, and the product $H_{OG}N_{OG}$, which equals the bed height.
+The film error that a product hides, from the mean signed deviations of one law on the first laboratory's areas and on its $k_La$,
+\begin{equation}\label{eq:packing-hidden}
+\varepsilon_{k_L} = \frac{1+\mathrm{dev}(k_La)/100}{1+\mathrm{dev}(a_e)/100} - 1 ,
+\end{equation}
+which is a comparison of means over different point sets (the areas were measured at gas velocities of 0.5 and 1~m/s, the product at
+0.03~m/s) and not a point value.  The gas feed ratio of the two beds of step~7, and the arithmetic of the three problems.
+\emph{Validity.}  The effective-area law of Tsai and co-workers holds inside its printed window (Section~\ref{sec:packing-tsai}); the generalised chart holds for
+$F_{LV}$ from 0.005 to 5 (Section~\ref{sec:packing-gpdc}).  A fitted law evaluated on its own points is not tested by them (Section~\ref{sec:packing-wang}).  The bed near flood
+differs from the bed of the first step in its gas flow as well as in its hydraulic model, and the page says so.
+The HETP, the height of an overall transfer unit and the liquid-film share of a bed, with the sweep of the stripping factor, are the rows
+\code{HETP}, \code{HOG}, \code{liquidShare} and \code{sweep}$k$ of the operation's worked example in \code{packingAnchor01}; they are read by the
+HETP section of the equilibrium-or-rate-based chapter, not by this one.
+\emph{Source}: Valenz, Rejl, \v{S}\'{\i}ma and Linek, Ind.\ Eng.\ Chem.\ Res.\ 50 (2011) 12134; Wang (dissertation, The University of Texas at Austin, 2015, Appendices C and D) and
+Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660; Tsai, Seibert, Eldridge and Rochelle,
+AIChE J.\ 57 (2011) 1173; Billet and Schultes, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}

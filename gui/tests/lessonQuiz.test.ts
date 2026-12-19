@@ -77,6 +77,7 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 
 
 import { CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "../src/ui/methods/columnCaseStudyLesson.js";
+import { PACKING_QUIZ, PACKING_STEPS } from "../src/ui/methods/packingCorrelationsLesson.js";
 import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { pickStatus, QuizQuestionView, type QuizQuestion, type QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
 import { METHOD_TOOLS, type MethodToolId } from "../src/ui/methods/registry.js";
@@ -861,6 +862,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "column-case-study": {
     quiz: CASE_STUDY_QUIZ, quizName: "CASE_STUDY_QUIZ", lesson: CASE_STUDY_STEPS, lessonName: "CASE_STUDY_STEPS",
     file: "src/ui/methods/ColumnCaseStudyTool.tsx",
+  },
+  "packing-correlations": {
+    quiz: PACKING_QUIZ, quizName: "PACKING_QUIZ", lesson: PACKING_STEPS, lessonName: "PACKING_STEPS",
+    file: "src/ui/methods/PackingCorrelationsTool.tsx",
   },
   "plant-layout": {
     quiz: PLANT_LAYOUT_QUIZ, quizName: "PLANT_LAYOUT_QUIZ", lesson: PLANT_LAYOUT_STEPS, lessonName: "PLANT_LAYOUT_STEPS",

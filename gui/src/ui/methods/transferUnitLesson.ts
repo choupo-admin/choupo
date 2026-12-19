@@ -174,7 +174,7 @@ H_G = \frac{u_{Gs}}{k_G a_e},\quad H_L = \frac{u_{Ls}}{k_L a_e},\quad \lambda = 
         + "the liquid", unit: "m/s" },
       { sym: "k_G, k_L", means: "film coefficients on concentration driving "
         + "forces, as the packing correlation returns them", unit: "m/s" },
-      { sym: "a_e", means: "effective interfacial area per unit volume of bed",
+      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per unit volume of bed",
         unit: "m^2/m^3" },
     ],
     note: "In the rate-based column the two film equations are solved with the "

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 145,
+      "chapterCount": 146,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -235,7 +235,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -495,6 +495,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -1219,7 +1225,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1720,7 +1726,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1789,7 +1795,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ],
@@ -2233,7 +2239,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 48,
+      "chapterCount": 49,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2402,6 +2408,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2670,7 +2682,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 35,
+      "chapterCount": 36,
       "chapters": [
         {
           "tool": "column-system",
@@ -2773,6 +2785,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2985,6 +3003,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "packing-correlations",
+          "why": "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height."
+        },
+        {
           "tool": "sour-water",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper."
         },
@@ -3013,7 +3035,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "phase-contact",
@@ -3038,6 +3060,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -4681,6 +4709,14 @@
       "home": "distillation",
       "family": "distillation",
       "referencedFrom": []
+    },
+    {
+      "id": "packing-correlations",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": [
+        "distillation"
+      ]
     },
     {
       "id": "column-system",
