@@ -108,12 +108,14 @@ OPTIONS
                       bin/runTests, any file under data/ or tutorials/ other
                       than a case's `expected`, its constant/propertyManifest
                       or a .md -- a case's inputs or a record the engine reads
-                      -- or reaches --gui, --fast or the sweep.  Otherwise it
+                      -- or reaches --fast or the sweep.  Otherwise it
                       runs ONLY: the base run's failed checks (the inner FAIL
                       rows of its sweep by their runTests label), the gates
                       that read the delta (reach, as below), `runTests
                       --scope` on the cases whose expected or propertyManifest
-                      changed, and generated_artefacts --check; green records
+                      changed, `runTests --gui` when the delta reaches it (or
+                      the base's could not run; a base --scope that could not
+                      run is run whole too), and generated_artefacts --check; green records
                       the tree `ok` as "--amend of <base tree>: <delta>".
                       It never pushes.
     --plan            print the validation the diff REACHES (cases, gates,
@@ -1078,8 +1080,23 @@ def take_scope_cache(wt, logdir, started):
     return dst
 
 
+def pins_first(wt, cases):
+    """Stop before any case walk when a case's pins are broken.  THE REAL
+    DEFECT (2026-12-19): one stale pin of one new case aborted --scope in
+    10 s; the run went on for 70 min of gates, three of them red only because
+    of that pin, and --gui could not start."""
+    gate = wt / "bin" / "curate" / "check_pins_fresh.py"
+    if not cases or not gate.is_file():
+        return
+    rc, out = run([sys.executable, str(gate)], wt, env=tree_env(wt))
+    if rc != 0:
+        raise Stop("PINS RED -- nothing was walked (bin/runTests aborts every "
+                   "mode on this):\n" + tail(out, 12))
+
+
 def run_scope(wt, cases, logdir, results, moved):
     """-> the handed-over cache directory, or None."""
+    pins_first(wt, cases)
     started = time.time()
     say(f"[{stamp()}] bin/runTests --scope ({len(cases)} case(s))")
     rc, out = run([str(wt / "bin" / "runTests"), "--scope"] +
@@ -2365,9 +2382,13 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
     text, src = verdict_text_for(repo, tree, base_log)
     checks = parse_verdict_checks(text)
     base_kind = base_run_kind(text, checks, when)
-    rerun = []
+    rerun, whole = [], []
     for name, ok, inner in checks:
         if ok:
+            continue
+        if name in ("runTests --gui", "runTests --scope") and re.search(
+                r"^  N/A +" + re.escape(name) + r"\s", text, re.M):
+            whole.append(name)      # it never ran: run ALL of it, below
             continue
         if name in TIER_ROWS or name.startswith("runTests"):
             m = re.search(re.escape(name) + r"\s+PASS \d+ / FAIL (\d+)", text)
@@ -2382,8 +2403,9 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
             rerun.append(name)
     say(f"[{stamp()}] --amend base: {when}, tree {tree[:10]} (commit "
         f"{commit_sha[:10]}, recorded {rverdict}, a {base_kind}), verdict from {src}; "
-        f"its failed checks: {', '.join(rerun) or 'none'}")
-    return dict(tree=tree, commit=commit_sha, when=when, rerun=rerun)
+        f"its failed checks: {', '.join(rerun + whole) or 'none'}")
+    return dict(tree=tree, commit=commit_sha, when=when, rerun=rerun,
+                whole=whole)
 
 
 def runtests_label_argv(wt, label):
@@ -2473,7 +2495,7 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
         why=[], generators={}, nightly_deferred={})
     verdict["plan"] = plan
     print_plan(plan)
-    for k in ("full", "fast", "gui"):
+    for k in ("full", "fast"):
         if plan[k]:
             raise Stop(f"--amend REFUSED: the delta reaches {'the sweep' if k == 'full' else '--' + k}"
                        f" ({plan[k][0]}).  Run a full integrate: "
@@ -2484,6 +2506,10 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
         raise Stop("--amend REFUSED: the delta reaches cases beyond the "
                    f"goldens it changed ({', '.join(extra[:5])}).  Run a full "
                    f"integrate: `bin/integrate {label}`")
+    if "runTests --scope" in base["whole"]:
+        #  the base's scope never ran: every case the BRANCH reaches runs
+        allf = (git(wt, "diff", "--name-only", base_sha, "HEAD") or "").split()
+        cases = sorted(set(cases) | set(reach(wt, base_sha, allf)["cases"]))
     #  the base's failed rows: a gate stem runs as a gate, a runTests label
     #  by the argv runTests gives it, a case path through --scope
     stems, labelled = set(), []
@@ -2524,6 +2550,11 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
                    "--check"], wt, env=tree_env(wt))
     verdict["results"].append(("generated_artefacts --check", rc == 0,
                                out.strip()[:300]))
+    #  --gui runs whole when the delta reaches it, or when the base's never
+    #  ran (2026-12-19: a lesson sentence refused the amend, and the only road
+    #  left was the whole 75 min again)
+    if plan["gui"] or "runTests --gui" in base["whole"]:
+        run_tier(wt, "--gui", logdir, verdict["results"])
     verdict["manifest"] = refresh_manifest(
         wt, base_sha, br_sha, observed, logdir, verdict["results"],
         tree_changed=git(wt, "rev-parse", "HEAD") != head_gates
