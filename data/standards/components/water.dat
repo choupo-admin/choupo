@@ -128,12 +128,14 @@ liquidHeatCapacity
 // route its own note demanded.  For one day this paragraph said K_f was
 // REFERENCE-ONLY: parsed, consumed by nothing, and underivable because no
 // record in the tree declared a heat of fusion.  Both halves stopped being
-// true the moment the `sublimation { Hfus }` and `triplePoint { T }` blocks
+// true the moment the `sublimation { Hfus }` (now the ice law, below) and `triplePoint { T }` blocks
 // below were curated.  The engine now derives
 //
-//     K_f = R * Tf^2 * M / dHfus  =  1.8603 K.kg/mol
+//     K_f = R * Tf^2 * M / dHfus  =  1.862 K.kg/mol
 //
-// from this record's own triple-point temperature, MW and Hfus, and the 1.853
+// from this record's own triple-point temperature, MW and the heat of fusion
+// its `solidPhases.iceIh.fusion` law implies there (6002 J/mol; 6008 before
+// that law carried the crystal, named-phases S2), and the 1.853
 // below validates that derivation exactly as 0.512 validates K_b.  They are
 // 0.39 % apart: two independent primaries disagreeing is a FINDING, not an
 // error, and the calorimetric datum is the one that wins.
@@ -162,24 +164,46 @@ triplePoint
     //  defining fixed point of the kelvin and is still the accepted value.
 }
 
-sublimation
+//  ---- ICE Ih: the crystal of water is anchored to its LIQUID ---------------
+//  The `fusion` anchor of the pure-phase door (named-phases design sec. 3.1):
+//
+//      G_ice(T) = G_liq(T) - dG_fus(T),   dG_fus = -R T ln(p_ice/p_liq)
+//
+//  with ln p_ice the Murphy & Koop (2005) eq. (7), p. 1542, and ln p_liq their
+//  eq. (10), p. 1543 (supercooled liquid included), each ln(p/Pa):
+//
+//      ice     a0 + a1/T + a2 ln T + a3 T
+//      liquid  b0 + b1/T + b2 ln T + b3 T + tanh(b4 (T - b5)) (b6 + b7/T + b8 ln T + b9 T)
+//
+//  dS_fus, dH_fus (= R T^2 d ln r/dT) and dCp_fus follow by Gibbs-Helmholtz, so
+//  the equilibrium (freezing point, ice liquidus), the enthalpy and the entropy
+//  of the crystal are ONE law.  Murphy & Koop's own check value is the fusion
+//  enthalpy this law implies at 273.15 K, 6001.9 J/mol, against the IAPWS
+//  calorimetric 6008 J/mol (333.4 J/g x 18.0153 g/mol, IAPWS R14-08 / Feistel &
+//  Wagner 2006): 0.10 % apart.  The `Hfus 6008` that stood in a retired
+//  `sublimation {}` block is no longer a second source: it is this block's
+//  `check`.  Outside Trange the law is refused by name.
+solidPhases
 {
-    Hfus   6008.0;      // J/mol at the melting point
-    //  source: IAPWS -- enthalpy of fusion of ice Ih, 333.4 J/g x 18.0153
-    //  g/mol.  Quoted as 6.01 kJ/mol in the usual handbooks.
-    //
-    //  NOTE THE 0.01 K APPROXIMATION, since nothing else will say it: the
-    //  fusion model uses `triplePoint.T` (273.16 K) as the melting
-    //  temperature, while fusion at 1 bar is at 273.15 K.  There is no Tfus
-    //  field in the grammar.  The error in dG_fus is under 0.3 J/mol and is
-    //  announced here rather than hidden; if a case ever needs better, the
-    //  remedy is a Tfus field, not a fudged Hfus.
+    iceIh
+    {
+        fusion
+        {
+            model    murphyKoop2005;
+            ice      (9.550426 -5723.265 3.53068 -0.00728332);
+            liquid   (54.842763 -6763.22 -4.210 0.000367 0.0415 218.8 53.878 -1331.22 -9.44523 0.014025);
+            Trange   (123 332);
+            check    { T 273.15 K; quantity Hfus; value 6008 J/mol; tolerance 0.005; }
+        }
+        //  Feistel & Wagner (2006) / IAPWS R10-06: rho(ice Ih, 273.16 K, 611.657 Pa) = 916.709 kg/m3.
+        molarVolume { model constant; value 1.96528e-5; }   // m3/mol
+    }
 }
 
 ebulioscopic
 {
     K_b   0.512;
-    K_f   1.853;    // ANCHOR: the engine derives 1.8603 from Hfus/triplePoint
+    K_f   1.853;    // ANCHOR: the engine derives 1.862 from the ice law's dH_fus at triplePoint.T
 }
 
 // Liquid transport (v0.62+).  associationFactor = Wilke-Chang phi (solvent).
@@ -310,6 +334,17 @@ provenance
         citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row B05; doi 10.1021/i360029a002";
         reviewStatus  interim;
         notes         "table I marks this row as 'values uncertain'; transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    solidPhases
+    {
+        iceIh
+        {
+            origin       literature;
+            method       "fusion Gibbs energy -R T ln(p_ice/p_liq), the coefficients transcribed from Murphy & Koop 2005 eq. (7) (ice, p. 1542) and eq. (10) (liquid and supercooled liquid, p. 1543); molar volume 18.01528 g/mol over IAPWS R10-06 rho_ice";
+            citation     "Murphy, D. M. and Koop, T., Review of the vapour pressures of ice and supercooled water for atmospheric applications, Q. J. R. Meteorol. Soc. 131 (2005) 1539-1565, doi 10.1256/qj.04.94, eqs. (7) and (10); Feistel, R. and Wagner, W., J. Phys. Chem. Ref. Data 35 (2006) 1021, doi 10.1063/1.2183324 (Ih density, heat of fusion)";
+            validity     (123 332);
+            uncertainty  "dH_fus(273.15 K) = 6001.9 J/mol against IAPWS 6008 (-0.10 %); against Feistel & Wagner 2006 between -0.04 % and -0.13 % at the three temperatures compared (-0.08 % at 273.15 K)";
+        }
     }
     vaporPressure
     {

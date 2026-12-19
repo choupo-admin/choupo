@@ -146,12 +146,12 @@ tutorials/steady/drying/sprayDryer02_residence_sweep	6
 tutorials/steady/drying/sprayDryer03_pressure_nozzle	4
 tutorials/steady/drying/sprayDryer04_profiles	4
 tutorials/steady/drying/sprayDryer05_whey	8
-tutorials/steady/drying/sprayDryer06_rea	7
+tutorials/steady/drying/sprayDryer06_rea	5
 tutorials/steady/drying/sprayDryer07_design	4
 tutorials/steady/drying/sprayDryer08_fines	4
 tutorials/steady/economics/economics03_startup_years	6
 tutorials/steady/economics/economics04_building_royalty_breakeven	4
-tutorials/steady/electrodialysis/ed03_stack_record	9
+tutorials/steady/electrodialysis/ed03_stack_record	8
 tutorials/steady/electrodialysis/ed04_limiting_current_multiionic	2
 tutorials/steady/electrodialysis/ed05_industrial_stack	7
 tutorials/steady/electrodialysis/ed06_stages_in_series	10
@@ -251,7 +251,7 @@ tutorials/steady/membranes/membrane21_two_stage_nf_array	4
 tutorials/steady/membranes/membrane25_rated_test_inversion_nf270_4040	16
 tutorials/steady/membranes/membrane26_class_sulphate_removal	9
 tutorials/steady/membranes/membrane27_swro_energy_recovery	32
-tutorials/steady/membranes/membrane28_water_permeance_from_sheets	4
+tutorials/steady/membranes/membrane28_water_permeance_from_sheets	3
 tutorials/steady/optimisation/designSpec01_triple_equal_areas	1
 tutorials/steady/optimisation/optim04_membrane_recovery_scaling	1
 tutorials/steady/optimisation/optim05_reactor_npv	5

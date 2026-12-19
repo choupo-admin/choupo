@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "BatchCrystalliser.H"
 #include "thermo/PropertyDomainError.H"
 #include "unitOperations/crystallisation/CrystallisationSaturation.H"
@@ -286,7 +287,7 @@ scalar BatchCrystalliser::vesselEnthalpy(bool& ok, std::string& why) const
         }
         try
         {
-            H += nCryst * sol.h_formation(state_.T, "solid");   // kmol*J/mol
+            H += nCryst * PurePhase::of(sol, "solid").h(state_.T);   // kmol*J/mol
         }
         catch (const std::exception& ex)
         {

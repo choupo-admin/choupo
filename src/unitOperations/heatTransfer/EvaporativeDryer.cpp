@@ -27,6 +27,7 @@ License
 -------------------------------------------------------------------------------
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "EvaporativeDryer.H"
 #include "Psychrometry.H"
 #include "thermo/ThermoPackage.H"
@@ -162,7 +163,7 @@ int EvaporativeDryer::solve(const DictPtr& dict,
     for (auto i : solidIdx)
     {
         const Component& sc = thermo.comp(i);
-        if (sc.hasCpSolid()) solid_cp += sW[i] * sc.cpSolid().Cp(Tmid);
+        if (sc.hasCpSolid()) solid_cp += sW[i] * PurePhase::of(sc, "solid").cp(Tmid);
         else
         {
             const std::string msg = "'" + sc.name() + "' carries no"

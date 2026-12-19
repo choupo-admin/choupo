@@ -63,6 +63,7 @@ Description
 
 #pragma once
 
+#include "thermo/phase/PurePhase.H"
 #include "core/Advisory.H"
 #include "thermo/PropertyDomainError.H"
 #include "core/Dictionary.H"
@@ -1228,7 +1229,7 @@ inline scalar hOfState(const FlashSolution& fs,
         if (s_i <= 0.0) continue;
         e.assign(thermo.n(), 0.0);
         e[i] = 1.0;
-        h += s_i * (thermo.comp(i).h_formation(T, "solid")
+        h += s_i * (thermo.purePhase(i, "solid").h(T)
                     - thermo.H_liquid_formation(T, e));
     }
     //  C631 S3b-2: the liquid's reaction heat is a state function of the
@@ -1571,7 +1572,7 @@ inline scalar priceSolids(const sVector& s, scalar T, const ThermoPackage& therm
 {
     scalar h = 0.0;
     for (std::size_t i = 0; i < s.size() && i < thermo.n(); ++i)
-        if (s[i] > 0.0) h += s[i] * thermo.comp(i).h_formation(T, "solid");
+        if (s[i] > 0.0) h += s[i] * thermo.purePhase(i, "solid").h(T);
     return h;
 }
 

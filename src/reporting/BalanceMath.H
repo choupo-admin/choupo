@@ -36,6 +36,7 @@ Description
 
 #pragma once
 
+#include "thermo/phase/PurePhase.H"
 #include "result/SimulationResult.H"
 #include "result/EnergyItems.H"   // the energy-item vocabulary (moved, C150)
 #include "core/Types.H"
@@ -266,7 +267,7 @@ inline scalar solidH_elements(const ProcessStream& s, const ThermoPackage& therm
     scalar h = 0.0;
     for (std::size_t i = 0; i < s.s.size() && i < thermo.n(); ++i)
         if (s.s[i] > 0.0)
-            h += s.s[i] * thermo.comp(i).h_formation(s.T, "solid");
+            h += s.s[i] * thermo.purePhase(i, "solid").h(s.T);
     return h;   // kW  (s.s [kmol/s] x h_formation [J/mol == kJ/kmol] = kW)
 }
 

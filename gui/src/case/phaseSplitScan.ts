@@ -142,6 +142,25 @@ const positive = (v: unknown): number | null => {
   return null;
 };
 
+/** The enthalpy of fusion a record's fusion LAW anchors: a named solid phase
+ *  (`solidPhases { <phase> { fusion { check { quantity Hfus; value <x> J/mol;
+ *  } } } }`, water's iceIh since named-phases S2) carries it as the law's own
+ *  check value; the old `sublimation { Hfus; }` block is retired there. */
+function fusionLawAnchor(j: JsonDict): number | null {
+  const phases = j.solidPhases;
+  if (typeof phases !== "object" || phases === null) return null;
+  for (const ph of Object.values(phases as JsonDict)) {
+    const f = typeof ph === "object" && ph !== null ? (ph as JsonDict).fusion : null;
+    const chk = typeof f === "object" && f !== null ? (f as JsonDict).check : null;
+    if (typeof chk !== "object" || chk === null) continue;
+    const c = chk as JsonDict;
+    if (String(c.quantity) !== "Hfus") continue;
+    const v = positive(typeof c.value === "string" ? c.value.trim().split(/\s+/)[0] : c.value);
+    if (v !== null) return v;
+  }
+  return null;
+}
+
 /** What a component's record DECLARES for a crystal: the enthalpy of fusion
  *  (`sublimation { Hfus; }`) and the fusion temperature (`triplePoint { T;
  *  }`) -- the two the engine's SolidPhase requires and refuses by name
@@ -159,7 +178,8 @@ export function crystalDataOf(name: string,
     ? j.sublimation as JsonDict : null;
   const tp = j && typeof j.triplePoint === "object" && j.triplePoint !== null
     ? j.triplePoint as JsonDict : null;
-  const Hfus = sub ? positive(sub.Hfus) : null;
+  let Hfus = sub ? positive(sub.Hfus) : null;
+  if (Hfus === null && j) Hfus = fusionLawAnchor(j);
   const tripleT = tp ? positive(tp.T) : null;
   const missing: string[] = [];
   if (Hfus === null) missing.push("an enthalpy of fusion (`sublimation { Hfus; }`)");

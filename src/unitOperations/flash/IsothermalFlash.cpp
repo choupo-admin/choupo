@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "IsothermalFlash.H"
 #include "thermo/activityCoefficient/HenryMixedSolventActivity.H"
 #include <algorithm>
@@ -4496,7 +4497,7 @@ int IsothermalFlash::solve(const DictPtr& dict,
                 e.assign(thermo.n(), 0.0);
                 e[i] = 1.0;
                 acc += 1000.0 * s_i                       // kmol/s -> mol/s
-                     * (thermo.comp(i).h_formation(T_at, "solid")
+                     * (thermo.purePhase(i, "solid").h(T_at)
                         - thermo.H_liquid_formation(T_at, e));
             }
             return acc;

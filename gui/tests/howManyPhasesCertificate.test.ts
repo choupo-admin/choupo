@@ -162,17 +162,17 @@ describe("the two routes of the flash", () => {
 
 describe("every file:line the section cites lands on what it claims", () => {
   const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-    "IsothermalFlash.cpp:1144-1147": ["src/unitOperations/flash/IsothermalFlash.cpp", 1144, 1147, /falling back to the Gibbs/],
+    "IsothermalFlash.cpp:1145-1148": ["src/unitOperations/flash/IsothermalFlash.cpp", 1145, 1148, /falling back to the Gibbs/],
     "StabilityTest.cpp:809-811": ["src/solver/StabilityTest.cpp", 809, 811, /second-order tm/],
-    "IsothermalFlash.cpp:1136": ["src/unitOperations/flash/IsothermalFlash.cpp", 1136, undefined, "secondOrderWorkLine"],
+    "IsothermalFlash.cpp:1137": ["src/unitOperations/flash/IsothermalFlash.cpp", 1137, undefined, "secondOrderWorkLine"],
     "StabilityTest.cpp:531-549": ["src/solver/StabilityTest.cpp", 531, 549, /bias = 0\.99[\s\S]*0\.05/],
     "StabilityTest.cpp:156-161": ["src/solver/StabilityTest.cpp", 156, 161, /lowest tm visited/],
-    "IsothermalFlash.cpp:825-832": ["src/unitOperations/flash/IsothermalFlash.cpp", 825, 832, /tm_min[\s\S]*unstable = [\s\S]*MARGINAL/],
-    "IsothermalFlash.cpp:830-831": ["src/unitOperations/flash/IsothermalFlash.cpp", 830, 831, /stab\.marginal[\s\S]*MARGINAL/],
-    "IsothermalFlash.cpp:517-524": ["src/unitOperations/flash/IsothermalFlash.cpp", 517, 524, /published liquid is marginal/],
+    "IsothermalFlash.cpp:826-833": ["src/unitOperations/flash/IsothermalFlash.cpp", 826, 833, /tm_min[\s\S]*unstable = [\s\S]*MARGINAL/],
+    "IsothermalFlash.cpp:831-832": ["src/unitOperations/flash/IsothermalFlash.cpp", 831, 832, /stab\.marginal[\s\S]*MARGINAL/],
+    "IsothermalFlash.cpp:518-525": ["src/unitOperations/flash/IsothermalFlash.cpp", 518, 525, /published liquid is marginal/],
     "StabilityTest.H:264-275": ["src/solver/StabilityTest.H", 264, 275, /tmMarginalFloor[\s\S]*tmMarginalDistinct/],
     "StabilityTest.cpp:585-590": ["src/solver/StabilityTest.cpp", 585, 590, /tmMarginalDistinct/],
-    "IsothermalFlash.cpp:819-820": ["src/unitOperations/flash/IsothermalFlash.cpp", 819, 820, /michelsenTPD[\s\S]*100, 1\.0e-6/],
+    "IsothermalFlash.cpp:820-821": ["src/unitOperations/flash/IsothermalFlash.cpp", 820, 821, /michelsenTPD[\s\S]*100, 1\.0e-6/],
     "StabilityTest.cpp:235-243": ["src/solver/StabilityTest.cpp", 235, 243, /ssTol/],
     "StabilityTest.cpp:809-827": ["src/solver/StabilityTest.cpp", 809, 827, /Newton iterations[\s\S]*saddles/],
     "StabilityTest.cpp:382-416": ["src/solver/StabilityTest.cpp", 382, 416, /The restricted step[\s\S]*lambda = /],

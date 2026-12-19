@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "PFR.H"
 #include "unitOperations/hydraulics/packedBed/ErgunEquation.H"
 #include "thermo/PropertyDomainError.H"
@@ -896,7 +897,7 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
                     try
                     {
                         if (!ci.datumOnIdealGasRung())
-                            (void) ci.h_formation(T, ci.naturalPhase());
+                            (void) PurePhase::of(ci, ci.naturalPhase()).h(T);
                         else
                             (void) thermo.speciesPhaseEnthalpy(i, T,
                                 dict->subDict("feed")->lookupScalarOrDefault("P", 101325.0), "liquid",
