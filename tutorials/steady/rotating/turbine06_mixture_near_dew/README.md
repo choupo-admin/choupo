@@ -2,7 +2,7 @@
 
 `perUnitThermo01_srk_nrtl`'s ethanol/water vapour (25 + 25 kmol/h, phase gas)
 at 420 K, 6 bar, 3 kW extracted, eta 0.80, SRK in the turbine.  The discharge is
-417.53 K, 5.526 bar, V/F = 0.9971: two-phase, a hair below the dew point.
+417.53 K, 5.528 bar, V/F = 0.9971: two-phase, a hair below the dew point.
 
 ## What the run does
 

@@ -2,7 +2,7 @@
 
 50/50 ethanol/water (100 kmol/h) at 300 K enters a heater that delivers
 **100 kW**.  The dict says how much heat; the energy balance says how hot:
-**T_out = 338.34 K**<!--golden: kpi heater01 T_out-->, a 38.3 K<!--golden: kpi heater01 dT--> rise, and the stream stays liquid
+**T_out = 338.38 K**<!--golden: kpi heater01 T_out-->, a 38.4 K<!--golden: kpi heater01 dT--> rise, and the stream stays liquid
 (`vf_out = 0`).
 
 ## The lesson

@@ -45,7 +45,7 @@
   reaction is not declared: it is priced from the formation enthalpies of
   the four records on an IDEAL liquid, the glycol on its measured liquid
   reference (-501.0 kJ/mol, Knauth & Sabbah).  At complete conversion that gives
-  an adiabatic rise of 57.8 K (the scan ceiling, 342.06 K, minus 284.3 K).  The
+  an adiabatic rise of 57.9 K (the scan ceiling, 342.22 K, minus 284.3 K).  The
   paper MEASURED 45.5 K in a batch Dewar and 48.6 K in the running reactor,
   and used 46.8 K: the engine releases about 24 % more heat than the real
   mixture did.  The gap is not chased here; an ideal liquid carries no heats
@@ -57,9 +57,9 @@
   24 % more heat moves it to SHORTER residence times.  So the engine finds
   three crossings at condition 1, where the experiment saw one cold state:
 
-      292.43 K   extinguished, X = 0.14   stable
-      302.61 K   middle                   unstable (the slope test fails)
-      336.55 K   ignited,      X = 0.90   stable -- reported (T_guess 340)
+      292.48 K   extinguished, X = 0.14   stable
+      302.43 K   middle                   unstable (the slope test fails)
+      336.79 K   ignited,      X = 0.90   stable -- reported (T_guess 340)
 
   (the liquid density of the property kernel since the C378 pilot: the three
   were 292.22, 303.03 and 336.48 K on the record volumes at 25 C), and at

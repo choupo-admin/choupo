@@ -26,8 +26,8 @@ below was predicted rather than discovered.  Nothing was tuned to close a gap.
 | isopropanol recycle, x_isopropanol | 0.650 | 0.5044<!--golden: kpi C2 x_D_LK--> |
 | water product, x_water | 0.999 | 0.9856<!--golden: kpi C2 x_B_HK--> |
 | reactor inlet, kmol/h | 57.83 | 57.84<!--golden: kpi reactor F_in_kmol_h--> |
-| vaporiser duty, kW | 757.7 | 763.08<!--golden: kpi vaporiser Q_kW--> |
-| separator duty, kW | 899.3 | 967.28<!--golden: kpi separator Q_kW *-1--> |
+| vaporiser duty, kW | 757.7 | 760.05<!--golden: kpi vaporiser Q_kW--> |
+| separator duty, kW | 899.3 | 964.43<!--golden: kpi separator Q_kW *-1--> |
 
 That first row is **85 %** of his acetone, and the case's own `CLAUDE.md`
 records the product at 0.9725 mole fraction acetone against his 0.999 spec.
@@ -40,7 +40,7 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    isopropanol/water azeotrope at x 0.590 against 0.673 (`acetone01`), which
    caps C2.  Both ceilings were measured on isolated units before either
    column was built, and the golden shows them arriving: `C2 x_D_LK` is
-   **0.5044436071**<!--golden: kpi C2 x_D_LK-->, and a wetter recycle carries less isopropanol, which
+   **0.5044433104**<!--golden: kpi C2 x_D_LK-->, and a wetter recycle carries less isopropanol, which
    makes less acetone, which is the production figure in the table.  A plant
    whose disagreement you can name unit by unit is worth more than one that
    agrees for reasons nobody checked.
@@ -76,7 +76,7 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    the absorber now condenses only the water above saturation, and the heat
    that heats the bottoms is the acetone's: 0.21 mol/s absorbed at about
    -42 kJ/mol = 9 kW, of which about 6 kW warms the gas (leaves at 333 K) and
-   about 3 kW the liquid (+4 K).  M2's steam duty is 10.55 kW (10.61 before).
+   about 3 kW the liquid (+4 K).  M2's steam duty is 10.54 kW (10.61 before).
 3. **A declared approximation was not locally contained.**  `constant/thermoPhysPropDict`
    authorises hydrogen to run at gamma = 1, by name and with its reason: no
    UNIFAC group for hydrogen exists, and inventing one would be fabrication.
@@ -84,7 +84,7 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    downstream that residue diverges the rigorous MESH in C1, which is why
    there is a `vent` flash in this flowsheet that is not in his Figure 1.  It
    is an explicit unit, not a deletion, so what leaves with the hydrogen is
-   computed: the golden pins `vent V_over_F` at **0.004740897714**<!--golden: kpi vent V_over_F-->.  This is
+   computed: the golden pins `vent V_over_F` at **0.004740896747**<!--golden: kpi vent V_over_F-->.  This is
    the clearest thing the plant has to teach.
 4. **The tear seed is a guess, and the plant walks away from it.**  `0/` here
    is authored and committed, one file per stream, and `0/ipaRecycle` is
@@ -104,9 +104,9 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    his rate, because its feed is not starved the same way.
 6. **Mass closes; the first law is open, and the opening is located in the
    absorber.**  Global mass closure at 100 %.  The plant-boundary first law
-   is NOT closed: it is pinned at `H_feeds_kW` **−5862.46655892**<!--golden: boundary global H_feeds_kW *-1-->,
-   `Q_boundary_kW` **637.441880**<!--golden: boundary global Q_boundary_kW-->, `H_products_kW` **−5222.3801**<!--golden: boundary global H_products_kW *-1-->, a
-   residual of **-2.64457850 kW**<!--golden: boundary global residual_kW--> (+11.16 kW before C707 put the dissolution heat of the absorbed gases into the absorber's stage rows; the figure is the run's, and `check_energy_closure` is the gate that holds its size).  The residual is 0.055 % of a 4800 kW denominator and belongs to the
+   is NOT closed: it is pinned at `H_feeds_kW` **−5856.613791**<!--golden: boundary global H_feeds_kW *-1-->,
+   `Q_boundary_kW` **637.272313**<!--golden: boundary global Q_boundary_kW-->, `H_products_kW` **−5216.6966**<!--golden: boundary global H_products_kW *-1-->, a
+   residual of **-2.64489834 kW**<!--golden: boundary global residual_kW--> (+11.16 kW before C707 put the dissolution heat of the absorbed gases into the absorber's stage rows; the figure is the run's, and `check_energy_closure` is the gate that holds its size).  The residual is 0.055 % of a 4800 kW denominator and belongs to the
    absorber (item 2 above).  A disagreement with a paper and a violation of
    conservation are different things; this case closes mass and says where
    its energy residual lives.

@@ -10,7 +10,7 @@
   batch04_transient_dirs  --  the batch02_adiabatic case re-run with
   REAL-TIME instant directories: the integrator dumps 0/ 30/ 60/ ... s
   snapshots (OpenFOAM-style) so the trajectory -- conversion 0 -> ~0.22,
-  T 320 -> 322.5 K -- can be scrubbed frame by frame in the GUI.
+  T 320 -> 322.6 K -- can be scrubbed frame by frame in the GUI.
 
   The physics below is inherited from batch02_adiabatic, unchanged:
   pseudo-first-order esterification (AcOH + EtOH -> EtOAc + H2O) in an
@@ -25,13 +25,13 @@
       esterification nearly thermoneutral.
     * Equimolar ethanol + acetic acid charge; ethyl acetate + water are
       the products.  Mass-conserving, so the energy balance is clean.
-    * Result: T rises only 320 -> 322.5 K in the 600 s window, and the
+    * Result: T rises only 320 -> 322.6 K in the 600 s window, and the
       reaction is only ~22 % complete at the end (it used to reach 428 K
       and complete conversion).  There is no runaway and no plateau; the
       rate barely accelerates because T barely moves.
     * The adiabatic ODE integrates H = const on the canonical enthalpy surface
-      (dH_rxn re-read at the vessel's T at every step: -2.737 kJ/mol at 320 K,
-      -2.725 at 321.1 K), so a restart from a written instant ends on the
+      (dH_rxn re-read at the vessel's T at every step: -2.741 kJ/mol at 320 K,
+      -2.730 at 321.1 K), so a restart from a written instant ends on the
       uninterrupted answer.
 
   The original teaching point of this case (thermal runaway: induction, then

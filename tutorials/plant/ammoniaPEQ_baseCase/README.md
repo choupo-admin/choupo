@@ -95,7 +95,7 @@ waste-heat boilers, all in one pressure shell.
 | converter beds | 15.9 + 23.8 + 33.3 = 73.1 m³<!--golden: kpi CONVERTER.Bed1 V_R & kpi CONVERTER.Bed2 V_R & kpi CONVERTER.Bed3 V_R-->, one diameter 2.25 m<!--golden: kpi CONVERTER.Bed1 D_bed_m-->, 183 t of catalyst |
 | recycle | ~14 505 kmol/h<!--golden: stream CompRecycle F *3600--> |
 | reaction heat (steam) | 29.4 MW<!--golden: kpi CONVERTER.InterbedCooler1 Q_kW & kpi CONVERTER.InterbedCooler2 Q_kW *-1e-3--> in the two interbed coolers (the rest leaves with the effluent) |
-| refrigeration (−20 °C) | 21.9 MW<!--golden: kpi Chiller Q_kW *-1e-3--> |
+| refrigeration (−20 °C) | 22.7 MW<!--golden: kpi Chiller Q_kW *-1e-3--> |
 | compression | 13.7 MW<!--golden: kpi MakeupComp1 W_shaft_kW & kpi MakeupComp2 W_shaft_kW & kpi N2Boost W_shaft_kW & kpi RecycleComp W_shaft_kW *1e-3-->, ~280 kWh/t |
 | plant first law | closes to ~9 kW |
 
@@ -112,9 +112,9 @@ population, none is excluded (the Gibbs converter, which published only
 
 | | |
 |---|---|
-| hot streams, total | 135.9 MW<!--golden: kpi pinch Q_hot_total_kW *1e-3--> |
-| minimum heating, Q_H,min | **0** (0.05 MW<!--golden: kpi pinch Q_heat_current_kW *1e-3--> bought today, on the cold flash drums) |
-| minimum cooling, Q_C,min | 71.43 MW<!--golden: kpi pinch Q_C_min_kW *1e-3--> (against 71.48 MW<!--golden: kpi pinch Q_cool_current_kW *1e-3--> cooled today) |
+| hot streams, total | 136.9 MW<!--golden: kpi pinch Q_hot_total_kW *1e-3--> |
+| minimum heating, Q_H,min | **0** (0.06 MW<!--golden: kpi pinch Q_heat_current_kW *1e-3--> bought today, on the cold flash drums) |
+| minimum cooling, Q_C,min | 72.44 MW<!--golden: kpi pinch Q_C_min_kW *1e-3--> (against 72.50 MW<!--golden: kpi pinch Q_cool_current_kW *1e-3--> cooled today) |
 | maximum recovery | 64.4 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3--> |
 | class | threshold problem, no hot utility, **no interior pinch** (the cascade touches zero only at the top of the range, 783.15 K shifted) |
 
@@ -282,7 +282,7 @@ Three things to read before quoting the buffer:
   as an *extrapolated comparison*: its pressure factor grows with the wall,
   and a 200 mm wall on a 5.36 m shell (t/R ≈ 0.075) gives F_P ≈ 32 and about
   30 M€ per vessel — nine times the steel. It enters no total. The buffer
-  nearly doubles the fixed capital (63.3, measured on a scratch copy without the buffer → 120.6<!--golden: kpi economics FCI *1e-6--> M€); the price per
+  nearly doubles the fixed capital (63.3, measured on a scratch copy without the buffer → 120.7<!--golden: kpi economics FCI *1e-6--> M€); the price per
   kg, the hours, the pressures and the vessel size are the levers.
 * **It is a lower bound.** The *charging compressor* that takes the
   hydrogen from 30 bar to 100 bar is not in the flowsheet: neither it nor
@@ -357,7 +357,7 @@ calculated for ammonia producers from the bids of a subsidised auction
 pay.** The hydrogen costs 0.1803 kg H₂/kg NH₃ x 2.0 = 0.36 EUR per kg of
 ammonia, two thirds of what the conventional ammonia sells for (0.530), and the
 rest of the cost of manufacture takes the remainder: NPV is
--164.0<!--golden: kpi economics NPV *1e-6--> M EUR at the 10 % discount rate over 15 years, there is no IRR,
+-167.0<!--golden: kpi economics NPV *1e-6--> M EUR at the 10 % discount rate over 15 years, there is no IRR,
 and the discounted payback is never reached. (The plot is
 33 915 m²<!--golden: kpi economics landArea-->, land included. Before 2026-11-25 the hydrogen price
 was 8.0 EUR/kg, NPV -3 288 M EUR; before 2026-11-13 the prices had no
@@ -372,22 +372,22 @@ on the same run, every row pinned to the golden.
 
 | hydrogen, EUR/kg | NPV, M EUR | IRR | discounted payback | reading |
 |---|---|---|---|---|
-| 1.5 | +96.3<!--golden: kpi economics sens_price_H2Feed_NPV_low *1e-6--> | 20.2<!--golden: kpi economics sens_price_H2Feed_IRR_low *100--> % | 6.5<!--golden: kpi economics sens_price_H2Feed_payback_low--> y | an ASSUMPTION: a site with cheap hydrogen; the plant pays |
-| **2.0 (base)** | **-164.0**<!--golden: kpi economics NPV *1e-6--> | none | never | ACER's cost of conventional (SMR) hydrogen: the plant does not pay |
-| 8.0 | -3 287.5<!--golden: kpi economics sens_price_H2Feed_NPV_high *1e-6--> | none | never | ACER's cost of renewable (RFNBO) hydrogen: the plant loses 3.3 billion EUR |
+| 1.5 | +93.2<!--golden: kpi economics sens_price_H2Feed_NPV_low *1e-6--> | 19.9<!--golden: kpi economics sens_price_H2Feed_IRR_low *100--> % | 6.7<!--golden: kpi economics sens_price_H2Feed_payback_low--> y | an ASSUMPTION: a site with cheap hydrogen; the plant pays |
+| **2.0 (base)** | **-167.0**<!--golden: kpi economics NPV *1e-6--> | none | never | ACER's cost of conventional (SMR) hydrogen: the plant does not pay |
+| 8.0 | -3 290.5<!--golden: kpi economics sens_price_H2Feed_NPV_high *1e-6--> | none | never | ACER's cost of renewable (RFNBO) hydrogen: the plant loses 3.3 billion EUR |
 
 The **highest price of hydrogen the plant can bear** (NPV = 0, every other
 price held; found by pricing the same appraisal again) is
-**1.685 EUR/kg**<!--golden: kpi economics breakEven_price_H2Feed-->: **below** the cited 2.0 and above the assumed 1.5, which is why
+**1.679 EUR/kg**<!--golden: kpi economics breakEven_price_H2Feed-->: **below** the cited 2.0 and above the assumed 1.5, which is why
 the first row pays and the second does not. The NPV is a straight line in the
 hydrogen price here, so this one number serves every row. The **minimum
 selling price of ammonia** at the base hydrogen price is
-**0.601 EUR/kg**<!--golden: kpi economics breakEven_price_ProductNH3-->, 13 % above the conventional market price of 0.530: the premium
+**0.602 EUR/kg**<!--golden: kpi economics breakEven_price_ProductNH3-->, 14 % above the conventional market price of 0.530: the premium
 is small at 2.0 and large at 8.0 (there it reads about 1.95 EUR/kg, 3.7 times
 the market, a figure of an earlier run of this case). **The lesson is that this
 plant's economics are decided by the price of its hydrogen, not by its
 equipment, and that a plant which BUYS hydrogen at the going cost of the
-natural-gas route does not pay: it pays only below 1.685 EUR/kg.** That is why
+natural-gas route does not pay: it pays only below 1.679 EUR/kg.** That is why
 ammonia plants make their own hydrogen from natural gas, inside the battery
 limit, instead of buying it; the case that does so is the next slice of this
 work (C526). The tornado of the run (`reports/economics/sensitivity.csv`,
@@ -398,11 +398,11 @@ ammonia price and of the capital band (FCI, -30 % / +50 %).
 15<!--golden: kpi economics lossYears--> operating years, and by default the cash flow treats each year's
 negative tax as a credit: it assumes the owner has other taxable profit to set
 the loss against. At the base price that credit is worth
-26.2<!--golden: kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR of the NPV (44.9<!--golden: kpi economics taxCreditOnLoss *1e-6--> M EUR of tax credited over the 15
+26.9<!--golden: kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR of the NPV (46.5<!--golden: kpi economics taxCreditOnLoss *1e-6--> M EUR of tax credited over the 15
 years, undiscounted; the run announces it, with the KPIs `lossYears`,
 `taxCreditOnLoss` and `taxCreditOnLoss_NPV`). A stand-alone project has no
 such profit; declaring `taxOnLoss none;` in the `economics` block would lower
-the NPV by that amount, to -190.2<!--golden: kpi economics NPV &- kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR. Neither reading carries a loss
+the NPV by that amount, to -194.0<!--golden: kpi economics NPV &- kpi economics taxCreditOnLoss_NPV *1e-6--> M EUR. Neither reading carries a loss
 forward. At the break-even prices every operating year has a positive taxable
 income, so the two break-evens are the same under either reading.
 
@@ -571,7 +571,7 @@ ignition source for a truck, which is one: that is not modelled, and the
 layoutDict header says so.
 
 **One plant to show (2026-11-25).** The plot is 33915 m2<!--golden: layout plot plotArea-->
-(it was 39220 m2), the footprints 5104 m2<!--golden: layout plot footprintArea--> and 15 % of it (they were
+(it was 39220 m2), the footprints 5105 m2<!--golden: layout plot footprintArea--> and 15 % of it (they were
 3465 m2 and 8.8 %), with 44 items placed instead of 33 and the checks still at zero findings.
 It is the smallest rectangle found that holds every declared separation (the
 45 m between the tanks and the loop, the 60 m between the tanks and the flare)
@@ -606,9 +606,9 @@ on to the east fence. Each branch is a pipe of its own in the register
 
 **The utilities block (2026-11-10).** The north-east corner of the plot
 holds three facilities that the run's own utility ledger consumes: the
-**cooling tower** (19.2 MW<!--golden: utility N2Cooler cooling.coolingWater.duty_kW & utility Intercooler cooling.coolingWater.duty_kW & utility Aftercooler cooling.coolingWater.duty_kW & utility WaterCooler cooling.coolingWater.duty_kW *-1e-3--> rejected by the four water coolers, 459 kg/s<!--golden: utility N2Cooler cooling.coolingWater.kg_s & utility Intercooler cooling.coolingWater.kg_s & utility Aftercooler cooling.coolingWater.kg_s & utility WaterCooler cooling.coolingWater.kg_s-->
-circulated), the **ammonia refrigeration package** (the 21.9 MW<!--golden: utility Chiller cooling.refrigerationNH3.duty_kW *-1e-3--> the Chiller
-takes at -33.3 C, 16.0 kg/s<!--golden: utility Chiller cooling.refrigerationNH3.kg_s--> of boiling ammonia) and the **flare** (the three
+**cooling tower** (19.4 MW<!--golden: utility N2Cooler cooling.coolingWater.duty_kW & utility Intercooler cooling.coolingWater.duty_kW & utility Aftercooler cooling.coolingWater.duty_kW & utility WaterCooler cooling.coolingWater.duty_kW *-1e-3--> rejected by the four water coolers, 464 kg/s<!--golden: utility N2Cooler cooling.coolingWater.kg_s & utility Intercooler cooling.coolingWater.kg_s & utility Aftercooler cooling.coolingWater.kg_s & utility WaterCooler cooling.coolingWater.kg_s-->
+circulated), the **ammonia refrigeration package** (the 22.7 MW<!--golden: utility Chiller cooling.refrigerationNH3.duty_kW *-1e-3--> the Chiller
+takes at -33.3 C, 16.6 kg/s<!--golden: utility Chiller cooling.refrigerationNH3.kg_s--> of boiling ammonia) and the **flare** (the three
 gas outlets, 747 kg/h in all, with its own spur of the tank-farm road and
 60 m rows in the separation table). Each is a non-process box declared in
 `layoutDict`; the number it is sized on is the run's, the box drawn on it
@@ -622,16 +622,16 @@ itself; `layoutDict` now DECLARES thirteen lines in `utilityLines` and the
 engine routes them on the pipe rack, on tiers above the process pipes' (no
 process route moves), and checks them like a process pipe: the cooling
 water from the tower to each of the four coolers and back (eight lines,
-carrying 47.3<!--golden: utility N2Cooler cooling.coolingWater.kg_s-->, 123.9<!--golden: utility Intercooler cooling.coolingWater.kg_s-->, 131.2<!--golden: utility Aftercooler cooling.coolingWater.kg_s--> and 157.1<!--golden: utility WaterCooler cooling.coolingWater.kg_s--> kg/s, the run's own utility
-allocation), the refrigerant between the package and the Chiller (two, 15.97<!--golden: utility Chiller cooling.refrigerationNH3.kg_s-->
+carrying 47.3<!--golden: utility N2Cooler cooling.coolingWater.kg_s-->, 123.9<!--golden: utility Intercooler cooling.coolingWater.kg_s-->, 131.2<!--golden: utility Aftercooler cooling.coolingWater.kg_s--> and 161.7<!--golden: utility WaterCooler cooling.coolingWater.kg_s--> kg/s, the run's own utility
+allocation), the refrigerant between the package and the Chiller (two, 16.58<!--golden: utility Chiller cooling.refrigerationNH3.kg_s-->
 kg/s) and a flare header from the separator and the two let-down drums (three,
 no flow: the case declares no relief valve, and its three vent gases are
 already piped to the fence as process streams). EVERY LINE IS UNSIZED:
 the layout sizes no pipe. They are listed under the pipe register in
 Reports -> Plant layout (3D) and drawn there by service.
 
-**What still hangs, and why.** No steam line: the run draws 0.02 kg/s<!--golden: utility Separator heating.steamLP.kg_s--> of
-low-pressure steam for the separator (52 kW<!--golden: utility Separator heating.steamLP.duty_kW-->), from a
+**What still hangs, and why.** No steam line: the run draws 0.03 kg/s<!--golden: utility Separator heating.steamLP.kg_s--> of
+low-pressure steam for the separator (56 kW<!--golden: utility Separator heating.steamLP.duty_kW-->), from a
 steam system outside this battery limit with no item on the plot to start a
 line from; the steam the converter raises is a credit, not equipment. Two
 things a real plant has and this case does not compute: the refrigeration

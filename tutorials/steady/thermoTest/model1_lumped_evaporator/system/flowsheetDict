@@ -9,7 +9,7 @@
 /*---------------------------------------------------------------------------*\
   thermoTest model1_lumped_evaporator / flowsheetDict
   NaCl treated as a LUMPED molecular component: the boiling-point elevation is
-  the IDEAL van't Hoff K_b*m (~2.11 K).  Model 1 of the thermoTest ladder --
+  the IDEAL van't Hoff K_b*m (~2.12 K).  Model 1 of the thermoTest ladder --
   the deliberately-too-simple baseline the pitzer (model 2) and eNRTL rungs
   correct.  Same evaporator, climbing thermo.
 \*---------------------------------------------------------------------------*/

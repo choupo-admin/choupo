@@ -17,7 +17,7 @@
                right.  Numbers read from this run's `trajectory` table of TC1
                (a 50 s write grid): the jacket is on its 360 K upper limit from
                the first sample (50 s) to the end, the PV rises from 298.15 K to
-               310.320 K at 600 s, 2.83 K short of the set point.
+               310.349 K at 600 s, 2.80 K short of the set point.
 \*---------------------------------------------------------------------------*/
 
 views
