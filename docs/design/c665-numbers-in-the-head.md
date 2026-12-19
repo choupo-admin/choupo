@@ -617,3 +617,272 @@ opened); `generated/designGuideIndex.json` (not opened); whether D1/D2
 duplicate tests fire on the four new concepts (the slice reads each); the
 `referenceEoS` state diagnostics; the handbook values against which bad news
 4 judges the light gases.
+
+## 12. Independent review (2026-12-19)
+
+Reviewer R0, against the tree at b129f1194e (this design on lote 41) and the
+primary binaries `/home/user/choupo/choupoProps` and `choupoSolve`.  Every
+number below was re-run on scratch copies under the reviewer's worktree
+(`scratch_r0/{A,B,C,D,E,F,R}`, not committed); "arithmetic" marks the
+reviewer's own quotients.  Labels: S1 blocks building as planned, S2 must be
+corrected in a slice, S3 nit.
+
+### What holds
+
+* Every `file:line` of sections 0, 3 and 4 was opened and says what the
+  design says: `PropertyEvaluator.cpp:147, 193, 236, 251, 265, 274, 300, 308,
+  310, 313, 315, 317, 395, 404, 408` and the units table `:520-550`;
+  `PropertyOperation.cpp:218, 223, 276, 277, 296, 299, 308, 309`;
+  `SteamTables.cpp:175-178`; `ReferenceEoSOp.cpp:179-184`;
+  `ShellTubeHX.cpp:1323-1331`; `TransportBench.H` ("NO measured transport
+  data"); `RateLawBench.cpp:285-305`; `rulesOfThumbLesson.ts:33-39` and the
+  five step titles; `plantCostLesson.ts:81-84`;
+  `BatchMembraneTool.tsx:540-542`; `curriculumTree.ts:147, 263-269, 535,
+  738-746`.
+* Section 10, case A, reproduced to the digits printed: 998.207 kg/m3,
+  1.00106e-3 Pa s, 0.59713 W/(m K), 75.5 J/(mol K), 44 817 J/mol,
+  2339.19 Pa, 0.072307 N/m; air (typed fractions) 0.0240551 m3/mol,
+  1.81241e-5 Pa s, 0.024745 W/(m K), 29.137 J/(mol K); 2.50158e-5 and
+  1.22420e-9 m2/s; 0.0224140 m3/mol at 273.15 K; T_bubble 373.124, 383.773,
+  351.453 K; Hvap 40 660, 33 180, 38 560 J/mol.  `composition { air 1; }`
+  fails exactly as bad news 6 says ("component 'air' not loaded").
+  `rho_liquid_water` is 1001.55 (the design's "1002" is its rounding).
+* Case E reproduced: `h_inner` 102.127, `h_outer` 6533.37, `U` 84.650,
+  `Re_tube` 26 027, `Q_kW` 14.552, `H_closure_gap_kW` -7.48e-10, area
+  46.606 m2, "controlling resistance: tube-side".
+* Goldens quoted in steps 9-10 read in their `expected`: heatExchanger02
+  `h_inner` 10 959.8, `h_outer` 6533.37; condenser01 `h_condensation`
+  9693.15; pipe01 velocity 1.27847, reynolds 149 291, frictionFactor
+  0.019287, dP_friction 7855.44; pipe09 frictionFactor 0.019993, density
+  8.9845.
+* The thirteen "marked, not moved" homes and the seven others are where
+  section 4 puts them (`generated/conceptLinks.json`); the four new ids and
+  `six-tenths-rule` are free.  Stems `headNumbers`, `rate02`,
+  `heatExchanger06`, `pipe11` are free.
+* Bad news 3 holds: no natural-convection correlation in `src/` (the other
+  hits are a validity remark in `BedTransportCorrelations.cpp:363` and the
+  reboiler input).  Bad news 7 and 8 hold.
+
+### The three forms the design did not run (now run)
+
+* **`rateLawBench` `points` with a case-carried Arrhenius law** (scratch D,
+  nButane -> isoButane, `k "k0 * exp(-Ea/(Rg*T))"`, Ea 50 kJ/mol): RUNS,
+  with two constraints the brief must carry.  (i) The bench refuses
+  concentrations by name ("the formula reads concentrations (c[i]), which
+  this reactor does not form"): the law must be written on `x[...]` and `P`.
+  (ii) Each `report` entry's unit must have the dimensions of the law's
+  quantity (here kmol/m3/s).  Diagnostics `T298_k` 1.73932e-3, `T308_k`
+  3.34691e-3, `T600_k` 44.3811, `T610_k` 52.3065: ratios 1.9243 and 1.1786
+  (arithmetic), the design's 1.92 and 1.18.
+* **A `pipe` with `dz 10 m`** (scratch F, pipe01 with `dz` changed): exit 0,
+  `dP_elevation` 97 746.4 Pa at the pipe's own density 996.736 kg/m3 (300 K,
+  5 bar feed), not the design's 97.9 kPa; mass and element closures HOLD;
+  the energy verdict is NOT_JUDGED ("no unit declares an energy duty").
+* **`referenceEoS` state diagnostics** (scratch R): RUN, and they are on a
+  MASS basis.  IAPWS95 at 293.15 K, 101 325 Pa: rho 998.2072 kg/m3 (equal
+  to `rho_liquid_kernel`, the same equation), cp 4184.05 J/(kg K), h 84 007.3
+  J/kg; saturation at 373.124 K: hLV 2 256 472.4 J/kg, hL 419 056.5 J/kg,
+  rhoV 0.59765 kg/m3; 81 of 81 check values.  **Span2000 (nitrogen) is also
+  a registered reference equation** (`data/standards/parameters/Helmholtz/
+  Span2000.dat`): at 293.15 K, 101 325 Pa, rho 1.164830 kg/m3, cp
+  1041.34 J/(kg K), 67 of 67 check values.
+
+### Findings
+
+**S1-1  N1 does not block the chapter; the slice plan that waits on it
+must change before building.**  Bad news 1 is true of `propertyPoint` and
+`propertyScan1D` (no M key, no vapour mass density key; verified in
+`src/propertyOps/`), but "each needs M" is not.  The engine already prints,
+on a mass basis, everything step 2 needs for WATER AND NITROGEN through
+`referenceEoS` (above), plus the transport keys of `propertyPoint`:
+
+| ratio (arithmetic on engine rows) | water / N2 at 293.15 K, 1 atm | row's number |
+|---|---|---|
+| density | 998.207 / 1.16483 = 857.0 | ~800 |
+| viscosity | 1.00106e-3 / 1.75294e-5 = 57.1 | ~55 |
+| kinematic viscosity, N2 over water | 1.5049e-5 / 1.0029e-6 = 15.0 | 15 |
+| conductivity | 0.59713 / 0.024764 = 24.1 | ~23 |
+| cp per kg | 4184.05 / 1041.34 = 4.02 | ~4 |
+| thermal diffusivity | 1.430e-7 and 2.042e-5 m2/s; Pr 7.01 and 0.737 | |
+
+So steps 1, 2 (on nitrogen, "four fifths of air", which also removes bad
+news 6 and its provisional numbers), 3 (chart C1 complete), 5, 6 (water per
+kg from IAPWS95), 7 on the molar basis (Trouton is a molar statement), 8, 9,
+10 and 11 need no N1.  What needs M is exactly two things: air as air, and
+an organic's latent heat per kg (the "one sixth" of the row).  Correction:
+K0a and K1 do not wait on N1; N1 adds one sentence (air as the mixture,
+the organic per kg) when it lands.  For Main, N1 is small: the vapour
+density already exists (`ThermoPackage::density(T, P, z,
+DensityPhase::Vapour)`, `ThermoPackage.H:122, :1109`; `Component::MW()`,
+`Component.H:103`); a `rho_vapour` key on that route is preferable to an M
+key, because the page then reads a mass density from the route the units
+use instead of forming M / v itself.  Also: `componentLookup` already
+prints a catalogue record's MW in its evidence card
+(`CatalogueLookup.cpp:760`), as text, not as a diagnostic; not a golden
+route, but bad news 1's "the engine prints no molar mass" is false as
+stated.
+
+**S2-1  H-3 for water is not one home in the design itself.**  Three routes
+answer for water and the design uses two of them for caloric numbers: step 6
+quotes IF97 (`steamTables`: h 84.013, h_f 418.989, h_fg 2256.5 kJ/kg at
+373.124 K), step 7 and H-3 say "the reference EoS" (IAPWS95: h 84.007, hL
+419.056, hLV 2256.47 kJ/kg at the same 373.124 K), and the record keys are a
+third (75.5 J/(mol K) constant; `Hvap_water`).  Measured cp at 293.15 K:
+IF97 4184.79, IAPWS95 4184.05 J/(kg K), record 75.5 J/(mol K).  The kettle
+is 334.98 kJ/kg on IF97 and 335.05 on IAPWS95.  The existing EduTools show
+BOTH: `pureFluidStatesFacts.ts` reads IF97 for the dome and h_fg
+(`props/steam/steam04_rankine_dome`, `:23, :49`) and IAPWS95 for the 450 K
+states (`refEoS02`, `:19`); `rankineCycleFacts.ts` reads IF97; no GUI file
+reads `rho_liquid_water` or `rho_liquid_kernel`.  Recommendation: this
+chapter reads IAPWS95 (`referenceEoS`) for every water number, because its
+density home (`rho_liquid_kernel`) IS IAPWS95 (998.2072 on both), and it
+does not re-show a dome row of `pure-fluid-states`; the one-number test
+holds the kernel density equal to the referenceEoS rho.  Also bad news 2
+compares an IF97 h_fg "at 373.15 K" (2 256 473, true: IF97 at 373.15 K
+gives 2 256 472.9) while section 10 and step 6 use 373.124 K (2 256 541.5):
+one boiling state, one temperature (the engine's T_bubble, 373.124 K).
+
+**S2-2  Bad news 5 is wrong: the viscous end needs no N3.**  1,3-butanediol
+has a `liquidViscosity` law and gives 0.1330 Pa s at 293.15 K inside its
+window (scratch B; tetraethylene glycol 0.0599, triethylene glycol 0.0493,
+diethylene glycol 0.0380, cyclohexanol 0.0808 but extrapolated below its
+296.6 K window).  With acetone (3.26e-4) the liquid cloud spans 2.6
+decades, not 1.3.  Case B adds 1,3-butanediol; N3 drops to "nice to have".
+
+**S2-3  Chart C3 extrapolates two vapour-pressure laws by 120-130 K.**  The
+scan 280-500 K evaluates ethanol's Antoine law outside its declared Trange
+(273-369 K) at 14 of 23 points and toluene's (273-380 K) at 12; the engine
+announces only the first point per component, so the log of scratch C shows
+two lines for 26 extrapolated points.  At 500 K ethanol is at 0.97 Tc.
+Toluene's own `Hvap_toluene` at its normal boiling point (383.78 K) already
+sits outside the Psat window.  Correction: each curve drawn only inside its
+law's window (or the extrapolated part drawn dashed and said), the window
+read from the run, not typed.
+
+**S2-4  Step 9 uses the designer's arithmetic where a golden exists.**
+"About 4100 before the wall" for heatExchanger02: the case's own golden
+`U` is 3400.64 W/(m2 K) (`expected`, kpi hx U).  Read it; show the two films
+and the wall and fouling resistances from the case's rows (`R_inner`,
+`R_outer`, `R_wall` are printed by the unit).
+
+**S2-5  Case E is pinched: it cannot show that the small film governs the
+duty.**  Scratch E: N2 300 -> 329.93 K against water at 330 K,
+effectiveness 0.998, NTU 8.1, LMTD 4.90 K.  Its duty is fixed by the gas's
+heat capacity rate, not by U; doubling h_inner barely moves Q, and problem
+P2 (area from the film) depends on an LMTD of 4.9 K that the student cannot
+estimate.  Reshape (shorter tubes or more gas) to NTU near 1 before
+recording, and report the effect of h_inner on Q as the case's evidence.
+It is a gas HEATER, not "the gas cooler" (H-8, step 11): S3 inside this
+finding.
+
+**S2-6  Gas models: use what the engine itself recommends.**  The run
+prints for `Eucken` "an APPROXIMATION for polyatomic gases ... declare
+`model modifiedEucken;`".  Cases A, B and E use Eucken, so the conductivity
+ratio (24.1) and the gas film (102 W/(m2 K)) carry a model the engine calls
+the wrong one for N2.  For viscosity, the shipped
+`transport02_chapman_enskog` declares `ChapmanEnskog` (Svehla's parameters)
+and pins H2 at 300 K: ChapmanEnskog 8.887e-6, Chung 8.085e-6 Pa s,
+`spread_mu_pct` 33.1.  Cases A, B, E: `viscosity { model ChapmanEnskog; }`
+where the records carry the parameters, `thermalConductivity { model
+modifiedEucken; }`, and bad news 4 restated on those numbers.
+
+**S2-7  The new homes' terms collide with common words; count the L4 debt
+before choosing them.**  In `gui/src/ui/methods/*Lesson.ts`: "order(s) of
+magnitude" 24 hits in 17 files, "decade(s)" 48 hits in 15 files, "log
+axis/axes" 5 in 4, "log-log" 1, "logarithmic scale" 0, "Trouton" and
+"entropy of vaporisation" 0, "diffusion time" 0 ("time of diffusion" 2 in 1
+file).  Each mention in another chapter must link at or before its first
+mention (L4, `gui/tests/conceptLinks.test.ts:207`) or become a debt row.
+`decade` as a term means about fifteen chapters edited for a word that also
+means ten years.  Correction: terms `order of magnitude`, `orders of
+magnitude`, `logarithmic scale`, `log-log`; NOT `decade` nor `log axis`; the
+slice reports the count it marks.  D2 (`conceptLinks.test.ts:369`): step 8
+must not print `k = A exp(-Ea/RT)` as written in `knowKLesson.ts`, step 9 not
+the series-resistance formula of `heat-between-two-streams`, step 7 not the
+Clapeyron equation of `pure-fluid-states`, step 10 not tau = V/Q as
+`bode` writes it; each either links or is a listed `restated` row.
+
+**S2-8  Case F duplicates a golden and claims a closure it cannot have.**
+pipe01 already pins `dP_elevation` 19 549.28 Pa for `dz 2 m` at density
+996.736 (both golden rows): 9774.6 Pa per metre of water at 300 K, 97 746 Pa
+for 10 m (the scratch F run gives the same number).  Either drop case F
+and read pipe01 (step 5 then states 300 K and the pipe's density, H-4), or
+keep F and strike "energy closure gated" from K0b: a pipe declares no duty
+and the energy law is NOT_JUDGED.
+
+**S2-9  Placement.**  Second in `modelling` (branch 3) puts the chapter
+before every chapter whose quantities steps 6-10 teach: friction factor
+(`flow-in-a-line`, branch 5, `curriculumTree.ts:361`), the overall
+coefficient (`heat-between-two-streams`, `:376`), the Arrhenius law
+(`how-do-we-know-k`, branch 4, `:312`), the time constant (`bode`, branch 7)
+and before the still unwritten branch entry `local-balance` (`:261`).  L4
+permits a forward link, but a reader in teaching order meets U and a
+friction factor here first.  Two coherent options: (a) last in `modelling`,
+after `fast-and-slow` (scales, the natural neighbour), with steps 9-10
+written as previews that send the reader forward; (b) a capstone at the end
+of branch 6's heuristics node, beside `rules-of-thumb`, where every home it
+marks has been taught.  The reviewer prefers (a) for K1 (properties and
+transport scales: steps 1-5) and (b) is the better home if K2 stays one
+chapter; see decision 3 below.
+
+**S2-10  H-2's rounding is a free knob as written.**  `roundSig(x, digits)`
+with `digits` chosen per row: density 829 -> 800 with 1, viscosity 55.2 ->
+60 with 1 or 55 with 2, kinematic viscosity 15.0 -> 20 with 1 or 15 with 2,
+conductivity 24.1 -> 20 or 24, cp 4.18 -> 4.  A per-row digit chosen until
+the head number matches the remembered one is planting by presentation.
+State one rule (for instance 2 significant figures when the leading digit
+is 1, else 1) and test it, not a field per row.
+
+**S3-1**  Water density: `steamTables` gives 998.2061 kg/m3 (IF97), the
+kernel and `referenceEoS` 998.2072 (IAPWS95); identical at the four figures
+printed, but a fourth value if the chapter ever prints `steamTables` v.
+
+**S3-2**  Step 8 through `rateLawBench` is a run of `exp()`; it adds a
+provenance line, not physics.  Acceptable under H-1, but the page should say
+the ratio is the law's own arithmetic, and `k0` is author-set and cancels.
+
+**S3-3**  Step 3's diffusion times are 0.040 s and 817 s for 1 mm
+(t = L^2/D, arithmetic); the row's 0.1 and 1000 s imply t = L^2/(2D) or
+rounding up; the page states which definition it uses before comparing
+(risk row 2 of section 7).
+
+**S3-4**  Section 10 runs Hvap_ethanol at 351.44 K while the engine's
+T_bubble is 351.453 K; water at 373.15 against 373.124.  One state per
+liquid: the engine's T_bubble.
+
+### Pedagogy against Vítor's row (C665)
+
+The design keeps the row's spine: numbers by their reasons, each with an
+analogy and its limit, estimate before computing, log and log-log charts,
+the Perry tone, the balance shown apart from the hypothesis (H-8 is a good
+reading of "os balanços batem às bilionésimas, a avaliação das hipóteses é
+outra questão").  Three departures from his words:
+
+1. **"Repetição"** is one of the three ways he says he learned the numbers;
+   the design has a quiz of six and no recall exercise.  A closing step
+   that asks for the carried numbers again, cold, and scores the decade
+   distance, costs no engine and is the row's own device.
+2. **The two charts he named** (cost against capacity with its ~0.6
+   exponent, and Moody) are dropped as "owned elsewhere".  One home is about
+   DATA, not about the picture: the chapter can draw plant-cost's curve and
+   the Moody sweep from those chapters' own facts modules (one home, one
+   value) and use the cost curve as THE example of step 11(b), a log-log
+   line that is a local power law only.  As written, step 11(b) has no
+   log-log chart to point at except C2.
+3. **"Custo"**: "preços fora ou datados" allows dated prices; the design
+   chooses "out".  Defensible (no price index in the engine), but it is a
+   choice against an explicit option of his, to be said on the page.
+
+### Architect's decisions needed
+
+1. N1 off the critical path (S1-1): step 2 on water and nitrogen through
+   `referenceEoS`, air and organic-per-kg sentences added when N1 lands; and
+   whether N1 is a `rho_vapour` key (reviewer's preference) or an M key.
+2. Water's one home: IAPWS95 for every water number of this chapter
+   (S2-1), or IF97 to match `pure-fluid-states`' dome.
+3. Placement (S2-9): last in `modelling`, or split K2's steps 9-10 into the
+   capstone beside `rules-of-thumb`.
+4. The rounding rule of H-2 (S2-10).
+5. Case F kept or dropped (S2-8).
+6. Draw the cost and Moody curves from their owners' facts (pedagogy 2),
+   and a recall step (pedagogy 1).
