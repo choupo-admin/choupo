@@ -5947,6 +5947,49 @@
           }
         }
       ]
+    },
+    "ionic-solutions": {
+      "references": [
+        {
+          "text": "Stumm, W.; Morgan, J. J. (1996). Aquatic Chemistry: Chemical Equilibria and Rates in Natural Waters, 3rd ed. Wiley. ISBN 0-471-51185-4.",
+          "note": "Ionic strength, the charge balance and the pH of natural waters as the textbook states them; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471511854: authors, title, 3rd ed., Wiley, 1996 (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Parkhurst, D. L.; Appelo, C. A. J. (2013). Description of Input and Examples for PHREEQC Version 3. U.S. Geological Survey Techniques and Methods 6-A43.",
+          "doi": "10.3133/tm6A43",
+          "note": "The pH scale, the charge-balance residual and the Davies convention of the speciation the engine follows; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.3133/tm6A43: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "Measured mean ionic activity coefficients of uni-univalent salts at 25 C, the quantity that the mean coefficient of the chapter is; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Davies, C. W. (1938). The extent of dissociation of salts in water. Part VIII. An equation for the mean ionic activity coefficient of an electrolyte in water, and a revision of the dissociation constants of some sulphates. J. Chem. Soc., 2093–2098.",
+          "doi": "10.1039/JR9380002093",
+          "note": "The equation of the activity coefficient the engine applies in the dilute case of the chapter; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/JR9380002093: author, title, container, page and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-12"
+          }
+        }
+      ]
     }
   }
 }

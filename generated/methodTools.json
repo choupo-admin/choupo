@@ -465,6 +465,7 @@
         "element-potential",
         "claus-gibbs",
         "syngas",
+        "ionic-solutions",
         "bjerrum",
         "electrolyte-models",
         "electrolyte-engineering",
@@ -893,9 +894,15 @@
     {
       "id": "electrolyte-solutions",
       "title": "Electrolyte solutions",
-      "intro": "Speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
       "href": "/app/?workspace=methods&family=electrolyte-solutions",
       "steps": [
+        {
+          "tool": "ionic-solutions",
+          "label": "Ionic solutions",
+          "why": "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine.",
+          "href": "/app/?workspace=methods&tool=ionic-solutions"
+        },
         {
           "tool": "bjerrum",
           "label": "Speciation",
@@ -1667,8 +1674,8 @@
       ]
     }
   ],
-  "liveTools": 144,
-  "registryTools": 144,
+  "liveTools": 145,
+  "registryTools": 145,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2078,6 +2085,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=phases-in-contact"
+    },
+    {
+      "id": "ionic-solutions",
+      "label": "Ionic solutions",
+      "blurb": "Charge balance, molality, ionic strength, mean coefficient, pH.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=ionic-solutions"
     },
     {
       "id": "column-system",

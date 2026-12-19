@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 144,
+      "chapterCount": 145,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -201,6 +201,12 @@
           "label": "Synthesis gas",
           "why": "Synthesis gas",
           "href": "/app/?workspace=methods&tool=syngas"
+        },
+        {
+          "tool": "ionic-solutions",
+          "label": "Ionic solutions",
+          "why": "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine.",
+          "href": "/app/?workspace=methods&tool=ionic-solutions"
         },
         {
           "tool": "bjerrum",
@@ -1010,7 +1016,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 37,
+      "chapterCount": 38,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1179,6 +1185,12 @@
           "label": "Synthesis gas",
           "why": "Synthesis gas",
           "href": "/app/?workspace=methods&tool=syngas"
+        },
+        {
+          "tool": "ionic-solutions",
+          "label": "Ionic solutions",
+          "why": "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine.",
+          "href": "/app/?workspace=methods&tool=ionic-solutions"
         },
         {
           "tool": "bjerrum",
@@ -1674,13 +1686,19 @@
         "electrolyte-solutions"
       ],
       "line": null,
-      "intro": "Speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
-      "entry": null,
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "entry": "ionic-solutions",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 8,
+      "chapterCount": 9,
       "chapters": [
+        {
+          "tool": "ionic-solutions",
+          "label": "Ionic solutions",
+          "why": "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine.",
+          "href": "/app/?workspace=methods&tool=ionic-solutions"
+        },
         {
           "tool": "bjerrum",
           "label": "Speciation",
@@ -1730,13 +1748,7 @@
           "href": "/app/?workspace=methods&tool=sour-water"
         }
       ],
-      "toWrite": [
-        {
-          "id": "ionic-solutions",
-          "title": "Entry: a simple speciation with balances, electroneutrality and activities",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4650,6 +4662,12 @@
       "id": "phases-in-contact",
       "home": "phase-equilibrium",
       "family": "phase-equilibrium",
+      "referencedFrom": []
+    },
+    {
+      "id": "ionic-solutions",
+      "home": "electrolyte-solutions",
+      "family": "electrolyte-solutions",
       "referencedFrom": []
     },
     {

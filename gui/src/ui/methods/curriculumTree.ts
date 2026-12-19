@@ -224,9 +224,10 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "electrolyte-solutions", title: "Electrolyte solutions",
-          intro: "Speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+          entry: "ionic-solutions",
+          intro: "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
           children: [
-            { toWrite: "ionic-solutions", title: "Entry: a simple speciation with balances, electroneutrality and activities" },
+            { tool: "ionic-solutions", label: "Ionic solutions", why: "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine." },
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",

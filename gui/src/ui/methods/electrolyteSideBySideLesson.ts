@@ -55,8 +55,8 @@ export const SBS_STEPS: readonly LessonStep[] = [
     title: "The table the engine prints",
     body: "A state priced by {@pitzer-equations|Pitzer}-HMW can be read through the engineering family without changing "
       + "the run: the operation says compareWith bromley, and the engine prints, for every "
-      + "cation-anion pair that carries more than 1 % of the ionic strength, the activity "
-      + "coefficient of each family on the same speciated molalities, the difference of Bromley "
+      + "cation-anion pair that carries more than 1 % of the {@ionic-strength|ionic strength}, the activity "
+      + "coefficient of each family on the same speciated {@molality|molalities}, the difference of Bromley "
       + "from Pitzer in per cent, and the water activity of each. Two rules are printed and not "
       + "applied: a warning when a major pair differs by more than 25 %, and a sentence when the "
       + "temperature terms of the Pitzer record do not reach the temperature of the run. Pitzer "
@@ -66,7 +66,7 @@ export const SBS_STEPS: readonly LessonStep[] = [
     formula: String.raw`\Delta_\gamma = 100\left(\frac{\gamma_\pm^{\mathrm{Bromley}}}{\gamma_\pm^{\mathrm{Pitzer}}}-1\right)`,
     where: [
       { sym: "\\Delta_\\gamma", means: "difference of the Bromley coefficient from the Pitzer-HMW coefficient, the one the engine prints", unit: "%" },
-      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the pair on the molality scale, from each family on the same speciated state" },
+      { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the pair on the molality scale, from each family on the same speciated state" },
     ],
     note: "In the engine: a pair is major above 1 % of I (src/thermo/electrolyte/SideBySide.cpp, line 25), the warning "
       + "band is the constant on line 26, the temperature sentence is raised where the run lies outside the span of the "

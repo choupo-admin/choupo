@@ -221,7 +221,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
         eq: String.raw`H^{cp} = \frac{c_a}{p}, \quad H^{cc} = \frac{c_a}{c_g}, \quad H^{xp} = \frac{x}{p}, \quad K_\mathrm{H}^{pc} = \frac{1}{H^{cp}}, \quad K_\mathrm{H}^{px} = \frac{1}{H^{xp}}, \quad K_\mathrm{H}^{cc} = \frac{1}{H^{cc}}` },
       { step: "For an ideal gas c_g = p/(R T), which gives Sander's Eq. 3:",
         eq: String.raw`H^{cc} = H^{cp}\,R\,T` },
-      { step: "For a dilute aqueous solution c_a ≈ x ρ_w/M_w (Eq. 5), which gives Eq. 6; the molality form follows "
+      { step: "For a dilute aqueous solution c_a ≈ x ρ_w/M_w (Eq. 5), which gives Eq. 6; the {@molality|molality} form follows "
           + "the same way, Eq. 11:",
         eq: String.raw`H^{xp} \approx \frac{M_w}{\rho_w}\,H^{cp}, \qquad H^{bp} \approx \frac{H^{cp}}{\rho_w}` },
       { step: "With Dalton's law y = p/P, the volatility per mole fraction is the slope of the equilibrium line in "
@@ -716,7 +716,7 @@ export const OFMU_LIMITS: readonly LessonLimit[] = [
     title: "Dilute solutions and an ideal gas",
     body: "The conversions between Henry variants use Sander's dilute approximations (his Eqs. 5, 6, 10, 11) and an "
       + "ideal gas (Eq. 3).  A gas that dissociates or reacts in water (ammonia, SO₂, CO₂) has an effective solubility "
-      + "that depends on the pH; the chapter uses the physical constant only.",
+      + "that depends on the {@ph|pH}; the chapter uses the physical constant only.",
   },
   {
     id: "film-reaction",

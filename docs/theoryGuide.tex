@@ -9564,6 +9564,44 @@ The rung gives $1024.41$~kg/m$^3$ at $1.01$~bar for that composition ($S=35.09$~
 minor ions (Sr, F, Br, borate) have no $\bar V^{\circ}$ in the records and are refused by name.
 
 % ---------------------------------------------------------------------
+\subsection{Ionic solutions: the charge balance, the molality, the ionic strength, the mean activity coefficient and the pH}\label{sec:ionic-solutions}
+
+A solution whose species are ions keeps the balance of every master total and adds one: the balance of electric charge.  With $m_j$ the
+molality of species $j$ (moles per kilogram of solvent), $a_{kj}$ the number of units of the master species $k$ that species $j$ holds,
+$M_k$ the total of the analysis and $z_i$ the charge number of species $i$,
+\begin{equation}\label{eq:ion-balances}
+M_k = \sum_j a_{kj}\, m_j \quad (k = 1, \dots, K),
+\end{equation}
+\begin{equation}\label{eq:ion-electroneutrality}
+\sum_i z_i\, m_i = 0 .
+\end{equation}
+Equation~\eqref{eq:ion-electroneutrality} is \emph{electroneutrality}.  When the pH is not given it is the equation that fixes the hydrogen-ion
+molality, so that the unknowns (the molality of every species) meet the $K$ balances, the mass-action law of each equilibrium of the network
+and this one; the engine prints that count in its log (Section~\ref{ch:speciation}).  The composition scale is the \emph{molality}, because
+the mass of the solvent does not change when solute is added and does not depend on the temperature.  The chemical potential and the activity
+of an ion on that scale are
+\begin{equation}\label{eq:ion-activity}
+\mu_i = \mu_i^{\circ} + R\,T\ln a_i, \qquad a_i = \frac{\gamma_i\, m_i}{m^{\circ}}, \qquad m^{\circ} = 1~\mathrm{mol/kg}.
+\end{equation}
+The \emph{ionic strength} measures how strongly the ions act on one another, and the \emph{mean ionic activity coefficient} is the
+measurable combination of the coefficients of the ions of a salt $\nu_+ \mathrm{M} + \nu_- \mathrm{X}$,
+\begin{equation}\label{eq:ion-strength}
+I = \tfrac{1}{2}\sum_i z_i^{2}\, m_i, \qquad \gamma_\pm = \left(\gamma_+^{\,\nu_+}\,\gamma_-^{\,\nu_-}\right)^{1/(\nu_+ + \nu_-)} .
+\end{equation}
+The \emph{pH} is the negative decimal logarithm of an activity, not of a concentration,
+\begin{equation}\label{eq:ion-ph}
+\mathrm{pH} = -\log_{10} a_{\mathrm{H^+}} = -\log_{10}\!\left(\gamma_{\mathrm{H^+}}\, m_{\mathrm{H^+}} / m^{\circ}\right).
+\end{equation}
+For sodium chloride in water with the neutral pair HCl(aq) in the network, the two balances and equation~\eqref{eq:ion-electroneutrality} give
+$m_{\mathrm{OH^-}} - m_{\mathrm{H^+}} = m_{\mathrm{HCl(aq)}}$, so that the solution is a little alkaline of the pH of pure water even though the
+salt supplies neither acid nor base.  Validity: equations~\eqref{eq:ion-balances}, \eqref{eq:ion-electroneutrality} and \eqref{eq:ion-strength} hold for any
+solution; the coefficient $\gamma_i$ is the object of the models of Sections~\ref{ch:electrolytes} and~\ref{ch:enrtl}, and the dilute case of the chapter is inside the range
+the engine states for its default model (Davies, ionic strength about $0.5$~mol/kg).  Source: the ionic strength, the charge balance and the pH as in Stumm and Morgan (1996); the pH scale and the charge-balance residual
+as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measured mean activity coefficients of uni-univalent salts in Hamer and Wu (1972).  Engine:
+\file{src/propertyOps/Speciate.cpp} (the \code{speciate} operation; \code{diagSpecies} publishes the molality and the coefficient of a species).
+Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 \section{Electrolyte-NRTL: the activity coefficient of the
 \emph{ion}}\label{ch:enrtl}
 
