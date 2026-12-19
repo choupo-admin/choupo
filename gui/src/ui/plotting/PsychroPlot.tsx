@@ -60,7 +60,11 @@ interface Trace {
   hovertemplate?: string; hoverinfo?: "skip";
 }
 
-export function PsychroPlot({ csv, yMax = 0, unit }: { csv: string; yMax?: number; unit?: Parameters<typeof kToDisplay>[1] }) {
+export function PsychroPlot({ csv, yMax = 0, unit, path }: {
+  csv: string; yMax?: number; unit?: Parameters<typeof kToDisplay>[1];
+  /** An air path (C598): the states of a unit's inlet and outlet as its run printed them, drawn as a segment. */
+  path?: ReadonlyArray<{ TC: number; Y: number; label?: string }>;
+}) {
   const storeTu = useStore((s) => s.displayPrefs.temperature);   // respect the units menu
   const Tu = unit ?? storeTu;   // a tool that works in degC says so
   const scheme = useComputedColorScheme("dark");
@@ -129,6 +133,18 @@ export function PsychroPlot({ csv, yMax = 0, unit }: { csv: string; yMax?: numbe
       hovertemplate: `${name}<br>T = %{x:.1f} ${temperatureLabel(Tu)}   Y = %{y:.4f} kg/kg<extra></extra>`,
     };
   });
+
+  if (path && path.length >= 2) {
+    data.push({
+      type: "scatter", mode: "lines+markers+text", name: "air path",
+      x: path.map((p) => toT(p.TC)), y: path.map((p) => p.Y),
+      text: path.map((p) => p.label ?? ""), textposition: "top right",
+      legendgroup: "path", showlegend: true,
+      line: { color: C.wb, width: 3, dash: "solid" },
+      marker: { size: 10, color: C.wb, symbol: "circle", line: { color: C.sat, width: 2 } },
+      hovertemplate: `%{text}<br>T = %{x:.1f} ${temperatureLabel(Tu)}   Y = %{y:.4f} kg/kg<extra></extra>`,
+    } as unknown as Trace);
+  }
 
   // One legend proxy per family (the RH / wet-bulb members have showlegend off).
   const proxy = (nm: string, color: string, dash: string, group: string): Trace => ({

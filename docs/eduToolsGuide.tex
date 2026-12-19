@@ -2655,6 +2655,15 @@ state point, its wet bulb with the Lewis number of the pair, and two intakes hea
 \code{psychro02\_air\_water} (the script \code{c535\_chart\_decision.py}).  Four problems, optional, each with a hint and a second try,
 come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.  The default
 carrier is air.
+
+The chart opens from the places a student is already looking at humid gas, always the same engine operation, in a new tab, at the pressure of the
+stream.  (1) \emph{A stream.}  The Streams panel of a stream whose fluid is a permanent gas with its condensable (one pair, both present, the stream gas)
+offers \emph{See on the psychrometric chart}: the chart opens with the stream's temperature and humidity ratio, as the run printed them, marked as the
+state point; the read-out beside it (dew point, relative humidity, wet bulb, enthalpy) is the engine's.  (2) \emph{A unit.}  In the Plots tab, the row of
+each unit that has humid-gas streams (a dryer, a cooling tower) carries a chart icon: a menu with the \emph{air path} from the inlet to the outlet
+(drawn as a segment on the chart, the outlet read out by the engine as well) when the unit has one humid inlet and one humid outlet, and one link per
+inlet state and per outlet state.  (3) \emph{The Explorer}, for a gas and a vapour selected, as before.  The three share one rule for what a pair of
+components is (\code{psychroSeed.ts}) and one address convention (\code{?carrier=\&condensable=\&P=\&T=\&Y=}, and \code{T2}, \code{Y2} for the end of a path).
 \declaredanchor{ch:drying}
 
 \subsection*{Equilibrium moisture content \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}

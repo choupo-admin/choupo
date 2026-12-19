@@ -217,7 +217,7 @@ export function psychroSpec(args: {
   /** ΔT [°C] between wet-bulb / adiabatic-saturation anchor lines. */
   wbStepC: number;
   /** the student's state point (T degC, RH %), read by the engine. */
-  state?: { TC: number; RHpct: number };
+  state?: { TC: number; RHpct?: number; Y?: number };
   componentFiles?: Record<string, string>;
 }): ExploreSpec {
   const byTb = [...args.pair].sort((a, b) =>
