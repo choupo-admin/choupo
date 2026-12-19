@@ -1662,7 +1662,8 @@ esterification heat about $-2.7\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
 (measured calorimetry: about $-3$ to $-4$; with the calorimetric heat alone
 it would read $-26$, the heat of making dimers).  A record with no liquid
 heat capacity keeps Watson on the monomer and says so.  A component with
-no curated association keeps the plain Watson bridge.
+no curated association is bridged by its record's own vaporisation datum
+(Section~\ref{sec:liquid-vaporisation-datum}) or, without one, by plain Watson.
 
 The same record makes the \emph{vapour} associated, wherever the vapour
 model is an ideal gas: the chemical theory of vapour imperfection treats
@@ -5337,10 +5338,11 @@ absolute tolerance $\max(10^{-3}\,\mathrm{J/mol},\,10^{-8}\max(|g|,|h|,T|s|))$. 
 the door's $g$, and it needs the first record that names a solid.
 
 \paragraph{Anchors, and the legality the gate holds.}  Every phase other than
-the datum is anchored by one preferred law of five kinds: \code{datum},
-\code{legacyCrossing}, \code{fusion} (to the liquid), \code{dissolution} (to
-the aqueous species) and \code{sublimationPressure} (to the vapour).  Only the
-first two exist in the engine; the others land with their first case.  Arm~(c)
+the datum is anchored by one preferred law of six kinds: \code{datum},
+\code{legacyCrossing}, \code{vaporisation} (the liquid, to the gas datum;
+Section~\ref{sec:liquid-vaporisation-datum}), \code{fusion} (to the liquid), \code{dissolution} (to
+the aqueous species) and \code{sublimationPressure} (to the vapour).  The engine
+holds the first five; \code{sublimationPressure} lands with its first case.  Arm~(c)
 of the gate already refuses, by name, an anchor tree with a cycle or a missing
 target, two anchors on one phase with no \code{preferred}, a
 \code{sublimationPressure} solid on a record that has a liquid not declared on saturation,
@@ -5349,11 +5351,73 @@ solid, and an equation-of-state limit passed off as a triple point.
 
 \paragraph{Validity and limits.}  A pure condensed phase has activity~1 and no
 mixing term (a solid solution is a future anchor kind, never a pure column).
-The door moves no arithmetic, so the 298~K crossing keeps its known residue at
-the water liquid--vapour transition ($-97$~J/mol at 373.15~K); it is measured
-and removed by later slices, not hidden here.  The contract is
+The door moves no arithmetic.  For a record whose liquid is still reached by
+the Watson estimate the 298~K crossing keeps its residue at the
+liquid--vapour transition, pinned record by record in the gate; for a record
+with a vaporisation datum it is Section~\ref{sec:liquid-vaporisation-datum}.  The contract is
 \file{docs/architecture/settled-contracts.md}, entry \emph{A substance is ONE
 component; its states are NAMED PHASES on ONE Gibbs surface}.
+
+\subsection{The liquid, bridged by a measured heat}
+\label{sec:liquid-vaporisation-datum}
+
+A record stores one formation datum, and for a volatile substance it is the
+ideal gas's.  The liquid is derived: it lies one heat of vaporisation below
+the gas at 298.15~K, and its own heat capacity carries it to $T$.  That heat
+can be estimated from the one at the boiling point by Watson, or it can be
+\emph{read}: the record may hold, inside \code{standardThermochemistry},
+\begin{lstlisting}[language=dict]
+vaporisation { dH_298 44004; checks { ... } }
+\end{lstlisting}
+the enthalpy from the liquid at 1~bar to the \emph{ideal} gas at 1~bar.  For
+water it is the difference of two CODATA Key Values,
+$-241.826 - (-285.830) = 44.004$~kJ/mol.  It is a transition datum and not a
+second formation datum, so there is still one number to be wrong about.
+
+\paragraph{What is derived.}  With $P_0 = P^{\mathrm{sat}}(298.15)$,
+\begin{align}
+  h^{\mathrm{L}}(298.15) &= \Delta h_f^{\circ} - \Delta h_{298}, \\
+  s^{\mathrm{L}}(298.15) &= s^{\circ} - \frac{\Delta h_{298}}{298.15}
+        - R\ln\frac{P_0}{P_{\mathrm{ref}}}, \\
+  g^{\mathrm{L}}(298.15) &= g^{\circ} + R\,(298.15)\ln\frac{P_0}{P_{\mathrm{ref}}} .
+\end{align}
+The last line does not contain $\Delta h_{298}$: the vapour pressure fixes
+the Gibbs energy, and an error in the heat is paid back by the entropy.  An
+equilibrium at 298.15~K is therefore blind to it; an energy balance is not.
+Watson on water's \code{HvapTb} gave 44.576~kJ/mol, which put the liquid
+0.57~kJ/mol too low and its entropy 1.9~J/(mol\,K) too low while $g$ was
+right.  Read from the record, $h^{\mathrm{L}}$ is CODATA's and
+$s^{\mathrm{L}} = 69.941$ against CODATA's $69.95 \pm 0.03$~J/(mol\,K), an
+independent check, because that entropy was never an input.
+
+\paragraph{Does the liquid meet its vapour?}  On the saturation line it must,
+and the vapour it meets is the \emph{real} one.  The derived liquid lives on
+the isobar $P_0$, so it is first compressed to $P^{\mathrm{sat}}(T)$:
+\begin{equation}
+  g^{\mathrm{L}}(T) + \int_{P_0}^{P^{\mathrm{sat}}} v^{\mathrm{L}}\,dP
+  \;=\; g^{\mathrm{ig}}(T)
+  + RT\ln\frac{\varphi^{\mathrm{sat}}P^{\mathrm{sat}}}{P_{\mathrm{ref}}} .
+  \label{eq:liquid-meets-real-vapour}
+\end{equation}
+With $\varphi^{\mathrm{sat}}$ and $v^{\mathrm{L}}$ from IAPWS-95 the two
+sides of \eqref{eq:liquid-meets-real-vapour} differ by
+$+4.4$, $+4.0$, $+2.3$ and $+6.1$~J/mol at 273.16, 298.15, 373.15 and
+423.15~K, where Watson's bridge missed by $-43.5$, $+4.0$, $+146$ and
+$+246$.
+One part of it is known beforehand: the tie at 298.15~K used the vapour
+pressure where the fugacity belongs, which leaves
+$-RT\ln\varphi^{\mathrm{sat}}(298.15) = +4.0$~J/mol at 298.15~K, growing as
+$T$.  Against an ideal-gas vapour the same liquid misses by
+$-46.5$~J/mol at 373.15~K and $-147$ at 423.15~K; that is the error of the ideal-gas vapour, not of the liquid.  The
+gate \code{check\_phase\_transitions} prints both.
+
+\paragraph{Limits.}  The block is refused on a record whose datum is not the
+ideal gas, beside a \code{pureLiquid} sub-block (two routes to one liquid),
+without a vapour-pressure law, and for an associating vapour, whose bridge
+goes through the dimer equilibrium.  It fixes the liquid at 298.15~K only:
+away from it the surface is as good as the two heat capacities.  It is not
+the latent heat at $T$: \code{Component::Hvap\_latent} remains the Watson
+correlation, to the real vapour.
 
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}

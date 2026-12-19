@@ -1525,6 +1525,9 @@ Each carries ρ, F_M (Turton), σ_y, max T, max P.
 - `idealGasHeatCapacity { coefficients (a1 a2 ... ); }` — for H_ig, S_ig.
 - `liquidHeatCapacity { coefficients ( ... ); }` — for sensible H_liq.
 - `standardThermochemistry { dHf_298; s_298; }` — for K_eq + adiabatic flames.
+  Optional inside it, gas datum only: `vaporisation { dH_298 <J/mol>; }`, the
+  sourced liquid -> ideal-gas enthalpy at 298.15 K (thermo.md); without it the
+  liquid is bridged by Watson from `HvapTb`.
 - `diffusionVolume <Sigma_v>;` — for Fuller diffusivity.
 - `liquidViscosity { preferred vogel; andrade { A; B; } vogel { A; B; C; } }`
   — named laws (below); with one law, no `preferred`.

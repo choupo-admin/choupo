@@ -307,6 +307,7 @@ property it feeds and to the line of code that consumes it.
 \multicolumn{2}{@{}l}{\itshape Caloric anchors --- \code{standardThermochemistry}} \\
 \code{dHf\_298} $\Delta H_f^\circ$ & the \emph{position} of the enthalpy scale: bond energy $C_p$ knows nothing about (combustion calorimetry). \\
 \code{s\_298} $S^\circ$ & the \emph{absolute} (third-law) entropy at 298\,K --- a true zero-referenced value, not a difference. \\
+\code{vaporisation \{ dH\_298; \}} & optional: the sourced heat from the liquid to the ideal gas at 298\,K, which places the liquid; absent, Watson estimates it from \code{HvapTb}. \\
 \addlinespace[2pt]
 \multicolumn{2}{@{}l}{\itshape Caloric shape --- \code{idealGasHeatCapacity}} \\
 \code{coefficients} $C_p^\circ(T)$ & the master correlation: integrated to give the \emph{temperature shape} of $H$, $S$, $G$ (below). \\
