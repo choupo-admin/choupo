@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "The map of fluids at 20 C and 1 atm: density and viscosity of eight liquids (water to 1,3-butanediol, 0.33 to 133 mPa s) and viscosity, conductivity and density of four gases (hydrogen to nitrogen and carbon dioxide). Liquids differ little in density and much in viscosity; gases differ by molar mass in density and little in viscosity. Gas density from the reference equations, gas viscosity by Chapman-Enskog, liquid viscosity from each record's own law inside its window.";
+verbosity     2;

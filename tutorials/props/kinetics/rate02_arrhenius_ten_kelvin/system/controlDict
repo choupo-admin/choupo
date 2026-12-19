@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ammoniaRate01_dyson_simon -- the ammonia synthesis rate law on the bench.
+
+  THE PACKAGE BELOW IS A FORMALITY AND SAYS SO.  `rateLawBench` evaluates
+  the law written in constant/reactions; it never touches the thermophysical
+  package,
+  because Dyson & Simon carry their OWN fugacity coefficients (Eqs 6-8) and
+  their OWN equilibrium constant (Eq 2, after Gillespie & Beattie).  That is
+  the point of the case rather than an omission: the rate law is an
+  INDEPENDENT source, and comparing it with what Choupo's own SRK + Gibbs
+  minimisation says is a comparison between two sources instead of a model
+  checking itself.  See README.md section 4 -- they agree to 0.63 %.
+\*---------------------------------------------------------------------------*/
+application  choupoProps;
+tier         tutorial;
+description  "How much faster does a reaction run when it is ten kelvin warmer? An Arrhenius law written in the case (Ea 50 kJ/mol) put on the rate-law bench at 298.15, 308.15, 600 and 610 K: the ratio of the two rates is the law's own arithmetic, 1.92 near room temperature and 1.18 near 600 K, so the rule that a rate doubles every ten kelvin is one point of a surface.";
+verbosity    3;

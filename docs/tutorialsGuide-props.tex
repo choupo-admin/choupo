@@ -5218,6 +5218,37 @@ Why the case exists: `kinetics1D` had NO case and no gate. Its sibling vaporPres
 \goldrow{diag}{rate\_arrhenius}{order}{2}
 \end{tutgolden}
 
+\clearpage
+\tutentry{rate02\_arrhenius\_ten\_kelvin}{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{arrhenius}\\[-1pt]{\tiny rateLawBench}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{ten\_kelvin}\\[-1pt]{\tiny table}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{How much faster does a reaction run when it is ten kelvin warmer? An Arrhenius law written in the case (Ea 50 kJ/mol) put on the rate-law bench at 298.15, 308.15, 600 and 610 K: the ratio of the two rates is the law's own arithmetic, 1.92 near room temperature and 1.18 near 600 K, so the rule that a rate doubles every ten kelvin is one point of a surface.}
+\begin{tutnarrative}
+the temperature dependence of a rate, and nothing else. A first-order Arrhenius law (Ea 50 kJ/mol; constant/ reactions) is evaluated at four temperatures on pure n-butane:
+
+298.15 K and 308.15 K -- ten kelvin around room temperature 600 K and 610 K -- ten kelvin where a process runs
+
+The page's ratios are arithmetic on these four rows:
+
+k(308.15)/k(298.15) = exp[(Ea/R)(1/298.15 - 1/308.15)] = 1.92 k(610)/k(600) = exp[(Ea/R)(1/600 - 1/610)] = 1.18
+
+The same activation energy gives "doubles every ten kelvin" near room temperature and far less where a plant runs: the rule is one point of a surface. k0 is author-set and cancels in both ratios.
+
+\end{tutnarrative}
+\tutreadme{A first-order Arrhenius law written in the case (constant/reactions, type expression, Ea 50 kJ/mol, n-butane to isobutane) put on the rate-law bench at four temperatures. Read by the chapter orders-of-magnitude (step "Rate and temperature").}
+\tutreadme{The ratios are the law's own arithmetic on the rows: k(308.15)/k(298.15) = 1.92 and k(610)/k(600) = 1.18; both equal exp[(Ea/R)(1/T1 - 1/T2)]. The same activation energy gives "a rate doubles every ten kelvin" near room temperature and far less where a plant runs: the rule of thumb is one point of a surface in (T, Ea).}
+\tutreadme{$\ast$ k0 (1e8 kmol/(m3 s)) is AUTHOR-SET and cancels in every ratio: the case measures how a rate moves with temperature, never how large it is. The bench is a run of the law's own exp(): it adds a provenance line, not physics. $\ast$ The law is written on x[...] (the bench refuses c[i] by name: it forms no concentration) and the report unit must have the law's dimensions. $\ast$ The ratio holds for an elementary step with ONE activation energy; a mechanism with competing steps does not follow one Arrhenius line.}
+\begin{tutgolden}
+\goldrow{diag}{arrhenius}{T298\_k}{0.173931796809}
+\goldrow{diag}{arrhenius}{T308\_k}{0.334690836957}
+\goldrow{diag}{arrhenius}{T600\_k}{4438.11266767}
+\goldrow{diag}{arrhenius}{T610\_k}{5230.65080474}
+\end{tutgolden}
+
 \subsection{membrane}
 \grouptheory{membrane}
 \clearpage
@@ -7820,6 +7851,55 @@ THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% 
 \end{tutgolden}
 
 \clearpage
+\tutentry{headNumbers03\_boiling\_and\_vapour\_pressure}{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{tb\_water}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{tb\_ethanol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{tb\_toluene}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{hv\_water}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{hv\_ethanol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{hv\_toluene}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{satWater\_boil}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{satWater\_20C}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{satWater\_40C}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{liquid20}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{scan\_water}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{scan\_ethanol}\\[-1pt]{\tiny propertyScan1D}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The boiling point, latent heat and vapour pressure of water, ethanol and toluene, every number an engine row: T\_bubble of each pure liquid at 101 325 Pa, the molar latent heat at that temperature (Trouton's row: about 86 J/(mol K) for toluene, about 109 for the two hydrogen-bonded liquids), water's enthalpies on the saturation line from IAPWS-95 per kilogram (the kettle: 335 kJ/kg to heat, 2256 to boil), and three vapour-pressure scans each held inside its law's own window.}
+\begin{tutnarrative}
+the boiling point, the latent heat and the vapour pressure of water, ethanol and toluene, every number an engine row; water's caloric numbers from IAPWS-95.
+
+tb\_<c> the normal boiling point the package finds (T\_bubble of the pure liquid at 101 325 Pa): 373.124, 351.453 and 383.773 K hv\_<c> the molar latent heat of each record at ITS OWN boiling point (the temperature typed is the one tb\_<c> returned: one state per liquid), then the entropy of vaporisation is the page's arithmetic (Trouton's row) satWater\_$\ast$ water on IAPWS-95 on the saturation line, mass basis: at the boiling point (h\_f, h\_fg, vapour density), at 20 C, and at 40 C (the reduced pressure of the kettle at altitude) liquid20 the compressed liquid at 20 C and 1 atm (the kettle's start) scan\_<c> the vapour pressure of each liquid over the window of its OWN law (water: Wagner, 280 to 500 K; ethanol: Antoine, 280 to 369 K; toluene: Antoine, 280 to 380 K), so that no point is an extrapolation the engine would have to announce
+
+\end{tutnarrative}
+\tutreadme{Water, ethanol and toluene at their normal boiling points, every number an engine row; water's caloric numbers from IAPWS-95 (referenceEoS, mass basis), the other two from the records. Read by the chapter orders-of-magnitude (steps "Heating and boiling water" and "Latent heat, boiling point and vapour pressure"; chart C3).}
+\tutreadme{T\_bubble of the pure liquid at 101 325 Pa: water 373.124 K, ethanol 351.453 K, toluene 383.773 K. Each later row is evaluated at THAT temperature (typed to three decimals): one state per liquid.}
+\tutreadme{The liquid at 20 C and 1 atm has h = 84.01 kJ/kg, so heating 1 kg to the boil takes 335.0 kJ/kg and boiling it takes 2256.5: boiling costs 6.7 times heating. On a 2 kW element (the page's declared power): 2.8 min and 18.8 min. Vapour density at the boil: 0.5977 kg/m3 against 958.37 kg/m3 of liquid. At 40 C (a reduced pressure) the sensible part shrinks and the latent part is 2405.98 kJ/kg.}
+\tutreadme{The rule of the row (about 88 J/(mol K)) holds for the non-polar liquid and is exceeded by 24-25 \% by the two with hydrogen bonds.}
+\tutreadme{Three propertyScan1D, each over the window of its OWN law (water: Wagner, 280-500 K; ethanol: Antoine, 280-369 K; toluene: Antoine, 280-380 K), so no drawn point is an extrapolation. Honest limit: toluene's normal boiling point (383.8 K) lies 3.8 K ABOVE its Antoine window (273-380 K): T\_bubble of toluene and its latent heat there rest on an announced extrapolation, and the chapter says so; ethanol's boiling point is inside its window.}
+\tutreadme{Ideal gas and Raoult declared (pure liquids: no mixing). No balance applies (property points); the reference equations reproduce 81 of their check values at load. Water's latent heat is the IAPWS-95 difference of the two phases' enthalpies, not the record's Hvap\_water (that row prints 40661.5 J/mol at its own boiling point: the two routes agree to 0.03 \%).}
+\begin{tutgolden}
+\goldrow{diag}{tb\_water}{Cp\_ig}{34.055209}
+\goldrow{diag}{tb\_water}{H\_R}{0}
+\goldrow{diag}{tb\_water}{H\_ig}{-240070.657473}
+\goldrow{diag}{tb\_water}{H\_real}{-240070.657473}
+\goldrow{diag}{tb\_water}{P}{101325}
+\goldrow{diag}{tb\_water}{S\_R}{0}
+\goldrow{diag}{tb\_water}{S\_ig}{194.151778871}
+\goldrow{diag}{tb\_water}{S\_real}{194.151778871}
+\goldrow{diag}{tb\_water}{T}{350}
+\goldrow{diag}{tb\_water}{T\_bubble}{373.124295805}
+\goldrow{diag}{tb\_water}{Z}{1}
+\goldrow{diag}{tb\_water}{gamma}{1.32300782948}
+\goldrow{diag}{tb\_water}{v\_molar}{0.0287200781278}
+\goldrow{diag}{tb\_ethanol}{Cp\_ig}{73.730117375}
+\goldmore{124}
+\end{tutgolden}
+
+\clearpage
 \tutentry{heavyWater01\_isotope\_effect}{tutorials/props/thermo/heavyWater01\_isotope\_effect}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8449,6 +8529,106 @@ WHICH GYPSUM CONSTANT. A solubility constant belongs to the parameter set it was
 
 \subsection{transport}
 \grouptheory{transport}
+\clearpage
+\tutentry{headNumbers01\_water\_nitrogen\_20C}{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water20}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{n2gas20}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{dgas}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{dliq}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{v273}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{v298}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{refWater20}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{refN2\_20}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{thermal}\\[-1pt]{\tiny table}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{transport}\\[-1pt]{\tiny table}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water and nitrogen side by side at 20 C and 1 atm, every number an engine row: density, heat capacity and enthalpy per kilogram from the reference equations (IAPWS-95, Span 2000), viscosity and conductivity from the package (Chapman-Enskog and modified Eucken for the gas), the diffusivity of water vapour in nitrogen and of ethanol in water, and the molar volume of an ideal gas at 0 and 25 C. The ratios the chapter orders-of-magnitude shows (density 857, viscosity 58, kinematic viscosity 15 the other way, conductivity 23, heat capacity per kg 4) are arithmetic on these rows.}
+\begin{tutnarrative}
+water and nitrogen side by side at 20 C and 1 atm, every number an engine row.
+
+Water is read from IAPWS-95 (referenceEoS) and nitrogen from Span et al. 2000 (referenceEoS), both on a MASS basis: density, cp, h. The transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the transport block of constant/thermoPhysPropDict. The ratios the chapter `orders-of-magnitude` shows (density \textasciitilde{}860, viscosity \textasciitilde{}58, kinematic viscosity 15 the other way, conductivity \textasciitilde{}24, cp per kg \textasciitilde{}4) are arithmetic on these rows; nothing is typed from memory.
+
+Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar mass the property route does not print yet, and the page says so.
+
+water20 the liquid: transport rows of the package n2gas20 the gas: transport rows of the package (ChapmanEnskog, modifiedEucken) dgas water vapour diffusing in nitrogen (Fuller) dliq ethanol at infinite dilution in water (Wilke-Chang) v273, v298 the molar volume of an ideal gas at 0 and 25 C refWater20, refN2\_20 the reference equations at 293.15 K and 101 325 Pa
+
+\end{tutnarrative}
+\tutreadme{Water and nitrogen at 20 C and 1 atm, every number an engine row. Water is read from the reference equation IAPWS-95 and nitrogen from Span et al. 2000 (referenceEoS, mass basis); the transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the package's transport block. Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar mass the property route does not print, and the chapter says so.}
+\tutreadme{Read by the chapter orders-of-magnitude (step "Water and air at 20 C and 1 atm"), whose ratios are the arithmetic of the rows below, never typed.}
+\tutreadme{$\ast$ kinematic viscosity: mu / rho gives 1.0029e-6 m2/s for water and 1.494e-5 m2/s for the gas, so the gas diffuses momentum about 15 times FASTER although it is 58 times less viscous: it is 857 times lighter; $\ast$ the gas is an ideal gas in the package (Z = 1), its molar volume at 293.15 K is 0.02406 m3/mol, and one volume serves every gas near ambient: 0.02241 m3/mol at 273.15 K and 0.02447 at 298.15 K (22.4 and 24.5 L/mol are one number at two temperatures); $\ast$ water vapour diffusing in nitrogen: 2.5016 x 1e-5 m2/s (Fuller); ethanol at infinite dilution in water: 1.224 x 1e-9 m2/s (Wilke-Chang): four decades apart; $\ast$ water's surface tension: 0.07231 N/m.}
+\tutreadme{The ratios (arithmetic on the rows): density 857, viscosity 58, kinematic viscosity 15 the other way, conductivity 23, heat capacity per kg 4.0.}
+\tutreadme{$\ast$ Gas viscosity: Chapman-Enskog over Svehla's fitted Lennard-Jones pair (the case-local record of nitrogen, copied from transport02\_chapman\_enskog; the public catalogue carries none). Gas conductivity: the modified Eucken, the model the engine recommends for a polyatomic gas. $\ast$ Water's viscosity and conductivity: the catalogue record's liquid laws. Water's density: the reference equation (the kernel reads it). $\ast$ The run prints "omitted" notes for the vapour viscosity and conductivity of WATER: the record carries no Lennard-Jones pair and the case never asks for them.}
+\tutreadme{$\ast$ 1 atm, 20 C. The gas density scales with pressure, so every ratio that contains it changes at 10 bar (density ratio 86, kinematic ratio 1.5). $\ast$ Nitrogen at 293.15 K is supercritical: the reference equation has one root and no branch word. $\ast$ No balance applies (a property point); the reference equations reproduce 81 and 67 of their publications' check values at load (rows checkValues and checksReproduced).}
+\begin{tutgolden}
+\goldrow{diag}{water20}{Cp\_ig}{33.6234929148}
+\goldrow{diag}{water20}{H\_R}{0}
+\goldrow{diag}{water20}{H\_ig}{-241994.207588}
+\goldrow{diag}{water20}{H\_real}{-241994.207588}
+\goldrow{diag}{water20}{P}{101325}
+\goldrow{diag}{water20}{S\_R}{0}
+\goldrow{diag}{water20}{S\_ig}{188.155602526}
+\goldrow{diag}{water20}{S\_real}{188.155602526}
+\goldrow{diag}{water20}{T}{293.15}
+\goldrow{diag}{water20}{Z}{1}
+\goldrow{diag}{water20}{gamma}{1.32851762871}
+\goldrow{diag}{water20}{rho\_liquid\_kernel}{998.207150468}
+\goldrow{diag}{water20}{surface\_tension}{0.072307376855}
+\goldrow{diag}{water20}{thermal\_conductivity\_liquid}{0.597128822943}
+\goldmore{101}
+\end{tutgolden}
+
+\clearpage
+\tutentry{headNumbers02\_fluid\_map\_20C}{tutorials/props/transport/headNumbers02\_fluid\_map\_20C}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{L\_water}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{L\_methanol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{L\_acetone}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{L\_benzene}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{L\_cyclohexane}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{L\_chloroform}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{L\_ethyleneGlycol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{L\_13Butanediol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{G\_N2}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{G\_CO2}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{G\_CH4}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{G\_H2}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The map of fluids at 20 C and 1 atm: density and viscosity of eight liquids (water to 1,3-butanediol, 0.33 to 133 mPa s) and viscosity, conductivity and density of four gases (hydrogen to nitrogen and carbon dioxide). Liquids differ little in density and much in viscosity; gases differ by molar mass in density and little in viscosity. Gas density from the reference equations, gas viscosity by Chapman-Enskog, liquid viscosity from each record's own law inside its window.}
+\begin{tutnarrative}
+the map of fluids: density against viscosity at 20 C and 1 atm, eight liquids and three gases (a fourth gas, hydrogen, with its viscosity only).
+
+Liquid density is the property kernel's (rho\_liquid\_kernel; water and the catalogue fluids with a reference equation read it from there), liquid viscosity the records' preferred laws. Gas DENSITY is the reference equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4): the property route prints no molar mass yet, so hydrogen has no density row here and the map omits it from the density axis; its viscosity stays, because it is the lightest gas the page quotes. The range of the viscous end is spanned by 1,3-butanediol (0.13 Pa s), inside its law's window. Glycerol is not here: its record has no viscosity law, and the engine refuses it by name.
+
+\end{tutnarrative}
+\tutreadme{Density against viscosity at 20 C and 1 atm: eight liquids and four gases, every number an engine row. Read by the chapter orders-of-magnitude (step "Fluids on a map", chart C2: log-log axes with the diagonals of constant kinematic viscosity).}
+\tutreadme{Density spans a factor 1.9 (cyclohexane to chloroform); viscosity spans a factor of about 410 (acetone to 1,3-butanediol), 2.6 decades: liquids differ little in density and much in viscosity. Every viscosity is inside its law's declared window at 293.15 K (1,3-butanediol's window starts at 293.15 K, its edge). Glycerol is NOT here: its record has no viscosity law and the engine refuses it by name.}
+\tutreadme{Gas viscosity spans a factor 2.0 (hydrogen to nitrogen), gas density a factor 2.8 among the three with a reference equation (its molar-mass ratio): gases differ by M in density and little in viscosity. Hydrogen's density waits for a molar-mass row in the property route; its viscosity is kept because it is the lightest gas the page quotes. One molar volume (0.02406 m3/mol, ideal gas) serves all four.}
+\tutreadme{The liquid cloud and the gas cloud are three decades apart in density (about 780-1500 against 0.67-1.8 kg/m3) and under two decades apart in viscosity at the nearest (acetone to nitrogen: 19; the viscous end: 7600).}
+\tutreadme{$\ast$ Gas models as in headNumbers01\_water\_nitrogen\_20C: the four gas records are the case-local ones of transport02\_chapman\_enskog (Lennard-Jones pair). The run prints "omitted" notes for the vapour keys of the liquids and for the surface tension of records without a law: no key is asked that the record cannot answer. $\ast$ Helium is not here: no Lennard-Jones record exists for it.}
+\tutreadme{1 atm, 293.15 K, ideal gas for v\_molar. A property point: no balance applies.}
+\begin{tutgolden}
+\goldrow{diag}{L\_water}{Cp\_ig}{33.6234929148}
+\goldrow{diag}{L\_water}{H\_R}{0}
+\goldrow{diag}{L\_water}{H\_ig}{-241994.207588}
+\goldrow{diag}{L\_water}{H\_real}{-241994.207588}
+\goldrow{diag}{L\_water}{P}{101325}
+\goldrow{diag}{L\_water}{S\_R}{0}
+\goldrow{diag}{L\_water}{S\_ig}{188.155602526}
+\goldrow{diag}{L\_water}{S\_real}{188.155602526}
+\goldrow{diag}{L\_water}{T}{293.15}
+\goldrow{diag}{L\_water}{Z}{1}
+\goldrow{diag}{L\_water}{gamma}{1.32851762871}
+\goldrow{diag}{L\_water}{rho\_liquid\_kernel}{998.207150468}
+\goldrow{diag}{L\_water}{surface\_tension}{0.072307376855}
+\goldrow{diag}{L\_water}{v\_molar}{0.0240551168662}
+\goldmore{205}
+\end{tutgolden}
+
 \clearpage
 \tutentry{liquidDiffusivity01\_pelkonen\_ternary}{tutorials/props/transport/liquidDiffusivity01\_pelkonen\_ternary}
 \begin{tutscheme}
