@@ -15,5 +15,5 @@ componentMolarFlows
     water    36 kmol/h;
 }
 
-T               400 K;
+T               430 K;      // superheated: water boils at 425 K at 5 bar
 P               500000 Pa;

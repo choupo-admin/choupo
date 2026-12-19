@@ -17,7 +17,7 @@
         -> HRSG hot side ----- counter ----- HRSG cold side (steam)
         -> gasFlueWarm     (~4.0 bar, ~1051 K)   ^
                                                 |
-                                          steamFeed (5 bar, 400 K)
+                                          steamFeed (5 bar, 430 K)
                                                 |
                                                 v
                                         heatedSteam (5 bar, ~1131 K)
@@ -26,6 +26,9 @@
                                                 v
                                         steamExhaust (~2.6 bar, ~1011 K)
                                                 -> steamCooler -> condensate
+
+  (steamFeed is superheated: water boils at 425 K at 5 bar.  Until 2026-12-19
+   it was fed at 400 K, a liquid, and the HRSG heated liquid water to 800 K.)
 
   (T/P annotations above are this run's results; gas-only Rankine has no
    phase change, so the steam side heats to nearly the gas-exhaust T.)
