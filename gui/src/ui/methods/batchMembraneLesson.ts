@@ -473,7 +473,7 @@ V &\propto \frac{1}{c} \text{ at fixed inventory} &\Rightarrow\quad& t_\mathrm{D
       + "the lower is taken.",
     derivation: [
       { step: "The flux is measured against product concentration in the starting buffer and "
-          + "again in the diafiltration buffer.  The logarithmic axis makes the decay straight "
+          + "again in the diafiltration buffer.  The {@logarithmic-scale|logarithmic axis} makes the decay straight "
           + "enough to interpolate between measured points.",
         eq: String.raw`J_f = J_f(\log C) \qquad \text{two buffers, two curves}`},
       { step: "At concentrations spanning the range the process passes through, the product "

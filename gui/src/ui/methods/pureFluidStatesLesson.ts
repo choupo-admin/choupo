@@ -56,7 +56,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
     body: "At equilibrium the pressure of a pure substance is a function of its temperature and its specific volume, "
       + "\\(P = P(T,v)\\), a surface over the \\(T\\)-\\(v\\) plane.  The surface has three kinds of region: one phase "
       + "(solid, liquid or vapour), where the surface is smooth and the substance is compressible to a degree that "
-      + "differs by orders of magnitude between a vapour and a liquid; two phases, where the surface is a ruled "
+      + "differs by {@order-of-magnitude|orders of magnitude} between a vapour and a liquid; two phases, where the surface is a ruled "
       + "strip over which the pressure does not change with the volume at constant temperature; and the boundary "
       + "between them.  Three projections of the surface are in common use.  On the \\(P\\)-\\(T\\) plane the "
       + "regions of one phase are areas and the regions of two phases collapse to lines.  On the \\(P\\)-\\(v\\) plane "

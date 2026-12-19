@@ -41,9 +41,12 @@ import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { ORDERS_LIMITS, ORDERS_OPENING, ORDERS_STEPS, RATIO_TEXT } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool, ordersBlocks } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
+import { orderQuiz } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import {
   CASE_PATH, HEAD_FIGURES, cloudDistance, d, decadeGap, diffusionTime, groups, headNumber, kettle, k, ratioRows,
   ratiosAtHighPressure, rulerMarks, seenTwice, spans, fluidPoints, pressureUnderHead, PIPE_DZ_M,
+  arrheniusRows, areaFromGasFilm, filmRatio, filmRows, geometricMidpoint, latentFall, lines, overallRows, problemSolutions,
+  recallItems, relativeCost, scanCurves, troutonRows, troutonSpread, COST_RULE,
 } from "../src/ui/methods/ordersOfMagnitudeFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -145,7 +148,7 @@ describe("(d) no number typed in the lesson", () => {
   const texts = [ORDERS_OPENING, ...ORDERS_STEPS.map((s) => s.body), ...ORDERS_LIMITS.map((l) => l.body),
     ...Object.values(RATIO_TEXT).flatMap((t) => [t.reason, t.fails])];
   it("no run of two digits in any prose", () => { for (const t of texts) expect(t, t.slice(0, 40)).not.toMatch(/\d\d/); });
-  it("six steps, in order", () => { expect(ORDERS_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]); });
+  it("six steps, in order", () => { expect(ORDERS_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]); });
 });
 
 describe("(e) one quantity, one value", () => {
@@ -160,16 +163,16 @@ describe("(f) estimate first", () => {
 });
 
 describe("(g) the wiring", () => {
-  it("registered, planned, and the step ids are the blocks'", () => {
+  it("registered, live, and the step ids are the blocks'", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "orders-of-magnitude");
-    expect(t?.status).toBe("planned");
+    expect(t?.status).toBe("live");
     expect(ordersBlocks().map((b) => b.id)).toEqual(ORDERS_STEPS.map((s) => `step${s.n}`));
   });
   it("renders; the predicted values stay hidden until an estimate is typed", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(OrdersOfMagnitudeTool))));
     expect(html).toContain("data-predict=\"density-ratio\"");
     expect(html).not.toContain("data-predict-reveal");
-    for (const id of ["step2", "step3", "step4", "step5", "step6"]) expect(html).toContain(`data-card="${id}"`);
+    for (const id of ["step2", "step3", "step4", "step5", "step6", "step7", "step8", "step9", "step10", "step11", "step12", "problems"]) expect(html).toContain(`data-card="${id}"`);
   });
   it("both charts are on logarithmic axes and carry the engine's points (H-7)", () => {
     PLOTS.length = 0;
@@ -182,5 +185,87 @@ describe("(g) the wiring", () => {
     expect(c2.layout.yaxis?.type).toBe("log");
     const pts = fluidPoints();
     expect(c2.data.slice(-2).flatMap((t) => t.x)).toEqual([...pts.filter((p) => p.phase === "liquid"), ...pts.filter((p) => p.phase === "gas")].map((p) => p.rho));
+  });
+});
+
+describe("(h) slice K2: steps 7 to 12", () => {
+  it("Trouton: the quotient of two golden rows; the bonded liquids lie above the rule", () => {
+    for (const r of troutonRows()) {
+      expect(r.entropy).toBe(d("headNumbers03_boiling_and_vapour_pressure", `hv_${r.id}`, `Hvap_${r.id}`) / d("headNumbers03_boiling_and_vapour_pressure", `tb_${r.id}`, "T_bubble"));
+    }
+    expect(troutonSpread()).toBeGreaterThan(1.1);
+  });
+  it("the scans are recorded, inside the window of the run (no point announced as extrapolated), increasing and positive", () => {
+    for (const c of scanCurves()) {
+      expect(c.points.length).toBe(12);
+      for (let i = 1; i < c.points.length; i++) { expect(c.points[i]!.T).toBeGreaterThan(c.points[i - 1]!.T); expect(c.points[i]!.P).toBeGreaterThan(c.points[i - 1]!.P); }
+      expect(c.points[0]!.P).toBeGreaterThan(0);
+      expect(c.points[0]!.P).toBeLessThan(101325);
+    }
+  });
+  it("the rate ratio for ten kelvin falls with temperature (the rule is one point of a surface)", () => {
+    const a = arrheniusRows();
+    expect(a.room.ratio).toBe(a.room.k2 / a.room.k1);
+    expect(a.hot.ratio).toBeLessThan(a.room.ratio);
+    expect(a.room.ratio).toBeGreaterThan(1.5);
+  });
+  it("films: a gas film is far below the liquid films; U is the reciprocal of the resistances to the precision of the rows", () => {
+    expect(filmRatio()).toBeGreaterThan(5);
+    for (const f of filmRows()) expect(f.h).toBeGreaterThan(0);
+    for (const o of overallRows()) expect(Math.abs(1 / o.resistances / o.U - 1), o.id).toBeLessThan(2e-2);
+    expect(overallRows()[0]!.governing).toBe("the gas film");
+  });
+  it("one quantity, one value: a film or a duty the page shows twice is the same row", () => {
+    const films = Object.fromEntries(filmRows().map((f) => [f.id, f.h]));
+    expect(films["water-tube"]).toBe(k("hx", "h_inner", "heatExchanger02_geometry_U"));
+    expect(overallRows()[1]!.U).toBe(k("hx", "U", "heatExchanger02_geometry_U"));
+    expect(areaFromGasFilm().engine).toBe(k("hx", "area", "heatExchanger06_gas_cooler_in_tubes"));
+  });
+  it("the lines: both turbulent, densities far apart, friction factors close", () => {
+    const L = lines();
+    expect(L.densityRatio).toBeGreaterThan(50);
+    expect(Math.abs(L.water.f / L.gas.f - 1)).toBeLessThan(0.2);
+  });
+  it("the cost curve is the plant-cost function at the declared exponent", () => {
+    expect(relativeCost(1)).toBe(1);
+    expect(relativeCost(10)).toBeCloseTo(Math.pow(10, COST_RULE.exponent), 12);
+    expect(relativeCost(100)).toBeLessThan(100);
+  });
+  it("what a log axis hides", () => {
+    expect(geometricMidpoint(10, 100)).toBeCloseTo(Math.sqrt(1000), 12);
+    const lf = latentFall();
+    expect(lf.at20).toBeGreaterThan(lf.at40);
+    expect(lf.at40).toBeGreaterThan(lf.atBoil);
+  });
+  it("the recall hides the engine's value until a number is typed, and holds nine items", () => {
+    expect(recallItems()).toHaveLength(9);
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(OrdersOfMagnitudeTool))));
+    expect(html).not.toContain("data-recall-engine");
+    for (const it of recallItems()) expect(html).toContain(`data-recall="${it.id}"`);
+  });
+  it("the quiz keys are computed (six questions, one correct option each, 2 to 5 options)", () => {
+    const q = orderQuiz();
+    expect(q).toHaveLength(6);
+    for (const x of q) { expect(x.correct).toBeGreaterThanOrEqual(0); expect(x.correct).toBeLessThan(x.options.length); expect(new Set(x.options).size).toBe(x.options.length); }
+    expect(q[0]!.options[q[0]!.correct]).toBe(String(Number(geometricMidpoint(10, 100).toPrecision(2))));
+    expect(q[1]!.options[q[1]!.correct]).toBe("100");
+  });
+  it("problem solutions are rows and quotients of rows", () => {
+    const s = problemSolutions();
+    expect(s.p1.dPf).toBe(k("P1", "dP_friction"));
+    expect(s.p3.time).toBeCloseTo(diffusionTime(0.01, d("headNumbers01_water_nitrogen_20C", "dliq", "D_L_inf_ethanol_in_water")), 9);
+    expect(s.p4.steamKg).toBeGreaterThan(0);
+  });
+  it("charts C3, C4 and C5 are on logarithmic axes", () => {
+    PLOTS.length = 0;
+    renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(OrdersOfMagnitudeTool))));
+    expect(PLOTS.length).toBe(5);
+    expect(PLOTS[2]!.layout.yaxis?.type).toBe("log");
+    expect(PLOTS[3]!.layout.xaxis?.type).toBe("log");
+    expect(PLOTS[4]!.layout.xaxis?.type).toBe("log");
+    expect(PLOTS[4]!.layout.yaxis?.type).toBe("log");
+  });
+  it("the no-physics rule: the facts module imports only the table, the scans and the cost function", () => {
+    expect(FACTS_SRC).not.toMatch(/Math\.pow\(/);
   });
 });

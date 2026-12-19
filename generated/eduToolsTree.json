@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 150,
+      "chapterCount": 151,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -285,6 +285,12 @@
           "label": "Time scales",
           "why": "Reduced models from fast and slow variables, with error and window.",
           "href": "/app/?workspace=methods&tool=fast-and-slow"
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "label": "Orders of magnitude",
+          "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
+          "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         },
         {
           "tool": "reactor-balances",
@@ -1889,7 +1895,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "dimensionless-groups",
@@ -1908,6 +1914,12 @@
           "label": "Time scales",
           "why": "Reduced models from fast and slow variables, with error and window.",
           "href": "/app/?workspace=methods&tool=fast-and-slow"
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "label": "Orders of magnitude",
+          "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
+          "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         }
       ],
       "toWrite": [
@@ -1933,7 +1945,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "dimensionless-groups",
@@ -1952,6 +1964,12 @@
           "label": "Time scales",
           "why": "Reduced models from fast and slow variables, with error and window.",
           "href": "/app/?workspace=methods&tool=fast-and-slow"
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "label": "Orders of magnitude",
+          "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
+          "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         }
       ],
       "toWrite": [],
@@ -4774,6 +4792,12 @@
       "id": "process-formulation",
       "home": "balances",
       "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "orders-of-magnitude",
+      "home": "modelling",
+      "family": "modelling",
       "referencedFrom": []
     },
     {

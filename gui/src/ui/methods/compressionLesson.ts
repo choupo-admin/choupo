@@ -98,7 +98,7 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Compression path",
-    body: "The figure plots the gas temperature against the pressure (logarithmic axis) for one service, "
+    body: "The figure plots the gas temperature against the pressure ({@logarithmic-scale|logarithmic axis}) for one service, "
       + "computed twice by the engine in the same run.  The dashed line joins the suction state to the "
       + "discharge of the flowsheet unit: one adiabatic pass over the whole ratio at an isentropic "
       + "efficiency of 0.75; only its two end states are computed, and the line between them is drawn "

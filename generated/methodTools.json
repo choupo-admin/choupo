@@ -612,7 +612,8 @@
       "tools": [
         "dimensionless-groups",
         "correlation-simplicity",
-        "fast-and-slow"
+        "fast-and-slow",
+        "orders-of-magnitude"
       ],
       "groups": [
         {
@@ -622,7 +623,8 @@
           "tools": [
             "dimensionless-groups",
             "correlation-simplicity",
-            "fast-and-slow"
+            "fast-and-slow",
+            "orders-of-magnitude"
           ]
         }
       ]
@@ -1503,6 +1505,12 @@
           "label": "Time scales",
           "why": "Reduced models from fast and slow variables, with error and window.",
           "href": "/app/?workspace=methods&tool=fast-and-slow"
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "label": "Orders of magnitude",
+          "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
+          "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         }
       ]
     },
@@ -2211,7 +2219,7 @@
       ]
     }
   ],
-  "liveTools": 150,
+  "liveTools": 151,
   "registryTools": 153,
   "tools": [
     {
@@ -2617,6 +2625,21 @@
         "closure"
       ],
       "href": "/app/?workspace=methods&tool=process-formulation"
+    },
+    {
+      "id": "orders-of-magnitude",
+      "label": "Orders of magnitude",
+      "blurb": "The numbers an engineer carries, each with its reason and its limit.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, the kettle, the entropy of vaporisation and the vapour pressure of three liquids, the ratio of a rate for ten kelvin, film coefficients and the resistance that governs, two lines and the cost rule, what a logarithmic axis hides, and a recall of the numbers; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=orders-of-magnitude"
     },
     {
       "id": "gibbs-chemical-potential",

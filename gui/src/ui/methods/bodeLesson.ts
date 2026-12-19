@@ -37,7 +37,7 @@ export const BODE_OPENING = "The frequency response of a stable, linear, time-in
   + "the steady answer to a sinusoidal input: an output sinusoid of the same angular frequency "
   + "\\(\\omega\\), whose amplitude ratio \\(\\mathrm{AR}\\) and phase \\(\\varphi\\) depend on "
   + "\\(\\omega\\) alone.  The Bode diagram plots \\(20\\log_{10}\\mathrm{AR}\\) and \\(\\varphi\\) "
-  + "against \\(\\omega\\) on a logarithmic axis.  Blocks in series multiply their amplitude ratios "
+  + "against \\(\\omega\\) on a {@logarithmic-scale|logarithmic axis}.  Blocks in series multiply their amplitude ratios "
   + "and add their phases, so on these axes an open loop is the sum of its blocks.  Two "
   + "frequencies are read from it: the gain crossover \\(\\omega_c\\), where \\(\\mathrm{AR}=1\\), "
   + "and the phase crossover \\(\\omega_u\\), where \\(\\varphi=-180^\\circ\\); the phase margin and "

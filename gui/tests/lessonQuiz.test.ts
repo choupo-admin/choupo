@@ -60,6 +60,9 @@ License
   in a question needed an origin.  That is the pedagogy, and it is Vitor's.
 \*---------------------------------------------------------------------------*/
 
+import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
+import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
+import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { readFileSync, readdirSync } from "node:fs";
@@ -547,6 +550,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   bjerrum: {
     quiz: BJERRUM_QUIZ, quizName: "BJERRUM_QUIZ", lesson: BJERRUM_STEPS, lessonName: "BJERRUM_STEPS",
     file: "src/ui/methods/BjerrumTool.tsx", tool: BjerrumTool,
+  },
+  "orders-of-magnitude": {
+    quiz: ORDERS_QUIZ, quizName: "ORDERS_QUIZ", lesson: ORDERS_STEPS, lessonName: "ORDERS_STEPS",
+    file: "src/ui/methods/OrdersOfMagnitudeTool.tsx", tool: OrdersOfMagnitudeTool,
   },
   "tank-response": {
     quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",

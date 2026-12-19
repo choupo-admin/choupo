@@ -64,7 +64,7 @@ export const DEMAND_STEPS: readonly LessonStep[] = [
       + "as a factor. A slip of one scale multiplies every later number by 1000 and gives a plant a thousand times too large or too small, with an economics that "
       + "stays internally consistent. Two checks follow. A series whose adjacent years differ by a factor of ten or more has the pattern of a thousands value "
       + "among millions, and the computation waits until the series is corrected or the jump is confirmed as real. A design production that differs from the "
-      + "mean forecast by two orders of magnitude draws a warning.",
+      + "mean forecast by two {@order-of-magnitude|orders of magnitude} draws a warning.",
     formula: String.raw`x_{\mathrm{units}}=x\,f_{\mathrm{scale}}\qquad f_{\mathrm{scale}}\in\{1,\;10^{3},\;10^{6}\}\qquad x_{\mathrm{packs}}=\frac{x_{\mathrm{DDD}}}{D_{\mathrm{pack}}}`,
     where: [
       { sym: "x_{\\mathrm{units}}", means: "the quantity in plain units (packs or doses)", unit: "packs or doses per year" },

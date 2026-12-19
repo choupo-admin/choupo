@@ -22,6 +22,14 @@ PROPS = {
     "headNumbers01_water_nitrogen_20C": "props/transport",
     "headNumbers02_fluid_map_20C": "props/transport",
     "headNumbers03_boiling_and_vapour_pressure": "props/thermo",
+    "rate02_arrhenius_ten_kelvin": "props/kinetics",
+}
+# steady cases read for their kpi rows (K2: films, overall coefficients, two lines)
+STEADY = {
+    "heatExchanger02_geometry_U": "steady/heat",
+    "condenser01_film_nusselt": "steady/heat",
+    "heatExchanger06_gas_cooler_in_tubes": "steady/heat",
+    "pipe09_isothermal_gas_line": "steady/hydraulics",
 }
 PIPE = "steady/hydraulics/pipe01_water_line"
 OUT = ROOT / "gui/src/case/ordersOfMagnitudeTable.json"
@@ -48,6 +56,9 @@ def build():
     for name, folder in PROPS.items():
         d, _ = rows(T / folder / name)
         cases[name] = {"diag": d}
+    for name, folder in STEADY.items():
+        _, kk = rows(T / folder / name)
+        cases[name] = {"kpi": kk}
     _, k = rows(T / PIPE)
     dz = re.search(r"^\s+dz\s+([0-9.eE+-]+)\s*m\s*;", (T / PIPE / "system/flowsheetDict").read_text(), re.M)
     cases[PIPE.split("/")[-1]] = {"kpi": k, "dz_m": float(dz.group(1))}
@@ -55,8 +66,40 @@ def build():
     return json.dumps(data, indent=1, sort_keys=True) + "\n"
 
 
+SCAN_CASE = "props/thermo/headNumbers03_boiling_and_vapour_pressure"
+SCANS = ROOT / "gui/src/case/ordersOfMagnitudeScans.json"
+
+
+def record_scans():
+    """RECORDED native run (needs the primary choupoProps): the three vapour-pressure scans of the case, kept only
+    if the run announced NO extrapolation at any scan temperature (each scan held inside its record's window)."""
+    import csv, os, shutil, subprocess, tempfile
+    exe = os.environ.get("CHOUPO_PROPS", "/home/user/choupo/choupoProps")
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / "case"
+        shutil.copytree(T / SCAN_CASE, work)
+        out = subprocess.run([exe, str(work)], capture_output=True, text=True).stdout
+        outside = [float(x) for x in re.findall(r"evaluated at T = ([0-9.]+) K, OUTSIDE", out)]
+        scans = {}
+        for comp in ("water", "ethanol", "toluene"):
+            pts = []
+            with open(work / f"scan_{comp}.csv") as f:
+                for r in csv.DictReader(f):
+                    pts.append([float(r["T"]), float(r[f"Psat_{comp}"])])
+            bad = [t for t, _ in pts if any(abs(t - o) < 1e-3 for o in outside)]
+            if bad:
+                sys.exit(f"scan {comp}: points announced as extrapolated: {bad}")
+            scans[comp] = pts
+    data = {"_comment": "RECORDED run of " + SCAN_CASE + " by bin/curate/c665_head_numbers_table.py --scans (not golden-checked: the case's expected file holds the point counts only); no point is announced as extrapolated.", "scans": scans}
+    SCANS.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+
+
 if __name__ == "__main__":
+    if "--scans" in sys.argv:
+        record_scans()
+        sys.exit(0)
     new = build()
     if "--check" in sys.argv:
         sys.exit(0 if OUT.exists() and OUT.read_text() == new else 1)
     OUT.write_text(new)
+

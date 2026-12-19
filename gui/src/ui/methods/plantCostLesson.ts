@@ -77,6 +77,10 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Purchased cost as a function of size",
+    defines: [
+      { id: "six-tenths-rule", name: "Six-tenths rule",
+        terms: ["six-tenths rule"] },
+    ],
     body: "The purchased cost of an item of equipment rises with its size \\(S\\) (area, volume, power) less than proportionally, because the fabrication effort "
       + "and the fixed overheads of a larger item are shared over more capacity. The textbook form is the power law \\(C_2=C_1(S_2/S_1)^n\\), the six-tenths rule "
       + "when \\(n=0.6\\); the exponent differs with the kind of equipment and has to be taken from data for it. The engine does not use one exponent. It evaluates "

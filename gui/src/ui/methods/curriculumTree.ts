@@ -269,6 +269,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "dimensionless-groups", label: "Dimensionless groups", why: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined." },
             { tool: "correlation-simplicity", label: "Dimensional analysis", why: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple." },
             { tool: "fast-and-slow", label: "Time scales", why: "Reduced models from fast and slow variables, with error and window." },
+            { tool: "orders-of-magnitude", label: "Orders of magnitude", why: "The numbers an engineer carries, each with its reason and the case where it fails." },
           ],
           seeAlso: [
             { tool: "thiele", why: "Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor." },
