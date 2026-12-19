@@ -1628,7 +1628,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-market-what-was-recorded-at-the-decision-and-what-came-later": "regional-spreads-and-the-market",
     "the-plant-and-a-capital-cost-stated-with-different-perimeters": "capital-cost-and-its-perimeter",
     "the-simplified-appraisal-in-numbers": "net-present-value-of-the-simplified-appraisal",
-    "what-an-appraisal-of-a-project-like-this-should-contain": "contents-of-an-appraisal",
+    // 2026-12-19 (C778): the checklist became the conclusion, and the case is told in the first section.
+    "contents-of-an-appraisal": "conclusion-questions-to-ask-before-signing",
+    "what-an-appraisal-of-a-project-like-this-should-contain": "conclusion-questions-to-ask-before-signing",
     "what-happened": "chronology-of-the-project",
     "who-buys-the-output-the-plan-the-contract-and-its-limits": "offtake-and-merchant-share",
   },

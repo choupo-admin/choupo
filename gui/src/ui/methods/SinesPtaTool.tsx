@@ -21,7 +21,13 @@
   merchant share and its break-even, each statement with its source and its
   status, and the risks the documents record read as four separate facts.
 
-  ONE FIGURE, drawn at once: a simplified, pre-tax, unfinanced appraisal on
+  ONE THREAD (C778): the first section tells the case (what was decided, on
+  which numbers, what went wrong, what was on record) and defines the four
+  terms of the figure in words; the sections build them in the order of the
+  calculation, then read the record; the conclusion puts seven questions,
+  each linked to the section that answers it, and the engineer's statement.
+
+  ONE FIGURE, drawn in the first section: a simplified, pre-tax, unfinanced appraisal on
   inputs that are mostly assumptions, with its NPV against a constant spread
   and its break-even.  It is the chapter's own arithmetic (sinesPta.ts) and
   is marked as such.  The engine computes a discounted cash flow of its own
@@ -58,13 +64,13 @@ import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "../plotting/plotly.j
 import { TornadoPlot } from "../plotting/TornadoPlot.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import {
-  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+  LessonDocument, blockDomId, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import { ECON_DEFAULTS, ECON_WITNESS, econOverrides } from "./plantRunEngine.js";
 import {
-  SINES_CHECKLIST, SINES_INSTITUTIONAL_NOTE, SINES_LIMITS, SINES_MARKET_QUOTES,
-  SINES_OPENING, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS,
+  SINES_INSTITUTIONAL_NOTE, SINES_LIMITS, SINES_MARKET_QUOTES, SINES_OPENING,
+  SINES_QUESTIONS, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS,
   SINES_TITLE, type Quote, type Recorded, type RiskCard,
 } from "./sinesPtaLesson.js";
 import {
@@ -246,7 +252,7 @@ function NpvSpreadChart({ a }: { a: Appraisal }): JSX.Element {
   }
   if (Number.isFinite(sStar) && sStar >= 0 && sStar <= 300) {
     traces.push({
-      type: "scatter", mode: "markers", name: `break-even s* = ${fx(sStar, 0)} US$/t`,
+      type: "scatter", mode: "markers", name: `break-even s* = ${fx(sStar, 1)} US$/t`,
       x: [sStar], y: [0],
       marker: { color: hueA, size: 11, symbol: "diamond",
         line: { color: PLOT_COLORS.background, width: 2 } },
@@ -364,16 +370,16 @@ export function SinesPtaTool(): JSX.Element {
         <Text size="sm" fw={600} data-testid="scenario-notice">{SCENARIO_NOTICE}</Text>
         <Group gap="xs" mt={6} wrap="wrap">
           <Badge size="lg" variant="light" color={r.npv >= 0 ? "teal" : "red"}>
-            NPV = {fx(r.npv, 0)} M EUR
+            NPV = {fx(r.npv, 1)} M EUR
           </Badge>
           <Badge size="lg" variant="light" color="blue">
-            break-even spread s* = {fx(sStar, 0)} US$/t
+            break-even spread s* = {fx(sStar, 1)} US$/t
           </Badge>
           <Badge size="lg" variant="light" color="gray">
-            merchant share (year 2) = {fx(100 * r.merchantShare, 1)} %
+            merchant share (year 2) = {fx(r.merchantShare, 3)}
           </Badge>
           <Badge size="lg" variant="light" color="gray">
-            PV of capital = {fx(r.pvCapex, 0)} M EUR
+            PV of capital = {fx(r.pvCapex, 1)} M EUR
           </Badge>
         </Group>
         <Group gap={6} mt={6} wrap="wrap">
@@ -859,14 +865,44 @@ export function SinesPtaTool(): JSX.Element {
     </Box>
   );
 
-  const checklist = (
-    //  A plain list: Mantine's List wraps its labels 20 px past the item's own
-    //  box (measured at 390 px), which a phone clips.
-    <Box component="ul" style={{ margin: 0, paddingLeft: 20 }}>
-      {SINES_CHECKLIST.map((c) => (
-        <Text component="li" size="sm" key={c} mb={4}>{c}</Text>
+  const titleOf = (n: number) => SINES_STEPS.find((s) => s.n === n)!.title;
+  //  The titles of the sections, by block id: the blocks below and the links of
+  //  the conclusion read the same record.
+  const blockTitle: Record<string, string> = {
+    case: titleOf(13), spread: titleOf(1), capital: titleOf(2), offtake: titleOf(3),
+    npv: titleOf(4), "break-even": titleOf(5), sensitivity: titleOf(6),
+    market: titleOf(7), risks: titleOf(8), chronology: titleOf(9),
+    "loss-figures": titleOf(10), conclusion: titleOf(11), documents: titleOf(12),
+  };
+
+  //  The conclusion: each question as an action, what the documents of the case
+  //  record about it, and a link to the section whose method answers it.
+  const sectionLink = (id: string): JSX.Element => (
+    <Anchor key={id} href={`#${blockDomId(id)}`} size="xs" data-question-section={id}
+      style={{ display: "inline-block" }}
+      onClick={(e) => {
+        e.preventDefault();
+        try { document.getElementById(blockDomId(id))?.scrollIntoView({ behavior: "smooth" }); }
+        catch { /* no DOM: the link still works as a fragment */ }
+      }}>{blockTitle[id]}</Anchor>
+  );
+  const questions = (
+    <Stack gap={8} data-testid="sines-questions">
+      {SINES_QUESTIONS.map((q, i) => (
+        <Paper withBorder p="xs" radius="sm" key={q.id} data-question={q.id}>
+          <Text size="sm" fw={700}>{i + 1}. {q.question}</Text>
+          <Text size="sm" mt={4}>{q.action}</Text>
+          <Text size="xs" fw={700} tt="uppercase" c="dimmed" mt={6}>In the documents of this case</Text>
+          <Text size="xs">{q.inThisCase}</Text>
+          <Text size="xs" mt={6}>
+            <Text span fw={700} tt="uppercase" c="dimmed" size="xs">Answered in</Text>{" "}
+            {q.sections.map((id, k) => (
+              <span key={id}>{k > 0 && " · "}{sectionLink(id)}</span>
+            ))}
+          </Text>
+        </Paper>
       ))}
-    </Box>
+    </Stack>
   );
 
   const sources = (
@@ -923,27 +959,27 @@ export function SinesPtaTool(): JSX.Element {
 
   // ---- the chapter: one section per quantity or method, titled by it --------------------
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
-  const titleOf = (n: number) => SINES_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, pieces: readonly Piece[]): LessonBlock =>
+    ({ id, title: blockTitle[id]!, pieces });
   const blocks: LessonBlock[] = [
-    //  The figure and its controls stand before the first section's text.
-    { id: "spread", title: titleOf(1),
-      pieces: [bench(figure), bench(<StatusLegend />), { kind: "step", n: 1 }, bench(ex1)] },
-    { id: "capital", title: titleOf(2),
-      pieces: [{ kind: "step", n: 2 }, bench(capexTable), bench(ex2)] },
-    { id: "offtake", title: titleOf(3),
-      pieces: [{ kind: "step", n: 3 }, bench(offtakeTable), bench(ex3)] },
-    { id: "npv", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(ex4)] },
-    { id: "break-even", title: titleOf(5),
-      pieces: [{ kind: "step", n: 5 }, bench(ex5), bench(ex6)] },
-    { id: "sensitivity", title: titleOf(6),
-      pieces: [{ kind: "step", n: 6 }, bench(tornado), bench(ex7)] },
-    { id: "market", title: titleOf(7),
-      pieces: [{ kind: "step", n: 7 }, bench(spreadsTable), bench(ex8)] },
-    { id: "risks", title: titleOf(8), pieces: [{ kind: "step", n: 8 }, bench(risks)] },
-    { id: "chronology", title: titleOf(9), pieces: [{ kind: "step", n: 9 }, bench(timeline)] },
-    { id: "loss-figures", title: titleOf(10), pieces: [{ kind: "step", n: 10 }, bench(lossTable)] },
-    { id: "contents", title: titleOf(11), pieces: [{ kind: "step", n: 11 }, bench(checklist)] },
-    { id: "documents", title: titleOf(12), pieces: [{ kind: "step", n: 12 }, bench(sources)] },
+    //  The case, then the figure it leads to: the four terms of the figure are
+    //  defined in words by the step above it.
+    section("case", [{ kind: "step", n: 13 }, bench(figure), bench(<StatusLegend />)]),
+    //  The calculation, in its own order.
+    section("spread", [{ kind: "step", n: 1 }, bench(ex1)]),
+    section("capital", [{ kind: "step", n: 2 }, bench(capexTable), bench(ex2)]),
+    section("offtake", [{ kind: "step", n: 3 }, bench(offtakeTable), bench(ex3)]),
+    section("npv", [{ kind: "step", n: 4 }, bench(ex4)]),
+    section("break-even", [{ kind: "step", n: 5 }, bench(ex5), bench(ex6)]),
+    section("sensitivity", [{ kind: "step", n: 6 }, bench(tornado), bench(ex7)]),
+    section("market", [{ kind: "step", n: 7 }, bench(spreadsTable), bench(ex8)]),
+    //  The record: what was written, what happened, what it cost.
+    section("risks", [{ kind: "step", n: 8 }, bench(risks)]),
+    section("chronology", [{ kind: "step", n: 9 }, bench(timeline), { kind: "step", n: 14 }]),
+    section("loss-figures", [{ kind: "step", n: 10 }, bench(lossTable)]),
+    //  The conclusion, then the sources.
+    section("conclusion", [{ kind: "step", n: 11 }, bench(questions), { kind: "step", n: 15 }]),
+    section("documents", [{ kind: "step", n: 12 }, bench(sources)]),
   ];
 
   const doc: LessonDoc = {
@@ -954,8 +990,8 @@ export function SinesPtaTool(): JSX.Element {
       <Box data-opening-number="">
         <Group gap={8} wrap="wrap" align="center">
           <Text size="sm">
-            The simplified appraisal on the inputs as set: NPV {fx(r.npv, 0)} M EUR,
-            break-even spread {fx(sStar, 0)} US$/t.
+            The simplified appraisal on the inputs as set: NPV {fx(r.npv, 1)} M EUR,
+            break-even spread {fx(sStar, 1)} US$/t.
           </Text>
           <OriginMark of={["page", "assumption"]}
             note="the chapter's calculation on assumed inputs; an illustrative teaching scenario" />
