@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  valve03_propane_letdown_evaporator  --  the cold side of a propane chiller
+
+     highPressureLiquid --> [letdown] --> wetPropane --> [evaporator] --> suctionVapour
+        300 K, 13.8 bar       3.45 bar     two-phase       saturated vapour, 3.45 bar
+
+  Both units end on propane's saturation line at ONE pressure, so they must
+  publish ONE temperature.  The package is Peng-Robinson on both phases with
+  no pure-fluid kernel: the saturation temperature is where the equation of
+  state gives the liquid and the vapour equal fugacity,
+      ln phi_L(T, P) = ln phi_V(T, P),
+  and not where the component record's vapour-pressure curve passes P.  The
+  two differ by almost 1 K here.  One home: src/thermo/PureSaturation.H.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        letdown;
+        type        valve;
+        in          highPressureLiquid;
+        outputs     ( wetPropane );
+        operation   { P 3.45 bar; }
+    }
+    {
+        name        evaporator;
+        type        phaseChanger;
+        in          wetPropane;
+        outputs     ( suctionVapour );
+        operation   { outletState saturatedVapour; }
+    }
+);

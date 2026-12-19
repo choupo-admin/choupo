@@ -71,6 +71,7 @@ Description
 #include "streams/ProcessStream.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/equationOfState/EquationOfState.H"
+#include "thermo/PureSaturation.H"
 #include "thermo/pureFluid/PureFluidModel.H"
 #include "unitOperations/flash/IsothermalFlash.H"
 #include "unitOperations/flash/PureSaturationPlateau.H"
@@ -512,7 +513,7 @@ struct SaturationProximity
     std::size_t component = 0;   //  index of the one present component
     scalar      lnK       = 0.0; //  ln K at the stream's own (T, P)
     scalar      dlnKdT    = 0.0; //  slope of ln K along T at fixed P [1/K]
-    scalar      Tsat      = 0.0; //  where ln K = 0 at this P (Newton from T)
+    scalar      Tsat      = 0.0; //  the package's Tsat(P) (PureSaturation.H)
     scalar      band      = 0.0; //  the |ln K| band: the flash's tolerance
 };
 
@@ -554,12 +555,10 @@ pureSaturationProximity(scalar               T,
         const scalar h = 1.0e-3;
         sp.lnK    = lnKat(T);
         //  FAR from the curve the decision is already taken: return before
-        //  any evaluation away from the stream's own T.  The slope and the
-        //  Newton toward Tsat below only serve the refusal's message, and a
-        //  Newton started 20 K below Tsat asks the package for K at Tsat --
-        //  for water at 2 bar an extrapolated Antoine that then sat in the
-        //  caveat block of a run whose answer never used it (heatExchanger01,
-        //  found by the C36 full regression).
+        //  any evaluation away from the stream's own T.  The slope and Tsat
+        //  below only serve the refusal's message, and a search of the curve
+        //  can leave an extrapolation caveat in a run whose answer never used
+        //  it (heatExchanger01, found by the C36 full regression).
         if (std::isfinite(sp.lnK) && std::fabs(sp.lnK) > sp.band)
         {
             sp.Tsat = NaN;
@@ -569,13 +568,7 @@ pureSaturationProximity(scalar               T,
         if (!std::isfinite(sp.lnK) || !std::isfinite(sp.dlnKdT)
             || std::fabs(sp.dlnKdT) < 1.0e-12)
             return std::nullopt;
-        sp.Tsat = T;
-        for (int it = 0; it < 3; ++it)
-        {
-            const scalar l = lnKat(sp.Tsat);
-            if (!std::isfinite(l)) break;
-            sp.Tsat -= l / sp.dlnKdT;
-        }
+        sp.Tsat = pureSaturationTemperature(thermo, idx, P).value.value_or(T);
     }
     catch (const std::exception&)
     {
@@ -585,36 +578,21 @@ pureSaturationProximity(scalar               T,
     return sp;
 }
 
-//  Tsat(P) of the one present component by bisection on ln K (the message of
-//  a refusal only; NaN when the package gives no bracket).
-inline scalar saturationTemperature(scalar T, scalar P, const sVector& z,
+//  Tsat(P) of the one present component for a message, from the package's one
+//  saturation relation; NaN when the package gives none.
+inline scalar saturationTemperature(scalar P, const sVector& z,
                                     const ThermoPackage& thermo)
 {
-    const scalar NaN = std::numeric_limits<scalar>::quiet_NaN();
     std::size_t idx = 0;
     for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
         if (z[i] > 0.0) idx = i;
-    auto lnK = [&](scalar Tq) -> scalar
+    try
     {
-        try
-        {
-            const sVector K = thermo.Kvec(Tq, P, z, z);
-            if (idx < K.size() && K[idx] > 0.0 && std::isfinite(K[idx]))
-                return std::log(K[idx]);
-        }
-        catch (const std::exception&) { rethrowHardRefusal(); }
-        return NaN;
-    };
-    scalar lo = 0.5 * T, hi = 2.0 * T;
-    scalar fl = lnK(lo), fh = lnK(hi);
-    if (!std::isfinite(fl) || !std::isfinite(fh) || fl * fh > 0.0) return NaN;
-    for (int it = 0; it < 80; ++it)
-    {
-        const scalar mid = 0.5 * (lo + hi), fm = lnK(mid);
-        if (!std::isfinite(fm)) return NaN;
-        if (fl * fm <= 0.0) { hi = mid; } else { lo = mid; fl = fm; }
+        return pureSaturationTemperature(thermo, idx, P)
+            .value.value_or(std::numeric_limits<scalar>::quiet_NaN());
     }
-    return 0.5 * (lo + hi);
+    catch (const std::exception&) { rethrowHardRefusal(); }
+    return std::numeric_limits<scalar>::quiet_NaN();
 }
 
 //  `%.<n>g` as a string (the refusal text of a wet pure stream).
@@ -673,7 +651,7 @@ inline std::optional<scalar> pinnedPureQuality(const DictPtr&       streamDict,
     {
         //  Tsat is not computed far from the curve (see the early return in
         //  `pureSaturationProximity`), so the message finds it here.
-        const scalar Tsat = saturationTemperature(T, P, z, thermo);
+        const scalar Tsat = saturationTemperature(P, z, thermo);
         std::size_t idx = 0;
         for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
             if (z[i] > 0.0) idx = i;
@@ -892,7 +870,7 @@ declaredPhaseVerdict(const std::string&   name,
         const bool vapourAtTP = sp->lnK > 0.0;
         if (vapourAtTP == !declaredLiquid) return out;           // match
         eqVf = vapourAtTP ? 1.0 : 0.0;
-        const scalar Tsat = saturationTemperature(s.T, s.P, s.z, thermo);
+        const scalar Tsat = saturationTemperature(s.P, s.z, thermo);
         if (std::isfinite(Tsat))
         {
             char tb[160];

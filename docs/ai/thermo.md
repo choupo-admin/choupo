@@ -1642,6 +1642,20 @@ between them.  Theory: `sec:saturation-continuation`, `sec:saturation-on-envelop
 `sec:saturationStabilityCertificate`, `sec:mixture-envelope-traced`.  Witnesses:
 `bubbleT03_ch4_ethane_near_critical`, `envelope05_natural_gas_phiphi`.
 
+## One saturation temperature of a pure fluid (2026-12-19)
+
+`Tsat(P)` and `Psat(T)` of a pure component come from one relation,
+`src/thermo/PureSaturation.H`, and every unit that publishes one reads it
+(valve, `phaseChanger`, `flashSpec` PVF/TVF, heater's dome guard, pump NPSH,
+liquefied-gas store, `purePhaseDiagram`).  It follows the package:
+a `pureFluids` method's own line; on `formulation phiPhi` the temperature where
+ln phi_L = ln phi_V (two distinct roots); on any other package Psat(T) = P on the
+record's curve.  The key `Psat_<component>` is always the record's curve: on
+`phiPhi` the package's own saturation pressure of a pure liquid is `P_bubble`.
+Example: `valve03_propane_letdown_evaporator` (263.170 K at 3.45 bar on
+Peng-Robinson; the curve gives 262.232 K).  Above the critical pressure, or where
+the equation of state has one density root, the unit refuses and says which.
+
 ## The freeze path: ice withdrawn from the speciation (low-T L3, 2026-12-16)
 
 Operation `freezePath` (props, `src/propertyOps/FreezePath.cpp`) cools an

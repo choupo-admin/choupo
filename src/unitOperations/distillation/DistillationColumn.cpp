@@ -1562,7 +1562,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  (column19 under SRK: stage temperatures of 140 K at iteration 4,
         //  stopped NOT converged).  With a non-ideal vapour both ends move to
         //  the coldest and hottest PURE SATURATION TEMPERATURE at P of the
-        //  package's own curves (`pureSaturationTemperature`, capped at each
+        //  package's own curves (`saturationCurveSeed`, capped at each
         //  Tc).  Measured on column19: a Trouton estimate overshot methanol's
         //  by 18 K and a ramp end above the C4s' Tc failed the (R, D) form,
         //  so the curve itself is read.  An ideal vapour keeps the ramp it
@@ -1573,7 +1573,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             for (std::size_t i = 0; i < n; ++i)
             {
                 if (!(zAvg[i] > 0.0)) continue;
-                const scalar ts = pureSaturationTemperature(thermo, i, Pstage[0]);   // a seed: the top's P
+                const scalar ts = saturationCurveSeed(thermo, i, Pstage[0]);   // a seed: the top's P
                 if (ts > 0.0) { tsMin = std::min(tsMin, ts); tsMax = std::max(tsMax, ts); }
             }
             if (tsMax > tsMin)

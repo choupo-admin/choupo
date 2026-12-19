@@ -18031,6 +18031,103 @@ P_{\mathrm{bubble}}$ round trip at one composition.  In the Explorer: two
 VLE-able compounds, lens \emph{Binary boiling envelope at fixed T (P-x-y)}.
 \end{tutoriallink}
 
+\subsection{The saturation line of a pure component}\label{sec:pure-saturation}
+
+A pure fluid has \emph{one} saturation line on one property package: the states
+$(T,P)$ where its liquid and its vapour have the same fugacity, which is where
+the package's own $K$-value is one,
+\begin{equation}
+   f^{L}(T,P) = f^{V}(T,P)
+   \quad\Longleftrightarrow\quad
+   \ln K(T,P) = 0 .
+   \label{eq:pure-saturation}
+\end{equation}
+Read at given $P$ it is $T^{\mathrm{sat}}(P)$; read at given $T$ it is
+$P^{\mathrm{sat}}(T)$.  Every unit that publishes either number for a pure
+fluid (the valve and the other isenthalpic or isentropic outlets on the
+plateau, the phase changer, the heater's dome guard, a $(P,V/F)$ or $(T,V/F)$
+specification, the pump's NPSH, the liquefied-gas store) reads this one
+relation, \file{src/thermo/PureSaturation.H}.  What the package declares
+decides which equation draws the line:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{a declared pure-fluid method} (\code{pureFluids}): the method's
+        own line inside its window --- IF97 region~4, or the Maxwell solution of
+        a Helmholtz equation.  Below the triple point the record's correlation
+        continues it, joined at the edge and announced;
+  \item \textbf{an equation of state on both phases} (\code{formulation
+        phiPhi}), with the two fugacity coefficients on their own volume roots,
+        \begin{equation}
+           \ln\varphi^{L}(T,P) = \ln\varphi^{V}(T,P);
+           \label{eq:pure-saturation-eos}
+        \end{equation}
+  \item \textbf{every other package}: the vapour-pressure curve,
+        $\Psat(T)=P$.  With
+        $K=\Psat\,\varphi^{\mathrm{sat}}\,\mathcal{P}/(\varphi\,P)$ and
+        $\mathcal{P}$ the Poynting factor, $K=1$ at $P=\Psat$ by construction,
+        so the curve \emph{is} \eqref{eq:pure-saturation}.
+\end{itemize}
+
+\paragraph{Why the curve is not the line of an equation of state.}  A cubic
+built on $T_c$, $P_c$ and $\omega$ has a vapour pressure of its own, close to
+the measured one and not equal to it.  For propane at $3.45$~bar Peng--Robinson
+\cite{PengRobinson1976} saturates at $263.170$~K and the record's correlation
+at $262.232$~K.  A phase changer that took the second number wrote a
+``saturated vapour'' $0.94$~K below the line of its own package, where every
+flash downstream calls it a liquid.  The consistent number is the package's;
+that it differs from the measured boiling point is the model error of the
+cubic, and an \code{alphaFunction} fitted to the curve reduces it.
+
+\paragraph{The solve.}  Equation \eqref{eq:pure-saturation-eos} is solved by
+Newton with its exact slopes.  From
+$(\partial\ln\varphi/\partial T)_P=-H^{R}/(RT^{2})$ and
+$(\partial\ln\varphi/\partial\ln P)_T=Z-1$,
+\begin{equation}
+   \left(\frac{\partial\ln K}{\partial T}\right)_{\!P}
+      = \frac{H^{R,V}-H^{R,L}}{R\,T^{2}} > 0,
+   \qquad
+   \left(\frac{\partial\ln K}{\partial\ln P}\right)_{\!T}
+      = Z^{L}-Z^{V} < 0 ,
+   \label{eq:pure-saturation-slopes}
+\end{equation}
+whose ratio is Clapeyron's equation: the latent heat the enthalpy balance
+prices and the slope of the saturation line come from the same surface.  The
+start is Wilson's estimate at $K=1$,
+$\ln(P/P_c)=5.373\,(1+\omega)(1-T_c/T)$, which is exact at the critical point.
+The iteration
+stops inside the flash's own tolerance, $|\ln K|\le10^{-8}$, at the
+arithmetic's floor (about $10^{-13}$ on a cubic).  PC-SAFT takes $\ln\varphi$
+as a numerical derivative, with a noise up to $5\times10^{-6}$ in $\ln K$ for
+propane at $0.1$~bar: its best iterate is accepted at $10^{-5}$, about
+$2\times10^{-4}$~K, and a line it does not resolve is refused by name.
+
+\paragraph{A single root is not saturation.}  Where the equation of state has
+one volume root the two coefficients are the same number, $\ln K=0$
+identically, and \eqref{eq:pure-saturation} says nothing.  Only a state with two
+distinct, real roots is accepted; a Newton step that leaves that region is
+halved back.
+
+\paragraph{Validity, and when there is no value.}  The line ends at the critical
+point of the record: at $P\ge P_c$ or $T\ge T_c$ there is no saturation.  The
+search starts at $\min(150\,\mathrm{K},0.4\,T_c)$ on a vapour-pressure curve
+and at $0.25\,T_c$ on an equation of state, and not below it.  A
+nonvolatile or gas-only species has no line.  Each case returns its reason, and
+the unit that refuses prints it.  A Henry solute is not a pure liquid to its
+package ($K=H/P$), so a flash specification on one is refused.
+
+\paragraph{What is not this relation.}  The property \code{Psat\_<component>}
+is the vapour-pressure \emph{curve}, a term of the $\gamma$--$\varphi$
+$K$-value, on every package; on an equation of state compare it with
+\code{P\_bubble} of the pure liquid, which is this line.  The start of a column
+or of a bubble-point search also reads the curve, because a start is needed
+above the critical pressure too; it is never published.
+
+\begin{tutoriallink}
+\file{tutorials/steady/flash/valve03\_propane\_letdown\_evaporator} --- propane
+on Peng--Robinson through a valve and an evaporator at one pressure: both end
+at $263.170$~K.  The gate \code{check\_flash\_specification} holds the valve,
+the phase changer and the \code{flashSpec} pair to one number.
+\end{tutoriallink}
+
 \section*{Part IV --- Numerical methods}
 
 
@@ -26746,27 +26843,23 @@ distance from saturation; you must give \code{subcool}/\code{superheat} instead.
 \subsection{The saturation temperature}
 
 Every spec mode needs the position of the dome at $P_{\mathrm{out}}$, i.e.\ the
-saturation temperature $T^{\mathrm{sat}}(P)$.  Choupo locates it from the
-\emph{dominant} component (the one with the largest mole fraction) by two routes:
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Pure-fluid route.}  If the dominant species carries an IF97-class
-        pure-fluid kernel \emph{and} the feed is effectively pure, the kernel's
-        closed-form $T^{\mathrm{sat}}(P)$ is used directly.
-  \item \textbf{Generic route.}  Otherwise the dominant component's vapour-pressure
-        curve is inverted by bisection,
-        \begin{equation}
-          \Psat_{\mathrm{dom}}\!\big(T^{\mathrm{sat}}\big) = P_{\mathrm{out}},
-          \label{eq:pc-tsat}
-        \end{equation}
-        over $T\in[150,1200]\,$K (the Antoine root, Sec.~\ref{ch:vap}).
-        The \emph{dominant} component is the one of largest mole fraction; components
-        within $10^{-9}$ (relative) of it are tied and the tie goes to the lowest
-        species \emph{name}, never to the position in the \code{components} list
-        (an equimolar benzene/toluene feed used to take whichever was listed first,
-        $T^{\mathrm{sat}}=352.8$ or $383.3$\,K, and the published latent/sensible
-        split moved with it while the total duty did not).
-\end{itemize}
+saturation temperature $T^{\mathrm{sat}}(P)$.  It is that of the
+\emph{dominant} component (the one with the largest mole fraction), from the
+package's one saturation relation (Sec.~\ref{sec:pure-saturation}),
+\begin{equation}
+  K_{\mathrm{dom}}\!\big(T^{\mathrm{sat}},\,P_{\mathrm{out}}\big) = 1 :
+  \label{eq:pc-tsat}
+\end{equation}
+the line of a declared pure-fluid method, the equal-fugacity line of an
+equation of state, or $\Psat_{\mathrm{dom}}(T^{\mathrm{sat}})=P_{\mathrm{out}}$
+on a $\gamma$--$\varphi$ package.  A valve that flashes the same fluid to the
+same pressure reads the same relation and lands on the same temperature.
+The \emph{dominant} component is the one of largest mole fraction; components
+within $10^{-9}$ (relative) of it are tied and the tie goes to the lowest
+species \emph{name}, never to the position in the \code{components} list
+(an equimolar benzene/toluene feed used to take whichever was listed first,
+$T^{\mathrm{sat}}=352.8$ or $383.3$\,K, and the published latent/sensible
+split moved with it while the total duty did not).
 
 For a \emph{pure} (or dominant-component) dome the saturation plateau is a single
 $T = T^{\mathrm{sat}}$ and the vapour fraction $\mathrm{vf}$ is the free

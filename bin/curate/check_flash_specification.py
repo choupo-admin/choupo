@@ -56,9 +56,22 @@ The gate holds, from runs it performs itself:
       criterion that decided (the degenerate one-equation case, raw).
   (f) SOURCE: SpecifiedFlash.cpp reaches the flash only through
       `flashDiscardingSupercriticalSplit` (never `solveCore` directly), and
-      carries no Rachford-Rice, no stability test and exactly ONE `Kvec(`
-      (the pure saturation curve, ln K = 0) -- the one-flash-home rule no
-      output arm can see from a number that happens to agree.
+      carries no Rachford-Rice, no stability test and no `Kvec(` -- the
+      one-flash-home rule no output arm can see from a number that happens to
+      agree.
+  (h) ONE SATURATION TEMPERATURE (2026-12-19).  On an equation-of-state
+      package with no pure-fluid method, a pure fluid's Tsat(P) is ONE number
+      wherever it is shown: valve03 (propane, Peng-Robinson, 3.45 bar) is run
+      and the valve's T_out, the phaseChanger's Tsat and T_out, the two
+      streams and the `flashSpec` (P, V/F = 0) answer agree to 1e-9; (T, V/F)
+      there returns the pressure; the isothermal flash is liquid 1e-6 below
+      and vapour 1e-6 above; and above the critical pressure (P, V/F) is
+      refused.  THE DEFECT IT WOULD HAVE CAUGHT: until 2026-12-19 the valve
+      gave 263.170 K and the phaseChanger 262.232 K, whose "saturated vapour"
+      the package's own flash called a liquid.  Its source half: no unit
+      inverts a component's vapour-pressure curve (`Psat_Pa(`), and the curve
+      seed (`saturationCurveSeed`) is read only by the files named in
+      SEED_READERS.
   (g) THE ENTROPY IS THE ENTHALPY'S PARTNER -- the arm that exists because
       (a) CANNOT see a wrong entropy (the search and its reference share one
       surface, so a consistent error inverts perfectly; S1 below proves it):
@@ -76,6 +89,11 @@ between them, the gate re-run green after the last):
   S3  the plateau's lever rule inverted ((S_V - S)/(S_V - S_L), the LIQUID
       fraction)  -> caught by (c): the verdict itself refuses (the published
       state's S misses its target by the whole swing), so the witness exits 1.
+
+  S4  (2026-12-19) `saturationLaw` answers `vapourPressure` for a phiPhi
+      package (the record's curve again, the old phaseChanger)  -> @S4@
+  S5  (2026-12-19) the phaseChanger alone adds back the curve: `saturationT`
+      bisects `comp(dom).vp().Psat_Pa`  -> @S5@
 
 NOT CHECKED, said plainly: any MEASURED entropy (the arms are round trips and
 identities on the engine's own surface plus a hand-read steam table); the
@@ -105,6 +123,19 @@ BIN = ROOT / "choupoProps"
 WITNESS = ROOT / "tutorials/props/thermo/flashSpec01_wet_steam_expansion"
 FLASH = ROOT / "tutorials/steady/flash"
 SRC = ROOT / "src/unitOperations/flash/SpecifiedFlash.cpp"
+SOLVE = ROOT / "choupoSolve"
+PROPANE = FLASH / "valve03_propane_letdown_evaporator"
+#  The only readers of the curve seed: searches that need a start for a species
+#  above its critical pressure too.  None publishes it.
+SEED_READERS = {
+    "src/thermo/SaturationCurves.H", "src/thermo/SaturationCurves.cpp",
+    "src/thermo/PureSaturation.H",
+    "src/postProcessing/sizing/ShellTubeHX.cpp",
+    "src/unitOperations/distillation/ColumnLadder.cpp",
+    "src/unitOperations/distillation/DistillationColumn.cpp",
+    "src/unitOperations/distillation/MinimumReflux.cpp",
+    "src/unitOperations/saturation/BubblePoint.cpp",
+}
 
 fails = []
 
@@ -114,8 +145,8 @@ def fail(msg):
     print("FAIL  " + msg)
 
 
-def run(case_dir):
-    p = subprocess.run([str(BIN), "."], cwd=case_dir, capture_output=True,
+def run(case_dir, binary=BIN):
+    p = subprocess.run([str(binary), "."], cwd=case_dir, capture_output=True,
                        text=True, timeout=900,
                        env={"CHOUPO_HOME": str(ROOT), "PATH": "/usr/bin:/bin"})
     return p.returncode, p.stdout, p.stderr
@@ -490,9 +521,77 @@ def arm_f():
         if banned in src:
             fail(f"(f) SpecifiedFlash.cpp carries `{banned}` -- an equilibrium"
                  " of its own beside the one flash home")
-    if src.count("Kvec(") != 1:
+    if src.count("Kvec(") != 0:
         fail(f"(f) SpecifiedFlash.cpp carries {src.count('Kvec(')} `Kvec(` calls;"
-             " the one allowed is the pure saturation curve (ln K = 0)")
+             " a pure saturation point is thermo/PureSaturation.H's")
+
+
+def arm_h(tmp):
+    """One saturation temperature per pressure, on an equation of state."""
+    case = Path(tmp) / "h_case"
+    shutil.copytree(PROPANE, case)
+    rc, out, err = run(case, SOLVE)
+    js = result_json(out) or {}
+    kpi = js.get("kpis", {})
+    st = js.get("streams", {})
+    P = kpi.get("letdown", {}).get("P_out", math.nan)
+    shown = {
+        "valve T_out": kpi.get("letdown", {}).get("T_out"),
+        "phaseChanger Tsat": kpi.get("evaporator", {}).get("Tsat"),
+        "phaseChanger T_out": kpi.get("evaporator", {}).get("T_out"),
+        "stream wetPropane T": st.get("wetPropane", {}).get("T"),
+        "stream suctionVapour T": st.get("suctionVapour", {}).get("T"),
+    }
+    if rc != 0 or None in shown.values():
+        fail(f"(h) {PROPANE.name} did not publish its temperatures"
+             f" (exit {rc}; {shown})")
+        return math.nan, math.nan
+    cst = PROPANE / "constant"
+    T0 = shown["valve T_out"]
+    d = props_case(tmp, "h_props", cst, [
+        op("pvf", "propane 1;", f"pair PVF; P {g(P)}; vaporFraction 0;"),
+        op("tvf", "propane 1;", f"pair TVF; T {g(T0)}; vaporFraction 1;"),
+        op("lo", "propane 1;", f"pair PH; P {g(P)}; targetFrom {{ T {g(T0 * (1 - 1e-6))}; P {g(P)}; }}"),
+        op("hi", "propane 1;", f"pair PH; P {g(P)}; targetFrom {{ T {g(T0 * (1 + 1e-6))}; P {g(P)}; }}")])
+    rc, out, err = run(d)
+    D = diags(result_json(out))
+    shown["flashSpec (P, V/F)"] = D.get("pvf", {}).get("T", math.nan)
+    worst = 0.0
+    for name, T in shown.items():
+        r = rel(T, T0)
+        worst = max(worst, r)
+        if not r <= 1e-9:
+            fail(f"(h) propane at {P * 1e-5:.4g} bar has two saturation"
+                 f" temperatures: {name} = {T:.6f} K against the valve's"
+                 f" {T0:.6f} K")
+    if rc != 0 or not rel(D.get("tvf", {}).get("P", math.nan), P) <= 1e-8:
+        fail(f"(h) Psat(Tsat(P)) = {D.get('tvf', {}).get('P')} Pa against P ="
+             f" {P} Pa (exit {rc})")
+    lo = D.get("lo", {}).get("ref_vaporFraction", math.nan)
+    hi = D.get("hi", {}).get("ref_vaporFraction", math.nan)
+    if not (lo == 0.0 and hi == 1.0):
+        fail(f"(h) the package's flash is not liquid just below and vapour just"
+             f" above {T0:.6f} K (V/F {lo}, {hi})")
+    d = props_case(tmp, "h_crit", cst, [
+        op("x", "propane 1;", "pair PVF; P 50e5; vaporFraction 0.5;")])
+    rc, out, err = run(d)
+    if rc == 0 or "has no saturation" not in out + err:
+        fail(f"(h) propane at 50 bar (Pc 42.5 bar) is not refused (exit {rc})")
+
+    for f in sorted((ROOT / "src").rglob("*")):
+        if f.suffix not in (".cpp", ".H"):
+            continue
+        name = f.relative_to(ROOT).as_posix()
+        text = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
+        text = re.sub(r"//[^\n]*", "", text)
+        if name.startswith("src/unitOperations/") and "Psat_Pa(" in text:
+            fail(f"(h) {name} reads a component's vapour-pressure curve past"
+                 " the package (`Psat_Pa(`): ask thermo/PureSaturation.H")
+        if "saturationCurveSeed(" in text and name not in SEED_READERS:
+            fail(f"(h) {name} reads `saturationCurveSeed`, a search start: a"
+                 " published saturation temperature is"
+                 " `pureSaturationTemperature`")
+    return T0, worst
 
 
 def main():
@@ -506,6 +605,7 @@ def main():
         arm_c(tmp)
         n_ref = arm_d(tmp)
         g1, glat = arm_g(tmp)
+        Tsat, hworst = arm_h(tmp)
     arm_f()
     if fails:
         print(f"check_flash_specification: FAILED ({len(fails)} finding(s))")
@@ -521,7 +621,10 @@ def main():
           f" single-phase to {g1:.1e}, the ideal mixing entropy exact, benzene's"
           f" latent T dS/dH within {glat:.1e}); {n_ref} refusals by name; the"
           " convergence verdict"
-          " announced; source arm (one flash home).  NOT checked: any measured"
+          f" announced; propane on Peng-Robinson has one Tsat ({Tsat:.4f} K at"
+          f" 3.45 bar) in the valve, the phaseChanger and (P,V/F), to"
+          f" {hworst:.0e};"
+          " source arm (one flash home).  NOT checked: any measured"
           " entropy; the two-phase MIXTURE entropy blend beyond its round"
           " trip; a VLLE specification; the units that keep their own"
           " search (adiabaticFlash, valve, compressor, turbine).")
