@@ -382,8 +382,11 @@ def judge(r, d, meas, vps):
     elif d and d["Hf"] is not None:
         row["check"], row["checkBy"], row["tol"] = d["Hf"] * 1e-3 - row["value"], "T", 100.0
     else:
-        return "measuredDisagrees", (f"the record's vapour pressure gives {row['value'] / 1e3:.2f}, {SAYS[by]} "
-                                     f"{row[by] / 1e3:.2f} kJ/mol: read " + ", ".join(row["dois"])), row
+        what = (f"the record's vapour pressure gives {row['value'] / 1e3:.2f}, {SAYS[by]} {row[by] / 1e3:.2f} kJ/mol")
+        if near(row[by], row["value"]):
+            return "noCheck", (f"{what}: they agree, but the only check left is a number of the archive, which "
+                               "enters no record before its article is read: " + ", ".join(row["dois"])), row
+        return "measuredDisagrees", what + ": read " + ", ".join(row["dois"]), row
     if body(live(r["raw"]), "liquidHeatCapacity") is None:
         return "noLiquidCp", (f"{row['value'] / 1e3:.2f} kJ/mol is ready, but the record has no liquid heat "
                               "capacity and the engine derives no liquid to check it on"), row
