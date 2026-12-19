@@ -536,6 +536,7 @@
         "equilibrium-or-rate-based",
         "residue-curves",
         "column-network",
+        "column-case-study",
         "phase-contact",
         "kremser",
         "transfer-unit",
@@ -1127,7 +1128,7 @@
     {
       "id": "distillation",
       "title": "Distillation",
-      "intro": "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
       "href": "/app/?workspace=methods&family=distillation",
       "steps": [
         {
@@ -1201,6 +1202,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
         }
       ]
     },
@@ -1667,8 +1674,8 @@
       ]
     }
   ],
-  "liveTools": 144,
-  "registryTools": 144,
+  "liveTools": 145,
+  "registryTools": 145,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2078,6 +2085,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=phases-in-contact"
+    },
+    {
+      "id": "column-case-study",
+      "label": "Case study",
+      "blurb": "One measured butane splitter, from the feed to the money.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that the engine refuses by name.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=column-case-study"
     },
     {
       "id": "column-system",
