@@ -28,7 +28,7 @@ ARMS
       (5e-12); the liquid enthalpy and entropy differences
       between two temperatures, priced by (P, H) flashes, against this gate's
       Gauss-Legendre integrals of the same interpolant -- as the difference
-      from the record's constant-Cp law over the same interval, so that every
+      from the record's own Cp law over the same interval, so that every
       term that is not Cp cancels -- to 1e-8 of the interval's sensible part,
       over one interval into the upper extension and one into the lower.
   (c) A HARD REFUSAL IS NEVER A NUMBER (TG-01).  pipe01 with a caloric table pin
@@ -131,14 +131,19 @@ T02 = ROOT / "tutorials/props/heat/table02_water_liquid_cp_points"
 
 
 def recordCp(T):
-    """The catalogue water record's own liquid cp (J/mol/K): the polynomial of its
-    liquidHeatCapacity block, read from the file (it was the constant 75.5 until the
-    IAPWS-95 fit; the gate takes whatever the record says, extrapolated as the engine does)."""
+    """The catalogue water record's own liquid cp (J/mol/K), computed here from its
+    liquidHeatCapacity block: the polynomial inside Trange and, under
+    `extrapolation linear;`, the tangent at the nearer edge outside it (the degree-7
+    polynomial diverges there).  It was the constant 75.5 until 2026-12-19."""
     t = (ROOT / "data/standards/components/water.dat").read_text()
     blk = t[t.index("\nliquidHeatCapacity"):]
-    k = blk.index("\n    coefficients") + len("\n    coefficients")
-    co = blk[k:blk.index(";", k)].replace("(", " ").replace(")", " ").split()
-    return sum(float(c) * T ** i for i, c in enumerate(co))
+    blk = re.sub(r"//[^\n]*", "", blk[:blk.index("\n}")])
+    a = [float(c) for c in re.search(r"\bcoefficients\s*\(([^)]*)\)", blk).group(1).split()]
+    lo, hi = (float(x) for x in re.search(r"\bTrange\s*\(([^)]*)\)", blk).group(1).split())
+    E = min(max(T, lo), hi) if re.search(r"\bextrapolation\s+linear\s*;", blk) else T
+    slope = sum(i * c * E ** (i - 1) for i, c in enumerate(a) if i)
+    return sum(c * E ** i for i, c in enumerate(a)) + slope * (T - E)
+
 
 T03 = ROOT / "tutorials/props/heat/table03_trial_state_refused"
 T05 = ROOT / "tutorials/steady/flowsheets/table05_sector_table_pins"

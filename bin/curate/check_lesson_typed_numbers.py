@@ -138,6 +138,7 @@ TYPED = [
     (M + "OptimizersTool.tsx", "0.979999", "optim06_integer_stages", "kpi column01 x_D_LK"),
     (M + "optimizersLesson.ts", "0.03479", "optim06_integer_stages", "kpi column01 V_strip"),
     (M + "optimizersLesson.ts", "2.8994", "optim06_integer_stages", "kpi column01 R"),
+    (M + "optimizersLesson.ts", "2.899363", "optim06_integer_stages", "kpi column01 R"),   # the same R in the lesson's N = 14 table row
     (M + "optimizersLesson.ts", "0.979999", "optim06_integer_stages", "kpi column01 x_D_LK"),
 ]
 
