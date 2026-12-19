@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 300 records already exist
+## 1. Why an index, when 301 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 300 design records, **218 state a rejected alternative and 82 do not** —
+- Of 301 design records, **219 state a rejected alternative and 82 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -402,6 +402,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c722-notation-per-branch.md`](../design/c722-notation-per-branch.md) | DESIGN | yes | **2026-12-19, C722 DESIGNED, not built** -- the notation standard of each branch of the EduTools tree for eight quantities (heat and duty with the engine's sign, enthalpy and entropy by basis, the gas constant, concentration, adsorbed loading, rate constants, time constants, dimensionless groups), decided from the census of 12-19 with more than a hundred of its lines opened; the domain is the sub-branch; four parallel edit slices of at most 13 modules (text only), a serial unit-spelling pass, and the ratchet gate `check_lesson_notation.py` with line-free debt rows; the Theory Guide's own notation section found stale against what the engine prints |
 | [`c588-reboiler-and-condenser-choice.md`](../design/c588-reboiler-and-condenser-choice.md) | DESIGN | yes | **2026-12-19, C588 DESIGNED, not built** -- the chapter "Choose the reboiler and the condenser" of the Distillation family on ONE column (the kettle and the vertical-thermosiphon cases of column25), every row of its decision table an engine number or a cited rule; measured: the engine designs two reboiler routes, not four; no selection rule in the tree carries a source of its own, so the unsourced criteria are struck until a reader with the literature sources them; the bill follows the allocator, not the design block's utility (request to Main); rejected: a new tool family, new cases, rules of practice typed as prose |
 | [`c525-economics-from-zero.md`](../design/c525-economics-from-zero.md) | DESIGN | yes | **2026-12-19, C525 DESIGNED, not built** -- the economic analysis from zero as the three statements of ONE plant (economics04's spray dryer in three rungs: as shipped, with an itemised working capital, with a loan), one scalar knob per step, each measured, and the questions an engineer of 50 asks answered by a row or declared open; rejected: a second derivation of NPV, cost of manufacture or break-even (they stay in plant-cost and plant-running-cost, by link), a block added by a knob, a larger plant; the script for Vítor comes before any building |
+| [`c779-how-chemical-companies-compete.md`](../design/c779-how-chemical-companies-compete.md) | DESIGN | yes | **2026-12-19, C779 DESIGNED, not built** -- how chemical companies compete as ONE chapter, `chemical-competition`, in the node Costs and risk: the industry cost curve drawn from one shipped ammonia case run as eight producers under cited hydrogen costs and scales (a generated table), the marginal producer's cash cost as the price, capacity in lumps, commodity against specialty on golden rows, contracts as two families of runs, and five reference-only steps on nineteen verified records; rejected: a multi-producer case, typed industry data, the 50 bar speculation as a route, the 76 s base case as witness |
 
 ### Historical
 
@@ -454,7 +455,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**82 of 300 records state no rejected alternative.**  For a FORUM or a STUDY
+**82 of 301 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
