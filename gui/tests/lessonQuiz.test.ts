@@ -64,6 +64,7 @@ import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
+import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { createElement, type FunctionComponent } from "react";
@@ -558,6 +559,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "tank-response": {
     quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",
     file: "src/ui/methods/TankResponseTool.tsx", tool: TankResponseTool,
+  },
+  "heat-pump-cycle": {
+    quiz: HEATPUMP_QUIZ, quizName: "HEATPUMP_QUIZ", lesson: HEATPUMP_STEPS, lessonName: "HEATPUMP_STEPS",
+    file: "src/ui/methods/HeatPumpCycleTool.tsx",
   },
   bode: {
     quiz: BODE_QUIZ, quizName: "BODE_QUIZ", lesson: BODE_STEPS, lessonName: "BODE_STEPS",

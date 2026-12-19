@@ -397,7 +397,7 @@ export const CC_STEPS: readonly LessonStep[] = [
     ],
     note: "Validity. The engine's run is its single adiabatic pass at the isentropic efficiency the case declares, at the flow it is given: the fall of "
       + "efficiency away from the design point is outside it. The mixing uses a constant heat capacity and one step of the iteration; the example prints the "
-      + "discharge temperature the hot run itself gave, so the distance from a converged value is on screen. Speed control and suction throttling need the "
+      + "discharge temperature the hot run itself gave, so the distance from a converged value is on screen. Speed control and suction {@throttling|throttling} need the "
       + "characteristic map; the unloading of a reciprocating machine needs a source that was not read. None of the three is evaluated.",
   },
   {

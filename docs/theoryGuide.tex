@@ -27306,6 +27306,25 @@ case at the two declared temperatures, the same numbers read twice.  Validity: t
 with one efficiency and saturated exits unless a knob says otherwise; the reference equation is held to its published check values and no experimental anchor
 is claimed for the cycle.  Source: Gao, Wu, Bell, Harvey and Lemmon, J.\ Phys.\ Chem.\ Ref.\ Data 52, 013102 (2023), for the fluid; the cycle relations are textbook
 (Smith, Van Ness and Abbott, 7th ed.).
+\paragraph{The live knobs and the two chained runs.}  The chapter's five knobs (evaporating temperature 240 to 283.15~K, condensing temperature 298.15 to 343.15~K, compressor
+isentropic efficiency 0.60 to 1.00, superheat and subcooling 0 to 10~K) are the largest box whose thirty-two corners all solve with the compressor outlet at most 725~K, the top of the
+equation's window, and a log with no \code{EXTRAPOLATED} line; the evaporating temperature starts at ammonia's normal boiling point (239.82~K) rounded up, so the evaporator is never under
+vacuum.  A temperature cannot be typed where the valve and the compressor need a pressure, so the page runs the properties case first, writes the two temperatures into the \code{T} lines of
+its \code{evap} and \code{cond} operations, and writes the two \code{psat} rows into the valve's \code{P} and the compressor's \code{P\_out}; the evaporator then prints the asked temperature
+to three decimals.  Superheat and subcooling replace \code{outletState} by \code{superheat} and \code{subcool} (\file{PhaseChanger.cpp}:437, :443).
+\paragraph{Diagrams, exergy and the utility record.}  The T-s diagram plots each state at its specific entropy, the entropy flow of the engine's entropy ledger divided by the mass flow, over the
+dome of the properties case (the same datum: the saturated liquid of the cycle has the properties case's $s_\mathrm{L}$); the log P-h diagram plots the three lengths of Eq.~\eqref{eq:hp-pph},
+the heat picked up, the work and the heat delivered per kilogram.  The exergy ledger prices each heat at the temperature of the unit against the surroundings $T_0$ and lists the exergy
+destroyed per unit; Eq.~\eqref{eq:hp-exergy} is its balance, and the page reads $T_0$ back from the ledger's own rows.  The utility record \file{data/standards/utilities/refrigerationNH3.dat} prices cold by
+a Carnot coefficient between its own temperature and the cooling-water return times a second-law fraction it declares; the chapter's run at the lowest evaporating temperature gives that fraction as a result.
+The volumetric cooling capacity of the working-fluid step is $\rho_\mathrm{V} q_\mathrm{e}$.
+\begin{align}
+  q_\mathrm{e} = h_3 - h_2, \quad w = h_4 - h_3, \quad q_\mathrm{c} &= h_4 - h_1 = q_\mathrm{e} + w, \label{eq:hp-pph}\\
+  \dot W = \dot E_\mathrm{cold} + \dot E_\mathrm{rej} &+ \sum_i \dot E_{\mathrm{d},i}, \label{eq:hp-exergy}\\
+  \varphi = \mathrm{COP}_\mathrm{c} / \mathrm{COP}_\mathrm{c,rev}, \qquad q_\mathrm{vol} &= \rho_\mathrm{V}\,(h_\mathrm{V} - h_\mathrm{L}). \label{eq:hp-fraction}
+\end{align}
+Validity: the ledger's exergy of the cold is a lower bound (the heat is priced at the stream's temperature, below the room that gives it); the compressor and the valve paths on the diagrams are
+the page's straight segments between engine states.
 
 \subsection{Material balance with reaction extent}
 

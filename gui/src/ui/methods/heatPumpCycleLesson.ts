@@ -32,13 +32,14 @@
   case props/thermo/refEoS03_ammonia_dome; the COP and the Carnot bound are page
   arithmetic in ONE module (copArithmetic.ts).
 
-  STATUS: steps 1 to 5 of the design's twelve.  The T-s and log P-h diagrams, the
-  exergy ledger, the cold utility, the working fluid and the butane splitter are
-  slices A2 and A3; the tool stays `planned` until then, so its homes
-  (`defines`) are not yet in the concept index.
+  STATUS: live (slices A1-A3).  Steps 1-5 (mechanism, devices, first law, COP,
+  Carnot), 6-7 (the T-s and log P-h diagrams), 8 (the exergy ledger), 9 (the cold
+  utility), 10 (the working fluid) and 11 (the measured butane splitter), the
+  predictions, the quiz and the problems.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep } from "./lessonStep.js";
+import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep };
 
 export const HEATPUMP_OPENING = "A heat pump or a refrigerator moves heat from a cold place to a hot one, against the "
@@ -169,6 +170,126 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     note: "The bound is taken between the temperatures of the fluid; a machine whose exchangers need a temperature difference "
       + "to move heat has a larger lift between the places it serves and a lower coefficient.",
   },
+  {
+    n: 6,
+    title: "The cycle on the T-s diagram",
+    body: "A cycle drawn with temperature upward and specific entropy across shows where the heat moves and where entropy is "
+      + "made.  The dome is the saturation line of ammonia from the properties case; the four states take their entropy from "
+      + "the engine's entropy ledger, each divided by the mass flow.  The evaporator is a horizontal line at the low "
+      + "temperature, and the heat picked up per kilogram is the area under it, the temperature times the entropy gained.  "
+      + "The compressor moves the state to the right and up: the work it absorbs raises the temperature, and its "
+      + "irreversibility adds entropy beyond the isentropic line.  The condenser first cools the hot vapour down to the "
+      + "condensing temperature and then condenses it along a horizontal line.  The valve moves the state right at constant "
+      + "enthalpy and drops the temperature: the entropy made there is the loss the valve costs.  With {@superheat|superheat} "
+      + "the evaporator line continues beyond the dome, and with {@subcooling|subcooling} the liquid leaves the condenser below "
+      + "its saturation temperature.  The paths of the compressor and of the valve are drawn dashed: the engine prints their "
+      + "end states, and the line between is the page's straight segment.",
+    note: "The condensing line and the evaporating line are the engine's saturation rows of the properties case; the dashed "
+      + "segments join end states the engine printed.",
+  },
+  {
+    n: 7,
+    title: "The cycle on the log P-h diagram",
+    body: "Refrigeration engineers draw the cycle with the logarithm of the pressure upward and the specific enthalpy across.  "
+      + "The two exchangers are horizontal lines, because each holds its pressure; the valve is a vertical line, because it "
+      + "keeps the enthalpy; the compressor is a slanted line.  The three lengths are the three energies per kilogram of "
+      + "fluid: the evaporator's line is the heat picked up, the compressor's horizontal extent is the work, and the "
+      + "condenser's line is the heat delivered, equal to the sum of the other two.  The table gives each length as the "
+      + "engine's duty divided by the circulating mass flow, and the check that the lengths add.  A longer evaporator line "
+      + "and a shorter compressor line mean a better coefficient of performance.",
+    formula: String.raw`q_\mathrm{e} = h_3 - h_2, \qquad w = h_4 - h_3, \qquad q_\mathrm{c} = h_4 - h_1 = q_\mathrm{e} + w`,
+    where: [
+      { sym: "q_\\mathrm{e}", means: "Heat picked up per kilogram of fluid in the evaporator.", unit: "kJ/kg" },
+      { sym: "w", means: "Compressor work per kilogram of fluid.", unit: "kJ/kg" },
+      { sym: "q_\\mathrm{c}", means: "Heat delivered per kilogram of fluid in the condenser.", unit: "kJ/kg" },
+      { sym: "h_1", means: "Specific enthalpy of the liquid leaving the condenser (state 1).", unit: "kJ/kg" },
+      { sym: "h_2", means: "Specific enthalpy of the wet vapour leaving the valve (state 2).", unit: "kJ/kg" },
+      { sym: "h_3", means: "Specific enthalpy of the vapour leaving the evaporator (state 3).", unit: "kJ/kg" },
+      { sym: "h_4", means: "Specific enthalpy of the vapour leaving the compressor (state 4).", unit: "kJ/kg" },
+    ],
+    note: "The valve keeps the enthalpy, so the heat per kilogram picked up equals the difference between the enthalpy of the vapour and of the liquid before the valve.",
+  },
+  {
+    n: 8,
+    title: "Where the work goes: the exergy ledger",
+    body: "The first law counts energy and loses no kilojoule.  The second law counts what the energy could still do.  The "
+      + "engine's exergy ledger prices every heat at the temperature of the unit that exchanges it against the temperature of the "
+      + "surroundings and lists, per unit, the exergy destroyed by irreversibility.  The work paid for ends in three places: "
+      + "the exergy of the cold that was delivered, the exergy of the heat rejected, and the sum of what the four devices "
+      + "destroyed.  The sum of the three equals the work.  Which of the first two is the product depends on the use: a "
+      + "refrigerator sells the first and a heat pump the second, and the ledger's plant line, which counts both, is not the "
+      + "efficiency of either.  The compressor and the valve destroy exergy by irreversibility; the evaporator and the condenser by "
+      + "their temperature difference, which the model sets to zero for the evaporator.  The fraction of the Carnot value in step "
+      + "five and the exergy fractions here differ because the Carnot value is taken between the fluid's own temperatures and the "
+      + "exergy against the surroundings.  The ledger takes the heat at the temperature of the stream, which is below the room "
+      + "that gives it, so the exergy of the cold is a lower bound.",
+    formula: String.raw`\dot W = \dot E_\mathrm{cold} + \dot E_\mathrm{rej} + \sum_i \dot E_{\mathrm{d},i}`,
+    where: [
+      { sym: "\\dot W", means: "Shaft power of the compressor.", unit: "kW" },
+      { sym: "\\dot E_\\mathrm{cold}", means: "Exergy of the heat picked up in the evaporator, delivered to the cold place.", unit: "kW" },
+      { sym: "\\dot E_\\mathrm{rej}", means: "Exergy of the heat given up in the condenser.", unit: "kW" },
+      { sym: "\\dot E_{\\mathrm{d},i}", means: "Exergy destroyed in device i: valve, evaporator, compressor or condenser.", unit: "kW" },
+    ],
+    note: "A device whose destruction rounds to zero is one whose only irreversibility is a temperature difference the case sets to zero.",
+  },
+  {
+    n: 9,
+    title: "The price of the cold utility, measured",
+    body: "The catalogue's cold utility, evaporating ammonia, prices its cold by a Carnot coefficient of performance between its "
+      + "own temperature and the cooling-water return, multiplied by a second-law fraction the record declares.  The number "
+      + "behind the multiplication is an assumption of the record.  The cycle of this chapter, run at the lowest evaporating "
+      + "temperature of the knobs, which sits at the boiling point of ammonia at atmospheric pressure to the knob's step, and at "
+      + "the cooling-water return, gives that fraction as a result.  The table sets the declared fraction beside the run's.  "
+      + "The run leaves out the approach in the exchangers, the pressure drops and the motor, and it ends hot: a single stage "
+      + "delivers the vapour at a temperature that real machines avoid by compressing in two stages with cooling between, "
+      + "and the table gives the temperature the run reached.  The record is quoted for comparison; the page changes nothing "
+      + "in it.",
+    formula: String.raw`\varphi = \frac{\mathrm{COP}_\mathrm{c}}{\mathrm{COP}_\mathrm{c,rev}}, \qquad \mathrm{COP}_\mathrm{c,rev} = \frac{T_\mathrm{e}}{T_\mathrm{c} - T_\mathrm{e}}`,
+    where: [
+      { sym: "\\varphi", means: "Fraction of the Carnot value the machine reaches.", unit: "-" },
+      { sym: "\\mathrm{COP}_\\mathrm{c}", means: "Coefficient of performance of cooling of the run.", unit: "-" },
+      { sym: "\\mathrm{COP}_\\mathrm{c,rev}", means: "Carnot coefficient of performance of cooling between the two saturation temperatures of the run.", unit: "-" },
+      { sym: "T_\\mathrm{e}", means: "Evaporating temperature printed by the evaporator.", unit: "K" },
+      { sym: "T_\\mathrm{c}", means: "Condensing temperature printed by the condenser.", unit: "K" },
+    ],
+    note: "The record's own Carnot value is the same ratio taken at its declared temperatures.",
+  },
+  {
+    n: 10,
+    title: "The working fluid",
+    body: "A working fluid for a vapour-compression machine is judged on a few properties that the same engine runs make "
+      + "visible.  At the cold end its saturation pressure should be near or above atmospheric, so that air cannot leak "
+      + "into the circuit; at the hot end its pressure should stay far below the critical pressure, so that the machine "
+      + "stays light and the latent heat stays large; the latent heat should be large, so that little fluid circulates; and its "
+      + "vapour at the compressor inlet should be dense, so that the compressor is small.  The last is measured by the heat "
+      + "picked up per cubic metre of suction vapour, the volumetric cooling capacity.  The table gives, for each of the "
+      + "chapter's measured runs, the evaporating temperature, the saturation pressure, the vapour density, the capacity per cubic "
+      + "metre of suction vapour and the temperature at the compressor outlet.  Other fluids run on the same cycle when their "
+      + "records are reviewed; this chapter runs ammonia, whose record is the reference equation of the catalogue.",
+    formula: String.raw`q_\mathrm{vol} = \rho_\mathrm{V}\,(h_\mathrm{V} - h_\mathrm{L})`,
+    where: [
+      { sym: "q_\\mathrm{vol}", means: "Volumetric cooling capacity: heat picked up per cubic metre of suction vapour.", unit: "kJ/m3" },
+      { sym: "\\rho_\\mathrm{V}", means: "Density of the saturated vapour at the evaporating temperature.", unit: "kg/m3" },
+      { sym: "h_\\mathrm{V}", means: "Specific enthalpy of the saturated vapour at the evaporating temperature.", unit: "kJ/kg" },
+      { sym: "h_\\mathrm{L}", means: "Specific enthalpy of the saturated liquid at the condensing temperature, the state before the valve.", unit: "kJ/kg" },
+    ],
+    note: "The latent heat of the fluid is the difference of the two saturated enthalpies at one temperature; the capacity here uses the heat picked up by the cycle, which starts from the liquid at the condensing temperature.",
+  },
+  {
+    n: 11,
+    title: "A real heat pump: the butane splitter",
+    body: "Compressing the vapour that a column already has is the heat pump of distillation: the working fluid is the process "
+      + "fluid itself, the lift is the small temperature difference between the top and the bottom of the column plus an "
+      + "approach, and the coefficient of performance is high because the lift is small.  The measured butane splitter of the "
+      + "tree runs this loop; its compressor work and the duty of its reboiler coil are two rows of its case.  The table "
+      + "reads them and divides them with the same function as the ammonia machine above, so a coefficient of performance "
+      + "shown in two chapters has one value.  The comparison with the cooling cycle of this chapter is the lift: the splitter "
+      + "moves heat across a few kelvin, the ammonia machine across tens.  The exergy and the primary energy of the splitter "
+      + "belong to the chapter on the column, which this step does not repeat.",
+    leadsTo: { tool: "distillation-not-the-villain", toolLabel: "Heat pump on a column", stepTitle: "The heat pump: what the loop moves",
+      body: "That chapter gives the duty, the work, the exergy and the primary energy of the loop on the butane splitter." },
+    note: "The coil duty and the compressor work are golden rows of the case; the coefficient of performance is the page's ratio.",
+  },
 ];
 
 export const HEATPUMP_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -176,27 +297,123 @@ export const HEATPUMP_LIMITS: readonly { id: string; title: string; body: string
     id: "no-losses-outside",
     title: "Pressure held, no approach",
     body: "Each exchanger holds the pressure of its inlet, and the fluid leaves the evaporator and the condenser at exactly "
-      + "their saturation temperatures: the heat moves with zero temperature difference across the exchangers, so the "
-      + "coefficients are those of the cycle alone.",
+      + "their saturation temperatures plus the superheat or minus the subcooling of the knobs: the heat moves with zero "
+      + "temperature difference across the exchangers, so the coefficients are those of the cycle alone.",
   },
   {
     id: "one-compressor-efficiency",
     title: "One adiabatic compressor",
-    body: "The compressor is adiabatic with one isentropic efficiency.  A motor loss, a machine map, a second stage, an "
-      + "economiser, defrost and part load lie outside the case.",
+    body: "The compressor is adiabatic with one isentropic efficiency.  A motor loss, a machine map, a second stage with "
+      + "cooling between, an economiser, defrost and part load lie outside the case.",
   },
   {
     id: "one-fluid",
-    title: "One fluid, one reference equation",
-    body: "The chapter runs ammonia on its reference equation, whose validity ends at a stated temperature; the range of the "
-      + "live knobs of a later slice is cut to stay inside it.  Other refrigerants wait for reviewed records and are not "
-      + "run here.",
+    title: "One fluid, one reference equation, a range cut to its validity",
+    body: "The chapter runs ammonia on its reference equation, whose validity ends at a stated temperature.  The knobs cover "
+      + "the largest box whose corners all solve and whose compressor outlet stays inside that validity: every corner of it "
+      + "is a recorded run whose log carries no extrapolation line, and a point outside the box is outside the equation.  "
+      + "Evaporating starts at the boiling point of the fluid at atmospheric pressure, rounded up, so the evaporator is never "
+      + "under vacuum.  Other refrigerants wait for reviewed records.",
   },
   {
-    id: "recorded-states",
+    id: "saturated-exits",
     title: "Saturated exits unless a knob says otherwise",
-    body: "Both exchangers deliver saturated fluid at their exits in the base run; {@superheat|superheat} and {@subcooling|subcooling} are knobs of a "
-      + "later slice.  The page reads the unit rows of the engine's run and never its utility table: the auto-allocated "
-      + "utility line of the evaporator belongs to the default allocation, not to the cycle.",
+    body: "Both exchangers deliver saturated fluid at their exits in the base run; {@superheat|superheat} and "
+      + "{@subcooling|subcooling} are knobs.  The page reads the unit rows of the engine's run and never its utility table: "
+      + "the auto-allocated utility line of the evaporator belongs to the default allocation, not to the cycle.",
+  },
+  {
+    id: "ledger-lower-bound",
+    title: "The exergy of the cold is a lower bound",
+    body: "The ledger prices the heat of the evaporator at the temperature of the stream, the coldest of the exchange; a room "
+      + "warmer than the refrigerant would give the cold a larger exergy.  The product of a heat pump and the product of a "
+      + "refrigerator are declared by the page, and the ledger's plant line counts both.",
+  },
+  {
+    id: "plain-lines",
+    title: "Dashed lines are the page's segments",
+    body: "The paths of the compressor and of the valve on the diagrams are straight segments between two states the engine "
+      + "printed; the condenser's cooling of the hot vapour is a segment between the compressor outlet and the saturated "
+      + "vapour of the condensing temperature.  The engine computes the states and not the path between them.",
+  },
+];
+
+/** The problems of the chapter: the knob values each statement gives are inputs, run live; the numbers of the
+ *  worked solutions are rows of those runs (the named runs of heatPumpCycleFacts.NAMED). */
+export interface HeatPumpProblem { n: number; title: string; run: string; statement: string }
+
+export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
+  {
+    n: 1, title: "A domestic heat pump", run: "domestic",
+    statement: "A house is heated by a heat pump that takes heat from the ground at 5 °C (evaporating at 278.15 K) and delivers it to "
+      + "water at 60 °C (condensing at 333.15 K), with the compressor at the efficiency of the base case.  Calculate the "
+      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the electric power for "
+      + "10 kW of heat delivered.",
+  },
+  {
+    n: 2, title: "A freezer cabinet", run: "freezer",
+    statement: "A freezer cabinet is held at -30 °C by evaporating the fluid at 243.15 K and rejects to a room at 40 °C "
+      + "(condensing at 313.15 K) through a compressor of isentropic efficiency 0.60.  Calculate the coefficient of performance "
+      + "of cooling and read the compressor outlet temperature.  Explain why a machine for much colder service is built "
+      + "with two stages.",
+  },
+  {
+    n: 3, title: "Subcooling the liquid", run: "subcooled",
+    statement: "The liquid leaving the condenser of the base case is cooled a further 5 K before the valve.  Calculate the "
+      + "change in the heat picked up in the evaporator, in the work, and in the coefficient of performance of cooling, "
+      + "and say why subcooling buys cold for no work.",
+  },
+  {
+    n: 4, title: "A megawatt of cold", run: "base",
+    statement: "A cold store needs 1 MW of cold at -10 °C (evaporating at 263.15 K), rejecting at 35 °C (condensing at 308.15 K) "
+      + "through the compressor of the base case.  Calculate the electric power of the compressor and the heat rejected "
+      + "to the cooling water.",
+  },
+];
+
+/** Predictions: the condensing temperature raised, and a perfect compressor. */
+export const HEATPUMP_PREDICT = {
+  hotter: { run: "hotter", rise_K: 25 },
+  perfect: { run: "perfect" },
+} as const;
+
+export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [
+  {
+    id: "hp-cop-difference",
+    q: "A vapour-compression machine moves heat between the same two temperatures.  How does its coefficient of performance of heating compare with that of cooling?",
+    options: ["It is larger by exactly one", "It is smaller by exactly one", "They are equal", "It is larger by the Carnot factor"],
+    correct: 0,
+    feedback: "The heat delivered at the hot end is the work plus the heat picked up at the cold end.  Divide the first law by the "
+      + "work and the heating coefficient is the cooling coefficient plus one; the table of the coefficient of performance checks it on the run.",
+    steps: [3, 4],
+  },
+  {
+    id: "hp-largest-destruction",
+    q: "Which device of the base run destroys the most exergy?",
+    options: ["The expansion valve", "The evaporator", "The compressor", "The condenser"],
+    correct: 2,
+    feedback: "The ledger of the run lists the exergy destroyed per device: the compressor leads, ahead of the condenser and the valve, "
+      + "and the evaporator, whose temperature difference the case sets to zero, destroys none.  A better compressor is the largest single gain.",
+    steps: [8],
+    hint: "Read the four destruction rows of the ledger.",
+    hintStep: 8,
+  },
+  {
+    id: "hp-condenser-sign",
+    q: "The engine prints the duty of the condenser as a negative number.  What does the sign say?",
+    options: ["Heat leaves the fluid", "The condenser is broken", "Heat enters the fluid", "The condenser makes work"],
+    correct: 0,
+    feedback: "The engine prints every duty as a flow into the fluid, so a heat given to the hot place is negative.  The three flows of "
+      + "the loop, the work and the two duties, add to zero with the signs the engine prints.",
+    steps: [3],
+  },
+  {
+    id: "hp-resistor",
+    q: "An electric resistor turns all its electric work into heat.  What is its coefficient of performance of heating?",
+    options: ["One", "Larger than the heat pump's", "Zero", "The Carnot value"],
+    correct: 0,
+    feedback: "A resistor moves no heat from a cold place: the heat delivered is the work paid for, so the ratio is one.  A heat pump "
+      + "delivers the work plus the heat it picked up, so its coefficient exceeds one.",
+    steps: [4],
   },
 ];

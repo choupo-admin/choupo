@@ -16,6 +16,6 @@ per temperature:
 * `isobar330`, `isobar360`, `isobar400`: three vapour states on the condensing isobar (13.499922 bar), the superheat horn of the T-s diagram
   (the cycle's compressor outlet is at 402.88 K).
 
-**Read by** the EduTool chapter `heat-pump-cycle` (C776, to be built) and checked against
+**Read by** the EduTool chapter `heat-pump-cycle` (C776, live: the page writes its two temperature knobs into the `T` lines of `evap` and `cond`) and checked against
 `steady/power/heatPump01_ammonia_cycle`.  The property surface is held by the record's own check values (every
 check value of Gao2023 reproduced at load); no experimental anchor is claimed.

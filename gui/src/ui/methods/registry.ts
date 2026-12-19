@@ -495,21 +495,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
     theory: "sec:rankine-cycle",
   },
-  //  C776 A1 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
-  //  steps 1-5 of the design's twelve (mechanism, four devices, first law, COP, Carnot bound).  NOT LIVE
-  //  until slices A2 (live knobs) and A3 (diagrams, the rest): then status becomes "live" and the tool
-  //  enters the tree after "rankine-cycle" in "pure-fluids-cycles".  Its homes (`defines`) enter the
-  //  concept index at that point.
+  //  C776 A1-A3 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
+  //  live: five knobs over two chained runs (the properties case at the two temperatures, then the cycle),
+  //  the T-s and log P-h diagrams, the exergy ledger, the cold utility, the working fluid and the butane splitter.
   {
     id: "heat-pump-cycle", level: "intro",
     blurb: "Why a change of pressure moves heat uphill, and what it costs.",
     label: "How a heat pump works",
-    discipline: "Thermodynamics", kind: "construction", status: "planned",
-    origins: ["engine", "page"],
-    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, and the Carnot bound between the same two temperatures with the fraction a real machine reaches.",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; five knobs, a typed prediction before two readings, a quiz of four and four problems with worked solutions.",
     theory: "sec:heat-pump-cycle",
-    fedBy: "steady/power/heatPump01_ammonia_cycle (unit kpis, stream rows) and props/thermo/refEoS03_ammonia_dome (saturation rows), live runs; "
-      + "gui/src/ui/methods/heatPumpCycleFacts.ts and copArithmetic.ts",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the

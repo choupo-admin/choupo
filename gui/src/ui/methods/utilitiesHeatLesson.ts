@@ -223,11 +223,11 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "kelvin below the cold it serves, and condenses it at \\(T_\\mathrm{cond}\\), above the "
       + "temperature of its heat sink, cooling water or air.  A reversible machine between those two "
       + "temperatures removes \\(T_\\mathrm{evap}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\) units of heat "
-      + "per unit of work: the Carnot coefficient of performance.  The work per unit of cold is its "
+      + "per unit of work: the Carnot {@coefficient-of-performance|coefficient of performance}.  The work per unit of cold is its "
       + "inverse.  It is zero when the evaporator reaches the condenser temperature (no machine is then "
       + "needed, and the example prints no number) and grows without bound as \\(T_\\mathrm{evap}\\) "
       + "falls.  A real machine reaches a fraction \\(\\varphi\\) of the Carnot value, the rest being "
-      + "lost in the compressor and in the throttling expansion; \\(\\varphi\\) belongs to the machine, "
+      + "lost in the compressor and in the {@throttling|throttling} expansion; \\(\\varphi\\) belongs to the machine, "
       + "is measured or taken from its supplier, and is an input here.  The catalogue's ammonia record "
       + "(data/standards/utilities/refrigerationNH3.dat) derives its cost in this way and prints the "
       + "arithmetic: evaporation at 239.82 K, condensation taken at 308.15 K (the return temperature of "
@@ -249,7 +249,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Refrigerants and their temperature ranges",
-    body: "The working range of a refrigerant in a vapour-compression cycle is bounded by two of its "
+    body: "The working range of a refrigerant in a {@vapour-compression-cycle|vapour-compression cycle} is bounded by two of its "
       + "constants.  (a) Lower bound.  An evaporator kept at or above atmospheric pressure, so that air "
       + "cannot leak into the circuit, is no colder than the normal boiling point \\(T_\\mathrm{b}\\); "
       + "evaporation under vacuum goes lower at the price of that risk and of a larger suction volume.  "
@@ -281,7 +281,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Heat pumps",
-    body: "A heat pump is the same cycle used for its condenser.  It takes heat from a source at "
+    body: "A {@heat-pump|heat pump} is the same cycle used for its condenser.  It takes heat from a source at "
       + "\\(T_\\mathrm{src}\\), evaporating below it, and delivers heat at \\(T_\\mathrm{del}\\), "
       + "condensing above it.  Per unit of work a reversible cycle delivers "
       + "\\(T_\\mathrm{cond}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\) units of heat, of which one unit is "

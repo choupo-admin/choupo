@@ -187,7 +187,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "{@subcooling|subcooling} the reflux below its bubble point.  The two duties and the products' enthalpies "
       + "close the boundary, and the card shows the sum of the duties beside the heat the engine reports crossing it.  "
       + "The steam and the cooling water are the utilities the case names, and the plant's own boiler duty is a "
-      + "comparison.  A heat pump that lifts the overhead heat to the reboiler is another way to supply the same "
+      + "comparison.  A {@heat-pump|heat pump} that lifts the overhead heat to the reboiler is another way to supply the same "
       + "duties, and it is the subject of its own case, not of this step.",
     leadsTo: {
       tool: "utilities-heat-quality",

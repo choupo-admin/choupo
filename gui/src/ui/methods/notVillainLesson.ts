@@ -52,7 +52,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "The drop the ledger does not see",
     body: "The steam that heats the reboiler condenses at one temperature and the reboiler boils at a lower one.  Heat falling "
       + "across that gap destroys exergy, but the steam is a utility and not a unit, so the engine's per-unit ledger does not "
-      + "charge it.  The card gives the loss by hand from the two temperatures, before and after the heat pump: it is larger "
+      + "charge it.  The card gives the loss by hand from the two temperatures, before and after the {@heat-pump|heat pump}: it is larger "
       + "than the whole column's.  This is where the purchase of grade is wasted.",
     leadsTo: { tool: "utilities-heat-quality", toolLabel: "Utilities", stepTitle: "Carnot factor of heat",
       body: "That chapter gives the exergy of a heat at each temperature, which is what the steam gives up in the drop." },
@@ -73,10 +73,10 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "Why a close-boiling split suits a heat pump",
     body: "A heat pump lifts heat from the temperature of the overhead to that of the bottoms; its work grows with the lift.  A "
       + "separation of two {@relative-volatility|close-boiling} isomers has top and bottom only a few kelvin apart, so the "
-      + "lift is small, the pressure ratio is modest and the heat moved per unit of work (the coefficient of performance, "
+      + "lift is small, the pressure ratio is modest and the heat moved per unit of work (the {@coefficient-of-performance|coefficient of performance}, "
       + "COP) is high.  The card gives the two temperatures, their difference, the lift the compressor makes, the ratio and the COP.",
-    leadsTo: { tool: "utilities-heat-quality", toolLabel: "Utilities", stepTitle: "Heat pumps",
-      body: "That chapter gives the work a heat pump needs for a given lift and the COP it implies." },
+    leadsTo: { tool: "heat-pump-cycle", toolLabel: "How a heat pump works", stepTitle: "The best a machine could do: the Carnot bound",
+      body: "That chapter gives the work a heat pump needs for a given lift and the coefficient of performance it implies." },
     formula: String.raw`\mathrm{COP} = \frac{Q_\mathrm{coil}}{W_\mathrm{shaft}}`,
     where: [
       { sym: "\\mathrm{COP}", means: "Heat delivered in the reboiler coil per unit of compressor shaft work; the page's ratio of two engine numbers.", unit: "-" },

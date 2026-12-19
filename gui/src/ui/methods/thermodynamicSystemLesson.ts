@@ -67,7 +67,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "reactor or column in continuous operation, and any plant built from them.  An adiabatic system "
       + "exchanges no heat: an insulated machine or vessel.  An isolated system is closed and exchanges "
       + "neither heat nor work.  A tank being filled or emptied is open and unsteady, with all terms "
-      + "present.  A power or refrigeration cycle is a closed system made of steady flow devices, the "
+      + "present.  A power or {@vapour-compression-cycle|refrigeration cycle} is a closed system made of steady flow devices, the "
       + "outlet of each being the inlet of the next.",
     note: "Heat and work are positive when they enter the system.  The engine reports with the same "
       + "signs: a duty added to a unit is printed positive and a duty removed negative, and the shaft "

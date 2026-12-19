@@ -1,0 +1,1325 @@
+{
+ "_comment": "REAL ENGINE OUTPUT (native choupoProps then choupoSolve, 2026-12-19, C776 A2): each named run is the props case tutorials/props/thermo/refEoS03_ammonia_dome with the two saturation temperatures written into its `evap` and `cond` T lines, then tutorials/steady/power/heatPump01_ammonia_cycle with the two saturation pressures (bar, 10 significant digits) written into the valve P and the compressor P_out, the efficiency, and `superheat <dT> K` / `subcool <dT> K` in place of the outletState words; exactly the overrides of heatPumpCycleFacts.ts.  Files kept: the two saturation rows and the stream and ledger reports the page reads.",
+ "runs": {
+  "base": {
+   "knobs": {
+    "Te": 263.15,
+    "Tc": 308.15,
+    "eta": 0.75,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "2.906396149",
+    "13.49992161"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 308.150000007,
+      "P": 1349992.161,
+      "vf": 0,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 0.163413581192,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 402.87991565,
+      "P": 1349992.161,
+      "vf": 1,
+      "H": 32243.1112038,
+      "H_kW": 32.2431112038,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 1,
+      "H": 27179.0203945,
+      "H_kW": 27.1790203945,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 290639.6149,
+      "P_out": 1349992.161,
+      "T_in": 263.15,
+      "T_out": 402.87991565,
+      "T_out_isen": 373.507245318,
+      "W_isen": 3798.06810702,
+      "W_isen_kW": 3.79806810702,
+      "W_shaft": 5064.09080935,
+      "W_shaft_kW": 5.06409080935,
+      "dS_gen": 3.26332305296,
+      "dT": 139.72991565,
+      "dT_isen": 110.357245318,
+      "eta_isen": 0.75,
+      "ratio": 4.64490073545
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 1349992.161,
+      "Q": -23531.3216089,
+      "Q_kW": -23.5313216089,
+      "Q_latent_kW": -19.1171131349,
+      "Q_sensible_kW": -4.41420847399,
+      "T_in": 402.87991565,
+      "T_out": 308.150000007,
+      "Tsat": 308.150000007,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 290639.6149,
+      "Q": 18467.2307995,
+      "Q_kW": 18.4672307995,
+      "Q_latent_kW": 18.4672307995,
+      "Q_sensible_kW": 1.42108547152e-14,
+      "T_in": 263.15,
+      "T_out": 263.15,
+      "Tsat": 263.15,
+      "vf_in": 0.163413581192,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 1349992.161,
+      "P_out": 290639.6149,
+      "Q_in": 2.8982977819e-05,
+      "Q_out": 0.00118591010272,
+      "T_in": 308.150000007,
+      "T_out": 263.15,
+      "dP": 1059352.5461,
+      "dT": -45.0000000066,
+      "massFlow": 0.01703,
+      "rho_L_out": 652.014098393,
+      "rho_V_out": 2.39071447396,
+      "rho_in": 587.58627586,
+      "rho_out": 14.3602790473,
+      "vf": 0.163413581192,
+      "volumeRatio": 40.9174692167,
+      "x_mass_out": 0.163413581192
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": 1.00186525742e-12,
+     "Q_heat_kW": -5.06409080935,
+     "W_shaft_kW": 5.06409080935,
+     "H_products_kW": 0,
+     "residual_kW": 1.00186525742e-12,
+     "residual_pct": 2.12879088152e-12,
+     "residual_pct_available": true,
+     "residual_denom_kW": 47.0626432178,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.631500000000e+02,2.906396148950e+05,6.520140983939e+02,2.390714476454e+00,2.997366844131e+05,1.595949524011e+06,1.312962803892e+03,6.238719367062e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.081500000000e+02,1.349992160726e+06,5.875862758713e+02,1.044802434801e+01,5.115554664911e+05,1.634110553613e+06,2.049433275679e+03,5.692318517028e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,3.490185e+01,3.606781e+01,0.000000e+00,1.165960e+00,8.759858e-04,0.000000e+00,308.150,263.150,1.165960e+00,HOLDS,,,none\nevaporator,phaseChanger,3.606781e+01,1.062454e+02,7.017758e+01,6.581860e-09,1.589421e-03,1.846723e+01,263.150,263.150,6.581860e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.062454e+02,1.095087e+02,0.000000e+00,3.263323e+00,2.323830e-03,0.000000e+00,402.880,263.150,3.263323e+00,HOLDS,,,none\ncondenser,phaseChanger,1.095087e+02,3.490185e+01,-7.636320e+01,1.756340e+00,1.610395e-03,-2.353132e+01,402.880,308.150,1.756340e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-6.185623e+00,6.185623e+00,6.399632e-03,-5.064091e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.694197e+00,-2.041827e+00,0.000000e+00,0.000000e+00,3.476309e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.041827e+00,-4.498043e+00,0.000000e+00,-2.456215e+00,1.962382e-09,,HOLDS,,,,,,\ncompressor,compressor,-4.498043e+00,-4.069118e-01,5.064091e+00,0.000000e+00,9.729598e-01,0.8079,HOLDS,,,,,,\ncondenser,phaseChanger,-4.069118e-01,-1.694197e+00,0.000000e+00,-7.636321e-01,5.236527e-01,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,5.064091e+00,-3.219847e+00,1.844243e+00,0.6358,HOLDS,,3.219847e+00,0.000000e+00,3.219847e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-5.064091\nW_shaft,5.064091\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,47.0626\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,308.150,13.4999,0.0000,0.000000,8.7118,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,263.150,2.9064,0.1634,0.000000,8.7118,1.000000\nvapourHP,intermediate,3.600000,61.308000,402.880,13.4999,1.0000,0.000000,32.2431,1.000000\nvapourLP,intermediate,3.600000,61.308000,263.150,2.9064,1.0000,0.000000,27.1790,1.000000\n"
+   }
+  },
+  "perfect": {
+   "knobs": {
+    "Te": 263.15,
+    "Tc": 308.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "2.906396149",
+    "13.49992161"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 308.150000007,
+      "P": 1349992.161,
+      "vf": 0,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 0.163413581192,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 373.507245318,
+      "P": 1349992.161,
+      "vf": 1,
+      "H": 30977.0885015,
+      "H_kW": 30.9770885015,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 1,
+      "H": 27179.0203945,
+      "H_kW": 27.1790203945,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 290639.6149,
+      "P_out": 1349992.161,
+      "T_in": 263.15,
+      "T_out": 373.507245318,
+      "T_out_isen": 373.507245318,
+      "W_isen": 3798.06810702,
+      "W_isen_kW": 3.79806810702,
+      "W_shaft": 3798.06810702,
+      "W_shaft_kW": 3.79806810702,
+      "dS_gen": -6.87869317062e-09,
+      "dT": 110.357245318,
+      "dT_isen": 110.357245318,
+      "eta_isen": 1,
+      "ratio": 4.64490073545
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 1349992.161,
+      "Q": -22265.2989066,
+      "Q_kW": -22.2652989066,
+      "Q_latent_kW": -19.1171131349,
+      "Q_sensible_kW": -3.14818577165,
+      "T_in": 373.507245318,
+      "T_out": 308.150000007,
+      "Tsat": 308.150000007,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 290639.6149,
+      "Q": 18467.2307995,
+      "Q_kW": 18.4672307995,
+      "Q_latent_kW": 18.4672307995,
+      "Q_sensible_kW": 1.42108547152e-14,
+      "T_in": 263.15,
+      "T_out": 263.15,
+      "Tsat": 263.15,
+      "vf_in": 0.163413581192,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 1349992.161,
+      "P_out": 290639.6149,
+      "Q_in": 2.8982977819e-05,
+      "Q_out": 0.00118591010272,
+      "T_in": 308.150000007,
+      "T_out": 263.15,
+      "dP": 1059352.5461,
+      "dT": -45.0000000066,
+      "massFlow": 0.01703,
+      "rho_L_out": 652.014098393,
+      "rho_V_out": 2.39071447396,
+      "rho_in": 587.58627586,
+      "rho_out": 14.3602790473,
+      "vf": 0.163413581192,
+      "volumeRatio": 40.9174692167,
+      "x_mass_out": 0.163413581192
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": 0,
+     "Q_heat_kW": -3.79806810702,
+     "W_shaft_kW": 3.79806810702,
+     "H_products_kW": 0,
+     "residual_kW": 0,
+     "residual_pct": 0,
+     "residual_pct_available": true,
+     "residual_denom_kW": 44.5305978131,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.631500000000e+02,2.906396148950e+05,6.520140983939e+02,2.390714476454e+00,2.997366844131e+05,1.595949524011e+06,1.312962803892e+03,6.238719367062e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.081500000000e+02,1.349992160726e+06,5.875862758713e+02,1.044802434801e+01,5.115554664911e+05,1.634110553613e+06,2.049433275679e+03,5.692318517028e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,3.490185e+01,3.606781e+01,0.000000e+00,1.165960e+00,8.759858e-04,0.000000e+00,308.150,263.150,1.165960e+00,HOLDS,,,none\nevaporator,phaseChanger,3.606781e+01,1.062454e+02,7.017758e+01,6.581860e-09,1.589421e-03,1.846723e+01,263.150,263.150,6.581860e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.062454e+02,1.062454e+02,0.000000e+00,-6.878692e-09,2.291197e-03,0.000000e+00,373.507,263.150,-6.878692e-09,HOLDS,,,none\ncondenser,phaseChanger,1.062454e+02,3.490185e+01,-7.225474e+01,9.112004e-01,1.577762e-03,-2.226530e+01,373.507,308.150,9.112004e-01,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-2.077160e+00,2.077160e+00,6.334366e-03,-3.798068e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.694197e+00,-2.041827e+00,0.000000e+00,0.000000e+00,3.476309e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.041827e+00,-4.498043e+00,0.000000e+00,-2.456215e+00,1.962382e-09,,HOLDS,,,,,,\ncompressor,compressor,-4.498043e+00,-6.999748e-01,3.798068e+00,0.000000e+00,-2.050882e-09,,HOLDS,,,,,,\ncondenser,phaseChanger,-6.999748e-01,-1.694197e+00,0.000000e+00,-7.225474e-01,2.716744e-01,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,3.798068e+00,-3.178763e+00,6.193053e-01,0.8369,HOLDS,,3.178763e+00,0.000000e+00,3.178763e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-3.798068\nW_shaft,3.798068\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,44.5306\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,308.150,13.4999,0.0000,0.000000,8.7118,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,263.150,2.9064,0.1634,0.000000,8.7118,1.000000\nvapourHP,intermediate,3.600000,61.308000,373.507,13.4999,1.0000,0.000000,30.9771,1.000000\nvapourLP,intermediate,3.600000,61.308000,263.150,2.9064,1.0000,0.000000,27.1790,1.000000\n"
+   }
+  },
+  "hotter": {
+   "knobs": {
+    "Te": 263.15,
+    "Tc": 333.15,
+    "eta": 0.75,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "2.906396149",
+    "26.14493749"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 333.149999996,
+      "P": 2614493.749,
+      "vf": 0,
+      "H": 10857.4179802,
+      "H_kW": 10.8574179802,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 0.260612971096,
+      "H": 10857.4179802,
+      "H_kW": 10.8574179802,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 475.623352773,
+      "P": 2614493.749,
+      "vf": 1,
+      "H": 34996.6889964,
+      "H_kW": 34.9966889964,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 1,
+      "H": 27179.0203945,
+      "H_kW": 27.1790203945,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 290639.6149,
+      "P_out": 2614493.749,
+      "T_in": 263.15,
+      "T_out": 475.623352773,
+      "T_out_isen": 432.460218174,
+      "W_isen": 5863.25161883,
+      "W_isen_kW": 5.86325161883,
+      "W_shaft": 7817.66882511,
+      "W_shaft_kW": 7.81766882511,
+      "dS_gen": 4.30822181562,
+      "dT": 212.473352772,
+      "dT_isen": 169.310218174,
+      "eta_isen": 0.75,
+      "ratio": 8.99565515148
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 2614493.749,
+      "Q": -24139.2710162,
+      "Q_kW": -24.1392710162,
+      "Q_latent_kW": -16.9925008654,
+      "Q_sensible_kW": -7.14677015082,
+      "T_in": 475.623352773,
+      "T_out": 333.149999996,
+      "Tsat": 333.149999996,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 290639.6149,
+      "Q": 16321.6024143,
+      "Q_kW": 16.3216024143,
+      "Q_latent_kW": 16.3216024143,
+      "Q_sensible_kW": 1.42108547152e-14,
+      "T_in": 263.15,
+      "T_out": 263.15,
+      "Tsat": 263.15,
+      "vf_in": 0.260612971096,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 2614493.749,
+      "P_out": 290639.6149,
+      "Q_in": 3.12296114794e-05,
+      "Q_out": 0.00187576084985,
+      "T_in": 333.149999996,
+      "T_out": 263.15,
+      "dP": 2323854.1341,
+      "dT": -69.9999999954,
+      "massFlow": 0.01703,
+      "rho_L_out": 652.014098393,
+      "rho_V_out": 2.39071447396,
+      "rho_in": 545.315781825,
+      "rho_out": 9.07898253735,
+      "vf": 0.260612971096,
+      "volumeRatio": 60.0635346066,
+      "x_mass_out": 0.260612971096
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": 2.23153186596e-07,
+     "Q_heat_kW": -7.81766860195,
+     "W_shaft_kW": 7.81766882511,
+     "H_products_kW": 0,
+     "residual_kW": 2.23153186596e-07,
+     "residual_pct": 4.62220224908e-07,
+     "residual_pct_available": true,
+     "residual_denom_kW": 48.2785422556,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.631500000000e+02,2.906396148950e+05,6.520140983939e+02,2.390714476454e+00,2.997366844131e+05,1.595949524011e+06,1.312962803892e+03,6.238719367062e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.331500000000e+02,2.614493749268e+06,5.453157818171e+02,2.048428955941e+01,6.375465637457e+05,1.635344617875e+06,2.435430217956e+03,5.430471653133e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,4.147538e+01,4.422144e+01,0.000000e+00,2.746064e+00,1.023257e-03,0.000000e+00,333.150,263.150,2.746064e+00,HOLDS,,,none\nevaporator,phaseChanger,4.422144e+01,1.062454e+02,6.202395e+01,5.817131e-09,1.670958e-03,1.632160e+01,263.150,263.150,5.817131e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.062454e+02,1.105536e+02,-8.480075e-07,4.308223e+00,2.334279e-03,-2.231532e-07,475.623,263.150,4.308222e+00,HOLDS,,,UNDECLARED heat implied by the first law (dH - W) at the unit's stream temperature\ncondenser,phaseChanger,1.105536e+02,4.147538e+01,-7.245766e+01,3.379429e+00,1.686579e-03,-2.413927e+01,475.623,333.150,3.379429e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-1.043372e+01,1.043372e+01,6.715073e-03,-7.817669e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.508466e+00,-2.327205e+00,0.000000e+00,0.000000e+00,8.187391e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.327205e+00,-4.498043e+00,0.000000e+00,-2.170838e+00,1.734378e-09,,HOLDS,,,,,,\ncompressor,compressor,-4.498043e+00,2.035129e+00,7.817669e+00,2.968026e-08,1.284497e+00,0.8357,HOLDS,,,,,,\ncondenser,phaseChanger,2.035129e+00,-1.508466e+00,0.000000e+00,-2.536018e+00,1.007577e+00,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,7.817669e+00,-4.706856e+00,3.110812e+00,0.6021,HOLDS,,4.706856e+00,0.000000e+00,4.706856e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-7.817669\nW_shaft,7.817669\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,48.2785\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,333.150,26.1449,0.0000,0.000000,10.8574,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,263.150,2.9064,0.2606,0.000000,10.8574,1.000000\nvapourHP,intermediate,3.600000,61.308000,475.623,26.1449,1.0000,0.000000,34.9967,1.000000\nvapourLP,intermediate,3.600000,61.308000,263.150,2.9064,1.0000,0.000000,27.1790,1.000000\n"
+   }
+  },
+  "utility": {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 308.15,
+    "eta": 0.75,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "13.49992161"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 308.150000007,
+      "P": 1349992.161,
+      "vf": 0,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 240.000000009,
+      "P": 102171.0649,
+      "vf": 0.23109457568,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 484.806115494,
+      "P": 1349992.161,
+      "vf": 1,
+      "H": 35746.0990304,
+      "H_kW": 35.7460990304,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 240.00000001,
+      "P": 102171.0649,
+      "vf": 1,
+      "H": 26640.4222548,
+      "H_kW": 26.6404222548,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 102171.0649,
+      "P_out": 1349992.161,
+      "T_in": 240.00000001,
+      "T_out": 484.806115494,
+      "T_out_isen": 431.664431564,
+      "W_isen": 6829.25694012,
+      "W_isen_kW": 6.82925694012,
+      "W_shaft": 9105.67592016,
+      "W_shaft_kW": 9.10567592016,
+      "dS_gen": 4.97266609166,
+      "dT": 244.806115484,
+      "dT_isen": 191.664431554,
+      "eta_isen": 0.75,
+      "ratio": 13.2130575552
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 1349992.161,
+      "Q": -27034.3094355,
+      "Q_kW": -27.0343094355,
+      "Q_latent_kW": -19.1171131349,
+      "Q_sensible_kW": -7.9171963006,
+      "T_in": 484.806115494,
+      "T_out": 308.150000007,
+      "Tsat": 308.150000007,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 102171.0649,
+      "Q": 17928.6326598,
+      "Q_kW": 17.9286326598,
+      "Q_latent_kW": 17.9286326598,
+      "Q_sensible_kW": 1.39941391808e-11,
+      "T_in": 240.000000009,
+      "T_out": 240.00000001,
+      "Tsat": 240.00000001,
+      "vf_in": 0.23109457568,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 1349992.161,
+      "P_out": 102171.0649,
+      "Q_in": 2.8982977819e-05,
+      "Q_out": 0.00440705946206,
+      "T_in": 308.150000007,
+      "T_out": 240.000000009,
+      "dP": 1247821.0961,
+      "dT": -68.1499999976,
+      "massFlow": 0.01703,
+      "rho_L_out": 681.430921897,
+      "rho_V_out": 0.896919128227,
+      "rho_in": 587.58627586,
+      "rho_out": 3.86425464567,
+      "vf": 0.23109457568,
+      "volumeRatio": 152.056820717,
+      "x_mass_out": 0.23109457568
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": -8.55530583266e-07,
+     "Q_heat_kW": -9.10567677569,
+     "W_shaft_kW": 9.10567592016,
+     "H_products_kW": 0,
+     "residual_kW": -8.55530583266e-07,
+     "residual_pct": -1.58230525334e-06,
+     "residual_pct_available": true,
+     "residual_denom_kW": 54.0686180155,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.400000000000e+02,1.021710648515e+05,6.814309219088e+02,8.969191287526e-01,1.951460876752e+05,1.564323091852e+06,8.981154341739e+02,6.603019618243e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.081500000000e+02,1.349992160726e+06,5.875862758713e+02,1.044802434801e+01,5.115554664911e+05,1.634110553613e+06,2.049433275679e+03,5.692318517028e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,3.490185e+01,3.774679e+01,0.000000e+00,2.844939e+00,8.927756e-04,0.000000e+00,308.150,240.000,2.844939e+00,HOLDS,,,none\nevaporator,phaseChanger,3.774679e+01,1.124494e+02,7.470264e+01,6.194628e-09,1.668251e-03,1.792863e+01,240.000,240.000,6.194628e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.124494e+02,1.174221e+02,1.764686e-06,4.972664e+00,2.465004e-03,8.555306e-07,484.806,240.000,4.972666e+00,HOLDS,,,UNDECLARED heat implied by the first law (dH - W) at the unit's stream temperature\ncondenser,phaseChanger,1.174221e+02,3.490185e+01,-8.773101e+01,5.210764e+00,1.689529e-03,-2.703431e+01,484.806,308.150,5.210764e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-1.302837e+01,1.302837e+01,6.715560e-03,-9.105676e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.694197e+00,-2.542415e+00,0.000000e+00,0.000000e+00,8.482187e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.542415e+00,-6.886374e+00,0.000000e+00,-4.343958e+00,1.846928e-09,,HOLDS,,,,,,\ncompressor,compressor,-6.886374e+00,7.367028e-01,9.105676e+00,3.293894e-07,1.482600e+00,0.8372,HOLDS,,,,,,\ncondenser,phaseChanger,7.367028e-01,-1.694197e+00,0.000000e+00,-8.773101e-01,1.553589e+00,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,9.105676e+00,-5.221268e+00,3.884408e+00,0.5734,HOLDS,,5.221268e+00,0.000000e+00,5.221268e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,-0.000001\nQ_heat,-9.105677\nW_shaft,9.105676\nH_products,0.000000\ninputs,-0.000001\noutputs,0.000000\nresidual,-0.000001\nresidual_pct,0.0000\nresidual_denom_kW,54.0686\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,308.150,13.4999,0.0000,0.000000,8.7118,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,240.000,1.0217,0.2311,0.000000,8.7118,1.000000\nvapourHP,intermediate,3.600000,61.308000,484.806,13.4999,1.0000,0.000000,35.7461,1.000000\nvapourLP,intermediate,3.600000,61.308000,240.000,1.0217,1.0000,0.000000,26.6404,1.000000\n"
+   }
+  },
+  "domestic": {
+   "knobs": {
+    "Te": 278.15,
+    "Tc": 333.15,
+    "eta": 0.75,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "5.155602991",
+    "26.14493749"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 333.149999996,
+      "P": 2614493.749,
+      "vf": 0,
+      "H": 10857.4179802,
+      "H_kW": 10.8574179802,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 278.150000002,
+      "P": 515560.2991,
+      "vf": 0.216034039736,
+      "H": 10857.4179802,
+      "H_kW": 10.8574179802,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 431.7224868,
+      "P": 2614493.749,
+      "vf": 1,
+      "H": 33008.5326566,
+      "H_kW": 33.0085326566,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 278.150000002,
+      "P": 515560.2991,
+      "vf": 1,
+      "H": 27463.1254569,
+      "H_kW": 27.4631254569,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 515560.2991,
+      "P_out": 2614493.749,
+      "T_in": 278.150000002,
+      "T_out": 431.7224868,
+      "T_out_isen": 401.888253154,
+      "W_isen": 4159.05539977,
+      "W_isen_kW": 4.15905539977,
+      "W_shaft": 5545.4071997,
+      "W_shaft_kW": 5.5454071997,
+      "dS_gen": 3.32827918433,
+      "dT": 153.572486798,
+      "dT_isen": 123.738253152,
+      "eta_isen": 0.75,
+      "ratio": 5.07116966447
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 2614493.749,
+      "Q": -22151.1146764,
+      "Q_kW": -22.1511146764,
+      "Q_latent_kW": -16.9925008654,
+      "Q_sensible_kW": -5.15861381098,
+      "T_in": 431.7224868,
+      "T_out": 333.149999996,
+      "Tsat": 333.149999996,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 515560.2991,
+      "Q": 16605.7074767,
+      "Q_kW": 16.6057074767,
+      "Q_latent_kW": 16.6057074767,
+      "Q_sensible_kW": 1.7763568394e-14,
+      "T_in": 278.150000002,
+      "T_out": 278.150000002,
+      "Tsat": 278.150000002,
+      "vf_in": 0.216034039736,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 2614493.749,
+      "P_out": 515560.2991,
+      "Q_in": 3.12296114794e-05,
+      "Q_out": 0.000915573394423,
+      "T_in": 333.149999996,
+      "T_out": 278.150000002,
+      "dP": 2098933.4499,
+      "dT": -54.999999994,
+      "massFlow": 0.01703,
+      "rho_L_out": 631.774846127,
+      "rho_V_out": 4.11325046583,
+      "rho_in": 545.315781825,
+      "rho_out": 18.6003657421,
+      "vf": 0.216034039736,
+      "volumeRatio": 29.3174763005,
+      "x_mass_out": 0.216034039736
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": 7.38253902455e-12,
+     "Q_heat_kW": -5.54540719969,
+     "W_shaft_kW": 5.5454071997,
+     "H_products_kW": 0,
+     "residual_kW": 7.38253902455e-12,
+     "residual_pct": 1.66640350438e-11,
+     "residual_pct_available": true,
+     "residual_denom_kW": 44.3022293528,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.781500000000e+02,5.155602990667e+05,6.317748461298e+02,4.113250470073e+00,3.688465330534e+05,1.612632146567e+06,1.567061823805e+03,6.038698039924e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.331500000000e+02,2.614493749268e+06,5.453157818171e+02,2.048428955941e+01,6.375465637457e+05,1.635344617875e+06,2.435430217956e+03,5.430471653133e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,4.147538e+01,4.313848e+01,0.000000e+00,1.663103e+00,1.012428e-03,0.000000e+00,333.150,278.150,1.663103e+00,HOLDS,,,none\nevaporator,phaseChanger,4.313848e+01,1.028390e+02,5.970055e+01,6.016299e-09,1.626064e-03,1.660571e+01,278.150,278.150,6.016299e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.028390e+02,1.061673e+02,0.000000e+00,3.328279e+00,2.256353e-03,0.000000e+00,431.722,278.150,3.328279e+00,HOLDS,,,none\ncondenser,phaseChanger,1.061673e+02,4.147538e+01,-6.648991e+01,1.797983e+00,1.642716e-03,-2.215111e+01,431.722,333.150,1.797983e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-6.789365e+00,6.789365e+00,6.537561e-03,-5.545407e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.508466e+00,-2.004320e+00,0.000000e+00,0.000000e+00,4.958541e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.004320e+00,-3.198331e+00,0.000000e+00,-1.194011e+00,1.793759e-09,,HOLDS,,,,,,\ncompressor,compressor,-3.198331e+00,1.354750e+00,5.545407e+00,0.000000e+00,9.923264e-01,0.8211,HOLDS,,,,,,\ncondenser,phaseChanger,1.354750e+00,-1.508466e+00,0.000000e+00,-2.327147e+00,5.360687e-01,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,5.545407e+00,-3.521158e+00,2.024249e+00,0.6350,HOLDS,,3.521158e+00,0.000000e+00,3.521158e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-5.545407\nW_shaft,5.545407\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,44.3022\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,333.150,26.1449,0.0000,0.000000,10.8574,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,278.150,5.1556,0.2160,0.000000,10.8574,1.000000\nvapourHP,intermediate,3.600000,61.308000,431.722,26.1449,1.0000,0.000000,33.0085,1.000000\nvapourLP,intermediate,3.600000,61.308000,278.150,5.1556,1.0000,0.000000,27.4631,1.000000\n"
+   }
+  },
+  "freezer": {
+   "knobs": {
+    "Te": 243.15,
+    "Tc": 313.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.193756387",
+    "15.54533755"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 313.150000005,
+      "P": 1554533.755,
+      "vf": 0,
+      "H": 9130.1480838,
+      "H_kW": 9.1301480838,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 243.150000007,
+      "P": 119375.6387,
+      "vf": 0.240393752039,
+      "H": 9130.1480838,
+      "H_kW": 9.1301480838,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 539.880219907,
+      "P": 1554533.755,
+      "vf": 1,
+      "H": 38115.1768667,
+      "H_kW": 38.1151768667,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 243.150000007,
+      "P": 119375.6387,
+      "vf": 1,
+      "H": 26719.953385,
+      "H_kW": 26.719953385,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 119375.6387,
+      "P_out": 1554533.755,
+      "T_in": 243.150000007,
+      "T_out": 539.880219907,
+      "T_out_isen": 435.398398911,
+      "W_isen": 6837.13408903,
+      "W_isen_kW": 6.83713408903,
+      "W_shaft": 11395.2234817,
+      "W_shaft_kW": 11.3952234817,
+      "dS_gen": 9.37736140075,
+      "dT": 296.730219899,
+      "dT_isen": 192.248398904,
+      "eta_isen": 0.6,
+      "ratio": 13.0222026196
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 1554533.755,
+      "Q": -28985.0287829,
+      "Q_kW": -28.9850287829,
+      "Q_latent_kW": -18.7271094973,
+      "Q_sensible_kW": -10.2579192856,
+      "T_in": 539.880219907,
+      "T_out": 313.150000005,
+      "Tsat": 313.150000005,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 119375.6387,
+      "Q": 17589.8053012,
+      "Q_kW": 17.5898053012,
+      "Q_latent_kW": 17.5898053012,
+      "Q_sensible_kW": 6.39488462184e-14,
+      "T_in": 243.150000007,
+      "T_out": 243.150000007,
+      "Tsat": 243.150000007,
+      "vf_in": 0.240393752039,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 1554533.755,
+      "P_out": 119375.6387,
+      "Q_in": 2.93818212513e-05,
+      "Q_out": 0.00396522873415,
+      "T_in": 313.150000005,
+      "T_out": 243.150000007,
+      "dP": 1435158.1163,
+      "dT": -69.9999999976,
+      "massFlow": 0.01703,
+      "rho_L_out": 677.540847571,
+      "rho_V_out": 1.03744665098,
+      "rho_in": 579.610087963,
+      "rho_out": 4.29483420548,
+      "vf": 0.240393752039,
+      "volumeRatio": 134.955171779,
+      "x_mass_out": 0.240393752039
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": -3.89732690564e-12,
+     "Q_heat_kW": -11.3952234817,
+     "W_shaft_kW": 11.3952234817,
+     "H_products_kW": 0,
+     "residual_kW": -3.89732690564e-12,
+     "residual_pct": -6.72299988872e-12,
+     "residual_pct_available": true,
+     "residual_denom_kW": 57.9700575659,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.431500000000e+02,1.193756386573e+05,6.775408475806e+02,1.037446651704e+00,2.092469450632e+05,1.568993152352e+06,9.563817951254e+02,6.548593217245e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.131500000000e+02,1.554533754788e+06,5.796100879707e+02,1.202380797776e+01,5.361214376622e+05,1.635775547803e+06,2.127384880482e+03,5.638973927715e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,3.622936e+01,3.918117e+01,0.000000e+00,2.951803e+00,9.203946e-04,0.000000e+00,313.150,243.150,2.951803e+00,HOLDS,,,none\nevaporator,phaseChanger,3.918117e+01,1.115225e+02,7.234137e+01,6.121742e-09,1.673326e-03,1.758981e+01,243.150,243.150,6.121742e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.115225e+02,1.208999e+02,0.000000e+00,9.377361e+00,2.490514e-03,0.000000e+00,539.880,243.150,9.377361e+00,HOLDS,,,none\ncondenser,phaseChanger,1.208999e+02,3.622936e+01,-9.255957e+01,7.889029e+00,1.737582e-03,-2.898503e+01,539.880,313.150,7.889029e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-2.021819e+01,2.021819e+01,6.821817e-03,-1.139522e+01,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.671637e+00,-2.551717e+00,0.000000e+00,0.000000e+00,8.800801e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.551717e+00,-6.530493e+00,0.000000e+00,-3.978776e+00,1.825197e-09,,HOLDS,,,,,,\ncompressor,compressor,-6.530493e+00,2.068871e+00,1.139522e+01,0.000000e+00,2.795860e+00,0.7546,HOLDS,,,,,,\ncondenser,phaseChanger,2.068871e+00,-1.671637e+00,0.000000e+00,-1.388394e+00,2.352114e+00,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,1.139522e+01,-5.367169e+00,6.028054e+00,0.4710,HOLDS,,5.367169e+00,0.000000e+00,5.367169e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-11.395223\nW_shaft,11.395223\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,57.9701\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,313.150,15.5453,0.0000,0.000000,9.1301,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,243.150,1.1938,0.2404,0.000000,9.1301,1.000000\nvapourHP,intermediate,3.600000,61.308000,539.880,15.5453,1.0000,0.000000,38.1152,1.000000\nvapourLP,intermediate,3.600000,61.308000,243.150,1.1938,1.0000,0.000000,26.7200,1.000000\n"
+   }
+  },
+  "subcooled": {
+   "knobs": {
+    "Te": 263.15,
+    "Tc": 308.15,
+    "eta": 0.75,
+    "SH": 0,
+    "SC": 5
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "2.906396149",
+    "13.49992161"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 303.150000007,
+      "P": 1349992.161,
+      "vf": 0,
+      "H": 8298.87938564,
+      "H_kW": 8.29887938564,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 0.14470828222,
+      "H": 8298.87938564,
+      "H_kW": 8.29887938564,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 402.87991565,
+      "P": 1349992.161,
+      "vf": 1,
+      "H": 32243.1112038,
+      "H_kW": 32.2431112038,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 1,
+      "H": 27179.0203945,
+      "H_kW": 27.1790203945,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 290639.6149,
+      "P_out": 1349992.161,
+      "T_in": 263.15,
+      "T_out": 402.87991565,
+      "T_out_isen": 373.507245318,
+      "W_isen": 3798.06810702,
+      "W_isen_kW": 3.79806810702,
+      "W_shaft": 5064.09080935,
+      "W_shaft_kW": 5.06409080935,
+      "dS_gen": 3.26332305296,
+      "dT": 139.72991565,
+      "dT_isen": 110.357245318,
+      "eta_isen": 0.75,
+      "ratio": 4.64490073545
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 1349992.161,
+      "Q": -23944.2318182,
+      "Q_kW": -23.9442318182,
+      "Q_latent_kW": -19.1171131349,
+      "Q_sensible_kW": -4.82711868328,
+      "T_in": 402.87991565,
+      "T_out": 303.150000007,
+      "Tsat": 308.150000007,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 290639.6149,
+      "Q": 18880.1410088,
+      "Q_kW": 18.8801410088,
+      "Q_latent_kW": 18.8801410088,
+      "Q_sensible_kW": 1.42108547152e-14,
+      "T_in": 263.15,
+      "T_out": 263.15,
+      "Tsat": 263.15,
+      "vf_in": 0.14470828222,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 1349992.161,
+      "P_out": 290639.6149,
+      "Q_in": 2.85952700775e-05,
+      "Q_out": 0.00105315346213,
+      "T_in": 303.150000007,
+      "T_out": 263.15,
+      "dP": 1059352.5461,
+      "dT": -40.0000000066,
+      "massFlow": 0.01703,
+      "rho_L_out": 652.014098393,
+      "rho_V_out": 2.39071447396,
+      "rho_in": 595.55303915,
+      "rho_out": 16.1704828521,
+      "vf": 0.14470828222,
+      "volumeRatio": 36.8296385827,
+      "x_mass_out": 0.14470828222
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": 1.00186525742e-12,
+     "Q_heat_kW": -5.06409080935,
+     "W_shaft_kW": 5.06409080935,
+     "H_products_kW": 0,
+     "residual_kW": 1.00186525742e-12,
+     "residual_pct": 2.0920806001e-12,
+     "residual_pct_available": true,
+     "residual_denom_kW": 47.8884636364,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.631500000000e+02,2.906396148950e+05,6.520140983939e+02,2.390714476454e+00,2.997366844131e+05,1.595949524011e+06,1.312962803892e+03,6.238719367062e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.081500000000e+02,1.349992160726e+06,5.875862758713e+02,1.044802434801e+01,5.115554664911e+05,1.634110553613e+06,2.049433275679e+03,5.692318517028e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,3.355091e+01,3.449870e+01,0.000000e+00,9.477886e-01,8.467854e-04,0.000000e+00,303.150,263.150,9.477886e-01,HOLDS,,,none\nevaporator,phaseChanger,3.449870e+01,1.062454e+02,7.174669e+01,6.729034e-09,1.573730e-03,1.888014e+01,263.150,263.150,6.729034e-09,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.062454e+02,1.095087e+02,0.000000e+00,3.263323e+00,2.323830e-03,0.000000e+00,402.880,263.150,3.263323e+00,HOLDS,,,none\ncondenser,phaseChanger,1.095087e+02,3.355091e+01,-7.898477e+01,3.026966e+00,1.596886e-03,-2.394423e+01,402.880,303.150,3.026966e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-7.238078e+00,7.238078e+00,6.341231e-03,-5.064091e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.704326e+00,-1.986909e+00,0.000000e+00,0.000000e+00,2.825832e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-1.986909e+00,-4.498043e+00,0.000000e+00,-2.511134e+00,2.006261e-09,,HOLDS,,,,,,\ncompressor,compressor,-4.498043e+00,-4.069118e-01,5.064091e+00,0.000000e+00,9.729598e-01,0.8079,HOLDS,,,,,,\ncondenser,phaseChanger,-4.069118e-01,-1.704326e+00,0.000000e+00,-3.949238e-01,9.024899e-01,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,5.064091e+00,-2.906058e+00,2.158033e+00,0.5739,HOLDS,,2.906058e+00,0.000000e+00,2.906058e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-5.064091\nW_shaft,5.064091\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,47.8885\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,303.150,13.4999,0.0000,0.000000,8.2989,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,263.150,2.9064,0.1447,0.000000,8.2989,1.000000\nvapourHP,intermediate,3.600000,61.308000,402.880,13.4999,1.0000,0.000000,32.2431,1.000000\nvapourLP,intermediate,3.600000,61.308000,263.150,2.9064,1.0000,0.000000,27.1790,1.000000\n"
+   }
+  },
+  "superheated": {
+   "knobs": {
+    "Te": 263.15,
+    "Tc": 308.15,
+    "eta": 0.75,
+    "SH": 5,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "2.906396149",
+    "13.49992161"
+   ],
+   "result": {
+    "converged": true,
+    "streams": {
+     "liquidHP": {
+      "F": 0.001,
+      "T": 308.150000007,
+      "P": 1349992.161,
+      "vf": 0,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "twoPhaseLP": {
+      "F": 0.001,
+      "T": 263.15,
+      "P": 290639.6149,
+      "vf": 0.163413581192,
+      "H": 8711.78959493,
+      "H_kW": 8.71178959493,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourHP": {
+      "F": 0.001,
+      "T": 410.740199033,
+      "P": 1349992.161,
+      "vf": 1,
+      "H": 32578.5393099,
+      "H_kW": 32.5785393099,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     },
+     "vapourLP": {
+      "F": 0.001,
+      "T": 268.15,
+      "P": 290639.6149,
+      "vf": 1,
+      "H": 27394.1753424,
+      "H_kW": 27.3941753424,
+      "F_mass": 0.01703,
+      "F_solid_mass": 0,
+      "composition": {
+       "NH3": 1
+      }
+     }
+    },
+    "kpis": {
+     "compressor": {
+      "F": 0.001,
+      "P_in": 290639.6149,
+      "P_out": 1349992.161,
+      "T_in": 268.15,
+      "T_out": 410.740199033,
+      "T_out_isen": 380.527565296,
+      "W_isen": 3888.2732847,
+      "W_isen_kW": 3.8882732847,
+      "W_shaft": 5184.3643796,
+      "W_shaft_kW": 5.1843643796,
+      "dS_gen": 3.27791438279,
+      "dT": 142.590199033,
+      "dT_isen": 112.377565296,
+      "eta_isen": 0.75,
+      "ratio": 4.64490073545
+     },
+     "condenser": {
+      "F": 0.001,
+      "P": 1349992.161,
+      "Q": -23866.749715,
+      "Q_kW": -23.866749715,
+      "Q_latent_kW": -19.1171131349,
+      "Q_sensible_kW": -4.74963658004,
+      "T_in": 410.740199033,
+      "T_out": 308.150000007,
+      "Tsat": 308.150000007,
+      "vf_in": 1,
+      "vf_out": 0
+     },
+     "evaporator": {
+      "F": 0.001,
+      "P": 290639.6149,
+      "Q": 18682.3857475,
+      "Q_kW": 18.6823857475,
+      "Q_latent_kW": 18.4672307995,
+      "Q_sensible_kW": 0.215154947966,
+      "T_in": 263.15,
+      "T_out": 268.15,
+      "Tsat": 263.15,
+      "vf_in": 0.163413581192,
+      "vf_out": 1
+     },
+     "expansionValve": {
+      "F": 0.001,
+      "P_in": 1349992.161,
+      "P_out": 290639.6149,
+      "Q_in": 2.8982977819e-05,
+      "Q_out": 0.00118591010272,
+      "T_in": 308.150000007,
+      "T_out": 263.15,
+      "dP": 1059352.5461,
+      "dT": -45.0000000066,
+      "massFlow": 0.01703,
+      "rho_L_out": 652.014098393,
+      "rho_V_out": 2.39071447396,
+      "rho_in": 587.58627586,
+      "rho_out": 14.3602790473,
+      "vf": 0.163413581192,
+      "volumeRatio": 40.9174692167,
+      "x_mass_out": 0.163413581192
+     }
+    },
+    "globalEnergyBoundary": {
+     "H_feeds_kW": 0,
+     "Q_boundary_kW": 4.12160961361e-07,
+     "Q_heat_kW": -5.18436396744,
+     "W_shaft_kW": 5.1843643796,
+     "H_products_kW": 0,
+     "residual_kW": 4.12160961361e-07,
+     "residual_pct": 8.63462689148e-07,
+     "residual_pct_available": true,
+     "residual_denom_kW": 47.7334998421,
+     "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+     "n_feeds": 0,
+     "n_products": 0,
+     "n_gap": 0,
+     "noBoundary": false,
+     "datum": "elements"
+    },
+    "componentMolarMass": {
+     "NH3": 17.03
+    }
+   },
+   "files": {
+    "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.631500000000e+02,2.906396148950e+05,6.520140983939e+02,2.390714476454e+00,2.997366844131e+05,1.595949524011e+06,1.312962803892e+03,6.238719367062e+03\n",
+    "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.081500000000e+02,1.349992160726e+06,5.875862758713e+02,1.044802434801e+01,5.115554664911e+05,1.634110553613e+06,2.049433275679e+03,5.692318517028e+03\n",
+    "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nexpansionValve,valve,3.490185e+01,3.606781e+01,0.000000e+00,1.165960e+00,8.759858e-04,0.000000e+00,308.150,263.150,1.165960e+00,HOLDS,,,none\nevaporator,phaseChanger,3.606781e+01,1.070554e+02,6.967140e+01,1.316153e+00,1.597521e-03,1.868239e+01,268.150,263.150,1.316153e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\ncompressor,compressor,1.070554e+02,1.103333e+02,-1.537054e-06,3.277916e+00,2.340176e-03,-4.121610e-07,410.740,268.150,3.277914e+00,HOLDS,,,UNDECLARED heat implied by the first law (dH - W) at the unit's stream temperature\ncondenser,phaseChanger,1.103333e+02,3.490185e+01,-7.745173e+01,2.020301e+00,1.618640e-03,-2.386675e+01,410.740,308.150,2.020301e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-7.780329e+00,7.780329e+00,6.432323e-03,-5.184364e+00,,,,HOLDS,,,sum of unit rows\n",
+    "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nexpansionValve,valve,-1.694197e+00,-2.041827e+00,0.000000e+00,0.000000e+00,3.476309e-01,,HOLDS,,,,,,\nevaporator,phaseChanger,-2.041827e+00,-4.524380e+00,0.000000e+00,-2.090142e+00,3.924109e-01,,HOLDS,,,,,,\ncompressor,compressor,-4.524380e+00,-3.173266e-01,5.184364e+00,4.611161e-08,9.773106e-01,0.8115,HOLDS,,,,,,\ncondenser,phaseChanger,-3.173266e-01,-1.694197e+00,0.000000e+00,-7.745173e-01,6.023527e-01,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,5.184364e+00,-2.864659e+00,2.319705e+00,0.5526,HOLDS,,2.864659e+00,0.000000e+00,2.864659e+00,0.000000e+00,\n",
+    "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,0.000000\nQ_boundary,0.000000\nQ_heat,-5.184364\nW_shaft,5.184364\nH_products,0.000000\ninputs,0.000000\noutputs,0.000000\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,47.7335\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,0\nn_products,0\nn_gap,0\n",
+    "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_NH3\nliquidHP,intermediate,3.600000,61.308000,308.150,13.4999,0.0000,0.000000,8.7118,1.000000\ntwoPhaseLP,intermediate,3.600000,61.308000,263.150,2.9064,0.1634,0.000000,8.7118,1.000000\nvapourHP,intermediate,3.600000,61.308000,410.740,13.4999,1.0000,0.000000,32.5785,1.000000\nvapourLP,intermediate,3.600000,61.308000,268.150,2.9064,1.0000,0.000000,27.3942,1.000000\n"
+   }
+  }
+ }
+}

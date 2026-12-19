@@ -153,6 +153,22 @@ DOMAINS = [
      "an isentropic efficiency lies in (0, 1]; the engine refuses 0 and above 1 (Turbine.cpp:83)", False),
     (M + "rankineCycleFacts.ts", "pumpEta", 0.0, 1.0,
      "an isentropic efficiency lies in (0, 1]", False),
+    (M + "heatPumpCycleFacts.ts", "evapT", 195.49, 405.56,
+     "ammonia on Gao2023 is valid from 195.49 K (the equation's window starts there) and a saturation temperature exists up to the critical "
+     "temperature 405.56 K; the knob runs 240 to 283.15 K: it starts at ammonia's normal boiling point 239.82 K rounded up, so the evaporator "
+     "is never under vacuum, and the 32 corners of the box were measured with the compressor outlet at most 725 K and no EXTRAPOLATED line", False),
+    (M + "heatPumpCycleFacts.ts", "condT", 195.49, 405.56,
+     "the condensing temperature must lie on the saturation line of ammonia, below the critical temperature 405.56 K; the knob runs 298.15 to "
+     "343.15 K, the largest top at which the corner with the lowest efficiency keeps the compressor outlet at most 725 K (measured, C776 A0)", False),
+    (M + "heatPumpCycleFacts.ts", "eta", 0.0, 1.0,
+     "an isentropic efficiency lies in (0, 1]; the engine refuses 0 and above 1 (Compressor.cpp); the knob runs 0.60 to 1.00, the bound the "
+     "measured box needs for the compressor outlet to stay inside the equation's validity", False),
+    (M + "heatPumpCycleFacts.ts", "superheat", 0.0, 10.0,
+     "superheat is a distance above the saturation temperature, zero or positive (PhaseChanger.cpp reads it as a temperature difference); "
+     "the box was measured to 10 K", False),
+    (M + "heatPumpCycleFacts.ts", "subcool", 0.0, 10.0,
+     "subcooling is a distance below the saturation temperature, zero or positive; the box was measured to 10 K and the liquid stays above "
+     "the evaporating temperature at the smallest lift (15 K)", False),
     (M + "UtilitiesHeatQualityTool.tsx", "tC", -273.15, None,
      "the Carnot factor 1 - T0/T needs an absolute temperature above zero (the knob is in degrees C and runs "
      "30 to 900, the page's own choice around the ranges of process heat)", False),
