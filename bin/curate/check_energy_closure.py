@@ -615,8 +615,12 @@ def ratchet_kW(pin: float) -> float:
 #  291.0850 -> 288.9940 and proxy01_gas_loop 51.9550 -> 51.4890.  Both are the
 #  SAME open balances (the model-boundary step and the gas loop), measured on
 #  the new curve; neither was paid.
+#  esterification2sector RE-PINNED 288.9940 -> 285.9190 on 2026-12-19 (C779:
+#  the sourced heats of vaporisation of water, ethanol and ethyl acetate raise
+#  the reactor duty 18.41 -> 21.26 kW, hence the energy-exchanged denominator).
+#  The SAME open model-boundary step; not paid.
 KNOWN_OPEN = {
-    "tutorials/steady/flowsheets/esterification2sector": 288.9940,
+    "tutorials/steady/flowsheets/esterification2sector": 285.9190,
     #  proxy01_gas_loop LEFT THIS LIST ON 2026-11-24 (DEV.md 4c C493): its turbine
     #  priced a condensing outlet (V/F 0.91 at the old fixed point) as dry vapour
     #  while the report re-flashed it, a gap of 3927 J/mol = 1.02 kW.  The
