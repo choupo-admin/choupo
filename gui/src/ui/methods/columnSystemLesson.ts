@@ -113,15 +113,11 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     note: "A partial condenser returns the reflux as a liquid and leaves the distillate as a vapour; then "
       + "\\(V_1 = L_0 + D\\) still holds but \\(x_D\\) is the composition of the vapour product, not of the "
       + "reflux.  The engine reports the duty of the condenser as a negative number, heat leaving the "
-<<<<<<< HEAD
-      + "system; the formula above is the heat removed, positive.",
+      + "system; the formula above is its magnitude, the heat removed, positive.",
     defines: [
       { id: "total-condenser", name: "Total condenser", terms: ["total condenser", "total condensers"] },
       { id: "partial-condenser", name: "Partial condenser", terms: ["partial condenser", "partial condensers"] },
     ],
-=======
-      + "system; the formula above is its magnitude, the heat removed, positive.",
->>>>>>> worktree-agent-aabfdb9b5e1c245ce
   },
   {
     n: 3,

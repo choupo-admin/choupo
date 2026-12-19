@@ -555,3 +555,32 @@ at 0.380 and 0.692 reproduce `sens_price_ProductNH3_NPV_{low,high}`.
   76 s base case as witness; a cost curve drawn from typed industry data;
   the 50 bar case as a "route"; an NPV by the page's own linear formula in
   place of a run.
+
+## Architect's decisions (2026-12-19/20)
+
+1. K1 starts now, in parallel with R0 (it carries engine numbers only).
+2. The eight "producers" are a declared teaching construction and the page
+   says so in its first step and in a limit: one plant model, eight sets of
+   cited hydrogen costs and scales.
+3. GEOGRAPHY enters as a step of its own in K2 (Vítor, 19-12: "sabes como se
+   gere a estratégia de competição geográfica?"): the DELIVERED cost of a
+   producer in a market is its cash cost at the gate (engine) plus freight and
+   duty (declared inputs of the page, origin `assumption`, each a knob with a
+   stated range and, where a public figure exists and is verified, a
+   reference); a producer's natural market is where its delivered cost is
+   below the others'; the price of a region that imports is the IMPORT PARITY
+   (the marginal exporter's delivered cost) and of a region that exports the
+   EXPORT PARITY (netback); products that travel badly (low value per tonne,
+   hazardous) have regional markets and plants near the customer, products
+   that travel well have one world price; building at the feedstock and
+   shipping the product against building at the market; pipelines, terminals
+   and swaps; trade measures named with references only.  Two regions, the
+   same eight producers split between them, one freight knob: the curve of
+   each region is redrawn and the page shows who serves which market.  Homes:
+   `delivered-cost`, `import-parity`, `netback`.  E4 (an electricity price key)
+   stays a request to Main; until it lands location differs by hydrogen cost
+   and freight only.
+4. Take-or-pay and formula pricing are shown as the two families of runs the
+   design measured; E2 and E3 go to Main.
+5. The first-edition record of Porter 1980 not being found, the chapter cites
+   the edition whose record was verified.

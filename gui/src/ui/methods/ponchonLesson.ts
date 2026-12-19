@@ -119,13 +119,8 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Tie lines",
-<<<<<<< HEAD
-    body: "A tie line joins a saturated liquid \\((x, h)\\) to the saturated vapour \\((y^*, H)\\) in "
-      + "equilibrium with it; the two share one temperature.  An {@equilibrium-stage|equilibrium stage} is one tie line: the "
-=======
     body: "A tie line joins a saturated liquid \\((x, h_L)\\) to the saturated vapour \\((y^*, h_V)\\) in "
-      + "equilibrium with it; the two share one temperature.  An equilibrium stage is one tie line: the "
->>>>>>> worktree-agent-aabfdb9b5e1c245ce
+      + "equilibrium with it; the two share one temperature.  An {@equilibrium-stage|equilibrium stage} is one tie line: the "
       + "liquid and the vapour leaving it are its two ends.  The engine publishes each equilibrium as one "
       + "row carrying both ends and the temperature, so that no pairing of separate rows is required.  A row "
       + "is solved from the liquid side (role bubble: the bubble temperature of a grid composition and "
