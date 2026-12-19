@@ -8168,6 +8168,54 @@ to the digits of the saturation solve: equal chemical potential in the two phase
 \end{tutgolden}
 
 \clearpage
+\tutentry{refEoS03\_ammonia\_dome}{tutorials/props/thermo/refEoS03\_ammonia\_dome}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{evap}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{cond}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{evapMin}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{evapMax}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{condMin}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{condMax}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{dome200}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{dome225}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{dome250}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{dome275}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{dome300}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{dome325}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Ammonia on its reference equation (Gao 2023): the saturation pressures of the heat-pump cycle (evaporating 263.15 K and condensing 308.15 K, the two ends of the knob domain), the saturation dome from 200 to 400 K (T, psat, rho, h, s of both branches) and three superheated states on the condensing isobar; the properties the vapour-compression chapter draws its T-s and log P-h diagrams from.}
+\begin{tutnarrative}
+the saturation properties of ammonia that the heat-pump cycle (steady/power/heatPump01\_ammonia\_cycle) is built on, all from the reference equation of Gao et al. (2023), valid 195.49 to 725 K.
+
+evap, cond the saturation pressure at the evaporating (263.15 K) and condensing (308.15 K) temperatures: the two pressures typed into the cycle, 2.906396 and 13.499922 bar, and the saturated enthalpies whose difference is the cycle's evaporator duty evapMin..condMax the same at the ends of the knob domain of the chapter (evaporating 240 to 283.15 K, condensing 298.15 to 343.15 K) dome200..dome400 the dome, T, psat, rhoL, rhoV, hL, hV, sL, sV, every 25 K: the T-s and log P-h diagrams isobar330..400 three vapour states on the condensing isobar (13.499922 bar): the superheat horn of the T-s diagram
+
+referenceEoS gives ONE saturation point per operation, hence one operation per temperature.
+
+\end{tutnarrative}
+\tutreadme{Ammonia on its reference equation (Gao et al. 2023, valid 195.49 to 725 K), choupoProps, operations of type referenceEoS. referenceEoS gives ONE saturation point per operation, hence one operation per temperature:}
+\tutreadme{$\ast$ evap (263.15 K) and cond (308.15 K): saturation pressure 290 639.6 Pa and 1 349 992.2 Pa, the two pressures typed into steady/power/heatPump01\_ammonia\_cycle (2.906396 and 13.499922 bar), and the saturated enthalpies whose difference, times the mass flow, is that cycle's evaporator duty: m (h\_V(263.15 K) - h\_L(308.15 K)) = 0.01703 (1 595 949.5 - 511 555.5) = 18.4672 kW, equal to the cycle's engine duty to 1e-6 relative. $\ast$ evapMin 240 K, evapMax 283.15 K, condMin 298.15 K, condMax 343.15 K: the saturation pressures at the ends of the chapter's knob domain (the domain is measured in the README of the cycle). $\ast$ dome200 to dome400 every 25 K: T, psat, rhoL, rhoV, hL, hV, sL, sV (J/kg, J/(kg K)), the dome of the T-s and log P-h diagrams (the critical temperature is 405.56 K). $\ast$ isobar330, isobar360, isobar400: three vapour states on the condensing isobar (13.499922 bar), the superheat horn of the T-s diagram (the cycle's compressor outlet is at 402.88 K).}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, to be built) and checked against steady/power/heatPump01\_ammonia\_cycle. The property surface is held by the record's own check values (every check value of Gao2023 reproduced at load); no experimental anchor is claimed.}
+\begin{tutgolden}
+\goldrow{diag}{evap}{T}{263.15}
+\goldrow{diag}{evap}{checkValues}{100}
+\goldrow{diag}{evap}{checksReproduced}{100}
+\goldrow{diag}{evap}{hL}{299736.684413}
+\goldrow{diag}{evap}{hLV}{1296212.8396}
+\goldrow{diag}{evap}{hV}{1595949.52401}
+\goldrow{diag}{evap}{psat}{290639.614895}
+\goldrow{diag}{evap}{rhoL}{652.014098394}
+\goldrow{diag}{evap}{rhoV}{2.39071447645}
+\goldrow{diag}{evap}{sL}{1312.96280389}
+\goldrow{diag}{evap}{sV}{6238.71936706}
+\goldrow{diag}{evap}{worstCheckRelDev}{3.77066525762e-07}
+\goldrow{diag}{cond}{T}{308.15}
+\goldrow{diag}{cond}{checkValues}{100}
+\goldmore{211}
+\end{tutgolden}
+
+\clearpage
 \tutentry{stability01\_ethanol\_water}{tutorials/props/thermo/stability01\_ethanol\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

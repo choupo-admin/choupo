@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  refEoS03_ammonia_dome --- the saturation properties of ammonia that the
+  heat-pump cycle (steady/power/heatPump01_ammonia_cycle) is built on, all
+  from the reference equation of Gao et al. (2023), valid 195.49 to 725 K.
+
+    evap, cond          the saturation pressure at the evaporating (263.15 K)
+                        and condensing (308.15 K) temperatures: the two
+                        pressures typed into the cycle, 2.906396 and
+                        13.499922 bar, and the saturated enthalpies whose
+                        difference is the cycle's evaporator duty
+    evapMin..condMax    the same at the ends of the knob domain of the
+                        chapter (evaporating 240 to 283.15 K, condensing
+                        298.15 to 343.15 K)
+    dome200..dome400    the dome, T, psat, rhoL, rhoV, hL, hV, sL, sV, every
+                        25 K: the T-s and log P-h diagrams
+    isobar330..400      three vapour states on the condensing isobar
+                        (13.499922 bar): the superheat horn of the T-s diagram
+
+  referenceEoS gives ONE saturation point per operation, hence one operation
+  per temperature.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    { name evap; type referenceEoS; equation Gao2023; saturation { T 263.15 K; } output { file Gao2023_evap.csv; } }
+    { name cond; type referenceEoS; equation Gao2023; saturation { T 308.15 K; } output { file Gao2023_cond.csv; } }
+    { name evapMin; type referenceEoS; equation Gao2023; saturation { T 240 K; } output { file Gao2023_evapMin.csv; } }
+    { name evapMax; type referenceEoS; equation Gao2023; saturation { T 283.15 K; } output { file Gao2023_evapMax.csv; } }
+    { name condMin; type referenceEoS; equation Gao2023; saturation { T 298.15 K; } output { file Gao2023_condMin.csv; } }
+    { name condMax; type referenceEoS; equation Gao2023; saturation { T 343.15 K; } output { file Gao2023_condMax.csv; } }
+    { name dome200; type referenceEoS; equation Gao2023; saturation { T 200 K; } output { file Gao2023_dome200.csv; } }
+    { name dome225; type referenceEoS; equation Gao2023; saturation { T 225 K; } output { file Gao2023_dome225.csv; } }
+    { name dome250; type referenceEoS; equation Gao2023; saturation { T 250 K; } output { file Gao2023_dome250.csv; } }
+    { name dome275; type referenceEoS; equation Gao2023; saturation { T 275 K; } output { file Gao2023_dome275.csv; } }
+    { name dome300; type referenceEoS; equation Gao2023; saturation { T 300 K; } output { file Gao2023_dome300.csv; } }
+    { name dome325; type referenceEoS; equation Gao2023; saturation { T 325 K; } output { file Gao2023_dome325.csv; } }
+    { name dome350; type referenceEoS; equation Gao2023; saturation { T 350 K; } output { file Gao2023_dome350.csv; } }
+    { name dome375; type referenceEoS; equation Gao2023; saturation { T 375 K; } output { file Gao2023_dome375.csv; } }
+    { name dome400; type referenceEoS; equation Gao2023; saturation { T 400 K; } output { file Gao2023_dome400.csv; } }
+    { name isobar330; type referenceEoS; equation Gao2023; state { T 330 K; p 1349992.2 Pa; branch vapour; } output { file Gao2023_isobar330.csv; } }
+    { name isobar360; type referenceEoS; equation Gao2023; state { T 360 K; p 1349992.2 Pa; branch vapour; } output { file Gao2023_isobar360.csv; } }
+    { name isobar400; type referenceEoS; equation Gao2023; state { T 400 K; p 1349992.2 Pa; branch vapour; } output { file Gao2023_isobar400.csv; } }
+);
