@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 144 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 148 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -58,7 +58,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Engineering family of electrolyte activity models (`electrolyte-engineering`, A): Bromley and Meissner beside Pitzer: one parameter per salt.
 - Parameter sets and solubility (`electrolyte-parameter-sets`, A): Why ion pairs, coefficients and solubility constants are one parameter set.
 - Temperature dependence of electrolyte models (`electrolyte-temperature`, A): Where an electrolyte model's temperature dependence comes from.
-- Two electrolyte models side by side (`electrolyte-side-by-side`, A): Two electrolyte models on one state: the disagreement as an error bar.
+- Two electrolyte models side by side (`electrolyte-side-by-side`, A): Two electrolyte models on one state: the range of the two predictions.
 - Salt mixtures: Pitzer mixing parameters from ternary solubility (`salt-mixing`, A): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
 - Sour-water stripping: speciation and the reactive column (`sour-water`, C): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
 - Exergy (`what-is-exergy`, C): Exergy of heat and of a stream, its destruction, second-law efficiency.
@@ -112,10 +112,12 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Equilibrium-stage and rate-based column models (`equilibrium-or-rate-based`, A): Tray efficiency, HETP and the rate-based model of a column.
 - Residue curve maps (azeotropic and extractive distillation) (`residue-curves`, A): Map where a boiling ternary goes and which products a column reaches.
 - A network of columns (`column-network`, A): Column sequences and plants with a recycle, on two recorded plants.
+- Case study (`column-case-study`, C): One measured butane splitter, from the feed to the money.
 - Two phases in counter-current contact (`phase-contact`, C): Absorption, stripping and extraction: one solute balance, two lines, least solvent.
 - Stagewise absorption and stripping (`kremser`, C): Absorption factor and Kremser equation against the engine's stagewise absorber.
 - Height of a packed column: transfer units (`transfer-unit`, C): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
 - Mass-transfer coefficients (`one-flux-many-units`, C): Film coefficients, Henry constants, overall coefficients and reaction in the film.
+- Packings (`packing-correlations`, C): What the packing correlations say against what was measured.
 - Liquid-liquid extraction (Hunter-Nash) (`hunter-nash`, C): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - Adsorption as an operation: a fluid, a solid and a capacity (`adsorption-operation`, C): Adsorption as a system: capacity, tank, bed and regeneration cycle.
 - Adsorption isotherms from laboratory data (`adsorption-isotherms`, C): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
@@ -144,6 +146,7 @@ From the product and the capacity to the route, the integration and the investme
 - Screening routes to a product (methanol) (`route-screening`, C): Screening routes to a product, cheapest filter first.
 - Heating and cooling utilities (`utilities-heat-quality`, C): Utility levels, the level each duty takes, and the work of cold.
 - Pinch analysis (`pinch-composite`, C): Composite curves, the problem table and the minimum hot and cold utility.
+- Not the villain (`distillation-not-the-villain`, C): Where a column's exergy goes, and what a heat pump saves.
 - From the calculated to the bought (`calculated-to-bought`, C): Margin and stock between a calculated size and a bought one.
 - Materials of construction, seals and gaskets (`materials`, C): Materials of construction, seals and gaskets: wall and cost in each material.
 - Plant layout: where each item stands, and why (`plant-layout`, C): Separation, wind and zone checks and pipe lengths of a plot plan.
@@ -163,6 +166,7 @@ From the product and the capacity to the route, the integration and the investme
 
 Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.
 
+- The tank in time (`tank-response`, C): The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.
 - Where to put a control loop (`loop-placement`, C): Valve count, inventory first, loop pairing by relative gain.
 - Distillation column control (`column-control`, C): Control structures of a two-product column and its temperature-sensing tray.
 - Frequency response (Bode diagram) (`bode`, C): Frequency response of loops: Bode diagram, crossover frequencies, stability margins.
@@ -222,12 +226,12 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - 4. Reaction engineering (`reactors`): `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
 - Fluid movement (`pressure-and-flow`): `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.
-- Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `feed-stage`, `rayleigh`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`.
-- Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `hunter-nash`.
+- Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `feed-stage`, `rayleigh`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`, `column-case-study`.
+- Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
 - Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying (`drying`): `drying-balance`, `psychro`, `which-towel-dries-first`, `drying`, `dryer-selection`, `why-did-it-not-dry`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
-- Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`.
+- Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `distillation-not-the-villain`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
 - Costs and risk (`economics`): `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `patent-expiry`, `ip-strategy`, `sines-pta`.
 - Loops (`control-loops`): `loop-placement`, `column-control`.

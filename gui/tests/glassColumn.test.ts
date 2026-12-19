@@ -41,7 +41,7 @@ import type { RunResult, UnitProfile } from "../src/adapters/SolverAdapter.js";
 import {
   columnScene3d, componentBalance, deriveTraffic, envelopeResidual, glassGeometry, kValue, legendOf, rampPosition, readGlassColumn, stageBalance,
 } from "../src/case/glassColumn.js";
-import GlassColumn from "../src/ui/methods/GlassColumn.js";
+import GlassColumn, { flowText } from "../src/ui/methods/GlassColumn.js";
 
 interface Fx {
   kpis: { [k: string]: number };
@@ -243,7 +243,16 @@ describe("the rendered figure", () => {
   it("shows the duties of the exchangers", () => {
     const h = html({ model: col });
     expect(h).toContain(`${col.Q_condenser_kW.toFixed(0)} kW`);
-    expect(h).toContain(`reboiler +${col.Q_reboiler_kW.toFixed(0)} kW`);
+    expect(h).toContain(`reboiler (stage ${col.N}) +${col.Q_reboiler_kW.toFixed(0)} kW`);
+  });
+  it("the reboiler's number is on the reboiler, not on a tray: N-1 numbered trays; a pilot's small flows keep significant figures", () => {
+    const h = html({ model: col });
+    expect((h.match(/data-part="stage-number"/g) ?? []).length).toBe(col.N - 1);
+    expect(h).toContain(`${col.N - 1} trays numbered 1 to ${col.N - 1}`);
+    expect(flowText(0.05)).toBe("0.05");
+    expect(flowText(0.1)).toBe("0.1");
+    expect(flowText(12.345)).toBe("12.3");
+    expect(flowText(1328.3)).toBe("1328");
   });
   it("a picked tray shows the stage's engine numbers; the feed tray adds q and the overall balance", () => {
     const h = html({ model: col, pick: { kind: "stage", stage: 8 } });

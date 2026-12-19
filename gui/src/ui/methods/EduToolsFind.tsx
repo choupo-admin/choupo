@@ -62,7 +62,7 @@ function loadIndex(): Promise<IndexModule> {
 }
 
 const KIND_LABEL: Record<EduDoc["kind"], string> = {
-  tool: "tool", step: "chapter", heading: "chapter", limit: "limit", source: "source",
+  tool: "tool", step: "chapter", heading: "chapter", limit: "limit", source: "source", problem: "problem",
 };
 
 /** Open a hit: the tool, at its chapter. */
@@ -86,6 +86,20 @@ export function EduToolsFind(): JSX.Element {
   }, [opened, mod]);
 
   useEffect(() => { setHl(0); }, [query]);
+
+  // C774: `?workspace=methods&find=<term>` (the public catalogue's "search the
+  // lessons for ..." link) opens this dialog with the term filled, once.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const url = new URL(window.location.href);
+      const term = url.searchParams.get("find");
+      if (term === null) return;
+      url.searchParams.delete("find");
+      window.history?.replaceState?.(window.history.state, "", url.toString());
+      if (term.trim() !== "") { setQuery(term); openEduToolsFind(); }
+    } catch { /* opaque URL / blocked history */ }
+  }, []);
 
   const hits: EduHit[] = useMemo(
     () => (mod ? mod.searchEduTools(mod.eduToolsIndex(), query) : []),

@@ -599,14 +599,14 @@ export const BATCH_QUIZ: readonly QuizQuestion[] = [
     id: "time-vs-equilibrium", steps: [5, 6],
     q: "The isotherm fixes the final state of the tank.  What does the film-only rate model add, and what does it omit?",
     options: [
-      "It gives the time, but sets diffusion inside the particle to zero",
-      "It gives the time and all internal diffusion, but not the final state",
+      "It gives the time: the liquid film controls the rate, and intraparticle transport is assumed fast enough for uniform loading",
+      "It gives the time and the internal concentration profile, but not the final state",
       "It changes the final state with the particle size",
       "It shows that the time does not depend on particle diameter",
     ],
     correct: 0,
     feedback: "Equilibrium fixes the final state, not the time to reach it.  The film-only "
       + "model places the whole resistance in the liquid film around a uniformly loaded "
-      + "particle; the pore diffusion in series with it is what the Biot number compares.",
+      + "particle (the resistance to transfer inside is neglected, which is not the same as a zero diffusivity: the internal time scale is of the order R_p^2 / D_eff); the pore diffusion in series with it is what the Biot number compares.",
   },
 ];

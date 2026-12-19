@@ -356,13 +356,15 @@ describe("the lesson", () => {
     expect(read("tutorials/steady/distillation/column23_extractive_ethanol_water_glycol/0/solventRecycle"))
       .toMatch(/ethyleneGlycol\s+[\d.]+\s+kmol\/h/);
   });
-  it("is registered, live, last in the Distillation family, and its theory label exists", () => {
+  it("is registered, live, just before the case study in the Distillation family, and its theory label exists", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "column-network")!;
     expect(t.status).toBe("live");
     expect(t.theory).toBe("ch:column-network");
     const fam = METHOD_FAMILIES.find((f) => f.id === "distillation")!;
-    expect(fam.steps[fam.steps.length - 1]!.tool).toBe("column-network");
-    expect(fam.steps[fam.steps.length - 1]!.label).toBe("Network");
+    // C754: the synthesis chapter column-case-study closes the family; the network precedes it.
+    expect(fam.steps[fam.steps.length - 1]!.tool).toBe("column-case-study");
+    expect(fam.steps[fam.steps.length - 2]!.tool).toBe("column-network");
+    expect(fam.steps[fam.steps.length - 2]!.label).toBe("Network");
     expect(read("docs/theoryGuide.tex")).toContain("\\label{ch:column-network}");
     expect(read("docs/eduToolsGuide.tex")).toContain("\\label{sec:edu-column-network}");
   });

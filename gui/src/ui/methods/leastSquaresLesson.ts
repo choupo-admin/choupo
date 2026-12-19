@@ -578,7 +578,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "why-squares", steps: [2],
-    q: "The sum of squared residuals is the maximum-likelihood estimate under which assumption?",
+    q: "Minimising the sum of squared residuals gives the maximum-likelihood estimator under which assumption?",
     options: [
       "Errors that are independent, normal, of zero mean and of equal variance",
       "Errors that are always positive",
@@ -586,7 +586,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
       "Errors that are all identical",
     ],
     correct: 0,
-    feedback: "Minimising the sum of squares maximises the likelihood when the errors are "
+    feedback: "The estimator is the argument that minimises the sum of squares (the sum is the criterion); it maximises the likelihood when the errors are "
       + "independent, normal and of equal variance: a statement about the laboratory.",
   },
   {

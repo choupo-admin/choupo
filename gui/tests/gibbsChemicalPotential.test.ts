@@ -239,7 +239,8 @@ describe("(e) one quantity, one value", () => {
   });
   it("every chapter the table of divisions names is a live tool, or it says none treats it", () => {
     for (const v of GIBBS_VARIANTS) {
-      if (v.chapters.length === 0) expect(v.where.length, v.id).toBeGreaterThan(10);
+      // C774: a case with no live chapter names the one to come by tool id (`pending`) or says none treats it.
+      if (v.chapters.length === 0 && !(v.pending?.length)) expect(v.where.length, v.id).toBeGreaterThan(10);
       for (const c of v.chapters) expect(METHOD_TOOLS.find((m) => m.id === c)?.status, c).toBe("live");
     }
   });

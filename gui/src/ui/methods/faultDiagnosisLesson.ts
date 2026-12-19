@@ -106,8 +106,8 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Comparison on a conserved basis: absolute humidity",
-    body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. The mass of water is conserved. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet the same air within half a gram per cubic metre. The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
+    title: "Comparison on a common basis: absolute humidity",
+    body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. (The mass of water is conserved when a parcel of air is heated at constant pressure, but the mass per volume is not: the volume grows and the density of the vapour falls by the ratio of the absolute temperatures. Heating from 18.4 to 22.3 C explains about 0.14 of the 0.43 g/m3 difference; a comparison of the mixing ratio, kg of water per kg of dry air, or of both densities reduced to one state, removes it.) In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet within half a gram per cubic metre of each other, which is compatible with the same air (about 0.14 of that difference is the heating itself; the rest needs the sensors' uncertainties, the pressure and a check that both see the same air). The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
     formula: String.raw`\rho_{\mathrm{v}} = \frac{\varphi\,p_{\mathrm{sat}}(T)}{R_{\mathrm{v}}\,(T + 273.15)}`,
     where: [
       { sym: "\\rho_{\\mathrm{v}}", means: "absolute humidity: mass of water vapour per volume of air (the figure prints it in g/m3)", unit: "kg/m3" },
@@ -118,7 +118,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Principles of diagnosis",
-    body: "Four rules of practice follow from the case history. First, the observation chosen is the one on which the hypotheses differ: the length of a stop and the response to a change of load. Second, a conserved quantity (the mass of water, a balance) is compared in preference to one that depends on the state (a relative humidity that moves with temperature). Third, two independent measurements of the same quantity, reduced to a common basis, cannot both be right if they disagree: redundancy exposes a biased sensor. Fourth, a controller whose measured quantity is dominated by its own effect regulates itself and not the process. The following sections treat these rules as methods: limits, residuals, redundancy, reconciliation, time signatures and control charts. Exercises with a hidden fault close the chapter.",
+    body: "Four rules of practice follow from the case history. First, the observation chosen is the one on which the hypotheses differ: the length of a stop and the response to a change of load. Second, a quantity that does not move with the state of the measurement (the mass of water per mass of dry air, a balance) is compared in preference to one that depends on it (a relative humidity that moves with temperature). Third, two independent measurements of the same quantity, reduced to a common basis, cannot both be right if they disagree: redundancy exposes a biased sensor. Fourth, a controller whose measured quantity is dominated by its own effect regulates itself and not the process. The following sections treat these rules as methods: limits, residuals, redundancy, reconciliation, time signatures and control charts. Exercises with a hidden fault close the chapter.",
   },
   {
     n: 6,
@@ -129,7 +129,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Balance residuals",
-    body: "A fault that stays inside every limit is detected by comparison with a model of the plant. The difference between the measured and the predicted value is the residual: zero, apart from noise, when the plant behaves as modelled, non-zero otherwise. The simplest model is the balance of a tank: the inflow less the outflow equals the rate at which the level accounts for the volume. In the example of the figure the inlet meter reads 10 m3/h, the outlet meter 9 m3/h and the level is constant. The balance fails and so signals a fault, but the residual accuses the pair of meters and not one of them. A third independent piece of information, such as the pump curve or another meter, is needed to name the meter.",
+    body: "A fault that stays inside every limit is detected by comparison with a model of the plant. The difference between the measured and the predicted value is the residual: zero, apart from noise, when the plant behaves as modelled, non-zero otherwise. The simplest model is the balance of a tank: the inflow less the outflow equals the rate at which the level accounts for the volume. In the example of the figure the inlet meter reads 10 m3/h, the outlet meter 9 m3/h and the level is constant. The balance fails and so signals a fault, but the residual accuses the whole set of quantities in the balance (the two meters, the level reading and any stream nobody measures, such as a leak) and not one of them. A third independent piece of information, such as the pump curve or another meter, is needed to name the culprit.",
     formula: String.raw`r = \dot V_{\mathrm{in}} - \dot V_{\mathrm{out}} - A\,\frac{\mathrm{d}h}{\mathrm{d}t}`,
     where: [
       { sym: "r", means: "the balance residual: zero when the meters and the level agree", unit: "m3/h" },
@@ -266,14 +266,14 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     q: "One sensor reads 68 % at 18.4 degrees C and another 52 % at 22.3 degrees C. Do they disagree about the air?",
     options: [
       "Yes, by 16 points, so one is badly wrong",
-      "No: in absolute humidity they are within about half a gram per cubic metre",
+      "No: in absolute humidity they are within about half a gram per cubic metre, which is compatible with the same air",
       "Yes, because the warmer air must be the drier",
       "It cannot be told without a third sensor",
     ],
     correct: 1,
     feedback: "Relative humidity is a ratio against a ceiling that rises with "
       + "temperature. In grams of water per cubic metre the two readings are 10.7 and "
-      + "10.3: the same air.",
+      + "10.3, a difference that heating alone explains in part (the density of the vapour falls as the air warms): compatible with the same air.",
     steps: [4],
     origins: ["page"],
   },
@@ -283,13 +283,14 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The inlet meter is wrong",
       "The outlet meter is wrong",
-      "One of the two meters is wrong, and the balance alone cannot say which",
+      "The balance alone cannot say which quantity is wrong: a meter, the level reading or an unmeasured stream",
       "The tank is leaking",
     ],
     correct: 2,
     feedback: "A residual accuses the set of quantities in the balance, not one of "
       + "them. A third, independent piece of information (a pump curve, another meter) "
-      + "is needed to choose; a leak would appear in the level.",
+      + "is needed to choose. A flat level does not exclude a leak: with an inflow of 10, a "
+      + "measured outflow of 9 and a leak of 1 kg/s the accumulation is 10 - 9 - 1 = 0 and both meters are right.",
     steps: [7, 10],
   },
   {
@@ -297,13 +298,15 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     q: "An exchanger's estimated U has fallen, and the heat lost by the hot side still equals the heat gained by the cold side. What is the likely cause?",
     options: [
       "A thermometer has shifted",
-      "Fouling: the exchanger itself changed",
+      "Fouling is compatible: the exchanger itself changed",
       "A flowmeter has stopped",
       "Nothing: the estimate is noise",
     ],
     correct: 1,
     feedback: "A shifted thermometer breaks the energy balance from the day it shifts. "
-      + "Fouling changes the exchanger but both sides still see the same heat.",
+      + "Fouling changes the exchanger but both sides still see the same heat. This is "
+      + "compatible with fouling, not proof of it: a change of a film coefficient also lowers U with "
+      + "the energy balance closed, so compare at the same duty and the same hydraulic conditions.",
     steps: [8],
   },
   {

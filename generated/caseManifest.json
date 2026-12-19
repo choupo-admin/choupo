@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2141,
+  "cases": 2143,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 50
@@ -23594,6 +23594,38 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/ctrl/ctrl25_tank_imposed_outflow_step": {
+   "application": "choupoCtrl",
+   "unitTypes": [
+    "Signal",
+    "dynamicTank",
+    "step"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/ctrl/ctrl26_tank_tracer_step": {
+   "application": "choupoCtrl",
+   "unitTypes": [
+    "Signal",
+    "dynamicCSTR",
+    "step"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/plant/ChemicalPlantTutorial": {
    "application": "choupoSolve",
    "thermo": {
@@ -35189,7 +35221,9 @@
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
     "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
-    "tutorials/ctrl/ctrl24_tank_two_feeds_step"
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step",
+    "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
+    "tutorials/ctrl/ctrl26_tank_tracer_step"
    ],
    "choupoProps": [
     "data/curation/batches/henry_sander",
@@ -37268,7 +37302,9 @@
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
     "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
-    "tutorials/ctrl/ctrl24_tank_two_feeds_step"
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step",
+    "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
+    "tutorials/ctrl/ctrl26_tank_tracer_step"
    ],
    "absorber": [
     "tutorials/plant/acetonePlant",
@@ -37640,6 +37676,7 @@
     "tutorials/ctrl/ctrl20_bode_cstr",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
     "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
+    "tutorials/ctrl/ctrl26_tank_tracer_step",
     "tutorials/unsteady/unsteady01_startup_transient",
     "tutorials/unsteady/unsteady02_tanks_in_series",
     "tutorials/unsteady/unsteady03_nf_feed_and_bleed_startup",
@@ -37651,6 +37688,7 @@
    "dynamicTank": [
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl24_tank_two_feeds_step",
+    "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
     "tutorials/unsteady/unsteady05_tank_valve_drain"
    ],
    "electricLoad": [
@@ -38259,7 +38297,9 @@
     "tutorials/ctrl/ctrl09_stream_disturbance",
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
-    "tutorials/ctrl/ctrl24_tank_two_feeds_step"
+    "tutorials/ctrl/ctrl24_tank_two_feeds_step",
+    "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
+    "tutorials/ctrl/ctrl26_tank_tracer_step"
    ],
    "stoichReactor": [
     "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_R"
@@ -40720,6 +40760,8 @@
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature",
     "tutorials/ctrl/ctrl23_fedbatch_yeast_mazzoleni2015",
     "tutorials/ctrl/ctrl24_tank_two_feeds_step",
+    "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
+    "tutorials/ctrl/ctrl26_tank_tracer_step",
     "tutorials/plant/hda",
     "tutorials/plant/lithiumBrinePlant",
     "tutorials/plant/polycaprolactonePlant",

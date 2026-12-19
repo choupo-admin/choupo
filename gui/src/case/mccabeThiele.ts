@@ -102,9 +102,20 @@ export interface MccabeResult {
   pinched: boolean;          // R ≤ R_min(q) → trapped, infinite stages
   azeotrope: Pt | null;      // y*(x) crosses y = x between xW and xD → halt
   capped: boolean;           // staircase hit the safety step cap (treat as ∞)
+  /** WHICH of the five things the figure can say (review 2026-12-18, 2.2):
+   *  infeasible = R below R_min by more than the resolution of the construction;
+   *  limiting = R at R_min within it (the pinch: N tends to infinity);
+   *  finite = a count; interrupted = the walk stopped before x_W (step cap), count undetermined;
+   *  azeotrope = the curve crosses y = x between the products. */
+  regime: ColumnRegime;
+  /** Steps drawn before the walk ended (a count of STEPS, a stage count only when regime is finite). */
+  stepsDrawn: number;
   pseudoCurve: Pt[] | null;  // Murphree pseudo-equilibrium curve walked (null when E≈1)
   efficiency: number;        // the Murphree tray efficiency E_MV actually used
 }
+
+import { refluxRegime, type ColumnRegime } from "./refluxRegime.js";
+export type { ColumnRegime } from "./refluxRegime.js";
 
 const STEP_CAP = 400;        // honest ∞ guard: a real column never needs this many
 const EPS = 1e-9;
@@ -433,6 +444,11 @@ export function buildMccabe(curve: EqCurve, spec: MccabeSpec): MccabeResult {
     trays = nStages - (totalCondenser ? 0 : 1) - (partialReboiler ? 1 : 0);
   }
 
+  const reg = refluxRegime(R, rMin);
+  const regime: ColumnRegime = azeotrope ? "azeotrope"
+    : reg === "infeasible" ? "infeasible"
+    : pinched || (capped && reg === "limiting") ? "limiting"
+    : capped ? "interrupted" : "finite";
   return {
     rol, sol,
     qVertical: qv.vertical,
@@ -449,6 +465,8 @@ export function buildMccabe(curve: EqCurve, spec: MccabeSpec): MccabeResult {
     pinched,
     azeotrope,
     capped,
+    regime,
+    stepsDrawn: nStages,
     pseudoCurve: E >= 0.999 ? null : eqWalk.pts.map((p) => ({ x: p.x, y: p.y })),
     efficiency: E,
   };

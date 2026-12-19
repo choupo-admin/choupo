@@ -237,7 +237,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "electrolyte-engineering", label: "Engineering family", why: "Bromley and Meissner: one parameter per salt, and where the families part." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
-                { tool: "electrolyte-side-by-side", label: "Two models side by side", why: "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which." },
+                { tool: "electrolyte-side-by-side", label: "Two models side by side", why: "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which." },
               ],
             },
             { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
@@ -389,7 +389,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             {
               id: "distillation", title: "Distillation",
-              intro: "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+              intro: "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
               entry: "column-system",
               children: [
                 { tool: "column-system", label: "System", why: "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant." },
@@ -404,11 +404,14 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
                 { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
+                { tool: "column-case-study", label: "Case study", why: "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's." },
               ],
               seeAlso: [
+                { tool: "packing-correlations", why: "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height." },
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
                 { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
                 { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
+                { tool: "distillation-not-the-villain", why: "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes." },
               ],
             },
             {
@@ -420,6 +423,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
+                { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
               ],
               seeAlso: [
@@ -517,6 +521,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
             { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
+            { tool: "distillation-not-the-villain", label: "Heat pump", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
           ],
           seeAlso: [
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
@@ -573,9 +578,15 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "control", title: "7. Dynamics, instrumentation and control",
       line: "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
+      entry: "tank-response",
       accent: "Hydraulics & control",
       children: [
-        { toWrite: "tank-response", title: "Entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances)" },
+        {
+          id: "tank-response-entry", title: "Response of a tank to a disturbance",
+          children: [
+            { tool: "tank-response", label: "The tank in time", why: "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle." },
+          ],
+        },
         {
           id: "identification", title: "Identification",
           children: [

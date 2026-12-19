@@ -534,7 +534,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\beta_V", means: "vapour-film coefficient of a segment, k_y a times the segment's volume over V_ref" },
       { sym: "k_G", means: "gas film coefficient of the packing correlation, a velocity (this chapter's k_c)", unit: "m/s" },
-      { sym: "a_e", means: "effective interfacial area per volume of packing", unit: "m²/m³" },
+      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of packing", unit: "m²/m³" },
       { sym: "A_T", means: "cross-section of the column", unit: "m²" },
       { sym: "\\Delta z", means: "height of a segment", unit: "m" },
       { sym: "V_\\mathrm{ref}", means: "reference boil-up that makes the segment's rates dimensionless", unit: "kmol/s" },

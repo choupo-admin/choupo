@@ -486,6 +486,9 @@ const GlassAdsorberTool = lazy(() =>
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
+const TankResponseTool = lazy(() =>
+  import("./methods/TankResponseTool.js")
+    .then((m) => ({ default: m.TankResponseTool })));
 const ProcessFormulationTool = lazy(() =>
   import("./methods/ProcessFormulationTool.js")
     .then((m) => ({ default: m.ProcessFormulationTool })));
@@ -498,6 +501,15 @@ const PureFluidStatesTool = lazy(() =>
 const PhasesInContactTool = lazy(() =>
   import("./methods/PhasesInContactTool.js")
     .then((m) => ({ default: m.PhasesInContactTool })));
+const NotVillainTool = lazy(() =>
+  import("./methods/NotVillainTool.js")
+    .then((m) => ({ default: m.NotVillainTool })));
+const PackingCorrelationsTool = lazy(() =>
+  import("./methods/PackingCorrelationsTool.js")
+    .then((m) => ({ default: m.PackingCorrelationsTool })));
+const ColumnCaseStudyTool = lazy(() =>
+  import("./methods/ColumnCaseStudyTool.js")
+    .then((m) => ({ default: m.ColumnCaseStudyTool })));
 const ColumnSystemTool = lazy(() =>
   import("./methods/ColumnSystemTool.js")
     .then((m) => ({ default: m.ColumnSystemTool })));
@@ -804,10 +816,14 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "tank-response" ? <TankResponseTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
+              : tool === "column-case-study" ? <ColumnCaseStudyTool />
+              : tool === "distillation-not-the-villain" ? <NotVillainTool />
+              : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

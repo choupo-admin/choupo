@@ -60,6 +60,8 @@ License
   in a question needed an origin.  That is the pedagogy, and it is Vitor's.
 \*---------------------------------------------------------------------------*/
 
+import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
+import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { createElement, type FunctionComponent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -76,6 +78,9 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 }));
 
 
+import { NOT_VILLAIN_QUIZ, NOT_VILLAIN_STEPS } from "../src/ui/methods/notVillainLesson.js";
+import { CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "../src/ui/methods/columnCaseStudyLesson.js";
+import { PACKING_QUIZ, PACKING_STEPS } from "../src/ui/methods/packingCorrelationsLesson.js";
 import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { pickStatus, QuizQuestionView, type QuizQuestion, type QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
 import { METHOD_TOOLS, type MethodToolId } from "../src/ui/methods/registry.js";
@@ -542,6 +547,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: BJERRUM_QUIZ, quizName: "BJERRUM_QUIZ", lesson: BJERRUM_STEPS, lessonName: "BJERRUM_STEPS",
     file: "src/ui/methods/BjerrumTool.tsx", tool: BjerrumTool,
   },
+  "tank-response": {
+    quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",
+    file: "src/ui/methods/TankResponseTool.tsx", tool: TankResponseTool,
+  },
   bode: {
     quiz: BODE_QUIZ, quizName: "BODE_QUIZ", lesson: BODE_STEPS, lessonName: "BODE_STEPS",
     file: "src/ui/methods/BodeTool.tsx", tool: BodeTool,
@@ -856,6 +865,18 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "utilities-heat-quality": {
     quiz: UTILITIES_QUIZ, quizName: "UTILITIES_QUIZ", lesson: UTILITIES_STEPS, lessonName: "UTILITIES_STEPS",
     file: "src/ui/methods/UtilitiesHeatQualityTool.tsx", tool: UtilitiesHeatQualityTool,
+  },
+  "column-case-study": {
+    quiz: CASE_STUDY_QUIZ, quizName: "CASE_STUDY_QUIZ", lesson: CASE_STUDY_STEPS, lessonName: "CASE_STUDY_STEPS",
+    file: "src/ui/methods/ColumnCaseStudyTool.tsx",
+  },
+  "distillation-not-the-villain": {
+    quiz: NOT_VILLAIN_QUIZ, quizName: "NOT_VILLAIN_QUIZ", lesson: NOT_VILLAIN_STEPS, lessonName: "NOT_VILLAIN_STEPS",
+    file: "src/ui/methods/NotVillainTool.tsx",
+  },
+  "packing-correlations": {
+    quiz: PACKING_QUIZ, quizName: "PACKING_QUIZ", lesson: PACKING_STEPS, lessonName: "PACKING_STEPS",
+    file: "src/ui/methods/PackingCorrelationsTool.tsx",
   },
   "plant-layout": {
     quiz: PLANT_LAYOUT_QUIZ, quizName: "PLANT_LAYOUT_QUIZ", lesson: PLANT_LAYOUT_STEPS, lessonName: "PLANT_LAYOUT_STEPS",

@@ -248,7 +248,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
     body: "As the reflux ratio falls, \\(\\Delta_D\\) descends towards the vapour curve and "
       + "\\(\\Delta_B\\) rises towards the liquid curve.  At the minimum reflux ratio a line from a "
       + "difference point coincides with a tie line: the passing streams are then in equilibrium, a {@composition-pinch|pinch}, "
-      + "and the number of stages is unbounded.  The textbook construction extends the tie line through "
+      + "and the number of stages is unbounded.  Four regimes: below the minimum reflux the specified separation is infeasible at that reflux ratio (no column has it, and no stage count exists); at the minimum the construction pinches and the stages tend to infinity; above it the count is a whole number of stages if the construction reaches the requested bottoms; if the construction is interrupted without a conclusive diagnosis, the steps drawn are not a count and the number of stages is undetermined.  The textbook construction extends the tie line through "
       + "the feed point to \\(x_D\\) and reads \\(\\Delta_{D,min}\\) there; it is exact where that tie "
       + "line is the first to be met.  On an equilibrium curve with an inflection, as that of ethanol and "
       + "water, a tie line elsewhere in the column can be met first (a tangent pinch).  The construction "

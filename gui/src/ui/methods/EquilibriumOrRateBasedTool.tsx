@@ -66,6 +66,7 @@ import {
 } from "../../case/equilibriumOrRateBased.js";
 import { Panel, Wide, XYPlot, fmt } from "./AdsorptionIsothermsTool.js";
 import { TexText } from "./lessonStep.js";
+import { PackingHetpSweep } from "./PackingHetpSweep.js";
 import {
   DECISION_ROWS, EQ_RB_COSTS, EQ_RB_LIMITS, EQ_RB_OPENING, EQ_RB_QUIZ, EQ_RB_STEPS,
   REFERENCE_FINDINGS,
@@ -609,7 +610,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
       pieces: [bench(figure), { kind: "step", n: 1 }, bench(exampleImpurity)] },
     section("overall", 2, bench(<TrayCountBlock />)),
     section("point", 3, bench(<TrayEfficiencyBlock />)),
-    section("hetp", 4, bench(<LambdaBlock />)),
+    section("hetp", 4, bench(<LambdaBlock />), bench(<PackingHetpSweep />)),
     section("rate-based", 5, bench(exampleFilms)),
     section("local-hetp", 6, bench(exampleProfile)),
     section("published", 7, bench(findings)),

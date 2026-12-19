@@ -45,9 +45,10 @@ import { Alert, Box, Group, Loader, Slider, Stack, Switch, Table, Text, Title }
 
 import { useMethodRun } from "../../case/methodRun.js";
 import {
-  azeotropeX, differencePoints, hAt, mccabeMinimumReflux, mccabeStages, minimumReflux, readHxy, stepStages,
+  azeotropeX, differencePoints, hAt, mccabeMinimumReflux, mccabeStages, minimumReflux, ponchonRegime, readHxy, stepStages,
   type PonchonSpec, type StairStatus,
 } from "../../case/ponchonSavarit.js";
+import { refluxRegime } from "../../case/refluxRegime.js";
 import { PonchonPlot } from "../plotting/PonchonPlot.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
@@ -114,8 +115,9 @@ export function PonchonSavaritTool(): JSX.Element {
     const s: PonchonSpec = { xD, R, zF: PONCHON_FEED_Z, xB: PONCHON_BOTTOMS_X };
     const pts = differencePoints(rows, s);
     if (!pts) return null;
+    const stair = stepStages(rows, s, pts), rmin = minimumReflux(rows, s);
     return {
-      pts, stair: stepStages(rows, s, pts), rmin: minimumReflux(rows, s),
+      pts, stair, rmin, regime: ponchonRegime(stair, R, rmin ? rmin.Rmin : null),
       mt: mccabeStages(rows, s), mtRmin: mccabeMinimumReflux(rows, s),
     };
   }, [rows, feasible, xD, R]);
@@ -144,12 +146,12 @@ export function PonchonSavaritTool(): JSX.Element {
         <Box style={{ minWidth: 210 }}>
           <Text size="xs" c={INK}>distillate composition x_D = {xD.toFixed(2)}</Text>
           <Slider min={0.5} max={0.88} step={0.01} value={xD} onChange={setXD}
-            label={null} />
+            label={null} thumbLabel="Distillate composition x_D, mole fraction of ethanol (mol/mol)" />
         </Box>
         <Box style={{ minWidth: 210 }}>
           <Text size="xs" c={INK}>reflux ratio R = {R.toFixed(2)}</Text>
           <Slider min={0.3} max={6} step={0.1} value={R} onChange={setR}
-            label={null} />
+            label={null} thumbLabel="Reflux ratio R, mol of reflux per mol of distillate (mol/mol)" />
         </Box>
         <Switch size="xs" checked={ties} label="all tie lines of the engine"
           onChange={(e) => setTies(e.currentTarget.checked)} />
@@ -181,8 +183,12 @@ export function PonchonSavaritTool(): JSX.Element {
       )}
       {c && (
         <Text size="sm" data-ponchon-readout="">
-          Δ_D = {kJ(c.pts.deltaD.y)} kJ/mol, Δ_B = {kJ(c.pts.deltaB.y)} kJ/mol; {c.stair.stages.length} stages
-          {c.stair.feedStage !== null ? `, feed on stage ${c.stair.feedStage}` : ""}: {STATUS_TEXT[c.stair.status]}.
+          Δ_D = {kJ(c.pts.deltaD.y)} kJ/mol, Δ_B = {kJ(c.pts.deltaB.y)} kJ/mol.{" "}
+          <span data-ponchon-regime={c.regime.regime}>
+            {c.regime.regime === "finite"
+              ? `${c.stair.stages.length} stages${c.stair.feedStage !== null ? `, feed on stage ${c.stair.feedStage}` : ""}: ${STATUS_TEXT[c.stair.status]}.`
+              : c.regime.sentence}
+          </span>
           {c.rmin && c.rmin.Rmin > 0 ? `  R_min = ${c.rmin.Rmin.toFixed(2)}.` : ""}
         </Text>
       )}
@@ -276,7 +282,7 @@ export function PonchonSavaritTool(): JSX.Element {
           <Table.ScrollContainer minWidth={520}>
             <Table withTableBorder withColumnBorders fz="xs" data-example-stages="">
               <Table.Thead><Table.Tr>
-                <Table.Th>stage</Table.Th><Table.Th>T, K</Table.Th><Table.Th>x_n</Table.Th><Table.Th>y_n</Table.Th>
+                <Table.Th>{c.regime.regime === "finite" ? "stage" : "step"}</Table.Th><Table.Th>T, K</Table.Th><Table.Th>x_n</Table.Th><Table.Th>y_n</Table.Th>
                 <Table.Th>line below from</Table.Th><Table.Th>L/V below the stage</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
@@ -292,9 +298,10 @@ export function PonchonSavaritTool(): JSX.Element {
               </Table.Tbody>
             </Table>
           </Table.ScrollContainer>
-          <Text size="sm">
-            {c.stair.stages.length} equilibrium stages, the last being the reboiler
-            {c.stair.feedStage !== null ? `; the feed enters on stage ${c.stair.feedStage}` : ""}: {STATUS_TEXT[c.stair.status]}.
+          <Text size="sm" data-ponchon-regime={c.regime.regime}>
+            {c.regime.regime === "finite"
+              ? `${c.stair.stages.length} equilibrium stages, the last being the reboiler${c.stair.feedStage !== null ? `; the feed enters on stage ${c.stair.feedStage}` : ""}: ${STATUS_TEXT[c.stair.status]}.`
+              : `${c.regime.sentence} The table lists the ${c.stair.stages.length} steps drawn, not stages of a column.`}
           </Text>
         </>
       ) : pending("The stages are stepped off")}
@@ -338,8 +345,12 @@ export function PonchonSavaritTool(): JSX.Element {
             </Table.Tr></Table.Thead>
             <Table.Tbody>
               <Table.Tr><Table.Td>equilibrium stages at R = {R.toFixed(2)}</Table.Td>
-                <Table.Td>{c.stair.status === "complete" ? c.stair.stages.length : "pinch"}</Table.Td>
-                <Table.Td>{c.mt.status === "complete" ? c.mt.n : "pinch"}</Table.Td></Table.Tr>
+                <Table.Td>{c.regime.regime === "finite" ? c.stair.stages.length : c.regime.regime === "infeasible" ? "infeasible" : c.regime.regime === "limiting" ? "∞ (limiting pinch)" : "undetermined"}</Table.Td>
+                <Table.Td>{(() => {
+                  const g = c.mtRmin && c.mtRmin.Rmin > 0 ? refluxRegime(R, c.mtRmin.Rmin) : "above";
+                  return g === "infeasible" ? "infeasible" : g === "limiting" ? "∞ (limiting pinch)"
+                    : c.mt.status === "complete" ? c.mt.n : "undetermined";
+                })()}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>feed stage</Table.Td>
                 <Table.Td>{c.stair.feedStage ?? "…"}</Table.Td><Table.Td>{c.mt.feedStage ?? "…"}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>L/V, rectifying section</Table.Td>

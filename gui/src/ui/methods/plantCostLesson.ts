@@ -294,7 +294,7 @@ export const PLANT_COST_QUIZ: readonly QuizQuestion[] = [
     q: "Three routes give 9, 11 and 15 million EUR for one equipment list. What is the spread, and what is reported?",
     options: [
       "1.2; the middle value, 11 million EUR",
-      "1.7; the three values with their methods, the spread being the size of the uncertainty at this stage",
+      "1.7; the three values with their methods, the spread being the dispersion between estimates, not an error band",
       "1.7; the average, 11.7 million EUR, to three significant figures",
       "6; the largest value, the safe side",
     ],

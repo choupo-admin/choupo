@@ -302,7 +302,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
         + "rise of the whole charge reacting from T_p, on the final mass",
         unit: "K" },
       { sym: "\\Delta H_\\mathrm{r}", means: "the heat of reaction per "
-        + "mole of the limiting reactant (negative: exothermic)",
+        + "mole of the {@limiting-reactant|limiting reactant} (negative: exothermic)",
         unit: "J/mol" },
       { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant "
         + "the whole batch receives (reactant B in this chapter)", unit: "mol" },

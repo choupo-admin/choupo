@@ -36,7 +36,7 @@ import { useMethodRun } from "../../case/methodRun.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { METHOD_TOOLS } from "./registry.js";
+import { ChapterRefs } from "./ChapterRefs.js";
 import { waterFacts, type WaterFacts } from "./gibbsChemicalPotentialFacts.js";
 import {
   PHASES_LIMITS, PHASES_OPENING, PHASES_PROBLEMS, PHASES_PROBLEM_DATA, PHASES_STEPS, PHASES_VARIANTS,
@@ -211,7 +211,6 @@ function LeverCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
 }
 
 function VariantsTable(): JSX.Element {
-  const label = (id: string): string => METHOD_TOOLS.find((m) => m.id === id)?.label ?? id;
   return (
     <Box p="xs" style={CARD} data-card="variants">
       <OriginMark of="page" note="the division and the remark on each case are the page's, written from the chapter" />
@@ -223,7 +222,7 @@ function VariantsTable(): JSX.Element {
               <Table.Tr key={v.id} data-variant={v.id}>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.question}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.answer}</Table.Td>
-                <Table.Td style={{ verticalAlign: "top" }}>{v.chapters.length > 0 ? v.chapters.map((c) => label(c)).join(", ") : v.where}</Table.Td>
+                <Table.Td style={{ verticalAlign: "top" }}><ChapterRefs refs={v.chapters.map((id) => ({ id }))} otherwise={v.where} /></Table.Td>
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -259,9 +258,9 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
     },
     3: {
       lines: [
-        `y_i = K_i x_i: ${R.k.K.map((K, i) => `${K} × ${R.k.x[i]!} = ${f2(k.y[i]!)}`).join("; ")}.`,
-        `Partial pressures y_i P: ${k.p.map((p) => `${f1(p)} Pa`).join(" and ")}.`,
-        `The sum of the vapour mole fractions is ${f2(k.sumY)}, below one: the liquid is not yet at its bubble point at this temperature, so the two phases are not in equilibrium; at the bubble point the sum is one.`,
+        `Trial terms y_i = K_i x_i: ${R.k.K.map((K, i) => `${K} × ${R.k.x[i]!} = ${f2(k.y[i]!)}`).join("; ")}.`,
+        `The corresponding pressures y_i P: ${k.p.map((p) => `${f1(p)} Pa`).join(" and ")}; they add to ${f2(k.sumY)} P, not to P.`,
+        `The sum of the K_i x_i is ${f2(k.sumY)}, below one: these terms are trial compositions, not the mole fractions of an equilibrium vapour at P (no such vapour exists with these fractions). The liquid is not yet at its bubble point at this temperature; at the bubble point the sum is one.`,
       ],
       error: "Normalising the vapour mole fractions to one hides the information: the sum of K_i x_i is the test of whether the liquid is below, at or above its bubble point.",
     },

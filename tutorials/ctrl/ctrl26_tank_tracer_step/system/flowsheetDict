@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ctrl26_tank_tracer_step -- the tracer step of the mixing tank of ctrl19.
+
+  A perfectly mixed tank at constant volume (V = 0.001 m3, N = 0.012 kmol)
+  and constant throughput (F = 5e-5 kmol/s): tau = N/F = 240 s.  The tracer
+  (compB) steps from 4e-6 to 6e-6 kmol/s at 300 s; the carrier (compA) steps
+  down by the same amount, so the throughput is pinned.  The tracer held
+  follows n_B(t) = n_B0 + (n_B,inf - n_B0)(1 - exp(-(t - 300)/tau)), 63.2 %
+  of the way after one tau.  ANCHOR: the closed form of the first-order lag
+  (any process-control text); the case reads it against the engine's table.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        reactor;
+        type        dynamicCSTR;
+        in          feed;
+        outputs     ( product );
+
+
+
+        operation
+        {
+            UA           50.0;
+            T_jacket     330.0 K;
+        }
+
+    }
+);
+
+controllers
+(
+    //  Tracer SUBSTITUTION at constant total flow: compB up by exactly what
+    //  compA goes down, so F stays 5e-5 kmol/s and tau stays 240 s.
+    {
+        name         TracerStep;
+        type         Signal;
+        actuator     { unit reactor;  inletField componentMolarFlow.compB; }
+        signal
+        {
+            type       step;
+            mean       4.0e-6;        // kmol/s
+            step       2.0e-6;
+            tStep      300.0;         // s
+        }
+    }
+
+    {
+        name         CarrierMirror;
+        type         Signal;
+        actuator     { unit reactor;  inletField componentMolarFlow.compA; }
+        signal
+        {
+            type       step;
+            mean       4.6e-5;        // kmol/s
+            step       -2.0e-6;       // the exact mirror
+            tStep      300.0;         // s
+        }
+    }
+);

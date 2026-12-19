@@ -89,10 +89,16 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Stoichiometry, extent of reaction and conversion",
+    defines: [
+      { id: "extent-of-reaction", name: "Extent of reaction", terms: ["extent of reaction"] },
+      { id: "limiting-reactant", name: "Limiting reactant", terms: ["limiting reactant"] },
+      { id: "conversion", name: "Conversion", terms: ["fractional conversion", "conversion of the limiting reactant", "conversion of A"],
+        not: ["conversion of energy", "conversion of units", "conversion of heat"] },
+    ],
     body: "A single reaction changes the amounts of all its species in fixed proportion.  With the "
       + "stoichiometric coefficient \\(\\nu_j\\) negative for a reactant and positive for a product, one "
       + "rate of reaction \\(r\\) gives the rate of formation of every species, and one number, the extent "
-      + "\\(\\xi\\), gives every outlet flow of a steady reactor.  The conversion \\(X\\) is the fraction of "
+      + "of reaction \\(\\xi\\), gives every outlet flow of a steady reactor.  The conversion \\(X\\) is the fraction of "
       + "the limiting reactant A that has reacted.  It is the usual measure of progress for one reaction; "
       + "for several reactions each has its own extent, and the conversion of A alone does not fix the "
       + "product distribution.  The limiting reactant is the one that would be exhausted first: the species "
@@ -121,6 +127,80 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
+    title: "Excess, yield and selectivity",
+    defines: [
+      { id: "percent-excess", name: "Percent excess", terms: ["percent excess", "excess of B", "excess reactant"] },
+      { id: "yield", name: "Yield", terms: ["yield of the desired product", "yield of B", "yield of D"],
+        not: ["yield stress", "yield point"] },
+      { id: "selectivity", name: "Selectivity", terms: ["selectivity of B", "selectivity of D", "overall selectivity", "instantaneous selectivity"] },
+    ],
+    body: "Conversion says how much of the limiting reactant A has reacted; it does not say how much B was "
+      + "fed beyond what A needs, nor where the reacted A went.  Three more numbers say it, and each has a "
+      + "convention that books state differently, so the convention is part of the number.  The percent "
+      + "excess of a second reactant B is its feed above the amount that the whole feed of A would need, "
+      + "as a percentage of that amount; it is fixed by the feed alone, whatever the conversion.  Because B "
+      + "is fed above its need, B is consumed to a smaller fraction than A: the conversion of the excess "
+      + "reactant is lower than that of the limiting one.  When A can react to a desired product D and also "
+      + "to an undesired product U, two measures of the split are in use.  The yield of D is the amount of D "
+      + "formed divided by the amount that would form if all the A fed went to D, and so it is a fraction of "
+      + "the feed.  The same amount of D can be divided by the amount that would form from the A that has "
+      + "reacted: this is the selectivity of D on A, a fraction of the reacted A.  The two differ by the "
+      + "conversion, \\(Y_D = S_{D/A}\\,X\\); a book that calls the second one yield is using the other "
+      + "basis, and so the page names each.  A third form, used where U must be separated from D, is the "
+      + "ratio of the amount of D to the amount of U, the overall selectivity \\(S_{D/U}\\) of the "
+      + "reactor; it is not bounded by one.  This chapter writes the fractions as \\(Y_D\\) and "
+      + "\\(S_{D/A}\\) and the ratio as \\(S_{D/U}\\).  All three are the overall values of the reactor "
+      + "outlet.  The instantaneous selectivity is the same ratio of two rates at one point of the reactor; "
+      + "the overall value is the integral of one rate over the volume divided by the integral of the other.  "
+      + "For a series reaction A to D to U a stirred tank works everywhere at the outlet composition, where "
+      + "D is abundant and its own consumption is fast, while a tube meets fresh A at the inlet where D is "
+      + "scarce; at the same volume the tube gives more D.",
+    formula: String.raw`\mathrm{Exc}_B = \frac{F_{B0} - F_{B}^{\mathrm{st}}}{F_{B}^{\mathrm{st}}}, \quad Y_D = \frac{F_D - F_{D0}}{F_{A0}\,\nu_D/|\nu_A|}, \quad S_{D/A} = \frac{F_D - F_{D0}}{(F_{A0} - F_A)\,\nu_D/|\nu_A|}, \quad S_{D/U} = \frac{F_D - F_{D0}}{F_U - F_{U0}}`,
+    derivation: [
+      { step: "The feed of B that the whole feed of A would consume, from the stoichiometric ratio; the excess is "
+        + "the relative surplus (multiply by 100 for percent).",
+        eq: String.raw`F_{B}^{\mathrm{st}} = F_{A0}\,\frac{|\nu_B|}{|\nu_A|}` },
+      { step: "B reacts in proportion to A, so its conversion is the conversion of A divided by "
+        + "\\(1 + \\mathrm{Exc}_B\\) when the feed carries only reactants: the excess reactant is converted less.",
+        eq: String.raw`X_B = \frac{F_{B0} - F_B}{F_{B0}} = \frac{X}{1 + \mathrm{Exc}_B}` },
+      { step: "The two bases of one amount of D formed.  The maximum D from the A fed is "
+        + "\\(F_{A0}\\nu_D/|\\nu_A|\\); the maximum from the A that reacted is smaller by the factor X.",
+        eq: String.raw`Y_D = S_{D/A}\,X` },
+      { step: "The ratio of two products, when each is made only by its own reaction from A with the same "
+        + "coefficient, equals the ratio of the extents.",
+        eq: String.raw`S_{D/U} = \frac{\nu_D\,\xi_D}{\nu_U\,\xi_U}` },
+      { step: "The instantaneous selectivity at a point is the ratio of the rates there; the overall one of a "
+        + "reactor is the ratio of their integrals over the volume.",
+        eq: String.raw`s_{D/U} = \frac{r_D}{r_U}, \qquad S_{D/U} = \frac{\int_V r_D\,\mathrm{d}V}{\int_V r_U\,\mathrm{d}V}` },
+    ],
+    where: [
+      { sym: "F_{B0}", means: "Molar flow of the second reactant B in the feed.", unit: "mol/s" },
+      { sym: "F_{B}^{\\mathrm{st}}", means: "Flow of B that the feed of A would consume completely.", unit: "mol/s" },
+      { sym: "\\mathrm{Exc}_B", means: "Excess of B over the stoichiometric amount, as a fraction (percent excess is 100 times it).", unit: "dimensionless" },
+      { sym: "X_B", means: "Conversion of the excess reactant B.", unit: "dimensionless, 0 to 1" },
+      { sym: "F_D", means: "Molar flow of the desired product D leaving.", unit: "mol/s" },
+      { sym: "F_{D0}", means: "Molar flow of D entering.", unit: "mol/s" },
+      { sym: "F_U", means: "Molar flow of the undesired product U leaving.", unit: "mol/s" },
+      { sym: "F_{U0}", means: "Molar flow of U entering.", unit: "mol/s" },
+      { sym: "Y_D", means: "Yield of D on the A fed: D formed over the maximum D from all the A fed.", unit: "dimensionless, 0 to 1" },
+      { sym: "S_{D/A}", means: "Selectivity of D on A reacted: D formed over the maximum D from the A that reacted.", unit: "dimensionless, 0 to 1" },
+      { sym: "S_{D/U}", means: "Overall selectivity: moles of D formed per mole of U formed.", unit: "dimensionless" },
+      { sym: "\\nu_B", means: "Stoichiometric coefficient of the second reactant B in the reaction.", unit: "dimensionless" },
+      { sym: "\\nu_U", means: "Stoichiometric coefficient of the undesired product U in the reaction that makes it.", unit: "dimensionless" },
+      { sym: "\\xi_U", means: "Extent of the reaction that makes U.", unit: "mol/s" },
+      { sym: "\\nu_D", means: "Stoichiometric coefficient of D in the reaction that makes it from A.", unit: "dimensionless" },
+      { sym: "\\xi_D", means: "Extent of the reaction that makes D.", unit: "mol/s" },
+      { sym: "r_D", means: "Rate of formation of D at a point.", unit: "mol/(m³ s)" },
+      { sym: "r_U", means: "Rate of formation of U at a point.", unit: "mol/(m³ s)" },
+      { sym: "s_{D/U}", means: "Instantaneous selectivity: ratio of the two rates at a point.", unit: "dimensionless" },
+    ],
+    note: "The yield and the selectivity of a crystalliser, a membrane or an adsorbent are other "
+      + "quantities with the same names and are defined in their own chapters.  With a stoichiometric "
+      + "coefficient of one for A and D the maximum amounts in the two bases are \\(F_{A0}\\) and "
+      + "\\(F_{A0} - F_A\\), the form most often printed.",
+  },
+  {
+    n: 4,
     title: "Batch reactor",
     body: "A batch reactor is charged, closed and left to react: nothing enters or leaves, so the two flow "
       + "terms vanish, and the contents are stirred so that the rate is uniform.  The balance of the "
@@ -152,7 +232,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "reaction, or to hold one reactant at a low concentration for selectivity.",
   },
   {
-    n: 4,
+    n: 5,
     title: "Continuous stirred-tank reactor",
     body: "The continuous stirred-tank reactor (CSTR) is fed and discharged continuously and is mixed so "
       + "that composition and temperature are uniform.  The stream that leaves has the composition of the "
@@ -180,7 +260,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "volume the train approaches the plug-flow reactor of the next section.",
   },
   {
-    n: 5,
+    n: 6,
     title: "Plug-flow reactor",
     body: "In a plug-flow reactor (PFR) the fluid moves through a tube or a packed bed as a front, with no "
       + "mixing along the direction of flow and uniform conditions across each section.  Composition "
@@ -215,7 +295,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     },
   },
   {
-    n: 6,
+    n: 7,
     title: "Energy balance and the adiabatic temperature rise",
     body: "The energy balance is written on the same volume.  At steady state the heat added through the "
       + "wall equals the enthalpy flow of the outlet less that of the inlet, with every enthalpy counted "
@@ -259,7 +339,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "coolant at \\(T_c\\).",
   },
   {
-    n: 7,
+    n: 8,
     title: "Industrial reactors and the chapters that treat them",
     body: "An industrial reactor is described by four choices, and each sets a term of the balances.  The "
       + "mode of operation (batch, semibatch, continuous) decides which of the flow and accumulation "
@@ -276,7 +356,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "temperature and pressure.  A design conversion is compared with it before a volume is computed.",
   },
   {
-    n: 8,
+    n: 9,
     title: "Example: one reaction in a stirred tank and in a tube",
     body: "Three shipped cases of the engine carry one liquid reaction, the esterification of acetic acid "
       + "with ethanol to ethyl acetate and water, through a stirred tank and a tube of the same volume, "
@@ -361,6 +441,10 @@ export const REACTOR_PROBLEM = {
   tubeD: 25, tubeL: 6,
   /** problem 4: enthalpy of reaction (kJ/mol), density (kg/m3), specific heat capacity (kJ/(kg K)) */
   dH: -75, rho: 900, cp: 2.8,
+  /** problem 5: CO + 2 H2 -> CH3OH fed at these flows (mol/s) and converted to this fraction of the CO */
+  exCO: 100, exH2: 280, exX: 0.5,
+  /** problem 6: A -> D (wanted) and A -> U, one mole each; flows (mol/s) of the feed and of the outlet */
+  ylFA0: 100, ylFA: 20, ylFD: 50, ylFU: 30,
 } as const;
 
 export interface ReactorProblem { n: number; title: string; statement: string }
@@ -393,5 +477,18 @@ export const REACTOR_PROBLEMS: readonly ReactorProblem[] = [
       + `Calculate the adiabatic temperature rise, the outlet temperature of an adiabatic reactor fed at `
       + `${B.T0} °C that reaches a conversion of ${B.X.toFixed(2)}, and the heat to remove from the reactor of `
       + "Problem 3 to hold it isothermal.",
+  },
+  {
+    n: 5, title: "Excess of one reactant",
+    statement: `Carbon monoxide and hydrogen react to methanol, CO + 2 H₂ → CH₃OH.  The reactor is fed ${B.exCO} mol/s of `
+      + `CO and ${B.exH2} mol/s of H₂, and converts ${B.exX.toFixed(2)} of the CO.  Identify the limiting reactant and calculate the `
+      + "percent excess of the other, the conversion of that other reactant, and the flows that leave.",
+  },
+  {
+    n: 6, title: "Yield and selectivity",
+    statement: `A reactor is fed ${B.ylFA0} mol/s of A, which reacts to the desired D and to the undesired U, `
+      + `A → D and A → U, one mole each.  ${B.ylFA} mol/s of A, ${B.ylFD} mol/s of D and ${B.ylFU} mol/s of U leave.  `
+      + "Calculate the conversion of A, the yield of D on the A fed, the selectivity of D on the A reacted, "
+      + "and the ratio of D to U, and check that yield = selectivity × conversion.",
   },
 ];

@@ -953,3 +953,84 @@ The liquid is ideal as in tank01 (no heat of mixing, announced in the log).
 \goldmore{19}
 \end{tutgolden}
 
+\clearpage
+\tutentry{ctrl25\_tank\_imposed\_outflow\_step}{tutorials/ctrl/ctrl25\_tank\_imposed\_outflow\_step}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (tank) at (0.0,-0.0) {\textbf{tank}\\[-1pt]{\tiny dynamicTank}};
+  \draw[->] ($(tank.west)+(-1.05,0.00)$) -- ($(tank.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(tank.east)+(0,0.00)$) -- ($(tank.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {product};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The dynamic twin of tank01\_two\_feeds: the tank with its holdup; ethanol in feed B steps up and the outlet composition answers with a time constant of holdup over throughput}
+\begin{tutnarrative}
+the tank of tank01\_two\_feeds, with its holdup.
+
+tank01 is the steady balance of a mixer: two feeds in, one outlet out, no accumulation. This case keeps the accumulation term and asks what the tank does when a feed changes.
+
+ONE INLET, by an engine limit: a `mixer` is not a dynamic type, so the two feeds of tank01 are SUMMED into one inlet (`0/feed` = the converged outlet of tank01: ethanol 0.6, water 1.4 kmol/h = 1.6667e-4 and 3.8889e-4 kmol/s, T 322.55 K, P 1.013 bar). The step is on the component flow of the ethanol in feed B, which is the ethanol of the inlet.
+
+The tank starts at the steady state of that inlet: the same composition and temperature as tank01's outlet, a DECLARED geometry (vertical cylinder, 0.2 m diameter) and an imposed drain equal to the initial inflow, level 0.25 m. The OUTFLOW IS IMPOSED (`mode flow`: a pump holding 5.5556e-4 kmol/s, the initial inflow), so the level does not self-regulate: it integrates the imbalance F\_in - F\_out. Same tank, same step as ctrl24; only the outlet law differs (ctrl24: a valve).
+
+The liquid is ideal as in tank01 (no heat of mixing, announced in the log).
+
+\end{tutnarrative}
+\tutreadme{ctrl24\_tank\_two\_feeds\_step drains the tank through a valve: the level self-regulates. This case changes ONE hypothesis, the outlet law. The outflow is imposed (mode flow, a flow-controlled pump holding 5.5556e-4 kmol/s, the initial inflow) and the same step is applied at 600 s: the ethanol flow goes up by a third (0.6 $\to$ 0.8 kmol/h), so the inflow rises by 5.5556e-5 kmol/s.}
+\tutreadme{With nothing to bring the difference back to zero the moles held integrate it: a ramp whose slope is the flow imbalance (read on trajectory.csv: the sum of tank.n\_ethanol and tank.n\_water rises by 5.5556e-5 kmol per second after the step). The level rises with it, from 0.25 m to about 0.41 m at 3000 s; it is not a perfect straight line because the contents grow richer in ethanol, whose molar volume is larger. The run stops at 3000 s, before the 0.5 m of the tank.}
+\tutreadme{1. Accumulation with an imposed outlet is an integrator. dn/dt = F\_in - F\_out is constant after the step; nothing regulates the level. A level held by a pump needs a controller (see ctrl21\_tank\_level\_control). 2. Same tank, other outlet law. Against ctrl24 (valve) the level of ctrl24 settles near 0.357 m; here it keeps rising. 3. Closures. balanceTrajectory.csv holds mass, element and energy of the whole run.}
+\tutreadme{Read by the EduTool "The tank in time" (tank-response). Same limits as ctrl24: ideal liquid (no heat of mixing), one lumped inlet.}
+\begin{tutgolden}
+\goldrow{kpi}{FeedEthanol}{MV\_final}{0.000222222226}
+\goldrow{kpi}{FeedEthanol}{PV\_final}{0}
+\goldrow{kpi}{FeedEthanol}{SP\_final}{0.000222222226}
+\goldrow{kpi}{balance}{element\_C\_closure\_rel}{4.45922109641e-08}
+\goldrow{kpi}{balance}{element\_H\_closure\_rel}{1.84185124015e-08}
+\goldrow{kpi}{balance}{element\_O\_closure\_rel}{1.64066290104e-14}
+\goldrow{kpi}{balance}{element\_worst\_closure\_rel}{4.45922109641e-08}
+\goldrow{kpi}{balance}{energy\_balance\_available}{1}
+\goldrow{kpi}{balance}{energy\_closure\_rel}{5.24456133986e-10}
+\goldrow{kpi}{balance}{energy\_functional\_H}{1}
+\goldrow{kpi}{balance}{energy\_kJ\_final}{-108729.649177}
+\goldrow{kpi}{balance}{energy\_kJ\_heat\_cum}{0}
+\goldrow{kpi}{balance}{energy\_kJ\_in\_cum}{-506252.920515}
+\goldrow{kpi}{balance}{energy\_kJ\_initial}{-71393.5881149}
+\goldmore{19}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ctrl26\_tank\_tracer\_step}{tutorials/ctrl/ctrl26\_tank\_tracer\_step}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reactor) at (0.0,-0.0) {\textbf{reactor}\\[-1pt]{\tiny dynamicCSTR}};
+  \draw[->] ($(reactor.west)+(-1.05,0.00)$) -- ($(reactor.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(reactor.east)+(0,0.00)$) -- ($(reactor.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {product};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A mixing tank at constant volume and throughput: a step in the tracer feed answers as 1 - exp(-t/tau), tau = V/Q = 240 s}
+\begin{tutnarrative}
+the tracer step of the mixing tank of ctrl19.
+
+A perfectly mixed tank at constant volume (V = 0.001 m3, N = 0.012 kmol) and constant throughput (F = 5e-5 kmol/s): tau = N/F = 240 s. The tracer (compB) steps from 4e-6 to 6e-6 kmol/s at 300 s; the carrier (compA) steps down by the same amount, so the throughput is pinned. The tracer held follows n\_B(t) = n\_B0 + (n\_B,inf - n\_B0)(1 - exp(-(t - 300)/tau)), 63.2 \% of the way after one tau. ANCHOR: the closed form of the first-order lag (any process-control text); the case reads it against the engine's table.
+
+\end{tutnarrative}
+\tutreadme{The step twin of the sinusoidal ctrl19\_freq\_response\_cstr: the same tank (0.012 kmol held, throughput 5e-5 kmol/s, residence time tau = N/F = 240 s), the same substitution of tracer for carrier so that the throughput never moves, but the tracer feed steps from 4e-6 to 6e-6 kmol/s at 300 s (the carrier steps down by the same amount).}
+\tutreadme{The tracer held follows n(t) = n0 + (n\_inf - n0)(1 - exp(-(t - 300)/tau)): from 9.6e-4 kmol towards 1.44e-3 kmol, 63.2 \% of the way after one tau (at 540 s) and 99.3 \% after five (1500 s). The anchor is the closed form of the first-order lag, any process-control text; the EduTool "The tank in time" (tank-response) reads the engine's table against it.}
+\tutreadme{The same lag driven by a sinusoid is one point of the Bode diagram (ctrl19, the witness of the bode tool): amplitude ratio 1/sqrt(2) and phase -45 degrees at omega tau = 1.}
+\begin{tutgolden}
+\goldrow{kpi}{CarrierMirror}{MV\_final}{4.4e-05}
+\goldrow{kpi}{CarrierMirror}{PV\_final}{0}
+\goldrow{kpi}{CarrierMirror}{SP\_final}{4.4e-05}
+\goldrow{kpi}{TracerStep}{MV\_final}{6e-06}
+\goldrow{kpi}{TracerStep}{PV\_final}{0}
+\goldrow{kpi}{TracerStep}{SP\_final}{6e-06}
+\goldrow{kpi}{balance}{energy\_balance\_available}{0}
+\goldrow{kpi}{balance}{mass\_closure\_rel}{2.0008686066e-14}
+\goldrow{kpi}{balance}{mass\_kg\_final}{0.36}
+\goldrow{kpi}{balance}{mass\_kg\_in\_cum}{2.25}
+\goldrow{kpi}{balance}{mass\_kg\_initial}{0.36}
+\goldrow{kpi}{balance}{mass\_kg\_out\_cum}{2.25}
+\goldrow{kpi}{balance}{mass\_residual\_kg}{-4.50195436486e-14}
+\goldrow{kpi}{balance}{material\_available}{1}
+\goldmore{7}
+\end{tutgolden}
+

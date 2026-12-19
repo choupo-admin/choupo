@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    P roperties    |  Licence:  GPL-3.0-or-later                   |
+|      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ctrl26_tank_tracer_step -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoCtrl;
+description   "A mixing tank at constant volume and throughput: a step in the tracer feed answers as 1 - exp(-t/tau), tau = V/Q = 240 s";
+
+verbosity     3;

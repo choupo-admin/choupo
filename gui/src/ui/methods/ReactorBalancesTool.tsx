@@ -47,9 +47,13 @@ import {
   REACTOR_LIMITS, REACTOR_OPENING, REACTOR_PROBLEM, REACTOR_PROBLEMS, REACTOR_STEPS,
 } from "./reactorBalancesLesson.js";
 import {
+  EXCESS_WITNESS, PARALLEL_WITNESS, SERIES_TANK_WITNESS, SERIES_TUBE_WITNESS,
+  excessFacts, yieldFacts, type ExcessFacts, type YieldFacts,
+} from "./reactorYieldFacts.js";
+import {
   ADIABATIC_WITNESS, CSTR_WITNESS, PFR_WITNESS, SPECIES_LABEL,
   adiabaticFacts, batchTime, cstrConversion, pfrConversion, reactorFacts,
-  solveBatch, solveHeat, solveTank, solveTube, type ReactorFacts,
+  solveBatch, solveExcess, solveHeat, solveTank, solveYield, solveTube, type ReactorFacts,
 } from "./reactorBalancesFacts.js";
 
 export const REACTOR_THEORY_LABEL = "sec:reactor-balances";
@@ -437,6 +441,100 @@ function AdiabaticCard({ f, dH, busy, err }: { f: ReactorFacts; dH: number | nul
   );
 }
 
+
+// ---- excess, yield and selectivity: four more engine runs (C771) -----------------
+
+const NOTE_FLOWS = "the molar flows are stream rows (total flow times mole fraction) of the case run as shipped";
+
+function YieldCard({ tank, tube, parallel, busy, err }: {
+  tank: YieldFacts; tube: YieldFacts; parallel: YieldFacts; busy: boolean; err: string | null;
+}): JSX.Element {
+  const col = (f: YieldFacts, tag: string): JSX.Element => (
+    <Table.Tr key={tag} data-yield-case={tag}>
+      <Table.Td>{tag}</Table.Td>
+      <Table.Td style={{ textAlign: "right" }}>{g4(f.X)}</Table.Td>
+      <Table.Td style={{ textAlign: "right" }}>{g4(f.Y)}</Table.Td>
+      <Table.Td style={{ textAlign: "right" }}>{g4(f.S_A)}</Table.Td>
+      <Table.Td style={{ textAlign: "right" }}>{g4(f.S_DU)}</Table.Td>
+      <Table.Td style={{ textAlign: "right" }}>{ex(f.identity)}</Table.Td>
+    </Table.Tr>
+  );
+  return (
+    <Box p="xs" style={CARD} data-card="example-yield">
+      <Title order={5}>Run 5. Conversion, yield and selectivity of three networks (engine runs)</Title>
+      <Text size="sm" mt={4}>
+        The series network A → B → C of the shipped cases runs in a stirred tank and in a tube with the same rate
+        constants, temperature and volume; B is the desired product.  The parallel network A → B and A → C is a
+        conversion reactor whose two extents are given.  In all three the wanted step is 5 A → 3 B, so the maximum
+        B from one mole of A is 3/5 of a mole.
+      </Text>
+      <Running busy={busy} err={err} what="solving the three selectivity cases" />
+      <OriginMark of="engine" run={liveRun(SERIES_TANK_WITNESS, busy, `yield:${tank.FD ?? "-"}:${tube.FD ?? "-"}`)}
+        note={NOTE_FLOWS} />
+      <OriginMark of="page"
+        arithmetic="X = (F_A0 − F_A)/F_A0; Y_B = F_B / (F_A0 · 3/5); S_B/A = F_B / ((F_A0 − F_A) · 3/5); S_B/C = F_B / F_C; the identity residual Y_B − S_B/A X"
+        note="the coefficients 5 and 3 are those of the cases' first reaction" />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-yield-table="">
+          <Table.Thead><Table.Tr>
+            <Table.Th>case</Table.Th><Table.Th>conversion of A, X</Table.Th><Table.Th>yield of B on A fed, Y_B</Table.Th>
+            <Table.Th>selectivity of B on A reacted, S_B/A</Table.Th><Table.Th>moles of B per mole of C, S_B/C</Table.Th>
+            <Table.Th>Y_B − S_B/A X</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {col(tank, "series, stirred tank")}
+            {col(tube, "series, tube")}
+            {col(parallel, "parallel, conversion reactor")}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        At the same volume the tube converts more A and gives more B than the tank, and its fraction of the reacted
+        A that is B is higher too, because the tank works everywhere at the outlet composition, where B is abundant
+        and being consumed.  The identity Y = S X holds in every row.  The parallel case is given its extents instead of rates:
+        its ratio of B to C is the ratio of the two extents, 0.12 to 0.04 kmol/h, as the case declares.
+      </Text>
+    </Box>
+  );
+}
+
+function ExcessCard({ f, busy, err }: { f: ExcessFacts; busy: boolean; err: string | null }): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card="example-excess">
+      <Title order={5}>Run 6. Hydrodealkylation of toluene with hydrogen in excess (engine run)</Title>
+      <Text size="sm" mt={4}>
+        Toluene + H₂ → benzene + CH₄ in a conversion reactor, 100 kmol/h of toluene and 300 kmol/h of hydrogen
+        fed.  Toluene is the limiting reactant, as the case declares; one mole of it needs one mole of hydrogen.
+      </Text>
+      <Running busy={busy} err={err} what="solving the hydrodealkylation reactor" />
+      <OriginMark of="engine" run={liveRun(EXCESS_WITNESS, busy, `excess:${f.XA ?? "-"}`)}
+        note={`${NOTE_FLOWS}; the conversion is a kpi of the unit`} />
+      <OriginMark of="page"
+        arithmetic="F_B^st = F_A0 ν_B/ν_A; percent excess = 100 (F_B0 − F_B^st)/F_B^st; X_A and X_B from the streams; X_A/(1 + excess)" />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-excess-table="">
+          {HEAD}
+          <Table.Tbody>
+            <Row what="toluene fed, F_A0" value={g4(f.FA0 === null ? null : f.FA0 / 1000 * 3600)} unit="kmol/h" by="engine" />
+            <Row what="hydrogen fed, F_B0" value={g4(f.FB0 === null ? null : f.FB0 / 1000 * 3600)} unit="kmol/h" by="engine" />
+            <Row what="hydrogen the toluene fed would consume, F_B^st" value={g4(f.FBst === null ? null : f.FBst / 1000 * 3600)} unit="kmol/h" by="page" />
+            <Row what="percent excess of hydrogen" value={g4(f.excessPct)} unit="%" by="page" />
+            <Row what="conversion of toluene, reported by the unit" value={g4(f.X_kpi)} unit="—" by="engine" />
+            <Row what="conversion of toluene from the streams" value={g4(f.XA)} unit="—" by="page" />
+            <Row what="conversion of hydrogen from the streams" value={g4(f.XB)} unit="—" by="page" />
+            <Row what="conversion of toluene over (1 + excess)" value={g4(f.XB_predicted)} unit="—" by="page" />
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        The hydrogen is fed at three times its need, a 200 % excess, and the unit converts three quarters of the
+        toluene; the hydrogen, being in excess, is converted only a quarter.  The conversion of the excess reactant
+        is the conversion of the limiting one divided by one plus the excess.
+      </Text>
+    </Box>
+  );
+}
+
 // ---- the problems: statement, then the worked solution, apart and folded -----
 
 const f1 = (v: number): string => v.toFixed(1);
@@ -445,7 +543,7 @@ const f3 = (v: number): string => v.toFixed(3);
 /** The worked solution of each problem, as lines; exported so a test reads the numbers. */
 export function problemSolutions(): Readonly<Record<number, { lines: string[]; error: string }>> {
   const B = REACTOR_PROBLEM;
-  const b = solveBatch(), k = solveTank(), u = solveTube(), h = solveHeat();
+  const b = solveBatch(), k = solveTank(), u = solveTube(), h = solveHeat(), e = solveExcess(), y = solveYield();
   return {
     1: {
       lines: [
@@ -488,6 +586,26 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
       error: "Mixing kJ per mol with kmol per m³ loses a factor of 1000 in the rise.  The adiabatic temperature "
         + "rise is that of complete conversion; the rise of the reactor is its product with the conversion reached.",
     },
+    5: {
+      lines: [
+        `CO needs 2 mol of H₂ per mol: the feed of CO would consume ${B.exCO} × 2 = ${f1(e.need)} mol/s of H₂, and ${B.exH2} mol/s are fed, so CO is limiting.`,
+        `Percent excess of H₂ = 100 (${B.exH2} − ${f1(e.need)}) / ${f1(e.need)} = ${f1(e.excessPct)} %.`,
+        `Extent ξ = ${B.exCO} × ${B.exX.toFixed(2)} = ${f1(B.exCO * B.exX)} mol/s; H₂ consumed 2ξ = ${f1(2 * B.exCO * B.exX)} mol/s, so X(H₂) = ${f1(2 * B.exCO * B.exX)}/${B.exH2} = ${g3(e.XB)}, equal to ${B.exX.toFixed(2)}/(1 + ${g3(e.excessPct / 100)}).`,
+        `Outlet: CO ${f1(e.CO)}, H₂ ${f1(e.H2)}, CH₃OH ${f1(e.MeOH)} mol/s.`,
+      ],
+      error: `Taking the excess over the H₂ that reacted, ${f1(2 * B.exCO * B.exX)} mol/s, in place of the amount the whole CO feed would need, `
+        + "makes the excess depend on the conversion; the excess is a property of the feed alone.",
+    },
+    6: {
+      lines: [
+        `X = (${B.ylFA0} − ${B.ylFA}) / ${B.ylFA0} = ${g3(y.X)}.`,
+        `Yield of D on the A fed: ${B.ylFD} / ${B.ylFA0} = ${g3(y.Y)}.`,
+        `Selectivity of D on the A reacted: ${B.ylFD} / (${B.ylFA0} − ${B.ylFA}) = ${g3(y.S)}.`,
+        `D per U: ${B.ylFD} / ${B.ylFU} = ${g3(y.ratio)}.  Check: ${g3(y.S)} × ${g3(y.X)} = ${g3(y.S * y.X)} = Y.  Mole balance: ${B.ylFA0} − ${B.ylFA} − ${B.ylFD} − ${B.ylFU} = ${f1(y.closure)}.`,
+      ],
+      error: `The same reactor has a yield of ${g3(y.Y)} on one basis and ${g3(y.S)} on the other: a quoted yield means nothing until `
+        + "the base (reactant fed or reactant reacted) is stated.",
+    },
   };
 }
 
@@ -522,6 +640,7 @@ function Problems(): JSX.Element {
 export function reactorBlocks(parts: {
   figure: React.ReactNode; variants: React.ReactNode; tank: React.ReactNode; tube: React.ReactNode;
   batch: React.ReactNode; adiabatic: React.ReactNode; problems: React.ReactNode;
+  yields?: React.ReactNode; excess?: React.ReactNode;
 }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
@@ -529,23 +648,38 @@ export function reactorBlocks(parts: {
   return [
     section("mole-balance", 1, bench(parts.figure)),
     section("extent", 2),
-    section("batch", 3),
-    section("cstr", 4),
-    section("pfr", 5),
-    section("energy", 6),
-    section("variants", 7, bench(parts.variants)),
-    section("example", 8, bench(parts.tank), bench(parts.tube), bench(parts.batch), bench(parts.adiabatic)),
+    section("excess-yield", 3, ...(parts.excess ? [bench(parts.excess)] : []), ...(parts.yields ? [bench(parts.yields)] : [])),
+    section("batch", 4),
+    section("cstr", 5),
+    section("pfr", 6),
+    section("energy", 7),
+    section("variants", 8, bench(parts.variants)),
+    section("example", 9, bench(parts.tank), bench(parts.tube), bench(parts.batch), bench(parts.adiabatic)),
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
   ];
 }
 
-export interface ReactorRuns { cstr: RunResult | null; pfr: RunResult | null; adiabatic: RunResult | null }
+export interface ReactorRuns {
+  cstr: RunResult | null; pfr: RunResult | null; adiabatic: RunResult | null;
+  /** the four runs of the step on excess, yield and selectivity (C771) */
+  seriesTank?: RunResult | null; seriesTube?: RunResult | null; parallel?: RunResult | null; hda?: RunResult | null;
+}
 
 export function ReactorBalancesTool({ results }: { results?: ReactorRuns | null } = {}): JSX.Element {
   const live = results === undefined;
   const runT = useMethodRun(live ? CSTR_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
   const runP = useMethodRun(live ? PFR_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
   const runA = useMethodRun(live ? ADIABATIC_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
+  const runST = useMethodRun(live ? SERIES_TANK_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
+  const runSP = useMethodRun(live ? SERIES_TUBE_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
+  const runPar = useMethodRun(live ? PARALLEL_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
+  const runH = useMethodRun(live ? EXCESS_WITNESS : null, NO_OVERRIDES, "", "choupoSolve");
+  const yTank = yieldFacts(live ? runST.result : results?.seriesTank);
+  const yTube = yieldFacts(live ? runSP.result : results?.seriesTube);
+  const yPar = yieldFacts(live ? runPar.result : results?.parallel);
+  const exc = excessFacts(live ? runH.result : results?.hda);
+  const busyY = live && (runST.busy || runSP.busy || runPar.busy);
+  const errY = live ? runST.err ?? runSP.err ?? runPar.err : null;
   const tube = reactorFacts(live ? runP.result : results?.pfr);
   const dH = tube.dHrxn_kJmol;
   const tank = reactorFacts(live ? runT.result : results?.cstr, dH);
@@ -577,6 +711,8 @@ export function ReactorBalancesTool({ results }: { results?: ReactorRuns | null 
       batch: <BatchNote tube={tube} />,
       adiabatic: <AdiabaticCard f={adia} dH={dH} busy={busyA} err={live ? runA.err : null} />,
       problems: <Problems />,
+      yields: <YieldCard tank={yTank} tube={yTube} parallel={yPar} busy={busyY} err={errY} />,
+      excess: <ExcessCard f={exc} busy={live && runH.busy} err={live ? runH.err : null} />,
     }),
   };
   return <LessonDocument tool="reactor-balances" doc={doc} />;

@@ -672,13 +672,15 @@ export const COLUMN_DESIGN_QUIZ: readonly QuizQuestion[] = [
     q: "Why does the annual cost have a minimum along the design curve?",
     options: [
       "Capital falls and energy rises as stages are added",
-      "Towards more stages the shell and trays rise while the utilities fall, and a rising and a falling term sum to a minimum",
+      "Towards more stages the shell and trays rise while the utilities fall, a compromise whose sum can have an interior minimum, which the enumerated candidates must show",
       "The engine adds a penalty at large N",
       "Cooling water becomes dearer at large N",
     ],
     correct: 1,
     feedback: "Stages cost shell and trays; reflux costs reboiler duty. The first "
-      + "rises along the curve and the second falls, so their sum has a minimum.",
+      + "rises along the curve and the second falls: that is the compromise, but opposite trends alone do not guarantee an interior "
+      + "minimum (2N + 1/N rises throughout for N >= 1). The minimum is shown by the costs of the neighbours: C(N) - C(N-1) < 0 "
+      + "and C(N+1) - C(N) > 0 at the candidate, and the lowest cost of the feasible grid is checked not to sit on its boundary.",
   },
   {
     id: "dear-energy", steps: [10],

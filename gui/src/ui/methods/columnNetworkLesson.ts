@@ -609,10 +609,12 @@ export const COLUMN_NETWORK_QUIZ: readonly QuizQuestion[] = [
       "That the flowsheet design is optimal",
       "That the recycle flow is a result of the balance",
       "That the columns are on specification",
-      "That the loop's map is contracting from the seed; it does not prove the seed was a good design",
+      "That the accelerated iteration met the convergence test from this seed; it does not prove contraction, nor that the seed was a good design",
     ],
     correct: 3,
-    feedback: "Convergence shows that the iteration reached a fixed point from the seed. "
+    feedback: "The accelerated recycle iteration met the specified convergence test from this initial guess. "
+      + "One trajectory reaching a fixed point does not certify the behaviour of neighbouring trajectories (and the "
+      + "acceleration changes the iteration observed): check the original balance residuals, the product specifications and the sensitivity to the initial guess separately. "
       + "In the extractive plant the fixed point is the seed itself, so convergence says "
       + "nothing about whether that solvent rate is the right one.",
   },

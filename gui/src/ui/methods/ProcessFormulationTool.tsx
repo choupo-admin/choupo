@@ -40,7 +40,7 @@ import { applyBreak, refusalOf, type CaseBreak } from "./caseAssembly.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { METHOD_TOOLS } from "./registry.js";
+import { ChapterRefs } from "./ChapterRefs.js";
 import {
   FORMULATION_LIMITS, FORMULATION_OPENING, FORMULATION_PROBLEM, FORMULATION_PROBLEMS, FORMULATION_STEPS,
   FORMULATION_VARIANTS,
@@ -269,7 +269,6 @@ function ClosureCard({ f, busy }: { f: FormulationFacts | null; busy: boolean })
 }
 
 function VariantsTable(): JSX.Element {
-  const label = (id: string): string => METHOD_TOOLS.find((m) => m.id === id)?.label ?? id;
   return (
     <Box p="xs" style={CARD} data-card="variants">
       <OriginMark of="page" note="the division and the remark on each variant are the page's, written from the balances" />
@@ -284,7 +283,7 @@ function VariantsTable(): JSX.Element {
                 <Table.Td style={{ verticalAlign: "top" }}>{v.variant}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.changes}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>
-                  {v.chapters.length > 0 ? v.chapters.map((c) => label(c)).join(", ") : v.where}
+                  <ChapterRefs refs={v.chapters.map((id) => ({ id }))} otherwise={v.where} />
                 </Table.Td>
               </Table.Tr>
             ))}
@@ -331,10 +330,13 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `Total: in ${Q.report.f1} + ${Q.report.f2} = ${c.inTotal} kmol/h, out ${c.outTotal} kmol/h: closure ${f2(c.closureTotal)} %.`,
         `Component A: in ${f1(c.inA)} kmol/h, out ${Q.report.out} × ${Q.report.xOut} = ${f1(c.outA)} kmol/h: closure ${f1(c.closureA)} %.`,
         `Component B: in ${f1(c.inB)} kmol/h, out ${f1(c.outB)} kmol/h: closure ${f1(c.closureB)} %.`,
-        `The total closes and the components do not, so the flow is right and the composition is wrong: x_A of the outlet should be ${f1(c.inA)} / ${Q.report.out} = ${f4(c.xOutCorrect)}.`,
+        "The total closes and the components do not. Once the total closes, the residual of B is the opposite of the residual of A, so the report gives ONE independent equation on the compositions.",
+        `With the flows exact and ONE composition wrong there are three single corrections: the outlet, x_A = ${f1(c.inA)} / ${Q.report.out} = ${f4(c.xOutCorrect)}; feed 1, x_A = (${f1(c.outA)} - ${Q.report.f2} × ${Q.report.x2}) / ${Q.report.f1} = ${f4(c.x1Correct)}; or feed 2, x_A = (${f1(c.outA)} - ${Q.report.f1} × ${Q.report.x1}) / ${Q.report.f2} = ${f4(c.x2Correct)}. All three are physically admissible.`,
+        "The closure does not choose among them (and a closing total does not prove the flows exact). What identifies the faulty analysis is information that is independent of this balance: repeat one analysis with an independent method (if it confirms the original value, two candidates remain, so plan the second repetition), or compare with another balance or meter on the same streams. Fault diagnosis, Balance residuals, treats this redundancy, and data reconciliation uses it.",
       ],
       error: "A closure of the total flow alone would have passed this report: the error is in a composition and moves "
-        + "matter from one component to the other without changing the total.",
+        + "matter from one component to the other without changing the total. Naming the outlet as the wrong figure from "
+        + "the closure alone is a choice, not a result.",
     },
   };
 }

@@ -17,7 +17,7 @@
   ElectrolyteSideBySideTool -- "Two models side by side", chapter 5 of the
   section "Electrolyte activity models" (C704).
 
-  THE TASK: read the disagreement of two models as an error bar on a result:
+  THE TASK: read the disagreement of two models as the range of two predictions on a result:
   the table the engine prints for `compareWith bromley;`, the map of the
   difference over molality and temperature, what it is worth in a
   reverse-osmosis vessel, a state where three families answer and none can be
@@ -85,13 +85,13 @@ export function problemSolution(p: SbsProblem, runs: { window: EsRun | null }): 
     const half = Math.abs(B - P) / 2;
     return {
       statement: `NaCl at ${p.m} mol/kg and ${p.tc} °C: the engine returns γ± = ${f4(P)} under Pitzer-HMW and ${f4(B)} under Bromley. `
-        + `Report the activity coefficient with the error bar the two models give, and say what the bar is.`,
+        + `Report the activity coefficient with the range the two models give, and say what the range does and does not tell.`,
       lines: [
         `Difference: 100 × (${f4(B)} / ${f4(P)} − 1) = ${diffPct(B, P).toFixed(1)} %.`,
-        `Reported: γ± = ${f4((P + B) / 2)} ± ${f4(half)} (the mid-point and the half-difference), or Pitzer-HMW with the difference as a one-sided bar.`,
-        `The bar is the spread of two models, not a confidence interval: it is a lower bound on the uncertainty, since both models were fitted to overlapping tables.`,
+        `Reported: the range of the two predictions, ${f4(Math.min(P, B))} to ${f4(Math.max(P, B))} (the mid-point ${f4((P + B) / 2)} with the half-spread ${f4(half)} is a way to write the range, not an error estimate), or Pitzer-HMW with the relative difference beside it.`,
+        `The two predictions span ${f4(Math.min(P, B))} to ${f4(Math.max(P, B))}. At least one of them differs from the true value by ${f4(half)} or more (triangle inequality: max(|a - t|, |b - t|) >= |a - b| / 2). Their spread alone gives neither the error of the midpoint nor a coverage probability, and a common systematic error can leave both wrong while they nearly coincide; both were also fitted to overlapping tables. Check the property against independent data and examine how the model choice affects the design quantity (below).`,
       ],
-      error: "Calling the half-difference the error of the answer: the true value can lie outside the interval the two models span.",
+      error: "Calling the half-difference the error of the answer, or a lower bound on the uncertainty: the true value can lie outside the interval the two models span, or equal one of the two predictions.",
     };
   }
   const e = p.element;

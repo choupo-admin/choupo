@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 144,
+      "chapterCount": 148,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -235,7 +235,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -467,6 +467,12 @@
           "href": "/app/?workspace=methods&tool=column-network"
         },
         {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
+        },
+        {
           "tool": "phase-contact",
           "label": "Contact",
           "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
@@ -489,6 +495,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -629,6 +641,12 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
+          "tool": "distillation-not-the-villain",
+          "label": "Heat pump",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+        },
+        {
           "tool": "calculated-to-bought",
           "label": "Bought size",
           "why": "Margin and stock between a calculated size and a bought one.",
@@ -711,6 +729,12 @@
           "label": "Case study",
           "why": "Appraisal of a commodity plant",
           "href": "/app/?workspace=methods&tool=sines-pta"
+        },
+        {
+          "tool": "tank-response",
+          "label": "The tank in time",
+          "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
+          "href": "/app/?workspace=methods&tool=tank-response"
         },
         {
           "tool": "loop-placement",
@@ -1213,7 +1237,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1714,7 +1738,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1783,7 +1807,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ],
@@ -2227,7 +2251,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 47,
+      "chapterCount": 49,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2368,6 +2392,12 @@
           "href": "/app/?workspace=methods&tool=column-network"
         },
         {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
+        },
+        {
           "tool": "phase-contact",
           "label": "Contact",
           "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
@@ -2390,6 +2420,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2658,7 +2694,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 34,
+      "chapterCount": 36,
       "chapters": [
         {
           "tool": "column-system",
@@ -2733,6 +2769,12 @@
           "href": "/app/?workspace=methods&tool=column-network"
         },
         {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
+        },
+        {
           "tool": "phase-contact",
           "label": "Contact",
           "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
@@ -2755,6 +2797,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2878,12 +2926,12 @@
         "distillation"
       ],
       "line": null,
-      "intro": "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
       "entry": "column-system",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 12,
+      "chapterCount": 13,
       "chapters": [
         {
           "tool": "column-system",
@@ -2956,10 +3004,20 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "column-case-study",
+          "label": "Case study",
+          "why": "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's.",
+          "href": "/app/?workspace=methods&tool=column-case-study"
         }
       ],
       "toWrite": [],
       "seeAlso": [
+        {
+          "tool": "packing-correlations",
+          "why": "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height."
+        },
         {
           "tool": "sour-water",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper."
@@ -2971,6 +3029,10 @@
         {
           "tool": "column-control",
           "why": "Control structures of a two-product column and its temperature-sensing tray."
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "why": "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes."
         }
       ]
     },
@@ -2989,7 +3051,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "phase-contact",
@@ -3014,6 +3076,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -3323,7 +3391,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 17,
+      "chapterCount": 18,
       "chapters": [
         {
           "tool": "route-screening",
@@ -3342,6 +3410,12 @@
           "label": "Pinch",
           "why": "Composite curves, the problem table and the least hot and cold utility a network can use.",
           "href": "/app/?workspace=methods&tool=pinch-composite"
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "label": "Heat pump",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         },
         {
           "tool": "calculated-to-bought",
@@ -3482,7 +3556,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "utilities-heat-quality",
@@ -3495,6 +3569,12 @@
           "label": "Pinch",
           "why": "Composite curves, the problem table and the least hot and cold utility a network can use.",
           "href": "/app/?workspace=methods&tool=pinch-composite"
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "label": "Heat pump",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         }
       ],
       "toWrite": [],
@@ -3704,12 +3784,18 @@
       ],
       "line": "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
       "intro": null,
-      "entry": null,
+      "entry": "tank-response",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
+        {
+          "tool": "tank-response",
+          "label": "The tank in time",
+          "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
+          "href": "/app/?workspace=methods&tool=tank-response"
+        },
         {
           "tool": "loop-placement",
           "label": "Loops",
@@ -3747,13 +3833,33 @@
           "href": "/app/?workspace=methods&tool=data-reconciliation"
         }
       ],
-      "toWrite": [
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "tank-response-entry",
+      "title": "Response of a tank to a disturbance",
+      "path": [
+        "edutools",
+        "control",
+        "tank-response-entry"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "tank-response",
-          "title": "Entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances)",
-          "backlog": null
+          "tool": "tank-response",
+          "label": "The tank in time",
+          "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
+          "href": "/app/?workspace=methods&tool=tank-response"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4651,6 +4757,34 @@
       "home": "phase-equilibrium",
       "family": "phase-equilibrium",
       "referencedFrom": []
+    },
+    {
+      "id": "tank-response",
+      "home": "tank-response-entry",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "column-case-study",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": []
+    },
+    {
+      "id": "distillation-not-the-villain",
+      "home": "energy-integration",
+      "family": "energy-integration",
+      "referencedFrom": [
+        "distillation"
+      ]
+    },
+    {
+      "id": "packing-correlations",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": [
+        "distillation"
+      ]
     },
     {
       "id": "column-system",

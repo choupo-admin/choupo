@@ -328,7 +328,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "\\beta", means: "film conductance of either phase" },
       { sym: "c", means: "molar density of the phase", unit: "kmol/m³" },
       { sym: "k", means: "film mass-transfer coefficient of the phase, from the packing model", unit: "m/s" },
-      { sym: "a_e", means: "effective interfacial area per volume of bed, from the packing model", unit: "m²/m³" },
+      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of bed, from the packing model", unit: "m²/m³" },
       { sym: "A", means: "cross-sectional area of the tower", unit: "m²" },
       { sym: "\\Delta z", means: "height of a segment", unit: "m" },
       { sym: "V_{\\mathrm{ref}}", means: "reference boil-up that scales the flows and rates", unit: "kmol/s" },

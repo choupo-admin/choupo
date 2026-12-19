@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -902,6 +902,58 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "What a liquid and a vapour in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapour fraction; three open problems with worked solutions.",
     theory: "sec:phases-in-contact",
   },
+  //  C775 (2026-12-19): the entry chapter of the branch "Dynamics, instrumentation and control".  The
+  //  steady tank of "Process formulation" with its accumulation term kept: a ramp with the outlet imposed
+  //  (ctrl25), the tracer lag at constant volume (ctrl26), the same lag as the Bode point at omega tau = 1
+  //  (ctrl19), and the valve that makes the level settle (ctrl24).
+  {
+    id: "tank-response", level: "core",
+    blurb: "The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.",
+    label: "The tank in time",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
+    theory: "sec:tank-response",
+  },
+  //  C754 K1 (2026-12-18): the case-study chapter of the Distillation branch, steps 1-6 (the separation and its
+  //  balances, the model and the pressure, what the plant fixed, the shortcut's refusal and estimate, the
+  //  rigorous column against the plant, the utilities and the bare-module costs), read from the five Klemola
+  //  cases.  LIVE since slice K2 (steps 7-12, problems, quiz), the last child of the Distillation node.
+  {
+    id: "column-case-study", level: "core",
+    blurb: "One measured butane splitter, from the feed to the money.",
+    label: "Case study",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that stop at the specification check.",
+    theory: "sec:column-case-study",
+  },
+  //  C759 (2026-12-19): the exergy chapter of the Distillation case study: column14 (the measured splitter) beside
+  //  column44 (the same column with a mechanical-vapour-recompression heat pump), read from their goldens and the
+  //  twin's README ledger; the three engine limits of the twin stated on the page.
+  {
+    id: "distillation-not-the-villain", level: "core",
+    blurb: "Where a column's exergy goes, and what a heat pump saves.",
+    label: "Not the villain",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
+    theory: "sec:not-the-villain",
+  },
+  //  C733 (2026-12-19): the packing-correlations chapter, a child of Absorption and extraction (seeAlso in
+  //  Distillation): what a packed bed asks of a correlation, the packing as a record, two models on one bed, the
+  //  effective area, the two films, the pressure drop, the holdup and the flood point against measured points,
+  //  what the choice of law costs in bed height, and which law for which service.  Numbers are golden rows of
+  //  the five packing cases and recorded native runs.
+  {
+    id: "packing-correlations", level: "core",
+    blurb: "What the packing correlations say against what was measured.",
+    label: "Packings",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
+    theory: "sec:packing-correlations-chapter",
+  },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
   //  variant of it, and says which chapter of the family treats which variant.  Its example is a
@@ -1044,7 +1096,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  families.  REFERENCE: the published expected files of the reverse-osmosis twins (recorded runs).
   //  PAGE: a per-cent difference, a difference in points, a largest molality over a grid.
   {
-    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the disagreement as an error bar.",
+    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the range of the two predictions.",
     label: "Two electrolyte models side by side",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],

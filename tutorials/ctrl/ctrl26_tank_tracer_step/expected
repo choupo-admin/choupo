@@ -1,0 +1,25 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+kpi     CarrierMirror          MV_final         4.4e-05            1e-4
+kpi     CarrierMirror          PV_final         0                  1e-4
+kpi     CarrierMirror          SP_final         4.4e-05            1e-4
+kpi     TracerStep             MV_final         6e-06              1e-4
+kpi     TracerStep             PV_final         0                  1e-4
+kpi     TracerStep             SP_final         6e-06              1e-4
+kpi     balance                energy_balance_available 0                  1e-4
+kpi     balance                mass_closure_rel 2.0008686066e-14   abs:1e-09
+kpi     balance                mass_kg_final    0.36               1e-4
+kpi     balance                mass_kg_in_cum   2.25               1e-4
+kpi     balance                mass_kg_initial  0.36               1e-4
+kpi     balance                mass_kg_out_cum  2.25               1e-4
+kpi     balance                mass_residual_kg -4.50195436486e-14 abs:1e-09
+kpi     balance                material_available 1                  1e-4
+kpi     reactor                F_in_final       5e-05              1e-4
+kpi     reactor                T_final          330                1e-4
+kpi     reactor                n_compA_final    0.0105632342146    1e-4
+kpi     reactor                n_compB_final    0.00143676578544   1e-4
+kpi     reactor                t_end            1500               1e-4
+kpi     reactor                z_in_compA_final 0.88               1e-4
+kpi     reactor                z_in_compB_final 0.12               1e-4

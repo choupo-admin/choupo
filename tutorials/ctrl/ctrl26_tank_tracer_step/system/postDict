@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+/*---------------------------------------------------------------------------*\
+  ctrl26_tank_tracer_step / postDict -- the case's ONE figure.
+
+    step  "How does a well-mixed tank answer a step in its tracer feed?"
+          The tracer held in the tank against time: flat until 300 s, then
+          rising to its new level, 63 % of the way after one time constant.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    step;
+        type    series;
+        title   "How does a well-mixed tank answer a step in its tracer feed?";
+        note    "The tracer feed steps from 4e-6 to 6e-6 kmol/s at 300 s at constant throughput; the tracer held rises from 9.6e-4 kmol to 1.44e-3 kmol, 63 % of the way after one residence time (240 s).";
+        xAxis   { label "time"; unit "s"; scale linear; }
+        yAxis   { label "tracer in the tank"; unit "kmol"; scale linear; }
+        series
+        (
+            { name n_B; label "tracer in the tank"; unitOp reactor; table trajectory; x t; y n_compB; style lines; }
+        );
+    }
+);

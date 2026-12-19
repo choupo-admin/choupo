@@ -43,10 +43,11 @@ interface FakeEl {
   onclick: ((ev: unknown) => void) | null;
   addEventListener: () => void;
   querySelectorAll: () => unknown[];
+  querySelector: () => unknown;
 }
 const el = (): FakeEl => ({
   innerHTML: "", textContent: "", hidden: true, value: "", onclick: null,
-  addEventListener: () => undefined, querySelectorAll: () => [],
+  addEventListener: () => undefined, querySelectorAll: () => [], querySelector: () => null,
 });
 
 const live = METHOD_TOOLS.filter((t) => t.status === "live");
@@ -62,8 +63,13 @@ const treeShelves = root.children
     return { id: n.id, title: n.title, line: n.line ?? null, light: a?.light ?? null, dark: a?.dark ?? null,
       tools: treeIndex().chaptersUnder(n).map((c) => c.tool as string) };
   });
+// C774: the families of each branch are the artefact's own `groups` (written by
+// bin/curate/method_tools.mjs; its disk copy is the witness that they are current).
+const DISK = JSON.parse(readFileSync(resolve(ROOT, "generated", "methodTools.json"), "utf8"));
+const groupsOfShelf = (id: string): unknown[] =>
+  (DISK.shelves.find((x: { id: string }) => x.id === id)?.groups ?? []);
 const artefact = {
-  shelves: treeShelves,
+  shelves: treeShelves.map((x) => ({ ...x, groups: groupsOfShelf(x.id) })),
   disciplines: METHOD_DISCIPLINES,
   levels: METHOD_LEVELS.map((id) => ({ id, label: METHOD_LEVEL_LABEL[id] })),
   origins: [],
@@ -91,7 +97,9 @@ const esc = (s: string) =>
 
 describe("the site's EduTools catalogue and the level of each tool (C548)", () => {
   it("every card carries its level as a label and as data-level, and prints the blurb, not the long text", async () => {
-    const grid = (await draw(artefact)).edutoolsGrid!.innerHTML;
+    const els = await draw(artefact);
+    // The two reference chapters ("How Choupo works") sit in the line at the top (C774).
+    const grid = els.edutoolsGrid!.innerHTML + els.edutoolsRef!.innerHTML;
     const cards = grid.split('<a class="edutool"').slice(1);
     expect(cards.length).toBe(live.length);
     for (const t of live) {
@@ -111,11 +119,15 @@ describe("the site's EduTools catalogue and the level of each tool (C548)", () =
     const grid = (await draw(artefact)).edutoolsGrid!.innerHTML;
     const parts = grid.split('<details class="edutool-box"').slice(1);
     expect(parts.length).toBeGreaterThan(1);
-    expect(parts.length).toBe(treeShelves.length);
+    const boxed = artefact.shelves.filter((x) => x.id !== "how-choupo-works");
+    expect(parts.length).toBe(boxed.length);
     parts.forEach((sh, i) => {
       const seen = [...sh.matchAll(/<a class="edutool"[^>]* href="[^"]*tool=([^"]*)"/g)].map((m) => m[1]);
       expect(seen.length).toBeGreaterThan(0);
-      expect(seen, sh.slice(0, 120)).toEqual(treeShelves[i]!.tools);
+      // C774: a family's entry chapter is drawn first, the rest in teaching order.
+      expect([...seen].sort(), sh.slice(0, 120)).toEqual([...boxed[i]!.tools].sort());
+      expect(seen, sh.slice(0, 120)).toEqual(
+        (boxed[i]!.groups as { tools: string[] }[]).flatMap((g) => g.tools));
     });
   });
 
@@ -136,8 +148,8 @@ describe("the site's EduTools catalogue and the level of each tool (C548)", () =
     const old = { ...artefact, levels: undefined,
       tools: artefact.tools.map(({ level: _level, ...t }) => t) };
     const els = await draw(old);
-    expect(els.edutoolsGrid!.innerHTML.split('<a class="edutool"').length - 1).toBe(live.length);
-    expect(els.edutoolsGrid!.innerHTML).not.toContain("edutool-level");
+    expect((els.edutoolsGrid!.innerHTML + els.edutoolsRef!.innerHTML).split('<a class="edutool"').length - 1).toBe(live.length);
+    expect(els.edutoolsGrid!.innerHTML + els.edutoolsRef!.innerHTML).not.toContain("edutool-level");
     expect(els.edutoolsLevels?.hidden ?? true).toBe(true);
   });
 
@@ -162,6 +174,11 @@ describe("the site's EduTools catalogue and the level of each tool (C548)", () =
     const disk = JSON.parse(readFileSync(resolve(ROOT, "generated", "methodTools.json"), "utf8"));
     expect(disk.sections).toEqual(artefact.sections);
     expect(disk.shelves).toEqual(artefact.shelves);
+    // The families of a branch hold exactly its chapters, the entry first in each.
+    for (const sh of disk.shelves as { tools: string[]; groups: { entry: string; tools: string[] }[] }[]) {
+      expect(sh.groups.flatMap((g) => g.tools).sort()).toEqual([...sh.tools].sort());
+      for (const g of sh.groups) expect(g.tools[0]).toBe(g.entry);
+    }
   });
 
   it("the card grid paints no background, and the page holds no hex colour", () => {

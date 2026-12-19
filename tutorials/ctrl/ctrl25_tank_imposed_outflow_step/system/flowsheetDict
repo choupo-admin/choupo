@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    P roperties    |  Licence:  GPL-3.0-or-later                   |
+|      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ctrl25_tank_imposed_outflow_step -- the tank of tank01_two_feeds, with its holdup.
+
+  tank01 is the steady balance of a mixer: two feeds in, one outlet out, no
+  accumulation.  This case keeps the accumulation term and asks what the
+  tank does when a feed changes.
+
+  ONE INLET, by an engine limit: a `mixer` is not a dynamic type, so the two
+  feeds of tank01 are SUMMED into one inlet (`0/feed` = the converged outlet of
+  tank01: ethanol 0.6, water 1.4 kmol/h = 1.6667e-4 and 3.8889e-4 kmol/s, T
+  322.55 K, P 1.013 bar).  The step is on the component flow of the ethanol
+  in feed B, which is the ethanol of the inlet.
+
+  The tank starts at the steady state of that inlet: the same composition and
+  temperature as tank01's outlet, a DECLARED geometry (vertical cylinder, 0.2 m
+  diameter) and an imposed drain equal to the initial inflow, level 0.25 m.
+  The OUTFLOW IS IMPOSED (`mode flow`: a pump holding 5.5556e-4 kmol/s, the
+  initial inflow), so the level does not self-regulate: it integrates the
+  imbalance F_in - F_out.  Same tank, same step as ctrl24; only the outlet law
+  differs (ctrl24: a valve).
+
+  The liquid is ideal as in tank01 (no heat of mixing, announced in the log).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        tank;
+        type        dynamicTank;
+        in          feed;
+        outputs     ( product );
+
+        operation
+        {
+            geometry
+            {
+                shape       verticalCylinder;
+                diameter    0.2 m;
+                height      0.5 m;
+            }
+
+            outflow
+            {
+                mode        flow;
+                F           5.5555556e-4 kmol/s;   // = the initial inflow; a flow-controlled pump, never moved
+            }
+        }
+    }
+);
+
+controllers
+(
+    {
+        name         FeedEthanol;
+        type         Signal;
+
+        actuator     { unit tank;  inletField componentMolarFlow.ethanol; }
+
+        signal
+        {
+            type        step;
+            mean        1.6666667e-4;      // kmol/s: tank01's ethanol (0.6 kmol/h)
+            step        5.5555556e-5;      // +33 % (0.2 kmol/h more ethanol in feed B)
+            tStep       600.0;             // s
+        }
+    }
+);

@@ -33,6 +33,7 @@ import { ChapterList, chapterButtonLabel } from "../src/ui/methods/ChapterIndex.
 import {
   chapterListWidth, chapterOf, chapterSlug, currentChapterIndex, isLimitsHeading,
   isSourcesHeading, resolveChapter, stripStepNumber, type Chapter,
+  contentsRows, chapterKind,
 } from "../src/ui/methods/chapters.js";
 
 interface FakeEl { tagName: string; textContent: string; attrs: Record<string, string> }
@@ -145,16 +146,16 @@ describe("the list", () => {
   it("offers Back to top always, Limits and Sources when the page has them", () => {
     const h = html(-1);
     expect(h).toContain("Back to top");
-    expect(h).toContain(">Limits<");
-    expect(h).toContain(">Sources<");
+    expect(h).toContain('mantine-Button-label">Limits<');
+    expect(h).toContain('mantine-Button-label">Sources<');
     expect(h).not.toMatch(/aria-current/);
     const none = renderToStaticMarkup(createElement(MantineProvider, null,
       createElement(ChapterList, {
         chapters: CHAPTERS, current: 0, limitsAt: -1, sourcesAt: -1, onChapter: () => {}, onTop: () => {},
       })));
     expect(none).toContain("Back to top");
-    expect(none).not.toContain(">Limits<");
-    expect(none).not.toContain(">Sources<");
+    expect(none).not.toContain('mantine-Button-label">Limits<');
+    expect(none).not.toContain('mantine-Button-label">Sources<');
   });
 });
 
@@ -169,6 +170,41 @@ describe("on a phone", () => {
     expect(chapterButtonLabel(CHAPTERS, 1, true)).toBe(`2/${CHAPTERS.length}`);
     expect(chapterButtonLabel(CHAPTERS, -1, true)).toBe(`${CHAPTERS.length}`);
     expect(chapterButtonLabel(CHAPTERS, 1, false)).toMatch(/Cavitation/);
-    expect(chapterButtonLabel(CHAPTERS, -1, false)).toBe(`Chapters (${CHAPTERS.length})`);
+    expect(chapterButtonLabel(CHAPTERS, -1, false)).toBe(`Contents (${CHAPTERS.length})`);
+  });
+});
+
+describe("the contents list (C774)", () => {
+  const C = (level: 4 | 5, title: string): Chapter => ({ title, key: title.toLowerCase().replace(/\W+/g, "-"), level });
+  const PAGE: Chapter[] = [
+    C(4, "Part 1"), C(5, "Example 1.1"), C(5, "Example 1.2"),
+    C(4, "Part 2"), C(5, "Example 2.1"),
+    C(4, "Problems"), C(5, "Problem 1"), C(4, "Limits"), C(4, "References"),
+  ];
+  const titles = (cur: number, exp: number[] = []) =>
+    contentsRows(PAGE, cur, new Set(exp)).map((r) => r.chapter.title);
+  it("shows the parts, and the examples of the current part only", () => {
+    expect(titles(-1)).toEqual(["Part 1", "Part 2", "Problems", "Limits", "References"]);
+    expect(titles(1)).toEqual(["Part 1", "Example 1.1", "Example 1.2", "Part 2", "Problems", "Limits", "References"]);
+    expect(titles(4)).toEqual(["Part 1", "Part 2", "Example 2.1", "Problems", "Limits", "References"]);
+  });
+  it("a chevron opens another part's examples", () => {
+    expect(titles(1, [3])).toContain("Example 2.1");
+  });
+  it("marks Problems, Limits and References and nothing else", () => {
+    const kinds = contentsRows(PAGE, -1, new Set()).map((r) => [r.chapter.title, r.kind]);
+    expect(kinds).toEqual([["Part 1", null], ["Part 2", null], ["Problems", "problems"],
+      ["Limits", "limits"], ["References", "references"]]);
+    expect(chapterKind("7 \u00b7 Where the subject divides")).toBeNull();
+    expect(chapterKind("What this does not show")).toBe("limits");
+    expect(chapterKind("Sources, and how each was reached")).toBe("references");
+  });
+  it("renders the marks and a chevron only on a part that has examples", () => {
+    const h = renderToStaticMarkup(createElement(MantineProvider, null,
+      createElement(ChapterList, { chapters: PAGE, current: 0, limitsAt: 7, sourcesAt: 8, onChapter: () => {}, onTop: () => {} })));
+    expect(h).toContain('data-kind="problems"');
+    expect(h).toContain('data-kind="limits"');
+    expect(h).toContain('data-kind="references"');
+    expect(h.match(/aria-expanded=/g)?.length).toBe(3);
   });
 });

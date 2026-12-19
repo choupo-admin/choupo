@@ -305,7 +305,8 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
   const plotPane = (
     <Box style={{ minWidth: 0, height: 520, position: "relative" }}>
       {mccabeCsv ? (
-        <McCabePlot csv={mccabeCsv} compA={vA} compB={vB} P={P} allowWide />
+        <McCabePlot csv={mccabeCsv} compA={vA} compB={vB} P={P} allowWide
+          workedExample={{ multiple: MCCABE_REFERENCE_MULTIPLE }} />
       ) : (
         <Box style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {busy
@@ -470,7 +471,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
     <Example n={4} title="Stage compositions of the staircase">
       {curveMarks("x_n from y*(x_n) = y_n; y_{n+1} from the operating line of the section; the line changes on the first stage below the intersection")}
       {!atRef || Rref === null ? pending : rows.length === 0 ? (
-        <Text size="sm">The stage count is infinite at this specification: the staircase is not drawn.</Text>
+        <Text size="sm">No finite stage count at this specification (at or below the minimum reflux): the staircase is not drawn.</Text>
       ) : (
         <>
           <Table withTableBorder withColumnBorders fz="sm" maw={560} data-example-table="stages">

@@ -25557,6 +25557,31 @@ they were solved from, not that the equations are the right ones.  The liquid mi
 zero and the outlet temperature is slightly cooler than the real one.  Implementation: the mixer (\file{src/unitOperations/mixer/Mixer.cpp}),
 the balance reports (\file{src/reporting/BalanceMath.H}).  Chapter: \code{tool=process-formulation} of the EduTools Guide.
 
+\subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
+
+Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly
+mixed tank with inlet and outlet molar flows $F_\mathrm{in}$ and $F_\mathrm{out}$,
+\begin{equation}\label{eq:tr-accumulation}
+\frac{\mathrm{d}n}{\mathrm{d}t} = F_\mathrm{in} - F_\mathrm{out}.
+\end{equation}
+When a pump imposes $F_\mathrm{out}$, a step in $F_\mathrm{in}$ makes the right-hand side a constant and $n$ a ramp: the tank is an
+\emph{integrator}.  At constant volume and throughput $F$ the moles held $N$ are constant, and a tracer of mole fraction $x_\mathrm{in}$ in the
+feed gives
+\begin{equation}\label{eq:tr-lag}
+\tau\,\frac{\mathrm{d}x}{\mathrm{d}t} = x_\mathrm{in} - x,\qquad \tau = \frac{N}{F},
+\end{equation}
+a first-order lag: after a step of the feed the tank has covered $1-e^{-t/\tau}$ of it, 63.2\,\% at $t=\tau$.  Driven by a sinusoid of angular
+frequency $\omega$ the same law has the transfer function $G(s)=1/(1+\tau s)$, the amplitude ratio $1/\sqrt{1+(\omega\tau)^2}$ and the phase
+$-\arctan(\omega\tau)$: $0.7071$ and $-45^\circ$ at $\omega\tau=1$.  The engine's measured point differs from $-45^\circ$ by half a step of
+the zero-order hold of the drive, $\pi/1000$ rad $=0.18^\circ$ on the Bode tool's grid (the Bode chapter of the EduTools Guide; \file{src/dynamicDriver/DynamicDriver.cpp}).
+If instead the outlet is a valve, $Q_\mathrm{out}$ grows with the level $h$ as $\sqrt{\Delta P/\rho}$ with $\Delta P=P+\rho g h-P_\mathrm{down}$
+(\file{src/unitOperations/dynamic/DynamicTank.H}), the right-hand side vanishes at one level, and the tank \emph{self-regulates}: a lag in the
+level with a finite gain, where the pump gives an integrator.  The moles obey Eq.~\ref{eq:tr-accumulation} exactly; the volume follows them
+only while the molar volume of the contents does not drift, which it does when the feed differs in composition from the tank.  Validity:
+perfectly mixed, ideal liquid (no heat of mixing), isothermal, one lumped inlet.  The Bode point of an integrator ($-90^\circ$) is a statement
+of the page, not a measurement.  Cases: \code{tutorials/ctrl/ctrl25\_tank\_imposed\_outflow\_step}, \code{ctrl26\_tank\_tracer\_step},
+\code{ctrl24\_tank\_two\_feeds\_step} and the Bode witness \code{ctrl19\_freq\_response\_cstr}.  Chapter: \code{tool=tank-response} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]
@@ -27027,6 +27052,24 @@ of the volume, with no shaft work, and its two limits are
   T = T_0 + \Delta T_{\text{ad}}\,X,\quad \Delta T_{\text{ad}} = \frac{(-\Delta H_r)\,y_{A0}}{\bar c_p}\ \ \text{(adiabatic)},
 \end{equation}
 and for a liquid $\Delta T_{\text{ad}} = (-\Delta H_r)\,C_{A0}/(\rho c_p)$ with $\rho$ in kg\,m$^{-3}$ and $c_p$ in J\,kg$^{-1}$\,K$^{-1}$.
+
+\paragraph{Excess, yield and selectivity (C771).}  The chapter's third section defines the quantities that conversion alone does not
+give, each with its convention, because books differ.  For a second reactant B, the amount that the whole feed of the limiting reactant
+would consume is $F_B^{\mathrm{st}} = F_{A0}|\nu_B|/|\nu_A|$ and the percent excess is
+$100\,(F_{B0}-F_B^{\mathrm{st}})/F_B^{\mathrm{st}}$; it is a property of the feed, and the conversion of B is $X/(1+\mathrm{Exc}_B)$ when the
+feed holds no product.  For a desired product D made from A, with an undesired product U, the yield on the A fed is
+$Y_D=(F_D-F_{D0})/(F_{A0}\nu_D/|\nu_A|)$, the selectivity on the A reacted is $S_{D/A}=(F_D-F_{D0})/[(F_{A0}-F_A)\nu_D/|\nu_A|]$, and the two
+differ by the conversion, $Y_D=S_{D/A}X$; the overall selectivity as a ratio of products is $S_{D/U}=(F_D-F_{D0})/(F_U-F_{U0})$, equal to the
+ratio of the extents when each product has its own reaction with the same coefficient.  The instantaneous selectivity is the ratio of the
+rates at a point, $s_{D/U}=r_D/r_U$, and the overall one is the ratio of their integrals over the volume.  Four shipped cases are run live:
+\code{steady/reactors/cstr03\_series\_selectivity} and \code{pfr03\_series\_selectivity} (the series network $\mathrm{A}\to\mathrm{B}\to\mathrm{C}$
+with the same rate constants, temperature and volume), \code{conversion02\_parallel\_selectivity} (two given extents) and
+\code{conversion01\_hda} (hydrogen fed at three times the toluene).  The page reads the molar flows from the streams and does the arithmetic above,
+marked as the page's; at the same volume the tube gives the higher $Y_B$ and $S_{B/A}$, and the parallel case gives $S_{B/C}$ equal to the
+ratio of its two extents.  Validity: the formulas take a feed with no D or U, one wanted step per product, and constant coefficients; the
+stoichiometry $5\,\mathrm{A}\to3\,\mathrm{B}$ of the toy species is that of the cases.  The yield and selectivity of a crystalliser,
+a membrane or an adsorbent are other quantities with the same names.  Problems~5 and~6 of the chapter close it on a methanol feed with hydrogen in excess and on a
+reactor with a measured outlet.
 
 \paragraph{The worked example and what is the engine's.}  Three shipped cases on one reaction (acetic acid + ethanol $\to$ ethyl acetate
 + water, pseudo-first order in ethanol, an illustrative Arrhenius constant) are run in the browser as shipped:
@@ -45054,6 +45097,88 @@ full-MESH pilot column whose run the chapter reads; see its \file{README.md} for
 numbers the run prints.
 \end{tutoriallink}
 
+\section{One measured column, every decision: what the case-study chapter reads}\label{sec:column-case-study}
+
+The chapter \code{tool=column-case-study} of the EduTools Guide takes one industrial i-butane/n-butane splitter, measured by Klemola and
+Ilme \cite{Klemola1996}, through the decisions of its design in order.  It runs no column: every number is read from a table written from the
+tracked golden rows of five cases (\code{column14\_klemola\_c4\_splitter}, its rated sibling \code{column14b\_klemola\_sizing}, the same
+column at a Murphree efficiency of one, and the shortcut on the full feed and on the feed without the butenes), and each row says whether it is the
+engine's, the plant's or the page's arithmetic.  The only live runs are three damaged copies of the measured case, which the specification
+check refuses before any iteration.  The page's own arithmetic is the following, and nothing else.  The reflux over its minimum,
+$r = R/R_\mathrm{min}$, with $R$ the plant's external reflux ratio and $R_\mathrm{min}$ the Underwood value of the shortcut.  The relative difference of an engine
+number from the plant's, $100\,(x_\mathrm{engine}/x_\mathrm{plant}-1)$.  The sum of the two duties, which the engine's boundary heat equals,
+\begin{equation}\label{eq:cs-duties}
+\dot Q_\mathrm{reb} + \dot Q_\mathrm{cond} = \dot Q_\mathrm{boundary},
+\end{equation}
+and the vapour sent to a total condenser, $\dot V_\mathrm{top} = D\,(1 + R)$ (the reflux $R\,D$ and the distillate $D$ leave the condenser
+together), which the chapter gives as the load of a failure of cooling.  The relief sizing of the engine evaluates a blocked outlet and a fire
+and refuses a failure of cooling by name (\file{src/postProcessing/sizing/ReliefValveSize.cpp}), so the chapter sizes no device.  The temperature
+profile of step~10 is a recorded run of the sibling case, held equal to the golden temperatures at its two ends.  \emph{Validity}: the rated tray
+is the plant's two-pass valve tray at the built diameter; the engine does not check valve weeping, and the case holds one pressure on every stage, so the
+pressure drop it reports is not fed back to the equilibrium.  The key compositions agree with the plant's within the rounding of its tables; the two minor
+keys do not, and the paper's own balance does not close on them.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579,
+Tables~1 and~2, transcribed in the case's \code{constant/reference/}.  Chapter: \code{tool=column-case-study} of the EduTools Guide.
+
+\section{Distillation is not the villain: what the heat-pump chapter reads}\label{sec:not-the-villain}
+
+The chapter \code{tool=distillation-not-the-villain} of the EduTools Guide sets the measured i-butane/n-butane splitter of Klemola and Ilme
+\cite{Klemola1996} (\code{column14\_klemola\_c4\_splitter}) beside its twin with a mechanical-vapour-recompression heat pump
+(\code{column44\_klemola\_mvr}, Section~\ref{sec:mvr-heat-pump}) and reads the engine's second-law ledger of both (Section~\ref{sec:exergy}).  It
+runs nothing: the twin contains the 13-second column, so every number is read from a table written from the golden rows of the two cases and from the
+second-law ledger that the twin's README transcribes from the engine's exergy report (those ledger figures are not golden rows).  The page's own
+arithmetic is the following, and nothing else.  The steam trim, the reboiler duty less the coil duty, $\dot Q_\mathrm{trim}=\dot Q_\mathrm{reb}-\dot Q_\mathrm{coil}$.
+The coefficient of performance and the share of the reboiler the loop covers,
+\begin{equation}\label{eq:nv-cop}
+\mathrm{COP}=\frac{\dot Q_\mathrm{coil}}{\dot W_\mathrm{shaft}},\qquad f=\frac{\dot Q_\mathrm{coil}}{\dot Q_\mathrm{reb}}.
+\end{equation}
+The primary energy, with the boiler efficiency $\eta_\mathrm{b}=0.85$ and the electricity conversion $\eta_\mathrm{e}=0.42$ cited from the review,
+$\dot E_\mathrm{prim}=\dot Q_\mathrm{steam}/\eta_\mathrm{b}+\dot W_\mathrm{shaft}/\eta_\mathrm{e}$.  The exergy bought, with the steam taken at the
+condensing temperature $T_\mathrm{s}$ of its record and the dead state $T_0$,
+\begin{equation}\label{eq:nv-exbought}
+\dot{E}x_\mathrm{bought}=\dot Q_\mathrm{steam}\Bigl(1-\frac{T_0}{T_\mathrm{s}}\Bigr)+\dot W_\mathrm{shaft},\qquad
+\eta_\mathrm{II}=\frac{\dot W_\mathrm{sep,min}}{\dot{E}x_\mathrm{bought}},
+\end{equation}
+with $\dot W_\mathrm{sep,min}$ the least work of separation of the engine's report.  Each is held equal to the figure the twin's README prints.  The
+column itself destroys about a tenth of the reboiler heat; the loss of steam condensing at $T_\mathrm{s}$ to boil a liquid at $T_\mathrm{reb}$,
+$T_0\dot Q(1/T_\mathrm{reb}-1/T_\mathrm{s})$, is larger than the whole column's and is not in the engine's per-unit ledger, because the steam is a
+utility and not a unit.  A small lift between the ends of a close-boiling column is why the COP is high.  \emph{Validity}: the compressor efficiency
+(0.75) and the approach (5~K) are assumptions of the case; the ledger is a lower bound; the COP is compared with the review's, not anchored on it;
+and three engine limits are stated on the page as the case states them: the column publishes neither its top vapour nor a reboiler fed by a stream, so
+the loop is built beside it; the ledger of the coil is negative, which no physical process allows; and the engine's own summary efficiency of the twin
+ignores the steam trim.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579; Kiss, Flores Landaeta and Infante Ferreira,
+\emph{Energy} \textbf{47} (2012) 531--542, Tables~2 and~3.  Chapter: \code{tool=distillation-not-the-villain} of the EduTools Guide.
+\section{The packing laws against measured points: what the packings chapter reads}\label{sec:packing-correlations-chapter}
+
+The chapter \code{tool=packing-correlations} of the EduTools Guide puts the packing laws of Sections~\ref{sec:packing-anchor},
+\ref{sec:packing-wang}, \ref{sec:packing-hydraulics-anchor} and~\ref{sec:packing-gpdc} beside the points that were measured.  It runs nothing:
+every number is a golden row of the five cases of \code{tutorials/props/transport} (\code{packingAnchor01} to \code{03},
+\code{packingHydraulics01} and \code{02}), a golden row of six steady cases (the bed of the first step and its near-flood sibling, the two
+random-packing columns of step~3 and the two structured-packing columns), or a recorded native run: the engine's area at each of the
+ten points of the first laboratory, the bed of step~8 run under four pairs of model words, and the sentences of the two refusals
+\code{packedAbsorber92} and \code{packedAbsorber93}.  The tables are written by \code{bin/curate/c733\_packing\_table.py} and
+\code{bin/curate/c733\_packing\_runs.py} and held equal to the cases by \code{gui/tests/packingCorrelations.test.ts}; the measured values are read from the
+case files and never typed.  The deviation of a law from a measurement is the one the operation prints,
+\begin{equation}\label{eq:packing-dev}
+\mathrm{dev} = 100\,\frac{x_\mathrm{engine}-x_\mathrm{measured}}{x_\mathrm{measured}},
+\end{equation}
+with the average absolute deviation over the points of a set (AAD) and the mean signed deviation beside it.  The page's own arithmetic is the following and nothing else.
+The ratio of two heights or two areas.  The height of one cell, $Z/N_\mathrm{cells}$, and the product $H_{OG}N_{OG}$, which equals the bed height.
+The film error that a product hides, from the mean signed deviations of one law on the first laboratory's areas and on its $k_La$,
+\begin{equation}\label{eq:packing-hidden}
+\varepsilon_{k_L} = \frac{1+\mathrm{dev}(k_La)/100}{1+\mathrm{dev}(a_e)/100} - 1 ,
+\end{equation}
+which is a comparison of means over different point sets (the areas were measured at gas velocities of 0.5 and 1~m/s, the product at
+0.03~m/s) and not a point value.  The gas feed ratio of the two beds of step~7, and the arithmetic of the three problems.
+\emph{Validity.}  The effective-area law of Tsai and co-workers holds inside its printed window (Section~\ref{sec:packing-tsai}); the generalised chart holds for
+$F_{LV}$ from 0.005 to 5 (Section~\ref{sec:packing-gpdc}).  A fitted law evaluated on its own points is not tested by them (Section~\ref{sec:packing-wang}).  The bed near flood
+differs from the bed of the first step in its gas flow as well as in its hydraulic model, and the page says so.
+The HETP, the height of an overall transfer unit and the liquid-film share of a bed, with the sweep of the stripping factor, are the rows
+\code{HETP}, \code{HOG}, \code{liquidShare} and \code{sweep}$k$ of the operation's worked example in \code{packingAnchor01}; they are read by the
+HETP section of the equilibrium-or-rate-based chapter, not by this one.
+\emph{Source}: Valenz, Rejl, \v{S}\'{\i}ma and Linek, Ind.\ Eng.\ Chem.\ Res.\ 50 (2011) 12134; Wang (dissertation, The University of Texas at Austin, 2015, Appendices C and D) and
+Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660~\cite{RochaBravoFair1996}; Tsai, Seibert, Eldridge and Rochelle,
+AIChE J.\ 57 (2011) 1173; Billet and Schultes, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498~\cite{BilletSchultes1999}.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}
@@ -52423,6 +52548,16 @@ multicomponent fractionators'', \emph{Petroleum Refiner} \textbf{23}(9), 87--102
 (1944).  The empirical feed-stage ratio that Section~\ref{ch:feed-stage} compares
 with the rigorous optimum.
 
+\bibitem{RochaBravoFair1996} Rocha, J.~A., Bravo, J.~L.\ and Fair, J.~R.,
+``Distillation columns containing structured packings: a comprehensive model
+for their performance.\ 2.\ Mass-transfer model'', \emph{Ind.\ Eng.\ Chem.\
+Res.}\ \textbf{35} (1996) 1660--1667.
+
+\bibitem{BilletSchultes1999} Billet, R.\ and Schultes, M., ``Prediction of mass
+transfer columns with dumped and arranged packings: updated summary of the
+calculation method of Billet and Schultes'', \emph{Trans.\ IChemE} \textbf{77}
+Part~A (1999) 498--504.  Eqs.~(5)--(16), (23)--(44) and Tables~1--3.
+
 \bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
 penalty function and outer-approximation method for MINLP optimization,''
 \emph{Comput. Chem. Eng.}\ \textbf{14}(7), 769--782 (1990).
@@ -52509,11 +52644,6 @@ development'', \emph{Ind.\ Eng.\ Chem.\ Res.}\ \textbf{39} (2000) 1809--1817.
 for their performance.\ 1.\ Hydraulic models'', \emph{Ind.\ Eng.\ Chem.\ Res.}\
 \textbf{32} (1993) 641--651.
 
-\bibitem{RochaBravoFair1996} Rocha, J.~A., Bravo, J.~L.\ and Fair, J.~R.,
-``Distillation columns containing structured packings: a comprehensive model
-for their performance.\ 2.\ Mass-transfer model'', \emph{Ind.\ Eng.\ Chem.\
-Res.}\ \textbf{35} (1996) 1660--1667.
-
 \bibitem{Olujic1999} Olujic, \v{Z}., Kamerbeek, A.~B.\ and de Graauw, J., ``A
 corrugation geometry based model for efficiency of structured distillation
 packing'', \emph{Chem.\ Eng.\ Process.}\ \textbf{38} (1999) 683--695.
@@ -52522,11 +52652,6 @@ packing'', \emph{Chem.\ Eng.\ Process.}\ \textbf{38} (1999) 683--695.
 P.~P.\ and Olujic, \v{Z}., ``Structured packing performance --- experimental
 evaluation of two predictive models'', \emph{Ind.\ Eng.\ Chem.\ Res.}\
 \textbf{39} (2000) 1788--1796.  Tables~2 and~4: the working equations.
-
-\bibitem{BilletSchultes1999} Billet, R.\ and Schultes, M., ``Prediction of mass
-transfer columns with dumped and arranged packings: updated summary of the
-calculation method of Billet and Schultes'', \emph{Trans.\ IChemE} \textbf{77}
-Part~A (1999) 498--504.  Eqs.~(5)--(16), (23)--(44) and Tables~1--3.
 
 \bibitem{Onda1968} Onda, K., Takeuchi, H.\ and Okumoto, Y., ``Mass transfer
 coefficients between gas and liquid phases in packed columns'', \emph{J.\ Chem.\ Eng.\ Japan}

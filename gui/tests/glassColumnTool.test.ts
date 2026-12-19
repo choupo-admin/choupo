@@ -64,6 +64,35 @@ describe("wiring", () => {
   });
 });
 
+describe("one case at a time (review 2026-12-18, 3.1 / B1)", () => {
+  //  the selector changes at once and the run answers later: a result computed for the OTHER case
+  //  must never sit under the selected case's name (two quick switches and an interrupted run leave
+  //  exactly this state: selection != the unit of the result in hand)
+  it("pilot selected, industrial result in hand: no number, figure or duty of the industrial column", () => {
+    const h = text(draw(INDUSTRIAL, "pilot"));
+    expect(h).toContain("Pilot glass column: computing");
+    expect(h).toContain("Computing Pilot glass column");
+    expect(h).not.toContain("15 stages, benzene");
+    expect(h).not.toContain("1328");
+    expect(h).not.toContain("column35");
+    expect(h).toContain("pending");
+  });
+  it("industrial selected, pilot result in hand: the same, in the other direction", () => {
+    const h = text(draw(PILOT, "industrial"));
+    expect(h).toContain("Industrial column (15 stages): computing");
+    expect(h).not.toContain("10 stages, benzene");
+    expect(h).not.toContain("column36");
+  });
+  it("name, numbers and figure agree when the result belongs to the selection", () => {
+    const hp = draw(PILOT, "pilot"), hi = draw(INDUSTRIAL, "industrial");
+    expect(text(hp)).toContain("Pilot glass column: 10 stages");
+    expect(hp).toContain("data-glass-column=\"column36\"");
+    expect(text(hi)).toContain("Industrial column (15 stages): 15 stages");
+    expect(hi).toContain("data-glass-column=\"column35\"");
+    expect(hp).not.toContain("data-computing");
+  });
+});
+
 describe("the page", () => {
   it("renders the pilot from its run: title, sections, the selector and the engine's stage count", () => {
     const h = text(draw(PILOT));

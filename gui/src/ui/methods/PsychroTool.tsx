@@ -31,7 +31,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Box, Flex, Group, Loader, NumberInput, Select, Stack, Table, Text, Title,
+  Alert, Badge, Box, Button, Flex, Group, Loader, NumberInput, Select, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { HandOffFooter, useEngineCsv } from "./engineBench.js";
@@ -215,6 +215,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   //  THE STATE READ-OUT: every number is the engine's (psychrometricChart
   //  `state` diagnostics).  The page only prints them, each with its unit.
   const d = diags ?? {};
+  const isWorked = stTC === EXAMPLE_STATES[0].TC && stRH === EXAMPLE_STATES[0].RHpct && P === EXAMPLE_P;
   const readRows: readonly [string, string, string][] = [
     ["humidity ratio, Y", fx(d["state_Y"], 5), "kg/kg dry gas"],
     ["relative humidity, φ", fx(d["state_RH_pct"], 1), "%"],
@@ -228,6 +229,22 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
       <Text size="xs" fw={600}>
         State point: {fx(d["state_T_C"] ?? stTC, 1)} °C, {fx(d["state_RH_pct"] ?? stRH, 0)} % relative humidity
       </Text>
+      {/* the opening sentence of the page is the WORKED EXAMPLE; the chart is the reader's (review 2026-12-18, 3.2) */}
+      <Group gap={6} mt={2} data-worked-example={isWorked ? "current" : "changed"}>
+        <Badge size="xs" variant="light" tt="none" color={isWorked ? "teal" : "gray"}>
+          {isWorked ? "Worked example" : "Entered values"}
+        </Badge>
+        {!isWorked && (
+          <>
+            <Text size="xs" c="dimmed">The opening sentence of the page is the worked example at
+              {" "}{EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} %.</Text>
+            <Button size="compact-xs" variant="default" data-action="reset-worked-example"
+              onClick={() => { setStTC(EXAMPLE_STATES[0].TC); setStRH(EXAMPLE_STATES[0].RHpct); setP(EXAMPLE_P); }}>
+              Reset to the worked example
+            </Button>
+          </>
+        )}
+      </Group>
       {/* The values first: on a laptop screen they stand beside the chart's top, their mark under them. */}
       <Table fz="xs" mt={4} mb={4} verticalSpacing={2} horizontalSpacing={4} data-state-readout="">
         <Table.Tbody>
@@ -552,7 +569,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          Air and water at {pa(EXAMPLE_P)} Pa, {EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} % relative
+          Worked example: air and water at {pa(EXAMPLE_P)} Pa, {EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} % relative
           humidity: Y = {fx(yA, 5)} kg of water per kg of dry air.
         </Text>
         <OriginMark of="engine" run={exRun} />
