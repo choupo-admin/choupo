@@ -246,7 +246,11 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
       { sym: "H_{v,s}", means: "Head lost in the suction line (lineLoss).  A declared number; zero "
         + "when the case declares none.", unit: "m" },
       { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "dimensionless" },
-      { sym: "p^\\mathrm{sat}_i", means: "{@saturation|Saturation pressure} of pure component i.", unit: "Pa" },
+      { sym: "p^\\mathrm{sat}_i", means: "{@saturation|Saturation pressure} of pure component i, from the one "
+        + "saturation relation of the case's thermodynamic package: the {@equation-of-state|equation of state} where the package prices "
+        + "both phases with one, the component's declared pure-fluid method, or the vapour-pressure correlation.  "
+        + "Above a component's critical temperature, and where that relation has no value, the vapour-pressure curve is used.  "
+        + "A dissolved ion adds no term.", unit: "Pa" },
       { sym: "T_\\mathrm{in}", means: "Temperature of the inlet stream.", unit: "K" },
       { sym: "\\mathrm{NPSH}_3", means: "Net positive suction head at which the head has fallen by 3 % "
         + "(npsh3_m); the usual meaning of the NPSH required of a data sheet.", unit: "m" },

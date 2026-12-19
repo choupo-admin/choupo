@@ -114,7 +114,7 @@ TYPED = [
     (M + "compressionLesson.ts", "2.3568", "compressor03_staged_design", "equipment compressor1 values.rStage"),
     (M + "compressionLesson.ts", "28.845", "compressor03_staged_design", "equipment compressor1 values.MW"),
     (M + "declaredPathwaysLesson.ts", "3.228", "equil04_reforming_carbon_declared_pathways", "kpi complete Kp_methaneCracking"),
-    (M + "dryingLesson.ts", "300.5343", "dryer02_characteristic_curves", "kpi concave T_wb"),
+    (M + "dryingLesson.ts", "300.6169", "dryer02_characteristic_curves", "kpi concave T_wb"),
     (M + "overpressure.ts", "399.459968689", "relief02_acetone_fire_case", "diag relieving T"),
     (M + "overpressure.ts", "4994440.127", "ammoniaPEQ02_feasibility50bar", "kpi FeedPreheater P"),
     (M + "reactorLadderLesson.ts", "0.420716387613", "ladder01_wgs_three_rungs", "kpi gibbs y_CO2"),

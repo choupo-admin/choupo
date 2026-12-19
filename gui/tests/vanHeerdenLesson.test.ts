@@ -99,10 +99,10 @@ describe("the chapter on ignition and extinction", () => {
     const golden = read("expected");
     expect(Number(/^kpi\s+reactor\s+steadyStates\s+(\S+)/m.exec(golden)![1])).toBe(3);
     const fd = read("system/flowsheetDict");
-    expect(fd).toContain("adiabatic rise of 57.8 K");
+    expect(fd).toContain("adiabatic rise of 57.9 K");
     expect(fd).toMatch(/thermalMode\s+adiabatic;/);
     expect(prose(VAN_HEERDEN_LIMITS.find((l) => l.id === "one-reaction-here")!.body))
-      .toContain("57.8 K");
+      .toContain("57.9 K");
   });
 });
 

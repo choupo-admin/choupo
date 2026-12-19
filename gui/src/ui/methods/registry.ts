@@ -978,7 +978,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "Where a column's exergy goes, and what a heat pump saves.",
     label: "Not the villain",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page"],
+    origins: ["engine", "page", "assumption"],
     teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
     theory: "sec:not-the-villain",
   },
