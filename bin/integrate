@@ -2386,9 +2386,12 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
     for name, ok, inner in checks:
         if ok:
             continue
-        if name in ("runTests --gui", "runTests --scope") and re.search(
-                r"^  N/A +" + re.escape(name) + r"\s", text, re.M):
-            whole.append(name)      # it never ran: run ALL of it, below
+        if name == "runTests --gui" or (
+                name == "runTests --scope" and re.search(
+                    r"^  N/A +" + re.escape(name) + r"\s", text, re.M)):
+            #  --gui is minutes and its rows are tests, not gates: whole;
+            #  a scope that never ran: whole
+            whole.append(name)
             continue
         if name in TIER_ROWS or name.startswith("runTests"):
             m = re.search(re.escape(name) + r"\s+PASS \d+ / FAIL (\d+)", text)
