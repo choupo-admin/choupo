@@ -164,12 +164,16 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Unknowns, equations and specifications",
+    defines: [
+      { id: "degrees-of-freedom", name: "Degrees of freedom",
+        terms: ["degrees of freedom", "degree of freedom"] },
+    ],
     body: "A problem is posed when the number of independent equations equals the number of unknowns.  The "
       + "count has three parts.  The variables are the \\(N_c + 2\\) numbers of every stream that crosses the "
       + "boundary.  The equations are the balances of Step 3 and Step 4, one for each component and one for the "
       + "energy, together with the rules of the unit itself: here the outlet pressure is the lowest inlet "
       + "pressure.  The specifications are the variables that must be given so that the rest follow: the number "
-      + "of {@degrees-of-freedom|degrees of freedom} of the problem is the number of variables less the number of "
+      + "of degrees of freedom of the problem is the number of variables less the number of "
       + "independent equations.  This count of specifications is not the count of the {@phase-rule|phase rule}, which gives "
       + "the number of intensive variables that can be changed independently while the phases of one "
       + "equilibrium state coexist; the two answer different questions and are never added.  For a "

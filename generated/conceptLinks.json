@@ -1127,6 +1127,49 @@
       ]
     },
     {
+      "id": "degrees-of-freedom",
+      "name": "Degrees of freedom",
+      "terms": [
+        "degrees of freedom",
+        "degree of freedom"
+      ],
+      "not": [],
+      "tool": "process-formulation",
+      "toolLabel": "Process formulation",
+      "key": "unknowns-equations-and-specifications",
+      "title": "Unknowns, equations and specifications",
+      "linkedFrom": [
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "loop-placement",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "column-control",
+          "marks": 1
+        },
+        {
+          "tool": "case-assembly",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "balance-closure",
       "name": "Balance closure",
       "terms": [
@@ -2366,49 +2409,6 @@
         },
         {
           "tool": "hunter-nash",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "degrees-of-freedom",
-      "name": "Degrees of freedom",
-      "terms": [
-        "degrees of freedom",
-        "degree of freedom"
-      ],
-      "not": [],
-      "tool": "column-system",
-      "toolLabel": "The column as a system",
-      "key": "degrees-of-freedom-and-the-specifications",
-      "title": "Degrees of freedom and the specifications",
-      "linkedFrom": [
-        {
-          "tool": "flash-operating-line",
-          "marks": 1
-        },
-        {
-          "tool": "process-formulation",
-          "marks": 1
-        },
-        {
-          "tool": "phases-in-contact",
-          "marks": 1
-        },
-        {
-          "tool": "loop-placement",
-          "marks": 1
-        },
-        {
-          "tool": "column-network",
-          "marks": 1
-        },
-        {
-          "tool": "column-control",
-          "marks": 1
-        },
-        {
-          "tool": "case-assembly",
           "marks": 1
         }
       ]
@@ -5259,12 +5259,8 @@
     {
       "tool": "process-formulation",
       "label": "Process formulation",
-      "homes": 7,
+      "homes": 8,
       "marks": [
-        {
-          "concept": "degrees-of-freedom",
-          "in": "Unknowns, equations and specifications"
-        },
         {
           "concept": "phase-rule",
           "in": "Unknowns, equations and specifications"
@@ -5374,8 +5370,8 @@
     },
     {
       "tool": "column-system",
-      "label": "The column as a system",
-      "homes": 1,
+      "label": "column-system",
+      "homes": 0,
       "marks": [
         {
           "concept": "steady-state",
@@ -5408,6 +5404,10 @@
         {
           "concept": "composition-pinch",
           "in": "Balance on a section: the operating line"
+        },
+        {
+          "concept": "degrees-of-freedom",
+          "in": "Degrees of freedom and the specifications"
         }
       ]
     },

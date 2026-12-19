@@ -27,6 +27,7 @@ There are 96 concepts, each with one home section, and 741 links to them from th
 | Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 26 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 13 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 13 chapters |
+| Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 7 chapters |
 | Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 0 chapters |
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 23 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 17 chapters |
@@ -48,7 +49,6 @@ There are 96 concepts, each with one home section, and 741 links to them from th
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 23 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 5 chapters |
-| Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `column-system`: Degrees of freedom and the specifications (`step=degrees-of-freedom-and-the-specifications`) | 7 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 8 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 11 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |
