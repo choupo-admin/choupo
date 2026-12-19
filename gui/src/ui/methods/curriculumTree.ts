@@ -574,9 +574,15 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "control", title: "7. Dynamics, instrumentation and control",
       line: "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
+      entry: "tank-response",
       accent: "Hydraulics & control",
       children: [
-        { toWrite: "tank-response", title: "Entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances)" },
+        {
+          id: "tank-response-entry", title: "Response of a tank to a disturbance",
+          children: [
+            { tool: "tank-response", label: "The tank in time", why: "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle." },
+          ],
+        },
         {
           id: "identification", title: "Identification",
           children: [

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 145 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 146 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -58,7 +58,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Engineering family of electrolyte activity models (`electrolyte-engineering`, A): Bromley and Meissner beside Pitzer: one parameter per salt.
 - Parameter sets and solubility (`electrolyte-parameter-sets`, A): Why ion pairs, coefficients and solubility constants are one parameter set.
 - Temperature dependence of electrolyte models (`electrolyte-temperature`, A): Where an electrolyte model's temperature dependence comes from.
-- Two electrolyte models side by side (`electrolyte-side-by-side`, A): Two electrolyte models on one state: the disagreement as an error bar.
+- Two electrolyte models side by side (`electrolyte-side-by-side`, A): Two electrolyte models on one state: the range of the two predictions.
 - Salt mixtures: Pitzer mixing parameters from ternary solubility (`salt-mixing`, A): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
 - Sour-water stripping: speciation and the reactive column (`sour-water`, C): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
 - Exergy (`what-is-exergy`, C): Exergy of heat and of a stream, its destruction, second-law efficiency.
@@ -164,6 +164,7 @@ From the product and the capacity to the route, the integration and the investme
 
 Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.
 
+- The tank in time (`tank-response`, C): The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.
 - Where to put a control loop (`loop-placement`, C): Valve count, inventory first, loop pairing by relative gain.
 - Distillation column control (`column-control`, C): Control structures of a two-product column and its temperature-sensing tray.
 - Frequency response (Bode diagram) (`bode`, C): Frequency response of loops: Bode diagram, crossover frequencies, stability margins.

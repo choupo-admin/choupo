@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*----------------------------------*\
+  0/internalStates/tank -- DYNAMIC initial holdup.  This record is the
+  initial HOLDUP of 'tank': level 0.25 m of the tank01 outlet
+  composition (ethanol 0.3, water 0.7), 322.55 K, 1 atm.
+\*-----------------------------------------------------------------------------*/
+
+recordType  internalState;
+
+unit        "tank";
+equipment   dynamicTank;
+
+holdup
+{
+    T           322.550745;
+    P           101325.0;
+    level       0.25;
+    molarComposition { ethanol 0.3; water 0.7; }
+}

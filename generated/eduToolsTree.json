@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 145,
+      "chapterCount": 146,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -235,7 +235,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -717,6 +717,12 @@
           "label": "Case study",
           "why": "Appraisal of a commodity plant",
           "href": "/app/?workspace=methods&tool=sines-pta"
+        },
+        {
+          "tool": "tank-response",
+          "label": "The tank in time",
+          "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
+          "href": "/app/?workspace=methods&tool=tank-response"
         },
         {
           "tool": "loop-placement",
@@ -1219,7 +1225,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1720,7 +1726,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1789,7 +1795,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ],
@@ -3728,12 +3734,18 @@
       ],
       "line": "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
       "intro": null,
-      "entry": null,
+      "entry": "tank-response",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
+        {
+          "tool": "tank-response",
+          "label": "The tank in time",
+          "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
+          "href": "/app/?workspace=methods&tool=tank-response"
+        },
         {
           "tool": "loop-placement",
           "label": "Loops",
@@ -3771,13 +3783,33 @@
           "href": "/app/?workspace=methods&tool=data-reconciliation"
         }
       ],
-      "toWrite": [
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "tank-response-entry",
+      "title": "Response of a tank to a disturbance",
+      "path": [
+        "edutools",
+        "control",
+        "tank-response-entry"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "tank-response",
-          "title": "Entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances)",
-          "backlog": null
+          "tool": "tank-response",
+          "label": "The tank in time",
+          "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
+          "href": "/app/?workspace=methods&tool=tank-response"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4674,6 +4706,12 @@
       "id": "phases-in-contact",
       "home": "phase-equilibrium",
       "family": "phase-equilibrium",
+      "referencedFrom": []
+    },
+    {
+      "id": "tank-response",
+      "home": "tank-response-entry",
+      "family": null,
       "referencedFrom": []
     },
     {

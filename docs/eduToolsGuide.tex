@@ -533,6 +533,17 @@ component) close the chapter, each with its worked solution folded apart; it has
 Section~\ref{sec:process-formulation}.
 \declaredanchor{sec:process-formulation}
 
+\subsection*{The tank in time \quad(\code{tool=tank-response})}\label{sec:edu-tank-response}
+The entry chapter of the branch \emph{Dynamics, instrumentation and control}, written as a handbook chapter and reached from the step on steady
+state of Process formulation.  It keeps the accumulation term of the tank of that chapter and changes one hypothesis at a time.  Sections: the
+outlet imposed by a pump, where the moles held ramp with the slope of the flow imbalance (the engine's run \code{ctrl25}, level and flows beside it);
+a tracer step at constant volume, where the tank covers 63.2\,\% of the step after one residence time $N/F$ (\code{ctrl26}); the same tank
+driven sinusoidally, the point of the Bode tool at $\omega\tau=1$ read from the engine (amplitude ratio 0.7071, phase $-45.18^\circ$ against the continuous
+$-45^\circ$, the gap being the zero-order hold); and the same step with a valve instead of a pump, where the level settles (\code{ctrl24}).  Every
+number is a column of a run; the sums, slopes, covered fractions and the continuous law are page arithmetic and marked so; the Bode point of an
+integrator is a statement of the page.  Four quiz questions and five limits close it.  Theory: Section~\ref{sec:tank-response}.
+\declaredanchor{sec:tank-response}
+
 \subsection*{Two phases in counter-current contact \quad(\code{tool=phase-contact})}\label{sec:edu-phase-contact}
 The first chapter of the Absorption and extraction family, written as a handbook chapter.  It starts at the system, before any method: two
 phases that do not mix flow in opposite directions and a solute passes from the feed phase to the solvent phase, as in an absorber, a stripper

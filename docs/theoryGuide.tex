@@ -25424,6 +25424,31 @@ they were solved from, not that the equations are the right ones.  The liquid mi
 zero and the outlet temperature is slightly cooler than the real one.  Implementation: the mixer (\file{src/unitOperations/mixer/Mixer.cpp}),
 the balance reports (\file{src/reporting/BalanceMath.H}).  Chapter: \code{tool=process-formulation} of the EduTools Guide.
 
+\subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
+
+Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly
+mixed tank with inlet and outlet molar flows $F_\mathrm{in}$ and $F_\mathrm{out}$,
+\begin{equation}\label{eq:tr-accumulation}
+\frac{\mathrm{d}n}{\mathrm{d}t} = F_\mathrm{in} - F_\mathrm{out}.
+\end{equation}
+When a pump imposes $F_\mathrm{out}$, a step in $F_\mathrm{in}$ makes the right-hand side a constant and $n$ a ramp: the tank is an
+\emph{integrator}.  At constant volume and throughput $F$ the moles held $N$ are constant, and a tracer of mole fraction $x_\mathrm{in}$ in the
+feed gives
+\begin{equation}\label{eq:tr-lag}
+\tau\,\frac{\mathrm{d}x}{\mathrm{d}t} = x_\mathrm{in} - x,\qquad \tau = \frac{N}{F},
+\end{equation}
+a first-order lag: after a step of the feed the tank has covered $1-e^{-t/\tau}$ of it, 63.2\,\% at $t=\tau$.  Driven by a sinusoid of angular
+frequency $\omega$ the same law has the transfer function $G(s)=1/(1+\tau s)$, the amplitude ratio $1/\sqrt{1+(\omega\tau)^2}$ and the phase
+$-\arctan(\omega\tau)$: $0.7071$ and $-45^\circ$ at $\omega\tau=1$.  The engine's measured point differs from $-45^\circ$ by half a step of
+the zero-order hold of the drive, $\pi/1000$ rad $=0.18^\circ$ on the Bode tool's grid (the Bode chapter of the EduTools Guide; \file{src/dynamicDriver/DynamicDriver.cpp}).
+If instead the outlet is a valve, $Q_\mathrm{out}$ grows with the level $h$ as $\sqrt{\Delta P/\rho}$ with $\Delta P=P+\rho g h-P_\mathrm{down}$
+(\file{src/unitOperations/dynamic/DynamicTank.H}), the right-hand side vanishes at one level, and the tank \emph{self-regulates}: a lag in the
+level with a finite gain, where the pump gives an integrator.  The moles obey Eq.~\ref{eq:tr-accumulation} exactly; the volume follows them
+only while the molar volume of the contents does not drift, which it does when the feed differs in composition from the tank.  Validity:
+perfectly mixed, ideal liquid (no heat of mixing), isothermal, one lumped inlet.  The Bode point of an integrator ($-90^\circ$) is a statement
+of the page, not a measurement.  Cases: \code{tutorials/ctrl/ctrl25\_tank\_imposed\_outflow\_step}, \code{ctrl26\_tank\_tracer\_step},
+\code{ctrl24\_tank\_two\_feeds\_step} and the Bode witness \code{ctrl19\_freq\_response\_cstr}.  Chapter: \code{tool=tank-response} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]
