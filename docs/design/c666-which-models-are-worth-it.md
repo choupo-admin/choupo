@@ -749,3 +749,35 @@ that its step list must be re-cut first.
   time for K0b (S2-7).
 * Whether identifiability and the certain limits enter step 12 or section 8
   (S2-4).
+
+## Architect's decisions on the review (2026-12-19)
+
+1. N2 is dropped (the k_ij = 0 AADs are golden rows already).  Step 4 compares
+   like with like (the same points for both AADs) and K0a adds the k_ij = 0
+   baseline on the relative volatility.
+2. Step 8 says what it is: one MODEL against another (Davies over Pitzer-HMW),
+   never "off a measurement"; the measured score of Davies is linked to
+   `electrolyte-models` (Hamer and Wu), not restated.
+3. The chapter LINKS what its neighbours already hold (`local-composition`:
+   Wilson has one liquid, a pair without parameters, choice of model;
+   `pc-saft-theory`: density roots; `cosmo-sac-theory`: accuracy against a
+   fitted model; `property-trust`: Gibbs-Duhem) and keeps only the weighing.
+4. Vítor's two items come back: identifiability (A against E_a; NRTL alpha held
+   at 0.30, read from `database-to-parameters`) and the certain limits (the
+   ideal gas as P -> 0 through Z of the runs; Gibbs-Duhem by link).  A home
+   `identifiability` is defined HERE.
+5. `validity-range` is homed in `fitted-model-limits`, term "validity range"
+   only (not "extrapolation").
+6. What waits for the molar-mass key is every density percentage of steps 5-6,
+   the PR-sign quiz item and problem P3; K1/K2 ship the root count, the
+   low-pressure limit through Z and the EoS-to-EoS ratios of `v_molar_liq`.
+7. NO wall time on the page.  Cost is the ratio of instruction counts to NRTL
+   on a recorded run (`c666_model_cost.py`, callgrind or perf where present;
+   if neither tool runs in the builder's container the cost row shows the two
+   orders of magnitude that survive load, COSMO-SAC and associating PC-SAFT,
+   as "recorded on a loaded machine", and nothing finer).  N7 (an
+   evaluation-count diagnostic) goes to Main.
+8. K0a's README names, for each golden row, which key it is (`v_molar_liq`
+   for a liquid: `v_molar` is the vapour root).
+
+Order: K0a || K0b; K1; K2 (after C656's L0).

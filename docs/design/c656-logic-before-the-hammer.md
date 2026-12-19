@@ -655,3 +655,30 @@ not a record file, so the scales ship as cases (as the design says).
   child of `how-choupo-works`) stands: the overlap is with branch 1 and with
   thermodynamics, and the chapter is about the run, which is that node's
   subject.
+
+## Architect's decisions on the review (2026-12-19)
+
+1. S1 accepted: the homes' TERMS are narrowed to the engine's own words:
+   `law-verdict` has the terms "law verdict" and "verdict of the laws";
+   `model-assumption` "declared assumption"; `validation-anchor` "anchor row".
+   No home lists "holds", "assumption", "verdict" or "anchor" alone.
+2. The tag `measures` is given only to a row whose source is a measurement;
+   rankine05's anchors are tagged `hand check` (a steam-table calculation).
+3. The summary's two scales (elements as a deviation under a closure band) are
+   explained on the page in one sentence and asked of Main as N6.
+4. Step 5's clause is corrected: effectiveness 0.50 at NTU 1.0, attenuation
+   d ln Q / d ln U = 0.446 (page arithmetic on the two runs).
+5. The efficiency ladder REUSES the eta slider of `rankine-cycle` (its facts
+   function and its DOMAINS row); the refused 1.10 is a separate button on a
+   recorded run with the engine's sentence, never a slider position.
+6. Step 9 calls Pitzer-HMW a model; no file is said to read `davies01`.
+7. Steps 2 and 7 link `process-formulation` (closure is not validity) and
+   `how-many-phases` (the certificate's scope); the scaled pair is this
+   chapter's own content.  Epsilon of the certificate is read from the run.
+8. The damaged pair is a case-local record with `origin synthetic;`, a
+   `method` line saying it was scaled on purpose and by how much, and
+   `curation "case-local only; NOT catalogue data"`; one case per scale.
+9. "About 20 %" appears once, on the efficiency; the rule is two numbers from
+   two runs.
+
+Order: L0a || L0b; L1; L2 (after C666's K0a).
