@@ -1,28 +1,28 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  drySolid               F                0.00162146531897 1e-4
+stream  drySolid               F                0.00162146522964 1e-4
 stream  drySolid               T                315.840399121    1e-4
-stream  exhaust                F                0.116156324634   1e-4
-stream  exhaust                T                355.484237303    1e-4
+stream  exhaust                F                0.116156324724   1e-4
+stream  exhaust                T                355.484236142    1e-4
 stream  hotAir                 F                0.111111111115   1e-4
 stream  hotAir                 T                420              1e-4
 stream  wetSolid               F                0.00666667883889 1e-4
 stream  wetSolid               T                330              1e-4
 kpi     dryer                  T_air_element_first 320.078581947    1e-4
-kpi     dryer                  T_air_out        355.484237303    1e-4
+kpi     dryer                  T_air_out        355.484236142    1e-4
 kpi     dryer                  T_solid_out      315.840399121    1e-4
 kpi     dryer                  X_critical       0.12             1e-4
 kpi     dryer                  X_equilibrium_inlet_air 0.00116558884515 1e-4
-kpi     dryer                  X_final          0.00881257515872 1e-4
+kpi     dryer                  X_final          0.00881257177359 1e-4
 kpi     dryer                  X_initial        0.199991235822   1e-4
 kpi     dryer                  Y_air_in         0.0127007206027  1e-4
-kpi     dryer                  Y_air_out        0.0415242178758  1e-4
-kpi     dryer                  position_critical 0.269247535456   1e-4
-kpi     dryer                  water_removed_kg_s 0.0908895215613  1e-4
+kpi     dryer                  Y_air_out        0.0415242183862  1e-4
+kpi     dryer                  position_critical 0.269247395652   1e-4
+kpi     dryer                  water_removed_kg_s 0.0908895231706  1e-4
 boundary global                 H_feeds_kW       -4708.88479618   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -4708.88479619   1e-4
+boundary global                 H_products_kW    -4708.88479618   1e-4
 boundary global                 noBoundary       false            exact
 # energyResidual_kW row REMOVED by hand 2026-11-21 (round-off ~1e-10 kW, as convDryer01; held by check_dryer_arrangements to 1e-3 kW)
-kpi     dryer                  energyResidual_kW -1.78260961547e-09 1e-4
+kpi     dryer                  energyResidual_kW -7.93988874648e-10 1e-4
