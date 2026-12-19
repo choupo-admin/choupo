@@ -352,6 +352,8 @@ LAMBDA_PIN = {
     #  44004 J/mol in place of Watson's 44575.6: 41460.0 -> 40888.4.
     #  2026-12-19: liquid water's heat capacity was refitted and continues along
     #  its tangent (commits cd4397e228, fd89be7734): 40888.4 -> 40889.4.
+    #  By hand, 44004 + INT (cp_ig - cp_liq) dT from 298.15 to 373.124 K with the
+    #  record's two polynomials: 40889.43; with the old constant 75.5, 40888.46.
     "water": (40888.8, 40890.0),
 }
 

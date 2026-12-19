@@ -215,6 +215,11 @@ EOS_RATIO = 0.80
 
 #  KNOWN_OPEN residues, pinned with their number (J/mol).  Filled from the
 #  first census run: see `pins()` -- rows are (name, point) -> value.
+#  water|windowHi (647.096 K), -2355.4 -> -2901.7 on 2026-12-19: the liquid's cp is the
+#  degree-7 fit to 523.15 K and its tangent beyond, where it was the constant 75.5.  By
+#  hand, with dh(T) = 44004 + INT (cp_ig - cp_l) dT and ds(T) = 44004/298.15 +
+#  INT (cp_ig - cp_l)/T dT from 298.15 K, the residue -dh + T ds - R T ln(Psat(T)/Psat(298.15))
+#  is -2355.415 with 75.5 and -2901.693 J/mol with the tangent.
 PIN_FILE = Path(__file__).with_name("phase_transitions_pins.json")
 COMP = ROOT / "data" / "standards" / "components"
 SPECIES = ROOT / "data" / "standards" / "species"

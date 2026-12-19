@@ -63,7 +63,12 @@ CASES = [
      "WangHenke"),              # the default bubble-point path
 ]
 
-BLOCK = re.compile(r'\n\s*standardThermochemistry\s*\{[^{}]*\}\s*;?', re.S)
+#  The block holds sub-blocks since 2026-12-19 (`vaporisation { dH_298; checks { name { } } }`),
+#  so its end is the brace that balances its first one, up to three levels down.
+_IN = r'[^{}]*'
+for _ in range(3):
+    _IN = r'(?:[^{}]|\{' + _IN + r'\})*'
+BLOCK = re.compile(r'\n\s*standardThermochemistry\s*\{' + _IN + r'\}\s*;?', re.S)
 
 #  What the COLUMN must add.  `enthalpy GAP` alone is NOT enough: Flowsheet
 #  emits that for the stream enthalpies regardless, so requiring only it would
