@@ -248,6 +248,7 @@ PRE  | PAR    | bin/curate/check_unit_families.py                  | traced: wri
 PRE  | ISO    | bin/curate/check_intro_trace.py                    | ISO (private slot tree; measured: writes tutorials/steady/flash/adiabaticFlash01_benzene_toluene/converged (+26 more))
 PRE  | PAR    | bin/curate/check_mixing_ledger.py                  | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO      | bin/curate/check_ice_freezing.py                   | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes build/linux64Gcc/freezingProbe
+PRE  | ISO    | bin/curate/check_phase_transitions.py              | ISO: builds and writes the probe build/linux64Gcc/phaseDoorProbe (shadowed in the slot tree), the same pattern as check_ice_freezing; not yet measured in a pooled sweep
 PRE  | ISO    | bin/curate/check_phase_split_scan.py               | ISO (private slot tree; measured: writes freeze.csv (+1 more))
 PRE  | ISO    | bin/curate/check_data_reconciliation.py            | ISO (private slot tree; measured: writes drifted_balances.csv (+11 more))
 PRE  | SERIAL | bin/curate/check_gate_selftest.py                  | has its own pool (C394): arms in worker copies OUTSIDE the tree, one make at a time; alone, it would fight the segment pool for the cores

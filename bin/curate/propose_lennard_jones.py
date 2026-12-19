@@ -267,6 +267,33 @@ def scalar(top, key):
     return m.group(1).strip() if m else ""
 
 
+def _only_own_ice(txt):
+    """True when the record's solidPhases block names ONLY iceIh: a molecular
+    liquid's own ice (water) is not a mineral or a salt, so it does not
+    exclude the record from a Lennard-Jones proposal."""
+    m = re.search(r"(?m)^solidPhases\s*\{", txt)
+    if not m:
+        return False
+    depth, i, names = 1, m.end(), []
+    cur = ""
+    while i < len(txt) and depth:
+        ch = txt[i]
+        if ch == "{":
+            if depth == 1:
+                names.append(cur.split()[-1] if cur.split() else "")
+            depth += 1
+            cur = ""
+        elif ch == "}":
+            depth -= 1
+            cur = ""
+        elif depth == 1:
+            cur += ch
+            if ch == ";":
+                cur = ""
+        i += 1
+    return names == ["iceIh"]
+
+
 def read_records():
     records = []
     for f in sorted(glob.glob(os.path.join(COMPONENTS, "*.dat"))):
@@ -282,7 +309,8 @@ def read_records():
             "referenceState": (re.search(r"standardThermochemistry\s*\{[^}]*?referenceState\s+(\w+)",
                                          txt, re.S) or [None, ""])[1],
             "flags": [k for k in ("dissociatesTo", "solidPhases")
-                      if re.search(r"(?m)^\s*%s\b" % k, txt)],
+                      if re.search(r"(?m)^\s*%s\b" % k, txt)
+                      and not (k == "solidPhases" and _only_own_ice(txt))],
             "MW": scalar(top, "MW"),
             "hasLJ": bool(re.search(r"(?m)^\s*lennardJones\s*\{", txt)),
         }

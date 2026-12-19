@@ -780,9 +780,6 @@ AQUEOUS_SOLVENT_NAME_LITERALS = {
     "src/propertyOps/FreezingPoint.cpp": (1,
         "props-bench op whose SUBJECT is the ice of water: it loads water.dat"
         " as the crystal's own record"),
-    "src/propertyOps/FreezePath.cpp": (1,
-        "props-bench op whose SUBJECT is the ice of water: like FreezingPoint"
-        " it loads water.dat as the crystal's own record (the same SolidPhase)"),
     "src/thermo/solidEquilibrium/FreezeEquilibrium.cpp": (1,
         "the ice law of the freeze path, moved out of FreezePath.cpp unchanged"
         " (freeze S0): IceLawProvider takes the CALLER's component list and"

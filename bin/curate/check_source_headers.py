@@ -108,6 +108,9 @@ COVERED_BY_NOTHING = [
       "bin/curate/fixtures/thermoml/*", "bin/curate/rrho_species.json"],
      "published coefficient tables and data files of other authors: their "
      "licence is per record, as for data/"),
+    (["bin/curate/phase_transitions_pins.json"],
+     "a register check_phase_transitions writes (--write-pins): residues read "
+     "from a run, no authored text to license"),
     (["bin/curate/fixtures/swroLumpedHost/**"],
      "case dictionaries of a curation fixture (swro01's lumped-basis host kept for the"
      " gates that probe a lumped salt, C661; data records, they are not code)"),

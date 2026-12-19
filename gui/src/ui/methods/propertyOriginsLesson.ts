@@ -266,7 +266,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "src/propertyOps/Joback.cpp", line: 157, contains: "r.omega  = closures::leeKeslerOmega(r.Tb, r.Tc, r.Pc_bar / 1.01325);" },
   { file: "src/thermo/DerivedClosures.H", line: 55, contains: "inline double leeKeslerOmega(double Tb, double Tc, double Pc_atm)" },
   { file: "src/thermo/vaporPressure/Antoine.cpp", line: 59, contains: "log10(Psat[bar]) = A" },
-  { file: "src/thermo/Component.cpp", line: 1766, contains: "scalar Component::h_pure_ig(scalar T) const" },
+  { file: "src/thermo/Component.cpp", line: 1841, contains: "scalar Component::h_pure_ig(scalar T) const" },
   { file: "data/standards/parameters/Joback.dat", line: 18, contains: "groups" },
   { file: "src/propertyOps/EstimateComponent.cpp", line: 308, contains: "diagnostics (JSON, like KPIs)" },
   { file: "src/propertyOps/EstimateComponent.cpp", line: 332, contains: "GAPS Joback cannot fill" },

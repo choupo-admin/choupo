@@ -4,6 +4,6 @@
 diag    fpd_nacl               Tf_lastM_K       266.154453899    1e-4
 diag    fpd_nacl               depression_lastM_K 7.00554610092    1e-4
 diag    fpd_nacl               slope_dilute_K_kg_mol 3.47275126807    1e-4
-diag    fpd_nacl               slope_over_nuKf  0.933406771708   1e-4
+diag    fpd_nacl               slope_over_nuKf  0.932513141204   1e-4
 diag    fpd_nacl               theta_AAD_pct    0.624682742683   1e-4
 diag    fpd_nacl               theta_nMeas      4                1e-4

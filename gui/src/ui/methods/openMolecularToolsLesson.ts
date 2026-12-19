@@ -799,7 +799,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "src/thermo/activityCoefficient/CosmoSac.cpp", line: 226, contains: "l[i] = 0.5 * Z_COORD" },
   { file: "src/thermo/activityCoefficient/UNIFACDortmund.cpp", line: 202, contains: "r34_[i] = std::pow(r_[i], 0.75)" },
   { file: "src/thermo/activityCoefficient/UNIFACDortmund.cpp", line: 225, contains: "psi[ix] = std::exp(-(aSub_[ix] + bSub_[ix] * T + cSub_[ix] * T * T) / T)" },
-  { file: "src/thermo/Component.cpp", line: 1794, contains: "scalar Component::s_pure_ig(scalar T) const" },
+  { file: "src/thermo/Component.cpp", line: 1869, contains: "scalar Component::s_pure_ig(scalar T) const" },
   { file: "bin/curate/lvpp_sigma_profile.py", line: 23, contains: "Licence: MIT" },
   { file: "bin/curate/nasa_tp2002_to_choupo.py", line: 23, contains: "in the public" },
   { file: "bin/choupo-import-cosmo", line: 15, contains: "EXTERNAL REFERENCES" },

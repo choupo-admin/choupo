@@ -41,6 +41,8 @@
   be shown with numbers rather than asserted.
 \*---------------------------------------------------------------------------*/
 
+import { crystalDataOf } from "../../case/phaseSplitScan.js";
+
 /** One measured saturation point: T and the mole fraction of the solid in
  *  the saturated liquid, with its combined expanded uncertainty. */
 export interface SolubilityPoint {
@@ -116,11 +118,11 @@ export const FUSION_YANG: SolidFusion = {
 };
 
 /** The fusion data the ENGINE's crystallising ice carries, read from the
- *  catalogue record data/standards/components/water.dat (`Hfus 6008.0;`
- *  and the triple point 273.16 K; slePair.test.ts reads both back from the
- *  record).  It is the one solid of this chapter whose condition the engine
+ *  catalogue record data/standards/components/water.dat (the fusion law's
+ *  anchor, `solidPhases.iceIh.fusion.check`, and the triple point 273.16 K;
+ *  slePair.test.ts reads both back from the record).  It is the one solid of this chapter whose condition the engine
  *  evaluates itself (phaseSplitScan on an ice + liquor flash). */
-export const WATER_FUSION = { Tfus: 273.16, dHfus: 6008, record: "data/standards/components/water.dat" } as const;
+export const WATER_FUSION = { Tfus: 273.16, dHfus: crystalDataOf("water").Hfus ?? Number.NaN, record: "data/standards/components/water.dat" } as const;
 
 /** The witness case whose run is set beside the relation. */
 export const ICE_WITNESS = "props/thermo/phaseSplit01_freeze_water_ethanol";

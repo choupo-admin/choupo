@@ -101,35 +101,29 @@ bool SolidPhase::onIceLaw(scalar T) const
     //  home of the aqueous solvent's name, check_aqueous_solvent_home), and
     //  T is inside the 123-332 K window Murphy & Koop state for eq. (10).
     if (mode_ != Mode::Crystallizing) return false;
-    return liquidTransport::isWater((*components_)[crystalIdx_])
-        && T > 123.0 && T < 332.0;
+    const Component& c = (*components_)[crystalIdx_];
+    return c.hasFusionLaw() && c.fusionLaw().inWindow(T);
 }
 
 scalar SolidPhase::fusionGibbs(scalar T) const
 {
     const Component& c = (*components_)[crystalIdx_];
-    //  ICE (lowT slice E1, design D2): the default law for the crystal of WATER is
-    //  Murphy & Koop 2005 (Q. J. R. Meteorol. Soc. 131, 1539), eq. (7) p. 1542 for
-    //  ice and eq. (10) p. 1543 for supercooled liquid, valid 123-332 K:
-    //  ln(p_ice/p_liq), which at ice equilibrium IS ln a_w.  It carries the
-    //  liquid/solid heat-capacity term the constant-dHfus law below omits (0.014 in
-    //  ln a_w at -20 C).  Any other crystal, and water outside 123-332 K, keeps the
-    //  dHfus law.
-    const bool murphyKoop = onIceLaw(T);
-    scalar lnIceOverLiquid = 0.0;
-    if (murphyKoop)
+    //  A record that carries a `fusion` law (water: solidPhases.iceIh, Murphy &
+    //  Koop 2005 eqs. 7 and 10, coefficients in water.dat) prices the crystal
+    //  by it, inside the record's window and refused by name outside; every
+    //  other crystal keeps dG_fus = dHfus (1 - T/Tfus).  One home with the
+    //  enthalpy and entropy of the crystal (Component::h_formation).
+    if (c.hasFusionLaw())
     {
-        const scalar lnPice = 9.550426 - 5723.265 / T + 3.53068 * std::log(T)
-                            - 0.00728332 * T;
-        const scalar lnPliq = 54.842763 - 6763.22 / T - 4.210 * std::log(T)
-                            + 0.000367 * T
-                            + std::tanh(0.0415 * (T - 218.8))
-                              * (53.878 - 1331.22 / T - 9.44523 * std::log(T)
-                                 + 0.014025 * T);
-        lnIceOverLiquid = lnPice - lnPliq;
+        if (!c.fusionLaw().inWindow(T))
+            throw std::runtime_error("SolidPhase[crystallizing] '" + name_ + "': the fusion law"
+                " of " + crystalName_ + " (solidPhases." + c.fusionPhase() + ") holds "
+                + std::to_string(c.fusionLaw().Tmin()) + " to "
+                + std::to_string(c.fusionLaw().Tmax()) + " K; asked at "
+                + std::to_string(T) + " K.");
+        return c.fusionLaw().dGfus(T);
     }
-    return murphyKoop ? -constant::R * T * lnIceOverLiquid
-                      : c.subHfus() * (1.0 - T / c.subTripleT());
+    return c.subHfus() * (1.0 - T / c.subTripleT());
 }
 
 //  THE CRYSTAL'S FUGACITY: f_solid = f_pureLiquid * exp(-dG_fus/(R T)).
@@ -144,13 +138,13 @@ sVector SolidPhase::fEffective(scalar T, scalar P_Pa, const sVector& x) const
 
     const Component& c = (*components_)[crystalIdx_];
 
-    if (!(c.subHfus() > 0.0))
+    if (!c.hasFusionLaw() && !(c.subHfus() > 0.0))
         throw std::runtime_error("SolidPhase[crystallizing] '" + name_ +
             "': component '" + crystalName_ + "' declares no enthalpy of"
             " fusion.  Add `sublimation { Hfus <J/mol>; }` to its record,"
             " with a citation -- the pure-crystal reference fugacity cannot"
             " be formed without it, and no value may be assumed.");
-    if (!(c.subTripleT() > 0.0))
+    if (!c.hasFusionLaw() && !(c.subTripleT() > 0.0))
         throw std::runtime_error("SolidPhase[crystallizing] '" + name_ +
             "': component '" + crystalName_ + "' declares no fusion"
             " temperature.  Add `triplePoint { T <K>; }` to its record."
@@ -162,7 +156,7 @@ sVector SolidPhase::fEffective(scalar T, scalar P_Pa, const sVector& x) const
             " model, so the liquid reference fugacity this is measured"
             " against does not exist.");
 
-    const scalar Tfus  = c.subTripleT();
+    const scalar Tfus  = c.subTripleT();   // used by the dHfus law only
 
     //  The fusion Gibbs energy has ONE home, fusionGibbs() above; the flash's
     //  published closed-form activity reads it too (aEq_<crystal>).

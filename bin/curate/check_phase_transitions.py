@@ -1,0 +1,618 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""check_phase_transitions -- the phases of ONE substance sit on ONE surface.
+
+    bin/curate/check_phase_transitions.py              run the gate
+    bin/curate/check_phase_transitions.py --selftest   only the synthesised negatives
+
+Named-phases design (docs/architecture/settled-contracts.md, "A substance is
+ONE component; its states are NAMED PHASES on ONE Gibbs surface"), slice S1b.
+Arms (a), (b), (e) (slice S3) read the SAME probe in `--census` mode.
+
+ARM (c) -- ANCHOR LEGALITY, read from the RECORDS (every
+data/standards/components record, and every case copy under tutorials/ and
+cases that carries a `solidPhases` block).  Every phase other than the datum
+is anchored by ONE preferred law of five kinds (`datum`, `legacyCrossing`,
+`fusion`, `dissolution`, `sublimationPressure`).  Refused, each by name:
+  c1  a phase anchored to a phase that is not in the record, or a CYCLE in the
+      `anchoredTo` tree;
+  c2  two anchors on one phase and no `preferred <kind>;` naming one of them;
+  c3  a `sublimationPressure` solid on a record that has a liquid, unless the
+      record says `liquidReference saturation;` (the solid would sit on a
+      vapour the liquid does not share);
+  c4  a `pureSolid` rung (top-level `referenceState pureSolid`, or a
+      `standardThermochemistry { pureSolid {} }` sub-rung) beside a solid
+      anchored by `fusion` or `sublimationPressure` -- two routes to one
+      crystal.  A `dissolution` solid is exempt: the 9 double-home minerals
+      keep the datum for H and S and logK for the dissolution G (design sec.
+      3.3, bounded by arm (b), slice S3);
+  c5  a `triplePoint { kind eosLimit; }` on a record that names a solid: the
+      lower limit of an equation of state is not a melting point.
+  Today no catalogue record names a `fusion`, `datum` or `sublimationPressure`
+  solid (the 68 `solidPhases` records are `dissolution` minerals), so the arm
+  reads the catalogue clean and PROVES ITSELF on synthesised records, as
+  check_ice_freezing does: the negatives are inside this file, and
+  `--selftest` runs only them.
+
+ARM (d) -- GIBBS-HELMHOLTZ ON THE DOOR.  For every catalogue record and every
+phase word the door answers (thermo/phase/PurePhase.H), h, s and g are read at
+T and T +- 0.001 K from the built probe bin/curate/_phaseDoorProbe.cpp, and
+  h + T^2 d(g/T)/dT = 0     and     s + dg/dT = 0
+are held by central difference to max(1e-3 J/mol, 1e-8 max(|g|, |h|, T|s|)) (ABSOLUTE: h is ~0
+for an element at 298 K, so the scale is the largest of the three).  It catches ONLY an H and an S built on different Cp
+(or one of them differentiated, the other not).  It does NOT catch the 298 K
+crossing or a missing -Hfus/T: those are arm (a)'s, from the door's G.  A
+quantity the door refuses by name is counted, not failed.
+
+ARMS (a), (b), (e) -- slice S3, one function each, listed in ARMS (a later
+slice appends one function and one list entry):
+  (a) |G_l - G_v| at Tb and at both ends of the vapour-pressure window, and
+      |G_s - G_l| at the triple temperature, all from the door's g (the gas
+      branch at Psat is g_ig + R T ln(Psat/Pref)); tolerance 1 J/mol;
+  (b) the 9 minerals' bound (datum + ions against logK25, 0.05 log K); the
+      triple point's P against Psat is printed;
+  (e) Cp > 0 on every phase heat capacity the door is asked for.
+A residue above tolerance is KNOWN_OPEN and PINNED with its number in
+bin/curate/phase_transitions_pins.json (written from a run with
+--write-pins; a pin that drifts, goes stale or a new residue fails).  The
+census (printed): the V-L residue of every volatile, the minerals' bound, the
+triple points that are EoS-limit candidates (the marker `kind eosLimit;` is
+written by a record slice, not here), and the 11 arm-(d) liquid legs.
+Sabotages of S3 (2026-12-18, by hand, each restored with git checkout):
+(a) src/thermo/Component.cpp:1436, the vaporisation entropy leg's
+    ln(Psat/Pref) halved: "(a) 112Trichloroethane|Tb: V-L residue ... drifted
+    from its pin" (and 1100+ more rows);
+(b) data/standards/components/CaCO3.dat dHf_298 +1000 J/mol:
+    "(b) CaCO3|bound: +0.2652 log K drifted from pin +0.0900";
+(e) CaCO3.dat solidHeatCapacity coefficients negated:
+    "(e) CaCO3: the solid Cp from the door is -110.8 J/(mol K) (<= 0)".
+
+Sabotage-verified (2026-12-18), each restored: (c) a record's `fusion` plus
+`dissolutionReaction` with no `preferred`; (d) the door's s() scaled by
+1.0001.
+"""
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PROBE = ROOT / "build" / "linux64Gcc" / "phaseDoorProbe"
+SRC = ROOT / "bin" / "curate" / "_phaseDoorProbe.cpp"
+ANCHORS = ("datum", "fusion", "dissolution", "sublimationPressure")
+# a dissolution solid declares its law as `dissolutionReaction { ... }`
+ANCHOR_KEY = {"datum": "datum", "fusion": "fusion",
+              "dissolutionReaction": "dissolution",
+              "sublimationPressure": "sublimationPressure"}
+
+
+#  KNOWN_OPEN, pinned by NAME so it can be neither hidden nor grown: records
+#  whose LIQUID leg (legacyCrossing) breaks Gibbs-Helmholtz at a probed T,
+#  read on 2026-12-18 on the door at the S1a wrap (the door moves no
+#  arithmetic, so these are Component's own h_formation / s_formation
+#  disagreeing).  Each has a liquidHeatCapacity law with a declared Trange
+#  that the 262-520 K probe leaves; the residues run 0.003-0.4 J/mol, and
+#  three blow up (methylIodide, phosgene: 1e21 and above, a Cp law run far
+#  past its fit).  Judged by the record's own Trange, not fixed here: S3's
+#  census prints them, the slice that owns the liquid leg (W1/S8) decides.
+#  A pinned record that now passes is an ERROR: delete its line.
+KNOWN_OPEN = {
+    "14Dioxane/liquid", "2Methyl1Pentene/liquid", "cis2Pentene/liquid",
+    "dimethylDisulfide/liquid", "dimethylSulfide/liquid",
+    "ethylMercaptan/liquid", "methylIodide/liquid", "methylMercaptan/liquid",
+    "monochlorobenzene/liquid", "nNDimethylacetamide/liquid", "phosgene/liquid",
+}
+
+
+R_GAS = 8.314462618
+TOL_G = 1.0           # J/mol, arms (a)
+TOL_LOGK = 0.05       # log K, arm (b) minerals
+TOL_PIN = 0.05        # J/mol: a pinned residue may not drift by more
+
+#  The 9 minerals that carry TWO G's: the datum (calorimetric Hf, third-law S)
+#  and a curated logK.  Mineral -> (the solidPhases entry whose polymorph the
+#  datum describes).  NH4Cl's logK is CALIBRATED to a solubility, its datum is
+#  calorimetric.
+MINERALS = {
+    "CaCO3": "calcite", "CaSO4": "anhydrite", "K2SO4": "arcanite",
+    "NH4Cl": "salammoniac", "Na2SO4": "thenardite", "NaHCO3": "nahcolite",
+    "calciumHydroxide": "portlandite", "magnesiumHydroxide": "brucite",
+    "silica": "quartz",
+}
+
+#  Triple points that are NOT triple points but the limit of the equation of
+#  state the record was fitted to (CoolProp Tmin of the fitted EoS).  KNOWN
+#  false ones named by the design; the census lists every candidate beside
+#  them.  S7 rewrites or retires them.
+EOS_LIMIT_KNOWN = {"diethylEther", "cyclopropane", "propyne"}
+#  A real triple point of a substance that boils above 150 K lies below
+#  0.80 Tb; a record whose "triple point" sits above that ratio is a
+#  candidate EoS limit (noble gases and hydrogens, which freeze just under
+#  their Tb, are excluded by Tb < 150 K).
+EOS_RATIO = 0.80
+
+#  KNOWN_OPEN residues, pinned with their number (J/mol).  Filled from the
+#  first census run: see `pins()` -- rows are (name, point) -> value.
+PIN_FILE = Path(__file__).with_name("phase_transitions_pins.json")
+COMP = ROOT / "data" / "standards" / "components"
+SPECIES = ROOT / "data" / "standards" / "species"
+
+
+
+
+def live(text):
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    return re.sub(r'//[^\n]*', '', text)
+
+
+def block(text, start):
+    """Body of the brace block whose '{' is at text[start]; (body, end)."""
+    depth, i = 0, start
+    while i < len(text):
+        if text[i] == '{':
+            depth += 1
+        elif text[i] == '}':
+            depth -= 1
+            if depth == 0:
+                return text[start + 1:i], i
+        i += 1
+    return text[start + 1:], len(text)
+
+
+def top_level_blocks(body):
+    """{name: body} of the blocks at the first nesting level of `body`."""
+    out, i = {}, 0
+    while True:
+        m = re.compile(r'([A-Za-z_]\w*)\s*\{').search(body, i)
+        if not m:
+            return out
+        b, end = block(body, m.end() - 1)
+        out[m.group(1)] = b
+        i = end + 1
+
+
+def top_blocks_and_keys(body):
+    """Names of the blocks and `key value;` scalars at the first level."""
+    blocks = top_level_blocks(body)
+    flat, depth, buf = [], 0, []
+    for ch in body:
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0:
+                buf.append(';')
+        elif depth == 0:
+            buf.append(ch)
+    scalars = dict(re.findall(r'([A-Za-z_]\w*)\s+([^;{}\s][^;{}]*);', ''.join(buf)))
+    return blocks, scalars
+
+
+def check_record(name, text):
+    """Arm (c) on one record's text; returns a list of refusals."""
+    t = live(text)
+    out = []
+    m = re.search(r'^solidPhases\s*\{', t, re.M)
+    if not m:
+        return out
+    body, _ = block(t, m.end() - 1)
+    phases = top_level_blocks(body)
+    if not phases:
+        return out
+    has_liquid = bool(re.search(r'^(vaporPressure|liquidHeatCapacity)\s*\{', t, re.M))
+    on_sat = bool(re.search(r'^liquidReference\s+saturation\s*;', t, re.M))
+    pure_rung = bool(re.search(r'^\s*referenceState\s+pureSolid\s*;', t, re.M)) or \
+        bool(re.search(r'standardThermochemistry\s*\{[^{}]*?pureSolid\s*\{', t, re.S))
+    anchors_of, edge = {}, {}
+    for pname, pbody in phases.items():
+        blocks, scal = top_blocks_and_keys(pbody)
+        keys = set(blocks) | set(scal)
+        found = sorted({ANCHOR_KEY[k] for k in keys if k in ANCHOR_KEY})
+        anchors_of[pname] = found
+        pref = scal.get("preferred", "").strip()
+        if len(found) > 1 and pref not in found:
+            out.append(f"c2 {name}/{pname}: anchors {found} and no `preferred` naming "
+                       f"one of them (got '{pref}'): one preferred anchor per phase")
+        tgt = scal.get("anchoredTo", "").strip()
+        if tgt:
+            edge[pname] = tgt
+            if tgt not in phases:
+                out.append(f"c1 {name}/{pname}: anchoredTo '{tgt}' is not a phase of the record")
+        if "sublimationPressure" in found and has_liquid and not on_sat:
+            out.append(f"c3 {name}/{pname}: sublimationPressure anchors a solid to the "
+                       f"vapour but the record has a liquid and no `liquidReference "
+                       f"saturation;`")
+        #  `dissolution` is exempt: the 9 double-home minerals (design sec. 3.3)
+        #  carry the datum for H and S and logK for the dissolution G, a split
+        #  that arm (b) bounds.  Only a law that would REPLACE the datum's G
+        #  (fusion, sublimationPressure) makes two routes to one crystal.
+        rival = [a for a in found if a in ("fusion", "sublimationPressure")]
+        if pure_rung and rival and "datum" not in found:
+            out.append(f"c4 {name}/{pname}: a pureSolid rung beside a {rival} anchor: "
+                       f"two routes to one crystal")
+    for start in edge:
+        seen, cur = {start}, edge.get(start)
+        while cur in edge:
+            if cur in seen:
+                out.append(f"c1 {name}: cycle in the anchoredTo tree through '{cur}'")
+                break
+            seen.add(cur)
+            cur = edge[cur]
+    tp = re.search(r'^triplePoint\s*\{([^{}]*)\}', t, re.M)
+    if tp and re.search(r'\bkind\s+eosLimit\s*;', tp.group(1)):
+        out.append(f"c5 {name}: triplePoint is an EoS limit (kind eosLimit) and the "
+                   f"record names a solid: not a melting point")
+    return out
+
+
+# ---- the synthesised negatives: each arm-(c) rule on a record that breaks it
+GOOD = """\
+vaporPressure { model antoine; }
+solidPhases { ice { fusion { model murphyKoop2005; } } }
+"""
+NEG = {
+    "c1": "solidPhases { a { anchoredTo b; dissolutionReaction {} } b { anchoredTo a; dissolutionReaction {} } }",
+    "c2": "solidPhases { a { fusion {} dissolutionReaction {} } }",
+    "c3": "vaporPressure { x 1; }\nsolidPhases { a { sublimationPressure {} } }",
+    "c4": "referenceState pureSolid;\nsolidPhases { a { fusion {} } }",
+    "c5": "triplePoint { T 1; P 1; kind eosLimit; }\nsolidPhases { a { fusion {} } }",
+}
+POS = {   # legal neighbours that must NOT be refused
+    "c2": "solidPhases { a { fusion {} dissolutionReaction {} preferred fusion; } }",
+    "c3": "vaporPressure { x 1; }\nliquidReference saturation;\nsolidPhases { a { sublimationPressure {} } }",
+    "c4": "referenceState pureSolid;\nsolidPhases { a { datum {} } }",
+    "c5": "triplePoint { T 1; P 1; }\nsolidPhases { a { fusion {} } }",
+}
+
+
+def selftest():
+    fails = []
+    if check_record("good", GOOD):
+        fails.append(f"arm (c): the legal record was refused: {check_record('good', GOOD)}")
+    for rule, txt in NEG.items():
+        got = [r for r in check_record(rule, txt) if r.startswith(rule + " ")]
+        if not got:
+            fails.append(f"arm (c) rule {rule}: a record built to break it was NOT refused")
+    for rule, txt in POS.items():
+        got = [r for r in check_record(rule, txt) if r.startswith(rule + " ")]
+        if got:
+            fails.append(f"arm (c) rule {rule}: its legal neighbour was refused: {got}")
+    return fails
+
+
+def catalogue_arm_c():
+    paths = sorted((ROOT / "data/standards/components").glob("*.dat"))
+    for sub in ("tutorials", "cases"):
+        base = ROOT / sub
+        if base.is_dir():
+            paths += sorted(base.glob("**/constant/components/*.dat"))
+    fails, named = [], 0
+    for p in paths:
+        try:
+            txt = p.read_text(errors="replace")
+        except OSError:
+            continue
+        if "solidPhases" not in txt:
+            continue
+        named += 1
+        fails += check_record(str(p.relative_to(ROOT)), txt)
+    return fails, len(paths), named
+
+
+def build_probe():
+    cmd = ["g++", "-std=c++17", "-O2", f"-I{ROOT / 'src'}", f"-I{ROOT}", str(SRC),
+           str(ROOT / "build" / "linux64Gcc" / "libchoupo.so"),
+           "-Wl,-rpath," + str(ROOT / "build" / "linux64Gcc"), "-o", str(PROBE)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.returncode, r.stderr[-1500:]
+
+
+def run_census_probe():
+    names = sorted(p.stem for p in COMP.glob("*.dat"))
+    env = dict(os.environ, CHOUPO_HOME=str(ROOT))
+    out, step = [], (len(names) + 3) // 4
+    for i in range(0, len(names), step):
+        r = subprocess.run([str(PROBE), "--census"] + names[i:i + step], capture_output=True,
+                           text=True, env=env, cwd=str(ROOT), timeout=600)
+        for line in r.stdout.splitlines():
+            if line.startswith("PHASEDOOR "):
+                out.append(json.loads(line[len("PHASEDOOR "):]))
+        if r.returncode != 0:
+            out.append({"name": f"<chunk {i} exit {r.returncode}>", "readErr": r.stderr[-300:]})
+    return out
+
+
+D_RESIDUE = {}   # name/phase -> worst |residue| (h, s) read by arm (d), for the census
+
+
+def arm_d():
+    rc, err = build_probe()
+    if rc:
+        return [f"arm (d): probe did not build:\n{err}"], 0, 0, 0
+    env = {"CHOUPO_HOME": str(ROOT), "PATH": "/usr/bin:/bin"}
+    r = subprocess.run([str(PROBE)], capture_output=True, text=True, env=env, timeout=600)
+    if r.returncode:
+        return [f"arm (d): probe exited {r.returncode}: {r.stderr[-300:]}"], 0, 0, 0
+    fails, n, refused, extrap, bad = [], 0, 0, 0, set()
+    for line in r.stdout.splitlines():
+        f = line.split("\t")
+        if f[0] == "R":
+            refused += 1
+            continue
+        if f[0] == "X":
+            extrap += 1
+            continue
+        if f[0] != "D" or len(f) != 15:
+            continue
+        name, ph, anchor = f[1], f[2], f[3]
+        T, dT = float(f[4]), float(f[5])
+        v = [float(x) for x in f[6:]]
+        hm, sm, gm, h0, s0, g0, hp, sp, gp = v
+        n += 1
+        tol = max(1e-3, 1e-8 * max(abs(g0), abs(h0), T * abs(s0)))
+        d_gT = (gp / (T + dT) - gm / (T - dT)) / (2 * dT)
+        res_h = h0 + T * T * d_gT
+        res_s = s0 + (gp - gm) / (2 * dT)
+        if abs(res_h) > tol or abs(res_s) > tol:
+            bad.add(f"{name}/{ph}")
+        k = f"{name}/{ph}"
+        D_RESIDUE[k] = max(D_RESIDUE.get(k, (0.0, 0.0)), (abs(res_h), abs(res_s)))
+        if k in KNOWN_OPEN:
+            continue
+        if abs(res_h) > tol:
+            fails.append(f"arm (d) {name}/{ph} ({anchor}) T={T}: h + T^2 d(g/T)/dT = "
+                         f"{res_h:.6g} J/mol > {tol:.3g}")
+        elif abs(res_s) > tol:
+            fails.append(f"arm (d) {name}/{ph} ({anchor}) T={T}: s + dg/dT = "
+                         f"{res_s:.6g} J/(mol K) > {tol:.3g}")
+    for k in sorted(KNOWN_OPEN - bad):
+        fails.append(f"arm (d) KNOWN_OPEN {k} now passes: delete it from KNOWN_OPEN")
+    return fails, n, refused, extrap
+
+
+def num(x):
+    return x if isinstance(x, (int, float)) else None
+
+
+def pins():
+    return json.loads(PIN_FILE.read_text()) if PIN_FILE.exists() else {}
+
+
+# ---------------------------------------------------------------- arm (a)
+def arm_a(recs, fail, census):
+    """|G_l - G_v| at Tb and the window ends; |G_s - G_l| at the triple T."""
+    pinned = pins()
+    seen = set()
+    n_vl = n_ok = n_pinned = 0
+    for r in recs:
+        if "readErr" in r:
+            continue
+        if not isinstance(r.get("sl"), (int, float)) and r.get("sl") is not None:
+            census["slRefused"].append((r["name"], r["sl"].get("err", "")[:70]))
+        for pt, d in (r.get("vl") or {}).items():
+            v = num(d["resid"])
+            if v is None:
+                continue
+            n_vl += 1
+            census["vl"].append((r["name"], pt, d["T"], v))
+            k = f'{r["name"]}|{pt}'
+            seen.add(k)
+            if v != v:      # NaN: the door answered no number; pinned as "nan"
+                census["nan"].append(k)
+                if pinned.get(k) == "nan":
+                    n_pinned += 1
+                else:
+                    fail.append(f"(a) {k}: the V-L residue is NaN and not pinned")
+            elif abs(v) <= TOL_G:
+                n_ok += 1
+            elif k in pinned and pinned[k] == "nan":
+                fail.append(f"(a) {k}: pinned NaN but now {v:.3f}")
+            elif k in pinned:
+                n_pinned += 1
+                if abs(v - pinned[k]) > TOL_PIN:
+                    fail.append(f"(a) {k}: V-L residue {v:.3f} J/mol drifted from its pin "
+                                f"{pinned[k]:.3f}")
+            else:
+                fail.append(f"(a) {k}: |G_l - G_v| = {abs(v):.3f} J/mol at T = {d['T']:.2f} K "
+                            f"(> {TOL_G}) and not pinned")
+        sl = num(r.get("sl"))
+        if sl is not None:
+            census["sl"].append((r["name"], r["tripleT"], sl))
+            k = f'{r["name"]}|SL'
+            seen.add(k)
+            if abs(sl) > TOL_G:
+                if k in pinned:
+                    if abs(sl - pinned[k]) > TOL_PIN:
+                        fail.append(f"(a) {k}: S-L residue {sl:.3f} drifted from pin {pinned[k]:.3f}")
+                else:
+                    fail.append(f"(a) {k}: |G_s - G_l| = {abs(sl):.3f} J/mol at the triple "
+                                f"temperature {r['tripleT']} K (> {TOL_G}) and not pinned")
+    for k in pinned:
+        if k not in seen and not k.endswith("|bound"):
+            fail.append(f"(a) pin {k} matches no probe row (stale pin)")
+    return (f"(a) {n_vl} V-L points on {len(set(c[0] for c in census['vl']))} volatiles: "
+            f"{n_ok} within {TOL_G} J/mol, {n_pinned} KNOWN_OPEN pinned; "
+            f"{len(census['sl'])} S-L triple points read")
+
+
+# ---------------------------------------------------------------- arm (b)
+def species_hs(ion):
+    t = (SPECIES / f"{ion}.dat").read_text()
+    h = re.search(r"hfAq\s*\{\s*value\s+(-?[\d.eE+-]+)", t)
+    s = re.search(r"sAq\s*\{\s*value\s+(-?[\d.eE+-]+)", t)
+    return float(h.group(1)), float(s.group(1))
+
+
+def dissolution(mineral, phase):
+    t = (COMP / f"{mineral}.dat").read_text()
+    m = re.search(r"\b" + phase + r"\s*\{(.*?)\n    \}", t, re.S)
+    blk = m.group(1)
+    masters = [(i, float(n)) for i, n in re.findall(r"ion\s+(\w+);\s*nu\s+(-?[\d.]+)", blk)]
+    nw = re.search(r"nuWater\s+(-?[\d.]+)", blk)
+    lk = re.search(r"logK25\s+(-?[\d.]+)", blk)
+    return masters, (float(nw.group(1)) if nw else 0.0), float(lk.group(1))
+
+
+def arm_b(recs, fail, census):
+    by = {r["name"]: r for r in recs}
+    water = by["water"]["door298"]
+    T = 298.15
+    nb = 0
+    for mineral, phase in MINERALS.items():
+        d = by[mineral]["door298"]
+        hs, ss = num(d["solid_h"]), num(d["solid_s"])
+        if hs is None or ss is None:
+            fail.append(f"(b) {mineral}: the door refuses the crystal's h/s at 298.15 K: {d}")
+            continue
+        masters, nuw, logk = dissolution(mineral, phase)
+        dh = sum(n * species_hs(i)[0] for i, n in masters) + nuw * water["liquid_h"] - hs
+        ds = sum(n * species_hs(i)[1] for i, n in masters) + nuw * water["liquid_s"] - ss
+        dg_door = dh - T * ds
+        dg_logk = -R_GAS * T * math.log(10.0) * logk
+        dlog = (dg_door - dg_logk) / (-R_GAS * T * math.log(10.0))
+        census["mineral"].append((mineral, phase, dg_door, dg_logk, dg_door - dg_logk, dlog))
+        nb += 1
+        if abs(dlog) > TOL_LOGK:
+            k = f"{mineral}|bound"
+            pin = pins().get(k)
+            if pin is None:
+                fail.append(f"(b) {mineral} ({phase}): datum + ions vs logK25 = {dlog:+.3f} log K "
+                            f"(> {TOL_LOGK}) and not pinned; its provenance must say which number is wrong")
+            elif abs(dlog - pin) > 1e-3:
+                fail.append(f"(b) {k}: {dlog:+.4f} log K drifted from pin {pin:+.4f}")
+    #  the triple point against the liquid's own Psat (second route)
+    for r in recs:
+        if "readErr" in r:
+            continue
+        ps = num(r.get("tpPsat"))
+        if ps and r["tripleP"] > 0:
+            census["tp"].append((r["name"], r["tripleT"], r["tripleP"], ps,
+                                 math.log(r["tripleP"] / ps), r["Tb"], r["Tc"]))
+    return f"(b) {nb} double-home minerals bounded at {TOL_LOGK} log K; {len(census['tp'])} triple points set against Psat"
+
+
+# ---------------------------------------------------------------- arm (e)
+def arm_e(recs, fail, census):
+    n = 0
+    for r in recs:
+        for ph, d in (r.get("cp") or {}).items():
+            m = num(d.get("min")) if isinstance(d, dict) else None
+            if m is None:
+                continue
+            n += 1
+            if not m > 0.0:
+                fail.append(f"(e) {r['name']}: the {ph} Cp from the door is {m:.4g} J/(mol K) "
+                            f"(<= 0) in [{d['lo']:.0f}, {d['hi']:.0f}] K")
+    return f"(e) {n} phase heat capacities positive over their scanned range"
+
+
+def eos_limit_candidates(census):
+    out = []
+    for name, tt, tp, ps, lnr, tb, tc in census["tp"]:
+        ratio = tt >= EOS_RATIO * tb if tb >= 150.0 else False
+        rnd = abs(tt - round(tt)) < 1e-6        # an EoS Tmin is a round number of kelvin
+        flag = ("ratio" if ratio else "") + ("+" if ratio and rnd else "") + ("integerT" if rnd else "")
+        out.append((name, tt, tb, tt / tb if tb else float("nan"), flag or name in EOS_LIMIT_KNOWN, flag))
+    return out
+
+
+def print_census(census, recs):
+    print("CENSUS V-L (component point T_K  G_l - G_v J/mol), volatiles with a Psat law:")
+    for name, pt, T, v in sorted(census["vl"]):
+        print(f"  {name:28s} {pt:9s} {T:9.2f}  {v:+12.3f}")
+    print(f"CENSUS V-L NaN (the door's liquid or gas leg answered no number): {sorted(census['nan'])}")
+    print("CENSUS S-L (component T_triple  G_s - G_l J/mol):")
+    for name, T, v in sorted(census["sl"]):
+        print(f"  {name:28s} {T:9.2f}  {v:+12.3f}")
+    print(f"CENSUS S-L refused by the door (no readable solid law): {len(census['slRefused'])} records with a triple point and a Hfus;"
+          f" water: {dict(census['slRefused']).get('water')}")
+    print(f"CENSUS records the probe cannot build alone (engine refusal by name, skipped): {len(census['skipped'])}")
+    print("CENSUS minerals (dG_diss door, dG_diss logK25, difference J/mol, log K):")
+    for m, ph, a, b, d, dl in census["mineral"]:
+        print(f"  {m:20s} {ph:12s} {a:+12.1f} {b:+12.1f} {d:+10.1f} {dl:+8.3f}"
+              f"  {'ABOVE' if abs(dl) > TOL_LOGK else 'within'} {TOL_LOGK}")
+    print("CENSUS triple points (T_tp, Tb, T_tp/Tb, EoS-limit candidate by `ratio` >= 0.80 with Tb >= 150 K or by a round-number `integerT`; ln(P_tp/Psat(T_tp))):")
+    lnr = {c[0]: c[4] for c in census["tp"]}
+    for name, tt, tb, ratio, cand, flag in sorted(eos_limit_candidates(census)):
+        print(f"  {name:22s} {tt:8.2f} {tb:8.2f} {ratio:6.3f} "
+              f"{('EOS-LIMIT? ' + flag) if cand else '':22s} {'(known false)' if name in EOS_LIMIT_KNOWN else ''}"
+              f" lnP {lnr[name]:+.3f}")
+
+
+
+#  THE LIST A LATER SLICE APPENDS TO.
+ARMS = [arm_a, arm_b, arm_e]
+
+
+def census_d(by):
+    print("CENSUS arm (d) KNOWN_OPEN (liquid leg breaks Gibbs-Helmholtz; worst |h-residue| J/mol, |s-residue| J/(mol K) over the probed T; the liquid Cp law's own Trange):")
+    for k in sorted(KNOWN_OPEN):
+        n = k.split("/")[0]
+        rh, rs = D_RESIDUE.get(k, (float("nan"), float("nan")))
+        t = live((COMP / f"{n}.dat").read_text())
+        m = re.search(r"liquidHeatCapacity\s*\{[^{}]*?Trange\s*\(([^)]*)\)", t, re.S)
+        print(f"  {n:24s} {rh:12.4g} {rs:12.4g}  Trange ({m.group(1).strip() if m else 'none declared'}) K;"
+              f" door window top {by.get(n, {}).get('cpLiquidWindowTmax')} K")
+
+
+def main():
+    st = selftest()
+    if "--selftest" in sys.argv:
+        for f in st:
+            print("  " + f)
+        print("check_phase_transitions: " + ("FAILED (selftest)" if st else
+              "OK -- selftest only: every arm-(c) rule refuses its negative and spares its neighbour"))
+        return 1 if st else 0
+    cf, nrec, nsolid = catalogue_arm_c()
+    df, npts, nref, nextr = arm_d()
+    fails = st + cf + df
+    rc, err = build_probe()
+    recs = run_census_probe() if rc == 0 else []
+    census = {"nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": []}
+    notes = []
+    for r in recs:
+        if "readErr" in r:
+            census["skipped"].append(r["name"])
+    if recs:
+        for arm in ARMS:
+            notes.append(arm(recs, fails, census))
+        if "--write-pins" in sys.argv:
+            new = {}
+            for name, pt, T, v in census["vl"]:
+                if v != v:
+                    new[f"{name}|{pt}"] = "nan"
+                elif abs(v) > TOL_G:
+                    new[f"{name}|{pt}"] = v
+            for name, T, v in census["sl"]:
+                if abs(v) > TOL_G or v != v:
+                    new[f"{name}|SL"] = v
+            for m, ph, a, b, d, dl in census["mineral"]:
+                if abs(dl) > TOL_LOGK:
+                    new[f"{m}|bound"] = dl
+            PIN_FILE.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n")
+            print(f"wrote {len(new)} pins to {PIN_FILE}")
+            return 0
+        if "--quiet" not in sys.argv:
+            print_census(census, recs)
+            census_d({r["name"]: r for r in recs})
+    if fails:
+        print("check_phase_transitions: FAILED")
+        for f in fails[:40]:
+            print("  " + f)
+        if len(fails) > 40:
+            print(f"  ... and {len(fails) - 40} more")
+        return 1
+    print(f"check_phase_transitions: OK -- arm (c): {nrec} records read, {nsolid} name solids, "
+          f"anchor legality holds (5 rules proved on synthesised negatives); arm (d): "
+          f"Gibbs-Helmholtz on the door at {npts} (record, phase, T) points, {nref} refused "
+          f"by name, {nextr} skipped where a law is extrapolated, {len(KNOWN_OPEN)} liquid legs KNOWN_OPEN by name; "
+          + "; ".join(notes) + ".  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
