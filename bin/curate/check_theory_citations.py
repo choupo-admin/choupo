@@ -236,7 +236,6 @@ KNOWN_UNCITED = {
     "ch:nr1d",
     "ch:pfr",
     "ch:pid",
-    "ch:pinch",
     "ch:ponchon",
     "ch:rackett",
     "ch:rk4",

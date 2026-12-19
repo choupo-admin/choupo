@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 161,
-  "linkCount": 1184,
+  "linkCount": 1194,
   "chapterCount": 149,
   "concepts": [
     {
@@ -123,7 +123,7 @@
         },
         {
           "tool": "utilities-heat-quality",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -164,7 +164,12 @@
       "toolLabel": "How a heat pump works",
       "key": "the-best-a-machine-could-do-the-carnot-bound",
       "title": "The best a machine could do: the Carnot bound",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "antoine-equation",
@@ -1942,7 +1947,7 @@
         },
         {
           "tool": "utilities-heat-quality",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "heat-between-two-streams",
@@ -2065,7 +2070,7 @@
         },
         {
           "tool": "utilities-heat-quality",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "compression",
@@ -2246,7 +2251,7 @@
         },
         {
           "tool": "utilities-heat-quality",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "heat-between-two-streams",
@@ -3247,6 +3252,10 @@
         {
           "tool": "electrolyte-parameter-sets",
           "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
         }
       ]
     },
@@ -3273,6 +3282,10 @@
         },
         {
           "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
           "marks": 1
         },
         {
@@ -3329,6 +3342,10 @@
         },
         {
           "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
           "marks": 1
         }
       ]
@@ -3445,6 +3462,10 @@
         {
           "tool": "one-flux-many-units",
           "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 2
         },
         {
           "tool": "active-set-qp",
@@ -9953,6 +9974,14 @@
           "in": "Heat pumps"
         },
         {
+          "concept": "temperature-lift",
+          "in": "Heat pumps"
+        },
+        {
+          "concept": "coefficient-of-performance",
+          "in": "Heat pumps"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Heat recovery before the cold utility"
         },
@@ -9967,6 +9996,38 @@
         {
           "concept": "purity",
           "in": "Steam generation: critical pressure and feedwater"
+        },
+        {
+          "concept": "ph",
+          "in": "Steam generation: critical pressure and feedwater"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Boiling and its absence: water below and above the critical pressure"
+        },
+        {
+          "concept": "saturation",
+          "in": "Boiling and its absence: water below and above the critical pressure"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Boiling and its absence: water below and above the critical pressure"
+        },
+        {
+          "concept": "ph",
+          "in": "The pH of pure water"
+        },
+        {
+          "concept": "electroneutrality",
+          "in": "The pH of pure water"
+        },
+        {
+          "concept": "molality",
+          "in": "The pH of pure water"
+        },
+        {
+          "concept": "speciation",
+          "in": "The pH of pure water"
         }
       ]
     },

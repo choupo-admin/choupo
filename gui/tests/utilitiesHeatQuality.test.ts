@@ -125,13 +125,14 @@ describe("chapter 4: the recovery exchanger", () => {
 });
 
 describe("the chapter as data", () => {
-  it("has ten sections titled by their subject, every equation parses, the problems point at real sections", () => {
-    expect(UTILITIES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it("has twelve sections titled by their subject, every equation parses, the problems point at real sections", () => {
+    expect(UTILITIES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(UTILITIES_STEPS.map((s) => s.title)).toEqual([
       "Utility levels and the choice by temperature", "Carnot factor of heat", "Steam",
       "Hot oil, molten salt and fired heat", "Cooling water and air", "Refrigeration: work per unit of cold",
       "Refrigerants and their temperature ranges", "Heat pumps", "Heat recovery before the cold utility",
       "Steam generation: critical pressure and feedwater",
+      "Boiling and its absence: water below and above the critical pressure", "The pH of pure water",
     ]);
     for (const s of UTILITIES_STEPS) {
       if (s.formula) expect(texParses(s.formula), `section ${s.n}`).toBe(true);
@@ -141,7 +142,7 @@ describe("the chapter as data", () => {
     }
     //  The ids other files may name are kept.
     expect(UTILITIES_QUIZ.map((q) => q.id)).toEqual(["carnot-ranks", "cold-costs-work", "area-vs-utility",
-      "steam-temperature-from-pressure", "why-pure-water"]);
+      "steam-temperature-from-pressure", "why-pure-water", "supercritical-isobar", "neutral-ph-moves"]);
     expect(UTILITIES_LIMITS.some((l) => l.id === "chemistry-is-text")).toBe(true);
   });
   it("is written as a handbook: no coaching, no second person, no price", () => {

@@ -44367,6 +44367,19 @@ Stated plainly, because the boundary is a decision and not a to-do list:
 \end{itemize}
 
 % ---------------------------------------------------------------------
+\subsection{Water at the boiler and the pH of pure water}\label{sec:utilities-water-states}
+The utility ladder prices heat by the temperature at which a steam level condenses.  The latent heat of that condensation is the difference
+$\Delta h_\mathrm{vap}=h_\mathrm{V}-h_\mathrm{L}$ of the saturated enthalpies of the reference equation of water~\cite{IAPWS_R695}, and
+it falls to zero, together with the density difference $\rho_\mathrm{L}-\rho_\mathrm{V}$, as the saturation temperature approaches
+the critical temperature.  Above the critical pressure no state is two-phase: heated at constant pressure the water passes from liquid-like
+to vapour-like with continuous density and a maximum of the heat capacity, so a supercritical boiler has no boiling and no drum.  The
+engine prints these rows from \file{tutorials/props/thermo/steamLevels01\_utility\_ladder\_supercritical}; the chapter reads the golden
+rows and holds no experimental anchor beyond the equation's own check values.  The pH of pure water is the neutral value
+$\tfrac12\mathrm{p}K_\mathrm{w}$, solved by the engine from electroneutrality, and falls with temperature as $K_\mathrm{w}$ grows
+(\file{tutorials/props/electrolyte/neutralWater01\_pH\_against\_temperature}).  Validity: the pH rests on the engine's ionisation
+constant of water and on the Davies convention for the activity coefficient of the ions; the neutral value claims no measured anchor
+here.
+
 \section{Shortcut distillation: Fenske--Underwood--Gilliland}\label{ch:fug}
 
 \begin{figure}[ht]

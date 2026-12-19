@@ -77,3 +77,4 @@ standard-state	residual	other-sense	the residual (departure) enthalpy of the equ
 unifac-theory	residual	other-sense	the residual part of a split ln gamma = combinatorial + residual (UNIFAC), not the error of an equation
 why-did-it-not-dry	residual	other-sense	the residual moisture X_dry of a product, not the error of an equation
 drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is the air flow through a dryer, not the flow a thermosiphon loop sustains
+utilities-heat-quality	leadsTo:Carnot factor of heat	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
