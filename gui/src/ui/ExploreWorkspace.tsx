@@ -59,6 +59,7 @@ License
 import type { ReactNode } from "react";
 import { Children, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { openAppTab, toolsTabSearch } from "./openInTab.js";
+import { psychroPairOf } from "./methods/psychroSeed.js";
 import { screenSoluteFor, solventScreenSearch } from "./methods/solventScreenSeed.js";
 import {
   ActionIcon, Alert, Anchor, Badge, Box, Button, Chip, Code, Collapse, CopyButton, Group, Loader, NumberInput,
@@ -677,12 +678,8 @@ export function ExploreWorkspace() {
   //  and clipped the toolbar).  Entering the surfaces closes it; a double click
   //  there still opens one on purpose.
   useEffect(() => { if (view === "surfaces") setInspecting(null); }, [view]);
-  const psychroPair = useMemo<{ carrier: string; condensable: string } | null>(() => {
-    const gas = selected.find((c) => metaByName(c, catalogue)?.isPermanentGas);
-    const vap = selected.find((c) => c === "water")
-      ?? selected.find((c) => { const m = metaByName(c, catalogue); return !!m && m.vleAble && !m.isPermanentGas; });
-    return gas && vap && selected.length === 2 ? { carrier: gas, condensable: vap } : null;
-  }, [selected, catalogue]);
+  //  the rule is psychroSeed.psychroPairOf, the one the streams and units use as well (C598)
+  const psychroPair = useMemo(() => psychroPairOf(selected, catalogue), [selected, catalogue]);
   //  THE SOLVENT SCREEN, one click from one component that carries a Hansen triple (the same way in
   //  as the chart above: a new tab on the tool with the component in the address).
   const screenSolute = useMemo(() => screenSoluteFor(selected, catalogue), [selected, catalogue]);

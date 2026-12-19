@@ -51,6 +51,7 @@ import { useMemo, useState } from "react";
 import { useReducedMotion } from "@mantine/hooks";
 import {
   ActionIcon,
+  Anchor,
   Box,
   Group,
   ScrollArea,
@@ -62,6 +63,9 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
+import { CATALOGUE } from "../case/catalogue.js";
+import { openAppTab } from "./openInTab.js";
+import { streamPsychroLink } from "./methods/psychroSeed.js";
 
 import {
   dutyLabel,
@@ -514,6 +518,7 @@ export function Detail({
   }
 
   const phase = classify(stream);
+  const psychroLink = streamPsychroLink(stream, molarMass, CATALOGUE);
   const dosage = batchPlan && batchPlan.dosage.length > 0 && batchPlan.summary.product !== ""
     && (leafName(name) === batchPlan.summary.product || name === batchPlan.summary.product)
     ? batchPlan.dosage : [];
@@ -553,6 +558,13 @@ export function Detail({
           </Text>
         </Group>
         <Text size="xs" c="dimmed" ff="monospace">{name}</Text>
+        {/* C598: a stream of humid gas opens the engine's psychrometric chart with its state marked (a new tab). */}
+        {psychroLink && (
+          <Anchor component="button" type="button" size="xs" data-testid="open-psychro-stream"
+            onClick={() => openAppTab(psychroLink.search)} style={{ alignSelf: "flex-start" }}>
+            {psychroLink.label} {"\u2197"}
+          </Anchor>
+        )}
       </Stack>
 
       {/* State table.  Three columns so a wide screen reads as a single

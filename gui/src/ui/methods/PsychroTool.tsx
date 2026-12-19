@@ -29,7 +29,7 @@
   property.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Alert, Badge, Box, Button, Flex, Group, Loader, NumberInput, Select, Stack, Table, Text, Title,
 } from "@mantine/core";
@@ -38,6 +38,7 @@ import { HandOffFooter, useEngineCsv } from "./engineBench.js";
 import { metaByName, rawRecordFor, type ComponentMeta } from "../../case/catalogue.js";
 import type { ExploreSpec } from "../../case/exploreSynth.js";
 import { psychroSpec } from "../../case/methodFeeds.js";
+import { psychroSeedOf } from "./psychroSeed.js";
 import {
   paToDisplay, parsePressure, parseTemperature,
   pressureLabel,
@@ -127,21 +128,31 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   //  AIR IS THE DEFAULT CARRIER (walk-through 2026-12-01: a student wants the
   //  chart of air, and nitrogen reads 3.4 % high); nitrogen only when picked.
   //  Seeded from the Explorer's set (`?carrier=&condensable=`) when it brought one.
-  const seed = useMemo(() => { try { return new URLSearchParams(window.location.search); } catch { return new URLSearchParams(); } }, []);
-  const [carrier, setCarrier] = useState(seed.get("carrier") ?? "air");
-  const [condensable, setCondensable] = useState(seed.get("condensable") ?? "water");
+  //  A stream or a unit (C598) brings the pair, the pressure and one or two states
+  //  (`&P=&T=&Y=` and `&T2=&Y2=`); psychroSeed.ts is the one reader of the address.
+  const seed = useMemo(() => {
+    try { return psychroSeedOf(window.location.search); } catch { return psychroSeedOf(""); }
+  }, []);
+  const [carrier, setCarrier] = useState(seed.carrier ?? "air");
+  const [condensable, setCondensable] = useState(seed.condensable ?? "water");
   //  THE CHART WORKS IN DEGREES CELSIUS whatever the units menu says: the
   //  engine's chart is in degC, and a dew point is read in degC.
   const [tFrom, setTFrom] = useState(273.15);    // K (shown as 0 degC)
-  const [tTo, setTTo] = useState(373.15);        // K (shown as 100 degC)
-  const [stTC, setStTC] = useState(30);          // state point: dry bulb, degC
+  //  the range reaches 20 K past the hottest seeded state, so the marked state is on the chart
+  const hottestC = Math.max(seed.state?.TC ?? 0, seed.second?.TC ?? 0);
+  const [tTo, setTTo] = useState(Math.max(373.15, Math.ceil((hottestC + 20) / 10) * 10 + 273.15));  // K
+  const [stTC, setStTC] = useState(seed.state?.TC ?? 30);   // state point: dry bulb, degC
   const [stRH, setStRH] = useState(50);          // state point: RH, %
-  const [P, setP] = useState(101325);         // Pa
+  //  A seeded state is fixed by its humidity ratio (the stream's own); editing the RH hands it back to RH.
+  const [seedY, setSeedY] = useState<number | null>(seed.state?.Y ?? null);
+  const [P, setP] = useState(seed.P ?? 101325);         // Pa
   const [rhFrom, setRhFrom] = useState(10);
   const [rhTo, setRhTo] = useState(90);
   const [rhStep, setRhStep] = useState(20);
   const [wbStep, setWbStep] = useState(10);   // °C between saturation anchor lines
-  const [yMax, setYMax] = useState(0);        // kg/kg cap; 0 = auto
+  //  kg/kg cap; 0 = auto.  A seeded state sets the cap 30 % above its humidity, so it is on the chart.
+  const [yMax, setYMax] = useState(seed.state
+    ? Math.ceil(Math.max(seed.state.Y, seed.second?.Y ?? 0) * 1.3 * 100) / 100 : 0);
 
   const carrierNames = useMemo(
     () => catalogue.filter((m) => m.isPermanentGas).map((m) => m.name).sort(),
@@ -159,13 +170,32 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
         pair: [carrier, condensable], catalogue, P,
         TminK: tFrom, TmaxK: tTo, gridN: 60,
         rhFrom, rhTo, rhStep, wbStepC: wbStep,
-        state: { TC: stTC, RHpct: stRH },
+        state: seedY !== null ? { TC: stTC, Y: seedY } : { TC: stTC, RHpct: stRH },
         componentFiles: files,
       })
     : null,
-  [pairOk, carrier, condensable, catalogue, P, tFrom, tTo, rhFrom, rhTo, rhStep, wbStep, stTC, stRH, files]);
+  [pairOk, carrier, condensable, catalogue, P, tFrom, tTo, rhFrom, rhTo, rhStep, wbStep, stTC, stRH, seedY, files]);
 
   const { csv, err, busy, advisories, diags } = useEngineCsv(spec);
+  //  A seeded state is fixed by Y; its RH field shows the ENGINE's relative humidity for it (never computed here).
+  const engineRH = diags?.["state_RH_pct"];
+  useEffect(() => {
+    if (seedY !== null && engineRH !== undefined && Number.isFinite(engineRH)) setStRH(Number(engineRH.toFixed(1)));
+  }, [seedY, engineRH]);
+
+  //  THE END OF AN AIR PATH (a unit's link): the outlet state through the same operation, so its
+  //  dew point and relative humidity are the engine's too; the path itself is drawn between the two.
+  const second = seed.second ?? null;
+  const spec2 = useMemo<ExploreSpec | null>(() => pairOk && second
+    ? psychroSpec({
+        pair: [carrier, condensable], catalogue, P,
+        TminK: tFrom, TmaxK: tTo, gridN: 20, rhFrom: 50, rhTo: 50, rhStep: 50, wbStepC: 50,
+        state: { TC: second.TC, Y: second.Y }, componentFiles: files,
+      })
+    : null, [pairOk, second, carrier, condensable, catalogue, P, tFrom, tTo, files]);
+  const out2 = useEngineCsv(spec2);
+  const path = seed.state && second && seedY === seed.state.Y && stTC === seed.state.TC
+    ? [seed.state, second] : null;
 
   //  THE TWO STATES OF EXAMPLE 1: the same operation, air and water at
   //  EXAMPLE_P, one run per state.  Each run's temperature range STARTS at the
@@ -186,7 +216,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   const run: EngineRun = {
     mode: "live", case: CHART_CASE, busy,
     responds: ["the system, the pressure and the temperature range", "the state point"],
-    runKey: `${csv?.length ?? 0}:${stTC}:${stRH}:${P}:${carrier}:${condensable}`,
+    runKey: `${csv?.length ?? 0}:${stTC}:${stRH}:${seedY}:${P}:${carrier}:${condensable}`,
   };
   const exRun: EngineRun = { mode: "live", case: CHART_CASE, busy: stA.busy || stB.busy, runKey: `${yA}:${yB}` };
 
@@ -215,7 +245,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   //  THE STATE READ-OUT: every number is the engine's (psychrometricChart
   //  `state` diagnostics).  The page only prints them, each with its unit.
   const d = diags ?? {};
-  const isWorked = stTC === EXAMPLE_STATES[0].TC && stRH === EXAMPLE_STATES[0].RHpct && P === EXAMPLE_P;
+  const isWorked = seedY === null && stTC === EXAMPLE_STATES[0].TC && stRH === EXAMPLE_STATES[0].RHpct && P === EXAMPLE_P;
   const readRows: readonly [string, string, string][] = [
     ["humidity ratio, Y", fx(d["state_Y"], 5), "kg/kg dry gas"],
     ["relative humidity, φ", fx(d["state_RH_pct"], 1), "%"],
@@ -239,7 +269,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
             <Text size="xs" c="dimmed">The opening sentence of the page is the worked example at
               {" "}{EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} %.</Text>
             <Button size="compact-xs" variant="default" data-action="reset-worked-example"
-              onClick={() => { setStTC(EXAMPLE_STATES[0].TC); setStRH(EXAMPLE_STATES[0].RHpct); setP(EXAMPLE_P); }}>
+              onClick={() => { setStTC(EXAMPLE_STATES[0].TC); setStRH(EXAMPLE_STATES[0].RHpct); setSeedY(null); setP(EXAMPLE_P); }}>
               Reset to the worked example
             </Button>
           </>
@@ -259,6 +289,23 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
         </Table.Tbody>
       </Table>
       <OriginMark of="engine" run={run} />
+      {seed.state && (
+        <Text size="xs" c="dimmed" mt={4} data-testid="psychro-seeded">
+          State of {seed.state.label ?? "the stream"} as the run printed it: {fx(seed.state.TC, 1)} °C, humidity ratio {fx(seed.state.Y, 5)} kg/kg dry gas
+          at {pa(P)} Pa.
+        </Text>
+      )}
+      {second && (
+        <Box mt={4} data-testid="psychro-outlet-readout">
+          <Text size="xs" fw={600}>
+            End of the path, {second.label ?? "outlet"}: {fx(second.TC, 1)} °C, {fx(second.Y, 5)} kg/kg
+          </Text>
+          <Text size="xs" c="dimmed">
+            relative humidity {fx(out2.diags?.["state_RH_pct"], 1)} %, dew point {fx(out2.diags?.["state_dewPoint_C"], 1)} °C,
+            enthalpy {fx(out2.diags?.["state_enthalpy_kJperKgDry"], 1)} kJ/kg dry gas (the engine's, same operation).
+          </Text>
+        </Box>
+      )}
       <Text size="xs" c="dimmed" mt={4} data-testid="psychro-gloss">
         The state diagnostics of the psychrometricChart operation.  Enthalpy datum: carrier gas and liquid
         condensable at 0 °C.  Each quantity is defined in the section of its name.
@@ -271,7 +318,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   const plotPane = (
     <Box style={{ minWidth: 0, height: 520, position: "relative" }}>
       {csv ? (
-        <PsychroPlot csv={csv} yMax={yMax} unit="degC" />
+        <PsychroPlot csv={csv} yMax={yMax} unit="degC" {...(path ? { path } : {})} />
       ) : (
         <Box style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {busy
@@ -294,7 +341,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
               onChange={(v) => setStTC(num(v, stTC))} />
             <NumberInput size="xs" value={stRH} min={1} max={100} style={{ flex: 1, minWidth: 0 }}
               aria-label="state point relative humidity (%)"
-              onChange={(v) => setStRH(num(v, stRH))} />
+              onChange={(v) => { setSeedY(null); setStRH(num(v, stRH)); }} />
           </Group>
         </KnobField>
         {stateReadout}
