@@ -237,7 +237,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "electrolyte-engineering", label: "Engineering family", why: "Bromley and Meissner: one parameter per salt, and where the families part." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
-                { tool: "electrolyte-side-by-side", label: "Two models side by side", why: "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which." },
+                { tool: "electrolyte-side-by-side", label: "Two models side by side", why: "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which." },
               ],
             },
             { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },

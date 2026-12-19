@@ -245,7 +245,7 @@ export const PANEL_LIMITS: readonly LessonLimit[] = [
     title: "Write grid",
     body: "The engine evaluates the panel at the 41 written instants (every 50 s), not at every "
       + "integration step: a crossing between two writes is seen at the next one and an excursion "
-      + "shorter than 50 s is missed.  The unit's own step-resolved crossing in the base run is "
+      + "shorter than 50 s can be missed, depending on its timing (one between two writes is invisible, one that straddles a write is seen even if it lasts 10 s).  The unit's own step-resolved crossing in the base run is "
       + "1593 s; the panel sees it at 1600 s.",
   },
   {

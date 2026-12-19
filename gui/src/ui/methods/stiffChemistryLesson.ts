@@ -336,7 +336,7 @@ export const SC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Stiffness and the stability function",
-    body: "For the test equation \\(\\mathrm{d}y/\\mathrm{d}t = \\lambda y\\) a one-step method multiplies \\(y\\) by a stability function \\(R(z)\\) per step, \\(z = h\\lambda\\). For a system the \\(\\lambda\\) are the eigenvalues of \\(J\\), and a decaying mode is reproduced as decaying only while \\(|R(-z)| \\le 1\\). For classical Runge-Kutta of order four that holds up to \\(z = 2.785\\), so the largest \\(|\\lambda|\\) fixes the step even after its mode has died. Implicit Euler has \\(R = 1/(1+z)\\) on a decaying mode, below one for every \\(z\\), and \\(R \\to 0\\) as \\(z \\to \\infty\\) (L-stability): its step is set by accuracy. Source: Hairer and Wanner, Solving Ordinary Differential Equations II, Sections IV.1 and IV.2.",
+    body: "For the test equation \\(\\mathrm{d}y/\\mathrm{d}t = \\lambda y\\) a one-step method multiplies \\(y\\) by a stability function \\(R(z)\\) per step, \\(z = h\\lambda\\). For a system the \\(\\lambda\\) are the eigenvalues of \\(J\\), and a decaying mode is reproduced as decaying only while \\(|R(-z)| \\le 1\\), with \\(z = h|\\lambda|\\) for a real negative \\(\\lambda\\) (a complex mode needs \\(|R(h\\lambda)| \\le 1\\) itself). For classical Runge-Kutta of order four that holds up to \\(z = 2.785\\), so the largest \\(|\\lambda|\\) fixes the step even after its mode has died. Implicit Euler has \\(R = 1/(1+z)\\) on a decaying mode, below one for every \\(z\\), and \\(R \\to 0\\) as \\(z \\to \\infty\\) (L-stability): its step is set by accuracy. Source: Hairer and Wanner, Solving Ordinary Differential Equations II, Sections IV.1 and IV.2.",
     formula: String.raw`|R_{\mathrm{RK4}}(-z)| \le 1 \;\Rightarrow\; h \le \frac{2.785}{|\lambda|_{\max}}, \qquad R_{\mathrm{IE}}(-z) = \frac{1}{1 + z}`,
     where: [
       { sym: "R_{\\mathrm{RK4}}", means: "factor by which one classical RK4 step multiplies a mode of the test equation" },
@@ -353,7 +353,7 @@ export const SC_STEPS: readonly LessonStep[] = [
       { step: "On a decaying mode, \\(z\\) is replaced by \\(-z\\). The boundary of stability on the negative real axis is \\(R_{\\mathrm{RK4}}(-z) = 1\\); the constant terms cancel and the factor \\(z/24\\) leaves a cubic.", eq: String.raw`-z + \frac{z^{2}}{2} - \frac{z^{3}}{6} + \frac{z^{4}}{24} = 0 \;\Rightarrow\; z^{3} - 4z^{2} + 12z - 24 = 0 \;\Rightarrow\; z = 2.785` },
       { step: "Implicit Euler solves \\(y_{n+1} = y_n + h\\lambda y_{n+1}\\), so on a decaying mode \\(\\lambda = -|\\lambda|\\):", eq: String.raw`y_{n+1} = \frac{y_n}{1 + z}` },
     ],
-    note: "In the engine: RK4.cpp, Rosenbrock23.cpp, Seulex.cpp. The verbosity-3 log prints the largest |lambda| as the Gershgorin row-sum bound of J and the explicit-stable step as 2.8 divided by it (2.785 rounded).",
+    note: "In the engine: RK4.cpp, Rosenbrock23.cpp, Seulex.cpp. The verbosity-3 log prints the largest |lambda| as the Gershgorin row-sum bound of J and the explicit-stable step as 2.8 divided by it (2.785 rounded UP, slightly above the limit: R(-2.8) = 1.022; use 2.785 with a margin).",
   },
   {
     n: 2,
@@ -474,7 +474,7 @@ export const SC_LIMITS: readonly LessonLimit[] = [
   { id: "live-log", title: "Counters read from the log",
     body: "The live counters are the sums of the lines the integrators print at verbosity 3, one verdict per write interval. The Rosenbrock methods print steps and rejections only; seulex adds Jacobians, factorisations and right-hand sides." },
   { id: "lambda-bound", title: "Gershgorin bound on the eigenvalues",
-    body: "The printed |lambda|max is the largest absolute row sum of J, which bounds the spectral radius from above; the explicit-stable step derived from it uses 2.8 for 2.785 and is a lower bound of the true limit." },
+    body: "The printed |lambda|max is the largest absolute row sum of J, which bounds the spectral radius from above; the explicit-stable step derived from it uses 2.8 for 2.785, which rounds the constant up: for a real negative mode it is therefore an approximate figure just above the true limit, not a lower bound (use 2.785 with a margin)." },
   { id: "one-mechanism", title: "One large mechanism",
     body: "The counts are for one 52-row mechanism at one temperature history (nox03). Another mechanism, with a sparser matrix, can move the dense and sparse comparison and the best integrator." },
   { id: "load", title: "Timings on a shared machine",
@@ -560,7 +560,7 @@ export const SC_LABELS: readonly string[] = [
 export const SC_QUIZ: readonly QuizQuestion[] = [
   {
     id: "rk4-limit", steps: [1],
-    q: "A radical mode of the Jacobian has |λ| = 4e8 1/s. What is the largest step at which classical RK4 is stable on it?",
+    q: "A radical mode of the Jacobian has a real negative eigenvalue of modulus |λ| = 4e8 1/s. What is the largest step at which classical RK4 is stable on it?",
     options: ["1.4e-9 s", "1.0e-8 s", "7.0e-9 s", "2.5e-9 s"],
     correct: 2,
     feedback: "h ≤ 2.785/|λ| = 2.785/4e8 = 6.96e-9 s. Crossing a window of 3 ms at that step takes 3e-3/6.96e-9 = 4.3e5 steps, set by this mode alone; the factor of one implicit Euler step, 1/(1 + z), stays below one at any step (section 1).",
@@ -608,10 +608,10 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "dense-output", steps: [7],
-    q: "A mode with |λ| = 2e4 1/s is crossed by a step of 5e-5 s. By how much, relative to the solution, can the cubic Hermite interpolant differ inside the step?",
+    q: "A mode with |λ| = 2e4 1/s is crossed by a step of 5e-5 s. What leading-order estimate of the relative mid-step error of the cubic Hermite interpolant does this step give?",
     options: ["2.6e-3", "1.6e-4", "1.0e-2", "6.5e-4"],
     correct: 0,
-    feedback: "z = λh = 1, so the defect is z⁴/384 = 1/384 = 2.6e-3. With 1e4 1/s the same step gives z = 0.5 and 1.6e-4. The factor z⁴ is why the cubic is harmless on slow modes and large on a stiff step (section 7).",
+    feedback: "z = λh = 1, so the leading-order estimate of the defect is z⁴/384 = 1/384 = 2.6e-3 (for y = exp(-t) over one unit step the exact mid-step interpolation error is 2.648e-3, against 2.604e-3 from the estimate). With 1e4 1/s the same step gives z = 0.5 and 1.6e-4. The factor z⁴ is why the cubic is harmless on slow modes and large on a stiff step (section 7).",
     origins: ["page"],
   },
 ];

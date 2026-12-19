@@ -374,9 +374,9 @@ export const DIMENSIONLESS_QUIZ: readonly QuizQuestion[] = [
     q: "A liquid has a Prandtl number much larger than one.  Which statement follows from the "
       + "definition alone?",
     options: [
-      "Momentum diffuses faster than heat: the thermal boundary layer is thinner than the "
-        + "velocity boundary layer",
-      "Heat diffuses faster than momentum: the thermal boundary layer is the thicker one",
+      "Momentum diffuses faster than heat (the kinematic viscosity far exceeds the thermal "
+        + "diffusivity); where heating and the velocity layer start together, the thermal layer is the thinner",
+      "Heat diffuses faster than momentum (the thermal diffusivity far exceeds the kinematic viscosity)",
       "The flow is turbulent",
     ],
     correct: 0,
@@ -392,7 +392,7 @@ export const DIMENSIONLESS_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The same velocity",
       "The same ratio of inertia to viscous diffusion, and so the same regime of a geometrically "
-        + "similar flow",
+        + "similar flow with comparable relative roughness and entry conditions",
       "The same pressure drop per unit length",
     ],
     correct: 1,

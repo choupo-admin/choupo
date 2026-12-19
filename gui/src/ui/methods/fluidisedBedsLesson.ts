@@ -374,7 +374,7 @@ export const FLUID_QUIZ: readonly QuizQuestion[] = [
     id: "onset", steps: [1],
     q: "At what point does a gas flow through a bed of particles begin to fluidise it?",
     options: [
-      "When the pressure drop across the bed equals its weight per unit cross-section",
+      "When the pressure drop across the bed equals its apparent weight (weight less buoyancy) per unit cross-section, the distributor's loss excluded",
       "When the gas velocity equals the terminal velocity of the particles",
       "When the bubbles first appear",
       "When the particles become spherical",

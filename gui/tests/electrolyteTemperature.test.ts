@@ -193,7 +193,7 @@ describe("electrolyte-temperature: the worked problems", () => {
     expect(s.statement).toContain(r.solubility.toFixed(5));
     expect(s.statement).toContain(r25.solubility.toFixed(5));
     expect(s.lines[0]).toContain((r.solubility / r25.solubility).toFixed(3));
-    expect(s.lines[1]).toContain("ΔH° < 0");
+    expect(s.lines[2]).toContain("does not give the sign of ΔH°");
   });
   it("both problems are drawn with their solutions apart", () => {
     const html = page();

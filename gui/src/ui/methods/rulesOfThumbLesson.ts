@@ -219,12 +219,12 @@ export const RT_QUIZ: readonly QuizQuestion[] = [
   {
     id: "break-even", steps: [2],
     q: "A design problem carries 144 designs, and a heuristic screen passes 9 of them to simulation.  What is "
-      + "the largest ratio s/c of the cost of screening one design to the cost of simulating one for which "
-      + "the screen repays its cost?",
+      + "the indifference threshold, the supremum of the ratios s/c of the cost of screening one design to the cost of simulating one for which "
+      + "the screen strictly saves cost?",
     options: ["0.0625", "0.9375", "0.1111", "0.8889"],
     correct: 1,
-    feedback: "The condition is s/c < 1 - n/N = 1 - 9/144 = 0.9375: a screen repays its cost up to a cost "
-      + "ratio of 0.9375, and in practice the ratio is far smaller, so the cost seldom decides the matter "
+    feedback: "The condition is s/c < 1 - n/N = 1 - 9/144 = 0.9375: a screen saves cost for every "
+      + "ratio below 0.9375 (equal costs give no saving), and in practice the ratio is far smaller, so the cost seldom decides the matter "
       + "(Cost of screening by heuristic).",
   },
   {

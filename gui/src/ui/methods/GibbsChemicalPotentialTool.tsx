@@ -241,11 +241,12 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
       lines: [
         `Sum rule: G = n1 μ1 + n2 μ2 = ${Q.mix.n1} × (${Q.mix.mu1}) + ${Q.mix.n2} × (${Q.mix.mu2}) = ${f1(s.g1)} + (${f1(s.g2)}) = ${f1(s.G)} J.`,
         `Adding ${Q.mix.dn} mol of component 2 changes G by μ2 dn = (${Q.mix.mu2}) × ${Q.mix.dn} = ${f3(s.dG)} J.`,
-        "The change is negative, so the addition lowers G at fixed T and P and the mixture, left to itself, would take up the component.",
+        `The sign alone does not give the direction of a transfer: it is the change of the mixture only, to first order. If the ${Q.mix.dn} mol comes from a source at the same T and P with chemical potential μ_s, the joint change is (μ2 − μ_s) dn = (${Q.mix.mu2} − μ_s) × ${Q.mix.dn}: negative, so spontaneous, only if μ_s is higher (less negative) than ${Q.mix.mu2} J/mol.  A source at −1000 J/mol gives +2 J (the transfer does not happen) and one at −600 J/mol gives −2 J (it does).`,
       ],
       error: "Taking G as the amount times the chemical potential of one component, or the change as μ2 times the "
         + "total amount, mixes the two roles: the sum runs over every component, and the change of G on an addition "
-        + "is the potential of the component added.",
+        + "is the potential of the component added.  Concluding that the mixture takes up the component from the sign of its own change forgets the "
+        + "source: add the same constant to every potential and the prediction of the direction must not change.",
     },
     2: {
       lines: [

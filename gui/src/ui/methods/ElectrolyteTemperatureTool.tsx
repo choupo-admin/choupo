@@ -112,7 +112,7 @@ export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gyps
         `Difference: 100 × (${f4(B)} / ${f4(P)} − 1) = ${diffPct(B, P).toFixed(1)} %.`,
         `Distance: ${kelvin(p.tc).toFixed(2)} K − ${span[1]} K = ${beyond.toFixed(2)} K beyond the upper end of the span.`,
         `The tree holds no measured activity coefficient of ${s.label} at this temperature, so neither family is judged: `
-          + `the difference is an error bar on the answer, and a lower bound on it.`,
+          + `at least one of the two differs from the truth by half the difference or more, but the range gives neither the error of the midpoint nor a coverage.`,
       ],
       error: "Taking the family with the span announcement as the less accurate one: the announcement says that the data end, not which side is right.",
     };
@@ -123,12 +123,13 @@ export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gyps
   return {
     statement: `Gypsum and anhydrite are both allowed to precipitate from a solution of ${GYPSUM_TOTAL} mol/kg of calcium and `
       + `of sulfate at ${p.tc} °C. The engine leaves ${r.stable} in the vessel, with ${r.solubility.toFixed(5)} mol/kg dissolved, and `
-      + `${r25.solubility.toFixed(5)} mol/kg at 25 °C. Find the ratio, and say what the sign of the change says about the heat of dissolution of the stable solid.`,
+      + `${r25.solubility.toFixed(5)} mol/kg at 25 °C. Find the ratio, say which solid is stable at each temperature, and say whether the ratio alone gives the sign of the heat of dissolution.`,
     lines: [
       `Ratio: ${r.solubility.toFixed(5)} / ${r25.solubility.toFixed(5)} = ${ratio.toFixed(3)}.`,
-      ratio < 1
-        ? `The solubility falls with T, so K_sp falls with T: d ln K_sp / dT = ΔH° / (R T²) < 0, hence ΔH° < 0, dissolution gives off heat.`
-        : `The solubility rises with T, so K_sp rises: ΔH° > 0, dissolution absorbs heat.`,
+      r25.stable === r.stable
+        ? `The same solid (${r.stable}) is stable at both temperatures, but the dissolved amount is the analytical molality, which includes the speciation, so it is not K_sp itself.`
+        : `The stable solid changes from ${r25.stable} at 25 °C to ${r.stable} at ${p.tc} °C: gypsum and anhydrite are different reactions (the gypsum one carries a_w² in its activity product), so the two solubilities belong to different equilibrium constants.`,
+      `d ln K / dT = ΔH° / (R T²) holds for the constant of ONE defined reaction at constant pressure. The ratio of two analytical solubilities, across a change of solid and of speciation, does not give the sign of ΔH°: it is compatible with an exothermic dissolution of anhydrite, not a proof of it. To infer a mean sign, read the anhydrite's own K at two temperatures and take the slope of ln K against 1/T.`,
       `The solubility is the total minus the precipitated amount, the page's arithmetic on the engine's n_gypsum and n_anhydrite.`,
     ],
     error: "Reading the fall of solubility as a property of the activity model: the Ca-SO4 coefficients stay at 25 °C in every run, and the change is the constants of the solids.",

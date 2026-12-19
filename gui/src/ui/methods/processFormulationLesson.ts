@@ -321,7 +321,8 @@ export const FORMULATION_PROBLEMS: readonly FormulationProblem[] = [
     n: 3, title: "A closure that fails on one component",
     statement: `A report of a two-feed tank gives feed 1 of ${P.report.f1} kmol/h at ${P.report.x1 * 100} mol % of A, feed 2 of `
       + `${P.report.f2} kmol/h at ${P.report.x2 * 100} mol % of A, and an outlet of ${P.report.out} kmol/h at `
-      + `${P.report.xOut * 100} mol % of A.  Calculate the closure of the total and of each component, and say which `
-      + "figure of the report is wrong.",
+      + `${P.report.xOut * 100} mol % of A.  Calculate the closure of the total and of each component.  Assume that the three `
+      + "flow rates are exact and that one composition is wrong.  Find every single correction consistent with the "
+      + "balances, then say what additional information would identify the faulty analysis.",
   },
 ];
