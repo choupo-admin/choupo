@@ -839,7 +839,7 @@ PROVENANCE_OUTSIDE_BLOCK_DEBT = {
 LAWS_WITHOUT_CHECK = {
     "idealGasHeatCapacity":      552,   # 586 -> 552 on 2026-11-21: the 34 radicals left components/ (C458)
     "vaporPressure":             543,
-    "liquidHeatCapacity":        514,
+    "liquidHeatCapacity":        513,
     "liquidViscosity":           407,
     "liquidThermalConductivity": 380,
     "surfaceTension":            88,
