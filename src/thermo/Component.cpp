@@ -89,9 +89,9 @@ void Component::setLiquidCp(const DictPtr& d)
     //  THE OTHER WAY a liquid Cp reaches a component (an electrolyte builder
     //  hands a salt's record block to its identity component): read through
     //  the record-law parser, a case pin honoured (C398 slice (b), review row
-    //  SB-02).  The body is readLiquidCpBlock_ at the end of this file, so no
+    //  SB-02).  The body is readCpBlock_ at the end of this file, so no
     //  line an EduTool lesson cites below moved.
-    readLiquidCpBlock_(d);
+    readCpBlock_("liquidHeatCapacity", d);
 }
 
 std::vector<std::string> Component::cosmoSetNames() const
@@ -919,6 +919,8 @@ void Component::readFromDict(const DictPtr& d)
             rungs_[r] = { rd->lookupScalar("dHf_298"), rd->lookupScalar("s_298") };
         }
     }
+
+    readDissolutionAnchor_(d);   // named-phases S4b; body at the end of this file
 
 
     // ---- Per-value provenance (the keystone; parse-if-present, never throws) -
@@ -2230,31 +2232,81 @@ std::function<void(const Model&)> Component::firstUse_(const std::string& proper
 }
 
 
-void Component::readLiquidCpBlock_(const DictPtr& d)
+void Component::readCpBlock_(const std::string& key, const DictPtr& d)
 {
-    //  THE OTHER WAY a liquid Cp reaches a component (an electrolyte builder
+    //  THE OTHER WAY a liquid or crystal Cp reaches a component (an electrolyte builder
     //  hands a salt's record block to its identity component).  It reads the
     //  block through the same record-law parser as readFromDict (C398 slice
     //  (b), review row SB-02): one law or several named laws with one
-    //  preferred, and a case pin of the salt's liquid heat capacity applies
+    //  preferred, and a case pin of the salt's heat capacity applies
     //  here too (the builder's RecordLawPinScope is open).  buildCp_ stamps
     //  the owner, so a warning names its component on both paths.
-    auto blk = recordLaws::parse(d, "liquidHeatCapacity", name_,
+    auto blk = recordLaws::parse(d, key, name_,
                                  [](const std::string& w) { return HeatCapacityModel::hasModel(w); });
-    refreshTables_("liquidHeatCapacity", blk);
+    refreshTables_(key, blk);
     if (blk.preferred < 0)
-        throw std::runtime_error("Component '" + name_ + "': liquidHeatCapacity holds "
+        throw std::runtime_error("Component '" + name_ + "': " + key + " holds "
             + std::to_string(blk.laws.size()) + " laws (" + blk.names() + ") and marks"
             " none `preferred` -- write `preferred <name>;` in the block.");
     const auto& L = blk.laws[std::size_t(blk.preferred)];
-    lawChoice_["liquidHeatCapacity"] = { L.name, L.type,
+    lawChoice_[key] = { L.name, L.type,
         blk.laws.size() == 1 ? "the record's one law" : "the record's preferred law" };
-    laws_["liquidHeatCapacity"] = blk;
-    buildCp_("liquidHeatCapacity", std::size_t(blk.preferred));
+    laws_[key] = blk;
+    buildCp_(key, std::size_t(blk.preferred));
     if (const auto* pins = RecordLawPinScope::active())
         for (const auto& p : *pins)
-            if (p.component == name_ && p.property == "liquidHeatCapacity")
+            if (p.component == name_ && p.property == key)
                 applyPin(p);
+}
+
+void Component::readCrystalThermo(const DictPtr& d)
+{
+    if (d->found("solidHeatCapacity"))
+        readCpBlock_("solidHeatCapacity", d->subDict("solidHeatCapacity"));
+    readDissolutionAnchor_(d);
+}
+
+void Component::readDissolutionAnchor_(const DictPtr& d)
+{
+    //  A solid with a measured heat of dissolution, in a record that carries
+    //  no formation datum.  The ions come from the phase's
+    //  dissolutionReaction, else from dissociatesTo / aqueousMapping.
+    if (d->found("solidPhases") && !d->found("standardThermochemistry"))
+    {
+        auto spd = d->subDict("solidPhases");
+        for (const auto& ph : spd->keys())
+        {
+            auto pd = spd->subDict(ph);
+            if (!pd->found("calorimetric")) continue;
+            auto cal = pd->subDict("calorimetric");
+            if (!cal->found("dissolutionEnthalpy")) continue;
+            if (dissolution_)
+                throw std::runtime_error("Component '" + name_ + "': solid phases '"
+                    + dissolution_->phase() + "' and '" + ph + "' both carry a"
+                    " `dissolutionEnthalpy`; which crystal a stream holds is not"
+                    " declared, and the order of the file does not decide it.");
+            std::vector<std::pair<std::string, scalar>> bridge;
+            bool hydrate = false;
+            if (pd->found("dissolutionReaction"))
+            {
+                auto dr = pd->subDict("dissolutionReaction");
+                hydrate = dr->lookupScalarOrDefault("nuWater", 0.0) != 0.0;
+                for (const auto& m : dr->lookupDictList("masters"))
+                    bridge.emplace_back(m->lookupWord("ion"), m->lookupScalar("nu"));
+            }
+            else
+                for (const auto& st : aqueousMapping_)
+                    bridge.emplace_back(st.species.key, st.nu);
+            //  Water of crystallisation is not in the ion sum: no anchor.
+            if (bridge.empty() || hydrate) continue;
+            std::optional<scalar> logK25;
+            if (pd->found("equilibrium") && pd->subDict("equilibrium")->found("logK25"))
+                logK25 = pd->subDict("equilibrium")->lookupScalar("logK25");
+            dissolution_ = std::make_shared<const DissolutionAnchor>(name_, ph,
+                std::move(bridge),
+                cal->subDict("dissolutionEnthalpy")->lookupScalar("value"), logK25);
+        }
+    }
 }
 
 //  ---- a case's table, added to a constituent's block (C398 slice (c)) ------

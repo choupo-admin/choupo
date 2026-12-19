@@ -25,7 +25,11 @@ dissociation   2;                   // van't Hoff factor (1:1 strong electrolyte
 dissociatesTo  { Na 1; OH 1; }   // ion stoichiometry (formula-like identity; the package activates it)
 
 
-// ---- solid anhydrous NaOH(s) -- the solid-tabulated formation datum ----
+// ---- solid anhydrous NaOH(s) -- the tabulated formation pair, a CHECK ----
+// No reader takes these two keys: the engine's solid datum is either a
+// standardThermochemistry{} block or, as here, the dissolution anchor
+// (Sum nu.hfAq - dissolutionEnthalpy, solidPhases below; the two routes may
+// not coexist).  Hf_298 is the value that anchor must reproduce at 298.15 K.
 Hf_298     -425600;             // J/mol   NaOH(s), Wagman et al. (1982)
 S_298       64.46;              // J/(mol K), third-law, Wagman et al. (1982)
 rho_p       2130;               // kg/m3 crystal density -- VERIFY (public compound summary 2.13 g/cm3)
@@ -60,4 +64,17 @@ solidPhases
         }
         crystal { rho_p 2130.0; k_v 0.5235987756; habit sphere; }
     }
+}
+
+// CRYSTAL heat capacity, alpha-NaOH (stable to the 572 K transition).
+solidHeatCapacity
+{
+    model         polynomial;          // Cp = a0 + a1 T + a2 T^2  [J/(mol*K)]
+    coefficients  ( 71.76  -110.88e-3  235.77e-6 );
+    Trange        ( 298  572 );        // K
+}
+
+provenance
+{
+    solidHeatCapacity { origin literature; method "Binnewies & Milke, Thermochemical Data of Elements and Compounds, 2nd ed., Wiley-VCH (2002) p. 564, NaOH(s) alpha; the book prints no Cp(298.15 K), and its own H and S at 298 and 572 K differ by 19.0 kJ/mol and 44.5 J/(mol K), which this equation integrates to (19.07 and 44.48)"; }
 }

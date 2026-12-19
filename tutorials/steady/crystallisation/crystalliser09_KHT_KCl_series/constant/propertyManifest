@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/KCl.dat"  "5ec8b2dd794e7adf3c812bcb57e8563158f66907bf06769746bea61a9eb8b8de";
+        "components/KCl.dat"  "ff7df2bc558e89a883f3c64070d91b84cf560e74a8aa8d2d3ba68a1117cc6644";
         "components/ethanol.dat"  "93a2192d059b854c64f06948adbb5e0d13ef7e11c86e5d111d3d18e28f0fcc1c";
         "components/potassiumBitartrate.dat"  "f9187fd79668cb21ddfea2bda139120fb3fd36c1c9698034f92300e8903b2e50";
         "components/water.dat"  "55a662e42a7e043bcc930f784b95f7e273426bf0cc9784ac9f55e0faee60eafe";

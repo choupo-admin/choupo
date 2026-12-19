@@ -50,6 +50,7 @@ Description
 #include <set>
 #include <memory>
 #include "thermo/phase/FusionLaw.H"
+#include "thermo/phase/DissolutionAnchor.H"
 #include <string>
 #include <utility>
 #include <vector>
@@ -420,6 +421,12 @@ public:
     // by the liquid sensible-enthalpy path in mixed-solvent / recycle cases).
     void   setLiquidCp(const DictPtr& d);
 
+    // The crystal's thermochemistry from a substance record: its
+    // `solidHeatCapacity {}` and its anchor to the dissolved ions.
+    // readFromDict reads the same two; the builder calls this for the salt it
+    // mints with identity(), which otherwise has no crystal to price.
+    void   readCrystalThermo(const DictPtr& d);
+
     // Read the identity fields (aliases / formula / CAS) from a substance
     // record.  Same two callers and the same reason as readAqueousMapping
     // below: a component minted by identity() above carries name/MW/role only,
@@ -710,6 +717,13 @@ public:
     const FusionLaw& fusionLaw() const { return *fusion_; }
     const std::string& fusionPhase() const { return fusionPhase_; }
 
+    //  The solid phase this record anchors to its DISSOLVED ions
+    //  (`solidPhases.<phase>.calorimetric.dissolutionEnthalpy`, named-phases
+    //  S4b), or null.  Null too when the record has a formation datum: the
+    //  two routes to one solid do not coexist (settled-contracts.md).
+    bool hasDissolutionAnchor() const { return static_cast<bool>(dissolution_); }
+    const DissolutionAnchor& dissolutionAnchor() const { return *dissolution_; }
+
     //  The declared anchor, 0 if the record declares none, and whether K_b
     //  above came from the derivation or fell back to the anchor.  Both are
     //  for the glass-box report: a student must be able to see which.
@@ -938,6 +952,7 @@ private:
     bool        K_f_derived_ = false;
     std::shared_ptr<const FusionLaw> fusion_;   // solidPhases.<p>.fusion
     std::string fusionPhase_;
+    std::shared_ptr<const DissolutionAnchor> dissolution_;  // solidPhases.<p>, to the ions
     bool        K_b_derived_ = false; // true when K_b_ came from R Tb^2 M / dHvap
     std::string reviewStatus_;        // interim | reviewed | (absent = unmarked)
     bool   hansenSet_ = false;        // the `hansen {}` trio, all or none
@@ -1061,7 +1076,8 @@ private:
     template <class Model>
     std::function<void(const Model&)> firstUse_(const std::string& property, std::size_t lawIndex) const;
     void buildVP_(std::size_t lawIndex);
-    void readLiquidCpBlock_(const DictPtr& d);   // setLiquidCp's body (C398 SB-02)
+    void readCpBlock_(const std::string& key, const DictPtr& d);   // one heat-capacity block (C398 SB-02)
+    void readDissolutionAnchor_(const DictPtr& d);
     void buildCp_(const std::string& property, std::size_t lawIndex);
     void refreshTables_(const std::string& property, recordLaws::Block& blk) const;   // C398 TG-06
     void requireViscosityTableSources_() const;                                       // C398 TG-14
