@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2153,
+  "cases": 2155,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 51
@@ -24959,6 +24959,14 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/neutralWater01_pH_against_temperature": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/olsson01_naoh_high_concentration": {
    "application": "choupoProps",
    "ops": [
@@ -26925,6 +26933,20 @@
    "application": "choupoProps",
    "ops": [
     "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical": {
+   "application": "choupoProps",
+   "ops": [
+    "referenceEoS"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -36733,6 +36755,7 @@
     "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/mea03_zhang2011",
     "tutorials/props/electrolyte/meissner_q_curves",
+    "tutorials/props/electrolyte/neutralWater01_pH_against_temperature",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
@@ -36876,6 +36899,7 @@
     "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
+    "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
@@ -41062,6 +41086,7 @@
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
     "tutorials/props/thermo/refEoS03_ammonia_dome",
     "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
+    "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
@@ -43857,6 +43882,7 @@
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
     "tutorials/props/thermo/refEoS03_ammonia_dome",
+    "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],
@@ -43903,6 +43929,7 @@
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
     "tutorials/props/electrolyte/lowT01_toner_check",
+    "tutorials/props/electrolyte/neutralWater01_pH_against_temperature",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",

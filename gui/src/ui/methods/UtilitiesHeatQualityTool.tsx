@@ -40,6 +40,11 @@ import {
 } from "./utilitiesHeatLesson.js";
 import { OriginMark } from "./origin.js";
 import {
+  APPROACH_OPS, NEUTRAL_PH, STEAM_LEVELS, STEAM_WITNESS, SUBCRITICAL_OPS, SUPERCRITICAL_OPS, WATER_WITNESS,
+  latentHeat, relGap, steamRow,
+} from "./utilitiesHeatFacts.js";
+import table from "./utilitiesHeatTable.json";
+import {
   ENGINE_DTMIN_DEFAULT, KELVIN, REFRIGERANTS, UTILITY_LEVELS, WATER_CRITICAL, canCondenseAt, canServe,
   carnotFactor, coldPrice, coldestEvaporator, exchanger, heatPumpPrice, levelMargin, pickForDuty, tsatWater,
   type UtilityLevel,
@@ -576,6 +581,123 @@ function SteamCard(): JSX.Element {
   );
 }
 
+// ---- the engine's water: the ladder, the critical point, the boiler isobars -------
+
+const pct = (v: number): string => `${v >= 0 ? "+" : ""}${(100 * v).toFixed(2)} %`;
+
+function EngineSteamCard(): JSX.Element {
+  return (
+    <Example n={10} title="The engine's saturation states at the three steam levels">
+      <OriginMark of={["engine", "page"]}
+        run={{ mode: "recorded", case: STEAM_WITNESS, commit: "golden rows" }}
+        arithmetic="latent heat = h_V − h_L of the engine's saturated states; gap = (record − engine)/engine"
+        note="T is the record's supply temperature; psat, h_L and h_V are the engine's IAPWS-95 rows; the record's P and latent heat are its typed lines" />
+      <Box style={SCROLL}>
+        <Table withTableBorder fz="xs" w="auto" data-table="engine-steam-levels">
+          <Table.Thead><Table.Tr>
+            <Table.Th>record</Table.Th><Table.Th>T, K</Table.Th><Table.Th>engine psat, bar</Table.Th>
+            <Table.Th>record P, bar</Table.Th><Table.Th>gap in P</Table.Th>
+            <Table.Th>engine h_V − h_L, kJ/kg</Table.Th><Table.Th>record, kJ/kg</Table.Th><Table.Th>gap</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {STEAM_LEVELS.map((l) => (
+              <Table.Tr key={l.op}>
+                <Table.Td>{l.record}</Table.Td><Table.Td>{l.T}</Table.Td>
+                <Table.Td>{g4(l.psat / 1e5)}</Table.Td>
+                <Table.Td>{l.recordP_bar ?? "—"}</Table.Td>
+                <Table.Td>{l.recordP_bar === null ? "—" : pct(relGap(l.recordP_bar * 1e5, l.psat))}</Table.Td>
+                <Table.Td>{g4(latentHeat(l.op) / 1000)}</Table.Td>
+                <Table.Td>{g4(l.recordLatent / 1000)}</Table.Td>
+                <Table.Td>{pct(relGap(l.recordLatent, latentHeat(l.op)))}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Example>
+  );
+}
+
+function BoilerStatesCard(): JSX.Element {
+  const approach = [...APPROACH_OPS];
+  const iso = (ops: readonly string[]): JSX.Element[] => ops.map((op) => (
+    <Table.Tr key={op}>
+      <Table.Td>{op}</Table.Td><Table.Td>{steamRow(op, "T")}</Table.Td>
+      <Table.Td>{g4(steamRow(op, "rho"))}</Table.Td><Table.Td>{g4(steamRow(op, "h") / 1000)}</Table.Td>
+      <Table.Td>{g4(steamRow(op, "cp") / 1000)}</Table.Td>
+    </Table.Tr>
+  ));
+  return (
+    <Example n={11} title="Water near the critical point and on a subcritical and a supercritical isobar">
+      <OriginMark of="engine"
+        run={{ mode: "recorded", case: STEAM_WITNESS, commit: "golden rows" }}
+        note="every cell is a golden row of the case; the isobars are the engine's states at the pressure and temperature of each row" />
+      <Box style={SCROLL}>
+        <Table withTableBorder fz="xs" w="auto" data-table="approach-critical">
+          <Table.Thead><Table.Tr>
+            <Table.Th>saturation state</Table.Th><Table.Th>T, K</Table.Th><Table.Th>psat, MPa</Table.Th>
+            <Table.Th>ρ_L, kg/m³</Table.Th><Table.Th>ρ_V, kg/m³</Table.Th><Table.Th>h_V − h_L, kJ/kg</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {approach.map((op) => (
+              <Table.Tr key={op}>
+                <Table.Td>{op}</Table.Td><Table.Td>{steamRow(op, "T")}</Table.Td>
+                <Table.Td>{g4(steamRow(op, "psat") / 1e6)}</Table.Td>
+                <Table.Td>{g4(steamRow(op, "rhoL"))}</Table.Td><Table.Td>{g4(steamRow(op, "rhoV"))}</Table.Td>
+                <Table.Td>{g4(latentHeat(op) / 1000)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Box style={SCROLL}>
+        <Table withTableBorder fz="xs" w="auto" data-table="isobars">
+          <Table.Thead><Table.Tr>
+            <Table.Th>state</Table.Th><Table.Th>T, K</Table.Th><Table.Th>ρ, kg/m³</Table.Th>
+            <Table.Th>h, kJ/kg</Table.Th><Table.Th>c_p, kJ/(kg K)</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td colSpan={5}><b>{SUBCRITICAL_OPS.p_MPa} MPa (below the critical pressure)</b></Table.Td></Table.Tr>
+            {iso(SUBCRITICAL_OPS.ops)}
+            <Table.Tr><Table.Td colSpan={5}><b>{SUPERCRITICAL_OPS.p_MPa} MPa (above the critical pressure)</b></Table.Td></Table.Tr>
+            {iso(SUPERCRITICAL_OPS.ops)}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Example>
+  );
+}
+
+function PurePhCard(): JSX.Element {
+  const air = (table.air as Record<string, Record<string, number>>).air25!;
+  return (
+    <Example n={12} title="The pH of pure water against temperature, and water open to air">
+      <OriginMark of="engine"
+        run={{ mode: "recorded", case: WATER_WITNESS, commit: "golden rows" }}
+        note="pH solved from electroneutrality; the air-saturated row is the golden row air25 of props/electrolyte/rainwater_air" />
+      <Box style={SCROLL}>
+        <Table withTableBorder fz="xs" w="auto" data-table="neutral-ph">
+          <Table.Thead><Table.Tr>
+            <Table.Th>water</Table.Th><Table.Th>T, °C</Table.Th><Table.Th>pH</Table.Th><Table.Th>m(OH⁻), mol/kg</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {NEUTRAL_PH.map((r) => (
+              <Table.Tr key={r.tC}><Table.Td>pure</Table.Td><Table.Td>{r.tC}</Table.Td>
+                <Table.Td>{r.pH.toFixed(3)}</Table.Td><Table.Td>{r.mOH.toExponential(3)}</Table.Td></Table.Tr>
+            ))}
+            <Table.Tr><Table.Td>open to air (pCO₂ and pO₂ of the case)</Table.Td><Table.Td>25</Table.Td>
+              <Table.Td>{air.pH!.toFixed(3)}</Table.Td><Table.Td>{air.m_OH!.toExponential(3)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        Dissolved oxygen of the air-saturated water at 25 °C: {g4(1000 * air.m_O2!)} mmol/kg (golden row m_O2); the molality that
+        a deaerator removes.
+      </Text>
+    </Example>
+  );
+}
+
 export function UtilitiesHeatQualityTool(): JSX.Element {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
@@ -585,7 +707,7 @@ export function UtilitiesHeatQualityTool(): JSX.Element {
     { id: "levels", title: UTILITIES_STEPS[0]!.title,
       pieces: [bench(<LevelsBench />), { kind: "step", n: 1 }, bench(<ExampleColdDuty />)] },
     section("carnot-factor", 2, bench(<CarnotCard />)),
-    section("steam", 3, bench(<SteamRecordsCard />)),
+    section("steam", 3, bench(<SteamRecordsCard />), bench(<EngineSteamCard />)),
     section("hot-oil", 4, bench(<LadderCard />)),
     section("cooling-water", 5),
     section("refrigeration", 6, bench(<ColdCard />)),
@@ -593,6 +715,8 @@ export function UtilitiesHeatQualityTool(): JSX.Element {
     section("heat-pumps", 8, bench(<HeatPumpCard />)),
     section("heat-recovery", 9, bench(<RecoveryCard />)),
     section("steam-generation", 10, bench(<SteamCard />)),
+    section("engine-water", 11, bench(<BoilerStatesCard />)),
+    section("pure-water-ph", 12, bench(<PurePhCard />)),
   ];
   const openingFactor = carnotFactor(OPENING_HEAT_C + KELVIN, OPENING_AMBIENT_C + KELVIN);
   const doc: LessonDoc = {

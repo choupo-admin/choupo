@@ -1405,7 +1405,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   {
     id: "utilities-heat-quality", level: "core", blurb: "Utility levels, the level each duty takes, and the work of cold.", label: "Heating and cooling utilities",
     discipline: "Heat transfer & energy", kind: "notes", status: "live",
-    origins: ["page", "assumption"],
+    origins: ["engine", "page", "assumption"],
     teaches: "The heating and cooling levels of the engine's utility catalogue (steam at three pressures, hot oil, molten salt, cooling water, chilled water, brine, evaporating ammonia) and the rule by which the engine assigns one to a duty: supply temperature at least dTmin from the duty, the closest level taken, no price compared.  The Carnot factor 1 - T0/T of heat; the saturation temperature of steam from the engine's water vapour-pressure equation; the work per unit of cold from the Carnot COP between evaporator and condenser and a fraction of it that is an input; the working range of seven refrigerants from their boiling point and critical temperature; the heat pump; the trade of exchanger area against utility as the minimum temperature difference falls; steam generation up to supercritical and its feedwater, as text.  Work per unit of heat, never money.",
     theory: "ch:pinch",
   },

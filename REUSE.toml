@@ -51,6 +51,7 @@ path = [
   "gui/src/ui/methods/columnCaseStudyProfile.json",
   "gui/src/ui/methods/columnCaseStudyTable.json",
   "gui/src/ui/methods/notVillainTable.json",
+  "gui/src/ui/methods/utilitiesHeatTable.json",
   "gui/src/ui/methods/packingCorrelationsTable.json",
   "gui/src/ui/methods/packingCorrelationsRuns.json",
   "gui/src/ui/methods/reboilerCondenserTable.json",

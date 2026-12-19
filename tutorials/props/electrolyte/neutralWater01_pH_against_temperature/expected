@@ -1,0 +1,10 @@
+# Reference KPIs (golden master).
+# NOTE: assembled from the run's summary and CSV on the primary build because the worktree has
+# no build to run `bin/runTests --record`; re-record on the built tree to replace.
+# kind   name      key         expected        reltol
+diag    pure25                m_OH             1.00037e-07        1e-4
+diag    pure25                pH               7         1e-4
+diag    pure100               m_OH             7.5638e-07        1e-4
+diag    pure100               pH               6.12178         1e-4
+diag    pure250               m_OH             2.33348e-06        1e-4
+diag    pure250               pH               5.63349         1e-4

@@ -127,6 +127,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Carnot factor of heat",
+    leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Exergy destruction",
+      body: "That chapter defines the exergy of a heat against a dead state, the quantity the Carnot factor weighs, and what an irreversibility destroys of it." },
     body: "Heat \\(Q\\) available at the absolute temperature \\(T\\), with surroundings at \\(T_0\\), "
       + "yields in a reversible engine at most the work \\(Q\\,(1 - T_0/T)\\).  The factor "
       + "\\(1 - T_0/T\\) is the Carnot factor, the exergy of the heat per unit of heat.  It is zero at "
@@ -163,7 +165,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "2186 kJ/kg at 2.5 bar, 1991 kJ/kg at 11 bar, 1714 kJ/kg at 41 bar.  The latent heat falls as "
       + "the pressure rises and vanishes at the critical point.  The record headers give the working "
       + "ranges: low pressure for duties below about 120 °C, medium pressure for 130 to 175 °C, high "
-      + "pressure above about 180 °C, and hot oil above about 250 °C.",
+      + "pressure above about 180 °C, and hot oil above about 250 °C.  Example 10 sets the engine's own "
+      + "saturation states of water at the three supply temperatures beside the typed pressures and latent heats.",
     formula: String.raw`\ln\frac{p}{P_\mathrm{crit}} = \frac{T_\mathrm{crit}}{T_\mathrm{sat}}\sum_{i=1}^{6} a_i\,u^{e_i}, \qquad u = 1 - \frac{T_\mathrm{sat}}{T_\mathrm{crit}}`,
     where: [
       { sym: "p", means: "The saturation pressure of water at T_sat; the page solves the equation for the T_sat that gives the header pressure.", unit: "Pa" },
@@ -281,16 +284,16 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Heat pumps",
-    body: "A {@heat-pump|heat pump} is the same cycle used for its condenser.  It takes heat from a source at "
-      + "\\(T_\\mathrm{src}\\), evaporating below it, and delivers heat at \\(T_\\mathrm{del}\\), "
-      + "condensing above it.  Per unit of work a reversible cycle delivers "
-      + "\\(T_\\mathrm{cond}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\) units of heat, of which one unit is "
-      + "the work itself and the rest is taken from the source: between the same two temperatures the "
-      + "heating COP is the refrigeration COP plus one.  A real machine is taken, as in refrigeration, "
-      + "at a fraction \\(\\varphi\\) of the Carnot value.  The heating COP falls as the lift "
-      + "\\(T_\\mathrm{cond} - T_\\mathrm{evap}\\) grows, so a heat pump serves where heat at low "
-      + "temperature is to be raised by some tens of kelvin; the temperature difference in each of its "
-      + "two exchangers adds to the lift.  Example 7 raises heat from a source at 20 °C to 80 °C.",
+    leadsTo: { tool: "heat-pump-cycle", toolLabel: "Heat pump", stepTitle: "The best a machine could do: the Carnot bound",
+      body: "That chapter runs the cycle on the engine, defines the coefficient of performance and its Carnot bound, and shows where the work goes; this section uses the bound only to price the lift." },
+    body: "A {@heat-pump|heat pump} serves a duty by raising heat from a source below it, and the price it asks per unit of heat "
+      + "is set by the {@temperature-lift|temperature lift}: the condensing temperature minus the evaporating one, to which the "
+      + "temperature difference of each of the two exchangers adds.  The {@coefficient-of-performance|coefficient of performance} "
+      + "and its Carnot bound are founded in the chapter linked below; this section takes the bound, "
+      + "\\(T_\\mathrm{cond}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\), at a fraction \\(\\varphi\\) of its value as the "
+      + "real machine and sets the result beside the other utilities of the ladder.  The heat delivered per unit of work "
+      + "falls as the lift grows, so a heat pump serves where heat at low temperature is to be raised by some tens of "
+      + "kelvin.  Example 7 raises heat from a source at 20 °C to 80 °C.",
     formula: String.raw`\mathrm{COP}_\mathrm{h} = \frac{T_\mathrm{cond}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad T_\mathrm{evap} = T_\mathrm{src} - \Delta T_\mathrm{x}, \qquad T_\mathrm{cond} = T_\mathrm{del} + \Delta T_\mathrm{x}, \qquad \frac{Q_\mathrm{del}}{W} = \varphi\,\mathrm{COP}_\mathrm{h}`,
     where: [
       { sym: "\\mathrm{COP}_\\mathrm{h}", means: "The heating coefficient of performance of a reversible heat pump: heat delivered per unit of work.", unit: "-" },
@@ -304,6 +307,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Heat recovery before the cold utility",
+    leadsTo: { tool: "pinch-composite", toolLabel: "Pinch", stepTitle: "Minimum utility targets",
+      body: "That chapter finds, for a whole set of streams, the least hot and cold utility any recovery network can reach and where the pinch lies: the trade-off of this section without the single-exchanger restriction." },
     body: "A hot stream that must be cooled and a colder process stream that must be heated exchange "
       + "heat before either meets a utility; each kilowatt exchanged saves one of hot utility and one "
       + "of cold.  The exchanger needs the area \\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\).  With "
@@ -348,12 +353,54 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "carried over with the steam to the turbine; and dissolved oxygen and carbon dioxide corrode "
       + "the metal.  A subcritical drum boiler removes the concentrated water by a small continuous "
       + "blowdown.  The statements on water chemistry are text: the page computes none of them and "
-      + "gives no limit value.",
+      + "gives no limit value.  The next two sections read the engine on water at the boiler's states and on the "
+      + "{@ph|pH} of pure water.",
     formula: String.raw`\eta_\mathrm{max} = 1 - \frac{T_\mathrm{sink}}{T_\mathrm{steam}}`,
     where: [
       { sym: "\\eta_\\mathrm{max}", means: "The Carnot bound on the fraction of the heat added to the steam that becomes work.  A real cycle is lower.", unit: "-" },
       { sym: "T_\\mathrm{sink}", means: "The absolute temperature at which the cycle rejects heat (the condenser).  An input.", unit: "K" },
       { sym: "T_\\mathrm{steam}", means: "The absolute temperature at which heat is added to the steam.  An input.", unit: "K" },
+    ],
+  },
+  {
+    n: 11,
+    title: "Boiling and its absence: water below and above the critical pressure",
+    body: "The engine's reference equation of water (IAPWS-95) prices the states a boiler passes through.  At the supply "
+      + "temperature of a steam record it gives the saturation pressure and the enthalpies of the saturated liquid and "
+      + "vapour, so the {@latent-heat|latent heat} is their difference.  Along the {@saturation|saturation} line toward "
+      + "the {@critical-point|critical point} the latent heat shrinks and the densities of the two phases approach each "
+      + "other, until the two are one.  On a subcritical isobar the heated water boils: the density drops between the "
+      + "liquid state and the vapour state by a large factor at one temperature.  On a supercritical isobar the density "
+      + "and the heat capacity vary continuously with the temperature, the heat capacity passes through a maximum near "
+      + "the temperature at which the water crosses from liquid-like to vapour-like, and no state is two-phase.  The "
+      + "supercritical boiler passes the water through as one phase, which is why the purity of the "
+      + "feedwater matters before the water enters.  Example 11 prints the rows.",
+    formula: String.raw`\Delta h_\mathrm{vap} = h_\mathrm{V} - h_\mathrm{L}, \qquad \Delta h_\mathrm{vap} \to 0 \ \text{and}\ \rho_\mathrm{L} - \rho_\mathrm{V} \to 0 \ \text{as}\ T \to T_\mathrm{crit}`,
+    where: [
+      { sym: "\\Delta h_\\mathrm{vap}", means: "The latent heat of vaporisation at the saturation temperature, from the engine's two enthalpies.", unit: "J/kg" },
+      { sym: "h_\\mathrm{V}", means: "The specific enthalpy of the saturated vapour, from the engine's run.", unit: "J/kg" },
+      { sym: "h_\\mathrm{L}", means: "The specific enthalpy of the saturated liquid, from the engine's run.", unit: "J/kg" },
+      { sym: "\\rho_\\mathrm{L}", means: "The density of the saturated liquid.", unit: "kg/m^3" },
+      { sym: "\\rho_\\mathrm{V}", means: "The density of the saturated vapour.", unit: "kg/m^3" },
+      { sym: "T_\\mathrm{crit}", means: "The critical temperature of water, where the two phases become one.", unit: "K" },
+    ],
+  },
+  {
+    n: 12,
+    title: "The pH of pure water",
+    body: "Ultrapure water is water with almost nothing dissolved, and its {@ph|pH} is set by the ionisation of water itself.  "
+      + "The engine solves the pH of pure water from {@electroneutrality|electroneutrality}: the hydrogen-ion and "
+      + "hydroxide-ion {@molality|molalities} are equal, and the ionisation constant of water at the temperature fixes their "
+      + "product.  The neutral pH is therefore half of pK_w, and pK_w falls as the temperature rises, so the pH of "
+      + "pure water is 7 at 25 °C only.  Water open to air takes up carbon dioxide and oxygen, and the engine's "
+      + "{@speciation|speciation} of air-saturated water at 25 °C gives the pH that carbonic acid alone sets and the dissolved-oxygen "
+      + "molality that a deaerator removes.  Example 12 prints the rows.  The values are the engine's own and claim "
+      + "no measured anchor; limits on cation conductivity, oxygen and silica in boiler water belong to a boiler-water "
+      + "standard and are not given here.",
+    formula: String.raw`\mathrm{pH}_\mathrm{neutral} = \tfrac{1}{2}\,\mathrm{p}K_\mathrm{w}`,
+    where: [
+      { sym: "\\mathrm{pH}_\\mathrm{neutral}", means: "The pH of pure water, at which the H+ and OH- activities are equal.", unit: "-" },
+      { sym: "\\mathrm{p}K_\\mathrm{w}", means: "Minus the base-10 logarithm of the ionisation constant of water at the temperature.", unit: "-" },
     ],
   },
 ];
@@ -419,6 +466,30 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "A drum boiler concentrates solids in the drum and removes them by blowdown; above the critical pressure the water never boils, so the purity must be reached before the water enters (section Steam generation: critical pressure and feedwater).",
   },
+  {
+    id: "supercritical-isobar", steps: [11],
+    q: "Heated at constant pressure above the critical pressure, how does the density of water change with the temperature?",
+    options: [
+      "Continuously, with no state in which liquid and vapour coexist",
+      "By a jump at one temperature, where the water boils",
+      "It stays constant",
+      "It rises, because the heat capacity falls",
+    ],
+    correct: 0,
+    feedback: "Above the critical pressure the engine's rows change smoothly and none is two-phase, so no boiling occurs and no drum separates a liquid from a vapour (section Boiling and its absence).",
+  },
+  {
+    id: "neutral-ph-moves", steps: [12],
+    q: "At 250 °C, what is the neutral pH of pure water as the engine solves it?",
+    options: [
+      "Below 7, because the ionisation constant of water grows with temperature",
+      "Exactly 7, because H+ and OH- are equal",
+      "Above 7, because the water is hot",
+      "Undefined above 100 °C",
+    ],
+    correct: 0,
+    feedback: "The H+ and OH- molalities stay equal, but their product grows with temperature, so neutrality lies at a lower pH (section The pH of pure water).",
+  },
 ];
 
 export const UTILITIES_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -465,7 +536,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   {
     id: "chemistry-is-text",
     title: "Feedwater chemistry",
-    body: "The statements on deposits, silica carry-over, corrosion by oxygen and carbon dioxide, "
+    body: "The values of the last two sections are the engine's runs on water and on pure water.  The statements on deposits, silica carry-over, corrosion by oxygen and carbon dioxide, "
       + "demineralisation, deaeration and blowdown are general engineering knowledge written as text; "
       + "nothing is computed and no limit value is given, since the permitted levels depend on the "
       + "boiler and on its operator's standard.  A boiler-water standard is the place to read them.",

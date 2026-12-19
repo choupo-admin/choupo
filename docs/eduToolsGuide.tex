@@ -2568,8 +2568,8 @@ answer, and every number carries its origin mark.
 \subsection{Heating and cooling utilities}\label{sec:edu-utilities-heat-quality}
 
 \noindent\textit{\small Tool:} \code{tool=utilities-heat-quality}.
-The utilities of a process plant and the choice of one by the temperature of the duty, written as a handbook chapter.  The page runs no
-engine case: its numbers are the page's closed forms (\file{gui/src/ui/methods/utilitiesHeatMath.ts}), saturation temperatures of water
+The utilities of a process plant and the choice of one by the temperature of the duty, written as a handbook chapter.  The page's own
+numbers are its closed forms (\file{gui/src/ui/methods/utilitiesHeatMath.ts}), saturation temperatures of water
 from the Wagner equation of the engine's water record, and values transcribed from tracked records, each with its file.  The opening
 paragraph is the summary: a duty at $T$ is served only by a level at least $\Delta T_\mathrm{min}$ hotter or colder, heat at $T$ is worth
 the Carnot factor $1-T_0/T$, and cold costs at least $(T_\mathrm{cond}-T_\mathrm{evap})/T_\mathrm{evap}$ of work per unit of heat removed.
@@ -2581,10 +2581,10 @@ temperature is tested, the return temperature being read by nothing in the alloc
 per medium or quantity: the Carnot factor of heat; steam, with the page's saturation temperature beside the typed temperatures of the
 three steam records; hot oil, molten salt and fired heat; cooling water and air; refrigeration, with the work per unit of cold from the
 Carnot COP between evaporator and condenser and a fraction of it that is an input (the ammonia record's own arithmetic, 3.5097, 0.50,
-1.7549, is quoted); the working range of seven refrigerants (ammonia, propane, propylene, ethane, ethylene, methane, nitrogen) from the
+1.7549, is quoted); the heat pump section marks the coefficient of performance and the temperature lift and hands the cycle over to the chapter \code{heat-pump-cycle}; the working range of seven refrigerants (ammonia, propane, propylene, ethane, ethylene, methane, nitrogen) from the
 normal boiling point and the critical temperature of their component records, and the cascade; heat pumps, with heat raised from
 20\,\textdegree C to 80\,\textdegree C; heat recovery between two streams before the cold utility, area against utility as the minimum
-temperature difference falls; steam generation up to supercritical pressure and its feedwater, as text.  Nine worked examples stand
+temperature difference falls; steam generation up to supercritical pressure and its feedwater; then, from the engine's golden rows, water at the three steam levels beside the records' typed pressures and latent heats (Example 10), near the critical point and on a subcritical and a supercritical isobar (Example 11), and the pH of pure water at 25, 100 and 250\,\textdegree C beside air-saturated water (Example 12).  Twelve worked examples stand
 where their quantity is defined.  Five problems, optional, come last, before the limits and the references.  Nothing waits for an
 answer, every number carries its origin mark, and no price is shown: worth is work per unit of heat or of cold.  The transcribed tables
 are held to their records, number by number, in \file{gui/tests/utilitiesHeatQuality.test.ts}.  References: Kemp 2007, R.~Smith 2016,

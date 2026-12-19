@@ -1,0 +1,119 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  steamLevels01_utility_ladder_supercritical --- water from its REFERENCE
+  equation of state (IAPWS-95, Helmholtz kernel) at the states the chapter
+  "Heating and cooling utilities" (tool utilities-heat-quality) reads.
+
+  * satLP, satMP, satHP: saturation at the supply temperatures of the three
+    steam records of data/standards/utilities (steamLP 400.3 K, steamMP
+    457.2 K, steamHP 525.0 K): pressure, latent heat, densities.
+  * satNear640, satNear646: the saturation line approaching the critical
+    point (647.096 K): the latent heat and the density difference close.
+  * sub10MPa_T560, sub10MPa_T600: a subcritical isobar (10 MPa): the liquid
+    below and the vapour above the boiling temperature, two densities.
+  * super25MPa_T*: a supercritical isobar (25 MPa, above the critical
+    pressure): the density and the heat capacity vary continuously and
+    there is no boiling.
+  Each operation writes its CSV (12 significant digits, SI).
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name     satLP;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 400.3 K; }
+        output   { file satLP.csv; }
+    }
+    {
+        name     satMP;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 457.2 K; }
+        output   { file satMP.csv; }
+    }
+    {
+        name     satHP;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 525.0 K; }
+        output   { file satHP.csv; }
+    }
+    {
+        name     satNear640;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 640 K; }
+        output   { file satNear640.csv; }
+    }
+    {
+        name     satNear646;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 646 K; }
+        output   { file satNear646.csv; }
+    }
+    {
+        name     sub10MPa_T560;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 560 K; p 10 MPa; }
+        output   { file sub10MPa_T560.csv; }
+    }
+    {
+        name     sub10MPa_T600;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 600 K; p 10 MPa; }
+        output   { file sub10MPa_T600.csv; }
+    }
+    {
+        name     super25MPa_T600;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 600 K; p 25 MPa; }
+        output   { file super25MPa_T600.csv; }
+    }
+    {
+        name     super25MPa_T640;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 640 K; p 25 MPa; }
+        output   { file super25MPa_T640.csv; }
+    }
+    {
+        name     super25MPa_T650;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 650 K; p 25 MPa; }
+        output   { file super25MPa_T650.csv; }
+    }
+    {
+        name     super25MPa_T660;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 660 K; p 25 MPa; }
+        output   { file super25MPa_T660.csv; }
+    }
+    {
+        name     super25MPa_T700;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 700 K; p 25 MPa; }
+        output   { file super25MPa_T700.csv; }
+    }
+    {
+        name     super25MPa_T800;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 800 K; p 25 MPa; }
+        output   { file super25MPa_T800.csv; }
+    }
+);
