@@ -746,7 +746,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "what the unreacted reactant would release reacting completely",
         unit: "J" },
       { sym: "X_\\mathrm{ac}", means: "the accumulation: the fraction of all "
-        + "the limiting reactant the batch will receive that is in the "
+        + "the {@limiting-reactant|limiting reactant} the batch will receive that is in the "
         + "vessel, unreacted, when the cooling fails (the process-safety chapter's accumulation)", unit: "–" },
       { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant the "
         + "whole batch receives", unit: "mol" },

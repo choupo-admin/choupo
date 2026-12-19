@@ -54,7 +54,7 @@ export const LIMITING_OPENING = "A reactor fed with two reactants, A and B, in a
   + "two molar ratios of B to A taken at two places: \\(r_\\mathrm{f}\\) on the fresh feed that crosses the plant "
   + "boundary, and \\(r_\\mathrm{in}\\) at the reactor inlet, where the fresh feed and the recycle have been "
   + "mixed.  At steady state the overall balance ties \\(r_\\mathrm{f}\\) to the stoichiometric ratio \\(\\nu\\), the "
-  + "extent of reaction and the losses; the loop then fixes \\(r_\\mathrm{in}\\) from \\(r_\\mathrm{f}\\), the "
+  + "{@extent-of-reaction|extent of reaction} and the losses; the loop then fixes \\(r_\\mathrm{in}\\) from \\(r_\\mathrm{f}\\), the "
   + "per-pass conversion \\(X\\) and the purge fraction \\(p\\), and it divides a relative error \\(\\varepsilon\\) "
   + "of the fresh feed by \\(p\\).  A loss that takes the reactants in another proportion than the loop's own "
   + "(gas dissolved in a liquid product) shifts \\(r_\\mathrm{in}\\) even for \\(\\varepsilon = 0\\).  What is left "
@@ -71,7 +71,7 @@ export const LIMITING_STEPS: readonly LessonStep[] = [
       + "different places.  The fresh-feed ratio \\(r_\\mathrm{f}\\) is measured on what enters the plant; the "
       + "reactor-inlet ratio \\(r_\\mathrm{in}\\) is measured after the fresh feed and the recycle have been mixed.  "
       + "The overall balance fixes the first (step 2), the loop fixes the second (step 3), and one variable is left "
-      + "to choose (step 6).  The limiting reactant A is the one whose conversion is quoted and which is consumed "
+      + "to choose (step 6).  The {@limiting-reactant|limiting reactant} A is the one whose conversion is quoted and which is consumed "
       + "first when the feed is stoichiometric or leaner in it.",
     formula: String.raw`r_\mathrm{f} = \frac{F_B^\mathrm{f}}{F_A^\mathrm{f}}
 \qquad\qquad
@@ -111,7 +111,7 @@ r_\mathrm{f} &= \frac{\nu\,\xi + L_B}{\xi + L_A}
 \;\xrightarrow{\;L \to 0\;}\; \nu
 \end{aligned}`,
     where: [
-      { sym: "\\xi", means: "the extent of reaction of the whole plant, per "
+      { sym: "\\xi", means: "the {@extent-of-reaction|extent of reaction} of the whole plant, per "
         + "mole of A consumed: the moles of A that react per second", unit:
         "mol/s" },
       { sym: "\\nu", means: "the stoichiometric ratio, moles of B consumed per "
@@ -145,10 +145,10 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
 \text{steady state requires}\quad \varepsilon &\ge -\,\frac{p\,(1 - X)}{D}
 \end{aligned}`,
     where: [
-      { sym: "\\varepsilon", means: "the relative excess of B in the fresh "
+      { sym: "\\varepsilon", means: "the relative {@percent-excess|excess of B} in the fresh "
         + "feed over the stoichiometric ratio; 0 is a fresh feed exactly in "
         + "the proportion the reaction consumes", unit: "—" },
-      { sym: "X", means: "the per-pass conversion of A in the reactor", unit:
+      { sym: "X", means: "the per-pass {@conversion|conversion of A} in the reactor", unit:
         "—" },
       { sym: "p", means: "the fraction of the unreacted gas discarded in "
         + "the purge, taken from A and B in the same proportion", unit: "—" },
@@ -230,7 +230,7 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "the four reasons of step 5 that applies.  What remains free is the size of the excess at the inlet, an "
       + "economic trade-off between what the excess buys (selectivity, conversion, safety margin) and what it "
       + "costs: every mole of excess travels round the loop through the compressor, the exchangers and the "
-      + "separation on every pass.  The recirculation ratio of the excess reactant measures that cost: the moles "
+      + "separation on every pass.  The recirculation ratio of the {@percent-excess|excess reactant} measures that cost: the moles "
       + "of B that leave the reactor unreacted per mole of B consumed.  The excess is the variable to sweep, with "
       + "everything else held, against the operating cost.",
     formula: String.raw`\rho_B = \frac{F_B^\mathrm{in} - \nu\,X\,F_A^\mathrm{in}}{\nu\,X\,F_A^\mathrm{in}}

@@ -222,7 +222,7 @@ K(T)`,
         + "of a catalyst bed, T_out − T_in", unit: "K" },
       { sym: "T_\\mathrm{in}", means: "the temperature of the feed entering "
         + "the bed, where the reaction enthalpy is evaluated", unit: "K" },
-      { sym: "\\dot{\\xi}", means: "the extent of reaction per second in the "
+      { sym: "\\dot{\\xi}", means: "the {@extent-of-reaction|extent of reaction} per second in the "
         + "bed", unit: "mol of reaction/s" },
       { sym: "\\dot{F}", means: "the total molar flow leaving the bed", unit:
         "mol/s" },

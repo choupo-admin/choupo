@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 96,
-  "linkCount": 756,
-  "chapterCount": 125,
+  "conceptCount": 102,
+  "linkCount": 776,
+  "chapterCount": 127,
   "concepts": [
     {
       "id": "exact-differential",
@@ -3570,6 +3570,181 @@
       ]
     },
     {
+      "id": "extent-of-reaction",
+      "name": "Extent of reaction",
+      "terms": [
+        "extent of reaction"
+      ],
+      "not": [],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "stoichiometry-extent-of-reaction-and-conversion",
+      "title": "Stoichiometry, extent of reaction and conversion",
+      "linkedFrom": [
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "limiting-reactant",
+      "name": "Limiting reactant",
+      "terms": [
+        "limiting reactant"
+      ],
+      "not": [],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "stoichiometry-extent-of-reaction-and-conversion",
+      "title": "Stoichiometry, extent of reaction and conversion",
+      "linkedFrom": [
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "process-safety",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "tree-of-chemistry",
+          "marks": 1
+        },
+        {
+          "tool": "site-process-price",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "conversion",
+      "name": "Conversion",
+      "terms": [
+        "fractional conversion",
+        "conversion of the limiting reactant",
+        "conversion of A"
+      ],
+      "not": [
+        "conversion of energy",
+        "conversion of units",
+        "conversion of heat"
+      ],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "stoichiometry-extent-of-reaction-and-conversion",
+      "title": "Stoichiometry, extent of reaction and conversion",
+      "linkedFrom": [
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "percent-excess",
+      "name": "Percent excess",
+      "terms": [
+        "percent excess",
+        "excess of B",
+        "excess reactant"
+      ],
+      "not": [],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "excess-yield-and-selectivity",
+      "title": "Excess, yield and selectivity",
+      "linkedFrom": [
+        {
+          "tool": "limiting-reactant",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "yield",
+      "name": "Yield",
+      "terms": [
+        "yield of the desired product",
+        "yield of B",
+        "yield of D"
+      ],
+      "not": [
+        "yield stress",
+        "yield point"
+      ],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "excess-yield-and-selectivity",
+      "title": "Excess, yield and selectivity",
+      "linkedFrom": [
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "selectivity",
+      "name": "Selectivity",
+      "terms": [
+        "selectivity of B",
+        "selectivity of D",
+        "overall selectivity",
+        "instantaneous selectivity"
+      ],
+      "not": [],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "excess-yield-and-selectivity",
+      "title": "Excess, yield and selectivity",
+      "linkedFrom": []
+    },
+    {
       "id": "kirchhoff-relation",
       "name": "Kirchhoff's relation",
       "terms": [
@@ -6994,8 +7169,8 @@
     },
     {
       "tool": "reactor-balances",
-      "label": "reactor-balances",
-      "homes": 0,
+      "label": "Mole and energy balances of a chemical reactor",
+      "homes": 6,
       "marks": [
         {
           "concept": "damkohler-number",
@@ -7017,7 +7192,19 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "limiting-reactant",
+          "in": "Reactor volume as an area"
+        },
+        {
+          "concept": "conversion",
+          "in": "Reactor volume as an area"
+        },
+        {
           "concept": "steady-state",
+          "in": "Perfectly mixed tank"
+        },
+        {
+          "concept": "extent-of-reaction",
           "in": "Perfectly mixed tank"
         },
         {
@@ -7037,6 +7224,10 @@
           "in": "Rate law and concentration basis"
         },
         {
+          "concept": "yield",
+          "in": "Single reaction"
+        },
+        {
           "concept": "bubble-point",
           "in": "Isothermal operation"
         }
@@ -7048,7 +7239,19 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "limiting-reactant",
+          "in": "Conversion reactor"
+        },
+        {
+          "concept": "extent-of-reaction",
+          "in": "Conversion reactor"
+        },
+        {
           "concept": "equilibrium-constant",
+          "in": "Conversion reactor"
+        },
+        {
+          "concept": "conversion",
           "in": "Conversion reactor"
         },
         {
@@ -7154,6 +7357,10 @@
           "in": "Heat released in an isothermal reactor balance"
         },
         {
+          "concept": "extent-of-reaction",
+          "in": "Adiabatic temperature rise"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Standard pressure"
         }
@@ -7204,12 +7411,32 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "limiting-reactant",
+          "in": "Fresh-feed ratio and reactor-inlet ratio"
+        },
+        {
           "concept": "steady-state",
+          "in": "Plant balance and the fresh-feed ratio"
+        },
+        {
+          "concept": "extent-of-reaction",
           "in": "Plant balance and the fresh-feed ratio"
         },
         {
           "concept": "component-balance",
           "in": "Reactor-inlet ratio of a loop with a purge"
+        },
+        {
+          "concept": "percent-excess",
+          "in": "Reactor-inlet ratio of a loop with a purge"
+        },
+        {
+          "concept": "conversion",
+          "in": "Reactor-inlet ratio of a loop with a purge"
+        },
+        {
+          "concept": "percent-excess",
+          "in": "Excess at the inlet and the recirculation ratio"
         }
       ]
     },
@@ -7325,6 +7552,10 @@
           "in": "Gas cleaning: sulfur, CO2 and the last impurities"
         },
         {
+          "concept": "limiting-reactant",
+          "in": "Synthesis gas inside a recycle loop"
+        },
+        {
           "concept": "fugacity",
           "in": "Ideal-gas thermodynamics"
         },
@@ -7344,7 +7575,15 @@
           "in": "Steady-state energy balance as two curves"
         },
         {
+          "concept": "extent-of-reaction",
+          "in": "Steady-state energy balance as two curves"
+        },
+        {
           "concept": "arrhenius-law",
+          "in": "Heat generation and heat removal"
+        },
+        {
+          "concept": "limiting-reactant",
           "in": "Heat generation and heat removal"
         },
         {
@@ -8084,6 +8323,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "limiting-reactant",
+          "in": "Cooling failure, accumulation and the MTSR"
+        },
+        {
           "concept": "bubble-point",
           "in": "Technical limit and T_D24"
         },
@@ -8121,6 +8364,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Liquid valve"
+        },
+        {
+          "concept": "limiting-reactant",
+          "in": "Accumulation, energy and the vent"
         },
         {
           "concept": "critical-point",
@@ -8186,6 +8433,28 @@
         {
           "concept": "chemical-potential",
           "in": "Composition at the minimum of Gibbs energy"
+        }
+      ]
+    },
+    {
+      "tool": "tree-of-chemistry",
+      "label": "tree-of-chemistry",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "limiting-reactant",
+          "in": "Mass of each input per kilogram of product"
+        }
+      ]
+    },
+    {
+      "tool": "site-process-price",
+      "label": "site-process-price",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "limiting-reactant",
+          "in": "Process mass intensity, E-factor and yield"
         }
       ]
     },
