@@ -358,7 +358,7 @@ def main():
 
         def strip_cp(w):
             t = record(w, "NaCl")
-            s = re.sub(r"(?m)^solidHeatCapacity\s*\{[^{}]*\}", "", t)
+            s = re.sub(r"(?m)^solidHeatCapacity\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", t)
             s = re.sub(r"(?m)^\s*solidHeatCapacity\s*\{.*\}\s*$", "", s)
             if s == t:
                 fail("(c) could not strip NaCl's solidHeatCapacity")

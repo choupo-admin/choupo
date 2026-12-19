@@ -436,7 +436,7 @@ propertyManifest
         "components/He.dat"  "3da019298605ee8288d8a78df1d019a59d86bfb40ce920822553400a18ffc7fb";
         "components/K2SO4.dat"  "1e7c42d63bf548eceb468493614da3f0540414f1e224593d95abf3e1ae043cc1";
         "components/KBr.dat"  "4c3b7ac925dfafe44d84290cbb4929bd276562e6f32d9afd3d0e64f4bec507e4";
-        "components/KCl.dat"  "ff7df2bc558e89a883f3c64070d91b84cf560e74a8aa8d2d3ba68a1117cc6644";
+        "components/KCl.dat"  "dd324db21dabb95e74f106c14c3d6b3140f69a841e7bb9522beb92d3abcf7b83";
         "components/KNO3.dat"  "aa8070bd439e8152865c4ba58235a31208cba49c5cbafb255baeadf2ad3d59b5";
         "components/KOH.dat"  "e1c6ddae569e6de5707bc6882c03f005387f38dad9a6bc1b3562590030ceea9a";
         "components/LiCl.dat"  "1491eaedee6036178ec156fc7327f8ea443152b67ed0dd031539c35939346d5e";
@@ -456,11 +456,11 @@ propertyManifest
         "components/Na2CO3.dat"  "be328b9a404ea2418a4ffc3a76db1fbf14e88dd71cecc5bd66e95136405ac64e";
         "components/Na2SO4.dat"  "0c03010c27c0dc2dbeb12b111f928fcf9f637322ae39a6e5f668eb65292175a2";
         "components/NaBr.dat"  "2d66bd335f2d6c27b17325eb894b1db9d28455f6095fb59de8dc2a26d2d979f8";
-        "components/NaCl.dat"  "c75554659c122df1013a9945ea62b9046d98cbee1b008d42da7cfd7cfd0c77fe";
+        "components/NaCl.dat"  "04bc866025433acbc7298f9ea385d0d0beea85a57c5cf9ee2a6500fefb75fbe7";
         "components/NaF.dat"  "915e580c340c5f8f98884dff994e1e4c51088b478a04a5ef17a395f4abe95459";
         "components/NaHCO3.dat"  "c2ff0e5f08ced5ee2e47d167f6b5fbd335b3bfbdf2163f490ec83bd1bc10951a";
         "components/NaNO3.dat"  "fef05bff09a74e7be420d93d0236cb80585277821d285866cbfc63be07f9b611";
-        "components/NaOH.dat"  "09687db98b08b1f4f86e12e0cffa195fb48ac339bb520d6c8feaba26f9136733";
+        "components/NaOH.dat"  "cde99f9f2cac861f3c2b0255897d92fdefcb76af1790d14274b29e18b7b442f4";
         "components/O2.dat"  "27e9c81dbbc53cf3a3cdbd7bbe1dbad0dc2292fb93a397f065ac5eec815e7656";
         "components/O3.dat"  "9a5cca57fd58c683ae58944ef6d42ffe76ba65eb901bcb24fc71e2f3c75ffbad";
         "components/OrthoDeuterium.dat"  "c4ceb14ab16e11a6bfb85889d2d30bd817f4bfca481297bc77c552b49a85016f";
