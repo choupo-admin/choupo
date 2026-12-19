@@ -705,7 +705,12 @@ KNOWN_OPEN_KW = {
     #  open debt -- GREW by 6.7 kW (12.6 %).  Architect's decision: a licence
     #  violation outranks a ratchet; said, not hidden: re-pinned, not paid.
     "tutorials/steady/flash/flash20_ethanol_water_pcsaft": 59.93,
-    "tutorials/steady/heat/coolingTower01_merkel": 1.5666,
+    #  1.5666 -> 1.4784 on 2026-12-19 (W1c): the tower's enthalpy scale takes
+    #  the latent heat its streams carry (the package's vapour less liquid, not
+    #  the record's Watson correlation).  What is left is Merkel's own constant-L
+    #  residual, 1.4076 kW (the unit's H_closure_gap_kW), plus 0.07 kW of
+    #  constant heat capacities.
+    "tutorials/steady/heat/coolingTower01_merkel": 1.4784,
     "tutorials/steady/userops/userOp01_yield_reactor": 2.1701,
 }
 
