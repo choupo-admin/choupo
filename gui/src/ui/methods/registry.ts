@@ -911,7 +911,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.",
     label: "The tank in time",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
+    origins: ["engine", "page"],
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
   },

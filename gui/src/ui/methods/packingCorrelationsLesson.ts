@@ -28,7 +28,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
 export const PACKING_OPENING = "A packed bed is sized by the coefficients of a few correlations, and the correlations were fitted "
-  + "on beds and liquids that are not yours.  The chapter asks what a bed needs from them, how a packing is written down for the "
+  + "on other beds and other liquids.  The chapter asks what a bed needs from them, how a packing is written down for the "
   + "engine, and then puts each law beside the points that were measured: the effective area against two laboratories, the "
   + "liquid film, the gas film, and the pressure drop, the holdup and the flood point.  The deviations are printed with their "
   + "signs and some are large.  The last two steps read what the choice of law does to the height of one bed and which law is "

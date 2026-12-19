@@ -2656,8 +2656,7 @@
       "teaches": "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
       "origins": [
         "engine",
-        "page",
-        "assumption"
+        "page"
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=tank-response"

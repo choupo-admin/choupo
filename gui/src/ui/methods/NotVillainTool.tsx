@@ -52,6 +52,7 @@ function NumberCard({ n }: { n: number }): JSX.Element {
         note="the rows marked engine are golden rows; engine-readme rows are the engine's exergy report as the case's README transcribes it" />
       <OriginMark of="page" arithmetic="a unit conversion, a sum or difference of engine numbers, a ratio, the primary-energy and exergy arithmetic with the cited factors"
         note="the rows marked page are the page's arithmetic; cited rows are figures the case cites from the review" />
+      <OriginMark of="assumption" note="the boiler efficiency, the electricity efficiency, the steam temperature and the reference temperature T0, declared by the case" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
           <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
