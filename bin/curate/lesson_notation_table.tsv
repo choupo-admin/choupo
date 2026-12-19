@@ -1,0 +1,43 @@
+# lesson_notation_table.tsv -- the per-branch notation table of C722 (design
+# docs/design/c722-notation-per-branch.md, section 2) as DATA, read by
+# bin/curate/check_lesson_notation.py.  Tab separated; `#` lines are comments.
+#
+#   domain-prefix <TAB> rule <TAB> key <TAB> value
+#
+# The domain of a lesson module is the tree path (without the root `edutools`)
+# of the HOME node of the tool that uses it (generated/eduToolsTree.json).  The
+# longest prefix that carries a key wins (`unit-operations` < `unit-operations/
+# separations/distillation`); `*` is the default.  A key with several values
+# (sign_home, Rs_modules) takes every row of the winning prefix.
+#
+# Keys: heat_rate_symbol  dotQ | Q        the symbol of a heat RATE (N1)
+#       basis             molar | specific | word   the basis of h, s, g (N2)
+#       concentration_case upper | lower   the case of a molar concentration (N4)
+#       sign_home         <module>         states the sign of heat once (N1)
+#       Rs_modules        <module>         may write R_s, J/(kg K) (N3)
+#       place / domain    `@<module>`      a module the tree does not place yet
+#                                          (a tool whose registry status is planned)
+*	N1	heat_rate_symbol	dotQ
+unit-operations	N1	heat_rate_symbol	Q
+design-economics	N1	heat_rate_symbol	Q
+*	N2	basis	molar
+thermo/thermodynamics	N2	basis	word
+thermo/pure-fluids-cycles	N2	basis	specific
+unit-operations	N2	basis	word
+unit-operations/separations/distillation	N2	basis	molar
+control	N2	basis	word
+safety	N2	basis	word
+*	N4	concentration_case	lower
+reactors	N4	concentration_case	upper
+thermo	N1	sign_home	thermodynamicSystemLesson
+balances	N1	sign_home	processFormulationLesson
+reactors	N1	sign_home	reactorBalancesLesson
+unit-operations/separations/distillation	N1	sign_home	columnSystemLesson
+unit-operations/heat	N1	sign_home	heatBetweenTwoStreamsLesson
+design-economics	N1	sign_home	pinchLesson
+safety	N1	sign_home	overpressureLesson
+*	N3	Rs_modules	compressionLesson
+*	N3	Rs_modules	compressorChoiceLesson
+*	N3	Rs_modules	faultDiagnosisLesson
+@heatPumpCycleLesson	place	domain	thermo/pure-fluids-cycles
+@stagesToHardwareLesson	place	domain	unit-operations/separations/distillation

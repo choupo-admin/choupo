@@ -3424,6 +3424,36 @@ a seventh tool section:
         it is flagging a gap in the Theory Guide rather than filling one.
 \end{itemize}
 
+\subsection*{The notation gate}
+
+A symbol may change its meaning between two domains of the curriculum and
+never inside one: \(R\) is the reflux ratio in distillation, the rejection
+in membranes and the drying rate in drying, and the gas constant on one
+basis in every domain.  The standard of each branch is written once, as a
+table, in \code{docs/design/c722-notation-per-branch.md}; the gate
+\code{check\_lesson\_notation} reads it as data
+(\code{bin/curate/lesson\_notation\_table.tsv}) and holds every glossary
+entry of every lesson against it: the gas constant as \(R\) or
+\(R_\mathrm{g}\) in J/(mol~K), a lower-case \(h\), \(s\) or \(g\) glossed
+\emph{molar} or \emph{specific} with a unit that agrees, a capital \(H\),
+\(S\) or \(G\) extensive, a heat rate written with the symbol its domain
+uses and the sign said once in the domain's home chapter, one case of
+concentration per domain, adsorbed loading as \(q\) in mol/kg with its
+capacity as \(q_\mathrm{max}\), the activation energy \(E_a\), the
+linear-driving-force coefficient \(k_\mathrm{LDF}\), and the dimensionless
+groups upright.  A module the curriculum tree places in no domain fails the
+gate.
+
+The violations present when the gate was written are pinned, one row per
+line, in \code{bin/curate/lesson\_notation\_debt.tsv}; a new violation
+fails, a row that nothing matches any more fails too (delete it), and the
+file only grows through \code{--write --grow "<reason>"}.  Decisions that
+are not debt (a unit published by a cited source, the excess properties)
+live in \code{lesson\_notation\_allowed.tsv}.  The spelling of unit strings
+is specified and switched off until its one mechanical pass has run.  What
+the gate does not read: a symbol in running prose or in an SVG label, and
+whether a displayed number is in the unit its gloss names.
+
 \subsection*{When a tool changes}
 
 A knob added or removed, a chip relabelled, a witness re-parameterised:
