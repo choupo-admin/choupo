@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 118,
-  "linkCount": 872,
-  "chapterCount": 134,
+  "conceptCount": 124,
+  "linkCount": 895,
+  "chapterCount": 139,
   "concepts": [
     {
       "id": "exact-differential",
@@ -5006,6 +5006,37 @@
       ]
     },
     {
+      "id": "capital-cost",
+      "name": "Capital cost",
+      "terms": [
+        "capital cost",
+        "total capital investment"
+      ],
+      "not": [],
+      "tool": "plant-cost",
+      "toolLabel": "Capital cost of a plant",
+      "key": "fixed-capital-working-capital-and-the-estimate-class",
+      "title": "Fixed capital, working capital and the estimate class",
+      "linkedFrom": [
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "front-end-loading",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "six-tenths-rule",
       "name": "Six-tenths rule",
       "terms": [
@@ -5017,6 +5048,155 @@
       "key": "purchased-cost-as-a-function-of-size",
       "title": "Purchased cost as a function of size",
       "linkedFrom": []
+    },
+    {
+      "id": "operating-cost",
+      "name": "Operating cost",
+      "terms": [
+        "operating cost",
+        "cost of manufacture"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
+      "title": "Cost of manufacture: the itemised sum and the three-term form",
+      "linkedFrom": [
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "demand-forecast",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "cash-flow",
+      "name": "Cash flow",
+      "terms": [
+        "cash flow"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "front-end-loading",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "patent-expiry",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "demand-forecast",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "net-present-value",
+      "name": "Net present value",
+      "terms": [
+        "net present value",
+        "NPV"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "discount-rate",
+      "name": "Discount rate",
+      "terms": [
+        "discount rate"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "patent-expiry",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "break-even",
+      "name": "Break-even",
+      "terms": [
+        "break-even",
+        "break even"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "break-even-the-operating-npv-and-price-answers",
+      "title": "Break-even: the operating, NPV and price answers",
+      "linkedFrom": [
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "friction-factor",
@@ -6986,6 +7166,10 @@
         {
           "concept": "dew-point",
           "in": "Product temperatures and duties"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "Equipment sizing"
         }
       ]
     },
@@ -8423,6 +8607,10 @@
         {
           "concept": "percent-excess",
           "in": "Excess at the inlet and the recirculation ratio"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Excess at the inlet and the recirculation ratio"
         }
       ]
     },
@@ -9172,7 +9360,12 @@
       "tool": "optimizers",
       "label": "Optimisation of a flowsheet",
       "homes": 1,
-      "marks": []
+      "marks": [
+        {
+          "concept": "capital-cost",
+          "in": "Problem statement and test landscapes"
+        }
+      ]
     },
     {
       "tool": "quasi-newton",
@@ -9337,6 +9530,21 @@
       ]
     },
     {
+      "tool": "front-end-loading",
+      "label": "front-end-loading",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "capital-cost",
+          "in": "Choupo at each stage"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Choupo at each stage"
+        }
+      ]
+    },
+    {
       "tool": "process-safety",
       "label": "process-safety",
       "homes": 0,
@@ -9460,6 +9668,37 @@
       ]
     },
     {
+      "tool": "sines-pta",
+      "label": "sines-pta",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "cash-flow",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "break-even",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Net present value of the simplified appraisal"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Net present value of the simplified appraisal"
+        }
+      ]
+    },
+    {
       "tool": "tree-of-chemistry",
       "label": "tree-of-chemistry",
       "homes": 0,
@@ -9471,6 +9710,48 @@
       ]
     },
     {
+      "tool": "patent-expiry",
+      "label": "patent-expiry",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "cash-flow",
+          "in": "Market volume before loss of exclusivity"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Revenue and present value"
+        }
+      ]
+    },
+    {
+      "tool": "economics-errors",
+      "label": "economics-errors",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "break-even",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Tax on taxable income"
+        }
+      ]
+    },
+    {
       "tool": "demand-forecast",
       "label": "demand-forecast",
       "homes": 0,
@@ -9478,13 +9759,40 @@
         {
           "concept": "order-of-magnitude",
           "in": "Units of a series"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Production fraction and design production"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "The engine's cases"
         }
       ]
     },
     {
       "tool": "plant-cost",
       "label": "Capital cost of a plant",
-      "homes": 1,
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "operating-cost",
+          "in": "Working capital"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Interest during construction and the loan schedule"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Interest during construction and the loan schedule"
+        }
+      ]
+    },
+    {
+      "tool": "plant-running-cost",
+      "label": "Operating cost, cash flow and break-even of a plant",
+      "homes": 5,
       "marks": []
     },
     {

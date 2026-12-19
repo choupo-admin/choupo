@@ -224,7 +224,7 @@ export const DEMAND_STEPS: readonly LessonStep[] = [
       + "give through the tablets in a pack and the mass of a packaged tablet. The chapter turns a forecast into the list by dividing the sold quantity of each year "
       + "by the design production and capping at 1; a year capped at 1 is one in which the forecast market would take more than the plant can make, so that the plant "
       + "and not the market limits the revenue. The engine then evaluates the year's revenue as the production fraction times the full-production revenue, and the "
-      + "variable part of the cost of manufacture likewise; the fixed part of the cost does not follow the production (Example 7). The batch plan covers a declared "
+      + "variable part of the {@operating-cost|cost of manufacture} likewise; the fixed part of the cost does not follow the production (Example 7). The batch plan covers a declared "
       + "production with a whole number of lots (Example 8).",
     formula: String.raw`u_j=\min\!\left(1,\;\frac{N_j}{Q}\right)\qquad G=Q\,n_{\mathrm{t}}\,w_{\mathrm{t}}\qquad R_j=u_j\,R\qquad N_{\mathrm{lot}}=\left\lceil\frac{G}{B}\right\rceil`,
     where: [
@@ -412,7 +412,7 @@ export const DEMAND_LIMITS: readonly LessonLimit[] = [
     id: "engine-cases",
     title: "The engine's cases",
     body: "The engine forecasts no demand. The two cases of the live examples declare their own production fractions, production, lot, times and prices as assumptions of "
-      + "the case, and the engine computes the revenue, the cost, the batch plan and the cash flow from them. The list `rampUp` of the ammonia case is read as it is declared; "
+      + "the case, and the engine computes the revenue, the cost, the batch plan and the {@cash-flow|cash flow} from them. The list `rampUp` of the ammonia case is read as it is declared; "
       + "the design production of the tablet plant is the only quantity set from the controls of the chapter.",
   },
   {

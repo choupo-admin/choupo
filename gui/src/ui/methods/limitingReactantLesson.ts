@@ -232,7 +232,7 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "costs: every mole of excess travels round the loop through the compressor, the exchangers and the "
       + "separation on every pass.  The recirculation ratio of the {@percent-excess|excess reactant} measures that cost: the moles "
       + "of B that leave the reactor unreacted per mole of B consumed.  The excess is the variable to sweep, with "
-      + "everything else held, against the operating cost.",
+      + "everything else held, against the {@operating-cost|operating cost}.",
     formula: String.raw`\rho_B = \frac{F_B^\mathrm{in} - \nu\,X\,F_A^\mathrm{in}}{\nu\,X\,F_A^\mathrm{in}}
 = \frac{r_\mathrm{in}}{\nu X} - 1`,
     where: [

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 118 concepts, each with one home section, and 872 links to them from the prose of 134 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 124 concepts, each with one home section, and 895 links to them from the prose of 139 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -119,7 +119,13 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
 | Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 6 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
+| Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 4 chapters |
 | Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 0 chapters |
+| Operating cost (`operating-cost`) | cost of manufacture | `plant-running-cost`: Cost of manufacture: the itemised sum and the three-term form (`step=cost-of-manufacture-the-itemised-sum-and-the-three-term-form`) | 5 chapters |
+| Cash flow (`cash-flow`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 6 chapters |
+| Net present value (`net-present-value`) | NPV | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
+| Discount rate (`discount-rate`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
+| Break-even (`break-even`) | break even | `plant-running-cost`: Break-even: the operating, NPV and price answers (`step=break-even-the-operating-npv-and-price-answers`) | 2 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 3 chapters |

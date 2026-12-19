@@ -448,7 +448,7 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
     id: "stage-count-not-a-design",
     title: "Equipment sizing",
     body: "The result is a stage count, not a design: column diameter, tray spacing, "
-      + "downcomers, flooding margin, pressure drop and capital cost are computed by a "
+      + "downcomers, flooding margin, pressure drop and {@capital-cost|capital cost} are computed by a "
       + "sizing calculation on a solved stage-by-stage column.",
   },
   {
