@@ -1272,6 +1272,29 @@ only on green; repeat after a fix that touches `src/`.  The same night the two
 sessions pushed to `main` over each other's running integration; hence the
 second sentence: one session owns the main line until it writes LANDED.
 
+### A preflight red fixed by a text commit never re-runs the whole preflight (Vítor, 2026-12-18)
+
+The defect: after a preflight red (`check_pins_fresh` on stale manifests, lote
+41), the text fix was followed by `bin/integrate --preflight` again, and the
+whole preflight ran again -- every PRE gate, the GUI vitest and
+`generated_artefacts --check`, about 20 minutes -- for a delta of a few text
+files.  Vítor forbade the repetition.  The tool now reads the last preflight
+verdict of the same branch in `<git-common-dir>/integrate-verdicts/`; when its
+head is an ancestor of the new one it runs only (a) the checks that verdict
+recorded as failed, (b) the gates `bin/curate/reach.py` maps to the files that
+differ between that verdict's tree and the new merged tree, (c) the GUI tests
+if `gui/` changed or they failed, (d) `generated_artefacts --check`, and
+`make all` only when a re-run needs a binary.  The other checks are CARRIED
+from that verdict; the row reads "incremental preflight on <sha>: N re-run, M
+carried" and has the same name and tally as a whole preflight, so the walk-gate
+(which decides the same way before a `--fast` or a sweep), a later incremental
+run and `--amend` read it unchanged.  The whole preflight runs, with its reason
+printed, when the delta touches `src/`, the build or `bin/runTests`, when it
+reaches the full sweep, when no earlier verdict exists or its failed rows are
+not all listed, or with `--full`.  `--plan --preflight <branch>` prints the
+decision.  A preflight still records `unvalidated`: it authorises no push, the
+integration validates.  Proof: `bin/curate/_testIntegratePreflightIncr.py`.
+
 ### A fix after a sweep is validated on its delta (Vítor, 2026-12-17)
 
 The defect: on 2026-12-17 lote 38 ran three full sweeps of about 1 h 40
