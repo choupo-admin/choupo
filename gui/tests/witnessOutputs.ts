@@ -308,6 +308,12 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     file: "hansen_screen.csv",
     readBy: ["solventMixtureLesson.test.ts"],
   },
+  //  The solvent-screen chapter (C766): the catalogue ranked against polystyrene (pure rows and best blends).
+  {
+    caseDir: "tutorials/props/solvents/solvent04_screen_polystyrene",
+    file: "solvent_screen.csv",
+    readBy: ["solventScreenLesson.test.ts"],
+  },
   //  The solvent-mixture chapter (C535): the engine's Hildebrand ladder beside the length of the Hansen triple.
   {
     caseDir: "tutorials/props/molecular/solubility01_hildebrand_ladder",

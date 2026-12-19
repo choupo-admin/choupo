@@ -6066,6 +6066,29 @@
           }
         }
       ]
+    },
+    "solvent-screen": {
+      "references": [
+        {
+          "text": "Hansen, C. M. (1967). The Three Dimensional Solubility Parameter and Solvent Diffusion Coefficient. Danish Technical Press, Copenhagen.",
+          "note": "The three-dimensional solubility parameter, original.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library record: author, title, Danish Technical Press, 1967 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Hansen, C. M. (2007). Hansen Solubility Parameters: A User's Handbook, 2nd ed. CRC Press. ISBN 978-0-8493-7248-3.",
+          "doi": "10.1201/9781420006834",
+          "note": "The handbook of Hansen solubility parameters.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1201/9781420006834: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); Open Library ISBN 9780849372483",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

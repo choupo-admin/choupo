@@ -36,6 +36,7 @@ operations
         type       solventScreen;
         target     polystyrene;
         T          298.15 K;
+        R0         7159.2;   // Pa^0.5 = the record's hansen.R0 (Hansen 1967, row G); the op's own declaration wins over the record's, so a solute without a measured radius needs this line (the EduTool chapter solvent-screen overrides it for another solute)
         blends     3;
         step       0.1;
         top        10;

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 148 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 149 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -44,6 +44,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - UNIFAC (activity coefficients from groups) (`unifac-theory`, A): Activity coefficients of a liquid mixture from its structural groups.
 - COSMO-SAC (`cosmo-sac-theory`, A): Activity coefficients from sigma-profiles, with the engine.
 - Choosing a solvent, or a solvent mixture (`solvent-mixture`, C): Hansen distance of solvents and blends from a solute.
+- Every solvent in the catalogue (`solvent-screen`, C): Every catalogue solvent, and blends of two and three, ranked for a solute.
 - Binary parameters from measured data (`database-to-parameters`, A): Regress an NRTL pair on measured bubble points, and grade it.
 - Validity of fitted activity-coefficient models (`fitted-model-limits`, C): Tests and limits for the use of a fitted activity-coefficient model.
 - Enthalpy, standard state and equilibrium (`standard-state`, C): Enthalpy, standard state, zero of enthalpy and equilibrium constant.
@@ -218,7 +219,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Pure substances and cycles (`pure-fluids-cycles`): `pure-fluid-states`, `rankine-cycle`.
 - Equations of state (`equations-of-state`): `two-roots`, `pcsaft-theory`.
 - Phase equilibrium (`phase-equilibrium`): `phases-in-contact`, `how-many-phases`, `sle-pair`.
-- Liquid-mixture models (`mixtures`): `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `database-to-parameters`, `fitted-model-limits`.
+- Liquid-mixture models (`mixtures`): `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
 - Chemical equilibrium (`chemical-equilibrium`): `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
 - Electrolyte solutions (`electrolyte-solutions`): `bjerrum`, `salt-mixing`, `sour-water`.
 - Electrolyte activity models (`electrolyte-model-choice`): `electrolyte-models`, `electrolyte-engineering`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-side-by-side`.

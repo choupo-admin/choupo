@@ -484,6 +484,7 @@
         "unifac-theory",
         "cosmo-sac-theory",
         "solvent-mixture",
+        "solvent-screen",
         "database-to-parameters",
         "fitted-model-limits",
         "standard-state",
@@ -556,6 +557,7 @@
             "unifac-theory",
             "cosmo-sac-theory",
             "solvent-mixture",
+            "solvent-screen",
             "database-to-parameters",
             "fitted-model-limits"
           ]
@@ -1335,6 +1337,12 @@
           "label": "Solvent choice",
           "why": "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs.",
           "href": "/app/?workspace=methods&tool=solvent-mixture"
+        },
+        {
+          "tool": "solvent-screen",
+          "label": "Solvent screen",
+          "why": "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute.",
+          "href": "/app/?workspace=methods&tool=solvent-screen"
         },
         {
           "tool": "database-to-parameters",
@@ -2195,8 +2203,8 @@
       ]
     }
   ],
-  "liveTools": 148,
-  "registryTools": 149,
+  "liveTools": 149,
+  "registryTools": 150,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4386,6 +4394,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=solvent-mixture"
+    },
+    {
+      "id": "solvent-screen",
+      "label": "Every solvent in the catalogue",
+      "blurb": "Every catalogue solvent, and blends of two and three, ranked for a solute.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "The Hansen distance and the relative energy difference of every solvent of the catalogue against one solute; the ranked list and the count inside the sphere; the best blends of two and of three by the volume-fraction rule; the radius a solute without a measured one has to be given; why a blend not tested for one liquid is a candidate and not a recipe.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=solvent-screen"
     },
     {
       "id": "calculated-to-bought",

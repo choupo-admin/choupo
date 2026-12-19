@@ -192,6 +192,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
                 { tool: "cosmo-sac-theory", label: "COSMO-SAC", why: "Activity coefficients from the screening charge of the molecules alone: sigma profiles and the segment interactions, with no pair data." },
                 { tool: "solvent-mixture", label: "Solvent choice", why: "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs." },
+                { tool: "solvent-screen", label: "Solvent screen", why: "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute." },
                 { tool: "database-to-parameters", label: "Regression", why: "An NRTL pair regressed on measured bubble points, with its grade." },
                 { tool: "fitted-model-limits", label: "Validity", why: "Consistency of the data, fit windows, extrapolation, and the partition between two liquids." },
               ],

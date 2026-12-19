@@ -299,6 +299,7 @@ import { SALT_MIXING_QUIZ, SALT_MIXING_STEPS } from "../src/ui/methods/saltMixin
 import { SINES_QUIZ, SINES_STEPS } from "../src/ui/methods/sinesPtaLesson.js";
 import { SLE_QUIZ, SLE_STEPS } from "../src/ui/methods/slePairLesson.js";
 import { SOLVENT_QUIZ, SOLVENT_STEPS } from "../src/ui/methods/solventMixtureLesson.js";
+import { SOLVENT_SCREEN_QUIZ, SOLVENT_SCREEN_STEPS } from "../src/ui/methods/solventScreenLesson.js";
 import { SOURWATER_QUIZ, SOURWATER_STEPS, SourWaterTool } from "../src/ui/methods/SourWaterTool.js";
 import { SYNGAS_QUIZ, SYNGAS_STEPS } from "../src/ui/methods/syngasLesson.js";
 import { SyngasTool } from "../src/ui/methods/SyngasTool.js";
@@ -788,6 +789,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: SOLVENT_QUIZ, quizName: "SOLVENT_QUIZ", lesson: SOLVENT_STEPS, lessonName: "SOLVENT_STEPS",
     file: "src/ui/methods/SolventMixtureTool.tsx",
     maxQuestions: { n: 8, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, four numerical problems (distance, blend, basis conversion, variance identity) are added with their answers" },
+  },
+  "solvent-screen": {
+    quiz: SOLVENT_SCREEN_QUIZ, quizName: "SOLVENT_SCREEN_QUIZ", lesson: SOLVENT_SCREEN_STEPS, lessonName: "SOLVENT_SCREEN_STEPS",
+    file: "src/ui/methods/SolventScreenTool.tsx",
   },
   "sour-water": {
     quiz: SOURWATER_QUIZ, quizName: "SOURWATER_QUIZ", lesson: SOURWATER_STEPS, lessonName: "SOURWATER_STEPS",
