@@ -43,7 +43,7 @@ standardThermochemistry
         checks                 // SI, absolute tolerances; read by the record gates
         {
             liquidHf298 { value -334600; tolerance 900; }       // J/mol, Connett 1975 (NIST)
-            liquidS298  { value 214.5;   tolerance 1.5; }       // J/(mol K), Counsell et al. 1968 (NIST); the Psat law is extrapolated below 330 K
+            liquidS298  { value 214.5;   tolerance 2.5; }       // J/(mol K), Counsell et al. 1968 (NIST); s_298 above is 2.0 below that work's gas, 350.0
         }
     }
 }

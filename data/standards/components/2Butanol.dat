@@ -37,7 +37,7 @@ standardThermochemistry
     //  Benson 1971, printed twice), 49.66 +/- 0.08 (Wadso 1966), i.e. 49.7 to
     //  49.9 to the ideal gas. UNCERTAINTY 0.1 kJ/mol, that spread; 48.5
     //  (McCurdy & Laidler 1963) lies 1.2 below and is not used.
-    //  No entropy check, and the reason: the derived liquid entropy is 228.9
+    //  No entropy check, and the reason: the derived liquid entropy is 228.4
     //  J/(mol K) against 214.7 and 213.1 measured (Andon et al. 1971, NIST).
     //  This heat cannot repair it: s_298 above is 364.69 where NIST gives 355.4
     //  to 358.5 for the gas, and the vapour pressure is extrapolated below 323
