@@ -2408,6 +2408,10 @@ declared basis, the Teas fractions, the tangent-plane phase check that declines 
 Hansen's observed dissolution ratings.  Six worked examples on the engine's rows and eight problems with answers.
 \declaredanchor{ch:hansen-mixture}
 
+\subsection*{Every solvent in the catalogue \quad(\code{tool=solvent-screen})}\label{sec:edu-solvent-screen}
+A handbook chapter on the screening of the whole catalogue against one solute by Hansen parameters (C766), the question of the previous chapter asked the other way round.  The engine's \code{solventScreen} operation runs in the browser on \code{props/solvents/solvent04\_screen\_polystyrene}: the reader picks the solute from the catalogue (the operation's \code{target}) and, for a solute whose record carries no measured radius, sets the radius $R_0$ (the operation's \code{R0}), marked as the reader's own assumption; the measured solute of the case, polystyrene, keeps the radius of its record.  Four sections define the screen, the distance and the relative energy difference, the ranked list of every solvent with its count inside the sphere, and the best blends of two and of three by the volume-fraction rule, and a last one names what the list leaves open: the one-liquid test is not run (the word is \emph{notChecked}) and the distance is an affinity, not a solubility.  Three worked examples read the engine's CSV: the ranked table with a bar of RED, the best solvent's distance recomputed from its triple beside the engine's, and the best pairs and triples with the best pair's average recomputed from its parents.  Four problems with answers.  Every number on the page is a row of the run or the page's marked arithmetic on those rows.
+\declaredanchor{sec:hansen-screen}
+
 \subsection*{Design heuristics \quad(\code{tool=rules-of-thumb})}\label{sec:edu-rules-of-thumb}
 A handbook chapter on the use of a rule of thumb: the number of designs of a problem, $N=\prod_j k_j$; the cost of a heuristic screen,
 $C_1 = Ns+nc$ against $C_0=Nc$, which repays its cost when $s/c<1-n/N$; and the deviation $\delta=(Q_s-Q_h)/Q_s$ of a stated range from a

@@ -80,7 +80,7 @@ export type MethodToolId =
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
   | "front-end-loading" | "process-safety" | "overpressure" | "letdown"
   | "plant-layout" | "gmp-layout" | "pool-fire" | "bund" | "materials" | "syngas"
-  | "dimensionless-groups" | "correlation-simplicity" | "data-reconciliation" | "solvent-mixture"
+  | "dimensionless-groups" | "correlation-simplicity" | "data-reconciliation" | "solvent-mixture" | "solvent-screen"
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
@@ -2516,6 +2516,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Hansen parameters and the reference temperature of a placement; the distance and the relative energy difference to the sphere of a solute; the volume-fraction mixture rule, derived within regular-solution theory; the conversion of a declared basis to volume fractions; the Teas fractions; the phase check that declines to average a pair the activity model finds two-phase; the comparison with Hansen's observed dissolution ratings.",
     theory: "ch:hansen-mixture",
+  },
+  //  C766 (2026-12-19): the sibling's question asked the other way round --
+  //  one solute against EVERY catalogue solvent and the best blends of two and
+  //  three, by the engine's `solventScreen` operation run in the browser.
+  {
+    id: "solvent-screen", level: "core", blurb: "Every catalogue solvent, and blends of two and three, ranked for a solute.",
+    label: "Every solvent in the catalogue",
+    discipline: "Thermodynamics", kind: "selection", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The Hansen distance and the relative energy difference of every solvent of the catalogue against one solute; the ranked list and the count inside the sphere; the best blends of two and of three by the volume-fraction rule; the radius a solute without a measured one has to be given; why a blend not tested for one liquid is a candidate and not a recipe.",
+    theory: "sec:hansen-screen",
   },
   //  COMMISSIONED 2026-11-24 (DEV.md 4c C503), from a reading of a practitioner's
   //  design book: a calculation gives a minimum specification and a purchase

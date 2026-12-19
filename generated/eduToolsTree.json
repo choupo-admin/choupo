@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 144,
+      "chapterCount": 145,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -147,6 +147,12 @@
           "label": "Solvent choice",
           "why": "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs.",
           "href": "/app/?workspace=methods&tool=solvent-mixture"
+        },
+        {
+          "tool": "solvent-screen",
+          "label": "Solvent screen",
+          "why": "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute.",
+          "href": "/app/?workspace=methods&tool=solvent-screen"
         },
         {
           "tool": "database-to-parameters",
@@ -1010,7 +1016,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 37,
+      "chapterCount": 38,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1125,6 +1131,12 @@
           "label": "Solvent choice",
           "why": "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs.",
           "href": "/app/?workspace=methods&tool=solvent-mixture"
+        },
+        {
+          "tool": "solvent-screen",
+          "label": "Solvent screen",
+          "why": "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute.",
+          "href": "/app/?workspace=methods&tool=solvent-screen"
         },
         {
           "tool": "database-to-parameters",
@@ -1340,7 +1352,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 13,
+      "chapterCount": 14,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1407,6 +1419,12 @@
           "label": "Solvent choice",
           "why": "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs.",
           "href": "/app/?workspace=methods&tool=solvent-mixture"
+        },
+        {
+          "tool": "solvent-screen",
+          "label": "Solvent screen",
+          "why": "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute.",
+          "href": "/app/?workspace=methods&tool=solvent-screen"
         },
         {
           "tool": "database-to-parameters",
@@ -1529,7 +1547,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 8,
+      "chapterCount": 9,
       "chapters": [
         {
           "tool": "mixture-equilibrium",
@@ -1566,6 +1584,12 @@
           "label": "Solvent choice",
           "why": "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs.",
           "href": "/app/?workspace=methods&tool=solvent-mixture"
+        },
+        {
+          "tool": "solvent-screen",
+          "label": "Solvent screen",
+          "why": "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute.",
+          "href": "/app/?workspace=methods&tool=solvent-screen"
         },
         {
           "tool": "database-to-parameters",
@@ -5359,6 +5383,12 @@
     },
     {
       "id": "solvent-mixture",
+      "home": "mixtures",
+      "family": "mixtures",
+      "referencedFrom": []
+    },
+    {
+      "id": "solvent-screen",
       "home": "mixtures",
       "family": "mixtures",
       "referencedFrom": []

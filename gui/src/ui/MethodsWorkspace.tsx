@@ -450,6 +450,9 @@ const DataReconciliationTool = lazy(() =>
 const SolventMixtureTool = lazy(() =>
   import("./methods/SolventMixtureTool.js")
     .then((m) => ({ default: m.SolventMixtureTool })));
+const SolventScreenTool = lazy(() =>
+  import("./methods/SolventScreenTool.js")
+    .then((m) => ({ default: m.SolventScreenTool })));
 const MaterialsTool = lazy(() =>
   import("./methods/MaterialsTool.js")
     .then((m) => ({ default: m.MaterialsTool })));
@@ -798,6 +801,7 @@ export function MethodsWorkspace() {
               : tool === "correlation-simplicity" ? <CorrelationSimplicityTool />
               : tool === "data-reconciliation" ? <DataReconciliationTool />
               : tool === "solvent-mixture" ? <SolventMixtureTool />
+              : tool === "solvent-screen" ? <SolventScreenTool />
               : tool === "linear-algebra-without-pain" ? <LinearAlgebraTool />
               : tool === "relaxation" ? <RelaxationTool />
               : tool === "wegstein" ? <WegsteinTool />
