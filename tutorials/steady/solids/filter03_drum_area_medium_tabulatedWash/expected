@@ -55,9 +55,9 @@ kpi     drum                   solidsMassFraction 0.191000000117   1e-4
 kpi     drum                   submergence      0.33             1e-4
 kpi     drum                   washFractionOfCycle 0.270100626386   1e-4
 kpi     drum                   wash_m3_s        0.000200591686097 1e-4
-boundary global                 H_feeds_kW       -14978.4745451   1e-4
+boundary global                 H_feeds_kW       -14952.0838436   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -14978.4745451   1e-4
+boundary global                 H_products_kW    -14952.0838436   1e-4
 source  drum                   liquidDensity    referenceEquation.IAPWS95 exact
 source  drum                   liquidViscosity  Vogel/GrunbergNissan exact
 boundary global                 noBoundary       false            exact

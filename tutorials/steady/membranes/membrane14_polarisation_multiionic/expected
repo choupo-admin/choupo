@@ -32,9 +32,9 @@ kpi     NF                     hydraulicDiameter 0.00126          1e-4
 kpi     NF                     mu_feed          0.001002         1e-4
 kpi     NF                     rho_feed         998.955054984    1e-4
 kpi     NF                     Q_kW             -0.107540487283  1e-4
-boundary global                 H_feeds_kW       -17691.531184    1e-4
+boundary global                 H_feeds_kW       -17656.2336284   1e-4
 boundary global                 Q_boundary_kW    -0.107540487283  1e-4
-boundary global                 H_products_kW    -17691.6387247   1e-4
+boundary global                 H_products_kW    -17656.3411691   1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 0.107540487283   1e-4
 utility NF                     cooling.-.unserved 1                1e-4

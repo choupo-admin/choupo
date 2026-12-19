@@ -19,9 +19,9 @@ kpi     L1                     regime           2                1e-4
 kpi     L1                     reynolds         121171.225978    1e-4
 kpi     L1                     velocity         2.78296512002    1e-4
 kpi     L1                     viscosity        0.00120188890193 1e-4
-boundary global                 H_feeds_kW       -84125.6618826   1e-4
+boundary global                 H_feeds_kW       -83967.0362731   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -84125.8566601   1e-4
+boundary global                 H_products_kW    -83967.2310506   1e-4
 boundary global                 noBoundary       false            exact
 closure L1                     raw_kW           -0.194777454089  1e-4
 closure L1                     step_kW          5.65298250876e-07 1e-4

@@ -21,8 +21,8 @@ utility cryst                  cooling.chilledWater.duty_kW -1.73650633553   1e-
 utility cryst                  cooling.chilledWater.T 298.15           1e-4
 utility cryst                  cooling.chilledWater.kg_s 0.0826907778825  1e-4
 utility cryst                  cooling.chilledWater.eur_h 0.0250056912317  1e-4
-boundary global                 H_feeds_kW       -8364.13144316   1e-4
+boundary global                 H_feeds_kW       -8350.15920078   1e-4
 boundary global                 Q_boundary_kW    -1.73650633553   1e-4
-boundary global                 H_products_kW    -8365.86794949   1e-4
+boundary global                 H_products_kW    -8351.89570712   1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 1.73650633553    1e-4

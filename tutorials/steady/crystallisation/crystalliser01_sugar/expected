@@ -2,7 +2,7 @@
 # kind   name      key         expected        reltol
 stream  feed                   F                0.0277777777778  1e-4
 stream  magma                  F                0.0277777777778  1e-4
-kpi     cryst                  Q_removed        271677.114808    1e-4
+kpi     cryst                  Q_removed        271435.050535    1e-4
 kpi     cryst                  T_op             293.15           1e-4
 kpi     cryst                  c_sat            2.026            1e-4
 kpi     cryst                  crystal_flow     0.564469958333   1e-4
@@ -13,11 +13,14 @@ kpi     cryst                  solute_in        1.4262375        1e-4
 kpi     cryst                  yield            0.395775569169   1e-4
 stream  feed                   T                353.15           1e-4
 stream  magma                  T                293.15           1e-4
-kpi     cryst                  Q_kW             -271.677114808   1e-4
-boundary global                 H_feeds_kW       -15772.7563326   1e-4
-boundary global                 Q_boundary_kW    -271.677114808   1e-4
-boundary global                 H_products_kW    -16044.4334474   1e-4
-utility cryst                  cooling.chilledWater.duty_kW -271.677114808   1e-4
+kpi     cryst                  Q_kW             -271.435050535   1e-4
+boundary global                 H_feeds_kW       -15759.3780637   1e-4
+boundary global                 Q_boundary_kW    -271.435050535   1e-4
+boundary global                 H_products_kW    -16030.881804    1e-4
+utility cryst                  cooling.chilledWater.duty_kW -271.435050535   1e-4
 utility cryst                  cooling.chilledWater.T 293.15           1e-4
-utility cryst                  cooling.chilledWater.kg_s 12.9370054671    1e-4
-utility cryst                  cooling.chilledWater.eur_h 3.91215045324    1e-4
+utility cryst                  cooling.chilledWater.kg_s 12.9254785969    1e-4
+utility cryst                  cooling.chilledWater.eur_h 3.9086647277     1e-4
+boundary global                 residual_kW      0.0686897313008  abs:0.002714
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 271.435050535    1e-4

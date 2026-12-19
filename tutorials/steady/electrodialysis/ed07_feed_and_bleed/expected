@@ -67,8 +67,8 @@ utility rectifier              power.electricity.eur_h 0.0138080324164  1e-4
 kpi     ED                     drawsPower       1                1e-4
 kpi     rectifier              drawsPower       1                1e-4
 kpi     rectifier              eta_rectifier    1                1e-4
-kpi     MIX                    Q_kW             -1.81898940355e-12 abs:0.0001
-boundary global                 H_feeds_kW       -15985.7019454   1e-4
-boundary global                 Q_boundary_kW    -1.81898940355e-12 abs:0.0001
-boundary global                 H_products_kW    -15985.7019454   1e-4
+kpi     MIX                    Q_kW             0                abs:0.0001
+boundary global                 H_feeds_kW       -15953.973818    1e-4
+boundary global                 Q_boundary_kW    0                abs:0.0001
+boundary global                 H_products_kW    -15953.973818    1e-4
 boundary global                 noBoundary       false            exact

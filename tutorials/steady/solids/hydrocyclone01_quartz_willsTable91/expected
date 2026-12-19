@@ -77,8 +77,8 @@ kpi     cyclone                underflow_d50_um 402.283643301    1e-4
 kpi     cyclone                underflow_d80_um 997.391822545    1e-4
 kpi     cyclone                underflow_d90_um 1474.95296219    1e-4
 kpi     cyclone                underflow_solids_kg_s 18.2133368908    1e-4
-boundary global                 H_feeds_kW       -672776.520965   1e-4
+boundary global                 H_feeds_kW       -672272.711367   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -672776.520965   1e-4
+boundary global                 H_products_kW    -672272.711367   1e-4
 source  cyclone                liquidDensity    referenceEquation.IAPWS95 exact
 boundary global                 noBoundary       false            exact

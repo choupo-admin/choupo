@@ -68,9 +68,9 @@ kpi     stack                  sizeMassClosure  5.76117439474e-18 abs:1e-09
 kpi     stack                  solidsMassFlow_kg_s 0.0376382347833  1e-4
 kpi     stack                  solidsTo_sediment 0.805486725267   1e-4
 kpi     stack                  vWall_cut_m_s    0.000595051728837 1e-4
-boundary global                 H_feeds_kW       -44305.971382    1e-4
+boundary global                 H_feeds_kW       -44218.2024518   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -44305.971382    1e-4
+boundary global                 H_products_kW    -44218.2024518   1e-4
 source  stack                  liquidDensity    referenceEquation.IAPWS95 exact
 source  stack                  liquidViscosity  Vogel/GrunbergNissan exact
 kpi     stack                  solidsVolumeFraction_feed 0.00499521639713 1e-4

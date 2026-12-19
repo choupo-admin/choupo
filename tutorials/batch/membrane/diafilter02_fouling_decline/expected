@@ -55,7 +55,7 @@ ledger  retentate->(external_boundary) material.external.dn.NaCl 9.33036682881e-
 ledger  retentate->(external_boundary) material.external.dn.water 2.63980061434    1e-4
 ledger  retentate->(external_boundary) material.external.valid invalid          exact
 ledger  (external_boundary)->retentate material.externalIntake.dn.water 2.64011289797    1e-4
-ledger  (external_boundary)->retentate material.externalIntake.H_kJ -756132.536334   1e-4
+ledger  (external_boundary)->retentate material.externalIntake.H_kJ -754579.580342   1e-4
 ledger  (external_boundary)->retentate material.externalIntake.valid valid            exact
 kpi     retentate              R_avgVsInitialFeed_MgSO4 0.998482427634   1e-4
 kpi     retentate              R_avgVsInitialFeed_NaCl 0.901551048917   1e-4

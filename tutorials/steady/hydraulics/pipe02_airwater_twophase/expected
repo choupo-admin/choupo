@@ -23,10 +23,10 @@ kpi     P1                     vaporFraction    0.0149935427785  1e-4
 kpi     P1                     voidFraction     0.68226291998    1e-4
 stream  downstream             T                298.15           1e-4
 stream  feed                   T                298.15           1e-4
-boundary global                 H_feeds_kW       -15910.4198668   1e-4
+boundary global                 H_feeds_kW       -15878.6874279   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -15910.4031258   1e-4
-boundary global                 residual_kW      -0.0167409608985 abs:0.001
+boundary global                 H_products_kW    -15878.6704192   1e-4
+boundary global                 residual_kW      -0.0170086452945 abs:0.001
 source  P1                     liquidDensity    referenceEquation.IAPWS95 exact
 source  P1                     liquidViscosity  Vogel/GrunbergNissan exact
 boundary global                 noBoundary       false            exact

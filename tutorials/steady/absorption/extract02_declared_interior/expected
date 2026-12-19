@@ -19,7 +19,7 @@ kpi     extractor01            converged        1                1e-4
 kpi     extractor01            distribution_benzene 295.38004704     1e-4
 kpi     extractor01            distribution_ethanol 0.555183735816   1e-4
 kpi     extractor01            distribution_water 0.00705390450375 1e-4
-kpi     extractor01            massClosure      8.17880490606e-09 1e-4
+kpi     extractor01            massClosure      8.17880467897e-09 1e-4
 kpi     extractor01            recovery_benzene 0.997633227711   1e-4
 kpi     extractor01            recovery_ethanol 0.442046203683   1e-4
 kpi     extractor01            recovery_water   0.00996580565968 1e-4
@@ -28,7 +28,12 @@ kpi     extractor01            soluteRecovery   0.442046203683   1e-4
 kpi     extractor01            solventToFeed    1.2              1e-4
 kpi     extractor01            splitStages      5                1e-4
 kpi     extractor01            stages           5                1e-4
-boundary global                 H_feeds_kW       -6263.31488417   1e-4
+boundary global                 H_feeds_kW       -6247.67008734   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -6263.31498572   1e-4
-boundary global                 residual_kW      0.000101550743238 abs:0.001
+boundary global                 H_products_kW    -6247.6701887    1e-4
+boundary global                 residual_kW      0.000101358876236 abs:0.001
+kpi     extractor01            E_shortcut       0.523600045418   1e-4
+kpi     extractor01            Kp_feedEnd       0.294675516191   1e-4
+kpi     extractor01            Kp_raffinateEnd  0.41349739704    1e-4
+kpi     extractor01            N_shortcut       1.88462073142    1e-4
+boundary global                 noBoundary       false            exact

@@ -62,9 +62,9 @@ kpi     press                  soluteRemaining  0                1e-4
 kpi     press                  washFractionOfCycle 0.116157117605   1e-4
 kpi     press                  washRatio        4.24755009027    1e-4
 kpi     press                  wash_m3_s        0.000202520999057 1e-4
-boundary global                 H_feeds_kW       -36640.1948166   1e-4
+boundary global                 H_feeds_kW       -36568.008056    1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -36640.1948166   1e-4
+boundary global                 H_products_kW    -36568.008056    1e-4
 source  press                  liquidDensity    referenceEquation.IAPWS95 exact
 source  press                  liquidViscosity  Vogel/GrunbergNissan exact
 boundary global                 noBoundary       false            exact
