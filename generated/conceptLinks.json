@@ -567,40 +567,6 @@
       ]
     },
     {
-      "id": "speciation",
-      "name": "Speciation",
-      "terms": [
-        "speciation"
-      ],
-      "not": [],
-      "tool": "sour-water",
-      "toolLabel": "Sour-water stripping: speciation and the reactive column",
-      "key": "speciation-equations-and-electroneutrality",
-      "title": "Speciation equations and electroneutrality",
-      "linkedFrom": [
-        {
-          "tool": "ionic-solutions",
-          "marks": 1
-        },
-        {
-          "tool": "bjerrum",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-models",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-engineering",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-parameter-sets",
-          "marks": 1
-        }
-      ]
-    },
-    {
       "id": "system-boundary",
       "name": "System boundary",
       "terms": [
@@ -2576,6 +2542,40 @@
       "key": "pressure-drop-holdup-and-the-flood-point",
       "title": "Pressure drop, holdup and the flood point",
       "linkedFrom": []
+    },
+    {
+      "id": "speciation",
+      "name": "Speciation",
+      "terms": [
+        "speciation"
+      ],
+      "not": [],
+      "tool": "ionic-solutions",
+      "toolLabel": "Ionic solutions",
+      "key": "the-species-inside-the-solution",
+      "title": "The species inside the solution",
+      "linkedFrom": [
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "electroneutrality",
@@ -5738,8 +5738,8 @@
     },
     {
       "tool": "sour-water",
-      "label": "Sour-water stripping: speciation and the reactive column",
-      "homes": 1,
+      "label": "sour-water",
+      "homes": 0,
       "marks": [
         {
           "concept": "ph",
@@ -5747,6 +5747,10 @@
         },
         {
           "concept": "vant-hoff-equation",
+          "in": "Weak-electrolyte equilibria of dissolved gases"
+        },
+        {
+          "concept": "speciation",
           "in": "Weak-electrolyte equilibria of dissolved gases"
         },
         {
@@ -6132,12 +6136,8 @@
     {
       "tool": "ionic-solutions",
       "label": "Ionic solutions",
-      "homes": 5,
+      "homes": 6,
       "marks": [
-        {
-          "concept": "speciation",
-          "in": "The species inside the solution"
-        },
         {
           "concept": "element-balance",
           "in": "One balance for each total"

@@ -17,7 +17,7 @@
   BACKLOG C747 P6).
 
   WHAT IS HELD, and the defect each arm would have caught.
-    (a) the chapter as data: seven sections, the five homes it declares
+    (a) the chapter as data: seven sections, the homes it declares
         (electroneutrality, molality, ionic strength, mean ionic activity
         coefficient, pH), no result number typed in the lesson;
     (b) the engine reading on a RECORDED RUN (fixtures/c747_ionic_solutions
@@ -82,9 +82,9 @@ describe("(a) the chapter as data", () => {
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
     expect(IONIC_OPENING.trim().endsWith("?")).toBe(false);
   });
-  it("is the home of the five concepts and of nothing else (speciation keeps its home until the move M6)", () => {
+  it("is the home of the six concepts and of nothing else (speciation moved here by C747 M6)", () => {
     const ids = IONIC_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
-    expect(ids).toEqual(["electroneutrality", "molality", "ionic-strength", "mean-ionic-activity-coefficient", "ph"]);
+    expect(ids).toEqual(["speciation", "electroneutrality", "molality", "ionic-strength", "mean-ionic-activity-coefficient", "ph"]);
   });
   it("names no engine result in the prose", () => {
     const prose = [IONIC_OPENING, ...IONIC_STEPS.map((s) => s.body + (s.note ?? "")), ...IONIC_LIMITS.map((l) => l.body)].join(" ");
@@ -224,9 +224,10 @@ describe("(f) the wiring", () => {
     expect(tex).toContain(`\\label{${IONIC_THEORY_LABEL}}`);
     expect(tex).toContain("\\label{eq:ion-electroneutrality}");
   });
-  it("speciation is marked here and still homed in the sour-water chapter", () => {
-    expect(read("gui/src/ui/methods/ionicSolutionsLesson.ts")).not.toContain('id: "speciation"');
-    expect(read("gui/src/ui/methods/sourWaterLesson.ts")).toContain('id: "speciation"');
-    expect(IONIC_STEPS[0]!.body).toContain("{@speciation|speciation}");
+  it("speciation is homed here (step 1) and marked in the sour-water chapter", () => {
+    expect(read("gui/src/ui/methods/ionicSolutionsLesson.ts")).toContain('id: "speciation"');
+    expect(read("gui/src/ui/methods/sourWaterLesson.ts")).not.toContain('id: "speciation"');
+    expect(read("gui/src/ui/methods/sourWaterLesson.ts")).toContain("{@speciation|speciation}");
+    expect(IONIC_STEPS[0]!.defines!.map((d) => d.id)).toEqual(["speciation"]);
   });
 });

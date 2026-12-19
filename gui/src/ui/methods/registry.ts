@@ -973,7 +973,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  What an ion adds to a balance and to a scale of composition: the charge balance, the molality, the
   //  ionic strength, the mean activity coefficient and the pH, read on a dilute sodium chloride solution
   //  (props/electrolyte/composition02_nacl_dilute).  The models of the coefficient are the chapter on the
-  //  electrolyte models; `speciation` keeps its home in the sour-water chapter until the move M6.
+  //  electrolyte models; `speciation` is homed here (moved from the sour-water chapter by M6).
   {
     id: "ionic-solutions", level: "core",
     blurb: "Charge balance, molality, ionic strength, mean coefficient, pH.",
