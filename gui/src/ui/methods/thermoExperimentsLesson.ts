@@ -69,7 +69,7 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       { sym: "s", means: "Molar entropy of the gas.", unit: "J/(mol K)" },
       { sym: "\\delta q", means: "Heat crossing the boundary in one element of the path.", unit: "J/mol" },
       { sym: "T_b", means: "Absolute temperature of the boundary where the heat crosses.", unit: "K" },
-      { sym: "s_\\mathrm{gen}", means: "Entropy generated inside the gas.", unit: "J/(mol K)" },
+      { sym: "s_\\mathrm{gen}", means: "Molar entropy generated inside the gas.", unit: "J/(mol K)" },
     ],
     note: "Subscripts 1 and 2 are the start and the end of the change.  The work received by the gas "
       + "is positive on compression; the engine's work convention for devices is the same (positive into the "

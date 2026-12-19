@@ -38,7 +38,7 @@ export const LANDSCAPE_OPENING = "The equilibrium composition of a reacting mixt
   + "\\(T\\) and pressure \\(P\\) is the composition of minimum Gibbs energy under the element balances.  "
   + "Mapped over a grid of \\(T\\) and \\(P\\), it gives a landscape: one curve of a chosen metric, a mole "
   + "fraction or an element yield, for each pressure.  Two signs fix the shape of an ideal-gas landscape, "
-  + "that of the reaction enthalpy \\(\\Delta H_\\mathrm{rxn}\\) and that of the change in the number of gas "
+  + "that of the reaction enthalpy \\(\\Delta_r H\\) and that of the change in the number of gas "
   + "moles \\(\\Delta\\nu\\).  A temperature approach \\(|\\Delta T|\\) moves the chemistry to a shifted "
   + "temperature while the physical state stays at \\(T\\), so that the model reports a composition short of "
   + "equilibrium; its effect equals the local slope of the curve multiplied by \\(|\\Delta T|\\), and the "
@@ -110,7 +110,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "endothermic and mole-conserving: a rising curve that pressure hardly moves.  The Gibbs reactor "
       + "never forms \\(K\\); it minimises \\(G\\).  The relations above are the shortest route to the two "
       + "signs, not the computation.",
-    formula: String.raw`\left(\frac{\partial \ln K}{\partial T}\right)_P = \frac{\Delta H_\mathrm{rxn}}{R\,T^{2}}
+    formula: String.raw`\left(\frac{\partial \ln K}{\partial T}\right)_P = \frac{\Delta_r H}{R\,T^{2}}
 \qquad\qquad K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}`,
     where: [
       { sym: "K", means: "the equilibrium constant of the reaction in "
@@ -120,7 +120,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "curve of the figure", unit: "K" },
       { sym: "P", means: "the pressure of the cell; each curve is one "
         + "pressure of the witness's grid", unit: "Pa" },
-      { sym: "\\Delta H_\\mathrm{rxn}", means: "the enthalpy change of the "
+      { sym: "\\Delta_r H", means: "the enthalpy change of the "
         + "reaction, negative when it releases heat; its sign decides "
         + "whether the curve falls or rises with T", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
@@ -159,7 +159,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "undetermined.  A map that crosses a thermicity boundary has solves of both signs, and no single "
       + "signed number describes it; the column does.",
     formula: String.raw`X_\mathrm{reported}(T,P) = X_\mathrm{eq}\!\left(T + s\,|\Delta T|,\; P\right),
-\qquad s = -\operatorname{sgn}\!\left(\Delta H_\mathrm{rxn}\right)`,
+\qquad s = -\operatorname{sgn}\!\left(\Delta_r H\right)`,
     where: [
       { sym: "X_\\mathrm{reported}", means: "what the model reports at the "
         + "physical (T, P) once an approach is declared: the metric of the "
@@ -218,11 +218,11 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "\\(T + |\\Delta T|\\) is a higher temperature on a rising curve: the model with an approach "
       + "reports more NO than the true equilibrium at the physical temperature, an outlet beyond equilibrium "
       + "for the minor product from a parameter intended to fall short.",
-    formula: String.raw`\ce{N2 + O2 <=> 2 NO}\quad (\Delta H_\mathrm{rxn} > 0)
+    formula: String.raw`\ce{N2 + O2 <=> 2 NO}\quad (\Delta_r H > 0)
 \qquad\text{inside}\qquad
-\ce{CH4 + 2 O2 -> CO2 + 2 H2O}\quad (\Delta H_\mathrm{rxn} < 0)`,
+\ce{CH4 + 2 O2 -> CO2 + 2 H2O}\quad (\Delta_r H < 0)`,
     where: [
-      { sym: "\\Delta H_\\mathrm{rxn}", means: "the enthalpy change of each "
+      { sym: "\\Delta_r H", means: "the enthalpy change of each "
         + "reaction as written; the engine reads only the overall one, from "
         + "the feed to the equilibrium, and it is dominated by the "
         + "combustion", unit: "J/mol" },
@@ -273,11 +273,11 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "the reaction as written, negative for a reactant, from the "
         + "`stoichiometry` block of the witness's constant/reactions",
         unit: "—" },
-      { sym: "h_i(T)", means: "the standard-state enthalpy of species i on its "
+      { sym: "h_i(T)", means: "the molar standard-state enthalpy of species i on its "
         + "declared phase, referenced to the elements at 298.15 K: the "
         + "record's `dHf_298` at the datum temperature, or "
         + "`Component::h_formation` beyond it", unit: "J/mol" },
-      { sym: "s_i(T)", means: "the third-law absolute entropy of species i on "
+      { sym: "s_i(T)", means: "the molar third-law absolute entropy of species i on "
         + "its declared phase: the record's `s_298` at the datum, or "
         + "`Component::s_formation` beyond it; for liquid water, the "
         + "vaporisation crossing from the ideal-gas datum", unit: "J/(mol·K)" },

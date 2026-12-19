@@ -6,9 +6,6 @@
 # module<TAB>rule<TAB>symbol<TAB>unit<TAB>reason
 adsorbentSelectionLesson	G6	Q	kJ/kg	unassigned: a hit the design edit lists did not name
 adsorptionIsothermsLesson	G9	q_{0}	mg/g, kg/kg or mmol/g	slice D
-approachToEquilibriumLesson	G4	g_{i}	J/mol	slice B
-approachToEquilibriumLesson	G5	G	J/s	slice B
-approachToEquilibriumLesson	G5	H	J/s	slice B
 batchAdsorptionLesson	G1	R_{g}	J/(mol K)	slice D
 batchAdsorptionLesson	G10	k_{i}	1/s	slice D
 batchAdsorptionLesson	G9	q_{0}	mg/g	slice D
@@ -23,14 +20,6 @@ breakthroughLesson	G9	q_{\mathrm{sat,i}}	mol/kg	slice D
 breakthroughLesson	G9	q_{\mathrm{sat}}	mol/kg	slice D
 chromatographyLesson	G10	k	1/s	slice D
 chromatographyLesson	G9	q_{s}	mol/kg	slice D
-clausGibbsLesson	G4	\Delta g	J/mol	slice A
-clausGibbsLesson	G4	g_{2}	J/mol	slice A
-clausGibbsLesson	G4	g_{8}	J/mol	slice A
-clausGibbsLesson	G4	h_{i}	J/mol	slice A
-clausGibbsLesson	G4	s_{i}	J/(mol K)	slice A
-clausGibbsLesson	G5	H_{\mathrm{in}}	W	slice A
-clausGibbsLesson	G5	H_{\mathrm{out}}	W	slice A
-clausGibbsLesson	G6	Q	W	slice A
 columnNetworkLesson	G3	h	kJ/kmol	slice C
 columnSystemLesson	G3	h_{B}	kJ/kmol	slice C
 columnSystemLesson	G3	h_{D}	kJ/kmol	slice C
@@ -53,22 +42,12 @@ declaredPathwaysLesson	G5	G	J/s	unassigned: a hit the design edit lists did not 
 dryerSelectionLesson	G6	\dot{Q}	kJ/h	slice C; then D1 (unit kJ/h stays until the dryer facts function returns kW)
 dryingBalanceLesson	G4	h_{\mathrm{in}}	kJ/kg dry gas	slice C
 dryingBalanceLesson	G4	h_{\mathrm{out}}	kJ/kg dry gas	slice C
-elementPotentialLesson	G4	g_{s}	J/mol	slice A
-equilibriumLandscapesLesson	G4	h_{i} T	J/mol	slice A
-equilibriumLandscapesLesson	G4	s_{i} T	J/(mol·K)	slice A
 fastSlowLesson	G8	c_{A} [unit]	kmol/m³	unassigned: a hit the design edit lists did not name
 fastSlowLesson	G8	c_{P} [unit]	kmol/m³	unassigned: a hit the design edit lists did not name
-faultDiagnosisLesson	G2	R_{\mathrm{v}}	J/(kg K)	slice B
-faultDiagnosisLesson	G6	Q	kW	slice B
 feedStageLesson	G5	H_{F}	J/mol	slice C
 feedStageLesson	G5	H_{L}	J/mol	slice C
 feedStageLesson	G5	H_{V}	J/mol	slice C
 heatBetweenTwoStreamsLesson	G7	(sign home)		unassigned: a hit the design edit lists did not name
-howManyPhasesLesson	G5	G	J/mol	slice A
-knowKLesson	G8	c_{\mathrm{H}_2,0}	mol/cm3	slice B
-knowKLesson	G8	c_{\mathrm{H}_2}	mol/cm3	slice B
-knowKLesson	G8	c_{\mathrm{OH}}	mol/cm3	slice B
-knowKLesson	G8	c_{i}	mol/cm3	slice B
 lavalNozzleLesson	G4	h	J/kg	slice C
 lavalNozzleLesson	G4	s	J/(kg K)	slice C
 loopPlacementLesson	G3	v	m3/kmol	unassigned: a hit the design edit lists did not name
@@ -81,41 +60,15 @@ membraneSeparationLesson	G8	c_{b} [unit]	kmol/m³	slice D
 merkelLesson	G4	h	kJ per kg dry air	slice C
 merkelLesson	G4	h_{\mathrm{in}}	kJ per kg dry air	slice C
 merkelLesson	G4	h_{\mathrm{out}}	kJ per kg dry air	slice C
-methaneAssemblyLesson	G3	u_{i}	J/kmol	slice B
-methaneAssemblyLesson	G8	c_{\ce{CH4}}	kmol/m3	slice B
-methaneAssemblyLesson	G8	c_{\ce{CH4}} [unit]	kmol/m3	slice B
-methaneAssemblyLesson	G8	c_{\ce{X}}	kmol/m3	slice B
-methaneAssemblyLesson	G8	c_{\ce{X}} [unit]	kmol/m3	slice B
 oneFluxManyUnitsLesson	G4	h	J/kg dry air	slice C
 oneFluxManyUnitsLesson	G8	C	mol/m³	slice C
 oneFluxManyUnitsLesson	G8	C_{G,b}	mol/m³	slice C
 oneFluxManyUnitsLesson	G8	C_{I}	mol/m³	slice C
 oneFluxManyUnitsLesson	G8	C_{b}	mol/m³	slice C
-ordersOfMagnitudeLesson	G4	\Delta s_{vap}	J/(mol K)	slice A
-overpressureLesson	G6	Q	W	slice B
-overpressureLesson	G7	(sign home)		slice B
 pinchLesson	G7	(sign home)		unassigned: a hit the design edit lists did not name
 ponchonLesson	G5	H	J/mol	slice C
 ponchonLesson	G5	H_{1}	J/mol	slice C
 ponchonLesson	G5	H_{n+1}	J/mol	slice C
-processFormulationLesson	G7	(sign home)		slice A
-processSafetyLesson	G10	E	J/mol	slice B
 psychroLesson	G4	h	J/kg dry gas	unassigned: a hit the design edit lists did not name
 psychroLesson	G4	h_{m}	J/kg dry gas	unassigned: a hit the design edit lists did not name
-pureFluidStatesLesson	G4	h_{\mathrm{fg}}	J/kg	slice A
-reactionEnthalpyLesson	G6	Q	J per mole of NH₃	slice A
-reactorBalancesLesson	G5	H_{j}	J/mol	slice B
-reactorBalancesLesson	G6	Q	W	slice B
-reactorLadderLesson	G4	g_{i}	J/mol	slice B
-standardStateLesson	G1	R	kJ/(mol·K)	slice A
-standardStateLesson	G5	G	kJ/mol	slice A
-standardStateLesson	G5	H	kJ/mol	slice A
-standardStateLesson	G5	S	kJ/(mol·K)	slice A
-syngasLesson	G5	H_{\mathrm{in}}	kW	slice A
-syngasLesson	G5	H_{\mathrm{out}}	kW	slice A
-thermoExperimentsLesson	G4	s_{\mathrm{gen}}	J/(mol K)	slice A
-thieleLesson	G3	\Delta H	J/kmol	slice B; then D2 (J/kmol is the engine key unit, ThielePellet.cpp:377)
-vanHeerdenLesson	G5	H	W	slice B
-vanHeerdenLesson	G5	H_{\mathrm{in}}	W	slice B
-vanHeerdenLesson	G5	H_{\mathrm{out}}	W	slice B
-vanHeerdenLesson	G6	Q_{\mathrm{ext}}	W	slice B
+thieleLesson	G3	\Delta H_{\mathrm{rxn}}	J/kmol	D2: J/kmol is the engine key unit (ThielePellet.cpp:377); closed by a facts function that divides by 1000 in one page function, if a value is ever displayed

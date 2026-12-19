@@ -571,7 +571,7 @@ describe("overpressure (C112 point 4): an accumulated ENERGY is not a released P
   });
   it("steps 13 and 14 say so, and drop the proportionality", () => {
     expect(step(14).formula).not.toMatch(/\\propto/);
-    expect(step(14).formula).toMatch(/E_\\mathrm\{ac\}.*\\int Q_\\mathrm\{r\}/);
+    expect(step(14).formula).toMatch(/E_\\mathrm\{ac\}.*\\int \\dot Q_\\mathrm\{r\}/);
     const t14 = stepText(14);
     expect(t14).toMatch(/energy, in joules/i);
     expect(t14).toMatch(/power, in watts/i);
@@ -580,7 +580,7 @@ describe("overpressure (C112 point 4): an accumulated ENERGY is not a released P
     expect(t13).toMatch(/not DIERS sizing/);
     expect(t13).toMatch(/enthalpy out/i);
     expect(t13).toMatch(/flashes/i);
-    expect(step(13).where!.find((w) => w.sym === "Q_\\mathrm{r}")!.means).toMatch(/power/i);
+    expect(step(13).where!.find((w) => w.sym === "\\dot Q_\\mathrm{r}")!.means).toMatch(/power/i);
   });
   it("the accumulation means what the Process-safety page says it means", () => {
     const ours = step(14).where!.find((w) => w.sym === "X_\\mathrm{ac}")!.means;

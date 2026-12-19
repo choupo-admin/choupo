@@ -266,7 +266,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "a_s", means: "the activity of the pure solid s that the gas implies: above one, depositing s lowers G" },
       { sym: "A_{ks}", means: "the atoms of element k in the solid s (for graphite, one carbon)",
         unit: "atoms per formula unit" },
-      { sym: "g^\\circ_s", means: "the standard Gibbs energy of the pure solid at T, on the solid rung", unit: "J/mol" },
+      { sym: "g^\\circ_s", means: "the molar standard Gibbs energy of the pure solid at T, on the solid rung", unit: "J/mol" },
       { sym: "s", means: "the index of the pure solid" },
       { sym: "c", means: "the index of the condensing species" },
     ],

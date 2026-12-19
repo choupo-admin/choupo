@@ -132,7 +132,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       { sym: "P", means: "reactor pressure", unit: "Pa" },
       { sym: "P_0", means: "standard pressure, 1 bar", unit: "Pa" },
       { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "–" },
-      { sym: "g^\\circ_i", means: "standard Gibbs energy of species i as an ideal gas, from the formation data", unit: "J/mol" },
+      { sym: "g^\\circ_i", means: "molar standard Gibbs energy of species i as an ideal gas, from the formation data", unit: "J/mol" },
       { sym: "y_{\\mathrm{CO_2}}", means: "outlet mole fraction of CO₂", unit: "mol/mol" },
       { sym: "y_{\\mathrm{H_2}}", means: "outlet mole fraction of H₂", unit: "mol/mol" },
       { sym: "y_{\\mathrm{CO}}", means: "outlet mole fraction of CO", unit: "mol/mol" },

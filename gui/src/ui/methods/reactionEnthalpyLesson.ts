@@ -194,14 +194,14 @@ K(T)`,
       + "when its sensible terms accompany it, and under-states the heat removal when it is used alone as the "
       + "heat released at T in a balance whose feed and product are both at T.  That error belongs to this "
       + "balance; a balance with a different feed temperature or with steam raising has its own.",
-    formula: String.raw`Q = \Delta_r H^\circ(T_0) - q_\mathrm{R} + q_\mathrm{P} = \Delta_r H^\circ(T)`,
+    formula: String.raw`q = \Delta_r H^\circ(T_0) - q_\mathrm{R} + q_\mathrm{P} = \Delta_r H^\circ(T)`,
     where: [
-      { sym: "Q", means: "the heat of the isothermal balance per mole of ammonia made, negative when released",
-        unit: "J per mole of NH₃" },
+      { sym: "q", means: "the heat of the isothermal balance per mole of ammonia made, negative when released",
+        unit: "J/mol" },
       { sym: "q_\\mathrm{R}", means: "the sensible heat taking the reactants from 298.15 K to T, per mole of "
-        + "ammonia made", unit: "J per mole of NH₃" },
+        + "ammonia made", unit: "J/mol" },
       { sym: "q_\\mathrm{P}", means: "the sensible heat taking the product from 298.15 K to T, per mole of "
-        + "ammonia made", unit: "J per mole of NH₃" },
+        + "ammonia made", unit: "J/mol" },
     ],
   },
   {

@@ -335,7 +335,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
       <OriginMark of={["engine", "reference"]} run={live}
         note="ΔH at 298.15 K and at the reactor temperature: the engine; the sensible heats: the catalogue polynomials of N2, H2 and NH3" />
       <OriginMark of="page"
-        arithmetic="path 1: Q = −q_R + ΔH(298.15 K) + q_P;  path 2: Q = ΔH(T);  q = ∫ cp dT from 298.15 K to T, times the coefficient per mole of NH3" />
+        arithmetic="path 1: q = −q_R + ΔH(298.15 K) + q_P;  path 2: q = ΔH(T);  q_R, q_P = ∫ cp dT from 298.15 K to T, times the coefficient per mole of NH3" />
       {ready && sens && path1 !== null && dHr !== null && dH0 !== null ? (
         <Table.ScrollContainer minWidth={420}>
           <Table withTableBorder withColumnBorders fz="xs" data-example-two-paths="">

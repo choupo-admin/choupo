@@ -368,7 +368,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "boiling point among the components is offered beside it as a cruder "
       + "proxy: a number of the right size, not the boiling point of the "
       + "reaction mass.  T_D24 is an assumed input (step 8).",
-    formula: String.raw`\mathrm{TMR}_\mathrm{ad} \approx \frac{c_p\, R\, T_0^2}{q_0\, E}`,
+    formula: String.raw`\mathrm{TMR}_\mathrm{ad} \approx \frac{c_p\, R\, T_0^2}{q_0\, E_a}`,
     where: [
       { sym: "\\mathrm{TMR}_\\mathrm{ad}", means: "the adiabatic time to "
         + "maximum rate of the secondary decomposition, started at T_0",
@@ -378,7 +378,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
         + "from", unit: "K" },
       { sym: "q_0", means: "the decomposition's heat-release rate per kg "
         + "at T_0", unit: "W/kg" },
-      { sym: "E", means: "its apparent activation energy", unit: "J/mol" },
+      { sym: "E_a", means: "its apparent activation energy", unit: "J/mol" },
     ],
     note: "T_D24 is the T_0 at which TMR_ad = 24 h.  The approximation is "
       + "the one Sheng et al. write in their section 3.3; what they then "

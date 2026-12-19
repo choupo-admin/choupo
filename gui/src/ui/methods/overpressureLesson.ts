@@ -137,7 +137,7 @@ export const OVERPRESSURE_OPENING = "A relief device is sized for the credible c
   + "The relieving pressure \\(P_1\\) is the set pressure, taken at the maximum allowable working pressure "
   + "(MAWP), plus the accumulation the pressure-vessel code allows: 10 % or 3 psi for one device, 16 % or "
   + "4 psi for several, 21 % for fire.  The area follows from the critical or subcritical gas equation, the "
-  + "liquid equation, or, for fire, from the heat input \\(Q = C F A_\\mathrm{wet}^{0.82}\\) divided by the "
+  + "liquid equation, or, for fire, from the heat input \\(\\dot Q = C F A_\\mathrm{wet}^{0.82}\\) divided by the "
   + "latent heat.  The fluid properties at the relieving state (compressibility factor, ratio of specific "
   + "heats, boiling temperature, latent heat) are the engine's; the sizing arithmetic is this chapter's, "
   + "held to the worked examples of API 520 through the open implementation that reproduces them.  "
@@ -251,9 +251,9 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "wetted area of the vessel, which is the larger and so the conservative figure.  The "
       + "exponent below 1 is the empirical admission that a big vessel is "
       + "not engulfed as evenly as a small one.",
-    formula: String.raw`Q = C\, F\, A_\mathrm{wet}^{0.82}, \qquad W = \frac{Q}{\lambda}`,
+    formula: String.raw`\dot Q = C\, F\, A_\mathrm{wet}^{0.82}, \qquad W = \frac{\dot Q}{\lambda}`,
     where: [
-      { sym: "Q", means: "the heat the fire puts into the liquid", unit: "W" },
+      { sym: "\\dot Q", means: "the heat the fire puts into the liquid, positive into the liquid", unit: "W" },
       { sym: "C", means: "the API 521 coefficient: 21 000 or 34 500 in "
         + "Btu/h with A in ft2 (43 190 or 70 960 in W with A in m2)",
         unit: "W/m to the power 1.64" },
@@ -286,9 +286,9 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "the relieving pressure, not the operating one, so its latent heat "
       + "and composition shift; and a reboiler that loses its own heat "
       + "medium at the same moment makes less vapour.",
-    formula: String.raw`W = \frac{Q_\mathrm{c}}{\lambda}`,
+    formula: String.raw`W = \frac{\dot Q_\mathrm{c}}{\lambda}`,
     where: [
-      { sym: "Q_\\mathrm{c}", means: "the condenser duty that is lost",
+      { sym: "\\dot Q_\\mathrm{c}", means: "the condenser duty that is lost",
         unit: "W" },
     ],
   },
@@ -696,9 +696,9 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "equations are not in this chapter: neither Leung's papers nor the "
       + "standard's annex could be read for it, and a correlation copied "
       + "from memory is the false source this project refuses to publish.",
-    formula: String.raw`W = \frac{Q_\mathrm{r}}{x\, \lambda}`,
+    formula: String.raw`W = \frac{\dot Q_\mathrm{r}}{x\, \lambda}`,
     where: [
-      { sym: "Q_\\mathrm{r}", means: "the power the runaway releases at the "
+      { sym: "\\dot Q_\\mathrm{r}", means: "the power the runaway releases at the "
         + "relieving temperature while the vent holds the pressure -- a "
         + "rate, set by the kinetics there", unit: "W" },
       { sym: "x", means: "the mass fraction of vapour in what the vent "
@@ -740,7 +740,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "given temperature.  How much smaller the vent becomes is a kinetic "
       + "question, which a rate measured by adiabatic calorimetry answers "
       + "and the accumulation alone does not.",
-    formula: String.raw`E_\mathrm{ac} = X_\mathrm{ac}\, n_\mathrm{A}\, (-\Delta H_\mathrm{r}) = \int Q_\mathrm{r}\, \mathrm{d}t`,
+    formula: String.raw`E_\mathrm{ac} = X_\mathrm{ac}\, n_\mathrm{A}\, (-\Delta H_\mathrm{r}) = \int \dot Q_\mathrm{r}\, \mathrm{d}t`,
     where: [
       { sym: "E_\\mathrm{ac}", means: "the energy the accumulation holds: "
         + "what the unreacted reactant would release reacting completely",
@@ -754,7 +754,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "of the limiting reactant (negative: exothermic)", unit: "J/mol" },
     ],
     note: "The integral runs over the runaway, from the failure to the end "
-      + "of the reaction; the vent must handle the largest value Q_r takes "
+      + "of the reaction; the vent must handle the largest value \\(\\dot Q_\\mathrm{r}\\) takes "
       + "while it is open, which the integral does not fix.",
   },
 ];

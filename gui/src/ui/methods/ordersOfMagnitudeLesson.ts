@@ -215,7 +215,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "and does not store.",
     formula: String.raw`\Delta s_{vap} = \frac{\Delta h_{vap}}{T_b}`,
     where: [
-      { sym: "\\Delta s_{vap}", means: "The entropy of vaporisation at the boiling point: the page's quotient.", unit: "J/(mol K)" },
+      { sym: "\\Delta s_{vap}", means: "The molar entropy of vaporisation at the boiling point: the page's quotient.", unit: "J/(mol K)" },
       { sym: "\\Delta h_{vap}", means: "The molar latent heat at the boiling point the package finds.", unit: "J/mol" },
       { sym: "T_b", means: "The boiling temperature at atmospheric pressure, from the boiling temperature the package finds.", unit: "K" },
     ],
