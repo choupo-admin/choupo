@@ -119,9 +119,9 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
       + "of each chemical element instead of the molecules: with \\(a_{ie}\\) atoms of element \\(e\\) in one "
       + "molecule of \\(i\\), the atoms of \\(e\\) in equal the atoms of \\(e\\) out.  It holds with or without a "
       + "reaction, because a reaction rearranges atoms and does not create them; the component balance holds "
-      + "without a reaction only.  An inert component, one that enters and leaves unchanged, has a balance of its "
-      + "own that is satisfied by the other balances only if its flows agree; it adds one equation and one "
-      + "unknown, so it changes nothing in the count of Step 5.",
+      + "without a reaction only.  An inert component, one that enters and leaves unchanged, is one of the "
+      + "\\(N_c\\) components and has its own balance like the others; with no reaction every component is in "
+      + "that position.",
     formula: String.raw`\sum_{s\in\mathrm{in}} \dot n_{i,s} = \sum_{s\in\mathrm{out}} \dot n_{i,s}, \qquad \sum_{s\in\mathrm{in}} \sum_i a_{ie}\,\dot n_{i,s} = \sum_{s\in\mathrm{out}} \sum_i a_{ie}\,\dot n_{i,s}`,
     derivation: [
       { step: "The balance of any extensive quantity on the boundary: in, less out, plus generation, equals accumulation.",
@@ -242,7 +242,7 @@ export interface FormulationVariant {
 export const FORMULATION_VARIANTS: readonly FormulationVariant[] = [
   { id: "accumulation", variant: "Accumulation: a tank that fills, empties or changes with time",
     changes: "The accumulation of Step 3 is not zero; each balance becomes a differential equation in time.",
-    chapters: [], where: "Not yet written: the chapter on the response of a tank." },
+    chapters: ["tank-response"], where: "" },
   { id: "reaction", variant: "Reaction",
     changes: "A generation term, the stoichiometric coefficient times an extent, enters each component balance; "
       + "the element balance is unchanged.",

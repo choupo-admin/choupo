@@ -78,3 +78,5 @@ unifac-theory	residual	other-sense	the residual part of a split ln gamma = combi
 why-did-it-not-dry	residual	other-sense	the residual moisture X_dry of a product, not the error of an equation
 drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is the air flow through a dryer, not the flow a thermosiphon loop sustains
 utilities-heat-quality	leadsTo:Carnot factor of heat	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
+reaction-enthalpy	k-value	other-sense	"298.15 K value" is the value of a quantity at 298.15 kelvin, not the vapour-liquid ratio y/x
+fitted-model-limits	fenske-equation	other-sense	Fenske is the author of the 1937 tie-line data (Varteressian and Fenske), not the minimum-stages equation

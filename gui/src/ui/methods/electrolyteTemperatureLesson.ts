@@ -56,8 +56,8 @@ export const ET_STEPS: readonly LessonStep[] = [
     title: "Temperature from an excess enthalpy",
     body: "The activity coefficient of a salt is a Gibbs energy of mixing, so its temperature "
       + "derivative at fixed {@molality|molality} is an enthalpy: the relative {@partial-molar-property|partial molar enthalpy} of the "
-      + "salt, \\(\\bar L_2\\), the heat absorbed on diluting an infinite amount of solution of that "
-      + "molality by one mole of solvent per mole of solute. Integrated from 25 °C, the relation "
+      + "salt, \\(\\bar L_2 = \\bar H_2 - \\bar H_2^\\infty\\), the enthalpy change when one mole of salt is added to an "
+      + "infinite amount of solution of that molality, measured from its value at infinite dilution. Integrated from 25 °C, the relation "
       + "gives the coefficient at T when the enthalpy is known along the path. A {@pitzer-equations|Pitzer} record "
       + "carries that enthalpy in one of two forms: linear slopes of \\(\\beta^{(0)}\\), "
       + "\\(\\beta^{(1)}\\) and \\(C^{\\phi}\\) in T, fitted to calorimetric data around 25 °C, or "

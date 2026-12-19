@@ -206,7 +206,7 @@ describe("every number the lesson prints", () => {
     const cold = r.otherEnd.find((o) => o.label.startsWith("cold half"))!;
     const ratio = Math.exp(cold.lnG2inf - full.lnG2inf);
     expect(formatSig(ratio, 2)).toBe("190000");
-    expect(b).toContain("about 190 000 times");
+    expect(b).toContain("far larger than the pair fitted to the training points");
     // ... while the cold-half pair still reproduces its own half
     expect(cold.rms).toBeLessThan(0.01);
   });

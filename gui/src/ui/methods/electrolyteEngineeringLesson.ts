@@ -63,7 +63,7 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "number. When the salt is absent from the paper's table of salt values, the paper builds \\(B\\) "
       + "from two ion contributions and a product of two correction terms; the engine "
       + "states which of the two it used, in a note under the figure.",
-    formula: String.raw`\log_{10}\gamma_\pm = -\frac{A\,z_+z_-\sqrt{I}}{1+\sqrt{I}} + \frac{(0.06+0.6B)\,z_+z_-\,I}{\left(1+\frac{1.5}{z_+z_-}\,I\right)^{2}} + B\,I`,
+    formula: String.raw`\log_{10}\gamma_\pm = -\frac{A\,\lvert z_+z_-\rvert\sqrt{I}}{1+\sqrt{I}} + \frac{(0.06+0.6B)\,\lvert z_+z_-\rvert\,I}{\left(1+\frac{1.5}{\lvert z_+z_-\rvert}\,I\right)^{2}} + B\,I`,
     where: [
       { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt on the {@molality|molality} scale" },
       { sym: "A", means: "Debye-Hückel slope of water at 25 °C on the log10 scale, 0.511 in the engine", unit: "(kg/mol)^1/2" },
@@ -87,7 +87,7 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "an analytic family of curves in which one number, \\(q\\), selects the "
       + "curve of the salt; for a salt absent from the records the engine estimates q and "
       + "says so.",
-    formula: String.raw`\Gamma = \gamma_\pm^{1/(z_+z_-)}, \qquad \log\Gamma = -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right], \qquad B_q = 0.75-0.065\,q, \quad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)`,
+    formula: String.raw`\Gamma = \gamma_\pm^{1/(\lvert z_+z_-\rvert)}, \qquad \log\Gamma = -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right], \qquad B_q = 0.75-0.065\,q, \quad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)`,
     where: [
       { sym: "\\Gamma", means: "reduced activity coefficient of the salt" },
       { sym: "q", means: "Meissner's parameter of the salt: selects the curve, from the pair record or estimated" },

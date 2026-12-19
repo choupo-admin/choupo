@@ -107,8 +107,9 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       { sym: "t", means: "Time since the contact was made.", unit: "s" },
       { sym: "\\mathrm{e}", means: "Base of the natural logarithm.", unit: "dimensionless" },
     ],
-    note: "The temperature difference decays as e^(−θ) whatever the capacities; only the temperature "
-      + "of the body of smaller heat capacity moves appreciably.",
+    note: "The temperature difference decays as e^(−θ) whatever the capacities; when one heat capacity "
+      + "is much larger than the other, only the temperature of the smaller body moves appreciably: each body moves "
+      + "by its share \\(C_\\mathrm{other}/(C_1+C_2)\\) of the initial difference.",
   },
   {
     n: 2,
@@ -298,7 +299,8 @@ export const TEMPERATURE_LIMITS: readonly { id: string; title: string; body: str
     title: "Lumped bodies",
     body: "The thermal-contact figure treats each body as uniform in temperature, with constant "
       + "heat capacity and a constant conductance of the contact, and takes the specific heat "
-      + "capacity of liquid water as 4.18 kJ/(kg·K).  A body with internal gradients approaches "
+      + "capacity of liquid water as the constant 4.18 kJ/(kg·K), an approximation declared by the page: the "
+      + "true value varies by less than one percent between 10 and 90 °C.  A body with internal gradients approaches "
       + "equilibrium more slowly than the exponential.",
   },
   {

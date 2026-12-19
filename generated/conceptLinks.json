@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 161,
-  "linkCount": 1194,
+  "linkCount": 1192,
   "chapterCount": 149,
   "concepts": [
     {
@@ -2634,14 +2634,6 @@
           "marks": 1
         },
         {
-          "tool": "reaction-enthalpy",
-          "marks": 1
-        },
-        {
-          "tool": "standard-state",
-          "marks": 1
-        },
-        {
           "tool": "run-log",
           "marks": 1
         }
@@ -4922,10 +4914,6 @@
           "marks": 1
         },
         {
-          "tool": "fitted-model-limits",
-          "marks": 1
-        },
-        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -6495,6 +6483,10 @@
         },
         {
           "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
           "marks": 1
         }
       ]
@@ -9008,10 +9000,6 @@
         {
           "concept": "tie-line",
           "in": "From binary pairs to a ternary"
-        },
-        {
-          "concept": "fenske-equation",
-          "in": "Ternary terms and the spread of the measurements"
         }
       ]
     },
@@ -11095,6 +11083,10 @@
           "in": "Restrictions of a single approach parameter"
         },
         {
+          "concept": "thiele-modulus",
+          "in": "Fractional approach and effectiveness factor"
+        },
+        {
           "concept": "exact-differential",
           "in": "Gibbs beds in series"
         },
@@ -11128,10 +11120,6 @@
         {
           "concept": "equilibrium-constant",
           "in": "Kirchhoff's relation"
-        },
-        {
-          "concept": "k-value",
-          "in": "Heat released in an isothermal reactor balance"
         },
         {
           "concept": "order-of-magnitude",
@@ -11170,10 +11158,6 @@
         },
         {
           "concept": "kirchhoff-relation",
-          "in": "Standard reaction enthalpy at 298.15 K and at the process temperature"
-        },
-        {
-          "concept": "k-value",
           "in": "Standard reaction enthalpy at 298.15 K and at the process temperature"
         },
         {

@@ -147,9 +147,9 @@ export const REACTION_STEPS: readonly LessonStep[] = [
       + "below the constant gives a negative slope and the extent grows; above it, the extent falls; equal to it, the "
       + "mixture rests.  Le Chatelier's principle is the same statement read for a disturbance of a mixture at rest: "
       + "adding a product raises the quotient above the constant and the reaction turns back; adding a reactant "
-      + "lowers it and the reaction goes forward.  A change of temperature moves the constant instead, in the direction "
-      + "the standard enthalpy gives: K falls with temperature for an exothermic reaction, so a mixture at rest "
-      + "finds a quotient above the new constant and turns back.  A change of pressure moves the quotient only through "
+      + "lowers it and the reaction goes forward.  A rise of temperature moves the constant instead, in the direction "
+      + "the standard enthalpy gives: K falls on heating for an exothermic reaction, so a mixture at rest "
+      + "finds a quotient above the new constant and turns back; cooling does the reverse.  A change of pressure moves the quotient only through "
       + "the sum of the coefficients, which is zero here.  The page takes the equilibrium amounts of the reactor, adds a "
       + "declared amount of one species and evaluates the quotient and the slope: the sign comes out as the principle states.",
     formula: String.raw`Q = \prod_i a_i^{\nu_i} \qquad \Delta_r G = R\,T \ln\frac{Q}{K}`,

@@ -348,7 +348,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "hydrogen and one CO2 to the numerator and exchanges one CO for one CO2 in the denominator.  Once the "
       + "methane is converted, the module of any of these gases is fixed by what was fed and not by the "
       + "temperature, the pressure or the shift: three for steam reforming whatever its conditions, two for "
-      + "partial oxidation at half a mole of oxygen per carbon, less than two for autothermal reforming.  "
+      + "partial oxidation at half a mole of oxygen per carbon, less than two for autothermal reforming at the usual oxygen-to-methane ratio above one half.  "
       + "Natural gas, with four hydrogen per carbon, gives a hydrogen-rich gas; coal, with far less hydrogen "
       + "than carbon, gives a gas poor in hydrogen.  A module too high for methanol is corrected by adding "
       + "CO2, and one too low by shifting and removing CO2; removal is the one operation here that moves the "
@@ -376,8 +376,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       { sym: "h", means: "hydrogen fed", unit: "kmol/h" },
     ],
     note: "This is algebra on the atoms and not a model.  With methane left unconverted the numerator loses "
-      + "three times the slip and the denominator once; with carbon deposited the denominator loses the "
-      + "carbon, which is why the coking reformer of Example 3 reads a module above three.",
+      + "three times the slip and the denominator once; with carbon deposited the numerator and the denominator "
+      + "each lose the carbon once, and \\((3a - s)/(a - s)\\) exceeds three, which is why the coking reformer of Example 3 reads a module above three.",
   },
 
   // ---- cleaning -----------------------------------------------------------------------------
@@ -394,8 +394,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       + "held as the tail gas.  At the bed's 313 K the Henry slopes of the host case's zeolite 5A records are "
       + "about 16.2 for CO2, 1.54 for CO, 0.87 for CH4, 0.55 for N2 and 0.045 for H2, in mol/(kg bar), so "
       + "CO2 > CO > CH4 > N2 > H2 in the strength with which they are held, and the adsorber removes CO2 "
-      + "first and nitrogen last.  Methane nevertheless reaches the product before CO, because the feed "
-      + "carries more of it (5 % against 4 %).  Molar mass does not order the species: methane is lighter "
+      + "first and nitrogen last.  Methane, held more weakly than CO, reaches the product before it, and its larger "
+      + "share of the feed (5 % against 4 %) adds to that.  Molar mass does not order the species: methane is lighter "
       + "than nitrogen and is held more strongly.",
     formula: String.raw`\Delta q_i = \eta\,\bigl(q_i(P_\mathrm{high}) - q_i(P_\mathrm{low})\bigr), \qquad S_i = \min(\Delta q_i\, w\, F,\; z_i F)`,
     where: [

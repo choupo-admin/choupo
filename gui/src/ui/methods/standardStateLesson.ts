@@ -259,7 +259,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
       + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation} and arranges "
-      + "the sensible terms accordingly.  The 298.15 {@k-value|K value} is correct with its sensible terms and "
+      + "the sensible terms accordingly.  The value at 298.15 K is correct with its sensible terms and "
       + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
       + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
       + "is worked on the reaction enthalpy chapter for ammonia synthesis.  The basis is the reaction as "
