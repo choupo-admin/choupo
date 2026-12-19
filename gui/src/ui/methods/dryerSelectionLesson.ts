@@ -378,7 +378,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "is the page's arithmetic on a cited table: it ranks the types by the energy they use, "
       + "and it is not a design.",
     formula: String.raw`\dot m_\mathrm{w} = \dot m_\mathrm{s}\,(X_0 - X_\mathrm{f}),\qquad
-\dot Q = \dot m_\mathrm{w}\,e,\qquad
+Q = \dot m_\mathrm{w}\,e,\qquad
 \eta \approx \frac{\Delta h_\mathrm{vap}}{e}`,
     where: [
       { sym: "\\dot m_\\mathrm{w}", means: "The water the dryer must evaporate.", unit: "kg/h" },
@@ -388,7 +388,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
         + "kilogram of dry solid.", unit: "kg/kg" },
       { sym: "X_\\mathrm{f}", means: "The moisture of the product on a dry basis, the same "
         + "units.", unit: "kg/kg" },
-      { sym: "\\dot Q", means: "The heat the dryer consumes, at the energy per kilogram of "
+      { sym: "Q", means: "The heat the dryer consumes, at the energy per kilogram of "
         + "water of the chosen type.", unit: "kJ/h" },
       { sym: "e", means: "The typical energy consumption of the type, kilojoules per "
         + "kilogram of water evaporated (Mujumdar Table 1.4): a range, never one number.",

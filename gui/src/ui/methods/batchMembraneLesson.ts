@@ -135,7 +135,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "V", means: "the volume of liquid in the vessel, the retentate", unit: "m³" },
       { sym: "t", means: "time since the pressure was applied to the charged vessel", unit: "s" },
-      { sym: "c_i", means: "the bulk concentration of solute i in the vessel", unit: "kmol/m³" },
+      { sym: "c_i", means: "the bulk concentration of solute i in the vessel, in kmol/m³ as the engine prints it", unit: "kmol/m³" },
       { sym: "i", means: "an index over the solutes the case declares" },
       { sym: "J_w", means: "the water {@flux|flux} through the membrane, volume of permeate per unit "
         + "area and time.  The engine computes it in m/s and publishes it in L/(m²·h) "
@@ -178,7 +178,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
       { sym: "Q_d", means: "the diafiltrate rate, clean solvent added to the vessel; the whole "
         + "difference between the two modes", unit: "m³/s" },
       { sym: "Q_p", means: "the permeate rate, A J_w", unit: "m³/s" },
-      { sym: "c_\\mathrm{d,i}", means: "the concentration of solute i in the diafiltrate; the "
+      { sym: "c_\\mathrm{d,i}", means: "the concentration of solute i in the diafiltrate, in kmol/m³ as the engine prints it; the "
         + "unit supports a clean diafiltrate only, so it is zero", unit: "kmol/m³" },
       { sym: "\\rho", means: "the solution mass density on which every concentration in the "
         + "vessel is closed.  The case does not declare it: the property package supplies it "
@@ -188,8 +188,8 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
         means: "the membrane's solute permeability for i, read from the membrane record",
         unit: "m/s" },
       { sym: "c_\\mathrm{m,i}",
-        means: "the concentration of i at the membrane wall (the section on observed rejection)", unit: "kmol/m³" },
-      { sym: "c_\\mathrm{p,i}", means: "the concentration of i in the permeate",
+        means: "the concentration of i at the membrane wall (the section on observed rejection), in kmol/m³ as the engine prints it", unit: "kmol/m³" },
+      { sym: "c_\\mathrm{p,i}", means: "the concentration of i in the permeate, in kmol/m³ as the engine prints it",
         unit: "kmol/m³" },
     ],
     note: "The solvent line is a closure and is written in words.  The permeate's water is the "
@@ -279,7 +279,7 @@ N &= \frac{\int Q_d\, \mathrm{d}t}{V_0} &\qquad& \text{the wash clock}
     where: [
       { sym: "n", means: "moles of the solute in the vessel", unit: "kmol" },
       { sym: "n_0", means: "moles of it in the initial charge", unit: "kmol" },
-      { sym: "c", means: "its bulk concentration in the vessel", unit: "kmol/m³" },
+      { sym: "c", means: "its bulk concentration in the vessel, in kmol/m³ as the engine prints it", unit: "kmol/m³" },
       { sym: "c_0", means: "its bulk concentration in the initial charge", unit: "kmol/m³" },
       { sym: "c_p", means: "its concentration in the permeate", unit: "kmol/m³" },
       { sym: "R", means: "the rejection, held constant" },
@@ -436,7 +436,7 @@ V &\propto \frac{1}{c} \text{ at fixed inventory} &\Rightarrow\quad& t_\mathrm{D
       { sym: "V", means: "the volume being washed", unit: "m³" },
       { sym: "A", means: "the membrane area", unit: "m²" },
       { sym: "J_w", means: "the water flux at that volume", unit: "m/s" },
-      { sym: "c", means: "the concentration of the retained species, the one whose inventory "
+      { sym: "c", means: "the concentration of the retained species, in kmol/m³ as the engine prints it, the one whose inventory "
         + "fixes how small the vessel can be", unit: "kmol/m³" },
     ],
     note: "The classical optimum is due to Ng, Lundblad & Mitra, \"Optimization of Solute "

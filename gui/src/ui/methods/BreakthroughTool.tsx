@@ -869,7 +869,7 @@ export function BreakthroughTool(): JSX.Element {
           concentration c_in = {fp(cIn)} mol/m³.  The engine&apos;s retention factor
           is R_f = {fp(Rf, 6)}; with ε = {C.eps} and ρ_b = {C.rhoBulk} kg/m³ the
           equilibrium loading at the feed is q* = {fp(qStar)} mol/kg, and
-          with q_sat = {C.qMax} mol/kg the separation factor is r = {fp(sepFactor, 3)}.
+          with q_max = {C.qMax} mol/kg the separation factor is r = {fp(sepFactor, 3)}.
           The engine&apos;s bed-average loading at the end of the run
           is {fp(qbar)} mol/kg{plateau !== undefined && plateau > 0.99
             ? ": the bed is exhausted and holds the equilibrium loading throughout."

@@ -58,8 +58,8 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
       + "is left, not how much energy.",
     formula: String.raw`h_0 = h + \frac{V^2}{2} \qquad\qquad T_0 = T + \frac{V^2}{2\,c_p}`,
     where: [
-      { sym: "h_0", means: "Stagnation enthalpy: the enthalpy of the gas brought to rest without heat or work.", unit: "J/kg" },
-      { sym: "h", means: "Enthalpy of the gas at a section (static enthalpy).", unit: "J/kg" },
+      { sym: "h_0", means: "Specific stagnation enthalpy: the enthalpy of the gas brought to rest without heat or work.", unit: "J/kg" },
+      { sym: "h", means: "Specific enthalpy of the gas at a section (static enthalpy).", unit: "J/kg" },
       { sym: "V", means: "Velocity of the gas at the section, uniform over it (one-dimensional flow).", unit: "m/s" },
       { sym: "T_0", means: "Stagnation temperature; the temperature in the feeding vessel.", unit: "K" },
       { sym: "T", means: "Temperature of the moving gas at the section (static temperature).", unit: "K" },
@@ -111,7 +111,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "a", means: "Speed of sound in the gas at the local temperature.", unit: "m/s" },
       { sym: "p", means: "Pressure of the gas at the section (static pressure).", unit: "Pa" },
-      { sym: "s", means: "Entropy per unit mass; the subscript says the derivative is taken at constant entropy.", unit: "J/(kg K)" },
+      { sym: "s", means: "Specific entropy, per unit mass; the subscript says the derivative is taken at constant entropy.", unit: "J/(kg K)" },
       { sym: "k", means: "Heat-capacity ratio, c_p over c_v; written gamma in aerodynamics texts.", unit: "-" },
       { sym: "R", means: "Universal gas constant.", unit: "J/(mol K)" },
       { sym: "M", means: "Molar mass of the gas.", unit: "kg/mol" },

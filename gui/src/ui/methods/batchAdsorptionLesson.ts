@@ -105,11 +105,11 @@ export const BATCH_STEPS: readonly LessonStep[] = [
     formula: String.raw`\begin{aligned} f(c) &= V\,(c_0 - c) + M\,\left(q_0 - q^{*}(c)\right) = 0 \\ R &= 100\,\frac{c_0 - c}{c_0} \end{aligned}`,
     where: [
       { sym: "V", means: "volume of solution in the tank", unit: "L" },
-      { sym: "c_0", means: "concentration before the adsorbent is added", unit: "mg/L" },
+      { sym: "c_0", means: "mass concentration before the adsorbent is added", unit: "mg/L" },
       { sym: "M", means: "mass of adsorbent added", unit: "g" },
-      { sym: "q_0", means: "loading the adsorbent carries when it is added (zero when fresh)",
+      { sym: "q_0", means: "loading the adsorbent carries when it is added (zero when fresh); divided by the molar mass in g/mol it is the loading in mol/kg, the engine's unit",
         unit: "mg/g" },
-      { sym: "c", means: "concentration in the liquid at equilibrium", unit: "mg/L" },
+      { sym: "c", means: "mass concentration in the liquid at equilibrium", unit: "mg/L" },
       { sym: "q", means: "loading on the adsorbent at equilibrium", unit: "mg/g" },
       { sym: "q^{*}", means: "the isotherm: the loading in equilibrium with a concentration",
         unit: "mg/g" },
@@ -403,31 +403,31 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "loading \\(q_i^{*}(T, p)\\) is read from the adsorbent's isotherm records, of the "
       + "types `henry` and `langmuir` (src/thermo/adsorbent/IsothermModel.cpp), competitive "
       + "between species; and the rate is a linear {@driving-force|driving force} written in the solid, "
-      + "\\(\\mathrm{d}q_i/\\mathrm{d}t = k_i (q_i^{*} - q_i)\\).  The state integrated is the "
+      + "\\(\\mathrm{d}q_i/\\mathrm{d}t = k_{\\mathrm{LDF},i} (q_i^{*} - q_i)\\).  The state integrated is the "
       + "loading; the gas inventory is reconstructed at every evaluation from the constant "
       + "total of each species, so the {@component-balance|species balance} closes by construction.  The rate "
-      + "constant \\(k_i\\) is not computed from a diffusivity or a film coefficient: it is "
+      + "constant \\(k_{\\mathrm{LDF},i}\\) is not computed from a diffusivity or a film coefficient: it is "
       + "declared in the case (`operation.kLDF`) with its basis, scope and source, and a "
       + "species with an isotherm must carry a declared rate constant for the run to start.  The "
       + "engine's adsorption is gas-phase only, with Henry and Langmuir isotherms, which is why this "
       + "chapter's numbers are the page's.  The page's film model writes the driving force in the "
       + "fluid, \\(c - c^{*}(q)\\), integrates the concentration and takes the loading from "
       + "the balance.  For a linear isotherm the two rate laws are the same equation: the "
-      + "film model is a linear driving force in the solid with \\(k = \\alpha\\, k_L a\\).  For a "
+      + "film model is a linear driving force in the solid with \\(k_\\mathrm{LDF} = \\alpha\\, k_L a\\).  For a "
       + "curved isotherm they differ, because \\(c - c^{*}(q)\\) and \\(q^{*}(c) - q\\) are no "
       + "longer proportional.",
     derivation: [
       { step: "The engine's vessel: partial pressure, rate and closure for species i:",
-        eq: String.raw`p_i = \frac{n_i R_g T}{V_g}, \qquad \frac{\mathrm{d}q_i}{\mathrm{d}t} = k_i\,\left(q_i^{*} - q_i\right), \qquad n_i + m\, q_i = n_{\mathrm{tot},i}` },
+        eq: String.raw`p_i = \frac{n_i R_\mathrm{g} T}{V_g}, \qquad \frac{\mathrm{d}q_i}{\mathrm{d}t} = k_{\mathrm{LDF},i}\,\left(q_i^{*} - q_i\right), \qquad n_i + m\, q_i = n_{\mathrm{tot},i}` },
       { step: "The page's film model, with the balance −V dc = M dq and a linear isotherm "
           + "c* = q/K:",
         eq: String.raw`M\,\frac{\mathrm{d}q}{\mathrm{d}t} = V\, k_L a\left(c - \frac{q}{K}\right) = \frac{V\, k_L a}{K}\,\left(K c - q\right)` },
     ],
-    formula: String.raw`\frac{\mathrm{d}q}{\mathrm{d}t} = k\,\left(q^{*} - q\right), \qquad k = \alpha\, k_L a = \frac{V}{M K}\, k_L a`,
+    formula: String.raw`\frac{\mathrm{d}q}{\mathrm{d}t} = k_\mathrm{LDF}\,\left(q^{*} - q\right), \qquad k_\mathrm{LDF} = \alpha\, k_L a = \frac{V}{M K}\, k_L a`,
     where: [
       { sym: "p_i", means: "partial pressure of species i in the headspace", unit: "Pa" },
       { sym: "n_i", means: "amount of species i in the gas", unit: "mol" },
-      { sym: "R_g", means: "gas constant", unit: "J/(mol K)" },
+      { sym: "R_\\mathrm{g}", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the vessel, held by the jacket", unit: "K" },
       { sym: "V_g", means: "volume of the gas headspace", unit: "m³" },
       { sym: "q_i", means: "loading of species i on the adsorbent", unit: "mol/kg" },
@@ -436,7 +436,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}q_i/\\mathrm{d}t", means: "rate of change of that loading",
         unit: "mol/(kg s)" },
       { sym: "\\mathrm{d}q_i", means: "change of the loading of species i", unit: "mol/kg" },
-      { sym: "k_i", means: "linear-driving-force rate constant of species i, declared in the "
+      { sym: "k_{\\mathrm{LDF},i}", means: "linear-driving-force rate constant of species i, declared in the "
         + "case", unit: "1/s" },
       { sym: "m", means: "mass of adsorbent in the vessel", unit: "kg" },
       { sym: "n_{\\mathrm{tot},i}", means: "total amount of species i, gas and adsorbed, "
@@ -444,7 +444,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}q/\\mathrm{d}t", means: "rate of change of the loading in the liquid "
         + "tank of this chapter", unit: "mg/(g s)" },
       { sym: "\\mathrm{d}q", means: "change of the loading", unit: "mg/g" },
-      { sym: "k", means: "solid-phase rate constant equivalent to the film model, linear "
+      { sym: "k_\\mathrm{LDF}", means: "solid-phase rate constant equivalent to the film model, linear "
         + "isotherm only", unit: "1/s" },
       { sym: "q^{*}", means: "the isotherm at the bulk concentration, K c", unit: "mg/g" },
     ],

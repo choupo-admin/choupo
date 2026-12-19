@@ -193,7 +193,7 @@ Y_\mathrm{sat}(T) &= \frac{M_v}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
 h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
 \end{aligned}`,
     where: [
-      { sym: "h", means: "Enthalpy of humid air per unit mass of dry gas.", unit: "kJ per kg dry air" },
+      { sym: "h", means: "Specific enthalpy of humid air, per kilogram of dry air.", unit: "kJ/kg dry air" },
       { sym: "T", means: "Temperature: of the gas in the first relation, of the water where the "
         + "saturation curve is read.", unit: "K" },
       { sym: "Y", means: "Humidity ratio: mass of vapour per unit mass of dry gas.",
@@ -207,8 +207,8 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of the condensable at T, from the "
         + "thermodynamic package of the case.", unit: "Pa" },
       { sym: "P", means: "Total pressure: that of the hot-water stream.", unit: "Pa" },
-      { sym: "h^*", means: "Enthalpy of air saturated at the water temperature: the saturation "
-        + "curve of the diagram.", unit: "kJ per kg dry air" },
+      { sym: "h^*", means: "Specific enthalpy of air saturated at the water temperature, per kilogram of dry air: the saturation "
+        + "curve of the diagram.", unit: "kJ/kg dry air" },
     ],
     note: "The relation is the handbook's \\(h = c_s (T - T_0) + Y \\lambda_0\\) with the humid heat "
       + "\\(c_s = c_\\mathrm{pc} + Y c_\\mathrm{pv}\\).  The engine's psychrometric-chart operation "
@@ -282,8 +282,8 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "attributes this to a liquid-to-gas ratio far too high).",
     formula: String.raw`h(T) = h_\mathrm{in} + \frac{L\, \mathrm{cp}_L}{G}\,(T - T_\mathrm{water,out})`,
     where: [
-      { sym: "h_\\mathrm{in}", means: "Enthalpy of the air entering the bottom of the tower, at its "
-        + "dry-bulb temperature and humidity.", unit: "kJ per kg dry air" },
+      { sym: "h_\\mathrm{in}", means: "Specific enthalpy of the air entering the bottom of the tower, per kilogram of dry air, at its "
+        + "dry-bulb temperature and humidity.", unit: "kJ/kg dry air" },
     ],
     note: "The same letters are used on other bases elsewhere: here \\(L\\) and \\(G\\) are mass "
       + "flows of water and of dry gas, and \\(L/G\\) is a mass ratio.  Example 4 reads the slope of "
@@ -363,8 +363,8 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
 \Delta H &= -E\, \mathrm{cp}_L\,(T_\mathrm{water,out} - T_0)
 \end{aligned}`,
     where: [
-      { sym: "h_\\mathrm{out}", means: "Enthalpy of the air leaving the top of the tower.",
-        unit: "kJ per kg dry air" },
+      { sym: "h_\\mathrm{out}", means: "Specific enthalpy of the air leaving the top of the tower, per kilogram of dry air.",
+        unit: "kJ/kg dry air" },
       { sym: "T_\\mathrm{air,out}", means: "Temperature of the exit air, assumed saturated.", unit: "K" },
       { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the exit air.", unit: "kg vapour / kg dry gas" },
       { sym: "E", means: "Evaporation: the water transferred to the air.", unit: "kg/s" },

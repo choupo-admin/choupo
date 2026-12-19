@@ -109,7 +109,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "adsorbent per cubic metre of bed; the particle density \\(\\rho_p = "
       + "\\rho_b/(1-\\varepsilon)\\) is derived and printed, and is not an input.  The uptake "
       + "follows a linear {@driving-force|driving force} (LDF) in the loading of the solid: one declared "
-      + "coefficient \\(k_i\\) stands for the film, macropore and micropore resistances "
+      + "coefficient \\(k_{\\mathrm{LDF},i}\\) stands for the film, macropore and micropore resistances "
       + "together, and the driving force is the difference between the loading \\(q^*_i\\) in "
       + "equilibrium with the gas at that position and the loading \\(q_i\\) there.  At the "
       + "inlet the total {@flux|flux} of each component is imposed as \\(u\\,c_{\\mathrm{in},i}\\) "
@@ -122,7 +122,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     formula: String.raw`\begin{aligned}
 \varepsilon \frac{\partial c_i}{\partial t} + \rho_b \frac{\partial q_i}{\partial t}
  &= -\frac{\partial (u\, c_i)}{\partial z} + D_\mathrm{ax} \frac{\partial^2 c_i}{\partial z^2}\\[4pt]
-\frac{\partial q_i}{\partial t} &= k_i \left( q^*_i - q_i \right)\\[4pt]
+\frac{\partial q_i}{\partial t} &= k_{\mathrm{LDF},i} \left( q^*_i - q_i \right)\\[4pt]
 \mathrm{Pe} &= \frac{u L}{D_\mathrm{ax}}
 \end{aligned}`,
     where: [
@@ -140,7 +140,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       { sym: "z", means: "distance along the bed from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the bed basis "
         + "(per unit of total cross-section)", unit: "m²/s" },
-      { sym: "k_i", means: "linear-driving-force coefficient of component i, on the solid "
+      { sym: "k_{\\mathrm{LDF},i}", means: "linear-driving-force coefficient of component i, on the solid "
         + "loading", unit: "1/s" },
       { sym: "\\mathrm{Pe}", means: "Péclet number of the bed: convection over axial "
         + "dispersion" },
@@ -187,14 +187,14 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "models registered in the engine (src/thermo/adsorbent/IsothermModel.cpp) are henry, "
       + "which is linear, and langmuir.",
     formula: String.raw`\begin{aligned}
-q^*_i &= \frac{q_\mathrm{sat,i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}, \qquad p_i = c_i R T\\[4pt]
+q^*_i &= \frac{q_{\mathrm{max},i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}, \qquad p_i = c_i R T\\[4pt]
 b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \frac{1}{T} - \frac{1}{T_\mathrm{ref}} \right) \right]\\[4pt]
-r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{sat}}
+r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{max}}
 \end{aligned}`,
     where: [
-      { sym: "q_\\mathrm{sat,i}", means: "saturation loading of component i (q_max in the "
+      { sym: "q_{\\mathrm{max},i}", means: "saturation loading of component i (q_max in the "
         + "record)", unit: "mol/kg" },
-      { sym: "q_\\mathrm{sat}", means: "the same saturation loading, written without the "
+      { sym: "q_\\mathrm{max}", means: "the same saturation loading, written without the "
         + "component index for a single adsorbate", unit: "mol/kg" },
       { sym: "b_i", means: "Langmuir affinity of component i, on the pressure basis the "
         + "record declares (`pressureBasis`; per bar for CO2 on 13X)",
@@ -218,7 +218,7 @@ r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{s
         unit: "bar (declared)" },
     ],
     note: "For a single adsorbate the extended form reduces to "
-      + "\\(q^* = q_\\mathrm{sat}\\, b\\, p/(1 + b\\, p)\\).  Texts often write the Langmuir "
+      + "\\(q^* = q_\\mathrm{max}\\, b\\, p/(1 + b\\, p)\\).  Texts often write the Langmuir "
       + "isotherm in concentration, with \\(b\\,R\\,T\\) as the constant; the engine keeps the "
       + "partial pressure and the unit of the record.",
   },
@@ -297,25 +297,25 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f\\[4pt]
       + "observed in time, as the interval between breakthrough and exhaustion, here "
       + "between the 0.05 and 0.95 levels.  Multiplied by the velocity of the front the "
       + "interval is a length, which has a meaning when the zone travels without change of "
-      + "shape.  Three things set the width: the uptake rate (the coefficient \\(k\\)), "
+      + "shape.  Three things set the width: the uptake rate (the coefficient \\(k_\\mathrm{LDF}\\)), "
       + "axial dispersion (the Péclet number) and the isotherm (the separation factor).  "
       + "For a constant pattern with a linear driving force on the solid loading, a Langmuir "
       + "isotherm and no dispersion, the rate equation integrates in closed form and gives "
       + "the time between two levels \\(X_1\\) and \\(X_2\\) at a fixed position.  That "
-      + "width is inversely proportional to \\(k\\), does not depend on the bed length, and "
+      + "width is inversely proportional to \\(k_\\mathrm{LDF}\\), does not depend on the bed length, and "
       + "grows without bound as \\(r\\) tends to 1, where a constant pattern is not reached.  "
       + "The engine evaluates no closed form of the zone: its width is that of the "
       + "integrated solution, which includes axial dispersion and, on a coarse mesh, a "
       + "contribution of the convection scheme (Limits).",
     formula: String.raw`\begin{aligned}
 \Delta t_\mathrm{MTZ} &= t_e - t_b, \qquad L_\mathrm{MTZ} = u_\mathrm{sh}\, \Delta t_\mathrm{MTZ}\\[4pt]
-k\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}
+k_\mathrm{LDF}\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}
 \end{aligned}`,
     where: [
       { sym: "\\Delta t_\\mathrm{MTZ}", means: "width of the mass-transfer zone in time at "
         + "the outlet, between the 0.05 and 0.95 levels", unit: "s" },
       { sym: "L_\\mathrm{MTZ}", means: "length of the mass-transfer zone", unit: "m" },
-      { sym: "k", means: "linear-driving-force coefficient of the solute", unit: "1/s" },
+      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force coefficient of the solute", unit: "1/s" },
       { sym: "q", means: "loading of the solute on the solid at the position considered",
         unit: "mol/kg" },
       { sym: "X_1,\\ X_2", means: "two levels of the breakthrough curve" },
@@ -329,9 +329,9 @@ k\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}
       { step: "Langmuir isotherm in reduced form, with the separation factor.",
         eq: String.raw`\frac{q^*(c)}{q^*(c_\mathrm{in})} = \frac{X}{r + (1-r)\,X}` },
       { step: "Linear driving force at a fixed position, with the two relations above.",
-        eq: String.raw`\frac{\mathrm{d}X}{\mathrm{d}t} = k\, \frac{(1-r)\, X\, (1-X)}{r + (1-r)\,X}` },
+        eq: String.raw`\frac{\mathrm{d}X}{\mathrm{d}t} = k_\mathrm{LDF}\, \frac{(1-r)\, X\, (1-X)}{r + (1-r)\,X}` },
       { step: "Separate the variables and integrate between the two levels; for the 0.05 "
-          + "and 0.95 levels the result is \\((1+r)\\ln 19 / [k\\,(1-r)]\\)." },
+          + "and 0.95 levels the result is \\((1+r)\\ln 19 / [k_\\mathrm{LDF}\\,(1-r)]\\)." },
     ],
   },
   {

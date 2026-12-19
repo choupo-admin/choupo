@@ -79,7 +79,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
         eq: String.raw`Q = m\,\lambda` },
     ],
     where: [
-      { sym: "Q", means: "Duty: heat transferred from the hot stream to the cold stream.", unit: "kW" },
+      { sym: "Q", means: "Duty: heat transferred from the hot stream to the cold stream; positive: heat added to the cold stream, removed from the hot one.", unit: "kW" },
       { sym: "H_{h,\\mathrm{in}}", means: "Enthalpy flow of the hot stream at its inlet.", unit: "kW" },
       { sym: "H_{h,\\mathrm{out}}", means: "Enthalpy flow of the hot stream at its outlet.", unit: "kW" },
       { sym: "H_{c,\\mathrm{in}}", means: "Enthalpy flow of the cold stream at its inlet.", unit: "kW" },

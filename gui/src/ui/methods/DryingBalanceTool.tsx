@@ -304,7 +304,7 @@ function ContactRouteCard({ f }: { f: ConvectiveFacts }): JSX.Element {
         assumed={<>chamber at {DECLARED.P} kPa; water saturated there at {DECLARED.Tsat} K with a latent heat
           of {DECLARED.lambda} kJ/kg; {DECLARED.cWater} kJ/(kg K) for liquid water and {DECLARED.cSolid} kJ/(kg K)
           for dry sucrose; free water, product leaving at the saturation temperature, no loss from the casing</>}
-        arithmetic="condensate = m_s (X_in − X_out); Q_c = condensate × λ; Q = Q_c + m_s (c_s + X_in c_w)(T_sat − T_feed)"
+        arithmetic="condensate = m_s (X_in − X_out); |Q_c| = condensate × λ; Q = |Q_c| + m_s (c_s + X_in c_w)(T_sat − T_feed)"
         note="m_s, X_in, X_out and the feed temperature are those of Route 1; every heat is the page's balance" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-contact-table="">
@@ -312,7 +312,7 @@ function ContactRouteCard({ f }: { f: ConvectiveFacts }): JSX.Element {
           <Table.Tbody>
             <Row what="condensate (water removed)" value={g4(c?.m_w)} unit="kg/s" by="page" />
             <Row what="temperature of the wet solid, T_sat at the chamber pressure" value={g4(DECLARED.Tsat)} unit="K" by="assumption" />
-            <Row what="condenser duty, Q_c" value={g4(c?.latent)} unit="kW" by="page" />
+            <Row what="condenser duty, |Q_c|" value={g4(c?.latent)} unit="kW" by="page" />
             <Row what="sensible heat of the wet feed to T_sat" value={g3(c?.sensible)} unit="kW" by="page" />
             <Row what="heat through the wall, Q" value={g4(c?.Q)} unit="kW" by="page" />
             <Row what="specific heat consumption" value={g4(c?.perKg)} unit="kJ / kg water" by="page" />

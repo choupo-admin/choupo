@@ -88,7 +88,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "c_0", means: "concentration of the solute before the adsorbent is added",
         unit: "mg/L, g/L or mmol/L" },
       { sym: "M", means: "mass of adsorbent in the flask", unit: "g" },
-      { sym: "q_0", means: "loading of the adsorbent as added (zero when fresh)",
+      { sym: "q_0", means: "loading of the adsorbent as added (zero when fresh); divided by the molar mass it is the loading in mol/kg, the engine's unit",
         unit: "mg/g, kg/kg or mmol/g" },
       { sym: "c", means: "concentration of the liquid at equilibrium",
         unit: "mg/L, g/L or mmol/L" },

@@ -483,7 +483,7 @@ export function ChromatographyTool(): JSX.Element {
       <Text size="sm">
         The case declares a bed of L = {fmt(col.L, 2)} m and {BASE.area} m², ε = {BASE.eps},
         u = {fmt(col.u, 3)} m/s, {BASE.T} K and {BASE.P_bar} bar, on {CHROM_CELLS} cells with
-        the first-order upwind scheme, k = {fmt(kLDF, 2)} 1/s for both solutes, and
+        the first-order upwind scheme, k_LDF = {fmt(kLDF, 2)} 1/s for both solutes, and
         D_ax = ε(γ D_m + λ d_p v) = {sig(Dax, 4)} m²/s at v = u/ε = {fmt(v, 4)} m/s. The feed
         holds c_in = y P/(R T) = {fmt(cIn, 4)} mol/m³ of each solute for {fmt(tInj, 2)} s and
         pure carrier afterwards; the run ends at {fmt(spec.tEnd, 1)} s and is sampled every 0.5 s.
@@ -819,7 +819,7 @@ export function ChromatographyTool(): JSX.Element {
       originNote="the page's own integration of the bed equations with a competitive Langmuir isotherm; the column, k and D_ax are those of the controls">
       <Knobs>
         <KnobNumber label="load b₂ c_inj (dimensionless)" value={load} min={0.005} max={3} step={0.05} decimals={3} onChange={setLoad} />
-        <KnobNumber label="saturation capacity q_s, mol/kg" value={qs} min={0.1} max={10} step={0.1} decimals={2} onChange={setQs} />
+        <KnobNumber label="saturation capacity q_max, mol/kg" value={qs} min={0.1} max={10} step={0.1} decimals={2} onChange={setQs} />
         <KnobNumber label="injection length, s" value={tInj5} min={1} max={60} step={1} decimals={1} onChange={setTInj5} />
       </Knobs>
       <Switch checked={competitive} onChange={(e) => setCompetitive(e.currentTarget.checked)}

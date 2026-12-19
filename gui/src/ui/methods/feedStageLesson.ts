@@ -145,15 +145,15 @@ x_{N_F} &\le x_I < x_{N_F - 1}
       + "stops the run with a message naming both values. The page reads \\(q\\) from the column's own traffic, as the "
       + "balance around the feed stage gives it.",
     formula: String.raw`\begin{aligned}
-q &= \frac{H_{V} - H_F}{H_{V} - H_{L}}\\[6pt]
+q &= \frac{h_{V} - h_F}{h_{V} - h_{L}}\\[6pt]
 y &= \frac{q}{q-1}\,x - \frac{z}{q-1}\\[6pt]
 q &= \frac{V' + B - R\,D}{F}
 \end{aligned}`,
     where: [
-      { sym: "H_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its {@dew-point|dew point}, at the column pressure.",
+      { sym: "h_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its {@dew-point|dew point}, at the column pressure.",
         unit: "J/mol" },
-      { sym: "H_F", means: "Molar enthalpy of the feed as it arrives.", unit: "J/mol" },
-      { sym: "H_{L}", means: "Molar enthalpy of the feed composition as saturated liquid at its bubble point, at the column pressure.",
+      { sym: "h_F", means: "Molar enthalpy of the feed as it arrives.", unit: "J/mol" },
+      { sym: "h_{L}", means: "Molar enthalpy of the feed composition as saturated liquid at its bubble point, at the column pressure.",
         unit: "J/mol" },
       { sym: "y", means: "Ordinate of the q-line: vapour mole fraction of the light key.", unit: "dimensionless" },
       { sym: "x", means: "Abscissa of the q-line: liquid mole fraction of the light key.", unit: "dimensionless" },

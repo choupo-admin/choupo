@@ -101,23 +101,27 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "leaving the top stage is the sum of the two outflows, and the heat removed is the enthalpy the "
       + "vapour loses in becoming a liquid at the temperature of the condensate.  That temperature is the "
       + "{@bubble-point|bubble point} of the distillate, or lower where the condensate is {@subcooling|subcooled}.",
-    formula: String.raw`L_0 = R\,D, \qquad V_1 = (R + 1)\,D, \qquad Q_C = V_1\,h_{V,1} - (L_0 + D)\,h_{L,D}`,
+    formula: String.raw`L_0 = R\,D, \qquad V_1 = (R + 1)\,D, \qquad \lvert Q_C\rvert = V_1\,h_{V,1} - (L_0 + D)\,h_{L,D}`,
     where: [
       { sym: "L_0", means: "Molar flow of reflux returned to the top stage.", unit: "kmol/h" },
       { sym: "R", means: "Reflux ratio, the reflux over the distillate.", unit: "-" },
       { sym: "V_1", means: "Molar flow of vapour leaving the top stage.", unit: "kmol/h" },
-      { sym: "Q_C", means: "Heat removed in the condenser, taken positive.", unit: "kW" },
-      { sym: "h_{V,1}", means: "Molar enthalpy of the vapour leaving the top stage.", unit: "kJ/kmol" },
-      { sym: "h_{L,D}", means: "Molar enthalpy of the condensate, which has the composition of the distillate.", unit: "kJ/kmol" },
+      { sym: "\\lvert Q_C\\rvert", means: "Magnitude of the condenser duty; the engine prints Q_C negative, heat removed.", unit: "kW" },
+      { sym: "h_{V,1}", means: "Molar enthalpy of the vapour leaving the top stage.", unit: "J/mol" },
+      { sym: "h_{L,D}", means: "Molar enthalpy of the condensate, which has the composition of the distillate.", unit: "J/mol" },
     ],
     note: "A partial condenser returns the reflux as a liquid and leaves the distillate as a vapour; then "
       + "\\(V_1 = L_0 + D\\) still holds but \\(x_D\\) is the composition of the vapour product, not of the "
       + "reflux.  The engine reports the duty of the condenser as a negative number, heat leaving the "
+<<<<<<< HEAD
       + "system; the formula above is the heat removed, positive.",
     defines: [
       { id: "total-condenser", name: "Total condenser", terms: ["total condenser", "total condensers"] },
       { id: "partial-condenser", name: "Partial condenser", terms: ["partial condenser", "partial condensers"] },
     ],
+=======
+      + "system; the formula above is its magnitude, the heat removed, positive.",
+>>>>>>> worktree-agent-aabfdb9b5e1c245ce
   },
   {
     n: 3,
@@ -132,10 +136,10 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "L_{N-1}", means: "Molar flow of liquid from the last tray to the reboiler.", unit: "kmol/h" },
       { sym: "V_N", means: "Molar flow of the boil-up, the vapour leaving the reboiler.", unit: "kmol/h" },
-      { sym: "Q_R", means: "Heat supplied in the reboiler.", unit: "kW" },
-      { sym: "h_{V,N}", means: "Molar enthalpy of the boil-up.", unit: "kJ/kmol" },
-      { sym: "h_{L,B}", means: "Molar enthalpy of the bottoms.", unit: "kJ/kmol" },
-      { sym: "h_{L,N-1}", means: "Molar enthalpy of the liquid from the last tray.", unit: "kJ/kmol" },
+      { sym: "Q_R", means: "Heat supplied in the reboiler, positive: heat added.", unit: "kW" },
+      { sym: "h_{V,N}", means: "Molar enthalpy of the boil-up.", unit: "J/mol" },
+      { sym: "h_{L,B}", means: "Molar enthalpy of the bottoms.", unit: "J/mol" },
+      { sym: "h_{L,N-1}", means: "Molar enthalpy of the liquid from the last tray.", unit: "J/mol" },
     ],
     note: "A {@thermosiphon-circulation|thermosiphon}, a kettle and a forced-circulation reboiler differ in how the boil-up is produced "
       + "and in the equipment, not in this balance.  Where the heat is delivered by direct steam, the "
@@ -153,18 +157,18 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "have nearly equal molar latent heats, a feed that is a {@saturation|saturated liquid} leaves the two duties "
       + "nearly equal, and a feed that is a saturated vapour lowers the reboiler duty by the feed flow "
       + "times the {@latent-heat|latent heat}.",
-    formula: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + Q_C`,
+    formula: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert`,
     derivation: [
       { step: "Energy in with the feed and the reboiler equals energy out with the products and the condenser.",
-        eq: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + Q_C` },
+        eq: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert` },
       { step: "Eliminating the products' flows through the balances of step 1 expresses the difference of the "
         + "two duties through the feed and the product enthalpies.",
-        eq: String.raw`Q_R - Q_C = D\,h_D + B\,h_B - F\,h_F` },
+        eq: String.raw`Q_R - \lvert Q_C\rvert = D\,h_D + B\,h_B - F\,h_F` },
     ],
     where: [
-      { sym: "h_F", means: "Molar enthalpy of the feed.", unit: "kJ/kmol" },
-      { sym: "h_D", means: "Molar enthalpy of the distillate.", unit: "kJ/kmol" },
-      { sym: "h_B", means: "Molar enthalpy of the bottoms.", unit: "kJ/kmol" },
+      { sym: "h_F", means: "Molar enthalpy of the feed.", unit: "J/mol" },
+      { sym: "h_D", means: "Molar enthalpy of the distillate.", unit: "J/mol" },
+      { sym: "h_B", means: "Molar enthalpy of the bottoms.", unit: "J/mol" },
     ],
     note: "Only differences of enthalpy enter the balance, so the datum of the enthalpies cancels.  A "
       + "column that exchanges heat with the surroundings through its shell adds that heat to the right-hand "
