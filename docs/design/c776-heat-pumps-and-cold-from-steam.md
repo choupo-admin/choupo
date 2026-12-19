@@ -975,3 +975,39 @@ concept ids of section 4 are all free; `rankine-cycle` and
 8. M1 now has its cause (two `Tsat` homes); whether Main fixes it by routing
    `PhaseChanger::saturationT` through `pureSaturationT` of the package (one
    home) is Main's design, with the gate the designer proposed.
+
+## Architect's decisions on the review (2026-12-19)
+
+1. **S1-1: the knob domain stays inside Gao2023's validated range.**  A0 measures
+   on scratch the corner set whose compressor outlet stays at or below 725 K
+   and narrows the knobs to it; the corner test FAILS on any "EXTRAPOLATED" line
+   of the run's log.  The freezer problem is re-posed inside the range or
+   dropped.
+2. **S1-2: one COP function.**  `copValue` moves from `notVillainFacts.ts` to a
+   neutral module `gui/src/ui/methods/copArithmetic.ts`; `distillation-not-the-villain`
+   and the new chapters import it.  H11 adds no second function.
+3. **S2-2: the new chapter `heat-pump-cycle` FOUNDS the Carnot COP** (home
+   `coefficient-of-performance`, and `heat-pump`); the utilities steps
+   "Refrigeration: work per unit of cold" and "Heat pumps" keep their use-side
+   text, MARK the concepts and hand over to it; their formulas stay as the
+   restated D2 rows the rules require, or are cut to a reference.  The home's
+   terms avoid the plural that D1 would read in the utilities chapter.
+4. **S2-3: the evaporating temperature starts at 240 K** (ammonia's normal
+   boiling point, 239.82 K, rounded up): no vacuum evaporator on the live page.
+5. **S2-4:** the refusal rule is dropped (it can never fire); the smallest lift
+   is stated as a property of the knob domain.
+6. **S2-5:** the tree entry at `curriculumTree.ts:526` is relabelled "Heat pump
+   on a column"; "Heat pump" names the new chapter.
+7. **S2-6:** B-5 may show the heat ratio from the Laval chapter's ejector at
+   that chapter's motive steam (8 bar, 453.15 K), with the dry-perfect-gas bias
+   stated in a limit and no claim beyond the model.
+8. **S2-7:** the mechanism comes first: H3 (pressure sets the boiling
+   temperature) becomes step 1, before the first-law table; chapter B opens with
+   "yes" and the two ways.
+9. **M1 goes to Main with the cause found** (two homes for a pure fluid's Tsat:
+   `SpecifiedFlash.cpp:230-255` on the package against
+   `PhaseChanger.cpp:109-150` on the Antoine record when no kernel is declared).
+10. S3 accepted; R134a stays off the live page (its record's origin is a
+    third-party fit).
+
+Order: A0 (cases, with the measured domain) -> A1 -> A2 -> A3; B0, B1 after A1.
