@@ -3,7 +3,7 @@
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
 # D1 (1)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-# D2 (16)
+# D2 (17)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
 four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
@@ -24,3 +24,4 @@ methane-assembly	pressure-dependent-recombination-of-methyl-radicals	fall-off	D2
 ponchon-savarit	tie-lines	tie-line	D1	debt	no	C747 P4: retitle by what is local when the chapter is next edited; the section is the engine's tie lines of the enthalpy-concentration diagram of this chapter (where the two ends are read on the h-x plane), not the definition of the concept
 sour-water	k-values-of-a-reactive-stage	partial-pressure	D2	restated	no	the reactive stage's K-value computes with the partial pressure y_i P of the home (C747 P4)
 sour-water	k-values-of-a-reactive-stage	k-value	D2	restated	no	the reactive stage's K-value is the ratio y_i/x_i of the home (C747 P4, move M4)
+how-many-phases	gibbs-energy-of-mixing	fugacity	D2	other-equation	no	the molar Gibbs energy of mixing, g_mix/RT = sum x_i ln a_i with a_i = x_i gamma_i: a sum over the activities of a mixture, not the pressure scale of the chemical potential the fugacity names (C747 M2)

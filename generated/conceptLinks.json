@@ -216,101 +216,6 @@
       ]
     },
     {
-      "id": "fugacity",
-      "name": "Fugacity",
-      "terms": [
-        "fugacity",
-        "fugacities"
-      ],
-      "not": [],
-      "tool": "mixture-equilibrium",
-      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
-      "key": "two-ways-to-write-the-fugacity-of-the-liquid",
-      "title": "Two ways to write the fugacity of the liquid",
-      "linkedFrom": [
-        {
-          "tool": "property-trust",
-          "marks": 1
-        },
-        {
-          "tool": "database-to-parameters",
-          "marks": 1
-        },
-        {
-          "tool": "four-ways-mixture",
-          "marks": 1
-        },
-        {
-          "tool": "pcsaft-theory",
-          "marks": 1
-        },
-        {
-          "tool": "claus-gibbs",
-          "marks": 1
-        },
-        {
-          "tool": "flash-operating-line",
-          "marks": 1
-        },
-        {
-          "tool": "gibbs-chemical-potential",
-          "marks": 1
-        },
-        {
-          "tool": "phases-in-contact",
-          "marks": 1
-        },
-        {
-          "tool": "fitted-model-limits",
-          "marks": 1
-        },
-        {
-          "tool": "sle-pair",
-          "marks": 1
-        },
-        {
-          "tool": "psychro",
-          "marks": 1
-        },
-        {
-          "tool": "residue-curves",
-          "marks": 1
-        },
-        {
-          "tool": "reactor-ladder",
-          "marks": 1
-        },
-        {
-          "tool": "approach-to-equilibrium",
-          "marks": 1
-        },
-        {
-          "tool": "standard-state",
-          "marks": 1
-        },
-        {
-          "tool": "declared-pathways",
-          "marks": 1
-        },
-        {
-          "tool": "syngas",
-          "marks": 1
-        },
-        {
-          "tool": "route-screening",
-          "marks": 1
-        },
-        {
-          "tool": "how-many-phases",
-          "marks": 1
-        },
-        {
-          "tool": "two-roots",
-          "marks": 1
-        }
-      ]
-    },
-    {
       "id": "poynting-factor",
       "name": "Poynting factor",
       "terms": [
@@ -1504,6 +1409,101 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fugacity",
+      "name": "Fugacity",
+      "terms": [
+        "fugacity",
+        "fugacities"
+      ],
+      "not": [],
+      "tool": "gibbs-chemical-potential",
+      "toolLabel": "Gibbs energy and chemical potential",
+      "key": "the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale",
+      "title": "The chemical potential on a pressure scale and on a composition scale",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "database-to-parameters",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
           "marks": 1
         }
       ]
@@ -4738,7 +4738,7 @@
     {
       "tool": "mixture-equilibrium",
       "label": "A liquid mixture and its vapour: fugacity, activity and the models",
-      "homes": 5,
+      "homes": 4,
       "marks": [
         {
           "concept": "gibbs-energy",
@@ -4746,6 +4746,10 @@
         },
         {
           "concept": "chemical-potential",
+          "in": "The system and the criterion of equilibrium"
+        },
+        {
+          "concept": "fugacity",
           "in": "The system and the criterion of equilibrium"
         },
         {
@@ -5270,7 +5274,7 @@
     {
       "tool": "gibbs-chemical-potential",
       "label": "Gibbs energy and chemical potential",
-      "homes": 5,
+      "homes": 6,
       "marks": [
         {
           "concept": "path-quantity",
@@ -5287,10 +5291,6 @@
         {
           "concept": "saturation",
           "in": "Equilibrium as the minimum of the Gibbs energy"
-        },
-        {
-          "concept": "fugacity",
-          "in": "The chemical potential on a pressure scale and on a composition scale"
         },
         {
           "concept": "activity-coefficient",

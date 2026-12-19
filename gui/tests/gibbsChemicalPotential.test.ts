@@ -95,9 +95,9 @@ describe("(a) the chapter as data", () => {
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
     expect(GIBBS_OPENING.trim().endsWith("?")).toBe(false);
   });
-  it("is the home of the five concepts and of nothing else", () => {
+  it("is the home of the six concepts and of nothing else (fugacity moved here by C747 M2)", () => {
     const ids = GIBBS_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
-    expect(ids).toEqual(["gibbs-energy", "chemical-potential", "partial-molar-property", "gibbs-duhem", "equilibrium-criterion"]);
+    expect(ids).toEqual(["gibbs-energy", "chemical-potential", "partial-molar-property", "gibbs-duhem", "equilibrium-criterion", "fugacity"]);
   });
   it("links the common tangent to its chapter and does not rederive it", () => {
     const step5 = GIBBS_STEPS[4]!;
