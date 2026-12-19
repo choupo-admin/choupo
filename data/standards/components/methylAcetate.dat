@@ -44,6 +44,36 @@ standardThermochemistry
 {
     dHf_298   -408800.0;       // J/mol  ideal-gas reference (Poling 5e App. A Sec. B)
     s_298      321.27;         // J/(mol·K)  DERIVED (not a table value): dS_f = (dHf - dGf)/298.15 from Poling App. A Sec. B, plus CODATA element entropies
+
+    //  TRANSITION datum, not a second formation datum: liquid at 1 bar to the
+    //  IDEAL gas at 1 bar, 298.15 K. 32.50 kJ/mol: Majer & Svoboda, "Enthalpies
+    //  of Vaporization of Organic Compounds" (Blackwell, Oxford 1985), as
+    //  tabulated by the NIST Chemistry WebBook (read 2026-12-19; the book
+    //  itself was not opened):
+    //  https://webbook.nist.gov/cgi/cbook.cgi?ID=C79209&Units=SI&Mask=4&Type=HVAP
+    //  To the ideal gas and not to the real vapour: the CRC Handbook, 82nd ed.,
+    //  "Enthalpy of Vaporization", prints 32.29 at 25 C for the real vapour,
+    //  and the difference, 0.21, has the sign and size of the correction Psat
+    //  (T dB/dT - B) at 298.15 K, 0.21 kJ/mol, with B from Tsonopoulos (Poling
+    //  et al., 5th ed., Eq. 4-5.4) on this record's Tc, Pc and omega and a
+    //  dipole of 1.7 D.
+    //  Calorimetry on that page, real vapour: 32.3 +/- 0.1 (Svoboda et al.
+    //  1980), 32.60 +/- 0.06 (Sunner et al. 1979), i.e. 32.5 and 32.8 to the
+    //  ideal gas. UNCERTAINTY 0.3 kJ/mol, that spread. The vapour-pressure
+    //  values 35.9 (Hall & Baldt 1971) and 30.4 (Mathews 1926) are not used.
+    //  The one check is NOT an agreement: the derived liquid, -441.30, is 4.59
+    //  kJ/mol above the only measured value the page gives (no uncertainty
+    //  stated), and the tolerance only holds that gap where it is. The gap is
+    //  in the gas datum (-408.80 here, -410.0 in that work) and in that work's
+    //  own heat of vaporisation, 35.9. No liquid entropy was found.
+    vaporisation
+    {
+        dH_298   32500;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -445890; tolerance 4700; }      // J/mol, Hall & Baldt 1971 (NIST)
+        }
+    }
 }
 
 vaporPressure
