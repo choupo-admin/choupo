@@ -91,9 +91,13 @@ between them, the gate re-run green after the last):
       state's S misses its target by the whole swing), so the witness exits 1.
 
   S4  (2026-12-19) `saturationLaw` answers `vapourPressure` for a phiPhi
-      package (the record's curve again, the old phaseChanger)  -> @S4@
+      package (the record's curve again, the old phaseChanger)  -> caught by (h)
+      (the flash calls the published Tsat a liquid on both sides of it; the
+      units then agree on the wrong 262.232 K)
   S5  (2026-12-19) the phaseChanger alone adds back the curve: `saturationT`
-      bisects `comp(dom).vp().Psat_Pa`  -> @S5@
+      bisects `comp(dom).vp().Psat_Pa`  -> caught by
+      (h), four findings: 262.232 K against the valve's 263.170 K in the Tsat,
+      the T_out and the stream, and the source half
 
 NOT CHECKED, said plainly: any MEASURED entropy (the arms are round trips and
 identities on the engine's own surface plus a hand-read steam table); the
