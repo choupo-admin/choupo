@@ -23453,10 +23453,10 @@ objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).
 \hline
  & paper & Choupo, maxIter 100 & maxIter 300\\
 \hline
-relaxed NLP & 18.647, fractional & 39.071 (limit), fractional, $N^*=37.08$ & 39.791 (limit), $N^*=37.80$\\
+relaxed NLP & 18.647, fractional & 39.071 (limit), fractional, $N^*=37.08$ & 39.652 (no step accepted), $N^*=37.66$\\
 best design, active stages & 30 & 36 & 36\\
 feeds (from the bottom) & 12, 19 & 13, 19 & 13, 20\\
-$r$ & 1.646 & 1.3238 & 1.3141 \\
+$r$ & 1.646 & 1.3238 & 1.3135 \\
 objective (paper's form) & 30.646 & 36.324 & 36.314\\
 distillate [kmol/h] & 34.97 & 34.970 & 34.970\\
 \hline
@@ -45907,7 +45907,8 @@ $R$ & $N$ & feed stage & $Q_\mathrm{reb}$ recovery [kW] & water in the recycled 
 the pair goes off specification as the pressure falls; with the recycle re-set by
 Eq.~\eqref{eq:column-network-lever} (two substitutions from the previous run's
 printed compositions) both columns' duties fall as the pressure rises, and the
-price is the temperature of the high-pressure reboiler:
+price is the temperature of the high-pressure reboiler (runs recorded before the
+sourced latent heats of 2026-12; the shipped point now gives $2912 + 1471$~kW):
 
 \begin{center}\small
 \begin{tabular}{@{}llrrrrr@{}}

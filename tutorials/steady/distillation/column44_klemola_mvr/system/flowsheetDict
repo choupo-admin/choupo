@@ -102,9 +102,8 @@ units
     }
     {
         //  the subcooling the plant's reflux needs (18.5 C, Table 2), by chilled water.  Its duty is the enthalpy difference
-        //  of the let-down stream to the reflux state (a heater takes its Q; the
-        //  phaseChanger's own duty for a two-phase mixture inlet reads 2768 kW, 670 kW
-        //  short of the package's enthalpy, so it is not used here)
+        //  of the let-down stream to the reflux state (a heater takes its Q; a
+        //  phaseChanger with `outletT 291.65 K` reads the same 3438.3 kW, run 2026-12-19)
         name        refluxSubcooler;
         type        heater;
         in          ovhLetdown;
