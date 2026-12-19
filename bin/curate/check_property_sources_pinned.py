@@ -41,6 +41,15 @@ import sys as _sys_cr  # noqa: E402
 from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent))
 import case_records  # noqa: E402  (C420: the probe copy has one home)
+import delta_scope  # noqa: E402  (the ONE home of "judge only the named cases")
+
+#  UNDER `bin/integrate --amend` (bin/curate/delta_scope.py) the gate judges
+#  only the named cases of the set it judges whole (the --fast set, or the
+#  cached outputs): the 274 s of the 67-min amend of 2026-12-19 were the --fast
+#  cases run live.  Sound: every verdict below is one case's published
+#  sources against that case's own `expected`; nothing spans cases.  A named
+#  case outside the set is not judged by a whole run either.
+DELTA_SCOPE = "cases"
 
 NAME = "check_property_sources_pinned"
 RESULT = re.compile(r"<<<Choupo:result-begin>>>\n(.*?)\n<<<Choupo:result-end>>>", re.S)
@@ -109,6 +118,8 @@ def main() -> int:
     else:
         cases = sorted(p.parent for p in (ROOT / "tutorials").rglob("expected") if p.is_file())
         where = "the suite's cached outputs"
+    n_set = len(cases)
+    cases, _ = delta_scope.pick(cases, ROOT)
     judged = skipped = 0
     missing, wrong = [], []
     for case in cases:
@@ -151,6 +162,12 @@ def main() -> int:
               "bin/runTests --record-append " + " ".join(cases_missing[:5])
               + (" ..." if len(cases_missing) > 5 else ""))
         return 1
+    if delta_scope.active():
+        print(f"{NAME}: OK -- " + delta_scope.claim(
+            [c.relative_to(ROOT).as_posix() for c in cases], n_set,
+            f"{judged} of them publish liquid-property sources, every (unit, "
+            f"property) pinned by a `source` row ({where})."))
+        return 0
     print(f"{NAME}: OK -- {judged} case(s) publishing liquid-property sources, every "
           f"(unit, property) pinned by a `source` row ({where})."
           + scope_sentence(judged, skipped))

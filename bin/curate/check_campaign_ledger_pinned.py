@@ -153,6 +153,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from suite_cache import SCOPED, scope_sentence, stdout_of   # noqa: E402
+import delta_scope  # noqa: E402  (the ONE home of "judge only the named cases")
+
+#  UNDER `bin/integrate --amend` (bin/curate/delta_scope.py) the cases run and
+#  judged are the named ones -- about 160 s of the 67-min amend of 2026-12-19
+#  were every choupoBatch case run live.  Sound: arms (a)-(e) are decided per
+#  case, against that case's own run and golden.  What stays whole, because it
+#  is a fact about the corpus: the DISCOVERY (candidates(), cheap, no run) and
+#  its refusal when no candidate exists.  The claim's corpus totals are the
+#  whole run's and are not printed by a scoped one.
+DELTA_SCOPE = "cases"
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_OF_SCOPE = object()
@@ -318,7 +328,9 @@ def main() -> int:
         return 1
 
     problems, npins, nsilent, nskipped, ngroups = [], 0, 0, 0, 0
-    for case in sorted(cases):
+    allc = sorted(cases)
+    todo, _ = delta_scope.pick(allc, ROOT)
+    for case in todo:
         rel = case.relative_to(ROOT).as_posix()
         txt, err = run_output(case)
         if txt is OUT_OF_SCOPE:
@@ -450,6 +462,13 @@ def main() -> int:
         for p in problems:
             print("  " + p)
         return 1
+
+    if delta_scope.active():
+        print("check_campaign_ledger_pinned: OK -- " + delta_scope.claim(
+            [c.relative_to(ROOT).as_posix() for c in todo], len(allc),
+            f"{npins} campaign-ledger quantit(ies) pinned across {ngroups} "
+            f"group(s) among them, {nsilent} publishing no ledger at all."))
+        return 0
 
     if SCOPED and nskipped == len(cases):
         print("check_campaign_ledger_pinned: FAILED\n"

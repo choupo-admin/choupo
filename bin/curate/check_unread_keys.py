@@ -115,6 +115,19 @@ def run(case):
 #  var; a case absent from the cache is run live, never silently skipped.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
+import delta_scope  # noqa: E402  (the ONE home of "judge only the named cases")
+
+#  UNDER `bin/integrate --amend` (bin/curate/delta_scope.py) ARM 4 -- the
+#  corpus walk, 1077 s of the 67-min amend of 2026-12-19 -- judges only the
+#  named cases.  What is scoped and what is not, read before adopting:
+#    * arm 4's test is PER CASE (a case's own `[dict]` lines against EXPECTED),
+#      so a case not named cannot have changed and its base verdict stands;
+#    * arm 4's "an explained key no longer reported" is a NOTE, never a verdict,
+#      and a scoped run cannot compute it: it is not printed then;
+#    * arms 1, 2, 3, 5 and RB-03/RB-07 run fixed WITNESS cases through the real
+#      engine and do not depend on the delta; they run WHOLE every time (a few
+#      solver runs, seconds), so the claim below covers them in full.
+DELTA_SCOPE = "cases"
 
 
 def corpus_output(case):
@@ -225,6 +238,8 @@ for base, dirs, files in os.walk(os.path.join(ROOT, "tutorials")):
     if m and m.group(1) == "choupoSolve":
         cases.append(base)
 
+n_candidates = len(cases)
+cases, _carried = delta_scope.pick(cases, ROOT)
 dead = []
 for c in cases:
     for line in corpus_output(c).splitlines():
@@ -255,8 +270,9 @@ for c, line in dead:
         path = m.group(2).strip()
         seen.add((c, m.group(1), (path + " " if path else "") + m.group(3)))
 
-print("\n  corpus: %d steady cases scanned, %d dead-key report(s), %d distinct"
-      % (len(cases), len(dead), len(seen)))
+print("\n  corpus: %d steady cases scanned%s, %d dead-key report(s), %d distinct"
+      % (len(cases), " (SCOPED to the delta of %d)" % n_candidates
+         if delta_scope.active() else "", len(dead), len(seen)))
 
 unexpected = seen - EXPECTED
 if unexpected:
@@ -264,12 +280,14 @@ if unexpected:
         print("     NEW  %-46s %s: `%s`" % (c, u, k))
     fail("%d dead key(s) outside the explained set -- a declared value that did"
          " nothing, and nobody has said why" % len(unexpected))
+elif delta_scope.active():
+    ok("the named case(s) carry no dead key outside the explained set")
 else:
     ok("the corpus's dead keys are exactly the %d explained cyclone ones (the"
        " unit short-circuits on a solids-free feed, by design)" % len(EXPECTED))
 
 missing = EXPECTED - seen
-if missing:
+if missing and not delta_scope.active():
     #  Not a failure: someone may have fixed the plant.  But say it, because a
     #  stale exemption is how an allow-list becomes a blindfold.
     print("  note: %d explained key(s) no longer reported -- if the plant was"
@@ -361,5 +379,10 @@ print()
 if fails:
     print("check_unread_keys: %d FAILURE(S)" % len(fails))
     sys.exit(1)
-print("check_unread_keys: all hold")
+if delta_scope.active():
+    print("check_unread_keys: OK -- " + delta_scope.claim(
+        [os.path.relpath(c, ROOT) for c in cases], n_candidates,
+        "The witness arms (1, 2, 3, 5, RB-03, RB-07) ran whole."))
+else:
+    print("check_unread_keys: all hold")
 sys.exit(0)

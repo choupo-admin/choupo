@@ -1335,6 +1335,41 @@ STOPPED (a refusal, a red preflight, the sweep awaiting approval) completed
 nothing and is still refused, and every refusal on `src/` and on a case's
 inputs stands.
 
+**The delta scope (2026-12-19): a gate that walks the corpus judges only the
+cases the delta named.**  The defect, measured: a one-line change of one
+case's `expected`, validated with `--amend`, took 67 min.  The delta reached
+five gates that walk the corpus, and each ran every case again --
+`check_unread_keys` 1077 s, `check_utility_allocation_pinned` about 1100 s,
+`check_golden_bands` 350 s, `check_property_sources_pinned` 274 s,
+`check_campaign_ledger_pinned` about 160 s -- when nothing but that one case
+could have changed and the base run had judged all the others.  The rule,
+written once in `bin/curate/delta_scope.py` (`decide()`): `--amend` names the
+cases to a gate in `CHOUPO_DELTA_CASES` ONLY when (1) the gate PASSED in the
+base run, (2) it declares `DELTA_SCOPE = "cases"` in its source (a gate that
+does not runs whole: support is never assumed), and (3) EVERY delta file that
+reaches it lies inside a case directory (`system/controlDict` under
+`tutorials/` or `data/`).  A gate that failed in the base, a delta touching the
+gate, a helper it imports, `data/standards`, `bin/runTests` or any other
+shared file, runs WHOLE.  The gate's own claim reads "SCOPED TO THE DELTA:
+judged N named case(s) ...; the other M are carried from the base verdict,
+where this gate PASSED" and says it is not the corpus claim; the verdict row
+begins "SCOPED to N named case(s)"; a note names each scoped gate and the
+reason a supporting gate ran whole; and the scoped claim is never recorded in
+`generated/gateManifest.json` (the manifest holds whole claims).  A scoped
+verdict is itself a PASS row, so the next `--amend` of the same lote carries
+it on the same terms.  What a gate may scope is its PER-CASE arm: a case's
+output against its own golden and pins.  An arm whose claim is about the
+corpus as a whole (two-sided counts, registers, "no more than the explained
+set") stays whole or the gate stays unsupported, the reason written at the
+gate (`grep -n DELTA_SCOPE bin/curate/check_*.py`).  Arms that test the gate
+itself on fixed witness cases do not depend on the delta; `check_golden_bands`
+carries them unless the delta names a witness, `check_unread_keys` runs its
+witness arms whole (seconds).  Adopted: the five above.  Proof, per gate: a
+sabotage inside a named case is caught and the same sabotage in an unnamed
+case is not claimed (`bin/curate/_testDeltaScope.py`; the plumbing in
+`bin/curate/_testIntegrateRunGates.py`).  Measured seconds before and after
+are in the commit that adopted it.
+
 ## A full sweep runs only with Vítor's explicit yes (2026-12-17; tool 2026-12-18)
 
 The defect: on 2026-12-18 `bin/integrate` CHOSE a full sweep by itself ("the

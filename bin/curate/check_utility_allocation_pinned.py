@@ -62,6 +62,16 @@ ROOT = Path(__file__).resolve().parents[2]
 #  plant showcases, non-zero exits) is run live, never silently skipped.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
+import delta_scope  # noqa: E402  (the ONE home of "judge only the named cases")
+
+#  UNDER `bin/integrate --amend` (bin/curate/delta_scope.py) the walk below
+#  judges only the named cases -- about 1100 s of the 67-min amend of
+#  2026-12-19.  Sound here because BOTH directions (published implies pinned,
+#  pinned implies published) are decided PER CASE, against that case's own run
+#  and its own `expected`; no count or register spans cases.  The claim's
+#  corpus totals (rows pinned, emitting cases, the list of cases without a
+#  golden) are the whole run's and are NOT printed by a scoped one.
+DELTA_SCOPE = "cases"
 
 
 def cached_stdout(case: Path):
@@ -165,7 +175,9 @@ def pinned(case: Path):
 
 def main() -> int:
     problems, npins, nemit, nogolden = [], 0, 0, []
-    for case in candidates():
+    allc = candidates()
+    cands, _ = delta_scope.pick(allc, ROOT)
+    for case in cands:
         rel = case.relative_to(ROOT).as_posix()
         pub, _ = published(case)
         pin = pinned(case)
@@ -195,6 +207,13 @@ def main() -> int:
         for p in problems:
             print("  " + p)
         return 1
+
+    if delta_scope.active():
+        print("check_utility_allocation_pinned: OK -- " + delta_scope.claim(
+            [c.relative_to(ROOT).as_posix() for c in cands], len(allc),
+            f"{npins} utility-allocation quantit(ies) pinned across {nemit} "
+            "emitting case(s) among them, in both directions."))
+        return 0
 
     print(f"check_utility_allocation_pinned: OK -- {npins} utility-allocation "
           f"quantit(ies) pinned across {nemit} emitting case(s), in both "
