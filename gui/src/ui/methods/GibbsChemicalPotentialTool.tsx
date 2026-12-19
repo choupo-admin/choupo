@@ -39,7 +39,7 @@ import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { METHOD_TOOLS } from "./registry.js";
+import { ChapterRefs } from "./ChapterRefs.js";
 import {
   GIBBS_LIMITS, GIBBS_OPENING, GIBBS_PROBLEM, GIBBS_PROBLEMS, GIBBS_STEPS, GIBBS_VARIANTS,
 } from "./gibbsChemicalPotentialLesson.js";
@@ -201,7 +201,6 @@ function DuhemCard({ p, busy }: { p: PairFacts | null; busy: boolean }): JSX.Ele
 }
 
 function VariantsTable(): JSX.Element {
-  const label = (id: string): string => METHOD_TOOLS.find((m) => m.id === id)?.label ?? id;
   return (
     <Box p="xs" style={CARD} data-card="variants">
       <OriginMark of="page" note="the division and the remark on each case are the page's, written from the criterion" />
@@ -216,7 +215,7 @@ function VariantsTable(): JSX.Element {
                 <Table.Td style={{ verticalAlign: "top" }}>{v.variant}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.changes}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>
-                  {v.chapters.length > 0 ? v.chapters.map((c) => label(c)).join(", ") : v.where}
+                  <ChapterRefs refs={[...v.chapters.map((id) => ({ id })), ...(v.pending ?? [])]} otherwise={v.where} />
                 </Table.Td>
               </Table.Tr>
             ))}

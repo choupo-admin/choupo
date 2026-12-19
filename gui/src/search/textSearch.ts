@@ -13,8 +13,10 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  textSearch -- the ONE home of how the GUI matches what a reader typed
-  against prose (DEV.md 4c C113).
+  textSearch -- how the GUI matches what a reader typed against prose (DEV.md
+  4c C113).  The folding, the abbreviation and Portuguese bridges and the term
+  matching moved to eduSearchCore.js in C774 so the public catalogue shares
+  them; this module re-exports them and keeps the excerpt cutter.
 
   Two searches use it: the Open Case dialog over every tutorial, and the
   EduTools Find over every lesson.  They rank different things, so each has
@@ -45,10 +47,11 @@
   substring scan over pre-folded text answers in milliseconds.
 \*---------------------------------------------------------------------------*/
 
-/** Fold one string: NFD, drop combining marks, lower-case. */
-export function fold(s: string): string {
-  return s.normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase();
-}
+import { fold as coreFold, termHit, type Term } from "./eduSearchCore.js";
+export {
+  fold, ABBREVIATIONS, PORTUGUESE_TERMS, altIndex, termHit, termMatches, parseQuery, allTermsMatch,
+} from "./eduSearchCore.js";
+export type { Alternative, Term } from "./eduSearchCore.js";
 
 /** A string folded WITH a map back to the original, so an excerpt can be cut
  *  from the text the reader will see (folding changes lengths: "ç" is two
@@ -64,147 +67,12 @@ export function foldWithMap(s: string): Folded {
   const orig: number[] = [];
   let i = 0;
   for (const ch of s) {               // iterates code POINTS
-    const f = ch.normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase();
+    const f = coreFold(ch);
     for (let k = 0; k < f.length; k++) orig.push(i);
     text += f;
     i += ch.length;
   }
   return { text, orig };
-}
-
-/** One way a term can match: a folded string, either anywhere or only at a
- *  word start (`atWordStart`), or only as a whole word (`whole`). */
-export interface Alternative {
-  text: string;
-  atWordStart?: boolean;
-  whole?: boolean;
-}
-
-/** One term of a query: it matches when ANY of its alternatives matches. */
-export interface Term {
-  /** What the reader typed for it (folded), for display. */
-  label: string;
-  alts: Alternative[];
-}
-
-/** The declared abbreviation bridge (see the file header).  Each phrase is
- *  matched as typed (folded); the abbreviation only as a whole word. */
-export const ABBREVIATIONS: readonly { abbr: string; phrases: readonly string[] }[] = [
-  { abbr: "ro", phrases: ["reverse osmosis", "osmose inversa", "osmose reversa"] },
-  { abbr: "nf", phrases: ["nanofiltration", "nanofiltracao"] },
-  { abbr: "uf", phrases: ["ultrafiltration", "ultrafiltracao"] },
-  { abbr: "ed", phrases: ["electrodialysis", "eletrodialise", "electrodialise"] },
-];
-
-/** PORTUGUESE BRIDGE (C616 item 4): the lessons and tool names are English, a
- *  Portuguese student types "destilação".  ONE table, data only: a typed word
- *  that STARTS WITH a folded Portuguese stem also matches its English stems
- *  (word start).  Accents are already folded away on both sides (`fold`).
- *  Stems are at least 4 letters so a short word never fires by accident. */
-export const PORTUGUESE_TERMS: readonly { pt: readonly string[]; en: readonly string[] }[] = [
-  { pt: ["destil"], en: ["distill"] },
-  { pt: ["adsor"], en: ["adsor"] },
-  { pt: ["absor"], en: ["absor"] },
-  { pt: ["secag", "secad", "secar"], en: ["dry", "drie"] },
-  { pt: ["membran"], en: ["membrane"] },
-  { pt: ["reator", "reaccao", "reacao", "reacoes"], en: ["reactor", "reaction"] },
-  { pt: ["permutador", "trocador", "troca de calor"], en: ["heat exchanger", "exchanger"] },
-  { pt: ["cristaliz"], en: ["crystalli"] },
-  { pt: ["extraccao", "extracao"], en: ["extraction"] },
-  { pt: ["filtracao", "filtro"], en: ["filtration", "filter"] },
-  { pt: ["evapora"], en: ["evaporat"] },
-  { pt: ["bomba"], en: ["pump"] },
-  { pt: ["coluna"], en: ["column"] },
-  { pt: ["equilibri"], en: ["equilibri"] },
-  { pt: ["osmose"], en: ["osmosis"] },
-  { pt: ["cinetic"], en: ["kinetic"] },
-  { pt: ["humidade"], en: ["humid", "psychrometric"] },
-  { pt: ["pressao"], en: ["pressure"] },
-  { pt: ["mistura"], en: ["mixing", "mixer"] },
-  { pt: ["tubagem", "escoamento"], en: ["pipe", "flow"] },
-  { pt: ["extinc", "ignic"], en: ["ignition", "extinction"] },
-  { pt: ["polarizacao"], en: ["polarization", "polarisation"] },
-  { pt: ["eletroliti", "electroliti"], en: ["electrolyte"] },
-];
-
-function portugueseAlternatives(w: string): Alternative[] {
-  if (w.length < 4) return [];
-  const row = PORTUGUESE_TERMS.find((r) => r.pt.some((stem) => w.startsWith(stem)));
-  return row ? row.en.map((e) => ({ text: e, atWordStart: true })) : [];
-}
-
-const WORD_CHAR = /[\p{L}\p{N}]/u;
-
-function isWordChar(c: string | undefined): boolean {
-  return c !== undefined && WORD_CHAR.test(c);
-}
-
-/** Where `alt` first matches in folded `hay`, or -1. */
-export function altIndex(alt: Alternative, hay: string): number {
-  if (!alt.text) return -1;
-  let from = 0;
-  for (;;) {
-    const i = hay.indexOf(alt.text, from);
-    if (i < 0) return -1;
-    const startOk = !(alt.atWordStart || alt.whole) || !isWordChar(hay[i - 1]);
-    const endOk = !alt.whole || !isWordChar(hay[i + alt.text.length]);
-    if (startOk && endOk) return i;
-    from = i + 1;
-  }
-}
-
-/** First match of a term in folded `hay`: its index and length, or null. */
-export function termHit(term: Term, hay: string): { index: number; length: number } | null {
-  let best: { index: number; length: number } | null = null;
-  for (const a of term.alts) {
-    const i = altIndex(a, hay);
-    if (i >= 0 && (!best || i < best.index)) best = { index: i, length: a.text.length };
-  }
-  return best;
-}
-
-export function termMatches(term: Term, hay: string): boolean {
-  return termHit(term, hay) !== null;
-}
-
-/** Split what the reader typed into terms (see the file header for the
- *  rules).  An empty or blank query gives no terms -- and no terms means
- *  "no search", never "everything matches". */
-export function parseQuery(query: string): Term[] {
-  let q = ` ${fold(query).replace(/\s+/g, " ").trim()} `;
-  if (q.trim() === "") return [];
-  const terms: Term[] = [];
-  // Phrases first, longest first, so "reverse osmosis" is one term and not
-  // the two words "reverse" and "osmosis".
-  const phraseRows = ABBREVIATIONS.flatMap((row) =>
-    row.phrases.map((p) => ({ row, p: fold(p) })))
-    .sort((a, b) => b.p.length - a.p.length);
-  for (const { row, p } of phraseRows) {
-    const needle = ` ${p} `;
-    while (q.includes(needle)) {
-      q = q.replace(needle, " ");
-      terms.push({ label: p, alts: alternativesOf(row) });
-    }
-  }
-  for (const w of q.trim().split(" ")) {
-    if (!w) continue;
-    const row = ABBREVIATIONS.find((r) => r.abbr === w);
-    if (row) { terms.push({ label: w, alts: alternativesOf(row) }); continue; }
-    terms.push({ label: w, alts: [{ text: w, atWordStart: w.length <= 2 }, ...portugueseAlternatives(w)] });
-  }
-  return terms;
-}
-
-function alternativesOf(row: { abbr: string; phrases: readonly string[] }): Alternative[] {
-  return [
-    { text: row.abbr, whole: true },
-    ...row.phrases.map((p) => ({ text: fold(p) })),
-  ];
-}
-
-/** Does EVERY term match somewhere in at least one of the folded fields? */
-export function allTermsMatch(terms: readonly Term[], fields: readonly string[]): boolean {
-  return terms.every((t) => fields.some((f) => termMatches(t, f)));
 }
 
 /** An excerpt of `original` around the first hit of any term, cut on the

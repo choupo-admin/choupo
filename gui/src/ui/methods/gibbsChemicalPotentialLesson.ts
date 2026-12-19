@@ -310,6 +310,8 @@ export interface GibbsVariant {
   changes: string;
   /** Chapters that treat it; empty where none does. */
   chapters: readonly import("./registry.js").MethodToolId[];
+  /** Chapters named by tool id that may not be live yet: a link once the registry says live (C774). */
+  pending?: readonly { id: string; title: string }[];
   where: string;
 }
 
@@ -329,11 +331,13 @@ export const GIBBS_VARIANTS: readonly GibbsVariant[] = [
   { id: "phases-contact", variant: "Phases in contact: the phase rule, bubble and dew points",
     changes: "The same criterion applied to a vapour and a liquid, with the count of intensive variables that "
       + "remain free.",
-    chapters: [], where: "Not yet written: the entry chapter on phases in contact." },
+    chapters: [], pending: [{ id: "phases-in-contact", title: "the entry chapter on phases in contact" }],
+    where: "" },
   { id: "ions", variant: "Charged species in solution",
     changes: "The electric potential adds to the chemical potential of an ion; the neutral combinations of "
       + "ions have a chemical potential of their own.",
-    chapters: [], where: "Not yet written: the entry chapter on ionic solutions." },
+    chapters: [], pending: [{ id: "ionic-solutions", title: "the entry chapter on ionic solutions" }],
+    where: "" },
 ];
 
 export const GIBBS_LIMITS: readonly { id: string; title: string; body: string }[] = [

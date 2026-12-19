@@ -40,7 +40,7 @@ import { applyBreak, refusalOf, type CaseBreak } from "./caseAssembly.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { METHOD_TOOLS } from "./registry.js";
+import { ChapterRefs } from "./ChapterRefs.js";
 import {
   FORMULATION_LIMITS, FORMULATION_OPENING, FORMULATION_PROBLEM, FORMULATION_PROBLEMS, FORMULATION_STEPS,
   FORMULATION_VARIANTS,
@@ -269,7 +269,6 @@ function ClosureCard({ f, busy }: { f: FormulationFacts | null; busy: boolean })
 }
 
 function VariantsTable(): JSX.Element {
-  const label = (id: string): string => METHOD_TOOLS.find((m) => m.id === id)?.label ?? id;
   return (
     <Box p="xs" style={CARD} data-card="variants">
       <OriginMark of="page" note="the division and the remark on each variant are the page's, written from the balances" />
@@ -284,7 +283,7 @@ function VariantsTable(): JSX.Element {
                 <Table.Td style={{ verticalAlign: "top" }}>{v.variant}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.changes}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>
-                  {v.chapters.length > 0 ? v.chapters.map((c) => label(c)).join(", ") : v.where}
+                  <ChapterRefs refs={v.chapters.map((id) => ({ id }))} otherwise={v.where} />
                 </Table.Td>
               </Table.Tr>
             ))}

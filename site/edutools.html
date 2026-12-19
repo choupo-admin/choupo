@@ -264,7 +264,35 @@
     background: var(--white); border: 1px solid var(--line); border-radius: 6px; }
   .edutool-filter input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
   .edutool-filter-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
-  .edutool[hidden], .edutool-box[hidden], .edutool-filter[hidden] { display: none; }
+  .edutool[hidden], .edutool-box[hidden], .edutool-filter[hidden], .edutool-family[hidden],
+  .edutool-more[hidden], .edutool-best[hidden], .edutool-nohit[hidden] { display: none; }
+  /* C774: a branch holds its FAMILIES; each shows its entry chapter and folds the rest. */
+  .edutool-families { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px 14px; padding: 14px 16px 16px; align-items: start; }
+  .edutool-family { min-width: 0; }
+  .edutool-family-title { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .edutool-family .edutool-cards { grid-template-columns: 1fr; gap: 8px; padding: 0; }
+  .edutool-more { margin-top: 8px; }
+  .edutool-more > summary { cursor: pointer; margin: 0 0 6px; color: var(--teal-ink);
+    font-size: 13px; font-weight: 500; }
+  .edutool-ref { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 14px;
+    font-size: 14px; color: var(--muted); }
+  .edutool-ref a.edutool { display: inline; padding: 0; border: 0; background: none; color: var(--teal-ink);
+    font-size: 14px; }
+  .edutool-ref a.edutool h3 { display: inline; margin: 0; font-size: 14px; font-weight: 500; }
+  .edutool-ref a.edutool p, .edutool-ref a.edutool .edutool-go, .edutool-ref a.edutool .edutool-level { display: none; }
+  .edutool-best { margin: 0 0 14px; padding: 10px 16px; border: 1px solid var(--line);
+    border-left: 6px solid var(--teal-ink); background: var(--white); }
+  .edutool-best h2 { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .edutool-best ol { margin: 0; padding-left: 20px; }
+  .edutool-best li { margin: 3px 0; font-size: 15px; }
+  .edutool-best a { color: var(--teal-ink); }
+  .edutool-best small { color: var(--muted); }
+  .edutool-nohit { margin: 8px 0 0; font-size: 14px; }
+  .edutool-nohit a { color: var(--teal-ink); }
+  @media (max-width: 640px) {
+    .edutool-cards, .edutool-families { padding: 12px 12px 14px; }
+  }
   .edutool { display: block; padding: 18px 18px 18px 16px; background: var(--white); text-decoration: none;
     border: 1px solid var(--line); border-left: 3px solid var(--sec, var(--teal-ink)); }
   .edutool:hover, .edutool:focus-visible { background: var(--tint); }
@@ -390,7 +418,9 @@
              would be a paraphrase of registry prose, i.e. a small second home
              for it. -->
         <p class="lede" id="edutoolsBlurb"></p>
-        <p class="lede">None of them needs a case open first. Each card says where its numbers come from, and in the app every result carries the same mark.</p>
+        <p class="lede">None of them needs a case open first. Each card says where its numbers come from.</p>
+        <!-- The two reference chapters, drawn from the artefact's first shelf. -->
+        <div class="edutool-ref" id="edutoolsRef" hidden></div>
       </div>
       <!-- The text filter is revealed by the script below; without JavaScript
            the shelves are simply the full list, every one open. -->
@@ -400,7 +430,10 @@
              `levels` (the registry's own words); none is written here. -->
         <div class="edutool-levels" id="edutoolsLevels" role="group" aria-label="Filter the EduTools by level" hidden></div>
         <p class="edutool-filter-note" id="edutoolsFilterNote" role="status" aria-live="polite"></p>
+        <p class="edutool-nohit" id="edutoolsNoHit" hidden></p>
       </div>
+      <!-- The best matches, ranked (C774): exact title, alternative name, family, text. -->
+      <div class="edutool-best" id="edutoolsBest" hidden></div>
       <div class="edutool-grid" id="edutoolsGrid">
         <p class="edutool-msg" id="edutoolsLoading">Loading the EduTools…</p>
       </div>
@@ -421,6 +454,13 @@
   </div>
 </footer>
 
+<script type="module">
+  // The search core is shared with the app's Find (gui/src/search/eduSearchCore.js,
+  // copied byte for byte to site/eduSearchCore.js; a test holds the two equal).
+  import * as core from "/eduSearchCore.js";
+  window.EduSearchCore = core;
+  window.dispatchEvent(new Event("eduSearchCore"));
+</script>
 <script>
   // EduTools cards.  The tool list, the labels, the blurbs and the deep links
   // all arrive from /methodTools.json -- derived from the app's registry by
@@ -453,22 +493,59 @@
     var levelBox = document.getElementById("edutoolsLevels");
     var level = "";
     var folded = null;
+    var bestBox = document.getElementById("edutoolsBest");
+    var noHit = document.getElementById("edutoolsNoHit");
+    var core = function () {
+      return (typeof window !== "undefined" && window.EduSearchCore)
+        || (typeof EduSearchCore !== "undefined" ? EduSearchCore : null);
+    };
+    //  A card's record for the shared ranking (C774): its title, its alternative
+    //  names, its family and branch, and the rest of its text -- all folded by
+    //  the shared core, so a dash, an accent or a capital never decides.
+    function recordOf(c, k) {
+      return {
+        title: k.fold(c.getAttribute("data-title") || ""),
+        alt: k.fold(c.getAttribute("data-alt") || ""),
+        family: k.fold(c.getAttribute("data-family") || ""),
+        body: k.fold(c.getAttribute("data-q") || "")
+      };
+    }
     function applyFilter() {
       if (!input) return;
-      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-      var on = words.length > 0 || level !== "";
-      var boxes = host.querySelectorAll(".edutool-box");
+      var k = core();
+      var raw = input.value;
+      var terms = k ? k.parseQuery(raw) : null;
+      var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+      var typed = terms ? terms.length > 0 : words.length > 0;
+      var on = typed || level !== "";
+      var boxes = host.querySelectorAll(".edutool-box, .edutool-more");
       if (on && !folded) {
         folded = [];
         Array.prototype.forEach.call(boxes, function (b) { folded.push(b.open); });
       }
-      var shown = 0, cards = host.querySelectorAll(".edutool");
+      var refEl = document.getElementById("edutoolsRef");
+      var cards = Array.prototype.slice.call(host.querySelectorAll(".edutool"))
+        .concat(refEl ? Array.prototype.slice.call(refEl.querySelectorAll(".edutool")) : []);
+      var shown = 0;
+      var ranked = [];
       Array.prototype.forEach.call(cards, function (c) {
         var q = c.getAttribute("data-q") || "";
-        var ok = words.every(function (w) { return q.indexOf(w) >= 0; })
-          && (level === "" || c.getAttribute("data-level") === level);
+        var score = 0, ok;
+        if (!typed) ok = true;
+        else if (terms) {
+          var r = k.rankRecord(terms, recordOf(c, k), raw);
+          ok = r !== null; score = r || 0;
+        } else ok = words.every(function (w) { return q.indexOf(w) >= 0; });
+        //  The LEVEL never hides a family's entry chapter: level and position
+        //  in the path are different properties (C774, review 4.1).
+        var levelOk = level === "" || c.getAttribute("data-level") === level
+          || c.getAttribute("data-entry") === "1";
+        ok = ok && levelOk;
         c.hidden = !ok;
-        if (ok) shown++;
+        if (ok) { shown++; if (typed) ranked.push({ c: c, score: score }); }
+      });
+      Array.prototype.forEach.call(host.querySelectorAll(".edutool-family"), function (f) {
+        f.hidden = !f.querySelector(".edutool:not([hidden])");
       });
       Array.prototype.forEach.call(boxes, function (b, i) {
         var any = b.querySelector(".edutool:not([hidden])");
@@ -477,9 +554,32 @@
         else if (folded) b.open = folded[i];
       });
       if (!on) folded = null;
+      var ref = document.getElementById("edutoolsRef");
+      if (ref) {
+        var anyRef = ref.querySelector(".edutool:not([hidden])");
+        ref.hidden = !anyRef && on;
+      }
       if (note) note.textContent = on
         ? (shown ? shown + " of " + cards.length + " tools match."
                  : "No tool matches. Try a method, a model or a quantity.") : "";
+      if (bestBox) {
+        ranked.sort(function (a, b) { return b.score - a.score; });
+        var top = ranked.slice(0, 6);
+        bestBox.hidden = top.length === 0;
+        bestBox.innerHTML = top.length
+          ? '<h2>Best matches</h2><ol>' + top.map(function (x) {
+              return '<li><a href="' + esc(x.c.getAttribute("href")) + '" target="_blank" rel="noopener">'
+                + esc(x.c.getAttribute("data-title") || "") + '</a> <small>'
+                + esc(x.c.getAttribute("data-family") || "") + '</small></li>';
+            }).join("") + '</ol>' : "";
+      }
+      if (noHit) {
+        //  No destination here: the app's Find also reads the text of every lesson.
+        noHit.hidden = !(typed && shown === 0);
+        noHit.innerHTML = '<a href="/app/?workspace=methods&amp;find=' + encodeURIComponent(raw.trim())
+          + '" target="_blank" rel="noopener">Search the lessons for &ldquo;' + esc(raw.trim())
+          + '&rdquo; in the app &rarr;</a>';
+      }
     }
     function drawLevels(levels) {
       if (!levelBox || !levels.length) return;
@@ -502,6 +602,9 @@
     if (box && input) {
       box.hidden = false;
       input.addEventListener("input", applyFilter);
+      //  The core arrives as a module, normally before the list does; if it comes later, redo the filter.
+      if (typeof window !== "undefined" && window.addEventListener)
+        window.addEventListener("eduSearchCore", applyFilter);
     }
     fetch("/methodTools.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -541,7 +644,19 @@
             ? '<span class="edutool-level" data-level="' + esc(t.level) + '">'
               + esc(levels[r].label) + '</span>' : "";
         };
+        //  Where each tool sits (C774): its family and its branch, from the
+        //  artefact's shelves; the entry chapter of each family.
+        var where = {};
+        ((doc && doc.shelves) || []).forEach(function (sh) {
+          (sh.groups || []).forEach(function (g) {
+            (g.tools || []).forEach(function (id) {
+              where[id] = { family: g.tools.length > 1 ? g.title : "", branch: sh.title,
+                            entry: g.entry === id };
+            });
+          });
+        });
         var card = function (t) {
+          var w = where[t.id] || { family: "", branch: "", entry: false };
           //  A NEW TAB, not the shared `choupo-app` one every other link on
           //  this page reuses.  A tool is not a place you navigate the app TO:
           //  ten of the twelve read the loaded case's run (their
@@ -552,6 +667,10 @@
           return '<a class="edutool" href="' + esc(t.href)
             + '" data-q="' + esc([t.label, t.blurb, t.teaches].join(" ").toLowerCase())
             + '" data-level="' + esc(t.level || "")
+            + '" data-title="' + esc(t.label)
+            + '" data-alt="' + esc((t.alt || []).join(" "))
+            + '" data-family="' + esc((w.family + " " + w.branch).trim())
+            + (w.entry ? '" data-entry="1' : "")
             + '" target="_blank" rel="noopener">'
             + levelLabel(t)
             + '<h3>' + esc(t.label) + '</h3>'
@@ -580,10 +699,38 @@
         }).filter(function (g) { return g.items.length > 0; });
         var offShelf = tools.filter(function (t) { return !placed[t.id]; });
         if (shelved.length && !offShelf.length) {
+          //  THE FAMILIES FIRST (C774, review 4.1): the nine branches, each with
+          //  its families; a family shows its entry chapter and folds the rest.
+          //  The first shelf ("How Choupo works") is the reference line at the top.
+          var refShelf = shelved[0].s.groups && shelved[0].s.id === "how-choupo-works" ? shelved.shift() : null;
+          var refHost = document.getElementById("edutoolsRef");
+          if (refShelf && refHost) {
+            refHost.innerHTML = "<span>Reference:</span>" + refShelf.items.map(card).join("");
+            refHost.hidden = false;
+          } else if (refShelf) shelved.unshift(refShelf);
+          var family = function (g, s) {
+            var items = g.tools.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id]; });
+            if (!items.length) return "";
+            var head = items[0], rest = items.slice(1);
+            return '<section class="edutool-family">'
+              + (items.length > 1 ? '<h3 class="edutool-family-title">' + esc(g.title)
+                  + '<span class="edutool-n">' + items.length + '</span></h3>' : "")
+              + '<div class="edutool-cards">' + card(head) + '</div>'
+              + (rest.length ? '<details class="edutool-more"><summary>' + rest.length + ' more chapter'
+                  + (rest.length === 1 ? "" : "s") + '</summary><div class="edutool-cards">'
+                  + rest.map(card).join("") + '</div></details>' : "")
+              + '</section>';
+          };
+          //  On a phone the branches start folded: the first screen is the nine names.
+          var narrow = typeof window !== "undefined" && window.matchMedia
+            && window.matchMedia("(max-width: 640px)").matches;
           host.innerHTML = shelved.map(function (g) {
-            return '<details class="edutool-box"' + shelfStyle(g.s) + ' open><summary class="edutool-shelf">'
+            var groups = (g.s.groups && g.s.groups.length) ? g.s.groups
+              : [{ title: g.s.title, tools: g.items.map(function (t) { return t.id; }) }];
+            return '<details class="edutool-box"' + shelfStyle(g.s) + (narrow ? "" : " open") + '><summary class="edutool-shelf">'
               + esc(g.s.title) + '<span class="edutool-n">' + g.items.length + '</span></summary>'
-              + '<div class="edutool-cards">' + g.items.map(card).join("")
+              + '<div class="edutool-families">'
+              + groups.map(function (x) { return family(x, g.s); }).join("")
               + '</div></details>';
           }).join("");
         } else {

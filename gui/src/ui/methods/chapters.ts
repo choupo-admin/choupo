@@ -63,6 +63,41 @@ export function isSourcesHeading(title: string): boolean {
   return /^(sources?|references?|bibliography|further reading)\b/i.test(stripStepNumber(title));
 }
 
+/** C774: the kind of a heading the index marks: the three sections a reader
+ *  looks for apart from the teaching (problems, limits, references). */
+export type ChapterKind = "problems" | "limits" | "references";
+export function chapterKind(title: string): ChapterKind | null {
+  const t = stripStepNumber(title);
+  if (isSourcesHeading(title)) return "references";
+  if (isLimitsHeading(title)) return "limits";
+  if (/^(problems?|exercises?)\b/i.test(t)) return "problems";
+  return null;
+}
+
+/** One row of the contents list. */
+export interface ContentsRow { index: number; chapter: Chapter; hasChildren: boolean; open: boolean; kind: ChapterKind | null }
+
+/** The contents of a page: every part (level 4) is a row; the examples
+ *  (level 5) of a part only while the part is OPEN -- the part the reader is
+ *  in, plus those in `expanded` (a part's index in `chapters`).  A level-5
+ *  heading before any part is always a row.  Pure. */
+export function contentsRows(
+  chapters: readonly Chapter[], current: number, expanded: ReadonlySet<number>,
+): ContentsRow[] {
+  const parentOf: number[] = [];
+  let part = -1;
+  chapters.forEach((c, i) => { if (c.level === 4) part = i; parentOf.push(c.level === 4 ? i : part); });
+  const openPart = current >= 0 ? parentOf[current] ?? -1 : -1;
+  const rows: ContentsRow[] = [];
+  chapters.forEach((c, i) => {
+    const children = c.level === 4 && chapters.some((d, j) => j !== i && d.level === 5 && parentOf[j] === i);
+    const open = c.level === 4 && (i === openPart || expanded.has(i));
+    if (c.level === 5 && parentOf[i] !== -1 && !(parentOf[i] === openPart || expanded.has(parentOf[i]!))) return;
+    rows.push({ index: i, chapter: c, hasChildren: children, open, kind: chapterKind(c.title) });
+  });
+  return rows;
+}
+
 export interface Chapter {
   /** The heading's visible title. */
   title: string;

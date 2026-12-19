@@ -49,12 +49,13 @@
 
 import { TOOL_HEADINGS, TOOL_LESSONS } from "virtual:edutool-lessons";
 
+import { RANK, TOOL_ALTERNATIVES, rankRecord } from "../../search/eduSearchCore.js";
 import { excerptAround, fold, parseQuery, termMatches, type Term } from "../../search/textSearch.js";
 import { chapterSlug, isSourcesHeading } from "./chapters.js";
 import { stripConceptMarks } from "./lessonTex.js";
 import { METHOD_TOOLS, familyOf, treePathOf, type MethodToolId } from "./registry.js";
 
-export type EduDocKind = "tool" | "step" | "limit" | "source" | "heading";
+export type EduDocKind = "tool" | "step" | "limit" | "source" | "heading" | "problem";
 
 export interface EduDoc {
   tool: MethodToolId;
@@ -68,7 +69,7 @@ export interface EduDoc {
   /** The prose an excerpt is cut from. */
   text: string;
   /** Folded haystacks. */
-  f: { title: string; glossary: string; text: string; toolName: string; shelf: string };
+  f: { title: string; glossary: string; text: string; toolName: string; shelf: string; alt: string; family: string; teaches: string; label: string };
 }
 
 type LessonModule = Record<string, unknown>;
@@ -123,6 +124,16 @@ function docsOfExport(value: unknown): { kind: EduDocKind; title: string; key: s
       };
     });
   }
+  // C774: a list of problems, `{ n, title, statement }`: found by its title.
+  if (rows.every((r) => typeof r.n === "number" && typeof r.title === "string" && typeof r.statement === "string")) {
+    return rows.map((r) => ({
+      kind: "problem" as const,
+      title: `Problem ${str(r.n)}. ${str(r.title)}`,
+      key: "problems",
+      text: stripConceptMarks(str(r.statement)),
+      glossary: "",
+    }));
+  }
   if (rows.every((r) => typeof r.cite === "string")) {
     return rows.map((r) => ({
       kind: "source" as const,
@@ -158,6 +169,11 @@ function makeDoc(
       // C674 S2: the titles on the tool's path in the tree ("Unit operations",
       // "Separations") are searchable beside the discipline it still folds.
       shelf: fold(`${tool.discipline} ${treePathOf(tool.id).map((n) => n.title).join(" ")} ${tool.teaches} ${tool.blurb}`),
+      label: fold(tool.label),
+      alt: fold((TOOL_ALTERNATIVES[tool.id] ?? []).join(" ")),
+      // C774: the family and branch names on the tool's path, apart from what it teaches.
+      family: fold(`${tool.discipline} ${treePathOf(tool.id).map((n) => n.title).join(" ")} ${familyOf(tool.id)?.title ?? ""}`),
+      teaches: fold(`${tool.teaches} ${tool.blurb}`),
     },
   };
 }
@@ -197,13 +213,9 @@ export function eduToolsIndex(): EduDoc[] {
   return INDEX;
 }
 
-/** Weights, in the order the file header states. */
-export const EDU_FIELD_WEIGHT = {
-  toolName: 100, title: 50, glossary: 12, shelf: 10, text: 5,
-} as const;
-type EduField = keyof typeof EDU_FIELD_WEIGHT;
-const OWN: readonly EduField[] = ["title", "glossary", "text"];
-const TOOL: readonly EduField[] = ["toolName", "shelf"];
+/** Own fields of a chapter: a chapter must match one term in these, or every
+ *  chapter of a tool whose name matches would be listed. */
+const OWN_FIELDS = ["title", "glossary", "text"] as const;
 
 export interface EduHit {
   doc: EduDoc;
@@ -217,7 +229,7 @@ export function searchEduTools(docs: readonly EduDoc[], query: string, limit = 8
   if (terms.length === 0) return [];
   const scored: { doc: EduDoc; score: number }[] = [];
   for (const doc of docs) {
-    const s = scoreDoc(terms, doc);
+    const s = scoreDoc(terms, doc, query);
     if (s !== null) scored.push({ doc, score: s });
   }
   scored.sort((a, b) => b.score - a.score
@@ -230,26 +242,23 @@ export function searchEduTools(docs: readonly EduDoc[], query: string, limit = 8
   }));
 }
 
-function scoreDoc(terms: readonly Term[], doc: EduDoc): number | null {
-  const fields: readonly EduField[] = doc.kind === "tool" ? TOOL : [...OWN, ...TOOL];
-  let score = 0;
-  let own = false;
-  for (const t of terms) {
-    let best = 0;
-    for (const k of fields) {
-      if (termMatches(t, doc.f[k])) {
-        best = Math.max(best, EDU_FIELD_WEIGHT[k]);
-        if (doc.kind !== "tool" && OWN.includes(k)) own = true;
-      }
-    }
-    if (best === 0) return null;
-    score += best;
-  }
-  if (doc.kind !== "tool" && !own) return null;
-  // Same score: a chapter that matched in its title before one that matched
-  // in a paragraph, and a step before a source.
-  if (doc.kind === "source") score -= 1;
-  return score;
+/** C774: the ranking is the shared core's (exact title > title > alternative
+ *  name > section or problem title > family > body); the tool's own name is
+ *  the record's title, the chapter's title its section. */
+function scoreDoc(terms: readonly Term[], doc: EduDoc, query: string): number | null {
+  const isTool = doc.kind === "tool";
+  if (!isTool && !terms.some((t) => OWN_FIELDS.some((k) => termMatches(t, doc.f[k])))) return null;
+  const score = rankRecord(terms, {
+    title: doc.f.toolName,
+    alt: doc.f.alt,
+    section: isTool ? "" : doc.f.title,
+    family: doc.f.family,
+    body: isTool ? doc.f.teaches : `${doc.f.glossary} ${doc.f.text} ${doc.f.teaches}`,
+  });
+  if (score === null) return null;
+  const exact = isTool && doc.f.label === fold(query).replace(/\s+/g, " ").trim() ? RANK.exactTitle : 0;
+  // Same score: a step before a source.
+  return (doc.kind === "source" ? score - 1 : score) + exact;
 }
 
 /** The deep link a hit opens: `?workspace=methods&tool=<id>[&step=<key>]`,
