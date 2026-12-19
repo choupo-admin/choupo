@@ -1658,8 +1658,8 @@ run (\code{Component::datumBridge298}).  For acetic acid it is about
 $51.8\,\mathrm{kJ/mol}$ (the NBS liquid and monomer formation enthalpies
 give $52.25$); the liquid's formation enthalpy comes out
 $-484.06\,\mathrm{kJ/mol}$ against the NBS $-484.3$, and the liquid-phase
-esterification heat about $-2.7\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
-(measured calorimetry: about $-3$ to $-4$; with the calorimetric heat alone
+esterification heat $-2.97\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
+(measured by calorimetry: $-3.7 \pm 0.2$; with the calorimetric heat alone
 it would read $-26$, the heat of making dimers).  A record with no liquid
 heat capacity keeps Watson on the monomer and says so.  A component with
 no curated association is bridged by its record's own vaporisation datum
@@ -5410,6 +5410,63 @@ $-RT\ln\varphi^{\mathrm{sat}}(298.15) = +4.0$~J/mol at 298.15~K, growing as
 $T$.  Against an ideal-gas vapour the same liquid misses by
 $-46.5$~J/mol at 373.15~K and $-147$ at 423.15~K; that is the error of the ideal-gas vapour, not of the liquid.  The
 gate \code{check\_phase\_transitions} prints both.
+
+\paragraph{The liquids that react beside water.}  In a liquid reaction every
+species brings its own bridge, and correcting one alone spoils a sum whose
+errors had been cancelling: with water's datum and Watson for the partners the
+heat of $\mathrm{CH_3COOH + C_2H_5OH \to CH_3COOC_2H_5 + H_2O}$ fell from
+$-2.66$ to $-2.09$~kJ/mol, away from the calorimetric $-3.7 \pm 0.2$.  Eight
+organic records therefore carry the same datum (kJ/mol, 298.15~K):
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & Watson & record, & real & computed & $\pm$ \\
+ & & ideal gas & vapour & correction & \\
+\midrule
+ethanol          & 42.95 & 42.46 & 42.32 & 0.18 & 0.1 \\
+ethyl acetate    & 35.30 & 35.69 & 35.60 & 0.14 & 0.45 \\
+methanol         & 38.06 & 37.83 & 37.43 & 0.26 & 0.3 \\
+methyl acetate   & 32.30 & 32.50 & 32.29 & 0.21 & 0.3 \\
+propylene oxide  & 27.85 & 28.31 & 27.89 & 0.40 & one source \\
+methyl \emph{tert}-butyl ether & 30.15 & 30.04 & 29.82 & 0.24 & 0.6 \\
+2-butanol        & 47.38 & 49.81 & 49.72 & 0.07 & 0.1 \\
+isobutanol       & 49.18 & 50.89 & 50.82 & 0.05 & 0.1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The record's value is that of Majer and Svoboda (\emph{Enthalpies of
+Vaporization of Organic Compounds}, Blackwell, 1985) as the NIST Chemistry
+WebBook tabulates it; the real-vapour column is the CRC Handbook, 82nd ed.,
+``Enthalpy of Vaporization''.  The two differ by what separates a real vapour
+from an ideal one, $P^{\mathrm{sat}}(T\,dB/dT - B)$, computed in the next
+column with Tsonopoulos' second virial coefficient; a value ``to the
+vapour'' read as if it were to the ideal gas would be wrong by that much.  The
+last column is the spread of the calorimetric values on the same page.
+
+\paragraph{What it does to the reactions.}  Liquid, 298.15~K, kJ/mol:
+\begin{center}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+ & Watson & water & all & measured \\
+ & for all & alone & & \\
+\midrule
+ethyl acetate esterification  & $-2.66$ & $-2.09$ & $-2.97$ & $-3.7 \pm 0.2$ (Wads\"o 1958) \\
+methyl acetate esterification & $-4.44$ & $-3.87$ & $-4.30$ & $-4.39$, in aqueous HCl (Coon 1933) \\
+propylene oxide hydration     & $-93.03$ & $-93.60$ & $-93.14$ & $-92.6 \pm 4.2$, formation data \\
+MTBE synthesis                & $-36.68$ & $-36.68$ & $-36.80$ & $-33.8$ (Sol\`a 1994) \\
+isobutanol to 2-butanol       & $-7.90$ & $-7.90$ & $-8.62$ & $-8.0 \pm 1.3$, formation data \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two move \emph{away} from their reference, by 0.1 and 0.5~kJ/mol,
+although each liquid is nearer its own measured formation enthalpy than
+before.  What remains in the first line, 0.73~kJ/mol, is not in the heats of
+vaporisation: it is in the four gas formation enthalpies, which come from
+different evaluations.  Methyl acetate is a warning of the same kind: its
+reaction agrees, and its liquid sits 4.6~kJ/mol above the one measured
+formation enthalpy.
 
 \paragraph{Limits.}  The block is refused on a record whose datum is not the
 ideal gas, beside a \code{pureLiquid} sub-block (two routes to one liquid),

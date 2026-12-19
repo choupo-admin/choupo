@@ -341,7 +341,10 @@ PAIR = {}
 #  point: closing the gap is a decision somebody has to take here, in
 #  writing, not a number that quietly moves.
 LAMBDA_PIN = {
-    "ethanol": (40679.0, 40680.2),
+    #  2026-12-19 (W1e): ethanol's bridge is its record's vaporisation datum,
+    #  42460 J/mol in place of Watson's 42948.6: 40679.6 -> 40190.9, nearer the
+    #  declared 38560 (the ideal gas lies above the real vapour besides).
+    "ethanol": (40190.3, 40191.5),
     #  2026-11-16: water's Psat is the IAPWS equation, so its boiling point at the
     #  gate's pressure moved 372.45 -> 373.124 K and the surface's latent heat
     #  there from 41487.7 to 41460.0 J/mol (Watson's slope over 0.67 K).

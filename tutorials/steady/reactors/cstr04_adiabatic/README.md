@@ -1,7 +1,7 @@
 # cstr04_adiabatic — take the jacket away and let T answer
 
 The `cstr01` reactor with **no heat removal**.  The esterification is
-only **mildly exothermic in the liquid** (dH_rxn about -2.7 kJ/mol at
+only **mildly exothermic in the liquid** (dH_rxn about -3.0 kJ/mol at
 298 K, after the acetic-acid correction recorded in
 `docs/design/acetic-acid-latent-heat-closure.md`), so the contents heat
 only a little: the golden lands at **T_out = 355.17 K**, a **5.17 K**
