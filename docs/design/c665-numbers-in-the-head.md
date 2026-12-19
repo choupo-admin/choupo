@@ -886,3 +886,35 @@ outra questão").  Three departures from his words:
 5. Case F kept or dropped (S2-8).
 6. Draw the cost and Moody curves from their owners' facts (pedagogy 2),
    and a recall step (pedagogy 1).
+
+## 13. Architect's decisions on the review (2026-12-19)
+
+1. **N1 leaves the critical path (S1-1 accepted).**  Step 2 is built on
+   `referenceEoS` for water (IAPWS95) and nitrogen (Span2000), both on a mass
+   basis today; air as the real mixture and an organic's latent heat per kg wait
+   for N1, and their rows are added by a later number slice.  N1 is asked of
+   Main as a `rho_vapour` key on `propertyPoint`/`propertyScan1D` (the route and
+   `Component::MW()` exist), not an M key.  K0a and K1 start now.
+2. **Water has one source in this chapter: IAPWS95** (S2-1).  Every water
+   number of the page is read from a `referenceEoS` run; the kettle of step 6 is
+   re-posed on it.  The IF97 values of `pure-fluid-states` and `rankine-cycle`
+   are not quoted here; the 0.02 % to 0.15 % gaps go to Main as N4, unchanged.
+3. **Placement: LAST in `modelling`** (S2-9), after the homes of the friction
+   factor, U, Arrhenius and the time constant it leans on.
+4. **One rounding rule, held by a test** (S2-10): the head number is the engine
+   value rounded to TWO significant figures; no per-row `digits` field.
+5. **Case F is dropped** (S2-8): step 8 reads pipe01's golden `dP_elevation`.
+6. **Vítor's words restored**: a RECALL step closes the chapter (repetition: the
+   page hides the head numbers and asks for them, then shows the engine's); the
+   cost-against-capacity and Moody curves are DRAWN from the facts modules of
+   `plant-cost` and `flow-in-a-line` (read, never recomputed; one home each);
+   prices stay out of the head numbers but the cost curve carries its year.
+7. S2-2 (1,3-butanediol spans the viscosity map: N3 not needed), S2-3 (C3 scan
+   held inside each Antoine window, the page drawing only points the engine
+   does not announce as extrapolated), S2-4 (the golden U 3400.64, no
+   estimate), S2-5 (case E re-posed as a cooler that is not pinched, chosen by
+   K0b on scratch with NTU below 3), S2-6 (modifiedEucken and ChapmanEnskog), and
+   S2-7 (terms "decade" and "log axis" dropped) are accepted as written.
+
+Order now: K0a (cases on referenceEoS, no N1) || K0b; K1; K2 (with the recall
+step and the two drawn curves).
