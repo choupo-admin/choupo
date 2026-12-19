@@ -99,9 +99,9 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       { sym: "P", means: "Pressure of the gas at the end of the step (\\(P_2\\) equals the external pressure).", unit: "Pa" },
       { sym: "v", means: "Molar volume of the gas.", unit: "m3/mol" },
     ],
-    note: "The molar volume that enters is the START volume.  Using the end volume, or an ideal-gas volume "
-      + "\\(R T / P\\), changes the end temperature by a fraction of a kelvin for nitrogen at these pressures and is a "
-      + "different problem for a dense gas.",
+    note: "The molar volume that enters is the START volume.  Using the ideal-gas start volume "
+      + "\\(R T_1 / P_1\\) in place of the engine's changes the end temperature by a fraction of a kelvin for nitrogen at "
+      + "these pressures; using the END volume is another process altogether and gives a much lower end temperature at the default pressure ratio.",
   },
   {
     n: 3,
@@ -110,9 +110,9 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       + "the next lot is added to the state just reached, so the relation of section 2 is applied \\(N\\) times, "
       + "each time with the enthalpy and the volume of the state before.  Every finite \\(N\\) generates "
       + "entropy; the generation, the end temperature and the work fall as \\(N\\) grows and tend to the "
-      + "reversible values, which are those of the flash by pressure and entropy.  The reversible work is the "
-      + "least work that takes the gas between the two entropies at the end pressure, so no sudden path can "
-      + "need less.",
+      + "reversible values, which are those of the flash by pressure and entropy.  Of all adiabatic paths from "
+      + "the start state to the end pressure, the reversible one needs the least work, because any generation ends "
+      + "the gas at a higher entropy and so at a higher enthalpy at \\(P_2\\); no sudden path can need less.",
     formula: String.raw`P_k = P_1\left(\frac{P_2}{P_1}\right)^{k/N}, \qquad h_k = h_{k-1} + (P_k - P_{k-1})\,v_{k-1}, \qquad k = 1 \ldots N`,
     where: [
       { sym: "N", means: "Number of lots of weights.", unit: "–" },

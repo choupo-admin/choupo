@@ -40,7 +40,7 @@
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 export type { LessonStep, SymbolGloss };
 
-export const PURE_OPENING = "A pure substance in a closed vessel has two free variables, whatever its phase.  Pressure and "
+export const PURE_OPENING = "The state of a given mass of a pure substance is fixed by two independent variables, whatever its phase.  Pressure and "
   + "temperature name its state wherever one phase is present, and the specific volume, enthalpy and entropy follow.  "
   + "Where two phases are present together the two variables are no longer independent, and a third quantity is needed "
   + "to say how much of each phase there is.  Water is the substance of the chapter because its tables are the most "
@@ -95,7 +95,8 @@ export const PURE_STEPS: readonly LessonStep[] = [
       + "line is its graph against temperature; it rises steeply and is close to a straight line on a plot of "
       + "\\(\\ln P\\) against \\(1/T\\).  The line has two ends.  At its low end it meets the lines of fusion and of "
       + "sublimation at the triple point, the one state at which solid, liquid and vapour coexist, which for water "
-      + "is also the origin of the temperature scale of the tables.  At its high end it stops at the critical "
+      + "is also the reference state of the steam tables (internal energy and entropy of the saturated liquid set to "
+      + "zero there) and, until 2019, the defining fixed point of the kelvin.  At its high end it stops at the critical "
       + "point, where the liquid and the vapour become the same phase: the difference of their densities, and "
       + "with it the {@latent-heat|latent heat} of Section 4, falls to zero.  Above the critical temperature no pressure "
       + "separates a liquid from a vapour, and the substance is a single fluid.  The table reads the line from the "
@@ -120,7 +121,8 @@ export const PURE_STEPS: readonly LessonStep[] = [
     ],
     body: "At a state on the saturation line the pressure and the temperature are one condition, so they do not say "
       + "how much of the substance is liquid.  The vapour quality, \\(x\\), is the mass fraction of the substance that "
-      + "is vapour, zero for a saturated liquid and one for a saturated vapour.  Every extensive property of the "
+      + "is vapour, zero for a saturated liquid and one for a saturated vapour.  Every specific (per unit "
+      + "mass) property of the "
       + "mixture of the two phases is the mass-weighted mean of the two saturated values, which is the lever rule: "
       + "the property of the mixture divides the segment between the two saturated values in the ratio of the two "
       + "masses.  Read the other way, a measured property of the mixture, the specific volume, enthalpy or entropy, "
@@ -149,7 +151,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
       { sym: "Y", means: "The extensive property whose specific value is \\(y\\).", unit: "per state" },
     ],
     note: "The quality is a mass fraction and is not the mole fraction of the vapour in a mixture; for a pure "
-      + "substance the two differ only by the unit.  The lever rule for the two liquids of a binary, written "
+      + "substance the two are the same number.  The lever rule for the two liquids of a binary, written "
       + "on the mole fractions, is read in the chapter on the number of phases.",
     leadsTo: {
       tool: "how-many-phases",

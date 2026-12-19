@@ -55,9 +55,9 @@ export const EM_CITATIONS: readonly { file: string; line: number; contains: stri
 
 /** The opening paragraph of the chapter: its summary. */
 export const EM_OPENING =
-  "The activity coefficient of an ion in water is below one at every "
-  + "concentration, because the Coulomb field of the ion orders its "
-  + "surroundings; the Debye-Hückel limiting law gives that effect exactly "
+  "The activity coefficient of an ion in dilute water is below one, because "
+  + "the Coulomb field of the ion orders its surroundings; at higher molality "
+  + "short-range terms raise it again, above one for several salts; the Debye-Hückel limiting law gives that effect exactly "
   + "as the solution becomes infinitely dilute, and every model for "
   + "electrolytes contains it as its first term. Davies adds a correction "
   + "that depends on the charges alone, Pitzer adds a virial expansion "

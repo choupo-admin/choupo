@@ -175,7 +175,9 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
     ],
     note: "A partial molar property of a component is not the property of the pure component: the volume of a "
       + "mole of ethanol dissolved in water is not the molar volume of the pure liquid.  The two coincide for the "
-      + "pure fluid and for an ideal mixture of the same molecular size.",
+      + "pure fluid; in an ideal mixture the partial molar volume and enthalpy equal the pure-component values "
+      + "whatever the molecular size, while the partial molar entropy and Gibbs energy differ from them by "
+      + "\\(-R\\ln x_i\\) and \\(RT\\ln x_i\\).",
   },
   {
     n: 4,

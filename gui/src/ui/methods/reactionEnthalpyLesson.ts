@@ -64,9 +64,8 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
     body: "A table gives the standard reaction enthalpy of ammonia synthesis as a single number per mole of "
       + "ammonia, and the degree sign invites the reading \"at 25 °C\".  The degree sign fixes the standard "
       + "state: the standard pressure, 1 bar, and each species in its reference phase (here the ideal gas).  "
-      + "It fixes nothing about temperature.  In the words IUPAC's 1982 notation recommendations are "
-      + "summarised by, \"strictly speaking, temperature is not part of the definition of a standard state\" "
-      + "(Wikipedia, \"Standard state\", citing Pure Appl. Chem. 54 (1982) 1239, read 2026-10-02).  Tables are "
+      + "It fixes nothing about temperature.  The IUPAC recommendations of 1982 leave temperature out of the "
+      + "definition of a standard state (Pure Appl. Chem. 54 (1982) 1239).  Tables are "
       + "printed at 298.15 K because a table is printed at one temperature.  A standard reaction enthalpy "
       + "exists at every temperature, and the tabulated one is the value at 298.15 K.  The coefficient "
       + "\\(\\nu_i\\) refers to the reaction as written: N\\(_2\\) + 3 H\\(_2\\) \\(\\to\\) 2 NH\\(_3\\) has "
@@ -190,9 +189,10 @@ K(T)`,
       + "with \\(\\Delta_r H^\\circ(T_0)\\), and the product is heated to T.  Path 2 reacts at the reactor "
       + "temperature with \\(\\Delta_r H^\\circ(T)\\).  Both give the same duty, because Kirchhoff's relation "
       + "is the statement that the sensible terms of path 1 add up to "
-      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The 298.15 {@k-value|K value} is therefore correct "
-      + "when its sensible terms accompany it, and under-states the heat removal when it is used alone as the "
-      + "heat released at T in a balance whose feed and product are both at T.  That error belongs to this "
+      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The value at 298.15 K is therefore correct "
+      + "when its sensible terms accompany it and, used alone as the heat released at T in a balance whose feed "
+      + "and product are both at T, under-states the heat removal of ammonia synthesis, whose "
+      + "\\(\\Delta_r c_p^\\circ\\) is negative; for a reaction with a positive \\(\\Delta_r c_p^\\circ\\) it over-states it.  That error belongs to this "
       + "balance; a balance with a different feed temperature or with steam raising has its own.",
     formula: String.raw`q = \Delta_r H^\circ(T_0) - q_\mathrm{R} + q_\mathrm{P} = \Delta_r H^\circ(T)`,
     where: [

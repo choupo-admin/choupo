@@ -51,11 +51,11 @@ export const RATIO_TEXT: Readonly<Record<string, { reason: string; fails: string
   },
   conductivity: {
     reason: "Heat is carried by the same collisions as momentum, so the ratio resembles the viscosity's; the hydrogen bonds of water raise its conductivity.",
-    fails: "A liquid metal conducts by electrons, and the ratio then reverses.",
+    fails: "A liquid metal conducts by electrons, and the ratio grows by another factor of about a hundred: the collision picture no longer applies.",
   },
   "heat-capacity": {
     reason: "Per mole the two heat capacities are of one size; water's small molar mass makes it large per kilogram.",
-    fails: "Per unit volume the ratio is the density ratio times this one, and the order reverses in favour of the liquid by several thousand.",
+    fails: "Per unit volume the ratio is multiplied by the density ratio, and the liquid's lead grows to several thousand.",
   },
   diffusivity: {
     reason: "A molecule crosses a gas by free flights and a liquid by jumping from one cage to the next, which is several decades slower.",
