@@ -5671,7 +5671,8 @@ goes through the dimer equilibrium.  It fixes the liquid at 298.15~K only:
 away from it the surface is as good as the two heat capacities.  It is not
 the latent heat at $T$ (Section~\ref{sec:unit-latent-heat}), and
 \code{Component::Hvap\_latent} remains the Watson correlation, to the real
-vapour.
+vapour.  A record without the block keeps the estimate: Watson on its
+\code{HvapTb} places its liquid at 298.15~K.
 
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}
@@ -6380,6 +6381,8 @@ with: Watson answers, announced.  A component on a pure-fluid method takes
 both legs from its own formulation.  A relief valve needs the \emph{real}
 vapour: it reads Eq.~\eqref{eq:unit-latent-heat} where the package's vapour
 carries a departure and otherwise Watson, named on the run.
+A column's condenser and reboiler duties are differences of the same stream
+enthalpies, so they carry the same latent heat without naming it.
 Implementation: \code{ThermoPackage::latentHeat}.
 
 \begin{example}[Acetic acid latent heat at $T = 350$~K]
@@ -23406,16 +23409,16 @@ The size of that difference is the same case at the two ends of the book's press
 \hline
  & book & 1.05 bar & 1.12 bar & 1.20 bar\\
 \hline
-objective $P_1-50r$ & 13.144 & 13.8103 & 12.9205 & 11.9466\\
-$r$ & 0.925 & 0.91639 & 0.92870 & 0.94215\\
-$P_1$ [kmol/h] & 59.396 & 59.630 & 59.356 & 59.054\\
+objective $P_1-50r$ & 13.144 & 13.8351 & 12.9436 & 11.9676\\
+$r$ & 0.925 & 0.91601 & 0.92836 & 0.94186\\
+$P_1$ [kmol/h] & 59.396 & 59.636 & 59.361 & 59.060\\
 feed (book tray) & 4 & 4 & 4 & 4\\
-feed on stage 4 / stage 6 & -- & 13.688 / 8.967 & 12.371 / 8.097 & 10.653 / 7.146\\
+feed on stage 4 / stage 6 & -- & 13.720 / 8.993 & 12.404 / 8.121 & 10.687 / 7.170\\
 \hline
 \end{tabular}
 \end{center}
 The book's objective lies inside the band; the feed tray agrees at every pressure, but its margin
-over the next candidate (0.12 at 1.05~bar) is smaller than the band (1.86), so it is reported as a
+over the next candidate (0.12 at 1.05~bar) is smaller than the band (1.87), so it is reported as a
 comparison, not a check.
 
 \emph{\code{optim15\_column\_relaxation\_optim06\_twin}}: \code{optim06}'s question (how many
@@ -23429,10 +23432,10 @@ enumeration of \code{optim06} run on the same model and objective:
 $N$ & enumeration (SQP per $N$) & relaxation and neighbourhood\\
 \hline
 8--11 & $R\le6$ cannot reach 0.98 & --\\
-12 & 1891.28 kW, $R=4.794579$ & --\\
-13 & 1418.20 kW, $R=3.708914$ (feed 8 from the top) & 1319.87 kW, $R=3.48326$ (feed 7 from the top)\\
-14 & 1179.085 kW, $R=3.160165$, best & 1179.085 kW, $R=3.160165$, best\\
-simulator passes & 132 & 72\\
+12 & 1908.90 kW, $R=4.789898$ & --\\
+13 & 1431.45 kW, $R=3.705303$ (feed 8 from the top) & 1332.30 kW, $R=3.48007$ (feed 7 from the top)\\
+14 & 1190.132 kW, $R=3.157104$, best & 1190.132 kW, $R=3.157104$, best\\
+simulator passes & 129 & 72\\
 \hline
 \end{tabular}
 \end{center}
@@ -23450,10 +23453,10 @@ objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).
 \hline
  & paper & Choupo, maxIter 100 & maxIter 300\\
 \hline
-relaxed NLP & 18.647, fractional & 39.058 (limit), fractional, $N^*=37.07$ & 39.791 (limit), $N^*=37.80$\\
+relaxed NLP & 18.647, fractional & 39.071 (limit), fractional, $N^*=37.08$ & 39.791 (limit), $N^*=37.80$\\
 best design, active stages & 30 & 36 & 36\\
 feeds (from the bottom) & 12, 19 & 13, 19 & 13, 20\\
-$r$ & 1.646 & 1.3245 & 1.3141 \\
+$r$ & 1.646 & 1.3238 & 1.3141 \\
 objective (paper's form) & 30.646 & 36.324 & 36.314\\
 distillate [kmol/h] & 34.97 & 34.970 & 34.970\\
 \hline
@@ -33104,36 +33107,36 @@ have no energy rows (constant molar overflow), so the internal reflux must be
 Eq.~\eqref{eq:subcooled-reflux} read from the converged top; $\varphi$ moves
 the top, so the column is solved again until $\varphi$ settles
 (\file{ColumnWangHenke.cpp:649-685}, at most 12 passes).  On column14 that is
-three column solves: saturated reflux, then $\varphi = 0.21862$, then
-$0.21855$, which settles.  Both routes describe the same physics.  They do not
+three column solves: saturated reflux, then $\varphi = 0.20925$, then
+$0.20918$, which settles.  Both routes describe the same physics.  They do not
 give the same number to the last figure, because Wang--Henke's $\varphi$ is
 the ratio of two enthalpy differences of the overhead, while
 Eq.~\eqref{eq:fullmesh-subcooled-stage1} balances the real enthalpies of the
 streams on stage~1: on column14 Wang--Henke's internal-to-external ratio is
-$1.21855$, the full MESH's $L_1/(R\,D) = 1.22222$.
+$1.20918$, the full MESH's $L_1/(R\,D) = 1.21078$.
 
 \paragraph{A worked number.}  On column14 $R = 11.440296$ and
 $D = 0.039451$~kmol/s, so $R\,D = 0.45133$~kmol/s comes back from the drum and
-the full MESH returns $L_1 = 1.22222 \times 0.45133 = 0.55163$~kmol/s from
-stage~1: about $0.100$~kmol/s of vapour condenses on the top tray to bring the
+the full MESH returns $L_1 = 1.21078 \times 0.45133 = 0.54646$~kmol/s from
+stage~1: about $0.095$~kmol/s of vapour condenses on the top tray to bring the
 cold reflux to its temperature.
 
-\paragraph{Not all of column14's 1.22 is subcooling.}  It is tempting to read
-$L_1/(R\,D) = 1.2222$ as the cold reflux alone.  It is not.  The same ratio
-is already $0.980277$ on a column whose reflux returns at its bubble point,
+\paragraph{Not all of column14's 1.21 is subcooling.}  It is tempting to read
+$L_1/(R\,D) = 1.2108$ as the cold reflux alone.  It is not.  The same ratio
+is already $0.980499$ on a column whose reflux returns at its bubble point,
 that is, at \emph{zero} subcooling (\file{column34\_subcooled\_reflux\_limit},
-$T_{\text{bub}} - T_R = 3\times10^{-10}$~K).  The reason is that the latent
+$T_{\text{bub}} - T_R = 4\times10^{-10}$~K).  The reason is that the latent
 heat of the mixture is not the same on every tray, so the vapour that
 condenses on one tray is not exactly replaced by the vapour that boils on the
 next: the molar flows $L_j$ and $V_j$ drift from stage to stage.  That drift
 is the departure from constant molal overflow, and it is precisely what the
 energy rows of the full MESH resolve and what Wang--Henke, which has no energy
-rows, assumes away (its ratio is $1 + \varphi = 1.21855$ on column14, and
+rows, assumes away (its ratio is $1 + \varphi = 1.20918$ on column14, and
 $\varphi$ carries the subcooling only).  So on column14 the full MESH's
-$1.2222$ is the sum of two effects, the subcooling and this variation of the
+$1.2108$ is the sum of two effects, the subcooling and this variation of the
 latent heat, and only the first is removed by returning the reflux at its
-bubble point.  Compare the numbers: Wang--Henke $1.21855$, full MESH $1.22222$
-(subcooled by 26.40~K), full MESH $0.980277$ (not subcooled, other column).
+bubble point.  Compare the numbers: Wang--Henke $1.20918$, full MESH $1.21078$
+(subcooled by 26.40~K), full MESH $0.980499$ (not subcooled, other column).
 The ratio $1$ would be constant molal overflow with a saturated reflux; the
 distance of the last number from $1$ is the latent-heat effect alone.
 
@@ -33143,8 +33146,8 @@ runs one eight-stage column twice in one flowsheet: \code{colSat} with no
 \code{refluxTemperature}, and \code{colLimit} with \code{refluxTemperature}
 set equal to the distillate's bubble point.  The two must be the same column.
 They agree to $10^{-7}$ relative on every output compared (duties, flows,
-temperatures, compositions), \code{refluxSubcooling\_K} is $3\times10^{-10}$~K
-and \code{Q\_condenserSubcooling\_kW} is $-1.8\times10^{-9}$~kW, both zero on
+temperatures, compositions), \code{refluxSubcooling\_K} is $4\times10^{-10}$~K
+and \code{Q\_condenserSubcooling\_kW} is $-2.3\times10^{-9}$~kW, both zero on
 the scale of a balance that closes to $10^{-6}$~kW.  The gate
 \file{bin/curate/check\_subcooled\_reflux\_limit.py} reads the case's recorded
 golden and fails if either part of that statement breaks.
@@ -33163,15 +33166,15 @@ condenser (\code{condenserDuty}, \file{ColumnEnthalpy.cpp}) on the whole
 envelope, and the run prints $Q_{c,\text{cond}} + Q_{c,\text{sub}} - Q_c$.
 That difference is zero only when the solver's $V_1$ equals $(R+1)D$, so it
 is a check, not a sum restated.  Column14:
-$Q_{c,\text{cond}} = -8332.02$~kW, $Q_{c,\text{sub}} = -1820.94$~kW, sum
-$-10152.97$~kW against $Q_c = -10152.97$~kW, difference $0.000000$~kW.  Read
+$Q_{c,\text{cond}} = -8705.28$~kW, $Q_{c,\text{sub}} = -1820.95$~kW, sum
+$-10526.22$~kW against $Q_c = -10526.22$~kW, difference $0.000000$~kW.  Read
 per kmol: $(R+1)D = 0.49078$~kmol/s, so the condensing part is
-$16977$~kJ/kmol (the overhead's latent heat) and the subcooling part is
-$1820.94/(0.49078 \times 26.40) = 140.5$~kJ/(kmol\,K), the liquid's heat
-capacity.  Subcooling by 26~K adds 22\,\% to the condensing duty, and since the reboiler closes the column's energy balance
+$17738$~kJ/kmol (the overhead's latent heat) and the subcooling part is
+$1820.95/(0.49078 \times 26.40) = 140.5$~kJ/(kmol\,K), the liquid's heat
+capacity.  Subcooling by 26~K adds 21\,\% to the condensing duty, and since the reboiler closes the column's energy balance
 ($Q_{\text{reb}} = \Delta H - Q_c$), the reboiler supplies it again.  The
 reboiler duty is then checked by a second route, the reboiler's own envelope
-on the solved stage traffic (gap $2\times10^{-10}$~kW on column14).
+on the solved stage traffic (gap $3\times10^{-11}$~kW on column14).
 
 The distillate leaves the same drum as the reflux, so it is published at
 $T_R$ (the Wang--Henke precedent): one state for the residual, the condenser
@@ -33218,18 +33221,23 @@ message (\file{ColumnSpec.cpp:165-189}, \file{:529-532};
 
 \paragraph{Against the plant: one duty, honestly.}  With the reflux inside the
 equations, the full MESH gives column14 \emph{one} reboiler duty,
-$9762.2$~kW, where Wang--Henke gave two that bracketed the plant (9.76~MW
-from the overall balance, 10.45~MW from the reboiler's own envelope on CMO
+$10125.6$~kW, where Wang--Henke gives two that bracket the plant (10.13~MW
+from the overall balance, 10.75~MW from the reboiler's own envelope on CMO
 traffic).  Klemola and Ilme report a boiler duty of $10.240$~MW
-\cite{Klemola1996} (Table~2, p.~4580): the engine is $-4.7\,\%$.  Three facts
-keep that number in its place.  (1) With $V_1$, $R$ and $D$ specified, the
+\cite{Klemola1996} (Table~2, p.~4580): the engine is $-1.1\,\%$.  On the Watson estimate
+of the C$_4$ latent heats it was $-4.7\,\%$ ($9762.2$~kW): the sourced heats of
+vaporisation (Section~\ref{sec:liquid-vaporisation-datum}) closed most of a gap that had been
+looked for in the feed and in the plant's figure.  Three facts
+keep the number in its place.  (1) With $V_1$, $R$ and $D$ specified, the
 overall balance gives $Q_{\text{reb}} = H_B - H_F + V_1 h_V(\yv_1,T_1) -
 R\,D\,h_L(\yv_D,T_R)$: the duty tests the package's latent heat of the
 overhead and the feed's enthalpy, hardly the stage model.  (2) The paper gives
 the feed's pressure (892.67~kPa) and no feed temperature; the case assumes a
 saturated liquid at that pressure let down to the column.  The same column
 fed a saturated liquid at the column pressure ($q = 1$, 329.23~K) needs
-$10019.3$~kW: the feed state alone is worth $257$~kW of the $478$~kW gap.
+$10392.5$~kW, above the measured duty: the feed state alone is worth $267$~kW, more than
+twice the $114$~kW that separate the engine from the plant, so the comparison
+cannot resolve a smaller error.
 (3) The paper says its operating data ``were gathered from the automation
 system including flow rates and temperature and pressure data'' (p.~4579)
 and titles Table~2 ``Performance Data (Product Flow Rates Adjusted)''
@@ -43735,7 +43743,7 @@ follows the bought area, so the margin has a price, and the next subsection's
 question --- which margin is worth buying --- is the case's to answer for its
 own uncertainty.  Worked case: \file{hxBought01\_margin\_and\_stock} (the
 condenser of \file{column17\_exchanger\_design} with a 10\,\% margin: calculated
-42.40\,m$^2$, required 46.64\,m$^2$, bought 46.70\,m$^2$ on a 6.096\,m length in a
+42.77\,m$^2$, required 47.05\,m$^2$, bought 47.43\,m$^2$ on a 6.096\,m length in a
 0.35\,m shell).  Source: \file{src/postProcessing/sizing/ShellTubeHX.cpp}; the EduTool
 \emph{From the calculated to the bought} runs it live.
 
@@ -45492,8 +45500,8 @@ engine's weep check exists only when the case declares the weep constant.
 to a teaching-laboratory pilot: $F=1.2346$\,kmol/h, ten stages (nine sieve plates
 and the reboiler), feed on stage~5, $R=2$, rated at a declared bore of
 0.18\,m, plate spacing 0.30\,m, weir 25\,mm, 5\,mm holes at 10\,\% of the active
-area.  The run prints a flood approach of 59.1 to 66.8\,\%, a weir crest of 2.9 to
-4.8\,mm, a downcomer backup of 85.8 to 91.6\,mm against a limit of 162.5\,mm, a
+area.  The run prints a flood approach of 59.1 to 66.9\,\%, a weir crest of 2.9 to
+4.8\,mm, a downcomer backup of 85.8 to 91.7\,mm against a limit of 162.5\,mm, a
 vapour velocity of 0.66 to 0.67\,m/s, and no weeping tray.
 
 The flooding velocity is Souders--Brown's form with Fair's capacity parameter
@@ -47736,7 +47744,7 @@ $E = 1.191$ and $E = 0.6$, a kink case among them.
 \paragraph{What it buys.}  Column14 under \code{model fullMESH}, single
 thread: $158.5$~s with the dense Jacobian, $6.51$~s with the chain rule; the
 same iterations (CMO 31 in two solves against 30, full MESH 5 and 5) and the
-same answer to the twelve figures printed ($Q_{\text{reb}} =
+same answer to the twelve figures printed (on the latent heats of that day, 2026-12-08: $Q_{\text{reb}} =
 9762.21885039$~kW, $x_{D,LK} = 0.924342416452$, $x_{B,HK} = 0.982482074068$).
 The browser build has no threads, so this is the difference between a column
 that opens in seconds and one that does not.
@@ -48310,7 +48318,7 @@ $q$ over the mean of its weirs).  Treybal prints $q/Z$ (length of travel) in
 Eqs.~(6.61) and (6.63) and uses it in his Illustration~6.4; that is the other
 reading, not followed, so the illustration is not reproduced in $N_G$ and
 $D_E$.  Perry prints no $D_E$ equation, so Treybal's Eq.~(6.63) keeps its form
-with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.59, with the weir length 2.77, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.54 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
+with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.56, with the weir length 2.76, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.57 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
 hole area}: open area reaches the efficiency only through the flood approach.
 
 \subsubsection{Chan and Fair (\code{model ChanFair;})}\label{sec:eff-chanfair}
@@ -48746,7 +48754,7 @@ anchor.  The engine's Eqs.~(1)--(2) equal a second transcription to $10^{-15}$ (
 
 \emph{Two laws on one bed.}  The witnesses \code{ratebased05\_billetSchultes\_pall25\_c6c7} and
 \code{ratebased06\_onda\_pall25\_c6c7} are the same 25~mm metal Pall-ring bed, cyclohexane/$n$-heptane at
-total reflux, 1~atm, with the two laws: HETP 0.4659~m (Billet--Schultes) against 0.3495~m (Onda).  The cause
+total reflux, 1~atm, with the two laws: HETP 0.4658~m (Billet--Schultes) against 0.3496~m (Onda).  The cause
 is the interfacial area: the mean $a_e/a_p$ is 0.348 with Billet--Schultes and 0.856 with Onda, a wetted area
 2.5 times larger at the same $a_t$ (Onda's $a_w$ is the area wetted at all; Billet and Schultes' $a_{Ph}$ is
 the phase-contact area, which depends on the flow regime).  Neither is measured here: the difference is the
@@ -49945,18 +49953,18 @@ their F-factor sweeps, 1.6 for \code{01}/\code{02} and 1.8 for
 \hline
 case & HETP vs TU & $-N_{oX}/N_{pX}$ & $\max|T_I-T_V|$ & $\max|T_L-T_I|$ & $V_{top}/V_{bot}$ & $s_L$ mean \\
 \hline
-\code{ratebased01} (RBF, 0.10 bar) & $+0.19\,\%$ & 0.974--1.009 & 0.40 K & 0.013 K & 1.0095 & 0.17 \\
-\code{ratebased02} (RBF, 0.02 bar) & $+0.17\,\%$ & 0.987--1.007 & 0.57 K & 0.012 K & 1.0074 & 0.14 \\
-\code{ratebased03} (Delft, 0.10 bar) & $+0.07\,\%$ & 0.971--0.996 & 0.41 K & 0.005 K & 1.0092 & 0.07 \\
-\code{ratebased04} (Delft, 0.02 bar) & $+0.03\,\%$ & 0.978--0.999 & 0.53 K & 0.005 K & 1.0090 & 0.07 \\
+\code{ratebased01} (RBF, 0.10 bar) & $+0.32\,\%$ & 0.964--1.000 & 0.39 K & 0.013 K & 1.0158 & 0.18 \\
+\code{ratebased02} (RBF, 0.02 bar) & $+0.33\,\%$ & 0.978--0.998 & 0.57 K & 0.012 K & 1.0147 & 0.15 \\
+\code{ratebased03} (Delft, 0.10 bar) & $+0.13\,\%$ & 0.961--0.987 & 0.41 K & 0.005 K & 1.0152 & 0.07 \\
+\code{ratebased04} (Delft, 0.02 bar) & $+0.08\,\%$ & 0.968--0.990 & 0.53 K & 0.004 K & 1.0158 & 0.07 \\
 \hline
 \end{tabular}
 \end{center}
 The first column, ``HETP vs TU'', is at equal \emph{reboiler} load (the same
 F-factor at the reboiler in both models).  At equal \emph{bed-mean} load, the
 abscissa of the comparison with the measurement below, the two models differ
-by $-0.015$ to $+0.009\,\%$ on \code{ratebased01}: most of the $+0.19\,\%$ is
-the vapour growing $0.9\,\%$ up the bed (a different load profile for the same
+by $-0.02\,\%$ on \code{ratebased01}: most of the $+0.32\,\%$ is
+the vapour growing $1.6\,\%$ up the bed (a different load profile for the same
 reboiler load), not interface physics.
 The rising vapour is superheated over the interface by a few tenths of a
 kelvin (it comes from hotter sections and the vapour film resists heat); the

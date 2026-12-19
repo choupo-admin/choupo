@@ -69,14 +69,16 @@ only, blind to the steam trim; the 14.1 % above counts both.
 | reboiler coil | -92.8 (ALARM, see below) |
 | valve | 93.8 |
 | reflux subcooler | 200.0 |
-| heat-pump loop, sum of the four units | 366.2 |
+| heat-pump loop, sum | 366.2 |
 
 The engine's ledger takes each heat at the stream temperature that favours
 the unit, so every value is a LOWER BOUND, and a negative one is a violation:
 the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this
 mixture at 11 bar being 1.4 % larger than its enthalpy allows at the coil's
-cold end.  It was -46.9 kW on the Watson estimate of the latent
-heats that the sourced data of 2026-12 replaced, so that estimate was not the cause.  Open engine finding, not hidden.  By hand, the
+cold end (the same value with a `heater` in the coil's place: the phase changer
+is not the cause).  It was -46.9 kW on the Watson estimate of the latent heats
+that the sourced data of 2026-12 replaced, so that estimate was not the cause
+either.  Open engine finding, not hidden.  By hand, the
 temperature-difference loss of the coil is T0 Q (1/T_reboiler - 1/T_coil) =
 104 kW; and the loss of steam condensing at 400.3 K against the reboiler's
 335.1 K, which the engine's ledger does not see because the steam is a

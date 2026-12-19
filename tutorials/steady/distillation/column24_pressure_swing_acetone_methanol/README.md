@@ -24,7 +24,7 @@ number below.
    acetone.
 3. Every pressure change is a unit: pump, cooler, valve.
 4. Closures printed by the run: mass 100.000 %, elements 0.0000 %, plant first
-   law -1e-9 kW; recycle converged in 8 Wegstein iterations.
+   law -1e-9 kW; recycle converged in 10 Wegstein iterations.
 
 ## Design taken from Luyben (2008)
 

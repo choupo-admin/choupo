@@ -1998,7 +1998,7 @@ rejects zero or two):
 operation
 {
     // pick exactly ONE:
-    Q             -630 kW;            // duty given -> T, vf results
+    Q             -636 kW;            // duty given -> T, vf results
     outletT        368 K;             // -> Q result
     outletQuality  0.4;               // partial condenser -> Q result
     outletState    saturatedVapour;   // or saturatedLiquid
@@ -3177,9 +3177,9 @@ column therefore closes whatever the stages did, and the run says so:
 The second route is the reboiler's own envelope on the solver's stage
 traffic, published as \code{Q\_reboiler\_ownEnvelope\_kW}.  Under
 \code{fullMESH} the two agree and the closure is reported \emph{verified}
-(\file{column27}: 1328.81 and 1328.81~kW).  Under the constant-molal models
+(\file{column27}: 1342.18 and 1342.18~kW).  Under the constant-molal models
 they need not: on \file{column22} (toluene from n-hexadecane, very
-different latent heats) the duty is 4266.9~kW and the envelope 3224.7~kW.
+different latent heats) the duty is 4284.4~kW and the envelope 3633.7~kW.
 That gap is not a defect to report; it is the size of the constant-molal
 approximation on that mixture, and it is the reason to switch to
 \code{fullMESH} before quoting a duty.
@@ -3624,8 +3624,8 @@ feed (300~K) of toluene and n-hexadecane.  \emph{The run prints:}
   8 Newton iterations (the default seed stopped at |F| = 5.303e-02)
 \end{lstlisting}
 \emph{Look at:} the default ramp ran from 295 to 315~K while the column
-runs from 384 to 560~K; the duty (4266.9~kW) against its own envelope
-(3224.7~kW), the constant-molal gap of \S\ref{sec:column-practice-model}.
+runs from 384 to 560~K; the duty (4284.4~kW) against its own envelope
+(3633.7~kW), the constant-molal gap of \S\ref{sec:column-practice-model}.
 Add \code{seed thermodynamic;} and the column starts from the profile.
 
 \paragraph{\file{column23\_extractive\_ethanol\_water\_glycol}: a solvent.}
@@ -3734,9 +3734,9 @@ prints:}
   equilibrium device.  The vapour of a tray depends on every stage
   below it, so the Newton used the dense finite-difference Jacobian
 \end{lstlisting}
-and \code{x\_D(benzene) = 0.94593}.  \emph{Look at:} the case header gives
+and \code{x\_D(benzene) = 0.94598}.  \emph{Look at:} the case header gives
 0.9776 for the same column on ideal stages (\file{column06\_fullMESH}); the
-energy closure is ``verified'' (duty and envelope both 1328.81~kW).
+energy closure is ``verified'' (duty and envelope both 1342.18~kW).
 
 % =====================================================================
 \section{Reports}\label{sec:reports}

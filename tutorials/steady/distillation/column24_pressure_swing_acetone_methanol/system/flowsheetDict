@@ -45,7 +45,7 @@
   subcooled liquid, not a flash, into the mixer.
 
   CLOSURES PRINTED BY THE RUN.  Mass 100.000 %, worst element 0.0000 %,
-  plant-boundary first law residual at round-off.  Recycle: 8 Wegstein
+  plant-boundary first law residual at round-off.  Recycle: 10 Wegstein
   iterations.  The columns' reboiler duties are the overall first law and each
   matches its own stage envelope (full MESH: verified).  The LP column announces that its MESH did not converge
   from the default seed and was re-solved from the thermodynamic profile.

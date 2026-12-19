@@ -41,9 +41,9 @@ taking **98.25 kW**<!--golden: kpi flash2 Q_kW-->.
    arrives at 365 K and flash1 charges **693.34 kW**<!--golden: kpi flash1 Q_kW--> to get it there.  Same
    K's, same V/F logic, different heat bill.
 5. **The boundary closes over both boxes at once.**  The plant-level
-   `Q_boundary_kW` is **791.585455900**<!--golden: boundary global Q_boundary_kW-->, which is exactly flash1's
-   693.338345900<!--golden: utility flash1 heating.steamLP.duty_kW--> plus flash2's 98.2471099200<!--golden: utility flash2 heating.steamLP.duty_kW-->; add it to `H_feeds_kW`
-   1145.72910800<!--golden: boundary global H_feeds_kW--> and you get `H_products_kW` 1937.31456400<!--golden: boundary global H_products_kW-->.  The first law is
+   `Q_boundary_kW` is **791.5854559**<!--golden: boundary global Q_boundary_kW-->, which is exactly flash1's
+   693.3383459<!--golden: utility flash1 heating.steamLP.duty_kW--> plus flash2's 98.24710992<!--golden: utility flash2 heating.steamLP.duty_kW-->; add it to `H_feeds_kW`
+   1145.729108<!--golden: boundary global H_feeds_kW--> and you get `H_products_kW` 1937.314564<!--golden: boundary global H_products_kW-->.  The first law is
    drawn across the composite, not per box — check that sum by hand, it is
    two additions.
 
