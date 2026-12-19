@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 146,
+      "chapterCount": 147,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -495,6 +495,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2239,7 +2245,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 48,
+      "chapterCount": 49,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2408,6 +2414,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2676,7 +2688,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 35,
+      "chapterCount": 36,
       "chapters": [
         {
           "tool": "column-system",
@@ -2779,6 +2791,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -2991,6 +3009,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "packing-correlations",
+          "why": "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height."
+        },
+        {
           "tool": "sour-water",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper."
         },
@@ -3023,7 +3045,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "phase-contact",
@@ -3048,6 +3070,12 @@
           "label": "Coefficients",
           "why": "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG.",
           "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "packing-correlations",
+          "label": "Packings",
+          "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
+          "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
           "tool": "hunter-nash",
@@ -4708,6 +4736,14 @@
       "id": "distillation-not-the-villain",
       "home": "energy-integration",
       "family": "energy-integration",
+      "referencedFrom": [
+        "distillation"
+      ]
+    },
+    {
+      "id": "packing-correlations",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
       "referencedFrom": [
         "distillation"
       ]

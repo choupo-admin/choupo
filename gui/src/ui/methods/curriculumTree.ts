@@ -407,6 +407,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "column-case-study", label: "Case study", why: "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's." },
               ],
               seeAlso: [
+                { tool: "packing-correlations", why: "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height." },
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
                 { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
                 { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
@@ -422,6 +423,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
+                { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
               ],
               seeAlso: [

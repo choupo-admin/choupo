@@ -501,6 +501,9 @@ const PhasesInContactTool = lazy(() =>
 const NotVillainTool = lazy(() =>
   import("./methods/NotVillainTool.js")
     .then((m) => ({ default: m.NotVillainTool })));
+const PackingCorrelationsTool = lazy(() =>
+  import("./methods/PackingCorrelationsTool.js")
+    .then((m) => ({ default: m.PackingCorrelationsTool })));
 const ColumnCaseStudyTool = lazy(() =>
   import("./methods/ColumnCaseStudyTool.js")
     .then((m) => ({ default: m.ColumnCaseStudyTool })));
@@ -816,6 +819,7 @@ export function MethodsWorkspace() {
               : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
               : tool === "distillation-not-the-villain" ? <NotVillainTool />
+              : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

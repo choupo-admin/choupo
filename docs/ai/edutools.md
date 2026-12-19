@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 146 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 147 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -117,6 +117,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Stagewise absorption and stripping (`kremser`, C): Absorption factor and Kremser equation against the engine's stagewise absorber.
 - Height of a packed column: transfer units (`transfer-unit`, C): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
 - Mass-transfer coefficients (`one-flux-many-units`, C): Film coefficients, Henry constants, overall coefficients and reaction in the film.
+- Packings (`packing-correlations`, C): What the packing correlations say against what was measured.
 - Liquid-liquid extraction (Hunter-Nash) (`hunter-nash`, C): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - Adsorption as an operation: a fluid, a solid and a capacity (`adsorption-operation`, C): Adsorption as a system: capacity, tank, bed and regeneration cycle.
 - Adsorption isotherms from laboratory data (`adsorption-isotherms`, C): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
@@ -225,7 +226,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Fluid movement (`pressure-and-flow`): `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.
 - Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `feed-stage`, `rayleigh`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`, `column-case-study`.
-- Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `hunter-nash`.
+- Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
 - Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying (`drying`): `drying-balance`, `psychro`, `which-towel-dries-first`, `drying`, `dryer-selection`, `why-did-it-not-dry`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
