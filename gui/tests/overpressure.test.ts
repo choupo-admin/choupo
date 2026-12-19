@@ -78,7 +78,8 @@ const recordsOf = (caseName: string, comp: string): { [rel: string]: string } =>
 
 const tree = (rel: string): string =>
   readCaseRecord(new URL(`../../${rel}`, import.meta.url).pathname);   // C413: a case's record, else the catalogue's
-const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
+const prose = (s: string): string =>
+  s.replace(/\{@[a-z0-9-]+\|([^}]*)\}/g, "$1").replace(/\s+/g, " ").trim();
 const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);
 const PROPS = "system/propsDict";
 

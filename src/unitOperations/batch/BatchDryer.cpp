@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "BatchDryer.H"
 #include "unitOperations/heatTransfer/Psychrometry.H"
 
@@ -314,7 +315,7 @@ void BatchDryer::initialise(const DictPtr&       unitDict,
             throw std::runtime_error(who + ": `solidTemperature integrated;` needs the liquid moisture's heat"
                 " capacity -- '" + moist.name() + "' has no `liquidHeatCapacity {}` block");
         const scalar Tm = 0.5 * (T_wb_ + T_air_);
-        cpS_ = sol.cpSolid().Cp(Tm)    / sol.MW() * 1000.0;     // J/(kg K)
+        cpS_ = PurePhase::of(sol, "solid").cp(Tm) / sol.MW() * 1000.0;     // J/(kg K)
         cpW_ = moist.cpLiquid().Cp(Tm) / Mv       * 1000.0;
         //  h = k_Y c_H: Chilton-Colburn at Lewis = 1, the relation the wet-bulb
         //  equation above is written in (c_H the humid heat at the air's T).

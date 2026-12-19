@@ -252,6 +252,42 @@ int main()
              "{\"result\": \"" + esc(what) + "\", \"rows\": [" + rows + "]}");
     }
 
+    // ---- (2a) THE ICE ENTHALPY (freeze-unit S1, sec:ice-enthalpy) ---------
+    //
+    //  What the ENGINE prices: dG from the equilibrium (SolidPhase), dH and dS
+    //  from the h/s ladders the energy balance uses (liquid rung minus ice
+    //  rung).  The gate holds dH = dG + T dS and Gibbs-Helmholtz on them.  The
+    //  dG row is at T +/- h as well, so the gate can difference it.
+    {
+        std::string what = "ok";
+        std::string rows;
+        try
+        {
+            SolidPhase ice(Dictionary::fromString(
+                "name ice; mode crystallizing; component water;",
+                "probe.dict"), names, comps);
+            bool f2a = true;
+            for (scalar T : {273.15, 268.15, 263.15, 258.15, 253.15, 243.15})
+            {
+                const scalar h = 1e-3;
+                if (!f2a) rows += ", ";
+                f2a = false;
+                rows += "{\"T\": " + num(T)
+                      + ", \"dG\": " + num(ice.fusionGibbs(T))
+                      + ", \"dGp\": " + num(ice.fusionGibbs(T + h))
+                      + ", \"dGm\": " + num(ice.fusionGibbs(T - h))
+                      + ", \"dH\": " + num(comps[0].h_formation(T, "liquid")
+                                           - comps[0].h_formation(T, "solid"))
+                      + ", \"dS\": " + num(comps[0].s_formation(T, "liquid")
+                                           - comps[0].s_formation(T, "solid"))
+                      + "}";
+            }
+        }
+        catch (const std::exception& e) { what = e.what(); }
+        emit("iceEnthalpy",
+             "{\"result\": \"" + esc(what) + "\", \"rows\": [" + rows + "]}");
+    }
+
     // ---- (2b) A CRYSTAL STILL ON THE dHfus LAW ------------------------------
     //
     //  Since lowT E1 the crystal of WATER (by CAS) is priced by Murphy & Koop

@@ -5288,6 +5288,73 @@ under \file{<case>/constant/components/<name>.dat} follow the same
 rule: a non-gas datum must declare its \code{referenceState} so the
 datum is unambiguous at the source of truth.
 
+\subsection{One door for a pure phase: \code{purePhase}}
+\label{sec:pure-phase-door}
+
+A substance has one enthalpy datum (the elements, Section~\ref{sec:elements-reference})
+and, in its record, several phases: the vapour and the liquid named by the
+record's own heat-capacity and vapour-pressure blocks, and a crystal.  Every
+unit that prices a stream reads these phases; the named-phases design gives
+them \emph{one} door, so that two units can never price one crystal on two
+surfaces.  \code{ThermoPackage::purePhase(i, phase)}
+(\file{src/thermo/ThermoPackage.H:186}) returns a cheap handle
+(\file{src/thermo/phase/PurePhase.H}) with five \emph{separate} questions,
+$h$, $s$, $g$, $c_p$ and $v$.  The door is \emph{lazy}: a quantity nobody asks
+for is never formed, so a record with an enthalpy datum and no entropy datum
+answers $h$ and refuses $s$ by name, exactly as before.
+
+\paragraph{What it computes today.}  The door registers two laws, and both
+\emph{forward} to the existing arithmetic (\file{src/thermo/phase/PurePhase.cpp:53-71}),
+so no number moves:
+\begin{equation}
+  h_i^{\phi}(T) = \texttt{Component::h\_formation}(T,\phi),\quad
+  s_i^{\phi}(T) = \texttt{Component::s\_formation}(T,\phi),\quad
+  g_i^{\phi}(T) = \texttt{Component::g\_formation}(T,\phi),
+\end{equation}
+with $\phi\in\{\text{gas},\text{liquid},\text{solid}\}$
+(\file{src/thermo/Component.cpp:1262, 1397, 1471}).  The law is
+\code{datum} when the record carries the phase's own rung
+(\code{standardThermochemistry}, top level or sub-block; chosen at
+\file{src/thermo/phase/PurePhase.cpp:108-114}) and \code{legacyCrossing}
+otherwise: the phase is reached from the 298.15~K datum by the crossing
+$\Delta h = \int c_p\,dT$ the engine has always walked.  The heat capacity
+$c_p$ is read from the phase's own model and refused by name when the record
+has none (\file{PurePhase.cpp:75-100}); the molar volume $v$ is refused by name
+(\file{PurePhase.cpp:102-106}) because no law carries one yet.
+
+\paragraph{The identity the door must keep.}  $g = h - Ts$ is the Gibbs
+energy of the phase on its own datum, so the Gibbs--Helmholtz relations
+\begin{equation}
+  h + T^2\,\frac{\partial (g/T)}{\partial T} = 0,
+  \qquad
+  s + \frac{\partial g}{\partial T} = 0
+\end{equation}
+hold exactly when $h$ and $s$ are built from \emph{one} heat capacity.  The
+gate \code{check\_phase\_transitions} (arm~d) evaluates both by central
+difference ($\pm0.01$~K) for every catalogue record and phase word, to the
+absolute tolerance $\max(10^{-3}\,\mathrm{J/mol},\,10^{-8}\max(|g|,|h|,T|s|))$.  It does
+\emph{not} test that two phases meet at their transition: that is arm~(a), from
+the door's $g$, and it needs the first record that names a solid.
+
+\paragraph{Anchors, and the legality the gate holds.}  Every phase other than
+the datum is anchored by one preferred law of five kinds: \code{datum},
+\code{legacyCrossing}, \code{fusion} (to the liquid), \code{dissolution} (to
+the aqueous species) and \code{sublimationPressure} (to the vapour).  Only the
+first two exist in the engine; the others land with their first case.  Arm~(c)
+of the gate already refuses, by name, an anchor tree with a cycle or a missing
+target, two anchors on one phase with no \code{preferred}, a
+\code{sublimationPressure} solid on a record that has a liquid not declared on saturation,
+a \code{pureSolid} rung beside a \code{fusion} or \code{sublimationPressure}
+solid, and an equation-of-state limit passed off as a triple point.
+
+\paragraph{Validity and limits.}  A pure condensed phase has activity~1 and no
+mixing term (a solid solution is a future anchor kind, never a pure column).
+The door moves no arithmetic, so the 298~K crossing keeps its known residue at
+the water liquid--vapour transition ($-97$~J/mol at 373.15~K); it is measured
+and removed by later slices, not hidden here.  The contract is
+\file{docs/architecture/settled-contracts.md}, entry \emph{A substance is ONE
+component; its states are NAMED PHASES on ONE Gibbs surface}.
+
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}
 \label{sec:data-provenance-questions}
@@ -11558,6 +11625,72 @@ $\Delta H_\mathrm{fus}$ law.  Witness: \code{fpd01\_nacl\_freezing} reaches
 7.006\,K at 2\,mol/kg against 6.984\,K of Hall \emph{et al.}~\cite{HallSternerBodnar1988}
 eq.~(2) (a regression of their measured ice liquidus, $\pm0.030$\,K); before
 the two corrections it was 6.835\,K (1.9\,\% low).
+
+\paragraph{The enthalpy and entropy of ice.}\label{sec:ice-enthalpy}
+The same law prices the crystal's enthalpy and entropy, so the equilibrium and
+the energy balance of a freezer are one law, \emph{carried by the record}:
+water's \code{solidPhases.iceIh.fusion} block holds the fourteen coefficients of
+eqs.~(\ref{eq:murphy-koop-ice}, \ref{eq:murphy-koop-liq}), their window and a
+\code{check} (6008\,J/mol), and the engine reads them through the pure-phase door
+(anchor \code{fusion}: \code{FusionLaw}, \code{SolidPhase::fusionGibbs},
+\code{Component::h\_formation} / \code{s\_formation}); no coefficient stands in
+the code.  The cryoscopic constant is derived from the same law,
+$K_f=RT_f^2M/\Delta H_\mathrm{fus}(T_f)$ with $T_f$ the record's triple point:
+$\Delta H_\mathrm{fus}(273.16)=6001.9$\,J/mol gives 1.862 against the declared
+anchor 1.853 (0.5\,\%; it was 1.8603 on the retired 6008).  With $r(T)=p_\mathrm{ice}/p_\mathrm{liq}$ from
+eqs.~(\ref{eq:murphy-koop-ice}, \ref{eq:murphy-koop-liq}), Gibbs--Helmholtz
+gives, with the derivatives taken analytically,
+\begin{equation}
+\Delta G_\mathrm{fus}=-RT\ln r,\qquad
+\Delta S_\mathrm{fus}=R\ln r+RT\,\frac{\mathrm d\ln r}{\mathrm dT},\qquad
+\Delta H_\mathrm{fus}=RT^2\,\frac{\mathrm d\ln r}{\mathrm dT},\label{eq:ice-fusion-h}
+\end{equation}
+and the crystal of water on the window $123<T<332$\,K is the liquid rung of the
+record less them:
+\begin{equation}
+h_\mathrm{ice}(T)=h_\mathrm{liq}(T)-\Delta H_\mathrm{fus}(T),\qquad
+s_\mathrm{ice}(T)=s_\mathrm{liq}(T)-\Delta S_\mathrm{fus}(T).\label{eq:ice-rung}
+\end{equation}
+The liquid leg stays the record's (water: $C_p=75.5$\,J/mol/K, constant), so the
+ice heat capacity is IMPLIED, $C_{p,\mathrm{ice}}=C_{p,\mathrm{liq}}-\mathrm d\Delta
+H_\mathrm{fus}/\mathrm dT$, with $\mathrm d\Delta H_\mathrm{fus}/\mathrm dT=RT\,(2\,\mathrm d\ln r/\mathrm dT+T\,\mathrm d^2\ln r/\mathrm dT^2)$:
+\begin{center}
+\begin{tabular}{lrrrr}
+$T$ / K & 273.15 & 263.15 & 258.15 & 253.15\\\hline
+$\Delta H_\mathrm{fus}$ / J\,mol$^{-1}$ & 6001.9 & 5620.5 & 5424.0 & 5218.8\\
+$\Delta S_\mathrm{fus}$ / J\,mol$^{-1}$K$^{-1}$ & 21.972 & 20.549 & 19.795 & 18.993\\
+implied $C_{p,\mathrm{ice}}$ / J\,mol$^{-1}$K$^{-1}$ & 37.9 & 36.7 & 35.5 & 33.2\\
+\end{tabular}
+\end{center}
+Before this rung, the crossing was taken at 298\,K with $C_{p,\mathrm{ice}}\approx
+C_{p,\mathrm{liq}}$, i.e.\ $\Delta H_\mathrm{fus}=6008$\,J/mol at every $T$: 789\,J/mol
+(15\,\%) high at $-20$\,\textdegree C.  A solid heat-capacity block on the record
+would not have fixed it, because the crossing is at 298\,K.  ANCHORS: at 273.15\,K,
+6001.9\,J/mol against the record's IAPWS 6008 ($-0.10$\,\%) and against
+Feistel \& Wagner~\cite{FeistelWagner2006}, 333.43\,kJ/kg = 6006.8\,J/mol
+($-0.08$\,\%).  Below the melting point the second source is the ice of
+Feistel \& Wagner (their Table~13, $c_p$ at 101\,325\,Pa, integrated) joined to
+the record's liquid: 5622.9 and 5225.8\,J/mol at 263.15 and 253.15\,K, against
+5620.5 and 5218.8 here ($-0.04$ and $-0.13$\,\%); their ice $c_p$ is 37.75,
+36.4 and 35.1\,J/mol/K at 273, 263 and 253\,K.  Identity (CT4):
+$\Delta H=\Delta G+T\Delta S$ and $\Delta H=-T^2\,\mathrm d(\Delta G/T)/\mathrm dT$
+hold to round-off on the window.  LIMITS: the record's liquid $C_p$ is
+constant, while supercooled water's rises steeply below about 243\,K; the
+implied ice $C_p$ is therefore 21.9 at 243\,K and 0.3 at 233\,K, which is wrong,
+and the ice enthalpy is to be trusted only down to about 250\,K.  Outside
+123--332\,K the law is refused by name (the retired \code{sublimation\{Hfus\}}
+fallback is gone from water); every other crystal keeps the crossing at 298\,K
+or its own \code{pureSolid} rung.  WEAK POINTS (2026-12-18).  (i) The sublimation
+line of the phase diagram takes $\Delta H_\mathrm{sub}=h_\mathrm{gas}-h_\mathrm{ice}$
+through the door, and the engine's liquid/ideal-gas datum of water gives 45\,624
+against 45\,054\,J/mol at 273.16\,K, so the line moved by up to 6.8\,\% in $P$
+(slice W1 fixes the datum).  (ii) The fusion line takes
+$\Delta V_\mathrm{fus}=V_\mathrm{liq}-V_\mathrm{ice}$ and the Rackett liquid is about
+2\,\% too dense near 0\,\textdegree C, so the line moved by up to 0.61\,\% in $T$.
+(iii) The case-local copies of water that carry no \code{fusion} block fall
+to the announced constant-$\Delta H_\mathrm{fus}$ law (the freezer of flash21 on
+such a copy gives $-150.68$\,kW against $-139.50$\,kW on the record); slice~C
+refreshes them.
 
 \paragraph{The freeze path: ice withdrawn from the speciation.}\label{sec:freeze-path}
 Operation \code{freezePath} (\file{src/propertyOps/FreezePath.cpp}) cools an
@@ -51132,6 +51265,10 @@ for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
 Geol.}, 83(1), 197--202 (1988). Eq.~(2), p.~198: $\theta=cS+eS^3$
 ($\pm0.030$\,K), the regression of their measured ice liquidus; for pure NaCl
 $c=0.6037$, $e=5.812\times10^{-4}$, $S$ in wt\,\%.
+
+\bibitem{FeistelWagner2006} Feistel, R., \& Wagner, W., ``A new equation of state
+for H$_2$O ice Ih'', \emph{J.\ Phys.\ Chem.\ Ref.\ Data}, 35, 1021--1047
+(2006). doi:10.1063/1.2183324.
 
 \bibitem{Bromley1973} Bromley, L. A., ``Thermodynamic properties of strong
 electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)

@@ -44,7 +44,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - UNIFAC (activity coefficients from groups) (`unifac-theory`, A): Activity coefficients of a liquid mixture from its structural groups.
 - COSMO-SAC (`cosmo-sac-theory`, A): Activity coefficients from sigma-profiles, with the engine.
 - Choosing a solvent, or a solvent mixture (`solvent-mixture`, C): Hansen distance of solvents and blends from a solute.
-- Every solvent in the catalogue (`solvent-screen`, C): Every catalogue solvent, and blends of two and three, ranked for a solute.
+- Every solvent in the catalogue (`solvent-screen`, C): Every catalogue solvent and its blends, ranked for one solute.
 - Binary parameters from measured data (`database-to-parameters`, A): Regress an NRTL pair on measured bubble points, and grade it.
 - Validity of fitted activity-coefficient models (`fitted-model-limits`, C): Tests and limits for the use of a fitted activity-coefficient model.
 - Enthalpy, standard state and equilibrium (`standard-state`, C): Enthalpy, standard state, zero of enthalpy and equilibrium constant.

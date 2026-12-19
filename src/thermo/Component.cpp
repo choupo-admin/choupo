@@ -44,6 +44,7 @@ License
 #include "core/Constants.H"
 #include "core/Dimensions.H"
 #include <cmath>
+#include <cstdio>
 #include <filesystem>
 #include <functional>
 #include <memory>
@@ -724,8 +725,48 @@ void Component::readFromDict(const DictPtr& d)
     //  not: placed beside K_b's derivation it read subHfus_ = 0 and the
     //  condition was never true, so the promotion would have been a no-op
     //  that looked like working code.
+    //  The `fusion` anchor of a solid phase (named-phases S2): the crystal
+    //  is the liquid minus dG_fus(T), the law and its coefficients being the
+    //  record's (water: solidPhases.iceIh.fusion, Murphy & Koop 2005).
+    if (d->found("solidPhases"))
+    {
+        auto spd = d->subDict("solidPhases");
+        for (const auto& ph : spd->keys())
+        {
+            auto pd = spd->subDict(ph);
+            if (!pd->found("fusion")) continue;
+            if (fusion_)
+                throw std::runtime_error("Component '" + name_ + "': two solid"
+                    " phases carry a `fusion` law ('" + fusionPhase_ + "' and '"
+                    + ph + "'); one crystal of a pure substance is anchored to"
+                    " its liquid.");
+            auto fd = pd->subDict("fusion");
+            const std::string model = fd->lookupWordOrDefault("model", "");
+            if (model != "murphyKoop2005")
+                throw std::runtime_error("Component '" + name_ + "': solidPhases."
+                    + ph + ".fusion model '" + model + "' is not known; the"
+                    " registered fusion model is `murphyKoop2005`.");
+            scalar Vs = 0.0;
+            if (pd->found("molarVolume"))
+                Vs = pd->subDict("molarVolume")->lookupScalar("value");
+            fusion_ = std::make_shared<const FusionLaw>(
+                "Component '" + name_ + "' solidPhases." + ph,
+                fd->lookupList("ice"), fd->lookupList("liquid"),
+                fd->lookupList("Trange"), Vs);
+            fusionPhase_ = ph;
+        }
+    }
+
     K_f_anchor_ = K_f_;
-    if (K_f_anchor_ > 0.0 && subTripleT_ > 0.0 && MW_ > 0.0 && subHfus_ > 0.0)
+    if (fusion_ && K_f_anchor_ > 0.0 && subTripleT_ > 0.0 && MW_ > 0.0)
+    {
+        //  K_f = R Tf^2 M / dH_fus(Tf), dH_fus from the record's fusion law at
+        //  the record's melting temperature (triplePoint.T).
+        K_f_ = constant::R * subTripleT_ * subTripleT_
+             * (MW_ / 1000.0) / fusion_->dHfus(subTripleT_);
+        K_f_derived_ = true;
+    }
+    else if (K_f_anchor_ > 0.0 && subTripleT_ > 0.0 && MW_ > 0.0 && subHfus_ > 0.0)
     {
         K_f_ = constant::R * subTripleT_ * subTripleT_
              * (MW_ / 1000.0) / subHfus_;
@@ -1353,6 +1394,31 @@ scalar Component::h_formation(scalar T, const std::string& targetPhase) const
         throw std::runtime_error("Component '" + name_ +
             "': sublimation (solid -> gas) not modelled; the solute should"
             " not appear in a vapour stream");
+    if (targetPhase == "solid" && naturalPhase_ != "solid" && fusion_)
+    {
+        //  FUSION ANCHOR: h_ice = h_liq - dH_fus(T), the same law the
+        //  equilibrium (SolidPhase) reads; refused outside the record's window.
+        if (!fusion_->inWindow(T))
+            throw std::runtime_error("Component '" + name_ + "': the fusion law of"
+                " solidPhases." + fusionPhase_ + " holds " + std::to_string(fusion_->Tmin())
+                + " to " + std::to_string(fusion_->Tmax()) + " K; the crystal was asked"
+                " at " + std::to_string(T) + " K.");
+        if (cpLiq_)
+        {
+            char buf[256];
+            std::snprintf(buf, sizeof buf,
+                "%s rung (fusion law of the record, Murphy & Koop 2005 eqs. 7 and 10):"
+                " h_%s = h_liq - dH_fus; at %.2f K dH_fus = %.1f J/mol, dS_fus ="
+                " %.3f J/mol/K, implied Cp = Cp_liq - d(dH_fus)/dT = %.1f J/mol/K",
+                fusionPhase_.c_str(), fusionPhase_.c_str(),
+                T, fusion_->dHfus(T), fusion_->dSfus(T),
+                cpLiq_->Cp(T) - fusion_->dCpfus(T));
+            if (AdvisoryLog::instance().add("thermo", "info",
+                    "iceEnthalpy " + name_, buf))
+                std::cerr << "[thermo] " << name_ << ": " << buf << "\n";
+        }
+        return h_formation(T, "liquid") - fusion_->dHfus(T);
+    }
     if (naturalPhase_ == "gas" && targetPhase == "solid")
     {
         // Gas-natural -> solid VIEW of the one datum (R-E4,
@@ -1451,6 +1517,15 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
     //  goes into solution rather than melting, so no fusion entropy is
     //  released.  A record that opts in to real melting (a solid Cp AND a
     //  fusion enthalpy) gets the fusion term at 298 K.
+    if (targetPhase == "solid" && naturalPhase_ != "solid" && fusion_)
+    {
+        if (!fusion_->inWindow(T_K))
+            throw std::runtime_error("Component '" + name_ + "': the fusion law of"
+                " solidPhases." + fusionPhase_ + " holds " + std::to_string(fusion_->Tmin())
+                + " to " + std::to_string(fusion_->Tmax()) + " K; the crystal was asked"
+                " at " + std::to_string(T_K) + " K.");
+        return s_formation(T_K, "liquid") - fusion_->dSfus(T_K);
+    }
     if (naturalPhase_ == "solid" && targetPhase == "liquid")
     {
         const bool melting = (cpSolid_ != nullptr) && (subHfus_ > 0.0);

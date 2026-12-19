@@ -560,6 +560,59 @@ one step later was luck: a case sealed BEFORE its golden was recorded would
 have frozen the damaged answer as the reference.  When you add a record home a
 model reads, add it to the importer's closure in the same commit.
 
+### A substance is ONE component; its states are NAMED PHASES on ONE Gibbs surface (settled 2026-12-17, do NOT relitigate)
+
+**A substance is one component, and its states are named phases in its own
+record.** The record is the unified form NaCl.dat ratified on 2026-07-14,
+extended to every component. It holds the identity, then:
+* `vapour` (the door's phase word is `gas`) and `liquid`, whose laws are the record's
+  `idealGasHeatCapacity`, `vaporPressure` and `liquidHeatCapacity` blocks;
+* every solid, polymorph and ice, named in `solidPhases { <name> {...} }`.
+
+Ions and dissolved molecules are SPECIES of the aqueous phase (`species/`),
+linked to a solid by its `dissolutionReaction`. A hydrate is its own
+component.
+
+**One reference state per component, and one tree of anchors.** Every phase
+other than the datum is anchored by ONE preferred law of five kinds:
+* `datum`: the record's `pureSolid` rung, top-level or sub-rung, never
+  beside another anchor;
+* `legacyCrossing`: today's 298 K crossing, for a record that names no
+  solid;
+* `fusion`: to the liquid;
+* `dissolution`: to the aqueous species, with H = Sum nu hfAq -
+  `dissolutionEnthalpy`, by the ION-DERIVED contract above;
+* `sublimationPressure`: to the vapour, only when the record has no liquid
+  or its liquid is on `saturation`.
+
+A second route to a phase is a CHECK. Where the crystal's H/S (the datum)
+and its dissolution G (logK) have two authorities, each consumer reads its
+own and `check_phase_transitions` bounds the difference.
+
+**One door, lazy.** `ThermoPackage::purePhase(PhaseId)` answers `h`, `s`,
+`g`, `cp` and `v` separately on the elements datum. Every consumer reads
+through it, and calling `Component::h_formation(T, "solid")`, `cpSolid()`,
+or a law keyed on a name or CAS outside the door is a defect. A pure
+condensed phase has activity 1 and no mixing term; a solid solution is a
+future anchor kind, never a pure column. A solid's flash fugacity is its
+liquid reference times exp(-dG_fus/RT), so it carries phi_sat and Poynting
+iff the liquid does.
+
+**A new phase is a record block, never code.** Ice is a phase of the case's
+equilibrium and never a mineral of the speciation: `chemistryDict` admits
+only `dissolution` phases.
+
+**The phases agree where the record says they meet.** From the door, at
+every record's stated transitions, within an absolute tolerance:
+* G_solid = G_liquid at Tfus;
+* G_liquid = G_vapour at Psat(T).
+
+The gate is `check_phase_transitions` (anchor legality and Gibbs-Helmholtz on the door since 2026-12-18; the transitions' G, the second routes and the crystal Cp follow with slice S3). A record that names no solid keeps
+today's numbers byte for byte.
+
+Witness of the door: `src/thermo/phase/PurePhase.H`, `src/thermo/phase/PurePhase.cpp`;
+Theory Guide `sec:pure-phase-door`.
+
 ### Electrolyte data tree — 5 HOMES, NO `apparent/`, NO `true` (SETTLED 2026-07-01; the count corrected 2026-07-28, do NOT relitigate the layout)
 
 A substance's ROLE (lumped / dissociated / multi-ion / molten) is chosen by the

@@ -30,9 +30,11 @@ License
 #include "CasePackage.H"
 #include "Speciate.H"
 #include "core/Advisory.H"
+#include <filesystem>
 #include "thermo/Component.H"
 #include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
+#include "thermo/ThermoPackage.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
 #include "thermo/solidEquilibrium/FreezeEquilibrium.H"
 #include "thermo/solidEquilibrium/SolidEquilibriumService.H"
@@ -136,15 +138,21 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
 
     //  -- water and its ice: the SAME SolidPhase the freezingPoint op uses
     std::vector<Component> comps;
+    //  The CASE's water (case > standards): the package's own record when the
+    //  property dictionary lists water, else the resolved catalogue record
+    //  with the case overlay -- never a bare read of standards/.
+    //  The solvent of the crystal's own record is the formulation's documented
+    //  default, read from its one home (check_aqueous_solvent_home).
+    const std::string& solventName = ThermoPackage::defaultAqueousSolvent();
     {
+        const std::filesystem::path wp = records::componentBase(solventName);
+        DictPtr wd = Dictionary::fromFile(wp.string());
+        wd = Database::applyCaseOverlay(solventName, wd, wp.string()).dict;
         Component w;
-        w.readFromDict(Dictionary::fromFile(
-            (Database::currentRoot().empty() ? std::string("data")
-                                             : Database::currentRoot())
-            + "/standards/components/water.dat"));
+        w.readFromDict(wd);
         comps.push_back(std::move(w));
     }
-    const std::vector<std::string> names{"water"};
+    const std::vector<std::string> names{solventName};
     const IceLawProvider iceLaw(names, comps);
 
     for (const auto& s : suppressed)

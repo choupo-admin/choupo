@@ -12,6 +12,7 @@
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "PropertyRouteBench.H"
 
 #include "core/Dictionary.H"
@@ -708,9 +709,11 @@ int run(const std::string& manifestPath, const std::string& outPath)
                             const bool has = r.which == 0 ? c.hasCpIdealGas()
                                            : r.which == 1 ? c.hasCpLiquid() : c.hasCpSolid();
                             if (!has) throw std::runtime_error(std::string("no ") + r.name + " heat-capacity law");
+                            if (q == 0) return PurePhase::of(c, r.which == 0 ? "gas"
+                                : r.which == 1 ? "liquid" : "solid").cp(T);
                             const HeatCapacityModel& m = r.which == 0 ? c.cpIdealGas()
                                                        : r.which == 1 ? c.cpLiquid() : c.cpSolid();
-                            return q == 0 ? m.Cp(T) : m.H(T, 298.15); });
+                            return m.H(T, 298.15); });
                 }
             for (const auto& m : condModels)
             {

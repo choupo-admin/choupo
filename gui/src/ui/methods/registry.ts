@@ -866,12 +866,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the curriculum tree after "equilibrium-or-rate-based".
   {
     id: "stages-to-hardware", level: "core",
-    blurb: "From ideal stages to hardware: the decisions that turn a stage model into a column.",
+    blurb: "The decisions that turn a stage model into a real column.",
     label: "Hardware",
     discipline: "Process design & economics", kind: "construction", status: "planned",
     origins: ["engine", "page"],
     teaches: "One cyclohexane and n-heptane splitter followed through the decisions of a design: the flowsheet loop and the all-stage column solve, what the stage model is given and never asked, a stage count before any stage is solved, a diameter before an efficiency, one declared efficiency against one computed for every tray, a bed's height and diameter in place of trays, and the engine varying one declared number to meet a target.",
-    theory: "sec:stages-to-hardware",
+    theory: "sec:tray-efficiency-mesh",
+    fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
+      + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
   },
   //  C747 P2 (2026-12-15): the last chapter of the trunk of the branch "Thermodynamics".  The Gibbs
   //  energy as the potential at fixed T and P, the chemical potential, the partial molar property,
@@ -924,7 +926,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.",
     label: "The tank in time",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
+    origins: ["engine", "page"],
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
   },
@@ -949,7 +951,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "Where a column's exergy goes, and what a heat pump saves.",
     label: "Not the villain",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
+    origins: ["engine", "page"],
     teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
     theory: "sec:not-the-villain",
   },
@@ -2586,7 +2588,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  one solute against EVERY catalogue solvent and the best blends of two and
   //  three, by the engine's `solventScreen` operation run in the browser.
   {
-    id: "solvent-screen", level: "core", blurb: "Every catalogue solvent, and blends of two and three, ranked for a solute.",
+    id: "solvent-screen", level: "core", blurb: "Every catalogue solvent and its blends, ranked for one solute.",
     label: "Every solvent in the catalogue",
     discipline: "Thermodynamics", kind: "selection", status: "live",
     origins: ["engine", "page", "assumption"],

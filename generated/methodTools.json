@@ -2664,8 +2664,7 @@
       "teaches": "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
       "origins": [
         "engine",
-        "page",
-        "assumption"
+        "page"
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=tank-response"
@@ -2694,8 +2693,7 @@
       "teaches": "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
       "origins": [
         "engine",
-        "page",
-        "assumption"
+        "page"
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
@@ -4398,7 +4396,7 @@
     {
       "id": "solvent-screen",
       "label": "Every solvent in the catalogue",
-      "blurb": "Every catalogue solvent, and blends of two and three, ranked for a solute.",
+      "blurb": "Every catalogue solvent and its blends, ranked for one solute.",
       "level": "core",
       "discipline": "Thermodynamics",
       "teaches": "The Hansen distance and the relative energy difference of every solvent of the catalogue against one solute; the ranked list and the count inside the sphere; the best blends of two and of three by the volume-fraction rule; the radius a solute without a measured one has to be given; why a blend not tested for one liquid is a candidate and not a recipe.",

@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include "thermo/phase/PurePhase.H"
 #include "CSTR.H"
 #include "thermo/PropertyDomainError.H"
 #include "core/PropertySourceLog.H"
@@ -811,7 +812,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                         //  h_pure_ig and report the rung guard, a true sentence
                         //  about the wrong leg.
                         if (!ci.datumOnIdealGasRung())
-                            (void) ci.h_formation(T, ci.naturalPhase());
+                            (void) PurePhase::of(ci, ci.naturalPhase()).h(T);
                         else
                             (void) thermo.speciesPhaseEnthalpy(i, T, P, "liquid",
                                 ThermoPackage::ReferenceContext::StandardPhase);

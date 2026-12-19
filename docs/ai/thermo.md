@@ -1663,3 +1663,18 @@ identity-only, so NaCl has no eutectic there; admitting halite gives a
 metastable ice-halite invariant.  freeze01: ice onset 271.4597807 K against fpd01's 271.4597810 K, Hall eq. 2 within 0.062 K.  freeze02 ENDS before -14 C by name (`T_pathEnd_K`): kernel active-set cycle near W 0.0073 kg, no NaH2PO4.2H2O record, 25 C parameters.  Theory Guide `sec:freeze-path`; cases
 `freeze01_nacl_ice_path`, `freeze02_phosphate_buffer` (not validated); gate
 `check_freeze_path.py`.
+
+## The enthalpy of ice and its record (named-phases S2, 2026-12)
+
+Ice has ONE law and it is DATA: water.dat `solidPhases { iceIh { fusion { model
+murphyKoop2005; ice (...); liquid (...); Trange (123 332); check {...} } } }`
+(Murphy & Koop 2005 eqs. 7 and 10, coefficients in the record, none in the
+code).  `FusionLaw` (src/thermo/phase/FusionLaw.H) gives dG_fus = -RT ln(p_ice/p_liq),
+dS_fus, dH_fus = RT^2 d ln(p_ice/p_liq)/dT and dCp_fus; the pure-phase door
+prices the solid with anchor `fusion` (h = h_liq - dH_fus, s likewise, cp = Cp_liq
+- dCp_fus, v = the record's molarVolume), and `SolidPhase`, `freezingPoint`,
+`freezePath` (the CASE's water, case > standards), K_f and `purePhaseDiagram`
+(Hfus, Hsub = h_gas - h_ice, fusion slope from the volumes: no `solid {}` block
+in the case) read it.  Outside Trange the law is refused by name.  K_f is derived
+from dH_fus at triplePoint.T: 1.862 against the declared anchor 1.853.  Theory
+Guide `sec:ice-enthalpy`; gate `check_ice_freezing.py` arm (h).

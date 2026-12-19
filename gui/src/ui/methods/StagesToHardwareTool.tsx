@@ -43,7 +43,9 @@ import {
   loopFacts, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
 } from "./stagesToHardwareFacts.js";
 
-export const STAGES_THEORY_LABEL = "sec:stages-to-hardware";
+//  the chapter's own Theory Guide section is written with slice A2; until then the link opens the
+//  computed-efficiency section the chapter's Step 5 leans on.
+export const STAGES_THEORY_LABEL = "sec:tray-efficiency-mesh";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";

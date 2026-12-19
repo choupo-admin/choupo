@@ -102,8 +102,11 @@ def derivable(rec, rung, natural):
     point.)"""
     has = lambda k: rec.get(k) is not None
     gas_liq = has("HvapTb") and has("Tb") and has("liquidHeatCapacity") and has("idealGasHeatCapacity")
-    liq_sol = isinstance(rec.get("sublimation"), Block) and rec.get("sublimation").get("Hfus") is not None \
-        and isinstance(rec.get("triplePoint"), Block)
+    sp = rec.get("solidPhases")
+    has_fusion = isinstance(sp, Block) and any(
+        isinstance(sp.get(k), Block) and isinstance(sp.get(k).get("fusion"), Block) for k in sp.keys())
+    liq_sol = ((isinstance(rec.get("sublimation"), Block) and rec.get("sublimation").get("Hfus") is not None)
+               or has_fusion) and isinstance(rec.get("triplePoint"), Block)
     target = {"idealGas": "gas", "pureLiquid": "liquid", "pureSolid": "solid"}[rung]
     path = {("gas", "liquid"): gas_liq, ("liquid", "gas"): gas_liq,
             ("liquid", "solid"): liq_sol, ("solid", "liquid"): liq_sol,
