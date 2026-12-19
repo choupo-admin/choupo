@@ -197,8 +197,8 @@ Mass balance 100.000 %; first law closes (residual below 0.0001 kW).
 
 | | |
 |---|---|
-| Fluid-bed dryer | air in 333.15 K, exhaust **316.7 K** at a_w 0.25; 46.6 kg/h of the granulation liquid's 48.0 kg/h evaporated; the granules keep 1.32 kg/h, **0.65 %** of their mass (0.037 kg per kg of starch, the isotherm's basis, read at the INLET air's a_w 0.06 — a batch dried to its end point ends in equilibrium with the fresh air, not with the exhaust it has stopped loading; at the exhaust's a_w 0.25 the starch would hold 0.088) — `isotherm-reached` |
-| Coating dryer | exhaust **317.6 K**; all 43.9 kg/h of the coat's water evaporated; the tablets keep 1.31 kg/h (0.63 %) |
+| Fluid-bed dryer | air in 333.15 K, exhaust **316.9 K** at a_w 0.25; 46.6 kg/h of the granulation liquid's 48.0 kg/h evaporated; the granules keep 1.32 kg/h, **0.65 %** of their mass (0.037 kg per kg of starch, the isotherm's basis, read at the INLET air's a_w 0.06 — a batch dried to its end point ends in equilibrium with the fresh air, not with the exhaust it has stopped loading; at the exhaust's a_w 0.25 the starch would hold 0.088) — `isotherm-reached` |
+| Coating dryer | exhaust **317.8 K**; all 43.9 kg/h of the coat's water evaporated; the tablets keep 1.31 kg/h (0.63 %) |
 | Air heaters | 72.1 kW each (LP steam), 21.6 m2 each |
 | Coated tablets | 206.88 kg/h = 712 800 tablets/h at the flowsheet basis (**0.2902 g** each) |
 | Batch plan (section 2a) | lot 305.9 kg of product (300 kg of blend), 143 lots a year; `T_L` 4.25 h (granulation, the fluid bed) and 11 h (tableting, packaging) |

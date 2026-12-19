@@ -136,10 +136,11 @@ Read this list before quoting any number above.
    | | λ from this locus | record `HvapTb` | gap |
    |---|---|---|---|
    | ethanol | 40 680 J/mol | 38 560 J/mol | +5.50 % |
-   | water | 41 488 J/mol | 40 660 J/mol | +2.04 % |
+   | water | 40 888 J/mol | 40 660 J/mol | +0.56 % |
 
-   Neither is an error in this case.  The elements-datum liquid leg takes the
-   Watson transition at **298.15 K** and then integrates the **declared
+   Neither is an error in this case.  The elements-datum liquid leg crosses at
+   **298.15 K** -- ethanol by the Watson estimate off its `HvapTb`, water by its
+   own sourced datum (`vaporisation { dH_298 44004; }`) -- and then integrates the **declared
    liquid Cp** to T (`Component::h_formation`, the Kirchhoff-consistent state
    form), while `HvapTb` is an independent datum measured at Tb.  The two
    come from different data and disagree.  The gate pins the gap in **both**

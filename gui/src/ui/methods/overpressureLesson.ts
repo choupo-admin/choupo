@@ -268,9 +268,8 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "witness's propertyPoint asks for Hvap_acetone at the boiling "
       + "temperature it finds at the relieving pressure.  That key is "
       + "Component::Hvap_latent (src/thermo/Component.cpp), the "
-      + "record's HvapTb carried to T by the Watson correlation -- the same "
-      + "term the engine subtracts from the ideal-gas enthalpy to price a "
-      + "liquid (H_liquid_formation in src/thermo/ThermoPackage.H) -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).",
+      + "record's HvapTb carried to T by the Watson correlation, to the real "
+      + "saturated vapour -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).",
   },
   {
     n: 4,

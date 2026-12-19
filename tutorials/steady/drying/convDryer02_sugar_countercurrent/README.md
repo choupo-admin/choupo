@@ -17,7 +17,7 @@ X_out)/G, i.e. 0.041-0.043.
 
 ## Result
 
-X_out = 0.00474 (equal to convDryer01's counter-current unit on the same data),
-Y_out = 0.04214, air out 353.3 K, solid out 315.7 K.  Gate
+X_out = 0.00466 (equal to convDryer01's counter-current unit on the same data),
+Y_out = 0.04215, air out 354.1 K, solid out 315.8 K.  Gate
 `check_dryer_arrangements` re-derives the profile's rate law and water balance
 outside the unit.

@@ -315,8 +315,8 @@ on every scenario and governed by the one needing the largest area:
 | LetdownHP | 21 | gas line, liquid line, fire | liquid line | 49 848<!--golden: equipment LetdownHP/psv values.blocked_LetdownLiquid_W--> | 384<!--golden: equipment LetdownHP/psv values.A_relief--> |
 | StorageFlash | 2 | gas line, liquid line, fire | liquid line | 49 316<!--golden: equipment StorageFlash/psv values.blocked_ProductNH3_W--> | 1213<!--golden: equipment StorageFlash/psv values.A_relief--> |
 
-The fire cases are much smaller (LetdownHP 48<!--golden: equipment LetdownHP/psv values.fire_Q--> kW of fire heat, 187 kg/h<!--golden: equipment LetdownHP/psv values.fire_W--> of
-vapour, 12 mm²<!--golden: equipment LetdownHP/psv values.fire_A-->; StorageFlash 392 kW<!--golden: equipment StorageFlash/psv values.fire_Q-->, 1113 kg/h<!--golden: equipment StorageFlash/psv values.fire_W-->, 489 mm²<!--golden: equipment StorageFlash/psv values.fire_A-->): these drums are
+The fire cases are much smaller (LetdownHP 48<!--golden: equipment LetdownHP/psv values.fire_Q--> kW of fire heat, 193 kg/h<!--golden: equipment LetdownHP/psv values.fire_W--> of
+vapour, 12 mm²<!--golden: equipment LetdownHP/psv values.fire_A-->; StorageFlash 392 kW<!--golden: equipment StorageFlash/psv values.fire_Q-->, 1157 kg/h<!--golden: equipment StorageFlash/psv values.fire_W-->, 508 mm²<!--golden: equipment StorageFlash/psv values.fire_A-->): these drums are
 small and half full, so a blocked liquid line -- the level controller
 failing shut and the drum filling -- is what sizes them. Every number of
 every scenario is on its sheet and in the result JSON (pinned).  The

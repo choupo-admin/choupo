@@ -1089,8 +1089,10 @@ the chest (steam -- declare `phase gas;` on a saturated supply); the unit
 propagates mass + energy through the vessel; T_boil, V/F, P_op all RESULTS.
 The duty is `F_chest [h(chest) - h(condensate)]` and the process side is
 balanced on the same enthalpy surface the energy report prices, so the
-unit's energy row closes; a component with no enthalpy datum falls back to
-the Watson latent heat, announced.
+unit's energy row closes.  A component with no enthalpy datum drops the sensible
+heats to ideal pure-liquid Cp integrals, announced; the latent heat is still the
+package's (`ThermoPackage::latentHeat`) unless the SOLVENT has no datum either,
+and only then the record's Watson correlation.
 
 ```
 inputs  (feed  steam );
@@ -3280,8 +3282,8 @@ warmed up to it, which is what makes a starved gas run out of heat before its
 exhaust saturates.
 Saturation and the adiabatic outlet T are solved coupled (evaporation cools
 the air); the limit announced is the one the answer satisfies.  No duty.  Its
-energy balance is the unit's own hand surface (constant air Cp, Watson latent
-heat), and a heat capacity it must default (a salt with no
+energy balance is the unit's own hand surface (constant air Cp; the latent heat
+is the package's, `ThermoPackage::latentHeat`), and a heat capacity it must default (a salt with no
 `solidHeatCapacity`) is announced.
 ```
 inputs  (wetSolid  hotAir );   outputs (drySolid  humidExhaust );

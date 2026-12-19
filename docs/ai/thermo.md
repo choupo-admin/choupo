@@ -1550,7 +1550,16 @@ does not depend on dH_298.  A record WITHOUT the block bridges by the Watson
 estimate from `HvapTb`.  Refused by name: a referenceState other than
 idealGas, a `pureLiquid {}` sub-block beside it, no `vaporPressure {}`, a
 vapour with a curated dimerisation.  `dH_298` is not the latent heat at T:
-`Component::Hvap_latent(T)` stays the Watson correlation to the real vapour.
+`Component::Hvap_latent(T)` stays the Watson correlation to the real vapour
+(the property `Hvap_<comp>`, the solubility parameter, K_b, BPE_linear).
+
+THE LATENT HEAT OF A UNIT is `ThermoPackage::latentHeat(i, T, P, y)`: the
+partial enthalpy of i in the vapour y less the pure liquid's, on the surface
+the streams are priced on (Cp, vaporisation datum, EoS departure, liquid
+pressure term).  Cooling tower, wet bulb, dryers, psychrometric chart and the
+evaporator's no-datum path read it.  Never balance a unit on `Hvap_latent`.
+A species with no gas enthalpy on the elements datum falls back to Watson,
+announced.
 
 New components should always declare `phase` explicitly so the datum is
 unambiguous at the source of truth.  The same rule applies to per-case

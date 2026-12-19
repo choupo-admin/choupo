@@ -217,8 +217,8 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "c_\\mathrm{p,vapour}", means: "Ideal-gas heat capacity of the vapour, from the "
         + "condensable's component record, at the temperature named.", unit: "J/(kg·K)" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
-        + "named, from Watson's relation anchored at the heat of vaporisation at the normal "
-        + "boiling point of the component record.", unit: "J/kg" },
+        + "named: the enthalpy of its vapour less that of its liquid, both as the property "
+        + "package prices them in a stream.", unit: "J/kg" },
     ],
   },
   {
