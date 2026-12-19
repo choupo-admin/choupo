@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 108,
-  "linkCount": 798,
-  "chapterCount": 130,
+  "conceptCount": 113,
+  "linkCount": 832,
+  "chapterCount": 131,
   "concepts": [
     {
       "id": "exact-differential",
@@ -217,6 +217,10 @@
         },
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "ionic-solutions",
           "marks": 1
         },
         {
@@ -575,6 +579,10 @@
       "title": "Speciation equations and electroneutrality",
       "linkedFrom": [
         {
+          "tool": "ionic-solutions",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -869,6 +877,10 @@
           "marks": 1
         },
         {
+          "tool": "ionic-solutions",
+          "marks": 1
+        },
+        {
           "tool": "approach-to-equilibrium",
           "marks": 1
         },
@@ -1137,6 +1149,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "ionic-solutions",
           "marks": 1
         },
         {
@@ -2465,6 +2481,49 @@
       ]
     },
     {
+      "id": "time-constant",
+      "name": "Time constant",
+      "terms": [
+        "time constant",
+        "time constants"
+      ],
+      "not": [],
+      "tool": "tank-response",
+      "toolLabel": "The tank in time",
+      "key": "a-tracer-at-constant-volume-the-first-order-lag",
+      "title": "A tracer at constant volume: the first-order lag",
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "tank-response",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "bode",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "effective-interfacial-area",
       "name": "Effective interfacial area of a packing",
       "terms": [
@@ -2517,6 +2576,204 @@
       "key": "pressure-drop-holdup-and-the-flood-point",
       "title": "Pressure drop, holdup and the flood point",
       "linkedFrom": []
+    },
+    {
+      "id": "electroneutrality",
+      "name": "Electroneutrality",
+      "terms": [
+        "electroneutrality",
+        "electroneutral"
+      ],
+      "not": [],
+      "tool": "ionic-solutions",
+      "toolLabel": "Ionic solutions",
+      "key": "electroneutrality",
+      "title": "Electroneutrality",
+      "linkedFrom": [
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "molality",
+      "name": "Molality",
+      "terms": [
+        "molality",
+        "molalities",
+        "molal"
+      ],
+      "not": [],
+      "tool": "ionic-solutions",
+      "toolLabel": "Ionic solutions",
+      "key": "the-molality-scale-and-the-chemical-potential-of-an-ion",
+      "title": "The molality scale and the chemical potential of an ion",
+      "linkedFrom": [
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "ionic-strength",
+      "name": "Ionic strength",
+      "terms": [
+        "ionic strength"
+      ],
+      "not": [],
+      "tool": "ionic-solutions",
+      "toolLabel": "Ionic solutions",
+      "key": "ionic-strength-and-the-mean-activity-coefficient",
+      "title": "Ionic strength and the mean activity coefficient",
+      "linkedFrom": [
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "mean-ionic-activity-coefficient",
+      "name": "Mean ionic activity coefficient",
+      "terms": [
+        "mean ionic activity coefficient",
+        "mean activity coefficient",
+        "mean ionic activity coefficients",
+        "mean activity coefficients"
+      ],
+      "not": [],
+      "tool": "ionic-solutions",
+      "toolLabel": "Ionic solutions",
+      "key": "ionic-strength-and-the-mean-activity-coefficient",
+      "title": "Ionic strength and the mean activity coefficient",
+      "linkedFrom": [
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "ph",
+      "name": "pH",
+      "terms": [
+        "pH"
+      ],
+      "not": [
+        "named PH"
+      ],
+      "tool": "ionic-solutions",
+      "toolLabel": "Ionic solutions",
+      "key": "ph-as-an-activity",
+      "title": "pH as an activity",
+      "linkedFrom": [
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "pitzer-equations",
@@ -4215,45 +4472,6 @@
       ]
     },
     {
-      "id": "time-constant",
-      "name": "Time constant",
-      "terms": [
-        "time constant",
-        "time constants"
-      ],
-      "not": [],
-      "tool": "bode",
-      "toolLabel": "Frequency response (Bode diagram)",
-      "key": "the-first-order-lag-of-a-stirred-tank",
-      "title": "The first-order lag of a stirred tank",
-      "linkedFrom": [
-        {
-          "tool": "what-is-temperature",
-          "marks": 1
-        },
-        {
-          "tool": "tank-response",
-          "marks": 2
-        },
-        {
-          "tool": "which-towel-dries-first",
-          "marks": 1
-        },
-        {
-          "tool": "fast-and-slow",
-          "marks": 1
-        },
-        {
-          "tool": "vanheerden",
-          "marks": 1
-        },
-        {
-          "tool": "drying",
-          "marks": 1
-        }
-      ]
-    },
-    {
       "id": "tear-stream",
       "name": "Tear stream",
       "terms": [
@@ -5524,8 +5742,24 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "ph",
+          "in": "Weak-electrolyte equilibria of dissolved gases"
+        },
+        {
           "concept": "vant-hoff-equation",
           "in": "Weak-electrolyte equilibria of dissolved gases"
+        },
+        {
+          "concept": "molality",
+          "in": "Weak-electrolyte equilibria of dissolved gases"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "Weak-electrolyte equilibria of dissolved gases"
+        },
+        {
+          "concept": "electroneutrality",
+          "in": "Speciation equations and electroneutrality"
         },
         {
           "concept": "newton-method",
@@ -5765,16 +5999,12 @@
     },
     {
       "tool": "tank-response",
-      "label": "tank-response",
-      "homes": 0,
+      "label": "The tank in time",
+      "homes": 1,
       "marks": [
         {
           "concept": "steady-state",
           "in": "Accumulation: the outlet flow is imposed"
-        },
-        {
-          "concept": "time-constant",
-          "in": "A tracer at constant volume: the first-order lag"
         },
         {
           "concept": "time-constant",
@@ -5896,6 +6126,29 @@
         {
           "concept": "stripping-factor",
           "in": "Two models on one bed"
+        }
+      ]
+    },
+    {
+      "tool": "ionic-solutions",
+      "label": "Ionic solutions",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "speciation",
+          "in": "The species inside the solution"
+        },
+        {
+          "concept": "element-balance",
+          "in": "One balance for each total"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "The molality scale and the chemical potential of an ion"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "The molality scale and the chemical potential of an ion"
         }
       ]
     },
@@ -6025,6 +6278,14 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "molality",
+          "in": "Dissociation equilibria of dissolved carbon dioxide"
+        },
+        {
+          "concept": "ph",
+          "in": "Dissociation equilibria of dissolved carbon dioxide"
+        },
+        {
           "concept": "speciation",
           "in": "Electroneutrality and the pH"
         },
@@ -6033,7 +6294,15 @@
           "in": "Electroneutrality and the pH"
         },
         {
+          "concept": "electroneutrality",
+          "in": "Electroneutrality and the pH"
+        },
+        {
           "concept": "vant-hoff-equation",
+          "in": "Temperature and ionic strength"
+        },
+        {
+          "concept": "ionic-strength",
           "in": "Temperature and ionic strength"
         }
       ]
@@ -6087,12 +6356,28 @@
           "in": "Solubility product"
         },
         {
+          "concept": "molality",
+          "in": "Solubility product"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "Solubility product"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "Two salts with one ion in common"
+        },
+        {
           "concept": "pitzer-equations",
           "in": "Pitzer mixing terms"
         },
         {
           "concept": "vant-hoff-equation",
           "in": "Origin of the solubility product"
+        },
+        {
+          "concept": "ph",
+          "in": "AlCl₃"
         }
       ]
     },
@@ -6102,7 +6387,23 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "molality",
+          "in": "Debye-Hückel limiting law"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "Debye-Hückel limiting law"
+        },
+        {
+          "concept": "electroneutrality",
+          "in": "Debye-Hückel limiting law"
+        },
+        {
           "concept": "gibbs-duhem",
+          "in": "Debye-Hückel limiting law"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
           "in": "Debye-Hückel limiting law"
         },
         {
@@ -6129,7 +6430,19 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "ionic-strength",
+          "in": "One parameter per salt"
+        },
+        {
           "concept": "speciation",
+          "in": "One parameter per salt"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "One parameter per salt"
+        },
+        {
+          "concept": "molality",
           "in": "One parameter per salt"
         },
         {
@@ -6148,11 +6461,19 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "molality",
+          "in": "Temperature from an excess enthalpy"
+        },
+        {
           "concept": "partial-molar-property",
           "in": "Temperature from an excess enthalpy"
         },
         {
           "concept": "pitzer-equations",
+          "in": "Temperature from an excess enthalpy"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
           "in": "Temperature from an excess enthalpy"
         },
         {
@@ -6173,6 +6494,18 @@
         {
           "concept": "pitzer-equations",
           "in": "The table the engine prints"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "The table the engine prints"
+        },
+        {
+          "concept": "molality",
+          "in": "The table the engine prints"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "The table the engine prints"
         }
       ]
     },
@@ -6188,6 +6521,14 @@
         {
           "concept": "speciation",
           "in": "Two ways to write one attraction"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "Two ways to write one attraction"
+        },
+        {
+          "concept": "molality",
+          "in": "Gypsum in NaCl"
         }
       ]
     },
@@ -6655,6 +6996,10 @@
           "in": "Henry's law constants"
         },
         {
+          "concept": "molality",
+          "in": "Henry's law constants"
+        },
+        {
           "concept": "transfer-unit",
           "in": "Overall coefficients"
         },
@@ -6681,6 +7026,10 @@
         {
           "concept": "effective-interfacial-area",
           "in": "Flux laws of the engine's unit operations"
+        },
+        {
+          "concept": "ph",
+          "in": "Dilute solutions and an ideal gas"
         }
       ]
     },
@@ -8305,9 +8654,13 @@
     },
     {
       "tool": "bode",
-      "label": "Frequency response (Bode diagram)",
-      "homes": 1,
+      "label": "bode",
+      "homes": 0,
       "marks": [
+        {
+          "concept": "time-constant",
+          "in": "The first-order lag of a stirred tank"
+        },
         {
           "concept": "steady-state",
           "in": "Gain, integrator and dead time"
@@ -8421,7 +8774,16 @@
       "tool": "active-set-qp",
       "label": "Quadratic programming with constraints (active set)",
       "homes": 1,
-      "marks": []
+      "marks": [
+        {
+          "concept": "electroneutrality",
+          "in": "Reconciliation of a laboratory analysis as a quadratic programme"
+        },
+        {
+          "concept": "ph",
+          "in": "Reconciliation and chemistry"
+        }
+      ]
     },
     {
       "tool": "optimizers",
