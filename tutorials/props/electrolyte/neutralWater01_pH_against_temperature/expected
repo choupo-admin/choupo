@@ -2,9 +2,27 @@
 # NOTE: assembled from the run's summary and CSV on the primary build because the worktree has
 # no build to run `bin/runTests --record`; re-record on the built tree to replace.
 # kind   name      key         expected        reltol
-diag    pure25                m_OH             1.00037e-07        1e-4
-diag    pure25                pH               7         1e-4
-diag    pure100               m_OH             7.5638e-07        1e-4
-diag    pure100               pH               6.12178         1e-4
-diag    pure250               m_OH             2.33348e-06        1e-4
-diag    pure250               pH               5.63349         1e-4
+diag    pure25                 m_OH             1.00036725174e-07 1e-4
+diag    pure25                 pH               6.99999822758    1e-4
+diag    pure100                m_OH             7.56380201562e-07 1e-4
+diag    pure100                pH               6.12178103273    1e-4
+diag    pure250                m_OH             2.33347517858e-06 1e-4
+diag    pure250                pH               5.63348788226    1e-4
+diag    pure25                 I                1.00037542454e-07 1e-4
+diag    pure25                 T_K              298.15           1e-4
+diag    pure25                 aw               0.999999996396   1e-4
+diag    pure25                 chargeImposed    1                1e-4
+diag    pure25                 chargeResidual   4.6304730548e-16 abs:1e-12
+diag    pure25                 gamma_OH         0.999628799809   1e-4
+diag    pure100                I                7.56380533228e-07 1e-4
+diag    pure100                T_K              373.15           1e-4
+diag    pure100                aw               0.999999972748   1e-4
+diag    pure100                chargeImposed    1                1e-4
+diag    pure100                chargeResidual   -6.99906421171e-17 abs:1e-12
+diag    pure100                gamma_OH         0.998800208414   1e-4
+diag    pure250                I                2.3334751856e-06 1e-4
+diag    pure250                T_K              523.15           1e-4
+diag    pure250                aw               0.999999915925   1e-4
+diag    pure250                chargeImposed    1                1e-4
+diag    pure250                chargeResidual   -5.44488078862e-16 abs:1e-12
+diag    pure250                gamma_OH         0.996572573419   1e-4

@@ -379,7 +379,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "feedwater matters before the water enters.  Example 11 prints the rows.",
     formula: String.raw`\Delta h_\mathrm{vap} = h_\mathrm{V} - h_\mathrm{L}, \qquad \Delta h_\mathrm{vap} \to 0 \ \text{and}\ \rho_\mathrm{L} - \rho_\mathrm{V} \to 0 \ \text{as}\ T \to T_\mathrm{crit}`,
     where: [
-      { sym: "\\Delta h_\\mathrm{vap}", means: "The latent heat of vaporisation at the saturation temperature, from the engine's two enthalpies.", unit: "J/kg" },
+      { sym: "\\Delta h_\\mathrm{vap}", means: "The specific latent heat of vaporisation at the saturation temperature, from the engine's two enthalpies.", unit: "J/kg" },
       { sym: "h_\\mathrm{V}", means: "The specific enthalpy of the saturated vapour, from the engine's run.", unit: "J/kg" },
       { sym: "h_\\mathrm{L}", means: "The specific enthalpy of the saturated liquid, from the engine's run.", unit: "J/kg" },
       { sym: "\\rho_\\mathrm{L}", means: "The density of the saturated liquid.", unit: "kg/m^3" },
