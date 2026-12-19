@@ -395,7 +395,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "pressure of the column and not a numerical problem of the construction.  The diagram "
       + "looks for a crossing of the diagonal strictly between \\(x_B\\) and \\(x_D\\) "
       + "(findAzeotrope in gui/src/case/mccabeThiele.ts); when it finds one it draws the curve "
-      + "alone and reports the stage count as infinite.  With both products on one side of the "
+      + "alone and reports the separation as infeasible (no stage count).  With both products on one side of the "
       + "azeotrope the construction proceeds as usual.",
     note: "The azeotrope appears only if the activity model of the controls represents the "
       + "pair.  {@nrtl|NRTL} and {@wilson-equation|Wilson} need a fitted pair from the catalogue; where the catalogue "

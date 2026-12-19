@@ -141,7 +141,7 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       + "of the overall resistance is \\(\\lambda H_L/H_{OG}\\).  As the engine evaluates it "
       + "(PackingRBF.cpp, PackingDelft.cpp): the packing correlation returns the film "
       + "coefficients \\(k_G\\) and \\(k_L\\) as velocities, in m/s, and an effective "
-      + "interfacial area \\(a_e\\), smaller than the packing's geometric area; the heights "
+      + "interfacial area \\(a_e\\), usually smaller than the packing's geometric area and able to exceed it at high liquid loads; the heights "
       + "are \\(H_G = u_{Gs}/(k_G a_e)\\) and \\(H_L = u_{Ls}/(k_L a_e)\\) on the superficial "
       + "velocities.  With \\(k_y = c_G k_G\\) and \\(G = c_G u_{Gs}\\) these are the "
       + "textbook's \\(G/(k_y a)\\) and \\(L/(k_x a)\\).  The slope \\(m\\) is not a {@henry-law|Henry "

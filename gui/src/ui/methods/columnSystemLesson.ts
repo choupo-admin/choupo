@@ -93,7 +93,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     title: "Reflux and the condenser",
     body: "The vapour that leaves the top stage is condensed in the condenser.  Part of the condensate leaves "
       + "as the distillate; the rest, the reflux \\(L_0\\), returns to the top stage.  The reflux is the "
-      + "liquid that the stages above the feed need: below the feed the liquid comes from the feed itself, "
+      + "liquid that the stages above the feed need: below the feed the feed adds its liquid to it, "
       + "above it the only source is condensed overhead.  A total condenser condenses all the vapour that "
       + "leaves the top stage; a partial condenser condenses only the reflux and leaves the distillate as a "
       + "vapour.  The ratio of the reflux to the distillate is the "
@@ -204,7 +204,9 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     ],
     note: "The line is a balance and holds for any column.  Its use in a graphical construction, with the "
       + "equilibrium curve, is the subject of the chapter McCabe-Thiele.  Where a cut finds \\(y_{j+1} = x_j\\) "
-      + "the section does nothing there, a {@composition-pinch|pinch}, and the flows cannot be recovered from the balance.",
+      + "the passing streams have one composition, on the diagonal, and \\(L_j/D = (x_D - y_{j+1})/(y_{j+1} - x_j)\\) cannot be "
+      + "recovered from the balance.  A {@composition-pinch|pinch} is a different condition: two successive stages with the same "
+      + "composition, where the operating line meets the equilibrium curve.",
     leadsTo: {
       tool: "mccabe",
       toolLabel: "McCabe-Thiele",

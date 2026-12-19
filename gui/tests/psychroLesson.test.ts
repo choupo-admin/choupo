@@ -156,7 +156,9 @@ describe("the chapter as data: one section per quantity", () => {
     expect(f).toContain(String.raw`\text{engine, state point:}\quad & c_s = c_\mathrm{p,carrier}(T_\mathrm{as}) + Y_\mathrm{sat}(T_\mathrm{as})\, c_\mathrm{p,vapour}(T_\mathrm{as})`);
     expect(f).toContain(String.raw`\text{textbook:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapour}`);
     expect(prose(s.body)).toContain("taken at the saturated end");
-    expect(prose(s.body)).toContain("The textbook balance takes the humid heat of the entering gas");
+    // C633 F7: the old sentence presented the textbook form and the engine's as two alternatives; the textbook form is the energy balance itself and the engine's is biased high.
+    expect(prose(s.body)).toContain("is the energy balance itself");
+    expect(prose(s.body)).toContain("biased high");
     expect(prose(s.body)).toContain("not exactly on it");
   });
 

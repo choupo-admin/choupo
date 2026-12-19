@@ -144,6 +144,12 @@ describe("(d) the numbers of the steps", () => {
     expect(x).toBeLessThan(1.3);
     expect(gold("shortcut", "kpi", "column", "N_theoretical")!).toBeGreaterThan(gold("measured", "kpi", "splitter", "nStages")!);
   });
+  it("step 7 shows the reflux over its minimum, and neither its prose nor the quiz key says 'far from the minimum reflux' (C633 F3: the ratio is a little above one, the old sentence said the opposite)", () => {
+    const row = stepRows(7).find((r) => r.what === "reflux over the shortcut's minimum");
+    expect(row?.value).toBe(rOverRmin());
+    const text = JSON.stringify(CASE_STUDY_STEPS) + JSON.stringify(CASE_STUDY_QUIZ);
+    expect(text).not.toMatch(/far from its minimum reflux/);
+  });
   it("the shortcut's N_min is below the stages the column has, and the key volatility is above one", () => {
     expect(gold("shortcut", "kpi", "column", "N_min")!).toBeLessThan(gold("measured", "kpi", "splitter", "nStages")!);
     expect(gold("shortcut", "kpi", "column", "alpha_LK_HK")!).toBeGreaterThan(1);
