@@ -504,7 +504,7 @@
  "copies": {
   "water": [
    {
-    "count": 130,
+    "count": 129,
     "example": "tutorials/batch/drying/dryer01_sucrose_tray/constant/components/water.dat",
     "resid": [
      -43.5,
