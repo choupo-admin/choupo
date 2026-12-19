@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2150,
+  "cases": 2152,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 51
@@ -29725,6 +29725,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/economics/economics05_books_working_capital": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "sprayDryer"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/economics/economics05b_books_with_loan": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "sprayDryer"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/economics/sugarPlantEconomicsSweep": {
    "application": "choupoSolve",
    "thermo": {
@@ -37038,6 +37066,8 @@
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/economics/economics04_building_royalty_breakeven",
+    "tutorials/steady/economics/economics05_books_working_capital",
+    "tutorials/steady/economics/economics05b_books_with_loan",
     "tutorials/steady/economics/sugarPlantEconomicsSweep",
     "tutorials/steady/electrodialysis/ed01_nacl_desalination",
     "tutorials/steady/electrodialysis/ed02_over_limiting_current",
@@ -38413,7 +38443,9 @@
     "tutorials/steady/drying/sprayDryer06_rea",
     "tutorials/steady/drying/sprayDryer07_design",
     "tutorials/steady/drying/sprayDryer08_fines",
-    "tutorials/steady/economics/economics04_building_royalty_breakeven"
+    "tutorials/steady/economics/economics04_building_royalty_breakeven",
+    "tutorials/steady/economics/economics05_books_working_capital",
+    "tutorials/steady/economics/economics05b_books_with_loan"
    ],
    "staircase": [
     "tutorials/ctrl/ctrl17_signal_shapes",
@@ -41105,6 +41137,8 @@
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/economics/economics04_building_royalty_breakeven",
+    "tutorials/steady/economics/economics05_books_working_capital",
+    "tutorials/steady/economics/economics05b_books_with_loan",
     "tutorials/steady/electrodialysis/ed01_nacl_desalination",
     "tutorials/steady/electrodialysis/ed02_over_limiting_current",
     "tutorials/steady/electrodialysis/ed03_stack_record",
