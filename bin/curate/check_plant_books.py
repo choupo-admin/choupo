@@ -329,6 +329,8 @@ CASES = [
      "economics01 taxOnLoss none (copy)"),
     ("tutorials/steady/economics/economics03_startup_years", None, "economics03"),
     ("tutorials/steady/economics/economics04_building_royalty_breakeven", None, "economics04"),
+    ("tutorials/steady/economics/economics05_books_working_capital", None, "economics05"),
+    ("tutorials/steady/economics/economics05b_books_with_loan", None, "economics05b"),
     ("tutorials/plant/ammoniaPEQ_baseCase", None, "ammoniaPEQ_baseCase"),
 ]
 
