@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 118,
-  "linkCount": 872,
-  "chapterCount": 134,
+  "conceptCount": 123,
+  "linkCount": 895,
+  "chapterCount": 136,
   "concepts": [
     {
       "id": "exact-differential",
@@ -48,6 +48,123 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "vapour-compression-cycle",
+      "name": "Vapour-compression cycle",
+      "terms": [
+        "vapour-compression cycle",
+        "vapour compression cycle",
+        "refrigeration cycle"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "why-the-fluid-boils-cold-and-condenses-hot",
+      "title": "Why the fluid boils cold and condenses hot",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "throttling",
+      "name": "Throttling",
+      "terms": [
+        "throttling",
+        "expansion valve"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "the-four-devices",
+      "title": "The four devices",
+      "linkedFrom": [
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "compressor-choice",
+          "marks": 1
+        },
+        {
+          "tool": "laval-nozzle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "coefficient-of-performance",
+      "name": "Coefficient of performance",
+      "terms": [
+        "coefficient of performance",
+        "COP"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "what-the-work-buys-the-coefficient-of-performance",
+      "title": "What the work buys: the coefficient of performance",
+      "linkedFrom": [
+        {
+          "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "heat-pump",
+      "name": "Heat pump",
+      "terms": [
+        "heat pump"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "what-the-work-buys-the-coefficient-of-performance",
+      "title": "What the work buys: the coefficient of performance",
+      "linkedFrom": [
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "temperature-lift",
+      "name": "Temperature lift",
+      "terms": [
+        "temperature lift"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "the-best-a-machine-could-do-the-carnot-bound",
+      "title": "The best a machine could do: the Carnot bound",
+      "linkedFrom": []
     },
     {
       "id": "antoine-equation",
@@ -584,6 +701,10 @@
       "title": "Boundary and streams",
       "linkedFrom": [
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
           "marks": 1
         }
@@ -642,6 +763,10 @@
       "linkedFrom": [
         {
           "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "heat-pump-cycle",
           "marks": 1
         },
         {
@@ -958,6 +1083,10 @@
       "key": "closure-of-a-solved-problem",
       "title": "Closure of a solved problem",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
         {
           "tool": "orders-of-magnitude",
           "marks": 1
@@ -1535,6 +1664,10 @@
       "title": "The saturation line: vapour pressure against temperature",
       "linkedFrom": [
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "thermometer-trust",
           "marks": 1
         },
@@ -1693,6 +1826,10 @@
         {
           "tool": "rankine-cycle",
           "marks": 2
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
         },
         {
           "tool": "what-is-temperature",
@@ -1917,6 +2054,10 @@
         {
           "tool": "rankine-cycle",
           "marks": 1
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
         }
       ]
     },
@@ -1932,6 +2073,10 @@
       "key": "inside-the-dome-quality-and-the-lever-rule",
       "title": "Inside the dome: quality and the lever rule",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
         {
           "tool": "ponchon-savarit",
           "marks": 1
@@ -1990,6 +2135,10 @@
       "key": "latent-heat-and-the-slope-of-the-saturation-line",
       "title": "Latent heat and the slope of the saturation line",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
         {
           "tool": "property-origins",
           "marks": 1
@@ -2126,6 +2275,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-pump-cycle",
+          "marks": 2
+        },
+        {
           "tool": "flash-operating-line",
           "marks": 1
         },
@@ -2160,6 +2313,10 @@
       "key": "outside-the-dome-and-which-pair-of-variables-names-a-state",
       "title": "Outside the dome, and which pair of variables names a state",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 2
+        },
         {
           "tool": "flash-operating-line",
           "marks": 1
@@ -5250,6 +5407,10 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "vapour-compression-cycle",
+          "in": "System and boundary"
+        },
+        {
           "concept": "saturation",
           "in": "State and its variables"
         },
@@ -5299,6 +5460,61 @@
         {
           "concept": "vapour-quality",
           "in": "The exhaust: quality and moisture"
+        }
+      ]
+    },
+    {
+      "tool": "heat-pump-cycle",
+      "label": "How a heat pump works",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "Why the fluid boils cold and condenses hot"
+        },
+        {
+          "concept": "saturation",
+          "in": "Why the fluid boils cold and condenses hot"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Why the fluid boils cold and condenses hot"
+        },
+        {
+          "concept": "vapour-quality",
+          "in": "The four devices"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "The four devices"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Energy in, energy out"
+        },
+        {
+          "concept": "system-boundary",
+          "in": "Energy in, energy out"
+        },
+        {
+          "concept": "balance-closure",
+          "in": "Energy in, energy out"
+        },
+        {
+          "concept": "superheat",
+          "in": "The cycle on the T-s diagram"
+        },
+        {
+          "concept": "subcooling",
+          "in": "The cycle on the T-s diagram"
+        },
+        {
+          "concept": "superheat",
+          "in": "Saturated exits unless a knob says otherwise"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Saturated exits unless a knob says otherwise"
         }
       ]
     },
@@ -6421,6 +6637,10 @@
           "in": "The two duties, and what could supply them"
         },
         {
+          "concept": "heat-pump",
+          "in": "The two duties, and what could supply them"
+        },
+        {
           "concept": "degrees-of-freedom",
           "in": "A column that does not converge"
         }
@@ -6432,6 +6652,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "heat-pump",
+          "in": "The drop the ledger does not see"
+        },
+        {
           "concept": "subcooling",
           "in": "The heat pump: what the loop moves"
         },
@@ -6441,6 +6665,10 @@
         },
         {
           "concept": "relative-volatility",
+          "in": "Why a close-boiling split suits a heat pump"
+        },
+        {
+          "concept": "coefficient-of-performance",
           "in": "Why a close-boiling split suits a heat pump"
         }
       ]
@@ -7406,6 +7634,22 @@
           "in": "Cooling water and air"
         },
         {
+          "concept": "coefficient-of-performance",
+          "in": "Refrigeration: work per unit of cold"
+        },
+        {
+          "concept": "throttling",
+          "in": "Refrigeration: work per unit of cold"
+        },
+        {
+          "concept": "vapour-compression-cycle",
+          "in": "Refrigerants and their temperature ranges"
+        },
+        {
+          "concept": "heat-pump",
+          "in": "Heat pumps"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Heat recovery before the cold utility"
         },
@@ -7506,6 +7750,10 @@
           "in": "Net positive suction head"
         },
         {
+          "concept": "throttling",
+          "in": "Flow control: throttling and speed"
+        },
+        {
           "concept": "raoult-law",
           "in": "NPSH is computed for the pump on a declared curve only."
         }
@@ -7604,6 +7852,17 @@
         {
           "concept": "steady-state",
           "in": "Steady-state gain matrix"
+        }
+      ]
+    },
+    {
+      "tool": "compressor-choice",
+      "label": "compressor-choice",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "throttling",
+          "in": "Surge margin and the anti-surge recycle"
         }
       ]
     },
@@ -9585,6 +9844,10 @@
       "marks": [
         {
           "concept": "vapour-pressure",
+          "in": "Practical notes"
+        },
+        {
+          "concept": "throttling",
           "in": "Practical notes"
         }
       ]

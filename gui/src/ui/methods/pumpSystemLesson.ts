@@ -263,7 +263,7 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
   {
     n: 7,
     title: "Flow control: throttling and speed",
-    body: "The flow of an installed pump is changed by moving one of the two curves.  A throttling "
+    body: "The flow of an installed pump is changed by moving one of the two curves.  A {@throttling|throttling} "
       + "valve in the delivery line adds a loss coefficient \\(K_v\\) to \\(\\sum K\\): the system curve "
       + "steepens about its static intercept and the operating point moves to a smaller flow and a larger "
       + "pressure rise.  The pressure the valve takes is dissipated; the corresponding power is produced "

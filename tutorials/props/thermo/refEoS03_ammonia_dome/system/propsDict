@@ -25,12 +25,32 @@
                         (13.499922 bar): the superheat horn of the T-s diagram
 
   referenceEoS gives ONE saturation point per operation, hence one operation
-  per temperature.
+  per temperature.  `evap` and `cond` are written on separate lines so that the
+  chapter's two temperature knobs (gui heatPumpCycleFacts.ts) can override their
+  `T` lines; evapMin..condMax stay on one line.
 \*---------------------------------------------------------------------------*/
 operations
 (
-    { name evap; type referenceEoS; equation Gao2023; saturation { T 263.15 K; } output { file Gao2023_evap.csv; } }
-    { name cond; type referenceEoS; equation Gao2023; saturation { T 308.15 K; } output { file Gao2023_cond.csv; } }
+    {
+        name        evap;
+        type        referenceEoS;
+        equation    Gao2023;
+        saturation
+        {
+            T 263.15 K;
+        }
+        output { file Gao2023_evap.csv; }
+    }
+    {
+        name        cond;
+        type        referenceEoS;
+        equation    Gao2023;
+        saturation
+        {
+            T 308.15 K;
+        }
+        output { file Gao2023_cond.csv; }
+    }
     { name evapMin; type referenceEoS; equation Gao2023; saturation { T 240 K; } output { file Gao2023_evapMin.csv; } }
     { name evapMax; type referenceEoS; equation Gao2023; saturation { T 283.15 K; } output { file Gao2023_evapMax.csv; } }
     { name condMin; type referenceEoS; equation Gao2023; saturation { T 298.15 K; } output { file Gao2023_condMin.csv; } }

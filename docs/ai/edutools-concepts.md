@@ -2,12 +2,17 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 118 concepts, each with one home section, and 872 links to them from the prose of 134 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 123 concepts, each with one home section, and 895 links to them from the prose of 136 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
 | Exact differential (`exact-differential`) | state function, function of state | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 2 chapters |
 | Path quantity (`path-quantity`) | inexact differential, path function | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 1 chapters |
+| Vapour-compression cycle (`vapour-compression-cycle`) | vapour compression cycle, refrigeration cycle | `heat-pump-cycle`: Why the fluid boils cold and condenses hot (`step=why-the-fluid-boils-cold-and-condenses-hot`) | 2 chapters |
+| Throttling (`throttling`) | expansion valve | `heat-pump-cycle`: The four devices (`step=the-four-devices`) | 4 chapters |
+| Coefficient of performance (`coefficient-of-performance`) | COP | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 2 chapters |
+| Heat pump (`heat-pump`) | - | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 3 chapters |
+| Temperature lift (`temperature-lift`) | - | `heat-pump-cycle`: The best a machine could do: the Carnot bound (`step=the-best-a-machine-could-do-the-carnot-bound`) | 0 chapters |
 | Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 4 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 8 chapters |
@@ -18,14 +23,14 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 13 chapters |
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 8 chapters |
-| System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 1 chapters |
+| System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 2 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 0 chapters |
-| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 27 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 28 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 14 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 14 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 8 chapters |
-| Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 3 chapters |
+| Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 4 chapters |
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 13 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporisation | `orders-of-magnitude`: Latent heat, boiling point and vapour pressure (`step=latent-heat-boiling-point-and-vapour-pressure`) | 0 chapters |
@@ -36,16 +41,16 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 10 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 2 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 20 chapters |
-| Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 32 chapters |
-| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 31 chapters |
+| Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 33 chapters |
+| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 32 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 6 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 8 chapters |
-| Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 1 chapters |
-| Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 10 chapters |
-| Latent heat (`latent-heat`) | heat of vaporisation, heat of vaporization, enthalpy of vaporisation, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 23 chapters |
+| Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 2 chapters |
+| Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 11 chapters |
+| Latent heat (`latent-heat`) | heat of vaporisation, heat of vaporization, enthalpy of vaporisation, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 24 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |
-| Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 6 chapters |
-| Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 10 chapters |
+| Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 7 chapters |
+| Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 11 chapters |
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 4 chapters |
 | Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 20 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |

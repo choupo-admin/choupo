@@ -325,7 +325,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
       + "is why the first stage of a deep vacuum discharges straight into the second and why warm cooling "
       + "water in summer raises the column pressure.  An ejector below its design load pulls a "
       + "deeper vacuum than asked; the pressure is controlled by bleeding gas or recycled "
-      + "discharge into the suction, never by throttling the motive steam.  The discharge of the "
+      + "discharge into the suction, never by {@throttling|throttling} the motive steam.  The discharge of the "
       + "last stage and the barometric legs of the condensers need their height: a condenser "
       + "under vacuum drains only through a leg taller than the water column the atmosphere "
       + "supports.",

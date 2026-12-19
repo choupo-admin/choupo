@@ -37,7 +37,10 @@ units
         type        valve;
         in          liquidHP;
         outputs     ( twoPhaseLP );
-        operation   { P 2.906396 bar; }
+        operation
+        {
+            P 2.906396 bar;
+        }
     }
 
     {
@@ -45,7 +48,10 @@ units
         type        phaseChanger;
         in          twoPhaseLP;
         outputs     ( vapourLP );
-        operation   { outletState saturatedVapour; }
+        operation
+        {
+            outletState saturatedVapour;
+        }
     }
 
     {
@@ -53,7 +59,11 @@ units
         type        compressor;
         in          vapourLP;
         outputs     ( vapourHP );
-        operation   { P_out 13.499922 bar; eta 0.75; }
+        operation
+        {
+            P_out 13.499922 bar;
+            eta   0.75;
+        }
     }
 
     {
@@ -61,6 +71,9 @@ units
         type        phaseChanger;
         in          vapourHP;
         outputs     ( liquidHP );
-        operation   { outletState saturatedLiquid; }
+        operation
+        {
+            outletState saturatedLiquid;
+        }
     }
 );

@@ -150,10 +150,11 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
-          intro: "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
+          intro: "The states of one substance, the saturation line, quality and latent heat, the steam power cycle that crosses the dome and the same cycle run backwards as a heat pump: the entry chapter first, then the two cycles.",
           children: [
             { tool: "pure-fluid-states", label: "Pure fluid states", why: "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water." },
             { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
+            { tool: "heat-pump-cycle", label: "Heat pump", why: "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes." },
           ],
         },
         {
@@ -527,6 +528,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "distillation-not-the-villain", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
           ],
           seeAlso: [
+            { tool: "heat-pump-cycle", why: "The machine behind a heat pump on a column: the cycle, its coefficient of performance and its Carnot bound, on ammonia." },
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
           ],
         },

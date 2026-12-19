@@ -473,6 +473,7 @@
         "gibbs-chemical-potential",
         "pure-fluid-states",
         "rankine-cycle",
+        "heat-pump-cycle",
         "two-roots",
         "pcsaft-theory",
         "phases-in-contact",
@@ -525,7 +526,8 @@
           "entry": "pure-fluid-states",
           "tools": [
             "pure-fluid-states",
-            "rankine-cycle"
+            "rankine-cycle",
+            "heat-pump-cycle"
           ]
         },
         {
@@ -1237,7 +1239,7 @@
     {
       "id": "pure-fluids-cycles",
       "title": "Pure substances and cycles",
-      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
+      "intro": "The states of one substance, the saturation line, quality and latent heat, the steam power cycle that crosses the dome and the same cycle run backwards as a heat pump: the entry chapter first, then the two cycles.",
       "href": "/app/?workspace=methods&family=pure-fluids-cycles",
       "steps": [
         {
@@ -1251,6 +1253,12 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
         }
       ]
     },
@@ -2219,7 +2227,7 @@
       ]
     }
   ],
-  "liveTools": 151,
+  "liveTools": 152,
   "registryTools": 153,
   "tools": [
     {
@@ -2257,6 +2265,21 @@
         "power cycle"
       ],
       "href": "/app/?workspace=methods&tool=rankine-cycle"
+    },
+    {
+      "id": "heat-pump-cycle",
+      "label": "How a heat pump works",
+      "blurb": "Why a change of pressure moves heat uphill, and what it costs.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; five knobs, a typed prediction before two readings, a quiz of four and four problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=heat-pump-cycle"
     },
     {
       "id": "thermo-experiments",

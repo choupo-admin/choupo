@@ -1,0 +1,837 @@
+{
+ "_comment": "REAL ENGINE OUTPUT (native, 2026-12-19, C776 A2): the 32 corners of the knob domain of the chapter (evaporating 240 / 283.15 K, condensing 298.15 / 343.15 K, eta 0.60 / 1.00, superheat 0 / 10 K, subcooling 0 / 10 K), each a props run then a cycle run through the overrides of heatPumpCycleFacts.ts.  `extrapolatedLines` counts the engine's EXTRAPOLATED lines of both logs.",
+ "corners": [
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 9.71878833079,
+    "Qe": 18.752551411,
+    "Qc": -28.4713397418,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 496.996687896,
+    "residual_kW": -2.87059265247e-12,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 9.71878833079,
+    "Qe": 19.5594324695,
+    "Qc": -29.2782208003,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 496.996687896,
+    "residual_kW": -2.87059265247e-12,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 10.1587565117,
+    "Qe": 19.1384176588,
+    "Qc": -29.2971741705,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 516.103402938,
+    "residual_kW": -1.10205178316e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 10.1587565117,
+    "Qe": 19.9452987172,
+    "Qc": -30.104055229,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 516.103402938,
+    "residual_kW": -1.10205178316e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 5.83127299847,
+    "Qe": 18.752551411,
+    "Qc": -24.5838244095,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 404.766331208,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 5.83127299847,
+    "Qe": 19.5594324695,
+    "Qc": -25.390705468,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 404.766331208,
+    "residual_kW": 3.5527136788e-15,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 6.09525390703,
+    "Qe": 19.1384176588,
+    "Qc": -25.2336715658,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 420.370980308,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 6.09525390703,
+    "Qe": 19.9452987172,
+    "Qc": -26.0405526243,
+    "TsatE": 240.00000001,
+    "TsatC": 298.150000002,
+    "Tout": 420.370980308,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 17.0580060558,
+    "Qe": 14.8779606913,
+    "Qc": -31.9359667472,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 665.648346008,
+    "residual_kW": -6.5291771989e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 17.0580060558,
+    "Qe": 15.7867744673,
+    "Qc": -32.8447805231,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 665.648346008,
+    "residual_kW": -6.52988774164e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 17.8056380199,
+    "Qe": 15.2638269391,
+    "Qc": -33.0694649591,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 688.899085415,
+    "residual_kW": -1.89075421986e-10,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 17.8056380199,
+    "Qe": 16.172640715,
+    "Qc": -33.978278735,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 688.899085415,
+    "residual_kW": -1.8908963284e-10,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 10.2348036335,
+    "Qe": 14.8779606913,
+    "Qc": -25.1127643248,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 520.711278067,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 10.2348036335,
+    "Qe": 15.7867744673,
+    "Qc": -26.0215781007,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 520.711278067,
+    "residual_kW": -3.5527136788e-15,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 10.6833828119,
+    "Qe": 15.2638269391,
+    "Qc": -25.947209751,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 538.793506905,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 240.0,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "1.021710649",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 10.6833828119,
+    "Qe": 16.172640715,
+    "Qc": -26.8560235269,
+    "TsatE": 240.00000001,
+    "TsatC": 343.149999995,
+    "Tout": 538.793506905,
+    "residual_kW": -3.5527136788e-15,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.85217176233,
+    "Qe": 19.656555105,
+    "Qc": -21.5087268672,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 332.37772937,
+    "residual_kW": 9.04591956896e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.85217176233,
+    "Qe": 20.4634361634,
+    "Qc": -22.3156079256,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 332.37772937,
+    "residual_kW": 9.04591956896e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.94467203622,
+    "Qe": 20.1290504302,
+    "Qc": -22.0737224664,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 345.192779822,
+    "residual_kW": 2.51887399827e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.94467203622,
+    "Qe": 20.9359314886,
+    "Qc": -22.8806035248,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 345.192779822,
+    "residual_kW": 2.51958454101e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.1113030574,
+    "Qe": 19.656555105,
+    "Qc": -20.7678581624,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 316.31375894,
+    "residual_kW": -3.5527136788e-15,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.1113030574,
+    "Qe": 20.4634361634,
+    "Qc": -21.5747392208,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 316.31375894,
+    "residual_kW": -3.5527136788e-15,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.16680322173,
+    "Qe": 20.1290504302,
+    "Qc": -21.2958536519,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 327.663611742,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 298.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "10.02695313"
+   ],
+   "compact": {
+    "W": 1.16680322173,
+    "Qe": 20.9359314886,
+    "Qc": -22.1027347103,
+    "TsatE": 283.15,
+    "TsatC": 298.150000002,
+    "Tout": 327.663611742,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 7.28334873019,
+    "Qe": 15.7819643852,
+    "Qc": -23.0653131154,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 476.292722206,
+    "residual_kW": 2.67377231467e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 7.28334873019,
+    "Qe": 16.6907781612,
+    "Qc": -23.9741268913,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 476.292722206,
+    "residual_kW": 2.67377231467e-11,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 7.64858247267,
+    "Qe": 16.2544597104,
+    "Qc": -23.9030421831,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 494.448497578,
+    "residual_kW": 2.80664380625e-12,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 0.6,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 7.64858247267,
+    "Qe": 17.1632734864,
+    "Qc": -24.811855959,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 494.448497578,
+    "residual_kW": 2.80664380625e-12,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 4.37000923812,
+    "Qe": 15.7819643852,
+    "Qc": -20.1519736234,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 414.610541396,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 0,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 4.37000923812,
+    "Qe": 16.6907781612,
+    "Qc": -21.0607873993,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 414.610541396,
+    "residual_kW": 3.5527136788e-15,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 0
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 4.5891494836,
+    "Qe": 16.2544597104,
+    "Qc": -20.843609194,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 428.887808876,
+    "residual_kW": 0,
+    "converged": true
+   }
+  },
+  {
+   "knobs": {
+    "Te": 283.15,
+    "Tc": 343.15,
+    "eta": 1.0,
+    "SH": 10,
+    "SC": 10
+   },
+   "exitProps": 0,
+   "exitCycle": 0,
+   "extrapolatedLines": 0,
+   "pressuresBar": [
+    "6.14790417",
+    "33.12496063"
+   ],
+   "compact": {
+    "W": 4.5891494836,
+    "Qe": 17.1632734864,
+    "Qc": -21.75242297,
+    "TsatE": 283.15,
+    "TsatC": 343.149999995,
+    "Tout": 428.887808876,
+    "residual_kW": 3.5527136788e-15,
+    "converged": true
+   }
+  }
+ ]
+}

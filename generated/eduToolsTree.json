@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 151,
+      "chapterCount": 152,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -81,6 +81,12 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
         },
         {
           "tool": "two-roots",
@@ -1052,7 +1058,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 39,
+      "chapterCount": 40,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1101,6 +1107,12 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
         },
         {
           "tool": "two-roots",
@@ -1357,12 +1369,12 @@
         "pure-fluids-cycles"
       ],
       "line": null,
-      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
+      "intro": "The states of one substance, the saturation line, quality and latent heat, the steam power cycle that crosses the dome and the same cycle run backwards as a heat pump: the entry chapter first, then the two cycles.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "pure-fluid-states",
@@ -1375,6 +1387,12 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
         }
       ],
       "toWrite": [],
@@ -3634,6 +3652,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "heat-pump-cycle",
+          "why": "The machine behind a heat pump on a column: the cycle, its coefficient of performance and its Carnot bound, on ammonia."
+        },
+        {
           "tool": "what-is-exergy",
           "why": "Exergy of heat and of a stream, its destruction, second-law efficiency."
         }
@@ -4632,6 +4654,14 @@
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
       "referencedFrom": []
+    },
+    {
+      "id": "heat-pump-cycle",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
+      "referencedFrom": [
+        "energy-integration"
+      ]
     },
     {
       "id": "thermo-experiments",
