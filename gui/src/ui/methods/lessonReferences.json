@@ -5961,6 +5961,30 @@
           }
         }
       ]
+    },
+    "distillation-not-the-villain": {
+      "references": [
+        {
+          "text": "Kiss, A. A.; Flores Landaeta, S. J.; Infante Ferreira, C. A. (2012). Towards energy efficient distillation technologies - Making the right choice. Energy 47(1), 531–542.",
+          "doi": "10.1016/j.energy.2012.09.038",
+          "note": "The review whose Table 3 note gives the boiler efficiency 0.85 and the electricity conversion 0.42 used here, and whose Tables 2 and 3 list the COPs of heat-pump distillation that the twin case's README quotes; the page compares and does not anchor.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.energy.2012.09.038: authors, title, container Energy, volume 47, pages 531-542 and year 2012 matched (C759)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Klemola, K. T.; Ilme, J. K. (1996). Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 35(12), 4579–4586.",
+          "doi": "10.1021/ie960390r",
+          "note": "The measured plant whose column both cases carry; the paper's tables are transcribed in the case's reference files, the paper itself is not reproduced.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie960390r: authors, title, container, volume, issue, pages and year matched (C754 K1, reused here)",
+            "date": "2026-12-18"
+          }
+        }
+      ]
     }
   }
 }

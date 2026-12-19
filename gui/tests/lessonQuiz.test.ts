@@ -76,6 +76,7 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 }));
 
 
+import { NOT_VILLAIN_QUIZ, NOT_VILLAIN_STEPS } from "../src/ui/methods/notVillainLesson.js";
 import { CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "../src/ui/methods/columnCaseStudyLesson.js";
 import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { pickStatus, QuizQuestionView, type QuizQuestion, type QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
@@ -861,6 +862,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "column-case-study": {
     quiz: CASE_STUDY_QUIZ, quizName: "CASE_STUDY_QUIZ", lesson: CASE_STUDY_STEPS, lessonName: "CASE_STUDY_STEPS",
     file: "src/ui/methods/ColumnCaseStudyTool.tsx",
+  },
+  "distillation-not-the-villain": {
+    quiz: NOT_VILLAIN_QUIZ, quizName: "NOT_VILLAIN_QUIZ", lesson: NOT_VILLAIN_STEPS, lessonName: "NOT_VILLAIN_STEPS",
+    file: "src/ui/methods/NotVillainTool.tsx",
   },
   "plant-layout": {
     quiz: PLANT_LAYOUT_QUIZ, quizName: "PLANT_LAYOUT_QUIZ", lesson: PLANT_LAYOUT_STEPS, lessonName: "PLANT_LAYOUT_STEPS",

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 145,
+      "chapterCount": 146,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -235,7 +235,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -633,6 +633,12 @@
           "label": "Pinch",
           "why": "Composite curves, the problem table and the least hot and cold utility a network can use.",
           "href": "/app/?workspace=methods&tool=pinch-composite"
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "label": "Heat pump",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         },
         {
           "tool": "calculated-to-bought",
@@ -1219,7 +1225,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1720,7 +1726,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1789,7 +1795,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Two models side by side",
-          "why": "The disagreement of two models as an honest error bar: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ],
@@ -2995,6 +3001,10 @@
         {
           "tool": "column-control",
           "why": "Control structures of a two-product column and its temperature-sensing tray."
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "why": "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes."
         }
       ]
     },
@@ -3347,7 +3357,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 17,
+      "chapterCount": 18,
       "chapters": [
         {
           "tool": "route-screening",
@@ -3366,6 +3376,12 @@
           "label": "Pinch",
           "why": "Composite curves, the problem table and the least hot and cold utility a network can use.",
           "href": "/app/?workspace=methods&tool=pinch-composite"
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "label": "Heat pump",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         },
         {
           "tool": "calculated-to-bought",
@@ -3506,7 +3522,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "utilities-heat-quality",
@@ -3519,6 +3535,12 @@
           "label": "Pinch",
           "why": "Composite curves, the problem table and the least hot and cold utility a network can use.",
           "href": "/app/?workspace=methods&tool=pinch-composite"
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "label": "Heat pump",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         }
       ],
       "toWrite": [],
@@ -4681,6 +4703,14 @@
       "home": "distillation",
       "family": "distillation",
       "referencedFrom": []
+    },
+    {
+      "id": "distillation-not-the-villain",
+      "home": "energy-integration",
+      "family": "energy-integration",
+      "referencedFrom": [
+        "distillation"
+      ]
     },
     {
       "id": "column-system",

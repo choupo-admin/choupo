@@ -126,6 +126,11 @@ ENTRIES = [
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",
        note="C754: the Klemola chapter's numbers, read from the cases' goldens "
             "and reference files (the page does not run the 13 s column live)"),
+    _e("notVillainTable", ["gui/src/ui/methods/notVillainTable.json"],
+       [PY, "bin/curate/c759_not_villain_table.py"],
+       [PY, "bin/curate/c759_not_villain_table.py", "--check"], "pre",
+       note="C759: the heat-pump chapter's numbers, read from the goldens of column14 and "
+            "column44 and from column44's README ledger"),
     _e("designGuideIndex", ["generated/designGuideIndex.json"],
        [PY, "bin/curate/design_guide_index.py"],
        [PY, "bin/curate/design_guide_index.py", "--check"], "pre"),

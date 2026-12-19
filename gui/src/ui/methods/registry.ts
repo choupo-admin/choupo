@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -914,6 +914,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "One industrial i-butane / n-butane splitter taken through the decisions of its design in order, each step with the numbers the engine gives for this column, the number the plant gave, and the chapter that teaches the method: the separation and the balances that must close, the model of the equilibrium and the pressure, what the plant fixed, a first estimate by shortcut (the engine's stop on the full feed and the answer without the butenes), the stage-by-stage column against the plant's measured products, the utilities and bare-module costs, how real a tray is, the rated valve tray and its flooding, the two duties, the temperature profile a controller starts from, the relief load when the cooling fails, and three live damaged copies that stop at the specification check.",
     theory: "sec:column-case-study",
+  },
+  //  C759 (2026-12-19): the exergy chapter of the Distillation case study: column14 (the measured splitter) beside
+  //  column44 (the same column with a mechanical-vapour-recompression heat pump), read from their goldens and the
+  //  twin's README ledger; the three engine limits of the twin stated on the page.
+  {
+    id: "distillation-not-the-villain", level: "core",
+    blurb: "Where a column's exergy goes, and what a heat pump saves.",
+    label: "Not the villain",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
+    theory: "sec:not-the-villain",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

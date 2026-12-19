@@ -44961,6 +44961,35 @@ pressure drop it reports is not fed back to the equilibrium.  The key compositio
 keys do not, and the paper's own balance does not close on them.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579,
 Tables~1 and~2, transcribed in the case's \code{constant/reference/}.  Chapter: \code{tool=column-case-study} of the EduTools Guide.
 
+\section{Distillation is not the villain: what the heat-pump chapter reads}\label{sec:not-the-villain}
+
+The chapter \code{tool=distillation-not-the-villain} of the EduTools Guide sets the measured i-butane/n-butane splitter of Klemola and Ilme
+\cite{Klemola1996} (\code{column14\_klemola\_c4\_splitter}) beside its twin with a mechanical-vapour-recompression heat pump
+(\code{column44\_klemola\_mvr}, Section~\ref{sec:mvr-heat-pump}) and reads the engine's second-law ledger of both (Section~\ref{sec:exergy}).  It
+runs nothing: the twin contains the 13-second column, so every number is read from a table written from the golden rows of the two cases and from the
+second-law ledger that the twin's README transcribes from the engine's exergy report (those ledger figures are not golden rows).  The page's own
+arithmetic is the following, and nothing else.  The steam trim, the reboiler duty less the coil duty, $\dot Q_\mathrm{trim}=\dot Q_\mathrm{reb}-\dot Q_\mathrm{coil}$.
+The coefficient of performance and the share of the reboiler the loop covers,
+\begin{equation}\label{eq:nv-cop}
+\mathrm{COP}=\frac{\dot Q_\mathrm{coil}}{\dot W_\mathrm{shaft}},\qquad f=\frac{\dot Q_\mathrm{coil}}{\dot Q_\mathrm{reb}}.
+\end{equation}
+The primary energy, with the boiler efficiency $\eta_\mathrm{b}=0.85$ and the electricity conversion $\eta_\mathrm{e}=0.42$ cited from the review,
+$\dot E_\mathrm{prim}=\dot Q_\mathrm{steam}/\eta_\mathrm{b}+\dot W_\mathrm{shaft}/\eta_\mathrm{e}$.  The exergy bought, with the steam taken at the
+condensing temperature $T_\mathrm{s}$ of its record and the dead state $T_0$,
+\begin{equation}\label{eq:nv-exbought}
+\dot{E}x_\mathrm{bought}=\dot Q_\mathrm{steam}\Bigl(1-\frac{T_0}{T_\mathrm{s}}\Bigr)+\dot W_\mathrm{shaft},\qquad
+\eta_\mathrm{II}=\frac{\dot W_\mathrm{sep,min}}{\dot{E}x_\mathrm{bought}},
+\end{equation}
+with $\dot W_\mathrm{sep,min}$ the least work of separation of the engine's report.  Each is held equal to the figure the twin's README prints.  The
+column itself destroys about a tenth of the reboiler heat; the loss of steam condensing at $T_\mathrm{s}$ to boil a liquid at $T_\mathrm{reb}$,
+$T_0\dot Q(1/T_\mathrm{reb}-1/T_\mathrm{s})$, is larger than the whole column's and is not in the engine's per-unit ledger, because the steam is a
+utility and not a unit.  A small lift between the ends of a close-boiling column is why the COP is high.  \emph{Validity}: the compressor efficiency
+(0.75) and the approach (5~K) are assumptions of the case; the ledger is a lower bound; the COP is compared with the review's, not anchored on it;
+and three engine limits are stated on the page as the case states them: the column publishes neither its top vapour nor a reboiler fed by a stream, so
+the loop is built beside it; the ledger of the coil is negative, which no physical process allows; and the engine's own summary efficiency of the twin
+ignores the steam trim.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579; Kiss, Flores Landaeta and Infante Ferreira,
+\emph{Energy} \textbf{47} (2012) 531--542, Tables~2 and~3.  Chapter: \code{tool=distillation-not-the-villain} of the EduTools Guide.
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}

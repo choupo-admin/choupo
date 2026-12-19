@@ -410,6 +410,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
                 { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
                 { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
+                { tool: "distillation-not-the-villain", why: "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes." },
               ],
             },
             {
@@ -518,6 +519,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
             { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
+            { tool: "distillation-not-the-villain", label: "Heat pump", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
           ],
           seeAlso: [
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
