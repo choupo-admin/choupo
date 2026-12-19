@@ -14,11 +14,14 @@
 //  once per (record, phase, quantity) and the point is skipped: a refusal is
 //  the door's answer, not a gate failure.
 //
-//  CHOUPO_HOME must name the repository root.
+//  CHOUPO_HOME must name the repository root.  The catalogue is OPENED
+//  (Database): a `dissolution` crystal reads its ions' records through it, and
+//  without one every such crystal prints as refused.
 #include "core/Advisory.H"
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/Component.H"
+#include "thermo/Database.H"
 #include "thermo/phase/PurePhase.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
@@ -204,6 +207,8 @@ int census(const std::string& home, const std::vector<std::string>& names)
 
 int main(int argc, char** argv)
 {
+    const char* root = std::getenv("CHOUPO_HOME");
+    const Database catalogue(std::string(root ? root : ".") + "/data");
     if (argc > 1 && std::string(argv[1]) == "--census")
     {
         const char* hh = std::getenv("CHOUPO_HOME");
@@ -267,7 +272,11 @@ int main(int argc, char** argv)
                 //  declared range) is not a point the record vouches for; a
                 //  polynomial run out of its fit has no identity to hold.
                 //  Nor is a LIQUID at or above its critical temperature.
-                if (!AdvisoryLog::instance().entries().empty()
+                //  An `info` entry (the dissolution anchor naming its route) is
+                //  not an extrapolation.
+                const auto said = AdvisoryLog::instance().entries();
+                if (std::any_of(said.begin(), said.end(),
+                        [](const auto& e) { return e.severity != "info"; })
                     || (std::string(ph) == "liquid" && c.Tc() > 0.0 && T >= c.Tc()))
                 {
                     std::printf("X\t%s\t%s\t%.2f\n", name.c_str(), ph, T);

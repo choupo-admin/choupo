@@ -45,14 +45,24 @@ for an element at 298 K, so the scale is the largest of the three).  It catches 
 crossing or a missing -Hfus/T: those are arm (a)'s, from the door's G.  A
 quantity the door refuses by name is counted, not failed.
 
-ARMS (a), (b), (e) -- slice S3, one function each, listed in ARMS (a later
+ARMS (a), (b), (e) -- slice S3 -- and (f) -- slice S4, one function each, listed in ARMS (a later
 slice appends one function and one list entry):
   (a) |G_l - G_v| at Tb and at both ends of the vapour-pressure window, and
       |G_s - G_l| at the triple temperature, all from the door's g (the gas
       branch at Psat is g_ig + R T ln(Psat/Pref)); tolerance 1 J/mol;
   (b) the 9 minerals' bound (datum + ions against logK25, 0.05 log K); the
       triple point's P against Psat is printed;
-  (e) Cp > 0 on every phase heat capacity the door is asked for.
+  (e) Cp > 0 on every phase heat capacity the door is asked for;
+  (f) the `dissolution` crystals (DISSOLUTION, by name): the door's H(298.15 K)
+      against Sum nu hfAq - dissolutionEnthalpy read here from the records,
+      1e-3 J/mol; where the phase has a logK25, G(aq) - G(crystal) at 298.15 K
+      against -R T ln(10) logK25, 0.1 J/mol, and arm (d) must have answered
+      points for it; with no logK25 the entropy must be REFUSED.  The 298.15 K
+      entropy is then set against a calorimetric one and PRINTED, bounded at
+      2 J/(mol K) (0.1 log K) and NOT held to the source's own 0.2: the
+      anchor's entropy comes from a solubility product and the ions, and it
+      carries their error (halite 72.43 against 72.1, sylvite 84.08 against
+      82.6).
 A residue above tolerance is KNOWN_OPEN and PINNED with its number in
 bin/curate/phase_transitions_pins.json (written from a run with
 --write-pins; a pin that drifts, goes stale or a new residue fails).  The
@@ -67,6 +77,19 @@ Sabotages of S3 (2026-12-18, by hand, each restored with git checkout):
     "(b) CaCO3|bound: +0.2652 log K drifted from pin +0.0900";
 (e) CaCO3.dat solidHeatCapacity coefficients negated:
     "(e) CaCO3: the solid Cp from the door is -110.8 J/(mol K) (<= 0)".
+
+Sabotages of S4 (2026-12-19), src/thermo/phase/DissolutionAnchor.cpp, each
+restored with git checkout and rebuilt:
+(f) s298_ with the sign of dG reversed: "(f) NaCl (halite): G(aq) - G(crystal)
+    at 298.15 K = 8961.575 J/mol, logK25 says -8961.575" and "S(298.15 K) =
+    132.54 J/(mol K) against the calorimetric 72.1 (> 2.0)"; KCl the same;
+(f) h298_ = hf + dHdiss_: "(f) NaCl (halite): the door's H(298.15 K) = -403400
+    J/mol, the records say ... -411160.000"; KCl and NaOH the same.
+The probe opens the catalogue since S4.  Two records then read a vapour-dimer
+record the engine always reads, aceticAcid and methylFormate, and their six
+arm-(a) pins were re-written for it.  methylFormate takes ACETIC ACID's dimer
+(both are C2H4O2 and the family record is found by formula): an engine defect,
+pinned here as it runs.
 
 Sabotage-verified (2026-12-18), each restored: (c) a record's `fusion` plus
 `dissolutionReaction` with no `preferred`; (d) the door's s() scaled by
@@ -107,6 +130,13 @@ KNOWN_OPEN = {
     "monochlorobenzene/liquid", "nNDimethylacetamide/liquid", "phosgene/liquid",
 }
 
+
+#  ARM (f): the crystals anchored by their dissolution, and the third-law
+#  S(298.15 K) [J/(mol K)] of Robie & Hemingway, U.S. Geological Survey
+#  Bulletin 2131 (1995), 0.2 stated.  None: no logK25, so no entropy to judge.
+DISSOLUTION = {"NaCl": ("halite", 72.1), "KCl": ("sylvite", 82.6),
+               "NaOH": ("sodiumHydroxide", None)}
+TOL_S_BOUND = 2.0     # J/(mol K), arm (f)
 
 R_GAS = 8.314462618
 TOL_G = 1.0           # J/mol, arms (a)
@@ -326,6 +356,7 @@ def run_census_probe():
     return out
 
 
+D_ANCHOR = {}    # name/phase -> (anchor, points judged by arm (d))
 D_RESIDUE = {}   # name/phase -> worst |residue| (h, s) read by arm (d), for the census
 
 
@@ -360,6 +391,7 @@ def arm_d():
         if abs(res_h) > tol or abs(res_s) > tol:
             bad.add(f"{name}/{ph}")
         k = f"{name}/{ph}"
+        D_ANCHOR[k] = (anchor, D_ANCHOR.get(k, (anchor, 0))[1] + 1)
         D_RESIDUE[k] = max(D_RESIDUE.get(k, (0.0, 0.0)), (abs(res_h), abs(res_s)))
         if k in KNOWN_OPEN:
             continue
@@ -510,6 +542,61 @@ def arm_e(recs, fail, census):
     return f"(e) {n} phase heat capacities positive over their scanned range"
 
 
+# ---------------------------------------------------------------- arm (f)
+def arm_f(recs, fail, census):
+    by = {r["name"]: r for r in recs}
+    T = 298.15
+    for r in recs:
+        if (r.get("anchors") or {}).get("solid") == "dissolution" and r["name"] not in DISSOLUTION:
+            fail.append(f"(f) {r['name']}: a dissolution crystal that DISSOLUTION does not name")
+    judged = 0
+    for name, (phase, s_cal) in DISSOLUTION.items():
+        r = by.get(name) or {}
+        anchor = (r.get("anchors") or {}).get("solid")
+        if anchor != "dissolution":
+            fail.append(f"(f) {name}: the door anchors the crystal by '{anchor}', not 'dissolution'")
+            continue
+        t = live((COMP / f"{name}.dat").read_text())
+        phases, _ = block(t, re.search(r"^solidPhases\s*\{", t, re.M).end() - 1)
+        blk = top_level_blocks(phases)[phase]
+        ions = [(i, float(n)) for i, n in re.findall(r"ion\s+(\w+);\s*nu\s+(-?[\d.]+)", blk)]
+        if not ions:      # no dissolutionReaction: the record's own dissociation
+            body, _ = block(t, re.search(r"^dissociatesTo\s*\{", t, re.M).end() - 1)
+            ions = [(i, float(n)) for i, n in re.findall(r"(\w+)\s+([\d.]+)\s*;", body)]
+        dh = float(re.search(r"dissolutionEnthalpy\s*\{\s*value\s+(-?[\d.eE+]+)", blk).group(1))
+        lk = re.search(r"logK25\s+(-?[\d.]+)", blk)
+        h_aq = sum(n * species_hs(i)[0] for i, n in ions)
+        h, s = num(r["door298"]["solid_h"]), num(r["door298"]["solid_s"])
+        if h is None or abs(h - (h_aq - dh)) > 1e-3:
+            fail.append(f"(f) {name} ({phase}): the door's H(298.15 K) = {h} J/mol, the records say "
+                        f"Sum nu hfAq - dissolutionEnthalpy = {h_aq - dh:.3f}")
+            continue
+        if lk is None:
+            if s is not None:
+                fail.append(f"(f) {name} ({phase}): no logK25, yet the door answers S = {s:.3f} J/(mol K)")
+            census["dissolution"].append((name, phase, h, None, None))
+            judged += 1
+            continue
+        if s is None:
+            fail.append(f"(f) {name} ({phase}): has a logK25 and the door refuses its entropy: "
+                        f"{r['door298']['solid_s']}")
+            continue
+        dG = (h_aq - T * sum(n * species_hs(i)[1] for i, n in ions)) - (h - T * s)
+        want = -R_GAS * T * math.log(10.0) * float(lk.group(1))
+        if abs(dG - want) > 0.1:
+            fail.append(f"(f) {name} ({phase}): G(aq) - G(crystal) at 298.15 K = {dG:.3f} J/mol, "
+                        f"logK25 says {want:.3f}")
+        if D_ANCHOR.get(f"{name}/solid", ("", 0))[1] == 0:
+            fail.append(f"(f) {name} ({phase}): arm (d) judged no point of this crystal")
+        if abs(s - s_cal) > TOL_S_BOUND:
+            fail.append(f"(f) {name} ({phase}): S(298.15 K) = {s:.2f} J/(mol K) against the calorimetric "
+                        f"{s_cal} (> {TOL_S_BOUND})")
+        census["dissolution"].append((name, phase, h, s, s_cal))
+        judged += 1
+    return (f"(f) {judged} dissolution crystals: H against the records, G against logK25 where there is "
+            f"one, S(298.15 K) printed and bounded at {TOL_S_BOUND} J/(mol K)")
+
+
 def eos_limit_candidates(census):
     out = []
     for name, tt, tp, ps, lnr, tb, tc in census["tp"]:
@@ -535,6 +622,10 @@ def print_census(census, recs):
     for m, ph, a, b, d, dl in census["mineral"]:
         print(f"  {m:20s} {ph:12s} {a:+12.1f} {b:+12.1f} {d:+10.1f} {dl:+8.3f}"
               f"  {'ABOVE' if abs(dl) > TOL_LOGK else 'within'} {TOL_LOGK}")
+    print("CENSUS dissolution crystals (H298 J/mol, S298 of the anchor, S298 of USGS Bulletin 2131 with 0.2 stated, difference, J/(mol K)):")
+    for name, ph, h, s, sc in census["dissolution"]:
+        print(f"  {name:8s} {ph:16s} {h:+14.1f} " + ("  no logK25: the entropy is refused" if s is None
+              else f"{s:8.2f} {sc:8.1f} {s - sc:+7.2f}"))
     print("CENSUS triple points (T_tp, Tb, T_tp/Tb, EoS-limit candidate by `ratio` >= 0.80 with Tb >= 150 K or by a round-number `integerT`; ln(P_tp/Psat(T_tp))):")
     lnr = {c[0]: c[4] for c in census["tp"]}
     for name, tt, tb, ratio, cand, flag in sorted(eos_limit_candidates(census)):
@@ -545,7 +636,7 @@ def print_census(census, recs):
 
 
 #  THE LIST A LATER SLICE APPENDS TO.
-ARMS = [arm_a, arm_b, arm_e]
+ARMS = [arm_a, arm_b, arm_e, arm_f]
 
 
 def census_d(by):
@@ -572,7 +663,7 @@ def main():
     fails = st + cf + df
     rc, err = build_probe()
     recs = run_census_probe() if rc == 0 else []
-    census = {"nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": []}
+    census = {"nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": [], "dissolution": []}
     notes = []
     for r in recs:
         if "readErr" in r:
