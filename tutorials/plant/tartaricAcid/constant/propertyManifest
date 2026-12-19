@@ -20,7 +20,7 @@ propertyManifest
 {
     pins
     {
-        "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
+        "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/CaSO4.dat"  "c24425f667d8d4f40611317352c5da663a4197ece44affa528084040484b0c9a";
         "components/KOH.dat"  "e1c6ddae569e6de5707bc6882c03f005387f38dad9a6bc1b3562590030ceea9a";
         "components/calciumHydroxide.dat"  "908bcce3216400672556c95c3cc6cfaa4bc82498b329b71f42d5be026a3e5403";

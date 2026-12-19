@@ -73,6 +73,7 @@ solidHeatCapacity
     model         robieHemingway;      // Cp = A1 + A2 T + A3 T^-2 + A4 T^-0.5 + A5 T^2  [J/(mol*K)]
     coefficients  ( -24.52  4.852e-2  -1.605e6  1.371e3  0 );
     Trange        ( 298  1043 );       // K
+    check         { T 298.15 K; value 51.29 J/mol/K; tolerance 0.0002; }   // printed p. 252
 }
 
 provenance

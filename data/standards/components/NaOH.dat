@@ -72,6 +72,9 @@ solidHeatCapacity
     model         polynomial;          // Cp = a0 + a1 T + a2 T^2  [J/(mol*K)]
     coefficients  ( 71.76  -110.88e-3  235.77e-6 );
     Trange        ( 298  572 );        // K
+    //  The law's source prints no Cp at 298.15 K.  INDEPENDENT value: the NBS
+    //  tables (Wagman et al. 1982), p. 2-299, NaOH(cr) 59.54; the law gives 59.66.
+    check         { T 298.15 K; value 59.54 J/mol/K; tolerance 0.005; }
 }
 
 provenance

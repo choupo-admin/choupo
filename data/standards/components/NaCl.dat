@@ -96,6 +96,7 @@ solidHeatCapacity
     model         polynomial;          // Cp = A1 + A2 T  [J/(mol*K)]
     coefficients  ( 45.15  1.797e-2 );
     Trange        ( 298  1074 );       // K
+    check         { T 298.15 K; value 50.51 J/mol/K; tolerance 0.0002; }   // printed p. 255
 }
 
 provenance
