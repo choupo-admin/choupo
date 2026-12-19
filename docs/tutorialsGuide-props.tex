@@ -4919,7 +4919,7 @@ THE FIGURE (C480). The chart is published as a table and drawn on the Studies pa
 \begin{tutnarrative}
 THE TEXTBOOK CHART: dry AIR as the carrier, not a stand-in. Twin of psychro01\_n2\_water with the REAL carrier -- the lumped pseudo-component air (MW 28.96, ChemSep v8.3), which this case declares CASE-LOCALLY in constant/components/air.dat. That declaration is load-bearing, not a convenience: the catalogue also holds mixtures/air.dat (an expansion table, air $\to$ N2 + O2 + Ar), and the settled precedence -- the case always overrides -- is what makes the token load as the COMPONENT here; the run announces the shadowed expansion. Until 2026-08-31 that tie went to the mixture unconditionally and this exact case refused with "carrier 'air' is not a component".
 
-What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciitilde{}0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 \% MW error the registry note predicted), and Lewis = 0.851, the handbook air/water value the Le\textasciicircum{}(2/3) wet-bulb family exists to teach.
+What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciitilde{}0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 \% MW error the registry note predicted), and the Lewis number of the pair, the quantity the Le\textasciicircum{}(2/3) wet-bulb family exists to teach (README: the golden row `Lewis\_last`).
 
 \end{tutnarrative}
 \tutreadme{The chart of dry air (the case's lumped pseudo-component air) and water at 101.325 kPa: saturation and relative-humidity curves, adiabatic-saturation and wet-bulb lines, and one state point (30 degC, 50 \% RH) with its dew point, wet bulb and enthalpy. Every number is a row of expected.}
