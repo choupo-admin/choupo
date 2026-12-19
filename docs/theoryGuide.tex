@@ -3659,7 +3659,7 @@ and a scan whose last point past the table is refused.  At 25\,$^\circ$C the fit
 1.526, where the viscosity curves most and the two part by 1.6\,\% (the
 fit's window was 10--100\,$^\circ$C; the table's 10\,K step is the
 interpolant's own limit, and a finer table is the remedy).  \file{tutorials/props/heat/table02\_water\_liquid\_cp\_points}:
-liquid water's heat capacity from the record's constant (75.5) and from eleven
+liquid water's heat capacity from the record's polynomial (degree 7, IAPWS-95, 273.16--523.15\,K) and from eleven
 evaluated points (a record table, per mass, \code{monotoneCubic}); the
 liquid enthalpy at 80\,$^\circ$C differs by 7.4\,J/mol, the integral of the
 difference from 298.15\,K; and the same points as the case's own table,
@@ -11650,7 +11650,7 @@ record less them:
 h_\mathrm{ice}(T)=h_\mathrm{liq}(T)-\Delta H_\mathrm{fus}(T),\qquad
 s_\mathrm{ice}(T)=s_\mathrm{liq}(T)-\Delta S_\mathrm{fus}(T).\label{eq:ice-rung}
 \end{equation}
-The liquid leg stays the record's (water: $C_p=75.5$\,J/mol/K, constant), so the
+The liquid leg stays the record's (water: the degree-7 polynomial fitted to IAPWS-95, 273.16--523.15\,K; it was the constant 75.5\,J/mol/K until slice W1b), so the
 ice heat capacity is IMPLIED, $C_{p,\mathrm{ice}}=C_{p,\mathrm{liq}}-\mathrm d\Delta
 H_\mathrm{fus}/\mathrm dT$, with $\mathrm d\Delta H_\mathrm{fus}/\mathrm dT=RT\,(2\,\mathrm d\ln r/\mathrm dT+T\,\mathrm d^2\ln r/\mathrm dT^2)$:
 \begin{center}
@@ -11658,7 +11658,8 @@ H_\mathrm{fus}/\mathrm dT$, with $\mathrm d\Delta H_\mathrm{fus}/\mathrm dT=RT\,
 $T$ / K & 273.15 & 263.15 & 258.15 & 253.15\\\hline
 $\Delta H_\mathrm{fus}$ / J\,mol$^{-1}$ & 6001.9 & 5620.5 & 5424.0 & 5218.8\\
 $\Delta S_\mathrm{fus}$ / J\,mol$^{-1}$K$^{-1}$ & 21.972 & 20.549 & 19.795 & 18.993\\
-implied $C_{p,\mathrm{ice}}$ / J\,mol$^{-1}$K$^{-1}$ & 37.9 & 36.7 & 35.5 & 33.2\\
+implied $C_{p,\mathrm{ice}}$ / J\,mol$^{-1}$K$^{-1}$ (constant 75.5) & 37.9 & 36.7 & 35.5 & 33.2\\
+implied $C_{p,\mathrm{ice}}$ (polynomial, W1b) & 38.4 & 37.9 & 37.2 & 35.5\\
 \end{tabular}
 \end{center}
 Before this rung, the crossing was taken at 298\,K with $C_{p,\mathrm{ice}}\approx
@@ -28608,17 +28609,18 @@ of each: the boiling-point rise (Pitzer $a_w$) agrees with the measured
 partial pressures of Perry's Table~2-19\cite{Perry9} to $0.2$\,K there
 ($3.48/4.00/5.02$ against $3.25/3.79/4.88$\,K).
 
-\paragraph{Water above 373\,K.}
+\paragraph{Water above 523.15\,K.}
 The solvent's liquid enthalpy in an electrolyte package is the formation-datum
-leg with the record's liquid heat capacity (water: a constant
-$75.5$\,J/(mol\,K), declared window 273--373\,K).  Above the top of that
+leg with the record's liquid heat capacity (water: a degree-7 polynomial fitted to
+IAPWS-95, declared window 273.16--523.15\,K; it was a constant
+$75.5$\,J/(mol\,K) over 273--373\,K).  Above the top of that
 window (a 130\,\textdegree C steam chest, a condensate at 401\,K) the engine no
 longer extrapolates the polynomial: the solvent's enthalpy is the polynomial's
 own value at the window top plus $\int_{T_{\max}}^{T} c_{p}^{\mathrm{ref}}\,dT'$,
 where $c_{p}^{\mathrm{ref}}$ is the isobaric heat capacity of the saturated liquid
 from the component's reference equation (IAPWS-95 for water).  The surface stays
-continuous at $T_{\max}$ while $c_p$ steps there (75.5 against the equation's
-value), the run announces it once, and a solvent with no reference equation keeps
+continuous at $T_{\max}$ while $c_p$ steps there (88.76\,J/(mol\,K) of the
+polynomial at 523.15\,K against the equation's saturated-liquid value, about one percent), the run announces it once, and a solvent with no reference equation keeps
 the polynomial.  Only electrolyte packages are affected; molecular water is not.
 
 \paragraph{Past the window.}
@@ -28689,8 +28691,8 @@ above $T_r$ it returns $P_r$ and the base class announces the excursion.  The
 release's Table~1 values are reproduced to $1.5\times10^{-7}$ (relative) at
 273.16\,K, 373.124\,K and 647.096\,K.  The fundamental-equation route
 \texttt{pureFluids \{ water \{ method IF97; \} \}} is not available with a
-dissolved salt.  The water liquid heat capacity (a constant, window
-273--373\,K) and the latent heat of the enthalpy surface ($\approx 2$\,\% above
+dissolved salt.  The water liquid heat capacity (IAPWS-95 polynomial, window
+273.16--523.15\,K, announced outside it) and the latent heat of the enthalpy surface ($\approx 2$\,\% above
 the steam table near 390\,K) stay announced limits.
 
 \begin{intuition}
@@ -28930,9 +28932,11 @@ kJ/kg (20\,wt\,\%, 60$^\circ$C) and 511.7 against 505 (50\,wt\,\%,
 89.5$^\circ$C).  These and the chart are not fully independent of the
 paper: its enthalpy data for $x=0.20$--0.52 are McCabe's laboratory's, the
 lineage of the chart.  Above 100$^\circ$C the package prices water on its
-own liquid heat capacity (75.5~J/mol/K, fitted to 373~K), which sits
-$-34$~kJ/kg below the paper's water at 200$^\circ$C; that, not the
-correlation, is the $-13$ to $-26$~kJ/kg the bench shows there.
+own liquid heat capacity (until slice W1b a constant 75.5~J/mol/K, fitted to
+373~K, which sat $-34$~kJ/kg below the paper's water at 200$^\circ$C and
+was the $-13$ to $-26$~kJ/kg the bench showed there; the record is now the
+IAPWS-95 polynomial and the bench is to be re-read when the goldens are
+re-recorded).
 Single-effect witness: \code{evaporator11\_naoh\_olsson\_50wt} rates
 Geankoplis's Example 32.4-3 (20 $\to$ 50\,wt\,\%).
 
