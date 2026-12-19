@@ -345,7 +345,7 @@ export function ClausGibbsTool(): JSX.Element {
         <Text size="sm" data-example-adiabatic="">
           Enthalpy flow of the feed: {fx(hIn, 3)} kW.  Enthalpy flow of the equilibrium outlet at
           T = {fx(furnace.T, 2)} K: {fx(hOut, 3)} kW.  The difference is {(hOut - hIn).toExponential(1)} kW, the
-          adiabatic condition with Q = 0.
+          adiabatic condition with Q̇ = 0.
         </Text>
       ) : WAIT}
       <OriginMark of="engine" run={liveA} note="nine runs of the case, one per air rate, at the case's boiler temperature" />

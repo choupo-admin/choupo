@@ -157,7 +157,7 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
     formula: String.raw`\sum_{s\in\mathrm{in}} \dot H_s + \dot Q = \sum_{s\in\mathrm{out}} \dot H_s`,
     where: [
       { sym: "\\dot H_s", means: "Enthalpy flow of stream \\(s\\).", unit: "kW" },
-      { sym: "\\dot Q", means: "Heat supplied across the boundary, zero for an adiabatic tank.", unit: "kW" },
+      { sym: "\\dot Q", means: "Heat supplied across the boundary, positive into the system; zero for an adiabatic tank.", unit: "kW" },
     ],
     leadsTo: {
       tool: "thermodynamic-system",

@@ -360,9 +360,9 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "back, and says so in a NOTE line, to minimising the Gibbs energy of two liquids directly, "
       + "per mole of feed and over \\(RT\\), over one phase fraction and the composition of one "
       + "liquid, by the Nelder-Mead simplex method from several starts (at most 400 iterations "
-      + "each, tolerances \\(10^{-5}\\) on the variables and \\(10^{-7}\\) on \\(G/RT\\), every "
+      + "each, tolerances \\(10^{-5}\\) on the variables and \\(10^{-7}\\) on \\(g_\\mathrm{mix}/RT\\), every "
       + "variable held between \\(10^{-4}\\) and \\(1 - 10^{-4}\\)); a simplex method compares "
-      + "values of \\(G\\) and solves no equation, so the trivial pair does not attract it either.  "
+      + "values of \\(g_\\mathrm{mix}\\) and solves no equation, so the trivial pair does not attract it either.  "
       + "The same minimisation is the whole route when the case declares "
       + "model gibbsMinimisation;.  (4) The pair is verified before it is published: the largest difference of "
       + "\\(\\ln a_i\\) between the two liquids is at most \\(10^{-6}\\), and each liquid passes the "
@@ -371,12 +371,12 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "on which the minimiser finds no state below the feed, the engine continues from the trial "
       + "phase of the stability test, and failing that also reports no convergence: an unstable "
       + "feed is never published as one liquid.",
-    formula: String.raw`\frac{G}{RT} = \beta'\,g(x') + \beta''\,g(x'') \qquad z = \beta' x' + \beta'' x''`,
+    formula: String.raw`\frac{g_\mathrm{mix}}{RT} = \beta'\,g(x') + \beta''\,g(x'') \qquad z = \beta' x' + \beta'' x''`,
     where: [
-      { sym: "G", means: "The Gibbs energy of mixing of the two liquids together, per mole of feed; "
-        + "the engine's log prints G/RT for the feed as one liquid and for the pair found.", unit: "J/mol" },
+      { sym: "g_\\mathrm{mix}", means: "The molar Gibbs energy of mixing of the two liquids together, per mole of feed; "
+        + "the engine's log prints G/RT (this over RT) for the feed as one liquid and for the pair found.", unit: "J/mol" },
     ],
-    note: "For the binary of this chapter the minimum of G/RT over the pairs is the value of the "
+    note: "For the binary of this chapter the minimum of g_mix/RT over the pairs is the value of the "
       + "common tangent at the feed, and its difference from g(z) is the fall of the second section.",
   },
 ];

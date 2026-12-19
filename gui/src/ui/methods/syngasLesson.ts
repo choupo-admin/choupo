@@ -109,17 +109,17 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "no reaction list and no rate enter.  This is the model of a reformer whose catalyst brings the gas "
       + "close to equilibrium at the tube exit; the departure of a real outlet from equilibrium is the temperature "
       + "approach of the chapter on the Gibbs reactor, and the minimisation itself is the subject of the "
-      + "chapter on element potentials.  The duty Q the reactor publishes is the enthalpy flow of the outlet "
-      + "minus that of the feed, both on the elements datum, so a positive Q is heat supplied to the gas.  The "
+      + "chapter on element potentials.  The duty \\(\\dot Q\\) the reactor publishes is the enthalpy flow of the outlet "
+      + "minus that of the feed, both on the elements datum, so a positive \\(\\dot Q\\) is heat supplied to the gas.  The "
       + "steam-to-carbon ratio S/C of the feed is the molar flow of steam per mole of methane.",
-    formula: String.raw`Q = H_\mathrm{out}(T) - H_\mathrm{in}(T_\mathrm{feed}), \qquad \mathrm{S/C} = \frac{n_{\ce{H2O}}}{n_{\ce{CH4}}}`,
+    formula: String.raw`\dot Q = \dot H_\mathrm{out}(T) - \dot H_\mathrm{in}(T_\mathrm{feed}), \qquad \mathrm{S/C} = \frac{n_{\ce{H2O}}}{n_{\ce{CH4}}}`,
     where: [
-      { sym: "Q", means: "the reactor duty: positive is heat supplied to the "
+      { sym: "\\dot Q", means: "the reactor duty: positive is heat supplied to the "
         + "gas, negative is heat removed", unit: "kW" },
-      { sym: "H_\\mathrm{out}", means: "the enthalpy flow of the outlet at the "
+      { sym: "\\dot H_\\mathrm{out}", means: "the enthalpy flow of the outlet at the "
         + "reactor temperature, elements datum", unit: "kW" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
-      { sym: "H_\\mathrm{in}", means: "the enthalpy flow of the feed at its own "
+      { sym: "\\dot H_\\mathrm{in}", means: "the enthalpy flow of the feed at its own "
         + "temperature, the same datum", unit: "kW" },
       { sym: "T_\\mathrm{feed}", means: "the feed temperature", unit: "K" },
       { sym: "\\mathrm{S/C}", means: "the steam-to-carbon ratio: moles of steam "
@@ -151,7 +151,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "oxidation two and CO2 reforming one, and the equilibrium gas departs from those values because the "
       + "water-gas shift runs inside the reformer as well, so that the steam reformer at S/C 3 reads 5.74.  "
       + "Example 1 runs the three routes on the same methane.",
-    formula: String.raw`H_\mathrm{out}(T_\mathrm{ad}) = H_\mathrm{in}(T_\mathrm{feed})`,
+    formula: String.raw`\dot H_\mathrm{out}(T_\mathrm{ad}) = \dot H_\mathrm{in}(T_\mathrm{feed})`,
     where: [
       { sym: "T_\\mathrm{ad}", means: "the adiabatic outlet temperature, which "
         + "the engine solves for", unit: "K" },
@@ -184,7 +184,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       { step: "Van 't Hoff: the constant moves with temperature as the "
         + "reaction enthalpy over RT squared.  Reforming absorbs heat, so the "
         + "slope is positive.",
-        eq: String.raw`\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta H^\circ_\mathrm{rxn}}{R\,T^2} > 0` },
+        eq: String.raw`\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_r H^\circ}{R\,T^2} > 0` },
     ],
     where: [
       { sym: "K", means: "the equilibrium constant of the reaction, a function "
@@ -199,7 +199,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       { sym: "y_{\\ce{H2}}", means: "the mole fraction of hydrogen" },
       { sym: "y_{\\ce{CH4}}", means: "the mole fraction of methane" },
       { sym: "y_{\\ce{H2O}}", means: "the mole fraction of steam" },
-      { sym: "\\Delta H^\\circ_\\mathrm{rxn}", means: "the standard enthalpy of "
+      { sym: "\\Delta_r H^\\circ", means: "the standard enthalpy of "
         + "reaction", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
     ],
@@ -517,7 +517,7 @@ export const SYNGAS_LIMITS: readonly LessonLimit[] = [
       + "model.  Carbon is predicted as equilibrium graphite, which states whether the gas favours deposition; "
       + "the filamentary carbon that grows on nickel, and its rate of growth, are not modelled." },
   { id: "tubes", title: "Reformer tubes and furnace",
-    body: "The duty Q is a number at the reactor boundary.  Heat transfer through the tube wall, the tube-wall "
+    body: "The duty \\(\\dot Q\\) is a number at the reactor boundary.  Heat transfer through the tube wall, the tube-wall "
       + "temperature that limits a real reformer, the furnace firing and the pressure drop are not computed." },
   { id: "gasifier", title: "Solid feeds",
     body: "A coal or biomass feed is a solid, and no reactor in Choupo carries a solid feed into its "

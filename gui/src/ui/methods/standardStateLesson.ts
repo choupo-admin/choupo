@@ -289,21 +289,20 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
     formula: String.raw`H = U + P V, \qquad A = U - T S, \qquad G = H - T S`,
     where: [
-      { sym: "U", means: "internal energy", unit: "kJ/mol" },
-      { sym: "H", means: "enthalpy (an amount per mole of the system in the "
-        + "table; the whole system's total is this times its moles)", unit: "kJ/mol" },
-      { sym: "V", means: "volume (per mole in the table)", unit: "m³/mol" },
-      { sym: "A", means: "Helmholtz energy", unit: "kJ/mol" },
-      { sym: "S", means: "entropy", unit: "kJ/(mol·K)" },
-      { sym: "G", means: "Gibbs energy", unit: "kJ/mol" },
+      { sym: "U", means: "internal energy", unit: "J" },
+      { sym: "H", means: "enthalpy of the system", unit: "J" },
+      { sym: "V", means: "volume of the system", unit: "m³" },
+      { sym: "A", means: "Helmholtz energy", unit: "J" },
+      { sym: "S", means: "entropy", unit: "J/K" },
+      { sym: "G", means: "Gibbs energy", unit: "J" },
       { sym: "\\Delta S_{\\mathrm{total}}", means: "(derivation) entropy change of system "
-        + "and surroundings together", unit: "kJ/(mol·K)" },
-      { sym: "\\Delta S", means: "(derivation) entropy change of the system", unit: "kJ/(mol·K)" },
+        + "and surroundings together", unit: "J/K" },
+      { sym: "\\Delta S", means: "(derivation) entropy change of the system", unit: "J/K" },
       { sym: "\\Delta S_{\\mathrm{surr}}", means: "(derivation) entropy change of the "
-        + "surroundings, a reservoir at T", unit: "kJ/(mol·K)" },
+        + "surroundings, a reservoir at T", unit: "J/K" },
       { sym: "\\Delta H", means: "(derivation) enthalpy change of the system, the heat it "
-        + "takes in at constant P with expansion work only", unit: "kJ/mol" },
-      { sym: "\\Delta G", means: "(derivation) Gibbs energy change of the system", unit: "kJ/mol" },
+        + "takes in at constant P with expansion work only", unit: "J" },
+      { sym: "\\Delta G", means: "(derivation) Gibbs energy change of the system", unit: "J" },
     ],
     derivation: [
       { step: "Second law for system plus surroundings:",
@@ -348,7 +347,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         + "written", unit: "kJ/mol" },
       { sym: "K", means: "thermodynamic equilibrium constant, a product of activities "
         + "raised to the stoichiometric coefficients", unit: "—" },
-      { sym: "R", means: "gas constant", unit: "kJ/(mol·K)" },
+      { sym: "R", means: "gas constant; divided by 1000 where the energies of the step are in kJ/mol", unit: "J/(mol·K)" },
       { sym: "\\Delta_r G", means: "(derivation) Gibbs energy of reaction at the "
         + "actual composition", unit: "kJ/mol" },
       { sym: "Q", means: "(derivation) reaction quotient: the activity product at the "

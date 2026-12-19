@@ -191,7 +191,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{\mathrm{d}P^{\mathrm{sat}}}{\mathrm{d}T} = \frac{s_\mathrm{g} - s_\mathrm{f}}{v_\mathrm{g} - v_\mathrm{f}} = \frac{h_\mathrm{fg}}{T\,(v_\mathrm{g} - v_\mathrm{f})}` },
     ],
     where: [
-      { sym: "h_\\mathrm{fg}", means: "Latent heat of vaporisation, the enthalpy of the saturated vapour less that of the saturated liquid.", unit: "J/kg" },
+      { sym: "h_\\mathrm{fg}", means: "Specific latent heat of vaporisation, the enthalpy of the saturated vapour less that of the saturated liquid.", unit: "J/kg" },
       { sym: "h_\\mathrm{g}", means: "Specific enthalpy of the saturated vapour.", unit: "J/kg" },
       { sym: "h_\\mathrm{f}", means: "Specific enthalpy of the saturated liquid.", unit: "J/kg" },
       { sym: "s_\\mathrm{g}", means: "Specific entropy of the saturated vapour.", unit: "J/(kg K)" },
