@@ -113,10 +113,11 @@ struct Formulation
     const char* property;
     double      uncertainty;
     const char* citation;
-    double (*evaluate)(const Database& db, double T);
+    //  `record` is the component whose law is being checked.
+    double (*evaluate)(const Database& db, const std::string& record, double T);
 };
 
-double iapwsConductivity(const Database& db, double T)
+double iapwsConductivity(const Database& db, const std::string&, double T)
 {
     //  The saturated liquid, through the package: water on IF97 with the
     //  IAPWS 2011 conductivity (src/thermo/iapws/IAPWSTransport.cpp), the
@@ -144,11 +145,24 @@ double iapwsConductivity(const Database& db, double T)
 //  is added by the package from there.  Above 298 K that pressure lies below
 //  psat(T), so the liquid is the kernel's metastable root (s_molarLiquid), and
 //  cp = T (ds/dT)_P by a central difference (the kernel has no liquid-branch cp).
-double iapwsHeatCapacity(const Database& db, double T)
+double iapwsHeatCapacity(const Database& db, const std::string& record, double T)
 {
-    static std::unique_ptr<Component> water;
-    if (!water) water = std::make_unique<Component>(db.loadComponent("water"));
-    const double Pref = water->vp().Psat_Pa(298.15);
+    //  The record under check, in a package of its own that declares no
+    //  pure-fluid method: the package then answers with the record's law, and
+    //  the saturation curve keeps its one home (ThermoPackage::Psat).
+    static std::string of;
+    static double Pref = 0.0;
+    if (of != record)
+    {
+        const DictPtr d = Dictionary::fromString(
+            "recordType thermophysicalPropertySystem;\nschemaVersion 1;\n"
+            "components ( " + record + " );\n"
+            "equilibrium { formulation gammaPhi; liquid { activityModel { model ideal; } }"
+            " vapour { fugacityModel idealGas; } }\n",
+            "<record-law check: IAPWS-95 isobar>");
+        Pref = ThermoPackageBuilder::build(d, db).Psat(0, 298.15);
+        of = record;
+    }
     const PureFluidModel& pm = liquidProperty::referenceFluidModel("IAPWS95", 18.015268);
     const double d = 0.01;
     return T * (pm.s_molarLiquid(T + d, Pref) - pm.s_molarLiquid(T - d, Pref)) / (2.0 * d);
@@ -329,7 +343,7 @@ int run(const std::string& outPath)
                         for (int k = 0; k <= 10; ++k)
                         {
                             const double T = L.softLo + (L.softHi - L.softLo) * k / 10.0;
-                            const double v = F->evaluate(db, T);
+                            const double v = F->evaluate(db, rec, T);
                             const double e = evaluate(*c, p, L, T);
                             if (std::abs((e - v) / v) >= std::abs(worst))
                             { worst = (e - v) / v; Tw = T; vw = v; ew = e; }
