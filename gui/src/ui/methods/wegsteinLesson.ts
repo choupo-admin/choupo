@@ -382,7 +382,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       + "Euclidean norm of the change of the packed tear vector falls below recycleTol.  The norm adds "
       + "a flow in kmol/s, mole fractions, a temperature in kelvin and a pressure in bar in quadrature "
       + "with no scaling, so a temperature entry of order 360 outweighs a flow entry of order 1e-4 by "
-      + "six orders of magnitude, and a run can satisfy the test with the temperature converged to six "
+      + "six {@order-of-magnitude|orders of magnitude}, and a run can satisfy the test with the temperature converged to six "
       + "digits and the recycle flow still several percent from its fixed point.  The pressure is "
       + "carried in bar for the same reason: in pascals it would outweigh every other entry.  The "
       + "Newton branch divides each residual by a characteristic scale of its variable.  The "

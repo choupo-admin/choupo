@@ -1,0 +1,8 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    arrhenius              T298_k           0.173931796809     1e-4
+diag    arrhenius              T308_k           0.334690836957     1e-4
+diag    arrhenius              T600_k           4438.11266767      1e-4
+diag    arrhenius              T610_k           5230.65080474      1e-4

@@ -55,7 +55,7 @@ export const ET_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Temperature from an excess enthalpy",
     body: "The activity coefficient of a salt is a Gibbs energy of mixing, so its temperature "
-      + "derivative at fixed molality is an enthalpy: the relative {@partial-molar-property|partial molar enthalpy} of the "
+      + "derivative at fixed {@molality|molality} is an enthalpy: the relative {@partial-molar-property|partial molar enthalpy} of the "
       + "salt, \\(\\bar L_2\\), the heat absorbed on diluting an infinite amount of solution of that "
       + "molality by one mole of solvent per mole of solute. Integrated from 25 °C, the relation "
       + "gives the coefficient at T when the enthalpy is known along the path. A {@pitzer-equations|Pitzer} record "
@@ -67,7 +67,7 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "q(T)), fitted to activity data and not to calorimetry.",
     formula: String.raw`\left(\frac{\partial \ln\gamma_\pm}{\partial T}\right)_{P,m} = -\frac{\bar L_2}{\nu R T^{2}}, \qquad \ln\gamma_\pm(T) = \ln\gamma_\pm(T_0) - \int_{T_0}^{T}\frac{\bar L_2}{\nu R T'^{2}}\,\mathrm{d}T'`,
     where: [
-      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the salt on the molality scale" },
+      { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt on the molality scale" },
       { sym: "\\bar L_2", means: "relative partial molar enthalpy of the dissolved salt (its enthalpy of dilution to infinite dilution)", unit: "J/mol" },
       { sym: "\\nu", means: "number of ions per formula unit of the salt (2 for KCl, 3 for CaCl2)" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },

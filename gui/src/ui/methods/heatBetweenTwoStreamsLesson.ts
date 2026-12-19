@@ -139,7 +139,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "resistances add, and the overall heat-transfer coefficient \\(U\\) is the reciprocal of the sum of the resistances.  It follows that \\(U\\) is lower "
       + "than the lowest film coefficient, and that the largest resistance controls: raising the film "
       + "coefficient of the other side changes \\(U\\) little.  The film coefficients of gases are one to "
-      + "two orders of magnitude below those of liquids in turbulent flow, and those of condensing steam "
+      + "two {@order-of-magnitude|orders of magnitude} below those of liquids in turbulent flow, and those of condensing steam "
       + "and of boiling water are the highest; a gas film therefore controls wherever one is present, and "
       + "extended surface (fins) is placed on that side.  For a tube the heat crosses a surface that "
       + "grows from the inner radius \\(r_i\\) to the outer radius \\(r_o\\); with \\(U\\) referred to "

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "The boiling point, latent heat and vapour pressure of water, ethanol and toluene, every number an engine row: T_bubble of each pure liquid at 101 325 Pa, the molar latent heat at that temperature (Trouton's row: about 86 J/(mol K) for toluene, about 109 for the two hydrogen-bonded liquids), water's enthalpies on the saturation line from IAPWS-95 per kilogram (the kettle: 335 kJ/kg to heat, 2256 to boil), and three vapour-pressure scans each held inside its law's own window.";
+verbosity     2;

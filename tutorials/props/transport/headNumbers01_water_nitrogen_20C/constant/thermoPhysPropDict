@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- water, nitrogen and ethanol, ideal.
+  Nitrogen is the case-local record of transport02 (it carries the Lennard-
+  Jones pair Chapman-Enskog needs; the public catalogue carries none), so the
+  gas viscosity is kinetic theory over Svehla's fit and the gas conductivity
+  is the modified Eucken, the model the engine itself recommends for a
+  polyatomic gas.  Gas diffusivity: Fuller; liquid diffusivity at infinite
+  dilution: Wilke-Chang (the engine's own refusal dictates this form).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water N2 ethanol );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    interface { surfaceTension { } }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    liquid
+    {
+        viscosity           { }
+        thermalConductivity { }
+        diffusivity
+        {
+            returns infiniteDilution;
+            infiniteDilution { default { model WilkeChang; } }
+        }
+    }
+    interface { surfaceTension { } }
+    vapour
+    {
+        viscosity           { model ChapmanEnskog; }
+        thermalConductivity { model modifiedEucken; }
+        diffusivity         { model Fuller; }
+    }
+}

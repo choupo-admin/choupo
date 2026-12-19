@@ -9922,6 +9922,44 @@ The rung gives $1024.41$~kg/m$^3$ at $1.01$~bar for that composition ($S=35.09$~
 minor ions (Sr, F, Br, borate) have no $\bar V^{\circ}$ in the records and are refused by name.
 
 % ---------------------------------------------------------------------
+\subsection{Ionic solutions: the charge balance, the molality, the ionic strength, the mean activity coefficient and the pH}\label{sec:ionic-solutions}
+
+A solution whose species are ions keeps the balance of every master total and adds one: the balance of electric charge.  With $m_j$ the
+molality of species $j$ (moles per kilogram of solvent), $a_{kj}$ the number of units of the master species $k$ that species $j$ holds,
+$M_k$ the total of the analysis and $z_i$ the charge number of species $i$,
+\begin{equation}\label{eq:ion-balances}
+M_k = \sum_j a_{kj}\, m_j \quad (k = 1, \dots, K),
+\end{equation}
+\begin{equation}\label{eq:ion-electroneutrality}
+\sum_i z_i\, m_i = 0 .
+\end{equation}
+Equation~\eqref{eq:ion-electroneutrality} is \emph{electroneutrality}.  When the pH is not given it is the equation that fixes the hydrogen-ion
+molality, so that the unknowns (the molality of every species) meet the $K$ balances, the mass-action law of each equilibrium of the network
+and this one; the engine prints that count in its log (Section~\ref{ch:speciation}).  The composition scale is the \emph{molality}, because
+the mass of the solvent does not change when solute is added and does not depend on the temperature.  The chemical potential and the activity
+of an ion on that scale are
+\begin{equation}\label{eq:ion-activity}
+\mu_i = \mu_i^{\circ} + R\,T\ln a_i, \qquad a_i = \frac{\gamma_i\, m_i}{m^{\circ}}, \qquad m^{\circ} = 1~\mathrm{mol/kg}.
+\end{equation}
+The \emph{ionic strength} measures how strongly the ions act on one another, and the \emph{mean ionic activity coefficient} is the
+measurable combination of the coefficients of the ions of a salt $\nu_+ \mathrm{M} + \nu_- \mathrm{X}$,
+\begin{equation}\label{eq:ion-strength}
+I = \tfrac{1}{2}\sum_i z_i^{2}\, m_i, \qquad \gamma_\pm = \left(\gamma_+^{\,\nu_+}\,\gamma_-^{\,\nu_-}\right)^{1/(\nu_+ + \nu_-)} .
+\end{equation}
+The \emph{pH} is the negative decimal logarithm of an activity, not of a concentration,
+\begin{equation}\label{eq:ion-ph}
+\mathrm{pH} = -\log_{10} a_{\mathrm{H^+}} = -\log_{10}\!\left(\gamma_{\mathrm{H^+}}\, m_{\mathrm{H^+}} / m^{\circ}\right).
+\end{equation}
+For sodium chloride in water with the neutral pair HCl(aq) in the network, the two balances and equation~\eqref{eq:ion-electroneutrality} give
+$m_{\mathrm{OH^-}} - m_{\mathrm{H^+}} = m_{\mathrm{HCl(aq)}}$, so that the solution is a little alkaline of the pH of pure water even though the
+salt supplies neither acid nor base.  Validity: equations~\eqref{eq:ion-balances}, \eqref{eq:ion-electroneutrality} and \eqref{eq:ion-strength} hold for any
+solution; the coefficient $\gamma_i$ is the object of the models of Sections~\ref{ch:electrolytes} and~\ref{ch:enrtl}, and the dilute case of the chapter is inside the range
+the engine states for its default model (Davies, ionic strength about $0.5$~mol/kg).  Source: the ionic strength, the charge balance and the pH as in Stumm and Morgan (1996); the pH scale and the charge-balance residual
+as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measured mean activity coefficients of uni-univalent salts in Hamer and Wu (1972).  Engine:
+\file{src/propertyOps/Speciate.cpp} (the \code{speciate} operation; \code{diagSpecies} publishes the molality and the coefficient of a species).
+Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 \section{Electrolyte-NRTL: the activity coefficient of the
 \emph{ion}}\label{ch:enrtl}
 
@@ -11011,6 +11049,7 @@ package; elsewhere the word is \emph{notChecked} and the run names that debt.
 A triple with a target inside its triangle reaches RED $\approx 0$ on a
 fine grid for many sets, so the blend ranking is a shortlist for the bench,
 not a recommendation; $R_a$ remains an affinity and never a solubility.
+The EduTool \emph{Every solvent in the catalogue} runs the operation in the browser for a solute the reader picks, and draws the ranked list and the best blends.
 
 \subsection{How Choupo evaluates it}
 
@@ -26013,6 +26052,39 @@ they were solved from, not that the equations are the right ones.  The liquid mi
 zero and the outlet temperature is slightly cooler than the real one.  Implementation: the mixer (\file{src/unitOperations/mixer/Mixer.cpp}),
 the balance reports (\file{src/reporting/BalanceMath.H}).  Chapter: \code{tool=process-formulation} of the EduTools Guide.
 
+\subsection{Orders of magnitude: the numbers an engineer carries}\label{sec:orders-of-magnitude}
+
+A number in the head is the engine's value of a named state, rounded, with the reason for its size and the case where the reason stops holding.
+The rounding is one rule for every row: two significant figures.  The chapter reads water from the reference equation of Wagner and Pruss and nitrogen
+from the one of Span and co-workers (\code{referenceEoS}), and the transport rows from the package's blocks, at 293.15\,K and 101325\,Pa.  The ratios
+of water to the gas are quotients of those rows; the kinematic viscosity $\nu=\mu/\rho$ reverses the order of the dynamic viscosities because the gas
+is lighter by more than it is less viscous.  Viscosity, thermal diffusivity $\alpha=k/(\rho c_p)$ and diffusivity $D$ carry the same unit, and the
+quotients of the first two and of the first and third are the Prandtl and Schmidt numbers.  The time to cross a length $L$ by diffusion is written
+\begin{equation}\label{eq:om-diffusion-time}
+t=\frac{L^{2}}{D}
+\end{equation}
+without a numerical factor; it fails once the fluid moves (the P\'eclet number decides).  The pressure under a head of water is the elevation row of the
+engine's pipe over its rise, times the head, at the density of that pipe's water; the kilowatt-hour is $3.6$\,MJ by definition.  The heat to bring a
+kilogram of water from ambient temperature to its boiling point at atmospheric pressure is the difference of two enthalpies of the reference
+equation, and its evaporation is the saturation row $h_\mathrm{LV}$; their ratio is the page's quotient.  The entropy of vaporisation at the boiling point
+is the page's quotient
+\begin{equation}\label{eq:om-trouton}
+\Delta s_\mathrm{vap}=\frac{\Delta h_\mathrm{vap}}{T_b}
+\end{equation}
+of two engine rows (Trouton's rule: nearly one number for liquids without association; the two liquids with hydrogen bonds lie above it); the vapour
+pressures are drawn on a logarithmic axis against $1/T$ and against $T_b/T$, only inside the window of each record's law.  The ratio of the rate
+constants of the case's Arrhenius law at two temperatures ten kelvin apart is a quotient of two engine rows; it falls with temperature at one
+activation energy.  The overall coefficient is the reciprocal of the sum of the three resistances of the exchanger, shown beside the engine's value;
+the film coefficients of a gas and of a liquid are drawn on one logarithmic bar.  The cost rule is drawn as the relative cost against the relative
+size by the function of Section~\ref{sec:plant-cost}, with an exponent the page declares and no price.  Validity: the gas is ideal where the
+pressure is changed on the page; liquid diffusivities are at infinite dilution; the record's viscosity law holds inside its window; the curves of
+the vapour pressure are a recorded run, not golden rows.  Cases:
+\code{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}, \code{headNumbers02\_fluid\_map\_20C},
+\code{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}, \code{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin},
+\code{heatExchanger02\_geometry\_U}, \code{condenser01\_film\_nusselt}, \code{heatExchanger06\_gas\_cooler\_in\_tubes},
+\code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
+Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
+
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
 
 Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly
@@ -27556,6 +27628,36 @@ A single-reaction steady-state CSTR collapses to a one-dimensional
 Newton solve in the reaction extent $\xi$. The simulator does exactly
 that.
 \end{whatyoulllearn}
+
+\subsection{The vapour-compression cycle: the heat pump and the refrigerator}\label{sec:heat-pump-cycle}
+The EduTool \emph{How a heat pump works} (C776) reads one closed cycle of ammonia on its reference equation (Gao et al.\ 2023, valid from
+195.49 to 725~K), the case \code{steady/power/heatPump01\_ammonia\_cycle}: \code{expansionValve} $\to$ \code{evaporator} $\to$
+\code{compressor} $\to$ \code{condenser} $\to$ the tear stream \code{liquidHP}, with the saturation rows of
+\code{props/thermo/refEoS03\_ammonia\_dome}.  The states are numbered 1 (condenser outlet, saturated liquid), 2 (valve outlet, wet vapour),
+3 (evaporator outlet, saturated vapour) and 4 (compressor outlet, hot vapour).  Symbols: $\dot W$ compressor shaft power, $\dot Q_\mathrm{e}$ and
+$\dot Q_\mathrm{c}$ evaporator and condenser duties (kW, positive into the fluid); $h$ specific enthalpy (kJ/kg); $T_\mathrm{e}$, $T_\mathrm{c}$ the
+two saturation temperatures (K).
+\paragraph{Devices as implemented.}  The evaporator and the condenser are \code{phaseChanger} units (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:284--285,
+\code{outletState saturatedVapour} and \code{saturatedLiquid}, or \code{superheat} and \code{subcool}, :437 and :443): the duty is the result and the pressure of the
+inlet is held, so there is no pressure drop.  The compressor takes \code{P\_out} and \code{eta} (\file{src/unitOperations/rotating/Compressor.cpp}:95, :142):
+the isentropic state is found at $(P_\mathrm{out}, s_\mathrm{in})$ and the real one by $h_\mathrm{out} = h_\mathrm{in} + (h_\mathrm{out,s} - h_\mathrm{in})/\eta_\mathrm{s}$.  The
+valve takes \code{P} (\file{src/unitOperations/valve/Valve.cpp}:55, :210--218) and conserves the enthalpy; its outlet is flashed at $(P_\mathrm{out}, h)$ and a
+discharge inside the dome is published two-phase with its vapour fraction.
+\begin{align}
+  h_{1} &= h_{2} \quad\text{(the valve)}, \qquad x = \frac{h_2 - h_\mathrm{L}}{h_\mathrm{V} - h_\mathrm{L}}, \label{eq:hp-valve}\\
+  \dot W + \dot Q_\mathrm{e} + \dot Q_\mathrm{c} &= 0 \quad\text{(the loop)}, \label{eq:hp-loop}\\
+  \mathrm{COP}_\mathrm{c} = \frac{\dot Q_\mathrm{e}}{\dot W}, \quad \mathrm{COP}_\mathrm{h} &= \frac{-\dot Q_\mathrm{c}}{\dot W} = \mathrm{COP}_\mathrm{c} + 1, \label{eq:hp-cop}\\
+  \mathrm{COP}_\mathrm{c,rev} = \frac{T_\mathrm{e}}{T_\mathrm{c} - T_\mathrm{e}}, \quad \mathrm{COP}_\mathrm{h,rev} &= \frac{T_\mathrm{c}}{T_\mathrm{c} - T_\mathrm{e}} . \label{eq:hp-carnot}
+\end{align}
+The page evaluates Eq.~\eqref{eq:hp-valve} on the engine's enthalpy flows (a specific enthalpy is the flow divided by the mass flow) and the saturated enthalpies of
+the properties case, Eq.~\eqref{eq:hp-loop} beside the engine's own plant boundary line (\code{globalEnergyBoundary}, \code{residual\_kW}), and
+Eqs.~\eqref{eq:hp-cop} and~\eqref{eq:hp-carnot} by one function (\file{gui/src/ui/methods/copArithmetic.ts}), the same one the chapter on the butane splitter uses.
+Eq.~\eqref{eq:hp-loop} follows from the first law of the closed loop at steady state; Eq.~\eqref{eq:hp-carnot} is the entropy balance of a reversible machine that takes
+heat at $T_\mathrm{e}$ and gives it at $T_\mathrm{c}$, so no machine between those temperatures exceeds it.  The pressures of the cycle are the saturation pressures of the properties
+case at the two declared temperatures, the same numbers read twice.  Validity: the model has no pressure drop, no exchanger approach, one adiabatic compressor
+with one efficiency and saturated exits unless a knob says otherwise; the reference equation is held to its published check values and no experimental anchor
+is claimed for the cycle.  Source: Gao, Wu, Bell, Harvey and Lemmon, J.\ Phys.\ Chem.\ Ref.\ Data 52, 013102 (2023), for the fluid; the cycle relations are textbook
+(Smith, Van Ness and Abbott, 7th ed.).
 
 \subsection{Material balance with reaction extent}
 
@@ -45635,8 +45737,8 @@ The HETP, the height of an overall transfer unit and the liquid-film share of a 
 \code{HETP}, \code{HOG}, \code{liquidShare} and \code{sweep}$k$ of the operation's worked example in \code{packingAnchor01}; they are read by the
 HETP section of the equilibrium-or-rate-based chapter, not by this one.
 \emph{Source}: Valenz, Rejl, \v{S}\'{\i}ma and Linek, Ind.\ Eng.\ Chem.\ Res.\ 50 (2011) 12134; Wang (dissertation, The University of Texas at Austin, 2015, Appendices C and D) and
-Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660~\cite{RochaBravoFair1996}; Tsai, Seibert, Eldridge and Rochelle,
-AIChE J.\ 57 (2011) 1173; Billet and Schultes, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498~\cite{BilletSchultes1999}.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
+Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair~\cite{RochaBravoFair1996}, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660; Tsai, Seibert, Eldridge and Rochelle,
+AIChE J.\ 57 (2011) 1173; Billet and Schultes~\cite{BilletSchultes1999}, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
 
 \section{Designing a network of columns}\label{ch:column-network}
 

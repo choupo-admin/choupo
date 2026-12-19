@@ -112,10 +112,10 @@ describe("(a) the chapter as data", () => {
     expect(FORMULATION_OPENING).not.toMatch(/Newton|equilibrium curve|\\\(/);
     expect(FORMULATION_OPENING.trim().endsWith("?")).toBe(false);
   });
-  it("is the home of the seven concepts the branch presupposes", () => {
+  it("is the home of the eight concepts the branch presupposes (degrees-of-freedom moved here by C747 M1)", () => {
     const ids = FORMULATION_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
     expect(ids).toEqual(["system-boundary", "stream-specification", "basis-of-calculation", "steady-state",
-      "component-balance", "element-balance", "balance-closure"]);
+      "component-balance", "element-balance", "degrees-of-freedom", "balance-closure"]);
   });
   it("says the liquid is ideal, in the energy step and in a limit", () => {
     expect(FORMULATION_STEPS[3]!.body).toContain("ideal mixture");

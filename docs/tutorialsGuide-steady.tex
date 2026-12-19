@@ -30,20 +30,20 @@ Design question ("how many stages for 90 \%?") is a DesignSpec on `\$stages`, NO
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{cleanGas}{F}{0.0258963114712}
+\goldrow{stream}{cleanGas}{F}{0.0258980030548}
 \goldrow{stream}{gasFeed}{F}{0.0277777777778}
-\goldrow{stream}{richLiquid}{F}{0.0435481329733}
+\goldrow{stream}{richLiquid}{F}{0.0435464413897}
 \goldrow{stream}{solvent}{F}{0.0416666666667}
 \goldrow{kpi}{scrubber}{A\_N2}{1.75689812621e-05}
 \goldrow{kpi}{scrubber}{A\_NH3}{1.53522727273}
-\goldrow{kpi}{scrubber}{F\_cleanGas}{0.0258963114712}
-\goldrow{kpi}{scrubber}{F\_richLiquid}{0.0435481329733}
+\goldrow{kpi}{scrubber}{F\_cleanGas}{0.0258980030548}
+\goldrow{kpi}{scrubber}{F\_richLiquid}{0.0435464413897}
 \goldrow{kpi}{scrubber}{K\_N2}{85377.7448803}
 \goldrow{kpi}{scrubber}{K\_NH3}{0.977054034049}
 \goldrow{kpi}{scrubber}{L\_in}{0.0416666666667}
 \goldrow{kpi}{scrubber}{L\_over\_V}{1.5}
-\goldrow{kpi}{scrubber}{T\_bottom}{315.359818597}
-\goldrow{kpi}{scrubber}{T\_top}{308.795489882}
+\goldrow{kpi}{scrubber}{T\_bottom}{315.379351793}
+\goldrow{kpi}{scrubber}{T\_top}{308.829014257}
 \goldmore{19}
 \end{tutgolden}
 
@@ -123,21 +123,21 @@ The thermodynamics is PREDICTIVE UNIFAC with H2 authorised outside the activity 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.0056474939437}
+\goldrow{stream}{bottoms}{F}{0.00564751381941}
 \goldrow{stream}{gasIn}{F}{0.0110555555556}
-\goldrow{stream}{offgas}{F}{0.0109636171674}
+\goldrow{stream}{offgas}{F}{0.0109635972917}
 \goldrow{stream}{washWater}{F}{0.00555555555556}
 \goldrow{kpi}{absorber}{A\_H2}{9.55089138396e-06}
 \goldrow{kpi}{absorber}{A\_acetone}{0.0857422914441}
 \goldrow{kpi}{absorber}{A\_isopropanol}{4.51803004485}
 \goldrow{kpi}{absorber}{A\_water}{8.021328015}
-\goldrow{kpi}{absorber}{F\_cleanGas}{0.0109636171674}
-\goldrow{kpi}{absorber}{F\_richLiquid}{0.0056474939437}
+\goldrow{kpi}{absorber}{F\_cleanGas}{0.0109635972917}
+\goldrow{kpi}{absorber}{F\_richLiquid}{0.00564751381941}
 \goldrow{kpi}{absorber}{K\_H2}{52614.2055869}
 \goldrow{kpi}{absorber}{K\_acetone}{5.86073166871}
 \goldrow{kpi}{absorber}{K\_isopropanol}{0.11122382052}
 \goldrow{kpi}{absorber}{K\_water}{0.0626470531905}
-\goldmore{23}
+\goldmore{25}
 \end{tutgolden}
 
 \clearpage
@@ -181,7 +181,7 @@ KPIs to watch: recovery\_ethanol (fraction of ethanol leaving in the extract), d
 \goldrow{kpi}{extractor01}{distribution\_benzene}{295.380144934}
 \goldrow{kpi}{extractor01}{distribution\_ethanol}{0.555183850838}
 \goldrow{kpi}{extractor01}{distribution\_water}{0.00705390428172}
-\goldmore{17}
+\goldmore{22}
 \end{tutgolden}
 
 \clearpage
@@ -239,7 +239,7 @@ Record: docs/design/a-state-directory-is-a-restartable-snapshot.md
 \goldrow{kpi}{extractor01}{F\_solvent}{0.0333333333333}
 \goldrow{kpi}{extractor01}{P}{101325}
 \goldrow{kpi}{extractor01}{T}{298.15}
-\goldmore{17}
+\goldmore{22}
 \end{tutgolden}
 
 \clearpage
@@ -279,7 +279,7 @@ WHAT IT IS NOT. Not a validation of the cascade: the case that holds the package
 \goldrow{kpi}{extractor01}{F\_raffinate}{0.000970757892776}
 \goldrow{kpi}{extractor01}{F\_solvent}{0.000555288888889}
 \goldrow{kpi}{extractor01}{Kp\_feedEnd}{6.6711613772}
-\goldmore{22}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -318,8 +318,8 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{stream}{aqueous}{T}{298.15}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{organic}{T}{298.15}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8280.54358316}
-\goldmore{2}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8269.34909657}
+\goldmore{3}
 \end{tutgolden}
 
 \clearpage
@@ -354,7 +354,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{L\_in}{0.6}
 \goldrow{kpi}{scrubber}{L\_over\_V}{60}
 \goldrow{kpi}{scrubber}{N\_OG\_CO2}{8.4845391898}
-\goldmore{36}
+\goldmore{40}
 \end{tutgolden}
 
 \clearpage
@@ -377,19 +377,19 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.0111111111111}
 \goldrow{stream}{gasIn}{T}{298.15}
-\goldrow{stream}{gasOut}{F}{0.010563972108}
-\goldrow{stream}{gasOut}{T}{298.18923065}
+\goldrow{stream}{gasOut}{F}{0.0105639636077}
+\goldrow{stream}{gasOut}{T}{298.188611166}
 \goldrow{stream}{liquidIn}{F}{0.0333333333333}
 \goldrow{stream}{liquidIn}{T}{298.15}
-\goldrow{stream}{liquidOut}{F}{0.0338804723364}
-\goldrow{stream}{liquidOut}{T}{305.381486376}
-\goldrow{kpi}{scrubber}{F\_gasOut}{0.010563972108}
-\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338804723364}
-\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.375967343447}
+\goldrow{stream}{liquidOut}{F}{0.0338804808368}
+\goldrow{stream}{liquidOut}{T}{305.401797517}
+\goldrow{kpi}{scrubber}{F\_gasOut}{0.0105639636077}
+\goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338804808368}
+\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.37595211956}
 \goldrow{kpi}{scrubber}{L\_in}{0.0333333333333}
 \goldrow{kpi}{scrubber}{L\_over\_V}{3}
-\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.6392219157}
-\goldmore{46}
+\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.6396527427}
+\goldmore{50}
 \end{tutgolden}
 
 \clearpage
@@ -424,7 +424,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{L\_in}{0.6}
 \goldrow{kpi}{scrubber}{L\_over\_V}{60}
 \goldrow{kpi}{scrubber}{N\_OG\_CO2}{7.87340308566}
-\goldmore{36}
+\goldmore{40}
 \end{tutgolden}
 
 \clearpage
@@ -529,7 +529,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253995}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007934}
 \goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683282151}
-\goldmore{55}
+\goldmore{56}
 \end{tutgolden}
 
 \clearpage
@@ -916,19 +916,19 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.01125}
 \goldrow{stream}{gasIn}{T}{323.15}
-\goldrow{stream}{gasOut}{F}{0.0113316482054}
-\goldrow{stream}{gasOut}{T}{323.566954334}
+\goldrow{stream}{gasOut}{F}{0.0113323497042}
+\goldrow{stream}{gasOut}{T}{323.57867986}
 \goldrow{stream}{liquidIn}{F}{0.0333333333333}
 \goldrow{stream}{liquidIn}{T}{323.15}
-\goldrow{stream}{liquidOut}{F}{0.0332516851279}
-\goldrow{stream}{liquidOut}{T}{321.71331806}
-\goldrow{kpi}{hydrolyser}{F\_gasOut}{0.0113316482054}
-\goldrow{kpi}{hydrolyser}{F\_liquidOut}{0.0332516851279}
-\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.538850582478}
-\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.441933737607}
-\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.44180048509}
+\goldrow{stream}{liquidOut}{F}{0.0332509836291}
+\goldrow{stream}{liquidOut}{T}{321.726664402}
+\goldrow{kpi}{hydrolyser}{F\_gasOut}{0.0113323497042}
+\goldrow{kpi}{hydrolyser}{F\_liquidOut}{0.0332509836291}
+\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.543029713143}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.441967985513}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.44355708856}
 \goldrow{kpi}{hydrolyser}{L\_in}{0.0333333333333}
-\goldmore{76}
+\goldmore{78}
 \end{tutgolden}
 
 \clearpage
@@ -1111,18 +1111,18 @@ Expected: S\_NH3 > 1 $\to$ most of the NH3 stripped into the gas; stripped liqui
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{liquidFeed}{F}{0.0277777777778}
-\goldrow{stream}{richGas}{F}{0.0291372773251}
-\goldrow{stream}{strippedLiquid}{F}{0.0264182782305}
+\goldrow{stream}{richGas}{F}{0.0291370518758}
+\goldrow{stream}{strippedLiquid}{F}{0.0264185036798}
 \goldrow{stream}{strippingGas}{F}{0.0277777777778}
-\goldrow{kpi}{stripper}{F\_richGas}{0.0291372773251}
-\goldrow{kpi}{stripper}{F\_strippedLiquid}{0.0264182782305}
+\goldrow{kpi}{stripper}{F\_richGas}{0.0291370518758}
+\goldrow{kpi}{stripper}{F\_strippedLiquid}{0.0264185036798}
 \goldrow{kpi}{stripper}{K\_NH3}{3.62862883208}
 \goldrow{kpi}{stripper}{K\_water}{0.169888686608}
 \goldrow{kpi}{stripper}{L\_in}{0.0277777777778}
 \goldrow{kpi}{stripper}{S\_NH3}{3.62862883208}
 \goldrow{kpi}{stripper}{S\_water}{0.169888686608}
-\goldrow{kpi}{stripper}{T\_bottom}{313.230016822}
-\goldrow{kpi}{stripper}{T\_top}{315.593714207}
+\goldrow{kpi}{stripper}{T\_bottom}{313.206607863}
+\goldrow{kpi}{stripper}{T\_top}{315.566528714}
 \goldrow{kpi}{stripper}{V\_in}{0.0277777777778}
 \goldmore{17}
 \end{tutgolden}
@@ -1141,7 +1141,7 @@ A hot sugar solution (z\_sucrose 0.15, \textasciitilde{}3.35 kg/kg water, below 
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{magma}{F}{0.0277777777778}
-\goldrow{kpi}{cryst}{Q\_removed}{271677.114808}
+\goldrow{kpi}{cryst}{Q\_removed}{271435.050535}
 \goldrow{kpi}{cryst}{T\_op}{293.15}
 \goldrow{kpi}{cryst}{c\_sat}{2.026}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.564469958333}
@@ -1152,8 +1152,8 @@ A hot sugar solution (z\_sucrose 0.15, \textasciitilde{}3.35 kg/kg water, below 
 \goldrow{kpi}{cryst}{yield}{0.395775569169}
 \goldrow{stream}{feed}{T}{353.15}
 \goldrow{stream}{magma}{T}{293.15}
-\goldrow{kpi}{cryst}{Q\_kW}{-271.677114808}
-\goldmore{7}
+\goldrow{kpi}{cryst}{Q\_kW}{-271.435050535}
+\goldmore{10}
 \end{tutgolden}
 
 \clearpage
@@ -1172,7 +1172,7 @@ Continuous MSMPR crystalliser. A hot near-saturated sugar solution is fed to a c
 \goldrow{kpi}{cryst}{L\_dominant}{0.000223993715904}
 \goldrow{kpi}{cryst}{L\_meanMass}{0.000298658287872}
 \goldrow{kpi}{cryst}{L\_meanNumber}{7.4664571968e-05}
-\goldrow{kpi}{cryst}{Q\_removed}{269525.543469}
+\goldrow{kpi}{cryst}{Q\_removed}{269283.479195}
 \goldrow{kpi}{cryst}{T\_op}{293.15}
 \goldrow{kpi}{cryst}{c\_sat}{2.026}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.396228630023}
@@ -1180,7 +1180,7 @@ Continuous MSMPR crystalliser. A hot near-saturated sugar solution is fed to a c
 \goldrow{kpi}{cryst}{growthRate}{1.95228202707e-08}
 \goldrow{kpi}{cryst}{liquorFlow}{0.0266202197798}
 \goldrow{kpi}{cryst}{magmaDensity}{303.07343562}
-\goldmore{24}
+\goldmore{25}
 \end{tutgolden}
 
 \clearpage
@@ -1199,7 +1199,7 @@ Same physical setup as crystalliser02\_msmpr (hot sugar syrup, 5 m$^3$ vessel at
 \goldrow{kpi}{cryst}{L\_dominant}{0.000224609375}
 \goldrow{kpi}{cryst}{L\_meanMass}{0.000298686721037}
 \goldrow{kpi}{cryst}{L\_meanNumber}{7.48434203498e-05}
-\goldrow{kpi}{cryst}{Q\_removed}{269576.626643}
+\goldrow{kpi}{cryst}{Q\_removed}{269334.562369}
 \goldrow{kpi}{cryst}{T\_op}{293.15}
 \goldrow{kpi}{cryst}{bins}{256}
 \goldrow{kpi}{cryst}{c\_sat}{2.026}
@@ -1207,7 +1207,7 @@ Same physical setup as crystalliser02\_msmpr (hot sugar syrup, 5 m$^3$ vessel at
 \goldrow{kpi}{cryst}{crystal\_mol}{0.00116922748361}
 \goldrow{kpi}{cryst}{growthRate\_L0}{1.90593043374e-08}
 \goldrow{kpi}{cryst}{liquorFlow}{0.0266085502942}
-\goldmore{25}
+\goldmore{26}
 \end{tutgolden}
 
 \clearpage
@@ -1226,7 +1226,7 @@ Same hot-sugar feed and 5 m$^3$ vessel at 20 $^\circ$C as crystalliser03, only `
 \goldrow{kpi}{cryst}{L\_dominant}{0.000232421875}
 \goldrow{kpi}{cryst}{L\_meanMass}{0.000329435332382}
 \goldrow{kpi}{cryst}{L\_meanNumber}{7.45304748352e-05}
-\goldrow{kpi}{cryst}{Q\_removed}{269660.493707}
+\goldrow{kpi}{cryst}{Q\_removed}{269418.429433}
 \goldrow{kpi}{cryst}{T\_op}{293.15}
 \goldrow{kpi}{cryst}{bins}{256}
 \goldrow{kpi}{cryst}{c\_sat}{2.026}
@@ -1234,7 +1234,7 @@ Same hot-sugar feed and 5 m$^3$ vessel at 20 $^\circ$C as crystalliser03, only `
 \goldrow{kpi}{cryst}{crystal\_mol}{0.00118838615037}
 \goldrow{kpi}{cryst}{growthRate\_L0}{1.8298315566e-08}
 \goldrow{kpi}{cryst}{liquorFlow}{0.0265893916274}
-\goldmore{25}
+\goldmore{26}
 \end{tutgolden}
 
 \clearpage
@@ -1332,7 +1332,7 @@ Components live case-local in constant/components/; the eNRTL ion/tau records re
 \goldrow{stream}{ethanol}{F}{0.0166666666667}
 \goldrow{stream}{motherLiquor}{F}{0.0421344836262}
 \goldrow{kpi}{cryst}{Ksp\_activity}{31.135192385}
-\goldrow{kpi}{cryst}{Q\_removed}{83084.1355473}
+\goldrow{kpi}{cryst}{Q\_removed}{83082.1555445}
 \goldrow{kpi}{cryst}{T\_op}{278.15}
 \goldrow{kpi}{cryst}{antisolvent\_xfrac}{0.399920015997}
 \goldrow{kpi}{cryst}{c\_sat}{0.0402012446425}
@@ -1428,16 +1428,16 @@ Basis (per kg water): 55.5 water, 3.0 KCl (below the 5 C saturation \textasciiti
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{KCl\_cake}{F}{0.00140644250346}
+\goldrow{stream}{KCl\_cake}{F}{0.00140643877812}
 \goldrow{stream}{KHT\_cake}{F}{5.38404641059e-05}
 \goldrow{stream}{feed}{F}{0.0277777777792}
-\goldrow{stream}{finalLiquor}{F}{0.0540952725894}
+\goldrow{stream}{finalLiquor}{F}{0.0540952763122}
 \goldrow{stream}{freshEthanol}{F}{0.00416666666667}
 \goldrow{stream}{liquor1}{F}{0.0277239373151}
 \goldrow{stream}{recoveredEthanol}{F}{0.0236111111111}
-\goldrow{stream}{stillage}{F}{0.0304841614783}
-\goldrow{kpi}{cryst1}{Q\_kW}{-93.1162690166}
-\goldrow{kpi}{cryst1}{Q\_removed}{93116.2690166}
+\goldrow{stream}{stillage}{F}{0.0304841652011}
+\goldrow{kpi}{cryst1}{Q\_kW}{-92.8951570545}
+\goldrow{kpi}{cryst1}{Q\_removed}{92895.1570545}
 \goldrow{kpi}{cryst1}{T\_op}{278.15}
 \goldrow{kpi}{cryst1}{c\_sat}{0.0034013435}
 \goldrow{kpi}{cryst1}{cakeLiquidFlow}{2.54671494088e-05}
@@ -1699,11 +1699,11 @@ IT WAS RUN THE OTHER WAY FIRST, and the run is the reason this paragraph exists 
 \goldrow{stream}{acetoneProduct}{F}{0.00895833333333}
 \goldrow{kpi}{C1}{B}{0.0112717083333}
 \goldrow{kpi}{C1}{D}{0.00895833333333}
-\goldrow{kpi}{C1}{Q\_condenser\_kW}{-1008.10712077}
-\goldrow{kpi}{C1}{Q\_reboiler\_kW}{1041.06402792}
+\goldrow{kpi}{C1}{Q\_condenser\_kW}{-1007.60111197}
+\goldrow{kpi}{C1}{Q\_reboiler\_kW}{1040.54754007}
 \goldrow{kpi}{C1}{R}{2.78}
-\goldrow{kpi}{C1}{T\_bottom}{353.827071159}
-\goldrow{kpi}{C1}{T\_top}{329.378246752}
+\goldrow{kpi}{C1}{T\_bottom}{353.827071274}
+\goldrow{kpi}{C1}{T\_top}{329.378246751}
 \goldrow{kpi}{C1}{feedStage}{54}
 \goldrow{kpi}{C1}{nFeeds}{1}
 \goldrow{kpi}{C1}{nSideDraws}{0}
@@ -1746,11 +1746,11 @@ THE DISTILLATE RATE IS HIS, 5.88 kmol/h, and that matters here in a way it did n
 \goldrow{stream}{waterProduct}{F}{0.00963336111111}
 \goldrow{kpi}{C2}{B}{0.00963336111111}
 \goldrow{kpi}{C2}{D}{0.00163333333333}
-\goldrow{kpi}{C2}{Q\_condenser\_kW}{-120.997692216}
-\goldrow{kpi}{C2}{Q\_reboiler\_kW}{127.716252}
+\goldrow{kpi}{C2}{Q\_condenser\_kW}{-120.291446902}
+\goldrow{kpi}{C2}{Q\_reboiler\_kW}{127.032599825}
 \goldrow{kpi}{C2}{R}{0.849}
-\goldrow{kpi}{C2}{T\_bottom}{366.993811837}
-\goldrow{kpi}{C2}{T\_top}{356.030209984}
+\goldrow{kpi}{C2}{T\_bottom}{366.993812315}
+\goldrow{kpi}{C2}{T\_top}{356.030209975}
 \goldrow{kpi}{C2}{feedStage}{16}
 \goldrow{kpi}{C2}{nFeeds}{1}
 \goldrow{kpi}{C2}{nSideDraws}{0}
@@ -1786,7 +1786,7 @@ separator and dewatering column of the aniline plant (C723 slice A4). See README
 \tutreadme{UNIQUAC, the case's own aniline-water record (fitted by the engine in tutorials/props/compare/aniline01\_water\_lle, fit-consistency only; its heteroazeotrope 372.25 K, y\_aniline 0.042, not yet held against a measurement). Nitrobenzene pairs declared ideal (ppm level). The aniline Antoine line is fitted above 420.7 K; the top stages (377-382 K) read it CONTINUED in ln P vs 1/T, announced in the run: the top of the column rests on an extrapolated vapour pressure. The column's summary line prints the "Distillate" at the top stage's T and vapour composition (379.69 K, x\_aniline 0.0628); the drawn stream is the water layer at 313.15 K (x\_aniline 0.00795), as the stream table and columnAqueous say.}
 \begin{tutgolden}
 \goldrow{stream}{anilineDry}{F}{0.0367765457395}
-\goldrow{stream}{anilineDry}{T}{455.215739595}
+\goldrow{stream}{anilineDry}{T}{455.215739606}
 \goldrow{stream}{columnAqueous}{F}{0.0114361111111}
 \goldrow{stream}{columnAqueous}{T}{313.15}
 \goldrow{stream}{feed}{F}{0.111837055556}
@@ -1797,8 +1797,8 @@ separator and dewatering column of the aniline plant (C723 slice A4). See README
 \goldrow{stream}{organicHot}{T}{379}
 \goldrow{stream}{wasteWater}{F}{0.063624398705}
 \goldrow{stream}{wasteWater}{T}{313.15}
-\goldrow{stream}{boilup}{F}{0.0220089101223}
-\goldrow{stream}{boilup}{T}{455.215739595}
+\goldrow{stream}{boilup}{F}{0.0218920745419}
+\goldrow{stream}{boilup}{T}{455.215739606}
 \goldmore{106}
 \end{tutgolden}
 
@@ -1829,7 +1829,7 @@ anilineDewatering01\_decanter -- separator and dewatering column of the aniline 
 \tutreadme{With 0.05 kmol/h of H2 added to 0/feed the column converges (full MESH, 5 iterations); the hydrogen that reaches the column (0.0412 kmol/h in the organic layer) leaves entirely overhead in the decanter's water draw (x\_H2 1.0e-3), none in the dry aniline. That draw is a liquid at 40 C and 1 atm holding far more hydrogen than its solubility: the decanter has no vent, and the distillate bubble point is reported as not converged. A vent on the decanter is a later slice.}
 \begin{tutgolden}
 \goldrow{stream}{anilineDry}{F}{0.0367765457395}
-\goldrow{stream}{anilineDry}{T}{455.215739595}
+\goldrow{stream}{anilineDry}{T}{455.215739606}
 \goldrow{stream}{columnAqueous}{F}{0.0114361111111}
 \goldrow{stream}{columnAqueous}{T}{313.15}
 \goldrow{stream}{feed}{F}{0.111837055556}
@@ -1840,9 +1840,9 @@ anilineDewatering01\_decanter -- separator and dewatering column of the aniline 
 \goldrow{stream}{organicHot}{T}{379}
 \goldrow{stream}{wasteWater}{F}{0.063624398705}
 \goldrow{stream}{wasteWater}{T}{313.15}
-\goldrow{stream}{boilup}{F}{0.0220089101223}
-\goldrow{stream}{boilup}{T}{455.215739595}
-\goldmore{105}
+\goldrow{stream}{boilup}{F}{0.0218920745419}
+\goldrow{stream}{boilup}{T}{455.215739606}
+\goldmore{112}
 \end{tutgolden}
 
 \clearpage
@@ -2088,14 +2088,14 @@ NOTE: asking for a distillate ABOVE the azeotrope (x\_eth > 0.894) is physically
 \goldrow{kpi}{column}{B}{0.0208333333333}
 \goldrow{kpi}{column}{D}{0.00694444444444}
 \goldrow{kpi}{column}{R}{2.5}
-\goldrow{kpi}{column}{T\_bottom}{358.977677947}
-\goldrow{kpi}{column}{T\_top}{351.422304742}
+\goldrow{kpi}{column}{T\_bottom}{358.977679192}
+\goldrow{kpi}{column}{T\_top}{351.422304423}
 \goldrow{kpi}{column}{feedStage}{8}
 \goldrow{kpi}{column}{nStages}{16}
-\goldrow{kpi}{column}{x\_B\_HK}{0.873711322788}
-\goldrow{kpi}{column}{x\_D\_LK}{0.821133968363}
-\goldrow{utility}{column}{heating.steamLP.duty\_kW}{1001.51079176}
-\goldrow{utility}{column}{heating.steamLP.T}{358.977677947}
+\goldrow{kpi}{column}{x\_B\_HK}{0.873711351228}
+\goldrow{kpi}{column}{x\_D\_LK}{0.821134053683}
+\goldrow{utility}{column}{heating.steamLP.duty\_kW}{989.314720647}
+\goldrow{utility}{column}{heating.steamLP.T}{358.977679192}
 \goldmore{39}
 \end{tutgolden}
 
@@ -2168,16 +2168,16 @@ Both feeds are FLOWSHEET STREAMS (`inputs ( feed acidFeed )`) -- so the plant-bo
 \goldrow{stream}{feed}{F}{8.94444444444e-06}
 \goldrow{kpi}{rdColumn}{B}{9.13888888889e-06}
 \goldrow{kpi}{rdColumn}{D}{8.36111111111e-06}
-\goldrow{kpi}{rdColumn}{Q\_condenser\_kW}{-0.803762145165}
-\goldrow{kpi}{rdColumn}{Q\_reboiler\_kW}{0.860319453811}
+\goldrow{kpi}{rdColumn}{Q\_condenser\_kW}{-0.808676933428}
+\goldrow{kpi}{rdColumn}{Q\_reboiler\_kW}{0.866341963804}
 \goldrow{kpi}{rdColumn}{R}{2.1}
-\goldrow{kpi}{rdColumn}{T\_bottom}{364.067808167}
-\goldrow{kpi}{rdColumn}{T\_top}{330.016635558}
-\goldrow{kpi}{rdColumn}{conversion}{0.955755938216}
+\goldrow{kpi}{rdColumn}{T\_bottom}{364.067807849}
+\goldrow{kpi}{rdColumn}{T\_top}{330.016635499}
+\goldrow{kpi}{rdColumn}{conversion}{0.955755930845}
 \goldrow{kpi}{rdColumn}{feedStage}{20}
 \goldrow{kpi}{rdColumn}{nFeeds}{2}
 \goldrow{kpi}{rdColumn}{nSideDraws}{0}
-\goldmore{40}
+\goldmore{42}
 \end{tutgolden}
 
 \clearpage
@@ -3072,20 +3072,20 @@ THE EQUILIBRIUM CONSTANT is the case's own record, written (constant K\_a(T) fro
 \tutreadme{Gate: bin/curate/check\_reactive\_mesh.py. Design record: docs/design/a-reaction-that-changes-the-number-of-moles.md.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0666666666667}
-\goldrow{stream}{bottoms}{T}{400.673798097}
+\goldrow{stream}{bottoms}{T}{400.672279485}
 \goldrow{stream}{c4Feed}{F}{0.156444444444}
 \goldrow{stream}{c4Feed}{T}{323.15}
-\goldrow{stream}{distillate}{F}{0.090597156056}
-\goldrow{stream}{distillate}{T}{323.924099345}
+\goldrow{stream}{distillate}{F}{0.0905979332458}
+\goldrow{stream}{distillate}{T}{323.924213411}
 \goldrow{stream}{methanolFeed}{F}{0.0666666666667}
 \goldrow{stream}{methanolFeed}{T}{323.15}
 \goldrow{kpi}{mtbeColumn}{B}{0.0666666666667}
-\goldrow{kpi}{mtbeColumn}{D}{0.090597156056}
-\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-7602.10749103}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7762.31708497}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7762.31708497}
-\goldrow{kpi}{mtbeColumn}{R}{4.96355299883}
-\goldmore{33}
+\goldrow{kpi}{mtbeColumn}{D}{0.0905979332458}
+\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-7576.21812421}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7728.26080697}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7728.26080697}
+\goldrow{kpi}{mtbeColumn}{R}{4.94687411985}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -3126,20 +3126,20 @@ Nothing here was read off, or fitted to, any simulator's result.
 \tutreadme{Gate: bin/curate/check\_kinetic\_mesh.py (the proof is a limit: a mass-action twin on column19's own K\_a converges on column19's equilibrium as the mass grows). Design record: docs/design/a-rate-law-in-the-full-mesh.md.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0666666666667}
-\goldrow{stream}{bottoms}{T}{347.149844007}
+\goldrow{stream}{bottoms}{T}{347.14834604}
 \goldrow{stream}{c4Feed}{F}{0.156444444444}
 \goldrow{stream}{c4Feed}{T}{323.15}
-\goldrow{stream}{distillate}{F}{0.151833315355}
-\goldrow{stream}{distillate}{T}{323.423436561}
+\goldrow{stream}{distillate}{F}{0.151833384164}
+\goldrow{stream}{distillate}{T}{323.42353545}
 \goldrow{stream}{methanolFeed}{F}{0.0666666666667}
 \goldrow{stream}{methanolFeed}{T}{323.15}
 \goldrow{kpi}{mtbeColumn}{B}{0.0666666666667}
-\goldrow{kpi}{mtbeColumn}{D}{0.151833315355}
-\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-5100.91818294}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7875.98626178}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7875.98626178}
-\goldrow{kpi}{mtbeColumn}{R}{1.82359142066}
-\goldmore{33}
+\goldrow{kpi}{mtbeColumn}{D}{0.151833384164}
+\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-5087.22228683}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7859.5257136}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7859.5257136}
+\goldrow{kpi}{mtbeColumn}{R}{1.82013027895}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -3172,11 +3172,11 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 \goldrow{stream}{feed}{T}{354.42}
 \goldrow{kpi}{column}{B}{0.0181878306878}
 \goldrow{kpi}{column}{D}{0.00958994708995}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00159878185853}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-1146.4784301}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{1165.6401668}
-\goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1187.8974541}
-\goldrow{kpi}{column}{R}{1.92046650924}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00159878168289}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-1132.47139242}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1151.70782424}
+\goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1172.26998845}
+\goldrow{kpi}{column}{R}{1.92046618841}
 \goldrow{kpi}{column}{T\_bottom}{370.607770697}
 \goldmore{114}
 \end{tutgolden}
@@ -3261,13 +3261,13 @@ WHAT IT DOES NOT CLAIM. The glycol/ethanol and glycol/water pairs are Choupo's a
 \tutreadme{postDict asks for the ethanol / water / glycol triangle with the package the columns priced with (ternary; see its header for what it computes and what it does not): the residue curves (36, all from a node to a node), the singular points, both columns' stage profiles as paths, and each column's lever line. Read from the run (postProcessing/ternary\_ethanolWaterGlycol/):}
 \begin{tutgolden}
 \goldrow{stream}{bottoms1}{F}{0.0377777777778}
-\goldrow{stream}{bottoms1}{T}{434.338767698}
+\goldrow{stream}{bottoms1}{T}{434.338789362}
 \goldrow{stream}{ethanolProduct}{F}{0.0234722222222}
-\goldrow{stream}{ethanolProduct}{T}{351.450372264}
+\goldrow{stream}{ethanolProduct}{T}{351.450372476}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{345}
 \goldrow{stream}{glycolBottoms}{F}{0.0333333333333}
-\goldrow{stream}{glycolBottoms}{T}{470.509168283}
+\goldrow{stream}{glycolBottoms}{T}{470.50916746}
 \goldrow{stream}{makeup}{F}{0.000138888888889}
 \goldrow{stream}{makeup}{T}{298.15}
 \goldrow{stream}{solvent}{F}{0.0334722222222}
@@ -3321,13 +3321,13 @@ WHAT IT DOES NOT CLAIM. The vapour is IDEAL at 10 bar, where the real one is not
 \tutreadme{Both studies are SIMULATIONS (his: a commercial flowsheet simulator, p. 2697); neither number set is a measurement.}
 \begin{tutgolden}
 \goldrow{stream}{acetoneProduct}{F}{0.0139027777778}
-\goldrow{stream}{acetoneProduct}{T}{416.237381886}
+\goldrow{stream}{acetoneProduct}{T}{416.237358956}
 \goldrow{stream}{d1}{F}{0.0235944444444}
-\goldrow{stream}{d1}{T}{328.490716519}
+\goldrow{stream}{d1}{T}{328.490650372}
 \goldrow{stream}{d1HP}{F}{0.0235944444444}
-\goldrow{stream}{d1HP}{T}{329.01124024}
+\goldrow{stream}{d1HP}{T}{329.011181231}
 \goldrow{stream}{d2}{F}{0.00969166666667}
-\goldrow{stream}{d2}{T}{407.195004827}
+\goldrow{stream}{d2}{T}{407.195243865}
 \goldrow{stream}{d2cold}{F}{0.00969166666667}
 \goldrow{stream}{d2cold}{T}{320}
 \goldrow{stream}{f1}{F}{0.0374694444444}
@@ -3731,7 +3731,7 @@ DECLARED CHOICES (the paper does not state them): feed tray the paper's drawing 
 \goldrow{stream}{aqueousReturn}{F}{6.49898845e-06}
 \goldrow{stream}{aqueousReturn}{T}{293.15}
 \goldrow{stream}{bottoms}{F}{7.3298845e-07}
-\goldrow{stream}{bottoms}{T}{351.173976584}
+\goldrow{stream}{bottoms}{T}{351.173977183}
 \goldrow{stream}{condensate}{F}{6.815e-06}
 \goldrow{stream}{condensate}{T}{293.15}
 \goldrow{stream}{distillate}{F}{3.1601155e-07}
@@ -3740,7 +3740,7 @@ DECLARED CHOICES (the paper does not state them): feed tray the paper's drawing 
 \goldrow{stream}{feed}{T}{333.15}
 \goldrow{stream}{organicLayer}{F}{0}
 \goldrow{stream}{organicLayer}{T}{293.15}
-\goldmore{95}
+\goldmore{98}
 \end{tutgolden}
 
 \clearpage
@@ -5413,17 +5413,17 @@ HYPOTHESES (announced on every run): the solid sits at the LOCAL wet bulb in bot
 \goldrow{stream}{airCo}{T}{420}
 \goldrow{stream}{airCounter}{F}{0.111111111115}
 \goldrow{stream}{airCounter}{T}{420}
-\goldrow{stream}{drySolidCo}{F}{0.00201143277735}
-\goldrow{stream}{drySolidCo}{T}{316.106805335}
-\goldrow{stream}{drySolidCounter}{F}{0.0015141010881}
-\goldrow{stream}{drySolidCounter}{T}{315.705897235}
-\goldrow{stream}{exhaustCo}{F}{0.115770899356}
-\goldrow{stream}{exhaustCo}{T}{359.747924592}
-\goldrow{stream}{exhaustCounter}{F}{0.11626542323}
-\goldrow{stream}{exhaustCounter}{T}{353.240422979}
+\goldrow{stream}{drySolidCo}{F}{0.00200069518906}
+\goldrow{stream}{drySolidCo}{T}{316.259701119}
+\goldrow{stream}{drySolidCounter}{F}{0.00151196295078}
+\goldrow{stream}{drySolidCounter}{T}{315.840399121}
+\goldrow{stream}{exhaustCo}{F}{0.115777094764}
+\goldrow{stream}{exhaustCo}{T}{360.352648806}
+\goldrow{stream}{exhaustCounter}{F}{0.116265827003}
+\goldrow{stream}{exhaustCounter}{T}{354.062418984}
 \goldrow{stream}{hotAir}{F}{0.222222222229}
 \goldrow{stream}{hotAir}{T}{420}
-\goldmore{30}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -5454,21 +5454,21 @@ Air and solid enter at opposite ends (Mujumdar 2006 s.3.6.2.2, Eq. 3.12-3.21 wit
 \tutreadme{Overall water balance: S (X\_in - X\_out) = G (Y\_out - Y\_in) with S = 0.4754 kg/s, G = 3.153 kg/s, Y\_in = 0.0127. The driest solid meets the freshest air, so X\_out approaches the equilibrium moisture of the inlet air (0.0012 kg/kg); the book says counter-current "permits a very low final moisture content" (van 't Land p. 42). Band: X\_out between 0.0012 and 0.010; Y\_out = Y\_in + S (0.2 - X\_out)/G, i.e. 0.041-0.043.}
 \tutreadme{X\_out = 0.00466 (equal to convDryer01's counter-current unit on the same data), Y\_out = 0.04215, air out 354.1 K, solid out 315.8 K. Gate check\_dryer\_arrangements re-derives the profile's rate law and water balance outside the unit.}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.00151409969232}
-\goldrow{stream}{drySolid}{T}{315.717727297}
-\goldrow{stream}{exhaust}{F}{0.116263690261}
-\goldrow{stream}{exhaust}{T}{353.263328011}
+\goldrow{stream}{drySolid}{F}{0.00151196295078}
+\goldrow{stream}{drySolid}{T}{315.840399121}
+\goldrow{stream}{exhaust}{F}{0.116265827003}
+\goldrow{stream}{exhaust}{T}{354.062418984}
 \goldrow{stream}{hotAir}{F}{0.111111111115}
 \goldrow{stream}{hotAir}{T}{420}
 \goldrow{stream}{wetSolid}{F}{0.00666667883889}
 \goldrow{stream}{wetSolid}{T}{330}
-\goldrow{kpi}{dryer}{T\_air\_out}{353.263328011}
-\goldrow{kpi}{dryer}{T\_solid\_out}{315.717727297}
+\goldrow{kpi}{dryer}{T\_air\_out}{354.062418984}
+\goldrow{kpi}{dryer}{T\_solid\_out}{315.840399121}
 \goldrow{kpi}{dryer}{X\_critical}{0.12}
 \goldrow{kpi}{dryer}{X\_equilibrium\_inlet\_air}{0.00116558884515}
-\goldrow{kpi}{dryer}{X\_final}{0.00474416128024}
+\goldrow{kpi}{dryer}{X\_final}{0.00466319356992}
 \goldrow{kpi}{dryer}{X\_initial}{0.199991235822}
-\goldmore{9}
+\goldmore{10}
 \end{tutgolden}
 
 \clearpage
@@ -5504,21 +5504,21 @@ Driving force: operation.drivingForce logMean (default, Eq. 3.73: the air plugs 
 \tutreadme{Profiles X(xi), Y(xi), T(xi): in the cross-flow case Y and T are the state of the air LEAVING the element at xi (Mujumdar Fig. 3.9), not one air stream flowing along the length.}
 \tutreadme{Air recirculation; axial dispersion of the solid (Eq. 3.79-3.84); a two-dimensional bed (s.3.6.2.3.2); a non-uniform air distribution; too little air for the drying (an element that cannot supply the heat or would saturate). The solid's falling-rate warm-up is not modelled in any arrangement.}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.00162685592498}
-\goldrow{stream}{drySolid}{T}{315.717727297}
-\goldrow{stream}{exhaust}{F}{0.116150934028}
-\goldrow{stream}{exhaust}{T}{354.745657349}
+\goldrow{stream}{drySolid}{F}{0.00162146531897}
+\goldrow{stream}{drySolid}{T}{315.840399121}
+\goldrow{stream}{exhaust}{F}{0.116156324634}
+\goldrow{stream}{exhaust}{T}{355.484237303}
 \goldrow{stream}{hotAir}{F}{0.111111111115}
 \goldrow{stream}{hotAir}{T}{420}
 \goldrow{stream}{wetSolid}{F}{0.00666667883889}
 \goldrow{stream}{wetSolid}{T}{330}
-\goldrow{kpi}{dryer}{T\_air\_element\_first}{319.70729125}
-\goldrow{kpi}{dryer}{T\_air\_out}{354.745657349}
-\goldrow{kpi}{dryer}{T\_solid\_out}{315.717727297}
+\goldrow{kpi}{dryer}{T\_air\_element\_first}{320.078581947}
+\goldrow{kpi}{dryer}{T\_air\_out}{355.484237303}
+\goldrow{kpi}{dryer}{T\_solid\_out}{315.840399121}
 \goldrow{kpi}{dryer}{X\_critical}{0.12}
 \goldrow{kpi}{dryer}{X\_equilibrium\_inlet\_air}{0.00116558884515}
-\goldrow{kpi}{dryer}{X\_final}{0.00901684180308}
-\goldmore{9}
+\goldrow{kpi}{dryer}{X\_final}{0.00881257515872}
+\goldmore{10}
 \end{tutgolden}
 
 \clearpage
@@ -5550,15 +5550,15 @@ Wet salt: 20 kmol/h NaCl crystals (1169 kg/h) carrying 15 kmol/h of free water. 
 \goldrow{stream}{hotGas}{F}{0.166805555556}
 \goldrow{stream}{humidExhaust}{F}{0.170972222222}
 \goldrow{stream}{wetSolid}{F}{0.00972222222222}
-\goldrow{kpi}{dryer}{T\_out}{357.276007723}
+\goldrow{kpi}{dryer}{T\_out}{357.266737606}
 \goldrow{kpi}{dryer}{X\_final}{0}
 \goldrow{kpi}{dryer}{X\_initial}{0.231198665298}
 \goldrow{kpi}{dryer}{air\_in\_kmol\_h}{600.5}
 \goldrow{kpi}{dryer}{drySolid\_flow}{0.324666666667}
-\goldrow{kpi}{dryer}{exhaust\_humidity}{0.045635569705}
+\goldrow{kpi}{dryer}{exhaust\_humidity}{0.0456522519946}
 \goldrow{kpi}{dryer}{moisture\_pct\_wb}{0}
 \goldrow{kpi}{dryer}{water\_removed}{0.0750625}
-\goldrow{stream}{drySolid}{T}{357.276007723}
+\goldrow{stream}{drySolid}{T}{357.266737606}
 \goldrow{stream}{hotGas}{T}{400}
 \goldmore{3}
 \end{tutgolden}
@@ -5590,19 +5590,19 @@ THE WALL THIS GAS MEETS IS HEAT, AT THE WET BULB -- AND THE CASE'S NAME PREDATES
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.00924356304131}
+\goldrow{stream}{drySolid}{F}{0.00924127195169}
 \goldrow{stream}{hotGas}{F}{0.01125}
-\goldrow{stream}{humidExhaust}{F}{0.0117286591809}
+\goldrow{stream}{humidExhaust}{F}{0.0117309502705}
 \goldrow{stream}{wetSolid}{F}{0.00972222222222}
-\goldrow{kpi}{dryer}{T\_out}{311.679087324}
-\goldrow{kpi}{dryer}{X\_final}{0.204638977995}
+\goldrow{kpi}{dryer}{T\_out}{311.81362319}
+\goldrow{kpi}{dryer}{X\_final}{0.204511850748}
 \goldrow{kpi}{dryer}{X\_initial}{0.231198665298}
 \goldrow{kpi}{dryer}{air\_in\_kmol\_h}{40.5}
-\goldrow{kpi}{dryer}{drySolid\_flow}{0.391106121523}
-\goldrow{kpi}{dryer}{exhaust\_humidity}{0.781672459763}
-\goldrow{kpi}{dryer}{moisture\_pct\_wb}{16.9875773351}
-\goldrow{kpi}{dryer}{water\_removed}{0.00862304514414}
-\goldrow{stream}{drySolid}{T}{311.679087324}
+\goldrow{kpi}{dryer}{drySolid\_flow}{0.391064847543}
+\goldrow{kpi}{dryer}{exhaust\_humidity}{0.778755140022}
+\goldrow{kpi}{dryer}{moisture\_pct\_wb}{16.9788159927}
+\goldrow{kpi}{dryer}{water\_removed}{0.0086643191237}
+\goldrow{stream}{drySolid}{T}{311.81362319}
 \goldrow{stream}{hotGas}{T}{400}
 \goldmore{3}
 \end{tutgolden}
@@ -5621,19 +5621,19 @@ Wet solid: 10 kmol/h sucrose (3423 kg/h) + 38 kmol/h bound water (X\_in=0.20). H
 \begin{tutgolden}
 \goldrow{stream}{drySolid}{F}{0.00283932200713}
 \goldrow{stream}{hotAir}{F}{0.222222222229}
-\goldrow{stream}{humidExhaust}{F}{0.23271974852}
+\goldrow{stream}{humidExhaust}{F}{0.2327162579}
 \goldrow{stream}{wetSolid}{F}{0.0133333576778}
-\goldrow{kpi}{solidDryer}{T\_out}{346.659472289}
+\goldrow{kpi}{solidDryer}{T\_out}{347.41630314}
 \goldrow{kpi}{solidDryer}{X\_equilibrium}{0.00116558884515}
 \goldrow{kpi}{solidDryer}{X\_final}{0.00116558884515}
 \goldrow{kpi}{solidDryer}{X\_initial}{0.199991235822}
 \goldrow{kpi}{solidDryer}{air\_in\_kmol\_h}{800.000000025}
-\goldrow{kpi}{solidDryer}{drySolid\_flow}{0.951878730237}
+\goldrow{kpi}{solidDryer}{drySolid\_flow}{0.951941613757}
 \goldrow{kpi}{solidDryer}{moisture\_pct\_wb}{0.116423182952}
 \goldrow{kpi}{solidDryer}{water\_activity}{0.00457544545839}
 \goldrow{kpi}{solidDryer}{water\_removed}{0.189050052607}
-\goldrow{stream}{drySolid}{T}{346.659472289}
-\goldmore{9}
+\goldrow{stream}{drySolid}{T}{347.41630314}
+\goldmore{10}
 \end{tutgolden}
 
 \clearpage
@@ -5650,21 +5650,21 @@ The outlet temperature barely moves between the two answers: a fog and a saturat
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.0109209985142}
-\goldrow{stream}{drySolid}{T}{318.606571264}
+\goldrow{stream}{drySolid}{F}{0.01089810477}
+\goldrow{stream}{drySolid}{T}{318.75733285}
 \goldrow{stream}{hotAir}{F}{0.0277777777778}
 \goldrow{stream}{hotAir}{T}{420}
-\goldrow{stream}{humidExhaust}{F}{0.030191484481}
-\goldrow{stream}{humidExhaust}{T}{318.606571264}
+\goldrow{stream}{humidExhaust}{F}{0.0302130306856}
+\goldrow{stream}{humidExhaust}{T}{318.75733285}
 \goldrow{stream}{wetSolid}{F}{0.0133333576778}
 \goldrow{stream}{wetSolid}{T}{330}
-\goldrow{kpi}{solidDryer}{T\_out}{318.606571264}
-\goldrow{kpi}{solidDryer}{T\_wetbulb}{315.70439014}
+\goldrow{kpi}{solidDryer}{T\_out}{318.75733285}
+\goldrow{kpi}{solidDryer}{T\_wetbulb}{315.838900753}
 \goldrow{kpi}{solidDryer}{X\_equilibrium}{0.00116513056915}
-\goldrow{kpi}{solidDryer}{X\_final}{0.154285380944}
+\goldrow{kpi}{solidDryer}{X\_final}{0.153851623746}
 \goldrow{kpi}{solidDryer}{X\_initial}{0.199991235822}
 \goldrow{kpi}{solidDryer}{air\_in\_kmol\_h}{100}
-\goldmore{8}
+\goldmore{9}
 \end{tutgolden}
 
 \clearpage
@@ -5691,16 +5691,16 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.36348397669}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.445789565024}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.33837595778}
-\goldrow{kpi}{dryer}{T\_out}{366.305438879}
-\goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36339612656}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.44557612012}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.33829452699}
+\goldrow{kpi}{dryer}{T\_out}{367.432248267}
+\goldrow{kpi}{dryer}{T\_wetbulb}{318.226773108}
 \goldrow{kpi}{dryer}{d\_droplet}{7.41510133624e-05}
 \goldrow{kpi}{dryer}{d\_droplet\_micron}{74.1510133624}
 \goldrow{kpi}{dryer}{d\_particle}{4.94374645112e-05}
@@ -5733,19 +5733,19 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148039910105}
+\goldrow{stream}{exhaustAir}{F}{0.0148043357074}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.2508989494e-05}
-\goldrow{kpi}{dryer}{Nu}{2.36348397669}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.445789565024}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.33837595778}
-\goldrow{kpi}{dryer}{T\_out}{366.325159028}
-\goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
+\goldrow{stream}{powder}{F}{4.21642925746e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36339612656}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.44557612012}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.33829452699}
+\goldrow{kpi}{dryer}{T\_out}{367.449886353}
+\goldrow{kpi}{dryer}{T\_wetbulb}{318.226773108}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0159279101231}
-\goldrow{kpi}{dryer}{X\_final}{0.0162867450481}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0154026258714}
+\goldrow{kpi}{dryer}{X\_final}{0.015727915063}
 \goldmore{39}
 \end{tutgolden}
 
@@ -5773,19 +5773,19 @@ The dryer atomises the feed with a PRESSURE-SWIRL nozzle at 40 bar (d32 = 9575$\
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148042436203}
+\goldrow{stream}{exhaustAir}{F}{0.0148045673423}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.22563796544e-05}
-\goldrow{kpi}{dryer}{Nu}{2.26684870763}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.240264476504}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.24841586649}
-\goldrow{kpi}{dryer}{T\_out}{366.438079499}
-\goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
+\goldrow{stream}{powder}{F}{4.19326577131e-05}
+\goldrow{kpi}{dryer}{Nu}{2.26678421317}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.240149437364}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.24835608474}
+\goldrow{kpi}{dryer}{T\_out}{367.56504553}
+\goldrow{kpi}{dryer}{T\_wetbulb}{318.226773108}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0158772085976}
-\goldrow{kpi}{dryer}{X\_final}{0.0158772085976}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0153523836936}
+\goldrow{kpi}{dryer}{X\_final}{0.0153523836936}
 \goldmore{44}
 \end{tutgolden}
 
@@ -5813,19 +5813,19 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.36348397669}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.445789565024}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.33837595778}
-\goldrow{kpi}{dryer}{T\_out}{366.305438879}
-\goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36339612656}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.44557612012}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.33829452699}
+\goldrow{kpi}{dryer}{T\_out}{367.432248267}
+\goldrow{kpi}{dryer}{T\_wetbulb}{318.226773108}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0159401874552}
-\goldrow{kpi}{dryer}{X\_final}{0.0159401874552}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0154132830647}
+\goldrow{kpi}{dryer}{X\_final}{0.0154132830647}
 \goldmore{44}
 \end{tutgolden}
 
@@ -5853,19 +5853,19 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.145293932367}
+\goldrow{stream}{exhaustAir}{F}{0.145294395031}
 \goldrow{stream}{feed}{F}{0.00649261111111}
-\goldrow{stream}{powder}{F}{8.75676329776e-05}
-\goldrow{kpi}{dryer}{Nu}{2.36611413725}
-\goldrow{kpi}{dryer}{Pr}{0.74523018762}
-\goldrow{kpi}{dryer}{Re}{0.452970798088}
-\goldrow{kpi}{dryer}{Sc}{0.602916320626}
-\goldrow{kpi}{dryer}{Sh}{2.34114475586}
-\goldrow{kpi}{dryer}{T\_out}{378.566140653}
-\goldrow{kpi}{dryer}{T\_wetbulb}{315.836268744}
+\goldrow{stream}{powder}{F}{8.7104968745e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36602046427}
+\goldrow{kpi}{dryer}{Pr}{0.745225372499}
+\goldrow{kpi}{dryer}{Re}{0.45274098616}
+\goldrow{kpi}{dryer}{Sc}{0.602914508001}
+\goldrow{kpi}{dryer}{Sh}{2.34105786425}
+\goldrow{kpi}{dryer}{T\_out}{379.409013685}
+\goldrow{kpi}{dryer}{T\_wetbulb}{315.994284056}
 \goldrow{kpi}{dryer}{X\_critical}{0.5}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0155345240848}
-\goldrow{kpi}{dryer}{X\_final}{0.0155345240848}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0151743777271}
+\goldrow{kpi}{dryer}{X\_final}{0.0151743777271}
 \goldmore{44}
 \end{tutgolden}
 
@@ -5901,19 +5901,19 @@ WHY THIS HARDWARE, AND NOT sprayDryer01's (DEV.md 4c C269 decision (3)). Until 2
 \tutreadme{The REA leaves the powder wetter: its rate falls smoothly from the first second of drying, while the drying curve keeps the full rate down to the critical moisture and then falls steeply. Which one is right for sucrose is not a question this case can answer: the critical moisture and the REA's activationDecay in constant/dryingKinetics are author-set, not fitted to a measured drying curve. Fit both to a measured single-droplet curve before trusting either.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148028343107}
+\goldrow{stream}{exhaustAir}{F}{0.0148031420956}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.36656892625e-05}
-\goldrow{kpi}{dryer}{Nu}{3.26572472264}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{5.40552503107}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{3.1782935226}
-\goldrow{kpi}{dryer}{T\_out}{366.43185316}
-\goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
+\goldrow{stream}{powder}{F}{4.33579044428e-05}
+\goldrow{kpi}{dryer}{Nu}{3.2654188107}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{5.40293685526}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{3.17800996411}
+\goldrow{kpi}{dryer}{T\_out}{367.558352858}
+\goldrow{kpi}{dryer}{T\_wetbulb}{318.226773108}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0158616268634}
-\goldrow{kpi}{dryer}{X\_final}{0.0181620113414}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0153372288133}
+\goldrow{kpi}{dryer}{X\_final}{0.0176630240383}
 \goldmore{44}
 \end{tutgolden}
 
@@ -5941,19 +5941,19 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
 \goldrow{stream}{feed}{F}{0.000957611111111}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{kpi}{dryer}{Nu}{2.36348397669}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.445789565024}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.33837595778}
-\goldrow{kpi}{dryer}{T\_out}{366.305438879}
-\goldrow{kpi}{dryer}{T\_wetbulb}{318.072818751}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{kpi}{dryer}{Nu}{2.36339612656}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.44557612012}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.33829452699}
+\goldrow{kpi}{dryer}{T\_out}{367.432248267}
+\goldrow{kpi}{dryer}{T\_wetbulb}{318.226773108}
 \goldrow{kpi}{dryer}{X\_critical}{0.15}
-\goldrow{kpi}{dryer}{X\_equilibrium}{0.0159401874552}
-\goldrow{kpi}{dryer}{X\_final}{0.0159401874552}
+\goldrow{kpi}{dryer}{X\_equilibrium}{0.0154132830647}
+\goldrow{kpi}{dryer}{X\_final}{0.0154132830647}
 \goldmore{56}
 \end{tutgolden}
 
@@ -5984,18 +5984,18 @@ THIS CASE (C512): sprayDryer01 with `carryOver \{ cutDiameter 20e-6 m; \}`. The 
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{dryingAir}{T}{473.15}
-\goldrow{stream}{exhaustAir}{F}{0.0148078316531}
-\goldrow{stream}{exhaustAir}{T}{366.305438879}
+\goldrow{stream}{exhaustAir}{F}{0.0148081566577}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{powder}{F}{3.86683468687e-05}
-\goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{dryer}{Nu}{2.36348397669}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.445789565024}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.33837595778}
-\goldrow{kpi}{dryer}{T\_out}{366.305438879}
+\goldrow{stream}{powder}{F}{3.83433422607e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{dryer}{Nu}{2.36339612656}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.44557612012}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.33829452699}
+\goldrow{kpi}{dryer}{T\_out}{367.432248267}
 \goldmore{45}
 \end{tutgolden}
 
@@ -6035,19 +6035,19 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.138888888889}
 \goldrow{stream}{hotStream}{F}{0.138888888889}
-\goldrow{stream}{liqProd}{F}{0.129544408779}
+\goldrow{stream}{liqProd}{F}{0.129543212424}
 \goldrow{stream}{reactorOut}{F}{0.138888888889}
-\goldrow{stream}{vapProd}{F}{0.00934448011038}
-\goldrow{kpi}{economics}{COM\_d}{221212268.872}
+\goldrow{stream}{vapProd}{F}{0.00934567646502}
+\goldrow{kpi}{economics}{COM\_d}{221212290.267}
 \goldrow{kpi}{economics}{FCI}{395275.413492}
-\goldrow{kpi}{economics}{NPV}{-988682858.058}
+\goldrow{kpi}{economics}{NPV}{-988672118.853}
 \goldrow{kpi}{economics}{TCI}{454566.725516}
 \goldrow{kpi}{economics}{WC}{59291.3120238}
-\goldrow{kpi}{economics}{revenue}{17614840.8338}
+\goldrow{kpi}{economics}{revenue}{17617074.5787}
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{87}
+\goldmore{126}
 \end{tutgolden}
 
 \clearpage
@@ -6082,15 +6082,15 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.138888888889}
 \goldrow{stream}{hotStream}{F}{0.138888888889}
-\goldrow{stream}{liqProd}{F}{0.128397972787}
+\goldrow{stream}{liqProd}{F}{0.128399631629}
 \goldrow{stream}{reactorOut}{F}{0.138888888889}
-\goldrow{stream}{vapProd}{F}{0.0104909161016}
-\goldrow{kpi}{economics}{COM\_d}{221234476.095}
+\goldrow{stream}{vapProd}{F}{0.0104892572602}
+\goldrow{kpi}{economics}{COM\_d}{221234641.371}
 \goldrow{kpi}{economics}{FCI}{448083.733462}
-\goldrow{kpi}{economics}{NPV}{-976028661.736}
+\goldrow{kpi}{economics}{NPV}{-976044822.27}
 \goldrow{kpi}{economics}{TCI}{515296.293481}
 \goldrow{kpi}{economics}{WC}{67212.5600193}
-\goldrow{kpi}{economics}{revenue}{20254318.6051}
+\goldrow{kpi}{economics}{revenue}{20251154.7013}
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
@@ -6153,7 +6153,7 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{chilledEffluent}{F}{10.5340814593}
-\goldrow{stream}{chilledEffluent}{T}{312.680720784}
+\goldrow{stream}{chilledEffluent}{T}{312.680736101}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
 \goldrow{stream}{compMakeup}{T}{656.394258382}
 \goldrow{stream}{compRecycle}{F}{9.27948037409}
@@ -6163,7 +6163,7 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 \goldrow{stream}{cw}{F}{138.888888889}
 \goldrow{stream}{cw}{T}{298.15}
 \goldrow{stream}{cwOut}{F}{138.888888889}
-\goldrow{stream}{cwOut}{T}{303.625064725}
+\goldrow{stream}{cwOut}{T}{303.638669756}
 \goldrow{stream}{hotEffluent}{F}{10.5340814673}
 \goldrow{stream}{hotEffluent}{T}{824.89578666}
 \goldmore{379}
@@ -6198,18 +6198,18 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{dryingAir}{T}{473.15}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
-\goldrow{stream}{exhaustAir}{T}{366.305438879}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{dryer}{Nu}{2.36348397669}
-\goldrow{kpi}{dryer}{Pr}{0.746976972395}
-\goldrow{kpi}{dryer}{Re}{0.445789565024}
-\goldrow{kpi}{dryer}{Sc}{0.602628817273}
-\goldrow{kpi}{dryer}{Sh}{2.33837595778}
-\goldrow{kpi}{dryer}{T\_out}{366.305438879}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{dryer}{Nu}{2.36339612656}
+\goldrow{kpi}{dryer}{Pr}{0.746971907757}
+\goldrow{kpi}{dryer}{Re}{0.44557612012}
+\goldrow{kpi}{dryer}{Sc}{0.602626607148}
+\goldrow{kpi}{dryer}{Sh}{2.33829452699}
+\goldrow{kpi}{dryer}{T\_out}{367.432248267}
 \goldmore{342}
 \end{tutgolden}
 
@@ -6846,17 +6846,17 @@ Industrial relevance: this is the building block of multi-effect evaporators in 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.00508054604215}
+\goldrow{stream}{concentrated}{F}{0.0047280976786}
 \goldrow{stream}{condensate}{F}{0.0277777777778}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0277777777778}
-\goldrow{stream}{vapour}{F}{0.0226972317356}
+\goldrow{stream}{vapour}{F}{0.0230496800992}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{1.76396589499}
-\goldrow{kpi}{evap}{F\_conc}{0.00508054604215}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{18.2899657517}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.103507557783}
+\goldrow{kpi}{evap}{BPE}{1.90425193872}
+\goldrow{kpi}{evap}{F\_conc}{0.0047280976786}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{17.021151643}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.0971582005134}
 \goldrow{kpi}{evap}{F\_cond}{0.500416666667}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{1801.5}
 \goldrow{kpi}{evap}{F\_in}{0.0277777777778}
@@ -6913,20 +6913,20 @@ Closing the inter-effect mass balance turns the cascade into a coupled system (o
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{L1}{F}{0.241700086794}
-\goldrow{stream}{L2}{F}{0.146895087655}
-\goldrow{stream}{L3}{F}{0.0466528940123}
-\goldrow{stream}{V1}{F}{0.0887993189051}
-\goldrow{stream}{V2}{F}{0.0948049991381}
-\goldrow{stream}{V3}{F}{0.100242193643}
+\goldrow{stream}{L1}{F}{0.242587884568}
+\goldrow{stream}{L2}{F}{0.148674668767}
+\goldrow{stream}{L3}{F}{0.0492543114312}
+\goldrow{stream}{V1}{F}{0.0879115211306}
+\goldrow{stream}{V2}{F}{0.0939132158006}
+\goldrow{stream}{V3}{F}{0.0994203573362}
 \goldrow{stream}{cond1}{F}{0.1375}
-\goldrow{stream}{cond2}{F}{0.0887993189051}
-\goldrow{stream}{cond3}{F}{0.0948049991381}
+\goldrow{stream}{cond2}{F}{0.0879115211306}
+\goldrow{stream}{cond3}{F}{0.0939132158006}
 \goldrow{stream}{feed}{F}{0.330499405699}
 \goldrow{stream}{utilitySteam\_200kPa}{F}{0.1375}
 \goldrow{kpi}{effect1}{A}{100}
 \goldrow{kpi}{effect1}{A\_m2}{100}
-\goldrow{kpi}{effect1}{BPE}{0.107956140222}
+\goldrow{kpi}{effect1}{BPE}{0.107559561151}
 \goldmore{96}
 \end{tutgolden}
 
@@ -7101,17 +7101,17 @@ Constraints: productConc.F\_mass = 0.3125 kg/s (40 wt\%) effect3.P = 13.5 kPa (t
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.019900269467}
+\goldrow{stream}{concentrated}{F}{0.0199722632569}
 \goldrow{stream}{condensate}{F}{0.0125}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0125}
-\goldrow{stream}{vapour}{F}{0.00787750831081}
+\goldrow{stream}{vapour}{F}{0.00780551452084}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{4.98457806736}
-\goldrow{kpi}{evap}{F\_conc}{0.019900269467}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{71.6409700811}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.414649187781}
+\goldrow{kpi}{evap}{BPE}{4.965988705}
+\goldrow{kpi}{evap}{F\_conc}{0.0199722632569}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{71.900147725}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.415946155907}
 \goldrow{kpi}{evap}{F\_cond}{0.2251875}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{810.675}
 \goldrow{kpi}{evap}{F\_in}{0.0277777777778}
@@ -7136,17 +7136,17 @@ Constraints: productConc.F\_mass = 0.3125 kg/s (40 wt\%) effect3.P = 13.5 kPa (t
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.0196502405416}
+\goldrow{stream}{concentrated}{F}{0.0197184363606}
 \goldrow{stream}{condensate}{F}{0.0125}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0125}
-\goldrow{stream}{vapour}{F}{0.00812753723623}
+\goldrow{stream}{vapour}{F}{0.00805934141722}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{3.79591048419}
-\goldrow{kpi}{evap}{F\_conc}{0.0196502405416}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{70.7408659496}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.410144916689}
+\goldrow{kpi}{evap}{BPE}{3.78513452787}
+\goldrow{kpi}{evap}{F\_conc}{0.0197184363606}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{70.986370898}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.411373464369}
 \goldrow{kpi}{evap}{F\_cond}{0.2251875}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{810.675}
 \goldrow{kpi}{evap}{F\_in}{0.0277777777778}
@@ -7177,17 +7177,17 @@ Contrast evaporator06 (whose CASE-LOCAL pair overlay omits the T-slots, so ITS N
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.0113959984165}
+\goldrow{stream}{concentrated}{F}{0.0114671074278}
 \goldrow{stream}{condensate}{F}{0.0208333333333}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0208333333333}
-\goldrow{stream}{vapour}{F}{0.0163817793613}
+\goldrow{stream}{vapour}{F}{0.01631067035}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{6.47719879518}
-\goldrow{kpi}{evap}{F\_conc}{0.0113959984165}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{41.0255942993}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.226670300362}
+\goldrow{kpi}{evap}{BPE}{6.43608358628}
+\goldrow{kpi}{evap}{F\_conc}{0.0114671074278}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{41.2815867401}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.227951329201}
 \goldrow{kpi}{evap}{F\_cond}{0.3753125}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{1351.125}
 \goldrow{kpi}{evap}{F\_in}{0.0277777777778}
@@ -7212,17 +7212,17 @@ Contrast evaporator06 (whose CASE-LOCAL pair overlay omits the T-slots, so ITS N
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.0206992150085}
+\goldrow{stream}{concentrated}{F}{0.0207788202291}
 \goldrow{stream}{condensate}{F}{0.0125}
 \goldrow{stream}{feed}{F}{0.0281111111111}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0125}
-\goldrow{stream}{vapour}{F}{0.00741189610263}
+\goldrow{stream}{vapour}{F}{0.00733229088205}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{4.84018693896}
-\goldrow{kpi}{evap}{F\_conc}{0.0206992150085}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{74.5171740305}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.537136191711}
+\goldrow{kpi}{evap}{BPE}{4.82045927362}
+\goldrow{kpi}{evap}{F\_conc}{0.0207788202291}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{74.8037528246}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.53857027976}
 \goldrow{kpi}{evap}{F\_cond}{0.2251875}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{810.675}
 \goldrow{kpi}{evap}{F\_in}{0.0281111111111}
@@ -7267,20 +7267,20 @@ THE WATER ROUTE. The Antoine fit of the catalogue's water record is +2.5 \% at 3
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{L1to2}{F}{0.172448299388}
-\goldrow{stream}{L1to2}{T}{368.709797021}
-\goldrow{stream}{L2to3}{F}{0.141947673137}
-\goldrow{stream}{L2to3}{T}{350.099912298}
-\goldrow{stream}{V1}{F}{0.025835033945}
-\goldrow{stream}{V1}{T}{368.709797021}
-\goldrow{stream}{V2}{F}{0.0305006262511}
-\goldrow{stream}{V2}{T}{350.099912298}
-\goldrow{stream}{V3}{F}{0.0369142021496}
-\goldrow{stream}{V3}{T}{316.529214796}
-\goldrow{stream}{cond1}{F}{0.0459665796116}
+\goldrow{stream}{L1to2}{F}{0.172521006966}
+\goldrow{stream}{L1to2}{T}{368.645073801}
+\goldrow{stream}{L2to3}{F}{0.142027361617}
+\goldrow{stream}{L2to3}{T}{350.090239029}
+\goldrow{stream}{V1}{F}{0.0257623263673}
+\goldrow{stream}{V1}{T}{368.645073801}
+\goldrow{stream}{V2}{F}{0.0304936453489}
+\goldrow{stream}{V2}{T}{350.090239029}
+\goldrow{stream}{V3}{F}{0.0369887829661}
+\goldrow{stream}{V3}{T}{316.522379331}
+\goldrow{stream}{cond1}{F}{0.0461575861969}
 \goldrow{stream}{cond1}{T}{386.45}
-\goldrow{stream}{cond2}{F}{0.025835033945}
-\goldrow{stream}{cond2}{T}{368.709797021}
+\goldrow{stream}{cond2}{F}{0.0257623263673}
+\goldrow{stream}{cond2}{T}{368.645073801}
 \goldmore{102}
 \end{tutgolden}
 
@@ -7312,20 +7312,20 @@ Steam: 115.6 C is the book's saturation temperature; P is this case's own water 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.0198859740975}
-\goldrow{stream}{concentrated}{T}{362.067642509}
+\goldrow{stream}{concentrated}{F}{0.0200013279561}
+\goldrow{stream}{concentrated}{T}{362.440783324}
 \goldrow{stream}{condensate}{F}{0.0501888777778}
 \goldrow{stream}{condensate}{T}{388.75}
 \goldrow{stream}{feed}{F}{0.0622529583333}
 \goldrow{stream}{feed}{T}{333.15}
 \goldrow{stream}{steam}{F}{0.0501888777778}
 \goldrow{stream}{steam}{T}{388.75}
-\goldrow{stream}{vapour}{F}{0.0423669842359}
-\goldrow{stream}{vapour}{T}{362.067642509}
+\goldrow{stream}{vapour}{F}{0.0422516303773}
+\goldrow{stream}{vapour}{T}{362.440783324}
 \goldrow{kpi}{evap}{A}{49.2}
 \goldrow{kpi}{evap}{A\_m2}{49.2}
 \goldrow{kpi}{evap}{BPE}{40.6}
-\goldrow{kpi}{evap}{F\_conc}{0.0198859740975}
+\goldrow{kpi}{evap}{F\_conc}{0.0200013279561}
 \goldmore{31}
 \end{tutgolden}
 
@@ -7783,7 +7783,7 @@ WHAT IS OPEN: the flash is isothermal and the LL split carries no duty -- the ru
 \goldrow{kpi}{decanter01}{T}{313.15}
 \goldrow{kpi}{decanter01}{betaFraction}{0.568902662797}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-19906.826844}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-19864.4365606}
 \goldmore{3}
 \end{tutgolden}
 
@@ -7987,7 +7987,7 @@ NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.0132
 \goldrow{stream}{feed}{T}{355}
 \goldrow{stream}{liquid}{T}{355}
 \goldrow{stream}{vapor}{T}{355}
-\goldrow{kpi}{flash02}{K\_ethanol}{1.99082852932}
+\goldrow{kpi}{flash02}{K\_ethanol}{1.99082852782}
 \goldmore{7}
 \end{tutgolden}
 
@@ -8010,20 +8010,20 @@ NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.0132
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{liquid}{F}{0.00724069092308}
-\goldrow{stream}{vapor}{F}{0.0205370868547}
-\goldrow{kpi}{flash03}{F\_alpha}{0.00724069092308}
-\goldrow{kpi}{flash03}{F\_beta}{0.0205370868547}
+\goldrow{stream}{liquid}{F}{0.00724069092392}
+\goldrow{stream}{vapor}{F}{0.0205370868539}
+\goldrow{kpi}{flash03}{F\_alpha}{0.00724069092392}
+\goldrow{kpi}{flash03}{F\_beta}{0.0205370868539}
 \goldrow{kpi}{flash03}{F\_in}{0.0277777777778}
 \goldrow{kpi}{flash03}{P}{101325}
 \goldrow{kpi}{flash03}{T}{355}
-\goldrow{kpi}{flash03}{V\_over\_F}{0.739335126769}
+\goldrow{kpi}{flash03}{V\_over\_F}{0.739335126739}
 \goldrow{kpi}{flash03}{phaseSet}{0}
 \goldrow{stream}{feed}{T}{355}
 \goldrow{stream}{liquid}{T}{355}
 \goldrow{stream}{vapor}{T}{355}
-\goldrow{kpi}{flash03}{K\_ethanol}{2.02169806812}
-\goldmore{6}
+\goldrow{kpi}{flash03}{K\_ethanol}{2.02169806401}
+\goldmore{7}
 \end{tutgolden}
 
 \clearpage
@@ -8204,21 +8204,21 @@ Soda water at 298 K: 1 bar flash of a CO2-rich feed. The THERMO is not a pile of
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{flatWater}{F}{0.000277662593734}
-\goldrow{stream}{gasOff}{F}{1.15184043824e-07}
+\goldrow{stream}{flatWater}{F}{0.000277662584749}
+\goldrow{stream}{gasOff}{F}{1.15193028962e-07}
 \goldrow{stream}{sodaWater}{F}{0.000277777777778}
-\goldrow{kpi}{node}{F\_alpha}{0.000277662593734}
-\goldrow{kpi}{node}{F\_beta}{1.15184043824e-07}
+\goldrow{kpi}{node}{F\_alpha}{0.000277662584749}
+\goldrow{kpi}{node}{F\_beta}{1.15193028962e-07}
 \goldrow{kpi}{node}{F\_in}{0.000277777777778}
 \goldrow{kpi}{node}{P}{101325}
-\goldrow{kpi}{node}{Q}{0}
-\goldrow{kpi}{node}{Q\_kW}{0}
+\goldrow{kpi}{node}{Q}{-3.01677371479e-07}
+\goldrow{kpi}{node}{Q\_kW}{-3.01677371479e-10}
 \goldrow{kpi}{node}{T}{298.15}
-\goldrow{kpi}{node}{V\_over\_F}{0.000414662557767}
+\goldrow{kpi}{node}{V\_over\_F}{0.000414694904262}
 \goldrow{kpi}{node}{phaseSet}{0}
 \goldrow{stream}{flatWater}{T}{298.15}
 \goldrow{stream}{gasOff}{T}{298.15}
-\goldmore{6}
+\goldmore{7}
 \end{tutgolden}
 
 \clearpage
@@ -8762,8 +8762,8 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \goldrow{kpi}{freezer01}{F\_beta}{0}
 \goldrow{kpi}{freezer01}{F\_in}{0.0277777777778}
 \goldrow{kpi}{freezer01}{P}{101325}
-\goldrow{kpi}{freezer01}{Q}{-139500.698289}
-\goldrow{kpi}{freezer01}{Q\_kW}{-139.500698289}
+\goldrow{kpi}{freezer01}{Q}{-139878.331832}
+\goldrow{kpi}{freezer01}{Q\_kW}{-139.878331832}
 \goldrow{kpi}{freezer01}{T}{258.15}
 \goldrow{kpi}{freezer01}{V\_over\_F}{0}
 \goldrow{kpi}{freezer01}{aEq\_water}{0.863992499849}
@@ -8844,7 +8844,7 @@ The refusal half -- the same feed declared as a SATURATED LIQUID, a state with n
 \tutreadme{The composition is FROZEN: no reaction runs. In a real quench OH recombines in microseconds; that is chemistry, a mechanism's job (tutorials/batch/combustion). This case asks only where a gas-only species goes in a phase split.}
 \tutreadme{OH: NASA/TP-2002-211556 (McBride, Zehe \& Gordon 2002, public domain), entry OH, transcribed by bin/curate/nasa\_tp2002\_to\_choupo.py. Water and N$_2$: the catalogue's records. DEV.md 4c C458.}
 \begin{tutgolden}
-\goldrow{stream}{condensate}{F}{0.00090863783396}
+\goldrow{stream}{condensate}{F}{0.000908637838937}
 \goldrow{stream}{condensate}{T}{330}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{1500}
@@ -8852,12 +8852,12 @@ The refusal half -- the same feed declared as a SATURATED LIQUID, a state with n
 \goldrow{stream}{hotLiquid}{T}{1500}
 \goldrow{stream}{hotVapour}{F}{0.0277777777778}
 \goldrow{stream}{hotVapour}{T}{1500}
-\goldrow{stream}{offGas}{F}{0.0268691399438}
+\goldrow{stream}{offGas}{F}{0.0268691399388}
 \goldrow{stream}{offGas}{T}{330}
-\goldrow{kpi}{cold}{F\_alpha}{0.00090863783396}
-\goldrow{kpi}{cold}{F\_beta}{0.0268691399438}
+\goldrow{kpi}{cold}{F\_alpha}{0.000908637838937}
+\goldrow{kpi}{cold}{F\_beta}{0.0268691399388}
 \goldrow{kpi}{cold}{F\_in}{0.0277777777778}
-\goldrow{kpi}{cold}{K\_N2}{749.519288352}
+\goldrow{kpi}{cold}{K\_N2}{749.519288364}
 \goldmore{25}
 \end{tutgolden}
 
@@ -8893,8 +8893,8 @@ NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.0132
 \goldrow{kpi}{drum}{F\_alpha}{0.0166033679538}
 \goldrow{kpi}{drum}{F\_beta}{0.0111744098239}
 \goldrow{kpi}{drum}{F\_in}{0.0277777777778}
-\goldrow{kpi}{drum}{K\_methanol}{2.01967933769}
-\goldrow{kpi}{drum}{K\_water}{0.439856864496}
+\goldrow{kpi}{drum}{K\_methanol}{2.01967933141}
+\goldrow{kpi}{drum}{K\_water}{0.439856865248}
 \goldrow{kpi}{drum}{P}{101325}
 \goldrow{kpi}{drum}{Q}{-5.04466394583e-07}
 \goldrow{kpi}{drum}{Q\_kW}{-5.04466394583e-10}
@@ -9410,8 +9410,8 @@ HISTORICAL NOTE: an earlier version of this case carried only a DECHEMA VLE-fit 
 \goldrow{stream}{butanolRich}{T}{320}
 \goldrow{stream}{feed}{T}{320}
 \goldrow{stream}{waterRich}{T}{320}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.08370112}
-\goldmore{2}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8101.41452662}
+\goldmore{3}
 \end{tutgolden}
 
 \clearpage
@@ -9499,7 +9499,7 @@ The copied record names `fittedInCase`, so check\_regressed\_pairs re-runs curat
 \goldrow{kpi}{decanter01}{P}{300000}
 \goldrow{kpi}{decanter01}{T}{340}
 \goldrow{kpi}{decanter01}{betaFraction}{0.482555132153}
-\goldmore{5}
+\goldmore{7}
 \end{tutgolden}
 
 \clearpage
@@ -9810,8 +9810,8 @@ Plus the one declared approximation, in constant/thermoPhysPropDict: H2 runs out
 \begin{tutgolden}
 \goldrow{stream}{Rin}{F}{0.0160611111111}
 \goldrow{stream}{Rout}{F}{0.0257186111111}
-\goldrow{stream}{flashGas}{F}{0.0122743944719}
-\goldrow{stream}{flashLiquid}{F}{0.0134442166392}
+\goldrow{stream}{flashGas}{F}{0.012274394628}
+\goldrow{stream}{flashLiquid}{F}{0.0134442164831}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{57.82}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{92.587}
 \goldrow{kpi}{reactor}{Q\_kW}{840.263234652}
@@ -9819,8 +9819,8 @@ Plus the one declared approximation, in constant/thermoPhysPropDict: H2 runs out
 \goldrow{kpi}{reactor}{conversion}{0.9}
 \goldrow{kpi}{reactor}{dHrxn\_kJ\_per\_mol}{48.7173210118}
 \goldrow{kpi}{reactor}{extent\_kmol\_h}{34.767}
-\goldrow{kpi}{separator}{F\_alpha}{0.0134442166392}
-\goldrow{kpi}{separator}{F\_beta}{0.0122743944719}
+\goldrow{kpi}{separator}{F\_alpha}{0.0134442164831}
+\goldrow{kpi}{separator}{F\_beta}{0.012274394628}
 \goldrow{kpi}{separator}{F\_in}{0.0257186111111}
 \goldmore{30}
 \end{tutgolden}
@@ -10094,19 +10094,19 @@ of doser01\_acetic\_ammonia\_pH: one reagentDoser. The titrant stream `titrantDo
 \tutreadme{Fixing it surfaced two real engine bugs, both of the same shape --- data owned by a $\ast$sector$\ast$ was invisible from a whole-plant run:}
 \begin{tutgolden}
 \goldrow{stream}{Feed}{F}{0.0277777777778}
-\goldrow{stream}{liquid}{F}{0.014742407187}
+\goldrow{stream}{liquid}{F}{0.0147424154836}
 \goldrow{stream}{reactorOut}{F}{0.0277777777778}
-\goldrow{stream}{vapor}{F}{0.0130353705908}
-\goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.duty\_kW}{-217.587863371}
+\goldrow{stream}{vapor}{F}{0.0130353622942}
+\goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.duty\_kW}{-216.569013603}
 \goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.T}{355}
-\goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.kg\_s}{5.20545127682}
-\goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.eur\_h}{0.313326523254}
+\goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.kg\_s}{5.18107688045}
+\goldrow{utility}{SEPARATION.flash}{cooling.coolingWater.eur\_h}{0.311859379588}
 \goldrow{stream}{Feed}{T}{360}
 \goldrow{stream}{liquid}{T}{355}
 \goldrow{stream}{reactorOut}{T}{360}
 \goldrow{stream}{vapor}{T}{355}
-\goldrow{closure}{SEPARATION.flash}{raw\_kW}{682.016893869}
-\goldrow{closure}{SEPARATION.flash}{step\_kW}{682.016893869}
+\goldrow{closure}{SEPARATION.flash}{raw\_kW}{679.994330312}
+\goldrow{closure}{SEPARATION.flash}{step\_kW}{679.994330312}
 \goldmore{48}
 \end{tutgolden}
 
@@ -10279,20 +10279,20 @@ Reaction kinetics are in constant/reactions Solver defaults are in system/solver
 \tutreadme{Double the reactor volume (operation \{ V\_R 0.010; \}): conversion rises, the flash feed changes, and the separator's duty follows --- one edit, three consequences, all visible in Streams. Then open process03\_recycle, where a stream loops back and the solver has to iterate the whole graph.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
-\goldrow{stream}{liqProd}{F}{0.00021895871194}
+\goldrow{stream}{liqProd}{F}{0.000218959170133}
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
-\goldrow{stream}{vapProd}{F}{5.88190658382e-05}
+\goldrow{stream}{vapProd}{F}{5.88186076448e-05}
 \goldrow{kpi}{reactor}{Da\_kTau}{1.0304964512}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.148314204714}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.170556972819}
 \goldrow{kpi}{reactor}{T}{350}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
 \goldrow{kpi}{reactor}{X\_limiting}{0.507509604654}
 \goldrow{kpi}{reactor}{k}{0.00357499942014}
 \goldrow{kpi}{reactor}{minus\_r\_ethanol}{14.0974890182}
 \goldrow{kpi}{reactor}{tau\_s}{288.250802334}
-\goldmore{30}
+\goldmore{32}
 \end{tutgolden}
 
 \clearpage
@@ -10321,18 +10321,18 @@ The flash inherits T from its input stream (no explicit operation.T) --- propaga
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{hotStream}{F}{0.000277777777778}
-\goldrow{stream}{liqProd}{F}{0.000251759233147}
+\goldrow{stream}{liqProd}{F}{0.000251711742813}
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
-\goldrow{stream}{vapProd}{F}{2.60185446307e-05}
+\goldrow{stream}{vapProd}{F}{2.60660349648e-05}
 \goldrow{kpi}{heater}{F}{0.000277777777778}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{1000}
 \goldrow{kpi}{heater}{Q\_kW}{1}
 \goldrow{kpi}{heater}{Q\_per\_mol}{3600}
 \goldrow{kpi}{heater}{T\_in}{350}
-\goldrow{kpi}{heater}{T\_out}{363.848682347}
-\goldrow{kpi}{heater}{dT}{13.8486823472}
-\goldrow{kpi}{heater}{vf\_out}{0.052289613551}
+\goldrow{kpi}{heater}{T\_out}{363.850270071}
+\goldrow{kpi}{heater}{dT}{13.8502700713}
+\goldrow{kpi}{heater}{vf\_out}{0.0524682472007}
 \goldmore{47}
 \end{tutgolden}
 
@@ -10375,8 +10375,8 @@ The flash inherits T from its input stream (no explicit operation.T) --- propaga
 \goldrow{kpi}{heater}{Q\_kW}{0.4}
 \goldrow{kpi}{heater}{Q\_per\_mol}{1440}
 \goldrow{kpi}{heater}{T\_in}{350}
-\goldrow{kpi}{heater}{T\_out}{361.952020377}
-\goldrow{kpi}{heater}{dT}{11.9520203771}
+\goldrow{kpi}{heater}{T\_out}{361.948106588}
+\goldrow{kpi}{heater}{dT}{11.9481065876}
 \goldrow{kpi}{heater}{vf\_out}{0}
 \goldmore{62}
 \end{tutgolden}
@@ -10416,19 +10416,19 @@ The CSTR converts \textasciitilde{}81\% per pass at the converged tear (k.tau \t
 \tutreadme{Change fractions ( 0.6 0.4 ) to ( 0.8 0.2 ): more recycle, a bigger loop flow, and watch whether the Newton still closes in two steps. recycle\_autoinit\_tear shows what happens when you give it $\ast$no$\ast$ guess at all.}
 \begin{tutgolden}
 \goldrow{stream}{freshFeed}{F}{0.000277777777778}
-\goldrow{stream}{liqOut}{F}{0.000381075280911}
-\goldrow{stream}{liqProd}{F}{0.000152430112364}
-\goldrow{stream}{mixed}{F}{0.000506423200526}
-\goldrow{stream}{reactorOut}{F}{0.000506423200526}
-\goldrow{stream}{recycle}{F}{0.000228645168546}
-\goldrow{stream}{vapProd}{F}{0.000125347919616}
-\goldrow{kpi}{mixer01}{F\_out}{0.000506423200526}
+\goldrow{stream}{liqOut}{F}{0.000381050355278}
+\goldrow{stream}{liqProd}{F}{0.000152420142111}
+\goldrow{stream}{mixed}{F}{0.000506408252329}
+\goldrow{stream}{reactorOut}{F}{0.000506408252329}
+\goldrow{stream}{recycle}{F}{0.000228630213167}
+\goldrow{stream}{vapProd}{F}{0.000125357897051}
+\goldrow{kpi}{mixer01}{F\_out}{0.000506408252329}
 \goldrow{kpi}{mixer01}{P\_out}{100000}
-\goldrow{kpi}{mixer01}{T\_out}{356.256326795}
+\goldrow{kpi}{mixer01}{T\_out}{356.259222951}
 \goldrow{kpi}{mixer01}{n\_in}{2}
 \goldrow{kpi}{mixer01}{vf}{0}
-\goldrow{kpi}{reactor}{Da\_kTau}{3.58955383589}
-\goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1.8231235219}
+\goldrow{kpi}{reactor}{Da\_kTau}{3.59034565278}
+\goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1.82306970838}
 \goldmore{43}
 \end{tutgolden}
 
@@ -10469,8 +10469,8 @@ Identical to flash02\_ethanol\_water, but this case demonstrates the RESEARCH WO
 \goldrow{stream}{feed}{T}{355}
 \goldrow{stream}{liquid}{T}{355}
 \goldrow{stream}{vapor}{T}{355}
-\goldrow{kpi}{flash01}{K\_ethanol}{2.16208087469}
-\goldmore{6}
+\goldrow{kpi}{flash01}{K\_ethanol}{2.16208084933}
+\goldmore{7}
 \end{tutgolden}
 
 \clearpage
@@ -10554,19 +10554,19 @@ feed      M1 mixer     recycle1 (hot)                              recycle2 (col
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{CW}{F}{0.0166666666667}
-\goldrow{stream}{cooledGas}{F}{0.000389124503187}
-\goldrow{stream}{dryGas}{F}{0.000371155747505}
-\goldrow{stream}{expandedProduct}{F}{0.000259809023254}
+\goldrow{stream}{cooledGas}{F}{0.000389039871489}
+\goldrow{stream}{dryGas}{F}{0.000370873646763}
+\goldrow{stream}{expandedProduct}{F}{0.000259611552734}
 \goldrow{stream}{feed}{F}{0.000277777777778}
-\goldrow{stream}{mixed}{F}{0.00055589214741}
-\goldrow{stream}{productGas}{F}{0.000259809023254}
-\goldrow{stream}{productWater}{F}{1.79687556815e-05}
-\goldrow{stream}{reacted}{F}{0.00055589214741}
-\goldrow{stream}{recycle1}{F}{0.000166767644223}
-\goldrow{stream}{recycle2}{F}{0.000111346724252}
-\goldrow{stream}{toFlash}{F}{0.000389124503187}
+\goldrow{stream}{mixed}{F}{0.000555771244984}
+\goldrow{stream}{productGas}{F}{0.000259611552734}
+\goldrow{stream}{productWater}{F}{1.81662247256e-05}
+\goldrow{stream}{reacted}{F}{0.000555771244984}
+\goldrow{stream}{recycle1}{F}{0.000166731373495}
+\goldrow{stream}{recycle2}{F}{0.000111262094029}
+\goldrow{stream}{toFlash}{F}{0.000389039871489}
 \goldrow{stream}{warmCW}{F}{0.0166666666667}
-\goldrow{kpi}{F1}{F\_alpha}{1.79687556815e-05}
+\goldrow{kpi}{F1}{F\_alpha}{1.81662247256e-05}
 \goldmore{102}
 \end{tutgolden}
 
@@ -10651,19 +10651,19 @@ The CSTR converts \textasciitilde{}25\% per pass (small volume); without recycle
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{freshFeed}{F}{0.000277777777778}
-\goldrow{stream}{liqOut}{F}{0.000381075275279}
-\goldrow{stream}{liqProd}{F}{0.000152430110112}
-\goldrow{stream}{mixed}{F}{0.000506423193463}
-\goldrow{stream}{reactorOut}{F}{0.000506423193463}
-\goldrow{stream}{recycle}{F}{0.000228645165168}
-\goldrow{stream}{vapProd}{F}{0.000125347918183}
-\goldrow{kpi}{mixer01}{F\_out}{0.000506423193463}
+\goldrow{stream}{liqOut}{F}{0.000381050336491}
+\goldrow{stream}{liqProd}{F}{0.000152420134596}
+\goldrow{stream}{mixed}{F}{0.000506408228654}
+\goldrow{stream}{reactorOut}{F}{0.000506408228654}
+\goldrow{stream}{recycle}{F}{0.000228630201894}
+\goldrow{stream}{vapProd}{F}{0.000125357892164}
+\goldrow{kpi}{mixer01}{F\_out}{0.000506408228654}
 \goldrow{kpi}{mixer01}{P\_out}{100000}
-\goldrow{kpi}{mixer01}{T\_out}{356.256326662}
+\goldrow{kpi}{mixer01}{T\_out}{356.259222489}
 \goldrow{kpi}{mixer01}{n\_in}{2}
 \goldrow{kpi}{mixer01}{vf}{0}
-\goldrow{kpi}{reactor}{Da\_kTau}{3.58955386069}
-\goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1.82312349647}
+\goldrow{kpi}{reactor}{Da\_kTau}{3.5903457309}
+\goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1.82306962316}
 \goldmore{43}
 \end{tutgolden}
 
@@ -10727,15 +10727,15 @@ Two feeds in, one outlet out: this is the smallest posed process problem. Feeds 
 \goldrow{stream}{feedB}{F}{0.000277777777778}
 \goldrow{stream}{feedB}{T}{340}
 \goldrow{stream}{outlet}{F}{0.000555555555556}
-\goldrow{stream}{outlet}{T}{322.550745227}
+\goldrow{stream}{outlet}{T}{322.572324847}
 \goldrow{kpi}{tank}{F\_out}{0.000555555555556}
 \goldrow{kpi}{tank}{P\_out}{101325}
-\goldrow{kpi}{tank}{T\_out}{322.550745227}
+\goldrow{kpi}{tank}{T\_out}{322.572324847}
 \goldrow{kpi}{tank}{n\_in}{2}
 \goldrow{kpi}{tank}{vf}{0}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-156.520666516}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-156.217784748}
 \goldrow{boundary}{global}{Q\_boundary\_kW}{0}
-\goldrow{boundary}{global}{H\_products\_kW}{-156.520666516}
+\goldrow{boundary}{global}{H\_products\_kW}{-156.217784748}
 \goldmore{1}
 \end{tutgolden}
 
@@ -11469,13 +11469,13 @@ Outlets: `gas` (the dry-ish product gas) + `condensate` (liquid water).
 \goldrow{kpi}{wgs}{F\_out\_kmol\_h}{0.857350329034}
 \goldrow{kpi}{wgs}{N\_in\_mol\_s}{0.277777777778}
 \goldrow{kpi}{wgs}{N\_liq\_mol\_s}{0.0396249087882}
-\goldrow{kpi}{wgs}{N\_out\_mol\_s}{0.277777780282}
+\goldrow{kpi}{wgs}{N\_out\_mol\_s}{0.277777777964}
 \goldrow{kpi}{wgs}{P}{100000}
 \goldrow{kpi}{wgs}{T}{350}
 \goldrow{kpi}{wgs}{converged}{1}
 \goldrow{kpi}{wgs}{lambda\_C}{50226.3884709}
 \goldrow{kpi}{wgs}{lambda\_H}{-24724.0041247}
-\goldmore{20}
+\goldmore{22}
 \end{tutgolden}
 
 \clearpage
@@ -11510,13 +11510,13 @@ Outlets: `gas` (the dry-ish product gas) + `condensate` (liquid water).
 \goldrow{kpi}{wgs}{F\_out\_kmol\_h}{0.857350329035}
 \goldrow{kpi}{wgs}{N\_in\_mol\_s}{0.277777777778}
 \goldrow{kpi}{wgs}{N\_liq\_mol\_s}{0.039624908788}
-\goldrow{kpi}{wgs}{N\_out\_mol\_s}{0.277777780281}
+\goldrow{kpi}{wgs}{N\_out\_mol\_s}{0.277777777964}
 \goldrow{kpi}{wgs}{P}{100000}
 \goldrow{kpi}{wgs}{T}{350}
 \goldrow{kpi}{wgs}{converged}{1}
 \goldrow{kpi}{wgs}{lambda\_C}{50226.3884709}
 \goldrow{kpi}{wgs}{lambda\_H}{-24724.0041247}
-\goldmore{20}
+\goldmore{22}
 \end{tutgolden}
 
 \clearpage
@@ -11803,7 +11803,7 @@ Nothing else changes: the gas, the condensate and every printed amount are gibbs
 \goldrow{kpi}{wgs}{N\_liq\_mol\_s}{0.0396249087882}
 \goldrow{kpi}{wgs}{N\_out\_mol\_s}{0.277777777964}
 \goldrow{kpi}{wgs}{P}{100000}
-\goldrow{kpi}{wgs}{Q\_kW}{2.20671011796}
+\goldrow{kpi}{wgs}{Q\_kW}{2.1394579108}
 \goldmore{32}
 \end{tutgolden}
 
@@ -11875,20 +11875,20 @@ What to look at in the output: T\_water\_out against the wet-bulb floor (T\_wb \
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{air}{F}{0.0184166666667}
-\goldrow{stream}{coolWater}{F}{0.027110090426}
+\goldrow{stream}{coolWater}{F}{0.0271066170923}
 \goldrow{stream}{hotWater}{F}{0.0277777777778}
-\goldrow{stream}{humidAir}{F}{0.0190843540184}
+\goldrow{stream}{humidAir}{F}{0.0190878273521}
 \goldrow{kpi}{tower01}{L\_over\_G}{0.98937581178}
-\goldrow{kpi}{tower01}{Q\_kW}{36.4378292572}
-\goldrow{kpi}{tower01}{T\_air\_out}{307.613817692}
-\goldrow{kpi}{tower01}{T\_water\_out}{300.778649138}
-\goldrow{kpi}{tower01}{T\_wb\_in}{293.021697982}
+\goldrow{kpi}{tower01}{Q\_kW}{36.1459863533}
+\goldrow{kpi}{tower01}{T\_air\_out}{307.664561574}
+\goldrow{kpi}{tower01}{T\_water\_out}{300.866435843}
+\goldrow{kpi}{tower01}{T\_wb\_in}{293.031689723}
 \goldrow{kpi}{tower01}{Y\_in}{0.0128618855531}
-\goldrow{kpi}{tower01}{Y\_out}{0.0366495938867}
-\goldrow{kpi}{tower01}{approach\_K}{7.76574670718}
-\goldrow{kpi}{tower01}{evaporation\_kg\_s}{0.0120315916057}
-\goldrow{kpi}{tower01}{evaporation\_pct\_of\_L}{2.40431472554}
-\goldmore{14}
+\goldrow{kpi}{tower01}{Y\_out}{0.0367669708812}
+\goldrow{kpi}{tower01}{approach\_K}{7.83474612034}
+\goldrow{kpi}{tower01}{evaporation\_kg\_s}{0.0120909597484}
+\goldrow{kpi}{tower01}{evaporation\_pct\_of\_L}{2.41617846762}
+\goldmore{15}
 \end{tutgolden}
 
 \clearpage
@@ -11921,17 +11921,17 @@ Expected (eps-NTU, Cp\_water \textasciitilde{} 75 J/mol/K): C\_hot = 100/3.6 $\a
 \goldrow{stream}{coldOut}{F}{0.0333333333333}
 \goldrow{stream}{hot}{F}{0.0277777777778}
 \goldrow{stream}{hotOut}{F}{0.0277777777778}
-\goldrow{kpi}{hx}{C\_cold}{2516.66666667}
-\goldrow{kpi}{hx}{C\_hot}{2097.22222222}
-\goldrow{kpi}{hx}{C\_r}{0.833333333333}
-\goldrow{kpi}{hx}{LMTD}{18.7539242879}
-\goldrow{kpi}{hx}{NTU}{2.38410596026}
-\goldrow{kpi}{hx}{Q}{93792.4033146}
-\goldrow{kpi}{hx}{Q\_kW}{93.7924033146}
+\goldrow{kpi}{hx}{C\_cold}{2510.25556825}
+\goldrow{kpi}{hx}{C\_hot}{2095.52174897}
+\goldrow{kpi}{hx}{C\_r}{0.834784224948}
+\goldrow{kpi}{hx}{LMTD}{18.7465740081}
+\goldrow{kpi}{hx}{NTU}{2.38604061373}
+\goldrow{kpi}{hx}{Q}{93695.7838182}
+\goldrow{kpi}{hx}{Q\_kW}{93.6957838182}
 \goldrow{kpi}{hx}{T\_cold\_in}{300}
-\goldrow{kpi}{hx}{T\_cold\_out}{337.272733846}
+\goldrow{kpi}{hx}{T\_cold\_out}{337.318499318}
 \goldrow{kpi}{hx}{T\_hot\_in}{360}
-\goldmore{15}
+\goldmore{19}
 \end{tutgolden}
 
 \clearpage
@@ -11963,17 +11963,17 @@ Expected order of magnitude (clean water-water): U \textasciitilde{} 2000-3000 W
 \goldrow{stream}{coldTube}{F}{2.22027777778}
 \goldrow{stream}{hotOut}{F}{1.66527777778}
 \goldrow{stream}{hotShell}{F}{1.66527777778}
-\goldrow{kpi}{hx}{C\_cold}{167630.972222}
-\goldrow{kpi}{hx}{C\_hot}{125728.472222}
-\goldrow{kpi}{hx}{C\_r}{0.750031277368}
-\goldrow{kpi}{hx}{LMTD}{15.4921080564}
-\goldrow{kpi}{hx}{NTU}{1.26058061182}
-\goldrow{kpi}{hx}{Nu\_shell}{171.621364606}
-\goldrow{kpi}{hx}{Nu\_tube}{287.732215939}
-\goldrow{kpi}{hx}{Pr\_shell}{3.16405821902}
-\goldrow{kpi}{hx}{Pr\_tube}{5.87094963164}
-\goldrow{kpi}{hx}{Q}{2065604.42087}
-\goldmore{35}
+\goldrow{kpi}{hx}{C\_cold}{167167.840913}
+\goldrow{kpi}{hx}{C\_hot}{125431.819573}
+\goldrow{kpi}{hx}{C\_r}{0.750334627089}
+\goldrow{kpi}{hx}{LMTD}{15.5195484953}
+\goldrow{kpi}{hx}{NTU}{1.2627152815}
+\goldrow{kpi}{hx}{Nu\_shell}{171.52573934}
+\goldrow{kpi}{hx}{Nu\_tube}{287.435517758}
+\goldrow{kpi}{hx}{Pr\_shell}{3.15877224506}
+\goldrow{kpi}{hx}{Pr\_tube}{5.85675381464}
+\goldrow{kpi}{hx}{Q}{2061745.32313}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
@@ -12019,11 +12019,11 @@ STRUCTURAL WITNESS, NOT A VALIDATION. Every number here comes from this case's o
 \goldrow{stream}{wetFeed}{T}{523.503611327}
 \goldrow{stream}{wetSteam}{F}{0.0277777777778}
 \goldrow{stream}{wetSteam}{T}{584.147413672}
-\goldrow{kpi}{boilerHX}{C\_cold}{2097.22222222}
-\goldrow{kpi}{boilerHX}{C\_hot}{1016.46772691}
-\goldrow{kpi}{boilerHX}{C\_r}{0.484673353227}
-\goldrow{kpi}{boilerHX}{H\_closure\_gap\_kW}{7.95807864051e-13}
-\goldmore{31}
+\goldrow{kpi}{boilerHX}{C\_cold}{2439.707492}
+\goldrow{kpi}{boilerHX}{C\_hot}{1016.21268537}
+\goldrow{kpi}{boilerHX}{C\_r}{0.416530542577}
+\goldrow{kpi}{boilerHX}{H\_closure\_gap\_kW}{8.24229573482e-13}
+\goldmore{35}
 \end{tutgolden}
 
 \clearpage
@@ -12052,11 +12052,11 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{coldOut}{F}{0.443888888889}
-\goldrow{stream}{coldOut}{T}{316.501250255}
+\goldrow{stream}{coldOut}{T}{316.451499266}
 \goldrow{stream}{coldTube}{F}{0.443888888889}
 \goldrow{stream}{coldTube}{T}{293.15}
 \goldrow{stream}{hotOut}{F}{0.306333333333}
-\goldrow{stream}{hotOut}{T}{309.32246054}
+\goldrow{stream}{hotOut}{T}{309.394549333}
 \goldrow{stream}{hotShell}{F}{0.306333333333}
 \goldrow{stream}{hotShell}{T}{343.15}
 \goldrow{kpi}{hx}{BD\_Fbp}{0.267420537897}
@@ -12065,7 +12065,7 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \goldrow{kpi}{hx}{BD\_JL}{0.58}
 \goldrow{kpi}{hx}{BD\_J\_combined}{0.541963186181}
 \goldrow{kpi}{hx}{BD\_Jc}{1.01567313752}
-\goldmore{52}
+\goldmore{56}
 \end{tutgolden}
 
 \clearpage
@@ -12094,11 +12094,11 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{coldOut}{F}{0.443888888889}
-\goldrow{stream}{coldOut}{T}{316.461863248}
+\goldrow{stream}{coldOut}{T}{316.412461984}
 \goldrow{stream}{coldTube}{F}{0.443888888889}
 \goldrow{stream}{coldTube}{T}{293.15}
 \goldrow{stream}{hotOut}{F}{0.306333333333}
-\goldrow{stream}{hotOut}{T}{309.379531993}
+\goldrow{stream}{hotOut}{T}{309.451114101}
 \goldrow{stream}{hotShell}{F}{0.306333333333}
 \goldrow{stream}{hotShell}{T}{343.15}
 \goldrow{kpi}{hx}{BD\_Fbp}{0.267420537897}
@@ -12107,7 +12107,49 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \goldrow{kpi}{hx}{BD\_JL}{0.554903583934}
 \goldrow{kpi}{hx}{BD\_J\_combined}{0.516134147385}
 \goldrow{kpi}{hx}{BD\_Jc}{1.01567313752}
-\goldmore{52}
+\goldmore{56}
+\end{tutgolden}
+
+\clearpage
+\tutentry{heatExchanger06\_gas\_cooler\_in\_tubes}{tutorials/steady/heat/heatExchanger06\_gas\_cooler\_in\_tubes}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hx) at (0.0,-0.0) {\textbf{hx}\\[-1pt]{\tiny heatExchanger}};
+  \draw[->] ($(hx.west)+(-1.05,-0.17)$) -- ($(hx.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {hotTube};
+  \draw[->] ($(hx.west)+(-1.05,0.17)$) -- ($(hx.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {coldShell};
+  \draw[->] ($(hx.east)+(0,-0.17)$) -- ($(hx.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {hotOut};
+  \draw[->] ($(hx.east)+(0,0.17)$) -- ($(hx.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {coldOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A gas cooler sized from GEOMETRY: hot nitrogen at 1 atm inside the tubes, cooling water on the shell side, the overall U and area computed (Gnielinski tube side on Chapman-Enskog viscosity and modified-Eucken conductivity of nitrogen, Kern shell side on water). The gas film (h about 165 W/(m2 K)) controls and U is 131 W/(m2 K) against heatExchanger02's 3400 for water in the same bundle; NTU is 2.3, so the exchanger is NOT pinched and the film still moves the duty.}
+\begin{tutnarrative}
+A GAS COOLER: hot nitrogen inside the tubes, cooling water on the shell side, overall U and area computed from the bundle geometry (model geometry) exactly as in heatExchanger02, whose water-water exchanger this case sets beside. What changes is the fluid in the tubes: a gas at 1 atm has a thermal conductivity 24 times smaller than water's and a film coefficient two decades smaller, so the TUBE-SIDE gas film is the controlling resistance (controllingResistanceCode 0 here, the tube side; read the unit's R\_inner, R\_outer, R\_wall).
+
+The exchanger is NOT pinched on purpose: NTU is below 3 and the gas leaves warmer than the water that cools it, so the duty is set by the exchanger (UA) and not by the gas's heat capacity rate alone -- doubling the film coefficient moves Q, and the page can show it. (A pinched exchanger, NTU about 8, would answer "how much heat the gas holds", not "how good the film is".)
+
+Gas film: Gnielinski on the engine's nitrogen properties (Chapman-Enskog viscosity, modified Eucken conductivity); shell film: Kern on water.
+
+\end{tutnarrative}
+\tutreadme{A gas COOLER sized from geometry: 100 kmol/h of nitrogen at 1 atm, 420 K, inside the tubes of the same bundle heatExchanger02\_geometry\_U uses for water (160 tubes, 16 mm ID, two passes, here 1.5 m long), cooling water at 300 K on the shell side (1500 kmol/h). The overall U and the area are COMPUTED from the geometry (Gnielinski tube side, Kern shell side); the gas properties are the engine's nitrogen (Chapman-Enskog viscosity, modified Eucken conductivity), the water's the records'. Read by the chapter orders-of-magnitude (step "Film coefficients and the resistance that governs", chart C4).}
+\tutreadme{The gas film is 16 times smaller than the water's, because h = Nu k / d and the gas conductivity is 23 times smaller (see headNumbers01\_water\_nitrogen\_20C). The overall coefficient (131.1 W/(m2 K)) is close to the small film: the gas film carries about 95 \% of the total resistance (R\_inner 0.00721, R\_outer 0.00039, R\_wall 0.000033 m2 K/W; the unit prints "controlling resistance: tube-side"); the same bundle with water in the tubes gives 3400 W/(m2 K) in heatExchanger02\_geometry\_U. Resistances in series: the small coefficient governs.}
+\tutreadme{The design scratch of this case (a gas HEATER, nitrogen 300 to 330 K) had NTU 8.1 and an effectiveness of 0.998: the gas left at the water's temperature, the duty was the gas's heat capacity times its temperature drop, and a better film would not have moved it. Here NTU is 2.32 and the outlet is 313.1 K against the water's 300 K: the duty is set by the exchanger. By eps-NTU arithmetic on the unit's own rows (counterflow, C\_r 0.026) doubling the gas film (U 131 to 249, NTU 4.4) would raise the effectiveness from 0.90 to 0.99, about +10 \% of the duty; halving the water's film would barely change it.}
+\tutreadme{$\ast$ Nitrogen at 1 atm is an ideal gas; the exchanger is clean (no fouling); radiation and natural convection are not modelled. $\ast$ The tube-side pressure drop is 17.8 kPa on a 101 kPa inlet (17 \%): the gas properties are evaluated at the mean state, not along the tube. A real design would raise the gas pressure. $\ast$ The unit's H\_closure\_gap\_kW (-3.8e-10 kW) is the first-law closure; mass and element balances close to 100.000 \% and 0.0000 \%. $\ast$ Natural convection is absent from the engine: the film numbers are forced convection only.}
+\begin{tutgolden}
+\goldrow{stream}{coldOut}{F}{0.416666666667}
+\goldrow{stream}{coldOut}{T}{302.764000518}
+\goldrow{stream}{coldShell}{F}{0.416666666667}
+\goldrow{stream}{coldShell}{T}{300}
+\goldrow{stream}{hotOut}{F}{0.0277777777778}
+\goldrow{stream}{hotOut}{T}{313.14634785}
+\goldrow{stream}{hotTube}{F}{0.0277777777778}
+\goldrow{stream}{hotTube}{T}{420}
+\goldrow{kpi}{hx}{C\_cold}{31378.7698828}
+\goldrow{kpi}{hx}{C\_hot}{811.154872445}
+\goldrow{kpi}{hx}{C\_r}{0.0258504356759}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{1.56134660756e-10}
+\goldrow{kpi}{hx}{LMTD}{47.5719884651}
+\goldrow{kpi}{hx}{NTU}{2.31584231492}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
@@ -12250,10 +12292,10 @@ If you instead need a specific T\_out (say "I want exactly 338 K"), wrap the hea
 \goldrow{kpi}{heater01}{Q\_kW}{100}
 \goldrow{kpi}{heater01}{Q\_per\_mol}{3600}
 \goldrow{kpi}{heater01}{T\_in}{300}
-\goldrow{kpi}{heater01}{T\_out}{338.34271412}
-\goldrow{kpi}{heater01}{dT}{38.3427141202}
+\goldrow{kpi}{heater01}{T\_out}{338.376886353}
+\goldrow{kpi}{heater01}{dT}{38.3768863527}
 \goldrow{utility}{heater01}{heating.steamLP.duty\_kW}{100}
-\goldrow{utility}{heater01}{heating.steamLP.T}{338.34271412}
+\goldrow{utility}{heater01}{heating.steamLP.T}{338.376886353}
 \goldrow{utility}{heater01}{heating.steamLP.kg\_s}{0.0457456541629}
 \goldrow{utility}{heater01}{heating.steamLP.eur\_h}{4.32}
 \goldmore{8}
@@ -12290,16 +12332,16 @@ Until 2026-11-13 this case did not close: the outlet search walked the low end o
 \goldrow{stream}{steam}{F}{0.001}
 \goldrow{stream}{steam}{T}{450}
 \goldrow{stream}{warmWater}{F}{0.001}
-\goldrow{stream}{warmWater}{T}{368.11865561}
+\goldrow{stream}{warmWater}{T}{368.118573557}
 \goldrow{stream}{wetSteam}{F}{0.001}
-\goldrow{stream}{wetSteam}{T}{443.563510759}
-\goldrow{stream}{wetSteam}{vf}{0.86868175916}
-\goldrow{kpi}{condenserHX}{C\_cold}{75.5}
-\goldrow{kpi}{condenserHX}{C\_hot}{34.2593165607}
-\goldrow{kpi}{condenserHX}{C\_r}{0.453765782261}
-\goldrow{kpi}{condenserHX}{H\_closure\_gap\_kW}{5.08229014429e-10}
-\goldrow{kpi}{condenserHX}{LMTD}{109.851237347}
-\goldmore{15}
+\goldrow{stream}{wetSteam}{T}{443.563510772}
+\goldrow{stream}{wetSteam}{vf}{0.868681927874}
+\goldrow{kpi}{condenserHX}{C\_cold}{75.4123345826}
+\goldrow{kpi}{condenserHX}{C\_hot}{34.2593187058}
+\goldrow{kpi}{condenserHX}{C\_r}{0.454293304874}
+\goldrow{kpi}{condenserHX}{H\_closure\_gap\_kW}{6.23501250629e-13}
+\goldrow{kpi}{condenserHX}{LMTD}{109.85128727}
+\goldmore{20}
 \end{tutgolden}
 
 \clearpage
@@ -12380,17 +12422,17 @@ Water-water, clean service, 2-pass U-tube (the general arrangement). Expect: \te
 \goldrow{stream}{coldTube}{F}{2.22027777778}
 \goldrow{stream}{hotOut}{F}{1.66527777778}
 \goldrow{stream}{hotShell}{F}{1.66527777778}
-\goldrow{kpi}{hx}{C\_cold}{167630.972222}
-\goldrow{kpi}{hx}{C\_hot}{125728.472222}
-\goldrow{kpi}{hx}{C\_r}{0.750031277368}
-\goldrow{kpi}{hx}{LMTD}{16.7490788864}
-\goldrow{kpi}{hx}{NTU}{1.0053658663}
-\goldrow{kpi}{hx}{Nu\_shell}{195.331265319}
-\goldrow{kpi}{hx}{Nu\_tube}{416.603846461}
-\goldrow{kpi}{hx}{Pr\_shell}{3.16405821902}
-\goldrow{kpi}{hx}{Pr\_tube}{5.87094963164}
-\goldrow{kpi}{hx}{Q}{1888506.69951}
-\goldmore{35}
+\goldrow{kpi}{hx}{C\_cold}{167170.418869}
+\goldrow{kpi}{hx}{C\_hot}{125437.933504}
+\goldrow{kpi}{hx}{C\_r}{0.750359629129}
+\goldrow{kpi}{hx}{LMTD}{16.7715777245}
+\goldrow{kpi}{hx}{NTU}{1.00705244699}
+\goldrow{kpi}{hx}{Nu\_shell}{195.222429195}
+\goldrow{kpi}{hx}{Nu\_tube}{416.162889926}
+\goldrow{kpi}{hx}{Pr\_shell}{3.15877224506}
+\goldrow{kpi}{hx}{Pr\_tube}{5.85675381464}
+\goldrow{kpi}{hx}{Q}{1885331.19379}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
@@ -12424,17 +12466,17 @@ Numbers are RESULTS pinned by --record. Same clean water-water service, same Gni
 \goldrow{stream}{coldTube}{F}{2.22027777778}
 \goldrow{stream}{hotOut}{F}{1.66527777778}
 \goldrow{stream}{hotShell}{F}{1.66527777778}
-\goldrow{kpi}{hx}{C\_cold}{167630.972222}
-\goldrow{kpi}{hx}{C\_hot}{125728.472222}
-\goldrow{kpi}{hx}{C\_r}{0.750031277368}
-\goldrow{kpi}{hx}{LMTD}{16.7498740107}
-\goldrow{kpi}{hx}{NTU}{1.00522927337}
-\goldrow{kpi}{hx}{Nu\_shell}{195.283521062}
-\goldrow{kpi}{hx}{Nu\_tube}{416.603846461}
-\goldrow{kpi}{hx}{Pr\_shell}{3.16405821902}
-\goldrow{kpi}{hx}{Pr\_tube}{5.87094963164}
-\goldrow{kpi}{hx}{Q}{1888394.47754}
-\goldmore{35}
+\goldrow{kpi}{hx}{C\_cold}{167170.420631}
+\goldrow{kpi}{hx}{C\_hot}{125437.937463}
+\goldrow{kpi}{hx}{C\_r}{0.750359644899}
+\goldrow{kpi}{hx}{LMTD}{16.7723700316}
+\goldrow{kpi}{hx}{NTU}{1.00691560408}
+\goldrow{kpi}{hx}{Nu\_shell}{195.17471154}
+\goldrow{kpi}{hx}{Nu\_tube}{416.162889926}
+\goldrow{kpi}{hx}{Pr\_shell}{3.15877224506}
+\goldrow{kpi}{hx}{Pr\_tube}{5.85675381464}
+\goldrow{kpi}{hx}{Q}{1885219.36354}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
@@ -12460,24 +12502,24 @@ Q\_k = F\_k (h\_k,out - h\_k,in) per stream Q\_hot = $\Sigma$ Q\_k over the stre
 
 For a truly adiabatic shell the imbalance is \textasciitilde{}0; a non-zero value is the external duty the topology would have to supply, REPORTED honestly (never a silently-invented duty). The unit also builds the hot/cold composite curves and reports the INTERNAL minimum-approach temperature (the in-unit pinch).
 
-Streams (water, liquid): hot1 : 100 kmol/h, 380 $\to$ 330 K (gives up \textasciitilde{}105 kW) hot2 : 60 kmol/h, 360 $\to$ 330 K (gives up \textasciitilde{}38 kW) cold : 340 kmol/h, 300 $\to$ 320 K (takes up \textasciitilde{}143 kW)
+Streams (water, liquid): hot1 : 100 kmol/h, 380 $\to$ 330 K (gives up \textasciitilde{}105 kW) hot2 : 60 kmol/h, 360 $\to$ 330 K (gives up \textasciitilde{}38 kW) cold : 341.52 kmol/h, 300 $\to$ 320 K (takes up \textasciitilde{}143 kW)
 
 The cold flow is sized so the bundle is adiabatic: cold absorbs what the two hot streams release. Both hot outlets (330 K) stay above the cold outlet (320 K), so the composite curves never cross --- dT\_min > 0.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{cold}{F}{0.0944444444444}
-\goldrow{stream}{coldOut}{F}{0.0944444444444}
+\goldrow{stream}{cold}{F}{0.0948666666667}
+\goldrow{stream}{coldOut}{F}{0.0948666666667}
 \goldrow{stream}{hot1}{F}{0.0277777777778}
 \goldrow{stream}{hot1Out}{F}{0.0277777777778}
 \goldrow{stream}{hot2}{F}{0.0166666666667}
 \goldrow{stream}{hot2Out}{F}{0.0166666666667}
-\goldrow{kpi}{mhx}{Q\_cold}{142585.359703}
-\goldrow{kpi}{mhx}{Q\_cold\_kW}{142.585359703}
-\goldrow{kpi}{mhx}{Q\_hot}{-142588.65246}
-\goldrow{kpi}{mhx}{Q\_hot1\_kW}{-104.84452783}
-\goldrow{kpi}{mhx}{Q\_hot2\_kW}{-37.7441246295}
-\goldrow{kpi}{mhx}{Q\_hot\_kW}{-142.58865246}
+\goldrow{kpi}{mhx}{Q\_cold}{142837.806999}
+\goldrow{kpi}{mhx}{Q\_cold\_kW}{142.837806999}
+\goldrow{kpi}{mhx}{Q\_hot}{-142839.518937}
+\goldrow{kpi}{mhx}{Q\_hot1\_kW}{-105.083433968}
+\goldrow{kpi}{mhx}{Q\_hot2\_kW}{-37.7560849682}
+\goldrow{kpi}{mhx}{Q\_hot\_kW}{-142.839518937}
 \goldrow{kpi}{mhx}{balanceCloses}{1}
 \goldrow{kpi}{mhx}{dT\_min}{30}
 \goldmore{15}
@@ -12828,16 +12870,16 @@ Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{FlashGas}{F}{0.049644992798}
-\goldrow{stream}{FlashGas}{T}{239.223709655}
+\goldrow{stream}{FlashGas}{F}{0.0470384833966}
+\goldrow{stream}{FlashGas}{T}{239.210365895}
 \goldrow{stream}{FuelGas}{F}{0.00342759718297}
 \goldrow{stream}{FuelGas}{T}{248.248992505}
-\goldrow{stream}{LetdownGas}{F}{0.00355025339462}
-\goldrow{stream}{LetdownGas}{T}{255.682354808}
-\goldrow{stream}{LetdownLiquid}{F}{0.813209489666}
-\goldrow{stream}{LetdownLiquid}{T}{255.682354808}
-\goldrow{stream}{ProductNH3}{F}{0.763564496868}
-\goldrow{stream}{ProductNH3}{T}{239.223709655}
+\goldrow{stream}{LetdownGas}{F}{0.00355018630487}
+\goldrow{stream}{LetdownGas}{T}{255.674266723}
+\goldrow{stream}{LetdownLiquid}{F}{0.813209556756}
+\goldrow{stream}{LetdownLiquid}{T}{255.674266723}
+\goldrow{stream}{ProductNH3}{F}{0.76617107336}
+\goldrow{stream}{ProductNH3}{T}{239.210365895}
 \goldrow{stream}{Purge}{F}{0.00342759718297}
 \goldrow{stream}{Purge}{T}{253.15}
 \goldrow{stream}{RawLiquid}{F}{0.816759743061}
@@ -12878,7 +12920,7 @@ Friction factor: Churchill (default) --- one explicit expression for every Re, c
 \goldrow{kpi}{P1}{head\_loss\_m}{1.78702049482}
 \goldrow{kpi}{P1}{regime}{2}
 \goldrow{kpi}{P1}{reynolds}{149291.31749}
-\goldmore{10}
+\goldmore{11}
 \end{tutgolden}
 
 \clearpage
@@ -13231,14 +13273,14 @@ The sweep straddles that crossing (0.4..1.6 kmol/s); each point is a complete co
 \goldrow{stream}{mid}{F}{1}
 \goldrow{kpi}{P1}{F}{1}
 \goldrow{kpi}{P1}{P\_in}{371955.504798}
-\goldrow{kpi}{P1}{P\_out}{297118.601195}
-\goldrow{kpi}{P1}{dP\_elevation}{19557.7348891}
-\goldrow{kpi}{P1}{dP\_fittings}{31129.5539808}
-\goldrow{kpi}{P1}{dP\_friction}{24149.6147332}
-\goldrow{kpi}{P1}{deltaP}{74836.9036031}
-\goldrow{kpi}{P1}{density}{997.166967777}
-\goldrow{kpi}{P1}{frictionFactor}{0.0183083544356}
-\goldrow{kpi}{P1}{head\_loss\_m}{5.65292136615}
+\goldrow{kpi}{P1}{P\_out}{297118.60204}
+\goldrow{kpi}{P1}{dP\_elevation}{19557.7347694}
+\goldrow{kpi}{P1}{dP\_fittings}{31129.5541713}
+\goldrow{kpi}{P1}{dP\_friction}{24149.6138173}
+\goldrow{kpi}{P1}{deltaP}{74836.902758}
+\goldrow{kpi}{P1}{density}{997.166961675}
+\goldrow{kpi}{P1}{frictionFactor}{0.0183083536292}
+\goldrow{kpi}{P1}{head\_loss\_m}{5.65292132656}
 \goldrow{kpi}{P1}{regime}{2}
 \goldmore{26}
 \end{tutgolden}
@@ -13325,7 +13367,7 @@ The partial rejection is the defining NF feature: the membrane is not tight enou
 \goldrow{kpi}{NFunit}{mass\_closure\_rel}{2.19886558047e-16}
 \goldrow{kpi}{NFunit}{Gamma\_glucose\_avg}{1.35623921557}
 \goldrow{kpi}{NFunit}{solute\_closure\_rel}{3.67019291087e-16}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-15965.0121168}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-15933.2886803}
 \goldmore{8}
 \end{tutgolden}
 
@@ -14192,17 +14234,17 @@ PER ION, PER ELEMENT. The film coefficient is priced for each ion on its own Sc\
 \tutreadme{What a student sees. - Per stage: stage 1 recovers 37.5 \% of its feed, stage 2 34.5 \% of its own (about 59 \% overall); the observed rejections rise in stage 2 (Na+ 34.8 \% $\to$ 40.0 \%) because its flux is lower against a richer feed. - Per element (J\_w\_avg\_elemK, dP\_elemK, feedFlow\_elemK, Re\_in\_elemK, Gamma\_<ion>\_elemK): the first element of each vessel does the most work and polarises the most (Gamma\_Na 0.099 in element 1 of stage 1, 0.015 in element 6); Re falls from 212 to 133 along a stage-1 vessel, still inside the spacer's window -- the 4:2 taper keeps stage 2's inlet Re at 265. - Per ion: the film coefficient is the spacer correlation evaluated on each ion's own D (k\_film\_<ion>, k proportional to D\textasciicircum{}0.75 through Sc\textasciicircum{}0.25), and the four ions are coupled at the wall by electroneutrality (Geraldes \& Afonso, J. Membr. Sci. 300 (2007) 20-27): the trace nitrate passes NEGATIVELY rejected under the dominant NaCl (R\_obs -4.7 \% in stage 1), as in membrane12/14.}
 \begin{tutgolden}
 \goldrow{stream}{boosted}{F}{0.462391433766}
-\goldrow{stream}{boosted}{T}{293.167551401}
+\goldrow{stream}{boosted}{T}{293.167578036}
 \goldrow{stream}{concentrate1}{F}{0.462391433766}
 \goldrow{stream}{concentrate1}{T}{293.15}
-\goldrow{stream}{concentrate2}{F}{0.302825632687}
-\goldrow{stream}{concentrate2}{T}{293.167551401}
+\goldrow{stream}{concentrate2}{F}{0.302825638418}
+\goldrow{stream}{concentrate2}{T}{293.167578036}
 \goldrow{stream}{feed}{F}{0.740384}
 \goldrow{stream}{feed}{T}{293.15}
 \goldrow{stream}{permeate1}{F}{0.277992566234}
 \goldrow{stream}{permeate1}{T}{293.15}
-\goldrow{stream}{permeate2}{F}{0.159565801079}
-\goldrow{stream}{permeate2}{T}{293.167551401}
+\goldrow{stream}{permeate2}{F}{0.159565795347}
+\goldrow{stream}{permeate2}{T}{293.167578036}
 \goldrow{kpi}{Booster}{F}{0.462391433766}
 \goldrow{kpi}{Booster}{P\_in}{133006.353641}
 \goldmore{248}
@@ -14239,21 +14281,21 @@ THE FEED IS SALTS, THE MODEL WORKS IN IONS. DSPM-DE decomposes NaCl, CaCl2 and M
 \tutreadme{D(T). The ion D0 are 25 C values; this case DECLARES the liquid viscosity (transport \{ liquid \{ viscosity \{ model Vogel; \} \} \} in its thermoPhysPropDict), so every D is corrected by Stokes-Einstein to the stage's temperature -- 0.874 at 20 C, printed on the run as [D(T)] (the booster's dissipation warms stage 2 by 0.015 K, and its factor is 0.8744). membrane21 since C402 does too (its film correlation needs the feed's viscosity, which a membrane unit now takes from the property dictionary, and a declared liquid viscosity prices the same correction); a case with a constant film and no liquid-viscosity declaration at all would run on the 25 C values and say so (the gate check\_ion\_diffusivity\_temperature holds that absence on a twin of membrane14).}
 \tutreadme{What the student sees -- and the limit it shows. In ions, the pore rejects SO4 2- almost completely (Donnan and dielectric exclusion of a divalent co-ion) while Mg2+ and Ca2+ pass in part, and Na+ and Cl- more. But the module marches SALTS, and a pore conserves CHARGE, not salts: Mg2+ crosses with Cl-, not with SO4 2-. So a salt's two legs differ in a mixture -- at the first station MgSO4's cation leg passes 0.18 mol/m3 and its anion leg 3e-4 -- and the salt basis can carry only one. The engine carries the cation leg and ANNOUNCES every salt whose legs differ ([DSPM-DE] salt 'MgSO4' in a MIXED feed ...): the permeate stream's sulfate and chloride are NOT the pore's. The published R\_obs\_MgSO4 (0.69 in stage 1) is therefore the rejection of Mg2+, not of the salt. The ion-by-ion permeate is what the props bench poreTransport prints (its ion rows). Mapping the ion permeate back onto the salt components -- or marching the module in ions -- is a model decision that has not been taken.}
 \begin{tutgolden}
-\goldrow{stream}{boosted}{F}{0.509286214672}
-\goldrow{stream}{boosted}{T}{293.165366543}
-\goldrow{stream}{concentrate1}{F}{0.509286214672}
+\goldrow{stream}{boosted}{F}{0.509273622507}
+\goldrow{stream}{boosted}{T}{293.165389817}
+\goldrow{stream}{concentrate1}{F}{0.509273622507}
 \goldrow{stream}{concentrate1}{T}{293.15}
-\goldrow{stream}{concentrate2}{F}{0.41188606117}
-\goldrow{stream}{concentrate2}{T}{293.165366543}
+\goldrow{stream}{concentrate2}{F}{0.411861195581}
+\goldrow{stream}{concentrate2}{T}{293.165389817}
 \goldrow{stream}{feed}{F}{0.739665555556}
 \goldrow{stream}{feed}{T}{293.15}
-\goldrow{stream}{permeate1}{F}{0.230379340883}
+\goldrow{stream}{permeate1}{F}{0.230391933048}
 \goldrow{stream}{permeate1}{T}{293.15}
-\goldrow{stream}{permeate2}{F}{0.0974124070833}
-\goldrow{stream}{permeate2}{T}{293.165366543}
-\goldrow{kpi}{Booster}{F}{0.509286214672}
-\goldrow{kpi}{Booster}{P\_in}{126088.857705}
-\goldmore{188}
+\goldrow{stream}{permeate2}{F}{0.0974124269264}
+\goldrow{stream}{permeate2}{T}{293.165389817}
+\goldrow{kpi}{Booster}{F}{0.509273622507}
+\goldrow{kpi}{Booster}{P\_in}{126091.123104}
+\goldmore{212}
 \end{tutgolden}
 
 \clearpage
@@ -14497,20 +14539,20 @@ NOT a validation: no number here is measured. NOT modelled: the rotor's hydrauli
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{boosted}{F}{0.132899414015}
-\goldrow{stream}{boosted}{T}{298.160135258}
+\goldrow{stream}{boosted}{T}{298.160157955}
 \goldrow{stream}{brine}{F}{0.13485326648}
 \goldrow{stream}{brine}{T}{298.15}
 \goldrow{stream}{feed}{F}{0.255555}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{hpFeed}{F}{0.122921955}
-\goldrow{stream}{hpFeed}{T}{298.431392669}
+\goldrow{stream}{hpFeed}{T}{298.432022798}
 \goldrow{stream}{permeate}{F}{0.120968102534}
 \goldrow{stream}{permeate}{T}{298.15}
 \goldrow{stream}{pxHPout}{F}{0.132899414015}
 \goldrow{stream}{pxHPout}{T}{298.15}
 \goldrow{stream}{roFeed}{F}{0.255821369015}
 \goldrow{stream}{roFeed}{T}{298.15}
-\goldmore{168}
+\goldmore{171}
 \end{tutgolden}
 
 \clearpage
@@ -14643,19 +14685,19 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
 \tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
 \tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
 \begin{tutgolden}
-\goldrow{stream}{brine}{F}{0.0803926967382}
-\goldrow{stream}{brine}{T}{298.493974918}
+\goldrow{stream}{brine}{F}{0.0803928093957}
+\goldrow{stream}{brine}{T}{298.49476531}
 \goldrow{stream}{hpFeed}{F}{0.147146755434}
-\goldrow{stream}{hpFeed}{T}{298.493974918}
-\goldrow{stream}{perm1}{F}{0.0667540586961}
-\goldrow{stream}{perm1}{T}{298.493974918}
+\goldrow{stream}{hpFeed}{T}{298.49476531}
+\goldrow{stream}{perm1}{F}{0.0667539460386}
+\goldrow{stream}{perm1}{T}{298.49476531}
 \goldrow{stream}{seawater}{F}{0.147146755434}
 \goldrow{stream}{seawater}{T}{298.15}
 \goldrow{kpi}{HPpump}{F}{0.147146755434}
 \goldrow{kpi}{HPpump}{P\_in}{100000}
 \goldrow{kpi}{HPpump}{P\_out}{5600000}
 \goldrow{kpi}{HPpump}{T\_in}{298.15}
-\goldrow{kpi}{HPpump}{T\_out}{298.493974918}
+\goldrow{kpi}{HPpump}{T\_out}{298.49476531}
 \goldrow{kpi}{HPpump}{W\_hydraulic}{14434.9614183}
 \goldmore{175}
 \end{tutgolden}
@@ -14683,19 +14725,19 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
 \tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
 \tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
 \begin{tutgolden}
-\goldrow{stream}{brine}{F}{0.080269214413}
-\goldrow{stream}{brine}{T}{298.494266428}
+\goldrow{stream}{brine}{F}{0.0802693650356}
+\goldrow{stream}{brine}{T}{298.495058169}
 \goldrow{stream}{hpFeed}{F}{0.147146755434}
-\goldrow{stream}{hpFeed}{T}{298.494266428}
-\goldrow{stream}{perm1}{F}{0.0668775410213}
-\goldrow{stream}{perm1}{T}{298.494266428}
+\goldrow{stream}{hpFeed}{T}{298.495058169}
+\goldrow{stream}{perm1}{F}{0.0668773903988}
+\goldrow{stream}{perm1}{T}{298.495058169}
 \goldrow{stream}{seawater}{F}{0.147146755434}
 \goldrow{stream}{seawater}{T}{298.15}
 \goldrow{kpi}{HPpump}{F}{0.147146755434}
 \goldrow{kpi}{HPpump}{P\_in}{100000}
 \goldrow{kpi}{HPpump}{P\_out}{5600000}
 \goldrow{kpi}{HPpump}{T\_in}{298.15}
-\goldrow{kpi}{HPpump}{T\_out}{298.494266428}
+\goldrow{kpi}{HPpump}{T\_out}{298.495058169}
 \goldrow{kpi}{HPpump}{W\_hydraulic}{14434.9614183}
 \goldmore{175}
 \end{tutgolden}
@@ -14746,20 +14788,20 @@ Target tolerance: $\pm$5 kg/h on L\_3, encoded via tol = 1.4e-6 kmol/s (= 5 kg/h
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{L1}{F}{0.243433405553}
-\goldrow{stream}{L2}{F}{0.150799960116}
-\goldrow{stream}{L3}{F}{0.0529527772724}
-\goldrow{stream}{V1}{F}{0.0870660001453}
-\goldrow{stream}{V2}{F}{0.0926334454372}
-\goldrow{stream}{V3}{F}{0.0978471828436}
-\goldrow{stream}{cond1}{F}{0.136684620221}
-\goldrow{stream}{cond2}{F}{0.0870660001453}
-\goldrow{stream}{cond3}{F}{0.0926334454372}
+\goldrow{stream}{L1}{F}{0.243510697747}
+\goldrow{stream}{L2}{F}{0.150872128698}
+\goldrow{stream}{L3}{F}{0.0529527068114}
+\goldrow{stream}{V1}{F}{0.0869887079512}
+\goldrow{stream}{V2}{F}{0.0926385690499}
+\goldrow{stream}{V3}{F}{0.0979194218862}
+\goldrow{stream}{cond1}{F}{0.137311009963}
+\goldrow{stream}{cond2}{F}{0.0869887079512}
+\goldrow{stream}{cond3}{F}{0.0926385690499}
 \goldrow{stream}{feed}{F}{0.330499405699}
-\goldrow{stream}{utilitySteam\_200kPa}{F}{0.136684620221}
-\goldrow{kpi}{effect1}{A}{107.355701067}
-\goldrow{kpi}{effect1}{A\_m2}{107.355701067}
-\goldrow{kpi}{effect1}{BPE}{0.107184566531}
+\goldrow{stream}{utilitySteam\_200kPa}{F}{0.137311009963}
+\goldrow{kpi}{effect1}{A}{106.020467527}
+\goldrow{kpi}{effect1}{A\_m2}{106.020467527}
+\goldrow{kpi}{effect1}{BPE}{0.107150417285}
 \goldmore{97}
 \end{tutgolden}
 
@@ -14930,18 +14972,18 @@ Initial guesses are placeholders -- overwritten by Nelder-Mead.
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{hotStream}{F}{0.000277777777778}
-\goldrow{stream}{liqProd}{F}{0.000262610839352}
+\goldrow{stream}{liqProd}{F}{0.000262611525256}
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
-\goldrow{stream}{vapProd}{F}{1.51669384254e-05}
+\goldrow{stream}{vapProd}{F}{1.5166252522e-05}
 \goldrow{kpi}{heater}{F}{0.000277777777778}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{500}
 \goldrow{kpi}{heater}{Q\_kW}{0.5}
 \goldrow{kpi}{heater}{Q\_per\_mol}{1800}
 \goldrow{kpi}{heater}{T\_in}{350}
-\goldrow{kpi}{heater}{T\_out}{362.794164805}
-\goldrow{kpi}{heater}{dT}{12.7941648048}
-\goldrow{kpi}{heater}{vf\_out}{0.00683923982925}
+\goldrow{kpi}{heater}{T\_out}{362.794144527}
+\goldrow{kpi}{heater}{dT}{12.794144527}
+\goldrow{kpi}{heater}{vf\_out}{0.00683666723334}
 \goldmore{65}
 \end{tutgolden}
 
@@ -15052,19 +15094,19 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.138888888889}
 \goldrow{stream}{hotStream}{F}{0.138888888889}
-\goldrow{stream}{liqProd}{F}{0.128482375685}
+\goldrow{stream}{liqProd}{F}{0.128485792426}
 \goldrow{stream}{reactorOut}{F}{0.138888888889}
-\goldrow{stream}{vapProd}{F}{0.010406513204}
-\goldrow{kpi}{economics}{COM\_d}{221221146.357}
+\goldrow{stream}{vapProd}{F}{0.0104030964628}
+\goldrow{kpi}{economics}{COM\_d}{221221476.624}
 \goldrow{kpi}{economics}{FCI}{509710.813033}
-\goldrow{kpi}{economics}{NPV}{-656434027.844}
+\goldrow{kpi}{economics}{NPV}{-656472332.698}
 \goldrow{kpi}{economics}{TCI}{586167.434987}
 \goldrow{kpi}{economics}{WC}{76456.6219549}
-\goldrow{kpi}{economics}{revenue}{86091825.6842}
+\goldrow{kpi}{economics}{revenue}{86084264.8894}
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{200000}
-\goldmore{82}
+\goldmore{121}
 \end{tutgolden}
 
 \clearpage
@@ -15246,15 +15288,15 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.138888888889}
 \goldrow{stream}{hotStream}{F}{0.138888888889}
-\goldrow{stream}{liqProd}{F}{0.128482375685}
+\goldrow{stream}{liqProd}{F}{0.128485792426}
 \goldrow{stream}{reactorOut}{F}{0.138888888889}
-\goldrow{stream}{vapProd}{F}{0.010406513204}
-\goldrow{kpi}{economics}{COM\_d}{221221146.357}
+\goldrow{stream}{vapProd}{F}{0.0104030964628}
+\goldrow{kpi}{economics}{COM\_d}{221221476.624}
 \goldrow{kpi}{economics}{FCI}{509710.813033}
-\goldrow{kpi}{economics}{NPV}{-656434027.842}
+\goldrow{kpi}{economics}{NPV}{-656472332.698}
 \goldrow{kpi}{economics}{TCI}{586167.434987}
 \goldrow{kpi}{economics}{WC}{76456.6219549}
-\goldrow{kpi}{economics}{revenue}{86091825.6846}
+\goldrow{kpi}{economics}{revenue}{86084264.8893}
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{200000}
@@ -15789,7 +15831,7 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{gasGenerator}{W\_shaft}{600000}
 \goldrow{kpi}{gasGenerator}{W\_shaft\_kW}{600}
 \goldrow{kpi}{gasGenerator}{eta\_generator}{0.97}
-\goldmore{106}
+\goldmore{110}
 \end{tutgolden}
 
 \clearpage
@@ -15832,6 +15874,55 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{compressor}{T\_in}{300}
 \goldrow{kpi}{compressor}{T\_out}{592.090873455}
 \goldmore{123}
+\end{tutgolden}
+
+\clearpage
+\tutentry{heatPump01\_ammonia\_cycle}{tutorials/steady/power/heatPump01\_ammonia\_cycle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of ammonia on its reference equation (Gao 2023): evaporator, compressor, condenser and expansion valve between two saturation pressures; the work and both duties are the result, the first law closes the loop (the heat pump and the refrigerator are this one machine).}
+\begin{tutnarrative}
+a vapour-compression cycle: the heat pump and the refrigerator are THIS machine
+
++-$\to$ [evaporator] -$\to$ vapourLP -$\to$ [compressor] -$\to$ vapourHP --+ | | twoPhaseLP [condenser] \textasciicircum{} | +------------------ [expansionValve] <------- liquidHP <-------+
+
+Ammonia on its reference equation (Gao et al. 2023, validity range of the record). The two PRESSURES are the specification of the cycle; they are the saturation pressures of the evaporating and condensing temperatures, read from the companion properties case refEoS03\_ammonia\_dome: psat(263.15 K) = 2.906396 bar psat(308.15 K) = 13.499922 bar The valve is isenthalpic (no work, no heat); the evaporator delivers saturated vapour, the condenser saturated liquid; the compressor is adiabatic with isentropic efficiency 0.75. The shaft work and both duties are RESULTS; the first law W + Q\_evaporator + Q\_condenser = 0 closes the loop.
+
+The loop is slaved (the liquid state is fixed by the condensing pressure), so the tear is the liquid with Wegstein at q = 0, as in rankine05.
+
+\end{tutnarrative}
+\tutreadme{Ammonia (pure, on its reference equation, Gao et al. 2023, valid 195.49 to 725 K) round a closed loop of four units: an expansion valve (isenthalpic, no work, no heat), an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid). 3.6 kmol/h = 0.01703 kg/s. The two pressures are the specification, the saturation pressures of the evaporating (263.15 K) and condensing (308.15 K) temperatures, read from the companion properties case props/thermo/refEoS03\_ammonia\_dome (2.906396 and 13.499922 bar). The work and both duties are RESULTS. The liquid is the tear (Wegstein, q = 0): the loop is slaved.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, "Heat uphill: the heat pump and the refrigerator", to be built), which runs this case live with five knobs and draws its T-s and log P-h diagrams on the dome of refEoS03\_ammonia\_dome.}
+\tutreadme{$\ast$ compressor shaft work 5.064 kW $\ast$ evaporator duty +18.467 kW (heat picked up at 263.15 K) $\ast$ condenser duty -23.531 kW (heat rejected at 308.15 K) $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's residual 1.0e-12 kW (globalEnergyBoundary); "more heat out than work in" is this line: the heat delivered is the work PLUS the heat picked up. $\ast$ compressor outlet 402.88 K (isentropic 373.51 K) $\ast$ vapour fraction after the valve 0.1634; the valve keeps the enthalpy (8.7118 kW on both sides) and the temperature falls 45 K because part of the liquid flashes $\ast$ COP, cooling = Q\_e/W = 3.647 and heating = -Q\_c/W = 4.647 (page arithmetic, one function in the chapter; the engine prints no COP); Carnot between the run's own temperatures 5.85 and 6.85 $\ast$ second law (reports/balances/exergyBalance\_byUnit.csv, T0 298.15 K): exergy destroyed in the valve 0.348, evaporator 0.000, compressor 0.973, condenser 0.524 kW (sum 1.844); exergy of the cold 2.456 and of the rejected heat 0.764 kW; 2.456 + 0.764 + 1.844 = 5.064 kW, the shaft work. The ledger's PLANT "efficiency" counts both heats as product; a refrigerator sells only the first, a heat pump only the second.}
+\tutreadme{Evaporator duty from the properties case: m (h\_V(263.15 K) - h\_L(308.15 K)) = 0.01703 kg/s (1 595 949.5 - 511 555.5 J/kg) = 18.4672 kW; the engine prints 18.4672 kW, equal to 1e-6 relative (an anchor row of expected). Both pressures are psat of that case, the same number in both. The property surface itself is held by the record's own check values (the run prints checkValues 100, checksReproduced 100). No experimental anchor is claimed for the cycle (MinMax: the model family's anchor is the reference equation's publication).}
+\tutreadme{(The design note of C776 quotes W 5.0621 kW and Q\_e 18.4675 kW: those were measured with the pressures typed to four digits, 2.908 and 13.50 bar, which put the evaporator at 263.164 K and break the identity above. Taking the pressures from the properties case gives 5.0641 and 18.4672 kW.)}
+\tutreadme{The chapter's five knobs are overrides of this case: evaporating temperature (240 to 283.15 K), condensing temperature (298.15 to 343.15 K), compressor isentropic efficiency (0.60 to 1.00), superheat at the evaporator exit (0 to 10 K, superheat <dT> K in place of outletState saturatedVapour) and subcooling at the condenser exit (0 to 10 K, subcool <dT> K). The saturation pressures come from the properties case (evapMin evapMax condMin condMax rows). The domain is the largest box, tried on the two ends of each knob, whose 32 corners all exit 0 and converge, whose compressor outlet stays at or below 725 K (the top of Gao2023's window) and whose log carries NO "EXTRAPOLATED" line. The smallest lift of the domain is 15 K (283.15 to 298.15 K); the evaporating temperature starts at ammonia's normal boiling point 239.82 K, rounded up to 240 K, so there is no vacuum evaporator.}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.001}
+\goldrow{stream}{liquidHP}{T}{308.150001014}
+\goldrow{stream}{twoPhaseLP}{F}{0.001}
+\goldrow{stream}{twoPhaseLP}{T}{263.14999874}
+\goldrow{stream}{vapourHP}{F}{0.001}
+\goldrow{stream}{vapourHP}{T}{402.87992242}
+\goldrow{stream}{vapourLP}{F}{0.001}
+\goldrow{stream}{vapourLP}{T}{263.14999874}
+\goldrow{kpi}{compressor}{F}{0.001}
+\goldrow{kpi}{compressor}{P\_in}{290639.6}
+\goldrow{kpi}{compressor}{P\_out}{1349992.2}
+\goldrow{kpi}{compressor}{T\_in}{263.14999874}
+\goldrow{kpi}{compressor}{T\_out}{402.87992242}
+\goldrow{kpi}{compressor}{T\_out\_isen}{373.507250339}
+\goldmore{68}
 \end{tutgolden}
 
 \clearpage
@@ -16270,7 +16361,7 @@ CHANGED, and each change is a consequence of the converter: the INTERCHANGER fal
 \goldrow{stream}{bed3Feed}{F}{7.06622552198}
 \goldrow{stream}{bed3Feed}{T}{665.985548393}
 \goldrow{stream}{chilledEffluent}{F}{6.67967535323}
-\goldrow{stream}{chilledEffluent}{T}{324.424617595}
+\goldrow{stream}{chilledEffluent}{T}{324.424617812}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
 \goldrow{stream}{compMakeup}{T}{656.394258382}
 \goldrow{stream}{compRecycle}{F}{5.48220033103}
@@ -16859,11 +16950,11 @@ CSTR single-reaction tutorial. The reaction kinetics live in constant/reactions;
 \goldrow{kpi}{reactor}{Da\_kTau}{1.0304964512}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.148314204714}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.170556972819}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
 \goldrow{kpi}{reactor}{minus\_r\_ethanol}{14.0974890182}
 \goldrow{kpi}{reactor}{tau\_s}{288.250802334}
-\goldmore{9}
+\goldmore{11}
 \end{tutgolden}
 
 \clearpage
@@ -16974,13 +17065,13 @@ The original teaching point of this case (an adiabatic reactor that heats itself
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{1.12834186439e-11}
-\goldrow{kpi}{reactor}{T}{355.169670417}
+\goldrow{kpi}{reactor}{Q\_kW}{8.14281975181e-12}
+\goldrow{kpi}{reactor}{T}{356.087465586}
 \goldrow{kpi}{reactor}{T\_guess}{350}
-\goldrow{kpi}{reactor}{T\_out}{355.169670417}
+\goldrow{kpi}{reactor}{T\_out}{356.087465586}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{dT\_rise}{5.16967041699}
-\goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00507379851038}
+\goldrow{kpi}{reactor}{dT\_rise}{6.08746558587}
+\goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00539345592593}
 \goldrow{kpi}{reactor}{nReactions}{1}
 \goldrow{kpi}{reactor}{newtonResidual}{1.38777878078e-17}
 \goldrow{kpi}{reactor}{tau\_s}{288.250802334}
@@ -17016,15 +17107,15 @@ The original teaching point (multiplicity, ignition and extinction, a start-up p
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-1.45661260831e-11}
-\goldrow{kpi}{reactor}{T}{300.040489922}
+\goldrow{kpi}{reactor}{Q\_kW}{-1.97530880541e-12}
+\goldrow{kpi}{reactor}{T}{300.045264164}
 \goldrow{kpi}{reactor}{T\_guess}{380}
-\goldrow{kpi}{reactor}{T\_out}{300.040489922}
+\goldrow{kpi}{reactor}{T\_out}{300.045264164}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{dT\_rise}{0.0404899215678}
-\goldrow{kpi}{reactor}{k\_esterification\_etac}{1.17021095214e-05}
+\goldrow{kpi}{reactor}{dT\_rise}{0.0452641640101}
+\goldrow{kpi}{reactor}{k\_esterification\_etac}{1.17095758364e-05}
 \goldrow{kpi}{reactor}{nReactions}{1}
-\goldrow{kpi}{reactor}{newtonResidual}{4.81602605018e-16}
+\goldrow{kpi}{reactor}{newtonResidual}{4.64613156975e-15}
 \goldrow{kpi}{reactor}{steadyStates}{1}
 \goldmore{9}
 \end{tutgolden}
@@ -17058,13 +17149,13 @@ The original teaching point of this case (a jacket pulling a hot, ignited reacto
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.46685585399}
-\goldrow{kpi}{reactor}{T}{338.67423416}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.473441605956}
+\goldrow{kpi}{reactor}{T}{338.937664238}
 \goldrow{kpi}{reactor}{T\_guess}{400}
-\goldrow{kpi}{reactor}{T\_out}{338.67423416}
+\goldrow{kpi}{reactor}{T\_out}{338.937664238}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{dT\_rise}{-11.3257658404}
-\goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00159927120686}
+\goldrow{kpi}{reactor}{dT\_rise}{-11.0623357622}
+\goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00163047099022}
 \goldrow{kpi}{reactor}{nReactions}{1}
 \goldrow{kpi}{reactor}{newtonResidual}{6.93889390391e-18}
 \goldrow{kpi}{reactor}{steadyStates}{1}
@@ -17100,7 +17191,7 @@ The plateau is not asserted anywhere in the dict. It is where k1 a'\_HOAc a'\_Me
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.261117514477}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.252503359874}
 \goldrow{kpi}{reactor}{T}{333.15}
 \goldrow{kpi}{reactor}{T\_out}{333.15}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
@@ -17148,17 +17239,17 @@ Eliminate the extent and what remains is ONE equation in the temperature, the te
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{5.74253055556e-05}
 \goldrow{stream}{feed}{T}{284.3}
-\goldrow{stream}{reactorOut}{F}{5.49112455398e-05}
-\goldrow{stream}{reactorOut}{T}{336.554779582}
+\goldrow{stream}{reactorOut}{F}{5.49067622447e-05}
+\goldrow{stream}{reactorOut}{T}{336.791642359}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{0.2067311}
-\goldrow{kpi}{reactor}{F\_out\_kmol\_h}{0.197680483943}
-\goldrow{kpi}{reactor}{Q\_kW}{3.69553276869e-11}
-\goldrow{kpi}{reactor}{T}{336.554779582}
+\goldrow{kpi}{reactor}{F\_out\_kmol\_h}{0.197664344081}
+\goldrow{kpi}{reactor}{Q\_kW}{3.7440273104e-11}
+\goldrow{kpi}{reactor}{T}{336.791642359}
 \goldrow{kpi}{reactor}{T\_guess}{340}
-\goldrow{kpi}{reactor}{T\_out}{336.554779582}
+\goldrow{kpi}{reactor}{T\_out}{336.791642359}
 \goldrow{kpi}{reactor}{V\_R}{0.00126615}
-\goldrow{kpi}{reactor}{dT\_rise}{52.2547795815}
-\goldrow{kpi}{reactor}{k\_hydration\_PO}{0.00964999910897}
+\goldrow{kpi}{reactor}{dT\_rise}{52.4916423594}
+\goldrow{kpi}{reactor}{k\_hydration\_PO}{0.00983439605024}
 \goldrow{kpi}{reactor}{nReactions}{1}
 \goldmore{9}
 \end{tutgolden}
@@ -17729,14 +17820,14 @@ PFR with the same kinetics and conditions as cstr01. For a first-order reaction 
 \goldrow{stream}{reactorOut}{T}{350}
 \goldrow{kpi}{reactor}{Da\_kTau}{1.0304964512}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.187959558935}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.216147964003}
 \goldrow{kpi}{reactor}{T}{350}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{X\_limiting}{0.643170231942}
-\goldrow{kpi}{reactor}{dHrxn\_kJ\_per\_mol}{-2.10412229473}
+\goldrow{kpi}{reactor}{X\_limiting}{0.643170231888}
+\goldrow{kpi}{reactor}{dHrxn\_kJ\_per\_mol}{-2.41962900102}
 \goldrow{kpi}{reactor}{tau\_s}{288.250802334}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-104.131976653}
-\goldrow{boundary}{global}{Q\_boundary\_kW}{-0.187959558935}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-104.063340453}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{-0.216147964003}
 \goldmore{8}
 \end{tutgolden}
 
@@ -17845,14 +17936,14 @@ The feed is declared at 15 bar, a leftover of the old design (a 454 K product ha
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-1.42108547152e-14}
+\goldrow{kpi}{reactor}{Q\_kW}{-7.1054273576e-14}
 \goldrow{kpi}{reactor}{T}{350}
-\goldrow{kpi}{reactor}{T\_max}{356.368279067}
+\goldrow{kpi}{reactor}{T\_max}{357.472794795}
 \goldrow{kpi}{reactor}{T\_min}{350}
-\goldrow{kpi}{reactor}{T\_out}{356.368279067}
+\goldrow{kpi}{reactor}{T\_out}{357.472794795}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{dT\_rise}{6.36827906716}
-\goldrow{kpi}{reactor}{hotSpot\_dT}{6.36827906716}
+\goldrow{kpi}{reactor}{dT\_rise}{7.47279479467}
+\goldrow{kpi}{reactor}{hotSpot\_dT}{7.47279479467}
 \goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00357499942014}
 \goldrow{kpi}{reactor}{nReactions}{1}
 \goldmore{9}
@@ -17987,18 +18078,18 @@ Try a `sweep` over operation.V\_R and watch Xn, Mn and PDI climb and the Flory-S
 \tutreadme{- The chain-statistics math is exact and standard: P.J. Flory, $\ast$Principles of Polymer Chemistry$\ast$, Cornell Univ. Press (1953), Ch. VIII--IX (the most-probable distribution and PDI = 1+p); G. Odian, $\ast$Principles of Polymerization$\ast$, 4th ed., Ch. 2; H.S. Fogler, $\ast$Elements of Chemical Reaction Engineering$\ast$, 5th ed., ?9. - The monomer/repeat component properties are ILLUSTRATIVE (clearly labelled in each .dat) --- plausible round numbers for a teaching case, not curated literature values. The Arrhenius rate is illustrative, tuned so Da = k$\tau$ $\approx$ 4 gives p $\approx$ 0.98. Curate these before any quantitative use.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
-\goldrow{stream}{polymerMelt}{F}{0.000546790479579}
+\goldrow{stream}{polymerMelt}{F}{0.000546790479585}
 \goldrow{kpi}{reactor}{Da\_kTau}{3.45604624962}
-\goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1.96844572648}
-\goldrow{kpi}{reactor}{Mn\_kg\_kmol}{3617.2596382}
-\goldrow{kpi}{reactor}{Mw\_kg\_kmol}{7120.37927639}
-\goldrow{kpi}{reactor}{PDI}{1.96844572648}
+\goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1.96844572651}
+\goldrow{kpi}{reactor}{Mn\_kg\_kmol}{3617.25964054}
+\goldrow{kpi}{reactor}{Mw\_kg\_kmol}{7120.37928109}
+\goldrow{kpi}{reactor}{PDI}{1.96844572651}
 \goldrow{kpi}{reactor}{T}{450}
 \goldrow{kpi}{reactor}{V\_R}{0.2}
-\goldrow{kpi}{reactor}{X\_limiting}{0.968445726485}
-\goldrow{kpi}{reactor}{Xn}{31.6914284054}
-\goldrow{kpi}{reactor}{Xw}{62.3828568109}
-\goldrow{kpi}{reactor}{p\_conversion}{0.968445726485}
+\goldrow{kpi}{reactor}{X\_limiting}{0.968445726505}
+\goldrow{kpi}{reactor}{Xn}{31.691428426}
+\goldrow{kpi}{reactor}{Xw}{62.382856852}
+\goldrow{kpi}{reactor}{p\_conversion}{0.968445726505}
 \goldrow{kpi}{reactor}{tau\_s}{5055.00604287}
 \goldmore{14}
 \end{tutgolden}
@@ -18379,12 +18470,12 @@ Hand check (water: v \textasciitilde{} 1.8e-5 m3/mol, Cp\_liq \textasciitilde{} 
 \goldrow{kpi}{pump01}{P\_in}{100000}
 \goldrow{kpi}{pump01}{P\_out}{7294899.53218}
 \goldrow{kpi}{pump01}{T\_in}{298.15}
-\goldrow{kpi}{pump01}{T\_out}{299.219102834}
+\goldrow{kpi}{pump01}{T\_out}{299.221528169}
 \goldrow{kpi}{pump01}{W\_hydraulic}{1300}
 \goldrow{kpi}{pump01}{W\_shaft}{2000}
 \goldrow{kpi}{pump01}{W\_shaft\_kW}{2}
 \goldrow{kpi}{pump01}{dP}{7194899.53218}
-\goldrow{kpi}{pump01}{dT}{1.06910283373}
+\goldrow{kpi}{pump01}{dT}{1.07152816868}
 \goldrow{kpi}{pump01}{eta}{0.65}
 \goldrow{kpi}{pump01}{head\_m}{735.848502288}
 \goldmore{15}
@@ -18421,12 +18512,12 @@ Hand check (water: v \textasciitilde{} 1.8e-5 m3/mol): F = 36 kmol/h = 10 mol/s 
 \goldrow{kpi}{pump02}{P\_in}{100000}
 \goldrow{kpi}{pump02}{P\_out}{3000000}
 \goldrow{kpi}{pump02}{T\_in}{298.15}
-\goldrow{kpi}{pump02}{T\_out}{298.578584734}
+\goldrow{kpi}{pump02}{T\_out}{298.579540354}
 \goldrow{kpi}{pump02}{W\_hydraulic}{523.982299285}
 \goldrow{kpi}{pump02}{W\_shaft}{806.126614285}
 \goldrow{kpi}{pump02}{W\_shaft\_kW}{0.806126614285}
 \goldrow{kpi}{pump02}{dP}{2900000}
-\goldrow{kpi}{pump02}{dT}{0.428584734406}
+\goldrow{kpi}{pump02}{dT}{0.429540354185}
 \goldrow{kpi}{pump02}{eta}{0.65}
 \goldrow{kpi}{pump02}{head\_m}{296.593530888}
 \goldmore{15}
@@ -18460,17 +18551,17 @@ The standards that fix the margins and the preferred regions (the Hydraulic Inst
 \goldrow{stream}{feed}{F}{0.768611111111}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{out}{F}{0.768611111111}
-\goldrow{stream}{out}{T}{298.226431462}
+\goldrow{stream}{out}{T}{298.226603055}
 \goldrow{kpi}{pump03}{F}{0.768611111111}
 \goldrow{kpi}{pump03}{P\_in}{120000}
 \goldrow{kpi}{pump03}{P\_out}{700000}
 \goldrow{kpi}{pump03}{T\_in}{298.15}
-\goldrow{kpi}{pump03}{T\_out}{298.226431462}
+\goldrow{kpi}{pump03}{T\_out}{298.226603055}
 \goldrow{kpi}{pump03}{W\_hydraulic}{8054.69945756}
 \goldrow{kpi}{pump03}{W\_shaft}{11868.2078251}
 \goldrow{kpi}{pump03}{W\_shaft\_kW}{11.8682078251}
 \goldrow{kpi}{pump03}{dP}{580000}
-\goldrow{kpi}{pump03}{dT}{0.0764314624467}
+\goldrow{kpi}{pump03}{dT}{0.0766030554685}
 \goldmore{26}
 \end{tutgolden}
 
@@ -18498,17 +18589,17 @@ Not applied: speed and impeller-trim corrections, and the correction of the curv
 \goldrow{stream}{feed}{F}{0.691666666667}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{out}{F}{0.691666666667}
-\goldrow{stream}{out}{T}{298.218002937}
+\goldrow{stream}{out}{T}{298.218155578}
 \goldrow{kpi}{pump04}{F}{0.691666666667}
 \goldrow{kpi}{pump04}{P\_in}{100000}
 \goldrow{kpi}{pump04}{P\_out}{735588.249099}
 \goldrow{kpi}{pump04}{T\_in}{298.15}
-\goldrow{kpi}{pump04}{T\_out}{298.218002937}
+\goldrow{kpi}{pump04}{T\_out}{298.218155578}
 \goldrow{kpi}{pump04}{W\_hydraulic}{7943.12366363}
 \goldrow{kpi}{pump04}{W\_shaft}{10881.2833463}
 \goldrow{kpi}{pump04}{W\_shaft\_kW}{10.8812833463}
 \goldrow{kpi}{pump04}{dP}{635588.249099}
-\goldrow{kpi}{pump04}{dT}{0.0680029374274}
+\goldrow{kpi}{pump04}{dT}{0.0681555777702}
 \goldmore{20}
 \end{tutgolden}
 
@@ -18722,7 +18813,7 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \tutreadme{Move the feed temperature a few kelvin: every case in the band that used to fail now runs. Compare with turbine03\_wet\_expansion\_gammaphi.}
 \begin{tutgolden}
 \goldrow{stream}{expanded}{F}{0.0138888888889}
-\goldrow{stream}{expanded}{T}{417.528931263}
+\goldrow{stream}{expanded}{T}{417.539164392}
 \goldrow{stream}{feed}{F}{0.0138888888889}
 \goldrow{stream}{feed}{T}{420}
 \goldrow{stream}{liquid}{F}{0.0107767235545}
@@ -18765,7 +18856,7 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \tutreadme{Move the feed temperature a few kelvin: every case in the band that used to fail now runs. Compare with turbine03\_wet\_expansion\_gammaphi.}
 \begin{tutgolden}
 \goldrow{stream}{expanded}{F}{0.0138888888889}
-\goldrow{stream}{expanded}{T}{366.44141541}
+\goldrow{stream}{expanded}{T}{366.445112569}
 \goldrow{stream}{feed}{F}{0.0138888888889}
 \goldrow{stream}{feed}{T}{369}
 \goldrow{stream}{liquid}{F}{0.0107767235545}
@@ -18775,8 +18866,8 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{F\_alpha}{0.0107767235545}
 \goldrow{kpi}{flash}{F\_beta}{0.0031121653344}
 \goldrow{kpi}{flash}{F\_in}{0.0138888888889}
-\goldrow{kpi}{flash}{K\_ethanol}{1.41953774527}
-\goldrow{kpi}{flash}{K\_water}{0.646858684119}
+\goldrow{kpi}{flash}{K\_ethanol}{1.41953774485}
+\goldrow{kpi}{flash}{K\_water}{0.64685868428}
 \goldrow{kpi}{flash}{P}{100000}
 \goldmore{37}
 \end{tutgolden}
@@ -19000,12 +19091,12 @@ One classifier on the `whiten` partition curve with a bypass, on a slurry: the w
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{kpi}{classifier}{solidsTo\_coarse}{0.680624162457}
+\goldrow{kpi}{classifier}{solidsTo\_coarse}{0.680624158185}
 \goldrow{kpi}{classifier}{d50c\_um}{198.194324003}
 \goldrow{kpi}{classifier}{d50\_um}{140.256034619}
 \goldrow{kpi}{classifier}{fluidTo\_coarse}{0.35}
-\goldrow{stream}{coarse}{F}{0.622298227105}
-\goldrow{stream}{fine}{F}{0.718945495117}
+\goldrow{stream}{coarse}{F}{0.62229822513}
+\goldrow{stream}{fine}{F}{0.718945497092}
 \goldrow{stream}{coarse}{T}{298.15}
 \goldrow{stream}{feed}{F}{1.34124372222}
 \goldrow{stream}{feed}{T}{298.15}
@@ -19014,7 +19105,7 @@ One classifier on the `whiten` partition curve with a bypass, on a slurry: the w
 \goldrow{kpi}{classifier}{bypass}{0.3}
 \goldrow{kpi}{classifier}{coarse\_Sv\_m2\_m3}{29453.1399675}
 \goldrow{kpi}{classifier}{coarse\_d10\_um}{47.4877531182}
-\goldmore{25}
+\goldmore{26}
 \end{tutgolden}
 
 \clearpage
@@ -19500,9 +19591,9 @@ One splitter, one slurry. The slurry carries a size distribution; each branch mu
 \goldrow{stream}{branchB}{T}{298.15}
 \goldrow{stream}{slurry}{F}{0.0644523661111}
 \goldrow{stream}{slurry}{T}{298.15}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-21015.9230891}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-20980.5680285}
 \goldrow{boundary}{global}{Q\_boundary\_kW}{0}
-\goldrow{boundary}{global}{H\_products\_kW}{-21015.9230891}
+\goldrow{boundary}{global}{H\_products\_kW}{-20980.5680285}
 \goldrow{boundary}{global}{noBoundary}{false}
 \end{tutgolden}
 
@@ -19673,14 +19764,14 @@ The flowsheet of every liquid-density demonstration: feed (1 kg/s) $\to$ pump P1
 \goldrow{stream}{feed}{F}{0.0555092978074}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{product}{F}{0.0555092978074}
-\goldrow{stream}{product}{T}{298.174193858}
+\goldrow{stream}{product}{T}{298.17424722}
 \goldrow{stream}{pumped}{F}{0.0555092978074}
-\goldrow{stream}{pumped}{T}{298.174193858}
+\goldrow{stream}{pumped}{T}{298.17424722}
 \goldrow{kpi}{P1}{F}{0.0555092978074}
 \goldrow{kpi}{P1}{P\_in}{100000}
 \goldrow{kpi}{P1}{P\_out}{300000}
 \goldrow{kpi}{P1}{T\_in}{298.15}
-\goldrow{kpi}{P1}{T\_out}{298.174193858}
+\goldrow{kpi}{P1}{T\_out}{298.17424722}
 \goldrow{kpi}{P1}{W\_hydraulic}{200.592341357}
 \goldrow{kpi}{P1}{W\_shaft}{286.560487653}
 \goldrow{kpi}{P1}{W\_shaft\_kW}{0.286560487653}
@@ -19709,14 +19800,14 @@ The flowsheet of every liquid-density demonstration: feed (1 kg/s) $\to$ pump P1
 \goldrow{stream}{feed}{F}{0.0399534705298}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{product}{F}{0.0399534705298}
-\goldrow{stream}{product}{T}{298.196458381}
+\goldrow{stream}{product}{T}{298.196524678}
 \goldrow{stream}{pumped}{F}{0.0399534705298}
-\goldrow{stream}{pumped}{T}{298.196458381}
+\goldrow{stream}{pumped}{T}{298.196524678}
 \goldrow{kpi}{P1}{F}{0.0399534705298}
 \goldrow{kpi}{P1}{P\_in}{100000}
 \goldrow{kpi}{P1}{P\_out}{300000}
 \goldrow{kpi}{P1}{T\_in}{298.15}
-\goldrow{kpi}{P1}{T\_out}{298.196458381}
+\goldrow{kpi}{P1}{T\_out}{298.196524678}
 \goldrow{kpi}{P1}{W\_hydraulic}{225.15500557}
 \goldrow{kpi}{P1}{W\_shaft}{321.650007958}
 \goldrow{kpi}{P1}{W\_shaft\_kW}{0.321650007958}
@@ -19746,7 +19837,7 @@ The flowsheet of every liquid-density demonstration: feed (1 kg/s) $\to$ pump P1
 \goldrow{stream}{product}{T}{303.15}
 \goldrow{kpi}{R1}{F\_in\_kmol\_h}{177.868127787}
 \goldrow{kpi}{R1}{F\_out\_kmol\_h}{177.868127787}
-\goldrow{kpi}{R1}{Q\_kW}{0}
+\goldrow{kpi}{R1}{Q\_kW}{-2.30993464356e-08}
 \goldrow{kpi}{R1}{T}{303.15}
 \goldrow{kpi}{R1}{T\_out}{303.15}
 \goldrow{kpi}{R1}{V\_R}{1}
@@ -19754,7 +19845,7 @@ The flowsheet of every liquid-density demonstration: feed (1 kg/s) $\to$ pump P1
 \goldrow{kpi}{R1}{nReactions}{1}
 \goldrow{kpi}{R1}{newtonResidual}{0}
 \goldrow{kpi}{R1}{tau\_s}{1212.69913516}
-\goldmore{5}
+\goldmore{6}
 \end{tutgolden}
 
 \clearpage
@@ -19778,7 +19869,7 @@ D3b of the liquid-density pilot (C378). The case's OWN measured density of its c
 \goldrow{stream}{product}{T}{303.15}
 \goldrow{kpi}{R1}{F\_in\_kmol\_h}{177.868127787}
 \goldrow{kpi}{R1}{F\_out\_kmol\_h}{177.868127787}
-\goldrow{kpi}{R1}{Q\_kW}{0}
+\goldrow{kpi}{R1}{Q\_kW}{-2.30957084568e-08}
 \goldrow{kpi}{R1}{T}{303.15}
 \goldrow{kpi}{R1}{T\_out}{303.15}
 \goldrow{kpi}{R1}{V\_R}{1}
@@ -19786,7 +19877,7 @@ D3b of the liquid-density pilot (C378). The case's OWN measured density of its c
 \goldrow{kpi}{R1}{nReactions}{1}
 \goldrow{kpi}{R1}{newtonResidual}{0}
 \goldrow{kpi}{R1}{tau\_s}{1213.8}
-\goldmore{5}
+\goldmore{6}
 \end{tutgolden}
 
 \clearpage
@@ -19856,11 +19947,11 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{F\_alpha}{0.0107767235545}
 \goldrow{kpi}{flash}{F\_beta}{0.0031121653344}
 \goldrow{kpi}{flash}{F\_in}{0.0138888888889}
-\goldrow{kpi}{flash}{K\_ethanol}{1.41953774527}
-\goldrow{kpi}{flash}{K\_water}{0.646858684119}
+\goldrow{kpi}{flash}{K\_ethanol}{1.41953774485}
+\goldrow{kpi}{flash}{K\_water}{0.64685868428}
 \goldrow{kpi}{flash}{P}{100000}
-\goldrow{kpi}{flash}{Q}{-505192.873563}
-\goldrow{kpi}{flash}{Q\_kW}{-505.192873563}
+\goldrow{kpi}{flash}{Q}{-499478.812471}
+\goldrow{kpi}{flash}{Q\_kW}{-499.478812471}
 \goldrow{kpi}{flash}{T}{353}
 \goldrow{kpi}{flash}{V\_over\_F}{0.224075904077}
 \goldmore{37}
@@ -19920,17 +20011,17 @@ thermoTest model1\_lumped\_evaporator / flowsheetDict NaCl treated as a LUMPED m
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.0201718358494}
+\goldrow{stream}{concentrated}{F}{0.0200415677784}
 \goldrow{stream}{condensate}{F}{0.0125}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0125}
-\goldrow{stream}{vapour}{F}{0.00760594192837}
+\goldrow{stream}{vapour}{F}{0.00773620999937}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{2.10541384309}
-\goldrow{kpi}{evap}{F\_conc}{0.0201718358494}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{72.6186090579}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.41954145616}
+\goldrow{kpi}{evap}{BPE}{2.12011780072}
+\goldrow{kpi}{evap}{F\_conc}{0.0200415677784}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{72.1496440023}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.417194676861}
 \goldrow{kpi}{evap}{F\_cond}{0.2251875}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{810.675}
 \goldrow{kpi}{evap}{F\_in}{0.0277777777778}
@@ -19955,17 +20046,17 @@ BPE NOTE (2026-07-02, a story in three acts): (1) frozen 25 C surface $\to$ BPE 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{concentrated}{F}{0.019900269467}
+\goldrow{stream}{concentrated}{F}{0.0199722632569}
 \goldrow{stream}{condensate}{F}{0.0125}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{saturatedSteam130C}{F}{0.0125}
-\goldrow{stream}{vapour}{F}{0.00787750831081}
+\goldrow{stream}{vapour}{F}{0.00780551452084}
 \goldrow{kpi}{evap}{A}{20}
 \goldrow{kpi}{evap}{A\_m2}{20}
-\goldrow{kpi}{evap}{BPE}{4.98457806736}
-\goldrow{kpi}{evap}{F\_conc}{0.019900269467}
-\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{71.6409700811}
-\goldrow{kpi}{evap}{F\_conc\_mass}{0.414649187781}
+\goldrow{kpi}{evap}{BPE}{4.965988705}
+\goldrow{kpi}{evap}{F\_conc}{0.0199722632569}
+\goldrow{kpi}{evap}{F\_conc\_kmol\_h}{71.900147725}
+\goldrow{kpi}{evap}{F\_conc\_mass}{0.415946155907}
 \goldrow{kpi}{evap}{F\_cond}{0.2251875}
 \goldrow{kpi}{evap}{F\_cond\_kg\_h}{810.675}
 \goldrow{kpi}{evap}{F\_in}{0.0277777777778}
@@ -20225,19 +20316,19 @@ Why ever write the C++ one, if the formula is shorter? Because some laws are not
 \begin{tutgolden}
 \goldrow{stream}{boilerFeed}{F}{0.0222222222222}
 \goldrow{stream}{boilerOut}{F}{0.0222222222222}
-\goldrow{stream}{boilerOut}{T}{518.163815094}
+\goldrow{stream}{boilerOut}{T}{512.089034259}
 \goldrow{stream}{saltReturn}{F}{0.0833333333333}
 \goldrow{stream}{saltSupply}{F}{0.0833333333333}
-\goldrow{kpi}{boilerHX}{C\_cold}{1677.77777778}
-\goldrow{kpi}{boilerHX}{C\_hot}{12795.4797468}
-\goldrow{kpi}{boilerHX}{C\_r}{0.131122694184}
-\goldrow{kpi}{boilerHX}{LMTD}{306.136144128}
-\goldrow{kpi}{boilerHX}{NTU}{0.405298013245}
-\goldrow{kpi}{boilerHX}{Q}{208465.443178}
-\goldrow{kpi}{boilerHX}{Q\_kW}{208.465443178}
+\goldrow{kpi}{boilerHX}{C\_cold}{1767.85149939}
+\goldrow{kpi}{boilerHX}{C\_hot}{12795.446237}
+\goldrow{kpi}{boilerHX}{C\_r}{0.138162551476}
+\goldrow{kpi}{boilerHX}{LMTD}{309.484644549}
+\goldrow{kpi}{boilerHX}{NTU}{0.384647692545}
+\goldrow{kpi}{boilerHX}{Q}{210417.118561}
+\goldrow{kpi}{boilerHX}{Q\_kW}{210.417118561}
 \goldrow{kpi}{boilerHX}{T\_cold\_in}{393.15}
-\goldrow{kpi}{boilerHX}{T\_cold\_out}{518.163815094}
-\goldmore{10}
+\goldrow{kpi}{boilerHX}{T\_cold\_out}{512.089034259}
+\goldmore{11}
 \end{tutgolden}
 
 \clearpage

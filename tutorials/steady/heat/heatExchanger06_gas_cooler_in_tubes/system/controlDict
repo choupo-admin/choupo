@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "A gas cooler sized from GEOMETRY: hot nitrogen at 1 atm inside the tubes, cooling water on the shell side, the overall U and area computed (Gnielinski tube side on Chapman-Enskog viscosity and modified-Eucken conductivity of nitrogen, Kern shell side on water). The gas film (h about 165 W/(m2 K)) controls and U is 131 W/(m2 K) against heatExchanger02's 3400 for water in the same bundle; NTU is 2.3, so the exchanger is NOT pinched and the film still moves the duty.";
+verbosity     3;

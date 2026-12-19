@@ -2,13 +2,13 @@
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
 stream  boosted                F                0.132899414015   1e-4
-stream  boosted                T                298.160135258    1e-4
+stream  boosted                T                298.160157955    1e-4
 stream  brine                  F                0.13485326648    1e-4
 stream  brine                  T                298.15           1e-4
 stream  feed                   F                0.255555         1e-4
 stream  feed                   T                298.15           1e-4
 stream  hpFeed                 F                0.122921955      1e-4
-stream  hpFeed                 T                298.431392669    1e-4
+stream  hpFeed                 T                298.432022798    1e-4
 stream  permeate               F                0.120968102534   1e-4
 stream  permeate               T                298.15           1e-4
 stream  pxHPout                F                0.132899414015   1e-4
@@ -25,12 +25,12 @@ kpi     Booster                F                0.132899414015   1e-4
 kpi     Booster                P_in             5332433.68415    1e-4
 kpi     Booster                P_out            5500000          1e-4
 kpi     Booster                T_in             298.15           1e-4
-kpi     Booster                T_out            298.160135258    1e-4
+kpi     Booster                T_out            298.160157955    1e-4
 kpi     Booster                W_hydraulic      402.437989387    1e-4
 kpi     Booster                W_shaft          503.047486733    1e-4
 kpi     Booster                W_shaft_kW       0.503047486733   1e-4
 kpi     Booster                dP               167566.315849    1e-4
-kpi     Booster                dT               0.0101352584317  1e-4
+kpi     Booster                dT               0.0101579545293  1e-4
 kpi     Booster                eta              0.8              1e-4
 kpi     Booster                head_m           16.7390139606    1e-4
 kpi     Booster                v_molar_liq      1.80712911623e-05 1e-4
@@ -38,12 +38,12 @@ kpi     HPpump                 F                0.122921955      1e-4
 kpi     HPpump                 P_in             200000           1e-4
 kpi     HPpump                 P_out            5500000          1e-4
 kpi     HPpump                 T_in             298.15           1e-4
-kpi     HPpump                 T_out            298.431392669    1e-4
+kpi     HPpump                 T_out            298.432022798    1e-4
 kpi     HPpump                 W_hydraulic      11773.0832018    1e-4
 kpi     HPpump                 W_shaft          14357.4185388    1e-4
 kpi     HPpump                 W_shaft_kW       14.3574185388    1e-4
 kpi     HPpump                 dP               5300000          1e-4
-kpi     HPpump                 dT               0.281392669025   1e-4
+kpi     HPpump                 dT               0.282022797555   1e-4
 kpi     HPpump                 eta              0.82             1e-4
 kpi     HPpump                 head_m           529.769584974    1e-4
 kpi     HPpump                 v_molar_liq      1.80711123019e-05 1e-4
@@ -110,13 +110,13 @@ kpi     RO                     Re_inlet         189.370249852    1e-4
 kpi     RO                     Re_max           189.370249852    1e-4
 kpi     RO                     Re_min           101.879177741    1e-4
 kpi     RO                     area_stage       490              1e-4
-kpi     RO                     c_ret_NaCl_elem1      0.725495749213   1e-4
-kpi     RO                     c_ret_NaCl_elem2      0.847694504932   1e-4
-kpi     RO                     c_ret_NaCl_elem3      0.937724409852   1e-4
-kpi     RO                     c_ret_NaCl_elem4      0.997828478583   1e-4
-kpi     RO                     c_ret_NaCl_elem5      1.03664437794    1e-4
-kpi     RO                     c_ret_NaCl_elem6      1.06252607866    1e-4
-kpi     RO                     c_ret_NaCl_elem7      1.08110838427    1e-4
+kpi     RO                     c_ret_NaCl_elem1 0.725495749213   1e-4
+kpi     RO                     c_ret_NaCl_elem2 0.847694504932   1e-4
+kpi     RO                     c_ret_NaCl_elem3 0.937724409852   1e-4
+kpi     RO                     c_ret_NaCl_elem4 0.997828478583   1e-4
+kpi     RO                     c_ret_NaCl_elem5 1.03664437794    1e-4
+kpi     RO                     c_ret_NaCl_elem6 1.06252607866    1e-4
+kpi     RO                     c_ret_NaCl_elem7 1.08110838427    1e-4
 kpi     RO                     dP_elem1         21613.8213254    1e-4
 kpi     RO                     dP_elem2         15721.1397041    1e-4
 kpi     RO                     dP_elem3         12662.8431725    1e-4
@@ -183,3 +183,6 @@ source  RO                     liquidViscosity  perConstituent,stated.seawater35
 kpi     RO                     mu_feed          0.000966         1e-4
 kpi     RO                     rho_feed         1020.48691887    1e-4
 source  PX                     liquidDensity    solutionLaw.NaCl-water exact
+kpi     PX                     T_HPout          298.15           1e-4
+kpi     PX                     T_LPout          298.15           1e-4
+kpi     PX                     dissipationHeating_K 0                1e-4

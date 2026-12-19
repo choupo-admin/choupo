@@ -1,0 +1,173 @@
+/*---------------------------------------------------------------------------*\
+  headNumbers02_fluid_map_20C --- the map of fluids: density against
+  viscosity at 20 C and 1 atm, eight liquids and three gases (a fourth gas,
+  hydrogen, with its viscosity only).
+
+  Liquid density is the property kernel's (rho_liquid_kernel; water and the
+  catalogue fluids with a reference equation read it from there), liquid
+  viscosity the records' preferred laws.  Gas DENSITY is the reference
+  equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4):
+  the property route prints no molar mass yet, so hydrogen has no density
+  row here and the map omits it from the density axis; its viscosity stays,
+  because it is the lightest gas the page quotes.  The range of the viscous
+  end is spanned by 1,3-butanediol (0.13 Pa s), inside its law's window.
+  Glycerol is not here: its record has no viscosity law, and the engine
+  refuses it by name.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        L_water;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { water 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_methanol;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { methanol 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_acetone;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { acetone 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_benzene;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { benzene 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_cyclohexane;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { cyclohexane 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_chloroform;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { chloroform 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_ethyleneGlycol;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { ethyleneGlycol 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        L_13Butanediol;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { 13Butanediol 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid );
+    }
+    {
+        name        G_N2;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { N2 1.0; } }
+        properties  ( v_molar viscosity thermal_conductivity );
+    }
+    {
+        name        G_CO2;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { CO2 1.0; } }
+        properties  ( v_molar viscosity thermal_conductivity );
+    }
+    {
+        name        G_CH4;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { CH4 1.0; } }
+        properties  ( v_molar viscosity thermal_conductivity );
+    }
+    {
+        name        G_H2;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { H2 1.0; } }
+        properties  ( v_molar viscosity thermal_conductivity );
+    }
+    {
+        name     R_N2;
+        type     referenceEoS;
+        equation Span2000;
+        state    { T 293.15 K; p 101325 Pa; }
+        output   { file R_N2.csv; }
+    }
+    {
+        name     R_CO2;
+        type     referenceEoS;
+        equation SpanWagner1996;
+        state    { T 293.15 K; p 101325 Pa; }
+        output   { file R_CO2.csv; }
+    }
+    {
+        name     R_CH4;
+        type     referenceEoS;
+        equation SetzmannWagner1991;
+        state    { T 293.15 K; p 101325 Pa; }
+        output   { file R_CH4.csv; }
+    }
+);
+
+views
+(
+    {
+        name    liquids;
+        type    table;
+        title   "Liquids differ little in density and much in viscosity: eight liquids at 20 C";
+        note    "The density is the property kernel's (water on IAPWS-95); the viscosity is the record's preferred law, each inside its own window at 293.15 K. Divide one by the other for the kinematic viscosity.";
+        columns
+        (
+            { name rho; label "density"; unit "kg/m3"; }
+            { name mu;  label "dynamic viscosity"; unit "Pa*s"; }
+        );
+        rows
+        (
+            { name water; label "water"; op L_water; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name methanol; label "methanol"; op L_methanol; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name acetone; label "acetone"; op L_acetone; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name benzene; label "benzene"; op L_benzene; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name cyclohexane; label "cyclohexane"; op L_cyclohexane; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name chloroform; label "chloroform"; op L_chloroform; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name ethyleneGlycol; label "ethylene glycol"; op L_ethyleneGlycol; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+            { name 13Butanediol; label "1,3-butanediol"; op L_13Butanediol; cells { rho rho_liquid_kernel; mu viscosity_liquid; } }
+        );
+    }
+    {
+        name    gasViscosity;
+        type    table;
+        title   "Gases differ by a factor of two in viscosity: four gases at 20 C and 1 atm";
+        note    "Chapman-Enskog over Svehla's fitted Lennard-Jones pair; the conductivity is the modified Eucken. One molar volume (ideal gas) serves all four.";
+        columns
+        (
+            { name mu;  label "dynamic viscosity"; unit "Pa*s"; }
+            { name lam; label "thermal conductivity"; unit "W/(m*K)"; }
+        );
+        rows
+        (
+            { name N2; label "N2"; op G_N2; cells { mu viscosity; lam thermal_conductivity; } }
+            { name CO2; label "CO2"; op G_CO2; cells { mu viscosity; lam thermal_conductivity; } }
+            { name CH4; label "CH4"; op G_CH4; cells { mu viscosity; lam thermal_conductivity; } }
+            { name H2; label "H2"; op G_H2; cells { mu viscosity; lam thermal_conductivity; } }
+        );
+    }
+    {
+        name    gasDensity;
+        type    table;
+        title   "Gases differ by their molar mass in density: three gases at 20 C and 1 atm";
+        note    "Reference equations (Span 2000, Span-Wagner 1996, Setzmann-Wagner 1991). Hydrogen has no row: the property route prints no molar mass yet.";
+        columns
+        (
+            { name rho; label "density"; unit "kg/m3"; }
+            { name cp;  label "heat capacity per kg"; unit "J/(kg K)"; }
+        );
+        rows
+        (
+            { name N2; label "N2"; op R_N2; cells { rho rho; cp cp; } }
+            { name CO2; label "CO2"; op R_CO2; cells { rho rho; cp cp; } }
+            { name CH4; label "CH4"; op R_CH4; cells { rho rho; cp cp; } }
+        );
+    }
+);

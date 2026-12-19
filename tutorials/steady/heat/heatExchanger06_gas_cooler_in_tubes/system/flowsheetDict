@@ -1,0 +1,59 @@
+/*---------------------------------------------------------------------------*\
+  heatExchanger06_gas_cooler_in_tubes
+  ===================================
+
+  A GAS COOLER: hot nitrogen inside the tubes, cooling water on the shell
+  side, overall U and area computed from the bundle geometry (model
+  geometry) exactly as in heatExchanger02, whose water-water exchanger this
+  case sets beside.  What changes is the fluid in the tubes: a gas at 1 atm
+  has a thermal conductivity 24 times smaller than water's and a film
+  coefficient two decades smaller, so the TUBE-SIDE gas film is the
+  controlling resistance (controllingResistanceCode 0 here, the tube side; read the
+  unit's R_inner, R_outer, R_wall).
+
+  The exchanger is NOT pinched on purpose: NTU is below 3 and the gas leaves
+  warmer than the water that cools it, so the duty is set by the exchanger
+  (UA) and not by the gas's heat capacity rate alone -- doubling the film
+  coefficient moves Q, and the page can show it.  (A pinched exchanger,
+  NTU about 8, would answer "how much heat the gas holds", not "how good
+  the film is".)
+
+  Gas film: Gnielinski on the engine's nitrogen properties (Chapman-Enskog
+  viscosity, modified Eucken conductivity); shell film: Kern on water.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        hx;
+        type        heatExchanger;
+        model       geometry;
+        inputs      ( hotTube  coldShell );
+        outputs     ( hotOut  coldOut );
+
+        operation
+        {
+            flow        counter;
+            tubeStream  hotTube;         // the GAS is inside the tubes
+
+            geometry
+            {
+                tubeID         0.016 m;
+                tubeOD         0.019 m;
+                tubeLength     1.5 m;
+                nTubes         160;
+                passes         2;
+                shellID        0.387 m;
+                baffleSpacing  0.305 m;
+                tubePitch      0.025 m;
+                tubePattern    triangular;
+                wallMaterial   carbonSteel;
+            }
+
+            tubeSide  { model Gnielinski; }
+            shellSide { model Kern;       }
+        }
+    }
+);

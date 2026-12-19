@@ -8,5 +8,5 @@
 \*-----------------------------------------------------------------------------*/
 operations
 (
-    { name naclDilute; type speciate; composition { NaCl 0.05 mol/kg; } pH solve; diagSpecies ( Na Cl ); output { file spec.csv; } }
+    { name naclDilute; type speciate; composition { NaCl 0.05 mol/kg; } pH solve; diagSpecies ( Na Cl H OH HClaq ); output { file spec.csv; } }
 );

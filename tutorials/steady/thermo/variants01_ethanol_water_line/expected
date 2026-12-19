@@ -19,9 +19,9 @@ kpi     line                   regime           2                1e-4
 kpi     line                   reynolds         94038.8136572    1e-4
 kpi     line                   velocity         0.926393836353   1e-4
 kpi     line                   viscosity        0.00088856049215 1e-4
-boundary global                 H_feeds_kW       -79039.4177294   1e-4
+boundary global                 H_feeds_kW       -78885.3216385   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -79039.4393229   1e-4
+boundary global                 H_products_kW    -78885.3432321   1e-4
 closure line                   raw_kW           -0.0215935095912 abs:0.0001
 closure line                   step_kW          0                1e-4
 closure line                   remaining_kW     -0.0215935095912 abs:0.0001

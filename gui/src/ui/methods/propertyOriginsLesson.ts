@@ -76,7 +76,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
       + "correlated value is a parameter of an equation fitted to measurements; it describes the equation and "
       + "the window of the data and is not a property of the substance.  The Antoine coefficients of the vapour "
       + "pressure and the polynomial of the ideal-gas heat capacity are of this kind, and the acentric factor "
-      + "belongs here too, since it is defined by a vapour pressure (next section).  An estimated value was "
+      + "belongs here too, since it is defined by a {@vapour-pressure|vapour pressure} (next section).  An estimated value was "
       + "never measured: the molecule is priced by its parts.  All three origins stand in one record, which is "
       + "why a value is judged by its origin and then by its number.  The table lists the fields of a record, "
       + "the origin the catalogue's record declares for each in the case of acetone, and the calculation that "
@@ -89,8 +89,6 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     n: 2,
     title: "Correlated values: vapour pressure and the acentric factor",
     defines: [
-      { id: "vapour-pressure", name: "Vapour pressure",
-        terms: ["vapour pressure", "vapor pressure"] },
       { id: "antoine-equation", name: "Antoine equation",
         terms: ["Antoine equation", "Antoine"] },
     ],

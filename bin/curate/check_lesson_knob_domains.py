@@ -178,6 +178,10 @@ DOMAINS = [
      "a mole fraction (C535)", False),
     (M + "PcSaftTheoryTool.tsx", "kij", None, 1.0,
      "eps_ij = sqrt(eps_i eps_j)(1 - k_ij) must stay positive (the slider runs 0 to 0.1; C535)", False),
+    (M + "SolventScreenTool.tsx", "radius", 0.0, None,
+     "the Hansen interaction radius R0 of a solute is a positive length in Hansen space (MPa^0.5); no model bound "
+     "caps it, the recorded values lie in the slider's 1 to 12 and the slider is the reader's assumption where no "
+     "record carries one", False),
     (M + "UnifacTheoryTool.tsx", "T", 0.0, None,
      "an absolute temperature; UNIFAC.cpp declares no temperature window (the slider runs 283.15 to 363.15 K; C535)", False),
     (M + "UnifacTheoryTool.tsx", "x1", 0.0, 1.0,

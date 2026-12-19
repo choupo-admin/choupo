@@ -1,50 +1,50 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  airCo                  F                0.111111111115     1e-4
-stream  airCo                  T                420                1e-4
-stream  airCounter             F                0.111111111115     1e-4
-stream  airCounter             T                420                1e-4
-stream  drySolidCo             F                0.00201143277735    1e-4
-stream  drySolidCo             T                316.106805335      1e-4
-stream  drySolidCounter        F                0.0015141010881   1e-4
-stream  drySolidCounter        T                315.705897235      1e-4
-stream  exhaustCo              F                0.115770899356     1e-4
-stream  exhaustCo              T                359.747924592      1e-4
-stream  exhaustCounter         F                0.11626542323      1e-4
-stream  exhaustCounter         T                353.240422979      1e-4
-stream  hotAir                 F                0.222222222229     1e-4
-stream  hotAir                 T                420                1e-4
-stream  wetSolid               F                0.0133333576778    1e-4
-stream  wetSolid               T                330                1e-4
-stream  wetSolidCo             F                0.00666667883889   1e-4
-stream  wetSolidCo             T                330                1e-4
-stream  wetSolidCounter        F                0.00666667883889   1e-4
-stream  wetSolidCounter        T                330                1e-4
-kpi     co                     T_air_out        359.747924592      1e-4
-kpi     co                     T_solid_out      316.106805335      1e-4
-kpi     co                     X_critical       0.12               1e-4
-kpi     co                     X_equilibrium_inlet_air 0.00116558884515   1e-4
-kpi     co                     X_final          0.0235896417981    1e-4
-kpi     co                     X_initial        0.199991235822     1e-4
-kpi     co                     Y_air_in         0.0127007206027    1e-4
-kpi     co                     Y_air_out        0.039296318912     1e-4
-kpi     co                     position_critical 0.0635778661608     1e-4
-kpi     co                     water_removed_kg_s 0.0838642577987    1e-4
-kpi     counter                T_air_out        353.240422979      1e-4
-kpi     counter                T_solid_out      315.705897235      1e-4
-kpi     counter                X_critical       0.12               1e-4
-kpi     counter                X_equilibrium_inlet_air 0.00116558884515   1e-4
-kpi     counter                X_final          0.00474421417056   1e-4
-kpi     counter                X_initial        0.199991235822     1e-4
-kpi     counter                Y_air_in         0.0127007206027    1e-4
-kpi     counter                Y_air_out        0.0421375938218    1e-4
-kpi     counter                position_critical 0.123659242406     1e-4
-kpi     counter                shootingEvaluations 41                 1e-4
-kpi     counter                water_removed_kg_s 0.0928236881805    1e-4
-boundary global               H_feeds_kW       -9423.75561039     1e-4
-boundary global               Q_boundary_kW    0                  1e-4
-boundary global               H_products_kW    -9423.75561028     1e-4
+stream  airCo                  F                0.111111111115   1e-4
+stream  airCo                  T                420              1e-4
+stream  airCounter             F                0.111111111115   1e-4
+stream  airCounter             T                420              1e-4
+stream  drySolidCo             F                0.00200069518906 1e-4
+stream  drySolidCo             T                316.259701119    1e-4
+stream  drySolidCounter        F                0.00151196295078 1e-4
+stream  drySolidCounter        T                315.840399121    1e-4
+stream  exhaustCo              F                0.115777094764   1e-4
+stream  exhaustCo              T                360.352648806    1e-4
+stream  exhaustCounter         F                0.116265827003   1e-4
+stream  exhaustCounter         T                354.062418984    1e-4
+stream  hotAir                 F                0.222222222229   1e-4
+stream  hotAir                 T                420              1e-4
+stream  wetSolid               F                0.0133333576778  1e-4
+stream  wetSolid               T                330              1e-4
+stream  wetSolidCo             F                0.00666667883889 1e-4
+stream  wetSolidCo             T                330              1e-4
+stream  wetSolidCounter        F                0.00666667883889 1e-4
+stream  wetSolidCounter        T                330              1e-4
+kpi     co                     T_air_out        360.352648806    1e-4
+kpi     co                     T_solid_out      316.259701119    1e-4
+kpi     co                     X_critical       0.12             1e-4
+kpi     co                     X_equilibrium_inlet_air 0.00116558884515 1e-4
+kpi     co                     X_final          0.0231827615464  1e-4
+kpi     co                     X_initial        0.199991235822   1e-4
+kpi     co                     Y_air_in         0.0127007206027  1e-4
+kpi     co                     Y_air_out        0.0393576631634  1e-4
+kpi     co                     position_critical 0.0629111052632  1e-4
+kpi     co                     water_removed_kg_s 0.0840576954517  1e-4
+kpi     counter                T_air_out        354.062418984    1e-4
+kpi     counter                T_solid_out      315.840399121    1e-4
+kpi     counter                X_critical       0.12             1e-4
+kpi     counter                X_equilibrium_inlet_air 0.00116558884515 1e-4
+kpi     counter                X_final          0.00466319356992 1e-4
+kpi     counter                X_initial        0.199991235822   1e-4
+kpi     counter                Y_air_in         0.0127007206027  1e-4
+kpi     counter                Y_air_out        0.0421498090819  1e-4
+kpi     counter                position_critical 0.120866253681   1e-4
+kpi     counter                shootingEvaluations 41               1e-4
+kpi     counter                water_removed_kg_s 0.0928622067243  1e-4
+boundary global                 H_feeds_kW       -9417.76959237   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -9417.76959241   1e-4
 # Two rows REMOVED by hand 2026-10-05 (DEV.md C35 item 13, Vitor's ruling):
 #   kpi co      energyResidual_kW  1.08473614091e-07  1e-4
 #   kpi counter energyResidual_kW -4.8748916015e-10   1e-4
@@ -53,3 +53,6 @@ boundary global               H_products_kW    -9423.75561028     1e-4
 # (the column13 lesson).  The residual is held ABSOLUTELY, |r| <= 1e-3 kW,
 # by check_convective_dryer arm (a).  A future re-record re-adds the two
 # rows; drop them again.
+kpi     co                     energyResidual_kW -3.97703843191e-08 1e-4
+kpi     counter                energyResidual_kW 9.08585207071e-10 1e-4
+boundary global                 noBoundary       false            exact

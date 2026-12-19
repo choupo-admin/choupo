@@ -32,7 +32,7 @@
   Streams (water, liquid):
       hot1 : 100 kmol/h, 380 -> 330 K   (gives up ~105 kW)
       hot2 :  60 kmol/h, 360 -> 330 K   (gives up  ~38 kW)
-      cold : 340 kmol/h, 300 -> 320 K   (takes up ~143 kW)
+      cold : 341.52 kmol/h, 300 -> 320 K   (takes up ~143 kW)
 
   The cold flow is sized so the bundle is adiabatic: cold absorbs what the
   two hot streams release.  Both hot outlets (330 K) stay above the cold

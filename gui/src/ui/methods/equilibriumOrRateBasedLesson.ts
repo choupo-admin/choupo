@@ -149,7 +149,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "E_{\\mathrm{O}}", means: "overall efficiency of a column or of a section" },
       { sym: "N_{\\mathrm{eq}}", means: "equilibrium stages that give the separation" },
       { sym: "N_{\\mathrm{real}}", means: "real trays that give the same separation" },
-      { sym: "\\lambda", means: "stripping factor, the slope of the equilibrium line over the slope of the operating line" },
+      { sym: "\\lambda", means: "{@stripping-factor|stripping factor}, the slope of the equilibrium line over the slope of the operating line" },
       { sym: "m", means: "slope dy*/dx of the equilibrium line" },
       { sym: "V", means: "molar vapour flow", unit: "kmol/s" },
       { sym: "L", means: "molar liquid flow", unit: "kmol/s" },
@@ -171,8 +171,8 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
     title: "Point efficiency of a tray from the two film resistances",
     body: "{@two-film-model|Two-film model} on a tray. The vapour passing through the liquid on a tray meets "
       + "a gas-film and a liquid-film resistance in series. Each is written as a number of "
-      + "transfer units, \\(N_G\\) and \\(N_L\\); the liquid-film term is weighted by the "
-      + "stripping factor, the first relation below, and the point efficiency "
+      + "{@transfer-unit|transfer units}, \\(N_G\\) and \\(N_L\\); the liquid-film term is weighted by the "
+      + "{@stripping-factor|stripping factor}, the first relation below, and the point efficiency "
       + "\\(E_{OG}\\), the Murphree efficiency of the vapour rising through one point of "
       + "the tray, follows for vapour in plug flow through liquid of uniform composition "
       + "in the vertical. Liquid flowing across the tray changes composition along its "

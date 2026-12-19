@@ -210,15 +210,11 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Degrees of freedom and the specifications",
-    defines: [
-      { id: "degrees-of-freedom", name: "Degrees of freedom",
-        terms: ["degrees of freedom", "degree of freedom"] },
-    ],
     body: "The balances of the preceding steps do not determine a column: the number of stages, the stage "
       + "of the feed and the flows of the products remain open, and each stage adds equations that "
       + "couple them.  Counting the independent specifications is the first check of a problem statement.  "
       + "With the feed (flow, composition and thermal state) and the pressure given, a column with a total "
-      + "condenser, a reboiler and no side draw leaves two degrees of freedom once its number of stages and "
+      + "condenser, a reboiler and no side draw leaves two {@degrees-of-freedom|degrees of freedom} once its number of stages and "
       + "its feed stage are chosen.  Any two independent quantities may be specified, for instance the "
       + "distillate flow and the reflux ratio, or the compositions of the two products, or a reboiler "
       + "duty and the recovery of the light key.  Two quantities are not independent when a balance of "

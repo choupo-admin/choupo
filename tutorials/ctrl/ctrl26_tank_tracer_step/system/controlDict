@@ -22,6 +22,6 @@ description   "A mixing tank at constant volume and throughput: a step in the tr
 verbosity     3;
 
 startTime       0;        // s
-endTime         1500;     // s  (300 s of rest, then 1200 s = 5 tau)
+endTime         1500;     // s  (300 s of rest, then five tau)
 deltaT          1.0;      // s
 writeInterval   10;       // s

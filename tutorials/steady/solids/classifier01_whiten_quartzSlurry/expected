@@ -14,12 +14,12 @@
 #  when written: solidsTo_coarse 6e-9 (the engine's feed fractions carry the
 #  grid's ratio to 9 figures), the cut sizes to 1e-11, the product F (water share + solids share) to 1e-8.
 #  NOT a validation: the parameters are illustrative and nothing is measured.
-kpi     classifier             solidsTo_coarse  0.680624162457     1e-6
-kpi     classifier             d50c_um          198.194324003      1e-6
-kpi     classifier             d50_um           140.256034619      1e-6
-kpi     classifier             fluidTo_coarse   0.35               1e-9
-stream  coarse                 F                0.622298227105     1e-6
-stream  fine                   F                0.718945495117     1e-6
+kpi     classifier             solidsTo_coarse  0.680624158185   1e-6
+kpi     classifier             d50c_um          198.194324003    1e-6
+kpi     classifier             d50_um           140.256034619    1e-6
+kpi     classifier             fluidTo_coarse   0.35             1e-9
+stream  coarse                 F                0.62229822513    1e-6
+stream  fine                   F                0.718945497092   1e-6
 # =============================================================================
 stream  coarse                 T                298.15           1e-4
 stream  feed                   F                1.34124372222    1e-4
@@ -51,6 +51,7 @@ kpi     classifier             fluidMassClosure 0                1e-4
 kpi     classifier             fluidMassFlow_kg_s 15.8333334583    1e-4
 kpi     classifier             sizeMassClosure  0                1e-4
 kpi     classifier             solidsMassFlow_kg_s 27.77777772      1e-4
-boundary global                 H_feeds_kW       -672776.520965   1e-4
+boundary global                 H_feeds_kW       -672272.711367   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -672776.520965   1e-4
+boundary global                 H_products_kW    -672272.711367   1e-4
+boundary global                 noBoundary       false            exact

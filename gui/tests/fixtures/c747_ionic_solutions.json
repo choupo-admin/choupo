@@ -1,0 +1,44 @@
+{
+ "_comment": "REAL ENGINE OUTPUT, primary build, 2026-12-19 (C747 P6 ionic-solutions): choupoProps on props/electrolyte/composition02_nacl_dilute (diagSpecies Na Cl H OH HClaq): the operationResults of the speciate operation and the run log up to the result block.",
+ "nacl": {
+  "log": "/*---------------------------------------------------------------------------*\\\n       \\|/       C hemicals     | Choupo  Choupo-dev  props  (commit f99df708b3)\n      \\\\|//      H eat-transfer | Open-source, glass-box chemical process simulator\n     \\\\\\|///     O perations    | https://choupo.org\n      \\\\|//      U nits         |\n       \\|/       P roperties    | Copyright (C) 2026 Vítor Geraldes\n        |        O ptimization  | Licence: GPL-3.0-or-later\n       /|\\                      |\n\\*---------------------------------------------------------------------------*/\n\nDescription:       A DILUTE apparent-salt analysis (NaCl 0.05 mol/kg) with the pH SOLVED: electroneutrality closes the system, the ionic strength is 0.05 mol/kg, inside the Davies activity model's range, and nothing is raised on the advisory log.\n--------------------------------------------------------\n[order] 1 operation(s) in declared order: 0 file read(s), 1 file write(s); no operation reads what a later one writes.\nProperty package:  <case>/constant/thermoPhysPropDict   (electrolyte speciation: aqueousProperties, NATIVE surface)\n[unmarked] component 'water': no `reviewStatus` declared -- this record makes no claim either way about whether its values were checked, which is not the same as claiming they are fine.  Add `reviewStatus interim;`, or `reviewed;` once a human has read them back against the sources its header already names.\n[unmarked] component 'NaCl': no `reviewStatus` declared -- this record makes no claim either way about whether its values were checked, which is not the same as claiming they are fine.  Add `reviewStatus interim;`, or `reviewed;` once a human has read them back against the sources its header already names.\n[volatility] component 'NaCl' is modelled nonvolatile (K = 0) and its record declares no volatility{} block -- the physics is UNKNOWN, not established.  Curation remedy: declare volatility { class volatile|nonvolatile|decomposes; provenance {…} } (the class only -- the falsifying Tb keeps its one home at record level).\nThermo package:    2 components, EoS = idealGas\n  components:     water NaCl \n\n>>>  Operation [0]:  naclDilute   (type = speciate)\n  speciation: feed charge imbalance 0.00% (S+ = 5.0000e-02, S- = 5.0000e-02 eq/kg; PHREEQC convention 200|S+ - S-|/(S+ + S-)) -- the SOLVED pH absorbs this analysis error\n  [chemistry] closure over the curated network: 2 equilibria activated, 0 unreachable from this feed\n  [chemistry]   HClaq: reachable from Cl;  log K(T) = -0.46 (25 C: -0.46, analytic)\n  [chemistry]   OH: reachable from the solvent + H2O;  log K(T) = -14 (25 C: -14, analytic)\n  speciation: 2 master total(s) + pH SOLVED (H+ joins the unknowns; electroneutrality sum z_i m_i = 0 closes the system), T = 298.15 K\n  aqueous activity: Davies (A = 0.5100) -- trustworthy to I ~ 0.5 mol/kg (gamma_pm within 10 % of measured for the median 1-1 or 2-1 salt; some salts exceed it from I ~ 0.15, and a 2- anion only with its ion pairs in the network), indicative beyond; a_w from phi = 1 (dilute approximation)\n  charge balance on the answer: sum z_i m_i / sum |z_i| m_i = -4.68e-15  (electroneutrality IMPOSED -- this is the residual of the row)\n  speciation: SOLVED pH = 7.003 (from electroneutrality)\n  speciation: pH scale = free H+ activity, Davies charge-symmetric single-ion convention\n  speciation: 5 species, I = 5.0000e-02 mol/kg, a_w = 0.99820  (3 gamma passes, 3 Newton steps)\n  SI:  halite -4.343\nspeciate: 5 species -> spec.csv, 1 mineral SI value(s)\n\n[summary] run 20261219T161957Z-5600  (props, direct)\n  naclDilute pH 7.003; naclDilute I 0.05000; naclDilute aw 0.9982.\n    naclDilute_pH = 7.003   <- op:naclDilute/pH\n    naclDilute_I = 0.05000   <- op:naclDilute/I\n    naclDilute_aw = 0.9982   <- op:naclDilute/aw\n\n==========================================================================\nPROBLEM SOLVED == PROBLEM POSED.  No divergence declared or imposed.\n==========================================================================\n\n--------------------------------------------------------------------------\nASSUMPTIONS AND CAVEATS: none raised.\n  Nothing was raised on the advisory log -- no extrapolation, estimate or model\n  announcement asked to be repeated here.  Announcements that do not ride the\n  log ([unmarked] records, [override] precedence) stay at their site above.\n  This line is printed even when empty so its absence cannot be read as\n  \"nothing to report\" when the truth is \"nothing looked\".\n\n",
+  "operationResults": [
+   {
+    "name": "naclDilute",
+    "type": "speciate",
+    "diagnostics": {
+     "I": 0.0500001209579,
+     "SI_halite": -4.34315902844,
+     "T_K": 298.15,
+     "aw": 0.998200117351,
+     "chargeImposed": 1,
+     "chargeResidual": -4.67876415971e-15,
+     "gamma_Cl": 0.821202924984,
+     "gamma_H": 0.821202924984,
+     "gamma_HClaq": 1,
+     "gamma_Na": 0.821202924984,
+     "gamma_OH": 0.821202924984,
+     "m_Cl": 0.0499999985858,
+     "m_H": 1.20957907743e-07,
+     "m_HClaq": 1.41418176596e-09,
+     "m_Na": 0.05,
+     "m_OH": 1.22372089414e-07,
+     "pH": 7.00291524636
+    },
+    "headline": [
+     "pH",
+     "I",
+     "aw"
+    ],
+    "units": {
+     "SI_halite": "-",
+     "T_K": "K",
+     "pH": "-"
+    },
+    "provenance": {
+     "source": "undeclared"
+    }
+   }
+  ]
+ }
+}

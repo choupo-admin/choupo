@@ -211,7 +211,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "and does not resolve per-reaction approaches (GibbsReactor.cpp; the map's own line in "
       + "GibbsMapOp.cpp).  The thermal-NO witness shows the consequence.  Formation of NO from N₂ and O₂ "
       + "is endothermic, and its equilibrium mole fraction rises with temperature over several decades, "
-      + "which is why the figure draws it on a logarithmic axis.  It occurs inside a feed, methane in air, "
+      + "which is why the figure draws it on a {@logarithmic-scale|logarithmic axis}.  It occurs inside a feed, methane in air, "
       + "whose overall transformation is exothermic combustion, and the direction is read from the "
       + "overall transformation.  Every cell therefore takes \\(T + |\\Delta T|\\).  For the combustion "
       + "that is the direction that under-predicts conversion.  For the NO, which rises with temperature, "

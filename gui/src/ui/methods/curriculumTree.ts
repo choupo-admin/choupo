@@ -192,6 +192,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
                 { tool: "cosmo-sac-theory", label: "COSMO-SAC", why: "Activity coefficients from the screening charge of the molecules alone: sigma profiles and the segment interactions, with no pair data." },
                 { tool: "solvent-mixture", label: "Solvent choice", why: "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs." },
+                { tool: "solvent-screen", label: "Solvent screen", why: "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute." },
                 { tool: "database-to-parameters", label: "Regression", why: "An NRTL pair regressed on measured bubble points, with its grade." },
                 { tool: "fitted-model-limits", label: "Validity", why: "Consistency of the data, fit windows, extrapolation, and the partition between two liquids." },
               ],
@@ -224,9 +225,10 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "electrolyte-solutions", title: "Electrolyte solutions",
-          intro: "Speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+          entry: "ionic-solutions",
+          intro: "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
           children: [
-            { toWrite: "ionic-solutions", title: "Entry: a simple speciation with balances, electroneutrality and activities" },
+            { tool: "ionic-solutions", label: "Ionic solutions", why: "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine." },
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",
@@ -267,6 +269,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "dimensionless-groups", label: "Dimensionless groups", why: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined." },
             { tool: "correlation-simplicity", label: "Dimensional analysis", why: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple." },
             { tool: "fast-and-slow", label: "Time scales", why: "Reduced models from fast and slow variables, with error and window." },
+            { tool: "orders-of-magnitude", label: "Orders of magnitude", why: "The numbers an engineer carries, each with its reason and the case where it fails." },
           ],
           seeAlso: [
             { tool: "thiele", why: "Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor." },
@@ -521,7 +524,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
             { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
-            { tool: "distillation-not-the-villain", label: "Heat pump", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
+            { tool: "distillation-not-the-villain", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
           ],
           seeAlso: [
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },

@@ -1,0 +1,88 @@
+<<<Choupo:unit-start name=mixer type=mixer phase=iterate pass=0>>>
+<<<Choupo:unit-start name=reactor type=cstr phase=iterate pass=0>>>
+<<<Choupo:unit-start name=column type=distillationColumn phase=iterate pass=0>>>
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+<<<Choupo:unit-start name=mixer type=mixer phase=iterate pass=9>>>
+<<<Choupo:unit-start name=reactor type=cstr phase=iterate pass=9>>>
+<<<Choupo:unit-start name=column type=distillationColumn phase=iterate pass=9>>>
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+<<<Choupo:tear-iter iter=0 residual=2.740137e-02 tears=1 after=10>>>
+<<<Choupo:unit-start name=mixer type=mixer phase=iterate pass=10>>>
+<<<Choupo:unit-start name=reactor type=cstr phase=iterate pass=10>>>
+<<<Choupo:unit-start name=column type=distillationColumn phase=iterate pass=10>>>
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.076e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+<<<Choupo:unit-start name=mixer type=mixer phase=iterate pass=19>>>
+<<<Choupo:unit-start name=reactor type=cstr phase=iterate pass=19>>>
+<<<Choupo:unit-start name=column type=distillationColumn phase=iterate pass=19>>>
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.805e-10   of the feed (tolerance 1.000e-09)
+<<<Choupo:tear-iter iter=1 residual=2.162089e-04 tears=1 after=20>>>
+<<<Choupo:unit-start name=mixer type=mixer phase=iterate pass=20>>>
+<<<Choupo:unit-start name=reactor type=cstr phase=iterate pass=20>>>
+<<<Choupo:unit-start name=column type=distillationColumn phase=iterate pass=20>>>
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.803e-10   of the feed (tolerance 1.000e-09)
+Recycle converged in 2 Newton iteration(s)  (|r|2 = 8.815e-08).
+<<<Choupo:unit-start name=mixer type=mixer phase=final pass=21>>>
+<<<Choupo:unit-start name=reactor type=cstr phase=final pass=21>>>
+  Converged:        yes
+<<<Choupo:unit-start name=column type=distillationColumn phase=final pass=21>>>
+  Converged:     yes
+  Outer iter.:   11
+  Stage balance: 1.805e-10   of the feed (tolerance 1.000e-09)

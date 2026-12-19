@@ -162,7 +162,7 @@ EXCLUSIONS = [
                  "*.webmanifest", "*.manifest", "bin/curate/helmholtz/*.txt",
                  "bin/curate/svehla1962/*.txt", "bin/curate/fixtures/*",
                  "bin/curate/carried_kinds/*", "bin/curate/*.expected",
-                 "gui/tests/fixtures/*.csv", "site/fonts/*.woff2"]),
+                 "gui/tests/fixtures/*.csv", "gui/tests/fixtures/*.log.txt", "site/fonts/*.woff2"]),
     _e("test-fixture-case",
        "case dictionaries and records a test probe builds a package from: "
        "case files, the kind tutorials/ holds (outside this slice); each "

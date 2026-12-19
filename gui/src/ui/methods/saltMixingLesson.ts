@@ -51,13 +51,13 @@ export const SALT_MIXING_STEPS: readonly LessonStep[] = [
     title: "Solubility product",
     body: "A crystal of the salt MX in contact with water dissolves until the "
       + "{@chemical-potential|chemical potential} of MX in solution equals that of the solid. On "
-      + "the molality scale, with activity coefficients referred to infinite "
+      + "the {@molality|molality} scale, with activity coefficients referred to infinite "
       + "dilution in water, that equality is one number per salt and per "
       + "temperature, the solubility product. It carries no information about "
       + "other solutes: a second salt acts only through the molalities it "
       + "adds and through the activity coefficients it changes. "
       + "For a salt alone the product reduces to the measured solubility "
-      + "and the mean ionic activity coefficient at that molality.",
+      + "and the {@mean-ionic-activity-coefficient|mean ionic activity coefficient} at that molality.",
     formula: String.raw`\begin{aligned}
 K_\mathrm{sp}(T) &= a_M\, a_X = m_M\, \gamma_M \; m_X\, \gamma_X\\
 \text{one salt alone:}\quad K_\mathrm{sp}(T) &= \left(m_\mathrm{sat}\, \gamma_\pm\right)^2,
@@ -97,7 +97,7 @@ K_\mathrm{sp}(T) &= a_M\, a_X = m_M\, \gamma_M \; m_X\, \gamma_X\\
     body: "KCl added to a solution saturated with NaCl acts in two ways at "
       + "once. The chloride molality rises, so that the product stays at "
       + "K_sp the sodium molality must fall: the common-ion effect. The "
-      + "ionic strength rises too, which changes every activity coefficient; "
+      + "{@ionic-strength|ionic strength} rises too, which changes every activity coefficient; "
       + "the sign of that second effect depends on the position of the "
       + "solution on its γ(I) curve, and a saturated brine is far from "
       + "dilute. Freezing the activity coefficients at their values in the "
@@ -502,7 +502,7 @@ export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
     body: "The catalogue holds no Al-Cl Pitzer record. A 3:1 salt mixed with "
       + "a 1:1 salt also brings the unsymmetric E_θ term (non-zero for ions of "
       + "different charge), and Al³⁺ hydrolyses: Farelo et al. (2005) report "
-      + "pH 2.75 and 1.47 at 0.375 and 1.49 mol/kg AlCl₃. Those systems are "
+      + "{@ph|pH} 2.75 and 1.47 at 0.375 and 1.49 mol/kg AlCl₃. Those systems are "
       + "tabulated as measured." },
   { id: "engine-vs-chapter", title: "Chapter arithmetic and engine",
     body: "The chapter's Pitzer sums and its estimate of θ and ψ are written "

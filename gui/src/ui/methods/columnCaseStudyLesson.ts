@@ -95,7 +95,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "A first estimate before any stage is solved",
-    body: "Before the rigorous column, a shortcut gives the order of magnitude.  On the full feed the engine's shortcut "
+    body: "Before the rigorous column, a shortcut gives the {@order-of-magnitude|order of magnitude}.  On the full feed the engine's shortcut "
       + "stops, and says why: three butenes boil between the keys.  The sentence is on the card, verbatim.  A second "
       + "case lists the feed without them (a named change) and the shortcut answers: a minimum number of stages, a "
       + "minimum reflux, and the stages at the plant's reflux.  That reflux is only a little above the minimum, where "
