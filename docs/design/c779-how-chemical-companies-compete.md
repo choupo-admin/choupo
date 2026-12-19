@@ -584,3 +584,382 @@ at 0.380 and 0.692 reproduce `sens_price_ProductNH3_NPV_{low,high}`.
    design measured; E2 and E3 go to Main.
 5. The first-edition record of Porter 1980 not being found, the chapter cites
    the edition whose record was verified.
+
+## Independent review (2026-12-20)
+
+Reviewer: R0, independent of the designer.  Worktree on
+`claude/choupo-simulator-new-session-s494v2` at 586377a6b5.  Primary
+binary, scratch copies only.  Re-run: producers A (H2 1.7), C (shipped)
+and H (H2 8.0), each at product prices 0.380 / 0.530 / 0.692, plus scale
+0.25 and 4 at H2 2.0 by the eleven substitutions of section 11.  Twenty
+runs in all, every one exit 0.  Every number in sections 2.1, 2.2 and 2.4
+that these runs touch reproduces to the printed digits: cash 0.5247 /
+0.5912 / 1.9215; full 0.5496 / 0.6172 / 1.9679; NPV A -392.2 / -45.4 /
++329.2 (IRR 69.52 %); NPV C -548.4 / -201.5 / +173.1 (IRR 41.69 %); NPV H
+-3671.7 / -3324.8 / -2950.3 M EUR; scale 4: FCI 127.99 M EUR, cash 0.5807,
+full 0.6026; scale 0.25: 15.21, 0.6234, 0.6571; `C_OL` 1 114 402.72 in
+both.  The arithmetic of section 0 item 3, the cumulative widths, 0.946,
+0.577 and "64 %" all check.  What follows is about meaning, not digits.
+
+### A. Findings that affect K1 (steps 1-6): relay first
+
+**S1-1: "operating rate" is two different ratios in K1.**  The widths of
+table 2.1 are the annual production at `streamFactor 0.90`, i.e. 7884 h
+(section 2.1; `system/postDict:164`).  They are not the nameplate.  The
+card that section 5 proposes defines operating rate as "the fraction of
+the nameplate capacity in use".  By that card, the industry rates of step
+6 are 2300/(2430.4/0.9) = 0.852 and 2300/(3985.8/0.9) = 0.519, not 0.946
+and 0.577.  Each producer's cost is also computed at 0.9.  K1 must pick
+one definition before it writes the toggle test:
+(a) widths = nameplate (production / streamFactor), and every cost stays
+"at 90 % on stream"; or
+(b) widths = the run's production, and the card says "fraction of the
+available production (nameplate times on-stream factor)".
+Either is defensible.  Shipping both is not.
+
+**S1-2: demand above capacity is undefined in the page function.**  The
+demand knob runs from 300 to 3900 kt/yr.  With B off (the step-6 toggle),
+capacity is 2430.4 kt/yr, so every demand from 2430 to 3900 finds no
+marginal producer.  The lookup must return "short of capacity".  For
+that case, chart 1 draws no price line and chart 2 ends at operating rate
+1.  Write the sentence: the price then rises above the last cash cost
+until demand gives way or imports arrive.  Two more rules:
+- At an exact boundary (demand = a cumulative width), the convention is
+  the lower producer.
+- The three-demand test of section 8 also runs with B off at 3900.
+
+**S2-1: two horizons are presented as one price rule.**  M-3 sets the
+price at the marginal producer's CASH cost.  Step 4 then says "a producer
+between its variable and its cash cost runs and loses".  If such
+producers keep running, the short-run floor is the marginal plant's
+VARIABLE cost, not its cash cost.  In the trough of step 6, C is marginal
+with 33 kt of spare capacity (2333.2 - 2300).  Competition with spare
+capacity pushes the price toward C's variable cost (0.5639), not its
+cash cost (0.5912).
+
+The page should say: over weeks the price can fall to the variable cost
+of the marginal plant; over a year a plant that does not recover its
+cash cost is idled or closed, so the cash-cost curve is the floor of the
+medium term.  Chart 1 should draw both outlines, variable and cash, and
+the price lookup should be named "medium-term".  This keeps the brief's
+rule (the curve on cash cost) and removes the contradiction.
+
+**S2-2: what the engine's "cash" and "variable" rows contain.**
+- Cash = `productionCostPerKg` = COM_d / annual product mass
+  (`EconomicsPass.cpp:324, 1872-1874`; the log prints "COM_d (total) ...
+  [depreciation NOT included]").  So cash = 0.180 FCI + 2.73 C_OL +
+  1.23 (C_RM + C_UT + C_WT).  It has no depreciation and no return.
+  Calling it the cash cost is right.
+- Full = `breakEven_price_ProductNH3`.  This is the price at NPV = 0: 10 %
+  discount, 21 % tax, straight-line depreciation over 9 years.  Right.
+
+However, Turton's 1.23 and 2.73 are not "variable" and "labour".  They
+carry the general expenses priced as fractions of COM: patents and
+royalties 0.03 COM, distribution and selling 0.11 COM, R&D 0.05 COM, and
+1/(1-0.19) = 1.235.  (This is the reviewer's reading of Turton et al.,
+Table 8.2; the builder checks the table before printing the split.)
+
+Consequences:
+- The engine's "variable" 0.5639 for C is the direct variable cost
+  (C_RM + C_UT + C_WT)/m = 0.4585, plus 23 % of it as selling, R&D and
+  royalty.
+- That 0.4585 is designer's arithmetic: 0.5639/1.23 = (145.868 + 32.413)
+  M EUR / 388.86 kt.
+- The cost to stop a plant ("below it the plant stops", M-2) is the
+  direct variable cost, not 1.23 times it.
+- A trade cost curve's cash cost is usually a plant-gate cost.  The
+  engine's includes selling and R&D.
+
+K1 must name the rows as what they are.  The variable row is "Turton's
+variable group, 1.23 (C_RM + C_UT + C_WT)", with the direct part (C_RM,
+C_UT, C_WT are golden rows) shown inside it, or the architect decides
+which of the two is the step-2 "variable cost" (decision D-1).  The cash
+cost is "COM_d: every cash cost of making and selling, without
+depreciation and return on capital".
+
+Two more facts about these rows:
+- `C_UT` is NET of a declared HP-steam credit (`C_UT_credit`
+  -15 692 124).
+- The run prints two lower bounds: one duty unpriced, so "the utility
+  bill below is a LOWER BOUND ... COM_d, NPV, IRR inherit that", and the
+  refrigerated tank is priced as an atmospheric one.
+
+So every cash cost on the curve is a lower bound, and the step-2 limit
+says so in one sentence.
+
+**S2-3: the capital part is the synthesis loop's only, and K1 must not
+teach that capital barely matters.**  The FCI is 42.0 M EUR for about
+389 kt/yr.  The hydrogen and nitrogen plants are outside the battery
+limit (bad news 2).  So FCI/revenue = 42.0/206.1 = 0.20, and full minus
+cash for C is 0.026 EUR/kg (designer's arithmetic on table 2.1).  An
+integrated ammonia plant carries the reformer or electrolyser in its own
+capital.  Here that capital is inside the bought hydrogen price: the
+cited 1.7-3.9 are "full LCOH" (ACER p. 50, in the case's provenance).
+
+Three effects on K1:
+1. The cash cost of these eight producers contains another company's
+   capital charge and margin, inside the hydrogen price.
+2. The gap between the two outlines of chart 1 is unrepresentatively
+   thin.
+3. A small price premium gives an enormous return: 0.692 against a full
+   cost of 0.617 gives an IRR of 41.7 % (golden).
+
+Step 2 or step 3 must say, once: the eight producers are merchant buyers
+of hydrogen; the capital of making hydrogen is inside its price; an
+integrated producer carries it as its own fixed capital, so its cash cost
+is lower and the gap to its full cost wider.  Without this sentence the
+step-6 cycle (whose cause is capital intensity: Lieberman 1987b, Gilbert
+& Lieberman 1987) sits on a plant with almost no capital.
+
+**S2-4: step 6 prices whole lifetimes as if they were cycle years.**
+- "The NPV of C at the two prices by two live runs" holds 1.9215 EUR/kg,
+  a peak price, for every year of the project.  The IRR follows from
+  that.
+- The two golden ends, -548.4 and +173.1 M EUR, are the lowest and
+  highest MONTH of 2025, each held for the life (provenance `method`).
+
+The cycle's own quantity is the year's cash margin at each price: (price
+- cash cost) x annual production.  That is page arithmetic on table rows
+and no NPV formula.  The NPVs may stay, each labelled "if this price held
+for the plant's life".  The golden pair is labelled "the cheapest and the
+dearest month of 2025, held for the life".  Otherwise a student reads a
++173 M EUR project out of one good month.
+
+**S2-5: step 5 needs a qualified sentence.**  Bad news 3 is arithmetically
+true: 0.5247 < 0.530 < 0.5496, and every other cash cost is above 0.530.
+As written ("nobody on the curve earns the cost of capital at the public
+price"), it lets a student conclude that the ammonia industry loses
+money.  The case's own provenance contradicts that reading:
+- 0.530 is the EU's IMPORT UNIT VALUE, a customs (CIF) value at the
+  border, before duty and terminal costs.  It is the price at which
+  producers outside the EU deliver profitably enough to keep shipping.
+- The provenance's own context row puts the US Gulf FOB price at 0.439
+  EUR/kg in 2025 (USGS).
+- The eight producers buy hydrogen at a cost that includes the hydrogen
+  maker's capital and, per ACER footnote 61 as the case quotes it, may or
+  may not include CO2 allowances (0.54-0.77 EUR/kg H2).
+- The loss years' NPV includes a group tax credit (43.7 M EUR of C's
+  NPV, `taxCreditOnLoss_NPV`).
+
+Proposed page sentence, every number from the case's provenance or
+table:
+
+> At the EU's 2025 import price only producer A covers its cash cost and
+> none covers its full cost.  The eight are a construction of merchant
+> buyers of hydrogen in Europe, each paying a full cost of hydrogen that
+> includes the capital and margin of the plant that made it.  The import
+> price is set by producers who make their own hydrogen from natural gas,
+> mostly outside the EU, and deliver to the border at 0.530 EUR/kg.  What
+> the curve shows is that these eight sit high on the world's curve, not
+> that ammonia is made at a loss.
+
+The clause "mostly outside the EU" needs a reference (M-6).  Without one
+it is cut to "producers outside this construction".  The step-5 break-even
+hydrogen price (1.6129) is "at the declared ammonia price 0.530".
+
+**S2-6: labour and scale.**  `C_OL` is the same at 0.25x and 4x (rerun):
+N_OL = sqrt(6.29 + 31.7 P^2 + 0.23 N_np) counts equipment, not size (log
+line "N_OL = sqrt(...) = 3.01/shift").  This is a property of Turton's
+method, not a finding about plants.  Bad news 4's "Labour does not move
+with scale at all" becomes "in Turton's labour estimate, which counts the
+units and not their size, ...".  This touches K1 because producers B and
+D are scale producers on chart 1.
+
+**S3-1 (K1).**  `cash-cost` must not carry "variable cost" as a TERM
+(section 5, "variable cost named inside it").  That would mark every
+"variable cost" in `plant-running-cost`, and in `economics-from-zero`
+once built, as a link to the cash cost.  Either no term, or a home
+`variable-cost` (decision D-1).
+
+**S3-2 (K1).**  sines-pta's quoted "cash cost" (`sinesPtaLesson.ts:424,
+608, 899`) is the SAME concept, with another perimeter.  It should be a
+mark, not an `other-sense` row.  `plantCostLesson.ts:227` ("days of cash
+cost held as minimum cash") is COM_d itself and is marked too.
+
+**S3-3 (K1, D2).**  Step 2 must not print COM_d = 0.180 FCI + 2.73 C_OL +
+1.23(...) or V = 1.23(...).  Those are the equations of the
+`operating-cost` home (`plantRunLesson.ts:61`) and the `break-even` home
+(`:181`), and D2 would flag them.  Mark the homes and show the numbers.
+
+### B. Findings for K2 and K3
+
+**S2-7: the scale exponent is partly the cost correlations' range, not
+plants.**
+- At 4x, four exchangers lie outside Turton's area range [10, 1000] m2
+  (Chiller 4721, EffluentCooler 2810, FeedPreheater 2678, WaterCooler
+  2641; "cost EXTRAPOLATED").
+- At 0.25x the recycle compressor (212.5 kW) is below [450, 3e4] kW and
+  LetdownHP is below range.
+- The exchanger log-quadratic bends upward when extrapolated, which is
+  where the 0.832 of the 2x-4x interval comes from.  A designer would
+  install parallel shells.
+
+The table may show 0.71-0.83 only with: "two ends of this range rest on
+costs extrapolated outside the correlations' sizes (named in the run)".
+The six-tenths comparison must also say that the "plant" here is the
+synthesis loop without its hydrogen plant, so "scale is second order"
+holds for this battery limit only (S2-3).  Haldi & Whitcomb 1967 (DOI
+verified) is the reference for whole plants.
+
+**S2-8: the indexed-price lesson is an artefact of Turton's
+percentages.**  Section 2.5 says the pass-through "covers the hydrogen
+and not the 0.23 Turton lays on it".  That 0.23 is selling, R&D and
+royalty priced as fractions of COM (S2-2).  Real selling expenses do not
+rise with the hydrogen price.  At pass-through 1.23 x 0.18025 the NPV is
+flat by construction.  The page must say the residual exposure at
+pass-through 0.18025 is the estimate's allocation, not a cost a seller
+carries.  Otherwise the "which party carries the rest" sentence teaches
+the method's artefact as a commercial fact.
+
+**S2-9: what the operating-rate family shows about take-or-pay.**  It
+shows the seller's EXPOSURE to volume: `streamFactor` scales revenue,
+raw materials and utilities together.  It does not show the clause.
+Under take-or-pay, revenue is floored at the minimum paid quantity while
+the variable cost follows actual production.
+
+In THIS case the natural take-or-pay sits on the FEED side.  Over-the-
+fence supply of hydrogen and nitrogen is the textbook place for it, and
+there it moves the volume risk TO the ammonia plant: the plant pays for
+gas it does not take.  The page must say which side each clause protects.
+It must not label the 133-329 M EUR band "take-or-pay"; it is "the volume
+risk the clause would reallocate".
+
+Masten & Crocker 1985 (AER 75(5) 1083-1093, verified) is about a gas
+buyer and producer; cite it for the mechanism, not for ammonia.  E2 stays
+the way to make it a run.
+
+**S2-10: the geography step (architect's decision 3).**
+1. Section 10 still says "exchange rates, freight and tariffs" stay out.
+   Decision 3 brings two of them in.  Section 10 is rewritten in the
+   same commit that writes K2's brief.
+2. Duty is AD VALOREM on the customs (CIF) value, not an additive EUR/kg:
+   delivered = (FOB + freight + insurance) x (1 + duty) + terminal and
+   inland costs.  The duty must be dated and its partner regime named.
+   - For CN 2814 10 00 the EU conventional rate is 5.5 %.
+   - It was suspended 16-12-2022 to 17-06-2023 (Regulation (EU)
+     2022/2465).
+   - It is suspended again under a tariff quota from 2026.  The reviewer
+     saw this in secondary sources only; Official Journal not read.
+   - Preferential origins enter at zero, and Russia and Belarus are
+     excluded from the suspension.
+   - So "duty" is a declared assumption with a range including 0, and
+     its reference is TARIC or the regulation, verified before use.
+3. Freight per TONNE is the right first model, because it is what makes
+   low-value products regional.  `plant-running-cost` step 7 already
+   prints P_CIF = P_FOB (1 + phi + nu) with freight as a FRACTION of FOB
+   (`plantRunLesson.ts:237`).  The geography step marks it (D2: never
+   reprints it) and says why it uses a per-tonne freight.
+4. Import parity at the importer = marginal exporter's FOB + freight +
+   insurance + duty + terminal.  Export parity (netback) at the exporter's
+   gate = destination price - freight - insurance - terminal (- export
+   duty).
+5. With two regions, one freight and inelastic demands, the equilibrium
+   is a transport problem.  Two separate lookups are wrong whenever trade
+   flows.  The page function must:
+   - solve it (a scan over the traded quantity on the two merit orders
+     suffices);
+   - hold |p1 - p2| <= freight, with equality when trade flows;
+   - be tested on a hand case with trade, without trade, and at the
+     freight that switches it.
+6. Sanity check of the arithmetic the page implies, from the case's own
+   provenance: US Gulf FOB 2025 = 450 USD/short ton / 907.185 kg /
+   1.12998 USD/EUR = 0.4390 EUR/kg (matches the provenance); EU import
+   unit value 0.530 (CIF, before duty).  The difference, 0.091 EUR/kg, is
+   NOT a freight figure (different origins, mix and contracts) and must
+   not be presented as one.  Illustration: producer A exporting with an
+   assumed 0.05 EUR/kg freight and 5.5 % duty delivers duty-paid at
+   (0.5247 + 0.05) x 1.055 = 0.606 EUR/kg.
+7. "Products that travel badly have regional markets" is a reference
+   statement (M-6).  Ammonia itself is shipped worldwide in refrigerated
+   carriers, so the page must not use ammonia as the example of a
+   regional product without a source.
+
+**S3-4.**  Step 4's closure rule needs a short qualifier: idling,
+mothballing and closure differ, and closure also depends on the expected
+recovery.  "Runs" and "closes" are the page's model, said once.
+
+**S3-5.**  Producer B at 4x is 4735 t/day (4 x 1183.7).  Whether a single
+train of that size exists is not claimed; it is a construction.  Say
+"four trains' worth" or keep it as one plant explicitly unreal.
+
+**S3-6.**  Step 11's royalty of `economics04` sits on top of Turton's
+0.03 COM allowance for patents and royalties inside 1.23 (S2-2).  Flag
+this as a possible double count in the step's limit, or ask Main (E7)
+whether a declared `royalty {}` removes the allowance.
+
+### C. Homes, D1/D2, references, the row
+
+- **Homes** (`generated/conceptLinks.json`, 161 concepts at this sha):
+  - None of `cost-curve`, `marginal-producer`, `cash-cost`,
+    `operating-rate`, `capacity-cycle`, `commodity-chemical`,
+    `specialty-chemical`, `vertical-integration`, `take-or-pay`,
+    `formula-pricing`, `barrier-to-entry`, `experience-curve`,
+    `delivered-cost`, `import-parity` or `netback` exists, and no term of
+    any concept contains these words.
+  - The marked homes exist as section 5 says: `break-even`,
+    `operating-cost`, `cash-flow`, `net-present-value`, `discount-rate` in
+    `plant-running-cost`; `capital-cost` and `six-tenths-rule` in
+    `plant-cost`; `production-capacity` and `economic-potential` in
+    `product-to-investment`.
+  - No collision with C525's new homes (`income-statement`, `ebitda`,
+    `taxable-income`, `cash-flow-statement`, `balance-sheet`,
+    `retained-earnings`, `equity-return`, `depreciation`,
+    `working-capital`, `internal-rate-of-return`, `payback-time`).
+  - `demand-forecast` and `sines-pta` home nothing today.
+  - `sines-pta` already quotes "import price parity protection"
+    (`sinesPtaLesson.ts:427`) and a merchant discount for freight
+    (`:317`).  Both become marks of `import-parity` and `netback` in K3.
+- **D1:** no step title of section 4 folds to a concept name.  The
+  geography step must not be titled "Delivered cost" or "Netback".
+- **D2:** see S3-3 and S2-10 item 3.
+- **References** (sample of eight checked today, generic queries):
+  - On Crossref by DOI, title, authors, journal, volume, issue and first
+    page match section 7: Lieberman 1987b (10.2307/2555640), Lieberman
+    1991 (10.2307/2098455), Gilbert & Lieberman 1987 (10.2307/2555532),
+    Ghemawat 1984 (10.2307/2098506), Spence 1977 (10.2307/3003302),
+    Haldi & Whitcomb 1967 (10.1086/259293; issue "4, Part 1"), Arora 1997
+    (10.1016/S0048-7333(97)00014-0).
+  - Masten & Crocker 1985 (AER 75(5) 1083-1093) matches the EconPapers
+    record of the journal.
+  - No attribution error was found.  The records are plausible for what
+    each step cites them for, on title and abstract only, as the design
+    says.
+- **The row (C779):** "o engenheiro que sabe dimensionar a fábrica tem de
+  saber porque é que ela ganha ou perde dinheiro contra as outras".  The
+  design answers it with a live curve and a cycle on engine numbers, which
+  is the right instrument.  The risk to the row is the opposite of
+  captivity: a student leaves with wrong lessons about the world outside.
+  If S2-3, S2-5 and S2-8 are not corrected, those lessons are:
+  - capital barely matters;
+  - the European ammonia business loses money;
+  - a feedstock-indexed contract leaves the seller exposed by 23 %.
+
+  With them corrected, the chapter teaches what the row asks.
+
+### Architect's decisions needed
+
+- **D-1** (K1, now): which row is step 2's "variable cost":
+  - Turton's group 1.23 (C_RM + C_UT + C_WT) (0.5639 for C), named as
+    such; or
+  - the direct (C_RM + C_UT + C_WT)/m (0.4585), with the 23 % shown as
+    general expenses.
+
+  Reviewer's recommendation: the direct one for "below it the plant
+  stops", with E1 asking Main for both rows.
+- **D-2** (K1, now): widths and operating rate on the nameplate or on the
+  90 %-on-stream production (S1-1).  Recommendation: production, card
+  reworded.  It is the run's own number and keeps the widths equal to the
+  revenue line.
+- **D-3** (K1, now): the price rule's horizon (S2-1).  Recommendation:
+  draw variable and cash outlines, price lookup named "medium-term" on
+  cash cost, one sentence on the short run.
+- **D-4** (K1): the step-5 sentence of S2-5, and whether "mostly outside
+  the EU" gets a reference or is cut.
+- **D-5** (K2): whether the geography step's duty is one declared ad
+  valorem knob (0-5.5 %, TARIC dated) or is left out with freight only.
+  Also confirm section 10 is rewritten.
+- **D-6** (K2): whether table 2.2 ships with the extrapolation caveat
+  (S2-7) or only the in-range interval (0.5x-1x-2x, exponents 0.752 and
+  0.775).
+- **D-7** (Main): add E7 (royalty block against Turton's 0.03 COM
+  allowance, S3-6) and extend E1 with `directVariableCostPerKg`.
