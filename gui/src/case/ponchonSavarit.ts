@@ -42,6 +42,8 @@ License
   the zero-physics rule.
 \*---------------------------------------------------------------------------*/
 
+import { refluxRegime, regimeSentence, type ColumnRegime } from "./refluxRegime.js";
+
 /** One equilibrium as the engine publishes it: BOTH ends of a tie line and
  *  the temperature they share.  Rows are never paired by index downstream --
  *  the op emits the pair together for exactly that reason. */
@@ -459,4 +461,21 @@ export function mccabeMinimumReflux(
     if (R > best) { best = R; xPinch = p.x; atFeed = p.feed; }
   }
   return Number.isFinite(best) ? { Rmin: best, xPinch, atFeed } : null;
+}
+
+/** What the figure may say about a construction (review 2026-12-18, 2.2): the regime by R against
+ *  R_min (`rMin` null when none is required), then the walk's own status.  A walk that did not
+ *  complete is never reported as a count of stages. */
+export function ponchonRegime(
+  stair: Staircase, R: number, rMin: number | null,
+): { regime: ColumnRegime; sentence: string; count: number | null } {
+  const above = rMin === null || rMin <= 0 ? "above" : refluxRegime(R, rMin);
+  if (above === "infeasible")
+    return { regime: "infeasible", sentence: regimeSentence("infeasible", stair.stages.length), count: null };
+  if (above === "limiting")
+    return { regime: "limiting", sentence: regimeSentence("limiting", stair.stages.length), count: null };
+  if (stair.status === "complete")
+    return { regime: "finite", sentence: regimeSentence("finite", stair.stages.length, undefined, stair.stages.length),
+      count: stair.stages.length };
+  return { regime: "interrupted", sentence: regimeSentence("interrupted", stair.stages.length, stair.status), count: null };
 }

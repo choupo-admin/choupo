@@ -48,6 +48,13 @@ import { OriginMark } from "./origin.js";
 
 const RAMP = "viridis" as const;
 const num = (v: number, d = 3): string => (Number.isFinite(v) ? v.toFixed(d) : "-");
+/** A flow in kmol/h with three significant digits, so a pilot's 0.05 kmol/h is not drawn as 0 (review 2026-12-18, 3.1). */
+export const flowText = (v: number): string => {
+  if (!Number.isFinite(v)) return "-";
+  if (v === 0) return "0";
+  const a = Math.abs(v);
+  return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : Number(v.toPrecision(3)).toString();
+};
 
 export type Pick = { kind: "stage"; stage: number } | { kind: "condenser" };
 
@@ -78,7 +85,7 @@ function Arrow({ a }: { a: { kind: string; widthPx: number; flow_kmolh: number; 
         stroke="currentColor" strokeOpacity={0.75} strokeWidth={a.widthPx} />
       <polygon points={`${hx},${hy} ${p1.join(",")} ${p2.join(",")}`} fill="currentColor" fillOpacity={0.75} />
       <text x={lx} y={ly} fontSize={13} fill="currentColor" textAnchor={horizontal ? "middle" : "start"}>
-        {a.kind} {num(a.flow_kmolh, 1)} kmol/h
+        {a.kind} {flowText(a.flow_kmolh)} kmol/h
       </text>
     </g>
   );
@@ -120,9 +127,12 @@ function TrayShape({ t, picked, onPick, onKey, showRating, label }: {
       {t.isFeed && (
         <text x={right + 24} y={t.cy + 4} fontSize={13} fill="currentColor" data-part="feed-label">feed tray {t.stage}</text>
       )}
-      <text x={left + 6} y={t.cy + 3.5} fontSize={10} fill="var(--mantine-color-white)" stroke="var(--mantine-color-black)" strokeWidth={0.4} paintOrder="stroke" data-part="stage-number">
-        {t.stage}
-      </text>
+      {/* the reboiler is stage N but not a tray: its number is drawn on the reboiler, so the numbered trays can be counted */}
+      {!t.isReboiler && (
+        <text x={left + 6} y={t.cy + 3.5} fontSize={10} fill="var(--mantine-color-white)" stroke="var(--mantine-color-black)" strokeWidth={0.4} paintOrder="stroke" data-part="stage-number">
+          {t.stage}
+        </text>
+      )}
     </g>
   );
 }
@@ -206,7 +216,7 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
           <rect x={geo.reboiler.x} y={geo.reboiler.y} width={geo.reboiler.w} height={geo.reboiler.h} rx={6}
             fill="none" stroke="currentColor" strokeOpacity={0.7} strokeWidth={1.2} />
           <text x={geo.reboiler.x + geo.reboiler.w / 2} y={geo.reboiler.y + geo.reboiler.h + 14} fontSize={13} textAnchor="middle" fill="currentColor">
-            reboiler +{num(geo.reboiler.duty_kW, 0)} kW
+            reboiler (stage {model.N}) +{num(geo.reboiler.duty_kW, 0)} kW
           </text>
         </g>
         {geo.arrows.map((a) => <Arrow key={a.kind} a={a} />)}
@@ -214,7 +224,7 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
         <g data-part="scale-bar" transform={`translate(24, ${vb.h - 46})`}>
           <rect x={0} y={0} width={40} height={Math.max(1.5, geo.arrowScale.barPx)} fill="currentColor" fillOpacity={0.75} />
           <text x={48} y={Math.max(1.5, geo.arrowScale.barPx) / 2 + 4} fontSize={13} fill="currentColor">
-            arrow width of {num(geo.arrowScale.barKmolh, 0)} kmol/h
+            arrow width of {flowText(geo.arrowScale.barKmolh)} kmol/h
           </text>
         </g>
         {showRating && (
@@ -232,7 +242,7 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
           <text x={0} y={44} fontSize={13} fill="currentColor">{legend.label}</text>
         </g>
         <text x={sh.x + sh.w / 2} y={sh.y + sh.h + 14} fontSize={10} textAnchor="middle" fill="currentColor" fillOpacity={0.6}>
-          {model.N} equilibrium stages, the reboiler the last
+          {model.N - 1} trays numbered 1 to {model.N - 1}, and the reboiler as stage {model.N}: {model.N} equilibrium stages
         </text>
       </svg>
       <Text size="xs" c="dimmed" data-caption="figure" mt={4}>
