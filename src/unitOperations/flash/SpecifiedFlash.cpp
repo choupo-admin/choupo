@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "SpecifiedFlash.H"
+#include "thermo/PureSaturation.H"
 #include "thermo/PropertyDomainError.H"
 
 #include "core/Advisory.H"
@@ -212,77 +213,24 @@ struct Searcher
     }
 };
 
-//  ln K of a PURE component on the package's own K at (T, P), x = y = z.
-scalar lnKpure(const ThermoPackage& thermo, const sVector& z, std::size_t i,
-               scalar T, scalar P)
+//  The saturation temperature (at P) or pressure (at T) of a pure stream, from
+//  the package's one relation (thermo/PureSaturation.H), when it lies inside
+//  the declared window.  Nothing for a component whose K in this package is
+//  not a pure liquid's: a Henry solute (K = H/P) or a nonvolatile (K = 0).
+std::optional<scalar> pureSaturationInWindow(const ThermoPackage& thermo,
+                                             std::size_t i, bool findT,
+                                             scalar given, scalar lo, scalar hi)
 {
-    const sVector K = thermo.Kvec(T, P, z, z);
-    if (i >= K.size() || !(K[i] > 0.0) || !std::isfinite(K[i]))
-        return NaN;
-    return std::log(K[i]);
-}
-
-//  The saturation temperature of a pure stream at P: ln K(T, P) = 0, the
-//  root of an INCREASING ln K(T).  Nothing when the curve has no root in the
-//  window, when the package's K does not move with T there (a single-root
-//  cubic gives K = 1 identically, which is not a saturation curve), or when
-//  the root lies at or above the component's declared Tc.
-std::optional<scalar> pureSaturationT(const ThermoPackage& thermo,
-                                      const sVector& z, std::size_t i,
-                                      scalar P, scalar Tmin, scalar Tmax)
-{
-    if (thermo.isHenrySolute(i) || thermo.isMixedHenrySolute(i)) return std::nullopt;
-    auto f = [&](scalar T) { return lnKpure(thermo, z, i, T, P); };
-    auto df = [&](scalar T) { const scalar h = 1.0e-4;
-                              return (f(T + h) - f(T - h)) / (2.0 * h); };
+    if (thermo.isHenrySolute(i) || thermo.isMixedHenrySolute(i)
+        || thermo.comp(i).isNonvolatile())
+        return std::nullopt;
     try
     {
-        const scalar Tb = thermo.comp(i).Tb();
-        const scalar seed = (Tb > 0.0) ? Tb : 350.0;
-        solver::NROptions o;
-        o.tolerance = 1.0e-13; o.maxIter = 200;
-        o.lower = Tmin; o.upper = Tmax; o.bracket = true;
-        o.monotoneIncreasing = true; o.maxStep = 50.0;
-        const auto r = solver::newton1D(f, df, seed, o);
-        if (!r.converged || !std::isfinite(r.x)) return std::nullopt;
-        const scalar slope = df(r.x);
-        if (!std::isfinite(slope) || std::fabs(slope) < 1.0e-12) return std::nullopt;
-        const scalar Tc = thermo.comp(i).Tc();
-        if (Tc > 0.0 && r.x >= Tc) return std::nullopt;
-        return r.x;
-    }
-    catch (const std::exception&) { rethrowHardRefusal(); return std::nullopt; }
-}
-
-//  The saturation pressure of a pure stream at T: ln K(T, e^u) = 0, the root
-//  of a DECREASING ln K(u), u = ln P.  Same refusals as above.
-std::optional<scalar> pureSaturationP(const ThermoPackage& thermo,
-                                      const sVector& z, std::size_t i,
-                                      scalar T, scalar Pmin, scalar Pmax)
-{
-    if (thermo.isHenrySolute(i) || thermo.isMixedHenrySolute(i)) return std::nullopt;
-    const scalar Tc = thermo.comp(i).Tc();
-    if (Tc > 0.0 && T >= Tc) return std::nullopt;
-    auto f = [&](scalar u) { return lnKpure(thermo, z, i, T, std::exp(u)); };
-    auto df = [&](scalar u) { const scalar h = 1.0e-6;
-                              return (f(u + h) - f(u - h)) / (2.0 * h); };
-    try
-    {
-        scalar seed = std::log(1.0e5);
-        if (thermo.hasSaturationCurve(i))
-        {
-            const scalar ps = thermo.Psat(i, T);
-            if (ps > 0.0 && std::isfinite(ps)) seed = std::log(ps);
-        }
-        solver::NROptions o;
-        o.tolerance = 1.0e-13; o.maxIter = 200;
-        o.lower = std::log(Pmin); o.upper = std::log(Pmax); o.bracket = true;
-        o.monotoneIncreasing = false; o.maxStep = 2.0;
-        const auto r = solver::newton1D(f, df, seed, o);
-        if (!r.converged || !std::isfinite(r.x)) return std::nullopt;
-        const scalar slope = df(r.x);
-        if (!std::isfinite(slope) || std::fabs(slope) < 1.0e-12) return std::nullopt;
-        return std::exp(r.x);
+        const PureSaturation s = findT
+            ? pureSaturationTemperature(thermo, i, given)
+            : pureSaturationPressure(thermo, i, given);
+        if (!s.value || !(*s.value >= lo && *s.value <= hi)) return std::nullopt;
+        return s.value;
     }
     catch (const std::exception&) { rethrowHardRefusal(); return std::nullopt; }
 }
@@ -514,7 +462,8 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
     {
         scalar wLo = spec.Tmin, wHi = spec.Tmax;
         std::optional<scalar> legL, legV, Tsat;
-        if (sole) Tsat = pureSaturationT(thermo, z, *sole, P, spec.Tmin, spec.Tmax);
+        if (sole) Tsat = pureSaturationInWindow(thermo, *sole, true, P,
+                                                  spec.Tmin, spec.Tmax);
         if (Tsat)
         {
             const SaturationLegs legs = (pair == SpecPair::PS)
@@ -843,8 +792,8 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
         if (sole)
         {
             const auto sat = inT
-                ? pureSaturationT(thermo, z, *sole, P, spec.Tmin, spec.Tmax)
-                : pureSaturationP(thermo, z, *sole, T, spec.Pmin, spec.Pmax);
+                ? pureSaturationInWindow(thermo, *sole, true,  P, spec.Tmin, spec.Tmax)
+                : pureSaturationInWindow(thermo, *sole, false, T, spec.Pmin, spec.Pmax);
             if (!sat)
                 refuse(pair, std::string("the pure component '")
                     + thermo.comp(*sole).name() + "' has no saturation "

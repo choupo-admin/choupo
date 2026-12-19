@@ -242,7 +242,6 @@ KNOWN_UNCITED = {
     "ch:rk4",
     "ch:rk4-packed",
     "ch:rotating",
-    "ch:rr",
     "ch:sublimation",
     "ch:three-pillars",
     "sec:column-control",

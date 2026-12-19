@@ -37,7 +37,7 @@ License
 #include <stdexcept>
 #include "core/Advisory.H"
 #include "thermo/EnthalpyDatum.H"
-#include "thermo/pureFluid/PureFluidModel.H"
+#include "thermo/PureSaturation.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "unitOperations/flash/PureSaturationPlateau.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
@@ -375,40 +375,9 @@ int Heater::solve(const DictPtr& dict,
         // Dominant component.
         std::size_t dom = 0;
         for (std::size_t i = 1; i < n; ++i) if (z[i] > z[dom]) dom = i;
-        scalar Tsat = -1.0;
-        if (thermo.hasPureFluid(dom) && ThermoPackage::isEffectivelyPure(z, dom))
-            Tsat = thermo.pureFluid(dom).T_sat(P_in);
-        else if (thermo.comp(dom).hasVaporPressure())
-        {
-            const auto& vp = thermo.comp(dom).vp();
-            // Only attempt the inversion when P is within the curve's range to
-            // avoid extrapolation noise; bisection on Psat(T) = P.
-            //  The bracket is the record's own declared window when it has one
-            //  (DEV.md 4c C234): a fixed 150-1200 K bracket evaluated the
-            //  correlation at 150 K on every heater of a datum-less fluid and
-            //  announced "vapour pressure evaluated at 150 K, OUTSIDE its
-            //  declared Trange" about a state no stream was in.  Psat is
-            //  monotone, so a root inside the window is THE root; only when
-            //  the window holds none does the wide bracket run, and its
-            //  extrapolation is then a real one and is announced.
-            scalar lo = 150.0, hi = 1200.0;
-            const auto win = vp.range();
-            if (win.second > win.first && win.first > 0.0)
-            {
-                const scalar wl = vp.Psat_Pa(win.first), wh = vp.Psat_Pa(win.second);
-                if ((wl - P_in) * (wh - P_in) < 0.0) { lo = win.first; hi = win.second; }
-            }
-            const scalar Plo = vp.Psat_Pa(lo), Phi = vp.Psat_Pa(hi);
-            if ((Plo - P_in) * (Phi - P_in) < 0.0)
-            {
-                for (int it = 0; it < 90; ++it)
-                {
-                    const scalar mid = 0.5 * (lo + hi);
-                    if (vp.Psat_Pa(mid) < P_in) lo = mid; else hi = mid;
-                }
-                Tsat = 0.5 * (lo + hi);
-            }
-        }
+        //  The package's one saturation relation (thermo/PureSaturation.H).
+        const scalar Tsat = pureSaturationTemperature(thermo, dom, P_in)
+                                .value.value_or(-1.0);
         if (Tsat > 0.0)
         {
             const scalar lo = std::min(T_in, T_out), hi = std::max(T_in, T_out);

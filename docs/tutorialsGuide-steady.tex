@@ -9322,6 +9322,48 @@ Isenthalpic let-down of hot liquid water (IF97), 20 bar $\to$ 1 bar. The throttl
 \end{tutgolden}
 
 \clearpage
+\tutentry{valve03\_propane\_letdown\_evaporator}{tutorials/steady/flash/valve03\_propane\_letdown\_evaporator}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (letdown) at (0.0,-0.0) {\textbf{letdown}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (2.9,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->] ($(letdown.west)+(-1.05,0.00)$) -- ($(letdown.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {highPressureLiquid};
+  \draw[->] (letdown) -- (evaporator) node[midway, above, font=\tiny] {wetPropane};
+  \draw[->] ($(evaporator.east)+(0,0.00)$) -- ($(evaporator.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {suctionVapour};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Propane on Peng-Robinson, 13.8 $\to$ 3.45 bar through a valve, then boiled to saturated vapour: one saturation temperature in both units}
+\begin{tutnarrative}
+the cold side of a propane chiller
+
+highPressureLiquid -$\to$ [letdown] -$\to$ wetPropane -$\to$ [evaporator] -$\to$ suctionVapour 300 K, 13.8 bar 3.45 bar two-phase saturated vapour, 3.45 bar
+
+Both units end on propane's saturation line at ONE pressure, so they must publish ONE temperature. The package is Peng-Robinson on both phases with no pure-fluid kernel: the saturation temperature is where the equation of state gives the liquid and the vapour equal fugacity, ln phi\_L(T, P) = ln phi\_V(T, P), and not where the component record's vapour-pressure curve passes P. The two differ by almost 1 K here. One home: src/thermo/PureSaturation.H.
+
+\end{tutnarrative}
+\tutreadme{The cold side of a propane chiller on Peng-Robinson. Liquid propane (36 kmol/h, 300 K, 13.8 bar) is throttled to 3.45 bar and then boiled to saturated vapour at that pressure.}
+\tutreadme{The evaporator takes 129.77 kW, all of it latent: propane enters already at its boiling temperature. Figures are the case's expected rows.}
+\tutreadme{1. A pure fluid boils at one temperature at each pressure. Two units at 3.45 bar must show the same one. 2. On an equation of state that temperature is where the liquid and the vapour have equal fugacity, ln phi\_L = ln phi\_V. It is a result of Peng-Robinson, not a number read from a vapour-pressure table. 3. The record's vapour-pressure curve passes 3.45 bar at 262.232 K. The 0.94 K between the two is the model error of the cubic. Mixing the two numbers in one flowsheet would make a "saturated vapour" that the same package calls a liquid.}
+\tutreadme{Change the pressure of the valve and watch both temperatures move together. Raise it above 42.48 bar, propane's critical pressure: there is no boiling temperature any more, and the evaporator refuses and says why.}
+\begin{tutgolden}
+\goldrow{stream}{highPressureLiquid}{F}{0.01}
+\goldrow{stream}{highPressureLiquid}{T}{300}
+\goldrow{stream}{suctionVapour}{F}{0.01}
+\goldrow{stream}{suctionVapour}{T}{263.169915434}
+\goldrow{stream}{wetPropane}{F}{0.01}
+\goldrow{stream}{wetPropane}{T}{263.169915434}
+\goldrow{kpi}{evaporator}{F}{0.01}
+\goldrow{kpi}{evaporator}{P}{345000}
+\goldrow{kpi}{evaporator}{Q}{129772.175097}
+\goldrow{kpi}{evaporator}{Q\_kW}{129.772175097}
+\goldrow{kpi}{evaporator}{Q\_latent\_kW}{129.772175097}
+\goldrow{kpi}{evaporator}{Q\_sensible\_kW}{-2.84217094304e-14}
+\goldrow{kpi}{evaporator}{T\_in}{263.169915434}
+\goldrow{kpi}{evaporator}{T\_out}{263.169915434}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
 \tutentry{vlle01\_waterButanol}{tutorials/steady/flash/vlle01\_waterButanol}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
