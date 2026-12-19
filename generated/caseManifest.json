@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2143,
+  "cases": 2145,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 50
+  "anchored": 51
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -26821,6 +26821,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/refEoS03_ammonia_dome": {
+   "application": "choupoProps",
+   "ops": [
+    "referenceEoS"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/stability01_ethanol_water": {
    "application": "choupoProps",
    "ops": [
@@ -33253,6 +33267,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/power/heatPump01_ammonia_cycle": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/power/rankine01_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -36710,6 +36742,7 @@
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
+    "tutorials/props/thermo/refEoS03_ammonia_dome",
     "tutorials/props/thermo/stability01_ethanol_water",
     "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
@@ -37151,6 +37184,7 @@
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
+    "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
@@ -37456,6 +37490,7 @@
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
+    "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/rotating/compressor01_air",
     "tutorials/steady/rotating/compressor02_designspec_pout",
@@ -38097,6 +38132,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
+    "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
    ],
@@ -38374,7 +38410,8 @@
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
-    "tutorials/steady/hydraulics/letdown01_ammonia_flashing"
+    "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/power/heatPump01_ammonia_cycle"
    ],
    "williamsOttoPlant": [
     "tutorials/ctrl/ctrl12_williams_otto",
@@ -40883,6 +40920,7 @@
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
+    "tutorials/props/thermo/refEoS03_ammonia_dome",
     "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
@@ -41137,6 +41175,7 @@
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
+    "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
@@ -43664,7 +43703,8 @@
    ],
    "referenceEoS": [
     "tutorials/props/thermo/refEoS01_iapws95_verification",
-    "tutorials/props/thermo/refEoS02_water_saturation_phases"
+    "tutorials/props/thermo/refEoS02_water_saturation_phases",
+    "tutorials/props/thermo/refEoS03_ammonia_dome"
    ],
    "scalingScan": [
     "tutorials/props/electrolyte/evaporite01_major_salts",

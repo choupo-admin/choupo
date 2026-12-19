@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  heatPump01_ammonia_cycle  --  a vapour-compression cycle: the heat pump and
+                                the refrigerator are THIS machine
+
+     +--> [evaporator] --> vapourLP --> [compressor] --> vapourHP --+
+     |                                                              |
+  twoPhaseLP                                                   [condenser]
+     ^                                                              |
+     +------------------ [expansionValve] <------- liquidHP <-------+
+
+  Ammonia on its reference equation (Gao et al. 2023, validity 195.49 to
+  725 K).  The two PRESSURES are the specification of the cycle; they are the
+  saturation pressures of the evaporating and condensing temperatures, read
+  from the companion properties case refEoS03_ammonia_dome:
+      psat(263.15 K) = 2.906396 bar   psat(308.15 K) = 13.499922 bar
+  The valve is isenthalpic (no work, no heat); the evaporator delivers
+  saturated vapour, the condenser saturated liquid; the compressor is adiabatic
+  with isentropic efficiency 0.75.  The shaft work and both duties are RESULTS;
+  the first law W + Q_evaporator + Q_condenser = 0 closes the loop.
+
+  The loop is slaved (the liquid state is fixed by the condensing pressure), so
+  the tear is the liquid with Wegstein at q = 0, as in rankine05.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        expansionValve;
+        type        valve;
+        in          liquidHP;
+        outputs     ( twoPhaseLP );
+        operation   { P 2.906396 bar; }
+    }
+
+    {
+        name        evaporator;
+        type        phaseChanger;
+        in          twoPhaseLP;
+        outputs     ( vapourLP );
+        operation   { outletState saturatedVapour; }
+    }
+
+    {
+        name        compressor;
+        type        compressor;
+        in          vapourLP;
+        outputs     ( vapourHP );
+        operation   { P_out 13.499922 bar; eta 0.75; }
+    }
+
+    {
+        name        condenser;
+        type        phaseChanger;
+        in          vapourHP;
+        outputs     ( liquidHP );
+        operation   { outletState saturatedLiquid; }
+    }
+);
