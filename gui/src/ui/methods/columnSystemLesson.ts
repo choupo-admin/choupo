@@ -86,7 +86,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     note: "With a second feed, a side draw or a vapour product the same statement holds with one term more for "
       + "each stream that crosses the boundary.  In a column with a chemical reaction a term \\(\\nu_i\\,\\dot\\xi\\) "
       + "is added to the balance of each component, and the total moles are conserved only when the "
-      + "stoichiometric coefficients sum to zero; the balance of mass in kg/h always closes.",
+      + "{@stoichiometric-coefficient|stoichiometric coefficients} sum to zero; the balance of mass in kg/h always closes.",
   },
   {
     n: 2,

@@ -230,7 +230,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "only if the two chemical potentials are equal.  The criterion of equilibrium of phases is therefore "
       + "that every component has the same chemical potential in every phase that contains it.  In the second, a "
       + "reaction advances by an amount \\(\\mathrm{d}\\xi\\): the change of \\(G\\) is the sum of the "
-      + "chemical potentials weighted by the stoichiometric numbers \\(\\nu_i\\) (negative for a reactant), "
+      + "chemical potentials weighted by the {@stoichiometric-coefficient|stoichiometric numbers} \\(\\nu_i\\) (negative for a reactant), "
       + "and its vanishing is the criterion of chemical equilibrium.  The examples below read both on the "
       + "engine, in the order of this paragraph.  Water on its {@saturation|saturation line} has two states at the same \\(T\\) and \\(P\\), a liquid and a "
       + "vapour, and their Gibbs energies per unit mass are equal.  The reacting gas of the water-gas shift "

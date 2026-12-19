@@ -1,0 +1,22 @@
+
+/*---------------------------------------------------------------------------*\
+  reactionEquilibrium01_water_gas_shift_K -- THE EQUILIBRIUM CONSTANT OF THE
+  SHIFT REACTION.  CO + H2O -> CO2 + H2, every species an ideal gas at the
+  standard pressure, priced by `reactionGibbs` on the formation surface at
+  seven temperatures, 600 K to 1000 K.  The reaction is the one of
+  gibbs01_water_gas_shift (steady/gibbs), whose Gibbs minimiser finds the
+  equilibrium composition without ever forming K; the page of the EduTool
+  `reaction-equilibrium` sets the two routes side by side at 800 K.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name         shiftK;
+        type         reactionGibbs;
+        reactions    ( waterGasShift );
+        phases       { CO idealGas; water idealGas; CO2 idealGas; H2 idealGas; }
+        temperatures ( 600 700 750 800 850 900 1000 );   // K
+        output       { file shiftK.csv; }
+    }
+);

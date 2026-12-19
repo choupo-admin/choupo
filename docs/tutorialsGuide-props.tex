@@ -4713,6 +4713,39 @@ The "$^\circ$" fixes the standard state (1 bar, ideal gas); it does not fix the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{reactionEquilibrium01\_water\_gas\_shift\_K}{tutorials/props/gibbs/reactionEquilibrium01\_water\_gas\_shift\_K}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{shiftK}\\[-1pt]{\tiny reactionGibbs}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The equilibrium constant of the water-gas shift reaction from the formation surface at seven temperatures -- the second route of the reaction-equilibrium EduTool}
+\begin{tutnarrative}
+THE EQUILIBRIUM CONSTANT OF THE SHIFT REACTION. CO + H2O $\to$ CO2 + H2, every species an ideal gas at the standard pressure, priced by `reactionGibbs` on the formation surface at seven temperatures, 600 K to 1000 K. The reaction is the one of gibbs01\_water\_gas\_shift (steady/gibbs), whose Gibbs minimiser finds the equilibrium composition without ever forming K; the page of the EduTool `reaction-equilibrium` sets the two routes side by side at 800 K.
+
+\end{tutnarrative}
+\tutreadme{The second route of the EduTool Reaction equilibrium (reaction-equilibrium). One reactionGibbs operation prices CO + H$_2$O $\to$ CO$_2$ + H$_2$ (ideal gases at 1 bar) at seven temperatures, from 600 K to 1000 K, on the formation surface of the catalogue records: $\Delta$H$^\circ$, $\Delta$S$^\circ$, $\Delta$G$^\circ$ and ln K at each.}
+\tutreadme{The same reaction is solved the other way in [gibbs01\_water\_gas\_shift](../../../steady/gibbs/gibbs01\_water\_gas\_shift): the Gibbs reactor minimises the Gibbs energy over the element balances and never forms K. At 800 K the two routes meet: the quotient of the reactor's equilibrium mole fractions equals exp(ln K) printed here (golden rows shiftK / waterGasShift\_T800K\_lnK and wgs / y\_$\ast$; the EduTool shows both numbers and their ratio).}
+\tutreadme{constant/ is gibbs01\_water\_gas\_shift's own (the same four species, the same pins); constant/reactions carries the stoichiometry only.}
+\begin{tutgolden}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_dG\_kJ\_mol}{-16.6514822647}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_dH\_kJ\_mol}{-38.9410707335}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_dS\_J\_molK}{-37.1493141148}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_lnK}{3.33785497827}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_dG\_kJ\_mol}{-13.0165893501}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_dH\_kJ\_mol}{-37.9197210252}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_dS\_J\_molK}{-35.575902393}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_lnK}{2.23647979399}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_dG\_kJ\_mol}{-11.2560325637}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_dH\_kJ\_mol}{-37.3963946726}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_dS\_J\_molK}{-34.8538161452}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_lnK}{1.80505272653}
+\goldrow{diag}{shiftK}{waterGasShift\_T800K\_dG\_kJ\_mol}{-9.53046531549}
+\goldrow{diag}{shiftK}{waterGasShift\_T800K\_dH\_kJ\_mol}{-36.8714340669}
+\goldmore{14}
+\end{tutgolden}
+
+\clearpage
 \tutentry{thermoTable01\_propane\_radicals}{tutorials/props/gibbs/thermoTable01\_propane\_radicals}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

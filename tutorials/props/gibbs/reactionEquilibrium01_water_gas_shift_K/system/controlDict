@@ -1,0 +1,4 @@
+
+application   choupoProps;
+description   "The equilibrium constant of the water-gas shift reaction from the formation surface at seven temperatures -- the second route of the reaction-equilibrium EduTool";
+verbosity     2;

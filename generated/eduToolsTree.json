@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 154,
+      "chapterCount": 155,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -165,6 +165,12 @@
           "label": "Validity",
           "why": "Consistency of the data, fit windows, extrapolation, and the partition between two liquids.",
           "href": "/app/?workspace=methods&tool=fitted-model-limits"
+        },
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
         },
         {
           "tool": "standard-state",
@@ -1070,7 +1076,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 39,
+      "chapterCount": 40,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1203,6 +1209,12 @@
           "label": "Validity",
           "why": "Consistency of the data, fit windows, extrapolation, and the partition between two liquids.",
           "href": "/app/?workspace=methods&tool=fitted-model-limits"
+        },
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
         },
         {
           "tool": "standard-state",
@@ -1682,12 +1694,18 @@
       ],
       "line": null,
       "intro": "The enthalpy and the standard state behind every equilibrium constant, the enthalpy of reaction and its temperature, the maps of equilibrium composition, equilibrium over declared reactions, the element potentials by which a Gibbs reactor solves, and two worked instances: the Claus furnace and synthesis gas.",
-      "entry": null,
+      "entry": "reaction-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
+        },
         {
           "tool": "standard-state",
           "label": "Standard state",
@@ -1731,13 +1749,7 @@
           "href": "/app/?workspace=methods&tool=syngas"
         }
       ],
-      "toWrite": [
-        {
-          "id": "reaction-equilibrium",
-          "title": "Entry: extent of reaction and Gibbs energy",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": [
         {
           "tool": "approach-to-equilibrium",
@@ -4915,6 +4927,12 @@
       "referencedFrom": [
         "distillation"
       ]
+    },
+    {
+      "id": "reaction-equilibrium",
+      "home": "chemical-equilibrium",
+      "family": "chemical-equilibrium",
+      "referencedFrom": []
     },
     {
       "id": "ionic-solutions",

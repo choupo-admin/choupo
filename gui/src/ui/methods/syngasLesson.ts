@@ -176,7 +176,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Equilibrium of an ideal-gas reaction: the product of the "
         + "{@partial-pressure|partial pressures}, each over the standard pressure and raised to "
-        + "its stoichiometric coefficient, equals the equilibrium constant.",
+        + "its {@stoichiometric-coefficient|stoichiometric coefficient}, equals the equilibrium constant.",
         eq: String.raw`K(T) = \prod_i \left(\frac{y_i P}{P^\circ}\right)^{\nu_i}` },
       { step: "For steam reforming the coefficients are -1, -1, +1, +3, so the "
         + "pressure appears to the power of the mole change, 1 + 3 - 1 - 1 = 2.",
@@ -292,7 +292,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     ],
     note: "The shift reactors are equilibrium reactors given one reaction, reactions ( wgs ), so they cannot "
       + "make methane: the pathways a catalyst allows are the subject of the chapter on declared reactions.  "
-      + "The constant is computed from the standard Gibbs energy of reaction at the reactor temperature "
+      + "The constant is computed from the standard {@reaction-gibbs-energy|Gibbs energy of reaction} at the reactor temperature "
       + "(EquilibriumReactor.cpp, the reaction constant) and the pressure is read from the feed.",
     leadsTo: {
       tool: "declared-pathways",

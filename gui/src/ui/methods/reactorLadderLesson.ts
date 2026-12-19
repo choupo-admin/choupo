@@ -98,7 +98,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       { sym: "\\xi", means: "extent of reaction", unit: "kmol/h" },
       { sym: "X", means: "declared {@conversion|conversion of the limiting reactant}, CO here: an input of the model", unit: "mol/mol" },
       { sym: "n_{\\mathrm{CO},0}", means: "CO fed to the unit", unit: "kmol/h" },
-      { sym: "\\nu_{\\mathrm{CO}}", means: "stoichiometric coefficient of CO, equal to −1", unit: "–" },
+      { sym: "\\nu_{\\mathrm{CO}}", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of CO, equal to −1", unit: "–" },
       { sym: "n_i", means: "outlet flow of species i", unit: "kmol/h" },
       { sym: "n_{i,0}", means: "inlet flow of species i", unit: "kmol/h" },
       { sym: "\\nu_i", means: "stoichiometric coefficient of species i, negative for a reactant", unit: "–" },
@@ -110,7 +110,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     body: "The equilibrium reactor is given the same reaction and no conversion.  It computes the equilibrium "
       + "constant from the standard Gibbs energies of the species as ideal gases at the reactor temperature "
       + "(Reaction::equilibrium, from the formation data of the catalogue), with the standard pressure "
-      + "\\(P_0 = 1\\) bar, and solves for the extents at which the reaction quotient equals \\(K\\).  The {@newton-method|Newton "
+      + "\\(P_0 = 1\\) bar, and solves for the extents at which the {@reaction-quotient|reaction quotient} equals \\(K\\).  The {@newton-method|Newton "
       + "iteration} is carried on the logarithm of the amounts, and its iteration count is published.  For an "
       + "ideal-gas package the quotient is \\(\\prod_i (y_i P/P_0)^{\\nu_i}\\); for a real-gas package the {@fugacity|fugacity} "
       + "coefficients of the outlet composition enter the quotient as well, which the textbook ideal-gas form "
@@ -126,7 +126,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "K", means: "equilibrium constant of the reaction at the reactor temperature", unit: "–" },
       { sym: "T", means: "reactor temperature", unit: "K" },
-      { sym: "\\Delta G^\\circ", means: "standard Gibbs energy of reaction", unit: "J/mol" },
+      { sym: "\\Delta G^\\circ", means: "standard {@reaction-gibbs-energy|Gibbs energy of reaction}", unit: "J/mol" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "y_i", means: "outlet mole fraction of species i", unit: "mol/mol" },
       { sym: "P", means: "reactor pressure", unit: "Pa" },

@@ -113,7 +113,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "GM", means: "the stoichiometric gross margin per kilogram of product", unit: "€/kg" },
       { sym: "p_P", means: "the price of the product, methanol", unit: "€/kg" },
       { sym: "m_r", means: "the mass of raw material r consumed per kilogram of product", unit: "kg/kg" },
-      { sym: "\\nu_r", means: "the stoichiometric coefficient of raw material r (negative; its magnitude is used)", unit: "–" },
+      { sym: "\\nu_r", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of raw material r (negative; its magnitude is used)", unit: "–" },
       { sym: "M_r", means: "the molar mass of raw material r", unit: "kg/kmol" },
       { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "–" },
       { sym: "M_P", means: "the molar mass of the product", unit: "kg/kmol" },
@@ -152,7 +152,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     title: "Equilibrium conversion",
     body: "A route that makes money on paper can still be forbidden by thermodynamics at the temperature a catalyst works at. "
       + "For a single reaction in an ideal-gas mixture, equilibrium at temperature \\(T\\) and pressure \\(P\\) fixes the composition through the "
-      + "{@equilibrium-constant|equilibrium constant} \\(K(T)\\), a function of temperature alone, defined from the standard Gibbs energy of reaction at the "
+      + "{@equilibrium-constant|equilibrium constant} \\(K(T)\\), a function of temperature alone, defined from the standard {@reaction-gibbs-energy|Gibbs energy of reaction} at the "
       + "standard pressure of 1 bar (Smith, Van Ness and Abbott, Introduction to Chemical Engineering Thermodynamics, chapter 13). "
       + "The conversion follows from the extent \\(\\xi\\) that satisfies \\(Q(\\xi)=K\\). Two consequences hold for the three routes. "
       + "The coefficients sum to a negative number in each (\\(-2\\), \\(-2\\) and \\(-1\\) for A, B and C), so the factor \\((P/P^\\circ)^{\\sum\\nu}\\) "

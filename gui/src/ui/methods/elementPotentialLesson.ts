@@ -219,7 +219,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "convergence the identity also holds, with \\(y_i = n_i/N\\), but \\(N\\) is then not the sum of the "
       + "amounts, so that \\(y\\) is the composition of no real mixture.",
     derivation: [
-      { step: "Each stationarity condition of species i is multiplied by the stoichiometric coefficient of the species "
+      { step: "Each stationarity condition of species i is multiplied by the {@stoichiometric-coefficient|stoichiometric coefficient} of the species "
           + "in a reaction and the products are added.",
         eq: String.raw`\sum_i \nu_i \frac{\mu_i}{RT} = \sum_k \pi_k \sum_i \nu_i A_{ki}` },
       { step: "A reaction conserves every element, so the inner sum is zero for every k and the left side is the "

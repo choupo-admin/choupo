@@ -531,6 +531,9 @@ const LocalBalanceTool = lazy(() =>
 const ProductToInvestmentTool = lazy(() =>
   import("./methods/ProductToInvestmentTool.js")
     .then((m) => ({ default: m.ProductToInvestmentTool })));
+const ReactionEquilibriumTool = lazy(() =>
+  import("./methods/ReactionEquilibriumTool.js")
+    .then((m) => ({ default: m.ReactionEquilibriumTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -852,6 +855,7 @@ export function MethodsWorkspace() {
               : tool === "distillation-not-the-villain" ? <NotVillainTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
+              : tool === "reaction-equilibrium" ? <ReactionEquilibriumTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
               : tool === "local-balance" ? <LocalBalanceTool />
               : tool === "product-to-investment" ? <ProductToInvestmentTool />

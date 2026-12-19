@@ -31975,6 +31975,34 @@ the corpus's own gas-and-ideal-liquid cases.
 % ---------------------------------------------------------------------
 \paragraph{The declared-reaction reactor and its starting point.}\label{sec:equil-start}  The \texttt{equilibriumReactor} solves the same problem over the extents of the reactions the case names, in $\ln n_i$.  Its start must have a positive inventory of every species, and a species absent from the feed is given a foothold along a reaction that produces it; every such reaction is tried, in both directions, and the one that leaves the smallest inventory largest is kept, so the converged answer does not depend on the order of the \texttt{reactions} list (witnesses \texttt{equil05\_order\_independent\_a} and \texttt{\_b}, identical goldens).  The start is refused only when no reaction can supply the species, and the refusal names those species with the reactions that touch them (witness \texttt{equil06\_refusal\_no\_carbon\_feed}: a reformer fed steam only).
 
+% ---------------------------------------------------------------------
+\subsection{Reaction equilibrium: the extent, the slope of $G$, the constant and the quotient}\label{sec:reaction-equilibrium-k}
+
+For a reaction written once with stoichiometric coefficients $\nu_i$ (negative for a reactant), the amounts of all species follow one number,
+the extent $\xi$,
+\begin{equation}\label{eq:rx-extent}
+n_i = n_i^{0} + \nu_i\,\xi .
+\end{equation}
+At fixed $T$ and $P$ the Gibbs energy of the contents is a function of $\xi$ alone, and its slope is the reaction Gibbs energy,
+\begin{equation}\label{eq:rx-slope}
+\Delta_r G \equiv \left(\frac{\partial G}{\partial \xi}\right)_{T,P} = \sum_i \nu_i\,\mu_i ,
+\end{equation}
+which is zero at the minimum.  With $\mu_i = \mu_i^{\circ} + R\,T\ln a_i$ the slope separates into a standard part and the logarithm of the
+quotient $Q = \prod_i a_i^{\nu_i}$,
+\begin{equation}\label{eq:rx-quotient}
+\Delta_r G = \Delta_r G^{\circ} + R\,T\ln Q = R\,T\ln\frac{Q}{K}, \qquad \Delta_r G^{\circ} = -R\,T\ln K = \Delta_r H^{\circ} - T\,\Delta_r S^{\circ},
+\end{equation}
+so that $K$, the value of $Q$ at equilibrium, depends on temperature alone, and the sign of $\ln(Q/K)$ gives the direction of change: $Q<K$ the
+extent grows, $Q>K$ it falls (Le Chatelier's principle is this statement read for a disturbance of a mixture at rest).  The element balances
+$\sum_i a_{ie}\,\nu_i = 0$ hold for every element $e$; the number of independent reactions is the number of species less the rank of the matrix of atoms.
+When the element potentials $\lambda_e$ are the unknowns, $\mu_i = \sum_e a_{ie}\lambda_e$ and equation~\eqref{eq:rx-slope} is zero by the element
+balances, which is what the Gibbs reactor of Section~\ref{ch:gibbs-reactor} uses.  Validity: ideal gases at the standard pressure of one bar; for a
+real mixture the activity is the fugacity over the standard pressure; the curve of $G$ against $\xi$ is not drawn.  Source: the textbook development
+(Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005, Ch.~13).  Engine: \code{reactionGibbs}
+(standard enthalpy, entropy, Gibbs energy and $\ln K$ from the formation data) and the Gibbs reactor (\file{src/unitOperations/reactor/GibbsReactor.cpp}).
+Cases: \code{gibbs01\_water\_gas\_shift} and \code{reactionEquilibrium01\_water\_gas\_shift\_K}, whose two routes meet at one $K$ at $800$~K.
+Chapter: \code{tool=reaction-equilibrium} of the EduTools Guide.
+
 \subsection{Equilibrium maps and the temperature approach}\label{sec:gibbs-maps}
 
 A single Gibbs solve answers ``what is the equilibrium composition at

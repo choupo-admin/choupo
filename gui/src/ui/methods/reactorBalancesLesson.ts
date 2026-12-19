@@ -96,7 +96,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
         not: ["conversion of energy", "conversion of units", "conversion of heat"] },
     ],
     body: "A single reaction changes the amounts of all its species in fixed proportion.  With the "
-      + "stoichiometric coefficient \\(\\nu_j\\) negative for a reactant and positive for a product, one "
+      + "{@stoichiometric-coefficient|stoichiometric coefficient} \\(\\nu_j\\) negative for a reactant and positive for a product, one "
       + "rate of reaction \\(r\\) gives the rate of formation of every species, and one number, the extent "
       + "of reaction \\(\\xi\\), gives every outlet flow of a steady reactor.  The conversion \\(X\\) is the fraction of "
       + "the limiting reactant A that has reacted.  It is the usual measure of progress for one reaction; "

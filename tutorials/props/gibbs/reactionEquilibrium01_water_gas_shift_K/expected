@@ -1,0 +1,31 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    shiftK                 waterGasShift_T600K_dG_kJ_mol -16.6514822647      1e-4
+diag    shiftK                 waterGasShift_T600K_dH_kJ_mol -38.9410707335      1e-4
+diag    shiftK                 waterGasShift_T600K_dS_J_molK -37.1493141148      1e-4
+diag    shiftK                 waterGasShift_T600K_lnK 3.33785497827      1e-4
+diag    shiftK                 waterGasShift_T700K_dG_kJ_mol -13.0165893501      1e-4
+diag    shiftK                 waterGasShift_T700K_dH_kJ_mol -37.9197210252      1e-4
+diag    shiftK                 waterGasShift_T700K_dS_J_molK -35.575902393      1e-4
+diag    shiftK                 waterGasShift_T700K_lnK 2.23647979399      1e-4
+diag    shiftK                 waterGasShift_T750K_dG_kJ_mol -11.2560325637      1e-4
+diag    shiftK                 waterGasShift_T750K_dH_kJ_mol -37.3963946726      1e-4
+diag    shiftK                 waterGasShift_T750K_dS_J_molK -34.8538161452      1e-4
+diag    shiftK                 waterGasShift_T750K_lnK 1.80505272653      1e-4
+diag    shiftK                 waterGasShift_T800K_dG_kJ_mol -9.53046531549      1e-4
+diag    shiftK                 waterGasShift_T800K_dH_kJ_mol -36.8714340669      1e-4
+diag    shiftK                 waterGasShift_T800K_dS_J_molK -34.1762109392      1e-4
+diag    shiftK                 waterGasShift_T800K_lnK 1.43281438521      1e-4
+diag    shiftK                 waterGasShift_T850K_dG_kJ_mol -7.83769491067      1e-4
+diag    shiftK                 waterGasShift_T850K_dH_kJ_mol -36.3480121892      1e-4
+diag    shiftK                 waterGasShift_T850K_dS_J_molK -33.5415497395      1e-4
+diag    shiftK                 waterGasShift_T850K_lnK 1.10900944121      1e-4
+diag    shiftK                 waterGasShift_T900K_dG_kJ_mol -6.17564458113      1e-4
+diag    shiftK                 waterGasShift_T900K_dH_kJ_mol -35.8277603585      1e-4
+diag    shiftK                 waterGasShift_T900K_dS_J_molK -32.9467953082      1e-4
+diag    shiftK                 waterGasShift_T900K_lnK 0.825288130771      1e-4
+diag    shiftK                 waterGasShift_T1000K_dG_kJ_mol -2.93636153891      1e-4
+diag    shiftK                 waterGasShift_T1000K_dH_kJ_mol -34.7955838002      1e-4
+diag    shiftK                 waterGasShift_T1000K_dS_J_molK -31.8592222613      1e-4
+diag    shiftK                 waterGasShift_T1000K_lnK 0.353163117548      1e-4
