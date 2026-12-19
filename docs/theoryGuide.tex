@@ -26711,6 +26711,38 @@ substitution would have been fine.
 \end{intuition}
 
 % ---------------------------------------------------------------------
+\subsection{The principle of a unit operation: purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact}\label{sec:unit-operation-principle}
+
+A separation takes a feed $F$ of component flows $n_{i,F}$ to two products $P$ and returns them with compositions that differ from the feed's.
+Two numbers are asked of each product: the \emph{purity} of the wanted component $A$, its mole fraction in the product, and its
+\emph{recovery}, the fraction of the feed's flow of $A$ that the product carries,
+\begin{equation}\label{eq:unit-purity-recovery}
+y_{A,P} = \frac{n_{A,P}}{n_P}, \qquad \rho_{A,P} = \frac{n_{A,P}}{n_{A,F}} .
+\end{equation}
+Either alone is trivial to reach by the choice of the cut; the separation made is measured by the \emph{separation factor} of two components $A$ and $B$ between the two
+products, the ratio of their mole ratios,
+\begin{equation}\label{eq:unit-separation-factor}
+S_{AB} = \frac{y_A / y_B}{x_A / x_B} .
+\end{equation}
+For two phases in equilibrium, $y_i = K_i x_i$, so that $S_{AB} = K_A/K_B = \alpha_{AB}$, the relative volatility: one \emph{equilibrium stage}, a piece of
+equipment whose outlets are in equilibrium at one temperature and pressure, makes the separation factor $\alpha$ and no more, whatever the cut.  The cut is fixed by the
+temperature or the vapour fraction, and the product of purity and recovery cannot both approach one in a single stage.  The second phase is made by a
+\emph{separating agent}: energy (heat added or removed, as in the flash and in distillation, where the boundary heat of the column is
+$Q_{\mathrm{reboiler}} + Q_{\mathrm{condenser}}$) or a material added to the system (a solvent, an adsorbent, a membrane).  Stages repeated with the two phases moving in
+opposite directions, \emph{countercurrent contact}, multiply the factors: at total reflux, $N$ stages of constant relative volatility give
+$S_{AB} = \alpha_{AB}^{\,N}$, so that the minimum number of stages for a specification is
+\begin{equation}\label{eq:unit-fenske}
+N_{\min} = \frac{\ln S_{AB}}{\ln \alpha_{AB}},
+\end{equation}
+the equation of Fenske.  A real stage reaches equilibrium only in part; the departure is the efficiency, or the height of the contact when the rate of transfer
+is written out.  Rating gives the equipment and asks the products; design gives the products and asks the equipment.  Validity: equation~\eqref{eq:unit-purity-recovery} and~\eqref{eq:unit-separation-factor} hold for any
+separation of two components; the equality $S = \alpha$ holds for the outlets of one equilibrium stage, and equation~\eqref{eq:unit-fenske} for a constant relative volatility
+and total reflux (the shortcut design of Section~\ref{ch:column-design}).  Source: the definitions are the textbook ones of the separation processes; the minimum-stage equation is Fenske
+(\emph{Ind.\ Eng.\ Chem.} 24 (1932) 482); the isothermal flash is Section~\ref{ch:flash}.  Engine: \file{src/unitOperations/separation/} (the flash, the shortcut column
+and the rigorous column publish the streams and the unit values the chapter reads).
+Cases: \code{flash01\_benzene\_toluene}, \code{shortcut01\_benzene\_toluene}, \code{column01\_benzene\_toluene}.  Chapter: \code{tool=unit-operation-principle} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 \section{Phase changer: the dome-crossing boiler / condenser}\label{ch:phase-changer}
 
 \begin{whatyoulllearn}

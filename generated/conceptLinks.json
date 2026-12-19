@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 118,
-  "linkCount": 872,
-  "chapterCount": 134,
+  "conceptCount": 124,
+  "linkCount": 876,
+  "chapterCount": 135,
   "concepts": [
     {
       "id": "exact-differential",
@@ -285,6 +285,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "unit-operation-principle",
           "marks": 1
         },
         {
@@ -2367,6 +2371,10 @@
           "marks": 1
         },
         {
+          "tool": "unit-operation-principle",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -2931,6 +2939,118 @@
       ]
     },
     {
+      "id": "purity",
+      "name": "Purity",
+      "terms": [
+        "purity",
+        "purities"
+      ],
+      "not": [
+        "purity of the water",
+        "water purity"
+      ],
+      "tool": "unit-operation-principle",
+      "toolLabel": "The principle of a unit operation",
+      "key": "a-feed-two-products-and-the-two-numbers-asked-of-them",
+      "title": "A feed, two products and the two numbers asked of them",
+      "linkedFrom": []
+    },
+    {
+      "id": "recovery",
+      "name": "Recovery",
+      "terms": [
+        "recovery",
+        "recoveries"
+      ],
+      "not": [
+        "heat recovery",
+        "energy recovery",
+        "solvent recovery",
+        "pressure recovery",
+        "waste heat recovery",
+        "heat-recovery",
+        "recovery of heat",
+        "recovery of energy",
+        "work recovery",
+        "exergy recovery",
+        "recovery boiler",
+        "recovery factor",
+        "recovery toy",
+        "recovery ratio of the membrane",
+        "recovery of the solvent"
+      ],
+      "tool": "unit-operation-principle",
+      "toolLabel": "The principle of a unit operation",
+      "key": "a-feed-two-products-and-the-two-numbers-asked-of-them",
+      "title": "A feed, two products and the two numbers asked of them",
+      "linkedFrom": []
+    },
+    {
+      "id": "separation-factor",
+      "name": "Separation factor",
+      "terms": [
+        "separation factor",
+        "separation factors"
+      ],
+      "not": [],
+      "tool": "unit-operation-principle",
+      "toolLabel": "The principle of a unit operation",
+      "key": "one-stage-reaches-a-separation-factor-not-a-separation",
+      "title": "One stage reaches a separation factor, not a separation",
+      "linkedFrom": []
+    },
+    {
+      "id": "separating-agent",
+      "name": "Separating agent",
+      "terms": [
+        "separating agent",
+        "separating agents"
+      ],
+      "not": [],
+      "tool": "unit-operation-principle",
+      "toolLabel": "The principle of a unit operation",
+      "key": "energy-or-a-second-phase-brings-the-difference-about",
+      "title": "Energy or a second phase brings the difference about",
+      "linkedFrom": []
+    },
+    {
+      "id": "equilibrium-stage",
+      "name": "Equilibrium stage",
+      "terms": [
+        "equilibrium stage",
+        "equilibrium stages",
+        "theoretical stage",
+        "theoretical stages",
+        "ideal stage",
+        "ideal stages"
+      ],
+      "not": [],
+      "tool": "unit-operation-principle",
+      "toolLabel": "The principle of a unit operation",
+      "key": "the-equilibrium-stage-and-the-departure-from-it",
+      "title": "The equilibrium stage and the departure from it",
+      "linkedFrom": []
+    },
+    {
+      "id": "countercurrent-contact",
+      "name": "Countercurrent contact",
+      "terms": [
+        "countercurrent contact",
+        "countercurrent contacting",
+        "countercurrent flow",
+        "countercurrent cascade"
+      ],
+      "not": [
+        "countercurrent heat exchanger",
+        "countercurrent exchanger"
+      ],
+      "tool": "unit-operation-principle",
+      "toolLabel": "The principle of a unit operation",
+      "key": "stages-repeated-against-a-flow",
+      "title": "Stages repeated against a flow",
+      "linkedFrom": []
+    },
+    {
       "id": "pitzer-equations",
       "name": "Pitzer equations",
       "terms": [
@@ -3005,6 +3125,10 @@
           "marks": 1
         },
         {
+          "tool": "unit-operation-principle",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -3054,6 +3178,10 @@
       "key": "minimum-number-of-stages-the-fenske-equation",
       "title": "Minimum number of stages: the Fenske equation",
       "linkedFrom": [
+        {
+          "tool": "unit-operation-principle",
+          "marks": 1
+        },
         {
           "tool": "fitted-model-limits",
           "marks": 1
@@ -6488,6 +6616,29 @@
         {
           "concept": "activity-coefficient",
           "in": "The molality scale and the chemical potential of an ion"
+        }
+      ]
+    },
+    {
+      "tool": "unit-operation-principle",
+      "label": "The principle of a unit operation",
+      "homes": 6,
+      "marks": [
+        {
+          "concept": "k-value",
+          "in": "One stage reaches a separation factor, not a separation"
+        },
+        {
+          "concept": "relative-volatility",
+          "in": "One stage reaches a separation factor, not a separation"
+        },
+        {
+          "concept": "fenske-equation",
+          "in": "Stages repeated against a flow"
+        },
+        {
+          "concept": "azeotrope",
+          "in": "An ideal liquid mixture and an ideal vapour"
         }
       ]
     },

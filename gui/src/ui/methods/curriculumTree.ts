@@ -353,9 +353,15 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "unit-operations", title: "5. Unit operations",
       line: "Moving fluids, heating and cooling, the separations, and the operations with solids.",
+      entry: "unit-operation-principle",
       accent: "Separations & phase equilibria",
       children: [
-        { toWrite: "unit-operation-principle", title: "Entry: feed, product specifications, the transformation wanted, the physical principle (a feed, a purity and a recovery)" },
+        {
+          id: "unit-operation-principle-entry", title: "The principle of a unit operation",
+          children: [
+            { tool: "unit-operation-principle", label: "The principle of a unit operation", why: "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column." },
+          ],
+        },
         {
           id: "pressure-and-flow", title: "Fluid movement",
           intro: "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",

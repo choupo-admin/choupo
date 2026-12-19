@@ -700,6 +700,7 @@
       "light": "#0b78a8",
       "dark": "#5ec2ee",
       "tools": [
+        "unit-operation-principle",
         "flow-in-a-line",
         "pump-system",
         "gas-line",
@@ -751,6 +752,14 @@
         "filter-press-cycle"
       ],
       "groups": [
+        {
+          "id": "unit-operation-principle-entry",
+          "title": "The principle of a unit operation",
+          "entry": "unit-operation-principle",
+          "tools": [
+            "unit-operation-principle"
+          ]
+        },
         {
           "id": "pressure-and-flow",
           "title": "Fluid movement",
@@ -2219,8 +2228,8 @@
       ]
     }
   ],
-  "liveTools": 151,
-  "registryTools": 153,
+  "liveTools": 152,
+  "registryTools": 154,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2759,6 +2768,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=ionic-solutions"
+    },
+    {
+      "id": "unit-operation-principle",
+      "label": "The principle of a unit operation",
+      "blurb": "Purity, recovery, separation factor, agent, stage, countercurrent.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "What every separation does to a feed and what is asked of it: the purity and the recovery of a product, the separation factor that one equilibrium stage makes, energy or a material as the separating agent, the equilibrium stage and its departure, and countercurrent contact as the stage repeated against a flow, read on one benzene and toluene feed taken to a flash, a shortcut design and a rigorous column.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=unit-operation-principle"
     },
     {
       "id": "column-system",

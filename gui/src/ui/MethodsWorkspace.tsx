@@ -522,6 +522,9 @@ const PackingCorrelationsTool = lazy(() =>
 const ColumnCaseStudyTool = lazy(() =>
   import("./methods/ColumnCaseStudyTool.js")
     .then((m) => ({ default: m.ColumnCaseStudyTool })));
+const UnitOperationPrincipleTool = lazy(() =>
+  import("./methods/UnitOperationPrincipleTool.js")
+    .then((m) => ({ default: m.UnitOperationPrincipleTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -842,6 +845,7 @@ export function MethodsWorkspace() {
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
               : tool === "distillation-not-the-villain" ? <NotVillainTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
+              : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />

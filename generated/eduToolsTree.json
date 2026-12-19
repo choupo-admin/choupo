@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 151,
+      "chapterCount": 152,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -345,6 +345,12 @@
           "label": "Mechanism",
           "why": "Methane mechanism assembled from library reactions, checked against a shock tube.",
           "href": "/app/?workspace=methods&tool=methane-assembly"
+        },
+        {
+          "tool": "unit-operation-principle",
+          "label": "The principle of a unit operation",
+          "why": "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column.",
+          "href": "/app/?workspace=methods&tool=unit-operation-principle"
         },
         {
           "tool": "flow-in-a-line",
@@ -2301,12 +2307,18 @@
       ],
       "line": "Moving fluids, heating and cooling, the separations, and the operations with solids.",
       "intro": null,
-      "entry": null,
+      "entry": "unit-operation-principle",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 49,
+      "chapterCount": 50,
       "chapters": [
+        {
+          "tool": "unit-operation-principle",
+          "label": "The principle of a unit operation",
+          "why": "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column.",
+          "href": "/app/?workspace=methods&tool=unit-operation-principle"
+        },
         {
           "tool": "flow-in-a-line",
           "label": "Line",
@@ -2602,13 +2614,33 @@
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
         }
       ],
-      "toWrite": [
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "unit-operation-principle-entry",
+      "title": "The principle of a unit operation",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "unit-operation-principle-entry"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "unit-operation-principle",
-          "title": "Entry: feed, product specifications, the transformation wanted, the physical principle (a feed, a purity and a recovery)",
-          "backlog": null
+          "tool": "unit-operation-principle",
+          "label": "The principle of a unit operation",
+          "why": "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column.",
+          "href": "/app/?workspace=methods&tool=unit-operation-principle"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4850,6 +4882,12 @@
       "id": "ionic-solutions",
       "home": "electrolyte-solutions",
       "family": "electrolyte-solutions",
+      "referencedFrom": []
+    },
+    {
+      "id": "unit-operation-principle",
+      "home": "unit-operation-principle-entry",
+      "family": null,
       "referencedFrom": []
     },
     {
