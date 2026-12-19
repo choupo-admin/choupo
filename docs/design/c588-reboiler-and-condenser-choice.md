@@ -538,3 +538,142 @@ routes, and the chapter links to them without reading their numbers.
   the witness column instead, by RC-1).
 * The ratios in steps 4 to 8 are the designer's arithmetic and are computed
   again by the page from the rows.
+
+## Independent review (2026-12-19)
+
+Reviewer: an independent general (Opus), on the merged tree at
+`4b62712a16` (this branch + `claude/choupo-simulator-new-session-s494v2`),
+primary binary `/home/user/choupo/choupoSolve` through
+`/home/user/choupo/etc/bashrc`, scratch copies of the two cases under the
+session's scratchpad (never under `tutorials/`), every run edited by one
+string replacement as section 10 lists.  Rows read from
+`reports/design/sizing.csv`, refusals and bills from the log.
+
+**What holds.**  Every `file:line` opened (`ShellTubeHX.cpp:567-571, 637-660,
+677, 866-870, 971-975, 1194-1226, 1323-1331, 1393-1437, 1506-1518,
+2309-2311`; `Turton.cpp:83-92, 102, 113, 287`; `ColumnCommon.cpp:76-121`;
+`ColumnSize.cpp:78-96, 178-235`; `theoryGuide.tex:43285, 43424, 43545-43547,
+43597, 52512-52520`; `design-heuristics.md:315-316, 757-769`;
+`designGuide.tex:1001-1011, 2768-2786`; `curriculumTree.ts:394-420,
+534-545`; `columnDesignLesson.ts:266-276`) says what the design says it
+says.  Every number of the witness table, of V1-V7 and of C1-C5 was
+reproduced to the printed digits (kettle 45.1434 m2 / 116 tubes / U 807.687;
+thermosiphon 64.5885 / 332 / 906.6; V1 7.78335 m2; V2 103.519 and 194.738;
+V3 603.209; V4 10.8967 and 16.1471, fluxOverCHF 0.838036, x_e 0.237795;
+V5 12.9098 kg/s, x_e 0.139523, 69.6467 m2; C1 -888.416 kW, 27.4363 m2;
+C2 525.938, 67.1314 m2, Re_film 2296.64; C3 520.456, 78.8064 m2; C5
+30.9388 m2, 62.6235 kg/s, dP_tube 366.822).  All runs exit 0.  Bad news 5 is
+confirmed in both forms (C5 bills `coolingWater` 31.4615 kg/s, 1.8937 EUR/h;
+the 1.6 bar column bills `steamMP` 39.344 EUR/h for a design on `steamLP`;
+at 1.3 bar the bill is still `steamLP`).  The refusal sentences, verbatim
+from the runs (each followed by "Nothing was substituted -- an assumed value
+here would be priced into the capital cost as though it were the author's."):
+
+* V1 thermosiphon: "the design flux 8.088e+04 W/m2 is at or above Palen's
+  critical heat flux of a vertical thermosiphon 7.469e+04 W/m2 -- name a
+  colder heating utility."
+* V3 thermosiphon: "the thermosiphon's loop delivers the duty at NO tube
+  count up to 131072 -- either the pressure balance has no root below an
+  exit vapour fraction of 0.98 (the inlet or the return line cannot carry the
+  circulation that the vapour rate |Q|/h_fg needs: enlarge it), or the
+  sensible zone takes the whole driving force (a hotter utility, or shorter
+  tubes)."
+* V6 (0.1541 m): "the all-liquid Reynolds number in the tubes is 2676, below
+  the 3000 at which the tube friction factor of the loop's pressure balance
+  starts (and Chen's convective term is turbulent) -- the circulation is too
+  slow for this method.  Fewer or narrower tubes, or larger lines."  The
+  header's own value, 0.154 m, gives the same sentence with 2667.
+* V7 (both cases): "`boiling { model Chen; }` is flow boiling INSIDE vertical
+  tubes (a thermosiphon) and the process side is the shell.  Declare
+  `processSide tube;`, or a pool model (Rohsenow, Mostinski, Cooper) for a
+  kettle."
+* C4: "condensation INSIDE horizontal tubes is a stratified or annular
+  two-phase flow, not a falling film, and Nusselt's film does not describe
+  it.  Condense on the OUTSIDE of horizontal tubes (`processSide shell;`) or
+  in VERTICAL tubes (`orientation verticalTube;`)."
+
+**The Cooper variant (not run by the design).**  `model Mostinski;` ->
+`model Cooper;` alone is REFUSED: "`pressureFactor` belongs to `model
+Mostinski;`; Cooper's pressure function is its own.  Delete it."  With
+`pressureFactor` deleted it is refused again: "`mixtureCorrection Palen;` is
+calibrated on the Mostinski correlation and is not conservative on any other
+(Serth & Lestina 2014 sec. 9.2.2, Example 9.2 c).  With `model Cooper;` use
+`mixtureCorrection ThomeShakir;`."  With both changes it sizes: `h_nb`
+2404.58, `F_c` 0.970874, `F_b` 1.40639, `h_boiling` 3533.27, `U` 1251.56,
+`A` 29.5767 m2, 76 tubes, `q_flux` 23 511.6, `q_CHF` 201 255,
+`fluxOverCHF` 0.1168, `kettleShellID` 0.935 m.  The header's "858 to 2405
+W/m2/K and the bundle from 116 tubes to 76" is therefore TRUE, but its
+instruction ("Try it here, with `mixtureCorrection ThomeShakir;`") omits the
+deletion of `pressureFactor` and, followed as written, meets a refusal.
+
+**The selection-rule claim (bad news 2).**  Verified: `docs/designGuide.tex`
+holds zero `\cite` (grep count 0); the reboiler and condenser sentences of
+`design-heuristics.md:315-316` and `designGuide.tex:1004-1011, 2770-2786`
+carry no attribution; the guide's book list (`design-heuristics.md:757-769`)
+maps no rule to a book.  Two further unsourced rule sites the design does not
+name: `design-heuristics.md:807` and `designGuide.tex:4230` ("Kettle/
+thermosiphon reboiler; shell-side condenser ... U_cond 1000-3000 W/m2K;
+dT_min 5-10 C").
+
+### S1 (blocks building)
+
+None.  The engine facts, the witness and the runs stand; K1 can start.
+
+### S2 (must be corrected in a slice)
+
+1. **The return-line knob cannot be a `ScalarOverride` as the case is
+   written.**  `applyScalarOverride` (`gui/src/case/methodRun.ts:153-157`)
+   matches `^[ \t]*<key>[ \t]+<number>...;` at the START of a line; in
+   `column32b_thermosiphon_reboiler/system/postDict:114-115` both `diameter`
+   keys sit inside one-line blocks (`returnLine  { diameter 0.2545 m;
+   equivalentLength 15.24 m; }`), so the override finds zero matches and
+   throws.  K1 must either rewrite the two line blocks over several lines in
+   the shipped case (a change to a case's inputs: re-record that case, reach
+   = that case) and then use `occurrence 2`, or drop the knob to the recorded
+   runs V5/V6.  The other two knobs are posable: the column `P` is unique at
+   line start in `system/flowsheetDict:53` (`unit: "bar"`), and the heating
+   utility is a `WordOverride` on `utility` with `occurrence: 2` (the
+   condenser's `coolingWater` is occurrence 1) in both cases.
+2. **V1's kettle cost is an extrapolation and the run says so.**  The
+   `validity` WARNING "size A = 7.783 is OUTSIDE the correlation range [10,
+   1000] -- cost EXTRAPOLATED" is not in the design; step 6 and the decision
+   table must carry it beside the 95 599 EUR (or not show that cost).
+3. **The pressure knob moves the trays, not only the exchanger.**  At 1.3 bar
+   the run warns "1 tray(s) weep", at 1.6 bar "5 tray(s) weep" (both cases).
+   Risk 4 names only the duty; the page must print the column's own warning
+   at those points, or the knob's domain must stop where the column stays
+   sound (`check_lesson_knob_domains` domain reason).
+4. **E2 is already answered by the engine.**  The kettle's `basis` row reads
+   "the kettle shell is SIZED for vapour disengagement ... and is NOT what is
+   costed (the cost is the bundle shell's)".  Bad news 4 and E2 should quote
+   that sentence (RC-3: the engine's text, not the designer's), and E2 drops
+   to nothing.
+5. **E3 widens.**  Besides the "0.154 m" sentence, the kettle header's "Try
+   it here, with `mixtureCorrection ThomeShakir;`" is refused as written
+   (`pressureFactor` must go too).  If the chapter shows the Cooper point
+   (recommended: it makes "three laws, one pool" 29.6 / 45.1 / 55.3 m2, the
+   spread step 3 is about), its recorded run carries both edits.
+6. **`DOMAINS` declares numeric knobs only** (`check_lesson_knob_domains.py`
+   reads `min:`/`max:`); the heating-utility word knob has no domain row.
+   K1 must list its words (steamLP, steamMP, and steamHP only if run) and
+   test each corner, not cite the gate for it.
+
+### S3 (nits)
+
+* Bad news 2 omits the two further unsourced rule sites above; S0 should
+  cover them.
+* The node intro of `distillation` and of `sizing-selection` type no count,
+  so no prose count moves; the decision table's "`T_wall`" rows are
+  goldens, keep them generated like the rest.
+* V1 row: `h_nb` 3102.53 and `mdot_utility` 0.34124 kg/s are printed too;
+  harmless.
+
+### Architect's decisions needed
+
+1. Return-line knob: reformat the shipped thermosiphon case (re-record) or
+   keep V5/V6 as recorded runs only.
+2. Pressure knob domain: 0.3-1.6 bar with the weeping warning shown, or a
+   narrower domain where no tray weeps.
+3. Whether the Cooper point (29.6 m2) enters step 3.
+4. E1 (one home for the utility of a column exchanger) stays the engine
+   lane's; RC-6 holds meanwhile.
