@@ -5,30 +5,12 @@
 # only with `--write --grow "<reason>"`.  Rules: docs/design/c722-notation-per-branch.md section 6.
 # module<TAB>rule<TAB>symbol<TAB>unit<TAB>reason
 adsorbentSelectionLesson	G6	Q	kJ/kg	unassigned: a hit the design edit lists did not name
-adsorptionIsothermsLesson	G9	q_{0}	mg/g, kg/kg or mmol/g	slice D
-batchAdsorptionLesson	G1	R_{g}	J/(mol K)	slice D
-batchAdsorptionLesson	G10	k_{i}	1/s	slice D
-batchAdsorptionLesson	G9	q_{0}	mg/g	slice D
-batchMembraneLesson	G8	c [unit]	kmol/m³	slice D
-batchMembraneLesson	G8	c_{\mathrm{d,i}} [unit]	kmol/m³	slice D
-batchMembraneLesson	G8	c_{\mathrm{m,i}} [unit]	kmol/m³	slice D
-batchMembraneLesson	G8	c_{\mathrm{p,i}} [unit]	kmol/m³	slice D
-batchMembraneLesson	G8	c_{i} [unit]	kmol/m³	slice D
-breakthroughLesson	G10	k	1/s	slice D
-breakthroughLesson	G10	k_{i}	1/s	slice D
-breakthroughLesson	G9	q_{\mathrm{sat,i}}	mol/kg	slice D
-breakthroughLesson	G9	q_{\mathrm{sat}}	mol/kg	slice D
-chromatographyLesson	G10	k	1/s	slice D
-chromatographyLesson	G9	q_{s}	mol/kg	slice D
 declaredPathwaysLesson	G5	G	J/s	unassigned: a hit the design edit lists did not name
 dryerSelectionLesson	G6	Q	kJ/h	slice C; then D1 (unit kJ/h stays until the dryer facts function returns kW)
 fastSlowLesson	G8	c_{A} [unit]	kmol/m³	unassigned: a hit the design edit lists did not name
 fastSlowLesson	G8	c_{P} [unit]	kmol/m³	unassigned: a hit the design edit lists did not name
 heatBetweenTwoStreamsLesson	G7	(sign home)		unassigned: a hit the design edit lists did not name
 loopPlacementLesson	G3	v	m3/kmol	unassigned: a hit the design edit lists did not name
-lubScaleupLesson	G10	k	1/s	slice D
-membraneSeparationLesson	G8	c [unit]	kmol/m³	slice D
-membraneSeparationLesson	G8	c_{b} [unit]	kmol/m³	slice D
 pinchLesson	G7	(sign home)		unassigned: a hit the design edit lists did not name
 psychroLesson	G4	h	J/kg dry gas	unassigned: a hit the design edit lists did not name
 psychroLesson	G4	h_{m}	J/kg dry gas	unassigned: a hit the design edit lists did not name

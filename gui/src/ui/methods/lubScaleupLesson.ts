@@ -86,7 +86,7 @@ export const LUB_SCALEUP_STEPS: readonly LessonStep[] = [
       + "samples of the written trajectory that bracket \\(f_b\\).",
     formula: String.raw`\begin{aligned}
 \varepsilon \frac{\partial c}{\partial t} + \rho_b \frac{\partial q}{\partial t} &= -u \frac{\partial c}{\partial z} + D_\mathrm{ax} \frac{\partial^2 c}{\partial z^2}\\[4pt]
-\frac{\partial q}{\partial t} &= k \left( q^* - q \right)\\[4pt]
+\frac{\partial q}{\partial t} &= k_\mathrm{LDF} \left( q^* - q \right)\\[4pt]
 f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
 \end{aligned}`,
     where: [
@@ -103,7 +103,7 @@ f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
       { sym: "z", means: "axial position from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the "
         + "superficial basis, declared in the case", unit: "m²/s" },
-      { sym: "k", means: "linear-driving-force coefficient, declared in the case "
+      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force coefficient, declared in the case "
         + "as sample data", unit: "1/s" },
       { sym: "q^*", means: "loading in equilibrium with the local gas, from the "
         + "adsorbent's isotherm record", unit: "mol/kg" },

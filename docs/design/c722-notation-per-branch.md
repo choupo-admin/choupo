@@ -2,7 +2,7 @@
 
 Design, 2026-12-19.  Backlog item C722 ("notação, unidades, sinais e estados
 de referência coerentes dentro de cada domínio").  Kind: DESIGN.  Status:
-DESIGNED; slice G built; slices A, B and C built 2026-12-19 (D with another builder; Z and T open).  It changes no lesson, no number and no physics; it
+DESIGNED; slice G built; slices A, B, C and D built 2026-12-19 (Z and T open).  It changes no lesson, no number and no physics; it
 decides the rule, lists the edits, cuts them into slices that do not overlap,
 and specifies the ratchet gate `check_lesson_notation.py` for a builder.
 
