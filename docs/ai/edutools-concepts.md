@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 105 concepts, each with one home section, and 789 links to them from the prose of 130 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 108 concepts, each with one home section, and 798 links to them from the prose of 130 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -59,6 +59,9 @@ There are 105 concepts, each with one home section, and 789 links to them from t
 | HETP (height equivalent to a theoretical plate) (`hetp`) | HETP, height equivalent to a theoretical plate | `equilibrium-or-rate-based`: HETP of a packed bed (`step=hetp-of-a-packed-bed`) | 6 chapters |
 | Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 14 chapters |
+| Absorption factor (`absorption-factor`) | absorption factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 1 chapters |
+| Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 3 chapters |
+| Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 4 chapters |
 | Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 4 chapters |
 | Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 17 chapters |
 | Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 5 chapters |

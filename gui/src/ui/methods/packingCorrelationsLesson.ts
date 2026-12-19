@@ -49,7 +49,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       + "than the packing's geometric area \\(a_p\\) when the liquid does not wet all of it, and it depends on the liquid "
       + "flow, the surface tension and the packing.  It multiplies every {@mass-transfer-coefficient|film coefficient} in "
       + "the flux, so an error in \\(a_e\\) is an error in the height of the bed.  The card reads one live-case bed: its "
-      + "packing, its height and cell count, the height and number of transfer units it returns and the pressure drop and "
+      + "packing, its height and cell count, the height and number of {@transfer-unit|transfer units} it returns and the pressure drop and "
       + "flood fraction of the same run.",
     leadsTo: {
       tool: "one-flux-many-units",
@@ -95,7 +95,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       tool: "equilibrium-or-rate-based",
       toolLabel: "Equilibrium or rate-based",
       stepTitle: "HETP of a packed bed",
-      body: "That chapter turns the height of a transfer unit into a HETP and carries the stripping-factor slider that reads the HETP, the height of an overall transfer unit and the liquid-film share from the engine.",
+      body: "That chapter turns the height of a transfer unit into a HETP and carries the {@stripping-factor|stripping-factor} slider that reads the HETP, the height of an overall transfer unit and the liquid-film share from the engine.",
     },
   },
   {
