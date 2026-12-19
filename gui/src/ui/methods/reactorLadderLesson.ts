@@ -51,7 +51,7 @@ export type { LessonStep, LessonLimit };
 /** The opening paragraph: the chapter's summary. */
 export const LADDER_OPENING = "A reaction of known stoichiometry can be represented in a flowsheet by five reactor "
   + "models, ordered by the data each requires.  The conversion reactor takes the stoichiometry and a declared "
-  + "conversion \\(X\\) of the limiting reactant.  The equilibrium reactor takes the stoichiometry and computes the "
+  + "conversion \\(X\\) of the {@limiting-reactant|limiting reactant}.  The equilibrium reactor takes the stoichiometry and computes the "
   + "equilibrium constant \\(K(T)\\) from the standard Gibbs energies of formation held in the catalogue.  The Gibbs "
   + "reactor takes only the elements and a list of species and minimises the Gibbs energy of the outlet.  The "
   + "temperature approach \\(\\Delta T\\) places the equilibrium reactor short of equilibrium by one calibrated "
@@ -81,8 +81,8 @@ export const LADDER_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Conversion reactor",
-    body: "The conversion reactor is given the stoichiometry, the limiting reactant and a conversion \\(X\\), and "
-      + "returns every outlet flow by arithmetic: the extent of reaction is the converted amount of the limiting "
+    body: "The conversion reactor is given the stoichiometry, the {@limiting-reactant|limiting reactant} and a conversion \\(X\\), and "
+      + "returns every outlet flow by arithmetic: the {@extent-of-reaction|extent of reaction} is the converted amount of the limiting "
       + "reactant divided by its coefficient, and each species changes by its coefficient times that extent "
       + "(ConversionReactor.cpp, solve).  No equation is solved and no thermodynamic constant is read in forming the "
       + "composition.  The unit checks that \\(0 \\le X \\le 1\\) and that no outlet amount is negative.  The duty is "
@@ -96,7 +96,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
 \qquad n_i = n_{i,0} + \nu_i\,\xi`,
     where: [
       { sym: "\\xi", means: "extent of reaction", unit: "kmol/h" },
-      { sym: "X", means: "declared conversion of the limiting reactant, CO here: an input of the model", unit: "mol/mol" },
+      { sym: "X", means: "declared {@conversion|conversion of the limiting reactant}, CO here: an input of the model", unit: "mol/mol" },
       { sym: "n_{\\mathrm{CO},0}", means: "CO fed to the unit", unit: "kmol/h" },
       { sym: "\\nu_{\\mathrm{CO}}", means: "stoichiometric coefficient of CO, equal to −1", unit: "–" },
       { sym: "n_i", means: "outlet flow of species i", unit: "kmol/h" },

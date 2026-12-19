@@ -76,9 +76,13 @@ import {
   REACTOR_LIMITS, REACTOR_OPENING, REACTOR_PROBLEM, REACTOR_PROBLEMS, REACTOR_STEPS,
 } from "../src/ui/methods/reactorBalancesLesson.js";
 import {
+  EXCESS_WITNESS, PARALLEL_WITNESS, SELECTIVITY_SPECIES, SERIES_TANK_WITNESS, SERIES_TUBE_WITNESS,
+  excessFacts, yieldFacts,
+} from "../src/ui/methods/reactorYieldFacts.js";
+import {
   ADIABATIC_WITNESS, CSTR_WITNESS, LIMITING, PFR_WITNESS, REACTOR_STREAMS, REACTOR_UNIT, STOICHIOMETRY,
   adiabaticFacts, batchTime, cstrConversion, pfrConversion, reactorFacts,
-  solveBatch, solveHeat, solveTank, solveTube,
+  solveBatch, solveExcess, solveHeat, solveTank, solveTube, solveYield,
 } from "../src/ui/methods/reactorBalancesFacts.js";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -146,6 +150,7 @@ const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g
 const SECTIONS = [
   "Mole balance of a species on a reacting volume",
   "Stoichiometry, extent of reaction and conversion",
+  "Excess, yield and selectivity",
   "Batch reactor",
   "Continuous stirred-tank reactor",
   "Plug-flow reactor",
@@ -160,8 +165,8 @@ const FAMILY = ["reactor-balances", "how-do-we-know-k", "levenspiel", "reactor-l
 // `sequence` whose last development is the mechanism of a reaction network.
 
 describe("(a) the chapter as data", () => {
-  it("has eight sections in a handbook's order, the balance before any reactor", () => {
-    expect(REACTOR_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it("has nine sections in a handbook's order, the balance before any reactor", () => {
+    expect(REACTOR_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(REACTOR_STEPS.map((s) => s.title)).toEqual([...SECTIONS]);
     const blocks = reactorBlocks({ figure: null, variants: null, tank: null, tube: null, batch: null, adiabatic: null, problems: null });
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
@@ -173,11 +178,11 @@ describe("(a) the chapter as data", () => {
   });
   it("the first equation is the general balance, and each ideal reactor has its design equation", () => {
     expect(REACTOR_STEPS[0]!.formula).toBe(String.raw`F_{j0} - F_j + \int_V r_j\,\mathrm{d}V = \frac{\mathrm{d}N_j}{\mathrm{d}t}`);
-    expect(REACTOR_STEPS[2]!.formula).toContain(String.raw`t = N_{A0}\int_0^X`);
-    expect(REACTOR_STEPS[3]!.formula).toContain(String.raw`V = \frac{F_{A0}\,X}{(-r_A)_\mathrm{out}}`);
-    expect(REACTOR_STEPS[4]!.formula).toContain(String.raw`V = F_{A0}\int_0^X`);
-    expect(REACTOR_STEPS[5]!.formula).toContain(String.raw`\Delta T_\mathrm{ad}`);
-    expect(REACTOR_STEPS[4]!.leadsTo?.tool).toBe("levenspiel");
+    expect(REACTOR_STEPS[3]!.formula).toContain(String.raw`t = N_{A0}\int_0^X`);
+    expect(REACTOR_STEPS[4]!.formula).toContain(String.raw`V = \frac{F_{A0}\,X}{(-r_A)_\mathrm{out}}`);
+    expect(REACTOR_STEPS[5]!.formula).toContain(String.raw`V = F_{A0}\int_0^X`);
+    expect(REACTOR_STEPS[6]!.formula).toContain(String.raw`\Delta T_\mathrm{ad}`);
+    expect(REACTOR_STEPS[5]!.leadsTo?.tool).toBe("levenspiel");
   });
   it("is written as a handbook: no section opens on a question, no list of objectives", () => {
     for (const s of REACTOR_STEPS) {
@@ -374,11 +379,23 @@ describe("(e) the page", () => {
       expect(sol[p.n]!.error.length).toBeGreaterThan(30);
     }
     expect(REACTOR_PROBLEMS.map((p) => p.title)).toEqual(
-      ["Batch time", "Volume of a stirred tank", "Volume of a tubular reactor", "Adiabatic temperature rise and cooling duty"]);
+      ["Batch time", "Volume of a stirred tank", "Volume of a tubular reactor", "Adiabatic temperature rise and cooling duty",
+        "Excess of one reactant", "Yield and selectivity"]);
     expect(sol[1]!.lines.join(" ")).toContain("191.9 s");
     expect(sol[2]!.lines.join(" ")).toContain("1.125 m³");
     expect(sol[3]!.lines.join(" ")).toContain("98 tubes");
     expect(sol[4]!.lines.join(" ")).toContain("59.5 K");
+    // C771: problem 5, CO + 2 H2 -> CH3OH, 280 mol/s of H2 against a need of 200
+    expect(sol[5]!.lines.join(" ")).toContain("40.0 %");
+    expect(sol[5]!.lines.join(" ")).toContain("0.357");
+    const ex5 = solveExcess();
+    expect(ex5.CO + ex5.MeOH).toBeCloseTo(REACTOR_PROBLEM.exCO, 12);
+    expect(ex5.H2 - (REACTOR_PROBLEM.exH2 - 2 * ex5.MeOH)).toBeCloseTo(0, 12);
+    // C771: problem 6, Y = S X and the mole balance of one-for-one reactions closes
+    const y6 = solveYield();
+    expect(y6.Y).toBeCloseTo(y6.S * y6.X, 14);
+    expect(y6.closure).toBe(0);
+    expect([y6.X, y6.Y, y6.S].map((v) => Number(v.toPrecision(3)))).toEqual([0.8, 0.5, 0.625]);
   });
   it("ends with Limits and sources", () => {
     expect(h).toContain("Limits and sources");
@@ -407,5 +424,96 @@ describe("(f) the wiring", () => {
   });
   it("its Theory Guide section exists", () => {
     expect(read("docs/theoryGuide.tex")).toContain(`\\label{${REACTOR_THEORY_LABEL}}`);
+  });
+});
+
+// ---- C771: excess, yield and selectivity, on four more shipped cases ----------
+
+/** Outlet flows (kmol/h) read once from a run of each case on 2026-12-19 (the `converged/product` file the
+ *  engine writes); the sum of each is held to the case's golden F_out row below, so a changed case fails here. */
+const OUTLET_KMOL_H: Record<string, Record<string, number>> = {
+  [SERIES_TANK_WITNESS]: { compA: 0.3096969862, compB: 0.3726505954, compC: 0.04153121286 },
+  [SERIES_TUBE_WITNESS]: { compA: 0.1076400331, compB: 0.4969880556, compC: 0.03842792453 },
+  [PARALLEL_WITNESS]: { compA: 0.2, compB: 0.36, compC: 0.12 },
+  [EXCESS_WITNESS]: { toluene: 25, H2: 225, benzene: 75, CH4: 75 },
+};
+
+function yieldRun(witness: string): RunResult {
+  const g = golden(witness);
+  const feed = authoredFeed(witness), out = OUTLET_KMOL_H[witness]!;
+  const tot = (f: Record<string, number>): number => Object.values(f).reduce((a, b) => a + b, 0);
+  const frac = (f: Record<string, number>): Record<string, number> =>
+    Object.fromEntries(Object.entries(f).map(([c, v]) => [c, v / tot(f)]));
+  const s = (name: string, f: Record<string, number>) =>
+    ({ name, role: "feed" as const, F: tot(f) / 3600, T: g.get(`stream ${name} T`)!, P: 101325, composition: frac(f), H_kW: 0 });
+  const kp: Record<string, number> = {};
+  for (const [k, v] of g) if (k.startsWith(`kpi ${REACTOR_UNIT} `)) kp[k.split(" ")[2]!] = v;
+  return {
+    status: "done", log: "", convergence: [], kpis: { [REACTOR_UNIT]: kp },
+    streams: [s("feed", feed), s("product", out)],
+  } as unknown as RunResult;
+}
+
+describe("(g) excess, yield and selectivity (C771)", () => {
+  it("the outlet flows read from the engine sum to each case's golden F_out and close the element count", () => {
+    for (const w of [SERIES_TANK_WITNESS, SERIES_TUBE_WITNESS, PARALLEL_WITNESS]) {
+      const sum = Object.values(OUTLET_KMOL_H[w]!).reduce((a, b) => a + b, 0);
+      expect(sum, w).toBeCloseTo(golden(w).get("kpi reactor F_out_kmol_h")!, 6);
+    }
+    const hda = Object.values(OUTLET_KMOL_H[EXCESS_WITNESS]!).reduce((a, b) => a + b, 0);
+    expect(hda).toBeCloseTo(golden(EXCESS_WITNESS).get("kpi reactor F_out_kmol_h")!, 9);
+  });
+  it("the cases' first step is 5 compA -> 3 compB, as the page types it", () => {
+    const rx = read("tutorials/steady/reactors/cstr03_series_selectivity/constant/reactions");
+    expect(rx).toMatch(/component compA;\s+nu -5;/);
+    expect(rx).toMatch(/component compB;\s+nu\s+3;/);
+    expect(SELECTIVITY_SPECIES).toMatchObject({ nuA: 5, nuD: 3 });
+    const hda = read("tutorials/steady/reactors/conversion01_hda/constant/reactions");
+    expect(hda).toMatch(/limitingReactant\s+toluene;/);
+  });
+  it("the tube gives more B than the tank at the same volume, and Y = S X in every case", () => {
+    const tank = yieldFacts(yieldRun(SERIES_TANK_WITNESS)), tube = yieldFacts(yieldRun(SERIES_TUBE_WITNESS));
+    const par = yieldFacts(yieldRun(PARALLEL_WITNESS));
+    expect(tank.X!).toBeCloseTo(0.69030, 4); expect(tube.X!).toBeCloseTo(0.89236, 4);
+    expect(tank.Y!).toBeCloseTo(0.62108, 4); expect(tube.Y!).toBeCloseTo(0.82831, 4);
+    expect(tank.S_A!).toBeCloseTo(0.89969, 4); expect(tube.S_A!).toBeCloseTo(0.92824, 4);
+    expect(tank.S_DU!).toBeCloseTo(8.9729, 3); expect(tube.S_DU!).toBeCloseTo(12.933, 3);
+    expect(tube.Y!).toBeGreaterThan(tank.Y!);
+    expect(tube.S_A!).toBeGreaterThan(tank.S_A!);
+    for (const f of [tank, tube, par]) expect(Math.abs(f.identity!)).toBeLessThan(1e-12);
+    // parallel: B/C is the ratio of the declared extents, 0.12 / 0.04 kmol/h (the case's own kpis)
+    const g = golden(PARALLEL_WITNESS);
+    expect(par.S_DU!).toBeCloseTo(g.get("kpi reactor extent_a_to_b_kmol_h")! / g.get("kpi reactor extent_a_to_c_kmol_h")!, 10);
+    expect(par.S_DU!).toBeCloseTo(3, 10);
+    expect([par.X, par.Y, par.S_A].map((v) => Number(v!.toPrecision(3)))).toEqual([0.8, 0.6, 0.75]);
+  });
+  it("hydrodealkylation: hydrogen fed at 200 % excess, converted 25 % while toluene is converted 75 %", () => {
+    const f = excessFacts(yieldRun(EXCESS_WITNESS));
+    expect(f.FBst! * 3.6).toBeCloseTo(100, 9);            // kmol/h: the need of the 100 kmol/h of toluene
+    expect(f.excessPct!).toBeCloseTo(200, 8);
+    expect(f.XA!).toBeCloseTo(0.75, 10); expect(f.XB!).toBeCloseTo(0.25, 10);
+    expect(f.XB!).toBeCloseTo(f.XB_predicted!, 12);
+    expect(f.X_kpi!).toBeCloseTo(f.XA!, 10);
+  });
+  it("the page draws the three tables, the yield identity and the excess, with origin marks", () => {
+    const runs: ReactorRuns = { ...RUNS, seriesTank: yieldRun(SERIES_TANK_WITNESS), seriesTube: yieldRun(SERIES_TUBE_WITNESS),
+      parallel: yieldRun(PARALLEL_WITNESS), hda: yieldRun(EXCESS_WITNESS) };
+    const h = draw(runs);
+    expect(h).toContain('data-card="example-yield"');
+    expect(h).toContain('data-card="example-excess"');
+    expect(h.match(/data-yield-case="/g)?.length).toBe(3);
+    const t = text(h);
+    expect(t).toContain("0.6211");
+    expect(t).toContain("0.8283");
+    expect(t).toContain("200");
+    const blocks = reactorBlocks({ figure: null, variants: null, tank: null, tube: null, batch: null, adiabatic: null, problems: null });
+    expect(blocks.map((b) => b.id)[2]).toBe("excess-yield");
+  });
+  it("step 3 defines excess, yield and selectivity with both bases of the yield", () => {
+    const st = REACTOR_STEPS[2]!;
+    expect(st.defines?.map((d) => d.id)).toEqual(["percent-excess", "yield", "selectivity"]);
+    expect(st.formula).toContain("Y_D");
+    expect(st.body).toContain("The two differ by the conversion");
+    expect(REACTOR_STEPS[1]!.defines?.map((d) => d.id)).toEqual(["extent-of-reaction", "limiting-reactant", "conversion"]);
   });
 });

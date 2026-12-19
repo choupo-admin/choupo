@@ -62,8 +62,8 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
     formula: String.raw`V = F_{A0} \int_0^X \frac{\mathrm{d}X}{-r_A}`,
     where: [
       { sym: "V", means: "volume of the plug-flow reactor", unit: "m³" },
-      { sym: "F_{A0}", means: "molar flow of the limiting reactant A at the reactor inlet", unit: "mol/s" },
-      { sym: "X", means: "conversion of the limiting reactant, the fraction of the inlet flow consumed", unit: "mol/mol" },
+      { sym: "F_{A0}", means: "molar flow of the {@limiting-reactant|limiting reactant} A at the reactor inlet", unit: "mol/s" },
+      { sym: "X", means: "{@conversion|conversion of the limiting reactant}, the fraction of the inlet flow consumed", unit: "mol/mol" },
       { sym: "\\mathrm{d}X", means: "differential of the conversion", unit: "mol/mol" },
       { sym: "r_A", means: "rate of reaction of A per unit volume; negative for a reactant, so that -r_A is the rate of consumption", unit: "mol/(m³ s)" },
     ],
@@ -78,7 +78,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "A over the tank is \\(F_{A0}\\,X_\\mathrm{exit} = (-r_A)_\\mathrm{exit}\\,V_\\mathrm{CSTR}\\), exact "
       + "for the ideal tank and not an approximation: on the Levenspiel plot it is the rectangle of width "
       + "\\(X_\\mathrm{exit}\\) and height \\(1/(-r_A)_\\mathrm{exit}\\).  The engine's CSTR unit solves the "
-      + "same balance for the extent of reaction \\(\\xi\\) (mol/s) of the declared volume, \\(\\xi = r(\\xi)\\,V\\), "
+      + "same balance for the {@extent-of-reaction|extent of reaction} \\(\\xi\\) (mol/s) of the declared volume, \\(\\xi = r(\\xi)\\,V\\), "
       + "by a bracketed one-dimensional {@newton-method|Newton iteration} (CSTR.cpp), and publishes \\(X\\) as the KPI "
       + "X_limiting, the rate \\(-r_A = |\\nu_A|\\,\\xi/V\\) as minus_r_<limiting>, and the volume as V_R.  "
       + "The volume is therefore an input of the engine and the conversion a result; the chart reads the "
@@ -208,7 +208,7 @@ export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
     title: "Single reaction",
     body: "The curve is drawn for one limiting reactant consumed by one reaction, which both cases declare. "
       + "Where reactions run in parallel or in series, the reactor of smaller volume is often not the one of "
-      + "better yield of the desired product: the uniform, low reactant concentration of a tank and the "
+      + "better {@yield|yield of the desired product}: the uniform, low reactant concentration of a tank and the "
       + "gradient of a tube give different product distributions.  That comparison needs the whole product "
       + "distribution, not a single rate.",
   },

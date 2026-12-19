@@ -127,7 +127,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
       { step: "For y anywhere in its band, the least input is at the highest yield and the most at the lowest:",
         eq: String.raw`\frac{b_i}{y_\mathrm{hi}}\le m_i\le\frac{b_i}{y_\mathrm{lo}}` },
     ],
-    note: "In the engine. conversionReactor takes a conversion \\(X\\) of the limiting reactant, \\(\\xi=X\\,n_\\mathrm{lim}/|\\nu_\\mathrm{lim}|\\) "
+    note: "In the engine. conversionReactor takes a conversion \\(X\\) of the {@limiting-reactant|limiting reactant}, \\(\\xi=X\\,n_\\mathrm{lim}/|\\nu_\\mathrm{lim}|\\) "
       + "(src/unitOperations/reactor/ConversionReactor.cpp), and carries no yield: at \\(X=1\\) it evaluates the floor \\(b_i\\) "
       + "and nothing more. The division by \\(y\\) and the band are the chapter's arithmetic on the records "
       + "(src/case/chemistryGraphMath.ts). Validity. Reaction routes with a stated basis element; a separation or a slate "

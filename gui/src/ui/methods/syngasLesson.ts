@@ -492,7 +492,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
     n: 16,
     title: "Synthesis gas inside a recycle loop",
     body: "Each reactor of this chapter stands alone.  The corpus also carries the step in which syngas "
-      + "becomes a product inside a loop: the chapter on the limiting reactant follows hydrogen and nitrogen "
+      + "becomes a product inside a loop: the chapter on the {@limiting-reactant|limiting reactant} follows hydrogen and nitrogen "
       + "around an ammonia synthesis loop with its purge, where the ratio requirements of the section on "
       + "products are paid for when they are not met.  The four host cases of the examples are bundled "
       + "tutorials and can be opened in their own tabs from the list of benches.",

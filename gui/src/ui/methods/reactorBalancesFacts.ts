@@ -186,3 +186,17 @@ export function solveHeat(): { dTad: number; dT: number; Tout: number; Q: number
   const Q = solveTank().FA0 * B.X * B.dH;              // mol/s x kJ/mol = kW
   return { dTad, dT: dTad * B.X, Tout: B.T0 + dTad * B.X, Q };
 }
+
+/** Problem 5: the second reactant's need, excess and conversion, and the outlet flows (mol/s). */
+export function solveExcess(): { need: number; excessPct: number; XB: number; CO: number; H2: number; MeOH: number } {
+  const need = B.exCO * 2;
+  const xi = B.exCO * B.exX;
+  return { need, excessPct: 100 * (B.exH2 - need) / need, XB: 2 * xi / B.exH2,
+    CO: B.exCO - xi, H2: B.exH2 - 2 * xi, MeOH: xi };
+}
+
+/** Problem 6: conversion, yield on the feed, selectivity on the reacted A, D per U (nu = 1 for all). */
+export function solveYield(): { X: number; Y: number; S: number; ratio: number; closure: number } {
+  const X = (B.ylFA0 - B.ylFA) / B.ylFA0, Y = B.ylFD / B.ylFA0;
+  return { X, Y, S: B.ylFD / (B.ylFA0 - B.ylFA), ratio: B.ylFD / B.ylFU, closure: B.ylFA0 - B.ylFA - B.ylFD - B.ylFU };
+}

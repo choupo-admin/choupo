@@ -26895,6 +26895,24 @@ of the volume, with no shaft work, and its two limits are
 \end{equation}
 and for a liquid $\Delta T_{\text{ad}} = (-\Delta H_r)\,C_{A0}/(\rho c_p)$ with $\rho$ in kg\,m$^{-3}$ and $c_p$ in J\,kg$^{-1}$\,K$^{-1}$.
 
+\paragraph{Excess, yield and selectivity (C771).}  The chapter's third section defines the quantities that conversion alone does not
+give, each with its convention, because books differ.  For a second reactant B, the amount that the whole feed of the limiting reactant
+would consume is $F_B^{\mathrm{st}} = F_{A0}|\nu_B|/|\nu_A|$ and the percent excess is
+$100\,(F_{B0}-F_B^{\mathrm{st}})/F_B^{\mathrm{st}}$; it is a property of the feed, and the conversion of B is $X/(1+\mathrm{Exc}_B)$ when the
+feed holds no product.  For a desired product D made from A, with an undesired product U, the yield on the A fed is
+$Y_D=(F_D-F_{D0})/(F_{A0}\nu_D/|\nu_A|)$, the selectivity on the A reacted is $S_{D/A}=(F_D-F_{D0})/[(F_{A0}-F_A)\nu_D/|\nu_A|]$, and the two
+differ by the conversion, $Y_D=S_{D/A}X$; the overall selectivity as a ratio of products is $S_{D/U}=(F_D-F_{D0})/(F_U-F_{U0})$, equal to the
+ratio of the extents when each product has its own reaction with the same coefficient.  The instantaneous selectivity is the ratio of the
+rates at a point, $s_{D/U}=r_D/r_U$, and the overall one is the ratio of their integrals over the volume.  Four shipped cases are run live:
+\code{steady/reactors/cstr03\_series\_selectivity} and \code{pfr03\_series\_selectivity} (the series network $\mathrm{A}\to\mathrm{B}\to\mathrm{C}$
+with the same rate constants, temperature and volume), \code{conversion02\_parallel\_selectivity} (two given extents) and
+\code{conversion01\_hda} (hydrogen fed at three times the toluene).  The page reads the molar flows from the streams and does the arithmetic above,
+marked as the page's; at the same volume the tube gives the higher $Y_B$ and $S_{B/A}$, and the parallel case gives $S_{B/C}$ equal to the
+ratio of its two extents.  Validity: the formulas take a feed with no D or U, one wanted step per product, and constant coefficients; the
+stoichiometry $5\,\mathrm{A}\to3\,\mathrm{B}$ of the toy species is that of the cases.  The yield and selectivity of a crystalliser,
+a membrane or an adsorbent are other quantities with the same names.  Problems~5 and~6 of the chapter close it on a methanol feed with hydrogen in excess and on a
+reactor with a measured outlet.
+
 \paragraph{The worked example and what is the engine's.}  Three shipped cases on one reaction (acetic acid + ethanol $\to$ ethyl acetate
 + water, pseudo-first order in ethanol, an illustrative Arrhenius constant) are run in the browser as shipped:
 \code{steady/reactors/cstr01\_first\_order}, \code{pfr01\_first\_order} (the same volume, feed and temperature) and

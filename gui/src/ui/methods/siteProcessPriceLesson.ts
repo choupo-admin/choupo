@@ -132,7 +132,7 @@ export const SITE_PROCESS_PRICE_STEPS: readonly LessonStep[] = [
     body: "An example of a patent reads as a recipe: so many kilograms of each reactant, reagent and solvent, and so many of product. To compare routes, or to size a "
       + "plant, every quantity is put per kilogram of isolated product. The ratio of everything charged to the product is the process mass intensity "
       + "(PMI), the metric of the pharmaceutical round table (Jimenez-Gonzalez et al., 2011); the same ratio without the product itself is the waste per kilogram, the "
-      + "E-factor (Sheldon, 2007), and the two differ by exactly one. The yield compares the isolated product with what the limiting reactant could give, "
+      + "E-factor (Sheldon, 2007), and the two differ by exactly one. The yield compares the isolated product with what the {@limiting-reactant|limiting reactant} could give, "
       + "which needs its amount and the molar mass of the product, both taken from the example. Whether the solvent is counted is a convention to be stated: "
       + "a large solvent term is the usual finding, and it is where a route on paper becomes a different route on a plant.",
     formula: String.raw`\mathrm{PMI}=\frac{m_{\mathrm{in}}}{m_P}\qquad E=\frac{m_{\mathrm{in}}-m_P}{m_P}\qquad Y=\frac{m_P}{n_L\,M_P}`,
