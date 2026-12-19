@@ -330,13 +330,11 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "vant-hoff-equation", name: "van 't Hoff equation",
         terms: ["van 't Hoff", "van't Hoff"] },
-      { id: "equilibrium-constant", name: "Equilibrium constant",
-        terms: ["equilibrium constant", "equilibrium constants"] },
     ],
     body: "Three derivatives with respect to temperature belong to three different quantities.  {@kirchhoff-relation|Kirchhoff's "
       + "relation} gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
       + "change of the standard {@reaction-gibbs-energy|reaction Gibbs energy} divided by T, which is minus the reaction enthalpy over "
-      + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
+      + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic {@equilibrium-constant|equilibrium constant} and is "
       + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
       + "dimensionless and defined through activities.  For a real gas the activity is the {@fugacity|fugacity} over the "
       + "standard pressure, so a K computed from standard properties does not require the real mixture to be "

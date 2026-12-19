@@ -79,9 +79,11 @@ describe("(a) the chapter as data", () => {
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
     expect(REACTION_OPENING.trim().endsWith("?")).toBe(false);
   });
-  it("is the home of the concepts it founds and not of the extent of reaction", () => {
+  it("is the home of the concepts it founds (the equilibrium constant moved here by C747 M5) and not of the extent of reaction", () => {
     const ids = REACTION_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
-    expect(ids).toEqual(["stoichiometric-coefficient", "reaction-gibbs-energy", "reaction-quotient", "le-chatelier"]);
+    expect(ids).toEqual(["stoichiometric-coefficient", "reaction-gibbs-energy", "equilibrium-constant", "reaction-quotient", "le-chatelier"]);
+    expect(read("gui/src/ui/methods/standardStateLesson.ts")).not.toContain('id: "equilibrium-constant"');
+    expect(read("gui/src/ui/methods/standardStateLesson.ts")).toContain('id: "vant-hoff-equation"');
     expect(read("gui/src/ui/methods/reactorBalancesLesson.ts")).toContain('id: "extent-of-reaction"');
   });
   it("names no engine result in the prose", () => {

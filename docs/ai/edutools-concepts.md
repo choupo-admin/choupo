@@ -58,6 +58,7 @@ There are 122 concepts, each with one home section, and 901 links to them from t
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 4 chapters |
+| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 13 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 2 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
 | Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
@@ -110,7 +111,6 @@ There are 122 concepts, each with one home section, and 901 links to them from t
 | Selectivity (`selectivity`) | selectivity of B, selectivity of D, overall selectivity, instantaneous selectivity | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 0 chapters |
 | Kirchhoff's relation (`kirchhoff-relation`) | Kirchhoff relation | `reaction-enthalpy`: Kirchhoff's relation (`step=kirchhoff-s-relation`) | 1 chapters |
 | van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 16 chapters |
-| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 13 chapters |
 | Langmuir isotherm (`langmuir-isotherm`) | Langmuir | `adsorption-isotherms`: Langmuir isotherm (`step=langmuir-isotherm`) | 7 chapters |
 | Breakthrough curve (`breakthrough-curve`) | breakthrough curves | `breakthrough`: Breakthrough curve (`step=breakthrough-curve`) | 2 chapters |
 | Archimedes number (`archimedes-number`) | - | `fluidised-beds`: Minimum fluidisation velocity (`step=minimum-fluidisation-velocity`) | 1 chapters |

@@ -2827,6 +2827,73 @@
       ]
     },
     {
+      "id": "equilibrium-constant",
+      "name": "Equilibrium constant",
+      "terms": [
+        "equilibrium constant",
+        "equilibrium constants"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-equilibrium-constant-from-the-chemical-potentials",
+      "title": "The equilibrium constant from the chemical potentials",
+      "linkedFrom": [
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "reaction-quotient",
       "name": "Reaction quotient",
       "terms": [
@@ -4624,73 +4691,6 @@
         },
         {
           "tool": "breakthrough",
-          "marks": 1
-        },
-        {
-          "tool": "route-screening",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "equilibrium-constant",
-      "name": "Equilibrium constant",
-      "terms": [
-        "equilibrium constant",
-        "equilibrium constants"
-      ],
-      "not": [],
-      "tool": "standard-state",
-      "toolLabel": "Enthalpy, standard state and equilibrium",
-      "key": "temperature-dependence-of-the-equilibrium-constant",
-      "title": "Temperature dependence of the equilibrium constant",
-      "linkedFrom": [
-        {
-          "tool": "claus-gibbs",
-          "marks": 1
-        },
-        {
-          "tool": "sour-water",
-          "marks": 1
-        },
-        {
-          "tool": "reaction-equilibrium",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-temperature",
-          "marks": 1
-        },
-        {
-          "tool": "fast-and-slow",
-          "marks": 1
-        },
-        {
-          "tool": "reactor-ladder",
-          "marks": 1
-        },
-        {
-          "tool": "approach-to-equilibrium",
-          "marks": 1
-        },
-        {
-          "tool": "reaction-enthalpy",
-          "marks": 1
-        },
-        {
-          "tool": "equilibrium-landscapes",
-          "marks": 1
-        },
-        {
-          "tool": "declared-pathways",
-          "marks": 1
-        },
-        {
-          "tool": "syngas",
-          "marks": 1
-        },
-        {
-          "tool": "element-potential",
           "marks": 1
         },
         {
@@ -6664,7 +6664,7 @@
     {
       "tool": "reaction-equilibrium",
       "label": "Reaction equilibrium",
-      "homes": 4,
+      "homes": 5,
       "marks": [
         {
           "concept": "extent-of-reaction",
@@ -6677,10 +6677,6 @@
         {
           "concept": "chemical-potential",
           "in": "The Gibbs energy along the extent"
-        },
-        {
-          "concept": "equilibrium-constant",
-          "in": "The equilibrium constant from the chemical potentials"
         },
         {
           "concept": "partial-pressure",
@@ -8611,7 +8607,7 @@
     {
       "tool": "standard-state",
       "label": "Enthalpy, standard state and equilibrium",
-      "homes": 2,
+      "homes": 1,
       "marks": [
         {
           "concept": "equation-of-state",
@@ -8643,6 +8639,10 @@
         },
         {
           "concept": "reaction-gibbs-energy",
+          "in": "Temperature dependence of the equilibrium constant"
+        },
+        {
+          "concept": "equilibrium-constant",
           "in": "Temperature dependence of the equilibrium constant"
         },
         {

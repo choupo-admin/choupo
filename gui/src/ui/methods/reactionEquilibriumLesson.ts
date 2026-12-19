@@ -25,8 +25,7 @@
   The chapter FOUNDS four concepts (stoichiometric coefficient, reaction Gibbs
   energy, reaction quotient, Le Chatelier's principle).  The extent of reaction
   keeps its home in the reactor-balances chapter and is linked; the equilibrium
-  constant keeps its home in the standard-state chapter until C747 M5 moves it
-  here.  The curve of G against the extent is NOT drawn: the engine publishes no
+  constant is homed here (moved from the standard-state chapter by C747 M5).  The curve of G against the extent is NOT drawn: the engine publishes no
   such curve (request C749).
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Two runs stand under it, read by
@@ -104,10 +103,14 @@ export const REACTION_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The equilibrium constant from the chemical potentials",
+    defines: [
+      { id: "equilibrium-constant", name: "Equilibrium constant",
+        terms: ["equilibrium constant", "equilibrium constants"] },
+    ],
     body: "Each chemical potential is its value in the standard state plus R T times the logarithm of the activity.  "
       + "Substituted into the slope, the standard parts collect into the standard reaction Gibbs energy and the "
       + "logarithms into the logarithm of the quotient of the activities.  At equilibrium the slope is zero, so the "
-      + "quotient takes one value that depends on temperature alone: the {@equilibrium-constant|equilibrium constant}.  "
+      + "quotient takes one value that depends on temperature alone: the equilibrium constant.  "
       + "Two routes of the engine reach it independently.  The reaction-pricing operation forms the standard reaction "
       + "enthalpy and entropy from the formation data of the four species and gives the standard Gibbs energy and "
       + "the logarithm of K at seven temperatures; the Gibbs reactor never forms K, it minimises G.  At 800 K the "
