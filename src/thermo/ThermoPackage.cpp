@@ -1315,7 +1315,7 @@ void ThermoPackage::henryPressureLeg(std::size_t i, scalar T, scalar P,
 // ---- VAPOUR ASSOCIATION (DEV.md 4c C201 item 1, piece 2) ----------------
 //
 //  Which component associates is resolved ONCE per package, from the
-//  component's own formula against the chemistry/ records the case's
+//  component's own formula and CAS against the chemistry/ records the case's
 //  resolver sees (`vapourAssociation::find`, the ONE parser -- the same call
 //  `Component::datumBridge298` makes, so the liquid bridge and the vapour can
 //  never disagree about whether a substance dimerises).
@@ -1333,7 +1333,7 @@ std::size_t ThermoPackage::associatingComponent() const
         {
             const std::string& f = components_[i].formula();
             if (f.empty() || !components_[i].hasVaporPressure()) continue;
-            if (auto d = vapourAssociation::find(f))
+            if (auto d = vapourAssociation::find(f, components_[i].cas()))
             {
                 if (associationIndex_ != n())
                     throw std::runtime_error("ThermoPackage: two components"

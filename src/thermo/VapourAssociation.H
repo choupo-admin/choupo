@@ -69,8 +69,8 @@ inline Dimerisation dimerisationFrom(const DictPtr& vd)
     return d;
 }
 
-//  The dimerisation record of the gas whose formula is `gasSpecies`, from the
-//  case's own resolver view of chemistry/ (a sealed case reads its closure
+//  The dimerisation record of the gas whose formula is `gasSpecies` AND whose
+//  CAS number is `cas`, from the case's own resolver view of chemistry/ (a sealed case reads its closure
 //  alone).  Parsed once per file per process.
 //
 //  THE SCAN IS KEYED ON THE IDENTITY OF WHAT IT LISTS (2026-11-22, fair-timing):
@@ -85,7 +85,14 @@ inline Dimerisation dimerisationFrom(const DictPtr& vd)
 //  editing a case in a browser session whose WASM module stays loaded) moves a
 //  mtime and the listing is taken again.  (The per-file parse cache below is
 //  keyed on the path alone, as it always was.)
-inline std::optional<Dimerisation> find(const std::string& gasSpecies)
+//
+//  A FORMULA IS NOT AN IDENTITY (2026-12-19): methyl formate and acetic acid
+//  are both C2H4O2, and methyl formate was given acetic acid's dimer, hence
+//  its monomer bridge.  The block states its substance's `CAS`; it is compared
+//  wherever both sides declare one (a sealed copy of either without a CAS
+//  keeps the formula match it was recorded with).
+inline std::optional<Dimerisation> find(const std::string& gasSpecies,
+                                        const std::string& cas)
 {
     static std::map<std::string,
         std::optional<std::pair<std::string, Dimerisation>>> cache;
@@ -122,7 +129,8 @@ inline std::optional<Dimerisation> find(const std::string& gasSpecies)
     //  A record is PARSED (and so recorded as consumed) only when its own
     //  gas is the one asked for: the gas is read from the raw text first, so
     //  a water-only case never reads the acetic-acid record (2026-12-18).
-    static std::map<std::string, std::string> fileGas;   // path -> gas word, "" = none
+    //  path -> (gas word, "" = none; CAS of the block, "" = not declared)
+    static std::map<std::string, std::pair<std::string, std::string>> fileGas;
     static std::mutex parseMutex;
     std::lock_guard<std::mutex> parseLock(parseMutex);
     for (const auto& f : *files)
@@ -131,40 +139,43 @@ inline std::optional<Dimerisation> find(const std::string& gasSpecies)
         auto g = fileGas.find(key);
         if (g == fileGas.end())
         {
-            std::string gas;
             std::ifstream in(key);
             std::stringstream ss;
             ss << in.rdbuf();
             const std::string txt = ss.str();
-            if (txt.find("vapourDimerisation") != std::string::npos)
+            //  the first `<kw> <value>` at or after `from`, read as raw text
+            auto word = [&txt](const std::string& kw, std::size_t from)
             {
-                for (const char* kw : { "gasSpecies", "gas" })
+                std::size_t at = from;
+                while ((at = txt.find(kw, at)) != std::string::npos)
                 {
-                    std::size_t at = 0;
-                    while ((at = txt.find(kw, at)) != std::string::npos)
+                    const bool start = at == 0 || txt[at - 1] == '\n'
+                        || txt[at - 1] == ' ' || txt[at - 1] == '\t';
+                    std::size_t q = at + kw.size();
+                    if (start && q < txt.size() && (txt[q] == ' ' || txt[q] == '\t'))
                     {
-                        const bool lineStart = at == 0 || txt[at - 1] == '\n'
-                            || txt[at - 1] == ' ' || txt[at - 1] == '\t';
-                        std::size_t q = at + std::string(kw).size();
-                        if (lineStart && q < txt.size()
-                            && (txt[q] == ' ' || txt[q] == '\t'))
-                        {
-                            while (q < txt.size() && (txt[q] == ' ' || txt[q] == '\t')) ++q;
-                            std::size_t e = q;
-                            while (e < txt.size() && txt[e] != ';' && txt[e] != '\n'
-                                   && txt[e] != ' ' && txt[e] != '\t') ++e;
-                            gas = txt.substr(q, e - q);
-                            break;
-                        }
-                        at = q;
+                        q = txt.find_first_not_of(" \t", q);
+                        if (q == std::string::npos) break;
+                        return txt.substr(q, txt.find_first_of("; \t\n", q) - q);
                     }
-                    if (!gas.empty()) break;
+                    at = q;
                 }
+                return std::string();
+            };
+            std::string gas, blockCas;
+            const std::size_t block = txt.find("\nvapourDimerisation");
+            if (block != std::string::npos)
+            {
+                gas = word("gasSpecies", 0);
+                if (gas.empty()) gas = word("gas", 0);
+                blockCas = word("CAS", block);
             }
-            g = fileGas.emplace(key, gas).first;
+            g = fileGas.emplace(key, std::make_pair(gas, blockCas)).first;
         }
-        if (g->second.empty()) continue;            // no dimerisation block
-        if (g->second != gasSpecies) continue;
+        if (g->second.first.empty()) continue;      // no dimerisation block
+        if (g->second.first != gasSpecies) continue;
+        if (!cas.empty() && !g->second.second.empty() && g->second.second != cas)
+            continue;                               // an isomer's record
         auto it = cache.find(key);
         if (it == cache.end())
         {

@@ -1571,7 +1571,7 @@ const Component::DatumBridge298& Component::datumBridge298() const
     bridge_.associated = false;
     if (vp_ && bridge_.pRefPa > 0.0 && !formula_.empty())
     {
-        if (auto dim = vapourAssociation::find(formula_))
+        if (auto dim = vapourAssociation::find(formula_, cas_))
         {
             //  THE BRIDGE IS THE ARITHMETIC THE ENGINE WILL UNDO (DEV.md 4c
             //  C201 item 3).  The record's HvapTb is the APPARENT heat
