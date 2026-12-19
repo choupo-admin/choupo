@@ -34,6 +34,33 @@ standardThermochemistry
 {
     dHf_298    -125790.0;       // J/mol  -- ideal-gas reference
     s_298      310.12;          // J/(mol·K)
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  21.60 kJ/mol = 20.99 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 134.86-425.16 K)
+    //  + 0.61 from it to the ideal gas, Psat (T dB/dT - B), Psat 2.428e+05 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1016/j.fluid.2007.07.010,
+    //  doi:10.1016/j.fluid.2015.07.039,
+    //  doi:10.1016/j.jct.2004.07.017,
+    //  doi:10.1021/acs.jced.7b00485,
+    //  doi:10.1021/acs.jced.7b01073,
+    //  doi:10.1021/je700041v,
+    //  doi:10.1021/je7004837,
+    //  doi:10.1021/je700725j,
+    //  doi:10.1021/je800377b
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   21600;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -147138; tolerance 648; }       // J/mol
+        }
+    }
 }
 
 vaporPressure
@@ -129,5 +156,12 @@ provenance
         origin        definition;
         method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 3.1510, q = sum nu_k Q_k = 2.7760 over the record's unifac groups (2 CH3 + 2 CH2)";
         citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (20.99 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.61 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
     }
 }

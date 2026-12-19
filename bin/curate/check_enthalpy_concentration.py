@@ -350,7 +350,9 @@ LAMBDA_PIN = {
     #  there from 41487.7 to 41460.0 J/mol (Watson's slope over 0.67 K).
     #  2026-12-19: the bridge at 298.15 K is the record's vaporisation datum,
     #  44004 J/mol in place of Watson's 44575.6: 41460.0 -> 40888.4.
-    "water": (40887.8, 40889.0),
+    #  2026-12-19: liquid water's heat capacity was refitted and continues along
+    #  its tangent (commits cd4397e228, fd89be7734): 40888.4 -> 40889.4.
+    "water": (40888.8, 40890.0),
 }
 
 TOL_T = 1.0e-3          # K

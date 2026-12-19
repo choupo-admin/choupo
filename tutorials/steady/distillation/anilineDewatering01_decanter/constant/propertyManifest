@@ -22,7 +22,7 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/aniline.dat"  "856db33434214348e51f240a711fb87413f71c251d97ac972e5d55fd73092f5f";
-        "components/nitrobenzene.dat"  "656e7e869fd050a91f7c4e3fcc16a6a06dd9e201b1222af21a9b203499caaa82";
+        "components/nitrobenzene.dat"  "33ff1745db67217143c0921d4dc1da1392a0c87ecc48b61e01b5d4ff6d3a2b4f";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:f5c9bcaa5b7ae0ff422001f2946d0dadc8aa8b79e69b848ac4b8996497e9a343";

@@ -21,11 +21,11 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/isoButane.dat"  "aeed413305d87b77d2973e6a66aba0f967f964f44e5dc197591e51e7d66601ce";
-        "components/isopentane.dat"  "885a6b60a876ca173e2d6726527a7be386a2cc8d7b7ee84f0392813628d6602d";
-        "components/nButane.dat"  "9b3d8f069543ab999813ddf645e3d144243160dc01793117fb4fd97da616f104";
-        "components/nPentane.dat"  "f49faee42db9f7776129d0c3a8fa26b8d5b8eccf3f2088c41f94bfa407f9f7a8";
-        "components/neopentane.dat"  "be89682113d4d1813649799e1e69afd71027023a40cf809a70a21b973e4bb362";
+        "components/isoButane.dat"  "8759b9cd02071fdcce8238edc7726bceda4d0bec14be048063e401029977e214";
+        "components/isopentane.dat"  "36377e4287254682d082d4cca4918bbc36d575e4bc7de33ca0ff59683b629706";
+        "components/nButane.dat"  "0d9e8835b7ae54290092ef37a26169e8f7186155072230cb1ee8b297e6df2231";
+        "components/nPentane.dat"  "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
+        "components/neopentane.dat"  "358b749dd064452ed2be88d3ae5a0fb7ceb44abe859041b52887086c7e90c83e";
         "components/propane.dat"  "26ffaecf82749edb18ccb34a3f18acb0ca45e55e1b461bf94d871ef0ab81358e";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";

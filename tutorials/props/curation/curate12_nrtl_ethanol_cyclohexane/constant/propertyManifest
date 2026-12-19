@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/cyclohexane.dat"  "0d27d3c3ffb2a76c0aff41e092f81b326608a008c813dad6cd5844bc8b138747";
+        "components/cyclohexane.dat"  "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
         "components/ethanol.dat"  "e3adfecf528053990bf24e712bbcdefa56a713312821369e8bda0f25ce314cda";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";

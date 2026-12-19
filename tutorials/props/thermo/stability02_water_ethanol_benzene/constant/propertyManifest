@@ -20,7 +20,7 @@ propertyManifest
 {
     pins
     {
-        "components/benzene.dat"  "4867cea9c30ce24e49103b01b75373a551f9161410b53b7a0bedd4947cfcd124";
+        "components/benzene.dat"  "c46b9e974d712db002f14c9625d4a0d82cc26eb8f0c999e1a34ed2ddb45921fa";
         "components/ethanol.dat"  "e3adfecf528053990bf24e712bbcdefa56a713312821369e8bda0f25ce314cda";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Henry/"  "relevant:078220408f9e4f5635ac648c86c88914a0f20b7d0b809723d548dee47bc017de";

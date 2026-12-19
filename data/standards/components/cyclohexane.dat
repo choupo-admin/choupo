@@ -64,6 +64,35 @@ standardThermochemistry
 {
     dHf_298   -123299.3;        // J/mol  ideal-gas [origin=measured method=NASA-TM4513]
     s_298     297.39;        // J/(mol.K) third-law absolute [NASA-TM4513]
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  33.03 kJ/mol = 32.92 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 273.15-543.15 K)
+    //  + 0.11 from it to the ideal gas, Psat (T dB/dT - B), Psat 1.303e+04 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1016/j.fluid.2008.06.006,
+    //  doi:10.1016/j.fluid.2014.04.004,
+    //  doi:10.1016/j.fluid.2015.03.033,
+    //  doi:10.1016/j.fluid.2018.04.009,
+    //  doi:10.1016/j.jct.2010.01.016,
+    //  doi:10.1016/j.jct.2012.07.005,
+    //  doi:10.1021/acs.jced.8b00765,
+    //  doi:10.1021/je025621h,
+    //  doi:10.1021/je060184i,
+    //  doi:10.1021/je4004993,
+    //  doi:10.1021/je900050z
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   33030;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -156469; tolerance 991; }       // J/mol
+        }
+    }
 }
 
 // UNIQUAC van der Waals volume r and surface area q: the sum of the
@@ -269,6 +298,13 @@ provenance
             aad_pct     0.690485;
             max_pct     1.547333;
         }
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (32.92 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.11 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
     }
 }
 cosmo
