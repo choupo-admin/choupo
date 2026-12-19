@@ -565,3 +565,187 @@ scratch copies under the session scratchpad, 2026-12-19, load average 13 to
 * The design names no product of another vendor and types no engine number
   into a rule; the numbers in sections 2 and 10 are evidence for the
   builder, to be re-read from rows, never copied into a lesson file.
+
+## Independent review (2026-12-19)
+
+Reviewer: Opus, independent of the designer, on `c47cf47795` (EduTools
+branch merged per section 0 of the builder brief).  Re-runs on scratch copies
+under `/tmp/claude-0/s/399902235431/scratchpad/rev/` with the primary
+binaries (banner commit 41360cebb), machine load 18 to 23 on 4 cores: nothing
+was timed.  Re-run: `compare_vle_etoh_water` (unchanged), the designer's
+`eos2` copy (water, CH4), a CO2 PC-SAFT copy, `vlle01` with Wilson,
+`davies01_band_edge`.
+
+### Confirmed against the code
+
+* Citations: `PCSAFT.cpp` throws at line 62 (the message spans 62-66; ":63"
+  is inside it); `CubicEoS.cpp:991-994` (the "predictive-degraded" message);
+  `fourWaysMixtureLesson.ts:347-353` "Selection of a model"; `reactorLadderLesson.ts:267`;
+  `fittedModelLimitsLesson.ts:153, :185`; `electrolyteModelsLesson.ts:313`;
+  `electrolyteSideBySideLesson.ts:119`; `FourWaysMixtureTool.tsx:228`.  The
+  Wilson sentence the designer could not locate is `src/thermo/PairByName.H:169`.
+* The eight AADs of step 3 reproduce to every printed digit (log lines
+  `txy_* : AAD ...`), and they are GOLDEN rows of the case already
+  (`expected`, kind `aad`, `etoh_water_1atm txy_*.{T_bubble,y_eq_ethanol}.aadAbs`).
+  COSMO-SAC `cosmo_score aad 0.960700879438` golden: confirmed.
+* "6 of 660 components carry a pcsaft block": confirmed (CH4, ethanol,
+  nButane, nHexane, propane, water; 660 `.dat`).  The other counts of the
+  step-2 table reproduce with the designer's grep: Tc 544 (anchored and
+  unanchored give the same 544), omega 544, uniquac 446, unifac 427,
+  Dortmund 44, cosmo 370; parameter folders SRK 1, PengRobinson 1, LKP 131;
+  Helmholtz records 5.
+* PC-SAFT refusal: reproduced word for word, with CO2 at ZERO mole fraction
+  (op on pure CH4, CO2 only loaded): `PCSAFT: component 'CO2' carries no
+  pcsaft { m; sigma; epsilonK; } block ...`.  `runCase` exit 1 (the design
+  quotes no exit code for it; the Wilson refusal is exit 2: reproduced,
+  `Wilson pair 'nButanol-water' is held by NO level of the cascade`).
+* Section 10's raw volumes reproduce to all six printed digits; the
+  deviations of step 5 and 6 reproduce with the typed M (-0.6/+12.2/+0.2 %
+  CH4 liquid; -24.2/-14.9/-7.5 % water liquid; +4.0 % PC-SAFT at 600 K;
+  -34.6 %, -68.2 % and +52.1 % at 650 K).  `referenceEoS` prints `nRoots` as a
+  diagnostic (1 at 650 K / 230 bar, and 2 for water at 450 K / 1 bar), and
+  `v_molar_liq`/`Z_liquid` are diagnostics only when the EoS has a liquid
+  root (`PropertyPoint.cpp:188-192`): recordable as golden rows.
+* Davies/Pitzer rows of step 8: present in `davies01_band_edge/expected`;
+  for NaCl `gamma_Na == gamma_Cl` in both models (so equal to gamma_pm by
+  the convention `ionic-solutions` states).  The advisory text, from the run:
+  "Davies activity at I = 0.50 mol/kg -- beyond its ~0.5 mol/kg trust range;
+  speciation and SI are INDICATIVE (use Pitzer for quantitative work)".
+
+### S1 (blocks building)
+
+None for K0a/K0b.  K1 is blocked by S2-1 and S2-2 below only in the sense
+that its step list must be re-cut first.
+
+### S2 (must be corrected in a slice)
+
+1. **Step 4's "bad news" and request N2 are wrong: the k_ij = 0 AADs ARE
+   golden rows.**  `olefins01_propane_propene_laurance1972/expected` holds
+   `aad pxy_{srk,pr}_{100..160}F.P_bubble.aadRelPct` for all seven isotherms
+   (SRK 0.32 to 0.55 %, PR 0.28 to 1.22 %), recorded since `41c5c1d3a4`
+   (C456).  Drop N2; step 4 reads goldens.  But the comparison it draws is
+   not on one data set (rule M-3): the k_ij = 0 numbers are per-isotherm AADs
+   over all points; the fitted ones (`olefins03 kij_srk aad_heldout_pct
+   0.372`) are over the 27 held-out points.  And the step's punchline ("worth
+   fitting to the relative volatility") has no k_ij = 0 baseline on alpha:
+   `olefins03` has `kij_srk_alpha aad_heldout_alpha_rel 0.00190` and no
+   alpha deviation at k_ij = 0.  The builder adds, in K0a, one op scoring
+   k_ij = 0 on the same held-out points, in P and in alpha, or the step
+   claims only what the rows show.
+2. **The step-8 exhibit compares a model with a model, and its owner is
+   misnamed.**  No file under `gui/src` reads `davies01_band_edge` (grep);
+   `electrolyte-models` computes its own Davies runs by speciation, MEAN
+   coefficients, to I = 2 (`gui/src/case/electrolyteModels.ts`, `DAVIES_I_MAX
+   = 2`) and scores them against MEASURED Hamer & Wu tables
+   (`bromley_gamma_hamer_wu/constant/experiments`).  So (a) M-4's pair
+   "the Davies and Pitzer coefficients (electrolyte-models)" does not exist
+   and `choosingAModelOneNumber.test.ts` has nothing to hold; (b) "a factor
+   3.6 off" is off PITZER-HMW, not off a measurement (the case's own README:
+   "weaker than an independent measurement and said so").  Either read the
+   measured rows through `electrolyte-models`' reader (Davies against Hamer &
+   Wu, the "gives" cell of rule M-1 requires a measured or reference value),
+   or keep davies01 and say on the page that Pitzer-HMW stands in, held to
+   Hamer & Wu for NaCl at +0.03 % (`pitzer_gamma_hamer_wu/expected` header
+   line 67).
+3. **The neighbours the row tells the brief to read are not in the
+   overlap census (section 0 item 7).**  BACKLOG C666 names
+   PropertyTrust, CorrelationSimplicity, LocalComposition, CosmoSacTheory,
+   PcSaftTheory, OpenMolecularTools; the design greps none of them.  What
+   they already hold: `local-composition` step 6 PROVES Wilson gives one
+   liquid for every pair (the row's "Wilson 1964, sem duas fases líquidas"),
+   step 7 "Pair without parameters" (the cascade and the neutral
+   substitution, i.e. the exact mechanism behind step 2's refusal), step 8
+   "Choice of model" (fitted vs predictive, extrapolation in composition,
+   temperature and property); `cosmo-sac-theory` "Accuracy relative to a
+   fitted model" (on `cosmoSAC03`, the same golden as step 3);
+   `pc-saft-theory` "Pressure, density roots" and the limit "Pure-fluid
+   anchors" ("a reproduced pure liquid density does not validate a mixture
+   equilibrium"); `property-trust` "Gibbs-Duhem equation" and the Herington
+   area test (the row's "limites certos ... Gibbs-Duhem").  Step 2 must
+   link `local-composition` step 7 instead of re-explaining the refusal;
+   step 5 must link `pc-saft-theory`'s roots; R0's "run Wilson in a
+   gammaGamma package" is answered by `local-composition` step 6 (analytic)
+   and needs no run (and cannot run on `vlle01`: no Wilson pair at any level).
+4. **Two items of Vítor's row are dropped without a decision.**  Point (3)
+   "identifiabilidade (A e Ea; alfa do NRTL fixo em 0,3)" and "limites
+   certos (gás ideal a P->0, Gibbs-Duhem)".  The tree has the exhibits:
+   `database-to-parameters` holds alpha at 0.30 in its regression
+   (`databaseToParametersLesson.ts:187`); `property-trust` carries the
+   Gibbs-Duhem residual.  Section 4 says `identifiability` "stays unhomed:
+   its home is least-squares": it is not a concept at all in
+   `generated/conceptLinks.json` (118 concepts; absent).  Either add one
+   line each to step 12's questions with a link, or write in section 8 why
+   they stay out.
+5. **Home `validity-range` collides with `fitted-model-limits`.**  Its
+   proposed terms include "extrapolation", which occurs in 24 lesson files
+   (L4 debt) and is the subject of two steps of `fitted-model-limits`
+   ("Extrapolation in composition", "Extrapolation in temperature") that the
+   design itself says step 8 must not repeat.  The home belongs in
+   `fitted-model-limits` (one `defines` there, as K2 does for
+   `average-absolute-deviation` in `four-ways-mixture`, whose step 10 is
+   indeed titled "Average absolute deviation"); step 8 marks it.  Terms
+   without "extrapolation".
+6. **Densities without N1: what waits and what does not.**  Waits for the
+   molar-mass key: every percentage of step 5's table, step 6's -34.6/-29.2
+   and -68/+52 %, quiz item "sign of the PR deviation for liquid methane",
+   problem P3.  Can be posed now on quantities printed on one basis: (a)
+   step 6's centre, the root count (`referenceEoS` diagnostic `nRoots` = 1
+   against PC-SAFT's two volumes, `v_molar` 1.45906e-04 and `v_molar_liq`
+   3.04966e-05, both in m3/mol); (b) the low-pressure limit as `Z` of the
+   three EoS (0.9940 to 0.9951 for water at 450 K, printed) and, for the
+   reference, its dimensionless `phi` beside exp((H_R - T S_R)/RT) of
+   `propertyPoint` (both printed; one `page` function), no M needed; (c) the
+   ordering of the EoS among themselves on the liquid (ratios of
+   `v_molar_liq`, one basis).  Note for N1: `catalogueLookup` already prints
+   a record's `MW` in its card (`CatalogueLookup.cpp:760`), but as card text,
+   not as a diagnostic; N1 stays the clean route.
+7. **The timings: what survives and how to record them.**  The designer's
+   machine was this 4-core container at load 13 to 15 (not the 10-core
+   laptop the section calls it).  Wall time of separate processes at
+   varying load gives no ratio between the four classical models; what
+   survives is the ORDER of magnitude of COSMO-SAC (10^3 to 10^4 over
+   UNIFAC) and of the associating PC-SAFT mixture (tens of seconds or more
+   per bubble point).  The engine prints no evaluation counter on the
+   bubble-point path (`BubblePoint` carries `iterations`,
+   `src/unitOperations/saturation/BubblePoint.H:153`, and
+   `PropertyEvaluator.cpp:418-422` discards it); the only counters printed
+   are the stability test's ("6 ln-gamma + 6 derivative evaluations") and
+   the column's residual evaluations.  Proposal for K0b: record
+   (i) a deterministic COUNT per model, by request N7 to Main: a
+   `n_gamma_evals` / `n_lnphi_evals` diagnostic per operation (a counter in
+   the package, printed like `TransportBench`'s `n_evaluated_mu`), which a
+   golden can pin; and (ii) a COST PER EVALUATION measured as instructions,
+   not seconds: `valgrind --tool=callgrind` (installed here) or
+   `perf stat -e instructions:u` on the laptop, on a 3-point and a 401-point
+   scan, the difference divided by 398; instruction counts are insensitive
+   to load and reproducible to well under 1 %.  The page then shows
+   count x cost as a ratio to NRTL, with the commit; no seconds.
+8. **`propertyPoint`'s `v_molar` for a liquid state is a vapour root, also
+   for CH4 at 120 K / 10 bar** (`Z = 0.597922`, `v_molar 5.96568e-04`
+   beside `v_molar_liq 3.92967e-05`): rule M-5 is right and K0a's README
+   must say which key each golden row is.
+
+### S3 (nits)
+
+* "the second cubic fixed the liquid density ... fails for methane" rests on
+  one state (120 K, 10 bar); say "at this state".
+* Step 9's packing AADs (74.1, 7.5 %) are computed by the neighbour's facts
+  function from `packingCorrelationsTable.json`, not stored in it; M-4 reads
+  them through that function.
+* Step 3's AADs need not be "live" to be one number: the goldens exist;
+  live is fine, the test can hold page = golden.
+* `vlle01`'s butanol-rich golden is `F 0.0114525507776` kmol/s; step 10's
+  41.23 kmol/h is a unit conversion in one `page` function.
+* The PC-SAFT refusal message names the component but not that it is only
+  loaded (N5 stands).
+
+### Architect's decisions needed
+
+* N2 withdrawn (S2-1); a k_ij = 0 op on the held-out points in K0a, yes or no.
+* Step 8: Davies against measured (via `electrolyte-models`' data) or
+  against Pitzer-HMW with the stand-in said (S2-2).
+* `validity-range` homed in `fitted-model-limits` (S2-5).
+* N7 (evaluation counter) to Main, and instruction counts instead of wall
+  time for K0b (S2-7).
+* Whether identifiability and the certain limits enter step 12 or section 8
+  (S2-4).

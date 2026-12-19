@@ -483,3 +483,175 @@ copies, 2026-12-19.
   the same case's knob.
 * The chapter names no product of another vendor; no engine number is
   written into a rule of section 1.
+
+## Independent review (2026-12-19)
+
+Reviewer: Opus, independent of the designer, on `c47cf47795` (EduTools
+branch merged per section 0 of the builder brief).  Re-runs on scratch copies
+under `/tmp/claude-0/s/399902235431/scratchpad/rev/` with the primary
+binaries (banner commit 41360cebb), load 18 to 23 on 4 cores, nothing timed:
+`rankine05` at eta 0.70, 0.85, 1.00, 1.10; `hxWorkflow2` on Gnielinski and
+on DittusBoelter; `vlle01` as shipped, with the UNIQUAC pair x 0.5, and with
+Wilson; `davies01_band_edge`.
+
+### Confirmed against the code
+
+* Turbine ladder: `W_generated 16.005 / 19.435 / 22.865 kW` at 0.70 / 0.85 /
+  1.00 ("W_isen would be 22.865 kW" on every run; linear in eta to ten
+  digits).  At 1.10, exit 2, log: `ERROR: Turbine: eta must satisfy 0 < eta
+  <= 1 (got 1.100000)` (`Turbine.cpp:97-100`), and `reports/laws/summary.csv`
+  writes ALL FIVE laws `NOT_JUDGED, RUN_REFUSED` with that sentence as the
+  detail (the design's table names energy and second law only).
+* `rankine05` summary at 0.85, as printed: `mass NOT_APPLICABLE
+  CLOSED_CYCLE`, `elements HOLDS 0.0000 %` band `100 +- 0.1 %`, `energy
+  HOLDS` 4/0/0, `secondLaw HOLDS` 4/0/0, `exergy HOLDS` 4/0/0.
+* Exchanger: Gnielinski `U 4132.2`, `Q 1888.39 kW` (goldens `Nu_tube
+  416.603846461`, `U 4132.24602727`, `Q_kW 1888.39447754`); DittusBoelter
+  `U 3932.3`, `Q 1847.06 kW`; area 30.59 m2 in both; summary `mass HOLDS,
+  elements HOLDS, energy NOT_JUDGED NO_UNIT_DECLARES_DUTIES, secondLaw HOLDS,
+  exergy HOLDS`.  `HeatTransferCorrelation.cpp:75-76` confirmed.
+* Decanter: as shipped, final `butanolRich F = 41.2292 kmol/h`, `tm_min
+  -4.0006e-02`, `[flash] liquids PROVEN STABLE: tm >= -1e-03 for every trial
+  composition (193 boxes of 200000); proven for the model and parameters as
+  stored, at (T = 320 K, P = 101300 Pa)`; pair x 0.5: `F = 0.0000`, `tm_min
+  1.4055e-12`, PROVEN STABLE (153 boxes), global closure 100.000 %; Wilson:
+  exit 2, `Wilson pair 'nButanol-water' is held by NO level of the cascade`
+  (`PairByName.H:169`).  The words "parameters as stored" are built at
+  `StabilityCertificate.cpp:327`, not 316 (316 is the verdict's name).
+* Law verdicts per case, read from the runs: `vlle01` mass HOLDS
+  100.0000 %, elements HOLDS 0.0000 %, energy NOT_JUDGED
+  (NO_UNIT_DECLARES_DUTIES, detail "no unit declares an energy duty; so no
+  first-law closure is claimed": the CSV turns the source's comma into a
+  semicolon, `EnergyBalanceReport.cpp:883`), secondLaw HOLDS 1, exergy
+  HOLDS 1 (identical at scale 0.5).  `hxWorkflow2` as above.  `rankine05`
+  as above.  `davies01` is a choupoProps case: its advisory is "Davies
+  activity at I = 0.50 mol/kg -- beyond its ~0.5 mol/kg trust range;
+  speciation and SI are INDICATIVE (use Pitzer for quantitative work)" (the
+  sentence step 9 left unread).
+
+### How the pair is scaled (for L0a)
+
+The pair is a CASE-LOCAL record, `constant/parameters/UNIQUAC/nButanol-water.dat`
+(found by name, `binaryParameters { nButanol-water { } }` in
+`thermoPhysPropDict`, C433).  The reviewer multiplied the six numbers
+`a_ij b_ij c_ij a_ji b_ji c_ji` in a copy.  The builder writes, per scale, a
+new case whose record carries the scaled numbers AND an honest provenance:
+`origin synthetic;` (vocabulary in use, e.g.
+`batch11_adsorber_henry/.../henrySorbent/CO2.dat`), a `method` line
+"Winkelman et al. 2009 Table 2 pair with every coefficient multiplied by
+0.5: damaged on purpose for a teaching exhibit", and `curation "case-local
+only; NOT catalogue data"`.  It must NOT keep `origin literature` and the
+Winkelman citation as the record's origin, and its `propertyManifest` hash
+changes with it.  The browser's Tool run path overrides dictionary entries,
+not a record file, so the scales ship as cases (as the design says).
+
+### S1 (blocks building)
+
+1. **The proposed concept terms would flood rule L4.**  `law-verdict` with
+   terms "verdict, holds, not judged" and `model-assumption` with
+   "assumption": "holds" occurs in 136 lesson files, "assumption" in 74,
+   "verdict" in 27 (including `sentence-to-decision`, whose "verdict" is a
+   fit's verdict, and `run-log`'s "Convergence verdict"), "anchor" in 19
+   (`validation-anchor`).  Rule L4 (`conceptLinks.test.ts:207-211`, a
+   case-folded whole-word match on every term) would demand a mark or a
+   reasoned debt row in each.  Before L1: terms specific to the concept
+   ("law verdict", "NOT_JUDGED", "assumed efficiency", "validation anchor",
+   "anchor row"), and `law-verdict`'s card distinguishes it from the
+   convergence verdict of `run-log`.
+
+### S2 (must be corrected in a slice)
+
+1. **The "measures" tag cannot be "an anchor row".**  Rule L-1 defines
+   `measures` as an `anchor` row, "a number that came from a laboratory or
+   a plant".  `rankine05`'s three anchor rows (`W_gen_kW 19.45`, `vf
+   0.8896`, `Q_kW -38.34`) are a HAND steam-table calculation (header of its
+   `expected`, lines 2-7): logic, not measurement.  Anchors in the tree are
+   of at least three kinds (hand calculation, published table or model
+   value, measurement; C666 section 0 item 5 finds the Dortmund anchors are
+   model values).  The tag must be read from the anchor's provenance, and
+   step 10's "51 cases carry an anchor" must not be glossed as "51 measured
+   cases".  The same case can then show both kinds on one page: the turbine
+   anchor as a proof by hand, the butane splitter as a measurement.
+2. **Step 1 shows the summary "as it is", and as it is it shows one quantity
+   on two scales.**  `elements HOLDS` prints `value 0.0000 %` (the worst
+   element's DEVIATION, `ElementBalanceReport.cpp:220-222`) under `band 100
+   +- 0.1 %` (a CLOSURE), while `mass` prints `100.0000 %` under the same
+   band, and `process-formulation` defines closure as 100 out/in.  A
+   beginner reads "0.0000 % against 100 +- 0.1 %" as a failure.  Request
+   N6 to Main (the elements value printed as a closure, or the band as a
+   deviation), or the page explains it once; the scope field also prints
+   "worst element " with an empty element symbol on these cases.
+3. **Step 5's explanation is wrong in one clause.**  "An exchanger near its
+   cap barely feels its coefficient": the run prints `effectiveness
+   0.500654`, `NTU 1.005` (`hx` block of the log): not near any cap.  The
+   attenuation is d ln Q / d ln U = 0.446 from the two runs (designer's
+   form, reviewer's arithmetic), the slope of effectiveness against NTU at
+   NTU 1; the series resistances give the first attenuation (14 % -> 4.8 %
+   in U), the effectiveness-NTU curve the second (4.8 % -> 2.2 % in Q).  Both
+   numbers the engine prints; the step reads them.
+4. **L-3's "a value above 1 is a live refusal" conflicts with the knob
+   gate.**  `check_lesson_knob_domains.py` exists so that a slider never
+   invites a refusal ("the student meets a refusal the page invited").  The
+   eta slider stops at 1; the 1.10 refusal is a separate damaged copy run
+   by a button (the form `process-formulation` uses), or a recorded run.
+   Also: `rankine-cycle` ALREADY has this slider live (`rankineCycleFacts.ts:95`,
+   `turbineEta`, min 0.6, max 1, declared in `DOMAINS` at line 152); step 4
+   reads its runs through that facts module rather than declaring the knob a
+   second time.
+5. **Step 9 calls a model the measurement.**  "Inside its range the simple
+   law is the measured one to four digits": Pitzer-HMW is a model; the case
+   README says the comparison is "weaker than an independent measurement".
+   Under L-1 that step is `assumes` against `assumes`, unless it reads
+   `electrolyte-models`' measured Hamer & Wu rows, or states that Pitzer-HMW
+   is held to Hamer & Wu for NaCl at +0.03 % (`pitzer_gamma_hamer_wu`).
+   Also, `davies01` is NOT read by `electrolyte-models` (no file under
+   `gui/src` names it): "owned by electrolyte-models, read through its data
+   module" is false; the one-number partner is C666 step 8 only.
+6. **Overlap with `process-formulation` and `how-many-phases`: the
+   sentences exist; the chapter must link them, not restate them.**
+   `process-formulation` step 6 already says "It does not prove that the
+   equations are the right ones: a model with a wrong property closes as
+   well", and its limit "Closure is not validity" is the chapter's thesis in
+   one line.  `how-many-phases` already holds the certificate's scope ("holds
+   for the model and the parameters as stored ... and for no real mixture",
+   step "Stability test of the engine" and limit "What a certificate
+   proves") and runs `vlle01` as its route case (`HowManyPhasesTool.tsx:67`).
+   So: step 2 and step 7's certificate sentence are links with one line
+   each; step 7's NEW content (the scaled pair, the closure flat at 100 %
+   while the product moves) stays and is the chapter's reason to exist;
+   `process-formulation`'s limit gains a `leadsTo` here.  `run-log` step 7
+   ("Advisory, divergence and refusal", exit 2) owns the refusal: step 4
+   and step 9 link it.  The overlap does not justify folding the chapter.
+7. **The certificate's tolerance is printed per run and differs from the
+   neighbour's default.**  `vlle01` prints `tm >= -1e-03`; `how-many-phases`
+   says "1e-4 by default".  Step 7's "the proof's own number crossing zero"
+   must read epsilon from the run: a pair scale between 0.7 and 0.5 could
+   give -1e-3 < tm_min < 0, a second liquid certified away.
+8. **The process closure of the scaled runs is identical by construction**
+   (L-5 shows it beside the answer): good, but the design must name that
+   the mass HOLDS verdict at scale 0.5 is the SAME row as at scale 1; read
+   from each run, not copied.
+
+### S3 (nits)
+
+* `StabilityCertificate.cpp:316` -> 327 for the quoted words.
+* Step 1 says "0.13 s native": a timing; drop it (the brief says the page
+  shows no seconds as a property).
+* The phase-rule count on the page prints `F = C - P + 2`, the home's
+  equation (`phases-in-contact`): rule D2 lists it unless marked.
+* `vlle01`'s golden is `butanolRich F 0.0114525507776` kmol/s; the page's
+  kmol/h is a `page` conversion.
+* The log prints the butanol-rich line TWICE (the start value 41.1953 from
+  `0/`, then the result); the reader takes the final stream table.
+
+### Architect's decisions needed
+
+* Terms of the three new homes (S1-1).
+* N6 to Main: the elements verdict on the closure scale, or a page note
+  (S2-2).
+* Whether step 10 shows two kinds of anchor (S2-1).
+* D3 stands: on the measurements the "about 20 %" holds for the efficiency
+  only (17.6 %); 2.2 %, 7.5 to 74 % and +91 % are the other three.  D2 (third
+  child of `how-choupo-works`) stands: the overlap is with branch 1 and with
+  thermodynamics, and the chapter is about the run, which is that node's
+  subject.
