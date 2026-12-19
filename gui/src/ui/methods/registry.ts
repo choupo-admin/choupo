@@ -984,17 +984,16 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   //  C588 (2026-12-19): the reboiler-condenser-choice chapter, after "column-design" in the Distillation node
   //  once slice K2 lands (status "planned" until then).  One column, two reboiler routes the engine designs
-  //  (a kettle and a vertical thermosiphon) and the condenser variants, on goldens of column32 / column32b /
+  //  (a kettle and a vertical thermosiphon) and the condenser variants (live since slice K2), on goldens of column32 / column32b /
   //  column17 and recorded native runs with one key changed.
   {
     id: "reboiler-condenser-choice", level: "core",
     blurb: "A kettle and a thermosiphon on one duty, and the condenser.",
     label: "Reboiler and condenser",
-    discipline: "Process design & economics", kind: "construction", status: "planned",
+    discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "One column and one duty, the reboiler designed two ways by the engine: a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven by a density difference), with the coefficients, the critical flux and the circulation read from the engine's rows, the areas side by side, the effect of a hotter or colder steam and of the column pressure, and the sentences the engine prints where it does not size an item.",
+    teaches: "One column and one duty, the reboiler designed two ways by the engine: a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven by a density difference), with the coefficients, the critical flux and the circulation read from the engine's rows, the areas side by side, the effect of a hotter or colder steam and of the column pressure, the condenser variants (total or partial, the orientation of the tubes, the coolant) and the sentences the engine prints where it does not size an item; the engine rows of the decision tables; three open problems with worked solutions.",
     theory: "sec:reboiler-condenser-choice",
-    fedBy: "gui/src/ui/methods/reboilerCondenserTable.json and reboilerCondenserRuns.json (bin/curate/c588_reboiler_table.py and c588_reboiler_runs.py: golden rows of column32, column32b and column17, recorded native runs of the two witness cases with one key changed); a live run of the two cases for the two knobs of step 6",
   },
   //  C733 (2026-12-19): the packing-correlations chapter, a child of Absorption and extraction (seeAlso in
   //  Distillation): what a packed bed asks of a correlation, the packing as a record, two models on one bed, the

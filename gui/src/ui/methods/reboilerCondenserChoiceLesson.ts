@@ -16,7 +16,7 @@
   reboilerCondenserChoiceLesson -- the prose of the chapter "Choose the reboiler and the
   condenser" (tool id `reboiler-condenser-choice`; BACKLOG C588, design
   docs/design/c588-reboiler-and-condenser-choice.md with the architect's decisions of
-  2026-12-19).  Slice K1: steps 1 to 7, the reboiler.
+  2026-12-19).  Slices K1 (steps 1 to 7, the reboiler) and K2 (steps 8 and 9, the condenser and the decision).
 
   NO RESULT NUMBER IS TYPED HERE.  Every number of the page is a golden row of column32 /
   column32b / column17 or a recorded native run, read by reboilerCondenserChoiceFacts.ts;
@@ -33,7 +33,7 @@ export const RC_OPENING = "A column hands over two duties and the designer must 
   + "The engine designs a reboiler in two ways, a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven "
   + "by a density difference), and prints for each the area, the coefficients and the margins to the limits.  The chapter "
   + "puts the two on the same column and the same duty, then moves one thing at a time: the level of the steam, the column "
-  + "pressure, the boiling law, the return line.  Where the engine does not size an item it prints why, and the sentence is shown as printed.";
+  + "pressure, the boiling law, the return line.  The condenser of the same column follows: total or partial, the orientation of the tubes, the coolant.  Where the engine does not size an item it prints why, and the sentence is shown as printed.";
 
 export const RC_STEPS: readonly LessonStep[] = [
   {
@@ -122,7 +122,7 @@ export const RC_STEPS: readonly LessonStep[] = [
       + "feed line outweighs the two-phase column in the tubes, and the difference pushes the fluid round.  The circulation rate is not a design input; the engine "
       + "finds the flow at which the liquid leg balances the sum of the two-phase static head, the acceleration, the friction in the boiling and heating zones and the two lines.  "
       + "The page sums the six terms from the engine's rows and compares the sum with the liquid leg.  Only part of the circulating liquid boils, so the exit {@vapour-quality|vapour fraction} is a result, "
-      + "and the lower part of the tube only heats the liquid, because the liquid arrives subcooled by the head above the saturation line.  "
+      + "and the lower part of the tube only heats the liquid, because the liquid arrives {@subcooling|subcooled} by the head above the {@saturation|saturation} line.  "
       + "Two limits are checked: the mass flux against the mist bound and the flux against the critical heat flux of a vertical thermosiphon.  "
       + "A line that is too narrow slows the loop until the all-liquid {@reynolds-number|Reynolds number} in the tubes is below the engine's turbulent threshold, "
       + "and the engine then stops by name.",
@@ -170,9 +170,44 @@ export const RC_STEPS: readonly LessonStep[] = [
       + "thermosiphon a higher exit vapour fraction, a higher fraction of its critical flux and of its mist bound.  Both are sized; what moved is the margin, and "
       + "the card lists the margins at the two pressures.",
   },
+  {
+    n: 8,
+    title: "The condenser: where the vapour condenses and how much of it",
+    defines: [
+      { id: "film-condensation", name: "Film condensation",
+        terms: ["film condensation", "condensate film"] },
+    ],
+    body: "Definition. Film condensation is condensation in which the condensate wets the surface and runs down it as a liquid film; the film is the resistance on the vapour side, and it thickens as it runs.  "
+      + "The engine takes Nusselt's laminar film, on the outside of horizontal tubes in the shipped case, and ties its coefficient to the temperature drop across the film.  A total condenser delivers all the distillate as a liquid; "
+      + "a partial condenser leaves it as vapour and condenses only the reflux, so its duty and its area are smaller and the reboiler carries the difference.  The orientation of the tubes changes the film: "
+      + "vertical tubes give a longer path for the condensate and a lower coefficient, and the film Reynolds number there rises above the bound at which the laminar film holds, a warning the engine prints with the result.  "
+      + "Condensation inside horizontal tubes is a two-phase flow of another kind and the engine stops by name.  A colder coolant widens the temperature difference and shrinks the area; the coolant flow and the tube pressure drop rise.  "
+      + "The overhead is a mixture, and the engine says that its vapour-side resistance is not credited, so the design is not on the safe side.  The decanter is a third condenser type of the column, a split of the condensate into two liquids, taught with the {@azeotrope|azeotropic} chapters.",
+    leadsTo: {
+      tool: "heat-between-two-streams",
+      toolLabel: "Heat between two streams",
+      stepTitle: "Industrial variants and the ones this family treats",
+      body: "That chapter lists the film correlations by geometry, the condensing film among them.",
+    },
+  },
+  {
+    n: 9,
+    title: "The decision, and what the engine leaves to the designer",
+    body: "The tables of the card put the two reboilers and the condenser variants side by side with the engine's numbers, each row with the run it comes from.  A row of the table is an engine number; "
+      + "a rule of practice appears only with a source that was read, and none is typed here.  Four types or duties are outside the engine's design route: a horizontal thermosiphon, a pumped loop, a subcooler of the reflux and "
+      + "a condensing film above the bound of the laminar film.  The Theory Guide lists the first two among the cases outside the engine's models and the engine's warning marks the last.  The choice for a given plant also rests on what the tables cannot hold: "
+      + "the fouling of the stream, the height available, the control of the duty.  The page shows what the engine computes and leaves those to the designer.",
+  },
 ];
 
-export const RC_PROBLEMS: readonly { n: number; title: string; statement: string }[] = [];
+export const RC_PROBLEMS: readonly { n: number; title: string; statement: string }[] = [
+  { n: 1, title: "Why the thermosiphon's area is not the duty over one U",
+    statement: "From the duty, the overall coefficient, the correction F and the log-mean difference of each reboiler's row, recover the engine's required area of the kettle.  Do the same for the thermosiphon with its boiling-zone coefficient and compare with the engine's required area.  What mean coefficient does the engine's area imply?" },
+  { n: 2, title: "A narrower return line",
+    statement: "Sum the six pressure terms of the shipped thermosiphon and compare with its liquid leg.  In the recorded run with the narrower return line, which of the six terms rose most?" },
+  { n: 3, title: "Raise the pressure until the loop stops",
+    statement: "On the recorded pressure scan, find the highest pressure at which the thermosiphon is still sized, and read the engine's sentence at the highest pressure of the chapter: which of its two possible reasons does the sentence name?" },
+];
 
 export const RC_QUIZ: readonly QuizQuestion[] = [
   { id: "u-vs-area", q: "On the same duty the thermosiphon has the higher overall coefficient and the larger area.  Why?", steps: [4, 5],
@@ -191,6 +226,10 @@ export const RC_QUIZ: readonly QuizQuestion[] = [
     options: ["For the vapour to leave the pool without carrying liquid", "To hold more tubes", "To raise the steam pressure", "To lower the cost"],
     correct: 0,
     feedback: "The kettle shell is sized for disengagement; the cost is the bundle's." },
+  { id: "inside-tubes", q: "Which condensation does the engine stop by name?", steps: [8],
+    options: ["Condensation inside horizontal tubes, a stratified or annular two-phase flow", "Condensation on the outside of horizontal tubes", "Condensation in vertical tubes", "A total condenser"],
+    correct: 0,
+    feedback: "Nusselt's film does not describe a two-phase flow inside a horizontal tube; the engine names the two arrangements it sizes." },
 ];
 
 export const RC_LIMITS: readonly { id: string; title: string; body: string }[] = [

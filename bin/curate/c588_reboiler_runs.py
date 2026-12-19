@@ -77,7 +77,9 @@ def run(case, edits):
     for it in ITEMS:
         e = next((x for x in d["equipment"] if x["tag"] == it), None)
         adv = [x["message"] for x in d["advisories"]
-               if ("'column25/%s'" % it) in x["locus"] or re.search(r"weep", x["message"]) and it == "reboiler"]
+               if ("'column25/%s'" % it) in x["locus"] or (re.search(r"weep", x["message"]) and it == "reboiler")
+               or (x["category"] == "design" and x["severity"] == "warning" and it == "condenser")
+               or (it == "condenser" and re.search(r"Re_film|wavy|turbulent film", x["message"]))]
         if e is None:
             rec["items"][it] = {"sized": False, "notSized": refused.get(it)}
         else:

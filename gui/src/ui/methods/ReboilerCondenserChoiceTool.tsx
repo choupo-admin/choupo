@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   ReboilerCondenserChoiceTool -- the chapter "Choose the reboiler and the condenser"
   (tool id `reboiler-condenser-choice`; BACKLOG C588), in the handbook form
-  (lessonDocument.tsx).  Slice K1: the reboiler, steps 1 to 7.
+  (lessonDocument.tsx).  Slices K1 (steps 1 to 7, the reboiler) and K2 (steps 8 and 9, the condenser, the decision tables, the quiz and the problems).
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Every number is a golden row of the
   witness cases or a recorded native run of them with one key changed (both read by
@@ -33,9 +33,10 @@ import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
-import { RC_LIMITS, RC_OPENING, RC_QUIZ, RC_STEPS } from "./reboilerCondenserChoiceLesson.js";
+import { RC_LIMITS, RC_OPENING, RC_PROBLEMS, RC_QUIZ, RC_STEPS } from "./reboilerCondenserChoiceLesson.js";
 import {
-  HEATING_WORDS, KNOB_DEFAULTS, RC, caseName, extrapolatedCost, kettleBasisSentence, noWeepPressureRange, readLive,
+  HEATING_WORDS, KNOB_DEFAULTS, RC, caseName, condenserDecisionRows, condenserStopSentence, condenserWarnings, extrapolatedCost, kettleBasisSentence,
+  noWeepPressureRange, problemSolutions, reboilerDecisionRows, type DecisionRow, readLive,
   stopSentence, reboilerDutyNote, scanRows, stepRows, type HeatingWord, type LiveRead, type Row,
 } from "./reboilerCondenserChoiceFacts.js";
 
@@ -50,6 +51,7 @@ const TITLES: Record<number, string> = {
   1: "The duties and the temperatures the column hands over", 2: "The temperature differences of the two exchangers",
   3: "The kettle and its limits", 4: "The thermosiphon's loop", 5: "The two routes on one duty",
   6: "The same duty under less and more temperature difference", 7: "The two routes under vacuum",
+  8: "The condenser variants", 9: "The decision tables",
 };
 
 function NumberCard({ n, extra }: { n: number; extra?: React.ReactNode }): JSX.Element {
@@ -188,6 +190,65 @@ function LiveCard({ results }: { results?: LiveRuns }): JSX.Element {
   );
 }
 
+// ---- steps 8 and 9 --------------------------------------------------------------------------------
+
+const warnings = (name: string, label: string): JSX.Element => (
+  <Box mt="xs" data-warnings={name}>
+    <Text size="xs" c="dimmed">{label}</Text>
+    {condenserWarnings(name).map((w) => <Text key={w} size="xs" style={MONO}>{w}</Text>)}
+  </Box>
+);
+
+function DecisionTable({ title, rows, ids, leftHead, rightHead }: { title: string; rows: DecisionRow[]; ids: string; leftHead: string; rightHead: string }): JSX.Element {
+  return (
+    <Box mt="xs" style={SCROLL} data-decision={ids}>
+      <Text size="sm" fw={600}>{title}</Text>
+      <OriginMark of="engine" run={{ mode: "recorded", case: RC.kettle, commit: "goldens and recorded native runs, each row names its run" }}
+        note="every row of the table is an engine number or the engine's own sentence; a rule of practice enters a row only with a source that was read" />
+      <Table withTableBorder withColumnBorders fz="xs">
+        <Table.Thead><Table.Tr><Table.Th>criterion</Table.Th><Table.Th>{leftHead}</Table.Th><Table.Th>{rightHead}</Table.Th><Table.Th>source</Table.Th></Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {rows.filter((r) => r.resolves()).map((r) => (
+            <Table.Tr key={r.criterion} data-decision-row={r.criterion}>
+              <Table.Td>{r.criterion}</Table.Td><Table.Td>{r.left}</Table.Td><Table.Td>{r.right}</Table.Td><Table.Td>{r.source}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Box>
+  );
+}
+
+const outsideTheRoute = (
+  <Stack gap={2} mt="xs" data-outside-route="">
+    <Text size="xs">Outside the engine's design route (Theory Guide, {RC_THEORY_LABEL}, and the thermosiphon section it points to): a horizontal thermosiphon, a pumped (forced-circulation) loop, a subcooler of the reflux, and the wavy or turbulent condensing film.</Text>
+  </Stack>
+);
+
+function Problems(): JSX.Element {
+  const sol = problemSolutions();
+  return (
+    <Stack gap="sm" data-problems="">
+      <OriginMark of={["page", "assumption"]} assumed={<>the rows of the shipped cases and of the recorded runs; no property is looked up</>}
+        arithmetic="the arithmetic of the steps above, evaluated on the rows of the cases"
+        note="the problems are on rows of the chapter; their solutions are the page's arithmetic" />
+      {RC_PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
+          <Title order={5}>Problem {p.n}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+              <Text size="sm" c="dimmed">Where it goes wrong. {sol[p.n]!.error}</Text>
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
 // ---- the sections of the chapter, as data -----------------------------------------------------
 
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
@@ -204,11 +265,25 @@ export function reboilerBlocks(live?: LiveRuns): LessonBlock[] {
     4: sentence("return-line", "A return line narrower than the loop can carry, the engine stops:", stopSentence("V6", "T", "reboiler")),
     5: sentence("basis", "The engine's own sentence on the kettle's shell and what is costed:", kettleBasisSentence()),
     6: <><ScanTable /><LiveCard results={live} /></>,
+    8: (
+      <>
+        {sentence("condenser-c4", "Condensation inside horizontal tubes, the engine stops:", condenserStopSentence("C4"))}
+        {warnings("base", "The engine's warning on the shipped condenser:")}
+        {warnings("C2", "The engine's warnings with the vapour on the shell of vertical tubes:")}
+      </>
+    ),
+    9: (
+      <>
+        <DecisionTable title="Reboiler" rows={reboilerDecisionRows()} ids="reboiler" leftHead="kettle" rightHead="vertical thermosiphon" />
+        <DecisionTable title="Condenser" rows={condenserDecisionRows()} ids="condenser" leftHead="result" rightHead="second result" />
+        {outsideTheRoute}
+      </>
+    ),
   };
   return RC_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
     pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} extra={extras[s.n]} />)],
-  }));
+  })).concat([{ id: "problems", title: "Open problems with worked solutions", pieces: [bench(<Problems />)] }]);
 }
 
 export function ReboilerCondenserChoiceTool({ live }: { live?: LiveRuns } = {}): JSX.Element {

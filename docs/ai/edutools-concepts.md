@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 118 concepts, each with one home section, and 872 links to them from the prose of 134 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 122 concepts, each with one home section, and 881 links to them from the prose of 135 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -12,7 +12,7 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 8 chapters |
 | Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 19 chapters |
-| Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 15 chapters |
+| Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 16 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 5 chapters |
 | Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 5 chapters |
 | NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 13 chapters |
@@ -37,22 +37,26 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 2 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 20 chapters |
 | Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 32 chapters |
-| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 31 chapters |
+| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 32 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 6 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 8 chapters |
-| Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 1 chapters |
+| Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 2 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 10 chapters |
 | Latent heat (`latent-heat`) | heat of vaporisation, heat of vaporization, enthalpy of vaporisation, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 23 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 6 chapters |
-| Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 10 chapters |
+| Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 11 chapters |
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 4 chapters |
 | Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 20 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |
-| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 24 chapters |
-| Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
+| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 25 chapters |
+| Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 8 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 5 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 8 chapters |
+| Nucleate boiling (`nucleate-boiling`) | pool boiling | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 0 chapters |
+| Critical heat flux (`critical-heat-flux`) | - | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 0 chapters |
+| Thermosiphon circulation (`thermosiphon-circulation`) | thermosiphon, circulation rate | `reboiler-condenser-choice`: The thermosiphon: a loop driven by a density difference (`step=the-thermosiphon-a-loop-driven-by-a-density-difference`) | 0 chapters |
+| Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapour condenses and how much of it (`step=the-condenser-where-the-vapour-condenses-and-how-much-of-it`) | 0 chapters |
 | Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 3 chapters |
 | Loading point and flood point of a packing (`loading-and-flooding`) | loading point, flood point of a packing | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
@@ -79,11 +83,11 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 1 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 1 chapters |
-| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 9 chapters |
-| Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 6 chapters |
+| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 10 chapters |
+| Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 3 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
-| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 10 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 11 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 2 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 8 chapters |

@@ -40,12 +40,13 @@ import { describe, expect, it } from "vitest";
 
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { applyDictOverride, methodCase } from "../src/case/methodRun.js";
-import { RC_LIMITS, RC_OPENING, RC_QUIZ, RC_STEPS } from "../src/ui/methods/reboilerCondenserChoiceLesson.js";
+import { RC_LIMITS, RC_OPENING, RC_PROBLEMS, RC_QUIZ, RC_STEPS } from "../src/ui/methods/reboilerCondenserChoiceLesson.js";
 import { REBOILER_KNOBS, ReboilerCondenserChoiceTool, liveOverrides, reboilerBlocks } from "../src/ui/methods/ReboilerCondenserChoiceTool.js";
 import {
   DP_TERMS, HEATING_WORDS, REBOILER_RUNS, SHARED_CONDENSER, SHARED_KPIS, caseName, cornerFor, gc, gk, gv,
-  kettleBasisSentence, noWeepPressureRange, pressureBalance, readLive, stopSentence, rv, run, sizingRow, stepRows, extrapolatedCost,
+  kettleBasisSentence, noWeepPressureRange, pressureBalance, problemSolutions, reboilerDecisionRows, condenserDecisionRows, condenserWarnings, condenserStopSentence, readLive, stopSentence, rv, run, sizingRow, stepRows, extrapolatedCost,
 } from "../src/ui/methods/reboilerCondenserChoiceFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -90,7 +91,7 @@ describe("(b) the tables equal the cases", () => {
     }
   });
   it("every row of steps 1 to 7 resolves to a number", () => {
-    for (const n of [1, 2, 3, 4, 5, 7]) for (const r of stepRows(n)) expect(r.value, `${n}: ${r.what}`).not.toBeNull();
+    for (const n of [1, 2, 3, 4, 5, 7, 8]) for (const r of stepRows(n)) expect(r.value, `${n}: ${r.what}`).not.toBeNull();
   });
 });
 
@@ -180,8 +181,8 @@ describe("(e) the sentences and the prose", () => {
     const prose = [RC_OPENING, ...RC_STEPS.map((s) => s.body), ...RC_LIMITS.map((l) => l.body)].join(" ");
     for (const n of ["45.14", "64.58", "679.4", "1315", "18.78", "807.6", "906.6", "1384", "1962", "0.0809", "22.25", "7.78", "603.2"]) expect(prose, n).not.toContain(n);
   });
-  it("defines exactly the three homes of slice K1", () => {
-    expect(RC_STEPS.flatMap((s) => s.defines ?? []).map((d) => d.id)).toEqual(["nucleate-boiling", "critical-heat-flux", "thermosiphon-circulation"]);
+  it("defines exactly the four homes of the chapter", () => {
+    expect(RC_STEPS.flatMap((s) => s.defines ?? []).map((d) => d.id)).toEqual(["nucleate-boiling", "critical-heat-flux", "thermosiphon-circulation", "film-condensation"]);
   });
 });
 
@@ -215,19 +216,70 @@ describe("(g) the wiring and the rendered page", () => {
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:reboiler-condenser-choice}");
     expect(read("docs/eduToolsGuide.tex")).toContain("tool=reboiler-condenser-choice");
   });
-  it("has a block per step and a quiz that tests each step it names", () => {
-    expect(reboilerBlocks().map((b) => b.title)).toEqual(RC_STEPS.map((s) => s.title));
+  it("has a block per step plus the problems, a quiz of five and three problems", () => {
+    expect(RC_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(reboilerBlocks().map((b) => b.title)).toEqual([...RC_STEPS.map((s) => s.title), "Open problems with worked solutions"]);
+    expect(RC_QUIZ.length).toBe(5); expect(RC_PROBLEMS.length).toBe(3);
     for (const q of RC_QUIZ) for (const s of q.steps) expect(RC_STEPS.some((x) => x.n === s)).toBe(true);
   });
   it("renders every step, a table per numeric step, the live card and the scan", () => {
     const html = draw(createElement(ReboilerCondenserChoiceTool as never, { live: {} } as never));
     const h = text(html);
     for (const s of RC_STEPS) expect(h).toContain(s.title);
-    for (const n of [1, 2, 3, 4, 5, 6, 7]) expect(html, String(n)).toContain(`data-card="step${n}"`);
-    for (const n of [1, 2, 3, 4, 5, 7]) expect(html, String(n)).toContain(`data-table="step${n}"`);
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) expect(html, String(n)).toContain(`data-card="step${n}"`);
+    for (const n of [1, 2, 3, 4, 5, 7, 8]) expect(html, String(n)).toContain(`data-table="step${n}"`);
     expect(html).toContain('data-card="live"');
     expect(html).toContain("data-scan");
     expect(html).toContain('data-extrapolated');
     expect(h).toContain("the reboiler it did not size");
+    expect(html).toContain('data-decision="reboiler"'); expect(html).toContain('data-decision="condenser"');
+    expect(html.split("data-problem-solution").length - 1).toBe(3);
+  });
+  it("is live, a child of Distillation right after column-design, and a seeAlso of the sizing node", () => {
+    expect(METHOD_TOOLS.find((m) => m.id === "reboiler-condenser-choice")!.status).toBe("live");
+    const find = (n: any, id: string): any => { if (n.id === id) return n; for (const c of n.children ?? []) { const r = find(c, id); if (r) return r; } return undefined; };
+    const tools = find(CURRICULUM_TREE as any, "distillation").children.map((c: any) => c.tool);
+    expect(tools.indexOf("reboiler-condenser-choice")).toBe(tools.indexOf("column-design") + 1);
+    expect(find(CURRICULUM_TREE as any, "sizing-selection").seeAlso.map((s: any) => s.tool)).toContain("reboiler-condenser-choice");
+  });
+});
+
+describe("(h) RC-2: a row of a decision table is an engine number or the engine's sentence", () => {
+  it("every row resolves, names its run, and no row is a rule without a source", () => {
+    for (const r of [...reboilerDecisionRows(), ...condenserDecisionRows()]) {
+      expect(r.resolves(), r.criterion).toBe(true);
+      expect(r.source.length, r.criterion).toBeGreaterThan(5);
+      expect(`${r.left} ${r.right}`, r.criterion).not.toContain("NaN");
+    }
+  });
+  it("the thermosiphon on medium-pressure steam is the engine's sentence in the table", () => {
+    const row = reboilerDecisionRows().find((r) => r.criterion.startsWith("large temperature difference"))!;
+    expect(row.right).toContain("critical heat flux of a vertical thermosiphon");
+  });
+  it("the condenser warnings are the engine's, the stop of C4 is verbatim", () => {
+    expect(condenserWarnings("C2").some((w) => w.includes("wavy/turbulent"))).toBe(true);
+    expect(condenserWarnings("base").some((w) => w.includes("MIXTURE"))).toBe(true);
+    expect(condenserStopSentence("C4")).toContain("INSIDE horizontal tubes");
+  });
+  it("the condenser run C5 changes only the coolant: duty and temperatures as the base, area down, flow up", () => {
+    close(rv("C5", "K", "condenser", "Q_kW"), gv("K", "condenser", "Q_kW"), 1e-6);
+    expect(rv("C5", "K", "condenser", "A")!).toBeLessThan(gv("K", "condenser", "A")!);
+    expect(rv("C5", "K", "condenser", "mdot_utility")!).toBeGreaterThan(gv("K", "condenser", "mdot_utility")!);
+  });
+  it("the partial condenser takes less duty and a smaller area (C1)", () => {
+    expect(Math.abs(run("C1", "K")!.column.Q_condenser_kW)).toBeLessThan(Math.abs(gk("K", "Q_condenser_kW")!));
+    expect(rv("C1", "K", "condenser", "A")!).toBeLessThan(gv("K", "condenser", "A")!);
+  });
+});
+
+describe("(i) the three problems", () => {
+  it("each has a worked solution; problem 1 recovers the kettle's required area and the thermosiphon's gap", () => {
+    const s = problemSolutions();
+    expect(Object.keys(s)).toEqual(["1", "2", "3"]);
+    const kettle = (gv("K", "reboiler", "Q_kW")! * 1000) / (gv("K", "reboiler", "U")! * gv("K", "reboiler", "F")! * gv("K", "reboiler", "LMTD")!);
+    close(kettle, gv("K", "reboiler", "A_required"), 1e-6);
+    expect(s[1]!.lines[0]).toContain(String(Number(kettle.toPrecision(4))));
+    expect(s[2]!.lines[0]).toContain("kPa");
+    expect(s[3]!.lines[1]).toContain("tube count");
   });
 });

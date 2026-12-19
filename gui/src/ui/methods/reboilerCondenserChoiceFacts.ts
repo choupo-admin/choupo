@@ -264,6 +264,38 @@ export function stepRows(n: number): Row[] {
       eng("thermosiphon: slope dT/dP at 1 atm", gv("T", "reboiler", "dTdP_sat"), "K/Pa", Th),
       pg("slope at 0.3 bar over slope at 1 atm", ratio(rv("V4", "T", "reboiler", "dTdP_sat"), gv("T", "reboiler", "dTdP_sat")), "-", "V4 / column32b"),
     ];
+    case 8: {
+      const c = (name: string, key: string): number | null => rv(name, "K", "condenser", key);
+      const Q = (name: string): number | null => colRun(name, "K", "Q_condenser_kW");
+      const C = "column32 (condenser)";
+      return [
+        eng("base: duty", gk("K", "Q_condenser_kW"), "kW", C), eng("base: overhead in (dew point)", gv("K", "condenser", "T_process_in"), "K", C),
+        eng("base: overhead out (bubble point)", gv("K", "condenser", "T_process_out"), "K", C), eng("base: log-mean difference", gv("K", "condenser", "LMTD"), "K", C),
+        eng("base: film of the condensing vapour, horizontal tubes, shell side", gv("K", "condenser", "h_shell"), "W/(m2 K)", C),
+        eng("base: film of the cooling water, in the tubes", gv("K", "condenser", "h_tube"), "W/(m2 K)", C),
+        eng("base: film Reynolds number", gv("K", "condenser", "Re_film"), "-", C),
+        eng("base: U", gv("K", "condenser", "U"), "W/(m2 K)", C), eng("base: area", gv("K", "condenser", "A"), "m2", C), eng("base: tubes", gv("K", "condenser", "nTubes"), "-", C),
+        eng("partial condenser (C1): duty", Q("C1"), "kW", "recorded run C1"),
+        pg("partial against total: duty difference", Q("C1") === null || gk("K", "Q_condenser_kW") === null ? null : Q("C1")! - gk("K", "Q_condenser_kW")!, "kW", "C1 - column32"),
+        eng("partial condenser: overhead in", c("C1", "T_process_in"), "K", "recorded run C1"), eng("partial condenser: overhead out", c("C1", "T_process_out"), "K", "recorded run C1"),
+        eng("partial condenser: log-mean difference", c("C1", "LMTD"), "K", "recorded run C1"), eng("partial condenser: area", c("C1", "A"), "m2", "recorded run C1"),
+        eng("partial condenser: tubes", c("C1", "nTubes"), "-", "recorded run C1"), eng("partial condenser: cooling water", c("C1", "mdot_utility"), "kg/s", "recorded run C1"),
+        eng("partial condenser: reboiler duty of the column", colRun("C1", "K", "Q_reboiler_kW"), "kW", "recorded run C1"),
+        eng("vapour on the shell, vertical tubes (C2): film", c("C2", "h_shell"), "W/(m2 K)", "recorded run C2"),
+        eng("C2: U", c("C2", "U"), "W/(m2 K)", "recorded run C2"), eng("C2: area", c("C2", "A"), "m2", "recorded run C2"), eng("C2: tubes", c("C2", "nTubes"), "-", "recorded run C2"),
+        eng("C2: film Reynolds number", c("C2", "Re_film"), "-", "recorded run C2"),
+        eng("vapour in vertical tubes, water on the shell (C3): film of the vapour", c("C3", "h_tube"), "W/(m2 K)", "recorded run C3"),
+        eng("C3: film of the cooling water", c("C3", "h_shell"), "W/(m2 K)", "recorded run C3"), eng("C3: U", c("C3", "U"), "W/(m2 K)", "recorded run C3"),
+        eng("C3: area", c("C3", "A"), "m2", "recorded run C3"), eng("C3: tubes", c("C3", "nTubes"), "-", "recorded run C3"), eng("C3: film Reynolds number", c("C3", "Re_film"), "-", "recorded run C3"),
+        pg("area, vertical shell side over base", ratio(c("C2", "A"), gv("K", "condenser", "A")), "-", "C2 / column32"),
+        pg("area, vertical tubes over base", ratio(c("C3", "A"), gv("K", "condenser", "A")), "-", "C3 / column32"),
+        eng("colder coolant (C5): log-mean difference", c("C5", "LMTD"), "K", "recorded run C5"), eng("C5: area", c("C5", "A"), "m2", "recorded run C5"),
+        eng("C5: cooling flow", c("C5", "mdot_utility"), "kg/s", "recorded run C5"), eng("C5: tube pressure drop", c("C5", "dP_tube"), "kPa", "recorded run C5"),
+        pg("C5: area over base", ratio(c("C5", "A"), gv("K", "condenser", "A")), "-", "C5 / column32"),
+        pg("C5: flow over base", ratio(c("C5", "mdot_utility"), gv("K", "condenser", "mdot_utility")), "-", "C5 / column32"),
+        pg("C5: tube pressure drop over base", ratio(c("C5", "dP_tube"), gv("K", "condenser", "dP_tube")), "-", "C5 / column32"),
+      ];
+    }
     default: return [];
   }
 }
@@ -330,4 +362,74 @@ export function readLive(result: RunResult | null, log: string | null): LiveRead
 /** The corner of the knob box (recorded native) that matches a setting, for the page to say what the engine printed there. */
 export function cornerFor(P: number, utility: string): Corner | null {
   return R.knobCorners.find((c) => c.utility === utility && Math.abs(c.P_bar - P) < 1e-9) ?? null;
+}
+
+// ---- step 8 and 9: the condenser and the decision tables --------------------------------------------
+
+/** ENGINE (recorded run): the warnings the engine printed for the condenser of a run, verbatim. */
+export const condenserWarnings = (name: string): string[] => advisories(name, "K", "condenser");
+
+const f = (v: number | null | undefined, d = 4): string => (typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(d))) : "—");
+export interface DecisionRow { criterion: string; left: string; right: string; source: string; resolves: () => boolean }
+/** The engine's sentence without its fixed prefix (which unit) and its fixed tail (nothing was substituted). */
+const clean = (s: string): string => s.replace(/^ShellTubeHX: column '[^']*' (reboiler|condenser) \(design\): /, "").replace(/\s*Nothing was substituted.*$/, "");
+const stopped = (name: string, w: Which): string => { const s = stopSentence(name, w, "reboiler"); return s ? "not sized: " + clean(s) : "—"; };
+
+/** The reboiler's decision table: ENGINE ROWS ONLY (a rule of practice has no row here without a source that was read). */
+export function reboilerDecisionRows(): DecisionRow[] {
+  const A = (n: string, w: Which): string => (run(n, w)?.items.reboiler.sized ? `${f(rv(n, w, "reboiler", "A"))} m2` : stopped(n, w));
+  const ok = (...v: (number | null)[]) => () => v.every((x) => x !== null);
+  return [
+    { criterion: "large temperature difference (medium-pressure steam)", left: `${A("V1", "K")}; flux over critical flux ${f(rv("V1", "K", "reboiler", "fluxOverCHF"))}`, right: A("V1", "T"), source: "recorded run V1", resolves: () => run("V1", "K") !== null && run("V1", "T") !== null },
+    { criterion: "design temperature difference (low-pressure steam)", left: `${f(gv("K", "reboiler", "A"))} m2`, right: `${f(gv("T", "reboiler", "A"))} m2`, source: "goldens of column32 and column32b", resolves: ok(gv("K", "reboiler", "A"), gv("T", "reboiler", "A")) },
+    { criterion: "small temperature difference (column at the higher pressures)", left: `${A("V2", "K")}; ${A("V3", "K")}`, right: `${A("V2", "T")}; ${A("V3", "T")}`, source: "recorded runs V2 and V3 (weeping trays beside them in step 6)", resolves: () => run("V2", "T") !== null && run("V3", "T") !== null },
+    { criterion: "vaporised fraction", left: "all the boil-up, from a pool", right: `${f(gv("T", "reboiler", "exitVapourFraction"))} of the circulation, a result of the loop`, source: "goldens of column32b (exitVapourFraction)", resolves: ok(gv("T", "reboiler", "exitVapourFraction")) },
+    { criterion: "vacuum (the column at the lowest pressure of the chapter)", left: `${A("V4", "K")}; shell over bundle ${f(ratio(rv("V4", "K", "reboiler", "kettleShellID"), rv("V4", "K", "reboiler", "shellID")))}`, right: `${A("V4", "T")}; flux over critical flux ${f(rv("V4", "T", "reboiler", "fluxOverCHF"))}, mass flux over mist bound ${f(rv("V4", "T", "reboiler", "massFluxOverMist"))}`, source: "recorded run V4", resolves: () => run("V4", "T") !== null },
+    { criterion: "what the loop needs from its lines", left: "nothing", right: `a return line the loop can carry: ${A("V5", "T")} with the narrower one; ${stopped("V6", "T")}`, source: "recorded runs V5 and V6", resolves: () => run("V6", "T") !== null },
+    { criterion: "clean against dirty overall coefficient (declared fouling)", left: `${f(gv("K", "reboiler", "U_clean"))} to ${f(gv("K", "reboiler", "U"))} W/(m2 K)`, right: `${f(gv("T", "reboiler", "U_clean"))} to ${f(gv("T", "reboiler", "U"))} W/(m2 K)`, source: "goldens (the resistances are inputs of the case)", resolves: ok(gv("K", "reboiler", "U_clean"), gv("T", "reboiler", "U_clean")) },
+    { criterion: "bare-module cost of the area", left: `${f(gc("K", "reboiler", "bareModule"))} EUR`, right: `${f(gc("T", "reboiler", "bareModule"))} EUR`, source: "goldens (the curve reads the area alone)", resolves: ok(gc("K", "reboiler", "bareModule"), gc("T", "reboiler", "bareModule")) },
+    { criterion: "wall temperature", left: `${f(gv("K", "reboiler", "T_wall"))} K`, right: `${f(gv("T", "reboiler", "T_wall"))} K`, source: "goldens", resolves: ok(gv("K", "reboiler", "T_wall"), gv("T", "reboiler", "T_wall")) },
+  ];
+}
+/** The condenser's decision table, engine rows only. */
+export function condenserDecisionRows(): DecisionRow[] {
+  const cv = (n: string, k: string): number | null => rv(n, "K", "condenser", k);
+  return [
+    { criterion: "total or partial condenser", left: `duty ${f(gk("K", "Q_condenser_kW"))} kW; area ${f(gv("K", "condenser", "A"))} m2 (total)`, right: `duty ${f(colRun("C1", "K", "Q_condenser_kW"))} kW; area ${f(cv("C1", "A"))} m2 (partial)`, source: "goldens and recorded run C1", resolves: () => cv("C1", "A") !== null },
+    { criterion: "vapour on the outside of horizontal tubes, of vertical tubes, inside vertical tubes", left: `${f(gv("K", "condenser", "h_shell"))}, ${f(cv("C2", "h_shell"))} and ${f(cv("C3", "h_tube"))} W/(m2 K)`, right: `${f(gv("K", "condenser", "A"))}, ${f(cv("C2", "A"))} and ${f(cv("C3", "A"))} m2`, source: "golden and recorded runs C2 and C3", resolves: () => cv("C3", "A") !== null },
+    { criterion: "condensation inside horizontal tubes", left: stopSentenceOf("C4"), right: "", source: "recorded run C4", resolves: () => run("C4", "K") !== null },
+    { criterion: "a colder coolant", left: `area ${f(cv("C5", "A"))} m2`, right: `coolant flow ${f(cv("C5", "mdot_utility"))} kg/s`, source: "recorded run C5 (no bill: the allocator's level and the design's utility are two values)", resolves: () => cv("C5", "A") !== null },
+  ];
+}
+function stopSentenceOf(name: string): string { const s = run(name, "K")?.items.condenser.notSized; return s ? "not sized: " + clean(s) : "—"; }
+/** ENGINE (recorded run): the engine's sentence for a condenser it did not size. */
+export function condenserStopSentence(name: string): string | null { return run(name, "K")?.items.condenser.notSized ?? null; }
+
+// ---- the problems of the chapter (page arithmetic on rows) ---------------------------------------
+
+/** PAGE: the worked solutions of the three problems, from the rows. */
+export function problemSolutions(): Record<number, { lines: string[]; error: string }> {
+  const Q = gv("K", "reboiler", "Q_kW"), F = gv("K", "reboiler", "F"), Uk = gv("K", "reboiler", "U"), Ut = gv("T", "reboiler", "U"), L = gv("K", "reboiler", "LMTD");
+  const Ak = Q !== null && Uk !== null && L !== null && F !== null ? (Q * 1000) / (Uk * F * L) : null;
+  const At = Q !== null && Ut !== null && L !== null && F !== null ? (Q * 1000) / (Ut * F * L) : null;
+  const Treq = gv("T", "reboiler", "A_required");
+  const Ueff = Q !== null && Treq !== null && L !== null ? (Q * 1000) / (Treq * L) : null;
+  const diffs = DP_TERMS.map((k) => ({ k, d: (rv("V5", "T", "reboiler", k) ?? NaN) - (gv("T", "reboiler", k) ?? NaN) })).sort((a, b) => b.d - a.d);
+  const bal = pressureBalance();
+  const v3 = stopSentence("V3", "T", "reboiler");
+  return {
+    1: { lines: [
+      `Kettle: A = Q / (U F LMTD) = ${f(Ak)} m2 against the engine's A_required of ${f(gv("K", "reboiler", "A_required"))} m2.`,
+      `Thermosiphon, with its U of the boiling zone: ${f(At)} m2 against the engine's A_required of ${f(Treq)} m2, a ratio of ${f(ratio(Treq, At))}.`,
+      `The area the engine finds corresponds to one mean coefficient of ${f(Ueff)} W/(m2 K), between the heating zone's and the boiling zone's.`,
+    ], error: "Using the boiling zone's U over the whole tube: the part of the tube that only heats the liquid has a much smaller U, and the area comes out too small." },
+    2: { lines: [
+      `Sum of the six terms of the shipped loop: ${f(bal.sum)} kPa, equal to the liquid leg of ${f(bal.liquidLeg)} kPa.`,
+      `With the narrower return line (recorded run V5) the term that rose most is ${diffs[0]!.k}, by ${f(diffs[0]!.d)} kPa.`,
+    ], error: "Expecting the sum to rise: the liquid leg is fixed by the lines' heights, so the circulation falls until the sum is again the leg." },
+    3: { lines: [
+      `Thermosiphon area on the recorded scan: sized up to ${f(REBOILER_RUNS.pressureScan.filter((r) => r.T.reboilerSized).slice(-1)[0]?.P_bar)} bar and stopped from the next point on.`,
+      `At the highest pressure of the chapter the engine's sentence reads: ${v3 ? clean(v3) : "—"}`,
+    ], error: "Reading the stop as a failure of the column: the column is solved and sized at every point; only the balance of the loop returns no root." },
+  };
 }

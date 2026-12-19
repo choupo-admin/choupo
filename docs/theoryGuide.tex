@@ -45296,8 +45296,10 @@ so the area is the sum of the two lengths and the quotient above holds for the w
 \begin{equation}\label{eq:reboiler-loop}
 \Delta P_\mathrm{leg} = \Delta P_\mathrm{static,2\phi} + \Delta P_\mathrm{acc} + \Delta P_\mathrm{f,boil} + \Delta P_\mathrm{f,sens} + \Delta P_\mathrm{f,in} + \Delta P_\mathrm{f,ret},
 \end{equation}
-and the circulation rate is the root of this balance; the page forms the sum of the six terms from the rows the design prints.  The page's own arithmetic is ratios of two engine rows, this sum and the difference of the
-steam and pool temperatures.  The variants of the chapter (the steam level, the column pressure, the return line, the boiling law, and the condenser) are native runs of the two cases with one key changed,
+and the circulation rate is the root of this balance; the page forms the sum of the six terms from the rows the design prints.  The condenser variants (step~8) are read from the same design route (Section~\ref{sec:condenser-zones}): the film of the condensing vapour is Nusselt's laminar film, on the outside of horizontal tubes in the shipped case,
+and the engine prints a warning where the film Reynolds number of a vertical arrangement leaves the laminar bound and another where the condensing vapour is a mixture whose vapour-side resistance is not credited.  The decision tables of step~9 carry engine rows only, each with the run it comes from.
+The page's own arithmetic is ratios of two engine rows, this sum, the difference of the
+steam and pool temperatures, and the area recovered from a duty, a coefficient and a temperature difference in the first problem.  The variants of the chapter (the steam level, the column pressure, the return line, the boiling law, and the condenser) are native runs of the two cases with one key changed,
 written by \code{bin/curate/c588\_reboiler\_runs.py}; the script stops if a run expected to be sized is refused and keeps the sentence the engine printed where it did not size an item.
 \emph{Validity.}  The cost of the area is the engine's single purchase curve for a shell-and-tube exchanger, which reads the area alone; below its fitted range the engine warns that the cost is extrapolated.
 The thermosiphon is limited by the critical heat flux of a vertical thermosiphon, by a mist bound on the mass flux and by the turbulent threshold of the tube friction factor; a horizontal thermosiphon, a pumped loop and

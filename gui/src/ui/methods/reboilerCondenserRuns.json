@@ -164,7 +164,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -371,7 +373,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)",
+       "the boiling liquid is a MIXTURE (2 components above 1e-6): Forster-Zuber's nucleate term is a pure-fluid correlation and a mixture's is LOWER -- not credited, so this design is NOT on the safe side; `mixtureCorrection Palen;` in `boiling {}` applies Palen's mixture factor on Mostinski's coefficient in its place"
+      ]
      }
     },
     "utilityAllocated": {
@@ -544,7 +549,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -633,7 +640,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)",
+       "the boiling liquid is a MIXTURE (2 components above 1e-6): Forster-Zuber's nucleate term is a pure-fluid correlation and a mixture's is LOWER -- not credited, so this design is NOT on the safe side; `mixtureCorrection Palen;` in `boiling {}` applies Palen's mixture factor on Mostinski's coefficient in its place"
+      ]
      }
     },
     "utilityAllocated": {
@@ -805,7 +815,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 30.4 > 30.0 (single-tube laminar bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1012,7 +1025,11 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 30.4 > 30.0 (single-tube laminar bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)",
+       "the boiling liquid is a MIXTURE (2 components above 1e-6): Forster-Zuber's nucleate term is a pure-fluid correlation and a mixture's is LOWER -- not credited, so this design is NOT on the safe side; `mixtureCorrection Palen;` in `boiling {}` applies Palen's mixture factor on Mostinski's coefficient in its place"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1184,7 +1201,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 35.0 > 30.0 (single-tube laminar bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1273,7 +1293,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 35.0 > 30.0 (single-tube laminar bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1445,7 +1468,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1652,7 +1677,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)",
+       "the boiling liquid is a MIXTURE (2 components above 1e-6): Forster-Zuber's nucleate term is a pure-fluid correlation and a mixture's is LOWER -- not credited, so this design is NOT on the safe side; `mixtureCorrection Palen;` in `boiling {}` applies Palen's mixture factor on Mostinski's coefficient in its place"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1862,7 +1890,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)",
+       "the boiling liquid is a MIXTURE (2 components above 1e-6): Forster-Zuber's nucleate term is a pure-fluid correlation and a mixture's is LOWER -- not credited, so this design is NOT on the safe side; `mixtureCorrection Palen;` in `boiling {}` applies Palen's mixture factor on Mostinski's coefficient in its place"
+      ]
      }
     },
     "utilityAllocated": {
@@ -1954,7 +1985,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)",
+       "the boiling liquid is a MIXTURE (2 components above 1e-6): Forster-Zuber's nucleate term is a pure-fluid correlation and a mixture's is LOWER -- not credited, so this design is NOT on the safe side; `mixtureCorrection Palen;` in `boiling {}` applies Palen's mixture factor on Mostinski's coefficient in its place"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2046,7 +2080,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2135,7 +2171,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2227,7 +2265,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2319,7 +2359,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2492,7 +2534,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2664,7 +2708,9 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -2835,7 +2881,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 2296.6 > 1800.0 (wavy/turbulent bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -3007,7 +3056,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 2344.7 > 1800.0 (wavy/turbulent bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
@@ -3289,7 +3341,10 @@
       },
       "basisHead": "Kern shell-and-tube DESIGN (1 shell, 2 tube passes, triangul",
       "basisKettle": null,
-      "advisories": []
+      "advisories": [
+       "condensing film: Re_film = 30.2 > 30.0 (single-tube laminar bound binds -- wavy/turbulent film is v2; result is the laminar Nusselt extrapolation, NOT clamped)",
+       "the condensing vapour is a MIXTURE: its vapour-side resistance (sensible cooling and diffusion) is not credited, so this design is NOT on the safe side (2 components above 1e-6)"
+      ]
      }
     },
     "utilityAllocated": {
