@@ -258,7 +258,7 @@ B_{MX} ={}& \beta^{(0)}_{MX} + \beta^{(1)}_{MX}\, g\!\left(\alpha\sqrt{I}\right)
     title: "Estimation of θ and ψ from a measured branch",
     body: "At a measured saturated composition every molality is known, so "
       + "that the only unknowns in ln K_sp = ln(m_s m_X) + ln γ_s + ln γ_X "
-      + "are θ and ψ, and they enter linearly. The residual r is the "
+      + "are θ and ψ, and they enter linearly. The {@residual|residual} r is the "
       + "difference between ln K_sp and the same expression evaluated with "
       + "θ = ψ = 0. Least squares on r is a pair of normal equations; the "
       + "errors are then reported where the measurement lives, in grams of "

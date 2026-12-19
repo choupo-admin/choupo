@@ -119,7 +119,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "one.  The engine solves the problem numerically and also evaluates the closed form at the same nodes, so "
       + "the deviation of one from the other is published.  The numerical scheme is second-order central "
       + "differences on a uniform grid of an odd number of nodes; at the centre the singular term is removed by "
-      + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the residual "
+      + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the {@residual|residual} "
       + "is multiplied by \\(h^2\\) so that its entries are of order one, and {@newton-method|Newton's method} with a "
       + "{@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
       + "truncation error scales as \\((\\phi_c h)^2\\), and the engine announces when \\(\\phi_c h\\) exceeds "
@@ -248,7 +248,7 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
       + "consequence of the concentration field just solved; the rate constant does not rise where the pellet is "
       + "hotter.  The coupled non-isothermal pellet is outside the operation: with an Arrhenius rate it has up to "
       + "three steady states for one modulus and \\(\\eta\\) may exceed 1, so its answer is a set and a Newton "
-      + "iteration would return whichever root the initial guess was nearest.  First order is chosen because "
+      + "iteration would return whichever root the {@initial-estimate|initial guess} was nearest.  First order is chosen because "
       + "it supplies a closed form in all three geometries at once (cosh, \\(I_0\\), sinh), so the numerical "
       + "answer is checked against an oracle; other orders would leave the numerical answer unchecked.",
   },
@@ -302,7 +302,7 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
   {
     id: "grid",
     title: "Resolution at large modulus",
-    body: "A run whose numerical answer misses the case's declared verification tolerance (field 1e-4 absolute, "
+    body: "A run whose numerical answer misses the case's declared verification {@convergence-criterion|tolerance} (field 1e-4 absolute, "
       + "\\(\\eta\\) 1e-4 relative) exits with failure, and the browser then returns no profile.  At a large rate "
       + "constant the cause is the grid: the boundary layer is of thickness \\(1/\\phi_c\\), and the remedy the "
       + "engine names is more grid points, the criterion being \\(\\phi_c h\\), which the engine computes and "

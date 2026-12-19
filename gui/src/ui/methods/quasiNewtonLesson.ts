@@ -333,7 +333,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
   {
     n: 8,
     title: "The engine's DFP and BFGS: optim16 beside optim04",
-    body: "The shipped case optim04 maximises the water recovery of a brackish-water reverse-osmosis stage over the feed "
+    body: "The shipped case optim04 maximises the water {@recovery|recovery} of a brackish-water reverse-osmosis stage over the feed "
       + "pressure and the module count, subject to a gypsum and a calcite scaling limit; the SQP's default update is BFGS.  "
       + "optim16 is the same problem with one word changed, `hessianUpdate dfp;`.  The two runs below are the engine's, "
       + "executed in the page.  Both take the same number of iterations and simulations and end at the same point.  The "
@@ -486,7 +486,7 @@ export const QN_QUIZ: readonly QuizQuestion[] = [
 
 export const QN_LIMITS: readonly LessonLimit[] = [
   { id: "page-arithmetic", title: "The page's runs are not the engine's",
-    body: "The paths and counts of the interactive section use analytic slopes, no constraint and a tolerance of 1e-6 on the largest gradient component; the engine differentiates by finite differences, solves a quadratic programme with a merit function and counts simulator runs.  The engine's own counts on Rosenbrock are those of test/sqp_dfp_bfgs_check.cpp, quoted with that origin." },
+    body: "The paths and counts of the interactive section use analytic slopes, no constraint and a {@convergence-criterion|tolerance} of 1e-6 on the largest gradient component; the engine differentiates by finite differences, solves a quadratic programme with a merit function and counts simulator runs.  The engine's own counts on Rosenbrock are those of test/sqp_dfp_bfgs_check.cpp, quoted with that origin." },
   { id: "one-problem", title: "One process problem, no difference",
     body: "optim04 and optim16 end at the same point by construction of the problem: its constraints fix both variables.  They show that the engine reads the option and that the two rules coincide when curvature does not decide the answer; they do not show which rule is faster on a problem where it does." },
   { id: "first-order", title: "A first-order result",

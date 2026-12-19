@@ -205,7 +205,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "the enthalpy surface of the thermodynamic package, departure functions included and in "
       + "the phase state the inlet stream actually has (single phase or its own equilibrium "
       + "split), and then solves a pressure-enthalpy flash for the state at \\(P_2\\) with that "
-      + "enthalpy, to a residual of 1e-6 J/mol.  A pure fluid throttled into its saturation "
+      + "enthalpy, to a {@residual|residual} of 1e-6 J/mol.  A pure fluid throttled into its saturation "
       + "plateau is answered in closed form: the {@saturation|saturation temperature} at \\(P_2\\) and the "
       + "vapour fraction from the {@lever-rule|lever rule} on the saturated enthalpies.  The unit carries no "
       + "kinetic-energy term and no velocity; it returns one outlet stream of unchanged overall "

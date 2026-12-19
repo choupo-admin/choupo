@@ -62,7 +62,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "composition boils at a held pressure.  \"Tell me if it can be used\" is a test, and a test needs "
       + "data that took no part in the fit and a criterion written before the fit.  \"For a column at "
       + "0.5-1 atm\" is a range, and the answer concerns that range or concerns something else.  The shipped "
-      + "case states each part as a dictionary key: the pair to fit is a path, the property is a residual "
+      + "case states each part as a dictionary key: the pair to fit is a path, the property is a {@residual|residual} "
       + "kind, the criterion is an acceptance block and the role of each measured file is declared by the "
       + "operation that uses it.",
     note: "In the engine: the case's system/propsDict, operation fit_nrtl of type fitParameters.  The table "
@@ -109,7 +109,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       { sym: "\\chi^{2}_{\\mathrm{engine}}", means: "the weighted sum of squares the engine minimises" },
       { sym: "r_k", means: "the residual of point k, model minus measurement", unit: "K" },
       { sym: "U_k", means: "the expanded uncertainty the file states for point k", unit: "K" },
-      { sym: "k_{\\mathrm{c}}", means: "the coverage factor of the stated uncertainty, \\(U_k = k_{\\mathrm{c}}\\sigma_k\\)" },
+      { sym: "k_{\\mathrm{c}}", means: "the coverage factor of the {@measurement-uncertainty|stated uncertainty}, \\(U_k = k_{\\mathrm{c}}\\sigma_k\\)" },
       { sym: "L", means: "the likelihood of the measured temperatures given the parameters" },
       { sym: "\\nu", means: "the degrees of freedom, N minus the number of fitted parameters" },
       { sym: "p", means: "the number of fitted parameters" },

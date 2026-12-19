@@ -67,7 +67,7 @@ export const FUG_STEPS: readonly LessonStep[] = [
       + "to the distillate is specified; components lighter than the light key leave almost "
       + "wholly in the distillate and components heavier than the heavy key almost wholly in "
       + "the bottoms.  The engine's shortcut column takes the two keys by name and two "
-      + "recoveries, each the fraction of that key's feed that leaves in the distillate, each "
+      + "{@recovery|recoveries}, each the fraction of that key's feed that leaves in the distillate, each "
       + "strictly between 0 and 1: a sharp separation is a light-key recovery near 1 and a "
       + "heavy-key recovery near 0.  The product flows and compositions are results, the sums "
       + "of the component flows that the Fenske distribution assigns to each product.  A "
@@ -122,7 +122,7 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
       + "that temperature and composition, and holds the resulting \\(\\alpha_i\\) constant "
       + "in Fenske, Underwood and Kirkbride.  The run publishes \\(\\alpha_\\mathrm{LK}\\) "
       + "and the temperature at which it was evaluated.  The feed temperature the case "
-      + "declares is the initial guess of the bubble-point solution; if that solution fails "
+      + "declares is the {@initial-estimate|initial guess} of the bubble-point solution; if that solution fails "
       + "to converge the run stops with an error, and the declared temperature is never used "
       + "in its place.  A heavy key with \\(K = 0\\) and a light key with "
       + "\\(\\alpha_\\mathrm{LK} \\le 1\\) each stop the run with an error.  A distillation "
@@ -163,14 +163,14 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
     ],
     body: "At total reflux the operating lines coincide with the diagonal, the composition of "
       + "the vapour rising from a stage equals that of the liquid descending to it, and each "
-      + "equilibrium stage multiplies the ratio of the two key mole fractions by "
+      + "{@equilibrium-stage|equilibrium stage} multiplies the ratio of the two key mole fractions by "
       + "\\(\\alpha_\\mathrm{LK}\\).  In the Fenske equation the product of the two key ratios between distillate "
-      + "and bottoms is the separation factor \\(S\\), and the number of stages that gives it "
+      + "and bottoms is the {@separation-factor|separation factor} \\(S\\), and the number of stages that gives it "
       + "is \\(N_\\mathrm{min}\\).  The engine evaluates \\(S\\) from the two recoveries, "
       + "which is the same quantity as the mole-fraction form a handbook prints, because the "
       + "ratio of two mole fractions in one stream is the ratio of the two component flows.  "
       + "\\(N_\\mathrm{min}\\) counts every equilibrium stage between the distillate and "
-      + "bottoms compositions: with a total condenser it includes the partial reboiler.  It "
+      + "bottoms compositions: with a {@total-condenser|total condenser} it includes the partial reboiler.  It "
       + "is a lower bound on the stage count of any column for the separation, and a column "
       + "at total reflux yields no product.  The result is independent of the feed "
       + "composition and of the feed's thermal condition, except through the temperature at "
@@ -234,7 +234,7 @@ d_i &= F z_i\,\frac{d_i/b_i}{1 + d_i/b_i} &\qquad b_i &= F z_i - d_i
       + "\\(\\alpha_i\\) and one root between each pair of adjacent volatilities.  The engine "
       + "searches the interval between the keys only, from \\(1 + 10^{-6}\\) to "
       + "\\(\\alpha_\\mathrm{LK} - 10^{-6}\\), by bisection, up to 200 halvings, until the "
-      + "residual of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
+      + "{@residual|residual} of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
       + "v_\\mathrm{f}\\), with the vapour fraction of the feed resolved by a flash at the "
       + "feed's declared temperature and pressure unless the feed stream carries one; \\(q\\) "
       + "therefore lies between 0 and 1, and a {@subcooling|subcooled} feed is treated as \\(q = 1\\), a "
@@ -343,7 +343,7 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
       + "of the enthalpy balance over the column, with the feed at its declared state.  "
       + "Where the distillate contains a component whose critical temperature is below the "
       + "distillate's bubble point, a liquid distillate is unphysical; the engine then "
-      + "reports a partial condenser, the distillate leaving as saturated vapour at its {@dew-point|dew "
+      + "reports a {@partial-condenser|partial condenser}, the distillate leaving as saturated vapour at its {@dew-point|dew "
       + "point} and the condenser duty being that of the reflux \\(R D\\) alone, and "
       + "announces the change in the run's report.",
     formula: String.raw`\begin{aligned}
@@ -453,7 +453,7 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
   },
   {
     id: "equilibrium-stages",
-    title: "Equilibrium stages",
+    title: "Stages assumed at equilibrium",
     body: "Every stage is taken to leave its two streams at equilibrium.  The number of real "
       + "trays follows from N and a tray (Murphree) or overall efficiency, which is outside "
       + "the shortcut.",

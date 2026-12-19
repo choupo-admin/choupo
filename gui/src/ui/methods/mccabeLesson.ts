@@ -245,7 +245,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
   {
     n: 5,
     title: "Stepping off stages",
-    body: "An equilibrium stage is a flash: the vapour and the liquid that leave it are in "
+    body: "An {@equilibrium-stage|equilibrium stage} is a flash: the vapour and the liquid that leave it are in "
       + "equilibrium, so the pair \\((x_n, y_n)\\) is a point of the equilibrium curve.  The "
       + "streams that pass between stages, \\((x_n, y_{n+1})\\), are a point of the operating "
       + "line.  The construction alternates the two relations.  As the diagram evaluates it "
@@ -258,10 +258,10 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "stages \\(N\\).  The last step usually passes \\(x_B\\); the diagram also reports the "
       + "fractional count, in which the last step counts for the fraction of its length that "
       + "reaches \\(x_B\\), and \\(N\\) is that count rounded up.",
-    note: "Which steps are equipment: with a total condenser the distillate and the reflux "
+    note: "Which steps are equipment: with a {@total-condenser|total condenser} the distillate and the reflux "
       + "have the composition of the overhead vapour and the condenser is outside the count; "
       + "the last step is the partial reboiler, so the trays number \\(N - 1\\).  With a "
-      + "partial condenser the first step is the condenser and the trays number \\(N - 2\\); "
+      + "{@partial-condenser|partial condenser} the first step is the condenser and the trays number \\(N - 2\\); "
       + "the staircase is the same.  The engine's column counts in the same way: its nStages "
       + "are the equilibrium stages, stage 1 the top tray and the last the reboiler, a total "
       + "condenser outside the count.  The walk stops at 400 steps and reports the count as "
@@ -284,7 +284,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "lines there and reports the stage as the feed stage.",
     note: "The engine's column takes the feed stage as a declared input (feedStage) together "
       + "with the number of stages, and computes the product compositions.  A feed declared "
-      + "away from the optimum therefore appears there as lower product purities at the same "
+      + "away from the optimum therefore appears there as lower product {@purity|purities} at the same "
       + "number of stages, where the construction would show more stages at the same purities.",
   },
   {

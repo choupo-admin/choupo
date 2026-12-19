@@ -68,7 +68,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "\\(\\operatorname{atan2}(c,b)\\) (src/dynamicDriver/DynamicDriver.cpp:2135), published "
       + "as the lag of the outlet behind the drive (src/dynamicDriver/DynamicDriver.cpp:2147), "
       + "and the share of the outlet's variance that a single sinusoid leaves unexplained is "
-      + "published as `fit_residual_rel` (src/dynamicDriver/DynamicDriver.cpp:2152).  The "
+      + "published as `fit_{@residual|residual}_rel` (src/dynamicDriver/DynamicDriver.cpp:2152).  The "
       + "engine's own description of this output is \"one point of a Bode plot\" "
       + "(src/control/signal/Signal.H:42).",
     derivation: [

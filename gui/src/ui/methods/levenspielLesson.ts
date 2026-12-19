@@ -168,7 +168,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "start-up can reach it are two different questions.  In the engine a product enters the forward rate of "
       + "the PFR when its stoichiometry entry declares an order, and the unit integrates it.  The "
       + "single-reaction CSTR grammar stops with a message naming the multi-reaction grammar "
-      + "(reactions ( ... )), because its extent iteration assumes that the residual is monotone in the "
+      + "(reactions ( ... )), because its extent iteration assumes that the {@residual|residual} is monotone in the "
       + "extent (CSTR.cpp), which a forward order on a product violates.  The two cases of this chapter are "
       + "pseudo-first-order in ethanol and their curves rise, so the falling branch is computed in Example 5 "
       + "from a declared rate law and not from a case.",

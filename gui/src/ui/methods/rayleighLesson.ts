@@ -62,7 +62,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "equation, evaluated by BubblePoint::compute at every stage of the fourth-order Runge-Kutta "
       + "step, which also returns \\(y_i^{*} = K_i x_i\\).  The vessel volume is carried for bookkeeping and "
       + "has no part in the balance.  Since the vapour mole fractions sum to one at the bubble point, the "
-      + "total holdup falls linearly in time, \\(W = W_0 - F_v t\\), to the tolerance of the bubble-point "
+      + "total holdup falls linearly in time, \\(W = W_0 - F_v t\\), to the {@convergence-criterion|tolerance} of the bubble-point "
       + "solution; the rate sets when a composition is reached and leaves the path in \\((x, W)\\) unchanged.",
     formula: String.raw`\frac{\mathrm{d}n_i}{\mathrm{d}t} = -F_v\,y_i^{*}(T, x) \qquad T = T_b(x, P)`,
     where: [
@@ -164,17 +164,17 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
     body: "A rectifying column on the pot adds stages above the vapour.  The construction is the "
       + "McCabe-Thiele walk of a continuous column with one {@operating-line|operating line} anchored on the diagonal at the "
       + "distillate composition \\(x_D\\); there is no stripping section, the pot being the reboiler.  The pot is an "
-      + "equilibrium stage, so the walk from \\(x_D\\) down to the pot takes the number of trays plus one "
+      + "{@equilibrium-stage|equilibrium stage}, so the walk from \\(x_D\\) down to the pot takes the number of trays plus one "
       + "steps.  The distillate composition is not fixed: as the pot depletes, the same column delivers a "
       + "leaner \\(x_D\\), and the staircase moves down the curve in the course of the run.  The "
       + "Rayleigh balance carries over with \\(x_D\\) in place of \\(y^{*}\\), because what leaves the "
       + "envelope of the pot is the product.  The engine's model (model rectifier) takes the column as "
       + "nStages ideal equilibrium stages with negligible holdup, quasi-steady at every instant, under a "
-      + "total condenser; \\(F_v\\) is then the boilup \\(V\\), the product is "
+      + "{@total-condenser|total condenser}; \\(F_v\\) is then the boilup \\(V\\), the product is "
       + "\\(D = V/(R+1)\\), the reflux \\(L = RD\\), and the pot loses product only, "
       + "\\(\\mathrm{d}n_i/\\mathrm{d}t = -D\\,x_{D,i}\\).  At each instant \\(x_D\\) is the fixed point of "
       + "the cascade (section balances, a bubble temperature on every stage), declared converged "
-      + "on the residual \\(\\max|y_N - x_D|\\) within 200 sweeps, and stops with that residual otherwise.  "
+      + "on the {@residual|residual} \\(\\max|y_N - x_D|\\) within 200 sweeps, and stops with that residual otherwise.  "
       + "With no stages or \\(R = 0\\) the model is the simple still.  The two assumptions of the integral "
       + "below, a column holding no liquid and a column following the pot quasi-steadily, are the engine's "
       + "own.",

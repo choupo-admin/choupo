@@ -61,8 +61,8 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "outlet, 2 at the pump outlet, 3 at the turbine inlet and 4 at the turbine outlet.  The generator "
       + "is named here and not computed: the engine has a unit for it (an efficiency on the shaft work), "
       + "and the case of this chapter stops at the shaft.",
-    note: "The loop is closed, so nothing feeds it: the flow that circulates is fixed by the starting "
-      + "value of the condensate stream and by nothing else.  The page therefore shows the engine's powers "
+    note: "The loop is closed, so nothing feeds it: the flow that circulates is fixed by the {@initial-estimate|starting "
+      + "value} of the condensate stream and by nothing else.  The page therefore shows the engine's powers "
       + "in kW and, beside them, the same quantities per kg of steam; every kW scales with the circulating "
       + "flow and every kJ/kg does not.",
   },
@@ -75,7 +75,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "The boiler exchanges heat and no work.  The turbine and the pump exchange work and no heat: both "
       + "are adiabatic by the model.  The condenser exchanges heat and no work, and its heat is negative "
       + "because it leaves.  The table sums the four terms of each device from the engine's own rows; the "
-      + "last column is the residual, and it is zero to the digits the engine prints.",
+      + "last column is the {@residual|residual}, and it is zero to the digits the engine prints.",
     formula: String.raw`\dot Q + \dot W + \dot m\,h_\mathrm{in} - \dot m\,h_\mathrm{out} = 0`,
     where: [
       { sym: "\\dot Q", means: "Heat flow into the device (zero for the turbine and the pump).", unit: "kW" },

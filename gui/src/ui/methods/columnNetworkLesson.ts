@@ -108,7 +108,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "or corrosive component first, so that the rest of the train is built of ordinary "
       + "materials. Remove the most plentiful component first (largest flow first), so "
       + "that later columns carry less. Make the difficult separation last, the one whose "
-      + "{@relative-volatility|relative volatility} is nearest to one or whose product purity is highest, so that "
+      + "{@relative-volatility|relative volatility} is nearest to one or whose product {@purity|purity} is highest, so that "
       + "its many stages and its high reflux act on the smallest flow. Favour splits that "
       + "divide the feed into two nearly equimolar parts, so that neither section of the "
       + "column is oversized for its traffic. With nothing else to choose between them, "
@@ -127,7 +127,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
     n: 3,
     title: "Vapour load and reboiler duty",
     body: "The textbook measure of a sequence is the vapour its columns must generate. In a "
-      + "column with constant molar overflow and a total condenser the vapour that leaves "
+      + "column with constant molar overflow and a {@total-condenser|total condenser} the vapour that leaves "
       + "the top stage is V = (R + 1) D, and its least value is fixed by the minimum "
       + "reflux, which Underwood's equations give for constant relative volatilities. The "
       + "sequences are compared by the sum of V_min over their columns: the vapour sets "
@@ -292,7 +292,7 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
   \left(\frac{x_{B,\mathrm{LK}}}{x_{D,\mathrm{HK}}}\right)^{2}\frac{B}{D}\right]^{0.206}
 \end{aligned}`,
     where: [
-      { sym: "N_\\mathrm{min}", means: "Minimum number of equilibrium stages, at total reflux "
+      { sym: "N_\\mathrm{min}", means: "Minimum number of {@equilibrium-stage|equilibrium stages}, at total reflux "
           + "(Fenske).", unit: "dimensionless" },
       { sym: "r_\\mathrm{LK}", means: "Declared fraction of the feed's light key recovered in "
           + "the distillate.", unit: "dimensionless" },

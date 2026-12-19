@@ -321,8 +321,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     title: "Purity and recovery of a fraction",
     body: "Two products are collected by dividing the outlet in time.  With one cut at "
       + "\\(t_c\\), the first fraction is what leaves before the cut and the second what "
-      + "leaves after.  The purity of a fraction is the amount of its product over the "
-      + "total amount of solutes in it; the recovery is the amount of its product in the "
+      + "leaves after.  The {@purity|purity} of a fraction is the amount of its product over the "
+      + "total amount of solutes in it; the {@recovery|recovery} is the amount of its product in the "
       + "fraction over the amount injected.  For Gaussian peaks the amounts are error "
       + "functions of the cut time; for a sampled outlet history the page integrates by "
       + "the trapezoidal rule.",

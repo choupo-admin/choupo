@@ -61,7 +61,7 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Optimum feed stage on the McCabe-Thiele diagram",
-    body: "Stages are counted from the top. With a total condenser the vapour leaving stage 1 "
+    body: "Stages are counted from the top. With a {@total-condenser|total condenser} the vapour leaving stage 1 "
       + "has the distillate composition, and the reboiler is stage \\(N\\), whose liquid is the "
       + "bottoms. Under constant molar overflow the liquid and vapour flows are constant within "
       + "each section, so the compositions of the streams passing between two stages, the liquid "
@@ -174,7 +174,7 @@ q &= \frac{V' + B - R\,D}{F}
       + "stages just below the feed change the composition very little. With the feed below the "
       + "optimum the staircase stays on the rectifying line past the intersection and the short "
       + "steps are above the feed. In both cases fewer stages do useful work and both products "
-      + "are less pure. At a fixed distillate rate the light-key balance ties the two purities, "
+      + "are less pure. At a fixed distillate rate the light-key balance ties the two {@purity|purities}, "
       + "so one number measures the loss; the page uses the distillate purity. The textbook "
       + "states the same penalty at fixed purities and reflux as extra stages. The engine's "
       + "column is a rating model, with \\(N\\) and \\(N_F\\) as inputs, so the penalty appears "
@@ -187,7 +187,7 @@ q &= \frac{V' + B - R\,D}{F}
         unit: "dimensionless" },
       { sym: "x_D^{\\max}", means: "The highest distillate purity over the feed stages of the sweep.",
         unit: "dimensionless" },
-      { sym: "N", means: "The number of equilibrium stages of the column, the reboiler included; "
+      { sym: "N", means: "The number of {@equilibrium-stage|equilibrium stages} of the column, the reboiler included; "
           + "the total condenser is outside the count.", unit: "stages" },
     ],
     note: "The best feed stage of the sweep is found on integer stages; when two neighbouring "
@@ -215,7 +215,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
 \varepsilon(N_F) &= \frac{Q_\mathrm{reb}(N_F)}{Q_\mathrm{reb}^{*}} - 1
 \end{aligned}`,
     where: [
-      { sym: "g", means: "The pair of specification residuals; the designSpec drives both to zero.",
+      { sym: "g", means: "The pair of specification {@residual|residuals}; the designSpec drives both to zero.",
         unit: "dimensionless" },
       { sym: "x_D^{*}", means: "The specified light-key mole fraction of the distillate.",
         unit: "dimensionless" },
@@ -247,7 +247,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "next, and with the feed too low the same block appears above it. The page reads both "
       + "quantities from the engine's stage profile of each recorded column: the gap between the "
       + "feed composition and the liquid on the feed stage, and the length of the block of "
-      + "nearly constant composition next to it. The block is counted with a tolerance stated "
+      + "nearly constant composition next to it. The block is counted with a {@convergence-criterion|tolerance} stated "
       + "under the table, so its length is a definition of the page. For a binary mixture, "
       + "matching the composition and crossing the intersection select the same stage or its "
       + "neighbour. For a multicomponent mixture the liquid on a stage cannot equal the feed in "
@@ -366,7 +366,7 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
   },
   {
     id: "equilibrium-stages",
-    title: "Ideal stages",
+    title: "Stages assumed ideal",
     body: "Each stage is an equilibrium stage. With a Murphree efficiency below one the number "
       + "of trays scales and the intersection rule is unchanged; the duties shown carry an "
       + "efficiency of one.",

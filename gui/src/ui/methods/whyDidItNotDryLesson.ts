@@ -101,7 +101,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "\"no isotherm\", \"not published\" or \"none\" where the unit's model lacks the quantity.  "
       + "The last column, the limit, is not an output of the engine.  The page assigns it by comparing the "
       + "numbers of the row, in the order of the relations below, and the first that holds is taken: "
-      + "(1) equilibrium-limited, the product is within the relative tolerance \\(\\epsilon_\\mathrm{iso}\\) "
+      + "(1) equilibrium-limited, the product is within the relative {@convergence-criterion|tolerance} \\(\\epsilon_\\mathrm{iso}\\) "
       + "of \\(X_\\mathrm{eq}\\); (2) air-limited, the product is above \\(X_\\mathrm{eq}\\) (for a unit "
       + "without an isotherm, above a residual \\(X_\\mathrm{dry}\\)) and either the exhaust is saturated "
       + "within \\(\\epsilon_\\mathrm{sat}\\) or the outlet is within \\(\\delta_T\\) of the wet bulb; "

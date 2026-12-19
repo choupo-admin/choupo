@@ -240,7 +240,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
     body: "The mixture rule describes one liquid.  At every blend point the engine asks the activity model of the "
       + "case whether the solvent pair is stable as one liquid, through the tangent-plane test of Michelsen "
       + "(1982), the test that the flash with automatic phase set also runs.  A smallest {@tangent-plane-distance|tangent-plane distance} "
-      + "below the tolerance of −1e-3 means a second liquid.  The word of the point is then one of three.  "
+      + "below the {@convergence-criterion|tolerance} of −1e-3 means a second liquid.  The word of the point is then one of three.  "
       + "Homogeneous: one liquid, and the rule applies with its assumptions.  Two-phase: a second liquid, and the "
       + "engine declines to represent the pair as one solvent at that point; no averaged triple, distance or RED is "
       + "published for it.  A two-phase pair may serve an extraction; it is only not one solvent.  Not verified: "

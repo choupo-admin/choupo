@@ -391,7 +391,7 @@ export const SC_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Step-size control and the work counts",
-    body: "An embedded pair estimates the local error \\(e \\approx C h^{p+1}\\). A step is accepted when the scaled norm is at most one, and the next step solves \\(C h_{\\mathrm{new}}^{p+1} = 1\\). Rodas4 estimates at order 3, so its error is O(\\(h^4\\)) and the exponent is 1/4. With \\(e\\) proportional to \\(h^4/\\mathrm{tol}\\), the steps taken scale as \\(\\mathrm{tol}^{-1/4}\\): two decades of tolerance multiply them by \\(100^{1/4} = 3.16\\). seulex raises its order instead, so its count barely moves. Source: Hairer and Wanner II, Sections IV.7 (Rodas4) and IV.9 (seulex).",
+    body: "An embedded pair estimates the local error \\(e \\approx C h^{p+1}\\). A step is accepted when the scaled norm is at most one, and the next step solves \\(C h_{\\mathrm{new}}^{p+1} = 1\\). Rodas4 estimates at order 3, so its error is O(\\(h^4\\)) and the exponent is 1/4. With \\(e\\) proportional to \\(h^4/\\mathrm{tol}\\), the steps taken scale as \\(\\mathrm{tol}^{-1/4}\\): two decades of {@convergence-criterion|tolerance} multiply them by \\(100^{1/4} = 3.16\\). seulex raises its order instead, so its count barely moves. Source: Hairer and Wanner II, Sections IV.7 (Rodas4) and IV.9 (seulex).",
     formula: String.raw`h_{\mathrm{new}} = \sigma\,h\,e^{-1/4}, \qquad N \propto \mathrm{tol}^{-1/4}`,
     where: [
       { sym: "h_{\\mathrm{new}}", means: "the next step proposed by Rodas4", unit: "s" },

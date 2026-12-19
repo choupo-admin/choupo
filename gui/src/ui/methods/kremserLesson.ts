@@ -64,7 +64,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Counter-current absorber",
     body: "The gas feed enters below the bottom stage and the solvent above the top stage.  "
-      + "An ideal stage delivers a gas and a liquid in equilibrium with each other.  Stages "
+      + "An {@equilibrium-stage|ideal stage} delivers a gas and a liquid in equilibrium with each other.  Stages "
       + "are numbered from the top, as in the engine's absorber unit "
       + "(src/unitOperations/separation/Absorber.cpp): the lean solvent, of solute mole "
       + "fraction \\(x_0\\), enters stage 1 and the clean gas, \\(y_1\\), leaves it; the gas "
@@ -404,7 +404,7 @@ export const KREMSER_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "ideal-stages",
-    title: "Ideal stages",
+    title: "Stages assumed ideal",
     body: "N is a count of ideal equilibrium stages.  A real tray column needs an "
       + "efficiency; a packed column needs the count converted to a height through an HTU "
       + "or an {@hetp|HETP}, which depends on the packing, the flows and the system.  That "

@@ -283,7 +283,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       + "between the loading at the end of the adsorption step and at the end of the regeneration.  The bed "
       + "works in a cycle of adsorption and regeneration, and in a plant two or more beds are in different "
       + "steps, so that the feed meets a bed that is adsorbing at all times.  The time on the feed is "
-      + "limited by the working capacity and the flow of solute, to a first estimate the product below, "
+      + "limited by the working capacity and the flow of solute, to a {@initial-estimate|first estimate} the product below, "
       + "with the voids neglected.",
     formula: String.raw`\Delta q = q^{*}_\mathrm{ads} - q^{*}_\mathrm{reg}, \qquad t_\mathrm{feed} \approx \frac{L\,\rho_\mathrm{b}\,\Delta q}{u\,c_\mathrm{f}}`,
     where: [

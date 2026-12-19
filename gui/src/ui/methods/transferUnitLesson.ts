@@ -92,7 +92,7 @@ export const TRANSFER_UNIT_STEPS: readonly LessonStep[] = [
       + "flow of both phases, and \\(H_{OG}\\) constant over the bed; where \\(H_{OG}\\) "
       + "varies the height is the integral of \\(H_{OG}\\,\\mathrm{d}y/(y - y^*)\\).  The "
       + "figure above evaluates the product for a dilute absorber with straight lines; "
-      + "its three controls are the recovery, the {@absorption-factor|absorption factor} and \\(H_{OG}\\).",
+      + "its three controls are the {@recovery|recovery}, the {@absorption-factor|absorption factor} and \\(H_{OG}\\).",
     derivation: [
       { step: "Solute balance on the gas in a slice dz: what the gas loses is what "
           + "crosses the interface, at the overall rate K_y a (y - y*) per unit volume.",
@@ -278,7 +278,7 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
     n: 6,
     title: "HETP and its relation to the height of a transfer unit",
     body: "The {@hetp|HETP}, defined in the chapter of the same name of the lesson on equilibrium or "
-      + "rate-based models, is the packed height divided by the number of equilibrium stages.  "
+      + "rate-based models, is the packed height divided by the number of {@equilibrium-stage|equilibrium stages}.  "
       + "Here it is derived from the transfer unit.  "
       + "For two straight lines the Kremser stage count and Colburn's \\(N_{OG}\\) carry "
       + "the same logarithm, so their ratio depends on \\(\\lambda\\) alone and "

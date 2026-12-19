@@ -40,7 +40,7 @@ export const GLASS_STEPS: readonly LessonStep[] = [
     title: "What the view shows",
     body: "A feed enters at the feed stage of a vertical column of sieve plates.  The vapour rises from the "
       + "reboiler, a heated flask at the foot, through the holes of each plate; the liquid falls from plate to "
-      + "plate through the downcomers.  At the top a total condenser turns the vapour to liquid; part of it leaves "
+      + "plate through the downcomers.  At the top a {@total-condenser|total condenser} turns the vapour to liquid; part of it leaves "
       + "as distillate and the rest, the reflux, returns to the top plate.  The liquid at the foot leaves as "
       + "bottoms.  Each plate is coloured by the mole fraction of the more volatile component in its liquid, on "
       + "the ramp of the legend.  Arrow widths are proportional to the molar flows the engine solves for.  The "

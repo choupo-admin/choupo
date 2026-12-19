@@ -71,7 +71,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "both linear in the amounts.  Every construction of the chapter rests on this property.  The engine "
       + "computes the two curves and the {@tie-line|tie lines} (operation enthalpyConcentration, 40 intervals in "
       + "composition); the difference points and the stages are constructed on them.  The column of the "
-      + "chapter has a total condenser returning saturated liquid, a saturated-liquid feed and a partial "
+      + "chapter has a {@total-condenser|total condenser} returning saturated liquid, a saturated-liquid feed and a partial "
       + "reboiler; the distillate composition and the reflux ratio are set by the controls, the feed and "
       + "bottoms compositions are fixed and stated under the diagram.",
     formula: String.raw`\text{saturated liquid: } h(x) \qquad \text{saturated vapour: } H(y) \qquad \text{tie line: } (x,\,h) \text{ to } (y,\,H) \text{ at one } T`,
@@ -120,7 +120,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Tie lines",
     body: "A tie line joins a saturated liquid \\((x, h)\\) to the saturated vapour \\((y^*, H)\\) in "
-      + "equilibrium with it; the two share one temperature.  An equilibrium stage is one tie line: the "
+      + "equilibrium with it; the two share one temperature.  An {@equilibrium-stage|equilibrium stage} is one tie line: the "
       + "liquid and the vapour leaving it are its two ends.  The engine publishes each equilibrium as one "
       + "row carrying both ends and the temperature, so that no pairing of separate rows is required.  A row "
       + "is solved from the liquid side (role bubble: the bubble temperature of a grid composition and "
@@ -144,7 +144,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "enthalpy up the section per mole of distillate, and it is not the state of any physical stream.  With a total "
       + "condenser the vapour from the top stage has the distillate composition, \\(y_1 = x_D\\), and the "
       + "reflux \\(L_0 = R\\,D\\) returns at \\(h_D\\); the balance around the condenser places the point.  "
-      + "With a partial condenser the distillate is a vapour and the reflux the liquid in equilibrium "
+      + "With a {@partial-condenser|partial condenser} the distillate is a vapour and the reflux the liquid in equilibrium "
       + "with it, one tie line away; the point is then placed from that tie line.",
     derivation: [
       { step: "Total, component and energy balances over the envelope; the heat removed in the condenser is positive.",
@@ -399,7 +399,7 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "partial-condenser",
-    title: "Total condenser",
+    title: "Condenser assumed total",
     body: "The difference point is placed for a total condenser, y₁ = x_D, with saturated liquid "
       + "reflux.  A partial condenser, whose distillate is a vapour, is one more equilibrium stage and "
       + "places the point from the tie line of that vapour.",
@@ -413,7 +413,7 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "ideal-stages",
-    title: "Equilibrium stages",
+    title: "Stages assumed at equilibrium",
     body: "Every stage is an equilibrium stage and the column is adiabatic at one pressure.  Stage "
       + "efficiency, pressure drop and heat loss are outside the construction.",
   },

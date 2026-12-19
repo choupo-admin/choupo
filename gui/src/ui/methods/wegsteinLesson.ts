@@ -138,8 +138,8 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       + "state x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
       + "G has no formula: it is a reactor, a flash and a splitter run in order.  The plant is "
       + "consistent when the returned state equals the assumed one, x = G(x), which is the same as a "
-      + "zero of the tear residual r(x) = G(x) - x (derived in the {@tear-stream|tear-stream chapter}).  The fixed-point form is the one that direct "
-      + "substitution and Wegstein's method use; the residual form is the one {@newton-method|Newton's method} uses "
+      + "zero of the tear {@residual|residual} r(x) = G(x) - x (derived in the {@tear-stream|tear-stream chapter}).  The fixed-point form is the one that {@fixed-point-iteration|direct "
+      + "substitution} and Wegstein's method use; the residual form is the one {@newton-method|Newton's method} uses "
       + "(Westerberg, Hutchison, Motard and Winter 1979, Process Flowsheeting).",
     formula: String.raw`x = G(x) \qquad \text{equivalently} \qquad r(x) = G(x) - x = 0`,
     where: [
@@ -401,7 +401,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
 \text{Newton test}\quad & \lVert r \rVert < \mathrm{recycleTol}, \qquad r_i = \frac{g_i(x) - x_i}{\mathrm{scale}_i}
 \end{aligned}`,
     where: [
-      { sym: "\\mathrm{recycleTol}", means: "the convergence tolerance the case declares for the recycle, in system/solverDict" },
+      { sym: "\\mathrm{recycleTol}", means: "the {@convergence-criterion|convergence tolerance} the case declares for the recycle, in system/solverDict" },
       { sym: "\\mathrm{scale}_i", means: "the characteristic size of variable i, which makes each residual entry dimensionless before the entries are compared" },
       { sym: "r_i", means: "entry i of the tear residual after division by its scale" },
     ],

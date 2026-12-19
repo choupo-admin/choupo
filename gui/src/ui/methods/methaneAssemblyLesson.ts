@@ -76,7 +76,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "`if (d > best)` at src/applications/choupoBatch/main.cpp:2509, and it is printed but not "
       + "published.  The log line states which of the two was used.  The sensitivity analysis of "
       + "the last sections uses a third definition, the time at which the temperature first "
-      + "exceeds its starting value by a declared rise (400 K when the case gives none), "
+      + "exceeds its {@initial-estimate|starting value} by a declared rise (400 K when the case gives none), "
       + "interpolated linearly inside the step (BatchReactor.cpp, sensitivityTau_); the three "
       + "values are close for a runaway as sharp as this one and are not interchangeable.  Every "
       + "stage of the assembly is the same vessel with the same start; only the reactions the case "

@@ -279,7 +279,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Fitting by direct least squares",
-    body: "The direct fit minimises the weighted sum of squared residuals in q, the quantity "
+    body: "The direct fit minimises the weighted sum of squared {@residual|residuals} in q, the quantity "
       + "measured.  With unit weights the residuals are absolute, which assumes every loading "
       + "carries the same error in the units of q; with weights 1/q_i they are relative, which "
       + "assumes the same percentage error.  The linear isotherm is linear in K and has a "

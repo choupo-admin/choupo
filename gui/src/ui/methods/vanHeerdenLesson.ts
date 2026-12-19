@@ -80,7 +80,7 @@ R(T) &= \dot H\bigl(T, x(T)\bigr) - \dot H\bigl(T_\mathrm{in}, x(T)\bigr) - \dot
       { sym: "x", means: "extent of reaction at temperature T, which fixes the outlet composition", unit: "mol/s" },
     ],
     note: "On the elements datum the heat of reaction is inside the enthalpy functions, so the split is an identity: "
-      + "R − G reproduces the engine's residual phi at every scan point, and no separate heat-of-reaction term enters.  "
+      + "R − G reproduces the engine's {@residual|residual} phi at every scan point, and no separate heat-of-reaction term enters.  "
       + "A heat of reaction written in the reactions dictionary is not an input here; where formation data exist it is "
       + "cross-checked and a disagreement is announced.",
   },

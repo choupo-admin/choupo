@@ -352,7 +352,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "h_\\mathrm{in})\\) equals \\(L\\,\\mathrm{cp}_L\\) times the range by construction, since "
       + "the exit enthalpy is defined by the constant-\\(L\\) operating line: the agreement of the "
       + "two sides is an identity and not a check.  The balance of the four streams as published, "
-      + "the cold water at \\(L - E\\), leaves the residual of the last relation: the enthalpy the "
+      + "the cold water at \\(L - E\\), leaves the {@residual|residual} of the last relation: the enthalpy the "
       + "evaporated water would carry as liquid at the cold-water temperature.  The engine "
       + "publishes it as H_closure_gap_kW, announces it with every run, and does not correct it.",
     formula: String.raw`\begin{aligned}

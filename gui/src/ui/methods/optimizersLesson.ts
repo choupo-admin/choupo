@@ -294,7 +294,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     title: "Problem statement and test landscapes",
     body: "An optimisation problem of a flowsheet has decision variables, a cost to minimise and limits to respect.  "
       + "The test problem of this chapter has two decision variables, the number of stages s and the reflux ratio r, "
-      + "one cost f and one limit, a purity specification.  The two functions are constructed for this chapter with "
+      + "one cost f and one limit, a {@purity|purity} specification.  The two functions are constructed for this chapter with "
       + "the shape of the shipped case optim06 (more stages, less reflux; a purity to reach); they are not a column "
       + "model.  In the smooth landscape the stage count is a real number, which no column can have and a gradient "
       + "method requires.  In the stepped landscape the stage count is rounded to a whole number, so that cost and "

@@ -140,7 +140,7 @@ J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
       { sym: "T_{\\min}", means: "lowest temperature in the measured set", unit: "K" },
     ],
     note: "A stricter test regresses the liquid model to the pressures, predicts the vapour composition "
-      + "and judges the residual of y; it is described by Van Ness, Byer and Gibbs.",
+      + "and judges the {@residual|residual} of y; it is described by Van Ness, Byer and Gibbs.",
     leadsTo: {
       tool: "database-to-parameters",
       toolLabel: "Binary parameters from measured data",

@@ -103,7 +103,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "those interior points, where the test as usually stated takes the "
       + "largest boiling-point difference of the system; and the set is "
       + "accepted when |D − J| < 10, where the usual statement is "
-      + "D − J < 10.  The operation also reports the pointwise residual "
+      + "D − J < 10.  The operation also reports the pointwise {@residual|residual} "
       + "x_1 dlnγ_1/dx_1 + x_2 dlnγ_2/dx_1 by central differences, in the "
       + "isothermal form of the Gibbs-Duhem equation; on isobaric data the "
       + "heat-of-mixing term it omits makes that residual indicative only.",

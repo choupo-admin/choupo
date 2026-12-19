@@ -58,7 +58,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Degrees of freedom of a two-product column",
-    body: "Around a two-product column with a total condenser there are five "
+    body: "Around a two-product column with a {@total-condenser|total condenser} there are five "
       + "manipulable flows, and in that configuration no more (a feed preheater, a side draw "
       + "or a vapour distillate each adds one): the condenser duty (the coolant valve), the "
       + "distillate D, the reflux L, the boilup V (the reboiler heat valve) and the bottoms B.  "
@@ -154,7 +154,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
         means: "The controlled temperature standing in for the bottom composition: a tray "
         + "temperature in the stripping section, under the same proxy conditions.  The "
         + "engine's KPI is spelt `T_bottom` and is stage N, the partial reboiler, which is "
-        + "an equilibrium stage and not a tray.",
+        + "an {@equilibrium-stage|equilibrium stage} and not a tray.",
         unit: "K" },
       { sym: "\\leftarrow",
         means: "'Is controlled by': the quantity on the left is measured, and the flow on "
@@ -177,7 +177,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       + "that belongs to the column, its settings and the handle.  The two criteria can "
       + "select different trays.  The engine numbers its equilibrium stages from the top "
       + "and the condenser type decides what stage 1 is: the default total condenser is "
-      + "not a stage, so stage 1 is the top tray; with a partial condenser stage 1 is the "
+      + "not a stage, so stage 1 is the top tray; with a {@partial-condenser|partial condenser} stage 1 is the "
       + "condenser.  The last stage is the reboiler in both cases.  The candidates are "
       + "therefore stages 1 to N-1 under a total condenser and 2 to N-1 under a partial "
       + "one.  The engine's column is specified by the reflux ratio R = L/D and the "

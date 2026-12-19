@@ -80,7 +80,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "What the plant fixed and what is left to choose",
     body: "A column has more knobs than equations: the stages, the feed stage, the pressure, the distillate rate, the "
-      + "reflux and the reflux temperature are all choices, and the purities and the duties are what follows.  The "
+      + "reflux and the reflux temperature are all choices, and the {@purity|purities} and the duties are what follows.  The "
       + "plant's study published the {@stream-specification|specification} it ran at, and the case transcribes it: the "
       + "card lists each declared number and the result that follows from it.  Two of them are the distillate rate "
       + "and the reflux; with those fixed the two purities are answers, which is why they can be compared with the "
@@ -149,7 +149,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Trays or packing, and how real a stage is",
-    body: "Every stage so far is an equilibrium stage; a real tray is not one.  The plant measured the "
+    body: "Every stage so far is an {@equilibrium-stage|equilibrium stage}; a real tray is not one.  The plant measured the "
       + "Murphree efficiency of its trays and the case takes it as an input, above one, as a tray whose "
       + "liquid is not mixed can show; the engine does not compute it.  The card puts the column at the measured "
       + "efficiency beside the same column at an efficiency of one: at this reflux the products and the duty hardly "
@@ -235,7 +235,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "measured case live: a feed on a stage beyond the last tray, a feed on the top stage, where the reflux "
       + "returns, and a distillate larger than the feed.  Each stops in a fraction of a second with the sentence on "
       + "the card, printed as the engine wrote it.  A run that passes the check and then fails to converge is a "
-      + "different problem, and the chapters named here diagnose it from the residuals.  The variants of the column "
+      + "different problem, and the chapters named here diagnose it from the {@residual|residuals}.  The variants of the column "
       + "in other plants are in the last step of the system chapter.",
     leadsTo: {
       tool: "fault-diagnosis",
@@ -302,7 +302,7 @@ export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: stri
   {
     id: "shortcut-witness",
     title: "The shortcut's witness is a different feed",
-    body: "The shortcut answers only after the butenes are removed from the feed list, and its recoveries are the rigorous "
+    body: "The shortcut answers only after the butenes are removed from the feed list, and its {@recovery|recoveries} are the rigorous "
       + "column's, so it is a consistency check and not an independent design.  Near the minimum reflux the stage count "
       + "of Gilliland's correlation is unreliable, and this reflux is near it.",
   },

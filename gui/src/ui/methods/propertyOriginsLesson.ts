@@ -121,7 +121,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     body: "A group-contribution method postulates that a property of a molecule is a constant plus the sum of an "
       + "increment for every structural group present, each group counted as often as it occurs.  The increments "
       + "are obtained once, by regression over a training set of molecules whose property was measured: with the "
-      + "counts collected in a matrix, the sum of squared residuals is minimised by the normal equations of the "
+      + "counts collected in a matrix, the sum of squared {@residual|residuals} is minimised by the normal equations of the "
       + "derivation.  The postulate is first-order: the increment of a group does not depend on its neighbours, "
       + "so isomers with the same groups receive the same estimate, and a strong interaction between groups "
       + "(hydrogen bonding, conjugation) is outside it.  The method needs the structure and nothing else, "
