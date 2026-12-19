@@ -355,7 +355,7 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       statement: "Repeat Problem 6 for R_s = 0.2, 0.3 and 0.6 and say how much of the change is the washing and how much the optimum moving.",
       lines: [
         ...sens.map((r) => `R_s = ${g3(r.Rs)}: N = ${g3(r.N)}, C* = ${g3(r.Cstar)} g/L, area ${g3(r.A_total_m2)} m² at C*, ${g3(r.A_cgE_m2)} m² at c_g/e.`),
-        "The area grows with N because the washing is the longer stage, and C* rises with N toward c_g/e; at a high N the two columns converge.  These are hypothetical membranes of the protocol's Fig. 2.",
+        "The washing term of the area grows with N because each diavolume adds time to the same area (at a fixed C_D it is M N / (C_D J t_b), whatever the duration of the concentration; the washing is the shorter stage in the base case); C* rises with N toward c_g/e, which is the second effect: split the change as [A(N2, C1) - A(N1, C1)] + [A(N2, C2) - A(N2, C1)], the first term at the old transition concentration and the second the effect of re-optimising (not positive if C1 stays admissible and the optimum is global).  At a high N the two columns converge.  These are hypothetical membranes of the protocol's Fig. 2.",
       ],
       error: "Holding C_D fixed while R_s changes: the optimum is a function of N." },
     { n: 9, title: "Polymer lost if its rejection were 0.99",

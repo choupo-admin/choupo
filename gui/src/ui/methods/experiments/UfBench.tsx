@@ -252,7 +252,7 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
             <Table.Tr><Table.Th>Permeate flow</Table.Th><Table.Td>{g3(permeateMLs(id, T, run.run))} mL/s</Table.Td>
               <Table.Td>area {g3(run.run.area_m2)} m²</Table.Td></Table.Tr>
             <Table.Tr><Table.Th>Rejection of NaCl</Table.Th><Table.Td data-uf-rs="">{Rs === null ? "—" : `${g3(Rs)} %`}</Table.Td>
-              <Table.Td>{Rs === null ? "no salt in the tank" : "from the declared sieving of the case: the same sign and size at every point"}</Table.Td></Table.Tr>
+              <Table.Td>{Rs === null ? "no salt in the tank" : "from the declared sieving of the case: the same sign at every point, the size differing slightly with the wall and bulk concentrations"}</Table.Td></Table.Tr>
             <Table.Tr><Table.Th>Rejection of PEG</Table.Th>
               <Table.Td>{sol.c_PEG_gL > 0 ? `${g3((1 - run.run.sieving.PEG20000) * 100)} %` : "—"}</Table.Td>
               <Table.Td>{sol.c_PEG_gL > 0 ? "declared (the protocol assumes it); the engine does not compute it" : "no PEG in the tank"}</Table.Td></Table.Tr>

@@ -1057,7 +1057,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  families.  REFERENCE: the published expected files of the reverse-osmosis twins (recorded runs).
   //  PAGE: a per-cent difference, a difference in points, a largest molality over a grid.
   {
-    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the disagreement as an error bar.",
+    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the range of the two predictions.",
     label: "Two electrolyte models side by side",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],

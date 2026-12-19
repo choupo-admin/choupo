@@ -336,8 +336,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "intersection and \\(x_D\\) are then scanned for the line from \\((x_D, x_D)\\) that "
       + "requires the largest reflux; the larger of the two values is \\(R_\\mathrm{min}\\).  "
       + "A tangent pinch is therefore located to the spacing of the curve's points.  At "
-      + "\\(R \\le R_\\mathrm{min}\\) the diagram draws no staircase and reports the stage count "
-      + "as infinite.  The textbook's Underwood equations give the same limit for constant "
+      + "\\(R \\le R_\\mathrm{min}\\) the diagram draws no staircase and reports no stage count.  Four regimes: below the minimum reflux the specified separation is infeasible at that reflux ratio (no column has it, and no stage count exists); at the minimum the construction pinches and the stages tend to infinity; above it the count is a whole number of stages if the construction reaches the requested bottoms; if the construction is interrupted without a conclusive diagnosis, the steps drawn are not a count and the number of stages is undetermined.    The textbook's Underwood equations give the same limit for constant "
       + "relative volatility.",
   },
   {
@@ -488,8 +487,8 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
       + "unchanged: its first step, from the distillate, is the condenser, "
       + "so N stays and one fewer of the steps is a tray.  The convention is "
       + "to be checked before N is compared with "
-      + "another count.  The construction gives an infinite N in two cases: at or below the "
-      + "minimum reflux, where the staircase pinches, and across an azeotrope between the two "
+      + "another count.  The construction gives no finite N in two cases: at the "
+      + "minimum reflux, where the staircase pinches (below it the separation is infeasible), and across an azeotrope between the two "
       + "products.",
   },
 ];

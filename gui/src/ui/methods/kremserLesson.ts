@@ -425,7 +425,7 @@ export const KREMSER_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "absorption-factor", steps: [5],
-    q: "A column operates with A = 0.6 for the solute and a solute-free solvent. Which change raises the fraction absorbed above 0.6?",
+    q: "A column operates with A = 0.6 for the solute and a solute-free solvent. Which change raises the limiting fraction absorbed, the value approached as the number of stages tends to infinity, above 0.6?",
     options: [
       "A higher solvent rate, a lower temperature or a higher pressure, any of which raises A",
       "More ideal stages at the same flows",
@@ -435,7 +435,8 @@ export const KREMSER_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "With A below one the fraction absorbed tends to A as the number of stages "
       + "grows: the rich liquid approaches equilibrium with the gas feed.  Only a larger A "
-      + "moves that bound, through L/V or through K.",
+      + "moves that bound, through L/V or through K.  The limit is not the recovery at a fixed number of stages: "
+      + "with one ideal stage and a solute-free solvent the fraction absorbed is A/(1 + A), 0.375 at A = 0.6 and 0.412 at A = 0.7, and it exceeds 0.6 only for A > 1.5.",
   },
   {
     id: "closed-form", steps: [6],

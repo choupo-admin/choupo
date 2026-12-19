@@ -207,8 +207,8 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
     title: "What the model leaves out",
     body: "The pressure drop along the channel (both gauges read the same), the time to reach {@steady-state|steady state}, "
       + "fouling during the session, the temperature dependence of the flux, the osmotic pressure of the polymer "
-      + "and the conductivity meter (the bench shows salt concentrations).  The salt rejection is a declared "
-      + "sieving coefficient, so it is the same at every point; the real one moves with concentration.",
+      + "and the conductivity meter (the bench shows salt concentrations).  The salt passage is a declared "
+      + "sieving coefficient, one value for the case; the apparent rejection read at each point, 1 - C_p/C_b, differs a little between points (the bulk and wall concentrations differ), and the real one moves with concentration.",
   },
   {
     id: "diafiltration-not-on-bench",

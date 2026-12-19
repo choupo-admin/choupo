@@ -162,12 +162,13 @@ export function solveCount(): { count: Count; proposal: number; verdict: string 
 /** Problem 3: the closure of a report, total and per component, and the composition that would close. */
 export function solveClosure(): {
   inTotal: number; outTotal: number; closureTotal: number;
-  inA: number; outA: number; closureA: number; inB: number; outB: number; closureB: number; xOutCorrect: number;
+  inA: number; outA: number; closureA: number; inB: number; outB: number; closureB: number; xOutCorrect: number; x1Correct: number; x2Correct: number;
 } {
   const R = P.report;
   const inTotal = R.f1 + R.f2, outTotal = R.out;
   const inA = R.f1 * R.x1 + R.f2 * R.x2, outA = R.out * R.xOut;
   const inB = inTotal - inA, outB = outTotal - outA;
   return { inTotal, outTotal, closureTotal: 100 * outTotal / inTotal, inA, outA, closureA: 100 * outA / inA,
-    inB, outB, closureB: 100 * outB / inB, xOutCorrect: inA / outTotal };
+    inB, outB, closureB: 100 * outB / inB, xOutCorrect: inA / outTotal,
+    x1Correct: (outA - R.f2 * R.x2) / R.f1, x2Correct: (outA - R.f1 * R.x1) / R.f2 };
 }

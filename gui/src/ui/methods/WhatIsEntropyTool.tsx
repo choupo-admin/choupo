@@ -514,14 +514,14 @@ export const WHAT_IS_ENTROPY_QUIZ: readonly QuizQuestion[] = [
       "It falls, because the work carries entropy away",
       "It is carried away by the heat that the work replaces",
       "It cannot change, because the process is adiabatic",
-      "It can only rise, by generation, because work carries no entropy",
+      "It cannot fall: it rises by generation, or stays equal in the reversible limit, because work carries no entropy",
     ],
     correct: 3,
     hint: "Write the steady balance with no heat term and no entropy carried by work.",
     hintStep: 1,
     feedback: "Work carries no entropy, and with no heat term the balance "
-      + "reduces to s_out - s_in = S_gen per mole, which is never negative.  "
-      + "The entropy rise of the stream is the generation.",
+      + "reduces to s_out - s_in = S_gen per mole, which is never negative (zero for a "
+      + "reversible turbine, which still delivers work).  The entropy rise of the stream is the generation.",
   },
   {
     id: "two-blocks", steps: [1],
@@ -529,7 +529,8 @@ export const WHAT_IS_ENTROPY_QUIZ: readonly QuizQuestion[] = [
       + "Where is the entropy generated?",
     options: [
       "In the hot block, which loses entropy",
-      "At the contact, where heat crosses a finite temperature difference; "
+      "At the contact, where heat crosses a finite temperature difference "
+        + "(blocks taken internally isothermal, the thermal resistance concentrated at the interface); "
         + "the generation shrinks as the difference shrinks",
       "In the cold block, which gains entropy",
       "Nowhere: the total is conserved because energy is",
@@ -539,7 +540,8 @@ export const WHAT_IS_ENTROPY_QUIZ: readonly QuizQuestion[] = [
     hintStep: 1,
     feedback: "The cold block gains more entropy than the hot one loses "
       + "because the same heat arrives at a lower temperature.  The excess "
-      + "is generation, and it vanishes only in the reversible limit.",
+      + "is generation, and it vanishes only in the reversible limit.  (With temperature gradients inside "
+      + "the blocks, generation is also spread through them, k|grad T|^2 / T^2 per unit volume.)",
   },
   {
     id: "irreversible-path", steps: [2],
@@ -547,8 +549,8 @@ export const WHAT_IS_ENTROPY_QUIZ: readonly QuizQuestion[] = [
       + "end states computed?",
     options: [
       "Divide the heat of the actual path by the temperature",
-      "Integrate the heat of a reversible path between the same end "
-        + "states, because entropy is a property of the state",
+      "Integrate the heat of a reversible path divided by the temperature, delta Q_rev / T with T in kelvin, between "
+        + "the same two equilibrium states, because entropy is a property of the state",
       "It cannot be computed without knowing the entropy generated",
       "Use the entropy of the final state only",
     ],
@@ -557,7 +559,7 @@ export const WHAT_IS_ENTROPY_QUIZ: readonly QuizQuestion[] = [
     hintStep: 2,
     feedback: "The change is the same whatever happened between the end "
       + "states.  The heat of the actual path divided by T gives only the "
-      + "transfer and omits the generation.",
+      + "transfer and omits the generation (for 1 kJ received reversibly and isothermally at 300 K the change is 3.33 J/K, not 1000 J).",
   },
 ];
 

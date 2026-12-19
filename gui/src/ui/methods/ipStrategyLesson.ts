@@ -1234,16 +1234,16 @@ export const IP_LIMITS: readonly LessonLimit[] = [
 export const IP_QUIZ: readonly QuizQuestion[] = [
   {
     id: "defensive-publication", steps: [7],
-    q: "A firm publishes its process idea in an obscure foreign journal.  "
+    q: "A firm publishes, in an obscure foreign journal, a description of its process that lets a skilled person carry it out.  "
       + "What does that achieve under the European Patent Convention?",
     options: [
       "It proves the firm had the idea first, so the firm can later patent it",
-      "It makes the idea unpatentable for everyone, the firm included",
+      "It makes the matter so disclosed unpatentable for everyone, the firm included (a vague idea would not suffice)",
       "Nothing: a journal few people read is not prior art",
     ],
     correct: 1,
     feedback: "Novelty is judged against everything made available to the "
-      + "public, anywhere, before the filing date (EPC Art. 54(2)), and the "
+      + "public (a disclosure the skilled person can carry out, revealing the elements claimed; a vague idea is not enough), anywhere, before the filing date (EPC Art. 54(2)), and the "
       + "theoretical possibility of access is enough -- no one has to have "
       + "read it.  The publication creates no right for its author; it "
       + "destroys novelty for all, and the EPC disregards an earlier "

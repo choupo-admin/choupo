@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   Two electrolyte models side by side, as a handbook chapter (C704, chapter 5
   of "Electrolyte activity models"): the disagreement of two models built
-  from different data, read as an honest error bar on a result and never as
+  from different data, read as the range of two predictions on a result and never as
   the error itself.  Every number is an engine run of the page, a row of a
   published `expected` file or a count made on a grid; none is written here.
 
@@ -40,9 +40,10 @@ export const SBS_CITATIONS: readonly { file: string; line: number; contains: str
 
 export const SBS_OPENING =
   "When no measurement exists at the state of interest, two activity models built from different "
-  + "data can still be run on that state, and their difference is read as an error bar. The "
-  + "difference is a lower bound on the uncertainty of the answer, never an upper one: both "
-  + "models can share a source, and both can leave the range of their data together. This "
+  + "data can still be run on that state, and their difference is read as the range of the two predictions. For "
+  + "two predictions a and b and any true value t, at least one of them is off by |a - b| / 2 or more; the "
+  + "spread gives neither the error of the midpoint nor a coverage probability, and it can be small "
+  + "beside a common systematic error: both models can share a source, and both can leave the range of their data together. This "
   + "chapter reads the table the engine prints for a state priced by Pitzer-HMW beside Bromley, "
   + "maps the disagreement over molality and temperature, follows it into a reverse-osmosis "
   + "vessel where it moves the recovery by a few hundredths of a point, shows a state where "
@@ -146,8 +147,9 @@ export const SBS_LIMITS: readonly LessonLimit[] = [
     id: "difference-is-not-error",
     title: "A difference is not an error",
     body: "Both families can share a source: Bromley's parameters and the 25 °C values of the Pitzer records "
-      + "were fitted to overlapping tables of activity coefficients. The difference of the two is a lower "
-      + "bound on the uncertainty of a result, and an agreement is not a validation of either.",
+      + "were fitted to overlapping tables of activity coefficients. At least one of the two predictions differs from the true value by half the "
+      + "spread or more, but the spread is not a bound on the uncertainty of a result (it gives neither the error of "
+      + "the midpoint nor a coverage), and an agreement is not a validation of either.",
   },
   {
     id: "only-pitzer",
@@ -178,6 +180,6 @@ export type SbsProblem =
   | { n: 1; title: string; salt: "NaCl"; tc: number; m: number }
   | { n: 2; title: string; element: number };
 export const SBS_PROBLEMS: readonly SbsProblem[] = [
-  { n: 1, title: "An error bar from two models", salt: "NaCl", tc: 70, m: 2.5 },
+  { n: 1, title: "The range of two models", salt: "NaCl", tc: 70, m: 2.5 },
   { n: 2, title: "The disagreement along the vessel", element: 3 },
 ];

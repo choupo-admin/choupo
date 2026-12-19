@@ -486,10 +486,12 @@ V &\propto \frac{1}{c} \text{ at fixed inventory} &\Rightarrow\quad& t_\mathrm{D
           + "measured range is a range too short or a constrained optimum on a limit of the "
           + "rig or the product.",
         eq: String.raw`C_\mathrm{opt,start} \text{ and } C_\mathrm{opt,DF}: \quad \mathrm{DFOP} \text{ at its maximum on each curve}`},
-      { step: "Where the two differ materially the lower is taken.  The true optimum lies "
-          + "between the curves, because the product is exchanged from the starting buffer "
-          + "into the wash buffer as the diavolumes pass; the lower choice errs toward more "
-          + "buffer and more area and away from a concentration the product may not survive.",
+      { step: "Where the two differ materially the lower is taken as a screening choice.  The product "
+          + "is exchanged from the starting buffer into the wash buffer as the diavolumes pass, but "
+          + "the two endpoint optima do not bound the optimum during the exchange: intermediate "
+          + "mixtures can depress the flux more than either end.  The lower choice errs toward more "
+          + "buffer and more area and away from a concentration the product may not survive; if "
+          + "intermediate mixtures depress the flux, integrate 1/J along the exchange to find the optimum.",
         eq: String.raw`C_\mathrm{opt} = \min\left( C_\mathrm{opt,start},\; C_\mathrm{opt,DF} \right)`},
       { step: "The shortcut of washing at the gel concentration divided by e approximates this "
           + "construction.  The industrial source of the construction states that the "
@@ -536,8 +538,8 @@ C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximatio
       + "diafiltration buffer as well, and no case in the corpus declares a second buffer's "
       + "flux behaviour, so Example 6 draws the curve the engine has and marks its maximum.  "
       + "That is one buffer's answer, not the two-buffer construction, and it is not "
-      + "bracketed: the second curve would move the optimum in the direction the rule above "
-      + "gives.  The method is Millipore Technical Brief TB032 (Rev. C, 06/03, 03-117), "
+      + "bracketed: a second curve would give a second endpoint optimum, the lower of which "
+      + "the rule above takes as a screening choice, not as a bound.  The method is Millipore Technical Brief TB032 (Rev. C, 06/03, 03-117), "
       + "\"Protein Concentration and Diafiltration by Tangential Flow Filtration\", p. 12, "
       + "which also states that the c_g/e rule is an approximation, in agreement with "
       + "the section on diafiltration time.",
@@ -638,9 +640,10 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
       + "no flux law), and the wash buffer carries no solute, so a second flux curve has "
       + "nothing to be built from, and no case in the corpus declares that density.  The "
       + "figure of Example 6 is one curve and its maximum is one buffer's answer.  The second "
-      + "curve would give a second maximum, the true optimum would lie between the two, and "
-      + "the conservative rule would take the lower of them; the number shown is not "
-      + "bracketed and could move in either direction.",
+      + "curve would give a second maximum, and the conservative rule would take the lower "
+      + "of them as a screening choice; the optimum during the exchange is not bounded by the two "
+      + "endpoint optima (integrate 1/J along the exchange if intermediate mixtures depress the flux); "
+      + "the number shown is not bracketed and could move in either direction.",
   },
   {
     id: "no-measured-fouling",

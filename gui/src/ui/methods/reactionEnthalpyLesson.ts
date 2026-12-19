@@ -344,15 +344,16 @@ export const ENTHALPY_QUIZ: readonly QuizQuestion[] = [
     q: "The magnitude of the standard reaction enthalpy of ammonia synthesis is larger at 773.15 K than at "
       + "298.15 K.  What is the reason?",
     options: [
-      "Four moles of gas become two, so the reaction heat capacity is "
-        + "negative and the heat released grows with temperature",
+      "The reaction heat capacity 2 Cp(NH3) - Cp(N2) - 3 Cp(H2) is "
+        + "negative, so the heat released grows with temperature",
       "The catalyst adds heat of its own",
       "The table value was measured with an error",
       "The pressure at the converter is higher than 1 bar",
     ],
     correct: 0,
-    feedback: "Two moles of gas store less heat than the four they "
-      + "replace, so the reaction heat capacity is negative and the "
+    feedback: "The sign is decided by the heat capacities, not by the count of moles: "
+      + "delta Cp = 2 Cp(NH3) - Cp(N2) - 3 Cp(H2) is negative here (the three moles of hydrogen and the nitrogen store more heat than the two of ammonia), "
+      + "and delta H(T) = delta H(298.15 K) + integral of delta Cp dT, so the "
       + "magnitude grows with temperature (Kirchhoff's relation and its evaluation in the engine).  The 298.15 K "
       + "value used alone for the heat released at a higher temperature "
       + "omits that difference (isothermal reactor balance).",
