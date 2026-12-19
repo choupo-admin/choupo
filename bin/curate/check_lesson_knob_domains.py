@@ -141,6 +141,10 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "ReboilerCondenserChoiceTool.tsx", "P", 0.3, 1.2,
+     "the live column pressure of the reboiler chapter runs over the range in which no tray of the column weeps: "
+     "MEASURED natively on column32 and column32b (bin/curate/c588_reboiler_runs.py, pressureScan: 0 weeping trays "
+     "from 0.3 to 1.2 bar, 1 at 1.3 bar, 5 at 1.6 bar) and every point of it sizes both reboilers on steamLP", False),
     (M + "rankineCycleFacts.ts", "boilerPressure", 0.00611657, 220.64,
      "water on IAPWS-IF97 has a saturation line from the triple point (611.657 Pa) to the critical pressure "
      "(22.064 MPa = 220.64 bar); the engine refuses a boiler pressure above it (measured: 250 bar, exit 2); the knob runs 10 to 200 bar", False),

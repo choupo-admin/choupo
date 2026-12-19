@@ -516,6 +516,9 @@ const PhasesInContactTool = lazy(() =>
 const NotVillainTool = lazy(() =>
   import("./methods/NotVillainTool.js")
     .then((m) => ({ default: m.NotVillainTool })));
+const ReboilerCondenserChoiceTool = lazy(() =>
+  import("./methods/ReboilerCondenserChoiceTool.js")
+    .then((m) => ({ default: m.ReboilerCondenserChoiceTool })));
 const PackingCorrelationsTool = lazy(() =>
   import("./methods/PackingCorrelationsTool.js")
     .then((m) => ({ default: m.PackingCorrelationsTool })));
@@ -841,6 +844,7 @@ export function MethodsWorkspace() {
               : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
               : tool === "distillation-not-the-villain" ? <NotVillainTool />
+              : tool === "reboiler-condenser-choice" ? <ReboilerCondenserChoiceTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
               : tool === "column-system" ? <ColumnSystemTool />

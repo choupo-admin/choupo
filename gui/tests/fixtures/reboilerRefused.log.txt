@@ -1,0 +1,1 @@
+  [not sized] the reboiler of column 'column25' was NOT sized: ShellTubeHX: column 'column25' reboiler (design): the design flux 8.088e+04 W/m2 is at or above Palen's critical heat flux of a vertical thermosiphon 7.469e+04 W/m2 -- name a colder heating utility.  Nothing was substituted -- an assumed value here would be priced into the capital cost as though it were the author's.

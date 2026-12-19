@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -981,6 +981,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
     theory: "sec:not-the-villain",
+  },
+  //  C588 (2026-12-19): the reboiler-condenser-choice chapter, after "column-design" in the Distillation node
+  //  once slice K2 lands (status "planned" until then).  One column, two reboiler routes the engine designs
+  //  (a kettle and a vertical thermosiphon) and the condenser variants, on goldens of column32 / column32b /
+  //  column17 and recorded native runs with one key changed.
+  {
+    id: "reboiler-condenser-choice", level: "core",
+    blurb: "A kettle and a thermosiphon on one duty, and the condenser.",
+    label: "Reboiler and condenser",
+    discipline: "Process design & economics", kind: "construction", status: "planned",
+    origins: ["engine", "page", "assumption"],
+    teaches: "One column and one duty, the reboiler designed two ways by the engine: a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven by a density difference), with the coefficients, the critical flux and the circulation read from the engine's rows, the areas side by side, the effect of a hotter or colder steam and of the column pressure, and the sentences the engine prints where it does not size an item.",
+    theory: "sec:reboiler-condenser-choice",
+    fedBy: "gui/src/ui/methods/reboilerCondenserTable.json and reboilerCondenserRuns.json (bin/curate/c588_reboiler_table.py and c588_reboiler_runs.py: golden rows of column32, column32b and column17, recorded native runs of the two witness cases with one key changed); a live run of the two cases for the two knobs of step 6",
   },
   //  C733 (2026-12-19): the packing-correlations chapter, a child of Absorption and extraction (seeAlso in
   //  Distillation): what a packed bed asks of a correlation, the packing as a record, two models on one bed, the
