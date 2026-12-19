@@ -129,7 +129,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "Against a membrane or any other separation",
     body: "Any separation of this feed into these two products needs at least the least work of separation the engine "
       + "reports, whatever the device.  A membrane or an adsorption unit would be judged on the same two lines: the exergy it "
-      + "buys (heat, work, or both) against that floor, and the exergy it destroys in its own driving force.  The "
+      + "buys (heat, work, or both) against that floor, and the exergy it destroys in its own {@driving-force|driving force}.  The "
       + "page does not compute them: no such case is run here, and a number typed for it would be invented.  What the "
       + "comparison needs is the same ledger on a flowsheet of the alternative with its purchases at their own exergy.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Second-law efficiency",

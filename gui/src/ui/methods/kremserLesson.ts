@@ -176,7 +176,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
     title: "Minimum liquid-to-gas ratio",
     body: "For a required fraction absorbed, a lower solvent rate lowers the slope of the "
       + "operating line until the line meets the equilibrium line.  At the point of contact "
-      + "the driving force is zero and the number of stages is infinite: that slope is the "
+      + "the {@driving-force|driving force} is zero and the number of stages is infinite: that slope is the "
       + "minimum liquid-to-gas ratio.  With straight lines the contact is at the rich end, "
       + "where the liquid leaving stage \\(N\\) is in equilibrium with the gas feed, "
       + "\\(x_N = y_{N+1}/K\\).",

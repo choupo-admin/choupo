@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "local-balance"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -1009,6 +1009,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
     theory: "sec:ionic-solutions",
+  },
+  //  C747 P7: the entry chapter of the branch "Transport phenomena".  The balance on a differential volume,
+  //  the three flux laws with their coefficients, and the species and heat balances of one catalyst pellet
+  //  (props/reactor/thiele01_sphere_first_order, thiele02_prater_temperature), with the boundary conditions
+  //  and the flux at the surface.  The groups, nu and alpha stay in the chapter on dimensionless groups.
+  {
+    id: "local-balance", level: "core",
+    blurb: "Balance on a small volume, three flux laws, boundary conditions, wall flux.",
+    label: "Local balances and fluxes",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
+    theory: "sec:local-balance",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

@@ -204,7 +204,7 @@ export const STACK_STEPS: readonly LessonStep[] = [
     title: "Plume rise: Briggs' buoyancy flux",
     body: "Hot gas leaves the stack lighter than the surrounding air and keeps "
       + "rising after it leaves.  The strength of the push is the buoyancy "
-      + "flux, built from the exit velocity, the diameter and the temperature "
+      + "{@flux|flux}, built from the exit velocity, the diameter and the temperature "
       + "excess of the gas.  Briggs gave the final rise in neutral and "
       + "unstable air in two regimes, split at a flux of 55 m4/s3, and in "
       + "stable air a third law, because the stratification of stable air resists "

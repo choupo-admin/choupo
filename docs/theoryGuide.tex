@@ -23835,6 +23835,38 @@ extension; the C++ wiring is on the v1.x roadmap.  Every chapter that
 follows closes with a candid status note.
 
 % ---------------------------------------------------------------------
+% ---------------------------------------------------------------------
+\subsection{Local balances and fluxes: the balance on a differential volume, the three flux laws and the flux at a wall}\label{sec:local-balance}
+
+A balance written for a vessel as one point holds for every small volume of it.  With $c$ the amount of the conserved quantity per unit
+volume, $\vec{v}$ the velocity of the bulk motion, $\vec{J}$ the molecular flux and $S$ the generation per unit volume and time,
+\begin{equation}\label{eq:local-balance-divergence}
+\frac{\partial c}{\partial t} + \nabla\!\cdot(c\,\vec{v}) + \nabla\!\cdot\vec{J} = S .
+\end{equation}
+The molecular flux of momentum, heat and a species follows one law of one shape, a coefficient times a gradient,
+\begin{equation}\label{eq:local-balance-flux-laws}
+\tau_{yx} = -\mu\,\frac{\mathrm{d}v_x}{\mathrm{d}y}, \qquad q_x = -k\,\frac{\mathrm{d}T}{\mathrm{d}x}, \qquad J_{A,x} = -D_{AB}\,\frac{\mathrm{d}c_A}{\mathrm{d}x},
+\end{equation}
+Newton's law of viscosity, Fourier's law and Fick's law; each coefficient divided by the capacity of the quantity (the density, the density times
+the heat capacity, one) is a diffusivity in $\mathrm{m^2/s}$ (Section~\ref{sec:dimensionless-groups}).  In a stationary solid with a first-order consumption
+$S = -k\,c$, equation~\eqref{eq:local-balance-divergence} in a sphere of radius $R$ with the effective coefficient $D_{\mathrm{eff}} = D\,\varepsilon/\tau$ is
+\begin{equation}\label{eq:local-balance-sphere}
+\frac{1}{r^{2}}\frac{\mathrm{d}}{\mathrm{d}r}\!\left(r^{2}\,D_{\mathrm{eff}}\,\frac{\mathrm{d}c}{\mathrm{d}r}\right) = k\,c, \qquad
+\left.\frac{\mathrm{d}c}{\mathrm{d}r}\right|_{r=0} = 0, \qquad c(R) = c_s ,
+\end{equation}
+whose solution $c/c_s = (R/r)\sinh(\phi\,r/R)/\sinh\phi$, with $\phi = R\sqrt{k/D_{\mathrm{eff}}}$, gives the concentration at the centre
+$c_{\mathrm{centre}}/c_s = \phi/\sinh\phi$ (Section~\ref{ch:thiele}).  The flux at the wall is $-D_{\mathrm{eff}}\,\mathrm{d}c/\mathrm{d}r$ at $r = R$; written as
+$J = k_c\,\Delta c$ it defines a transfer coefficient $k_c$ for the driving force $\Delta c$, and $\delta = D/k_c$ is the thickness of the layer in
+which the gradient is concentrated.  Integrated over the volume, equation~\eqref{eq:local-balance-sphere} says that the consumption in the pellet equals the flux through its
+surface; the engine reports the effectiveness factor from the volume integral and from that flux, and the two agree to the truncation error of its grid.
+Validity: equation~\eqref{eq:local-balance-flux-laws} holds for gradients small on the scale of the molecular free path and constant coefficients;
+equation~\eqref{eq:local-balance-sphere} holds for the first-order consumption and the isotropic pellet it states.  Source: the Thiele modulus of Thiele~\cite{Thiele1939}; the Prater
+temperature rise and the Weisz modulus of Weisz and Prater~\cite{WeiszPrater1954}; the three laws and the balance as in Bird, Stewart and Lightfoot (2002).
+Engine: \file{src/unitOperations/reactor/pellet/ThielePellet.cpp} (the \code{thielePellet} operation; \code{eta}, \code{eta\_flux}, \code{prater\_beta}).
+Cases: \code{thiele01\_sphere\_first\_order}, \code{thiele02\_prater\_temperature}, \code{headNumbers01\_water\_nitrogen\_20C}.
+Chapter: \code{tool=local-balance} of the EduTools Guide.
+
+
 \section{Viscosity}\label{ch:viscosity}
 
 \begin{whatyoulllearn}
@@ -51753,6 +51785,18 @@ $\ln\mu = A + B/T$ form, as given in Reid, Prausnitz \& Poling, 4th ed.\
 Chem.}\ \textbf{156}, 245--257, 1926.  The three-constant
 $\ln\mu = A + B/(T-C)$ form; Choupo's \code{Vogel} model.
 
+\bibitem{Thiele1939} Thiele, E.W., ``Relation between catalytic
+activity and size of particle'', \emph{Ind.\ Eng.\ Chem.} \textbf{31} (1939)
+916.  The pellet balance Eq.~\eqref{eq:pellet-balance}, the modulus
+Eq.~\eqref{eq:thiele-char} and the closed forms
+Eqs.~\eqref{eq:eta-slab}--\eqref{eq:eta-sphere}.
+
+\bibitem{WeiszPrater1954} Weisz, P.B.\ and Prater, C.D., ``Interpretation of
+measurements in experimental catalysis'', \emph{Advances in Catalysis}
+\textbf{6} (1954) 143.  The observable criterion Eq.~\eqref{eq:weisz-prater},
+which removes the intrinsic rate constant that a diffusion-limited experiment
+cannot measure.
+
 \bibitem{ChemSep} Kooijman, H. A. \& Taylor, R., the ChemSep
 pure-component database.  Distributed under the Artistic License 2.0
 (an accepted source under \code{bin/curate/check\_source\_licence.py}).
@@ -51926,23 +51970,11 @@ acetic acid esterification with methanol and methyl acetate hydrolysis'',
 rate law, Table 11), the adsorption constants (Table 10), the UNIQUAC parameters
 they were regressed with (Tables 2--3), and the independent $K_a$ of Eq.~17.
 
-\bibitem{Thiele1939} Thiele, E.W., ``Relation between catalytic
-activity and size of particle'', \emph{Ind.\ Eng.\ Chem.} \textbf{31} (1939)
-916.  The pellet balance Eq.~\eqref{eq:pellet-balance}, the modulus
-Eq.~\eqref{eq:thiele-char} and the closed forms
-Eqs.~\eqref{eq:eta-slab}--\eqref{eq:eta-sphere}.
-
 \bibitem{Aris1957} Aris, R., ``On shape factors for irregular particles~---
 I.\ The steady state problem.\ Diffusion and reaction'', \emph{Chemical
 Engineering Science} \textbf{6} (1957) 262.  The volume-to-surface length
 $\Lambda$ of Eq.~\eqref{eq:thiele-generalised}, on which the three geometries
 nearly collapse onto one $\eta(\phi)$ curve.
-
-\bibitem{WeiszPrater1954} Weisz, P.B.\ and Prater, C.D., ``Interpretation of
-measurements in experimental catalysis'', \emph{Advances in Catalysis}
-\textbf{6} (1954) 143.  The observable criterion Eq.~\eqref{eq:weisz-prater},
-which removes the intrinsic rate constant that a diffusion-limited experiment
-cannot measure.
 
 \bibitem{Danckwerts1970} Danckwerts, P. V., \emph{Gas--Liquid Reactions}, McGraw-Hill, New York, 1970.
 

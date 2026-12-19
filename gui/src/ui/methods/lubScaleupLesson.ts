@@ -78,7 +78,7 @@ export const LUB_SCALEUP_STEPS: readonly LessonStep[] = [
       + "velocity, feed concentration, temperature, pressure, adsorbent and particle "
       + "size of the run. The curve drawn here is computed: the engine's fixed bed "
       + "(FixedBedAdsorber) integrates a solute balance with axial dispersion and a "
-      + "linear-driving-force uptake, at constant declared \\(u\\), pressure and "
+      + "linear-{@driving-force|driving-force} uptake, at constant declared \\(u\\), pressure and "
       + "temperature, by finite volumes on a declared uniform mesh. The breakthrough "
       + "time \\(t_b\\) is the first time the curve reaches the criterion \\(f_b\\). "
       + "The criterion is a specification of the process downstream, not a property "

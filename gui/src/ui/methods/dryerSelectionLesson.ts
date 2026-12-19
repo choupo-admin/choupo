@@ -220,14 +220,14 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Balances along the dryer, as the engine solves them",
-    body: "Three balances run along the length of the dryer (the driving force, the critical "
+    body: "Three balances run along the length of the dryer (the {@driving-force|driving force}, the critical "
       + "moisture X_c and the characteristic drying curve are defined in the chapter on the "
       + "drying curve).  "
       + "The water balance equates the water lost by the solid "
       + "to the water gained by the gas.  In the heat balance the gas cools as it gives up the "
       + "heat of evaporation (the engine prices both streams on the package's own enthalpy "
       + "surface, so the unit's first law closes and is printed).  The rate equation gives the "
-      + "local drying flux as proportional to the distance of the local gas from saturation, "
+      + "local drying {@flux|flux} as proportional to the distance of the local gas from saturation, "
       + "the driving force, and to a function of the solid's moisture, the characteristic drying "
       + "curve.  Together they give the engine one differential equation "
       + "for the solid's moisture (kilograms of water per kilogram of dry solid, the dry basis) "

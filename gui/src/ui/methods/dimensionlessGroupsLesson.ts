@@ -52,8 +52,8 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Three diffusivities with one unit",
     body: "Momentum, energy and a dissolved species are spread through a fluid by molecular motion, and the three "
-      + "laws of that spreading share one shape: a flux equals a diffusivity times the gradient of the quantity "
-      + "per unit volume.  Newton's law of viscosity, Fourier's law of conduction and Fick's law of diffusion "
+      + "laws of that spreading share one shape: a {@flux|flux} equals a diffusivity times the gradient of the quantity "
+      + "per unit volume.  {@newtons-law-of-viscosity|Newton's law of viscosity}, {@fouriers-law|Fourier's law of conduction} and {@ficks-law|Fick's law of diffusion} "
       + "are the three cases; they are stated here and not derived, because the derivation belongs with the local "
       + "balance and the molecular fluxes.  "
       + "The kinematic viscosity is the dynamic viscosity divided by the mass density, and it is the diffusivity "
@@ -253,7 +253,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
         terms: ["Chilton-Colburn analogy", "Chilton-Colburn", "j-factor", "j factor"],
         not: ["Colburn's equation", "Colburn's closed form"] },
     ],
-    note: "The exponent one third is the one of the laminar boundary layer; the chapter on dimensional analysis "
+    note: "The exponent one third is the one of the laminar {@boundary-layer|boundary layer}; the chapter on dimensional analysis "
       + "shows where it comes from and how far it can be trusted.",
   },
   {

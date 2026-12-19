@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 118,
-  "linkCount": 872,
-  "chapterCount": 134,
+  "conceptCount": 125,
+  "linkCount": 932,
+  "chapterCount": 137,
   "concepts": [
     {
       "id": "exact-differential",
@@ -653,6 +653,10 @@
           "marks": 2
         },
         {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -775,6 +779,10 @@
         },
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -999,6 +1007,10 @@
         },
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -2931,6 +2943,318 @@
       ]
     },
     {
+      "id": "flux",
+      "name": "Flux",
+      "terms": [
+        "flux",
+        "fluxes"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "the-balance-on-a-differential-volume",
+      "title": "The balance on a differential volume",
+      "linkedFrom": [
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "pool-fire",
+          "marks": 1
+        },
+        {
+          "tool": "stack-dispersion",
+          "marks": 1
+        },
+        {
+          "tool": "ip-strategy",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        },
+        {
+          "tool": "laval-nozzle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "newtons-law-of-viscosity",
+      "name": "Newton's law of viscosity",
+      "terms": [
+        "Newton's law of viscosity"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "three-flux-laws-with-one-form",
+      "title": "Three flux laws with one form",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fouriers-law",
+      "name": "Fourier's law",
+      "terms": [
+        "Fourier's law",
+        "Fourier's law of conduction"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "three-flux-laws-with-one-form",
+      "title": "Three flux laws with one form",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "ficks-law",
+      "name": "Fick's law",
+      "terms": [
+        "Fick's law",
+        "Fick's law of diffusion"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "three-flux-laws-with-one-form",
+      "title": "Three flux laws with one form",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "boundary-condition",
+      "name": "Boundary condition",
+      "terms": [
+        "boundary condition",
+        "boundary conditions"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "boundary-conditions-and-the-heat-balance-of-the-same-volume",
+      "title": "Boundary conditions and the heat balance of the same volume",
+      "linkedFrom": [
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "driving-force",
+      "name": "Driving force",
+      "terms": [
+        "driving force",
+        "driving forces"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "from-the-gradient-at-a-wall-to-a-transfer-coefficient",
+      "title": "From the gradient at a wall to a transfer coefficient",
+      "linkedFrom": [
+        {
+          "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "phase-contact",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-operation",
+          "marks": 1
+        },
+        {
+          "tool": "kremser",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 2
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "lub-scaleup",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "boundary-layer",
+      "name": "Boundary layer",
+      "terms": [
+        "boundary layer",
+        "boundary layers"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "from-the-gradient-at-a-wall-to-a-transfer-coefficient",
+      "title": "From the gradient at a wall to a transfer coefficient",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "methane-assembly",
+          "marks": 1
+        },
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "pitzer-equations",
       "name": "Pitzer equations",
       "terms": [
@@ -3376,6 +3700,10 @@
           "marks": 1
         },
         {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 2
         },
@@ -3410,6 +3738,10 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -3705,6 +4037,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -4649,6 +4985,10 @@
       "key": "thiele-modulus",
       "title": "Thiele modulus",
       "linkedFrom": [
+        {
+          "tool": "local-balance",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -6442,6 +6782,10 @@
         {
           "concept": "relative-volatility",
           "in": "Why a close-boiling split suits a heat pump"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Against a membrane or any other separation"
         }
       ]
     },
@@ -6456,6 +6800,10 @@
         },
         {
           "concept": "mass-transfer-coefficient",
+          "in": "What a packed bed asks of a correlation"
+        },
+        {
+          "concept": "flux",
           "in": "What a packed bed asks of a correlation"
         },
         {
@@ -6488,6 +6836,41 @@
         {
           "concept": "activity-coefficient",
           "in": "The molality scale and the chemical potential of an ion"
+        }
+      ]
+    },
+    {
+      "tool": "local-balance",
+      "label": "Local balances and fluxes",
+      "homes": 7,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "The balance on a differential volume"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "The three coefficients and their units"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "The three coefficients and their units"
+        },
+        {
+          "concept": "thiele-modulus",
+          "in": "A species balance in a sphere with reaction"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "From the gradient at a wall to a transfer coefficient"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "From the gradient at a wall to a transfer coefficient"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Momentum is stated, not run"
         }
       ]
     },
@@ -7051,7 +7434,15 @@
           "in": "Rate-based model of a packed segment"
         },
         {
+          "concept": "driving-force",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
           "concept": "newton-method",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
+          "concept": "flux",
           "in": "Rate-based model of a packed segment"
         },
         {
@@ -7125,6 +7516,10 @@
           "in": "Equilibrium moisture content and the sorption isotherm"
         },
         {
+          "concept": "flux",
+          "in": "Free moisture"
+        },
+        {
           "concept": "time-constant",
           "in": "Free moisture"
         },
@@ -7138,6 +7533,10 @@
         },
         {
           "concept": "latent-heat",
+          "in": "Gas humidity and the constant drying rate"
+        },
+        {
+          "concept": "driving-force",
           "in": "Gas humidity and the constant drying rate"
         }
       ]
@@ -7180,6 +7579,10 @@
           "in": "Wet-bulb temperature"
         },
         {
+          "concept": "driving-force",
+          "in": "Wet-bulb temperature"
+        },
+        {
           "concept": "thermal-diffusivity",
           "in": "Wet-bulb temperature"
         },
@@ -7197,6 +7600,10 @@
         {
           "concept": "henry-law",
           "in": "Equilibrium line"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Minimum solvent ratio"
         },
         {
           "concept": "enhancement-factor",
@@ -7226,6 +7633,10 @@
           "in": "The stirred tank: the operating line and the isotherm"
         },
         {
+          "concept": "driving-force",
+          "in": "Rates: resistances in series"
+        },
+        {
           "concept": "steady-state",
           "in": "Regeneration and the cycle"
         }
@@ -7249,6 +7660,10 @@
           "in": "Equilibrium line: Henry's law"
         },
         {
+          "concept": "driving-force",
+          "in": "Minimum liquid-to-gas ratio"
+        },
+        {
           "concept": "hetp",
           "in": "Ideal stages"
         },
@@ -7264,7 +7679,15 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "driving-force",
+          "in": "Differential balance and the transfer unit"
+        },
+        {
           "concept": "operating-line",
+          "in": "Differential balance and the transfer unit"
+        },
+        {
+          "concept": "flux",
           "in": "Differential balance and the transfer unit"
         },
         {
@@ -7325,6 +7748,14 @@
         {
           "concept": "steady-state",
           "in": "Two-film model of the interfacial flux"
+        },
+        {
+          "concept": "flux",
+          "in": "Two-film model of the interfacial flux"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Film coefficients and their driving forces"
         },
         {
           "concept": "partial-pressure",
@@ -7452,6 +7883,14 @@
           "in": "Energy balance of each stream"
         },
         {
+          "concept": "driving-force",
+          "in": "Local rate equation"
+        },
+        {
+          "concept": "flux",
+          "in": "Overall coefficient: resistances in series"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "Overall coefficient: resistances in series"
         },
@@ -7552,6 +7991,14 @@
           "in": "Classification of dryers"
         },
         {
+          "concept": "driving-force",
+          "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
+          "concept": "flux",
+          "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
           "concept": "lewis-number",
           "in": "Balances along the dryer, as the engine solves them"
         },
@@ -7632,6 +8079,22 @@
       "homes": 13,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "newtons-law-of-viscosity",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "fouriers-law",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "ficks-law",
+          "in": "Three diffusivities with one unit"
+        },
+        {
           "concept": "pi-theorem",
           "in": "Three diffusivities with one unit"
         },
@@ -7642,6 +8105,10 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "The analogy between heat and mass transfer"
         },
         {
           "concept": "diffusion-time",
@@ -7759,7 +8226,15 @@
           "in": "Laminar flow: a group drops out, the other enters as a power"
         },
         {
+          "concept": "boundary-layer",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
           "concept": "nusselt-number",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "flux",
           "in": "The boundary layer slaved to the outer flow"
         },
         {
@@ -7809,6 +8284,10 @@
         {
           "concept": "fall-off",
           "in": "Pressure-dependent recombination of methyl radicals"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "Idealisation of the shock tube"
         }
       ]
     },
@@ -7854,6 +8333,10 @@
       "marks": [
         {
           "concept": "operating-line",
+          "in": "The Merkel diagram"
+        },
+        {
+          "concept": "driving-force",
           "in": "The Merkel diagram"
         },
         {
@@ -8624,6 +9107,10 @@
           "in": "Time-limited operation"
         },
         {
+          "concept": "driving-force",
+          "in": "Remedies by limit"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Remedies by limit"
         }
@@ -8634,6 +9121,10 @@
       "label": "drying",
       "homes": 0,
       "marks": [
+        {
+          "concept": "flux",
+          "in": "The drying curve"
+        },
         {
           "concept": "latent-heat",
           "in": "Constant-rate period"
@@ -8652,6 +9143,10 @@
         },
         {
           "concept": "mass-transfer-coefficient",
+          "in": "Constant-rate period"
+        },
+        {
+          "concept": "driving-force",
           "in": "Constant-rate period"
         },
         {
@@ -8729,7 +9224,15 @@
           "in": "Intraparticle resistance and the Biot number"
         },
         {
+          "concept": "driving-force",
+          "in": "Intraparticle resistance and the Biot number"
+        },
+        {
           "concept": "partial-pressure",
+          "in": "Solid-phase linear driving force: the engine's batch adsorber"
+        },
+        {
+          "concept": "driving-force",
           "in": "Solid-phase linear driving force: the engine's batch adsorber"
         },
         {
@@ -8762,6 +9265,14 @@
       "label": "Fixed-bed adsorption: the breakthrough curve",
       "homes": 1,
       "marks": [
+        {
+          "concept": "driving-force",
+          "in": "Bed balance and linear driving force"
+        },
+        {
+          "concept": "flux",
+          "in": "Bed balance and linear driving force"
+        },
         {
           "concept": "peclet-number",
           "in": "Bed balance and linear driving force"
@@ -8806,6 +9317,10 @@
           "in": "Breakthrough curve and breakthrough time"
         },
         {
+          "concept": "driving-force",
+          "in": "Breakthrough curve and breakthrough time"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Scale-up at constant superficial velocity"
         },
@@ -8825,8 +9340,20 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "driving-force",
+          "in": "Elution column"
+        },
+        {
           "concept": "partial-pressure",
           "in": "Elution column"
+        },
+        {
+          "concept": "flux",
+          "in": "Elution column"
+        },
+        {
+          "concept": "boundary-condition",
+          "in": "Moments of the peak"
         },
         {
           "concept": "peclet-number",
@@ -8875,6 +9402,14 @@
           "in": "Recovery, stage cut and rejection"
         },
         {
+          "concept": "flux",
+          "in": "Flux, permeance and driving force"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Flux, permeance and driving force"
+        },
+        {
           "concept": "chemical-potential",
           "in": "Flux, permeance and driving force"
         },
@@ -8910,7 +9445,15 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Flux, pressure and the plateau"
+        },
+        {
           "concept": "mass-transfer-coefficient",
+          "in": "Flux, pressure and the plateau"
+        },
+        {
+          "concept": "boundary-layer",
           "in": "Flux, pressure and the plateau"
         },
         {
@@ -8927,6 +9470,14 @@
         {
           "concept": "steady-state",
           "in": "State variables of a batch membrane run"
+        },
+        {
+          "concept": "flux",
+          "in": "State variables of a batch membrane run"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Fouling resistance and Hermia's blocking laws"
         },
         {
           "concept": "logarithmic-scale",
@@ -8987,6 +9538,10 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "boundary-condition",
+          "in": "Concentration profile"
+        },
+        {
           "concept": "newton-method",
           "in": "Concentration profile"
         },
@@ -8997,6 +9552,14 @@
         {
           "concept": "jacobian",
           "in": "Concentration profile"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "Concentration profile"
+        },
+        {
+          "concept": "flux",
+          "in": "Effectiveness factor"
         },
         {
           "concept": "arrhenius-law",
@@ -9381,6 +9944,10 @@
           "in": "External fire"
         },
         {
+          "concept": "flux",
+          "in": "Gas or vapour valve: critical flow"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Liquid valve"
         },
@@ -9400,8 +9967,23 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Radiant flux and the distance to a threshold"
+        },
+        {
           "concept": "latent-heat",
           "in": "Heat of combustion from formation enthalpies"
+        }
+      ]
+    },
+    {
+      "tool": "stack-dispersion",
+      "label": "stack-dispersion",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "flux",
+          "in": "Plume rise: Briggs' buoyancy flux"
         }
       ]
     },
@@ -9456,6 +10038,17 @@
         {
           "concept": "order-of-magnitude",
           "in": "Constant enthalpy and entropy in the hand estimate of K"
+        }
+      ]
+    },
+    {
+      "tool": "ip-strategy",
+      "label": "ip-strategy",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "flux",
+          "in": "Reverse osmosis, part 2: title in the Federal Circuit"
         }
       ]
     },
@@ -9542,6 +10135,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Isothermal flow"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Isothermal flow"
         },
@@ -9583,6 +10180,10 @@
       "label": "Compressible flow in a nozzle and the steam ejector",
       "homes": 1,
       "marks": [
+        {
+          "concept": "flux",
+          "in": "Sound: the Mach number"
+        },
         {
           "concept": "vapour-pressure",
           "in": "Practical notes"

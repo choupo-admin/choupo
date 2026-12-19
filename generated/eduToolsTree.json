@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 151,
+      "chapterCount": 152,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -267,6 +267,12 @@
           "label": "Exergy",
           "why": "The work a stream or a heat is worth against the environment, and what an irreversibility destroys.",
           "href": "/app/?workspace=methods&tool=what-is-exergy"
+        },
+        {
+          "tool": "local-balance",
+          "label": "Local balances and fluxes",
+          "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
+          "href": "/app/?workspace=methods&tool=local-balance"
         },
         {
           "tool": "dimensionless-groups",
@@ -1890,13 +1896,19 @@
         "transport"
       ],
       "line": "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
-      "intro": null,
-      "entry": null,
+      "intro": "The balance on a small volume and the three flux laws, then the dimensionless groups and time scales that carry a laboratory result to the plant.",
+      "entry": "local-balance",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
+        {
+          "tool": "local-balance",
+          "label": "Local balances and fluxes",
+          "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
+          "href": "/app/?workspace=methods&tool=local-balance"
+        },
         {
           "tool": "dimensionless-groups",
           "label": "Dimensionless groups",
@@ -1922,13 +1934,7 @@
           "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         }
       ],
-      "toWrite": [
-        {
-          "id": "local-balance",
-          "title": "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions (flux laws; nu and alpha are defined in dimensionless-groups)",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4850,6 +4856,12 @@
       "id": "ionic-solutions",
       "home": "electrolyte-solutions",
       "family": "electrolyte-solutions",
+      "referencedFrom": []
+    },
+    {
+      "id": "local-balance",
+      "home": "transport",
+      "family": null,
       "referencedFrom": []
     },
     {

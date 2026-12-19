@@ -256,7 +256,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "h_c", means: "Heat-transfer coefficient from the gas to the wetted surface.",
         unit: "W/(m²·K)" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
-      { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio driving force.",
+      { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio {@driving-force|driving force}.",
         unit: "kg dry gas/(m²·s)" },
       { sym: "\\mathrm{Le}", means: "Lewis number: {@thermal-diffusivity|thermal diffusivity} of the gas over the "
         + "diffusivity of the vapour in it.", unit: "dimensionless" },

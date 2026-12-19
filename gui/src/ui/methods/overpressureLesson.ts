@@ -447,7 +447,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { step: "An ideal gas expanding isentropically from rest at P1 and T1 "
         + "chokes when the throat pressure falls to the critical ratio.",
         eq: String.raw`\frac{P_\mathrm{cf}}{P_1} = \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}}` },
-      { step: "The mass flux at the throat then depends only on the "
+      { step: "The mass {@flux|flux} at the throat then depends only on the "
         + "upstream state.",
         eq: String.raw`\dot{m}_\mathrm{t} = P_1 \sqrt{\frac{k\, M}{Z\, R\, T} \left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}` },
       { step: "The valve passes a fraction of the ideal nozzle's flow.",

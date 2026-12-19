@@ -377,7 +377,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "The boundary layer slaved to the outer flow",
-    body: "Prandtl's boundary layer (On fluid motion with very small friction) is the "
+    body: "Prandtl's {@boundary-layer|boundary layer} (On fluid motion with very small friction) is the "
       + "same idea in a flow.  Along a flat plate at zero pressure gradient the thin "
       + "layer next to the wall has no freedom of its own: its thickness and profile "
       + "are set, point by point, by the slow outer flow.  Balancing inertia against "
@@ -421,7 +421,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
           + "velocity layer, where the velocity is about U delta_T/delta; "
           + "convection against conduction there:",
         eq: String.raw`\frac{U\,\delta_T/\delta}{x} \sim \frac{\alpha}{\delta_T^2} \;\Rightarrow\; \left(\frac{\delta_T}{\delta}\right)^3 \sim \frac{\alpha}{\nu}\,\frac{\nu x}{U\delta^2} \sim \mathrm{Pr}^{-1}` },
-      { step: "The wall flux is k Delta T/delta_T, so:",
+      { step: "The wall {@flux|flux} is k Delta T/delta_T, so:",
         eq: String.raw`\mathrm{Nu}_x \sim \frac{x}{\delta_T} \sim \mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}` },
     ],
     note: "In the engine: the tube-side Nusselt correlations are DittusBoelter.H "

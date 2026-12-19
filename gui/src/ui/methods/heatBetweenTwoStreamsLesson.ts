@@ -107,7 +107,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "element per unit time is proportional to the area and to the temperature difference between the "
       + "two fluids there.  The relation defines the overall heat-transfer coefficient \\(U\\).  It is "
       + "local: \\(T_h\\), \\(T_c\\) and, in general, \\(U\\) change from one element to the next.  The "
-      + "driving force is the difference between the bulk temperatures of the two fluids at the same "
+      + "{@driving-force|driving force} is the difference between the bulk temperatures of the two fluids at the same "
       + "element of wall, not between an inlet and an outlet of one stream.  The figure shows the "
       + "element and the temperature across it: the temperature falls through the film of the hot fluid, "
       + "through the deposits and the wall, and through the film of the cold fluid.",
@@ -130,7 +130,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       { id: "overall-heat-transfer-coefficient", name: "Overall heat-transfer coefficient",
         terms: ["overall heat-transfer coefficient", "overall heat-transfer coefficients"] },
     ],
-    body: "The same heat flux crosses each layer between the two fluids, and each layer takes a share of "
+    body: "The same heat {@flux|flux} crosses each layer between the two fluids, and each layer takes a share of "
       + "the temperature difference in proportion to its resistance.  A fluid film transfers heat by "
       + "convection with a film coefficient \\(h\\); its resistance is \\(1/h\\).  A plane wall of "
       + "thickness \\(\\delta\\) and thermal conductivity \\(k\\) has the conduction resistance "

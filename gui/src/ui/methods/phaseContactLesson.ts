@@ -142,7 +142,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       + "operating line.  A smaller flow gives a smaller slope and a richer solvent leaving; the line cannot "
       + "go beyond the point at which the solvent leaving is in equilibrium with the feed entering, "
       + "\\(X^{*}_\\mathrm{out}\\).  At that flow the operating line touches the equilibrium line, the "
-      + "driving force vanishes there and the equipment would have to be of infinite height or have an "
+      + "{@driving-force|driving force} vanishes there and the equipment would have to be of infinite height or have an "
       + "infinite number of stages.  This flow is the minimum.  Where the equilibrium line is straight, or "
       + "bends away from the operating line, the contact is at the end where the feed phase enters; where it "
       + "bends toward the operating line, the line touches it at an interior point, and the minimum is found "

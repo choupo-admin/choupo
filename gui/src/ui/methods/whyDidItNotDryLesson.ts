@@ -304,7 +304,7 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "the heat available, lowers the humidity of the exhaust, and leaves the \\(X_\\mathrm{eq}\\) of "
       + "the inlet gas where it was.  Hotter gas raises the heat available and lowers the inlet water "
       + "activity, hence \\(X_\\mathrm{eq}\\); it is bounded by what the product tolerates.  A drier "
-      + "intake lowers \\(X_\\mathrm{eq}\\) and raises the driving force by the same difference of "
+      + "intake lowers \\(X_\\mathrm{eq}\\) and raises the {@driving-force|driving force} by the same difference of "
       + "humidity everywhere.  More contact area or residence time acts only where a rate governs.  A "
       + "change of flow arrangement redistributes the driving force along the dryer at the same gas, "
       + "area and solid.  Where a rate governs, the effect of each remedy follows from the rate "
