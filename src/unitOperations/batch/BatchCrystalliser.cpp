@@ -189,8 +189,10 @@ void BatchCrystalliser::initialise(const DictPtr&       unitDict,
         : 0.0;
     {
         std::string source;
+        //  m_sat is per kg of the whole solvent; the heat reads mol per kg water.
+        const scalar mSatWater = sat.m_sat * solventMass_() / (state_.n[iSolv_] * MW_solv_);
         const scalar dH = crystallisationHeatPerMol(thermo, iSolute_, useElec_,
-            mixedSolvent_, molality_(), sat.m_sat, T_, dHcrystConst_, source);
+            mixedSolvent_, molality_(), mSatWater, T_, dHcrystConst_, source);
         std::cout << "  [BatchCrystalliser] dH_cryst = " << dH
                   << " J/mol  [" << source << "]\n";
     }
@@ -287,7 +289,7 @@ scalar BatchCrystalliser::vesselEnthalpy(bool& ok, std::string& why) const
 
 scalar BatchCrystalliser::molality_() const
 {
-    return 1000.0 * state_.n[iSolute_] / (state_.n[iSolv_] * MW_solv_);   // mol/kg solvent
+    return 1000.0 * state_.n[iSolute_] / (state_.n[iSolv_] * MW_solv_);   // mol/kg water
 }
 
 //  The SAME solvent the resolver measured c_sat_ against: water, plus the

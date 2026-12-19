@@ -2448,6 +2448,25 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
                                   ? "L_phi heat-of-dilution ON (calorimetric fit)"
                                   : "L_phi OFF (no calorimetricFit -- valid at low molality)")
                           << "\n";
+            //  A MIXED SOLVENT: L_phi is the aqueous curve.  Dropping it for the
+            //  mixture would make the enthalpy jump between a brine and the
+            //  same brine with antisolvent, so it is kept, and said aloud.
+            if (el.calorimetricFit())
+                for (std::size_t i = 0; i < n(); ++i)
+                {
+                    if (i == is || i == iw || x[i] <= 1.0e-12
+                        || !components_[i].hasVaporPressure()) continue;
+                    const std::string msg = "the heat of dilution L_phi is the"
+                        " AQUEOUS curve, read at mol of salt per kg of WATER, in a"
+                        " liquid that also holds " + components_[i].name()
+                        + ": a mixed-solvent curve is an unfitted gap";
+                    if (AdvisoryLog::instance().addAnnouncedOnce(
+                            "LphiMixedSolvent:" + el.soluteName(), "thermo",
+                            "warning", "H_liquid '" + el.soluteName() + "'", msg))
+                        std::cerr << "[thermo] H_liquid(" << el.soluteName()
+                                  << "): " << msg << "\n";
+                    break;
+                }
             for (std::size_t i = 0; i < n(); ++i)
             {
                 if (i == is) continue;

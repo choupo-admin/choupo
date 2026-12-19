@@ -38,8 +38,10 @@ Function
       (1) electrolyte path (useElec): the salt at infinite dilution less the
           crystal at T_op, each from the door the stream enthalpies read
           (at 298.15 K, the record's dissolutionEnthalpy), plus the
-          finite-concentration term, the mean L2_bar over the crop, when the Pitzer T-slots are
-          calorimetrically fitted on an aqueous path;
+          finite-concentration term, the mean L2_bar over the crop, when the
+          Pitzer T-slots are calorimetrically fitted.  In a mixed solvent the
+          same aqueous curve is read at mol per kg of water, as the stream
+          enthalpies read it, so the duty is their difference;
       (2) molecular solution tier: dH_cryst = +dHsoln + (cp_aq - cp_solid)
           *(T - 298), the SAME number the elements-datum stream balance
           reads, so unit duty and stream dH reconcile from one value;
@@ -63,8 +65,8 @@ scalar crystallisationHeatPerMol(const ThermoPackage& thermo,
                                  std::size_t          iSolute,
                                  bool                 useElec,
                                  bool                 mixedSolvent,
-                                 scalar               mFrom,   // mol/kg solvent, liquor before the crop
-                                 scalar               mTo,     // mol/kg solvent, liquor after it
+                                 scalar               mFrom,   // mol/kg WATER, liquor before the crop
+                                 scalar               mTo,     // mol/kg WATER, liquor after it
                                  scalar               T_op,
                                  scalar               dHcrystConstant,
                                  std::string&         source);
