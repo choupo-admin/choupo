@@ -127,7 +127,7 @@ provenance
             origin       derived;
             method       "h_ig(298.15 K) - h_liquid(298.15 K, 1 bar) from the reference equation of ammonia, whose own ideal-gas part puts both on one datum; the liquid root at 1 bar (metastable, p_sat = 10.03 bar) lies 6.1 J/mol below the saturated liquid in h; printed by bin/curate/nh3_vaporisation_datum.py";
             citation     "Gao, Wu, Bell, Harvey & Lemmon, J. Phys. Chem. Ref. Data 52, 013102 (2023), doi:10.1063/5.0128269, as data/standards/parameters/Helmholtz/Gao2023.dat";
-            uncertainty  "the equation's real latent heat at 239 K, 23.368 kJ/mol, meets the calorimetric 23.4 and 23.5 (Overstreet and Giauque 1937, NIST WebBook phase-change table); the equation states 0.1 % on vapour pressure and 0.05 % on vapour density; the datum carries those, about 0.02 kJ/mol";
+            uncertainty  "the equation's real latent heat at 239 K, 23.368 kJ/mol, meets the calorimetric 23.4 and 23.5 (Overstreet and Giauque 1937, via NIST WebBook); the equation states 0.1 % on vapour pressure and 0.05 % on vapour density; the datum carries those, about 0.02 kJ/mol";
             replaces     "the Watson estimate from HvapTb, which is the heat to the REAL vapour";
         }
     }

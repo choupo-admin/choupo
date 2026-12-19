@@ -40,7 +40,7 @@ def _num(text, key):
 
 
 def _poly(text, block):
-    m = re.search(r"(?m)^" + block + r"\s*\{([^{}]*)\}", text)
+    m = re.search(r"(?m)^" + block + r"\s*\{((?:[^{}]|\{[^{}]*\})*)\}", text)
     if not m or not re.search(r"model\s+polynomial\s*;", m.group(1)):
         raise ValueError(f"record has no '{block} {{ model polynomial; }}'")
     c = re.search(r"coefficients\s*\(([^)]*)\)", m.group(1))
