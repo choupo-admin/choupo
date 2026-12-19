@@ -486,6 +486,9 @@ const GlassAdsorberTool = lazy(() =>
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
+const TankResponseTool = lazy(() =>
+  import("./methods/TankResponseTool.js")
+    .then((m) => ({ default: m.TankResponseTool })));
 const ProcessFormulationTool = lazy(() =>
   import("./methods/ProcessFormulationTool.js")
     .then((m) => ({ default: m.ProcessFormulationTool })));
@@ -813,6 +816,7 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "tank-response" ? <TankResponseTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />

@@ -2,8 +2,8 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 105,
-  "linkCount": 785,
-  "chapterCount": 129,
+  "linkCount": 789,
+  "chapterCount": 130,
   "concepts": [
     {
       "id": "exact-differential",
@@ -903,6 +903,10 @@
         {
           "tool": "flash-operating-line",
           "marks": 1
+        },
+        {
+          "tool": "tank-response",
+          "marks": 2
         },
         {
           "tool": "column-system",
@@ -4149,6 +4153,10 @@
           "marks": 1
         },
         {
+          "tool": "tank-response",
+          "marks": 2
+        },
+        {
           "tool": "which-towel-dries-first",
           "marks": 1
         },
@@ -5677,6 +5685,29 @@
         {
           "concept": "lever-rule",
           "in": "The first bubble and the last drop"
+        }
+      ]
+    },
+    {
+      "tool": "tank-response",
+      "label": "tank-response",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "Accumulation: the outlet flow is imposed"
+        },
+        {
+          "concept": "time-constant",
+          "in": "A tracer at constant volume: the first-order lag"
+        },
+        {
+          "concept": "time-constant",
+          "in": "The same experiment in frequency"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Integrator or self-regulating: the outlet law decides"
         }
       ]
     },

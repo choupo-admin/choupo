@@ -5821,6 +5821,19 @@
         }
       ]
     },
+    "tank-response": {
+      "references": [
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "The first-order lag of a well-mixed tank, the integrating process of a level held by a pump and the frequency response of a first-order system, as the textbook states them; the bibliographic record only was verified for this chapter, the pages on first-order and integrating processes were not re-read.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "record carried from loop-placement (C535), where the library copy Books/seborg-process-dynamics-control-4ed.pdf was checked on its title page and copyright line (2026-11-22); the chapters on first-order dynamics and on frequency response were not read for this page (C775, 2026-12-19)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
+    },
     "gibbs-chemical-potential": {
       "references": [
         {

@@ -60,6 +60,8 @@ License
   in a question needed an origin.  That is the pedagogy, and it is Vitor's.
 \*---------------------------------------------------------------------------*/
 
+import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
+import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { createElement, type FunctionComponent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -544,6 +546,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   bjerrum: {
     quiz: BJERRUM_QUIZ, quizName: "BJERRUM_QUIZ", lesson: BJERRUM_STEPS, lessonName: "BJERRUM_STEPS",
     file: "src/ui/methods/BjerrumTool.tsx", tool: BjerrumTool,
+  },
+  "tank-response": {
+    quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",
+    file: "src/ui/methods/TankResponseTool.tsx", tool: TankResponseTool,
   },
   bode: {
     quiz: BODE_QUIZ, quizName: "BODE_QUIZ", lesson: BODE_STEPS, lessonName: "BODE_STEPS",

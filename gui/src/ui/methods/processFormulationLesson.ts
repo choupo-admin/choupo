@@ -136,6 +136,12 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
     ],
     note: "The balances in kg/h close in every case, reaction or not, because mass is conserved.  The balances in "
       + "kmol/h close only without a reaction; with one, the element balance is the check that survives.",
+    leadsTo: {
+      tool: "tank-response",
+      toolLabel: "The tank in time",
+      stepTitle: "Accumulation: the outlet flow is imposed",
+      body: "Keep the accumulation term that steady state sets to zero and the same tank has a history: a ramp, a lag and a Bode point.",
+    },
   },
   {
     n: 4,

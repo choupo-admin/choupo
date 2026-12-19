@@ -955,6 +955,7 @@
       "light": "#4f6b85",
       "dark": "#a4bdd6",
       "tools": [
+        "tank-response",
         "loop-placement",
         "column-control",
         "bode",
@@ -963,6 +964,14 @@
         "data-reconciliation"
       ],
       "groups": [
+        {
+          "id": "tank-response-entry",
+          "title": "Response of a tank to a disturbance",
+          "entry": "tank-response",
+          "tools": [
+            "tank-response"
+          ]
+        },
         {
           "id": "control-loops",
           "title": "Loops",
@@ -2186,8 +2195,8 @@
       ]
     }
   ],
-  "liveTools": 147,
-  "registryTools": 147,
+  "liveTools": 148,
+  "registryTools": 148,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2637,6 +2646,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=phases-in-contact"
+    },
+    {
+      "id": "tank-response",
+      "label": "The tank in time",
+      "blurb": "The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=tank-response"
     },
     {
       "id": "column-case-study",

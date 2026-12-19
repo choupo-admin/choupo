@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -901,6 +901,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What a liquid and a vapour in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapour fraction; three open problems with worked solutions.",
     theory: "sec:phases-in-contact",
+  },
+  //  C775 (2026-12-19): the entry chapter of the branch "Dynamics, instrumentation and control".  The
+  //  steady tank of "Process formulation" with its accumulation term kept: a ramp with the outlet imposed
+  //  (ctrl25), the tracer lag at constant volume (ctrl26), the same lag as the Bode point at omega tau = 1
+  //  (ctrl19), and the valve that makes the level settle (ctrl24).
+  {
+    id: "tank-response", level: "core",
+    blurb: "The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.",
+    label: "The tank in time",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
+    theory: "sec:tank-response",
   },
   //  C754 K1 (2026-12-18): the case-study chapter of the Distillation branch, steps 1-6 (the separation and its
   //  balances, the model and the pressure, what the plant fixed, the shortcut's refusal and estimate, the

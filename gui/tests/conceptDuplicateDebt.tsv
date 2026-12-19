@@ -25,3 +25,5 @@ ponchon-savarit	tie-lines	tie-line	D1	debt	no	C747 P4: retitle by what is local 
 sour-water	k-values-of-a-reactive-stage	partial-pressure	D2	restated	no	the reactive stage's K-value computes with the partial pressure y_i P of the home (C747 P4)
 sour-water	k-values-of-a-reactive-stage	k-value	D2	restated	no	the reactive stage's K-value is the ratio y_i/x_i of the home (C747 P4, move M4)
 adsorbent-selection	selectivity	selectivity	D1	other-sense	no	the selectivity of an adsorbent (separation factor between two adsorbates), not the product distribution of a reactor
+tank-response	a-tracer-at-constant-volume-the-first-order-lag	time-constant	D2	restated	no	the tracer balance tau dx/dt = x_in - x with tau = N/F is the home's first-order lag of a stirred tank, written on the moles of this tank; marked
+tank-response	the-same-experiment-in-frequency	time-constant	D2	restated	no	G = 1/(1 + tau s) and its modulus and phase at omega tau = 1 are the home's frequency response of the lag; marked

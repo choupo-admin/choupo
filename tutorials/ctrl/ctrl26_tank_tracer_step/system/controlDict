@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ctrl26_tank_tracer_step / system/controlDict
+
+  The STEP RESPONSE of the mixing tank of ctrl19 (perfectly mixed, constant
+  volume, tau = N/F = 240 s): the tracer feed steps up at 300 s by 2e-6
+  kmol/s while the carrier steps down by the same amount, so the throughput
+  never moves.  The tank's tracer follows 1 - exp(-t/tau).  Same tank, other
+  experiment: ctrl19 is the sinusoidal one.
+\*---------------------------------------------------------------------------*/
+
+application   choupoCtrl;
+description   "A mixing tank at constant volume and throughput: a step in the tracer feed answers as 1 - exp(-t/tau), tau = V/Q = 240 s";
+
+verbosity     3;
+
+startTime       0;        // s
+endTime         1500;     // s  (300 s of rest, then 1200 s = 5 tau)
+deltaT          1.0;      // s
+writeInterval   10;       // s

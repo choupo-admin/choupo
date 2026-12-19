@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    P roperties    |  Licence:  GPL-3.0-or-later                   |
+|      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ctrl25_tank_imposed_outflow_step -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoCtrl;
+description   "The dynamic twin of tank01_two_feeds: the tank with its holdup; ethanol in feed B steps up and the outlet composition answers with a time constant of holdup over throughput";
+
+verbosity     3;
