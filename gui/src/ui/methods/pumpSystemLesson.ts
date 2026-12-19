@@ -357,7 +357,7 @@ export const PUMP_LIMITS: readonly { id: string; title: string; body: string }[]
     id: "steady-incompressible-liquid",
     title: "Steady state, single-phase incompressible liquid, Newtonian.",
     body: "Start-up, water hammer and surge are outside both units' models, and so is a two-phase or "
-      + "vapour suction: the pump refuses an inlet that is not a liquid.",
+      + "vapour suction: the pump accepts a liquid inlet only, and stops the run on any other.",
   },
 ];
 

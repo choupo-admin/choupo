@@ -83,6 +83,7 @@ TYPED = [
     (M + "EquilibriumLandscapesTool.tsx", "0.323866847046", "gibbs10_ammonia_fugacity", "kpi ammonia y_NH3"),
     (M + "FlashOperatingLineTool.tsx", "0.30398", "flash01_benzene_toluene", "kpi flash01 V_over_F"),
     (M + "FlashOperatingLineTool.tsx", "0.30398357314", "flash01_benzene_toluene", "kpi flash01 V_over_F"),
+    (M + "optimizersLesson.ts", "2.899363", "optim06_integer_stages", "kpi column01 R"),
     (M + "gasLine.ts", "1.78433840676e-5", "pipe09_isothermal_gas_line", "kpi P1 viscosity"),
     (M + "frontEndLoading.ts", "20.8443421556", "ammoniaReactor03_equilibriumApproach", "equipment converter values.V_R"),
     (M + "frontEndLoading.ts", "8.20104783768", "ammoniaReactor04_kineticSizing", "kpi converter V_R"),

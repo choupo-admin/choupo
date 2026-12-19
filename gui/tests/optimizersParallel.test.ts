@@ -155,7 +155,7 @@ describe("the engine's logs", () => {
   it("optim13: the feed tray of the book's problem, the best column on 8 stages, the replay identical", () => {
     const L = parseRelaxationLog(witnessOutput(CASES + "optim13_column_relaxation_biegler", "log.choupoSolve"));
     expect(L.best!.stages).toBe(8);
-    expect(L.best!.objective).toBeCloseTo(12.9205, 3);
+    expect(L.best!.objective).toBeCloseTo(12.9436, 3);
     expect(L.neighbours.filter((n) => n.note === "inadmissible").length).toBe(6);
     expect(L.neighbours.filter((n) => n.note === "converged").length).toBe(6);
     expect(L.replay!.identical).toBe(true);

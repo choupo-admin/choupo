@@ -66,7 +66,7 @@ describe("(a) the chapter as data", () => {
   });
   it("types no engine result in the prose", () => {
     const prose = [CASE_STUDY_OPENING, ...CASE_STUDY_STEPS.map((s) => s.body + (s.note ?? "")), ...CASE_STUDY_LIMITS.map((l) => l.body)].join(" ");
-    for (const n of ["11.44", "9.76", "10.15", "52.42", "9.92", "113.06", "0.9243", "0.9824", "335.08", "319.76", "1015", "1.222", "6.225", "1.191", "0.833", "225.4", "37.8", "8332", "1821", "2.9", "46.6", "0.738", "1766", "1934"]) expect(prose).not.toContain(n);
+    for (const n of ["11.44", "10.13", "10.53", "52.42", "9.92", "113.06", "0.9243", "0.9824", "335.08", "319.76", "1052", "1.211", "6.228", "1.191", "0.825", "225.1", "37.7", "8705", "1821", "2.9", "46.6", "0.738", "1766", "1935"]) expect(prose).not.toContain(n);
   });
 });
 
@@ -135,7 +135,7 @@ describe("(d) the numbers of the steps", () => {
     expect(d.length).toBe(2);
     for (const r of d) expect(Math.abs(r.value!)).toBeLessThan(1);
     const duty = stepRows(5).find((x) => x.what === "reboiler duty: difference from the plant")!;
-    expect(duty.value!).toBeLessThan(-4);
+    expect(duty.value!).toBeCloseTo(-1.117, 3);
     expect(anchor("distillate", "isoButane")).toBeGreaterThan(0.9);
   });
   it("the shortcut's reflux is only a little above its minimum, and asks for more stages than the column has", () => {

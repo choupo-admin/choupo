@@ -130,7 +130,7 @@ const FIELDS: readonly { field: string; quantity: string; origin: string; consum
   { field: "omega", quantity: "acentric factor", origin: "correlated, from the vapour pressure",
     consumer: "the temperature function of the cubic equation of state" },
   { field: "Tb, HvapTb", quantity: "boiling point, latent heat at Tb", origin: "measured",
-    consumer: "the latent heat at any temperature, by the Watson relation, where the record has no vaporisation datum at 298.15 K" },
+    consumer: "the latent heat at any temperature, by the Watson relation, unless the record carries a vaporisation datum at 298.15 K" },
   { field: "vaporPressure", quantity: "Antoine coefficients and window", origin: "correlated",
     consumer: "the vapour pressure and the K-values of every equilibrium calculation" },
   { field: "groups", quantity: "structural groups of the molecule", origin: "estimated",
