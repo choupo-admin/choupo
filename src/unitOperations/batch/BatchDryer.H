@@ -215,6 +215,7 @@ private:
     scalar Ts_ = 0.0, Econv_ = 0.0, Eout_ = 0.0;   // K, J, J
     scalar Tref_    = 0.0;           // the energy datum of the ledger (= T_wb) [K]
     scalar lambdaOf_(scalar T) const;              // latent heat [J/kg]
+    sVector yCarrier_() const;                     // the dry air, mole fractions
     scalar heatCap_(scalar X) const;               // C(X)        [J/K]
 
     // OBSERVED break time: the crossing of X_c, linearly interpolated

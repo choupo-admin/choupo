@@ -179,9 +179,10 @@ scalar evaluateProperty(const std::string& propKey,
     // the header promised (found 2026-08-30 building that witness).
     // Hvap_<comp>: the PURE-component latent heat of vaporisation [J/mol] at
     // the scan T -- Component::Hvap_latent, the record's HvapTb carried to T
-    // by the Watson correlation, which is the SAME term H_liquid_formation
-    // subtracts from h_pure_ig to price every liquid (ThermoPackage.H, the
-    // "h_ig - dHvap" rung).  Added 2026-10-11 (DEV.md 4c C61) for the
+    // by the Watson correlation, to the real saturated vapour.  It is the
+    // RECORD'S correlation and not the difference of the two phase enthalpies
+    // the package prices its streams with, which is
+    // ThermoPackage::latentHeat (W1c, 2026-12-19).  Added 2026-10-11 (DEV.md 4c C61) for the
     // overpressure EduTool's fire case, whose relief load is the fire's heat
     // input divided by this number; a page typing it in TypeScript would be
     // a second home for it.  Two refusals, each by name: a record without

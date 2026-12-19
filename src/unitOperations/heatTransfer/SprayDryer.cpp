@@ -48,6 +48,7 @@ License
 #include <stdexcept>
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/SolidMixture.H"
+#include "unitOperations/heatTransfer/Psychrometry.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 
 namespace Choupo {
@@ -348,9 +349,12 @@ int SprayDryer::solve(const DictPtr& dict,
     //  heat of a liquid that evaporates WITHOUT changing composition).
     auto hvapMol = [&](scalar T) -> scalar
     {
-        if (!multiSolvent) return solv.Hvap_latent(T);
+        //  the package's vapour less liquid (W1c), into the drying gas
+        if (!multiSolvent)
+            return psychrometry::latentHeat(thermo, iSolv, yAir, T, P_air)
+                 * solv.MW() / 1000.0;
         scalar h = 0.0;
-        for (auto i : solvents) h += xs[i] * thermo.comp(i).Hvap_latent(T);
+        for (auto i : solvents) h += xs[i] * thermo.latentHeat(i, T, P_air, yAir);
         return h;
     };
     if (multiSolvent)
@@ -493,7 +497,7 @@ int SprayDryer::solve(const DictPtr& dict,
             {
                 const scalar yi = hasY ? b.y[i] : xs[i];
                 Mv += yi * thermo.comp(i).MW();
-                Hv += yi * thermo.comp(i).Hvap_latent(T);
+                Hv += yi * thermo.latentHeat(i, T, P_air, yAir);
             }
             dHvKg = Hv / (Mv / 1000.0);
             return (b.P < 0.99 * P_air) ? (Mv / MW_dry) * b.P / (P_air - b.P) : 10.0;
@@ -527,7 +531,7 @@ int SprayDryer::solve(const DictPtr& dict,
     //  This used to BE the energy balance, and it was the largest single
     //  term in the flagship plant's first-law violation (-70.8516 kW on
     //  DRYING.SD, of a plant residual of +34.4126 kW).  It is written on its
-    //  own surface -- a constant Cp for the air, a Watson latent heat at the
+    //  own surface -- a constant Cp for the air, the latent heat at the
     //  wet bulb -- and it omits four things the outlet streams carry: the
     //  vapour superheated from T_wb to T_out, the solid and the residual
     //  moisture heated from T_feed to T_out, the heat of crystallisation of
@@ -803,7 +807,7 @@ int SprayDryer::solve(const DictPtr& dict,
         // X_cr already read from the dryingCurve library (kinetics) above.
 
         // Constant-rate specific drying rate [kg water / kg dry solid / s].
-        const scalar dHv_kg = solv.Hvap_latent(T_wb) / (MW_w / 1000.0);
+        const scalar dHv_kg = hvapMol(T_wb) / (MW_w / 1000.0);
         const scalar Nc = (dHv_kg > 0.0 && d > 0.0 && rho_L > 0.0 && x_solid_mass > 0.0)
             ? 6.0 * h * (T_air - T_wb) / (dHv_kg * d * rho_L * x_solid_mass) : 0.0;
         k_fall = (X_cr > X_eq && Nc > 0.0) ? Nc / (X_cr - X_eq) : 0.0;

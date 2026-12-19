@@ -765,7 +765,10 @@ public:
     //
     // Latent heat ΔHvap(T) is obtained from the Watson correlation
     //     ΔHvap(T) = HvapTb · ((Tc - T)/(Tc - Tb))^0.38
-    // which requires Tc, Tb and HvapTb to be supplied in the.dat file.
+    // which requires Tc, Tb and HvapTb to be supplied in the.dat file.  It is
+    // the RECORD'S correlation, to the real saturated vapour; a unit that
+    // closes a balance against streams reads `ThermoPackage::latentHeat`, the
+    // difference of the enthalpies the streams carry (W1c, 2026-12-19).
 
     //  A component with NO liquidHeatCapacity used to REFUSE here, while
     //  `ThermoPackage::speciesPhaseEnthalpy` answered the identical question

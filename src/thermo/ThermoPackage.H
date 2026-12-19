@@ -555,6 +555,47 @@ public:
     scalar H_stream_formation(scalar T_K, scalar P_Pa, scalar vapFrac,
                               const sVector& z) const;
 
+    // ---- THE LATENT HEAT A UNIT BALANCES WITH (W1c, 2026-12-19) ----------
+    //
+    // A unit that evaporates or condenses and closes a balance against its
+    // streams takes the latent heat from HERE, for any species:
+    //
+    //   latentHeat(i, T, P, y) = hbar_i^V(T, P, y) - h_i^L(T, P)     [J/mol]
+    //
+    //   hbar_i^V  the partial molar enthalpy of i in the vapour `y`, on the
+    //             surface H_real prices:  h_pure_ig_i(T) + d(N h_res)/dn_i,
+    //             h_res the EoS departure plus the association residual
+    //             (exactly 0 for an ideal, non-associating vapour);
+    //   h_i^L     the pure liquid i as H_stream_formation prices it at (T, P)
+    //             (its Cp and vaporisation datum, the pressure leg, or the
+    //             cubic's liquid root on a phiPhi package).
+    //
+    // The two legs are the ones the streams carry, so sum n_i latentHeat is
+    // the enthalpy the streams exchange and there is no second latent heat.
+    // It is NOT `Component::Hvap_latent`, the record's Watson correlation
+    // to the real vapour at saturation, which stays what it is: the property
+    // `Hvap_<component>`, the solubility parameter, K_b, published
+    // correlation inputs.
+    //
+    // A component on a pureFluids{} method takes BOTH legs from its own
+    // formulation (the vapour at its partial pressure), whose enthalpy datum
+    // is its own and must never be differenced with the elements datum.
+    // 0 at or above Tc: there is no liquid to leave.
+    //
+    // A species the package cannot place on the elements datum as a gas (no
+    // standardThermochemistry, no ideal-gas Cp, a datum on another rung) has
+    // no stream enthalpy to agree with: the record's Watson correlation
+    // answers, ANNOUNCED once by name (latentHeatOnSurface says which).
+    scalar latentHeat(std::size_t i, scalar T_K, scalar P_Pa,
+                      const sVector& y) const;
+    //  The same for the pure vapour of i (y = e_i).
+    scalar latentHeat(std::size_t i, scalar T_K, scalar P_Pa) const;
+    bool   latentHeatOnSurface(std::size_t i) const;
+    //  Does that vapour leg carry the real vapour's departure for i?  False
+    //  for an ideal-gas vapour, whose latent heat is to the ideal gas: a
+    //  reader that needs the REAL vapour (a relief load) asks this first.
+    bool   latentHeatToRealVapour(std::size_t i) const;
+
     // ---- THE ENTROPY COMPANIONS of the two above (DEV.md 4c C214 W1) -----
     //
     // The energy report prices a liquid on the per-species rung of

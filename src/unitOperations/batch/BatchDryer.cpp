@@ -289,7 +289,7 @@ void BatchDryer::initialise(const DictPtr&       unitDict,
     const scalar cpv = moist.cpIdealGas().Cp(T_air_) / Mv * 1000.0;
 
     T_wb_ = psychrometry::wetBulb(thermo, iWater_, Mv, Mc, cpc, cpv, P, T_air_, Y_air_,
-                                  who + " (operation.air)");
+                                  yCarrier_(), who + " (operation.air)");
 
     const scalar dY = psychrometry::Ysat(thermo, iWater_, Mv, Mc, P, T_wb_, who) - Y_air_;
     if (dY <= 0.0)
@@ -297,7 +297,7 @@ void BatchDryer::initialise(const DictPtr&       unitDict,
             " wet bulb does not exceed the declared air humidity -- there is"
             " no mass-transfer driving force, so nothing dries");
     R_c_       = kY_ * dY;                                    // kg/(m2 s)
-    lambda_wb_ = moist.Hvap_latent(T_wb_) / Mv * 1000.0;      // J/kg
+    lambda_wb_ = lambdaOf_(T_wb_);                          // J/kg
 
     //  THE SOLID'S TEMPERATURE: `held` (default) or `integrated`.
     const std::string solidTmode = op->lookupWordOrDefault("solidTemperature", "held");
@@ -460,8 +460,16 @@ scalar BatchDryer::flux_(scalar X) const
 
 scalar BatchDryer::lambdaOf_(scalar T) const
 {
-    const Component& moist = thermo_->comp(iWater_);
-    return moist.Hvap_latent(T) / moist.MW() * 1000.0;            // J/kg
+    //  the package's vapour less liquid (W1c), in air saturated at T
+    return psychrometry::latentHeat(*thermo_, iWater_, yCarrier_(), T,
+                                    state_.P);                    // J/kg
+}
+
+sVector BatchDryer::yCarrier_() const
+{
+    sVector y(thermo_->n(), 0.0);
+    y[iCarrier_] = 1.0;
+    return y;
 }
 
 scalar BatchDryer::heatCap_(scalar X) const

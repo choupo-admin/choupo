@@ -60,10 +60,12 @@ Description
                       drainage DECLARED; P1 = MAWP x 1.21 + 1 atm; the liquid
                       boils at its bubble point at P1 on the case's package
                       (`BubblePoint::compute`), the vapour is the incipient
-                      vapour y, and the molar latent heat is sum y_i dHvap_i
-                      (`Component::Hvap_latent`, the Watson term the package
-                      prices every liquid with, the same key the C61 EduTool
-                      reads).  A dissolved permanent gas above its critical
+                      vapour y, and the molar latent heat is sum y_i lambda_i,
+                      lambda_i the package's vapour less liquid at (T1, P1, y)
+                      (`ThermoPackage::latentHeat`) where its vapour carries a
+                      departure; on an ideal-gas vapour the record's Watson
+                      correlation to the real saturated vapour
+                      (`Component::Hvap_latent`), named on the run.  A dissolved permanent gas above its critical
                       temperature contributes no latent heat -- the package's
                       own liquid rung -- so the moles of the volatile solvent
                       boiled are exactly Q over ITS latent heat and the
