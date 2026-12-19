@@ -732,6 +732,7 @@
         "ponchon-savarit",
         "fug",
         "column-design",
+        "reboiler-condenser-choice",
         "feed-stage",
         "rayleigh",
         "equilibrium-or-rate-based",
@@ -810,6 +811,7 @@
             "ponchon-savarit",
             "fug",
             "column-design",
+            "reboiler-condenser-choice",
             "feed-stage",
             "rayleigh",
             "equilibrium-or-rate-based",
@@ -1759,6 +1761,12 @@
           "href": "/app/?workspace=methods&tool=column-design"
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -2271,8 +2279,8 @@
       ]
     }
   ],
-  "liveTools": 157,
-  "registryTools": 158,
+  "liveTools": 158,
+  "registryTools": 159,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2796,6 +2804,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+    },
+    {
+      "id": "reboiler-condenser-choice",
+      "label": "Reboiler and condenser",
+      "blurb": "A kettle and a thermosiphon on one duty, and the condenser.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "One column and one duty, the reboiler designed two ways by the engine: a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven by a density difference), with the coefficients, the critical flux and the circulation read from the engine's rows, the areas side by side, the effect of a hotter or colder steam and of the column pressure, the condenser variants (total or partial, the orientation of the tubes, the coolant) and the sentences the engine prints where it does not size an item; the engine rows of the decision tables; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
     },
     {
       "id": "packing-correlations",

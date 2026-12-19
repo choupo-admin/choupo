@@ -45428,6 +45428,32 @@ HETP section of the equilibrium-or-rate-based chapter, not by this one.
 Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660~\cite{RochaBravoFair1996}; Tsai, Seibert, Eldridge and Rochelle,
 AIChE J.\ 57 (2011) 1173; Billet and Schultes, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498~\cite{BilletSchultes1999}.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
 
+\section{Choosing the reboiler: what the chapter reads}\label{sec:reboiler-condenser-choice}
+
+The chapter \code{tool=reboiler-condenser-choice} of the EduTools Guide puts the two reboilers the design route sizes beside each other on one column and
+one duty.  The sizing is the engine's and is derived in Sections~\ref{sec:kettle-boiling} (the kettle: Mostinski's reduced-pressure law with Palen's pressure, bundle and mixture
+factors, the critical heat flux of a bundle and the vapour space) and~\ref{sec:thermosiphon-reboiler} (the vertical thermosiphon: the pressure balance of the loop, Chen's flow boiling, the sensible zone
+and the two limits); this section adds only the comparison.  Both cases are the same flowsheet to the last key, \code{column32\_kettle\_reboiler\_boiling} and
+\code{column32b\_thermosiphon\_reboiler}, and a test holds the column's rows and the condenser's equal.  The area of either route is
+\begin{equation}\label{eq:reboiler-area}
+A = \frac{|Q|}{U\,F\,\Delta T_\mathrm{lm}},
+\end{equation}
+with $U$ built from the boiling film, the heating-side film, the wall and the declared fouling; for the thermosiphon the tube has a boiling zone and a sensible zone, each with its own $U$,
+so the area is the sum of the two lengths and the quotient above holds for the whole tube only through an average.  The thermosiphon's loop closes when
+\begin{equation}\label{eq:reboiler-loop}
+\Delta P_\mathrm{leg} = \Delta P_\mathrm{static,2\phi} + \Delta P_\mathrm{acc} + \Delta P_\mathrm{f,boil} + \Delta P_\mathrm{f,sens} + \Delta P_\mathrm{f,in} + \Delta P_\mathrm{f,ret},
+\end{equation}
+and the circulation rate is the root of this balance; the page forms the sum of the six terms from the rows the design prints.  The condenser variants (step~8) are read from the same design route (Section~\ref{sec:condenser-zones}): the film of the condensing vapour is Nusselt's laminar film, on the outside of horizontal tubes in the shipped case,
+and the engine prints a warning where the film Reynolds number of a vertical arrangement leaves the laminar bound and another where the condensing vapour is a mixture whose vapour-side resistance is not credited.  The decision tables of step~9 carry engine rows only, each with the run it comes from.
+The page's own arithmetic is ratios of two engine rows, this sum, the difference of the
+steam and pool temperatures, and the area recovered from a duty, a coefficient and a temperature difference in the first problem.  The variants of the chapter (the steam level, the column pressure, the return line, the boiling law, and the condenser) are native runs of the two cases with one key changed,
+written by \code{bin/curate/c588\_reboiler\_runs.py}; the script stops if a run expected to be sized is refused and keeps the sentence the engine printed where it did not size an item.
+\emph{Validity.}  The cost of the area is the engine's single purchase curve for a shell-and-tube exchanger, which reads the area alone; below its fitted range the engine warns that the cost is extrapolated.
+The thermosiphon is limited by the critical heat flux of a vertical thermosiphon, by a mist bound on the mass flux and by the turbulent threshold of the tube friction factor; a horizontal thermosiphon, a pumped loop and
+the sizing of the lines are not modelled (Section~\ref{sec:thermosiphon-reboiler}).  The knob of the live card, the column pressure, is held to the range in which the column's own tray check reports no weeping, measured natively.
+\emph{Source}: Serth and Lestina, \emph{Process Heat Transfer}, 2nd ed.~\cite{SerthLestina2014}; Palen's design methods~\cite{Palen1988}; Chen's flow-boiling correlation~\cite{Chen1966}.
+Chapter: \code{tool=reboiler-condenser-choice} of the EduTools Guide.
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}

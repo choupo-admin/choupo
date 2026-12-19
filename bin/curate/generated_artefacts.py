@@ -129,6 +129,16 @@ ENTRIES = [
        [PY, "bin/curate/c733_packing_runs.py"],
        [PY, "bin/curate/c733_packing_runs.py", "--check"], "build",
        note="C733: recorded native runs of the packing cases (point by point); needs the built engine"),
+    _e("reboilerCondenserTable", ["gui/src/ui/methods/reboilerCondenserTable.json"],
+       [PY, "bin/curate/c588_reboiler_table.py"],
+       [PY, "bin/curate/c588_reboiler_table.py", "--check"], "pre",
+       note="C588: the reboiler and condenser chapter's golden rows, read from the expected files "
+            "of column32, column32b and column17"),
+    _e("reboilerCondenserRuns", ["gui/src/ui/methods/reboilerCondenserRuns.json"],
+       [PY, "bin/curate/c588_reboiler_runs.py"],
+       [PY, "bin/curate/c588_reboiler_runs.py", "--check"], "build",
+       note="C588: recorded native runs of column32 and column32b with one key changed, and the "
+            "pressure scan behind the knob's domain; needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",

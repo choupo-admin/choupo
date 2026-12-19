@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 124,
-  "linkCount": 876,
-  "chapterCount": 135,
+  "conceptCount": 159,
+  "linkCount": 1034,
+  "chapterCount": 149,
   "concepts": [
     {
       "id": "exact-differential",
@@ -48,6 +48,123 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "vapour-compression-cycle",
+      "name": "Vapour-compression cycle",
+      "terms": [
+        "vapour-compression cycle",
+        "vapour compression cycle",
+        "refrigeration cycle"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "why-the-fluid-boils-cold-and-condenses-hot",
+      "title": "Why the fluid boils cold and condenses hot",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "throttling",
+      "name": "Throttling",
+      "terms": [
+        "throttling",
+        "expansion valve"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "the-four-devices",
+      "title": "The four devices",
+      "linkedFrom": [
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "compressor-choice",
+          "marks": 1
+        },
+        {
+          "tool": "laval-nozzle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "coefficient-of-performance",
+      "name": "Coefficient of performance",
+      "terms": [
+        "coefficient of performance",
+        "COP"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "what-the-work-buys-the-coefficient-of-performance",
+      "title": "What the work buys: the coefficient of performance",
+      "linkedFrom": [
+        {
+          "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "heat-pump",
+      "name": "Heat pump",
+      "terms": [
+        "heat pump"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "what-the-work-buys-the-coefficient-of-performance",
+      "title": "What the work buys: the coefficient of performance",
+      "linkedFrom": [
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "temperature-lift",
+      "name": "Temperature lift",
+      "terms": [
+        "temperature lift"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "the-best-a-machine-could-do-the-carnot-bound",
+      "title": "The best a machine could do: the Carnot bound",
+      "linkedFrom": []
     },
     {
       "id": "antoine-equation",
@@ -285,6 +402,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "reboiler-condenser-choice",
           "marks": 1
         },
         {
@@ -588,7 +709,15 @@
       "title": "Boundary and streams",
       "linkedFrom": [
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "product-to-investment",
           "marks": 1
         }
       ]
@@ -624,7 +753,12 @@
       "toolLabel": "Process formulation",
       "key": "stream-variables-and-the-basis",
       "title": "Stream variables and the basis",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "steady-state",
@@ -649,12 +783,20 @@
           "marks": 1
         },
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "flash-operating-line",
           "marks": 1
         },
         {
           "tool": "tank-response",
           "marks": 2
+        },
+        {
+          "tool": "local-balance",
+          "marks": 1
         },
         {
           "tool": "column-system",
@@ -782,6 +924,10 @@
           "marks": 1
         },
         {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -848,6 +994,10 @@
         },
         {
           "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
           "marks": 1
         },
         {
@@ -963,6 +1113,10 @@
       "title": "Closure of a solved problem",
       "linkedFrom": [
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "orders-of-magnitude",
           "marks": 1
         },
@@ -972,6 +1126,10 @@
         },
         {
           "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "equations-to-result",
           "marks": 1
         }
       ]
@@ -1003,6 +1161,10 @@
         },
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -1158,6 +1320,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "sle-pair",
           "marks": 1
         },
@@ -1254,6 +1420,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
           "marks": 1
         },
         {
@@ -1476,6 +1646,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -1538,6 +1712,10 @@
       "key": "the-saturation-line-vapour-pressure-against-temperature",
       "title": "The saturation line: vapour pressure against temperature",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
         {
           "tool": "thermometer-trust",
           "marks": 1
@@ -1699,6 +1877,10 @@
           "marks": 2
         },
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "what-is-temperature",
           "marks": 1
         },
@@ -1732,6 +1914,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "reboiler-condenser-choice",
           "marks": 1
         },
         {
@@ -1921,6 +2107,14 @@
         {
           "tool": "rankine-cycle",
           "marks": 1
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
         }
       ]
     },
@@ -1936,6 +2130,10 @@
       "key": "inside-the-dome-quality-and-the-lever-rule",
       "title": "Inside the dome: quality and the lever rule",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
         {
           "tool": "ponchon-savarit",
           "marks": 1
@@ -1994,6 +2192,10 @@
       "key": "latent-heat-and-the-slope-of-the-saturation-line",
       "title": "Latent heat and the slope of the saturation line",
       "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
         {
           "tool": "property-origins",
           "marks": 1
@@ -2130,6 +2332,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-pump-cycle",
+          "marks": 2
+        },
+        {
           "tool": "flash-operating-line",
           "marks": 1
         },
@@ -2165,6 +2371,10 @@
       "title": "Outside the dome, and which pair of variables names a state",
       "linkedFrom": [
         {
+          "tool": "heat-pump-cycle",
+          "marks": 2
+        },
+        {
           "tool": "flash-operating-line",
           "marks": 1
         },
@@ -2174,6 +2384,10 @@
         },
         {
           "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "reboiler-condenser-choice",
           "marks": 1
         },
         {
@@ -2257,6 +2471,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
           "marks": 1
         },
         {
@@ -2466,6 +2684,14 @@
           "marks": 1
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "equations-to-result",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -2547,6 +2773,10 @@
         {
           "tool": "flash-operating-line",
           "marks": 2
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
         },
         {
           "tool": "mccabe",
@@ -2653,6 +2883,61 @@
       ]
     },
     {
+      "id": "nucleate-boiling",
+      "name": "Nucleate boiling",
+      "terms": [
+        "nucleate boiling",
+        "pool boiling"
+      ],
+      "not": [],
+      "tool": "reboiler-condenser-choice",
+      "toolLabel": "Reboiler and condenser",
+      "key": "the-kettle-a-pool-around-a-bundle",
+      "title": "The kettle: a pool around a bundle",
+      "linkedFrom": []
+    },
+    {
+      "id": "critical-heat-flux",
+      "name": "Critical heat flux",
+      "terms": [
+        "critical heat flux"
+      ],
+      "not": [],
+      "tool": "reboiler-condenser-choice",
+      "toolLabel": "Reboiler and condenser",
+      "key": "the-kettle-a-pool-around-a-bundle",
+      "title": "The kettle: a pool around a bundle",
+      "linkedFrom": []
+    },
+    {
+      "id": "thermosiphon-circulation",
+      "name": "Thermosiphon circulation",
+      "terms": [
+        "thermosiphon",
+        "circulation rate"
+      ],
+      "not": [],
+      "tool": "reboiler-condenser-choice",
+      "toolLabel": "Reboiler and condenser",
+      "key": "the-thermosiphon-a-loop-driven-by-a-density-difference",
+      "title": "The thermosiphon: a loop driven by a density difference",
+      "linkedFrom": []
+    },
+    {
+      "id": "film-condensation",
+      "name": "Film condensation",
+      "terms": [
+        "film condensation",
+        "condensate film"
+      ],
+      "not": [],
+      "tool": "reboiler-condenser-choice",
+      "toolLabel": "Reboiler and condenser",
+      "key": "the-condenser-where-the-vapour-condenses-and-how-much-of-it",
+      "title": "The condenser: where the vapour condenses and how much of it",
+      "linkedFrom": []
+    },
+    {
       "id": "effective-interfacial-area",
       "name": "Effective interfacial area of a packing",
       "terms": [
@@ -2704,6 +2989,218 @@
       "toolLabel": "Packings",
       "key": "pressure-drop-holdup-and-the-flood-point",
       "title": "Pressure drop, holdup and the flood point",
+      "linkedFrom": []
+    },
+    {
+      "id": "stoichiometric-coefficient",
+      "name": "Stoichiometric coefficient",
+      "terms": [
+        "stoichiometric coefficient",
+        "stoichiometric coefficients",
+        "stoichiometric number",
+        "stoichiometric numbers"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "species-stoichiometry-and-the-extent",
+      "title": "Species, stoichiometry and the extent",
+      "linkedFrom": [
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "tree-of-chemistry",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reaction-gibbs-energy",
+      "name": "Reaction Gibbs energy",
+      "terms": [
+        "reaction Gibbs energy",
+        "Gibbs energy of reaction"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-gibbs-energy-along-the-extent",
+      "title": "The Gibbs energy along the extent",
+      "linkedFrom": [
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "equilibrium-constant",
+      "name": "Equilibrium constant",
+      "terms": [
+        "equilibrium constant",
+        "equilibrium constants"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-equilibrium-constant-from-the-chemical-potentials",
+      "title": "The equilibrium constant from the chemical potentials",
+      "linkedFrom": [
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reaction-quotient",
+      "name": "Reaction quotient",
+      "terms": [
+        "reaction quotient",
+        "quotient of the activities"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-quotient-and-the-direction-of-change",
+      "title": "The quotient and the direction of change",
+      "linkedFrom": [
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "le-chatelier",
+      "name": "Le Chatelier's principle",
+      "terms": [
+        "Le Chatelier's principle",
+        "Le Chatelier"
+      ],
+      "not": [],
+      "tool": "reaction-equilibrium",
+      "toolLabel": "Reaction equilibrium",
+      "key": "the-quotient-and-the-direction-of-change",
+      "title": "The quotient and the direction of change",
       "linkedFrom": []
     },
     {
@@ -2921,6 +3418,10 @@
           "marks": 1
         },
         {
+          "tool": "equations-to-result",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -3048,6 +3549,589 @@
       "toolLabel": "The principle of a unit operation",
       "key": "stages-repeated-against-a-flow",
       "title": "Stages repeated against a flow",
+      "linkedFrom": []
+    },
+    {
+      "id": "flux",
+      "name": "Flux",
+      "terms": [
+        "flux",
+        "fluxes"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "the-balance-on-a-differential-volume",
+      "title": "The balance on a differential volume",
+      "linkedFrom": [
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "pool-fire",
+          "marks": 1
+        },
+        {
+          "tool": "stack-dispersion",
+          "marks": 1
+        },
+        {
+          "tool": "ip-strategy",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        },
+        {
+          "tool": "laval-nozzle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "newtons-law-of-viscosity",
+      "name": "Newton's law of viscosity",
+      "terms": [
+        "Newton's law of viscosity"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "three-flux-laws-with-one-form",
+      "title": "Three flux laws with one form",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fouriers-law",
+      "name": "Fourier's law",
+      "terms": [
+        "Fourier's law",
+        "Fourier's law of conduction"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "three-flux-laws-with-one-form",
+      "title": "Three flux laws with one form",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "ficks-law",
+      "name": "Fick's law",
+      "terms": [
+        "Fick's law",
+        "Fick's law of diffusion"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "three-flux-laws-with-one-form",
+      "title": "Three flux laws with one form",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "boundary-condition",
+      "name": "Boundary condition",
+      "terms": [
+        "boundary condition",
+        "boundary conditions"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "boundary-conditions-and-the-heat-balance-of-the-same-volume",
+      "title": "Boundary conditions and the heat balance of the same volume",
+      "linkedFrom": [
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "driving-force",
+      "name": "Driving force",
+      "terms": [
+        "driving force",
+        "driving forces"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "from-the-gradient-at-a-wall-to-a-transfer-coefficient",
+      "title": "From the gradient at a wall to a transfer coefficient",
+      "linkedFrom": [
+        {
+          "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "marks": 1
+        },
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "phase-contact",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-operation",
+          "marks": 1
+        },
+        {
+          "tool": "kremser",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 2
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "lub-scaleup",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "boundary-layer",
+      "name": "Boundary layer",
+      "terms": [
+        "boundary layer",
+        "boundary layers"
+      ],
+      "not": [],
+      "tool": "local-balance",
+      "toolLabel": "Local balances and fluxes",
+      "key": "from-the-gradient-at-a-wall-to-a-transfer-coefficient",
+      "title": "From the gradient at a wall to a transfer coefficient",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "methane-assembly",
+          "marks": 1
+        },
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "production-capacity",
+      "name": "Production capacity",
+      "terms": [
+        "production capacity"
+      ],
+      "not": [],
+      "tool": "product-to-investment",
+      "toolLabel": "From product to investment",
+      "key": "the-product-the-capacity-and-the-time-on-stream",
+      "title": "The product, the capacity and the time on stream",
+      "linkedFrom": []
+    },
+    {
+      "id": "economic-potential",
+      "name": "Economic potential",
+      "terms": [
+        "economic potential"
+      ],
+      "not": [],
+      "tool": "product-to-investment",
+      "toolLabel": "From product to investment",
+      "key": "input-output-structure-and-the-economic-potential",
+      "title": "Input-output structure and the economic potential",
+      "linkedFrom": []
+    },
+    {
+      "id": "decision-hierarchy",
+      "name": "Hierarchy of decisions",
+      "terms": [
+        "hierarchy of decisions",
+        "decision hierarchy"
+      ],
+      "not": [],
+      "tool": "product-to-investment",
+      "toolLabel": "From product to investment",
+      "key": "the-hierarchy-of-decisions",
+      "title": "The hierarchy of decisions",
+      "linkedFrom": []
+    },
+    {
+      "id": "residual",
+      "name": "Residual",
+      "terms": [
+        "residual",
+        "residuals"
+      ],
+      "not": [
+        "residual stress",
+        "residual liquid",
+        "residual curve",
+        "residual curves",
+        "residual moisture"
+      ],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "an-equation-as-a-residual",
+      "title": "An equation as a residual",
+      "linkedFrom": []
+    },
+    {
+      "id": "initial-estimate",
+      "name": "Initial estimate",
+      "terms": [
+        "initial estimate",
+        "initial estimates",
+        "initial guess",
+        "starting value",
+        "first estimate"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "one-unknown-solved-by-iteration",
+      "title": "One unknown, solved by iteration",
+      "linkedFrom": []
+    },
+    {
+      "id": "fixed-point-iteration",
+      "name": "Fixed-point iteration",
+      "terms": [
+        "fixed-point iteration",
+        "fixed point iteration",
+        "direct substitution",
+        "successive substitution"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "fixed-point-and-newton-scalar-and-vector",
+      "title": "Fixed point and Newton, scalar and vector",
+      "linkedFrom": []
+    },
+    {
+      "id": "newton-method",
+      "name": "Newton's method",
+      "terms": [
+        "Newton's method",
+        "Newton method",
+        "Newton-Raphson",
+        "Newton iteration",
+        "Newton step"
+      ],
+      "not": [
+        "Gauss-Newton",
+        "quasi-Newton"
+      ],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "fixed-point-and-newton-scalar-and-vector",
+      "title": "Fixed point and Newton, scalar and vector",
+      "linkedFrom": [
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-isotherms",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "tear-streams",
+          "marks": 1
+        },
+        {
+          "tool": "linear-algebra-without-pain",
+          "marks": 1
+        },
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        },
+        {
+          "tool": "quasi-newton",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "order-of-convergence",
+      "name": "Order of convergence",
+      "terms": [
+        "order of convergence",
+        "rate of convergence",
+        "convergence rate",
+        "quadratic convergence",
+        "linear convergence"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "how-fast-the-order-of-convergence",
+      "title": "How fast: the order of convergence",
+      "linkedFrom": []
+    },
+    {
+      "id": "convergence-criterion",
+      "name": "Convergence criterion",
+      "terms": [
+        "convergence criterion",
+        "convergence criteria",
+        "tolerance",
+        "convergence tolerance"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "when-to-stop-tolerance-and-what-converged-says",
+      "title": "When to stop: tolerance and what \"converged\" says",
+      "linkedFrom": []
+    },
+    {
+      "id": "measurement-uncertainty",
+      "name": "Measurement uncertainty",
+      "terms": [
+        "measurement uncertainty",
+        "uncertainty of a measurement",
+        "experimental uncertainty",
+        "stated uncertainty"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "a-measurement-and-its-uncertainty",
+      "title": "A measurement and its uncertainty",
       "linkedFrom": []
     },
     {
@@ -3504,6 +4588,10 @@
           "marks": 1
         },
         {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 2
         },
@@ -3538,6 +4626,10 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -3749,6 +4841,10 @@
           "marks": 1
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -3793,6 +4889,10 @@
       "title": "Log-mean temperature difference",
       "linkedFrom": [
         {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -3833,6 +4933,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
           "marks": 1
         },
         {
@@ -3891,6 +4995,10 @@
         {
           "tool": "orders-of-magnitude",
           "marks": 2
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
         },
         {
           "tool": "pump-system",
@@ -4331,6 +5439,10 @@
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "levenspiel",
           "marks": 1
         },
@@ -4530,6 +5642,10 @@
           "marks": 1
         },
         {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -4579,69 +5695,6 @@
         },
         {
           "tool": "breakthrough",
-          "marks": 1
-        },
-        {
-          "tool": "route-screening",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "equilibrium-constant",
-      "name": "Equilibrium constant",
-      "terms": [
-        "equilibrium constant",
-        "equilibrium constants"
-      ],
-      "not": [],
-      "tool": "standard-state",
-      "toolLabel": "Enthalpy, standard state and equilibrium",
-      "key": "temperature-dependence-of-the-equilibrium-constant",
-      "title": "Temperature dependence of the equilibrium constant",
-      "linkedFrom": [
-        {
-          "tool": "claus-gibbs",
-          "marks": 1
-        },
-        {
-          "tool": "sour-water",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-temperature",
-          "marks": 1
-        },
-        {
-          "tool": "fast-and-slow",
-          "marks": 1
-        },
-        {
-          "tool": "reactor-ladder",
-          "marks": 1
-        },
-        {
-          "tool": "approach-to-equilibrium",
-          "marks": 1
-        },
-        {
-          "tool": "reaction-enthalpy",
-          "marks": 1
-        },
-        {
-          "tool": "equilibrium-landscapes",
-          "marks": 1
-        },
-        {
-          "tool": "declared-pathways",
-          "marks": 1
-        },
-        {
-          "tool": "syngas",
-          "marks": 1
-        },
-        {
-          "tool": "element-potential",
           "marks": 1
         },
         {
@@ -4778,6 +5831,10 @@
       "title": "Thiele modulus",
       "linkedFrom": [
         {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -4815,6 +5872,10 @@
       "key": "tear-stream-and-the-fixed-point-problem",
       "title": "Tear stream and the fixed-point problem",
       "linkedFrom": [
+        {
+          "tool": "equations-to-result",
+          "marks": 1
+        },
         {
           "tool": "column-network",
           "marks": 1
@@ -4856,6 +5917,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "equations-to-result",
           "marks": 1
         },
         {
@@ -4904,131 +5969,6 @@
         },
         {
           "tool": "element-potential",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "newton-method",
-      "name": "Newton's method",
-      "terms": [
-        "Newton's method",
-        "Newton method",
-        "Newton-Raphson",
-        "Newton iteration",
-        "Newton step"
-      ],
-      "not": [
-        "Gauss-Newton",
-        "quasi-Newton"
-      ],
-      "tool": "relaxation",
-      "toolLabel": "Relaxation (the first rung of recycle numerics)",
-      "key": "newton-s-method-and-the-line-search",
-      "title": "Newton's method and the line search",
-      "linkedFrom": [
-        {
-          "tool": "four-ways-mixture",
-          "marks": 1
-        },
-        {
-          "tool": "claus-gibbs",
-          "marks": 1
-        },
-        {
-          "tool": "sour-water",
-          "marks": 1
-        },
-        {
-          "tool": "flash-operating-line",
-          "marks": 1
-        },
-        {
-          "tool": "bjerrum",
-          "marks": 1
-        },
-        {
-          "tool": "equilibrium-or-rate-based",
-          "marks": 1
-        },
-        {
-          "tool": "rayleigh",
-          "marks": 1
-        },
-        {
-          "tool": "residue-curves",
-          "marks": 1
-        },
-        {
-          "tool": "column-design",
-          "marks": 1
-        },
-        {
-          "tool": "feed-stage",
-          "marks": 1
-        },
-        {
-          "tool": "levenspiel",
-          "marks": 1
-        },
-        {
-          "tool": "reactor-ladder",
-          "marks": 1
-        },
-        {
-          "tool": "syngas",
-          "marks": 1
-        },
-        {
-          "tool": "adsorption-isotherms",
-          "marks": 1
-        },
-        {
-          "tool": "hunter-nash",
-          "marks": 1
-        },
-        {
-          "tool": "thiele",
-          "marks": 1
-        },
-        {
-          "tool": "tear-streams",
-          "marks": 1
-        },
-        {
-          "tool": "linear-algebra-without-pain",
-          "marks": 1
-        },
-        {
-          "tool": "wegstein",
-          "marks": 1
-        },
-        {
-          "tool": "quasi-newton",
-          "marks": 1
-        },
-        {
-          "tool": "interior-point",
-          "marks": 1
-        },
-        {
-          "tool": "element-potential",
-          "marks": 1
-        },
-        {
-          "tool": "run-log",
-          "marks": 1
-        },
-        {
-          "tool": "route-screening",
-          "marks": 1
-        },
-        {
-          "tool": "gas-line",
-          "marks": 1
-        },
-        {
-          "tool": "how-many-phases",
           "marks": 1
         }
       ]
@@ -5134,6 +6074,41 @@
       ]
     },
     {
+      "id": "capital-cost",
+      "name": "Capital cost",
+      "terms": [
+        "capital cost",
+        "total capital investment"
+      ],
+      "not": [],
+      "tool": "plant-cost",
+      "toolLabel": "Capital cost of a plant",
+      "key": "fixed-capital-working-capital-and-the-estimate-class",
+      "title": "Fixed capital, working capital and the estimate class",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "front-end-loading",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "six-tenths-rule",
       "name": "Six-tenths rule",
       "terms": [
@@ -5145,6 +6120,175 @@
       "key": "purchased-cost-as-a-function-of-size",
       "title": "Purchased cost as a function of size",
       "linkedFrom": []
+    },
+    {
+      "id": "operating-cost",
+      "name": "Operating cost",
+      "terms": [
+        "operating cost",
+        "cost of manufacture"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
+      "title": "Cost of manufacture: the itemised sum and the three-term form",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "limiting-reactant",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "demand-forecast",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "cash-flow",
+      "name": "Cash flow",
+      "terms": [
+        "cash flow"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "front-end-loading",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "patent-expiry",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "demand-forecast",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "net-present-value",
+      "name": "Net present value",
+      "terms": [
+        "net present value",
+        "NPV"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "discount-rate",
+      "name": "Discount rate",
+      "terms": [
+        "discount rate"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "patent-expiry",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "break-even",
+      "name": "Break-even",
+      "terms": [
+        "break-even",
+        "break even"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "break-even-the-operating-npv-and-price-answers",
+      "title": "Break-even: the operating, NPV and price answers",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "friction-factor",
@@ -5378,6 +6522,10 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "vapour-compression-cycle",
+          "in": "System and boundary"
+        },
+        {
           "concept": "saturation",
           "in": "State and its variables"
         },
@@ -5427,6 +6575,61 @@
         {
           "concept": "vapour-quality",
           "in": "The exhaust: quality and moisture"
+        }
+      ]
+    },
+    {
+      "tool": "heat-pump-cycle",
+      "label": "How a heat pump works",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "Why the fluid boils cold and condenses hot"
+        },
+        {
+          "concept": "saturation",
+          "in": "Why the fluid boils cold and condenses hot"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Why the fluid boils cold and condenses hot"
+        },
+        {
+          "concept": "vapour-quality",
+          "in": "The four devices"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "The four devices"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Energy in, energy out"
+        },
+        {
+          "concept": "system-boundary",
+          "in": "Energy in, energy out"
+        },
+        {
+          "concept": "balance-closure",
+          "in": "Energy in, energy out"
+        },
+        {
+          "concept": "superheat",
+          "in": "The cycle on the T-s diagram"
+        },
+        {
+          "concept": "subcooling",
+          "in": "The cycle on the T-s diagram"
+        },
+        {
+          "concept": "superheat",
+          "in": "Saturated exits unless a knob says otherwise"
+        },
+        {
+          "concept": "subcooling",
+          "in": "Saturated exits unless a knob says otherwise"
         }
       ]
     },
@@ -6055,6 +7258,10 @@
           "in": "Gibbs-energy minimisation with element balances"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
           "concept": "fugacity",
           "in": "Gibbs-energy minimisation with element balances"
         },
@@ -6127,6 +7334,10 @@
         },
         {
           "concept": "equilibrium-constant",
+          "in": "Speciation equations and electroneutrality"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Speciation equations and electroneutrality"
         },
         {
@@ -6385,6 +7596,10 @@
           "in": "Open systems: what a mole of a component adds"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Equilibrium as the minimum of the Gibbs energy"
+        },
+        {
           "concept": "saturation",
           "in": "Equilibrium as the minimum of the Gibbs energy"
         },
@@ -6549,6 +7764,10 @@
           "in": "The two duties, and what could supply them"
         },
         {
+          "concept": "heat-pump",
+          "in": "The two duties, and what could supply them"
+        },
+        {
           "concept": "degrees-of-freedom",
           "in": "A column that does not converge"
         }
@@ -6560,6 +7779,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "heat-pump",
+          "in": "The drop the ledger does not see"
+        },
+        {
           "concept": "subcooling",
           "in": "The heat pump: what the loop moves"
         },
@@ -6570,6 +7793,57 @@
         {
           "concept": "relative-volatility",
           "in": "Why a close-boiling split suits a heat pump"
+        },
+        {
+          "concept": "coefficient-of-performance",
+          "in": "Why a close-boiling split suits a heat pump"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Against a membrane or any other separation"
+        }
+      ]
+    },
+    {
+      "tool": "reboiler-condenser-choice",
+      "label": "Reboiler and condenser",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "dew-point",
+          "in": "What the column hands over"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "What the column hands over"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "The level of the utility and the temperature difference"
+        },
+        {
+          "concept": "log-mean-difference",
+          "in": "The level of the utility and the temperature difference"
+        },
+        {
+          "concept": "vapour-quality",
+          "in": "The thermosiphon: a loop driven by a density difference"
+        },
+        {
+          "concept": "subcooling",
+          "in": "The thermosiphon: a loop driven by a density difference"
+        },
+        {
+          "concept": "saturation",
+          "in": "The thermosiphon: a loop driven by a density difference"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "The thermosiphon: a loop driven by a density difference"
+        },
+        {
+          "concept": "azeotrope",
+          "in": "The condenser: where the vapour condenses and how much of it"
         }
       ]
     },
@@ -6587,6 +7861,10 @@
           "in": "What a packed bed asks of a correlation"
         },
         {
+          "concept": "flux",
+          "in": "What a packed bed asks of a correlation"
+        },
+        {
           "concept": "transfer-unit",
           "in": "What a packed bed asks of a correlation"
         },
@@ -6597,6 +7875,41 @@
         {
           "concept": "stripping-factor",
           "in": "Two models on one bed"
+        }
+      ]
+    },
+    {
+      "tool": "reaction-equilibrium",
+      "label": "Reaction equilibrium",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "extent-of-reaction",
+          "in": "Species, stoichiometry and the extent"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "The Gibbs energy along the extent"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "The Gibbs energy along the extent"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "The equilibrium constant from the chemical potentials"
+        },
+        {
+          "concept": "vant-hoff-equation",
+          "in": "The equilibrium constant from the chemical potentials"
+        },
+        {
+          "concept": "element-balance",
+          "in": "Several reactions and the element balances"
+        },
+        {
+          "concept": "fugacity",
+          "in": "One reaction of ideal gases"
         }
       ]
     },
@@ -6643,6 +7956,107 @@
       ]
     },
     {
+      "tool": "local-balance",
+      "label": "Local balances and fluxes",
+      "homes": 7,
+      "marks": [
+        {
+          "concept": "steady-state",
+          "in": "The balance on a differential volume"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "The three coefficients and their units"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "The three coefficients and their units"
+        },
+        {
+          "concept": "thiele-modulus",
+          "in": "A species balance in a sphere with reaction"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "From the gradient at a wall to a transfer coefficient"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "From the gradient at a wall to a transfer coefficient"
+        },
+        {
+          "concept": "component-balance",
+          "in": "Momentum is stated, not run"
+        }
+      ]
+    },
+    {
+      "tool": "product-to-investment",
+      "label": "From product to investment",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "system-boundary",
+          "in": "The product, the capacity and the time on stream"
+        },
+        {
+          "concept": "basis-of-calculation",
+          "in": "The product, the capacity and the time on stream"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "What is bought once and what is paid every year"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "What is bought once and what is paid every year"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "break-even",
+          "in": "Money in time: the investment decision"
+        }
+      ]
+    },
+    {
+      "tool": "equations-to-result",
+      "label": "From equations to a result",
+      "homes": 7,
+      "marks": [
+        {
+          "concept": "bubble-point",
+          "in": "An equation as a residual"
+        },
+        {
+          "concept": "tear-stream",
+          "in": "Fixed point and Newton, scalar and vector"
+        },
+        {
+          "concept": "jacobian",
+          "in": "Fixed point and Newton, scalar and vector"
+        },
+        {
+          "concept": "balance-closure",
+          "in": "When to stop: tolerance and what \"converged\" says"
+        },
+        {
+          "concept": "ph",
+          "in": "A measurement and its uncertainty"
+        }
+      ]
+    },
+    {
       "tool": "column-system",
       "label": "column-system",
       "homes": 0,
@@ -6653,6 +8067,10 @@
         },
         {
           "concept": "component-balance",
+          "in": "Products and the overall balances"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Products and the overall balances"
         },
         {
@@ -7137,6 +8555,10 @@
         {
           "concept": "dew-point",
           "in": "Product temperatures and duties"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "Equipment sizing"
         }
       ]
     },
@@ -7202,7 +8624,15 @@
           "in": "Rate-based model of a packed segment"
         },
         {
+          "concept": "driving-force",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
           "concept": "newton-method",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
+          "concept": "flux",
           "in": "Rate-based model of a packed segment"
         },
         {
@@ -7276,6 +8706,10 @@
           "in": "Equilibrium moisture content and the sorption isotherm"
         },
         {
+          "concept": "flux",
+          "in": "Free moisture"
+        },
+        {
           "concept": "time-constant",
           "in": "Free moisture"
         },
@@ -7289,6 +8723,10 @@
         },
         {
           "concept": "latent-heat",
+          "in": "Gas humidity and the constant drying rate"
+        },
+        {
+          "concept": "driving-force",
           "in": "Gas humidity and the constant drying rate"
         }
       ]
@@ -7331,6 +8769,10 @@
           "in": "Wet-bulb temperature"
         },
         {
+          "concept": "driving-force",
+          "in": "Wet-bulb temperature"
+        },
+        {
           "concept": "thermal-diffusivity",
           "in": "Wet-bulb temperature"
         },
@@ -7348,6 +8790,10 @@
         {
           "concept": "henry-law",
           "in": "Equilibrium line"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Minimum solvent ratio"
         },
         {
           "concept": "enhancement-factor",
@@ -7377,6 +8823,10 @@
           "in": "The stirred tank: the operating line and the isotherm"
         },
         {
+          "concept": "driving-force",
+          "in": "Rates: resistances in series"
+        },
+        {
           "concept": "steady-state",
           "in": "Regeneration and the cycle"
         }
@@ -7400,6 +8850,10 @@
           "in": "Equilibrium line: Henry's law"
         },
         {
+          "concept": "driving-force",
+          "in": "Minimum liquid-to-gas ratio"
+        },
+        {
           "concept": "hetp",
           "in": "Ideal stages"
         },
@@ -7415,7 +8869,15 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "driving-force",
+          "in": "Differential balance and the transfer unit"
+        },
+        {
           "concept": "operating-line",
+          "in": "Differential balance and the transfer unit"
+        },
+        {
+          "concept": "flux",
           "in": "Differential balance and the transfer unit"
         },
         {
@@ -7476,6 +8938,14 @@
         {
           "concept": "steady-state",
           "in": "Two-film model of the interfacial flux"
+        },
+        {
+          "concept": "flux",
+          "in": "Two-film model of the interfacial flux"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Film coefficients and their driving forces"
         },
         {
           "concept": "partial-pressure",
@@ -7557,6 +9027,22 @@
           "in": "Cooling water and air"
         },
         {
+          "concept": "coefficient-of-performance",
+          "in": "Refrigeration: work per unit of cold"
+        },
+        {
+          "concept": "throttling",
+          "in": "Refrigeration: work per unit of cold"
+        },
+        {
+          "concept": "vapour-compression-cycle",
+          "in": "Refrigerants and their temperature ranges"
+        },
+        {
+          "concept": "heat-pump",
+          "in": "Heat pumps"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Heat recovery before the cold utility"
         },
@@ -7601,6 +9087,14 @@
         {
           "concept": "saturation",
           "in": "Energy balance of each stream"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Local rate equation"
+        },
+        {
+          "concept": "flux",
+          "in": "Overall coefficient: resistances in series"
         },
         {
           "concept": "order-of-magnitude",
@@ -7657,6 +9151,10 @@
           "in": "Net positive suction head"
         },
         {
+          "concept": "throttling",
+          "in": "Flow control: throttling and speed"
+        },
+        {
           "concept": "raoult-law",
           "in": "NPSH is computed for the pump on a declared curve only."
         }
@@ -7701,6 +9199,14 @@
         {
           "concept": "triple-point",
           "in": "Classification of dryers"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
+          "concept": "flux",
+          "in": "Balances along the dryer, as the engine solves them"
         },
         {
           "concept": "lewis-number",
@@ -7759,6 +9265,17 @@
       ]
     },
     {
+      "tool": "compressor-choice",
+      "label": "compressor-choice",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "throttling",
+          "in": "Surge margin and the anti-surge recycle"
+        }
+      ]
+    },
+    {
       "tool": "control-valve",
       "label": "control-valve",
       "homes": 0,
@@ -7783,6 +9300,22 @@
       "homes": 13,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "newtons-law-of-viscosity",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "fouriers-law",
+          "in": "Three diffusivities with one unit"
+        },
+        {
+          "concept": "ficks-law",
+          "in": "Three diffusivities with one unit"
+        },
+        {
           "concept": "pi-theorem",
           "in": "Three diffusivities with one unit"
         },
@@ -7793,6 +9326,10 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "The analogy between heat and mass transfer"
         },
         {
           "concept": "diffusion-time",
@@ -7910,7 +9447,15 @@
           "in": "Laminar flow: a group drops out, the other enters as a power"
         },
         {
+          "concept": "boundary-layer",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
           "concept": "nusselt-number",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "flux",
           "in": "The boundary layer slaved to the outer flow"
         },
         {
@@ -7960,6 +9505,10 @@
         {
           "concept": "fall-off",
           "in": "Pressure-dependent recombination of methyl radicals"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "Idealisation of the shock tube"
         }
       ]
     },
@@ -8005,6 +9554,10 @@
       "marks": [
         {
           "concept": "operating-line",
+          "in": "The Merkel diagram"
+        },
+        {
+          "concept": "driving-force",
           "in": "The Merkel diagram"
         },
         {
@@ -8306,6 +9859,10 @@
       "homes": 6,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Stoichiometry, extent of reaction and conversion"
+        },
+        {
           "concept": "damkohler-number",
           "in": "Continuous stirred-tank reactor"
         },
@@ -8357,6 +9914,10 @@
           "in": "Rate law and concentration basis"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Rate law and concentration basis"
+        },
+        {
           "concept": "yield",
           "in": "Single reaction"
         },
@@ -8388,6 +9949,14 @@
           "in": "Conversion reactor"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Conversion reactor"
+        },
+        {
+          "concept": "reaction-quotient",
+          "in": "Equilibrium reactor"
+        },
+        {
           "concept": "newton-method",
           "in": "Equilibrium reactor"
         },
@@ -8397,6 +9966,10 @@
         },
         {
           "concept": "vant-hoff-equation",
+          "in": "Equilibrium reactor"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
           "in": "Equilibrium reactor"
         },
         {
@@ -8470,6 +10043,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Standard reaction enthalpy"
+        },
+        {
           "concept": "latent-heat",
           "in": "Kirchhoff's relation"
         },
@@ -8506,7 +10083,7 @@
     {
       "tool": "standard-state",
       "label": "Enthalpy, standard state and equilibrium",
-      "homes": 2,
+      "homes": 1,
       "marks": [
         {
           "concept": "equation-of-state",
@@ -8514,6 +10091,10 @@
         },
         {
           "concept": "element-balance",
+          "in": "Zero of enthalpy"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Zero of enthalpy"
         },
         {
@@ -8533,11 +10114,23 @@
           "in": "Temperature dependence of the equilibrium constant"
         },
         {
+          "concept": "reaction-gibbs-energy",
+          "in": "Temperature dependence of the equilibrium constant"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "Temperature dependence of the equilibrium constant"
+        },
+        {
           "concept": "fugacity",
           "in": "Temperature dependence of the equilibrium constant"
         },
         {
           "concept": "partial-pressure",
+          "in": "Temperature dependence of the equilibrium constant"
+        },
+        {
+          "concept": "reaction-quotient",
           "in": "Temperature dependence of the equilibrium constant"
         }
       ]
@@ -8573,6 +10166,10 @@
         },
         {
           "concept": "percent-excess",
+          "in": "Excess at the inlet and the recirculation ratio"
+        },
+        {
+          "concept": "operating-cost",
           "in": "Excess at the inlet and the recirculation ratio"
         }
       ]
@@ -8615,6 +10212,10 @@
           "in": "Global direction of the approach and a minor product"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Standard Gibbs energy of three routes to ammonia"
+        },
+        {
           "concept": "partial-pressure",
           "in": "Standard Gibbs energy of three routes to ammonia"
         },
@@ -8639,6 +10240,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Species list and reaction list"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
           "in": "Species list and reaction list"
         },
         {
@@ -8683,6 +10288,14 @@
         {
           "concept": "partial-pressure",
           "in": "Equilibrium of steam reforming: effect of temperature and pressure"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "Equilibrium of steam reforming: effect of temperature and pressure"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
+          "in": "Water-gas shift equilibrium"
         },
         {
           "concept": "element-balance",
@@ -8775,6 +10388,10 @@
           "in": "Time-limited operation"
         },
         {
+          "concept": "driving-force",
+          "in": "Remedies by limit"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Remedies by limit"
         }
@@ -8785,6 +10402,10 @@
       "label": "drying",
       "homes": 0,
       "marks": [
+        {
+          "concept": "flux",
+          "in": "The drying curve"
+        },
         {
           "concept": "latent-heat",
           "in": "Constant-rate period"
@@ -8803,6 +10424,10 @@
         },
         {
           "concept": "mass-transfer-coefficient",
+          "in": "Constant-rate period"
+        },
+        {
+          "concept": "driving-force",
           "in": "Constant-rate period"
         },
         {
@@ -8880,7 +10505,15 @@
           "in": "Intraparticle resistance and the Biot number"
         },
         {
+          "concept": "driving-force",
+          "in": "Intraparticle resistance and the Biot number"
+        },
+        {
           "concept": "partial-pressure",
+          "in": "Solid-phase linear driving force: the engine's batch adsorber"
+        },
+        {
+          "concept": "driving-force",
           "in": "Solid-phase linear driving force: the engine's batch adsorber"
         },
         {
@@ -8913,6 +10546,14 @@
       "label": "Fixed-bed adsorption: the breakthrough curve",
       "homes": 1,
       "marks": [
+        {
+          "concept": "driving-force",
+          "in": "Bed balance and linear driving force"
+        },
+        {
+          "concept": "flux",
+          "in": "Bed balance and linear driving force"
+        },
         {
           "concept": "peclet-number",
           "in": "Bed balance and linear driving force"
@@ -8957,6 +10598,10 @@
           "in": "Breakthrough curve and breakthrough time"
         },
         {
+          "concept": "driving-force",
+          "in": "Breakthrough curve and breakthrough time"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Scale-up at constant superficial velocity"
         },
@@ -8976,8 +10621,20 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "driving-force",
+          "in": "Elution column"
+        },
+        {
           "concept": "partial-pressure",
           "in": "Elution column"
+        },
+        {
+          "concept": "flux",
+          "in": "Elution column"
+        },
+        {
+          "concept": "boundary-condition",
+          "in": "Moments of the peak"
         },
         {
           "concept": "peclet-number",
@@ -9026,6 +10683,14 @@
           "in": "Recovery, stage cut and rejection"
         },
         {
+          "concept": "flux",
+          "in": "Flux, permeance and driving force"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Flux, permeance and driving force"
+        },
+        {
           "concept": "chemical-potential",
           "in": "Flux, permeance and driving force"
         },
@@ -9061,7 +10726,15 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Flux, pressure and the plateau"
+        },
+        {
           "concept": "mass-transfer-coefficient",
+          "in": "Flux, pressure and the plateau"
+        },
+        {
+          "concept": "boundary-layer",
           "in": "Flux, pressure and the plateau"
         },
         {
@@ -9078,6 +10751,14 @@
         {
           "concept": "steady-state",
           "in": "State variables of a batch membrane run"
+        },
+        {
+          "concept": "flux",
+          "in": "State variables of a batch membrane run"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Fouling resistance and Hermia's blocking laws"
         },
         {
           "concept": "logarithmic-scale",
@@ -9138,6 +10819,10 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "boundary-condition",
+          "in": "Concentration profile"
+        },
+        {
           "concept": "newton-method",
           "in": "Concentration profile"
         },
@@ -9148,6 +10833,14 @@
         {
           "concept": "jacobian",
           "in": "Concentration profile"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "Concentration profile"
+        },
+        {
+          "concept": "flux",
+          "in": "Effectiveness factor"
         },
         {
           "concept": "arrhenius-law",
@@ -9256,12 +10949,16 @@
     },
     {
       "tool": "relaxation",
-      "label": "Relaxation (the first rung of recycle numerics)",
-      "homes": 1,
+      "label": "relaxation",
+      "homes": 0,
       "marks": [
         {
           "concept": "tear-stream",
           "in": "Direct substitution and the loop gain"
+        },
+        {
+          "concept": "newton-method",
+          "in": "Newton's method and the line search"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -9323,7 +11020,12 @@
       "tool": "optimizers",
       "label": "Optimisation of a flowsheet",
       "homes": 1,
-      "marks": []
+      "marks": [
+        {
+          "concept": "capital-cost",
+          "in": "Problem statement and test landscapes"
+        }
+      ]
     },
     {
       "tool": "quasi-newton",
@@ -9424,6 +11126,10 @@
           "in": "Newton iteration and line search"
         },
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Element potentials at the converged state"
+        },
+        {
           "concept": "equilibrium-constant",
           "in": "Element potentials at the converged state"
         },
@@ -9488,6 +11194,21 @@
       ]
     },
     {
+      "tool": "front-end-loading",
+      "label": "front-end-loading",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "capital-cost",
+          "in": "Choupo at each stage"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Choupo at each stage"
+        }
+      ]
+    },
+    {
       "tool": "process-safety",
       "label": "process-safety",
       "homes": 0,
@@ -9532,6 +11253,10 @@
           "in": "External fire"
         },
         {
+          "concept": "flux",
+          "in": "Gas or vapour valve: critical flow"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Liquid valve"
         },
@@ -9551,8 +11276,23 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Radiant flux and the distance to a threshold"
+        },
+        {
           "concept": "latent-heat",
           "in": "Heat of combustion from formation enthalpies"
+        }
+      ]
+    },
+    {
+      "tool": "stack-dispersion",
+      "label": "stack-dispersion",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "flux",
+          "in": "Plume rise: Briggs' buoyancy flux"
         }
       ]
     },
@@ -9573,7 +11313,15 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Stoichiometric gross margin"
+        },
+        {
           "concept": "equilibrium-constant",
+          "in": "Equilibrium conversion"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
           "in": "Equilibrium conversion"
         },
         {
@@ -9611,13 +11359,101 @@
       ]
     },
     {
+      "tool": "sines-pta",
+      "label": "sines-pta",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "cash-flow",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "break-even",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "The decision, the outcome and the question"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Net present value of the simplified appraisal"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Net present value of the simplified appraisal"
+        }
+      ]
+    },
+    {
+      "tool": "ip-strategy",
+      "label": "ip-strategy",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "flux",
+          "in": "Reverse osmosis, part 2: title in the Federal Circuit"
+        }
+      ]
+    },
+    {
       "tool": "tree-of-chemistry",
       "label": "tree-of-chemistry",
       "homes": 0,
       "marks": [
         {
+          "concept": "stoichiometric-coefficient",
+          "in": "Atom balance of a route"
+        },
+        {
           "concept": "limiting-reactant",
           "in": "Mass of each input per kilogram of product"
+        }
+      ]
+    },
+    {
+      "tool": "patent-expiry",
+      "label": "patent-expiry",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "cash-flow",
+          "in": "Market volume before loss of exclusivity"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Revenue and present value"
+        }
+      ]
+    },
+    {
+      "tool": "economics-errors",
+      "label": "economics-errors",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "break-even",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Tax on taxable income"
         }
       ]
     },
@@ -9629,13 +11465,40 @@
         {
           "concept": "order-of-magnitude",
           "in": "Units of a series"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "Production fraction and design production"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "The engine's cases"
         }
       ]
     },
     {
       "tool": "plant-cost",
       "label": "Capital cost of a plant",
-      "homes": 1,
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "operating-cost",
+          "in": "Working capital"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Interest during construction and the loan schedule"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Interest during construction and the loan schedule"
+        }
+      ]
+    },
+    {
+      "tool": "plant-running-cost",
+      "label": "Operating cost, cash flow and break-even of a plant",
+      "homes": 5,
       "marks": []
     },
     {
@@ -9693,6 +11556,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Isothermal flow"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Isothermal flow"
         },
@@ -9735,7 +11602,15 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "flux",
+          "in": "Sound: the Mach number"
+        },
+        {
           "concept": "vapour-pressure",
+          "in": "Practical notes"
+        },
+        {
+          "concept": "throttling",
           "in": "Practical notes"
         }
       ]

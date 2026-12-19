@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 157,
+      "chapterCount": 158,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -477,6 +477,12 @@
           "label": "Design",
           "why": "Reflux, stages, diameter, height and cost of one column.",
           "href": "/app/?workspace=methods&tool=column-design"
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
           "tool": "feed-stage",
@@ -2359,7 +2365,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 50,
+      "chapterCount": 51,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2474,6 +2480,12 @@
           "label": "Design",
           "why": "Reflux, stages, diameter, height and cost of one column.",
           "href": "/app/?workspace=methods&tool=column-design"
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
           "tool": "feed-stage",
@@ -2828,7 +2840,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 36,
+      "chapterCount": 37,
       "chapters": [
         {
           "tool": "column-system",
@@ -2871,6 +2883,12 @@
           "label": "Design",
           "why": "Reflux, stages, diameter, height and cost of one column.",
           "href": "/app/?workspace=methods&tool=column-design"
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
           "tool": "feed-stage",
@@ -3065,7 +3083,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 13,
+      "chapterCount": 14,
       "chapters": [
         {
           "tool": "column-system",
@@ -3108,6 +3126,12 @@
           "label": "Design",
           "why": "Reflux, stages, diameter, height and cost of one column.",
           "href": "/app/?workspace=methods&tool=column-design"
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
           "tool": "feed-stage",
@@ -3789,6 +3813,10 @@
         {
           "tool": "dryer-selection",
           "why": "Dryer types by feed form, heat sensitivity, scale, mode and heat supply."
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "why": "Reboiler routes and condenser variants on one column, by the engine's areas and limits."
         },
         {
           "tool": "rules-of-thumb",
@@ -4954,6 +4982,14 @@
       "family": "energy-integration",
       "referencedFrom": [
         "distillation"
+      ]
+    },
+    {
+      "id": "reboiler-condenser-choice",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": [
+        "sizing-selection"
       ]
     },
     {

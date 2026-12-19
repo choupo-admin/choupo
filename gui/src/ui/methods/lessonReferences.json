@@ -5999,6 +5999,30 @@
         }
       ]
     },
+    "reboiler-condenser-choice": {
+      "references": [
+        {
+          "text": "Serth, R. W.; Lestina, T. G. (2014). Boiling Heat Transfer. In Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed., Academic Press/Elsevier, pp. 317\u2013360.",
+          "doi": "10.1016/b978-0-12-397195-1.00009-1",
+          "note": "The chapter on boiling heat transfer behind the engine's kettle and thermosiphon sizing (the equations are in the Theory Guide); the chapter's selection rules are not used.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/b978-0-12-397195-1.00009-1: authors, title, container, pages, publisher and year matched (C588 reboiler-condenser-choice)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Chen, J. C. (1966). Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow. Ind. Eng. Chem. Process Des. Dev. 5(3), 322\u2013329.",
+          "doi": "10.1021/i260019a023",
+          "note": "Chen's two-term flow-boiling correlation of the thermosiphon's boiling zone (step 4).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i260019a023: author, title, container, volume, issue, pages and year matched (C588 reboiler-condenser-choice)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
+    },
     "packing-correlations": {
       "references": [
         {
