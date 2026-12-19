@@ -5593,6 +5593,76 @@ $-59$~J/mol appears, of which $-52$ is the record's Antoine (1.8\,\% high
 there, 0.8\,\% low at 298~K) and $-7$ mostly the constant liquid heat
 capacity.
 
+\paragraph{Every other volatile.}
+\label{par:vaporisation-data-rule}
+The remaining records get the datum from one script,
+\file{bin/curate/vaporisation\_data.py}, which types no number:
+\begin{equation}
+  \Delta h_{298} = \Delta h^{\mathrm{vap}}(298.15)
+  + P_0\left(T\,\frac{dB}{dT} - B\right) ,
+  \label{eq:vaporisation-datum-rule}
+\end{equation}
+with $\Delta h^{\mathrm{vap}}$ the heat to the real vapour in the ChemSep
+pure-component databank v8.3 (Artistic-2.0), equation 106, matched by CAS
+number, and $B$ from Tsonopoulos' correlation on the record's $T_c$, $P_c$ and
+$\omega$.  One source is not evidence, so the number is written only when a
+second route comes within 3\,\% of it.  The second route is, in this order:
+measured heats of vaporisation within 15~K of 298.15~K; the slope of measured
+vapour pressures around it, both located through the ThermoML archive; the
+slope of the record's own vapour-pressure law, if 298.15~K lies in its window;
+the slope of the databank's separate vapour-pressure equation.  Where the
+measurements refute the databank's heat, or the databank has none, the slope of
+the record's own law is the datum if the measurements agree with it.  Watson
+from \code{HvapTb} is no second route: \code{HvapTb} is the same equation 106,
+read at $T_b$.
+
+Of 525 substances with a vapour pressure and a gas formation datum, 301 received
+the block this way: 274 from the databank and 27 from their own
+vapour-pressure law.  Ten already had one.  The other 214 keep Watson, and the
+script lists each by name:
+\begin{center}
+\small
+\begin{tabular}{rl}
+\toprule
+records & why no number was written \\
+\midrule
+64 & not in the databank, and no measurement to hold the record's own slope to \\
+35 & solid at 298.15~K, the databank's heat starting at the melting point \\
+35 & the databank's heat and its own vapour pressure more than 3\,\% apart, nothing measured \\
+19 & vapour too dense at 298.15~K for the second virial equation (CO$_2$, propane, R134a) \\
+18 & vapour that associates, with no heat to the monomer (carboxylic acids, NO$_2$) \\
+14 & critical temperature below 298.15~K \\
+11 & the measurement contradicts the databank; the articles to read are printed \\
+8 & a heat is ready, but the record has no liquid heat capacity (Cl$_2$, SO$_2$, monoethanolamine) \\
+10 & the databank's heat, or every vapour pressure, starts above 298.15~K or stops below it \\
+\bottomrule
+\end{tabular}
+\end{center}
+Against Watson the datum moves by more than 2\,\% in 70 of the 263 substances that
+had both, and by more than 5\,\% in 24.  The largest: 1-heptanol 59.54 to
+68.72~kJ/mol, 2-dimethylaminoethanol 54.53 to 46.58, cyclohexanol 54.38 to
+61.55, nonadecane 84.91 to 94.95, \emph{m}-cresol 59.01 to 65.60.  Watson's
+exponent is fitted to fluids whose heat falls smoothly from $T_b$; it fails
+where hydrogen bonds break on the way, and where $T_b$ is far above 298~K.
+
+\paragraph{A right heat shows a wrong vapour pressure.}
+The residue $g^{\mathrm{L}} - g^{\mathrm{V}}$ at $T_b$, against an ideal gas,
+tests three inputs at once: the heat, the two heat capacities, and
+$P^{\mathrm{sat}}$ at \emph{both} ends.  Where the vapour-pressure window
+covers 298.15~K (71 substances), the datum lowers the median residue from 110 to
+82~J/mol, and to 20 once the vapour at $T_b$ is real ($BP$, about
+$-100$~J/mol at 1~atm).  Where the window starts \emph{above} 298.15~K (192
+substances) the median rises, from 107 to 184~J/mol.  The heat is not at fault.
+Below its window the engine continues $\ln P^{\mathrm{sat}}$ along a straight
+line in $1/T$, that is, with the heat of vaporisation of the window's edge,
+which is smaller than the one at 298.15~K.  $P_0$ comes out too high, and
+Watson, too low for the same substances, had been hiding it.  With $P_0$ from
+the databank's equation, whose window reaches 298.15~K, and the real vapour, the
+median of the 192 falls to 62~J/mol.  An energy balance reads the heat and not
+$P_0$, so it gains in both groups; a Gibbs energy of the liquid waits for the
+vapour pressure.  The residues are pinned in
+\code{check\_phase\_transitions}, not corrected.
+
 \paragraph{Limits.}  The block is refused on a record whose datum is not the
 ideal gas, beside a \code{pureLiquid} sub-block (two routes to one liquid),
 without a vapour-pressure law, and for an associating vapour, whose bridge
