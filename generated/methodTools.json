@@ -1926,7 +1926,7 @@
         },
         {
           "tool": "distillation-not-the-villain",
-          "label": "Heat pump",
+          "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         }
@@ -2212,7 +2212,7 @@
     }
   ],
   "liveTools": 150,
-  "registryTools": 152,
+  "registryTools": 153,
   "tools": [
     {
       "id": "thermodynamic-system",
