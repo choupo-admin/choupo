@@ -4,14 +4,5 @@
 # (never a line).  A row nothing matches any more FAILS the gate ("paid: delete the row").  Rows grow
 # only with `--write --grow "<reason>"`.  Rules: docs/design/c722-notation-per-branch.md section 6.
 # module<TAB>rule<TAB>symbol<TAB>unit<TAB>reason
-adsorbentSelectionLesson	G6	Q	kJ/kg	unassigned: a hit the design edit lists did not name
-declaredPathwaysLesson	G5	G	J/s	unassigned: a hit the design edit lists did not name
 dryerSelectionLesson	G6	Q	kJ/h	slice C; then D1 (unit kJ/h stays until the dryer facts function returns kW)
-fastSlowLesson	G8	c_{A} [unit]	kmol/m³	unassigned: a hit the design edit lists did not name
-fastSlowLesson	G8	c_{P} [unit]	kmol/m³	unassigned: a hit the design edit lists did not name
-heatBetweenTwoStreamsLesson	G7	(sign home)		unassigned: a hit the design edit lists did not name
-loopPlacementLesson	G3	v	m3/kmol	unassigned: a hit the design edit lists did not name
-pinchLesson	G7	(sign home)		unassigned: a hit the design edit lists did not name
-psychroLesson	G4	h	J/kg dry gas	unassigned: a hit the design edit lists did not name
-psychroLesson	G4	h_{m}	J/kg dry gas	unassigned: a hit the design edit lists did not name
 thieleLesson	G3	\Delta H_{\mathrm{rxn}}	J/kmol	D2: J/kmol is the engine key unit (ThielePellet.cpp:377); closed by a facts function that divides by 1000 in one page function, if a value is ever displayed

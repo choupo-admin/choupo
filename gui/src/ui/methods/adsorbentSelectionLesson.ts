@@ -210,10 +210,10 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Per kilogram of gas, a mass fraction y of adsorbate is taken up and "
           + "releases y times the heat of adsorption per kilogram of adsorbate:",
-        eq: String.raw`Q = y\,\lvert\Delta H_{\mathrm{ads}}\rvert` },
+        eq: String.raw`q_\mathrm{heat} = y\,\lvert\Delta H_{\mathrm{ads}}\rvert` },
       { step: "That heat warms the gas, whose heat capacity per kilogram is C_{p,f}, "
           + "so the largest rise, with nothing lost to the wall or the solid, is:",
-        eq: String.raw`Q = C_{p,f}\,\Delta T_{\max}` },
+        eq: String.raw`q_\mathrm{heat} = C_{p,f}\,\Delta T_{\max}` },
     ],
     formula: String.raw`\Delta T_{\max} = \frac{y\,\lvert\Delta H_{\mathrm{ads}}\rvert}{C_{p,f}}`,
     where: [
@@ -223,7 +223,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       { sym: "\\lvert\\Delta H_{\\mathrm{ads}}\\rvert",
         means: "heat of adsorption, as a magnitude, per kg of adsorbate", unit: "kJ/kg" },
       { sym: "C_{p,f}", means: "heat capacity of the feed gas, per kg of gas", unit: "kJ/(kg K)" },
-      { sym: "Q", means: "heat released per kg of gas passing", unit: "kJ/kg" },
+      { sym: "q_\\mathrm{heat}", means: "heat released per kg of gas passing (a heat per amount; the subscript keeps it apart from the capacity q_max)", unit: "kJ/kg" },
     ],
     note: "Wankat (2007), Eq. (17-25), p. 640. The relation is the source's; the engine's "
       + "adsorbent files hold the heat per pair and take no part in this sum.",

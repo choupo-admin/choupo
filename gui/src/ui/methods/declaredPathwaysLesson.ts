@@ -78,11 +78,11 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "engine solves for the logarithms of the outlet amounts and recovers \\(\\xi\\) from them, which "
       + "changes the route to the solution and leaves the equilibrium unchanged; a species at "
       + "\\(10^{-14}\\) of the feed is resolved and not lost to a subtraction.",
-    formula: String.raw`\min_{n \ge 0}\; G(T,P,n) \quad \text{subject to} \quad A\,n = b
+    formula: String.raw`\min_{n \ge 0}\; \dot G(T,P,n) \quad \text{subject to} \quad A\,n = b
 \qquad\text{versus}\qquad
 n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \ln K_j(T)`,
     where: [
-      { sym: "G", means: "the total Gibbs energy of the outlet mixture, the function the Gibbs reactor "
+      { sym: "\\dot G", means: "the total Gibbs energy flow of the outlet mixture, the function the Gibbs reactor "
         + "minimises", unit: "J/s" },
       { sym: "T", means: "the temperature of the reactor and of the stream that leaves it", unit: "K" },
       { sym: "P", means: "the reactor pressure", unit: "Pa" },
@@ -143,11 +143,11 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
       + "methanation omitted the reactor converts 61 % of the carbon monoxide fed to methanol and forms no "
       + "methane (Example 2).  Every outlet the declared list reaches conserves every atom, so it is an "
       + "outlet the Gibbs reactor can also reach; the reverse does not hold once a reaction is omitted.  The "
-      + "minimum of \\(G\\) over a subset cannot lie below the minimum over the whole set, so the declared "
-      + "equilibrium is a constrained minimum of the same \\(G\\) and the Gibbs result is its lower bound.",
+      + "minimum of \\(\\dot G\\) over a subset cannot lie below the minimum over the whole set, so the declared "
+      + "equilibrium is a constrained minimum of the same \\(\\dot G\\) and the Gibbs result is its lower bound.",
     formula: String.raw`\xi_\mathrm{methanation} \equiv 0
 \qquad\implies\qquad
-\min_{\xi}\; G\!\left(T,P,\,n_0 + \nu^{\top}\xi\right) \;\ge\; \min_{n \ge 0,\; A n = b} G(T,P,n)`,
+\min_{\xi}\; \dot G\!\left(T,P,\,n_0 + \nu^{\top}\xi\right) \;\ge\; \min_{n \ge 0,\; A n = b} \dot G(T,P,n)`,
     where: [
       { sym: "\\xi_\\mathrm{methanation}", means: "the extent of the methanation reaction, fixed at zero by "
         + "leaving the reaction off the list", unit: "mol/s" },

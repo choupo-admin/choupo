@@ -171,7 +171,7 @@ Q_\mathrm{rec,max} &= H_\mathrm{hot}(T_\mathrm{hot,max}) - Q_\mathrm{C,min}
         + "the duty.", unit: "K" },
       { sym: "T_\\mathrm{out}", means: "Target temperature: the process-side outlet of the same unit.",
         unit: "K" },
-      { sym: "Q", means: "Heat duty of the unit in the converged run; its magnitude enters CP.",
+      { sym: "Q", means: "Heat duty of the unit in the converged run, positive: heat added (a removal is negative); its magnitude enters CP.",
         unit: "kW" },
       { sym: "\\mathrm{CP}", means: "Heat-capacity flow rate, a power per kelvin; it is not the specific "
         + "heat capacity, whose unit is kJ/(kg K).  The engine obtains it by division, so a specific heat "
@@ -426,8 +426,8 @@ Q_H - Q_\mathrm{H,min} \;=\; Q_C - Q_\mathrm{C,min}
 \;=\; Q_\mathrm{cross} + Q_\mathrm{heat,below} + Q_\mathrm{cool,above}
 \end{aligned}`,
     where: [
-      { sym: "Q_H", means: "Hot-utility duty the network uses.", unit: "kW" },
-      { sym: "Q_C", means: "Cold-utility duty the network uses.", unit: "kW" },
+      { sym: "Q_H", means: "Hot-utility duty the network uses, positive: heat added to the process streams.", unit: "kW" },
+      { sym: "Q_C", means: "Cold-utility duty the network uses, a magnitude: heat removed from the process streams (the engine prints a removal negative).", unit: "kW" },
       { sym: "Q_\\mathrm{cross}", means: "Heat transferred by process exchangers from above the pinch to "
         + "below it.", unit: "kW" },
       { sym: "Q_\\mathrm{heat,below}", means: "Hot-utility duty delivered to cold streams below the "

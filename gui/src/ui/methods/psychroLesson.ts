@@ -288,7 +288,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "the datum.",
     formula: String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapour}(T)\, t \right] \qquad [\text{J / kg dry gas; reported in kJ / kg dry gas}]`,
     where: [
-      { sym: "h", means: "Enthalpy of the humid gas per unit mass of dry carrier gas.",
+      { sym: "h", means: "Specific enthalpy of the humid gas, per kilogram of dry carrier gas.",
         unit: "J/kg dry gas" },
       { sym: "t", means: "Dry-bulb temperature in °C, t = T − 273.15 K; the latent heat with "
         + "subscript 0 is the latent heat at t = 0.", unit: "°C" },
@@ -331,7 +331,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
         + "saturation in the bulk.", unit: "°C" },
       { sym: "Y_m", means: "Humidity ratio of the mixed stream; exact, because dry gas and vapour "
         + "are both conserved.", unit: "kg vapour / kg dry gas" },
-      { sym: "h_m", means: "Enthalpy of the mixed stream per unit mass of dry gas.",
+      { sym: "h_m", means: "Specific enthalpy of the mixed stream, per kilogram of dry gas.",
         unit: "J/kg dry gas" },
       { sym: "G", means: "Mass flow of dry carrier gas in a stream.", unit: "kg dry gas/s" },
     ],
