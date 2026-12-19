@@ -92,6 +92,12 @@ const ForwardingLaw& datumLaw()
 const ForwardingLaw& legacyCrossingLaw()
 { static const ForwardingLaw l("legacyCrossing", true); return l; }
 
+//  The `vaporisation` anchor: the liquid is the gas datum less the record's
+//  sourced dH_298, its entropy tied to the record's Psat.  The arithmetic is
+//  Component's (datumBridge298), forwarded like the two above.
+const ForwardingLaw& vaporisationLaw()
+{ static const ForwardingLaw l("vaporisation", false); return l; }
+
 //  The `fusion` anchor (named-phases S2): the crystal is the record's LIQUID
 //  minus dG_fus(T) of the record's fusion law.  h and s forward to Component,
 //  whose solid branch reads the same law (one arithmetic, no copy); cp is the
@@ -209,6 +215,8 @@ PurePhase PurePhase::of(const Component& c, const std::string& phase)
         return PurePhase(c, fusionLaw(), phase);
     if (phase == "solid" && c.hasDissolutionAnchor())
         return PurePhase(c, dissolutionLaw(), phase);
+    if (phase == "liquid" && c.hasVaporisationDatum())
+        return PurePhase(c, vaporisationLaw(), phase);
     const char* r = rungOf(phase);
     const bool datum = (r[0] != '\0') && c.hasRung(r);
     return PurePhase(c, datum ? static_cast<const PurePhaseLaw&>(datumLaw())

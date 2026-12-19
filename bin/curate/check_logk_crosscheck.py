@@ -92,6 +92,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import record_psat   # the record's own vapour-pressure law
+
 ROOT = Path(__file__).resolve().parents[2]
 CHEM = ROOT / "data" / "standards" / "chemistry"
 SPEC = ROOT / "data" / "standards" / "species"
@@ -125,24 +127,17 @@ def water_liquid_rung():
     """water's LIQUID standard state, DERIVED -- never stored.
 
     `check_record_form` states the contract: ONE formation datum per
-    component, in its natural phase; the others derive through hvap/hfus.  It
-    caught a violation here on 2026-08-07 -- a `pureLiquid {}` block added to
-    water.dat -- and it was right to.  Measured against CODATA:
+    component, in its natural phase; the others derive.  Both crossings are
+    read from the record, with no number typed here: the enthalpy by the
+    transition datum `standardThermochemistry { vaporisation { dH_298; } }`,
+    the entropy by dS = (dH_298 - dG_vap)/T with dG_vap = -RT ln(Psat/P0)
+    and Psat(298.15 K) from the record's own vapour-pressure law (liquid
+    water at 298 K and its 1-bar vapour are not in equilibrium, so dH/T is
+    not the entropy).  A record without the datum answers None and every
+    reaction that takes water is then named as not derivable.
 
-        enthalpy  derived -286391 vs -285830   (-561 J/mol)
-        entropy   derived   68.06 vs   69.95   (-1.89 J/mol/K)
-        logK25    derived -13.9975 vs -13.9980 from the stored pair
-
-    The two errors CANCEL in G = H - TS to +2 J/mol, so the derived route
-    reproduces the stored one to 0.0005 log units.  The datum was never
-    missing; nothing had ever walked the path to it.
-
-    Enthalpy crosses by Watson Hvap.  Entropy CANNOT cross by Hvap/T -- at
-    298 K liquid water and its 1-bar vapour are not in equilibrium (Psat =
-    0.0317 bar) -- so it crosses by dS = (Hvap - dG_vap)/T with
-    dG_vap = -RT ln(Psat/P0).  That second leg is the piece the engine does
-    not yet implement; `h_formation` crosses enthalpy and there is no
-    `s_formation`.
+    The datum cannot move a logK by itself: it cancels in G = H - TS, which
+    is fixed by the gas datum and Psat.
     """
     f = ROOT / "data" / "standards" / "components" / "water.dat"
     if not f.exists():
@@ -151,14 +146,14 @@ def water_liquid_rung():
     def num(k):
         m = re.search(k + r"\s+(-?[\d.eE+]+)", t, re.M)
         return float(m.group(1)) if m else None
-    hg, sg = num(r"dHf_298"), num(r"s_298")
-    Tb, Tc, HvapTb = num(r"^Tb"), num(r"^Tc"), num(r"HvapTb")
-    if None in (hg, sg, Tb, Tc, HvapTb):
+    hg, sg = num(r"dHf_298"), num(r"\bs_298")
+    dhv = re.search(r"\bvaporisation\s*\{[^{}]*?\bdH_298\s+(-?[\d.eE+]+)", t)
+    if None in (hg, sg, dhv):
         return None
-    Hvap = HvapTb * ((Tc - T) / (Tc - Tb)) ** 0.38          # Watson
-    PSAT_298_BAR = 0.0317                                    # water at 25 C
-    dG_vap = -R * T * math.log(PSAT_298_BAR)
-    return (hg - Hvap, sg - (Hvap - dG_vap) / T)
+    dH = float(dhv.group(1))
+    psat_bar = record_psat.psat_pa(f.read_text(errors="replace"), T) / 1.0e5
+    dG_vap = -R * T * math.log(psat_bar)
+    return (hg - dH, sg - (dH - dG_vap) / T)
 
 
 def species_table():
@@ -215,9 +210,8 @@ def main() -> int:
                                   "missing: " + ",".join(miss)))
             continue
         if nuW != 0.0 and wliq is None:
-            named.append((f.stem, "water participates -- no record carries "
-                                  "water's LIQUID formation datum (water.dat "
-                                  "has only the ideal-gas one)"))
+            named.append((f.stem, "water participates -- water.dat carries no "
+                                  "vaporisation datum to reach its liquid"))
             continue
         if miss:
             #  TWO VERY DIFFERENT REASONS, and conflating them overstates what
@@ -257,8 +251,8 @@ def main() -> int:
 
         dG = g(prod.group(1)) - sum(float(nu) * g(n) for n, nu in terms)
         if nuW != 0.0:
-            #  Water is a reactant here, on its LIQUID rung -- the datum added
-            #  to water.dat on 2026-08-07.  Same sign convention as the ions.
+            #  Water is a reactant here, on its LIQUID state, derived by
+            #  water_liquid_rung().  Same sign convention as the ions.
             dG -= nuW * (wliq[0] - T * wliq[1])
         d = -dG / (LN10 * R * T) - float(lk.group(1))
         (agree if abs(d) < TOL else disagree).append((f.stem, d))

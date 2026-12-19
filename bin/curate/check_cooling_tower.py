@@ -27,9 +27,17 @@ CLAIM.  On the witness (tutorials/steady/heat/coolingTower01_merkel):
       -E cpL (T_water_out - T0) from published numbers (1e-6), it is
       announced, and the plant energy report's boundary residual on the
       package's own enthalpy carries it with the same sign to within 25 %
-      (measured on the witness: gap -1.39 kW, report -1.57 kW; the rest is
-      the two enthalpy surfaces).  Against the parent build A6 failed: no
+      (measured on the witness: gap -1.408 kW, report -1.478 kW, 5 % apart;
+      the rest is the unit's constant heat capacities.  Band 8 % since W1c,
+      2026-12-19, 25 % until then: with a Watson latent heat against the
+      streams' surface the two read -1.393 and -1.939 kW, 39 %).  Against the parent build A6 failed: no
       gap was published, while the report's -1.57 kW had no owner.
+
+  A7  THE LATENT HEAT of the tower's enthalpy scale is the streams' (W1c):
+      lambda_0 is read back out of the published saturation curve with p_sat,
+      the heat capacities and the molar masses of the case's own records, and
+      must equal the vapour less the liquid at 273.15 K rebuilt by Kirchhoff
+      (record_latent.py) to 1e-4; the Watson value is 1.6 % away.
 
 REFUSALS (probe cases built from the witness, each matched on its text):
   R1  both spec keys            -> "specify EXACTLY ONE"
@@ -46,7 +54,13 @@ SABOTAGE RECORD (both performed 2026-08-15, observed output verbatim):
       to 1.55 against the claimed 1.5.
   S2  approach_K published as T_out - T_wb - 0.1, rebuilt: A3 FAILED with
       "approach identity off by 0.1".
-  Both reverted; the unmodified witness passes all arms.
+  S3 (2026-12-19, W1c) CoolingTower.cpp lam0 back on the record's Watson
+      correlation (`condensable.Hvap_latent(T0)`), rebuilt: A6 FAILED with
+      "boundary residual (out - in = -1.93937 kW) does not carry the tower's
+      own gap -1.39299 kW to within 8 %" and A7 at all three temperatures with
+      "carries lambda_0 = 2540274.9 J/kg, not the 2500718.2 J/kg of the
+      surface the streams are priced on".
+  All reverted; the unmodified witness passes all arms.
 
 NOT COVERED, said plainly: whether Merkel's model agrees with a MEASURED
 tower (no published primary anchor is wired yet -- the case is a structural
@@ -58,6 +72,8 @@ facts), and the golden values (runTests' own row comparison carries those).
 import os
 import re
 import shutil
+import record_latent
+import record_psat
 import case_records  # noqa: E402  (the probe copy has one home)
 import subprocess
 import sys
@@ -68,7 +84,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SOLVE = ROOT / "build" / "linux64Gcc" / "choupoSolve"
 CASE = ROOT / "tutorials" / "steady" / "heat" / "coolingTower01_merkel"
 
+DRY = ("N2",)
 failures = []
+
+
+def pressure(stream: str) -> float:
+    m = re.search(r"(?m)^P\s+([0-9.]+)\s+(Pa|bar);", stream)
+    return float(m.group(1)) * (1e5 if m.group(2) == "bar" else 1.0)
 
 
 def run(case: Path):
@@ -213,11 +235,49 @@ def main() -> int:
                 failures.append("A6: no globalEnergyBoundary in the result")
             elif gap is not None:
                 plant = -float(m6.group(1))       # residual = in - out
-                if plant * gap <= 0.0 or abs(plant - gap) > 0.25 * abs(gap):
+                if plant * gap <= 0.0 or abs(plant - gap) > 0.08 * abs(gap):
                     failures.append(f"A6: the energy report's boundary"
                                     f" residual (out - in = {plant:.6g} kW)"
                                     f" does not carry the tower's own gap"
-                                    f" {gap:.6g} kW to within 25 %")
+                                    f" {gap:.6g} kW to within 8 %")
+            # A7 lambda_0 read back out of the published h*(T) curve.
+            txt = {c: case_records.record_path(
+                CASE, f"components/{c}.dat").read_text()
+                for c in DRY + ("water",)}
+            air = (CASE / "0" / "air").read_text()
+            flow = {c: float(v) for c, v in re.findall(
+                r"(?m)^\s*(\w+)\s+([0-9.eE+-]+)\s+kmol/h;", air)
+                if c in DRY}
+            if set(flow) != set(DRY):
+                failures.append(f"A7: the air stream's dry gas is {flow}, not"
+                                f" {DRY} -- re-anchor the arm")
+            else:
+                num = record_latent._num
+                T_air = float(re.search(r"(?m)^T\s+([0-9.]+)\s+K;",
+                                        air).group(1))
+                Tm = 0.5 * (T_air + t_in)
+                cp = {c: sum(a * Tm ** i for i, a in enumerate(
+                    record_latent._poly(txt[c], "idealGasHeatCapacity")))
+                    for c in txt}
+                nd = sum(flow.values())
+                Mc = sum(v * num(txt[c], "MW") for c, v in flow.items()) / nd
+                cpc = sum(v * cp[c] for c, v in flow.items()) / nd / Mc * 1e3
+                Mv = num(txt["water"], "MW")
+                cpv = cp["water"] / Mv * 1e3
+                P = pressure(air)
+                want0 = record_latent.latent_j_mol(txt["water"], 273.15, P) \
+                    / Mv * 1e3
+                for i in (0, npts // 2, npts - 1):
+                    ps = record_psat.psat_pa(txt["water"], T[i])
+                    Y = (Mv / Mc) * ps / (P - ps)
+                    dT = T[i] - 273.15
+                    lam0 = (heq[i] * 1e3 - cpc * dT) / Y - cpv * dT
+                    if abs(lam0 - want0) > 1e-4 * want0:
+                        failures.append(
+                            f"A7: the saturation curve at {T[i]:.2f} K carries"
+                            f" lambda_0 = {lam0:.1f} J/kg, not the"
+                            f" {want0:.1f} J/kg of the surface the streams"
+                            " are priced on")
             if "boundary balance of the four published streams" not in out:
                 failures.append("A6: the gap is not announced")
 

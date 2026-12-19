@@ -44,7 +44,9 @@ Description
         legacyCrossing  -- the record names no such rung; the value is the
                            298 K phase-change crossing Component walks today.
 
-    Two laws anchor a crystal elsewhere: `fusion` to its liquid (FusionLaw.H)
+    `vaporisation` anchors the LIQUID to the gas datum by the record's sourced
+    enthalpy (standardThermochemistry { vaporisation { dH_298; } }); it forwards
+    like the two above.  Two laws anchor a crystal elsewhere: `fusion` to its liquid (FusionLaw.H)
     and `dissolution` to its dissolved ions (DissolutionAnchor.H).
 
     The first two CALL Component::h_formation / s_formation / g_formation unchanged.
@@ -79,7 +81,7 @@ public:
     virtual scalar g(const Component&, const std::string& phase, scalar T, scalar P) const = 0;
     virtual scalar cp(const Component&, const std::string& phase, scalar T, scalar P) const;
     virtual scalar v(const Component&, const std::string& phase, scalar T, scalar P) const;
-    virtual const char* anchor() const = 0;      // "datum" | "legacyCrossing" | "fusion" | "dissolution"
+    virtual const char* anchor() const = 0;      // "datum" | "legacyCrossing" | "vaporisation" | "fusion" | "dissolution"
 };
 
 //  A cheap value handle: component, phase name, the law that prices it.
@@ -87,7 +89,7 @@ class PurePhase
 {
 public:
     //  The law is chosen by the record: `datum` when it carries the phase's
-    //  rung, `fusion` / `dissolution` when it anchors the solid to its liquid
+    //  rung, `vaporisation` when it bridges the liquid by a datum, `fusion` / `dissolution` when it anchors the solid to its liquid
     //  or to its dissolved ions, `legacyCrossing` otherwise.
     static PurePhase of(const Component& c, const std::string& phase);
 

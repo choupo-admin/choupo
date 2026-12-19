@@ -313,7 +313,7 @@ int ConvectiveDryer::solve(const DictPtr& dict,
     {
         return psychrometry::wetBulb(thermo, iW, Mv, Mc, cpDry(T),
                                      moist.cpIdealGas().Cp(T) / Mv * 1000.0,
-                                     P, T, Y, who);
+                                     P, T, Y, yDry, who);
     };
     auto Yof = [&](scalar X, scalar Y_end) -> scalar
     {   //  water balance from the solid inlet to the point of moisture X

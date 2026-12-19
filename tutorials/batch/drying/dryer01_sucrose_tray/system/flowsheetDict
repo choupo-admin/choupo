@@ -18,19 +18,20 @@
   residual, never as a silent leak).
 
   THE HAND ESTIMATE, computed from this case's own curated records
-  (water Antoine + Watson Hvap + the two ideal-gas Cp polynomials, the
+  (water Antoine + the latent heat of its enthalpy surface, Watson's at
+  298.15 K carried to T by the two heat capacities + the gas Cp polynomials, the
   case-local GAB isotherm on sucrose) -- the run must reproduce it:
 
     air water activity      p_v = P Y/(Y + Mv/Mc) = 1551 Pa
                             a_w = p_v / Psat(333.15 K) = 0.0774
     GAB equilibrium         K a_w = 0.0743
                             X_eq  = Xm C Ka /((1-Ka)(1-Ka+C Ka)) = 0.01580 kg/kg
-    wet bulb (Lewis = 1)    T_wb  = 300.53 K   (27.4 C, a 32.6 K depression)
+    wet bulb (Lewis = 1)    T_wb  = 300.52 K   (27.4 C, a 32.6 K depression)
     driving force           Y_sat(T_wb) - Y    = 0.014011 kg/kg
     constant-rate flux      R_c = k_Y dY = 0.05 * 0.014011
                                 = 7.0057e-4 kg/(m2 s)
                             R_c A          = 3.5028e-4 kg/s
-    latent load             R_c A lambda(T_wb) = 0.8645 kW  (the AIR's, not
+    latent load             R_c A lambda(T_wb) = 0.8649 kW  (the AIR's, not
                                 the campaign's -- KPI only, never ledgered)
     break time              t_c = m_s (X_0 - X_c)/(R_c A) = 1027.7 s
     falling-rate constant   tau = m_s (X_c - X_eq)/(R_c A) = 595.0 s

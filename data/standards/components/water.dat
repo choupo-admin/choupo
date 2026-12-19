@@ -41,12 +41,12 @@
                           H2O(g): -241.826 +/- 0.040 kJ/mol (agrees).
     s_298   (gas)       ; CODATA Key Values: 188.835 +/- 0.010 J/(mol K);
                           this record's 188.834 is inside that uncertainty.
-    The LIQUID datum is NOT stored here (one formation datum per component;
-    check_record_form).  The engine DERIVES it through the Watson latent
-    heat at 298.15 K, which gives -286.40 kJ/mol against the CODATA Key
-    Value for H2O(l), -285.830 +/- 0.040 kJ/mol: the derivation, not the
-    datum, is what is 0.57 kJ/mol off (Watson with this record's Tc/Tb/HvapTb
-    overstates the 298.15 K latent heat by 1.33 % against SR1-86).
+    The LIQUID's formation datum is NOT stored here (one formation datum per
+    component; check_record_form).  The engine DERIVES it from the gas datum
+    through `vaporisation { dH_298 }` below, a CODATA difference, and lands on
+    the CODATA Key Value for H2O(l), -285.830 +/- 0.040 kJ/mol.  Until
+    2026-12-19 the bridge was the Watson latent heat at 298.15 K, which put
+    the liquid at -286.40 kJ/mol.
 \*---------------------------------------------------------------------------*/
 
 name        water;
@@ -86,6 +86,22 @@ standardThermochemistry
     s_298     188.834;         // J/(mol·K)  -- third-law absolute
     referenceState idealGas;   // explicit: these two are the GAS-phase datum
 
+    //  TRANSITION datum, not a second formation datum: liquid at 1 bar to the
+    //  IDEAL gas at 1 bar, 298.15 K.  CODATA Key Values (Cox, Wagman & Medvedev
+    //  1989): H2O(g) -241.826 +/- 0.040 less H2O(l) -285.830 +/- 0.040 kJ/mol.
+    //  (The engine's liquid lives at Psat(298.15 K) = 3.17 kPa, not at 1 bar:
+    //  1.6 J/mol, neglected.)  Its S and G follow from Psat and are not stored.
+    vaporisation
+    {
+        dH_298   44004;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -285830; tolerance 40; }       // J/mol, CODATA
+            liquidS298  { value 69.95;   tolerance 0.03; }     // J/(mol K), CODATA
+            //  G_l against the real vapour, phi_sat and v_l from the equation
+            realVapour  { equation IAPWS95; temperatures (273.16 298.15 373.15 423.15); tolerance 5; }
+        }
+    }
 }
 vaporPressure
 {
@@ -334,6 +350,17 @@ provenance
         citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row B05; doi 10.1021/i360029a002";
         reviewStatus  interim;
         notes         "table I marks this row as 'values uncertain'; transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    standardThermochemistry
+    {
+        vaporisation
+        {
+            origin       literature;
+            method       "difference of the CODATA Key Values dHf(298.15 K) of H2O(g) and H2O(l), both at 1 bar";
+            citation     "Cox, J. D., Wagman, D. D. and Medvedev, V. A., CODATA Key Values for Thermodynamics, Hemisphere, New York (1989); https://www.codata.info/resources/databases/key1.html";
+            uncertainty  "each enthalpy +/- 40 J/mol; the source prints none for the difference; the tree's IAPWS-IF97 gives 44013.5 J/mol";
+            replaces     "the Watson estimate from HvapTb, 44575.6 J/mol";
+        }
     }
     solidPhases
     {

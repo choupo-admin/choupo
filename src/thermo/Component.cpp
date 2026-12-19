@@ -918,6 +918,7 @@ void Component::readFromDict(const DictPtr& d)
             auto rd = g->subDict(r);
             rungs_[r] = { rd->lookupScalar("dHf_298"), rd->lookupScalar("s_298") };
         }
+        if (g->found("vaporisation")) readVaporisationDatum_(g->subDict("vaporisation"));
     }
 
     readDissolutionAnchor_(d);   // named-phases S4b; body at the end of this file
@@ -1459,7 +1460,7 @@ scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 //
 //  Written 2026-08-07, after check_record_form caught a second formation
 //  datum being stored on water.dat.  The datum was not missing; the PATH to
-//  it was.  Enthalpy had a crossing (Watson Hvap) and entropy had none, so
+//  it was.  Enthalpy had a crossing (then Watson Hvap) and entropy had none, so
 //  anything needing a standard-state POTENTIAL on a phase other than the
 //  record's own had nowhere to go.
 scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
@@ -1558,6 +1559,14 @@ scalar Component::Hvap_latent(scalar T) const
     return closures::watsonLatent(Hvap_Tb_, Tb_, T, Tc_);   // 0 at or above Tc
 }
 
+scalar Component::vaporisationDatum298() const
+{
+    if (!dHvap298_)
+        throw std::runtime_error("Component '" + name_ + "': the record declares no"
+            " standardThermochemistry { vaporisation { dH_298; } }");
+    return *dHvap298_;
+}
+
 const Component::DatumBridge298& Component::datumBridge298() const
 {
     //  read by the H formation of every thread of a parallel Jacobian (CacheGuard.H):
@@ -1566,13 +1575,21 @@ const Component::DatumBridge298& Component::datumBridge298() const
         if (bridgeResolved_) return bridge_;   }
     std::unique_lock<std::shared_mutex> bridgeLock(bridgeGuard_.m);
     if (bridgeResolved_) return bridge_;
-    bridge_.H = Hvap_latent(298.15);
+    //  The record's own datum BEFORE any Watson call: a record that carries one
+    //  never asks for the estimate (nor needs Tb / HvapTb to reach its liquid).
+    bridge_.H = dHvap298_ ? *dHvap298_ : Hvap_latent(298.15);
     bridge_.pRefPa = vp_ ? vp().Psat_Pa(298.15) : 0.0;
     bridge_.associated = false;
     if (vp_ && bridge_.pRefPa > 0.0 && !formula_.empty())
     {
         if (auto dim = vapourAssociation::find(formula_, cas_))
         {
+            if (dHvap298_)
+                throw std::runtime_error("Component '" + name_ + "': its vapour"
+                    " ASSOCIATES (" + dim->record + "), so the liquid is bridged to"
+                    " the ideal-gas monomer through the dimer's own equilibrium;"
+                    " standardThermochemistry.vaporisation.dH_298 beside it is a"
+                    " second route to one liquid.  Remove the block.");
             //  THE BRIDGE IS THE ARITHMETIC THE ENGINE WILL UNDO (DEV.md 4c
             //  C201 item 3).  The record's HvapTb is the APPARENT heat
             //  measured at Tb, to a vapour that is mostly dimer.  It is put on
@@ -2264,6 +2281,43 @@ void Component::readCrystalThermo(const DictPtr& d)
     if (d->found("solidHeatCapacity"))
         readCpBlock_("solidHeatCapacity", d->subDict("solidHeatCapacity"));
     readDissolutionAnchor_(d);
+}
+
+//  THE LIQUID'S ANCHOR (named-phases, the `vaporisation` kind):
+//
+//      standardThermochemistry { ... vaporisation { dH_298 <J/mol>; } }
+//
+//  the enthalpy from the liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K.
+//  A transition datum, not a second formation datum: the liquid is still
+//  DERIVED from the gas datum (datumBridge298), with this number in the place
+//  of the Watson estimate.  `checks` is read by the record gates
+//  (RecordLawChecks.cpp, check_phase_transitions), never by a run.
+//  An associating vapour is refused where the bridge is formed: the
+//  association records are found through the active Database, not at load.
+void Component::readVaporisationDatum_(const DictPtr& v)
+{
+    const std::string who = "Component '" + name_ +
+        "': standardThermochemistry.vaporisation ";
+    for (const auto& k : v->keys())
+        if (k != "dH_298" && k != "checks")
+            throw std::runtime_error(who + "holds `" + k + "`, which it does not"
+                " read (dH_298 <J/mol>, and a `checks` block)");
+    if (refStateWord_ != "idealGas")
+        throw std::runtime_error(who + "bridges the liquid to an IDEAL-GAS datum, and"
+            " this record's referenceState is " + refStateWord_ + ": there is nothing"
+            " for it to bridge.  Remove the block, or store the gas datum.");
+    if (rungs_.count("pureLiquid"))
+        throw std::runtime_error(who + "stands beside a `pureLiquid {}` sub-block: two"
+            " routes to one liquid.  Keep the vaporisation datum and state the"
+            " liquid's formation enthalpy as one of its `checks`.");
+    if (!vp_)
+        throw std::runtime_error(who + "needs the record's `vaporPressure {}`: the"
+            " liquid's entropy and Gibbs energy are derived from Psat(298.15 K).");
+    const scalar dH = v->lookupScalar("dH_298");
+    if (!(dH > 0.0) || !std::isfinite(dH))
+        throw std::runtime_error(who + "dH_298 must be a positive enthalpy in J/mol, got "
+            + std::to_string(dH));
+    dHvap298_ = dH;
 }
 
 void Component::readDissolutionAnchor_(const DictPtr& d)

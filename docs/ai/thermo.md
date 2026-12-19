@@ -1523,6 +1523,44 @@ leg, so sucrose does not need an ideal-gas Cp.  An attempt to send a
 `phase = solid` component into a vapour stream throws a clear error
 rather than fabricating a sublimation enthalpy.
 
+### The liquid of a gas-datum record: `vaporisation { dH_298; }`
+
+The liquid is DERIVED from the gas datum, never stored beside it.  The
+bridge at 298.15 K is the record's own sourced number when it has one:
+
+```
+standardThermochemistry
+{
+    dHf_298  -241826.0;  s_298  188.834;  referenceState idealGas;
+    vaporisation
+    {
+        dH_298   44004;      // J/mol, liquid at 1 bar -> IDEAL gas at 1 bar
+        checks               // SI, absolute tolerances; gates only, never a run
+        {
+            liquidHf298 { value -285830; tolerance 40; }
+            liquidS298  { value 69.95;   tolerance 0.03; }
+            realVapour  { equation IAPWS95; temperatures (273.16 298.15 373.15 423.15); tolerance 5; }
+        }
+    }
+}
+```
+
+H_l(298.15) = dHf_298 - dH_298; S and G follow from the record's Psat, so G
+does not depend on dH_298.  A record WITHOUT the block bridges by the Watson
+estimate from `HvapTb`.  Refused by name: a referenceState other than
+idealGas, a `pureLiquid {}` sub-block beside it, no `vaporPressure {}`, a
+vapour with a curated dimerisation.  `dH_298` is not the latent heat at T:
+`Component::Hvap_latent(T)` stays the Watson correlation to the real vapour
+(the property `Hvap_<comp>`, the solubility parameter, K_b, BPE_linear).
+
+THE LATENT HEAT OF A UNIT is `ThermoPackage::latentHeat(i, T, P, y)`: the
+partial enthalpy of i in the vapour y less the pure liquid's, on the surface
+the streams are priced on (Cp, vaporisation datum, EoS departure, liquid
+pressure term).  Cooling tower, wet bulb, dryers, psychrometric chart and the
+evaporator's no-datum path read it.  Never balance a unit on `Hvap_latent`.
+A species with no gas enthalpy on the elements datum falls back to Watson,
+announced.
+
 New components should always declare `phase` explicitly so the datum is
 unambiguous at the source of truth.  The same rule applies to per-case
 overlays under `<case>/constant/components/<name>.dat`.

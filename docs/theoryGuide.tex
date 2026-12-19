@@ -1662,7 +1662,8 @@ esterification heat about $-2.7\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
 (measured calorimetry: about $-3$ to $-4$; with the calorimetric heat alone
 it would read $-26$, the heat of making dimers).  A record with no liquid
 heat capacity keeps Watson on the monomer and says so.  A component with
-no curated association keeps the plain Watson bridge.
+no curated association is bridged by its record's own vaporisation datum
+(Section~\ref{sec:liquid-vaporisation-datum}) or, without one, by plain Watson.
 
 The same record makes the \emph{vapour} associated, wherever the vapour
 model is an ideal gas: the chemical theory of vapour imperfection treats
@@ -5337,11 +5338,11 @@ absolute tolerance $\max(10^{-3}\,\mathrm{J/mol},\,10^{-8}\max(|g|,|h|,T|s|))$. 
 the door's $g$, and it needs the first record that names a solid.
 
 \paragraph{Anchors, and the legality the gate holds.}  Every phase other than
-the datum is anchored by one preferred law of five kinds: \code{datum},
-\code{legacyCrossing}, \code{fusion} (to the liquid), \code{dissolution} (to
-the aqueous species) and \code{sublimationPressure} (to the vapour).  The
-\code{dissolution} law is Section~\ref{sec:dissolution-anchor}; a kind with no
-law in the engine lands with its first case.  Arm~(c)
+the datum is anchored by one preferred law of six kinds: \code{datum},
+\code{legacyCrossing}, \code{vaporisation} (the liquid, to the gas datum;
+Section~\ref{sec:liquid-vaporisation-datum}), \code{fusion} (to the liquid), \code{dissolution} (to
+the aqueous species, Section~\ref{sec:dissolution-anchor}) and \code{sublimationPressure} (to the vapour).  The engine
+holds the first five; \code{sublimationPressure} lands with its first case.  Arm~(c)
 of the gate already refuses, by name, an anchor tree with a cycle or a missing
 target, two anchors on one phase with no \code{preferred}, a
 \code{sublimationPressure} solid on a record that has a liquid not declared on saturation,
@@ -5350,9 +5351,10 @@ solid, and an equation-of-state limit passed off as a triple point.
 
 \paragraph{Validity and limits.}  A pure condensed phase has activity~1 and no
 mixing term (a solid solution is a future anchor kind, never a pure column).
-The door moves no arithmetic, so the 298~K crossing keeps its known residue at
-the water liquid--vapour transition ($-97$~J/mol at 373.15~K); it is measured
-and removed by later slices, not hidden here.  The contract is
+The door moves no arithmetic.  For a record whose liquid is still reached by
+the Watson estimate the 298~K crossing keeps its residue at the
+liquid--vapour transition, pinned record by record in the gate; for a record
+with a vaporisation datum it is Section~\ref{sec:liquid-vaporisation-datum}.  The contract is
 \file{docs/architecture/settled-contracts.md}, entry \emph{A substance is ONE
 component; its states are NAMED PHASES on ONE Gibbs surface}.
 
@@ -5436,6 +5438,68 @@ only where a density law covers the solution
 (Section~\ref{sec:aqueous-caloric-pressure}): \code{crystalliser10}, fed with
 NaOH in water and discharging it in water and ethanol, loses that term and
 closes to 3.3~W of 72.7~kW for it.
+
+\subsection{The liquid, bridged by a measured heat}
+\label{sec:liquid-vaporisation-datum}
+
+A record stores one formation datum, and for a volatile substance it is the
+ideal gas's.  The liquid is derived: it lies one heat of vaporisation below
+the gas at 298.15~K, and its own heat capacity carries it to $T$.  That heat
+can be estimated from the one at the boiling point by Watson, or it can be
+\emph{read}: the record may hold, inside \code{standardThermochemistry},
+\begin{lstlisting}[language=dict]
+vaporisation { dH_298 44004; checks { ... } }
+\end{lstlisting}
+the enthalpy from the liquid at 1~bar to the \emph{ideal} gas at 1~bar.  For
+water it is the difference of two CODATA Key Values,
+$-241.826 - (-285.830) = 44.004$~kJ/mol.  It is a transition datum and not a
+second formation datum, so there is still one number to be wrong about.
+
+\paragraph{What is derived.}  With $P_0 = P^{\mathrm{sat}}(298.15)$,
+\begin{align}
+  h^{\mathrm{L}}(298.15) &= \Delta h_f^{\circ} - \Delta h_{298}, \\
+  s^{\mathrm{L}}(298.15) &= s^{\circ} - \frac{\Delta h_{298}}{298.15}
+        - R\ln\frac{P_0}{P_{\mathrm{ref}}}, \\
+  g^{\mathrm{L}}(298.15) &= g^{\circ} + R\,(298.15)\ln\frac{P_0}{P_{\mathrm{ref}}} .
+\end{align}
+The last line does not contain $\Delta h_{298}$: the vapour pressure fixes
+the Gibbs energy, and an error in the heat is paid back by the entropy.  An
+equilibrium at 298.15~K is therefore blind to it; an energy balance is not.
+Watson on water's \code{HvapTb} gave 44.576~kJ/mol, which put the liquid
+0.57~kJ/mol too low and its entropy 1.9~J/(mol\,K) too low while $g$ was
+right.  Read from the record, $h^{\mathrm{L}}$ is CODATA's and
+$s^{\mathrm{L}} = 69.941$ against CODATA's $69.95 \pm 0.03$~J/(mol\,K), an
+independent check, because that entropy was never an input.
+
+\paragraph{Does the liquid meet its vapour?}  On the saturation line it must,
+and the vapour it meets is the \emph{real} one.  The derived liquid lives on
+the isobar $P_0$, so it is first compressed to $P^{\mathrm{sat}}(T)$:
+\begin{equation}
+  g^{\mathrm{L}}(T) + \int_{P_0}^{P^{\mathrm{sat}}} v^{\mathrm{L}}\,dP
+  \;=\; g^{\mathrm{ig}}(T)
+  + RT\ln\frac{\varphi^{\mathrm{sat}}P^{\mathrm{sat}}}{P_{\mathrm{ref}}} .
+  \label{eq:liquid-meets-real-vapour}
+\end{equation}
+With $\varphi^{\mathrm{sat}}$ and $v^{\mathrm{L}}$ from IAPWS-95 the two
+sides of \eqref{eq:liquid-meets-real-vapour} differ by
+$+4.4$, $+4.0$, $+2.3$ and $+6.1$~J/mol at 273.16, 298.15, 373.15 and
+423.15~K, where Watson's bridge missed by $-43.5$, $+4.0$, $+146$ and
+$+246$.
+One part of it is known beforehand: the tie at 298.15~K used the vapour
+pressure where the fugacity belongs, which leaves
+$-RT\ln\varphi^{\mathrm{sat}}(298.15) = +4.0$~J/mol at 298.15~K, growing as
+$T$.  Against an ideal-gas vapour the same liquid misses by
+$-46.5$~J/mol at 373.15~K and $-147$ at 423.15~K; that is the error of the ideal-gas vapour, not of the liquid.  The
+gate \code{check\_phase\_transitions} prints both.
+
+\paragraph{Limits.}  The block is refused on a record whose datum is not the
+ideal gas, beside a \code{pureLiquid} sub-block (two routes to one liquid),
+without a vapour-pressure law, and for an associating vapour, whose bridge
+goes through the dimer equilibrium.  It fixes the liquid at 298.15~K only:
+away from it the surface is as good as the two heat capacities.  It is not
+the latent heat at $T$ (Section~\ref{sec:unit-latent-heat}), and
+\code{Component::Hvap\_latent} remains the Watson correlation, to the real
+vapour.
 
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}
@@ -6104,7 +6168,47 @@ a few percent across the practically interesting range $T_b < T <
 0.95\,T_c$.
 
 Implementation: \code{Component::Hvap\_latent(T)} in
-\file{src/thermo/Component.cpp}, ~6 lines.
+\file{src/thermo/Component.cpp}, ~6 lines.  It is the record's correlation,
+read by the property \code{Hvap\_}$\langle$comp$\rangle$, the solubility
+parameter, the ebullioscopic constant and the linearised boiling-point rise;
+a unit that balances against its streams reads the difference below.
+
+\subsection{The latent heat a unit balances with}\label{sec:unit-latent-heat}
+
+A dryer or a cooling tower that evaporates a mole of $i$ publishes a liquid
+stream that has lost it and a vapour stream that has gained it.  Both are
+priced by the package, so the heat the evaporation takes is already fixed:
+\begin{equation}
+   \boxed{\;
+   \lambda_i(T,P,\mathbf y) \;=\; \bar h_i^{\,V}(T,P,\mathbf y) \;-\; h_i^{L}(T,P)
+   \;}
+   \qquad
+   \bar h_i^{\,V} = h_i^{\mathrm{ig}}(T)
+      + \left.\frac{\partial\,(N\,h^{\mathrm{res}})}{\partial n_i}\right|_{T,P,n_{j\ne i}} .
+   \label{eq:unit-latent-heat}
+\end{equation}
+$h^{\mathrm{res}}$ is the departure of the vapour (the equation of state, plus
+the association of an associating vapour), zero for an ideal gas; $h_i^{L}$ is
+the pure liquid as a stream carries it, its vaporisation datum, heat capacity
+and pressure term included.  A second latent heat, Watson's, would leave the
+difference of the two unpaid in every energy balance: on
+\file{coolingTower01\_merkel} the boundary residual is $1.94$~kW with Watson's
+and $1.48$~kW with Eq.~\eqref{eq:unit-latent-heat}, of which $1.41$~kW is
+Merkel's own.  For water in an ideal-gas package and against IAPWS-IF97,
+Eq.~\eqref{eq:unit-latent-heat} is $0.04\,\%$ high at 298~K, $0.6\,\%$ at
+373~K and $2\,\%$ at 423~K, where the ideal vapour is the error; Watson is
+$1.3\,\%$ high, $0.02\,\%$ high and $1.1\,\%$ low.
+
+Read by: \code{coolingTower}, the shared wet bulb (\file{Psychrometry.H}),
+\code{batchDryer}, \code{evaporativeDryer}, \code{convectiveDryer},
+\code{solidDryer}, \code{sprayDryer}, the psychrometric chart, and
+\code{evaporator} where a solute has no formation datum.  A species the
+package cannot place on the elements datum has no stream enthalpy to agree
+with: Watson answers, announced.  A component on a pure-fluid method takes
+both legs from its own formulation.  A relief valve needs the \emph{real}
+vapour: it reads Eq.~\eqref{eq:unit-latent-heat} where the package's vapour
+carries a departure and otherwise Watson, named on the run.
+Implementation: \code{ThermoPackage::latentHeat}.
 
 \begin{example}[Acetic acid latent heat at $T = 350$~K]
 With $T_c = 591.95$~K, $T_b = 391.05$~K, $\Delta h^{\mathrm{vap}}_{T_b}
@@ -28474,6 +28578,9 @@ on the chest tubes:
    Q   \; = \;   F_{\!\text{steam}} \cdot \Delta H_{\mathrm{vap},\,\text{solv}}(T_{\!\text{steam}}).
    \label{eq:evap-Q-chest}
 \end{equation}
+$\Delta H_{\mathrm{vap}}$ is the vapour's enthalpy less the condensate's on the
+package's own surface (Eq.~\ref{eq:unit-latent-heat}), also when a solute has
+no formation datum; only a solvent without one keeps Watson's, announced.
 
 \paragraph{2. Driving force from hardware (closed-form).}
 The geometry of the heat exchanger gives the LMTD-equivalent driving
@@ -43765,7 +43872,8 @@ water at $273.15$\,K), the humid enthalpy is
    h(T, Y) = c_{p,\text{dry}}\,(T - T_0)
            + Y\,\bigl[\lambda_0 + c_{p,\text{vap}}\,(T - T_0)\bigr],
 \end{equation}
-and $h^{*}(T) = h(T, Y_{\text{sat}}(T))$ with
+with $\lambda_0$ the latent heat at $T_0$ of Eq.~\eqref{eq:unit-latent-heat},
+the one the streams carry, and $h^{*}(T) = h(T, Y_{\text{sat}}(T))$ with
 $Y_{\text{sat}} = (M_v/M_c)\,P^{\text{sat}}/(P - P^{\text{sat}})$ ---
 the same saturation curve the psychrometric chart draws
 (\S\ref{ch:drying}).  A counter-current energy balance from the bottom
@@ -43813,8 +43921,8 @@ thing), and the last few kelvin toward it are exponentially expensive in
 packing.  Witness \file{coolingTower01\_merkel}: water $45\,^{\circ}$C at
 $L/G = 0.99$ against air at $25\,^{\circ}$C and $62\,\%$ RH
 ($T_{\text{wb}} = 293.0$\,K), packing $\mathrm{Me} = 1.5$ $\to$
-$T_{\text{out}} = 300.78$\,K --- a range of $17.4$\,K bought at an
-approach of $7.8$\,K, evaporating $2.40\,\%$ of the circulating water
+$T_{\text{out}} = 300.89$\,K --- a range of $17.3$\,K bought at an
+approach of $7.9$\,K, evaporating $2.42\,\%$ of the circulating water
 (the folklore ``$1\,\%$ per $7$\,K'' emerging from the latent heat, not
 quoted to it).  A target at or below the wet bulb refuses by name; so
 does an operating line that touches $h^{*}(T)$ (the tower analogue of a
@@ -50044,7 +50152,7 @@ arithmetic is a definition, not a model.
 
 \subsection{The free-moisture dryer: three limits and a first root}\label{sec:evaporative-dryer}
 
-\code{evaporativeDryer} (\file{EvaporativeDryer.cpp}) dries a \emph{non-sorbing} solid (a crystalline inorganic) whose moisture is free surface water, so no isotherm, no \code{sorption} block and no drying curve enter; the isotherm-bound units of this chapter, \code{solidDryer} and the others, share only the bounds of Section~\ref{sec:drying-three-ceilings}.  Two streams: the wet solid (crystals in the solid vector, free water in the fluid) and the hot gas.  Symbols: $G$ gas flow, $c_{p,g}$ its ideal-gas heat capacity at $T_g$, $n_w$ free water fed, $n_r$ water removed, $\lambda(T)$ the Watson latent heat of the moisture, $T_{wb}$ the gas wet bulb, $C_s=\sum n_{s}c_{p,s}$ the solid's heat capacity flow.
+\code{evaporativeDryer} (\file{EvaporativeDryer.cpp}) dries a \emph{non-sorbing} solid (a crystalline inorganic) whose moisture is free surface water, so no isotherm, no \code{sorption} block and no drying curve enter; the isotherm-bound units of this chapter, \code{solidDryer} and the others, share only the bounds of Section~\ref{sec:drying-three-ceilings}.  Two streams: the wet solid (crystals in the solid vector, free water in the fluid) and the hot gas.  Symbols: $G$ gas flow, $c_{p,g}$ its ideal-gas heat capacity at $T_g$, $n_w$ free water fed, $n_r$ water removed, $\lambda(T)$ the latent heat of the moisture (Eq.~\ref{eq:unit-latent-heat}), $T_{wb}$ the gas wet bulb, $C_s=\sum n_{s}c_{p,s}$ the solid's heat capacity flow.
 
 \paragraph{Equations as implemented.}  Solid and exhaust leave at one temperature $T$.  The energy balance on this unit's own hand surface (constant $c_{p,g}$ at the gas inlet temperature, liquid water warmed at its $c_p$ evaluated at the mean film temperature) is
 \begin{equation}
@@ -50056,7 +50164,7 @@ every solid the feed carries counted in the mass, the moisture ratio and $C_s$. 
   n_{\mathrm{pay}}=\frac{G\,c_{p,g}(T_g-T_{wb})-(C_s+n_wc_{p,w})(T_{wb}-T_w)}{\lambda(T_{wb})}.
   \label{eq:evapdryer-pay}
 \end{equation}
-The evaporation is $n_r=\min(n_w,n_{\mathrm{pay}})$ unless the exhaust would exceed the cap $a_{w,\max}$ (\code{maxExhaustHumidity}, default $0.95$), where the exhaust water activity is $a_w=y_wP/p^{\mathrm{sat}}(T)$ with $y_w=(y_{w,g}G+n_r)/(G+n_r)$.  Saturation and the outlet temperature are coupled (evaporation cools the gas), so the cap is solved by bisection on $n_r$ inside $[0,n_r^{\max}]$, and the limit announced is the one that binds the answer: \emph{complete} (all water gone), \emph{energy} (the solid leaves at $T_{wb}$ with the water the gas can pay for) or \emph{saturation} (the cap).  The outlet $T$ is the first sign change of \eqref{eq:evapdryer-energy} found by a scan of 400 steps above $T_{wb}$ and below the moisture's critical temperature, refined by bisection to $10^{-9}$\,K; the Watson latent heat vanishes at $T_c$, so the balance has a spurious second root close below it.  Outputs: \code{drySolid} (with $X_{\mathrm{final}}=m_{\mathrm{water,final}}/m_{\mathrm{solid}}$) and \code{humidExhaust}, with the KPIs \code{X\_final}, \code{water\_removed}, \code{exhaust\_humidity}, \code{T\_out} and \code{T\_wetbulb}.
+The evaporation is $n_r=\min(n_w,n_{\mathrm{pay}})$ unless the exhaust would exceed the cap $a_{w,\max}$ (\code{maxExhaustHumidity}, default $0.95$), where the exhaust water activity is $a_w=y_wP/p^{\mathrm{sat}}(T)$ with $y_w=(y_{w,g}G+n_r)/(G+n_r)$.  Saturation and the outlet temperature are coupled (evaporation cools the gas), so the cap is solved by bisection on $n_r$ inside $[0,n_r^{\max}]$, and the limit announced is the one that binds the answer: \emph{complete} (all water gone), \emph{energy} (the solid leaves at $T_{wb}$ with the water the gas can pay for) or \emph{saturation} (the cap).  The outlet $T$ is the first sign change of \eqref{eq:evapdryer-energy} found by a scan of 400 steps above $T_{wb}$ and below the moisture's critical temperature, refined by bisection to $10^{-9}$\,K; above $T_c$ there is no liquid to evaporate and no root is accepted.  Outputs: \code{drySolid} (with $X_{\mathrm{final}}=m_{\mathrm{water,final}}/m_{\mathrm{solid}}$) and \code{humidExhaust}, with the KPIs \code{X\_final}, \code{water\_removed}, \code{exhaust\_humidity}, \code{T\_out} and \code{T\_wetbulb}.
 
 \paragraph{Validity and what it does not model.}  Refused by name: a gas that cannot warm the feed to the wet bulb even evaporating nothing; a cap the gas alone already exceeds (the feasible range is printed); no outlet root below $T_c$; a feed without a solid or without a volatile with a vapour pressure.  Defaults that are used are announced: a missing solid heat capacity is taken as zero sensible heat, a missing liquid heat capacity as $75.4$\,J/(mol\,K).  The unit has no kinetics, so no residence time or drying-time verdict; no falling-rate period (free water only); no particle size or particle temperature.  Its energy balance is its own hand surface, not the formation surface the energy report prices on, because the crystals of its shipped cases carry no formation datum.  Source: the unit's equations and the shared psychrometry; no external citation is claimed.
 
@@ -50120,8 +50228,8 @@ would take above $Y^{*}$).  The local air $Y(\xi)$, $T(\xi)$ of the profile is t
 \emph{leaving the element at $\xi$} (Fig.~3.9), not one stream running down the length.
 
 \paragraph{What the same dryer gives.}  On convDryer01--03 (one feed, one air, $A=300$~m$^2$,
-$k_Y=0.05$): outlet moisture $X$ of 0.0236 (co-current), 0.0090 (cross-flow) and 0.0047
-(counter-current) kg/kg; exhaust air 359.7, 354.7 and 353.3~K at $Y$ 0.0393, 0.0415, 0.0421.
+$k_Y=0.05$): outlet moisture $X$ of 0.0232 (co-current), 0.0088 (cross-flow) and 0.0047
+(counter-current) kg/kg; exhaust air 360.4, 355.5 and 354.1~K at $Y$ 0.0394, 0.0415, 0.0421.
 The book orders only counter-current below parallel; cross-flow in between is what
 Eq.~3.66--3.78 give for these conditions.  Which to use is mostly decided by the material, not by
 $X_{out}$: counter-current for robust solids needing very low moisture, parallel for heat-sensitive
@@ -50158,7 +50266,7 @@ its moisture (no internal gradient: small Biot number), the surface at $T_{wb}$ 
   h &= k_Y\,(c_{p,c} + Y c_{p,v}) = k_Y\,c_H. \label{eq:solidT-h}
 \end{align}
 $m_s$ is the dry-solid mass, $A$ the exposed area, $\lambda$ the latent heat of the
-moisture (Watson), $c_{p,s}$ and $c_{p,w}$ the solid's and the liquid moisture's heat
+moisture (Eq.~\ref{eq:unit-latent-heat}), $c_{p,s}$ and $c_{p,w}$ the solid's and the liquid moisture's heat
 capacities (the records' \code{solidHeatCapacity} and \code{liquidHeatCapacity}, evaluated
 once at the mean of $T_{wb}$ and $T_{air}$), $c_H$ the humid heat of the air.
 Equation~\eqref{eq:solidT-h} is the Chilton--Colburn analogy at Lewis~$=1$ --- the very

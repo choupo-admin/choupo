@@ -133,8 +133,9 @@ int CoolingTower::solve(const DictPtr& dict,
          condensable.name() + " needs a liquid Cp (water-side sensible heat).");
     need(condensable.hasCpIdealGas(),
          condensable.name() + " needs an ideal-gas Cp (vapour humid heat).");
-    need(condensable.Hvap_Tb() > 0.0,
-         condensable.name() + " needs a latent heat (Hvap).");
+    need(thermo.latentHeatOnSurface(iW) || condensable.Hvap_Tb() > 0.0,
+         condensable.name() + " needs a latent heat (a formation datum with an"
+         " ideal-gas Cp, or Hvap).");
     for (std::size_t i = 0; i < n; ++i)
         if (i != iW && yAir[i] > 0.0)
             need(thermo.comp(i).hasCpIdealGas(),
@@ -172,8 +173,10 @@ int CoolingTower::solve(const DictPtr& dict,
 
     // ---- Humid-air construction (classical psychrometric datum) ------------
     // h per kg DRY air, datum: dry gas and LIQUID water at T0 = 273.15 K.
+    // lam0 is the package's own vapour-less-liquid difference there, so this
+    // scale and the streams' differ by constant-Cp integrals alone.
     const scalar T0   = 273.15;
-    const scalar lam0 = condensable.Hvap_latent(T0) / Mv * 1000.0;       // J/kg
+    const scalar lam0 = psychrometry::latentHeat(thermo, iW, yAir, T0, P); // J/kg
     const scalar Tmid_air = 0.5 * (T_Gin + T_Lin);
     scalar cpcMol = 0.0;                                                 // J/(mol.K) dry mixture
     for (std::size_t i = 0; i < n; ++i)
@@ -212,7 +215,7 @@ int CoolingTower::solve(const DictPtr& dict,
     // by bisection on [273.65 K, T_Gin] to 1e-7 K, the humid heat at the
     // tower's own mean air T -- the construction Psychrometry.H holds.
     const scalar T_wb = psychrometry::wetBulb(thermo, iW, Mv, Mc, cpc, cpv,
-                                              P, T_Gin, Y1, "CoolingTower");
+                                              P, T_Gin, Y1, yAir, "CoolingTower");
 
     const scalar h1 = hHumid(T_Gin, Y1);                                 // air inlet
 

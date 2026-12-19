@@ -84,12 +84,15 @@ remedy that does not work).
       land within a band of the liquid formation enthalpies (-484.3 +-5,
       -277.0 +-2, -479.3 +-2, -285.83 +-2 kJ/mol), and the esterification
       heat they give within +-5 kJ/mol of -3.83.  Measured with the derived
-      bridge: acetic acid -486.34 (-2.04), ethanol -277.90, ethyl acetate
-      -478.22, water -286.40; reaction -0.38 kJ/mol at 298 K.  Without it
+      bridge: acetic acid -484.06 (+0.24), ethanol -277.90, ethyl acetate
+      -478.22, water -285.83 (its record's vaporisation datum); reaction
+      -2.09 kJ/mol at 298 K against the references' -3.83.  Without it
       acetic acid sat at -460.43 (+23.87) and the reaction at -26.3 (cstr01
       published Q = -1.879 kW at 0.07304 mol/s = -25.7 kJ/mol).  The band is
-      wide on purpose: the residual is Watson's extrapolation to 298 K, which
-      this arm does not claim to fix.  SABOTAGE (by hand, 2026-11-02): the
+      wide on purpose: the residual is Watson's extrapolation to 298 K for
+      the three organics, which this arm does not claim to fix.  (Water left
+      that list on 2026-12-19.  The sum moved AWAY from -3.83 by the 0.57
+      kJ/mol its error had been cancelling.)  SABOTAGE (by hand, 2026-11-02): the
       `vapourDimerisation` key of chemistry/aceticAcid-dissolution.dat
       renamed -> arm (j) FAILED naming aceticAcid +23.87 kJ/mol; record
       restored.  (Only the acetic-acid enthalpy band fires in that case; the
@@ -122,6 +125,7 @@ import json
 import os
 import math
 import re
+from record_reader import parse_file   # noqa: E402
 import case_records   # noqa: E402  (C413: the case's record, or the catalogue's once it references it)
 import subprocess
 import sys
@@ -147,6 +151,30 @@ def build_probe():
            "-o", str(PROBE)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode, r.stderr[-1200:]
+
+
+#  Arm (i), the potential: CODATA's uncertainties on H (40 J/mol) and T S
+#  (9 J/mol) say nothing tighter than 41 J/mol; 5 J/mol is what the record's
+#  Psat and the calorimetric entropy agree to with room to spare (+2.6).
+TOL_G_LIQ = 5.0
+
+
+def vaporisation_checks(name):
+    """{check name: (value, tolerance)} of a record's
+    `standardThermochemistry { vaporisation { checks { ... } } }`."""
+    rec = parse_file(ROOT / "data" / "standards" / "components" / f"{name}.dat")
+    b = rec
+    for k in ("standardThermochemistry", "vaporisation", "checks"):
+        b = b.get(k)
+        if b is None:
+            raise LookupError(f"{name}.dat carries no `{k}` on the way to its "
+                              "vaporisation checks")
+    out = {k: (float(v.word("value")), float(v.word("tolerance")))
+           for k, v, _ in b.entries if v.word("value") is not None}
+    for k in ("liquidHf298", "liquidS298"):
+        if k not in out:
+            raise LookupError(f"{name}.dat: vaporisation.checks has no `{k}`")
+    return out
 
 
 def main() -> int:
@@ -294,39 +322,43 @@ def main() -> int:
         checked.append("a duplicate of the declared rung is refused as two "
                        "homes for one datum")
 
-    # ---- (i) the POTENTIAL closes where its halves do not -----------------
-    #  CODATA for liquid water: dHf -285830 J/mol, S 69.95 J/(mol K), so
-    #  g = -306685.6 J/mol.  The engine reaches the same liquid state from the
-    #  GAS datum by Watson Hvap and dS = (Hvap - dG_vap)/T -- an independent
-    #  route, so this is a real comparison and not a restatement.
-    CODATA_H, CODATA_S = -285830.0, 69.95
-    CODATA_G = CODATA_H - 298.15 * CODATA_S
+    # ---- (i) the liquid DERIVED from the gas datum is CODATA's liquid -----
+    #  The engine reaches liquid water from the GAS datum, the record's
+    #  vaporisation datum and its vapour-pressure law:
+    #      h_l = dHf_298 - dH_298
+    #      s_l = s_298 - (dH_298 - dG_vap)/T ,  dG_vap = -R T ln(Psat/P0)
+    #  Enthalpy: dH_298 is itself a CODATA difference, so h is an identity
+    #  and reads the plumbing.  Entropy and potential are NOT: they carry
+    #  Psat, a separate measurement, against CODATA's calorimetric entropy.
+    #  The two targets and their bands are the record's own `checks`.
     w = got.get("waterLiquidCrossing", {})
+    try:
+        chk = vaporisation_checks("water")
+        CODATA_H, tol_h = chk["liquidHf298"]
+        CODATA_S, tol_s = chk["liquidS298"]
+    except LookupError as e:
+        chk = None
+        fail.append(f"(i) {e}")
     if w.get("result") != "ok":
         fail.append("(i) water could not be crossed gas -> liquid: "
                     + str(w.get("result")))
-    else:
+    elif chk:
+        CODATA_G = CODATA_H - 298.15 * CODATA_S
         dh, ds, dg = w["h"] - CODATA_H, w["s"] - CODATA_S, w["g"] - CODATA_G
-        if abs(dg) > 50.0:
-            fail.append(f"(i) the derived liquid POTENTIAL is {dg:+.1f} J/mol "
-                        f"from CODATA (h {dh:+.0f}, s {ds:+.2f}).  The two legs "
-                        "are each approximate and their errors cancel in "
-                        "g = h - T*s; a potential this far out means the "
-                        "cancellation broke, and the usual cause is the "
-                        "vaporisation entropy being taken as Hvap/T -- which "
-                        "holds only at equilibrium, and water at 298 K is not "
-                        "(Psat = 0.0317 bar).")
-        elif abs(dh) < 100.0:
-            fail.append(f"(i) the enthalpy leg is only {dh:+.1f} J/mol from "
-                        "CODATA, which is TOO GOOD for a Watson extrapolation "
-                        "-- this arm exists to prove the potential closes "
-                        "DESPITE approximate legs, and if the leg became exact "
-                        "the arm is no longer testing what it claims.")
-        else:
-            checked.append(f"the derived liquid potential closes to {dg:+.2f} "
-                           f"J/mol of CODATA while its legs are {dh:+.0f} J/mol "
-                           f"and {ds:+.2f} J/(mol K) out -- the cancellation "
-                           "that makes a potential the right interface")
+        n0 = len(fail)
+        for what, d, tol, unit in (("enthalpy", dh, tol_h, "J/mol"),
+                                   ("entropy", ds, tol_s, "J/(mol K)"),
+                                   ("potential", dg, TOL_G_LIQ, "J/mol")):
+            if not abs(d) <= tol:
+                fail.append(f"(i) liquid water's {what} at 298.15 K, derived "
+                            f"from the gas datum, is {d:+.4g} {unit} from "
+                            f"CODATA (band {tol:g}): the vaporisation datum, "
+                            "the vapour pressure or the crossing itself is "
+                            "wrong.")
+        if len(fail) == n0:
+            checked.append("liquid water derived through the record's "
+                           f"vaporisation datum sits {dh:+.2f} J/mol, {ds:+.4f} "
+                           f"J/(mol K) and {dg:+.2f} J/mol (H, S, G) from CODATA")
 
     # ---- (j) the LIQUID RUNG of the esterification four (DEV.md 4c C201) ---
     #  The liquid heat of an associating acid is bridged to the datum's own

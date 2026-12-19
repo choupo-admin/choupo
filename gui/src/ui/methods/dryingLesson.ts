@@ -67,7 +67,7 @@ export const DRYING_CITES: Readonly<Record<string, DryingCite>> = {
   humidHeatAtGasT: { file: UNIT, symbol: "BatchDryer::initialise",
     contains: "const scalar cpc = carr.cpIdealGas().Cp(T_air_) / Mc * 1000.0;" },
   latentAtWetBulb: { file: UNIT, symbol: "BatchDryer::initialise",
-    contains: "lambda_wb_ = moist.Hvap_latent(T_wb_) / Mv * 1000.0;" },
+    contains: "lambda_wb_ = lambdaOf_(T_wb_);" },
   wetBulbBalance: { file: PSY, symbol: "psychrometry::wetBulb", contains: "- (cpc + Y * cpv) * (T - Twb) / lam;" },
   wetBulbBracket: { file: PSY, symbol: "psychrometry::wetBulb", contains: "scalar lo = 273.65, hi = T;" },
   saturationHumidity: { file: PSY, symbol: "psychrometry::Ysat", contains: "return (Mv / Mc) * pv / (P - pv);" },

@@ -169,6 +169,53 @@ Dimensions dimsOf(const std::string& property)
     return Dims::molarHeatCap;
 }
 
+//  THE CHECKS OF A VAPORISATION DATUM
+//  (`standardThermochemistry { vaporisation { dH_298; checks { ... } } }`):
+//  named entries, each `{ value; tolerance; }` in SI with an ABSOLUTE
+//  tolerance, the liquid's number at 298.15 K that the engine DERIVES through
+//  the datum.  `realVapour` names an equation of state and is evaluated by
+//  bin/curate/check_phase_transitions arm (a); any other name is refused.
+void vaporisationChecks(const std::string& rec, const Component& c, const DictPtr& d,
+                        std::ostream& os, long& checked, long& failed)
+{
+    if (!d->found("standardThermochemistry")) return;
+    const DictPtr th = d->subDict("standardThermochemistry");
+    if (!th->found("vaporisation")) return;
+    const DictPtr v = th->subDict("vaporisation");
+    const DictPtr cks = v->found("checks") ? v->subDict("checks") : nullptr;
+    if (!cks || cks->keys().empty())
+    {
+        os << rec << "\tvaporisation\tdH_298\t-\tnotEvaluable\t\t\t\t\t"
+           << "a vaporisation datum comes with its `checks`\n";
+        ++failed;
+        return;
+    }
+    for (const auto& name : cks->keys())
+    {
+        if (name == "realVapour") continue;
+        try
+        {
+            const DictPtr ck = cks->subDict(name);
+            double e = 0.0;
+            if      (name == "liquidHf298") e = c.h_formation(298.15, "liquid");
+            else if (name == "liquidS298")  e = c.s_formation(298.15, "liquid");
+            else throw std::runtime_error("no such check of a vaporisation datum (known:"
+                                          " liquidHf298, liquidS298, realVapour)");
+            const double val = ck->lookupScalar("value");
+            const double tol = ck->lookupScalar("tolerance");
+            os << rec << "\tvaporisation\t" << name << "\tdH_298\tcheckedAbs\t298.15\t"
+               << g(val) << "\t" << g(e) << "\t" << g(e - val) << "\t" << g(tol) << "\n";
+            ++checked;
+        }
+        catch (const std::exception& ex)
+        {
+            os << rec << "\tvaporisation\t" << name << "\tdH_298\tnotEvaluable\t\t\t\t\t"
+               << ex.what() << "\n";
+            ++failed;
+        }
+    }
+}
+
 } // namespace
 
 int run(const std::string& outPath)
@@ -207,6 +254,8 @@ int run(const std::string& outPath)
             ++notLoaded;
             continue;
         }
+        vaporisationChecks(rec, *c, Dictionary::fromFile((compDir / (rec + ".dat")).string()),
+                           os, checked, failed);
         for (const char* p : properties)
         {
             const recordLaws::Block* blk = c->recordLaws(p);
