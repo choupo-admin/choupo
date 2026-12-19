@@ -103,6 +103,15 @@ std::string cpScan(const PurePhase& p, double lo, double hi)
 //  P0 = Psat(298.15 K) is the isobar the door's liquid lives on.  phi_sat and
 //  v_l come from the equation; ln phi = INT_0^Ps (Z - 1)/p dp, with R T taken
 //  as p v at 1 Pa so the equation's own gas constant cancels.
+//
+//  THE VAPOUR PRESSURE'S SHARE.  Psat above is the RECORD's law, twice: in the
+//  tie of the liquid at 298.15 K (P0) and in the gas at T (Ps).  With the
+//  equation's own saturation (Pe at T, P0e at 298.15 K) in both places the
+//  residue changes by exactly
+//
+//      share = R T [ ln(P0/P0e) - ln(Ps/Pe) ] + v_l [ (Ps - P0) - (Pe - P0e) ]
+//
+//  which is zero at 298.15 K: there the check does not see the record's curve.
 struct RealCheck { std::string equation; std::vector<double> T; double tol = 0.0; };
 
 double lnPhiSat(const PureFluidModel& f, double T, double Ps)
@@ -127,6 +136,7 @@ std::string realVapour(const Component& c, const PurePhase& gas, const PurePhase
     const auto fluid = PureFluidModel::New(d, c.MW());
     const auto& vp = c.vp();
     const double P0 = vp.Psat_Pa(298.15);
+    const double P0e = fluid->p_sat(298.15);
     const double lnPhi298 = lnPhiSat(*fluid, 298.15, fluid->p_sat(298.15) * (1.0 - 1e-9));
     std::string out = "{" + key("equation", "\"" + rc.equation + "\"") + ", "
                     + key("tolerance", num(rc.tol)) + ", " + key("points", "[");
@@ -137,12 +147,17 @@ std::string realVapour(const Component& c, const PurePhase& gas, const PurePhase
         const double RT = constant::R * T;
         const double ideal = liq.g(T) - gas.g(T) - RT * std::log(Ps / constant::Pref);
         const double phi = RT * lnPhiSat(*fluid, T, Pk * (1.0 - 1e-9));
-        const double vdP = fluid->v_molar(T, Pk * (1.0 + 1e-9)) * (Ps - P0);
+        const double vl = fluid->v_molar(T, Pk * (1.0 + 1e-9));
+        const double vdP = vl * (Ps - P0);
+        const double share = RT * (std::log(P0 / P0e) - std::log(Ps / Pk))
+                           + vl * ((Ps - P0) - (Pk - P0e));
         out += std::string(k ? ", " : "") + "{" + key("T", num(T)) + ", "
              + key("ideal", num(ideal)) + ", " + key("RTlnPhi", num(phi)) + ", "
              + key("vdP", num(vdP)) + ", " + key("resid", num(ideal + vdP - phi)) + ", "
              //  what tying G_l(298.15) to Psat with phi = 1 leaves at T
-             + key("tie", num(-RT * lnPhi298)) + "}";
+             + key("tie", num(-RT * lnPhi298)) + ", "
+             + key("psatShare", num(share)) + ", "
+             + key("Ps", num(Ps)) + ", " + key("PsEq", num(Pk)) + "}";
     }
     return out + "]}";
 }

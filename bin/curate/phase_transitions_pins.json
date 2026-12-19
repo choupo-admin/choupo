@@ -354,9 +354,9 @@
  "N2|Tb": 1019.69828465804,
  "N2|windowHi": 1098.7398247596,
  "N2|windowLo": 790.305415848405,
- "NH3|Tb": 374.009681262294,
- "NH3|windowHi": -1082.16251932789,
- "NH3|windowLo": 306.43558787131,
+ "NH3|Tb": 127.063061036723,
+ "NH3|windowHi": -773.74384483046,
+ "NH3|windowLo": -130.261546986731,
  "NH4Cl|bound": 0.11304081587824609,
  "Na2SO4|bound": -0.8239243775921113,
  "NaHCO3|bound": -0.3297676842855706,
@@ -502,6 +502,26 @@
  "cisDecahydronaphthalene|windowHi": -2439.58769949811,
  "cisDecahydronaphthalene|windowLo": 246.333306147309,
  "copies": {
+  "NH3": [
+   {
+    "count": 10,
+    "example": "tutorials/props/safety/relief01_ammonia_loop_gas/constant/components/NH3.dat",
+    "resid": [
+     405.8,
+     353.8,
+     271.3
+    ]
+   },
+   {
+    "count": 3,
+    "example": "tutorials/batch/combustion/nox02_millerbowman_denox/constant/components/NH3.dat",
+    "resid": [
+     406.7,
+     353.9,
+     271.3
+    ]
+   }
+  ],
   "water": [
    {
     "count": 129,
@@ -1105,6 +1125,12 @@
  "pyridine|Tb": -43.3399235596298,
  "pyridine|windowHi": -1271.91340984228,
  "pyridine|windowLo": 36.6074464312769,
+ "realVapour": {
+  "NH3|240.00": [
+   -51.8294050132029,
+   -6.914980678908094
+  ]
+ },
  "salicylicAcid|Tb": 1730.2981779055,
  "salicylicAcid|windowHi": 486.680951978895,
  "salicylicAcid|windowLo": 1929.04012074764,

@@ -63,6 +63,19 @@ slice appends one function and one list entry):
       proportional to T.  The residue less that term is held to the record's
       tolerance.  The ideal-gas residue is printed beside it: it is the error
       of the ideal-vapour assumption, not of the liquid;
+      THE VAPOUR PRESSURE'S SHARE is a number of its own: the residue reads the
+      record's Psat at T and at 298.15 K, and
+          share = R T [ln(P0/P0e) - ln(Ps/Pe)] + v_l [(Ps - P0) - (Pe - P0e)]
+      (e: the equation's) is what that curve alone puts into it, zero at
+      298.15 K.  A point beyond tolerance is KNOWN_OPEN, pinned as the two
+      numbers [share, rest] (`realVapour` in the pin file); the tolerance is
+      not widened for it.  One is open, NH3 at 240 K: -58.7 J/mol beyond the
+      tie, of which -51.8 is the record's Antoine (1.8 % high at 240 K, 0.8 %
+      low at 298.15 K against Gao 2023) and -6.9 the rest: -5.6 the constant
+      liquid heat capacity (80 against 76.0 to 81.4 J/(mol K)), -1.2 the datum
+      taken at 1 bar where the door's liquid lives at P0, -0.1 the gas's Cp.
+      Ammonia's stated tie is large, +271 J/mol at 298.15 K (phi_sat 0.896 at
+      10 bar): the door's g of the liquid is too high by that much;
       THE PINS OF THE EIGHT ORGANICS BRIDGED BY A DATUM (2026-12-19, W1e).
       Fifteen of their 24 ideal-gas residues fell (2Butanol at Tb -543 -> +64,
       2Methyl1Propanol -666 -> -191, ethylAcetate -141 -> -72); nine ROSE, the
@@ -346,6 +359,15 @@ def selftest():
         got = [r for r in check_record(rule, txt) if r.startswith(rule + " ")]
         if got:
             fails.append(f"arm (c) rule {rule}: its legal neighbour was refused: {got}")
+    #  arm (a), real vapour: (residue beyond the tie, share, pin, must pass)
+    for off, share, pin, want in ((3.0, 0.0, None, True), (-50.0, -48.0, [-48.0, -2.0], True),
+                                  (-50.0, -48.0, None, False), (-50.0, -48.0, [-40.0, -2.0], False),
+                                  (-60.0, -48.0, [-48.0, -2.0], False), (3.0, 1.0, [1.0, 2.0], False)):
+        d = {"equation": "E", "tolerance": 5.0,
+             "points": [{"T": 240.0, "resid": off + 2.0, "tie": 2.0, "psatShare": share}]}
+        if judge_real("X", d, [], {} if pin is None else {"X|240.00": pin}) is not want:
+            fails.append(f"arm (a) real vapour: residue {off}, share {share}, pin {pin}: "
+                         f"expected {'pass' if want else 'refusal'}")
     return fails
 
 
@@ -450,24 +472,46 @@ def all_pins():
 
 
 def pins():
-    return {k: v for k, v in all_pins().items() if k != "copies"}
+    return {k: v for k, v in all_pins().items() if k not in ("copies", "realVapour")}
 
 
 # ---------------------------------------------------------------- arm (a), real vapour
-def judge_real(name, d, fail):
-    """One record's residues against the real vapour; True when all hold."""
+def judge_real(name, d, fail, pinned=None):
+    """One record's residues against the real vapour; True when all hold.
+
+    A point beyond the tolerance is KNOWN_OPEN only when its two parts are
+    pinned under `name|T` as [share, rest]: the vapour pressure's share (a
+    number of its own, see the probe) and what is left without it.
+    `pinned` None: no pin is accepted (a case's copy)."""
     if "err" in d:
         fail.append(f"(a) {name}: the real-vapour check could not be evaluated: {d['err']}")
         return False
     ok = True
     for p in d["points"]:
+        k = f"{name}|{p['T']:.2f}"
+        pin = (pinned or {}).get(k)
         off = num(p["resid"])
         off = None if off is None else off - p["tie"]
-        if off is None or not abs(off) <= d["tolerance"]:
+        if off is not None and abs(off) <= d["tolerance"]:
+            if pin is not None:
+                ok = False
+                fail.append(f"(a) {k}: within tolerance ({off:+.2f} J/mol) and still pinned: "
+                            "delete its realVapour pin")
+            continue
+        share = num(p.get("psatShare"))
+        rest = None if off is None or share is None else off - share
+        if pin is not None and rest is not None:
+            if abs(share - pin[0]) <= TOL_PIN and abs(rest - pin[1]) <= TOL_PIN:
+                continue
             ok = False
-            fail.append(f"(a) {name}: at T = {p['T']:.2f} K the liquid misses the real vapour "
-                        f"({d['equation']}) by {p['resid']} J/mol, {off} beyond the stated "
-                        f"{p['tie']:.2f} (tolerance {d['tolerance']})")
+            fail.append(f"(a) {k}: the vapour pressure's share {share:.3f} and the rest {rest:.3f} "
+                        f"J/mol drifted from their pins {pin[0]:.3f} and {pin[1]:.3f}")
+            continue
+        ok = False
+        fail.append(f"(a) {name}: at T = {p['T']:.2f} K the liquid misses the real vapour "
+                    f"({d['equation']}) by {p['resid']} J/mol, {off} beyond the stated "
+                    f"{p['tie']:.2f} (tolerance {d['tolerance']}); the vapour pressure's share "
+                    f"is {share}, the rest {rest} -- not pinned")
     return ok
 
 
@@ -533,18 +577,25 @@ def arm_a(recs, fail, census):
             continue
         if not isinstance(r.get("sl"), (int, float)) and r.get("sl") is not None:
             census["slRefused"].append((r["name"], r["sl"].get("err", "")[:70]))
-        upto = 0.0
+        lo, upto = 0.0, -1.0
         if r.get("realCheck"):
             real = run_census_probe([r["name"]], ["--real", *r["realCheck"]])[0].get("real") \
                 or {"err": "the probe answered nothing"}
-            judge_real(r["name"], real, fail)
+            opened = all_pins().get("realVapour", {})
+            judge_real(r["name"], real, fail, opened)
+            census["realOpen"] += sum(k.split("|")[0] == r["name"] for k in opened)
+            got = {f"{r['name']}|{p['T']:.2f}" for p in real.get("points", [])}
+            for k in opened:
+                if k.split("|")[0] == r["name"] and k not in got:
+                    fail.append(f"(a) realVapour pin {k} matches no point of the check (stale pin)")
             census["real"].append((r["name"], real))
-            upto = max((p["T"] for p in real.get("points", [])), default=0.0)
+            lo = min((p["T"] for p in real.get("points", [])), default=0.0)
+            upto = max((p["T"] for p in real.get("points", [])), default=-1.0)
         for pt, d in (r.get("vl") or {}).items():
             v = num(d["resid"])
             if v is None:
                 continue
-            if d["T"] <= upto:      # judged above, against the real vapour
+            if lo <= d["T"] <= upto:      # judged above, against the real vapour
                 census["vl"].append((r["name"], pt, d["T"], v))
                 continue
             n_vl += 1
@@ -586,6 +637,8 @@ def arm_a(recs, fail, census):
             fail.append(f"(a) pin {k} matches no probe row (stale pin)")
     return (f"(a) {n_vl} V-L points on {len(set(c[0] for c in census['vl']))} volatiles: "
             f"{n_ok} within {TOL_G} J/mol, {n_pinned} KNOWN_OPEN pinned; "
+            f"{len(census['real'])} records against the real vapour, {census['realOpen']} of their "
+            "points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; "
             f"{len(census['sl'])} S-L triple points read")
 
 
@@ -726,11 +779,13 @@ def eos_limit_candidates(census):
 
 
 def print_census(census, recs):
-    print("CENSUS V-L against the REAL vapour (T_K  residue  ideal-gas residue  INT v dP  RT ln phi_sat  stated tie; J/mol):")
+    print("CENSUS V-L against the REAL vapour (T_K  residue  ideal-gas residue  INT v dP  RT ln phi_sat  stated tie  | vapour pressure's share  what is left; Psat of the record and of the equation, bar):")
     for name, d in census["real"]:
         for p in d.get("points", []):
             print(f"  {name:10s} {p['T']:8.2f} {p['resid']:+9.2f} {p['ideal']:+9.2f} "
-                  f"{p['vdP']:+8.2f} {p['RTlnPhi']:+9.2f} {p['tie']:+6.2f}")
+                  f"{p['vdP']:+8.2f} {p['RTlnPhi']:+9.2f} {p['tie']:+6.2f}  | "
+                  f"{p['psatShare']:+8.2f} {p['resid'] - p['tie'] - p['psatShare']:+8.2f}; "
+                  f"{p['Ps'] / 1e5:.4f} {p['PsEq'] / 1e5:.4f}")
     for name, (n, new, part, groups) in census["copies"].items():
         print(f"CENSUS case copies of {name}: {n} files, {new} with the datum, {part} partial (no "
               "vapour pressure of their own), stale groups (count  residues  example):")
@@ -791,7 +846,7 @@ def main():
     fails = st + cf + df
     rc, err = build_probe()
     recs = run_census_probe() if rc == 0 else []
-    census = {"real": [], "copies": {}, "copyJudged": [], "copyGroups": {}, "nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": [], "dissolution": []}
+    census = {"real": [], "realOpen": 0, "copies": {}, "copyJudged": [], "copyGroups": {}, "nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": [], "dissolution": []}
     notes = []
     for r in recs:
         if "readErr" in r:
@@ -801,9 +856,11 @@ def main():
             notes.append(arm(recs, fails, census))
         if "--write-pins" in sys.argv:
             new = {}
-            upto = {n: max(p["T"] for p in d["points"]) for n, d in census["real"]}
+            span = {n: (min(p["T"] for p in d["points"]), max(p["T"] for p in d["points"]))
+                    for n, d in census["real"]}
             for name, pt, T, v in census["vl"]:
-                if T <= upto.get(name, 0.0):
+                lo, hi = span.get(name, (0.0, -1.0))
+                if lo <= T <= hi:
                     continue
                 if v != v:
                     new[f"{name}|{pt}"] = "nan"
@@ -817,6 +874,11 @@ def main():
                     new[f"{m}|bound"] = dl
             n_new = len(new)
             new["copies"] = census["copyGroups"]
+            #  [vapour pressure's share, what is left], only beyond tolerance
+            new["realVapour"] = {
+                f"{n}|{p['T']:.2f}": [p["psatShare"], p["resid"] - p["tie"] - p["psatShare"]]
+                for n, d in census["real"] for p in d.get("points", [])
+                if abs(p["resid"] - p["tie"]) > d["tolerance"]}
             PIN_FILE.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n")
             print(f"wrote {n_new} pins and {len(new['copies'])} record(s) of copies to {PIN_FILE}")
             return 0
