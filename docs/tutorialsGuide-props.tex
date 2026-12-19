@@ -4889,8 +4889,12 @@ THE TEXTBOOK CHART: dry AIR as the carrier, not a stand-in. Twin of psychro01\_n
 What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciitilde{}0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 \% MW error the registry note predicted), and Lewis = 0.851, the handbook air/water value the Le\textasciicircum{}(2/3) wet-bulb family exists to teach.
 
 \end{tutnarrative}
+\tutreadme{The chart of dry air (the case's lumped pseudo-component air) and water at 101.325 kPa: saturation and relative-humidity curves, adiabatic-saturation and wet-bulb lines, and one state point (30 degC, 50 \% RH) with its dew point, wet bulb and enthalpy. Every number is a row of expected.}
+\tutreadme{The vapour thermal conductivity of the package moved from Eucken to modifiedEucken (constant/thermoPhysPropDict, transport.vapour). The reason is ONE number for ONE air: the dimensionless-groups chapter (C721) forms the Prandtl and Lewis numbers of the same air with the modified Eucken model (Pr 0.690, -2.4 \% against the reference 0.707; plain Eucken gives +4 \%), so a psychrometric chart on plain Eucken would show a second Lewis number for the same gas. Decided by the architect (review point E6 of docs/design/c721-dimensionless-groups.md).}
+\tutreadme{Every other row (humidity ratios, dew point, adiabatic-saturation temperature, enthalpy) is unchanged: they do not read the conductivity. The wet bulb moves because the true wet-bulb line uses Le\textasciicircum{}(2/3).}
+\tutreadme{Readers re-recorded from the run, never typed: gui/src/ui/methods/chartDecisionRecorded.json (the four wet bulbs of the drying decision, bin/curate/c535\_chart\_decision.py).}
 \begin{tutgolden}
-\goldrow{diag}{airWater}{Lewis\_last}{0.850543035475}
+\goldrow{diag}{airWater}{Lewis\_last}{0.907365386863}
 \goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.014672507579}
 \goldrow{diag}{airWater}{Y\_sat\_first}{0.00377519384732}
 \goldrow{diag}{airWater}{Y\_sat\_last}{0.152481323977}
