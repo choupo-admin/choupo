@@ -109,7 +109,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "returns to its starting state after each turn, so nothing accumulates inside the {@system-boundary|boundary} and the "
       + "three flows add to zero: the heat delivered at the hot end is the work paid for PLUS the heat picked up at the cold "
       + "end.  Nothing is created; the machine moves heat, and the work only pays for the move.  The engine writes the same "
-      + "sum on the plant boundary, and its residual is the {@balance-closure|closure} of the loop; the table shows both.",
+      + "sum on the plant boundary, and what is left over is the {@balance-closure|closure} of the loop; the table shows both.",
     formula: String.raw`\dot W + \dot Q_\mathrm{e} + \dot Q_\mathrm{c} = 0`,
     where: [
       { sym: "\\dot W", means: "Shaft power of the compressor, into the fluid.", unit: "kW" },

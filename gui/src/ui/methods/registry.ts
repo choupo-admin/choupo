@@ -1033,6 +1033,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What every separation does to a feed and what is asked of it: the purity and the recovery of a product, the separation factor that one equilibrium stage makes, energy or a material as the separating agent, the equilibrium stage and its departure, and countercurrent contact as the stage repeated against a flow, read on one benzene and toluene feed taken to a flash, a shortcut design and a rigorous column.",
     theory: "sec:unit-operation-principle",
+  },
   //  C747 P7: the entry chapter of the branch "Transport phenomena".  The balance on a differential volume,
   //  the three flux laws with their coefficients, and the species and heat balances of one catalyst pellet
   //  (props/reactor/thiele01_sphere_first_order, thiele02_prater_temperature), with the boundary conditions
@@ -1045,6 +1046,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
     theory: "sec:local-balance",
+  },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and
   //  its capacity, the economic potential, the hierarchy of decisions, read on one appraised plant
@@ -1058,6 +1060,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The order in which the decisions of a process are taken and the quantity each fixes: the product, its capacity and the hours on stream, the economic potential of the input-output structure before any equipment, the hierarchy of the design decisions (route, recycle, separation, energy) with the annual money at each level, what is bought once against what is paid every year, and the investment decision in time, read on one appraised plant and sent to the chapter that treats each line.",
     theory: "sec:product-to-investment",
+  },
   //  C747 P11 (2026-12-19): the entry chapter of the branch "Equations, measurements and numerical results": the
   //  residual, the iteration and its order, the tolerance and the initial estimate, and a result against a
   //  measurement, read on the engine's own tables (bubbleT01_ethanol_water; process03_recycle under three solvers).
