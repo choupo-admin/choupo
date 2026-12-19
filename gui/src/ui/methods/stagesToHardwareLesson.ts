@@ -78,7 +78,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "model is a model of equilibrium and balances, and the iron is a second model that reads its results.  The "
       + "second table shows the same column with the two blocks that describe hardware removed: it is solved at ideal "
       + "stages, with an efficiency of one, and the engine prints no diameter because none was asked.",
-    note: "What the model never asks is as important as what it does.  The designer who has no tray in mind can "
+    note: "What the model never asks is as important as what it does.  The designer who is not thinking of a tray can "
       + "still obtain the duties and the profile; what the hardware adds is the next four steps.",
     leadsTo: {
       tool: "column-system",
@@ -140,8 +140,8 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "on the profile and the profile on the efficiencies, so the column is solved again until the efficiencies "
       + "stop moving, and the number of passes of that outer loop is printed.  The computed efficiencies differ from "
       + "tray to tray, and one number in their place moves the product by a small amount: the table shows how small, "
-      + "and why a design that must be right to the second decimal computes them.  Asking for both is refused by "
-      + "name, and the refusal is shown as the engine printed it.",
+      + "and why a design that must be right to the second decimal computes them.  Asking for both is rejected by "
+      + "name, and the rejection is shown as the engine printed it.",
     note: "The three models of the point efficiency, and what a binary or a pseudo-binary of two keys means for them, "
       + "are in the chapter on the stage models; this chapter shows only what the computed efficiency adds to a "
       + "column and why it needs the diameter of Step 4.",
@@ -161,7 +161,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       { sym: "H_{OG}", means: "Height of an overall gas-phase transfer unit.", unit: "m" },
       { sym: "N_{OG}", means: "Number of overall gas-phase transfer units.", unit: "-" },
     ],
-    body: "A packed bed asks for different numbers.  There is no tray count and no tray spacing; the bed has a height "
+    body: "A packed bed asks for different numbers.  The tray count and the tray spacing do not exist here; the bed has a height "
       + "and a diameter, a packing record, and a number of segments into which the engine divides the height to "
       + "integrate the rate of transfer.  The result is not a number of trays but a height: the table shows a bed "
       + "of the engine's rate-based model and a packed absorber, with the block of each case as the file holds it, "
@@ -216,7 +216,7 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
     id: "sieve-trays",
     title: "Sieve trays, one pass",
     body: "The hydraulics of the engine rate sieve trays with one pass.  Valve trays and trays with two passes are "
-      + "read by the efficiency model but are refused by the hydraulics, so a column of them has no diameter from "
+      + "read by the efficiency model but are rejected by the hydraulics, so a column of them gets no diameter from "
       + "this route.",
   },
   {
@@ -234,7 +234,7 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "copies-without-hardware",
-    title: "The live copies have no hardware block",
+    title: "The live copies lack a hardware block",
     body: "The three copies run live in Steps 2 and 5 remove the hydraulics block as well as the efficiency block, "
       + "so that the only difference to the shipped column is the efficiency.  Their duties and purities are "
       + "therefore not those of a column with its pressure drop.",

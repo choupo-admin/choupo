@@ -145,7 +145,7 @@ export const NOT_VILLAIN_QUIZ: readonly QuizQuestion[] = [
   { id: "unseen-loss", q: "Why does the engine's per-unit ledger not show the loss of the steam in the reboiler?", steps: [2, 8],
     options: ["The steam is a utility, not a unit, so no unit is charged with it", "The loss is zero", "The reboiler is reversible", "The steam is at the reboiler's temperature"],
     correct: 0,
-    feedback: "The ledger sums over units; a utility has no unit of its own, so its temperature gap is computed by hand on the page." },
+    feedback: "The ledger sums over units; a utility belongs to no unit, so its temperature gap is computed by hand on the page." },
   { id: "small-lift", q: "Why does a close-boiling split give a high COP?", steps: [4],
     options: ["Top and bottom are close in temperature, so the lift and the work are small", "The compressor is more efficient", "The reflux is larger", "The feed is colder"],
     correct: 0,

@@ -288,7 +288,7 @@ export const IONIC_LIMITS: readonly { id: string; title: string; body: string }[
 
 export const IONIC_PROBLEM_DATA = {
   strength: { salts: [{ name: "CaCl2", m: 0.020, zc: 2, nc: 1, za: 1, na: 2 }, { name: "NaCl", m: 0.010, zc: 1, nc: 1, za: 1, na: 1 }] },
-  neutral: { cations: [{ ion: "Na+", z: 1, m: 0.030 }, { ion: "Ca2+", z: 2, m: 0.010 }], anions: [{ ion: "SO4 2-", z: 2, m: 0.010 }], missing: { ion: "Cl-", z: 1 } },
+  neutral: { cations: [{ ion: "Na+", z: 1, m: 0.030 }, { ion: "Ca2+", z: 2, m: 0.010 }], anions: [{ ion: "SO4 2-", z: 2, m: 0.010 }], gapIon: { ion: "Cl-", z: 1 } },
   acid: { m_H: 2.0e-4, gamma_H: 0.85, gamma_Na: 0.80, gamma_Cl: 0.72, grams: 25.0, water_g: 500.0, M: 58.44 },
 } as const;
 

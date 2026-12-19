@@ -213,8 +213,8 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
     2: {
       lines: [
         `Positive charge: ${R.neutral.cations.map((c) => `${c.z} × ${c.m}`).join(" + ")} = ${f3(ne.positive)} eq/kg; negative charge of the sulfate: ${R.neutral.anions[0]!.z} × ${R.neutral.anions[0]!.m} = ${f3(ne.negativeKnown)} eq/kg.`,
-        `Chloride closes the difference: ${f3(ne.missing)} mol/kg.`,
-        "A negative answer would mean that the analysis is wrong or that an ion is missing from it: electroneutrality cannot be met by any molality of chloride.",
+        `Chloride closes the difference: ${f3(ne.gapIon)} mol/kg.`,
+        "A negative answer would mean that the analysis is wrong or that an ion was left out of it: electroneutrality cannot be met by any molality of chloride.",
       ],
       error: "Counting the sulfate with a charge of one gives a chloride that is too small by the molality of the sulfate.",
     },

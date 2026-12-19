@@ -96,7 +96,7 @@ function useCopies(enabled: boolean): Copies {
   const raw = enabled ? tutorialByName(SPLITTER_WITNESS)?.files.rawFiles ?? null : null;
   const run = (kind: CopyKind): ReturnType<typeof useCaseFilesRun> => useCaseFilesRun(
     raw ? () => filesToCaseFiles(SPLITTER_WITNESS, splitterCopy(raw, kind)) : null,
-    `copy:${kind}`, "choupoSolve", kind === "both" ? { failure: "a declared and a computed efficiency are refused" } : undefined);
+    `copy:${kind}`, "choupoSolve", kind === "both" ? { failure: "a declared and a computed efficiency together are rejected" } : undefined);
   const ideal = run("ideal"), declared = run("declared"), both = run("both");
   return {
     ideal: splitterRun(ideal.result), declared: splitterRun(declared.result),

@@ -166,7 +166,7 @@ describe("(d) the problems close by the identities they use", () => {
     expect(st.Ireplaced).toBeCloseTo(0.03, 12);
     expect(st.ions.length).toBe(4);
     const ne = solveNeutral();
-    expect(ne.missing).toBeCloseTo(0.03, 12);
+    expect(ne.gapIon).toBeCloseTo(0.03, 12);
     const ac = solveAcid();
     expect(ac.molality).toBeCloseTo(0.8556, 4);
     expect(ac.pHActivity).toBeGreaterThan(ac.pHConcentration);

@@ -81,7 +81,7 @@ export function solution(r: RunResult | null | undefined): Solution | null {
   return { T: head[0]!, I: head[1]!, aw: head[2]!, pH: head[3]!, chargeResidual: head[4]!, m, gamma };
 }
 
-/** ENGINE: the three sentences of the log the chapter quotes, verbatim; null where the log does not carry one. */
+/** ENGINE: the three sentences of the log the chapter quotes, verbatim; null where the log has none. */
 export interface LogSentences { system: string | null; species: string | null; charge: string | null; masters: number | null; speciesCount: number | null }
 
 export function logSentences(r: RunResult | null | undefined): LogSentences {
@@ -140,11 +140,11 @@ export function solveStrength(): { ions: { name: string; z: number; m: number }[
   const Ire = 0.5 * (2 * IONIC_PROBLEM.strength.salts[0]!.m + 2 * IONIC_PROBLEM.strength.salts[1]!.m);
   return { ions, I, Ireplaced: Ire };
 }
-export function solveNeutral(): { positive: number; negativeKnown: number; missing: number } {
+export function solveNeutral(): { positive: number; negativeKnown: number; gapIon: number } {
   const n = IONIC_PROBLEM.neutral;
   const positive = n.cations.reduce((a, c) => a + c.z * c.m, 0);
   const negativeKnown = n.anions.reduce((a, c) => a + c.z * c.m, 0);
-  return { positive, negativeKnown, missing: (positive - negativeKnown) / n.missing.z };
+  return { positive, negativeKnown, gapIon: (positive - negativeKnown) / n.gapIon.z };
 }
 export function solveAcid(): { molality: number; pHActivity: number; pHConcentration: number; mean: number } {
   const a = IONIC_PROBLEM.acid;
