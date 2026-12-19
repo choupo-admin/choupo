@@ -221,7 +221,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "\\(\\ln\\gamma_1\\).  The minimisation is Levenberg-Marquardt with a central-difference "
       + "{@jacobian|Jacobian}, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
       + "of squares is kept.  Every fourth measurement is held out of the fit and only predicted "
-      + "afterwards.  The residual on the points the fit saw is in-sample; the residual on the "
+      + "afterwards.  The {@residual|residual} on the points the fit saw is in-sample; the residual on the "
       + "points it did not see is held-out, and only the second could contradict the pair.",
     formula: String.raw`\begin{aligned}
 \ln\gamma_1 &= x_2^2\left[\tau_{21}\left(\frac{G_{21}}{x_1+x_2G_{21}}\right)^2 + \frac{\tau_{12}\,G_{12}}{(x_2+x_1G_{12})^2}\right]\\

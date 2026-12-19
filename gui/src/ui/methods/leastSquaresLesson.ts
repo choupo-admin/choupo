@@ -59,7 +59,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Sum of squared residuals",
     body: "A model gives, for each measured point \\(i\\), a value of the measured quantity from "
-      + "the coordinates of the point and the coefficients \\(p\\).  The residual \\(r_i\\) is that "
+      + "the coordinates of the point and the coefficients \\(p\\).  The {@residual|residual} \\(r_i\\) is that "
       + "value minus the measured one.  For the case of this chapter the quantity is the bubble "
       + "temperature at the measured liquid composition and pressure, each value being the root of "
       + "a {@bubble-point|bubble-point} calculation over the thermodynamic package built for the current "
@@ -181,7 +181,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\left( J' J + \lambda\,\operatorname{diag}(J' J) \right) \delta = -J' r`,
     where: [
-      { sym: "\\lambda", means: "the damping: zero is Gauss-Newton, large is a short step down the gradient.  The case declares its starting value as lambda0, and the engine moves it at every iteration" },
+      { sym: "\\lambda", means: "the damping: zero is Gauss-Newton, large is a short step down the gradient.  The case declares its {@initial-estimate|starting value} as lambda0, and the engine moves it at every iteration" },
       { sym: "I", means: "the identity matrix, Levenberg's unscaled damping, shown for comparison" },
       { sym: "j", means: "an index over the parameters, so that the last line is one diagonal entry at a time" },
     ],
@@ -202,7 +202,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "and sets the damping by that ratio; the engine uses the sign of the fall alone and the "
       + "fixed factors.  Each trial step is clamped to the bounds declared for the coefficients, "
       + "and the run reports parameters left at a bound.  Convergence is declared on the relative "
-      + "fall of \\(\\chi^2\\) on an accepted step, against the declared tolerance, or when a rejected "
+      + "fall of \\(\\chi^2\\) on an accepted step, against the declared {@convergence-criterion|tolerance}, or when a rejected "
       + "step is already below a thousandth of the finite-difference step, below which the Jacobian "
       + "cannot resolve it; the size of the residual itself is not a criterion.",
     derivation: [

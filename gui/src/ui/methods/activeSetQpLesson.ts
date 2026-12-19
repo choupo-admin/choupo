@@ -169,7 +169,7 @@ export const QP_STEPS: readonly LessonStep[] = [
       { sym: "x", means: "the current point" },
       { sym: "p", means: "the step proposed by the working set" },
     ],
-    note: "In the engine: ActiveSetQP.cpp judges the feasibility of a row against a tolerance scaled to the "
+    note: "In the engine: ActiveSetQP.cpp judges the feasibility of a row against a {@convergence-criterion|tolerance} scaled to the "
       + "terms the row balances, and a step shorter than a fixed threshold counts as zero.",
   },
   {

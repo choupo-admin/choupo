@@ -567,7 +567,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "effect is itself a feature of the claim, whether it is achieved is "
       + "a question of sufficiency: the Enlarged Board said so of a "
       + "therapeutic effect in a medical-use claim (G 2/21, Reasons 74), "
-      + "and a claimed minimum yield or purity is, in this chapter's reading, the same kind of feature.  Where "
+      + "and a claimed minimum yield or {@purity|purity} is, in this chapter's reading, the same kind of feature.  Where "
       + "the yield is only promised in the description, the process as "
       + "claimed may still be carried out, and the attack moves to "
       + "inventive step: claims covering embodiments that do not achieve "

@@ -596,7 +596,7 @@ export const OT_STEPS: readonly LessonStep[] = [
         eq: String.raw`\ln\gamma_i^{\mathrm{comb}} = \ln\Phi_i + \frac{z}{2}\,q_i\ln\frac{\Theta_i}{\Phi_i} + l_i - \Phi_i\sum_j x_j l_j, \qquad l_i = \frac{z}{2}(r_i - q_i) - (r_i - 1)` },
     ],
     note: "In the engine: src/thermo/activityCoefficient/CosmoSac.cpp (the grid, the exchange-energy matrix, the "
-      + "damped fixed-point iteration for Gamma, and the combinatorial sums).  The 2002 constants and the "
+      + "damped {@fixed-point-iteration|fixed-point iteration} for Gamma, and the combinatorial sums).  The 2002 constants and the "
       + "LVPP-HFTZVP-2018 refit are two variants of the same equations; a profile of a different protocol "
       + "stops the run, with its name.  Theory Guide: ch:cosmosac.",
   },

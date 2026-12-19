@@ -585,7 +585,7 @@ export const DS_STEPS: readonly LessonStep[] = [
       { sym: "b_{\\mathrm{raw}}", means: "the band before rounding", unit: "%" },
     ],
     derivation: [
-      { step: "A calculated temperature within the stated uncertainty of a held-out measurement cannot be told from it by the measurement.",
+      { step: "A calculated temperature within the {@measurement-uncertainty|stated uncertainty} of a held-out measurement cannot be told from it by the measurement.",
         eq: String.raw`\lvert T_{\mathrm{calc},k} - T_{\mathrm{meas},k}\rvert \le U_k` },
       { step: "Near the pure endpoints of the series the model also carries the error of the pure-component vapour-pressure correlation, which no pair parameter can reduce.  The allowance in kelvin is the largest uncertainty of the held-out set plus the two endpoint errors.",
         eq: String.raw`\Delta_{\max} = U_{\max} + \delta_1 + \delta_2` },

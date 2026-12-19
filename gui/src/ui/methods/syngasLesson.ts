@@ -156,7 +156,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       { sym: "T_\\mathrm{ad}", means: "the adiabatic outlet temperature, which "
         + "the engine solves for", unit: "K" },
     ],
-    note: "The adiabatic mode word and its residual, the enthalpy out less the enthalpy in, driven to zero by a "
+    note: "The adiabatic mode word and its {@residual|residual}, the enthalpy out less the enthalpy in, driven to zero by a "
       + "{@newton-method|Newton iteration} on T, are in GibbsReactor.cpp (solve).  An adiabatic reactor publishes no duty, so "
       + "the Q column is blank for it.",
   },
@@ -423,10 +423,10 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
   {
     n: 13,
     title: "Hydrogen purity, recovery and purge",
-    body: "In Example 6 a higher regeneration pressure lowers the purity: a bed blown down to a higher "
+    body: "In Example 6 a higher regeneration pressure lowers the {@purity|purity}: a bed blown down to a higher "
       + "pressure gives up less, holds less on the next cycle, and methane and CO enter the product.  The "
       + "purge is a stream drawn from the product, sized as a fraction of the feed, and sent back through the "
-      + "bed to sweep it; in this model the recovery changes with it and the purity does not.  In this "
+      + "bed to sweep it; in this model the {@recovery|recovery} changes with it and the purity does not.  In this "
       + "equilibrium shortcut the purge leaves at the product's own composition, so it can only cost "
       + "hydrogen.  What a purge supplies in a real cycle, a cleaner bed end and therefore a purer product, "
       + "is outside the model.  Purity is the hydrogen share of the product and recovery the fraction of the "

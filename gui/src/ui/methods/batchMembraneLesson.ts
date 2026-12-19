@@ -411,7 +411,7 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
   {
     n: 7,
     title: "Diafiltration time and the flux-concentration product",
-    body: "Washing longer buys purity and costs product, because no rejection is one and the "
+    body: "Washing longer buys {@purity|purity} and costs product, because no rejection is one and the "
       + "exponent of the section on constant-rejection retention keeps acting, and it costs time, because every diavolume is a "
       + "vessel volume of permeate that must cross the membrane.  The time is where a design "
       + "decision lies.  For a fixed inventory of the retained species, a smaller vessel is a "

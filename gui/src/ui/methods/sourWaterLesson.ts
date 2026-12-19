@@ -130,7 +130,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its {@bubble-point|bubble "
       + "point}.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
       + "stage, the unknowns of the column are the apparent components alone, and the dimension of the {@jacobian|Jacobian} "
-      + "does not depend on the chemistry declared; the cost is one reactive flash per stage per residual "
+      + "does not depend on the chemistry declared; the cost is one reactive flash per stage per {@residual|residual} "
       + "evaluation, for which the case selects the simultaneous model (the legacy Newton, declared in the case "
       + "dictionary).  The vapour of the case is an ideal gas and its volatile components are the list "
       + "NH3, CO2 and water; H2S is listed as a component and not as a volatile, and its vapour mole fraction is zero on "
@@ -246,8 +246,8 @@ export const SOURWATER_QUIZ: readonly QuizQuestion[] = [
 export const SOURWATER_LIMITS: readonly LessonLimit[] = [
   {
     id: "equilibrium-stages",
-    title: "Equilibrium stages",
-    body: "Every stage is an equilibrium stage and no tray efficiency is applied.  The case stripper02_sour_water_h2s "
+    title: "Stages assumed at equilibrium",
+    body: "Every stage is an {@equilibrium-stage|equilibrium stage} and no tray efficiency is applied.  The case stripper02_sour_water_h2s "
       + "declares eight stages, a feed on the second, a reflux ratio of 0.5 and a distillate of 5 kmol/h of a feed of "
       + "100 kmol/h; these are a teaching configuration.",
   },

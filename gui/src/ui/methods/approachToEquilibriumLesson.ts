@@ -350,7 +350,7 @@ export const APPROACH_LIMITS: readonly LessonLimit[] = [
     title: "Equivalence of the two constructions",
     body: "The outlet composition depends on the evaluation temperature only through the standard Gibbs "
       + "energies and, in a real-gas package, through the fugacity coefficients (gibbsGasSolve in "
-      + "GibbsMethod.cpp builds the residual from g_eff, ln(P/P0) and the atom matrix alone, and g_eff equals "
+      + "GibbsMethod.cpp builds the {@residual|residual} from g_eff, ln(P/P0) and the atom matrix alone, and g_eff equals "
       + "g°/RT when the package is ideal).  Both witnesses of the figure run at 1 bar with fugacityModel "
       + "idealGas, so the coefficients are 1 and a shifted run and a declared approach agree to every digit "
       + "the engine prints.  Under a real equation of state they differ: a declared approach evaluates the "

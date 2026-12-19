@@ -112,7 +112,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "describes a real solution once the amount of acid or base that holds the pH is named.  The witness of this "
       + "chapter declares \"pH solve;\" on every operation: the hydrogen-ion molality joins the unknowns of the {@newton-method|Newton "
       + "iteration} and the {@electroneutrality|electroneutrality} condition closes the system.  The totals are then those of a real "
-      + "solution, the pH is the result, and the reported residual is the convergence residual of the charge balance "
+      + "solution, the pH is the result, and the reported {@residual|residual} is the convergence residual of the charge balance "
       + "(chargeImposed = 1: the electroneutrality condition is imposed).",
     formula: String.raw`\sum_i z_i\,m_i = 0 \quad\longrightarrow\quad a_{\mathrm{H}} = 10^{-\mathrm{pH}}`,
     where: [

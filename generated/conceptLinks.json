@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 159,
-  "linkCount": 1034,
+  "conceptCount": 161,
+  "linkCount": 1180,
   "chapterCount": 149,
   "concepts": [
     {
@@ -2921,7 +2921,12 @@
       "toolLabel": "Reboiler and condenser",
       "key": "the-thermosiphon-a-loop-driven-by-a-density-difference",
       "title": "The thermosiphon: a loop driven by a density difference",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "column-system",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "film-condensation",
@@ -3454,7 +3459,56 @@
       "toolLabel": "The principle of a unit operation",
       "key": "a-feed-two-products-and-the-two-numbers-asked-of-them",
       "title": "A feed, two products and the two numbers asked of them",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "ip-strategy",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "recovery",
@@ -3484,7 +3538,56 @@
       "toolLabel": "The principle of a unit operation",
       "key": "a-feed-two-products-and-the-two-numbers-asked-of-them",
       "title": "A feed, two products and the two numbers asked of them",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "phase-contact",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "quasi-newton",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "separation-factor",
@@ -3498,7 +3601,16 @@
       "toolLabel": "The principle of a unit operation",
       "key": "one-stage-reaches-a-separation-factor-not-a-separation",
       "title": "One stage reaches a separation factor, not a separation",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "separating-agent",
@@ -3530,7 +3642,76 @@
       "toolLabel": "The principle of a unit operation",
       "key": "the-equilibrium-stage-and-the-departure-from-it",
       "title": "The equilibrium stage and the departure from it",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "phase-contact",
+          "marks": 1
+        },
+        {
+          "tool": "kremser",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "column-control",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "countercurrent-contact",
@@ -3549,7 +3730,16 @@
       "toolLabel": "The principle of a unit operation",
       "key": "stages-repeated-against-a-flow",
       "title": "Stages repeated against a flow",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "batch-adsorption",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "flux",
@@ -3564,6 +3754,10 @@
       "key": "the-balance-on-a-differential-volume",
       "title": "The balance on a differential volume",
       "linkedFrom": [
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
         {
           "tool": "packing-correlations",
           "marks": 1
@@ -3751,6 +3945,10 @@
           "marks": 1
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -3921,7 +4119,188 @@
       "toolLabel": "From equations to a result",
       "key": "an-equation-as-a-residual",
       "title": "An equation as a residual",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
+          "tool": "property-origins",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "database-to-parameters",
+          "marks": 1
+        },
+        {
+          "tool": "sentence-to-decision",
+          "marks": 1
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "ionic-solutions",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "fault-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-isotherms",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "bode",
+          "marks": 1
+        },
+        {
+          "tool": "data-reconciliation",
+          "marks": 1
+        },
+        {
+          "tool": "tear-streams",
+          "marks": 1
+        },
+        {
+          "tool": "linear-algebra-without-pain",
+          "marks": 1
+        },
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "least-squares",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        },
+        {
+          "tool": "demand-forecast",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "initial-estimate",
@@ -3938,7 +4317,32 @@
       "toolLabel": "From equations to a result",
       "key": "one-unknown-solved-by-iteration",
       "title": "One unknown, solved by iteration",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-operation",
+          "marks": 1
+        },
+        {
+          "tool": "methane-assembly",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "least-squares",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "fixed-point-iteration",
@@ -3954,7 +4358,36 @@
       "toolLabel": "From equations to a result",
       "key": "fixed-point-and-newton-scalar-and-vector",
       "title": "Fixed point and Newton, scalar and vector",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "tear-streams",
+          "marks": 1
+        },
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "newton-method",
@@ -4100,7 +4533,12 @@
       "toolLabel": "From equations to a result",
       "key": "how-fast-the-order-of-convergence",
       "title": "How fast: the order of convergence",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "run-log",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "convergence-criterion",
@@ -4116,7 +4554,92 @@
       "toolLabel": "From equations to a result",
       "key": "when-to-stop-tolerance-and-what-converged-says",
       "title": "When to stop: tolerance and what \"converged\" says",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "stiff-chemistry",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "process-formulation",
+          "marks": 1
+        },
+        {
+          "tool": "fast-and-slow",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "why-did-it-not-dry",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "linear-algebra-without-pain",
+          "marks": 1
+        },
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        },
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "quasi-newton",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "least-squares",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        },
+        {
+          "tool": "solvent-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "measurement-uncertainty",
@@ -4132,7 +4655,110 @@
       "toolLabel": "From equations to a result",
       "key": "a-measurement-and-its-uncertainty",
       "title": "A measurement and its uncertainty",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
+        {
+          "tool": "sentence-to-decision",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "total-condenser",
+      "name": "Total condenser",
+      "terms": [
+        "total condenser",
+        "total condensers"
+      ],
+      "not": [],
+      "tool": "column-system",
+      "toolLabel": "The column as a system",
+      "key": "reflux-and-the-condenser",
+      "title": "Reflux and the condenser",
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "column-control",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "partial-condenser",
+      "name": "Partial condenser",
+      "terms": [
+        "partial condenser",
+        "partial condensers"
+      ],
+      "not": [],
+      "tool": "column-system",
+      "toolLabel": "The column as a system",
+      "key": "reflux-and-the-condenser",
+      "title": "Reflux and the condenser",
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "column-control",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "pitzer-equations",
@@ -6565,6 +7191,14 @@
           "in": "The plant in four devices"
         },
         {
+          "concept": "initial-estimate",
+          "in": "The plant in four devices"
+        },
+        {
+          "concept": "residual",
+          "in": "The energy balance of each device"
+        },
+        {
           "concept": "steady-state",
           "in": "Why heat must be rejected"
         },
@@ -6639,6 +7273,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "residual",
+          "in": "No weights at all: free expansion"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Gas model of the piston"
         }
@@ -6659,6 +7297,10 @@
         },
         {
           "concept": "saturation",
+          "in": "Temperature in the engine"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Temperature in the engine"
         },
         {
@@ -6704,6 +7346,10 @@
           "in": "Correlated values: vapour pressure and the acentric factor"
         },
         {
+          "concept": "residual",
+          "in": "Group contribution"
+        },
+        {
           "concept": "gibbs-energy",
           "in": "Joback relations"
         }
@@ -6720,6 +7366,10 @@
         },
         {
           "concept": "bubble-point",
+          "in": "Uncertainty and the held-out deviation"
+        },
+        {
+          "concept": "measurement-uncertainty",
           "in": "Uncertainty and the held-out deviation"
         }
       ]
@@ -6743,6 +7393,10 @@
         },
         {
           "concept": "nrtl",
+          "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
+        },
+        {
+          "concept": "fixed-point-iteration",
           "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
         },
         {
@@ -6783,6 +7437,10 @@
         {
           "concept": "finite-difference-jacobian",
           "in": "Jacobian of the rate equations"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Step-size control and the work counts"
         }
       ]
     },
@@ -6793,6 +7451,10 @@
       "marks": [
         {
           "concept": "vapour-pressure",
+          "in": "Normal boiling point and the vapour-pressure record"
+        },
+        {
+          "concept": "residual",
           "in": "Normal boiling point and the vapour-pressure record"
         },
         {
@@ -6851,6 +7513,10 @@
           "in": "Regression of one data block"
         },
         {
+          "concept": "residual",
+          "in": "Regression of one data block"
+        },
+        {
           "concept": "nrtl",
           "in": "NRTL form of the regression"
         },
@@ -6906,7 +7572,15 @@
           "in": "Specification of the request"
         },
         {
+          "concept": "residual",
+          "in": "Specification of the request"
+        },
+        {
           "concept": "bubble-point",
+          "in": "Weighted least squares"
+        },
+        {
+          "concept": "measurement-uncertainty",
           "in": "Weighted least squares"
         }
       ]
@@ -6987,6 +7661,10 @@
         {
           "concept": "henry-law",
           "in": "The map of the family and what lies outside it"
+        },
+        {
+          "concept": "residual",
+          "in": "Gibbs-Duhem by finite differences"
         }
       ]
     },
@@ -7029,6 +7707,10 @@
         },
         {
           "concept": "gibbs-duhem",
+          "in": "Thermodynamic consistency of the measured data"
+        },
+        {
+          "concept": "residual",
           "in": "Thermodynamic consistency of the measured data"
         },
         {
@@ -7176,6 +7858,14 @@
           "in": "Residual Helmholtz energy"
         },
         {
+          "concept": "fixed-point-iteration",
+          "in": "Association"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Association"
+        },
+        {
           "concept": "chemical-potential",
           "in": "Pressure, density roots and fugacity coefficient"
         },
@@ -7223,6 +7913,10 @@
           "in": "Enthalpy-concentration diagram"
         },
         {
+          "concept": "total-condenser",
+          "in": "Enthalpy-concentration diagram"
+        },
+        {
           "concept": "latent-heat",
           "in": "Saturated-liquid and saturated-vapour enthalpy"
         },
@@ -7231,8 +7925,16 @@
           "in": "Saturated-liquid and saturated-vapour enthalpy"
         },
         {
+          "concept": "equilibrium-stage",
+          "in": "Tie lines"
+        },
+        {
           "concept": "azeotrope",
           "in": "Tie lines"
+        },
+        {
+          "concept": "partial-condenser",
+          "in": "Difference point of the rectifying section"
         },
         {
           "concept": "composition-pinch",
@@ -7283,6 +7985,14 @@
         },
         {
           "concept": "jacobian",
+          "in": "Element potentials"
+        },
+        {
+          "concept": "residual",
+          "in": "Element potentials"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Element potentials"
         },
         {
@@ -7357,8 +8067,16 @@
           "in": "K-values of a reactive stage"
         },
         {
+          "concept": "residual",
+          "in": "K-values of a reactive stage"
+        },
+        {
           "concept": "pitzer-equations",
           "in": "Anchors and status of the numbers"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Stages assumed at equilibrium"
         },
         {
           "concept": "saturation",
@@ -7455,6 +8173,10 @@
           "in": "Rachford-Rice equation"
         },
         {
+          "concept": "residual",
+          "in": "Rachford-Rice equation"
+        },
+        {
           "concept": "bubble-point",
           "in": "Bubble point and dew point"
         },
@@ -7476,6 +8198,10 @@
         {
           "concept": "phase-rule",
           "in": "Unknowns, equations and specifications"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Closure of a solved problem"
         }
       ]
     },
@@ -7744,6 +8470,10 @@
           "in": "Which model prices the equilibrium, and at what pressure"
         },
         {
+          "concept": "purity",
+          "in": "What the plant fixed and what is left to choose"
+        },
+        {
           "concept": "stream-specification",
           "in": "What the plant fixed and what is left to choose"
         },
@@ -7754,6 +8484,10 @@
         {
           "concept": "order-of-magnitude",
           "in": "A first estimate before any stage is solved"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Trays or packing, and how real a stage is"
         },
         {
           "concept": "hetp",
@@ -7770,6 +8504,14 @@
         {
           "concept": "degrees-of-freedom",
           "in": "A column that does not converge"
+        },
+        {
+          "concept": "residual",
+          "in": "A column that does not converge"
+        },
+        {
+          "concept": "recovery",
+          "in": "The shortcut's witness is a different feed"
         }
       ]
     },
@@ -7826,6 +8568,14 @@
           "in": "The level of the utility and the temperature difference"
         },
         {
+          "concept": "driving-force",
+          "in": "The level of the utility and the temperature difference"
+        },
+        {
+          "concept": "flux",
+          "in": "The kettle: a pool around a bundle"
+        },
+        {
           "concept": "vapour-quality",
           "in": "The thermosiphon: a loop driven by a density difference"
         },
@@ -7840,6 +8590,14 @@
         {
           "concept": "reynolds-number",
           "in": "The thermosiphon: a loop driven by a density difference"
+        },
+        {
+          "concept": "total-condenser",
+          "in": "The condenser: where the vapour condenses and how much of it"
+        },
+        {
+          "concept": "partial-condenser",
+          "in": "The condenser: where the vapour condenses and how much of it"
         },
         {
           "concept": "azeotrope",
@@ -7875,6 +8633,10 @@
         {
           "concept": "stripping-factor",
           "in": "Two models on one bed"
+        },
+        {
+          "concept": "recovery",
+          "in": "What the choice of law costs in bed height"
         }
       ]
     },
@@ -7921,6 +8683,10 @@
         {
           "concept": "element-balance",
           "in": "One balance for each total"
+        },
+        {
+          "concept": "residual",
+          "in": "Electroneutrality"
         },
         {
           "concept": "chemical-potential",
@@ -8058,8 +8824,8 @@
     },
     {
       "tool": "column-system",
-      "label": "column-system",
-      "homes": 0,
+      "label": "The column as a system",
+      "homes": 2,
       "marks": [
         {
           "concept": "steady-state",
@@ -8067,6 +8833,14 @@
         },
         {
           "concept": "component-balance",
+          "in": "Products and the overall balances"
+        },
+        {
+          "concept": "purity",
+          "in": "Products and the overall balances"
+        },
+        {
+          "concept": "recovery",
           "in": "Products and the overall balances"
         },
         {
@@ -8080,6 +8854,14 @@
         {
           "concept": "subcooling",
           "in": "Reflux and the condenser"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Boil-up and the reboiler"
+        },
+        {
+          "concept": "thermosiphon-circulation",
+          "in": "Boil-up and the reboiler"
         },
         {
           "concept": "saturation",
@@ -8108,6 +8890,10 @@
       "label": "glass-column",
       "homes": 0,
       "marks": [
+        {
+          "concept": "total-condenser",
+          "in": "What the view shows"
+        },
         {
           "concept": "steady-state",
           "in": "A steady state, animated"
@@ -8167,6 +8953,10 @@
           "in": "Thermodynamic consistency of measured data"
         },
         {
+          "concept": "residual",
+          "in": "Thermodynamic consistency of measured data"
+        },
+        {
           "concept": "relative-volatility",
           "in": "Extrapolation in composition"
         },
@@ -8203,6 +8993,10 @@
         },
         {
           "concept": "electroneutrality",
+          "in": "Electroneutrality and the pH"
+        },
+        {
+          "concept": "residual",
           "in": "Electroneutrality and the pH"
         },
         {
@@ -8249,6 +9043,10 @@
           "in": "Two NRTL parameters from the activity coefficients"
         },
         {
+          "concept": "residual",
+          "in": "Two NRTL parameters from the activity coefficients"
+        },
+        {
           "concept": "bubble-point",
           "in": "Two NRTL parameters from the activity coefficients"
         },
@@ -8286,6 +9084,10 @@
         {
           "concept": "vant-hoff-equation",
           "in": "Origin of the solubility product"
+        },
+        {
+          "concept": "residual",
+          "in": "Estimation of θ and ψ from a measured branch"
         },
         {
           "concept": "ph",
@@ -8418,6 +9220,10 @@
         {
           "concept": "mean-ionic-activity-coefficient",
           "in": "The table the engine prints"
+        },
+        {
+          "concept": "recovery",
+          "in": "What a disagreement costs in a unit"
         }
       ]
     },
@@ -8490,6 +9296,22 @@
           "in": "q-line and feed condition"
         },
         {
+          "concept": "equilibrium-stage",
+          "in": "Stepping off stages"
+        },
+        {
+          "concept": "total-condenser",
+          "in": "Stepping off stages"
+        },
+        {
+          "concept": "partial-condenser",
+          "in": "Stepping off stages"
+        },
+        {
+          "concept": "purity",
+          "in": "Optimum feed stage"
+        },
+        {
           "concept": "fenske-equation",
           "in": "Total reflux and the minimum number of stages"
         },
@@ -8521,6 +9343,10 @@
       "homes": 3,
       "marks": [
         {
+          "concept": "recovery",
+          "in": "Key components and specification of the separation"
+        },
+        {
           "concept": "bubble-point",
           "in": "Relative volatility"
         },
@@ -8529,12 +9355,32 @@
           "in": "Relative volatility"
         },
         {
+          "concept": "initial-estimate",
+          "in": "Relative volatility"
+        },
+        {
           "concept": "azeotrope",
           "in": "Relative volatility"
         },
         {
+          "concept": "equilibrium-stage",
+          "in": "Minimum number of stages: the Fenske equation"
+        },
+        {
+          "concept": "separation-factor",
+          "in": "Minimum number of stages: the Fenske equation"
+        },
+        {
+          "concept": "total-condenser",
+          "in": "Minimum number of stages: the Fenske equation"
+        },
+        {
           "concept": "component-balance",
           "in": "Distribution of the non-key components"
+        },
+        {
+          "concept": "residual",
+          "in": "Minimum reflux ratio: the Underwood equations"
         },
         {
           "concept": "subcooling",
@@ -8553,6 +9399,10 @@
           "in": "Product temperatures and duties"
         },
         {
+          "concept": "partial-condenser",
+          "in": "Product temperatures and duties"
+        },
+        {
           "concept": "dew-point",
           "in": "Product temperatures and duties"
         },
@@ -8567,6 +9417,14 @@
       "label": "Equilibrium-stage and rate-based column models",
       "homes": 1,
       "marks": [
+        {
+          "concept": "equilibrium-stage",
+          "in": "Murphree vapour efficiency"
+        },
+        {
+          "concept": "partial-condenser",
+          "in": "Murphree vapour efficiency"
+        },
         {
           "concept": "bubble-point",
           "in": "Murphree vapour efficiency"
@@ -8788,6 +9646,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "recovery",
+          "in": "The system and the solute balance"
+        },
+        {
           "concept": "henry-law",
           "in": "Equilibrium line"
         },
@@ -8797,6 +9659,10 @@
         },
         {
           "concept": "enhancement-factor",
+          "in": "Variants and the chapters that treat them"
+        },
+        {
+          "concept": "equilibrium-stage",
           "in": "Variants and the chapters that treat them"
         },
         {
@@ -8829,6 +9695,10 @@
         {
           "concept": "steady-state",
           "in": "Regeneration and the cycle"
+        },
+        {
+          "concept": "initial-estimate",
+          "in": "Regeneration and the cycle"
         }
       ]
     },
@@ -8837,6 +9707,10 @@
       "label": "Stagewise absorption and stripping",
       "homes": 2,
       "marks": [
+        {
+          "concept": "equilibrium-stage",
+          "in": "Counter-current absorber"
+        },
         {
           "concept": "henry-law",
           "in": "Counter-current absorber"
@@ -8855,11 +9729,11 @@
         },
         {
           "concept": "hetp",
-          "in": "Ideal stages"
+          "in": "Stages assumed ideal"
         },
         {
           "concept": "transfer-unit",
-          "in": "Ideal stages"
+          "in": "Stages assumed ideal"
         }
       ]
     },
@@ -8878,6 +9752,10 @@
         },
         {
           "concept": "flux",
+          "in": "Differential balance and the transfer unit"
+        },
+        {
+          "concept": "recovery",
           "in": "Differential balance and the transfer unit"
         },
         {
@@ -8914,6 +9792,10 @@
         },
         {
           "concept": "hetp",
+          "in": "HETP and its relation to the height of a transfer unit"
+        },
+        {
+          "concept": "equilibrium-stage",
           "in": "HETP and its relation to the height of a transfer unit"
         },
         {
@@ -8978,6 +9860,10 @@
         {
           "concept": "two-film-model",
           "in": "The reacting film with a finite bulk concentration"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Flux laws of the engine's unit operations"
         },
         {
           "concept": "lewis-number",
@@ -9053,6 +9939,10 @@
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Heat recovery before the cold utility"
+        },
+        {
+          "concept": "purity",
+          "in": "Steam generation: critical pressure and feedwater"
         }
       ]
     },
@@ -9234,6 +10124,10 @@
         {
           "concept": "saturation",
           "in": "Controller sensing its own effect"
+        },
+        {
+          "concept": "residual",
+          "in": "Principles of diagnosis"
         },
         {
           "concept": "overall-heat-transfer-coefficient",
@@ -9484,6 +10378,10 @@
         {
           "concept": "equilibrium-constant",
           "in": "Fast equilibrium feeding a slow step"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Validity window at a stated tolerance"
         }
       ]
     },
@@ -9498,6 +10396,10 @@
       "label": "methane-assembly",
       "homes": 0,
       "marks": [
+        {
+          "concept": "initial-estimate",
+          "in": "Ignition delay"
+        },
         {
           "concept": "arrhenius-law",
           "in": "Rate constant of an elementary reaction"
@@ -9520,6 +10422,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Letdown case and pressure profile"
+        },
+        {
+          "concept": "residual",
+          "in": "Isenthalpic expansion"
         },
         {
           "concept": "saturation",
@@ -9581,6 +10487,10 @@
           "in": "Enthalpy driving force"
         },
         {
+          "concept": "residual",
+          "in": "Air outlet, evaporation and make-up"
+        },
+        {
           "concept": "steady-state",
           "in": "Assumptions of Merkel's method as implemented"
         }
@@ -9593,6 +10503,10 @@
       "marks": [
         {
           "concept": "bubble-point",
+          "in": "Simple batch distillation"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Simple batch distillation"
         },
         {
@@ -9609,6 +10523,18 @@
         },
         {
           "concept": "operating-line",
+          "in": "Batch rectification"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Batch rectification"
+        },
+        {
+          "concept": "total-condenser",
+          "in": "Batch rectification"
+        },
+        {
+          "concept": "residual",
           "in": "Batch rectification"
         },
         {
@@ -9710,8 +10636,16 @@
           "in": "Feasible products and the material balance"
         },
         {
+          "concept": "purity",
+          "in": "Feasible products and the material balance"
+        },
+        {
           "concept": "steady-state",
           "in": "Feasible products and the material balance"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Reflux ratio and number of stages"
         },
         {
           "concept": "newton-method",
@@ -9719,6 +10653,14 @@
         },
         {
           "concept": "composition-pinch",
+          "in": "Reflux ratio and number of stages"
+        },
+        {
+          "concept": "residual",
+          "in": "Reflux ratio and number of stages"
+        },
+        {
+          "concept": "total-condenser",
           "in": "Reflux ratio and number of stages"
         },
         {
@@ -9761,6 +10703,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "total-condenser",
+          "in": "Optimum feed stage on the McCabe-Thiele diagram"
+        },
+        {
           "concept": "operating-line",
           "in": "Optimum feed stage on the McCabe-Thiele diagram"
         },
@@ -9789,11 +10735,27 @@
           "in": "Feed condition and the q-line"
         },
         {
+          "concept": "purity",
+          "in": "Misplaced feed at fixed reflux"
+        },
+        {
           "concept": "newton-method",
           "in": "Misplaced feed at fixed reflux"
         },
         {
+          "concept": "equilibrium-stage",
+          "in": "Misplaced feed at fixed reflux"
+        },
+        {
+          "concept": "residual",
+          "in": "Misplaced feed at fixed product purities"
+        },
+        {
           "concept": "composition-pinch",
+          "in": "Composition matching"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Composition matching"
         },
         {
@@ -9824,6 +10786,14 @@
           "in": "Sequencing heuristics"
         },
         {
+          "concept": "purity",
+          "in": "Sequencing heuristics"
+        },
+        {
+          "concept": "total-condenser",
+          "in": "Vapour load and reboiler duty"
+        },
+        {
           "concept": "degrees-of-freedom",
           "in": "Network material balance"
         },
@@ -9845,6 +10815,10 @@
         },
         {
           "concept": "bubble-point",
+          "in": "Shortcut sizing"
+        },
+        {
+          "concept": "equilibrium-stage",
           "in": "Shortcut sizing"
         },
         {
@@ -9916,6 +10890,10 @@
         {
           "concept": "stoichiometric-coefficient",
           "in": "Rate law and concentration basis"
+        },
+        {
+          "concept": "residual",
+          "in": "Rate that rises with conversion: autocatalysis"
         },
         {
           "concept": "yield",
@@ -10034,6 +11012,10 @@
         {
           "concept": "exact-differential",
           "in": "Gibbs beds in series"
+        },
+        {
+          "concept": "residual",
+          "in": "Equivalence of the two constructions"
         }
       ]
     },
@@ -10239,6 +11221,10 @@
           "in": "Species list and reaction list"
         },
         {
+          "concept": "residual",
+          "in": "Species list and reaction list"
+        },
+        {
           "concept": "fugacity",
           "in": "Species list and reaction list"
         },
@@ -10274,6 +11260,10 @@
           "in": "Equilibrium reformer and its duty"
         },
         {
+          "concept": "residual",
+          "in": "Adiabatic routes: partial oxidation and autothermal reforming"
+        },
+        {
           "concept": "newton-method",
           "in": "Adiabatic routes: partial oxidation and autothermal reforming"
         },
@@ -10306,6 +11296,14 @@
           "in": "Gas cleaning: sulfur, CO2 and the last impurities"
         },
         {
+          "concept": "purity",
+          "in": "Hydrogen purity, recovery and purge"
+        },
+        {
+          "concept": "recovery",
+          "in": "Hydrogen purity, recovery and purge"
+        },
+        {
           "concept": "limiting-reactant",
           "in": "Synthesis gas inside a recycle loop"
         },
@@ -10330,6 +11328,10 @@
         },
         {
           "concept": "extent-of-reaction",
+          "in": "Steady-state energy balance as two curves"
+        },
+        {
+          "concept": "residual",
           "in": "Steady-state energy balance as two curves"
         },
         {
@@ -10365,6 +11367,10 @@
         },
         {
           "concept": "wet-bulb-temperature",
+          "in": "Four dryers and their limits"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Four dryers and their limits"
         },
         {
@@ -10466,6 +11472,10 @@
           "in": "Linear isotherm"
         },
         {
+          "concept": "residual",
+          "in": "Fitting by direct least squares"
+        },
+        {
           "concept": "jacobian",
           "in": "Fitting by direct least squares"
         },
@@ -10491,6 +11501,14 @@
         {
           "concept": "operating-line",
           "in": "Material balance and operating line"
+        },
+        {
+          "concept": "residual",
+          "in": "Material balance and operating line"
+        },
+        {
+          "concept": "countercurrent-contact",
+          "in": "Countercurrent stages"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -10571,6 +11589,10 @@
           "in": "Adsorption isotherm"
         },
         {
+          "concept": "separation-factor",
+          "in": "Adsorption isotherm"
+        },
+        {
           "concept": "element-balance",
           "in": "Constant-velocity closure"
         },
@@ -10645,6 +11667,14 @@
           "in": "Plate height and velocity: the van Deemter equation"
         },
         {
+          "concept": "purity",
+          "in": "Purity and recovery of a fraction"
+        },
+        {
+          "concept": "recovery",
+          "in": "Purity and recovery of a fraction"
+        },
+        {
           "concept": "langmuir-isotherm",
           "in": "Overloading: the nonlinear isotherm"
         },
@@ -10677,6 +11707,10 @@
         {
           "concept": "steady-state",
           "in": "The system: one feed, two products"
+        },
+        {
+          "concept": "recovery",
+          "in": "Recovery, stage cut and rejection"
         },
         {
           "concept": "component-balance",
@@ -10761,6 +11795,10 @@
           "in": "Fouling resistance and Hermia's blocking laws"
         },
         {
+          "concept": "purity",
+          "in": "Diafiltration time and the flux-concentration product"
+        },
+        {
           "concept": "logarithmic-scale",
           "in": "Optimum concentration by the flux-concentration construction"
         }
@@ -10792,6 +11830,10 @@
           "in": "Binodal curve and tie lines"
         },
         {
+          "concept": "fixed-point-iteration",
+          "in": "Binodal curve and tie lines"
+        },
+        {
           "concept": "activity-coefficient",
           "in": "Binodal curve and tie lines"
         },
@@ -10802,6 +11844,18 @@
         {
           "concept": "critical-point",
           "in": "Plait point"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Single equilibrium stage"
+        },
+        {
+          "concept": "recovery",
+          "in": "Single equilibrium stage"
+        },
+        {
+          "concept": "countercurrent-contact",
+          "in": "Cascade of extraction stages"
         },
         {
           "concept": "operating-line",
@@ -10820,6 +11874,10 @@
       "marks": [
         {
           "concept": "boundary-condition",
+          "in": "Concentration profile"
+        },
+        {
+          "concept": "residual",
           "in": "Concentration profile"
         },
         {
@@ -10849,6 +11907,14 @@
         {
           "concept": "order-of-magnitude",
           "in": "Weisz modulus"
+        },
+        {
+          "concept": "initial-estimate",
+          "in": "Isothermal first-order rate"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Resolution at large modulus"
         }
       ]
     },
@@ -10858,8 +11924,20 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "total-condenser",
+          "in": "Degrees of freedom of a two-product column"
+        },
+        {
           "concept": "steady-state",
           "in": "Interaction of the composition loops"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Interaction of the composition loops"
+        },
+        {
+          "concept": "partial-condenser",
+          "in": "Choice of the temperature-sensing tray"
         },
         {
           "concept": "azeotrope",
@@ -10881,6 +11959,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "residual",
+          "in": "Frequency response of a linear system"
+        },
+        {
           "concept": "time-constant",
           "in": "The first-order lag of a stirred tank"
         },
@@ -10900,6 +11982,10 @@
           "in": "Balance constraints"
         },
         {
+          "concept": "residual",
+          "in": "Balance residuals"
+        },
+        {
           "concept": "lagrange-multiplier",
           "in": "Closed form and balance multipliers"
         },
@@ -10915,6 +12001,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "residual",
+          "in": "Tear stream and the fixed-point problem"
+        },
+        {
           "concept": "newton-method",
           "in": "Tear stream and the fixed-point problem"
         },
@@ -10924,6 +12014,10 @@
         },
         {
           "concept": "jacobian",
+          "in": "Tear stream and the fixed-point problem"
+        },
+        {
+          "concept": "fixed-point-iteration",
           "in": "Tear stream and the fixed-point problem"
         }
       ]
@@ -10936,6 +12030,14 @@
         {
           "concept": "newton-method",
           "in": "Newton step and the Jacobian system"
+        },
+        {
+          "concept": "residual",
+          "in": "Newton step and the Jacobian system"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Eigenvalues and pivots in n variables"
         },
         {
           "concept": "gibbs-energy",
@@ -10953,12 +12055,24 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "fixed-point-iteration",
+          "in": "Direct substitution and the loop gain"
+        },
+        {
           "concept": "tear-stream",
           "in": "Direct substitution and the loop gain"
         },
         {
           "concept": "newton-method",
           "in": "Newton's method and the line search"
+        },
+        {
+          "concept": "residual",
+          "in": "Newton's method and the line search"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Inexact inner solves"
         },
         {
           "concept": "mass-transfer-coefficient",
@@ -10980,7 +12094,15 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "residual",
+          "in": "Fixed-point form of a recycle"
+        },
+        {
           "concept": "tear-stream",
+          "in": "Fixed-point form of a recycle"
+        },
+        {
+          "concept": "fixed-point-iteration",
           "in": "Fixed-point form of a recycle"
         },
         {
@@ -10998,6 +12120,10 @@
         {
           "concept": "order-of-magnitude",
           "in": "The stopping test and its scaling"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "The stopping test and its scaling"
         }
       ]
     },
@@ -11006,6 +12132,10 @@
       "label": "Quadratic programming with constraints (active set)",
       "homes": 1,
       "marks": [
+        {
+          "concept": "convergence-criterion",
+          "in": "Step length and blocking constraint"
+        },
         {
           "concept": "electroneutrality",
           "in": "Reconciliation of a laboratory analysis as a quadratic programme"
@@ -11022,6 +12152,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "purity",
+          "in": "Problem statement and test landscapes"
+        },
+        {
           "concept": "capital-cost",
           "in": "Problem statement and test landscapes"
         }
@@ -11035,6 +12169,14 @@
         {
           "concept": "newton-method",
           "in": "The valley in the fog"
+        },
+        {
+          "concept": "recovery",
+          "in": "The engine's DFP and BFGS: optim16 beside optim04"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "The page's runs are not the engine's"
         }
       ]
     },
@@ -11043,6 +12185,14 @@
       "label": "interior-point",
       "homes": 0,
       "marks": [
+        {
+          "concept": "convergence-criterion",
+          "in": "Barrier problem and central path"
+        },
+        {
+          "concept": "residual",
+          "in": "Filter acceptance"
+        },
         {
           "concept": "newton-method",
           "in": "Inertia of the step system and the stiffness correction"
@@ -11071,6 +12221,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "residual",
+          "in": "Sum of squared residuals"
+        },
+        {
           "concept": "bubble-point",
           "in": "Sum of squared residuals"
         },
@@ -11081,6 +12235,14 @@
         {
           "concept": "jacobian",
           "in": "Normal equations of the Gauss-Newton step"
+        },
+        {
+          "concept": "initial-estimate",
+          "in": "Levenberg-Marquardt damping"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Update of the damping parameter"
         },
         {
           "concept": "vapour-pressure",
@@ -11110,6 +12272,10 @@
           "in": "Unknowns of the element-potential method"
         },
         {
+          "concept": "residual",
+          "in": "Unknowns of the element-potential method"
+        },
+        {
           "concept": "jacobian",
           "in": "Unknowns of the element-potential method"
         },
@@ -11123,6 +12289,10 @@
         },
         {
           "concept": "finite-difference-jacobian",
+          "in": "Newton iteration and line search"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Newton iteration and line search"
         },
         {
@@ -11176,8 +12346,20 @@
           "in": "Newton trace of a unit"
         },
         {
+          "concept": "residual",
+          "in": "Newton trace of a unit"
+        },
+        {
           "concept": "component-balance",
           "in": "Newton trace of a unit"
+        },
+        {
+          "concept": "order-of-convergence",
+          "in": "Newton trace of a unit"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Convergence verdict"
         },
         {
           "concept": "element-balance",
@@ -11395,6 +12577,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "purity",
+          "in": "Insufficiency of disclosure: a process patent whose recipe fails"
+        },
+        {
           "concept": "flux",
           "in": "Reverse osmosis, part 2: title in the Federal Circuit"
         }
@@ -11467,6 +12653,10 @@
           "in": "Units of a series"
         },
         {
+          "concept": "residual",
+          "in": "Method A: linear trend"
+        },
+        {
           "concept": "operating-cost",
           "in": "Production fraction and design production"
         },
@@ -11523,6 +12713,10 @@
         },
         {
           "concept": "tangent-plane-distance",
+          "in": "Phase check of the blend"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "Phase check of the blend"
         },
         {
@@ -11645,6 +12839,10 @@
           "in": "Common tangent and the lever rule"
         },
         {
+          "concept": "residual",
+          "in": "Equal activities"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Equal activities"
         },
@@ -11653,7 +12851,15 @@
           "in": "Equal activities"
         },
         {
+          "concept": "fixed-point-iteration",
+          "in": "Stability test of the engine"
+        },
+        {
           "concept": "newton-method",
+          "in": "One feed judged three ways"
+        },
+        {
+          "concept": "convergence-criterion",
           "in": "One feed judged three ways"
         },
         {
@@ -11667,6 +12873,10 @@
       "label": "Roots of a cubic equation of state",
       "homes": 1,
       "marks": [
+        {
+          "concept": "residual",
+          "in": "Isotherm of a cubic equation of state"
+        },
         {
           "concept": "critical-point",
           "in": "Spinodals"

@@ -60,8 +60,8 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "balance and one balance per component.  Written on the feed \\(F\\), the distillate \\(D\\) and the "
       + "bottoms \\(B\\), the {@component-balance|component balances} fix the split of the feed between the two products once "
       + "their compositions are known, and they do so before any equation of the stages is considered.  A "
-      + "specification on the purity of both products is a specification on the flows: the column cannot "
-      + "return a distillate of any flow with the purity chosen for it.  The recovery of a component in the "
+      + "specification on the {@purity|purity} of both products is a specification on the flows: the column cannot "
+      + "return a distillate of any flow with the purity chosen for it.  The {@recovery|recovery} of a component in the "
       + "distillate is the fraction of its feed flow that leaves there.",
     formula: String.raw`F = D + B, \qquad F\,z_i = D\,x_{D,i} + B\,x_{B,i}`,
     derivation: [
@@ -94,7 +94,9 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     body: "The vapour that leaves the top stage is condensed in the condenser.  Part of the condensate leaves "
       + "as the distillate; the rest, the reflux \\(L_0\\), returns to the top stage.  The reflux is the "
       + "liquid that the stages above the feed need: below the feed the liquid comes from the feed itself, "
-      + "above it the only source is condensed overhead.  The ratio of the reflux to the distillate is the "
+      + "above it the only source is condensed overhead.  A total condenser condenses all the vapour that "
+      + "leaves the top stage; a partial condenser condenses only the reflux and leaves the distillate as a "
+      + "vapour.  The ratio of the reflux to the distillate is the "
       + "reflux ratio \\(R\\).  For a total condenser, in which all the vapour is condensed, the vapour "
       + "leaving the top stage is the sum of the two outflows, and the heat removed is the enthalpy the "
       + "vapour loses in becoming a liquid at the temperature of the condensate.  That temperature is the "
@@ -112,13 +114,17 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "\\(V_1 = L_0 + D\\) still holds but \\(x_D\\) is the composition of the vapour product, not of the "
       + "reflux.  The engine reports the duty of the condenser as a negative number, heat leaving the "
       + "system; the formula above is the heat removed, positive.",
+    defines: [
+      { id: "total-condenser", name: "Total condenser", terms: ["total condenser", "total condensers"] },
+      { id: "partial-condenser", name: "Partial condenser", terms: ["partial condenser", "partial condensers"] },
+    ],
   },
   {
     n: 3,
     title: "Boil-up and the reboiler",
     body: "The liquid that leaves the last tray enters the reboiler.  Part of it is vaporised and returns to "
       + "the column as the boil-up \\(V_N\\); the rest leaves as the bottoms.  The reboiler is itself an "
-      + "equilibrium stage, the last of the count, and the numbering of the engine puts it at stage "
+      + "{@equilibrium-stage|equilibrium stage}, the last of the count, and the numbering of the engine puts it at stage "
       + "\\(N\\).  The boil-up ratio is the boil-up divided by the bottoms.  The duty of the reboiler is "
       + "the enthalpy gained by the liquid as it is split into a vapour and a liquid at the temperature of "
       + "the bottom stage.",
@@ -131,7 +137,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "h_{L,B}", means: "Molar enthalpy of the bottoms.", unit: "kJ/kmol" },
       { sym: "h_{L,N-1}", means: "Molar enthalpy of the liquid from the last tray.", unit: "kJ/kmol" },
     ],
-    note: "A thermosiphon, a kettle and a forced-circulation reboiler differ in how the boil-up is produced "
+    note: "A {@thermosiphon-circulation|thermosiphon}, a kettle and a forced-circulation reboiler differ in how the boil-up is produced "
       + "and in the equipment, not in this balance.  Where the heat is delivered by direct steam, the "
       + "steam enters as one more feed.",
   },

@@ -440,6 +440,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "hunter-nash": {
     // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-19 (C747 P8b, rule D1): the section named after the concept names what it does here.
+    "countercurrent-cascade": "cascade-of-extraction-stages",
     "check-your-understanding": "problems",
     "mixing-is-a-straight-line-and-it-is-the-lever-rule-again": "lever-rule-and-the-mixing-point",
     "the-operating-line-becomes-a-point-and-it-is-usually-off-the-page": "difference-point",
@@ -702,7 +704,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-lever-readback-is-an-identity-not-a-check": "lever-rule-at-the-top-stage",
     "the-lever-rule-flows-read-off-the-diagram-with-a-ruler": "internal-flows-by-the-lever-rule",
     "the-liquid-curve-carries-no-heat-of-mixing": "heat-of-mixing",
-    "total-condenser-only": "total-condenser",
+    // 2026-12-19 (C747 P8b, rule D1): the limit named after the concept names what it assumes.
+    "total-condenser-only": "condenser-assumed-total",
+    "total-condenser": "condenser-assumed-total",
     "two-balances-at-once-and-why-that-forces-a-straight-line": "difference-point-of-the-rectifying-section",
     "what-ponchon-savarit-adds-and-it-is-the-point-of-the-whole-page": "constant-molar-overflow",
   },

@@ -100,7 +100,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "and \\(\\ln N\\), never the amounts: the water-gas shift reactor of the figure carries four species over "
       + "three elements (C, H, O) and has four unknowns, \\(\\pi_C\\), \\(\\pi_H\\), \\(\\pi_O\\) and \\(\\ln N\\); the steam "
       + "reformer of Example 1 carries six species and still has four.  The number of unknowns is set by the "
-      + "elements, never by the species list.  The closed form is built into the residual, so the stationarity "
+      + "elements, never by the species list.  The closed form is built into the {@residual|residual}, so the stationarity "
       + "condition of every species holds at every iterate, whatever the Newton is doing; what the Newton "
       + "has still to achieve is that the atoms balance and that \\(N\\) is the true total.",
     derivation: [
@@ -198,7 +198,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "\\partial", means: "the partial derivative" },
     ],
     note: "In the engine: the loop is solver/NewtonND.cpp (finite-difference Jacobian, Gauss elimination, "
-      + "backtracking); the tolerance and the 80 iterations are set in GibbsMethod.cpp, which also forms the "
+      + "backtracking); the {@convergence-criterion|tolerance} and the 80 iterations are set in GibbsMethod.cpp, which also forms the "
       + "least-squares seed.  The textbook method forms the analytic matrix above; the engine differences it.",
   },
   {

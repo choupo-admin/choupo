@@ -342,7 +342,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "raising the pressure.  Water has a critical point, 647.096 K and 22.064 MPa (IAPWS), above "
       + "which liquid and vapour are not distinct.  A boiler above that pressure is supercritical: the "
       + "water does not boil, and the drum in which dissolved solids concentrate and from which a "
-      + "blowdown removes them is absent, so the purity must be reached before the water enters.  In any "
+      + "blowdown removes them is absent, so the {@purity|purity} must be reached before the water enters.  In any "
       + "boiler the feedwater is demineralised, deaerated and chemically conditioned, because "
       + "dissolved solids deposit on the heated tubes, which then overheat; silica and salts are "
       + "carried over with the steam to the turbine; and dissolved oxygen and carbon dioxide corrode "

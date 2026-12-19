@@ -74,7 +74,7 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
       + "({@relative-volatility|relative volatility} of one), so a further stage changes nothing: at fixed pressure "
       + "the distillate of a minimum-boiling azeotropic pair is bounded by the azeotrope for "
       + "any number of stages and any reflux. A zeotropic pair is free of that bound, and "
-      + "every purity is reachable at a price in stages and reflux. The figure draws the "
+      + "every {@purity|purity} is reachable at a price in stages and reflux. The figure draws the "
       + "engine's bubble curve (the temperature at which a liquid of composition x starts "
       + "to boil) and dew curve (the temperature at which a vapour of composition y starts "
       + "to condense) at one atmosphere; the azeotrope is where the two curves touch, and "
@@ -110,7 +110,7 @@ F\,z &= D\,x_D + B\,x_B\\
   {
     n: 2,
     title: "Reflux ratio and number of stages",
-    body: "An equilibrium stage is a tray from which vapour and liquid leave in equilibrium; "
+    body: "An {@equilibrium-stage|equilibrium stage} is a tray from which vapour and liquid leave in equilibrium; "
       + "the reflux ratio is the liquid returned to the top divided by the distillate drawn "
       + "off. With both key purities fixed, each integer stage count N has one reflux ratio "
       + "R at which the column meets them. Two quantities are unknown (R and the distillate "
@@ -135,12 +135,12 @@ g(R, D;\, N) &= \begin{pmatrix} x_D(R, D;\, N) - x_D^{*} \\ x_B(R, D;\, N) - x_B
 R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrightarrow \infty \quad (N \to N_\mathrm{min})
 \end{aligned}`,
     where: [
-      { sym: "g", means: "The pair of specification residuals (a vector of two numbers); the "
+      { sym: "g", means: "The pair of specification {@residual|residuals} (a vector of two numbers); the "
           + "designSpec drives both to zero.", unit: "dimensionless" },
       { sym: "R", means: "Reflux ratio: liquid returned to the top divided by distillate "
           + "taken off, L/D.", unit: "dimensionless" },
       { sym: "N", means: "The number of equilibrium stages of the rigorous column "
-          + "(the reboiler is the last stage; the total condenser is outside the count).",
+          + "(the reboiler is the last stage; the {@total-condenser|total condenser} is outside the count).",
         unit: "stages" },
       { sym: "x_D^{*}", means: "The specified light-key mole fraction of the distillate.",
         unit: "dimensionless" },

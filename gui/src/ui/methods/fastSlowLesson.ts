@@ -236,7 +236,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Validity window at a stated tolerance",
     body: "A reduced law is used inside the range of \\(\\varepsilon\\) where its error stays under the "
-      + "tolerance of the calculation.  For the linear cases the largest error is known as a function of "
+      + "{@convergence-criterion|tolerance} of the calculation.  For the linear cases the largest error is known as a function of "
       + "\\(\\varepsilon\\), so the relation can be inverted: the window is \\(\\varepsilon \\le "
       + "\\varepsilon_\\mathrm{max}(\\mathrm{tol})\\).  Because \\(\\varepsilon^{1/(1-\\varepsilon)}\\) is "
       + "slightly smaller than \\(\\varepsilon\\), \\(\\varepsilon_\\mathrm{max}\\) is slightly larger than "

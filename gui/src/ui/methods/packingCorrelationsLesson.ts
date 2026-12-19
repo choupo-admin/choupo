@@ -180,7 +180,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "What the choice of law costs in bed height",
     body: "The bed of the first step is run four times, under the two area laws and the two film laws, with nothing else "
-      + "changed.  Each run reports the height of a transfer unit, the number of units and the recovery of the solute.  "
+      + "changed.  Each run reports the height of a transfer unit, the number of units and the {@recovery|recovery} of the solute.  "
       + "The page divides each height by the shipped run's.  The number of units is the separation the bed does; the "
       + "height of a unit is what the coefficients cost.  A law that overstates the area, or the films, builds a "
       + "shorter bed that then misses its recovery; a law that understates builds a taller one.",

@@ -88,7 +88,7 @@ export const TWO_ROOTS_STEPS: readonly LessonStep[] = [
       + "minimum and a maximum, and a pressure between the two gives three roots. The engine "
       + "solves the polynomial in closed form (Cardano's formula, or the trigonometric form "
       + "when the three roots are real) and refines the chosen root by at most two Newton "
-      + "steps, each kept only when the residual falls (CubicEoS.cpp, pickRoot).",
+      + "steps, each kept only when the {@residual|residual} falls (CubicEoS.cpp, pickRoot).",
     formula: String.raw`\begin{aligned}
 P &= \frac{R\,T}{v - b} - \frac{a(T)}{v^{2} + 2\,b\,v - b^{2}}\\[6pt]
 a &= 0.45724\,\frac{R^{2}\,T_{c}^{2}}{P_{c}}\,\alpha,\qquad

@@ -64,7 +64,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     body: "The normal boiling point \\(T_{\\mathrm{b}}\\) of a pure liquid is the temperature at which its "
       + "{@vapour-pressure|vapour pressure} equals the standard atmosphere \\(P_{\\mathrm{atm}} = 101\\,325\\ \\mathrm{Pa}\\).  "
       + "A record that declares \\(T_{\\mathrm{b}}\\) and also a correlation \\(P_{\\mathrm{sat}}(T)\\) states "
-      + "one fact twice, and the two statements agree when the residual \\(r\\) vanishes.  The identity is the "
+      + "one fact twice, and the two statements agree when the {@residual|residual} \\(r\\) vanishes.  The identity is the "
       + "definition of \\(T_{\\mathrm{b}}\\), so no second database and no measurement enters; the record is "
       + "examined against itself.  A non-zero \\(r\\) shows that one of the two statements is wrong and does not "
       + "show which.  The table marks a rung in bold when \\(|r|\\) exceeds 2 per cent, a convention of this "

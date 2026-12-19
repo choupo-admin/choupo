@@ -70,7 +70,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "constant/reactions, each a stoichiometry.  The outlet moves only along those reactions, "
       + "\\(n = n_0 + \\nu^{\\top}\\xi\\); the engine imposes this as the conservation laws that the declared "
       + "set leaves intact, and drives each declared reaction to its own {@equilibrium-constant|equilibrium constant} through the "
-      + "residual \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
+      + "{@residual|residual} \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
       + "formation data the Gibbs reactor minimises over (pureSolidPhase::reactionEquilibrium, which is "
       + "Reaction::equilibrium itself for a reaction with no pure solid).  The engine evaluates \\(K_j\\) on "
       + "the ideal-gas rung and forms \\(Q_j\\) from mole fractions and the pressure ratio \\(P/P^\\circ\\); "

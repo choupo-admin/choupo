@@ -87,7 +87,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       { sym: "X_\\mathrm{in}", means: "Solute ratio of the solvent phase entering.", unit: "kmol/kmol" },
       { sym: "X_\\mathrm{out}", means: "Solute ratio of the solvent phase leaving.", unit: "kmol/kmol" },
     ],
-    note: "The recovery of the solute is \\(1 - Y_\\mathrm{out}/Y_\\mathrm{in}\\).  Mass ratios serve in place of "
+    note: "The {@recovery|recovery} of the solute is \\(1 - Y_\\mathrm{out}/Y_\\mathrm{in}\\).  Mass ratios serve in place of "
       + "mole ratios where the flows are in mass, as in extraction; the relations are unchanged.  Where the "
       + "carrier dissolves appreciably in the solvent, or the solvent evaporates into the gas, the "
       + "solute-free flows are not constant along the equipment and the ratios no longer give a straight "
@@ -199,7 +199,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       toolLabel: "Stages",
       stepTitle: "Absorption factor and stripping factor",
       body: "The chapter Stages takes the lines of this chapter for a straight equilibrium line and "
-        + "counts the ideal stages of the absorber and stripper with the Kremser equation.",
+        + "counts the {@equilibrium-stage|ideal stages} of the absorber and stripper with the Kremser equation.",
     },
   },
   {

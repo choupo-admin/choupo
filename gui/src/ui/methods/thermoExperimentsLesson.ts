@@ -135,7 +135,7 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       + "entropy rises by \\(R \\ln (V_2 / V_1)\\); the engine's gas is real and its temperature changes slightly.  "
       + "The final state is fixed by the volume and the internal energy, a pair the engine's flash does not take; "
       + "the page finds the pressure at which the engine's molar volume equals \\(V_2\\) with \\(h_2 = u_1 + P_2 V_2\\), "
-      + "by two passes, and prints the residual of the volume.",
+      + "by two passes, and prints the {@residual|residual} of the volume.",
     formula: String.raw`u_2 = u_1, \qquad h_2 = u_1 + P_2 V_2, \qquad s_\mathrm{gen} = R \ln \frac{V_2}{V_1} \;\; \text{(ideal gas)}`,
     where: [
       { sym: "V_1", means: "Initial molar volume of the gas.", unit: "m3/mol" },

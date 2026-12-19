@@ -57,7 +57,7 @@ export const RC_STEPS: readonly LessonStep[] = [
     title: "The level of the utility and the temperature difference",
     body: "The area of an exchanger is the duty divided by what each square metre can move, and what it can move is the product "
       + "of the {@overall-heat-transfer-coefficient|overall coefficient} and the {@log-mean-difference|log-mean temperature difference}.  "
-      + "The heating steam condenses at one temperature and the bottoms pool boils at another; their gap is the driving force of the reboiler.  "
+      + "The heating steam condenses at one temperature and the bottoms pool boils at another; their gap is the {@driving-force|driving force} of the reboiler.  "
       + "The cooling water warms along the condenser while the overhead condenses, and the same product sets that area.  "
       + "The card lists the two temperature differences of the shipped case; the levels of steam are the subject of the utilities chapter.",
     formula: String.raw`A = \frac{|Q|}{U\,F\,\Delta T_\mathrm{lm}}`,
@@ -85,7 +85,7 @@ export const RC_STEPS: readonly LessonStep[] = [
         terms: ["critical heat flux"] },
     ],
     body: "In a kettle the bottoms pool boils on the outside of a tube bundle that steam heats.  Definition. "
-      + "Nucleate boiling is boiling in which vapour forms at nucleation sites on the hot wall; its heat-transfer coefficient rises steeply with the heat flux.  "
+      + "Nucleate boiling is boiling in which vapour forms at nucleation sites on the hot wall; its heat-transfer coefficient rises steeply with the heat {@flux|flux}.  "
       + "The engine computes it for one plain tube from the reduced pressure alone (Mostinski's law, with Palen's pressure function chosen for design), "
       + "then corrects it for the bundle, whose rising vapour stirs the pool, and for the mixture, which boils worse than its components; "
       + "a natural-convection term is added, and the case declares it.  Definition. The critical heat flux is the flux above which a vapour blanket "
@@ -178,8 +178,8 @@ export const RC_STEPS: readonly LessonStep[] = [
         terms: ["film condensation", "condensate film"] },
     ],
     body: "Definition. Film condensation is condensation in which the condensate wets the surface and runs down it as a liquid film; the film is the resistance on the vapour side, and it thickens as it runs.  "
-      + "The engine takes Nusselt's laminar film, on the outside of horizontal tubes in the shipped case, and ties its coefficient to the temperature drop across the film.  A total condenser delivers all the distillate as a liquid; "
-      + "a partial condenser leaves it as vapour and condenses only the reflux, so its duty and its area are smaller and the reboiler carries the difference.  The orientation of the tubes changes the film: "
+      + "The engine takes Nusselt's laminar film, on the outside of horizontal tubes in the shipped case, and ties its coefficient to the temperature drop across the film.  A {@total-condenser|total condenser} delivers all the distillate as a liquid; "
+      + "a {@partial-condenser|partial condenser} leaves it as vapour and condenses only the reflux, so its duty and its area are smaller and the reboiler carries the difference.  The orientation of the tubes changes the film: "
       + "vertical tubes give a longer path for the condensate and a lower coefficient, and the film Reynolds number there rises above the bound at which the laminar film holds, a warning the engine prints with the result.  "
       + "Condensation inside horizontal tubes is a two-phase flow of another kind and the engine stops by name.  A colder coolant widens the temperature difference and shrinks the area; the coolant flow and the tube pressure drop rise.  "
       + "The overhead is a mixture, and the engine says that its vapour-side resistance is not credited, so the design is not on the safe side.  The decanter is a third condenser type of the column, a split of the condensate into two liquids, taught with the {@azeotrope|azeotropic} chapters.",

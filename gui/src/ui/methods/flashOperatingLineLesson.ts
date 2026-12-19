@@ -164,7 +164,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "{@superheat|superheated} vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by {@newton-method|Newton's "
       + "method} bracketed in \\([0, 1]\\), starting at 0.5, to \\(|g| < 10^{-8}\\) in at most 50 "
       + "iterations.  Where the Newton step \\(|g/g'|\\) at the accepted root exceeds \\(10^{-10}\\), the "
-      + "function is nearly flat and the residual alone leaves \\(\\psi\\) loose; the engine then locates "
+      + "function is nearly flat and the {@residual|residual} alone leaves \\(\\psi\\) loose; the engine then locates "
       + "the root by bisection of \\(g\\) on \\([0, 1]\\).  It forms \\(x_i\\) and \\(y_i = K_i x_i\\), "
       + "re-evaluates the K-values at those compositions, and repeats; the outer iteration is accelerated "
       + "by Wegstein's method except for an ideal package.  With a composition-dependent model a "

@@ -155,7 +155,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       + "abscissa is the measured {@bubble-point|bubble temperature} (K) or bubble pressure (kPa), the ordinate the value the "
       + "model computes at the regressed parameters, and the dashed line is model = measured.  A cross is a "
       + "point discarded after the first stage.  Beside the figure stand the two parameters, the largest "
-      + "residual over the kept points, and the grade.  The data are one block of a ThermoML file: the "
+      + "{@residual|residual} over the kept points, and the grade.  The data are one block of a ThermoML file: the "
       + "example file, or a file loaded from disk, which is read in the browser and transmitted nowhere.  "
       + "The engine's property program runs its fitParameters operation twice on a case the page writes "
       + "from the block: once by least squares over every interior point, and once by the two-stage "

@@ -51,7 +51,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     title: "Direct substitution and the loop gain",
     body: "A recycle has no first unit, so a sequential simulator cuts one stream (the tear), assigns a "
       + "guess x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
-      + "The converged state x* satisfies x* = G(x*).  Direct substitution takes G(x) as the next guess.  "
+      + "The converged state x* satisfies x* = G(x*).  {@fixed-point-iteration|Direct substitution} takes G(x) as the next guess.  "
       + "Close to x*, G is replaced by its tangent, G(x* + u) = x* + a u, where the slope a = G'(x*) is "
       + "the loop gain; the error u = x - x* is then multiplied by a at every pass.  The iteration "
       + "converges if and only if |a| < 1.  A positive gain approaches x* from one side, a negative gain "
@@ -196,7 +196,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Newton's method and the line search",
-    body: "{@newton-method|Newton's method} uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
+    body: "{@newton-method|Newton's method} uses the whole slope of the {@residual|residual} r(x) = G(x) - x, which is a - 1 on the "
       + "linear loop, and lands on x* in one pass for any a other than 1.  On a nonlinear residual the "
       + "slope is a local model and the full step can overshoot.  A fixed factor would shorten every "
       + "step, including those that need no shortening; the line search tries the full step and shortens "
@@ -241,7 +241,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     title: "Inexact inner solves",
     body: "Where one solve sits inside another, the inner solve needs the precision the outer iteration "
       + "can use at that point.  Early in the outer iteration the guess is far from its answer, so full "
-      + "inner precision is work the next outer step discards.  The remedy ties the inner tolerance to "
+      + "inner precision is work the next outer step discards.  The remedy ties the inner {@convergence-criterion|tolerance} to "
       + "the outer residual and solves to full tolerance only on the last pass.  In Newton's method this "
       + "is the inexact-Newton idea: each linear system is solved until its residual is a fraction eta, "
       + "the forcing term, of the outer residual (Dembo, Eisenstat and Steihaug 1982; Eisenstat and "

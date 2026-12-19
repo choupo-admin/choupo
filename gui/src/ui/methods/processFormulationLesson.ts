@@ -214,7 +214,7 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
       + "an error in a composition leaves the total flow unchanged; every component and every element is therefore "
       + "checked on its own, and the check of the total alone is not enough.  The engine writes three reports for "
       + "every steady run, the mass balance, the element balance and the energy balance, and reads the closure of "
-      + "each; a run whose closure is outside the tolerance is not reported as converged.",
+      + "each; a run whose closure is outside the {@convergence-criterion|tolerance} is not reported as converged.",
     formula: String.raw`\text{closure} = 100\,\frac{\text{out}}{\text{in}}\;\%`,
     note: "A closure far from 100 % is a defect of the data or of the model, never of the arithmetic: the "
       + "composition of a stream was mistyped, a stream was left out of the boundary, or a unit created or "

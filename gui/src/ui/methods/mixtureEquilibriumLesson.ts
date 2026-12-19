@@ -311,7 +311,7 @@ export const MIXTURE_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "finite-differences",
     title: "Gibbs-Duhem by finite differences",
-    body: "The check differentiates the engine's rows at a step of the scan.  Its residual is a "
+    body: "The check differentiates the engine's rows at a step of the scan.  Its {@residual|residual} is a "
       + "truncation error of the step, not an error of the engine: it falls with the square of the step "
       + "and is not zero.  A test of experimental data uses the integrated form over the whole composition "
       + "range, not this local one.",

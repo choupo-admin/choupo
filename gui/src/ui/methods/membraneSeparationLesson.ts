@@ -86,7 +86,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Recovery, stage cut and rejection",
-    body: "Two numbers describe the split.  The recovery \\(Y\\) is the fraction of the feed that becomes "
+    body: "Two numbers describe the split.  The {@recovery|recovery} \\(Y\\) is the fraction of the feed that becomes "
       + "permeate, on a volume basis for liquids.  For a gas module the same fraction on a molar basis is "
       + "the stage cut \\(\\theta\\).  The rejection \\(R\\) measures how much of a retained component stays "
       + "behind.  The observed rejection \\(R_\\mathrm{obs}\\) compares the permeate with the bulk feed and "

@@ -80,7 +80,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "\\(-V/M\\).  The final state lies on the operating line and on the isotherm, at their "
       + "intersection.  The intersection has a closed form for the linear isotherm and for the "
       + "Langmuir isotherm (a quadratic with one positive root); the Freundlich isotherm has "
-      + "none.  The page finds it in the same way for all three, by bisection on the residual "
+      + "none.  The page finds it in the same way for all three, by bisection on the {@residual|residual} "
       + "\\(f(c)\\) of the balance (gui/src/case/batchAdsorption.ts): \\(f\\) falls monotonically "
       + "with \\(c\\) on a rising isotherm, is positive at \\(c = 0\\) and negative at "
       + "\\(c = c_0 + M q_0/V\\), so the root is bracketed; the bracket is halved until its width "
@@ -238,8 +238,8 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "countercurrent removes more than cross-current, and both more than one stage.  The "
       + "most the solid can carry is \\(q^{*}(c_0)\\), equilibrium with the feed, reached only "
       + "with an unlimited number of stages at the least dose; with a larger dose the balance, "
-      + "not the isotherm, sets \\(q_1\\).  In a laboratory or a small plant countercurrent "
-      + "contact of batches is a sequence of tanks in which the solid is carried back one tank "
+      + "not the isotherm, sets \\(q_1\\).  In a laboratory or a small plant {@countercurrent-contact|countercurrent "
+      + "contact} of batches is a sequence of tanks in which the solid is carried back one tank "
       + "after each contact.  The stages here use fresh adsorbent.",
     derivation: [
       { step: "A balance on stage k, with one solid stream of mass M entering fresh at stage N "

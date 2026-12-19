@@ -80,7 +80,7 @@ export const DEMAND_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Method A: linear trend",
     body: "A straight line is fitted to the observed years by least squares. The slope \\(b\\) is the average yearly change; \\(R^{2}\\) is the share of the variance of "
-      + "the history that the line explains; \\(s\\), the standard error of the regression, is the root of the residual sum of squares over \\(n-2\\) degrees of "
+      + "the history that the line explains; \\(s\\), the standard error of the regression, is the root of the {@residual|residual} sum of squares over \\(n-2\\) degrees of "
       + "freedom. The t statistic of the slope, \\(b\\) over its standard error \\(s/\\sqrt{S_{tt}}\\), and its p value measure whether the history can be told from a "
       + "flat one; with eight or ten years the answer is often that it cannot. The band around a future year is the prediction interval of a new observation. It "
       + "is wider than the uncertainty of the line itself because it includes the scatter of a single year, and it widens with the distance of the year from the "

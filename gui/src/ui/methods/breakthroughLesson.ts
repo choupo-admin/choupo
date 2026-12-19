@@ -180,7 +180,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "from the concentration by the ideal-gas law, in the pressure unit the record "
       + "declares.  The record of carbon dioxide on zeolite 13X in the chapter case declares "
       + "a saturation loading of 5 mol/kg, an affinity of 9 per bar at 298 K and a heat of "
-      + "adsorption of −45 kJ/mol.  The separation factor \\(r\\) measures the curvature of "
+      + "adsorption of −45 kJ/mol.  The {@separation-factor|separation factor} \\(r\\) measures the curvature of "
       + "the isotherm between zero and the feed: 1 for a linear isotherm, below 1 for a "
       + "favourable one, tending to 0 for an irreversible one.  It is not an engine output; "
       + "in this chapter it is the page's arithmetic on the engine's loading.  The isotherm "

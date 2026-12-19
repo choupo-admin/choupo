@@ -152,7 +152,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Balance residuals",
     body: "At the readings none of the balances closes.  That "
-      + "is not a fault: it is what noisy meters do.  The residual of a "
+      + "is not a fault: it is what noisy meters do.  The {@residual|residual} of a "
       + "balance is a sum of meter errors, so it is random too, and its "
       + "standard deviation follows from the meters' -- variances add.  The "
       + "table below is the engine's own: each balance's residual at the "
