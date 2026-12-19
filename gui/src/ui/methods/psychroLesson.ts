@@ -63,7 +63,7 @@ export const PSYCHRO_CITES: Readonly<Record<string, PsychroCite>> = {
   wetBulb: { file: OP, symbol: RUN, contains: "Twb = solveWb(std::pow(Le_st, 2.0 / 3.0));" },
   lewis: { file: OP, symbol: RUN, contains: "const double alpha = kg / (rho * cpMass(*carrier, Tst_K));" },
   enthalpy: { file: OP, symbol: RUN, contains: "+ Yst * (lamAt(273.15) + cpMass(*cond, Tst_K) * Tst)) / 1000.0;" },
-  latentHeat: { file: "src/unitOperations/heatTransfer/Psychrometry.H", symbol: "psychrometry::latentHeat",
+  latentHeat: { file: "src/unitOperations/heatTransfer/Psychrometry.H", symbol: "latentHeat",
     contains: "return thermo.latentHeat(iMoist, T, P, y)" },
 };
 
