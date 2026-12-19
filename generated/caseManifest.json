@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2143,
+  "cases": 2148,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 50
@@ -25779,6 +25779,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/kinetics/rate02_arrhenius_ten_kelvin": {
+   "application": "choupoProps",
+   "ops": [
+    "rateLawBench",
+    "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/membrane/dspmde01_water_treatment_salts": {
    "application": "choupoProps",
    "ops": [
@@ -26739,6 +26754,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScan1D",
+    "referenceEoS",
+    "series",
+    "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/heavyWater01_isotope_effect": {
    "application": "choupoProps",
    "ops": [
@@ -26937,6 +26970,38 @@
     "scalingScan",
     "speciate"
    ],
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/transport/headNumbers01_water_nitrogen_20C": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "referenceEoS",
+    "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/transport/headNumbers02_fluid_map_20C": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "referenceEoS",
+    "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
    "roles": [],
    "hasGolden": true
   },
@@ -31852,6 +31917,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger"
+   ],
+   "unitModels": [
+    "Gnielinski",
+    "Kern",
+    "geometry"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -36635,6 +36719,7 @@
     "tutorials/props/kinetics/ammoniaRate01_dyson_simon",
     "tutorials/props/kinetics/anilinePellet01_effectiveness",
     "tutorials/props/kinetics/rate01_arrhenius_recovery",
+    "tutorials/props/kinetics/rate02_arrhenius_ten_kelvin",
     "tutorials/props/membrane/dspmde01_water_treatment_salts",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
     "tutorials/props/membrane/labban2017_dspmde_validation",
@@ -36704,6 +36789,7 @@
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
     "tutorials/props/thermo/piston01_adiabatic_n2",
@@ -36719,6 +36805,8 @@
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
     "tutorials/props/thermoTest/model4_speciation_scaling",
+    "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
+    "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
     "tutorials/props/transport/liquidDiffusivity02_kooijmanTaylor_ternary",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
@@ -37065,6 +37153,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
@@ -37830,6 +37919,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxWorkflow1_design_from_duty",
     "tutorials/steady/heat/hxWorkflow2_rate_designed",
@@ -40842,6 +40932,7 @@
     "tutorials/props/kinetics/ammoniaRate01_dyson_simon",
     "tutorials/props/kinetics/anilinePellet01_effectiveness",
     "tutorials/props/kinetics/rate01_arrhenius_recovery",
+    "tutorials/props/kinetics/rate02_arrhenius_ten_kelvin",
     "tutorials/props/membrane/dspmde01_water_treatment_salts",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
     "tutorials/props/membrane/labban2017_dspmde_validation",
@@ -40879,6 +40970,7 @@
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
@@ -40888,6 +40980,8 @@
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
+    "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
+    "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
@@ -41056,6 +41150,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
@@ -42701,12 +42796,15 @@
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
+    "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
+    "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
     "tutorials/props/transport/liquidDiffusivity02_kooijmanTaylor_ternary",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
@@ -43617,6 +43715,7 @@
     "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
@@ -43648,7 +43747,8 @@
     "tutorials/props/scan/phase01_water_full"
    ],
    "rateLawBench": [
-    "tutorials/props/kinetics/ammoniaRate01_dyson_simon"
+    "tutorials/props/kinetics/ammoniaRate01_dyson_simon",
+    "tutorials/props/kinetics/rate02_arrhenius_ten_kelvin"
    ],
    "reactionCurve": [
     "tutorials/ctrl/ctrl17_step_reaction_curve"
@@ -43663,8 +43763,11 @@
     "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused"
    ],
    "referenceEoS": [
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
-    "tutorials/props/thermo/refEoS02_water_saturation_phases"
+    "tutorials/props/thermo/refEoS02_water_saturation_phases",
+    "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
+    "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],
    "scalingScan": [
     "tutorials/props/electrolyte/evaporite01_major_salts",
@@ -43681,7 +43784,8 @@
     "tutorials/props/membrane/nanofiltran_geraldesAlves2008",
     "tutorials/props/membrane/polarisation01_geraldes_afonso_table1",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
-    "tutorials/props/steam/steam01_if97_verification"
+    "tutorials/props/steam/steam01_if97_verification",
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure"
    ],
    "solubilityParameter": [
     "tutorials/props/molecular/solubility01_hildebrand_ladder"
@@ -43738,8 +43842,12 @@
    "table": [
     "tutorials/props/estimate/estimate_acetone",
     "tutorials/props/kinetics/ammoniaRate01_dyson_simon",
+    "tutorials/props/kinetics/rate02_arrhenius_ten_kelvin",
     "tutorials/props/membrane/nanofiltran_geraldesAlves2008",
-    "tutorials/props/steam/steam01_if97_verification"
+    "tutorials/props/steam/steam01_if97_verification",
+    "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
+    "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
+    "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],
    "thielePellet": [
     "tutorials/props/kinetics/anilinePellet01_effectiveness",

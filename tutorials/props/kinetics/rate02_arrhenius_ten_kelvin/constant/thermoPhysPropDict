@@ -1,0 +1,25 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- DECLARED, AND DELIBERATELY NOT USED.
+  `rateLawBench` never asks this package anything: the rate law is written
+  in constant/reactions with its own constants.  The block exists because
+  choupoProps assembles a package before it runs any operation.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( nButane isoButane );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

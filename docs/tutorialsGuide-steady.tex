@@ -12069,6 +12069,48 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \end{tutgolden}
 
 \clearpage
+\tutentry{heatExchanger06\_gas\_cooler\_in\_tubes}{tutorials/steady/heat/heatExchanger06\_gas\_cooler\_in\_tubes}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hx) at (0.0,-0.0) {\textbf{hx}\\[-1pt]{\tiny heatExchanger}};
+  \draw[->] ($(hx.west)+(-1.05,-0.17)$) -- ($(hx.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {hotTube};
+  \draw[->] ($(hx.west)+(-1.05,0.17)$) -- ($(hx.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {coldShell};
+  \draw[->] ($(hx.east)+(0,-0.17)$) -- ($(hx.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {hotOut};
+  \draw[->] ($(hx.east)+(0,0.17)$) -- ($(hx.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {coldOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A gas cooler sized from GEOMETRY: hot nitrogen at 1 atm inside the tubes, cooling water on the shell side, the overall U and area computed (Gnielinski tube side on Chapman-Enskog viscosity and modified-Eucken conductivity of nitrogen, Kern shell side on water). The gas film (h about 165 W/(m2 K)) controls and U is 131 W/(m2 K) against heatExchanger02's 3400 for water in the same bundle; NTU is 2.3, so the exchanger is NOT pinched and the film still moves the duty.}
+\begin{tutnarrative}
+A GAS COOLER: hot nitrogen inside the tubes, cooling water on the shell side, overall U and area computed from the bundle geometry (model geometry) exactly as in heatExchanger02, whose water-water exchanger this case sets beside. What changes is the fluid in the tubes: a gas at 1 atm has a thermal conductivity 24 times smaller than water's and a film coefficient two decades smaller, so the TUBE-SIDE gas film is the controlling resistance (controllingResistanceCode 0 here, the tube side; read the unit's R\_inner, R\_outer, R\_wall).
+
+The exchanger is NOT pinched on purpose: NTU is below 3 and the gas leaves warmer than the water that cools it, so the duty is set by the exchanger (UA) and not by the gas's heat capacity rate alone -- doubling the film coefficient moves Q, and the page can show it. (A pinched exchanger, NTU about 8, would answer "how much heat the gas holds", not "how good the film is".)
+
+Gas film: Gnielinski on the engine's nitrogen properties (Chapman-Enskog viscosity, modified Eucken conductivity); shell film: Kern on water.
+
+\end{tutnarrative}
+\tutreadme{A gas COOLER sized from geometry: 100 kmol/h of nitrogen at 1 atm, 420 K, inside the tubes of the same bundle heatExchanger02\_geometry\_U uses for water (160 tubes, 16 mm ID, two passes, here 1.5 m long), cooling water at 300 K on the shell side (1500 kmol/h). The overall U and the area are COMPUTED from the geometry (Gnielinski tube side, Kern shell side); the gas properties are the engine's nitrogen (Chapman-Enskog viscosity, modified Eucken conductivity), the water's the records'. Read by the chapter orders-of-magnitude (step "Film coefficients and the resistance that governs", chart C4).}
+\tutreadme{The gas film is 16 times smaller than the water's, because h = Nu k / d and the gas conductivity is 23 times smaller (see headNumbers01\_water\_nitrogen\_20C). The overall coefficient (131.1 W/(m2 K)) is close to the small film: the gas film carries about 95 \% of the total resistance (R\_inner 0.00721, R\_outer 0.00039, R\_wall 0.000033 m2 K/W; the unit prints "controlling resistance: tube-side"); the same bundle with water in the tubes gives 3400 W/(m2 K) in heatExchanger02\_geometry\_U. Resistances in series: the small coefficient governs.}
+\tutreadme{The design scratch of this case (a gas HEATER, nitrogen 300 to 330 K) had NTU 8.1 and an effectiveness of 0.998: the gas left at the water's temperature, the duty was the gas's heat capacity times its temperature drop, and a better film would not have moved it. Here NTU is 2.32 and the outlet is 313.1 K against the water's 300 K: the duty is set by the exchanger. By eps-NTU arithmetic on the unit's own rows (counterflow, C\_r 0.026) doubling the gas film (U 131 to 249, NTU 4.4) would raise the effectiveness from 0.90 to 0.99, about +10 \% of the duty; halving the water's film would barely change it.}
+\tutreadme{$\ast$ Nitrogen at 1 atm is an ideal gas; the exchanger is clean (no fouling); radiation and natural convection are not modelled. $\ast$ The tube-side pressure drop is 17.8 kPa on a 101 kPa inlet (17 \%): the gas properties are evaluated at the mean state, not along the tube. A real design would raise the gas pressure. $\ast$ The unit's H\_closure\_gap\_kW (-3.8e-10 kW) is the first-law closure; mass and element balances close to 100.000 \% and 0.0000 \%. $\ast$ Natural convection is absent from the engine: the film numbers are forced convection only.}
+\begin{tutgolden}
+\goldrow{stream}{coldOut}{F}{0.416666666667}
+\goldrow{stream}{coldOut}{T}{302.757128361}
+\goldrow{stream}{coldShell}{F}{0.416666666667}
+\goldrow{stream}{coldShell}{T}{300}
+\goldrow{stream}{hotOut}{F}{0.0277777777778}
+\goldrow{stream}{hotOut}{T}{313.142090727}
+\goldrow{stream}{hotTube}{F}{0.0277777777778}
+\goldrow{stream}{hotTube}{T}{420}
+\goldrow{kpi}{hx}{C\_cold}{31458.3333333}
+\goldrow{kpi}{hx}{C\_hot}{811.154793797}
+\goldrow{kpi}{hx}{C\_r}{0.0257850530479}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{-3.77525566364e-10}
+\goldrow{kpi}{hx}{LMTD}{47.5687593245}
+\goldrow{kpi}{hx}{NTU}{2.31593714151}
+\goldmore{39}
+\end{tutgolden}
+
+\clearpage
 \tutentry{heater02\_wet\_inlet\_off\_saturation\_refusal}{tutorials/steady/heat/heater02\_wet\_inlet\_off\_saturation\_refusal}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

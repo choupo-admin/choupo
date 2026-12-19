@@ -1,0 +1,122 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  headNumbers01_water_nitrogen_20C --- water and nitrogen side by side at
+  20 C and 1 atm, every number an engine row.
+
+  Water is read from IAPWS-95 (referenceEoS) and nitrogen from Span et al.
+  2000 (referenceEoS), both on a MASS basis: density, cp, h.  The transport
+  rows (viscosity, conductivity, diffusivity) come from propertyPoint on the
+  transport block of constant/thermoPhysPropDict.  The ratios the chapter
+  `orders-of-magnitude` shows (density ~860, viscosity ~58, kinematic
+  viscosity 15 the other way, conductivity ~24, cp per kg ~4) are
+  arithmetic on these rows; nothing is typed from memory.
+
+  Nitrogen stands for air ("four fifths of it"): air as a mixture needs a
+  molar mass the property route does not print yet, and the page says so.
+
+  water20       the liquid: transport rows of the package
+  n2gas20       the gas: transport rows of the package (ChapmanEnskog,
+                modifiedEucken)
+  dgas          water vapour diffusing in nitrogen (Fuller)
+  dliq          ethanol at infinite dilution in water (Wilke-Chang)
+  v273, v298    the molar volume of an ideal gas at 0 and 25 C
+  refWater20,
+  refN2_20      the reference equations at 293.15 K and 101 325 Pa
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        water20;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { water 1.0; } }
+        properties  ( rho_liquid_kernel viscosity_liquid thermal_conductivity_liquid surface_tension );
+    }
+    {
+        name        n2gas20;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { N2 1.0; } }
+        properties  ( v_molar Z viscosity thermal_conductivity Cp_ig );
+    }
+    {
+        name        dgas;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { water 0.02; N2 0.98; } }
+        properties  ( diffusivity );
+    }
+    {
+        name        dliq;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { water 0.99; ethanol 0.01; } }
+        properties  ( D_L_inf_ethanol_in_water );
+    }
+    {
+        name        v273;
+        type        propertyPoint;
+        state       { T 273.15 K;  P 101325 Pa;  composition { N2 1.0; } }
+        properties  ( v_molar );
+    }
+    {
+        name        v298;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 101325 Pa;  composition { N2 1.0; } }
+        properties  ( v_molar );
+    }
+    {
+        name     refWater20;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 293.15 K; p 101325 Pa; branch liquid; }
+        output   { file IAPWS95_water20.csv; }
+    }
+    {
+        name     refN2_20;
+        type     referenceEoS;
+        equation Span2000;
+        state    { T 293.15 K; p 101325 Pa; }
+        output   { file Span2000_N2_20.csv; }
+    }
+);
+
+views
+(
+    {
+        name    thermal;
+        type    table;
+        title   "How much matter and how much heat per kilogram: water and nitrogen at 20 C and 1 atm";
+        note    "Both rows are the reference equations (IAPWS-95, Span et al. 2000) on a mass basis. The ratios of the chapter are the arithmetic of the two rows: density about 860, heat capacity per kilogram about 4.";
+        columns
+        (
+            { name rho; label "density";                 unit "kg/m3"; }
+            { name cp;  label "heat capacity per kg";    unit "J/(kg K)"; }
+            { name h;   label "enthalpy (equation datum)"; unit "J/kg"; }
+        );
+        rows
+        (
+            { name water;    label "water (IAPWS-95)";     op refWater20; cells { rho rho; cp cp; h h; } }
+            { name nitrogen; label "nitrogen (Span 2000)"; op refN2_20;   cells { rho rho; cp cp; h h; } }
+        );
+    }
+    {
+        name    transport;
+        type    table;
+        title   "How momentum and heat cross a fluid: viscosity and conductivity of water and nitrogen at 20 C";
+        note    "Water: the records' liquid laws. Nitrogen: Chapman-Enskog over Svehla's fitted pair and the modified Eucken conductivity. The kinematic viscosity (mu over rho) reverses the order of the two fluids.";
+        columns
+        (
+            { name mu;  label "dynamic viscosity";   unit "Pa*s"; }
+            { name lam; label "thermal conductivity"; unit "W/(m*K)"; }
+        );
+        rows
+        (
+            { name water;    label "water";    op water20; cells { mu viscosity_liquid; lam thermal_conductivity_liquid; } }
+            { name nitrogen; label "nitrogen"; op n2gas20; cells { mu viscosity; lam thermal_conductivity; } }
+        );
+    }
+);
