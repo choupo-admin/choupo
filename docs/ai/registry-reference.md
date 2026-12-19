@@ -41,7 +41,7 @@ EquipmentSize <postProcessing/sizing/EquipmentSize>: stirredTank shellTubeHX eva
 FixedPointAccelerator <solver/DominantEigenvalue>: DominantEigenvalue
 FrictionFactorCorrelation <unitOperations/hydraulics/friction/FrictionFactorCorrelation>: Blasius Colebrook Haaland Churchill
 GibbsMethod <unitOperations/reactor/gibbsMethod/GibbsMethod>: elementPotential ideal RAND reactiveFlash nonideal NRTL directMin nelderMead interiorPoint
-HeatCapacityModel <thermo/heatCapacity/HeatCapacityModel>: polynomial RowlinsonBondi chemsepCp16 NASA7 NASA9 table
+HeatCapacityModel <thermo/heatCapacity/HeatCapacityModel>: polynomial RowlinsonBondi chemsepCp16 robieHemingway NASA7 NASA9 table
 HeatTransferCorrelation <unitOperations/heatTransfer/htc/HeatTransferCorrelation>: DittusBoelter Gnielinski Kern
 IsothermModel <thermo/adsorbent/IsothermModel>: henry langmuir
 LiquidConductivityMixingRule <thermo/transport/LiquidConductivityMixingRule>: massFractionAverage Filippov Li
