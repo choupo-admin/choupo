@@ -281,7 +281,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "(src/unitOperations/distillation/RateBasedSegment.cpp) forms no overall coefficient in its solution; "
       + "it solves both films with the interface compositions as unknowns and the interface in equilibrium. "
       + "The sum of resistances appears in that file as the first guess of the profile, 1/(1/β_V + m/β_L) on "
-      + "the segment's own coefficients; in the limit mode kept for comparison with the transfer-unit bed, "
+      + "the segment's own coefficients; in the limit mode kept for comparison with the {@transfer-unit|transfer-unit} bed, "
       + "where the interface equation is linearised about the bulk liquid with one slope m; and in the height "
       + "form H_OG = H_G + (m V/L) H_L, evaluated on every segment and published as the profile column HOG. "
       + "That column is a diagnostic: the liquid-film share (m V/L) H_L/H_OG is the share defined in this "

@@ -73,6 +73,10 @@ export const TRANSFER_UNIT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Differential balance and the transfer unit",
+    defines: [
+      { id: "transfer-unit", name: "Transfer unit",
+        terms: ["transfer unit", "transfer units", "H_OG", "N_OG"] },
+    ],
     body: "In a slice \\(\\mathrm{d}z\\) of packing the gas loses solute to the liquid at "
       + "the overall rate \\(K_y a\\,(y - y^*)\\) per unit volume of bed, with the driving "
       + "force written in gas-phase mole fractions.  Separating the variables of that "
@@ -88,7 +92,7 @@ export const TRANSFER_UNIT_STEPS: readonly LessonStep[] = [
       + "flow of both phases, and \\(H_{OG}\\) constant over the bed; where \\(H_{OG}\\) "
       + "varies the height is the integral of \\(H_{OG}\\,\\mathrm{d}y/(y - y^*)\\).  The "
       + "figure above evaluates the product for a dilute absorber with straight lines; "
-      + "its three controls are the recovery, the absorption factor and \\(H_{OG}\\).",
+      + "its three controls are the recovery, the {@absorption-factor|absorption factor} and \\(H_{OG}\\).",
     derivation: [
       { step: "Solute balance on the gas in a slice dz: what the gas loses is what "
           + "crosses the interface, at the overall rate K_y a (y - y*) per unit volume.",
@@ -132,7 +136,7 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       + "{@overall-mass-transfer-coefficient|overall coefficient} adds the two resistances, the liquid "
       + "one multiplied by the local slope \\(m\\) of the equilibrium line.  Dividing by the gas "
       + "flux turns the sum of resistances into a sum of heights, "
-      + "\\(H_{OG} = H_G + \\lambda H_L\\), with \\(\\lambda = mG/L\\) the ratio of the slope "
+      + "\\(H_{OG} = H_G + \\lambda H_L\\), with \\(\\lambda = mG/L\\) the {@stripping-factor|stripping factor}, the ratio of the slope "
       + "of the equilibrium line to that of the operating line.  The liquid film's share "
       + "of the overall resistance is \\(\\lambda H_L/H_{OG}\\).  As the engine evaluates it "
       + "(PackingRBF.cpp, PackingDelft.cpp): the packing correlation returns the film "

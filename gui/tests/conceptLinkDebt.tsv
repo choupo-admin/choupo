@@ -42,3 +42,6 @@ psychro	saturation	other-sense	the saturation curve is the humidity of air satur
 merkel	saturation	other-sense	the saturation curve is the enthalpy of air saturated with vapour at the water temperature, not the line of liquid and vapour of one substance
 which-towel-dries-first	critical-point	other-sense	the critical point of a drying curve is the critical moisture content, not the end of the saturation line
 chromatography	hetp	other-sense	the plate height of a chromatographic column (van Deemter, from the peak moments), not the height of packing equivalent to one equilibrium stage
+heat-between-two-streams	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
+entu	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
+merkel	transfer-unit	other-sense	the Merkel number of a cooling tower is a number of transfer units of enthalpy, not the gas-phase mass-transfer unit
