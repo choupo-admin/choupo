@@ -5549,6 +5549,50 @@ different evaluations.  Methyl acetate is a warning of the same kind: its
 reaction agrees, and its liquid sits 4.6~kJ/mol above the one measured
 formation enthalpy.
 
+\paragraph{Ammonia: the vapour is far from ideal.}  At 298.15~K ammonia boils
+at 10~bar, and the word \emph{ideal} in the definition carries weight.  The
+record holds $\Delta h_{298} = 21.043$~kJ/mol, computed from the reference
+equation of ammonia (Gao et al.\ 2023, \file{Gao2023.dat}) as
+$h^{\mathrm{ig}} - h^{\mathrm{L}}$ at 1~bar.  The equation carries its own
+ideal-gas part, so the two terms share one datum;
+\file{bin/curate/nh3\_vaporisation\_datum.py} prints the calculation.  From
+the same equation:
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+298.15~K & kJ/mol \\
+\midrule
+liquid to the real saturated vapour (the latent heat) & 19.854 \\
+real saturated vapour to the ideal gas, $h^{\mathrm{ig}} - h^{\mathrm{V}}$ & 1.182 \\
+liquid, from 10.03~bar to 1~bar & 0.006 \\
+\midrule
+liquid at 1~bar to the ideal gas, $\Delta h_{298}$ & 21.043 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Molecules in the saturated vapour at 10~bar attract each other; separating them
+to the ideal gas costs the 1.182~kJ/mol, 6\,\% of the latent heat.  For water
+at 0.03~bar the same term is 0.03~kJ/mol and the distinction goes
+unnoticed.
+
+An equation-of-state package computes that departure itself.  If the bridge is
+the latent heat to the real vapour, as Watson's is, the departure is counted
+twice.  With the Soave--Redlich--Kwong vapour the latent heat of ammonia then
+came out 4.2, 4.0 and 3.3\,\% low at 240, 273 and 300~K; with the datum it is
+1.2, 1.9 and 3.1\,\% high.  What remains is the cubic's own departure, 0.63
+against 1.23~kJ/mol at 300~K.  Without an equation of state the engine's latent
+heat, 20.961~kJ/mol at 300~K, meets the reference equation's heat to the
+\emph{ideal} gas, 20.952.
+
+Two residues stay, and both are pinned by the gates with their parts.  The
+vapour-pressure tie above sets $\varphi^{\mathrm{sat}} = 1$, and at 10~bar it is
+0.896: the liquid's $g$ is 0.27~kJ/mol too high at 298.15~K, and its entropy
+0.93~J/(mol\,K) below the equation's 104.02.  At 240~K a further
+$-59$~J/mol appears, of which $-52$ is the record's Antoine (1.8\,\% high
+there, 0.8\,\% low at 298~K) and $-7$ mostly the constant liquid heat
+capacity.
+
 \paragraph{Limits.}  The block is refused on a record whose datum is not the
 ideal gas, beside a \code{pureLiquid} sub-block (two routes to one liquid),
 without a vapour-pressure law, and for an associating vapour, whose bridge
