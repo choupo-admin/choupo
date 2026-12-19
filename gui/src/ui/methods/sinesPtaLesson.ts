@@ -512,7 +512,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Loss and price figures, each with its definition",
-    body: "How much was lost has no single answer: each figure measures a "
+    body: "How much was lost depends on the definition: each figure measures a "
       + "different thing, and this section keeps each one with its definition.  "
       + ""
       + " The table below gives ten figures from the documents, each with "

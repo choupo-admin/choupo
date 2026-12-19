@@ -133,7 +133,7 @@ export function splitterCopy(raw: { readonly [rel: string]: string }, kind: Copy
   const out = { ...raw };
   const f = "system/flowsheetDict";
   let t = out[f];
-  if (t === undefined) throw new Error("stagesToHardware: the splitter has no flowsheetDict");
+  if (t === undefined) throw new Error("stagesToHardware: the splitter lacks a flowsheetDict");
   const E = golden("splitter", "E_MV_mean");
   if (kind === "both") {
     const b = findBlock(t, "efficiency")!;
