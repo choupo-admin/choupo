@@ -23,10 +23,10 @@
 
   The chapter founds eight concepts the later chapters presuppose: saturation,
   the triple point, the critical point, the vapour quality, the lever rule, the
-  latent heat, the Clapeyron equation, superheat and subcooling.  It MARKS the
-  vapour pressure (whose home stays in the chapter on the origin of property
-  values until the move M3) and the criterion of equilibrium (home: the chapter
-  on the Gibbs energy).  It does not redo the steam cycle: that is the chapter
+  latent heat, the Clapeyron equation, superheat and subcooling, and, since the
+  move M3, the vapour pressure (the chapter on the origin of property values
+  links it).  It MARKS the criterion of equilibrium (home: the chapter on the
+  Gibbs energy).  It does not redo the steam cycle: that is the chapter
   "rankine-cycle", which reads the same dome, and which this one links.
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Five live runs stand under it,
@@ -78,6 +78,8 @@ export const PURE_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "The saturation line: vapour pressure against temperature",
     defines: [
+      { id: "vapour-pressure", name: "Vapour pressure",
+        terms: ["vapour pressure", "vapor pressure"] },
       { id: "saturation", name: "Saturation",
         terms: ["saturation line", "saturation curve", "saturation pressure", "saturation temperature", "saturated liquid",
           "saturated vapour", "saturated vapor", "saturated steam"],
@@ -89,7 +91,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
     body: "The line of the \\(P\\)-\\(T\\) plane on which liquid and vapour coexist is the saturation line: at each "
       + "temperature there is one pressure, the saturation pressure, at which the liquid and the vapour of the "
       + "substance are in equilibrium, and the liquid and the vapour at that state are called saturated.  The "
-      + "pressure of the vapour above its own liquid is the {@vapour-pressure|vapour pressure}, and the saturation "
+      + "pressure of the vapour above its own liquid is the vapour pressure, and the saturation "
       + "line is its graph against temperature; it rises steeply and is close to a straight line on a plot of "
       + "\\(\\ln P\\) against \\(1/T\\).  The line has two ends.  At its low end it meets the lines of fusion and of "
       + "sublimation at the triple point, the one state at which solid, liquid and vapour coexist, which for water "
