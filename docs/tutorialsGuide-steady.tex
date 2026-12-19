@@ -1248,7 +1248,7 @@ NaCl crystalliser whose SATURATION comes from the Pitzer ion activity (Ksp = (ga
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{magma}{F}{0.0277777777778}
 \goldrow{kpi}{cryst}{Ksp\_activity}{38.4846213082}
-\goldrow{kpi}{cryst}{Q\_removed}{1251.26049958}
+\goldrow{kpi}{cryst}{Q\_removed}{1736.50633553}
 \goldrow{kpi}{cryst}{T\_op}{298.15}
 \goldrow{kpi}{cryst}{c\_sat}{0.35905536}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.036683987968}
@@ -1259,7 +1259,7 @@ NaCl crystalliser whose SATURATION comes from the Pitzer ion activity (Ksp = (ga
 \goldrow{kpi}{cryst}{solute\_dissolved}{0.158116012032}
 \goldrow{kpi}{cryst}{solute\_in}{0.1948}
 \goldrow{kpi}{cryst}{yield}{0.18831616}
-\goldmore{7}
+\goldmore{12}
 \end{tutgolden}
 
 \clearpage
@@ -1303,7 +1303,7 @@ Basis: 100 kmol/h saturated brine (x\_water 0.900, x\_NaCl 0.100; \textasciitild
 \goldrow{kpi}{cryst}{cakeWetness\_pct}{9.09090909091}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.0988038720389}
 \goldrow{kpi}{cryst}{crystal\_mol}{0.00169068911771}
-\goldmore{18}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -1332,7 +1332,7 @@ Components live case-local in constant/components/; the eNRTL ion/tau records re
 \goldrow{stream}{ethanol}{F}{0.0166666666667}
 \goldrow{stream}{motherLiquor}{F}{0.0421344836262}
 \goldrow{kpi}{cryst}{Ksp\_activity}{31.135192385}
-\goldrow{kpi}{cryst}{Q\_removed}{82689.5136962}
+\goldrow{kpi}{cryst}{Q\_removed}{83084.1355473}
 \goldrow{kpi}{cryst}{T\_op}{278.15}
 \goldrow{kpi}{cryst}{antisolvent\_xfrac}{0.399920015997}
 \goldrow{kpi}{cryst}{c\_sat}{0.0402012446425}
@@ -1341,7 +1341,7 @@ Components live case-local in constant/components/; the eNRTL ion/tau records re
 \goldrow{kpi}{cryst}{cakeWetness\_pct}{9.09090909091}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.112867476908}
 \goldrow{kpi}{cryst}{crystal\_mol}{0.00193133944059}
-\goldmore{18}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -1382,7 +1382,7 @@ The supersaturation here comes from the eNRTL ion-activity Ksp (the antisolvent 
 \goldrow{kpi}{cryst}{crystal\_flow}{0.0927309599151}
 \goldrow{kpi}{cryst}{crystal\_mol}{0.00158677207247}
 \goldrow{kpi}{cryst}{growthRate}{1.9266100971e-09}
-\goldmore{21}
+\goldmore{26}
 \end{tutgolden}
 
 \clearpage
@@ -1428,21 +1428,21 @@ Basis (per kg water): 55.5 water, 3.0 KCl (below the 5 C saturation \textasciiti
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{KCl\_cake}{F}{0.00140643923325}
+\goldrow{stream}{KCl\_cake}{F}{0.00140644250346}
 \goldrow{stream}{KHT\_cake}{F}{5.38404641059e-05}
 \goldrow{stream}{feed}{F}{0.0277777777792}
-\goldrow{stream}{finalLiquor}{F}{0.0540952758606}
+\goldrow{stream}{finalLiquor}{F}{0.0540952725894}
 \goldrow{stream}{freshEthanol}{F}{0.00416666666667}
 \goldrow{stream}{liquor1}{F}{0.0277239373151}
 \goldrow{stream}{recoveredEthanol}{F}{0.0236111111111}
-\goldrow{stream}{stillage}{F}{0.0304841647495}
+\goldrow{stream}{stillage}{F}{0.0304841614783}
 \goldrow{kpi}{cryst1}{Q\_kW}{-93.1162690166}
 \goldrow{kpi}{cryst1}{Q\_removed}{93116.2690166}
 \goldrow{kpi}{cryst1}{T\_op}{278.15}
 \goldrow{kpi}{cryst1}{c\_sat}{0.0034013435}
 \goldrow{kpi}{cryst1}{cakeLiquidFlow}{2.54671494088e-05}
 \goldrow{kpi}{cryst1}{cakeMoisture}{0.1}
-\goldmore{80}
+\goldmore{82}
 \end{tutgolden}
 
 \clearpage
@@ -1458,7 +1458,7 @@ Basis (per kg water): 55.5 water, 3.0 KCl (below the 5 C saturation \textasciiti
 \end{tutscheme}
 \tutwhat{NaOH antisolvent crystallisation (water + ethanol, eNRTL drowning-out) -- the acceptance-case core}
 \begin{tutnarrative}
-H2O + NaOH + ethanol, every effect that IS calibrated active, every one that is NOT loudly announced: ACTIVE: drowning-out saturation (eNRTL mixed-solvent; Na-OH taus anchored to the Parker-slotted Pitzer surface), BPE-grade water activity, differential-Ksp lineage, wet-cake split. ANNOUNCED OMISSIONS (honest): heat of dilution / crystallisation heat use the dHcryst constant (the eNRTL kernel is NOT calorimetrically fitted -- per-kernel flag); water-ethanol heat of mixing gated until the H\_E refit; the solid is ANHYDROUS NaOH until the NaOH.H2O hydrate forms entry lands.
+H2O + NaOH + ethanol, every effect that IS calibrated active, every one that is NOT loudly announced: ACTIVE: drowning-out saturation (eNRTL mixed-solvent; Na-OH taus anchored to the Parker-slotted Pitzer surface), BPE-grade water activity, differential-Ksp lineage, wet-cake split. HEAT OF CRYSTALLISATION: the salt at infinite dilution less the crystal, -44.51 kJ/mol at 298.15 K (the record's dissolutionEnthalpy), read from the same two enthalpies as the stream table. ANNOUNCED OMISSIONS: the heat of dilution (the eNRTL kernel is NOT calorimetrically fitted -- per-kernel flag); water-ethanol heat of mixing gated until the H\_E refit; the solid is ANHYDROUS NaOH until the NaOH.H2O hydrate forms entry lands. THE BALANCE CLOSES TO 3.3 W OF 72.7 kW, and the 3.3 W has a name: the pressure term of the dissolved NaOH, V\_app (1 - alpha T) (P - 3.17 kPa). The liquor fed is NaOH-water, whose solution record gives V\_app; the mother liquor holds ethanol too, no record gives that volume, and the run prints "NOT PRICED". At P = 3.17 kPa the residual is zero, and it grows in proportion to P - 3.17 kPa.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -1476,7 +1476,7 @@ H2O + NaOH + ethanol, every effect that IS calibrated active, every one that is 
 \goldrow{kpi}{cryst}{cakeMoisture}{0.1}
 \goldrow{kpi}{cryst}{cakeWetness\_pct}{9.09090909091}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.0653535379386}
-\goldmore{18}
+\goldmore{24}
 \end{tutgolden}
 
 \clearpage
@@ -1509,7 +1509,7 @@ Experimental KCl-water-ethanol reference (the drowning-out anchor): Lopes, Farel
 \tutreadme{Ethanol's relative permittivity (24.3) is far below water's (78.5). Dosing it lowers the mixed-solvent dielectric, which raises the mean ionic activity coefficient $\gamma$$\pm$ (eNRTL mixed-solvent + Born term), so the saturation molality collapses. The saturation is the same ion-activity product Ksp = ($\gamma$$\pm$ $\cdot$ m\_sat)$^2$ anchored in pure water, re-solved with the mixed-solvent $\gamma$$\pm$ at the feed's salt-free ethanol fraction --- the physics the aqueous Pitzer model cannot reach (the reason eNRTL exists).}
 \tutreadme{100 kmol/h saturated brine (x\_water 0.921, x\_KCl 0.079 = 4.76 mol/kg) + 60 kmol/h ethanol $\to$ salt-free x\_ethanol $\approx$ 0.39:}
 \tutreadme{The KCl--water--ethanol activity behaviour modelled here is measured in A. Lopes, F. Farelo \& M. I. A. Ferra, "Activity Coefficients of Potassium Chloride in Water--Ethanol Mixtures", $\ast$J. Solution Chem.$\ast$ 28 (1999) 117 --- mean activity coefficients of KCl by emf in 5--20 \% w/w ethanol, 25--45 $^\circ$C. That $\gamma$$\pm$ rise with ethanol content is exactly the driver of the drowning-out captured above.}
-\tutreadme{- The eNRTL $\tau$ for K--Cl is the illustrative 1:1-alkali-chloride proxy (= Chen \& Evans water--NaCl), so the numbers are qualitative. The Farelo data is the path to a quantitative refit of the KCl--water--ethanol interaction (the paper reports Pitzer $\beta$$^0$/$\beta$$^1$/C? per solvent composition). - The mass / yield is the reliable output. The crystalliser's heat term carries the shared electrolyte-enthalpy caveat (a dissolved salt's formation datum lives in its ions, so the stream enthalpy falls back to the sensible datum and is announced) --- identical to crystalliser06.}
+\tutreadme{- The eNRTL $\tau$ for K--Cl is the illustrative 1:1-alkali-chloride proxy (= Chen \& Evans water--NaCl), so the numbers are qualitative. The Farelo data is the path to a quantitative refit of the KCl--water--ethanol interaction (the paper reports Pitzer $\beta$$^0$/$\beta$$^1$/C? per solvent composition). - The mass / yield is the reliable output. The heat of crystallisation is the dissolution enthalpy of sylvite (17.2 kJ/mol at 298.15 K) and the energy balance closes on it, but the eNRTL pair has no fitted heat of dilution, so that part of the duty is missing from both the streams and the duty. The same holds for crystalliser06.}
 \begin{tutgolden}
 \goldrow{stream}{brine}{F}{0.0277777777778}
 \goldrow{stream}{crystals}{F}{0.0021050886953}
@@ -1525,7 +1525,7 @@ Experimental KCl-water-ethanol reference (the drowning-out anchor): Lopes, Farel
 \goldrow{kpi}{cryst}{cakeMoisture}{0.1}
 \goldrow{kpi}{cryst}{cakeWetness\_pct}{9.09090909091}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.125385206079}
-\goldmore{18}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -1539,7 +1539,7 @@ Experimental KCl-water-ethanol reference (the drowning-out anchor): Lopes, Farel
   \draw[->] ($(cryst.east)+(0,0.17)$) -- ($(cryst.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {motherLiquor};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Pitzer + antisolvent: the calorimetric L\_phi fit is AQUEOUS, so a mixed solvent drops it -- and the duty basis says so}
+\tutwhat{Pitzer + antisolvent: the heat of dilution is the AQUEOUS curve at mol per kg of water, in the streams and in the duty, and the run says a mixed-solvent curve is an unfitted gap}
 \begin{tutnarrative}
 crystalliser06\_nacl\_antisolvent -- ANTISOLVENT (drowning-out) crystallisation
 
@@ -1630,14 +1630,14 @@ NaCl crystalliser whose SATURATION comes from the Pitzer ion activity (Ksp = (ga
 
 \end{tutnarrative}
 \tutreadme{A NaCl crystalliser (cloned from crystalliser05) whose case-local constant/components/NaCl.dat declares overlayOf NaCl; and recalibrates ONLY solidPhases.halite.calorimetric.dissolutionEnthalpy (3880 $\to$ 5880 J/mol).}
-\tutreadme{The ThermoPackageBuilder deep-merges this delta over the standard record, so the crystalliser duty reflects it: Q\_removed = 3690.997 W here vs 2435.556 in crystalliser05 (ratio 1.515 = 5880/3880). Every other KPI (Ksp\_activity, m\_sat, c\_sat, crystal\_mol, gamma) is byte-identical to crystalliser05 -- logK25, dH, the dissolution reaction and the crystal block all still come from the standard.}
+\tutreadme{The ThermoPackageBuilder deep-merges this delta over the standard record, so the crystalliser duty reflects it: Q\_removed = 2991.947 W here vs 1736.506 in crystalliser05. The difference, 1255.44 W, is the crop (0.6277205 mol/s) times the 2000 J/mol added; the sensible heat, the heat of dilution and the heat capacities are the same in both. Every other KPI (Ksp\_activity, m\_sat, c\_sat, crystal\_mol, gamma) is byte-identical to crystalliser05 -- logK25, dH, the dissolution reaction and the crystal block all still come from the standard.}
 \tutreadme{This is the second half of the roadmap Phase A acceptance test: the SINGLE unified reader applies the overlay at ALL three component-loading sites (SpeciationSolver, Database, ThermoPackageBuilder), not just the SI path.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{magma}{F}{0.0277777777778}
 \goldrow{kpi}{cryst}{Ksp\_activity}{38.4846213082}
-\goldrow{kpi}{cryst}{Q\_kW}{-2.50670156624}
-\goldrow{kpi}{cryst}{Q\_removed}{2506.70156624}
+\goldrow{kpi}{cryst}{Q\_kW}{-2.9919474022}
+\goldrow{kpi}{cryst}{Q\_removed}{2991.9474022}
 \goldrow{kpi}{cryst}{T\_op}{298.15}
 \goldrow{kpi}{cryst}{c\_sat}{0.35905536}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.036683987968}
@@ -1647,7 +1647,7 @@ NaCl crystalliser whose SATURATION comes from the Pitzer ion activity (Ksp = (ga
 \goldrow{kpi}{cryst}{m\_sat}{6.144}
 \goldrow{kpi}{cryst}{solute\_dissolved}{0.158116012032}
 \goldrow{kpi}{cryst}{solute\_in}{0.1948}
-\goldmore{7}
+\goldmore{12}
 \end{tutgolden}
 
 \subsection{distillation}
@@ -5550,15 +5550,15 @@ Wet salt: 20 kmol/h NaCl crystals (1169 kg/h) carrying 15 kmol/h of free water. 
 \goldrow{stream}{hotGas}{F}{0.166805555556}
 \goldrow{stream}{humidExhaust}{F}{0.170972222222}
 \goldrow{stream}{wetSolid}{F}{0.00972222222222}
-\goldrow{kpi}{dryer}{T\_out}{360.675490975}
+\goldrow{kpi}{dryer}{T\_out}{357.276007723}
 \goldrow{kpi}{dryer}{X\_final}{0}
 \goldrow{kpi}{dryer}{X\_initial}{0.231198665298}
 \goldrow{kpi}{dryer}{air\_in\_kmol\_h}{600.5}
 \goldrow{kpi}{dryer}{drySolid\_flow}{0.324666666667}
-\goldrow{kpi}{dryer}{exhaust\_humidity}{0.0399691339581}
+\goldrow{kpi}{dryer}{exhaust\_humidity}{0.045635569705}
 \goldrow{kpi}{dryer}{moisture\_pct\_wb}{0}
 \goldrow{kpi}{dryer}{water\_removed}{0.0750625}
-\goldrow{stream}{drySolid}{T}{360.675490975}
+\goldrow{stream}{drySolid}{T}{357.276007723}
 \goldrow{stream}{hotGas}{T}{400}
 \goldmore{3}
 \end{tutgolden}
@@ -5590,19 +5590,19 @@ THE WALL THIS GAS MEETS IS HEAT, AT THE WET BULB -- AND THE CASE'S NAME PREDATES
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{drySolid}{F}{0.00915552191059}
+\goldrow{stream}{drySolid}{F}{0.00924356304131}
 \goldrow{stream}{hotGas}{F}{0.01125}
-\goldrow{stream}{humidExhaust}{F}{0.0118167003116}
+\goldrow{stream}{humidExhaust}{F}{0.0117286591809}
 \goldrow{stream}{wetSolid}{F}{0.00972222222222}
-\goldrow{kpi}{dryer}{T\_out}{311.677565845}
-\goldrow{kpi}{dryer}{X\_final}{0.199753779936}
+\goldrow{kpi}{dryer}{T\_out}{311.679087324}
+\goldrow{kpi}{dryer}{X\_final}{0.204638977995}
 \goldrow{kpi}{dryer}{X\_initial}{0.231198665298}
 \goldrow{kpi}{dryer}{air\_in\_kmol\_h}{40.5}
-\goldrow{kpi}{dryer}{drySolid\_flow}{0.389520060553}
-\goldrow{kpi}{dryer}{exhaust\_humidity}{0.886447295542}
-\goldrow{kpi}{dryer}{moisture\_pct\_wb}{16.6495645421}
-\goldrow{kpi}{dryer}{water\_removed}{0.0102091061141}
-\goldrow{stream}{drySolid}{T}{311.677565845}
+\goldrow{kpi}{dryer}{drySolid\_flow}{0.391106121523}
+\goldrow{kpi}{dryer}{exhaust\_humidity}{0.781672459763}
+\goldrow{kpi}{dryer}{moisture\_pct\_wb}{16.9875773351}
+\goldrow{kpi}{dryer}{water\_removed}{0.00862304514414}
+\goldrow{stream}{drySolid}{T}{311.679087324}
 \goldrow{stream}{hotGas}{T}{400}
 \goldmore{3}
 \end{tutgolden}
@@ -19973,7 +19973,7 @@ Basis: 100 kmol/h saturated brine (x\_water 0.900, x\_NaCl 0.100; \textasciitild
 \goldrow{kpi}{cryst}{cakeMoisture}{0.1}
 \goldrow{kpi}{cryst}{cakeWetness\_pct}{9.09090909091}
 \goldrow{kpi}{cryst}{crystal\_flow}{0.0988038720389}
-\goldmore{18}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage

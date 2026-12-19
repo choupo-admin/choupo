@@ -5303,8 +5303,8 @@ $h$, $s$, $g$, $c_p$ and $v$.  The door is \emph{lazy}: a quantity nobody asks
 for is never formed, so a record with an enthalpy datum and no entropy datum
 answers $h$ and refuses $s$ by name, exactly as before.
 
-\paragraph{What it computes today.}  The door registers two laws, and both
-\emph{forward} to the existing arithmetic (\file{src/thermo/phase/PurePhase.cpp:53-71}),
+\paragraph{What it computes today.}  Two of the door's laws \emph{forward} to
+the existing arithmetic (\file{src/thermo/phase/PurePhase.cpp:53-71}),
 so no number moves:
 \begin{equation}
   h_i^{\phi}(T) = \texttt{Component::h\_formation}(T,\phi),\quad
@@ -5339,8 +5339,9 @@ the door's $g$, and it needs the first record that names a solid.
 \paragraph{Anchors, and the legality the gate holds.}  Every phase other than
 the datum is anchored by one preferred law of five kinds: \code{datum},
 \code{legacyCrossing}, \code{fusion} (to the liquid), \code{dissolution} (to
-the aqueous species) and \code{sublimationPressure} (to the vapour).  Only the
-first two exist in the engine; the others land with their first case.  Arm~(c)
+the aqueous species) and \code{sublimationPressure} (to the vapour).  The
+\code{dissolution} law is Section~\ref{sec:dissolution-anchor}; a kind with no
+law in the engine lands with its first case.  Arm~(c)
 of the gate already refuses, by name, an anchor tree with a cycle or a missing
 target, two anchors on one phase with no \code{preferred}, a
 \code{sublimationPressure} solid on a record that has a liquid not declared on saturation,
@@ -5354,6 +5355,87 @@ the water liquid--vapour transition ($-97$~J/mol at 373.15~K); it is measured
 and removed by later slices, not hidden here.  The contract is
 \file{docs/architecture/settled-contracts.md}, entry \emph{A substance is ONE
 component; its states are NAMED PHASES on ONE Gibbs surface}.
+
+\subsection{A crystal anchored by its dissolution: salts}
+\label{sec:dissolution-anchor}
+
+The record of NaCl, KCl or NaOH holds no formation enthalpy of the crystal.
+It holds the enthalpy of dissolution, and the ions hold theirs; the crystal's
+enthalpy is the difference, and storing it would be storing a derivative.  The
+\code{dissolution} law of the door
+(\file{src/thermo/phase/DissolutionAnchor.cpp},
+\file{src/thermo/phase/PurePhase.cpp}) forms it at $T_0 = 298.15$~K and carries
+it with the crystal's own heat capacity:
+\begin{equation}
+  h_s(T) = \sum_i \nu_i\,h^{\circ}_{f,i}(\mathrm{aq}) - \Delta H_{\mathrm{diss}}
+           + \int_{T_0}^{T} c_{p,s}\,dT',
+  \label{eq:dissolution-anchor-h}
+\end{equation}
+with $\Delta H_{\mathrm{diss}}$ the record's \code{dissolutionEnthalpy}
+(crystal to infinite dilution, positive when dissolving absorbs heat).  Where
+the phase also has a \code{logK25}, the entropy follows from the Gibbs energy
+of the same dissolution:
+\begin{equation}
+  s_s(T) = \sum_i \nu_i\,s^{\circ}_{i}(\mathrm{aq})
+           - \frac{\Delta H_{\mathrm{diss}} + R\,T_0 \ln(10)\,\log_{10}K_{25}}{T_0}
+           + \int_{T_0}^{T} \frac{c_{p,s}}{T'}\,dT'.
+  \label{eq:dissolution-anchor-s}
+\end{equation}
+NaOH has no \code{logK25}: the door answers its $h$ and refuses its $s$ and $g$
+by name.  A record with a dissolution enthalpy and no \code{solidHeatCapacity}
+(NH$_4$Cl is one) keeps the duty at 298.15~K, and the run says what is missing.
+
+\paragraph{The heat of crystallisation is a difference of these enthalpies.}
+Per kilogram of water, a crop takes the liquor from $m_1$ to $m_2$ moles of
+salt.  Writing the salt in solution as
+$h_\infty(T) + L_\phi(m,T)$, with
+$h_\infty = \sum_i \nu_i [h^{\circ}_{f,i} + c_{p,i}(T - T_0)]$, the enthalpy
+before less the enthalpy after, per mole of crystal, is
+\begin{equation}
+  q(T) = h_\infty(T) - h_s(T)
+       + \frac{m_1 L_\phi(m_1,T) - m_2 L_\phi(m_2,T)}{m_1 - m_2},
+  \label{eq:crystallisation-duty}
+\end{equation}
+which tends to $h_\infty - h_s + \overline{L}_2(m)$ as the crop vanishes.  The
+last term exists only for a calorimetrically fitted pair
+(Section~\ref{ch:electrolytes}).  The steady and the batch crystalliser read
+this one function (\file{src/unitOperations/crystallisation/CrystallisationHeat.cpp}),
+so the duty is the difference of the stream enthalpies and the balance closes.
+
+\paragraph{In a mixed solvent.}  $L_\phi$ is fitted on aqueous data.  With an
+antisolvent in the liquor it is still carried, by the streams and by the duty,
+read at moles of salt per kilogram of \emph{water}.  Dropping it would make the
+enthalpy jump between a brine and the same brine with a drop of ethanol, and a
+crystalliser fed with the first and discharging the second could not close.
+The size of the error is not known: a mixed-solvent curve is an unfitted gap,
+and the run raises one advisory that says so.
+
+\paragraph{The mineral heat capacity.}  \code{model robieHemingway;} is the
+form of the USGS tables~\cite{RobieHemingway1995},
+\begin{equation}
+  c_p(T) = A_1 + A_2 T + A_3 T^{-2} + A_4 T^{-1/2} + A_5 T^{2}
+  \qquad [\mathrm{J\,mol^{-1}\,K^{-1}}],
+  \label{eq:robie-hemingway-cp}
+\end{equation}
+with the five coefficients in the order of the printed columns (a blank column
+is 0) and the closed-form integrals for $h$ and $s$
+(\file{src/thermo/heatCapacity/RobieHemingwayCp.cpp}).  Outside \code{Trange}
+it is evaluated and announced.
+
+\paragraph{Validity and sources.}  Halite: \cite{RobieHemingway1995}, p.~53,
+298 to 1074~K.  Sylvite: the same page, 298 to 1043~K.  $\alpha$-NaOH:
+\cite{BinnewiesMilke2002}, p.~564, 298 to 572~K.  The entropy of
+\eqref{eq:dissolution-anchor-s} carries the error of a solubility product and
+of two ions, not that of a calorimeter: at 298.15~K it gives 72.43 for halite
+and 84.08~J\,mol$^{-1}$\,K$^{-1}$ for sylvite, where the third-law values
+of~\cite{RobieHemingway1995} are $72.1 \pm 0.2$ and $82.6 \pm 0.2$.  The gate
+\code{check\_phase\_transitions}, arm~(f), prints that comparison and bounds it
+at 2~J\,mol$^{-1}$\,K$^{-1}$, about 0.1 in $\log_{10}K$.
+The crystal carries no $v\,dP$ term.  A dissolved salt's volume term is priced
+only where a density law covers the solution
+(Section~\ref{sec:aqueous-caloric-pressure}): \code{crystalliser10}, fed with
+NaOH in water and discharging it in water and ethanol, loses that term and
+closes to 3.3~W of 72.7~kW for it.
 
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}
@@ -51071,6 +51153,14 @@ Vapour pressure (Eqs.~(1)--(5), Tables~II--III) and enthalpy (Eqs.~(12)--(16),
 Tables~VI--VII) of NaOH(aq), 0--200$^\circ$C, water mass fraction 0.2--1;
 the coefficients of the \code{OlssonNaOH} model.
 
+\bibitem{RobieHemingway1995} Robie, R. A., \& Hemingway, B. S.,
+\emph{Thermodynamic Properties of Minerals and Related Substances at 298.15~K
+and 1~Bar ($10^5$ Pascals) Pressure and at Higher Temperatures}, U.S.\
+Geological Survey Bulletin 2131 (1995).
+
+\bibitem{BinnewiesMilke2002} Binnewies, M., \& Milke, E.,
+\emph{Thermochemical Data of Elements and Compounds}, 2nd ed., Wiley-VCH (2002).
+
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.
@@ -53898,9 +53988,10 @@ resolver the steady crystalliser uses (ion-derived
 \code{dissolutionEnthalpy}, the molecular solution tier, or a declared
 constant that confesses itself) --- the source travels in the record's
 basis, and steady and batch can never diverge on the number.  The
-vessel-enthalpy half is an honestly \emph{named} gap: a magma is
-dissolved solute plus crystal, and until inventories price on the solid
-rung the campaign balance reports it unavailable, verbatim.
+vessel's enthalpy is dissolved solute plus crystal, the crystal on the
+pure-phase door (Section~\ref{sec:dissolution-anchor}), so the campaign
+balance closes; for a solute whose record cannot price its crystal the
+balance is reported unavailable, with the reason.
 
 The campaign closes on inventories.  Each vessel reports its ALL-phase
 per-component inventory (a crystalliser adds its crystal magma

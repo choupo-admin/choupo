@@ -425,6 +425,7 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   Scheibel:     { guide: "theory", dest: "ch:diffusivity" },
   // -- heat capacity (HeatCapacityModel.cpp) ------------------------------
   polynomial: { guide: "theory", dest: "ch:heat" },       // ideal-gas/liquid Cp = a + bT + cT^2 + ...
+  robieHemingway: { guide: "theory", dest: "sec:dissolution-anchor" },   // mineral Cp, the USGS Bulletin 2131 form
   // -- a property given as measured points (C398 slice (c)): the law type
   //    `table` of the liquid-viscosity and heat-capacity families --------
   table:      { guide: "theory", dest: "sec:record-law-table" },
