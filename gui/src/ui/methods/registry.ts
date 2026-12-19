@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -1009,6 +1009,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
     theory: "sec:ionic-solutions",
+  },
+  //  C747 P8 (2026-12-19): the entry chapter of the branch "Unit operations".  What every separation does to
+  //  a feed and what is asked of it: the purity and the recovery, the separation factor of one stage, the
+  //  separating agent, the equilibrium stage and countercurrent contact, read on ONE feed taken to a flash,
+  //  a shortcut design and a rigorous column (flash01, shortcut01 and column01 of the tutorial set).
+  {
+    id: "unit-operation-principle", level: "core",
+    blurb: "Purity, recovery, separation factor, agent, stage, countercurrent.",
+    label: "The principle of a unit operation",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What every separation does to a feed and what is asked of it: the purity and the recovery of a product, the separation factor that one equilibrium stage makes, energy or a material as the separating agent, the equilibrium stage and its departure, and countercurrent contact as the stage repeated against a flow, read on one benzene and toluene feed taken to a flash, a shortcut design and a rigorous column.",
+    theory: "sec:unit-operation-principle",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every

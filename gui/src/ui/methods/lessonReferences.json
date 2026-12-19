@@ -6056,7 +6056,7 @@
     "orders-of-magnitude": {
       "references": [
         {
-          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387\u2013535.",
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
           "doi": "10.1063/1.1461829",
           "note": "The reference equation the chapter reads for every water number (density, heat capacity, enthalpies, saturation rows).",
           "verified": {
@@ -6066,7 +6066,7 @@
           }
         },
         {
-          "text": "Span, R.; Lemmon, E. W.; Jacobsen, R. T.; Wagner, W.; Yokozeki, A. (2000). A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa. J. Phys. Chem. Ref. Data 29(6), 1361\u20131433.",
+          "text": "Span, R.; Lemmon, E. W.; Jacobsen, R. T.; Wagner, W.; Yokozeki, A. (2000). A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa. J. Phys. Chem. Ref. Data 29(6), 1361–1433.",
           "doi": "10.1063/1.1349047",
           "note": "The reference equation the chapter reads for the density and heat capacity of nitrogen.",
           "verified": {
@@ -6175,6 +6175,29 @@
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to heat-pump-cycle, C776 A1, 2026-12-19: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "unit-operation-principle": {
+      "references": [
+        {
+          "text": "Fenske, M. R. (1932). Fractionation of Straight-Run Pennsylvania Gasoline. Ind. Eng. Chem. 24(5), 482–485.",
+          "doi": "10.1021/ie50269a003",
+          "note": "The minimum number of stages at total reflux, the equation of the chapter's fifth step; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50269a003: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit) (record carried to unit-operation-principle, C747 P8, 2026-12-19: the citation text and the identifier are the verified ones)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "The purity, the recovery, the separation factor and the equilibrium stage as the separation-process textbooks define them; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09) (record carried to unit-operation-principle, C747 P8, 2026-12-19: the citation text and the identifier are the verified ones)",
             "date": "2026-11-09"
           }
         }
