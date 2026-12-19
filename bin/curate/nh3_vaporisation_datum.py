@@ -78,6 +78,18 @@ def main():
     print(f"  s_ig(1 bar) - s_l(1 bar) = dS {dS:10.3f} J/(mol K)  (dH/T = {dH/T:.3f})")
     print(f"  with the record's dHf_298 = -45940 and s_298 = 192.77 (NASA/CODATA, ideal gas):")
     print(f"    liquidHf298 = {-45940.0 - dH:10.1f} J/mol    liquidS298 = {192.77 - dS:8.3f} J/(mol K)")
+    # what the record's liquid entropy misses: the engine ties g_l(298.15 K) to the
+    # record's Antoine with phi_sat = 1 (check_record_law_values, KNOWN_OPEN_DATUM)
+    P0 = 10 ** (4.86886 - 1113.928 / (T - 10.409)) * 1.0e5      # NH3.dat vaporPressure
+    R = 8.314462618
+    n = 400
+    lnphi = sum((eq.p(T, r) / (eq.R * T * r) - 1.0) / r
+                for r in (rho_v * (i + 0.5) / n for i in range(n))) * rho_v / n
+    zv = ps / (eq.R * T * rho_v)
+    lnphi += zv - 1.0 - math.log(zv)
+    a, b, c = R * lnphi, -k * (ps - 1.0e5) / rho_l / T, -R * math.log(P0 / ps)
+    print(f"  phi_sat {math.exp(lnphi):.4f}; the engine's s_l(298.15 K) less the source's: {a + b + c:+.3f} J/(mol K)"
+          f" = R ln phi_sat {a:+.3f}, v dP to 1 bar {b:+.3f}, the record's Antoine ({P0/1e5:.3f} bar) {c:+.3f}")
     # the equation's latent heat against a calorimetric measurement (NIST WebBook phase-change table:
     # Overstreet & Giauque 1937, 23.4 and 23.5 kJ/mol at 239 K)
     for Tx in (239.0,):
