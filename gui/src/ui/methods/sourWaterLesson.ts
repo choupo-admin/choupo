@@ -70,7 +70,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "database; the profile of the case carries \\(\\mathrm{H_2S(aq)}\\) and \\(\\mathrm{HS^-}\\) and no "
       + "\\(\\mathrm{S^{2-}}\\) column.  The constant at the stage temperature follows from the record by "
       + "{@vant-hoff-equation|van't Hoff}'s relation with a constant enthalpy of reaction (SpeciationSolver.cpp).  Every stream of "
-      + "a package that declares speciation carries both descriptions: the apparent components (state of the "
+      + "a package that declares {@speciation|speciation} carries both descriptions: the apparent components (state of the "
       + "flowsheet) and a speciation block, tied by the declared bridge of each component, the master-species "
       + "totals being \\(m = A\\,n\\).  The engine stops on a component without a declared bridge and names "
       + "it; it assigns no bridge by name.",
@@ -95,10 +95,6 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Speciation equations and electroneutrality",
-    defines: [
-      { id: "speciation", name: "Speciation",
-        terms: ["speciation"] },
-    ],
     body: "At every point where the engine needs a liquid composition (a flash, a stage, a report) the "
       + "speciation is the solution of a small nonlinear system: one mass-action law per curated reaction, one "
       + "mole balance per master species, and, where the pH is solved and not given, the {@electroneutrality|electroneutrality} "

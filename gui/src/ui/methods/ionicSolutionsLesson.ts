@@ -23,8 +23,7 @@
   and the pH, read on one dilute salt.
 
   The chapter FOUNDS five concepts: electroneutrality, molality, ionic strength,
-  the mean ionic activity coefficient and pH.  It MARKS, and does not move,
-  `speciation` (its home is the sour-water chapter until the move M6) and
+  the mean ionic activity coefficient and pH.  It HOMES `speciation` (moved here from the sour-water chapter by C747 M6) and
   links the chemical potential, the activity coefficient and the element
   balance.  The MODELS of the activity coefficient are the chapter on the
   electrolyte models: this chapter states the need and links.
@@ -50,6 +49,10 @@ export const IONIC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The species inside the solution",
+    defines: [
+      { id: "speciation", name: "Speciation",
+        terms: ["speciation"] },
+    ],
     body: "The system is one kilogram of water with salt dissolved in it, held at one temperature.  What crosses its "
       + "boundary is nothing: the analysis states how much of each element-like total the kilogram holds, and the "
       + "equilibrium decides how the total is shared among the species.  A solution of sodium chloride is the simplest "
@@ -57,7 +60,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       + "than two: the sodium ion, the chloride ion, the hydrogen ion and the hydroxide ion that water supplies, and "
       + "a neutral hydrochloric acid pair that the data of the case allow.  The engine prints this structure in its own "
       + "words, in the three lines below the table.  Finding the amount of every species from the totals is "
-      + "{@speciation|speciation}.  The hydrogen ion is the one extra unknown: the analysis does not give it, and the "
+      + "speciation.  The hydrogen ion is the one extra unknown: the analysis does not give it, and the "
       + "solution has to supply the equation that fixes it, which is the third step.",
     note: "The species of a case are those its records and its chemistry network declare; a species that is "
       + "not declared is not looked for.  The five of this case are read from the engine's run, not chosen by the page.",

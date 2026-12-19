@@ -968,11 +968,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
     theory: "sec:packing-correlations-chapter",
+  },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
   //  What an ion adds to a balance and to a scale of composition: the charge balance, the molality, the
   //  ionic strength, the mean activity coefficient and the pH, read on a dilute sodium chloride solution
   //  (props/electrolyte/composition02_nacl_dilute).  The models of the coefficient are the chapter on the
-  //  electrolyte models; `speciation` keeps its home in the sour-water chapter until the move M6.
+  //  electrolyte models; `speciation` is homed here (moved from the sour-water chapter by M6).
   {
     id: "ionic-solutions", level: "core",
     blurb: "Charge balance, molality, ionic strength, mean coefficient, pH.",
