@@ -63,19 +63,19 @@ export const VAN_HEERDEN_STEPS: readonly LessonStep[] = [
       + "construction splits the same equation in two by adding and subtracting the outlet enthalpy at the feed "
       + "temperature: what the reaction released against what the reactor carried away.",
     formula: String.raw`\begin{aligned}
-\varphi(T) &= H_\mathrm{out}(T) - H_\mathrm{in} - Q_\mathrm{ext}(T) = 0 \qquad \varphi(T) = R(T) - G(T)\\
-G(T) &= H_\mathrm{in} - H\bigl(T_\mathrm{in}, x(T)\bigr)\\
-R(T) &= H\bigl(T, x(T)\bigr) - H\bigl(T_\mathrm{in}, x(T)\bigr) - Q_\mathrm{ext}(T)
+\varphi(T) &= \dot H_\mathrm{out}(T) - \dot H_\mathrm{in} - \dot Q_\mathrm{ext}(T) = 0 \qquad \varphi(T) = R(T) - G(T)\\
+G(T) &= \dot H_\mathrm{in} - \dot H\bigl(T_\mathrm{in}, x(T)\bigr)\\
+R(T) &= \dot H\bigl(T, x(T)\bigr) - \dot H\bigl(T_\mathrm{in}, x(T)\bigr) - \dot Q_\mathrm{ext}(T)
 \end{aligned}`,
     where: [
       { sym: "\\varphi", means: "energy-balance residual; a steady state is a root of it", unit: "W" },
       { sym: "T", means: "reactor temperature, equal to the outlet temperature of the perfectly mixed vessel", unit: "K" },
-      { sym: "H_\\mathrm{out}", means: "enthalpy flow of the product at the reactor temperature and the outlet composition, on the elements datum", unit: "W" },
-      { sym: "H_\\mathrm{in}", means: "enthalpy flow of the feed at the feed temperature and composition, on the same datum; constant along the scan", unit: "W" },
-      { sym: "Q_\\mathrm{ext}", means: "heat flow into the reactor through the exchanger, UA(T_coolant − T); zero for an adiabatic reactor", unit: "W" },
+      { sym: "\\dot H_\\mathrm{out}", means: "enthalpy flow of the product at the reactor temperature and the outlet composition, on the elements datum", unit: "W" },
+      { sym: "\\dot H_\\mathrm{in}", means: "enthalpy flow of the feed at the feed temperature and composition, on the same datum; constant along the scan", unit: "W" },
+      { sym: "\\dot Q_\\mathrm{ext}", means: "heat flow into the reactor through the exchanger, UA(T_coolant − T); zero for an adiabatic reactor", unit: "W" },
       { sym: "R", means: "heat removed: sensible heat carried out by the product plus the exchanger duty", unit: "W (plotted in kW)" },
       { sym: "G", means: "heat generated: the enthalpy the reaction releases, evaluated at the feed temperature so that the sensible heat is excluded", unit: "W (plotted in kW)" },
-      { sym: "H", means: "enthalpy flow function H(T, x) of the outlet mixture at temperature T and extent x", unit: "W" },
+      { sym: "\\dot H", means: "enthalpy flow function H(T, x) of the outlet mixture at temperature T and extent x", unit: "W" },
       { sym: "T_\\mathrm{in}", means: "feed temperature, constant over the diagram", unit: "K" },
       { sym: "x", means: "extent of reaction at temperature T, which fixes the outlet composition", unit: "mol/s" },
     ],

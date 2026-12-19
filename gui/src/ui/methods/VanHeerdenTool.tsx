@@ -34,8 +34,8 @@ License
 
   The construction is the witness's own (flowsheetDict header of
   tutorials/steady/reactors/cstr08_furusawa_bistable): eliminate the extents
-  and one equation in the temperature remains, phi(T) = H_out(T) - H_in -
-  Q_ext(T) = 0, the sum of a sigmoid (generation) and a nearly straight line
+  and one equation in the temperature remains, phi(T) = Ḣ_out(T) - Ḣ_in -
+  Q̇_ext(T) = 0, the sum of a sigmoid (generation) and a nearly straight line
   (removal).  The engine scans it, bisects every sign change, and reports the
   root nearest T_guess.
 

@@ -145,12 +145,12 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "\\(\\mathrm{CH_3}\\) is formed and no listed reaction consumes it, so the products of "
       + "oxidation do not form and the heat release remains small.  A chain that ends in a species "
       + "with no consuming reaction does not ignite.",
-    formula: String.raw`\ce{CH4 + X <=> CH3 + HX}, \qquad r = k\,c_{\ce{CH4}}\,c_{\ce{X}}`,
+    formula: String.raw`\ce{CH4 + X <=> CH3 + HX}, \qquad r = k\,C_{\ce{CH4}}\,C_{\ce{X}}`,
     where: [
       { sym: "r", means: "the forward rate of the attack", unit: "kmol/(m3 s)" },
       { sym: "k", means: "the rate constant of the reaction, as in the previous section", unit: "m3/(kmol s)" },
-      { sym: "c_{\\ce{CH4}}", means: "the concentration of methane", unit: "kmol/m3" },
-      { sym: "c_{\\ce{X}}", means: "the concentration of the attacking species X: O2, H, OH, O or HO2", unit: "kmol/m3" },
+      { sym: "C_{\\ce{CH4}}", means: "the concentration of methane, in kmol/m3 as the engine prints it", unit: "kmol/m3" },
+      { sym: "C_{\\ce{X}}", means: "the concentration of the attacking species X: O2, H, OH, O or HO2, in kmol/m3 as the engine prints it", unit: "kmol/m3" },
     ],
   },
   {
@@ -184,9 +184,9 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "temperature follows from the energy balance of the closed vessel at constant volume.",
     formula: String.raw`\sum_i n_{i,\mathrm{f}}\,u_i(T_\mathrm{f}) = \sum_i n_{i,0}\,u_i(T_0)`,
     where: [
-      { sym: "n_{i,\\mathrm{f}}", means: "the amount of species i in the vessel at the end of the run", unit: "kmol" },
-      { sym: "n_{i,0}", means: "the amount of species i at the start", unit: "kmol" },
-      { sym: "u_i", means: "the molar internal energy of species i, from the formation enthalpies and the gas heat capacities of the package", unit: "J/kmol" },
+      { sym: "n_{i,\\mathrm{f}}", means: "the amount of species i in the vessel at the end of the run", unit: "mol" },
+      { sym: "n_{i,0}", means: "the amount of species i at the start", unit: "mol" },
+      { sym: "u_i", means: "the molar internal energy of species i, from the formation enthalpies and the gas heat capacities of the package", unit: "J/mol" },
       { sym: "T_\\mathrm{f}", means: "the final temperature of the vessel", unit: "K" },
       { sym: "T_0", means: "the initial temperature of the vessel", unit: "K" },
       { sym: "\\sum", means: "the sum over the species of the vessel" },
@@ -221,7 +221,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the effective rate constant of the recombination at the temperature and pressure of the vessel", unit: "cm3, mol, s" },
       { sym: "k_\\infty", means: "the high-pressure limit of the rate constant", unit: "cm3, mol, s" },
       { sym: "k_0", means: "the low-pressure limit, to be multiplied by the third-body concentration", unit: "cm6, mol, s" },
-      { sym: "[\\mathrm{M}]", means: "the efficiency-weighted third-body concentration", unit: "mol/cm3" },
+      { sym: "[\\mathrm{M}]", means: "the efficiency-weighted third-body concentration, in mol/cm3, the mechanism file's unit", unit: "mol/cm3" },
       { sym: "P_r", means: "the reduced pressure" },
       { sym: "F", means: "Troe's broadening factor, 1 for the Lindemann blend" },
     ],

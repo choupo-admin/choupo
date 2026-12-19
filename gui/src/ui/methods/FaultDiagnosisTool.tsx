@@ -115,7 +115,7 @@ function ExampleAbsolute(): JSX.Element {
   const [a, b] = STORY_SENSORS;
   const ahA = absoluteHumidity(a.T, a.rhPct / 100);
   const ahB = absoluteHumidity(b.T, b.rhPct / 100);
-  const arithmetic = `rho_v = phi p_sat(T) / (R_v (T + 273.15));  p_sat(${a.T} C) = ${fx(psatWater(a.T), 1)} Pa, p_sat(${b.T} C) = ${fx(psatWater(b.T), 1)} Pa`;
+  const arithmetic = `rho_v = phi p_sat(T) / (R_s (T + 273.15));  p_sat(${a.T} C) = ${fx(psatWater(a.T), 1)} Pa, p_sat(${b.T} C) = ${fx(psatWater(b.T), 1)} Pa`;
   return (
     <Example n={2} title="Two sensors at different temperatures, compared as absolute humidity">
       <OriginMark of={["page", "assumption"]} arithmetic={arithmetic} />
