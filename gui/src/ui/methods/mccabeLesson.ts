@@ -220,7 +220,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
           + "composition as saturated liquid at its bubble point and as saturated vapour at "
           + "its {@dew-point|dew point}, both at the column pressure.  A two-phase feed keeps its liquid "
           + "fraction.",
-        eq: String.raw`q = \frac{H_{V,\mathrm{sat}} - H_F}{H_{V,\mathrm{sat}} - H_{L,\mathrm{sat}}}`},
+        eq: String.raw`q = \frac{h_{V,\mathrm{sat}} - h_F}{h_{V,\mathrm{sat}} - h_{L,\mathrm{sat}}}`},
     ],
     formula: String.raw`\text{q-line:}\quad y = \frac{q}{q-1}\,x - \frac{z_F}{q-1}`,
     where: [
@@ -229,10 +229,10 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
         + "is another quantity" },
       { sym: "z_F", means: "mole fraction of the more volatile component in the feed; the "
         + "diagram's controls label it x_F" },
-      { sym: "H_F", means: "molar enthalpy of the feed as it arrives", unit: "J/mol" },
-      { sym: "H_{L,\\mathrm{sat}}", means: "molar enthalpy of the feed composition as "
+      { sym: "h_F", means: "molar enthalpy of the feed as it arrives", unit: "J/mol" },
+      { sym: "h_{L,\\mathrm{sat}}", means: "molar enthalpy of the feed composition as "
         + "saturated liquid at its bubble point at the column pressure", unit: "J/mol" },
-      { sym: "H_{V,\\mathrm{sat}}", means: "molar enthalpy of the feed composition as "
+      { sym: "h_{V,\\mathrm{sat}}", means: "molar enthalpy of the feed composition as "
         + "saturated vapour at its dew point at the column pressure", unit: "J/mol" },
     ],
     note: "The textbook definition divides by one latent heat.  For a mixture the bubble and "

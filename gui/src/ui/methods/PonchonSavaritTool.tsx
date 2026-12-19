@@ -140,7 +140,7 @@ export function PonchonSavaritTool(): JSX.Element {
       <OriginMark of={["engine", "page", "assumption"]} run={live}
         set={["distillate composition x_D", "reflux ratio R"]}
         assumed="the feed and bottoms compositions and the saturated-liquid feed"
-        arithmetic="Δ_D = h_D + (R+1)(H₁ − h_D); Δ_B on the line through Δ_D and the feed point; stages by tie lines and lines through Δ_D or Δ_B"
+        arithmetic="Δ_D = h_D + (R+1)(h_V,1 − h_D); Δ_B on the line through Δ_D and the feed point; stages by tie lines and lines through Δ_D or Δ_B"
         note="the curves and the tie lines are the engine's run; the difference points and the stages are the page's geometry on them" />
       <Group gap={20} align="flex-end" wrap="wrap">
         <Box style={{ minWidth: 210 }}>
@@ -202,10 +202,10 @@ export function PonchonSavaritTool(): JSX.Element {
   const exampleLambda = (
     <Example n={1} title="Enthalpy difference across the tie lines">
       <OriginMark of="engine" run={live} />
-      <OriginMark of="page" arithmetic="λ = H − h on each row; the spread as (λ_max − λ_min)/λ_min" />
+      <OriginMark of="page" arithmetic="λ = h_V − h_L on each row; the spread as (λ_max − λ_min)/λ_min" />
       {have && first && last && lamMin !== null && lamMax !== null ? (
         <Text size="sm" data-example-lambda="">
-          On the engine's rows λ = H − h is {kJ(first.H - first.h)} kJ/mol at x = {fx(first.x1, 2)}, pure water
+          On the engine's rows λ = h_V − h_L is {kJ(first.H - first.h)} kJ/mol at x = {fx(first.x1, 2)}, pure water
           at {fx(first.T, 1)} K, and {kJ(last.H - last.h)} kJ/mol at x = {fx(last.x1, 2)}, pure ethanol
           at {fx(last.T, 1)} K: the heats of vaporisation of the two components as the engine prices them.  Over
           all tie lines λ lies between {kJ(lamMin)} and {kJ(lamMax)} kJ/mol, a spread
@@ -221,13 +221,13 @@ export function PonchonSavaritTool(): JSX.Element {
   const exampleDeltaD = (
     <Example n={2} title="Rectifying difference point and condenser duty">
       <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} />
-      <OriginMark of="page" arithmetic="Q_C/D = (R + 1)(H₁ − h_D); Δ_D = h_D + Q_C/D"
-        note="h_D and H₁ by linear interpolation of the engine's rows at x_D" />
+      <OriginMark of="page" arithmetic="|Q_C|/D = (R + 1)(h_V,1 − h_D); Δ_D = h_D + |Q_C|/D"
+        note="h_D and h_V,1 by linear interpolation of the engine's rows at x_D" />
       {c ? (
         <Text size="sm" data-example-delta-d="">
-          At x_D = {xD.toFixed(2)}: h_D = {kJ(c.pts.hD)} kJ/mol on the liquid curve and H₁ = {kJ(c.pts.H1)} kJ/mol
-          on the vapour curve, so H₁ − h_D = {kJ(c.pts.H1 - c.pts.hD)} kJ/mol.  With R = {R.toFixed(2)} the
-          condenser removes Q_C/D = {(R + 1).toFixed(2)} × {kJ(c.pts.H1 - c.pts.hD)} = {kJ(c.pts.qCperD)} kJ per mole
+          At x_D = {xD.toFixed(2)}: h_D = {kJ(c.pts.hD)} kJ/mol on the liquid curve and h_V,1 = {kJ(c.pts.H1)} kJ/mol
+          on the vapour curve, so h_V,1 − h_D = {kJ(c.pts.H1 - c.pts.hD)} kJ/mol.  With R = {R.toFixed(2)} the
+          condenser removes |Q_C|/D = {(R + 1).toFixed(2)} × {kJ(c.pts.H1 - c.pts.hD)} = {kJ(c.pts.qCperD)} kJ per mole
           of distillate, and Δ_D = {kJ(c.pts.hD)} + {kJ(c.pts.qCperD)} = {kJ(c.pts.deltaD.y)} kJ/mol.
         </Text>
       ) : pending("The point is placed")}
@@ -246,8 +246,8 @@ export function PonchonSavaritTool(): JSX.Element {
           = {fx(c.pts.DoverF, 3)} and B/F = {fx(c.pts.BoverF, 3)}.  The feed point is (z_F, h_F) with
           h_F = {kJ(c.pts.hF)} kJ/mol.  The line from Δ_D through it reaches x_B at Δ_B = {kJ(c.pts.deltaB.y)} kJ/mol;
           with h_B = {kJ(c.pts.hB)} kJ/mol the reboiler adds Q_R/B = {kJ(c.pts.qRperB)} kJ per mole of bottoms.  Per
-          mole of feed: Q_C = {kJ(qCF)} kJ and Q_R = {kJ(qRF)} kJ.  The overall energy balance,
-          h_F + Q_R/F = (D/F) h_D + (B/F) h_B + Q_C/F, reads {kJ(c.pts.hF + qRF, 2)} = {kJ(c.pts.DoverF * c.pts.hD
+          mole of feed: |Q_C| = {kJ(qCF)} kJ and Q_R = {kJ(qRF)} kJ.  The overall energy balance,
+          h_F + Q_R/F = (D/F) h_D + (B/F) h_B + |Q_C|/F, reads {kJ(c.pts.hF + qRF, 2)} = {kJ(c.pts.DoverF * c.pts.hD
             + c.pts.BoverF * c.pts.hB + qCF, 2)} kJ per mole of feed; the equality is the collinearity of the three points.
         </Text>
       ) : pending("The point is placed")}
@@ -263,7 +263,7 @@ export function PonchonSavaritTool(): JSX.Element {
       {s1 && s2 && s1.LoverV !== null && s1.section === "rectifying" ? (
         <Text size="sm" data-example-lever="">
           The liquid from stage 1 is x₁ = {fx(s1.x, 4)}, in equilibrium with y₁ = x_D.  The line from Δ_D
-          through (x₁, h₁) meets the vapour curve at y₂ = {fx(s2.y, 4)}.  Then
+          through (x₁, h_L,1) meets the vapour curve at y₂ = {fx(s2.y, 4)}.  Then
           L₁/V₂ = ({xD.toFixed(2)} − {fx(s2.y, 4)}) / ({xD.toFixed(2)} − {fx(s1.x, 4)}) = {fx(s1.LoverV, 4)}, against
           L₀/V₁ = R/(R + 1) = {fx(R / (R + 1), 4)} at the top:
           a change of {fx((s1.LoverV / (R / (R + 1)) - 1) * 100, 2)} % over one stage.
@@ -312,11 +312,11 @@ export function PonchonSavaritTool(): JSX.Element {
   const exampleRmin = (
     <Example n={6} title="Minimum reflux ratio">
       <OriginMark of={["engine", "assumption"]} run={live} set={["x_D"]} assumed="z_F, x_B and the saturated-liquid feed" />
-      <OriginMark of="page" arithmetic="each tie line between x_B and x_D extended to x_D; R_min = (Δ_D,min − H₁)/(H₁ − h_D)" />
+      <OriginMark of="page" arithmetic="each tie line between x_B and x_D extended to x_D; R_min = (Δ_D,min − h_V,1)/(h_V,1 − h_D)" />
       {c && c.rmin && c.rmin.Rmin <= 0 ? (
         <Text size="sm" data-example-rmin="">
           For x_D = {xD.toFixed(2)} the vapour in equilibrium with the feed is richer than the distillate: every
-          extended tie line reaches x_D below H₁, R_min is at or below zero, and the separation needs no reflux.
+          extended tie line reaches x_D below h_V,1, R_min is at or below zero, and the separation needs no reflux.
         </Text>
       ) : c && c.rmin ? (
         <Text size="sm" data-example-rmin="">

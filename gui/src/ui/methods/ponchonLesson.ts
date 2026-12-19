@@ -47,13 +47,13 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The opening paragraph: the chapter's summary. */
 export const PONCHON_OPENING = "The enthalpy-concentration diagram of a binary mixture at one pressure plots "
-  + "the molar enthalpy of the saturated liquid, \\(h(x)\\), and of the saturated vapour, \\(H(y)\\), against "
+  + "the molar enthalpy of the saturated liquid, \\(h_L(x)\\), and of the saturated vapour, \\(h_V(y)\\), against "
   + "the mole fraction of the more volatile component; a tie line joins each liquid to the vapour in "
   + "equilibrium with it.  The Ponchon-Savarit method solves a binary distillation column on this diagram "
   + "with the material and the energy balance together.  Each section of the column has a difference "
   + "point, the net flow of enthalpy per mole of product, and the streams passing between two stages lie "
   + "on a straight line through it; for a total condenser at reflux ratio \\(R\\), "
-  + "\\(\\Delta_D = h_D + (R+1)(H_1 - h_D)\\) at \\(x_D\\).  Stages are stepped off by alternating tie "
+  + "\\(\\Delta_D = h_D + (R+1)(h_{V,1} - h_D)\\) at \\(x_D\\).  Stages are stepped off by alternating tie "
   + "lines and such lines.  The McCabe-Thiele method replaces the energy balance by constant molar "
   + "overflow; the two are compared here on the same equilibrium data.  The diagram below is drawn on "
   + "curves computed by the engine for ethanol and water at 101 325 Pa.";
@@ -74,12 +74,12 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "chapter has a total condenser returning saturated liquid, a saturated-liquid feed and a partial "
       + "reboiler; the distillate composition and the reflux ratio are set by the controls, the feed and "
       + "bottoms compositions are fixed and stated under the diagram.",
-    formula: String.raw`\text{saturated liquid: } h(x) \qquad \text{saturated vapour: } H(y) \qquad \text{tie line: } (x,\,h) \text{ to } (y,\,H) \text{ at one } T`,
+    formula: String.raw`\text{saturated liquid: } h_L(x) \qquad \text{saturated vapour: } h_V(y) \qquad \text{tie line: } (x,\,h_L) \text{ to } (y,\,h_V) \text{ at one } T`,
     where: [
       { sym: "x", means: "mole fraction of the more volatile component in the saturated liquid", unit: "mol/mol" },
       { sym: "y", means: "mole fraction of the same component in the saturated vapour", unit: "mol/mol" },
-      { sym: "h", means: "molar enthalpy of the saturated liquid", unit: "J/mol" },
-      { sym: "H", means: "molar enthalpy of the saturated vapour", unit: "J/mol" },
+      { sym: "h_L", means: "molar enthalpy of the saturated liquid", unit: "J/mol" },
+      { sym: "h_V", means: "molar enthalpy of the saturated vapour", unit: "J/mol" },
       { sym: "T", means: "temperature shared by the two ends of a tie line", unit: "K" },
     ],
   },
@@ -104,7 +104,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "between the two ends of a tie line, \\(\\lambda\\), is the heat of vaporisation of the pure "
       + "component at either end of the diagram; in between, the two ends differ in composition as well.  "
       + "The engine reports its smallest and largest value (lambda_min, lambda_max).",
-    formula: String.raw`h(x) = \sum_i x_i\,\bigl[h_i^{ig}(T) - \Delta h_i^{vap}(T)\bigr] + h^E \qquad H(y) = \sum_i y_i\,h_i^{ig}(T) \qquad \lambda = H(y^*) - h(x)`,
+    formula: String.raw`h_L(x) = \sum_i x_i\,\bigl[h_i^{ig}(T) - \Delta h_i^{vap}(T)\bigr] + h^E \qquad h_V(y) = \sum_i y_i\,h_i^{ig}(T) \qquad \lambda = h_V(y^*) - h_L(x)`,
     where: [
       { sym: "i", means: "component index" },
       { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
@@ -119,7 +119,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Tie lines",
-    body: "A tie line joins a saturated liquid \\((x, h)\\) to the saturated vapour \\((y^*, H)\\) in "
+    body: "A tie line joins a saturated liquid \\((x, h_L)\\) to the saturated vapour \\((y^*, h_V)\\) in "
       + "equilibrium with it; the two share one temperature.  An equilibrium stage is one tie line: the "
       + "liquid and the vapour leaving it are its two ends.  The engine publishes each equilibrium as one "
       + "row carrying both ends and the temperature, so that no pairing of separate rows is required.  A row "
@@ -136,7 +136,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
     title: "Difference point of the rectifying section",
     body: "An envelope is taken around the condenser and the stages above a section between stages "
       + "\\(n\\) and \\(n+1\\) of the rectifying section.  The vapour \\(V_{n+1}\\) enters it; the liquid "
-      + "\\(L_n\\) and the distillate \\(D\\) leave it, and the condenser removes the heat \\(Q_C\\).  The "
+      + "\\(L_n\\) and the distillate \\(D\\) leave it, and the condenser removes the heat \\(\\lvert Q_C\\rvert\\).  The "
       + "three balances state that \\(V_{n+1}\\) is the sum of \\(L_n\\) and a fictitious stream of flow "
       + "\\(D\\), composition \\(x_D\\) and molar enthalpy \\(\\Delta_D\\).  That stream is the same for "
       + "every section between stages, so the points of \\(L_n\\) and \\(V_{n+1}\\) lie on a straight "
@@ -151,14 +151,14 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
         eq: String.raw`\begin{aligned}
 V_{n+1} &= L_n + D\\
 V_{n+1}\,y_{n+1} &= L_n\,x_n + D\,x_D\\
-V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
+V_{n+1}\,h_{V,n+1} &= L_n\,h_{L,n} + D\,h_D + \lvert Q_C\rvert
 \end{aligned}` },
       { step: "The enthalpy leaving with the product and in the condenser, per mole of distillate.",
-        eq: String.raw`\Delta_D \equiv h_D + \frac{Q_C}{D} \qquad\Rightarrow\qquad V_{n+1}\,H_{n+1} = L_n\,h_n + D\,\Delta_D` },
+        eq: String.raw`\Delta_D \equiv h_D + \frac{\lvert Q_C\rvert}{D} \qquad\Rightarrow\qquad V_{n+1}\,h_{V,n+1} = L_n\,h_{L,n} + D\,\Delta_D` },
       { step: "Balance around a total condenser: it condenses R + 1 moles of vapour per mole of distillate.",
-        eq: String.raw`Q_C = (R+1)\,D\,(H_1 - h_D)` },
+        eq: String.raw`\lvert Q_C\rvert = (R+1)\,D\,(h_{V,1} - h_D)` },
     ],
-    formula: String.raw`\Delta_D = h_D + (R+1)\,(H_1 - h_D) \qquad (x_n,\,h_n),\ (y_{n+1},\,H_{n+1}),\ (x_D,\,\Delta_D)\ \text{collinear}`,
+    formula: String.raw`\Delta_D = h_D + (R+1)\,(h_{V,1} - h_D) \qquad (x_n,\,h_{L,n}),\ (y_{n+1},\,h_{V,n+1}),\ (x_D,\,\Delta_D)\ \text{collinear}`,
     where: [
       { sym: "V_{n+1}", means: "vapour rising from stage n + 1", unit: "mol/s" },
       { sym: "L_n", means: "liquid leaving stage n", unit: "mol/s" },
@@ -166,15 +166,15 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       { sym: "y_{n+1}", means: "composition of the vapour from stage n + 1", unit: "mol/mol" },
       { sym: "x_n", means: "composition of the liquid from stage n", unit: "mol/mol" },
       { sym: "x_D", means: "distillate composition", unit: "mol/mol" },
-      { sym: "H_{n+1}", means: "molar enthalpy of the vapour from stage n + 1", unit: "J/mol" },
-      { sym: "h_n", means: "molar enthalpy of the liquid from stage n", unit: "J/mol" },
+      { sym: "h_{V,n+1}", means: "molar enthalpy of the vapour from stage n + 1", unit: "J/mol" },
+      { sym: "h_{L,n}", means: "molar enthalpy of the liquid from stage n", unit: "J/mol" },
       { sym: "h_D", means: "molar enthalpy of the distillate, saturated liquid at x_D", unit: "J/mol" },
-      { sym: "Q_C", means: "heat removed in the condenser", unit: "W" },
+      { sym: "\\lvert Q_C\\rvert", means: "magnitude of the condenser duty; the engine prints Q_C negative, heat removed", unit: "W" },
       { sym: "\\Delta_D", means: "enthalpy coordinate of the rectifying difference point", unit: "J/mol" },
       { sym: "R", means: "external reflux ratio, reflux returned per mole of distillate", unit: "mol/mol" },
-      { sym: "H_1", means: "molar enthalpy of the vapour from the top stage, saturated vapour at x_D", unit: "J/mol" },
+      { sym: "h_{V,1}", means: "molar enthalpy of the vapour from the top stage, saturated vapour at x_D", unit: "J/mol" },
     ],
-    note: "The construction reads h_D on the liquid curve and H_1 on the vapour curve, both at x_D "
+    note: "The construction reads h_D on the liquid curve and h_{V,1} on the vapour curve, both at x_D "
       + "(deltaD in case/ponchonSavarit.ts).",
   },
   {
@@ -192,7 +192,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       + "curve at \\(z_F\\).",
     derivation: [
       { step: "Balances over the whole column.",
-        eq: String.raw`F = D + B \qquad F\,z_F = D\,x_D + B\,x_B \qquad F\,h_F + Q_R = D\,h_D + B\,h_B + Q_C` },
+        eq: String.raw`F = D + B \qquad F\,z_F = D\,x_D + B\,x_B \qquad F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert` },
       { step: "With the two difference points the energy balance has the form of the component balance.",
         eq: String.raw`F\,h_F = D\,\Delta_D + B\,\Delta_B` },
     ],
@@ -204,7 +204,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       { sym: "x_B", means: "bottoms composition", unit: "mol/mol" },
       { sym: "h_F", means: "molar enthalpy of the feed", unit: "J/mol" },
       { sym: "h_B", means: "molar enthalpy of the bottoms, saturated liquid at x_B", unit: "J/mol" },
-      { sym: "Q_R", means: "heat added in the reboiler", unit: "W" },
+      { sym: "Q_R", means: "heat added in the reboiler, positive: heat added", unit: "W" },
       { sym: "\\Delta_B", means: "enthalpy coordinate of the stripping difference point", unit: "J/mol" },
     ],
   },
@@ -219,7 +219,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       + "follows the shape of the two enthalpy curves.  At the top of the column the relation returns "
       + "\\(L_0/V_1 = R/(R+1)\\) identically, since \\(\\Delta_D\\) was placed from \\(R\\); below the "
       + "top stage it is a result.",
-    formula: String.raw`\frac{L_n}{V_{n+1}} = \frac{x_D - y_{n+1}}{x_D - x_n} = \frac{\Delta_D - H_{n+1}}{\Delta_D - h_n} \qquad \frac{L'_m}{V'_{m+1}} = \frac{y_{m+1} - x_B}{x_m - x_B}`,
+    formula: String.raw`\frac{L_n}{V_{n+1}} = \frac{x_D - y_{n+1}}{x_D - x_n} = \frac{\Delta_D - h_{V,n+1}}{\Delta_D - h_{L,n}} \qquad \frac{L'_m}{V'_{m+1}} = \frac{y_{m+1} - x_B}{x_m - x_B}`,
     where: [
       { sym: "L'_m", means: "liquid leaving stage m of the stripping section", unit: "mol/s" },
       { sym: "V'_{m+1}", means: "vapour rising from stage m + 1 of the stripping section", unit: "mol/s" },
@@ -232,8 +232,8 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
     title: "Stage construction",
     body: "Stages are counted from the top.  The vapour from stage 1 is the point of the vapour curve at "
       + "\\(x_D\\).  A tie line from the vapour \\(y_n\\) gives the liquid \\(x_n\\) leaving the same "
-      + "stage.  The straight line from the difference point of the section through \\((x_n, h_n)\\) "
-      + "meets the vapour curve at \\((y_{n+1}, H_{n+1})\\), the vapour from the stage below.  The two "
+      + "stage.  The straight line from the difference point of the section through \\((x_n, h_{L,n})\\) "
+      + "meets the vapour curve at \\((y_{n+1}, h_{V,n+1})\\), the vapour from the stage below.  The two "
       + "steps alternate.  The feed stage is the first whose liquid is at or below the feed composition, "
       + "the choice that gives the fewest stages for a saturated-liquid feed; from it the lines are drawn "
       + "from \\(\\Delta_B\\).  The construction ends at the stage whose liquid reaches \\(x_B\\); that "
@@ -256,7 +256,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       + "\\(\\Delta_B\\) and the overall line, and takes the highest \\(\\Delta_D\\) (minimumReflux in "
       + "case/ponchonSavarit.ts).  At total reflux the difference points are at infinity, the lines are "
       + "vertical, \\(y_{n+1} = x_n\\), and the number of stages is the minimum.",
-    formula: String.raw`R_{min} = \frac{\Delta_{D,min} - H_1}{H_1 - h_D}`,
+    formula: String.raw`R_{min} = \frac{\Delta_{D,min} - h_{V,1}}{h_{V,1} - h_D}`,
     where: [
       { sym: "R_{min}", means: "minimum reflux ratio", unit: "mol/mol" },
       { sym: "\\Delta_{D,min}", means: "highest enthalpy at x_D reached by an extended tie line", unit: "J/mol" },
@@ -269,7 +269,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       + "a section.  The operating relation between passing streams is then a straight line on the x-y "
       + "diagram, and the energy balance is left out.  On the enthalpy-concentration diagram the "
       + "assumption has a sufficient condition: two straight, parallel saturation curves.  With "
-      + "\\(h = a + b\\,x\\) and \\(H = a + b\\,y + \\lambda\\), the terms in \\(a\\) and \\(b\\) of a "
+      + "\\(h_L = a + b\\,x\\) and \\(h_V = a + b\\,y + \\lambda\\), the terms in \\(a\\) and \\(b\\) of a "
       + "stage's energy balance cancel against its total and component balances, leaving "
       + "\\(\\lambda\\,V_{n+1} = \\lambda\\,V_n\\).  Where the curves of a pair depart from straight and "
       + "parallel, the flows vary within a section by the {@lever-rule|lever rule} above.  The effect on the reflux and "
@@ -296,7 +296,7 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     q: "Which pair of points of an enthalpy-concentration diagram is an equilibrium pair?",
     options: [
       "A point of the saturated-liquid curve and the point of the vapour curve vertically above it",
-      "The two ends of a tie line: the saturated liquid (x, h) and the saturated vapour (y, H) at one temperature",
+      "The two ends of a tie line: the saturated liquid (x, h_L) and the saturated vapour (y, h_V) at one temperature",
       "A point of an operating line and its image on the diagonal",
       "Two points of equal enthalpy",
     ],
@@ -310,7 +310,7 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The state of the distillate",
       "The state of the vapour leaving the top stage",
-      "The fixed point (x_D, Delta_D), with Delta_D = h_D + Q_C/D, through which the line of every pair of passing streams runs",
+      "The fixed point (x_D, Delta_D), with Delta_D = h_D + |Q_C|/D, through which the line of every pair of passing streams runs",
       "The point where the feed line meets the saturated-liquid curve",
     ],
     correct: 2,
@@ -320,7 +320,7 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "condenser-duty", steps: [4],
-    q: "At x_D = 0.80 and R = 2 on the ethanol-water curves, H_1 - h_D is 41.0 kJ/mol. How much heat does a total condenser remove per mole of distillate?",
+    q: "At x_D = 0.80 and R = 2 on the ethanol-water curves, h_V,1 - h_D is 41.0 kJ/mol. How much heat does a total condenser remove per mole of distillate?",
     options: [
       "41.0 kJ, the difference itself",
       "82.0 kJ, R times the difference",
@@ -329,14 +329,14 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "The vapour condensed is the reflux plus the distillate, R + 1 moles per mole of distillate, "
-      + "and each mole gives up H_1 - h_D: 3 x 41.0 = 123.1 kJ.  Delta_D (-150.9 kJ/mol) is a coordinate "
+      + "and each mole gives up h_V,1 - h_D: 3 x 41.0 = 123.1 kJ.  Delta_D (-150.9 kJ/mol) is a coordinate "
       + "of the diagram on the elements datum.",
   },
   {
     id: "reflux-position", steps: [6, 8],
     q: "Which feature of the diagram fixes the ratio L/V between two stages of the rectifying section?",
     options: [
-      "The position of the difference point: L/V = (Delta_D - H)/(Delta_D - h) on the line through it",
+      "The position of the difference point: L/V = (Delta_D - h_V)/(Delta_D - h_L) on the line through it",
       "A constant carried beside the diagram",
       "The slope of the saturated-liquid curve",
       "The thermal condition of the feed alone",
@@ -374,7 +374,7 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
   {
     id: "readback-identity",
     title: "Lever rule at the top stage",
-    body: "Δ_D is placed from R, so the lever rule at the top returns L/V = R/(R+1) for any H_1: it is "
+    body: "Δ_D is placed from R, so the lever rule at the top returns L/V = R/(R+1) for any h_V,1: it is "
       + "an identity.  The ratios below the top stage depend on the shape of the two curves and are "
       + "results; they are the ones tabulated.",
   },

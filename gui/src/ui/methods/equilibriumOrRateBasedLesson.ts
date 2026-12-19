@@ -197,7 +197,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "liquid travel, a choice TrayEfficiency.H records with its sources; "
       + "weeping is outside all three models; the hole area enters the AIChE result only "
       + "through the hydraulics.",
-    formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,\theta_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,
+    formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,t_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,
     where: [
       { sym: "N_{OG}", means: "overall gas-phase transfer units of the vapour's passage through the tray" },
       { sym: "N_G", means: "gas-film transfer units on the tray" },
@@ -206,7 +206,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Pe}", means: "Peclet number of the liquid crossing the tray" },
       { sym: "Z", means: "length of liquid travel between the weirs", unit: "m" },
       { sym: "D_E", means: "eddy diffusivity of the liquid on the tray", unit: "m²/s" },
-      { sym: "\\theta_L", means: "residence time of the liquid on the tray", unit: "s" },
+      { sym: "t_L", means: "residence time of the liquid on the tray", unit: "s" },
       { sym: "\\eta", means: "auxiliary group of the eddy-diffusion solution" },
       { sym: "E_a", means: "Murphree efficiency corrected for entrainment" },
       { sym: "\\psi", means: "fractional entrainment" },
@@ -326,7 +326,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "e_V", means: "energy arriving at the interface from the vapour side: conduction through the film plus the enthalpy carried by the transfer rates" },
       { sym: "e_L", means: "energy leaving the interface on the liquid side, the same two terms" },
       { sym: "\\beta", means: "film conductance of either phase" },
-      { sym: "c", means: "molar density of the phase", unit: "kmol/m³" },
+      { sym: "c", means: "molar density of the phase, in kmol/m³ as the engine prints it", unit: "kmol/m³" },
       { sym: "k", means: "film mass-transfer coefficient of the phase, from the packing model", unit: "m/s" },
       { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of bed, from the packing model", unit: "m²/m³" },
       { sym: "A", means: "cross-sectional area of the tower", unit: "m²" },

@@ -168,7 +168,7 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
       { sym: "\\Delta H", means: "Enthalpy flow of the column's products (distillate, "
           + "bottoms, side draws) minus that of its feeds.", unit: "kW" },
       { sym: "F", means: "Molar flow of a product or feed stream.", unit: "kmol/h" },
-      { sym: "h", means: "Molar enthalpy of that stream at its own state.", unit: "kJ/kmol" },
+      { sym: "h", means: "Molar enthalpy of that stream at its own state.", unit: "J/mol" },
     ],
     note: "The engine publishes a duty per column and the page adds them; the sum over a "
       + "sequence is the page's arithmetic.",
