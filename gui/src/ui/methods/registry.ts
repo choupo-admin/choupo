@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -493,6 +493,22 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
     theory: "sec:rankine-cycle",
+  },
+  //  C776 A1 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
+  //  steps 1-5 of the design's twelve (mechanism, four devices, first law, COP, Carnot bound).  NOT LIVE
+  //  until slices A2 (live knobs) and A3 (diagrams, the rest): then status becomes "live" and the tool
+  //  enters the tree after "rankine-cycle" in "pure-fluids-cycles".  Its homes (`defines`) enter the
+  //  concept index at that point.
+  {
+    id: "heat-pump-cycle", level: "intro",
+    blurb: "Why a change of pressure moves heat uphill, and what it costs.",
+    label: "How a heat pump works",
+    discipline: "Thermodynamics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, and the Carnot bound between the same two temperatures with the fraction a real machine reaches.",
+    theory: "sec:heat-pump-cycle",
+    fedBy: "steady/power/heatPump01_ammonia_cycle (unit kpis, stream rows) and props/thermo/refEoS03_ammonia_dome (saturation rows), live runs; "
+      + "gui/src/ui/methods/heatPumpCycleFacts.ts and copArithmetic.ts",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the

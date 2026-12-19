@@ -6132,6 +6132,29 @@
           }
         }
       ]
+    },
+    "heat-pump-cycle": {
+      "references": [
+        {
+          "text": "Gao, K.; Wu, J.; Bell, I. H.; Harvey, A. H.; Lemmon, E. W. (2023). A Reference Equation of State with an Associating Term for the Thermodynamic Properties of Ammonia. Journal of Physical and Chemical Reference Data 52, 013102.",
+          "doi": "10.1063/5.0128269",
+          "note": "The reference equation of state of ammonia the cycle runs on; cited as the source of the fluid's properties, not of the cycle relations.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/5.0128269: title, journal, volume 52, article 013102, year 2023 and the five authors matched; text not read (C776 A1)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the refrigeration and heat-pump cycle and of the entropy balance of a reversible machine; cited as the place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to heat-pump-cycle, C776 A1, 2026-12-19: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

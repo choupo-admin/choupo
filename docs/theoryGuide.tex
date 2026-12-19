@@ -27144,6 +27144,36 @@ Newton solve in the reaction extent $\xi$. The simulator does exactly
 that.
 \end{whatyoulllearn}
 
+\subsection{The vapour-compression cycle: the heat pump and the refrigerator}\label{sec:heat-pump-cycle}
+The EduTool \emph{How a heat pump works} (C776) reads one closed cycle of ammonia on its reference equation (Gao et al.\ 2023, valid from
+195.49 to 725~K), the case \code{steady/power/heatPump01\_ammonia\_cycle}: \code{expansionValve} $\to$ \code{evaporator} $\to$
+\code{compressor} $\to$ \code{condenser} $\to$ the tear stream \code{liquidHP}, with the saturation rows of
+\code{props/thermo/refEoS03\_ammonia\_dome}.  The states are numbered 1 (condenser outlet, saturated liquid), 2 (valve outlet, wet vapour),
+3 (evaporator outlet, saturated vapour) and 4 (compressor outlet, hot vapour).  Symbols: $\dot W$ compressor shaft power, $\dot Q_\mathrm{e}$ and
+$\dot Q_\mathrm{c}$ evaporator and condenser duties (kW, positive into the fluid); $h$ specific enthalpy (kJ/kg); $T_\mathrm{e}$, $T_\mathrm{c}$ the
+two saturation temperatures (K).
+\paragraph{Devices as implemented.}  The evaporator and the condenser are \code{phaseChanger} units (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:284--285,
+\code{outletState saturatedVapour} and \code{saturatedLiquid}, or \code{superheat} and \code{subcool}, :437 and :443): the duty is the result and the pressure of the
+inlet is held, so there is no pressure drop.  The compressor takes \code{P\_out} and \code{eta} (\file{src/unitOperations/rotating/Compressor.cpp}:95, :142):
+the isentropic state is found at $(P_\mathrm{out}, s_\mathrm{in})$ and the real one by $h_\mathrm{out} = h_\mathrm{in} + (h_\mathrm{out,s} - h_\mathrm{in})/\eta_\mathrm{s}$.  The
+valve takes \code{P} (\file{src/unitOperations/valve/Valve.cpp}:55, :210--218) and conserves the enthalpy; its outlet is flashed at $(P_\mathrm{out}, h)$ and a
+discharge inside the dome is published two-phase with its vapour fraction.
+\begin{align}
+  h_{1} &= h_{2} \quad\text{(the valve)}, \qquad x = \frac{h_2 - h_\mathrm{L}}{h_\mathrm{V} - h_\mathrm{L}}, \label{eq:hp-valve}\\
+  \dot W + \dot Q_\mathrm{e} + \dot Q_\mathrm{c} &= 0 \quad\text{(the loop)}, \label{eq:hp-loop}\\
+  \mathrm{COP}_\mathrm{c} = \frac{\dot Q_\mathrm{e}}{\dot W}, \quad \mathrm{COP}_\mathrm{h} &= \frac{-\dot Q_\mathrm{c}}{\dot W} = \mathrm{COP}_\mathrm{c} + 1, \label{eq:hp-cop}\\
+  \mathrm{COP}_\mathrm{c,rev} = \frac{T_\mathrm{e}}{T_\mathrm{c} - T_\mathrm{e}}, \quad \mathrm{COP}_\mathrm{h,rev} &= \frac{T_\mathrm{c}}{T_\mathrm{c} - T_\mathrm{e}} . \label{eq:hp-carnot}
+\end{align}
+The page evaluates Eq.~\eqref{eq:hp-valve} on the engine's enthalpy flows (a specific enthalpy is the flow divided by the mass flow) and the saturated enthalpies of
+the properties case, Eq.~\eqref{eq:hp-loop} beside the engine's own plant boundary line (\code{globalEnergyBoundary}, \code{residual\_kW}), and
+Eqs.~\eqref{eq:hp-cop} and~\eqref{eq:hp-carnot} by one function (\file{gui/src/ui/methods/copArithmetic.ts}), the same one the chapter on the butane splitter uses.
+Eq.~\eqref{eq:hp-loop} follows from the first law of the closed loop at steady state; Eq.~\eqref{eq:hp-carnot} is the entropy balance of a reversible machine that takes
+heat at $T_\mathrm{e}$ and gives it at $T_\mathrm{c}$, so no machine between those temperatures exceeds it.  The pressures of the cycle are the saturation pressures of the properties
+case at the two declared temperatures, the same numbers read twice.  Validity: the model has no pressure drop, no exchanger approach, one adiabatic compressor
+with one efficiency and saturated exits unless a knob says otherwise; the reference equation is held to its published check values and no experimental anchor
+is claimed for the cycle.  Source: Gao, Wu, Bell, Harvey and Lemmon, J.\ Phys.\ Chem.\ Ref.\ Data 52, 013102 (2023), for the fluid; the cycle relations are textbook
+(Smith, Van Ness and Abbott, 7th ed.).
+
 \subsection{Material balance with reaction extent}
 
 For one independent reaction with stoichiometry $\boldsymbol\nu$ and
