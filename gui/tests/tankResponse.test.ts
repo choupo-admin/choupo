@@ -1,4 +1,32 @@
 /*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
   tankResponse -- the chapter "The tank in time" (tool id `tank-response`,
   BACKLOG C775).
 
@@ -32,7 +60,7 @@ import {
   IMPOSED_T_STEP, IMPOSED_TIMES, TRACER_T_STEP, VALVE_TIMES, bodeFacts, molesSlope, tankRows, tracerFacts,
 } from "../src/ui/methods/tankResponseFacts.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
-import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
+import { TankResponseTool, type TankRuns } from "../src/ui/methods/TankResponseTool.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
@@ -101,7 +129,7 @@ describe("tank-response: the cases and the wiring", () => {
   });
   it("(d) the tool draws four cards, the numbers of the runs, and the quiz", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null,
-      createElement(TankResponseTool, { results: FIX })));
+      createElement(TankResponseTool as (p: { results?: TankRuns }) => JSX.Element, { results: FIX })));
     for (const c of ["imposed", "tracer", "bode", "compare"]) expect(html).toContain(`data-card="${c}"`);
     expect(html).toContain("-45.1802");
     expect(html).toContain("0.632");

@@ -21,7 +21,7 @@
   first-order law are the page's arithmetic on the engine's numbers, marked so.
 \*---------------------------------------------------------------------------*/
 
-import { Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Group, Loader, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
