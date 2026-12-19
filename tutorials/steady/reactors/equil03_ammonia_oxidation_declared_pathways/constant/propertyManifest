@@ -22,7 +22,7 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
         "components/N2.dat"  "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
-        "components/NH3.dat"  "38336e39e62a4c91ff0e408597e8ff2f92282188d74c2c5775f7ab61246c11ac";
+        "components/NH3.dat"  "1a9cd77fc8813fc6fb741f679c2b13535b83fa97ac4d421622d0a61f76650c96";
         "components/NO.dat"  "6c69e2180f049301647ca8f5300fea1cb8d9a7416efa4bdce3444107c0034229";
         "components/O2.dat"  "27e9c81dbbc53cf3a3cdbd7bbe1dbad0dc2292fb93a397f065ac5eec815e7656";
         "components/water.dat"  "55a662e42a7e043bcc930f784b95f7e273426bf0cc9784ac9f55e0faee60eafe";
