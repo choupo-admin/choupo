@@ -677,3 +677,23 @@ None.  The engine facts, the witness and the runs stand; K1 can start.
 3. Whether the Cooper point (29.6 m2) enters step 3.
 4. E1 (one home for the utility of a column exchanger) stays the engine
    lane's; RC-6 holds meanwhile.
+
+## Architect's decisions on the review (2026-12-19)
+
+1. The return-line diameter is NOT a live knob: V5/V6 stay recorded runs (no
+   case is reformatted for a knob).  Live knobs: the heating utility (a word
+   override, occurrence 2) and the column pressure.
+2. The pressure knob's domain is the range in which no tray weeps, measured
+   by K1 on scratch and declared in DOMAINS with that reason; the 1.3 and
+   1.6 bar rows of the table stay as recorded runs with the weeping count
+   shown beside them.
+3. The Cooper point ENTERS step 3 as a recorded run, with the engine's two
+   refusal sentences quoted before the run that sizes (a model word drags its
+   companions: that is the lesson).
+4. V1's kettle cost is shown with the engine's own extrapolation warning.
+5. The decision table carries engine rows only; a rule of the guides with no
+   source is not on the page (S0 stays open for a reader with the literature).
+6. E1, E3 (widened to the Cooper instruction), E4-E7 go to Main; E2 is
+   answered by the engine's `basis` row, which the page quotes.
+
+Order: K1 (steps 1-7) then K2 (steps 8-9, table, quiz, problems), one builder.

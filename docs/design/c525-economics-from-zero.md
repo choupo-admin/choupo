@@ -655,3 +655,27 @@ designed; see S2.1 for one more wait.
 4. F1 (the teaching plant buys its heat): an engineer of 50 asks it first;
    with no energy bill the chapter teaches on a plant that shows none.
 5. The script for Vítor (R0 of section 5): who writes it, before K0.
+
+## Architect's decisions on the review (2026-12-19)
+
+1. Step order: 1-7 on R0, then 9-11 (the knobs and the sensitivity) still on
+   R0, then 8 (itemised working capital, R1) and the loan (R2), then 12.  The
+   plant changes under the reader ONCE per rung, and the page says so.
+2. The tornado and problem P4 are R0's.
+3. The five steps that restate a neighbour (4, 5, 8, 10, 12) are cut to the
+   two-run difference plus a link, BUT each concept must be readable here from
+   three things on the page: the statement row, the engine's own `help`
+   sentence for that row, and the one-knob difference.  Acceptance: a test
+   that each of the ten items of Vítor's row is seen to move in some step.
+4. `working-capital` is homed in plant-cost; the economics-errors step titled
+   "Working capital" is pinned as a D1 row with the reason (an error about the
+   concept, not its definition), to be retitled when that chapter is next edited.
+5. K1 waits for X2 AND P9 (both being built tonight); the mark of
+   `economic-potential` stays.
+6. K0 writes `workingCapital {}` and `financing {}` one key per line so the
+   knobs can be posed; the loan's `rate` is occurrence 2.
+7. The node intro's chapter count is corrected by K2; the page shows the 16
+   income-statement rows the engine publishes; the depreciation notice is read
+   from stderr of a recorded run and quoted.
+8. F1-F5 go to Main.  The script in Portuguese that R0 names is not written:
+   Vítor reads the page itself first, as with every chapter.
