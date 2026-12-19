@@ -221,6 +221,7 @@ cp "$root/generated/modelsCatalogue.json"  "$dist/" 2>/dev/null || true
 #  check_method_tools.py independently keeps equal to the registry.
 node "$root/bin/curate/method_tools.mjs" >/dev/null 2>&1 || true
 cp "$root/generated/methodTools.json" "$dist/" 2>/dev/null || true
+cp "$src/eduSearchCore.js" "$dist/"   # the search core the catalogue shares with the app (C774)
 #  THE SIZE LINE (DEV.md 4c C46): counted from the tree being published,
 #  never typed.  A count that cannot be taken REMOVES the paragraph -- the
 #  page must not show a placeholder or a stale number.

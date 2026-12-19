@@ -36,7 +36,7 @@ import { useMethodRun } from "../../case/methodRun.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { METHOD_TOOLS } from "./registry.js";
+import { ChapterRefs } from "./ChapterRefs.js";
 import { waterFacts, type WaterFacts } from "./gibbsChemicalPotentialFacts.js";
 import {
   PHASES_LIMITS, PHASES_OPENING, PHASES_PROBLEMS, PHASES_PROBLEM_DATA, PHASES_STEPS, PHASES_VARIANTS,
@@ -211,7 +211,6 @@ function LeverCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
 }
 
 function VariantsTable(): JSX.Element {
-  const label = (id: string): string => METHOD_TOOLS.find((m) => m.id === id)?.label ?? id;
   return (
     <Box p="xs" style={CARD} data-card="variants">
       <OriginMark of="page" note="the division and the remark on each case are the page's, written from the chapter" />
@@ -223,7 +222,7 @@ function VariantsTable(): JSX.Element {
               <Table.Tr key={v.id} data-variant={v.id}>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.question}</Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.answer}</Table.Td>
-                <Table.Td style={{ verticalAlign: "top" }}>{v.chapters.length > 0 ? v.chapters.map((c) => label(c)).join(", ") : v.where}</Table.Td>
+                <Table.Td style={{ verticalAlign: "top" }}><ChapterRefs refs={v.chapters.map((id) => ({ id }))} otherwise={v.where} /></Table.Td>
               </Table.Tr>
             ))}
           </Table.Tbody>

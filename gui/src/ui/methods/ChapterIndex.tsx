@@ -40,12 +40,12 @@
   draw opens the page at the top instead of jumping later, unasked.
 \*---------------------------------------------------------------------------*/
 
-import { Box, Button, Divider, Group, Popover, ScrollArea, Text, UnstyledButton } from "@mantine/core";
-import { IconArrowBarToUp, IconListDetails } from "@tabler/icons-react";
+import { Badge, Box, Button, Divider, Group, Popover, ScrollArea, Text, UnstyledButton } from "@mantine/core";
+import { IconArrowBarToUp, IconChevronDown, IconChevronRight, IconListDetails } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 
 import {
-  CHAPTER_SELECTOR, LONG_PAGE_CHAPTERS, chapterListWidth, chapterOf, currentChapterIndex,
+  CHAPTER_SELECTOR, LONG_PAGE_CHAPTERS, chapterListWidth, chapterOf, contentsRows, currentChapterIndex,
   isLimitsHeading, isSourcesHeading, resolveChapter, scrollToTop, type Chapter,
 } from "./chapters.js";
 import { useNarrowViewport } from "./methodsChrome.js";
@@ -202,15 +202,26 @@ export function ChapterIndex({ rootRef, tool }: {
  *  where in the page the reader is. */
 export function chapterButtonLabel(chapters: readonly Chapter[], current: number, narrow: boolean): string {
   const n = chapters.length;
-  if (current < 0 || !chapters[current]) return narrow ? `${n}` : `Chapters (${n})`;
+  if (current < 0 || !chapters[current]) return narrow ? `${n}` : `Contents (${n})`;
   return narrow ? `${current + 1}/${n}` : chapters[current]!.title;
 }
 
-/** The list inside the popover.  Exported for the static-render test. */
+const KIND_WORD = { problems: "Problems", limits: "Limits", references: "References" } as const;
+
+/** The list inside the popover (C774): the parts of the page; the examples of
+ *  the part being read (or opened by its chevron) under it; Problems, Limits
+ *  and References marked.  Exported for the static-render test. */
 export function ChapterList({ chapters, current, limitsAt, sourcesAt, onChapter, onTop }: {
   chapters: readonly Chapter[]; current: number; limitsAt: number; sourcesAt: number;
   onChapter: (i: number) => void; onTop: () => void;
 }): JSX.Element {
+  const [expanded, setExpanded] = useState<ReadonlySet<number>>(new Set());
+  const rows = contentsRows(chapters, current, expanded);
+  const toggle = (i: number) => setExpanded((prev) => {
+    const next = new Set(prev);
+    if (next.has(i)) next.delete(i); else next.add(i);
+    return next;
+  });
   return (
     <Box>
       <Group gap={4} wrap="wrap" mb={4}>
@@ -225,23 +236,38 @@ export function ChapterList({ chapters, current, limitsAt, sourcesAt, onChapter,
       </Group>
       <Divider mb={4} />
       <ScrollArea.Autosize mah={360} type="auto">
-        <nav aria-label="chapters of this page">
-          {chapters.map((c, i) => (
-            <UnstyledButton key={`${i}:${c.key}`} onClick={() => onChapter(i)}
-              aria-current={i === current ? "location" : undefined}
-              data-current={i === current ? "" : undefined}
-              style={{
-                display: "block", width: "100%", textAlign: "left", borderRadius: 3,
-                padding: c.level === 4 ? "4px 6px" : "3px 6px 3px 18px",
-                backgroundColor: i === current
-                  ? "light-dark(var(--mantine-color-accent-1), var(--mantine-color-dark-5))"
-                  : undefined,
-                borderLeft: i === current ? "3px solid var(--mantine-color-accent-6)" : "3px solid transparent",
-              }}>
-              <Text size="xs" fw={c.level === 4 || i === current ? 600 : 400} lineClamp={2}>
-                {c.title}
-              </Text>
-            </UnstyledButton>
+        <nav aria-label="contents of this page">
+          {rows.map(({ index: i, chapter: c, hasChildren, open, kind }) => (
+            <Group key={`${i}:${c.key}`} gap={0} wrap="nowrap" align="flex-start"
+              data-row-level={c.level} data-row-kind={kind ?? undefined}>
+              {c.level === 4 && (
+                hasChildren ? (
+                  <UnstyledButton onClick={() => toggle(i)} aria-expanded={open}
+                    aria-label={`${open ? "hide" : "show"} the examples of ${c.title}`}
+                    style={{ padding: "5px 2px", flex: "0 0 auto" }}>
+                    {open ? <IconChevronDown size={12} /> : <IconChevronRight size={12} />}
+                  </UnstyledButton>
+                ) : <span style={{ width: 16, flex: "0 0 auto" }} />
+              )}
+              <UnstyledButton onClick={() => onChapter(i)}
+                aria-current={i === current ? "location" : undefined}
+                data-current={i === current ? "" : undefined}
+                style={{
+                  display: "block", flex: "1 1 auto", minWidth: 0, textAlign: "left", borderRadius: 3,
+                  padding: c.level === 4 ? "4px 6px 4px 2px" : "3px 6px 3px 24px",
+                  backgroundColor: i === current
+                    ? "light-dark(var(--mantine-color-accent-1), var(--mantine-color-dark-5))"
+                    : undefined,
+                  borderLeft: i === current ? "3px solid var(--mantine-color-accent-6)" : "3px solid transparent",
+                }}>
+                <Text size="xs" fw={c.level === 4 || i === current ? 600 : 400} lineClamp={2}>
+                  {c.title}
+                  {kind && (
+                    <Badge size="xs" variant="light" color="gray" ml={6} data-kind={kind}>{KIND_WORD[kind]}</Badge>
+                  )}
+                </Text>
+              </UnstyledButton>
+            </Group>
           ))}
         </nav>
       </ScrollArea.Autosize>

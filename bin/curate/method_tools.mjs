@@ -118,6 +118,35 @@ const WORK = path.join(GUI, "node_modules", ".cache", "choupo-methodTools");
  *  spelled HERE, once, and travels to the page inside the artefact. */
 const hrefFor = (id) => `/app/?workspace=methods&tool=${id}`;
 
+/** The groups of a branch (C774): a node with chapters of its own is ONE group
+ *  (its entry first, then every chapter below it in teaching order); a node
+ *  with only nodes below it is opened and each of those is a group; a chapter
+ *  of the branch itself is a group of one. */
+function groupsOf(node, tix)
+{
+    const out = [];
+    for (const c of node.children)
+    {
+        if (Array.isArray(c.children))
+        {
+            const ch = tix.chaptersUnder(c).map((x) => x.tool);
+            if (!ch.length) continue;
+            const direct = c.children.some((x) => typeof x.tool === "string");
+            if (!direct && c.children.some((x) => Array.isArray(x.children)))
+            {
+                out.push(...groupsOf(c, tix));
+                continue;
+            }
+            const e = tix.entryTool(c.id);
+            out.push({ id: c.id, title: c.title, entry: e, tools: [e, ...ch.filter((t) => t !== e)] });
+        }
+        else if (typeof c.tool === "string" && tix.homeOf.get(c.tool) === node
+            && tix.chaptersUnder(node).some((x) => x.tool === c.tool))
+            out.push({ id: c.tool, title: c.label, entry: c.tool, tools: [c.tool] });
+    }
+    return out;
+}
+
 function cannotRun(msg)
 {
     console.error(`method_tools: CANNOT RUN -- ${msg}`);
@@ -195,6 +224,7 @@ async function main()
     //  ONLY `live`.  A planned tool is VISIBLE in the app's own menu, where it
     //  renders disabled and states that it is a roadmap entry; a landing page
     //  has no such frame, and a link a visitor cannot use is an advertisement.
+    const core = await import(url.pathToFileURL(path.join(GUI, "src", "search", "eduSearchCore.js")).href);
     const tools = all
         .filter((t) => t.status === "live")
         .map((t) => ({
@@ -211,6 +241,9 @@ async function main()
             //  origin marks the page draws.  The landing prints it on the
             //  card, so its claim about what a tool computes is per tool.
             origins: Array.isArray(t.origins) ? [...t.origins] : null,
+            //  The other names a reader calls the subject (C774): from the
+            //  search core's own table, the one the app's Find ranks by.
+            alt: [...(core.TOOL_ALTERNATIVES[t.id] ?? [])],
             href: hrefFor(t.id),
         }));
 
@@ -285,6 +318,11 @@ async function main()
                 id: n.id, title: n.title, line: n.line ?? null,
                 light: a ? a.light : null, dark: a ? a.dark : null,
                 tools: tix.chaptersUnder(n).map((c) => c.tool),
+                //  THE FAMILIES OF THE BRANCH (C774, review 4.1): each child of the
+                //  branch is a group -- a node (a family: its entry chapter, then
+                //  the rest in teaching order) or a chapter of the branch itself
+                //  (a group of one).  The catalogue shows the entry and folds the rest.
+                groups: groupsOf(n, tix),
             };
         });
 
