@@ -6114,6 +6114,38 @@
         }
       ]
     },
+    "product-to-investment": {
+      "references": [
+        {
+          "text": "Douglas, J. M. (1985). A hierarchical decision procedure for process synthesis. AIChE Journal 31(3), 353–362.",
+          "doi": "10.1002/aic.690310302",
+          "note": "The hierarchical order of the design decisions (input-output structure, recycle, separation, energy) and the economic potential as the first test of a route; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690310302: authors, title, container, volume, pages and year matched (C259 design-and-economics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Douglas, J. M. (1988). Conceptual Design of Chemical Processes. McGraw-Hill. ISBN 0-07-017762-7.",
+          "note": "The book form of the hierarchy of decisions and the economic potential; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0070177627: author, title, McGraw-Hill, 1988, 601 pp. (C259 thermodynamics-and-reaction audit; C259 design-and-economics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
+          "note": "The cost of manufacture, the fixed and working capital and the discounted cash flow the engine's appraisal follows; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "ionic-solutions": {
       "references": [
         {

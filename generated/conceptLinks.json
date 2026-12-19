@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 124,
-  "linkCount": 895,
-  "chapterCount": 139,
+  "conceptCount": 127,
+  "linkCount": 903,
+  "chapterCount": 140,
   "concepts": [
     {
       "id": "exact-differential",
@@ -586,6 +586,10 @@
         {
           "tool": "column-case-study",
           "marks": 1
+        },
+        {
+          "tool": "product-to-investment",
+          "marks": 1
         }
       ]
     },
@@ -620,7 +624,12 @@
       "toolLabel": "Process formulation",
       "key": "stream-variables-and-the-basis",
       "title": "Stream variables and the basis",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "steady-state",
@@ -2931,6 +2940,46 @@
       ]
     },
     {
+      "id": "production-capacity",
+      "name": "Production capacity",
+      "terms": [
+        "production capacity"
+      ],
+      "not": [],
+      "tool": "product-to-investment",
+      "toolLabel": "From product to investment",
+      "key": "the-product-the-capacity-and-the-time-on-stream",
+      "title": "The product, the capacity and the time on stream",
+      "linkedFrom": []
+    },
+    {
+      "id": "economic-potential",
+      "name": "Economic potential",
+      "terms": [
+        "economic potential"
+      ],
+      "not": [],
+      "tool": "product-to-investment",
+      "toolLabel": "From product to investment",
+      "key": "input-output-structure-and-the-economic-potential",
+      "title": "Input-output structure and the economic potential",
+      "linkedFrom": []
+    },
+    {
+      "id": "decision-hierarchy",
+      "name": "Hierarchy of decisions",
+      "terms": [
+        "hierarchy of decisions",
+        "decision hierarchy"
+      ],
+      "not": [],
+      "tool": "product-to-investment",
+      "toolLabel": "From product to investment",
+      "key": "the-hierarchy-of-decisions",
+      "title": "The hierarchy of decisions",
+      "linkedFrom": []
+    },
+    {
       "id": "pitzer-equations",
       "name": "Pitzer equations",
       "terms": [
@@ -5019,6 +5068,10 @@
       "title": "Fixed capital, working capital and the estimate class",
       "linkedFrom": [
         {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
           "tool": "fug",
           "marks": 1
         },
@@ -5063,6 +5116,10 @@
       "title": "Cost of manufacture: the itemised sum and the three-term form",
       "linkedFrom": [
         {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
           "tool": "limiting-reactant",
           "marks": 1
         },
@@ -5096,6 +5153,10 @@
       "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
         {
           "tool": "front-end-loading",
           "marks": 1
@@ -5136,6 +5197,10 @@
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
         {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
           "tool": "sines-pta",
           "marks": 1
         },
@@ -5161,6 +5226,10 @@
       "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
         {
           "tool": "sines-pta",
           "marks": 1
@@ -5188,6 +5257,10 @@
       "key": "break-even-the-operating-npv-and-price-answers",
       "title": "Break-even: the operating, NPV and price answers",
       "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
         {
           "tool": "sines-pta",
           "marks": 1
@@ -6668,6 +6741,45 @@
         {
           "concept": "activity-coefficient",
           "in": "The molality scale and the chemical potential of an ion"
+        }
+      ]
+    },
+    {
+      "tool": "product-to-investment",
+      "label": "From product to investment",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "system-boundary",
+          "in": "The product, the capacity and the time on stream"
+        },
+        {
+          "concept": "basis-of-calculation",
+          "in": "The product, the capacity and the time on stream"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "What is bought once and what is paid every year"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "What is bought once and what is paid every year"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "break-even",
+          "in": "Money in time: the investment decision"
         }
       ]
     },

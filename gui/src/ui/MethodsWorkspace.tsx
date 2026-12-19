@@ -522,6 +522,9 @@ const PackingCorrelationsTool = lazy(() =>
 const ColumnCaseStudyTool = lazy(() =>
   import("./methods/ColumnCaseStudyTool.js")
     .then((m) => ({ default: m.ColumnCaseStudyTool })));
+const ProductToInvestmentTool = lazy(() =>
+  import("./methods/ProductToInvestmentTool.js")
+    .then((m) => ({ default: m.ProductToInvestmentTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -843,6 +846,7 @@ export function MethodsWorkspace() {
               : tool === "distillation-not-the-villain" ? <NotVillainTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
+              : tool === "product-to-investment" ? <ProductToInvestmentTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

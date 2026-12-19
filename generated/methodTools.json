@@ -872,6 +872,7 @@
       "light": "#8a6410",
       "dark": "#e0b84f",
       "tools": [
+        "product-to-investment",
         "route-screening",
         "utilities-heat-quality",
         "pinch-composite",
@@ -892,6 +893,14 @@
         "sines-pta"
       ],
       "groups": [
+        {
+          "id": "product-to-investment-entry",
+          "title": "From product to investment",
+          "entry": "product-to-investment",
+          "tools": [
+            "product-to-investment"
+          ]
+        },
         {
           "id": "process-synthesis",
           "title": "Synthesis",
@@ -2219,8 +2228,8 @@
       ]
     }
   ],
-  "liveTools": 151,
-  "registryTools": 153,
+  "liveTools": 152,
+  "registryTools": 154,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2759,6 +2768,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=ionic-solutions"
+    },
+    {
+      "id": "product-to-investment",
+      "label": "From product to investment",
+      "blurb": "Capacity, economic potential and the order of design decisions.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "The order in which the decisions of a process are taken and the quantity each fixes: the product, its capacity and the hours on stream, the economic potential of the input-output structure before any equipment, the hierarchy of the design decisions (route, recycle, separation, energy) with the annual money at each level, what is bought once against what is paid every year, and the investment decision in time, read on one appraised plant and sent to the chapter that treats each line.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=product-to-investment"
     },
     {
       "id": "column-system",

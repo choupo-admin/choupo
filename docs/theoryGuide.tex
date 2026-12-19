@@ -50929,6 +50929,28 @@ country's chart of accounts is imposed.  Worked cases: \code{economics01\_esteri
 (unlevered) and \code{economics03\_startup\_years} (a loan).
 
 % ---------------------------------------------------------------------
+% ---------------------------------------------------------------------
+\subsection{From product to investment: the capacity, the economic potential and the order of the decisions}\label{sec:product-to-investment}
+
+A plant is first the boundary of Section~\ref{sec:process-formulation} with two lists across it, what is bought and what is sold, on the basis of one
+year.  The \emph{production capacity} is the quantity of the product made in a year, the mass flow $\dot m$ of the product stream multiplied by the
+hours $H$ in which the plant is on stream, $H = f\,H_0$ with the stream factor $f$ and $H_0 = 8760$~h; every hourly flow of raw material, utility and
+product is multiplied by the same hours, so that one number sizes every annual figure.  The \emph{economic potential} is the first economic test, made on the
+input-output structure alone, before any equipment is chosen,
+\begin{equation}\label{eq:p2i-economic-potential}
+\mathrm{EP} = R - C_{\mathrm{RM}}, \qquad R = 3600\,f\,H_{0}\sum_{\mathrm{p}} p_{\mathrm{p}}\,\dot m_{\mathrm{p}}, \qquad C_{\mathrm{RM}} = 3600\,f\,H_{0}\sum_{\mathrm{f}} p_{\mathrm{f}}\,\dot m_{\mathrm{f}},
+\end{equation}
+with the prices $p$ in EUR per kilogram and the flows in kilogram per second; for one priced product and one priced feed it is positive exactly when
+$\dot m_{\mathrm{p}}/\dot m_{\mathrm{f}} > p_{\mathrm{f}}/p_{\mathrm{p}}$.  Every decision taken afterwards adds cost to $C_{\mathrm{RM}}$ and removes none, so a
+negative potential is a verdict on the route, not on the equipment.  The \emph{hierarchy of decisions} (Douglas, 1985, 1988) orders the rest by the size of the
+money each moves: the route and the input-output structure, then the recycle structure, the separation and the energy integration.  What is bought once
+(the capital, $C_{\mathrm{TCI}}$ of Section~\ref{ch:cost-guthrie}) and what is paid every year (the cost of manufacture, $C_{\mathrm{OP}}$) are the two lists of
+the appraisal of this chapter, and the multiple $\theta = C_{\mathrm{OP}}/C_{\mathrm{TCI}}$ says which of them the decision rests on.  Validity: the potential is a
+screening figure for a plant with priced streams; a stream with no declared price contributes nothing to $R$.  Source: the cost of manufacture, the capital
+and the discounted cash flow follow \cite{Turton}; the hierarchy follows Douglas (1985, 1988).  Engine: \file{src/postProcessing/EconomicsPass.cpp} (the
+gross margins $R - C_{\mathrm{RM}}$ and $R - C_{\mathrm{RM}} - C_{\mathrm{UT}}$ of the appraisal block).  Case: \code{economics01\_esterification\_dcf}.
+Chapter: \code{tool=product-to-investment} of the EduTools Guide.
+
 \section{Turton bare-module costing}\label{ch:cost-guthrie}
 
 \begin{whatyoulllearn}

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 151,
+      "chapterCount": 152,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -639,6 +639,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "product-to-investment",
+          "label": "From product to investment",
+          "why": "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant.",
+          "href": "/app/?workspace=methods&tool=product-to-investment"
         },
         {
           "tool": "route-screening",
@@ -3441,12 +3447,18 @@
       ],
       "line": "From the product and the capacity to the route, the integration and the investment decision.",
       "intro": null,
-      "entry": null,
+      "entry": "product-to-investment",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 18,
+      "chapterCount": 19,
       "chapters": [
+        {
+          "tool": "product-to-investment",
+          "label": "From product to investment",
+          "why": "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant.",
+          "href": "/app/?workspace=methods&tool=product-to-investment"
+        },
         {
           "tool": "route-screening",
           "label": "Route",
@@ -3556,13 +3568,33 @@
           "href": "/app/?workspace=methods&tool=sines-pta"
         }
       ],
-      "toWrite": [
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "product-to-investment-entry",
+      "title": "From product to investment",
+      "path": [
+        "edutools",
+        "design-economics",
+        "product-to-investment-entry"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "product-to-investment",
-          "title": "Entry: from the product and the capacity to the route, the integration and the investment decision",
-          "backlog": null
+          "tool": "product-to-investment",
+          "label": "From product to investment",
+          "why": "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant.",
+          "href": "/app/?workspace=methods&tool=product-to-investment"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4850,6 +4882,12 @@
       "id": "ionic-solutions",
       "home": "electrolyte-solutions",
       "family": "electrolyte-solutions",
+      "referencedFrom": []
+    },
+    {
+      "id": "product-to-investment",
+      "home": "product-to-investment-entry",
+      "family": null,
       "referencedFrom": []
     },
     {

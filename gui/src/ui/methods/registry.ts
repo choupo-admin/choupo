@@ -71,6 +71,7 @@ export type MethodToolId =
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
   | "sle-pair"
+  | "product-to-investment"
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
@@ -1009,6 +1010,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
     theory: "sec:ionic-solutions",
+  },
+  //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
+  //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and
+  //  its capacity, the economic potential, the hierarchy of decisions, read on one appraised plant
+  //  (steady/economics/economics01_esterification_dcf); the capital, the operating cost and the cash flow are
+  //  linked to the chapters that are their homes.
+  {
+    id: "product-to-investment", level: "core",
+    blurb: "Capacity, economic potential and the order of design decisions.",
+    label: "From product to investment",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The order in which the decisions of a process are taken and the quantity each fixes: the product, its capacity and the hours on stream, the economic potential of the input-output structure before any equipment, the hierarchy of the design decisions (route, recycle, separation, energy) with the annual money at each level, what is bought once against what is paid every year, and the investment decision in time, read on one appraised plant and sent to the chapter that treats each line.",
+    theory: "sec:product-to-investment",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
