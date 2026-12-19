@@ -329,8 +329,8 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "The vapour condensed is the reflux plus the distillate, R + 1 moles per mole of distillate, "
-      + "and each mole gives up H_1 - h_D: 3 x 41.0 = 123.1 kJ.  Delta_D (-150.9 kJ/mol) is a coordinate "
-      + "of the diagram on the elements datum.",
+      + "and each mole gives up H_1 - h_D, so the heat removed is (R + 1)(H_1 - h_D), the third option.  Delta_D is a coordinate "
+      + "of the diagram on the elements datum, not that heat.",
   },
   {
     id: "reflux-position", steps: [6, 8],

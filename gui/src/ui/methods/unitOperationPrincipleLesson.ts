@@ -113,9 +113,10 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
       + "the means of making it is the separating agent.  The agent is either energy or a material.  With energy as the "
       + "agent, heat added to a liquid makes a vapour, and heat removed from a vapour makes a liquid; distillation and "
       + "the flash are of this kind, and the feed enters as one stream and leaves as two with no other material added.  With "
-      + "a material as the agent, a solvent, an adsorbent or a membrane is added to the system, and the component moves "
-      + "into it; absorption, extraction, adsorption and membrane separation are of this kind, and the agent must itself "
-      + "be regenerated or paid for.  The energy balance of the rigorous column shows the energy as the agent: the "
+      + "a material as the agent, a solvent or an adsorbent is added, and the component moves into it; absorption, "
+      + "extraction and adsorption are of this kind, and the agent must be regenerated or paid for.  A membrane is a "
+      + "barrier: the component crosses it under a difference of pressure, of {@partial-pressure|partial pressure} or of electric potential, "
+      + "which is the agent.  The energy balance of the rigorous column shows the energy as the agent: the "
       + "condenser removes one duty, the reboiler adds another, and their sum is the heat that crosses the boundary of the "
       + "whole column.  The table reads the two duties and the boundary heat from the engine.",
     formula: String.raw`Q_{boundary} = Q_{reboiler} + Q_{condenser}`,
@@ -162,8 +163,8 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
         not: ["countercurrent heat exchanger", "countercurrent exchanger"] },
     ],
     body: "Countercurrent contact repeats the equilibrium stage with the two phases moving in opposite directions through "
-      + "a sequence of stages, so that the vapour leaving each stage meets a liquid that is richer in the less volatile "
-      + "component than the one it left.  The separation factors multiply from stage to stage.  At total reflux, with no "
+      + "a sequence of stages, so that the vapour leaving each stage rises to a stage whose liquid is richer in the more "
+      + "volatile component than the liquid it left, and is enriched again there.  The separation factors multiply from stage to stage.  At total reflux, with no "
       + "product drawn, N stages return a separation factor that is the power N of the relative volatility; the "
       + "minimum number of stages for a specification is therefore the logarithm of the wanted separation factor divided "
       + "by the logarithm of the relative volatility, which is the {@fenske-equation|equation of Fenske}.  A finite reflux needs more stages "

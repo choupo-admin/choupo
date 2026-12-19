@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 159,
-  "linkCount": 1034,
+  "linkCount": 1038,
   "chapterCount": 149,
   "concepts": [
     {
@@ -2217,6 +2217,10 @@
           "marks": 1
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -2475,6 +2479,10 @@
         },
         {
           "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "unit-operation-principle",
           "marks": 1
         },
         {
@@ -3614,7 +3622,7 @@
         },
         {
           "tool": "membrane-separation",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "uf-virtual-lab",
@@ -4314,6 +4322,10 @@
       "linkedFrom": [
         {
           "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "column-case-study",
           "marks": 1
         },
         {
@@ -7756,6 +7768,10 @@
           "in": "A first estimate before any stage is solved"
         },
         {
+          "concept": "composition-pinch",
+          "in": "Trays or packing, and how real a stage is"
+        },
+        {
           "concept": "hetp",
           "in": "Trays or packing, and how real a stage is"
         },
@@ -7840,6 +7856,10 @@
         {
           "concept": "reynolds-number",
           "in": "The thermosiphon: a loop driven by a density difference"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "The condenser: where the vapour condenses and how much of it"
         },
         {
           "concept": "azeotrope",
@@ -7944,6 +7964,10 @@
         {
           "concept": "relative-volatility",
           "in": "One stage reaches a separation factor, not a separation"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "Energy or a second phase brings the difference about"
         },
         {
           "concept": "fenske-equation",
@@ -10677,6 +10701,10 @@
         {
           "concept": "steady-state",
           "in": "The system: one feed, two products"
+        },
+        {
+          "concept": "flux",
+          "in": "Recovery, stage cut and rejection"
         },
         {
           "concept": "component-balance",

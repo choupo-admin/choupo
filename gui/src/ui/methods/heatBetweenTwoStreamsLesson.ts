@@ -136,7 +136,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "thickness \\(\\delta\\) and thermal conductivity \\(k\\) has the conduction resistance "
       + "\\(\\delta/k\\).  A deposit that builds up in service on a face of the wall adds a fouling "
       + "resistance \\(R_f\\), a design allowance taken from experience with the service.  The "
-      + "resistances add, and the overall heat-transfer coefficient \\(U\\) is the reciprocal of the sum of the resistances.  It follows that \\(U\\) is lower "
+      + "resistances add, and the overall heat-transfer coefficient \\(U\\) is the reciprocal of the sum of the resistances.  It follows that, for a plane wall or with every resistance referred to one surface, \\(U\\) is lower "
       + "than the lowest film coefficient, and that the largest resistance controls: raising the film "
       + "coefficient of the other side changes \\(U\\) little.  The film coefficients of gases are one to "
       + "two {@order-of-magnitude|orders of magnitude} below those of liquids in turbulent flow, and those of condensing steam "
