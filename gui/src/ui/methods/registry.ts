@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -859,6 +859,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "A process problem before any equation: the system boundary and the streams that cross it, the stream specification and the basis of calculation, steady state with the component and element balances, the energy balance of the same boundary, the count of unknowns, equations and specifications that says whether the problem is posed, and the closure of a solved problem; one tank with two feeds run live, the engine's stop on an absent outlet file and on an absent temperature, and three open problems on new states with worked solutions.",
     theory: "sec:process-formulation",
+  },
+  //  C755 A1 (2026-12-19): "From ideal stages to hardware", steps 1-7 of 12.  NOT LIVE until slice A2
+  //  adds steps 8-12 (the device, the catalogue HETP, the controlling film, the fast reaction, the
+  //  absorber's solvent); then status becomes "live" and the tool enters the Distillation family of
+  //  the curriculum tree after "equilibrium-or-rate-based".
+  {
+    id: "stages-to-hardware", level: "core",
+    blurb: "From ideal stages to hardware: the decisions that turn a stage model into a column.",
+    label: "Hardware",
+    discipline: "Process design & economics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "One cyclohexane and n-heptane splitter followed through the decisions of a design: the flowsheet loop and the all-stage column solve, what the stage model is given and never asked, a stage count before any stage is solved, a diameter before an efficiency, one declared efficiency against one computed for every tray, a bed's height and diameter in place of trays, and the engine varying one declared number to meet a target.",
+    theory: "sec:stages-to-hardware",
   },
   //  C747 P2 (2026-12-15): the last chapter of the trunk of the branch "Thermodynamics".  The Gibbs
   //  energy as the potential at fixed T and P, the chemical potential, the partial molar property,

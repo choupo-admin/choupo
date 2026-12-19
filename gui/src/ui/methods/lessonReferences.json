@@ -6052,6 +6052,20 @@
           }
         }
       ]
+    },
+    "stages-to-hardware": {
+      "references": [
+        {
+          "text": "Yanagi, T.; Sakata, M. (1982). Performance of a commercial scale 14% hole area sieve tray. Ind. Eng. Chem. Process Des. Dev. 21(4), 712–717.",
+          "doi": "10.1021/i200019a029",
+          "note": "The tray geometry and the measured total-reflux efficiencies behind the example column's trays (Table I of the paper); the example column at finite reflux is the case's own assumption, not the paper's.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200019a029: authors, title, container, volume, pages and year matched; text not read for this page (C755 A1)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
     }
   }
 }

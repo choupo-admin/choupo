@@ -219,6 +219,10 @@ ENTRIES = [
        [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
        note="C580: the served list of component names and binary pairs, from "
             "data/standards/; check_capability_index holds it fresh in the suite"),
+    _e("stagesToHardwareTable", ["gui/src/case/stagesToHardwareTable.json"],
+       [PY, "bin/curate/c755_stages_table.py"],
+       [PY, "bin/curate/c755_stages_table.py", "--check"], "pre",
+       note="C755 A1: the golden rows and case text the chapter stages-to-hardware reads"),
     _e("aiEduTools", ["docs/ai/edutools.md"],
        [PY, "bin/curate/gen_ai_edutools.py"],
        [PY, "bin/curate/gen_ai_edutools.py", "--check"], "pre",

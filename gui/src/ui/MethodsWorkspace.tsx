@@ -489,6 +489,9 @@ const GlassColumnTool = lazy(() =>
 const TankResponseTool = lazy(() =>
   import("./methods/TankResponseTool.js")
     .then((m) => ({ default: m.TankResponseTool })));
+const StagesToHardwareTool = lazy(() =>
+  import("./methods/StagesToHardwareTool.js")
+    .then((m) => ({ default: m.StagesToHardwareTool })));
 const ProcessFormulationTool = lazy(() =>
   import("./methods/ProcessFormulationTool.js")
     .then((m) => ({ default: m.ProcessFormulationTool })));
@@ -818,6 +821,7 @@ export function MethodsWorkspace() {
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "tank-response" ? <TankResponseTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
+              : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
