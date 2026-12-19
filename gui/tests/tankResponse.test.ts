@@ -32,7 +32,7 @@ import {
   IMPOSED_T_STEP, IMPOSED_TIMES, TRACER_T_STEP, VALVE_TIMES, bodeFacts, molesSlope, tankRows, tracerFacts,
 } from "../src/ui/methods/tankResponseFacts.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
-import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
+import { TankResponseTool, type TankRuns } from "../src/ui/methods/TankResponseTool.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
@@ -101,7 +101,7 @@ describe("tank-response: the cases and the wiring", () => {
   });
   it("(d) the tool draws four cards, the numbers of the runs, and the quiz", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null,
-      createElement(TankResponseTool, { results: FIX })));
+      createElement(TankResponseTool as (p: { results?: TankRuns }) => JSX.Element, { results: FIX as unknown as TankRuns })));
     for (const c of ["imposed", "tracer", "bode", "compare"]) expect(html).toContain(`data-card="${c}"`);
     expect(html).toContain("-45.1802");
     expect(html).toContain("0.632");

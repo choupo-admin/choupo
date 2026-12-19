@@ -158,3 +158,17 @@ describe("(d) the wiring", () => {
     expect(h).not.toMatch(/NaN|undefined/);
   });
 });
+
+describe("(d) the engine line the publication paragraph cites", () => {
+  // notVillainFacts.ts cites ColumnPublish.cpp:488-509 for "publishes only its
+  // products and side draws"; this anchor keeps the range on the side-draw loop.
+  const ANCHORS: [string, number, string][] = [
+    ["src/unitOperations/distillation/ColumnPublish.cpp", 495, "produced_.push_back(s);"],
+  ];
+  it("lands on the side-draw publication", () => {
+    for (const [path, line, needle] of ANCHORS) {
+      const text = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../..", path), "utf-8").split("\n")[line - 1] ?? "";
+      expect(text, `${path}:${line}`).toContain(needle);
+    }
+  });
+});

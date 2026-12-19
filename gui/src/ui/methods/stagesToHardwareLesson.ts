@@ -155,6 +155,12 @@ export const STAGES_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Packing instead of trays: a height and a diameter",
+    formula: String.raw`Z = H_{OG}\,N_{OG}`,
+    where: [
+      { sym: "Z", means: "Height of the packed bed.", unit: "m" },
+      { sym: "H_{OG}", means: "Height of an overall gas-phase transfer unit.", unit: "m" },
+      { sym: "N_{OG}", means: "Number of overall gas-phase transfer units.", unit: "-" },
+    ],
     body: "A packed bed asks for different numbers.  There is no tray count and no tray spacing; the bed has a height "
       + "and a diameter, a packing record, and a number of segments into which the engine divides the height to "
       + "integrate the rate of transfer.  The result is not a number of trays but a height: the table shows a bed "
