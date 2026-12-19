@@ -65,7 +65,7 @@ export const PATENT_STEPS: readonly LessonStep[] = [
       + "patent family at all. The date is therefore an input of the chapter and not a property of the molecule. The apalutamide case "
       + "declares the dispersion claimed by US 12,303,493 B2 with an anticipated expiry on 3 December 2035 (an assumption by Google "
       + "Patents, not a legal conclusion), and lists the European counterparts and their certificates as not verified. The plant is "
-      + "built to launch when exclusivity ends, and year 0 of its cash flow is that launch. The first generic entry follows loss of "
+      + "built to launch when exclusivity ends, and year 0 of its {@cash-flow|cash flow} is that launch. The first generic entry follows loss of "
       + "exclusivity by a lag, more than seven months on average in the European Commission's sector inquiry (EC 2009, p. 2). "
       + "The volume the market consumes before that date is the originator's annual net sales in the market divided by its net "
       + "ex-factory price per tablet; it is held constant in this chapter, because the volume response to a lower price is not modelled.",
@@ -131,7 +131,7 @@ export const PATENT_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Revenue and present value",
     body: "The revenue of operating year \\(j\\) is the product of what is sold and the price it is sold at. The cash flow of a case is "
-      + "discounted to the launch, year 0, at the discount rate over the project life \\(L\\). Discounting to the launch gives every "
+      + "discounted to the launch, year 0, at the {@discount-rate|discount rate} over the project life \\(L\\). Discounting to the launch gives every "
       + "case the same starting date, so a late entrant and an on-time one compare on a common date only when both are brought to the "
       + "first generic entry, which the present value \\(\\mathrm{PV}_{e}\\) does. The sensitivities of Example 5 each move one input from "
       + "the base on the same curves: the launch one or two years later, and the price ratio multiplied by a depth factor. They are "

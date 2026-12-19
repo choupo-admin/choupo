@@ -72,10 +72,10 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Break-even and net present value on one revenue",
-    body: "The break-even is the quantity at which the project just pays for itself. When the NPV is computed at one price and the break-even at another "
+    body: "The {@break-even|break-even} is the quantity at which the project just pays for itself. When the {@net-present-value|NPV} is computed at one price and the break-even at another "
       + "(a price from a different table, year or packaging), the two statements concern two different plants: the NPV can be strongly positive while the break-even "
       + "states that the plant must sell more than it sells. The test is one line: the break-even put back into the NPV returns zero. "
-      + "In the simple chain below, a plant that pays \\(I\\) at year 0 and earns the after-tax cash flow \\(C\\) in each of \\(L\\) years has the NPV \\(-I+C\\,a\\), "
+      + "In the simple chain below, a plant that pays \\(I\\) at year 0 and earns the after-tax {@cash-flow|cash flow} \\(C\\) in each of \\(L\\) years has the NPV \\(-I+C\\,a\\), "
       + "where \\(a\\) is the present value of one unit paid at the end of each year; setting the NPV to zero and solving for the quantity gives \\(N^{*}\\). "
       + "As the engine evaluates it, the chain is longer (construction years, ramp-up, working capital, royalty window, tax credit on a loss), so a break-even is found by pricing "
       + "the whole appraisal again with only the quantity, or only the price, moved, and the NPV there is zero by construction. Because the NPV is linear in the price, "
@@ -89,7 +89,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
       { sym: "F", means: "fixed annual costs, depreciation excluded", unit: "million EUR per year" },
       { sym: "d", means: "annual depreciation, straight line: the investment over the depreciable life", unit: "million EUR per year" },
       { sym: "t", means: "tax rate on taxable income" },
-      { sym: "\\mathrm{NPV}", means: "net present value at the discount rate", unit: "million EUR" },
+      { sym: "\\mathrm{NPV}", means: "net present value at the {@discount-rate|discount rate}", unit: "million EUR" },
       { sym: "I", means: "fixed capital investment, paid at year 0", unit: "million EUR" },
       { sym: "a", means: "present value factor of L equal yearly payments at the discount rate" },
       { sym: "i", means: "discount rate" },
@@ -108,7 +108,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Tax on taxable income",
-    body: "A company pays tax on what is left after the cost of manufacture and the depreciation of the plant have been deducted from the sales. "
+    body: "A company pays tax on what is left after the {@operating-cost|cost of manufacture} and the depreciation of the plant have been deducted from the sales. "
       + "Charging the rate on the sales takes tax on money that was never profit: at a rate of 21 % it takes a fifth of the sales whatever the margin, which on a margin of "
       + "twenty or thirty per cent is most or all of the operating profit, and the cash flow and the NPV fall by the whole difference. The depreciation is deducted for tax but is not a cash payment, "
       + "so it returns to the cash flow. As the engine evaluates it, the taxable income of each year is the revenue less the cost of manufacture, the depreciation, "

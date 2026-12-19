@@ -53,7 +53,11 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Fixed capital, working capital and the estimate class",
-    body: "The total capital investment \\(C_{\\mathrm{TCI}}\\) is the fixed capital \\(F\\) (equipment, its installation, piping, instruments, buildings, site "
+    defines: [
+      { id: "capital-cost", name: "Capital cost",
+        terms: ["capital cost", "total capital investment"] },
+    ],
+    body: "The capital cost of a plant, paid once, is its total capital investment \\(C_{\\mathrm{TCI}}\\), the fixed capital \\(F\\) (equipment, its installation, piping, instruments, buildings, site "
       + "development and the engineering that goes with them) plus the working capital \\(W\\) (stocks and credit given, less credit received). \\(F\\) is "
       + "spent during construction and, with the exception of the land, depreciated; \\(W\\) is invested at start-up and recovered at the end of the "
       + "project life. An estimate of \\(F\\) before the plant is designed is classified by how much of the design exists: the less is drawn, the wider the "
@@ -217,7 +221,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       { sym: "d_{\\mathrm{r}}", means: "days of raw-material purchases held in stock", unit: "day" },
       { sym: "M", means: "annual raw-material bill", unit: "million EUR per year" },
       { sym: "d_{\\mathrm{p}}", means: "days of product held in stock, valued at cost", unit: "day" },
-      { sym: "K", means: "annual cash cost of manufacture, without depreciation", unit: "million EUR per year" },
+      { sym: "K", means: "annual cash {@operating-cost|cost of manufacture}, without depreciation", unit: "million EUR per year" },
       { sym: "d_{\\mathrm{s}}", means: "days of sales customers still owe (receivables)", unit: "day" },
       { sym: "S", means: "annual sales at the sales price", unit: "million EUR per year" },
       { sym: "d_{\\mathrm{k}}", means: "days of cash cost held as minimum cash", unit: "day" },
@@ -237,7 +241,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       + "interest on what has been drawn is not paid in cash but added to the balance (interest during construction, IDC), so the loan at start-up is larger than the "
       + "sum of the draws. In operation the interest on the opening balance is paid every year; the grace years repay nothing; then the principal is repaid over the term, "
       + "as equal total payments (annuity) or equal principal (linear). The draws follow the capital outlay of each construction year, which the case declares as "
-      + "shares of the fixed capital. The loan changes who pays, not what the plant costs: the project's net present value does not depend on it, and the engine "
+      + "shares of the fixed capital. The loan changes who pays, not what the plant costs: the project's {@net-present-value|net present value} does not depend on it, and the engine "
       + "prints the owners' view beside the project's.",
     formula: String.raw`B_k=B_{k-1}(1+r)+Q_k\qquad A=P\,\frac{r}{1-(1+r)^{-n}}\qquad Y_t=r\,B_{t-1}`,
     where: [
@@ -260,7 +264,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       { step: "Solving for the payment gives the annuity of the formula.",
         eq: String.raw`A=P\,\frac{r}{1-(1+r)^{-n}}` },
     ],
-    note: "In the engine: the loan and the equity cash flow are written to reports/economics/financing.csv by src/postProcessing/EconomicsPass.cpp when the case declares `financing {}`.",
+    note: "In the engine: the loan and the equity {@cash-flow|cash flow} are written to reports/economics/financing.csv by src/postProcessing/EconomicsPass.cpp when the case declares `financing {}`.",
   },
 ];
 

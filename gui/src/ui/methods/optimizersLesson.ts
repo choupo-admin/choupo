@@ -322,7 +322,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       { sym: "s_e", means: "the stage count the functions use: s itself (smooth) or s rounded to the nearest whole stage (stepped)" },
       { sym: "r", means: "the reflux ratio, between 1.5 and 6" },
       { sym: "f", means: "the cost to minimise, in arbitrary cost units: the boil-up r + 1 plus the capital c per stage" },
-      { sym: "c", means: "the capital cost of one stage in the same units, 1.6" },
+      { sym: "c", means: "the {@capital-cost|capital cost} of one stage in the same units, 1.6" },
       { sym: "P", means: "the purity reached, between 0 and 1; k = 0.6 and s_0 = 5 set how fast stages and reflux buy it" },
       { sym: "k", means: "the separation power of one stage at infinite reflux, 0.6" },
       { sym: "s_0", means: "the stage count below which the constructed function separates nothing, 5" },

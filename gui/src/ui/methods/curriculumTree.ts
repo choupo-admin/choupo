@@ -515,8 +515,14 @@ export const CURRICULUM_TREE: TreeNode =
       id: "design-economics", title: "6. Synthesis, design and economics of processes",
       line: "From the product and the capacity to the route, the integration and the investment decision.",
       accent: "Process design & economics",
+      entry: "product-to-investment",
       children: [
-        { toWrite: "product-to-investment", title: "Entry: from the product and the capacity to the route, the integration and the investment decision" },
+        {
+          id: "product-to-investment-entry", title: "From product to investment",
+          children: [
+            { tool: "product-to-investment", label: "From product to investment", why: "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant." },
+          ],
+        },
         {
           id: "process-synthesis", title: "Synthesis",
           children: [

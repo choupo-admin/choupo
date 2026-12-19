@@ -528,6 +528,9 @@ const UnitOperationPrincipleTool = lazy(() =>
 const LocalBalanceTool = lazy(() =>
   import("./methods/LocalBalanceTool.js")
     .then((m) => ({ default: m.LocalBalanceTool })));
+const ProductToInvestmentTool = lazy(() =>
+  import("./methods/ProductToInvestmentTool.js")
+    .then((m) => ({ default: m.ProductToInvestmentTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -851,6 +854,7 @@ export function MethodsWorkspace() {
               : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
               : tool === "local-balance" ? <LocalBalanceTool />
+              : tool === "product-to-investment" ? <ProductToInvestmentTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

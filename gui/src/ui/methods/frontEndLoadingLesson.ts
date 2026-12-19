@@ -199,7 +199,7 @@ export const FEL_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Choupo at each stage",
     body: "The natural home of the engine is feasibility: a converged heat and material balance, a specification sheet per sized item, an "
-      + "equipment-factored capital cost and a discounted-cash-flow appraisal, which is what a Class 4 estimate is made of. Above and below that "
+      + "equipment-factored {@capital-cost|capital cost} and a discounted-{@cash-flow|cash-flow} appraisal, which is what a Class 4 estimate is made of. Above and below that "
       + "it serves part of each stage, and the table below states which part. A kinetic bed whose volume the engine solves, and exchangers "
       + "designed tube by tube, are FEED-level process work. The capital cost beside them is still factored from an equipment list, which is the "
       + "method of Class 4. Individual process items solved at FEED-like fidelity do not make the project definition FEED: the class follows the "
