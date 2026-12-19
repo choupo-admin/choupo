@@ -2324,6 +2324,19 @@ def base_run_kind(text, checks, when):
     return "full sweep" if sweep else "reach plan"
 
 
+def is_amend_of(repo, row, label):
+    """True for a recorded --amend of `label` that ran to its tally.  Its
+    tree stands on its base's green checks plus its own, so it is the base of
+    the next fix (2026-12-19: the second fix of a lote was measured from the
+    FIRST run and would have repeated 40 min of green gates)."""
+    if not row[3].startswith("--amend of "):
+        return False
+    f = verdict_store(repo) / f"{row[1]}.txt"
+    text = f.read_text() if f.is_file() else ""
+    return f"INTEGRATION VERDICT  {label} (" in text and \
+        not re.search(r"^STOPPED:", text, re.M)
+
+
 def amend_base(repo, wt, label, br_sha, base_sha, base_log):
     """The base of an --amend: the LAST recorded validation of a full
     integration of `label` (`bin/integrate <label>`), its integration commit
@@ -2334,7 +2347,8 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
     try:
         os.chdir(repo)
         rows = [r for r in vr.rows() if len(r) >= 4
-                and r[3] == f"bin/integrate {label}"]
+                and (r[3] == f"bin/integrate {label}"
+                     or is_amend_of(repo, r, label))]
     finally:
         os.chdir(cwd)
     if not rows:
