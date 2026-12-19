@@ -267,9 +267,13 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "The chemical potential on a pressure scale and on a composition scale",
+    defines: [
+      { id: "fugacity", name: "Fugacity",
+        terms: ["fugacity", "fugacities"] },
+    ],
     body: "The chemical potential is fixed only up to a datum, and a number of the engine is always a "
       + "difference from one.  Two scales make the difference a ratio that can be tabulated.  For a gas "
-      + "the {@fugacity|fugacity} \\(f_i\\) is the pressure of the ideal gas that would have the same "
+      + "the fugacity \\(f_i\\) is the pressure of the ideal gas that would have the same "
       + "chemical potential, so that the difference from the ideal-gas state at the same \\(T\\) is \\(RT\\) "
       + "times a logarithm of a ratio of fugacities; the fugacity coefficient \\(\\varphi_i = f_i/(x_i P)\\) is "
       + "its deviation from the ideal gas and is one for an ideal gas.  For a liquid the corresponding ratio is "
