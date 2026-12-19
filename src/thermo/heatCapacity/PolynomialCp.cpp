@@ -59,8 +59,11 @@ PolynomialCp::PolynomialCp(const DictPtr& dict)
     a_ = dict->lookupList("coefficients");
     if (a_.empty())
         throw std::runtime_error("PolynomialCp: 'coefficients' is empty");
-    if (a_.size() > 5)
-        throw std::runtime_error("PolynomialCp: at most 5 coefficients (a0..a4)");
+    //  Ten, not five: a curated fit of a reference formulation over a wide window
+    //  (liquid water, 273-523 K, 0.1 % in cp) needs degree 7; the closed-form
+    //  H and S below sum any length.
+    if (a_.size() > 10)
+        throw std::runtime_error("PolynomialCp: at most 10 coefficients (a0..a9)");
     if (dict->found("Trange"))
     {
         //  THREE STATES, and the middle one had no way to be written (AP3,

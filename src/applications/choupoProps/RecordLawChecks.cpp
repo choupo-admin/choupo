@@ -29,6 +29,8 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "thermo/ThermoPackageBuilder.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
+#include "thermo/liquidProperty/PureFluidLeaf.H"
+#include "thermo/pureFluid/PureFluidModel.H"
 #include "thermo/transport/LiquidConductivityModel.H"
 #include "thermo/transport/LiquidViscosityModel.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
@@ -135,6 +137,23 @@ double iapwsConductivity(const Database& db, double T)
     return pk->thermalConductivityLiquid(T, { 1.0 });
 }
 
+//  Liquid water's isobaric heat capacity from the tree's IAPWS-95 kernel, ON THE
+//  ISOBAR THE ENGINE'S LIQUID SURFACE LIVES ON: the base liquid enthalpy is a
+//  fixed-pressure function at P_ref = psat(298.15 K), psat the record's own
+//  vapour-pressure law (ThermoPackage::liquidPressureLegAt); the pressure term
+//  is added by the package from there.  Above 298 K that pressure lies below
+//  psat(T), so the liquid is the kernel's metastable root (s_molarLiquid), and
+//  cp = T (ds/dT)_P by a central difference (the kernel has no liquid-branch cp).
+double iapwsHeatCapacity(const Database& db, double T)
+{
+    static std::unique_ptr<Component> water;
+    if (!water) water = std::make_unique<Component>(db.loadComponent("water"));
+    const double Pref = water->vp().Psat_Pa(298.15);
+    const PureFluidModel& pm = liquidProperty::referenceFluidModel("IAPWS95", 18.015268);
+    const double d = 0.01;
+    return T * (pm.s_molarLiquid(T + d, Pref) - pm.s_molarLiquid(T - d, Pref)) / (2.0 * d);
+}
+
 const std::vector<Formulation>& formulations()
 {
     static const std::vector<Formulation> f = {
@@ -142,6 +161,19 @@ const std::vector<Formulation>& formulations()
           "IAPWS R15-11 (2011), background conductivity on the IF97 saturated-liquid"
           " density; its estimated uncertainty on the saturated-liquid line, Sec. 2.5",
           &iapwsConductivity },
+        //  IAPWS R6-95(2018) Sec. 6 and Fig. 3 (read in the release, 2026-12-19): the
+        //  estimated uncertainty of the isobaric heat capacity is 0.1 % in the liquid
+        //  between the saturation curve and 20 MPa, from the triple-point temperature
+        //  up to the critical region (0.2 % in the gas); no statistical meaning
+        //  ("the range of possible values as judged by IAPWS").  Above 298 K the
+        //  compared isobar (3.17 kPa) lies below psat(T): the liquid is the metastable
+        //  continuation, where the release states no tolerance of its own; its
+        //  smooth continuation is taken at the stable liquid's figure.
+        { "IAPWS-95", "liquidHeatCapacity", 0.001,
+          "IAPWS R6-95(2018), Sec. 6 and Fig. 3: estimated uncertainty of the isobaric heat"
+          " capacity of the liquid at pressures up to 20 MPa, 0.1 %; the isobar compared is the"
+          " one the liquid surface lives on, P_ref = psat(298.15 K)",
+          &iapwsHeatCapacity },
     };
     return f;
 }

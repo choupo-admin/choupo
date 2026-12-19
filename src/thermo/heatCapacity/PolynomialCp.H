@@ -31,7 +31,7 @@ Class
 Description
     Polynomial heat capacity in T:
 
-        Cp(T) = a_0 + a_1 T + a_2 T^2 + a_3 T^3 + a_4 T^4    [J/(mol·K)]
+        Cp(T) = a_0 + a_1 T + a_2 T^2 + ... + a_9 T^9    [J/(mol·K)]  (up to ten terms)
 
     Integration of Cp gives sensible enthalpy in closed form.
 \*---------------------------------------------------------------------------*/
