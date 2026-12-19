@@ -27,10 +27,10 @@ stream  extract                T                298.15           1e-4
 stream  feed                   T                298.15           1e-4
 stream  raffinate              T                298.15           1e-4
 stream  solvent                T                298.15           1e-4
-boundary global                 H_feeds_kW       -6247.67008734   1e-4
+boundary global                 H_feeds_kW       -6258.38315492   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -6247.66997296   1e-4
-boundary global                 residual_kW      -0.000114384666631 abs:0.001
+boundary global                 H_products_kW    -6258.3830405    1e-4
+boundary global                 residual_kW      -0.000114420999125 abs:0.001
 kpi     extractor01            E_shortcut       0.523600068696   1e-4
 kpi     extractor01            Kp_feedEnd       0.294675516745   1e-4
 kpi     extractor01            Kp_raffinateEnd  0.413497433028   1e-4

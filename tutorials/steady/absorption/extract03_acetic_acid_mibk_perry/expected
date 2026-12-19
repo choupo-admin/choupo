@@ -34,7 +34,7 @@ kpi     extractor01            soluteRecovery   0.995102842101   1e-4
 kpi     extractor01            solventToFeed    0.418748847888   1e-4
 kpi     extractor01            splitStages      5                1e-4
 kpi     extractor01            stages           5                1e-4
-boundary global                 H_feeds_kW       -579.622264372   1e-4
+boundary global                 H_feeds_kW       -580.258656      1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -579.622270281   1e-4
+boundary global                 H_products_kW    -580.25866191    1e-4
 boundary global                 noBoundary       false            exact
