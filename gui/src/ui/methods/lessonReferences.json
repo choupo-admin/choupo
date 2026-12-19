@@ -6002,7 +6002,7 @@
     "reboiler-condenser-choice": {
       "references": [
         {
-          "text": "Serth, R. W.; Lestina, T. G. (2014). Boiling Heat Transfer. In Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed., Academic Press/Elsevier, pp. 317\u2013360.",
+          "text": "Serth, R. W.; Lestina, T. G. (2014). Boiling Heat Transfer. In Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed., Academic Press/Elsevier, pp. 317–360.",
           "doi": "10.1016/b978-0-12-397195-1.00009-1",
           "note": "The chapter on boiling heat transfer behind the engine's kettle and thermosiphon sizing (the equations are in the Theory Guide); the chapter's selection rules are not used.",
           "verified": {
@@ -6012,7 +6012,7 @@
           }
         },
         {
-          "text": "Chen, J. C. (1966). Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow. Ind. Eng. Chem. Process Des. Dev. 5(3), 322\u2013329.",
+          "text": "Chen, J. C. (1966). Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow. Ind. Eng. Chem. Process Des. Dev. 5(3), 322–329.",
           "doi": "10.1021/i260019a023",
           "note": "Chen's two-term flow-boiling correlation of the thermosiphon's boiling zone (step 4).",
           "verified": {
@@ -6324,6 +6324,19 @@
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1145/368861.368871: authors, title, container, volume, pages and year matched (C259 numerics audit) (record carried to equations-to-result, C747 P11, 2026-12-19)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "economics-from-zero": {
+      "references": [
+        {
+          "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
+          "note": "The cost of manufacture, the fixed and working capital and the discounted cash flow the engine's appraisal follows; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit) (record carried to economics-from-zero, C525 K1, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
             "date": "2026-11-09"
           }
         }

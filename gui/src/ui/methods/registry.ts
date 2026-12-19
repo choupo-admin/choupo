@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -1033,6 +1033,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
     theory: "sec:ionic-solutions",
+  },
+  //  C525 K1 (2026-12-19): "The books of a plant, from zero", steps 1-7 of 12 (the three statements on one
+  //  plant, rung r0).  NOT LIVE until slice K2 adds steps 8-12 (the itemised working capital, money in
+  //  time, the IRR and payback, the break-even price, the loan and the tornado); then status becomes
+  //  "live" and the tool enters the node "Costs and risk" as its first child.
+  {
+    id: "economics-from-zero", level: "core",
+    blurb: "The three statements of one plant, one change at a time.",
+    label: "Books from zero",
+    discipline: "Process design & economics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (the depreciable life, the tax rate) to see which rows move and which stay.",
+    theory: "sec:economics-from-zero",
+    fedBy: "the economics object of three runs of tutorials/steady/economics (economics04, economics05, economics05b): the appraisal and the books' rows with the engine's labels and help sentences; recorded in gui/tests/fixtures/c525_economics_from_zero.json (bin/curate/c525_economics_runs.py)",
   },
   //  C747 P8 (2026-12-19): the entry chapter of the branch "Unit operations".  What every separation does to
   //  a feed and what is asked of it: the purity and the recovery, the separation factor of one stage, the
