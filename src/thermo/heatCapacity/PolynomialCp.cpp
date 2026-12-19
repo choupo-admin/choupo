@@ -145,6 +145,74 @@ PolynomialCp::PolynomialCp(const DictPtr& dict)
         }
     }
     owner_ = dict->lookupWordOrDefault("owner", "");
+
+    //  THE LAW OF CONTINUATION, declared by the record or absent.  Absent, the
+    //  polynomial itself is evaluated outside its window, as it always was.
+    if (dict->found("extrapolation"))
+    {
+        const std::string who =
+            owner_.empty() ? std::string("polynomial Cp") : "component '" + owner_ + "'";
+        const std::string law = dict->lookupWord("extrapolation");
+        if (law != "linear")
+            throw std::runtime_error("PolynomialCp: " + who + ": `extrapolation "
+                + law + ";` names no law of continuation (known: linear, the tangent"
+                  " at the edge of Trange; without the key the polynomial itself is"
+                  " evaluated outside its window)");
+        if (!(Tmax_ > Tmin_))
+            throw std::runtime_error("PolynomialCp: " + who + ": `extrapolation linear;`"
+                " continues the heat capacity from the edges of Trange, and the record"
+                " declares no Trange (Tmin Tmax) -- declare the window, or drop the key");
+        linear_ = true;
+        lo_ = edgeAt(Tmin_);
+        hi_ = edgeAt(Tmax_);
+    }
+}
+
+//  ---- THE TANGENT AT THE WINDOW'S EDGE (`extrapolation linear;`) -----------
+//
+//  cp(T) = cp_E + m (T - E) beyond the edge E, with cp_E and m the polynomial's
+//  own value and slope there, so cp and its slope are continuous.  The integrals
+//  are the exact ones of that piecewise cp, split at the edge:
+//      int_E^T cp dT    = cp_E (T-E) + m (T-E)^2 / 2
+//      int_E^T cp/T dT  = (cp_E - m E) ln(T/E) + m (T-E)
+//  so dH/dT = cp and dS/dT = cp/T everywhere, and H and S are continuous at E.
+PolynomialCp::Edge PolynomialCp::edgeAt(scalar E) const
+{
+    Edge e;
+    e.T = E;
+    scalar pwr = 1.0;
+    for (std::size_t k = 0; k < a_.size(); ++k)
+    {
+        e.cp += a_[k] * pwr;
+        if (k + 1 < a_.size()) e.slope += static_cast<scalar>(k + 1) * a_[k + 1] * pwr;
+        pwr *= E;
+    }
+    return e;
+}
+
+//  The edge T lies beyond, or null inside the window.  A tangent that has
+//  reached zero is refused BY NAME: a liquid whose heat capacity is zero or
+//  negative is not a state, and every enthalpy inversion assumes cp > 0.  The
+//  tangent is monotone, so testing the far end covers the whole path.
+const PolynomialCp::Edge* PolynomialCp::beyond(scalar T) const
+{
+    const Edge* e = (T < Tmin_) ? &lo_ : (T > Tmax_) ? &hi_ : nullptr;
+    if (e && !(e->cp + e->slope * (T - e->T) > 0.0))
+        throw std::runtime_error("PolynomialCp: "
+            + (owner_.empty() ? std::string("polynomial Cp") : "component '" + owner_ + "'")
+            + ": the heat capacity continued along the tangent at " + trimNum(e->T)
+            + " K (`extrapolation linear;`, value " + trimNum(e->cp) + " J/(mol K), slope "
+            + trimNum(e->slope) + " J/(mol K^2)) is " + trimNum(e->cp + e->slope * (T - e->T))
+            + " J/(mol K) at T = " + trimNum(T) + " K -- zero or negative, so the declared"
+              " continuation does not reach this temperature");
+    return e;
+}
+
+//  What the announcements say the number outside the window IS.
+std::string PolynomialCp::lawOutside() const
+{
+    return linear_ ? "continued along the tangent at the edge (`extrapolation linear;`)"
+                   : "extrapolated";
 }
 
 //  THE DECLARED WINDOW IS NOW USED (AP3).  Two distinct things can be wrong,
@@ -180,12 +248,12 @@ void PolynomialCp::noteRange(scalar T) const
             owner_.empty() ? "polynomial Cp" : "component '" + owner_ + "'",
             "evaluated at T = " + trimNum(T) + " K, OUTSIDE its declared "
             "Trange (" + trimNum(Tmin_) + " " + trimNum(Tmax_)
-            + ") -- extrapolated, still returned");
+            + ") -- " + lawOutside() + ", still returned");
         std::cerr << "[cp] polynomial Cp"
                   << (owner_.empty() ? std::string() : " for '" + owner_ + "'")
                   << " evaluated at T = " << T << " K, OUTSIDE its declared"
                      " Trange (" << Tmin_ << " " << Tmax_ << ").\n     The"
-                     " value is extrapolated: it is still returned (I4 --"
+                     " value is " << lawOutside() << ": it is still returned (I4 --"
                      " extrapolation is a legitimate choice), but it is no"
                      " longer covered by the fit.\n";
     });
@@ -249,11 +317,11 @@ void PolynomialCp::noteSpan(scalar Tref, scalar T) const
         if (!announcedSpan_.claim()) return;
         AdvisoryLog::instance().add(
             "validity", "warning", who,
-            span + " -- extrapolated, still returned");
+            span + " -- " + lawOutside() + ", still returned");
         std::cerr << "[cp] polynomial Cp"
                   << (owner_.empty() ? std::string() : " for '" + owner_ + "'")
-                  << " " << span << ".\n     The enthalpy/entropy difference is"
-                     " extrapolated over that part of the path: it is still"
+                  << " " << span << ".\n     The enthalpy/entropy difference is "
+                  << lawOutside() << " over that part of the path: it is still"
                      " returned (I4 -- extrapolation is a legitimate choice), but"
                      " it is no longer covered by the fit.\n";
     });
@@ -262,6 +330,8 @@ void PolynomialCp::noteSpan(scalar Tref, scalar T) const
 scalar PolynomialCp::Cp(scalar T) const
 {
     noteRange(T);
+    if (linear_)
+        if (const Edge* e = beyond(T)) return e->cp + e->slope * (T - e->T);
     scalar s = 0.0;
     scalar pwr = 1.0;
     for (scalar a : a_) { s += a * pwr; pwr *= T; }
@@ -291,6 +361,13 @@ scalar PolynomialCp::H(scalar T, scalar Tref) const
     //  used was the wrong sentence for a hundred cases at once.
     noteSpan(Tref, T);
 
+    //  The two ends brought to the window's edge, and the tangent's own integral
+    //  from the edge to the end.  Without the key both stay as given, +0 unread.
+    const Edge* eT   = linear_ ? beyond(T)    : nullptr;
+    const Edge* eRef = linear_ ? beyond(Tref) : nullptr;
+    auto tail = [](const Edge& e, scalar t)
+    { return (t - e.T) * (e.cp + 0.5 * e.slope * (t - e.T)); };
+
     // ∫ Cp dT = Σ a_k T^{k+1} / (k+1)
     auto integral = [&](scalar tau) {
         scalar s = 0.0;
@@ -302,7 +379,10 @@ scalar PolynomialCp::H(scalar T, scalar Tref) const
         }
         return s;
     };
-    return integral(T) - integral(Tref);
+    scalar h = integral(eT ? eT->T : T) - integral(eRef ? eRef->T : Tref);
+    if (eT)   h += tail(*eT, T);
+    if (eRef) h -= tail(*eRef, Tref);
+    return h;
 }
 
 scalar PolynomialCp::S(scalar T, scalar Tref) const
@@ -313,6 +393,16 @@ scalar PolynomialCp::S(scalar T, scalar Tref) const
     //  ∫ Cp/T dT
     //  = a_0 · ln(T/Tref) + Σ_{k≥1} a_k · (T^k − Tref^k) / k
     if (a_.empty()) return 0.0;
+
+    //  Split at the window's edge, as in H() above.
+    scalar tails = 0.0;
+    if (linear_)
+    {
+        auto tail = [](const Edge& e, scalar t)
+        { return (e.cp - e.slope * e.T) * std::log(t / e.T) + e.slope * (t - e.T); };
+        if (const Edge* e = beyond(T))    { tails += tail(*e, T);    T    = e->T; }
+        if (const Edge* e = beyond(Tref)) { tails -= tail(*e, Tref); Tref = e->T; }
+    }
     scalar s = a_[0] * std::log(T / Tref);
     scalar pwrT    = T;
     scalar pwrTref = Tref;
@@ -322,7 +412,7 @@ scalar PolynomialCp::S(scalar T, scalar Tref) const
         pwrT    *= T;
         pwrTref *= Tref;
     }
-    return s;
+    return linear_ ? s + tails : s;
 }
 
 } // namespace Choupo

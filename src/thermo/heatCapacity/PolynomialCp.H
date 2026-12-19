@@ -34,6 +34,11 @@ Description
         Cp(T) = a_0 + a_1 T + a_2 T^2 + ... + a_9 T^9    [J/(mol·K)]  (up to ten terms)
 
     Integration of Cp gives sensible enthalpy in closed form.
+
+    Outside Trange the polynomial itself is evaluated, announced, unless the
+    record declares `extrapolation linear;`: then cp continues along the tangent
+    at the window's edge and H and S are the exact integrals of that piecewise
+    cp, continuous at the edge.  A tangent that has reached zero is refused.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -83,7 +88,17 @@ private:
     //  its own once-per-instance flag.
     void noteSpan(scalar Tref, scalar T) const;
 
+    //  `extrapolation linear;` (2026-12-19): a polynomial of high degree is a
+    //  fit inside its window and nothing outside it -- liquid water's degree 7
+    //  reads 394 J/(mol K) at 764 K and is negative at 900 K.
+    struct Edge { scalar T = 0.0, cp = 0.0, slope = 0.0; };
+    Edge edgeAt(scalar E) const;
+    const Edge* beyond(scalar T) const;
+    std::string lawOutside() const;
+
     sVector a_;
+    bool   linear_ = false;
+    Edge   lo_, hi_;                    // read only when linear_
     scalar Tmin_ = 0.0, Tmax_ = 0.0;
     //  `Trange unknown;` -- a DECLARED absence, distinct from
     //  both a window and no key at all (AP3).

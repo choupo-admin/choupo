@@ -24,7 +24,9 @@ there: one home), so the fit adds at most 12 % to the formulation's tolerance in
 quadrature.  The residual of the ROUNDED coefficients, evaluated the way the
 engine evaluates them, is the one judged.  It prints the residual in cp and in
 the integrated H (from 298.15 K, the Kirchhoff datum), and the extrapolation
-down to 233 K and up to 623 K, where the polynomial is NOT claimed.
+down to 233 K and up to 623 K, where nothing is claimed: the bare polynomial and
+the tangent at the window's edge, which is what the engine evaluates there
+(`extrapolation linear;`, written by this script).
 
     fit_water_liquid_cp.py            print the table only
     fit_water_liquid_cp.py --write    rewrite the block (and its provenance entry) in water.dat
@@ -80,6 +82,14 @@ def horner_engine(c, T):
     return out
 
 
+def tangent_engine(c, t):
+    """Cp(T) outside the window as PolynomialCp evaluates `extrapolation linear;`."""
+    E = min(max(t, LO), HI)
+    cp = horner_engine(c, np.array([E]))[0]
+    slope = sum(k * a * E ** (k - 1) for k, a in enumerate(c) if k)
+    return cp + slope * (t - E)
+
+
 def hint_engine(c, T):
     out = np.zeros_like(T); pw = T.copy()
     for k, a in enumerate(c):
@@ -116,6 +126,7 @@ f"    //  Largest cp residual {res_max:.3f} %, integrated H from 298.15 K within
 "    model         polynomial;\n"
 f"    coefficients  {render(c)};\n"
 f"    Trange        ({LO:g}  {HI:g});\n"
+"    extrapolation linear;   // outside Trange: the tangent at the edge, announced (degree 7 diverges there)\n"
 "    check { formulation IAPWS-95; }   // evaluated over Trange within R6-95's own cp uncertainty\n"
 "}\n")
 
@@ -128,7 +139,7 @@ f"        method        \"weighted least squares (relative error in cp) of a deg
 "        fittedBy      \"bin/curate/fit_water_liquid_cp.py\";\n"
 f"        validity      ({LO:g} {HI:g});\n"
 f"        uncertainty   \"fit residual vs IAPWS-95: RMS {rms:.3f} %, max {res_max:.3f} % in cp; integrated H from 298.15 K within {h_max:.1f} J/mol; R6-95 states 0.1 % for liquid cp at these states (Fig. 3)\";\n"
-"        notes         \"IAPWS R6-95(2018) Sec. 6, Fig. 3: attribution to IAPWS; the polynomial is not claimed outside its Trange (the script prints the extrapolation)\";\n"
+"        notes         \"IAPWS R6-95(2018) Sec. 6, Fig. 3: attribution to IAPWS; nothing is claimed outside Trange, where cp continues along the tangent at the edge (extrapolation linear; the script prints it against the kernel)\";\n"
 "    }\n")
 
 
@@ -170,15 +181,15 @@ def main():
     print("  residual by temperature (cp %, H J/mol):")
     for t in (273.16, 298.15, 323.15, 373.15, 423.15, 473.15, 523.15):
         i = np.argmin(np.abs(Tw - t)); print(f"    {Tw[i]:7.2f} K  cp {cw[i]:8.4f}  {r[i] * 100:+8.4f} %   dH {dh[i]:+7.2f}")
-    print("  extrapolation (the polynomial is NOT claimed outside its window):")
-    print("      T/K   cp kernel   cp polynomial   diff %")
+    print("  extrapolation (nothing is claimed outside the window; the engine evaluates the tangent):")
+    print("      T/K   cp kernel   cp polynomial   diff %   cp tangent   diff %")
     for t in (233.15, 243.15, 253.15, 263.15, 270.15, 530.15, 548.15, 573.15, 598.15, 623.15):
         i = np.argmin(np.abs(T - t))
-        p = horner_engine(c, np.array([t]))[0]
+        p = horner_engine(c, np.array([t]))[0]; q = tangent_engine(c, t)
         if abs(T[i] - t) > 0.3:
-            print(f"    {t:7.2f}   (kernel: no liquid root on the isobar)   {p:8.4f}")
+            print(f"    {t:7.2f}   (kernel: no liquid root on the isobar)   {p:8.4f}              {q:8.4f}")
             continue
-        print(f"    {T[i]:7.2f}   {cps[i]:8.4f}   {p:8.4f}     {(p / cps[i] - 1) * 100:+7.3f}")
+        print(f"    {T[i]:7.2f}   {cps[i]:8.4f}   {p:8.4f}     {(p / cps[i] - 1) * 100:+7.3f}    {q:8.4f}   {(q / cps[i] - 1) * 100:+7.3f}")
     Te = np.arange(233.15, 623.151, 1.0)
     pe = horner_engine(c, Te)
     print(f"  polynomial cp over 233.15-623.15 K: min {pe.min():.3f} at {Te[np.argmin(pe)]:.2f} K, "
