@@ -22,7 +22,7 @@ Nitrobenzene hydrogenated to aniline in a hydrogen loop, the aniline dried and f
 | steam raised (steamMP, 11 bar) | 3073 kmol/h, 55.36 t/h, 200.1 C (16 K of superheat) on 37 530 kW | "high pressure steam" (see below) |
 | recycle iterations | 1 Newton iteration on the tear `recycleGas` (6 variables, from the 0/ seeds, see below) | -- |
 
-Duties (kW; + added, - removed): feed vaporiser-preheater +38 507 (dowthermA: no feed-effluent exchange modelled, see "Weak points"); steam generator -37 530 (on a heat wire to the boiler, so it is billed once, as steam); cooler 160 -> 40 C -21 943; separator +22 (isothermal flash at 2.9 bar after the bed's drop); recycle compressor 600 shaft (2.896 -> 3.013 bar, eta 0.75); degasser -0.5; crude-aniline preheater +548; dewatering column reboiler +1 101.37 (verified by its own envelope), condenser -575.83, reflux heater +9.86; letdown to 0.4 bar and 422 K -266.1; finishing column reboiler +6 575.25 (verified by its own envelope), condenser -6 569.71.
+Duties (kW; + added, - removed): feed vaporiser-preheater +38 554 (dowthermA: no feed-effluent exchange modelled, see "Weak points"); steam generator -37 530 (on a heat wire to the boiler, so it is billed once, as steam); cooler 160 -> 40 C -21 943; separator +22 (isothermal flash at 2.9 bar after the bed's drop); recycle compressor 600 shaft (2.896 -> 3.013 bar, eta 0.75); degasser -0.5; crude-aniline preheater +548; dewatering column reboiler +1 101.37 (verified by its own envelope), condenser -575.83, reflux heater +9.86; letdown to 0.4 bar and 422 K -266.1; finishing column reboiler +6 575.25 (verified by its own envelope), condenser -6 569.71.
 
 Closures: mass 100.000 % in total and 99.9993 % on the process scope.  The process residual is 0.124 kg/h on 17 375 kg/h, all of it in the reactor.  It comes from the component records' molar masses: 123.1094 + 3 x 2.016 against 93.12648 + 2 x 18.015, a gap of 0.0009 g per mole reacted, times 134.27 kmol/h.  The elements close exactly (worst element 0.0000 %; C, H, N, O to 2e-4 kmol/h).  Energy (first law at the plant boundary, element datum): residual -0.166 kW on 151 780 kW exchanged (-1.1e-4 %).  Pins: `pinned` under strict pins.  Every utility record a run allocates was pinned by hand (C728).
 
@@ -37,9 +37,9 @@ Closures: mass 100.000 % in total and 99.9993 % on the process scope.  The proce
 | organic layer from the settler | 173.69 kmol/h at 2.9 bar, H2 0.045 | 173.57 kmol/h at 1 atm (anilineDewatering01's decanter) | the plant makes 134.27 kmol/h of aniline (the stand-alone assumed 134.2), and the layer dissolves H2 |
 | dewatering distillate (decanter water draw) | 41.25 kmol/h, H2 0.0137 | 41.17 kmol/h | 41.17 on the plant's feed left 540 ppm of water in the product.  41.25 (the draw maximum is 41.5) gives 423 ppm |
 | dry aniline (dewatering bottoms) | 132.406 kmol/h at 455.47 K, x_water 0.00218 | 132.3956 kmol/h at 455.22 K, x_water 0.00251 | the larger draw |
-| dewatering reboiler / condenser | 1101.37 / -575.83 kW | 1109.05 / -581.13 kW | the feed is 0.1 kmol/h richer and carries 0.0137 kmol/h of H2 |
-| finishing product water / nitrobenzene | 423 / 0.7 ppm | 488 / 1.22 ppm | a drier feed, and less nitrobenzene (0.0092 against the stand-alone's assumed 0.0125 kmol/h: the bed converts more than the 99.99 % assumed, and some leaves in the water) |
-| finishing reboiler / condenser | 6575.25 / -6569.71 kW | 6582.98 / -6580.11 kW | the same column, a 0.01 kmol/h larger feed with less water |
+| dewatering reboiler / condenser | 1101.37 / -575.83 kW | 1102.42 / -574.55 kW | the feed is 0.1 kmol/h richer and carries 0.0137 kmol/h of H2 |
+| finishing product water / nitrobenzene | 423 / 0.7 ppm | 488 / 1.01 ppm | a drier feed, and less nitrobenzene (0.0092 against the stand-alone's assumed 0.0125 kmol/h: the bed converts more than the 99.99 % assumed, and some leaves in the water) |
+| finishing reboiler / condenser | 6575.25 / -6569.71 kW | 6582.74 / -6579.88 kW | the same column, a 0.01 kmol/h larger feed with less water |
 | separator | two steps, VL drum then LL boot at 40 C, 2.9 bar | vlle12: one-step VLLE at 10 bar, 14 % H2 | the one-step VLLE flash on this 95 % H2 feed did not verify (tpdNewton and Gibbs multi-start refused, announced) |
 
 ## Declared choices made in this slice
@@ -51,7 +51,7 @@ Closures: mass 100.000 % in total and 99.9993 % on the process scope.  The proce
 
 ## Weak points (announced, not hidden)
 
-* No feed-effluent exchange: the gas is preheated to 300 C by a utility (38.5 MW of dowthermA) while the effluent exports 37.5 MW as steam.  Ullmann says the heat of hydrogenation is used "for steam production and for heating up the recycle gas stream".  The heat-integrated loop is the next slice.
+* No feed-effluent exchange: the gas is preheated to 300 C by a utility (38.6 MW of dowthermA) while the effluent exports 37.5 MW as steam.  Ullmann says the heat of hydrogenation is used "for steam production and for heating up the recycle gas stream".  The heat-integrated loop is the next slice.
 * The aniline in the waste water (1.6 % of the production) is not recovered.  A real plant strips it.
 * Nitrobenzene pairs are IDEAL (no primary pair in hand).  The 0.7 ppm figure is a comparison, not a prediction.
 * The aniline-water pair is fit-consistency only.  It has no independent anchor until Griswold et al. 1940 is read.

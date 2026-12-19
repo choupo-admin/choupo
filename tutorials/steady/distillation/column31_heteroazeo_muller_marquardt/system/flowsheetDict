@@ -76,7 +76,7 @@
                    (refluxRatio, distillateRate), so the overhead rate
                    6.815e-3 mol/s was set where the run's reboiler
                    duty was 285 W with the earlier water and ethanol
-                   records; with the present ones it gives 282.3 W, 0.9 %
+                   records; with the present ones it gives 282.5 W, 0.9 %
                    below the experiment's, and the rate was not re-tuned.  The duty is a RESULT here, pinned in the
                    golden.
     distillate     78 mL/h (Table 1) of the measured SS2 decanter liquid
@@ -106,7 +106,7 @@ units
         {
             nStages        10;              // device stage + 8 trays + reboiler
             refluxRatio    0.01;            // the device stage's 1 % (see header)
-            distillateRate 6.815e-3 mol/s;  // the overhead vapour; gives Q_reboiler = 282.3 W
+            distillateRate 6.815e-3 mol/s;  // the overhead vapour; gives Q_reboiler = 282.5 W
             P              101.3 kPa;
             murphreeEfficiency 0.70;
             liquidPhases   two;            // the outer phase policy tests every stage liquid

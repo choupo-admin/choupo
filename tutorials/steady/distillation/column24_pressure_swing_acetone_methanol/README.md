@@ -2,11 +2,11 @@
 
 100 kmol/h of **50/50 acetone/methanol** (liquid, 320 K) is mixed with the
 recycle and fed to a **52-stage** column at **1.01325 bar (1 atm)**. Its
-distillate (x_acetone 0.756, below that pressure's azeotrope, 0.773) is pumped
+distillate (x_acetone 0.757, below that pressure's azeotrope, 0.773) is pumped
 to **10.1325 bar (10 atm)** and fed to a **62-stage** second column, where the
-azeotrope has moved to about x_acetone 0.39. The 10 atm distillate (0.408,
+azeotrope has moved to about x_acetone 0.39. The 10 atm distillate (0.410,
 cooled and let down) is the recycle. **Methanol** leaves the bottom of the first
-column and **acetone** the bottom of the second, at 0.99997 and 0.99897 mole
+column and **acetone** the bottom of the second, at 0.99996 and 0.99896 mole
 fraction. The design is the one of Luyben, *Ind. Eng. Chem. Res.* 47 (2008)
 2696-2707 (doi 10.1021/ie701695u), Fig. 2 (p. 2697) and Table 1 (p. 2698),
 scaled from his 540 kmol/h feed to 100 kmol/h, so a student can compare it number by
@@ -50,15 +50,15 @@ his purities (below).
 | azeotrope 1 atm, x_acetone / T | 0.776 / 328 K (Fig. 1A) | 0.773 / 328.5 K | -0.003 / +0.5 K |
 | azeotrope 10 atm, x_acetone / T | 0.375 / 408 K (Fig. 1A) | 0.390 / 406.6 K (at 10 bar) | +0.015 / -1.4 K |
 | recycle D2 (kmol/h) | 34.89 (D2/F = 0.349) | 34.89 | 0 (given) |
-| LP distillate D1 x_acetone | 0.75 (spec) | 0.7563 | +0.006 |
-| HP distillate D2 x_acetone | 0.40 (spec) | 0.4079 | +0.008 |
-| LP bottoms x_MeOH | 0.995 (spec) | 0.99997 | +0.005 |
-| HP bottoms x_acetone | 0.994 (spec) | 0.99897 | +0.005 |
+| LP distillate D1 x_acetone | 0.75 (spec) | 0.7569 | +0.007 |
+| HP distillate D2 x_acetone | 0.40 (spec) | 0.4097 | +0.010 |
+| LP bottoms x_MeOH | 0.995 (spec) | 0.99996 | +0.005 |
+| HP bottoms x_acetone | 0.994 (spec) | 0.99896 | +0.005 |
 | LP bottoms / HP bottoms T | 345 K / 418 K | 337.7 K / 416.2 K | -7.3 K / -1.8 K |
-| QR1 (kW per 100 kmol/h; MW at 540) | 2926 (15.8 MW, Table 1) or 2735 (14.77 MW, Fig. 2) | 2871.6<!--golden: kpi lpColumn Q_reboiler_kW--> (15.51 MW) | -1.9 % / +5.0 % |
-| QC1 | 2796 (15.1 MW, Table 1) or 2793 (15.08, Fig. 2) | 2828.8<!--golden: kpi lpColumn Q_condenser_kW *-1--> (15.28 MW) | +1.2 % |
-| QR2 | 1374 (7.42 MW) | 1462.0<!--golden: kpi hpColumn Q_reboiler_kW--> (7.89 MW) | +6.4 % |
-| QC2 | 1085 (5.86 MW) | 1236.3<!--golden: kpi hpColumn Q_condenser_kW *-1--> (6.68 MW) | +13.9 % |
+| QR1 (kW per 100 kmol/h; MW at 540) | 2926 (15.8 MW, Table 1) or 2735 (14.77 MW, Fig. 2) | 2911.9<!--golden: kpi lpColumn Q_reboiler_kW--> (15.72 MW) | -0.5 % / +6.5 % |
+| QC1 | 2796 (15.1 MW, Table 1) or 2793 (15.08, Fig. 2) | 2869.1<!--golden: kpi lpColumn Q_condenser_kW *-1--> (15.49 MW) | +2.6 % |
+| QR2 | 1374 (7.42 MW) | 1471.3<!--golden: kpi hpColumn Q_reboiler_kW--> (7.95 MW) | +7.1 % |
+| QC2 | 1085 (5.86 MW) | 1245.6<!--golden: kpi hpColumn Q_condenser_kW *-1--> (6.73 MW) | +14.8 % |
 | T of condensers | 328 K / 407 K (p. 2698) | 328.5 K / 407.2 K | +0.5 / +0.2 K |
 
 Luyben's own Fig. 2 (QR1 14.77 MW) and Table 1 (15.8 MW) disagree with each
@@ -72,30 +72,30 @@ other; both are shown.
   1 atm (not reviewed by a human) and an IDEAL vapour. At 1 atm that costs
   almost nothing (azeotrope 0.773 against 0.776). At 10 atm it costs the
   azeotrope position (+0.015, so the HP distillate is richer in acetone than
-  his 0.40: with his R and D, 0.408), and the real vapour (phi below 1 for both
+  his 0.40: with his R and D, 0.410), and the real vapour (phi below 1 for both
   components at 400 K) is absent, which moves relative volatility and
-  therefore the high-pressure duties (+7 % and +14 %).
+  therefore the high-pressure duties (+7 % and +15 %).
 * **Specifications.** Luyben fixes purities and lets R and D follow; here R and D
   are fixed to his values, so the purities (and the distillate compositions
-  0.756 and 0.408, against his 0.75 and 0.40) are the model's answer. They
-  are above his bottoms specifications (99.997 and 99.897 against 99.5 and 99.4).
+  0.757 and 0.410, against his 0.75 and 0.40) are the model's answer. They
+  are above his bottoms specifications (99.996 and 99.896 against 99.5 and 99.4).
 * **Energy balance of the columns.** Both columns run `model fullMESH`, the
   rigorous stage-by-stage model: every stage carries its own energy balance,
   so, like his simulator, the vapour and liquid traffic is resolved stage by
   stage and the reboiler's own envelope (V_N h_V + B h_L - L_(N-1) h_L - H of
-  the feed) equals the duty, 2871.6 kW (LP) and 1462.0 kW (HP), to 1e-6 kW.
-  The duties come out within 1.7 % (QR1, against Table 1) and 6.8 % (QR2) of
+  the feed) equals the duty, 2911.9 kW (LP) and 1471.3 kW (HP), to 2e-6 kW.
+  The duties come out within 0.5 % (QR1, against Table 1) and 7.1 % (QR2) of
   his, for the reasons of the thermodynamics bullet above.
 * **What `model simultaneous` would have assumed.** `simultaneous` is the
   constant-molar-overflow (CMO) MESH Newton: the vapour flow is the same on
   every stage (V = (R+1) D, liquid change only at the feed), so no stage energy
   balance is solved. Its reboiler duty is still the column's overall first law
-  minus the condenser duty, which here gave 2873.7 and 1462.3 kW, within 0.1 %
+  minus the condenser duty, which here gives 2909.7 and 1467.0 kW, within 0.3 %
   of the full MESH; but CMO assumes equal molar latent heats, and acetone
   (about 31 kJ/mol) and methanol (about 35 kJ/mol) differ by about 12 %
   (17 % of the smaller). The reboiler's own envelope on CMO traffic then
-  disagreed with its duty (3355 kW against 2874 kW in the LP column; 1245 kW
-  against 1462 kW in the HP column), the whole difference being carried by the
+  disagreed with its duty (3335 kW against 2910 kW in the LP column; 1271 kW
+  against 1467 kW in the HP column), the whole difference being carried by the
   reboiler, and the run announced the energy closure as by construction, not
   verified. `fullMESH` removes the difference: envelope equals duty. Use
   `simultaneous` for a fast, well-behaved column whose components have similar
@@ -107,7 +107,7 @@ other; both are shown.
 * **Feed.** Fig. 2 shows two feed arrows on his LP column (stages 37 and
   42; which is the fresh feed and which the recycle is not readable); here the
   mixed stream f1 enters on 37.
-* **Bottoms temperature.** The LP bottoms are 337.5 K here against his 345 K
+* **Bottoms temperature.** The LP bottoms are 337.7 K here against his 345 K
   (p. 2698 lists temperatures of the reflux drums, 328 and 407 K; the bottoms
   values are read from his Fig. 2). A 99.5 % methanol bottoms at 1 atm boils
   near 338 K on this record, so the gap is a difference of the readings or of

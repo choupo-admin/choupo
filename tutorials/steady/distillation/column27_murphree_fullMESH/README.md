@@ -21,7 +21,7 @@ partial condenser stage 1 would be the condenser and stay at equilibrium too.
 
 ## What to look at
 
-* `x_D(benzene)`: 0.9459 here against 0.9776 on ideal stages (`column06`).
+* `x_D(benzene)`: 0.9460 here against 0.9776 on ideal stages (`column06`).
 * The run line `[column] Murphree vapour efficiency E_MV = 0.7 in the MESH rows`:
   it names the trays, the equilibrium devices and the Jacobian used (dense
   finite differences: a tray's vapour depends on every stage below it).

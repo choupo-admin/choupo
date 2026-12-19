@@ -21,10 +21,10 @@ met with margin and the profile is pinched only at the ends.
 |---|---|---|
 | product, aniline (mass, by difference) | 99.951 % | min 99.9 %: MET |
 | product, water | 488 ppm by mass | max 500 ppm: MET (narrowly: all the water of the feed goes overhead) |
-| product, nitrobenzene | 1.22 ppm by mass (mole fraction 9.2e-7) | max 2 ppm: met, but see the pair below |
+| product, nitrobenzene | 1.01 ppm by mass (mole fraction 7.7e-7) | max 2 ppm: met, but see the pair below |
 | bottoms | 0.4956 kmol/h at 425.36 K, x_nitrobenzene 0.0250 (all water gone) | -- |
-| condenser (total) | -6580.11 kW | -- |
-| reboiler | 6582.98 kW, VERIFIED by the reboiler's own envelope (same value) | -- |
+| condenser (total) | -6579.88 kW | -- |
+| reboiler | 6582.74 kW, VERIFIED by the reboiler's own envelope (same value) | -- |
 
 Mass, element and energy closures: mass 100.000 %, worst element 0.0000 %,
 plant first-law residual 0.0000 kW.  The bottoms stream is a 0.5 kmol/h
@@ -53,7 +53,7 @@ evaluation left in this run is the 298.15 K enthalpy datum
    a COMPARISON of an ideal-pair result with a specification, not a
    prediction.  The relative volatility is set by the two vapour pressures
    (the nitrobenzene Antoine line is inside its range here); a real pair
-   could move the result.  Margin: 1.22 against 2 ppm, a factor 1.6.
+   could move the result.  Margin: 1.01 against 2 ppm, a factor 2.0.
 2. **The aniline-water pair is the case's own UNIQUAC record**, fitted by the
    engine to mutual-solubility data (fit-consistency only).  The water goes
    overhead with the aniline: the column cannot lower it below the feed's

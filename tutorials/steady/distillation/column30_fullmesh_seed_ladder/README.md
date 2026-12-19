@@ -14,10 +14,10 @@ started from that unconverged iterate; Levenberg-Marquardt ended at
 **After.** The CMO phase runs the same announced ladder as a `simultaneous`
 column (default seed fails, thermodynamic retry fails, rung 2 fails, rung 3
 converges in 517 steps) and seeds the full MESH, which converges in 5
-iterations (|F| 4.7e-14). Reactive full-MESH columns are unchanged.
+iterations (|F| 7.8e-14). Reactive full-MESH columns are unchanged.
 
-**Numbers.** T_top 438.74 K, Q_reboiler 4769.146 kW; the reboiler's own
-envelope on the solver's stage traffic gives 4769.146 kW (gap -5.8e-7 kW).
+**Numbers.** T_top 438.74 K, Q_reboiler 4793.755 kW; the reboiler's own
+envelope on the solver's stage traffic gives 4793.755 kW (gap -5.8e-7 kW).
 
 Held by `bin/curate/check_column_diagnosis.py` arm (f6) and the case's golden.
 Theory Guide `sec:column-thermo-seed` (seed ladder under `fullMESH`).

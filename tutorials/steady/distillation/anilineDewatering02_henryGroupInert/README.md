@@ -32,7 +32,7 @@ x <= 0 for 'nitrobenzene'`.  Two defects, both at the decanter:
 
 The same as `anilineDewatering01_decanter` to round-off (run 2026-12-15):
 anilineDry 0.0367765457395 kmol/s at 455.2157396 K in both; reboiler
-1102.42302752 kW in both; x_nitrobenzene on every stage equal to
+1102.423 kW in both; x_nitrobenzene on every stage equal to
 11 significant figures.  The PATH differs and is announced: the package's K is
 not gamma x R(T) for a Henry solute, so the MESH Jacobian is by finite
 differences, and the stage-stability certificate reports NOT CERTIFIABLE (the

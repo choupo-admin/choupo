@@ -30,7 +30,7 @@ rate-based (total reflux on trays is accepted since C765), a `reaction {}`, a co
 stage's pressure, and a `pressureDesign` below the reboiler's pressure.
 
 Against column06 (uniform pressure): T_bottom 385.06 K against 382.72 K, reboiler
-duty 1330.36 kW against 1325.09 kW.
+duty 1343.73 kW against 1338.47 kW.
 
 The 0.5 kPa per tray is an input of this tutorial, not a measurement.
 Theory Guide, section "The pressure of each stage" (`sec:column-pressure-profile`).
