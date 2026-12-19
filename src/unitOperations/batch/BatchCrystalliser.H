@@ -171,10 +171,10 @@ private:
     bool        timeSeen_   = false;
     scalar      segStart_   = 0.0;
     scalar      segMu3Start_ = 0.0;
-    scalar      segMolalityStart_ = 0.0;   // mol/kg solvent, at segStart_
+    scalar      segMolalityStart_ = 0.0;   // mol/kg water, at segStart_
     bool        useElec_ = false, mixedSolvent_ = false;   // the resolver's path
     scalar      dHcrystConst_ = 0.0;       // J/mol, operation.dHcryst
-    scalar      molality_() const;         // of the liquor, mol/kg solvent
+    scalar      molality_() const;         // of the liquor, mol/kg water
     std::vector<SimulationResult::EnergyRecord> energyLog_;
     void closeSegment_(scalar t);
 };

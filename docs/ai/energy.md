@@ -246,8 +246,12 @@ component-level `standardThermochemistry` block is **forbidden** — it is a sec
 of truth that silently drifts from the ions (*trees never store derivatives*),
 and `bin/curate/check_ion_pins.py` exits 1 if it ever returns.  The crystalliser
 reads the **`dissolutionEnthalpy` straight** for the heat of crystallisation
-(single-sourced, real even for unfitted / mixed-solvent salts — the `dHcryst
-0.0` placeholder is gone), and a **nonvolatile salt never routes through the
+at 298.15 K, and away from it the difference between the aqueous ions and the
+crystal, each with its own heat capacity (`solidHeatCapacity {}` on the salt;
+without one the duty stays at 298.15 K, announced).  A fitted pair adds its heat
+of dilution, in a MIXED SOLVENT too: the aqueous curve at mol per kg of WATER,
+in the streams and in the duty, with one advisory that a mixed-solvent curve is
+an unfitted gap (Theory Guide `sec:dissolution-anchor`), and a **nonvolatile salt never routes through the
 ideal-gas reference** (`h_pure_ig`) — it takes the solid / aqueous rung.
 
 **A model boundary is NOT a physical device.** Nothing physical happens between

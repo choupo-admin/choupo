@@ -1553,6 +1553,11 @@ Each carries ρ, F_M (Turton), σ_y, max T, max P.
   caught).  Each type's form and coefficient units: Theory Guide
   §"Several named laws in a record".  The five records holding two viscosity
   laws (benzene, ethanol, methanol, toluene, water) mark `preferred vogel;`.
+- **A MINERAL HEAT CAPACITY, `model robieHemingway;`** (`solidHeatCapacity`,
+  KCl is the example): Cp = A1 + A2 T + A3 T^-2 + A4 T^-0.5 + A5 T^2 in
+  J/(mol K), all five `coefficients` in the column order of USGS Bulletin 2131,
+  0 for a blank column.  A salt with a `dissolutionEnthalpy` and this block has
+  a crystal enthalpy at T; Theory Guide `sec:dissolution-anchor`.
 - **A LAW OF TYPE `table` (C398 slice (c)).**  `liquidViscosity`,
   `liquidHeatCapacity` and `solidHeatCapacity` may hold measured points as a
   named law: `crcMu { model table; interpolation logReciprocal; columns ( {

@@ -156,7 +156,7 @@ static double crystHeatPerMol(const ThermoPackage& thermo, const SatState& sat,
                               double T_op, double dHcrystConstant,
                               std::string& source)
 {
-    //  The liquor's molality before and after the crop [mol/kg solvent].
+    //  The liquor's molality before and after the crop [mol/kg water].
     const double kgSolvent = fd.F * fd.z[sat.iSolv] * thermo.comp(sat.iSolv).MW();  // kg/s
     const double nIn       = fd.F * fd.z[sat.iSolute];                              // kmol/s
     const double mFrom = 1000.0 * nIn / kgSolvent;

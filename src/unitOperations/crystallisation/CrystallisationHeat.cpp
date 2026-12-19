@@ -80,23 +80,18 @@ scalar crystallisationHeatPerMol(const ThermoPackage& thermo,
                           " to T_op (no solidHeatCapacity {}), so the duty omits"
                           " (Sum nu cpAq - Cp_crystal)(T_op - 298.15 K) **";
         }
-        // FINITE-CONCENTRATION correction L2_bar(m_sat): ONLY when the Pitzer
-        // T-slots are calorimetrically fitted AND the path is aqueous (the
-        // mixed-solvent L_phi is its own future fit).
-        //  MIXED SOLVENT: the finite-concentration correction is DROPPED, and
-        //  the basis must say so.  L_phi is fitted on the aqueous surface, and
-        //  its mixed-solvent counterpart is a named future fit -- so skipping
-        //  it here is right.  What was wrong is that `source` went on reading
-        //  "dH_soln_inf (electrolyte dissolutionEnthalpy, ion-derived)", the
-        //  same string an aqueous case with no fit at all produces.  That
-        //  string travels into every duty record's basis, so a drowning-out
-        //  campaign recorded a heat whose omitted correction was invisible in
-        //  the record that exists to explain it.
-        if (mixedSolvent && el.calorimetricFit())
-            source += "  ** L2_bar(m_sat) NOT applied: the calorimetric L_phi"
-                      " fit is aqueous and the solvent is mixed (its"
-                      " mixed-solvent counterpart is an unfitted gap) **";
-        if (!mixedSolvent && el.calorimetricFit())
+        // FINITE-CONCENTRATION correction, when the Pitzer T-slots are
+        // calorimetrically fitted.  A MIXED SOLVENT CARRIES IT TOO: the duty is
+        // the enthalpy difference of the streams, and the enthalpy is one
+        // continuous state function.  The brine fed is pure water and salt and
+        // carries L_phi; if the mixed liquor it becomes did not, the balance
+        // would lose the whole heat of dilution at the first drop of
+        // antisolvent.  So H_liquid_formation and this duty read the same
+        // curve at the same molality.  WHAT IS NOT KNOWN: the curve is the
+        // AQUEOUS one, read at moles of salt per kg of WATER; a mixed-solvent
+        // curve is an unfitted gap.  The stream-enthalpy door raises that
+        // advisory, and the basis below repeats it.
+        if (el.calorimetricFit())
         {
             //  The crop leaves a liquor that goes from mFrom to mTo, so the
             //  heat per mole of crystal is the INTEGRAL one,
@@ -113,6 +108,9 @@ scalar crystallisationHeatPerMol(const ThermoPackage& thermo,
                 ? " + mean L2_bar over the crop, " + std::to_string(mFrom) + " to "
                   + std::to_string(mTo) + " mol/kg (calorimetric fit)"
                 : std::string(" + L2_bar(m_liquor) (calorimetric fit)");
+            if (mixedSolvent)
+                source += "  ** the aqueous L_phi curve, read at mol per kg of"
+                          " WATER: a mixed-solvent curve is an unfitted gap **";
             const scalar mMax = el.lphiValidityMax(), mHigh = std::max(mFrom, mTo);
             if (mMax > 0.0 && mHigh > mMax)
                 source += "  ** EXTRAPOLATED: " + std::to_string(mHigh)
