@@ -25610,10 +25610,23 @@ t=\frac{L^{2}}{D}
 without a numerical factor; it fails once the fluid moves (the P\'eclet number decides).  The pressure under a head of water is the elevation row of the
 engine's pipe over its rise, times the head, at the density of that pipe's water; the kilowatt-hour is $3.6$\,MJ by definition.  The heat to bring a
 kilogram of water from ambient temperature to its boiling point at atmospheric pressure is the difference of two enthalpies of the reference
-equation, and its evaporation is the saturation row $h_\mathrm{LV}$; their ratio is the page's quotient.  Validity: the gas is ideal where the
-pressure is changed on the page; liquid diffusivities are at infinite dilution; the record's viscosity law holds inside its window.  Cases:
+equation, and its evaporation is the saturation row $h_\mathrm{LV}$; their ratio is the page's quotient.  The entropy of vaporisation at the boiling point
+is the page's quotient
+\begin{equation}\label{eq:om-trouton}
+\Delta s_\mathrm{vap}=\frac{\Delta h_\mathrm{vap}}{T_b}
+\end{equation}
+of two engine rows (Trouton's rule: nearly one number for liquids without association; the two liquids with hydrogen bonds lie above it); the vapour
+pressures are drawn on a logarithmic axis against $1/T$ and against $T_b/T$, only inside the window of each record's law.  The ratio of the rate
+constants of the case's Arrhenius law at two temperatures ten kelvin apart is a quotient of two engine rows; it falls with temperature at one
+activation energy.  The overall coefficient is the reciprocal of the sum of the three resistances of the exchanger, shown beside the engine's value;
+the film coefficients of a gas and of a liquid are drawn on one logarithmic bar.  The cost rule is drawn as the relative cost against the relative
+size by the function of Section~\ref{sec:plant-cost}, with an exponent the page declares and no price.  Validity: the gas is ideal where the
+pressure is changed on the page; liquid diffusivities are at infinite dilution; the record's viscosity law holds inside its window; the curves of
+the vapour pressure are a recorded run, not golden rows.  Cases:
 \code{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}, \code{headNumbers02\_fluid\_map\_20C},
-\code{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}, \code{tutorials/steady/hydraulics/pipe01\_water\_line}.
+\code{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}, \code{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin},
+\code{heatExchanger02\_geometry\_U}, \code{condenser01\_film\_nusselt}, \code{heatExchanger06\_gas\_cooler\_in\_tubes},
+\code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
 Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
 
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}

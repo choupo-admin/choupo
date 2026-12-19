@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 150 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 151 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -72,6 +72,7 @@ Local balances and the fluxes of momentum, heat and mass; dimensional analysis c
 - Dimensionless groups: ratios of mechanisms (`dimensionless-groups`, I): What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.
 - Dimensional analysis and the form of correlations (`correlation-simplicity`, I): Why dimensional analysis leaves correlations arbitrary, and what makes them simple.
 - Separation of time scales (`fast-and-slow`, A): Reduced models from fast and slow variables, with error and window.
+- Orders of magnitude (`orders-of-magnitude`, C): The numbers an engineer carries, each with its reason and its limit.
 
 ### 4. Reaction engineering
 
@@ -224,7 +225,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Chemical equilibrium (`chemical-equilibrium`): `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
 - Electrolyte solutions (`electrolyte-solutions`): `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
 - Electrolyte activity models (`electrolyte-model-choice`): `electrolyte-models`, `electrolyte-engineering`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-side-by-side`.
-- Dimensional analysis and scales (`modelling`): `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`.
+- Dimensional analysis and scales (`modelling`): `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
 - 4. Reaction engineering (`reactors`): `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
 - Fluid movement (`pressure-and-flow`): `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.

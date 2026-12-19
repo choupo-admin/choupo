@@ -100,7 +100,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "dimensionless-groups",
       toolLabel: "Dimensionless groups",
       stepTitle: "Three diffusivities with one unit",
-      body: "That chapter defines the kinematic viscosity and the thermal diffusivity that the next step puts on one ruler.",
+      body: "That chapter defines the two quantities of this unit that the next step puts on one ruler.",
     },
   },
   {
@@ -153,7 +153,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "dimensionless-groups",
       toolLabel: "Dimensionless groups",
       stepTitle: "Reynolds number: inertia against viscous diffusion",
-      body: "That chapter uses the kinematic viscosity of this map in the Reynolds number.",
+      body: "That chapter uses the kinematic viscosity of this map in its first group.",
     },
   },
   {
@@ -194,23 +194,151 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       body: "That chapter reads the dome of water and the latent heat as the entropy difference times the temperature.",
     },
   },
+  {
+    n: 7,
+    title: "Latent heat, boiling point and vapour pressure",
+    defines: [
+      { id: "trouton-rule", name: "Trouton's rule",
+        terms: ["Trouton's rule", "entropy of vaporisation"] },
+    ],
+    body: "At the boiling point the molar latent heat divided by the boiling temperature is the entropy of vaporisation, and "
+      + "Trouton's rule says that it is nearly one number for liquids whose molecules do not associate.  The "
+      + "card reads the latent heat and the boiling temperature the package itself finds for toluene, water and ethanol, forms "
+      + "the quotient, and shows how far the two liquids with hydrogen bonds lie above the rule: the rule is a statement about "
+      + "the order of the liquid, and it fails where the liquid is more ordered than a simple one.  The chart then draws "
+      + "the {@vapour-pressure|vapour pressure} of the three on a logarithmic axis, against the reciprocal of the "
+      + "temperature, where each curve is nearly straight with the slope of the latent heat "
+      + "({@clapeyron-equation|Clapeyron equation}), and against the boiling temperature over the temperature, where the "
+      + "rule says the three curves nearly coincide.  Each curve is drawn only inside the window of its record's law "
+      + "({@antoine-equation|Antoine equation} or its successor), so no point is an extrapolation.  The numbers are the "
+      + "page's quotients of engine rows; the curves are a recorded run of the case, which the case's expected file counts "
+      + "and does not store.",
+    formula: String.raw`\Delta s_{vap} = \frac{\Delta h_{vap}}{T_b}`,
+    where: [
+      { sym: "\\Delta s_{vap}", means: "The entropy of vaporisation at the boiling point: the page's quotient.", unit: "J/(mol K)" },
+      { sym: "\\Delta h_{vap}", means: "The molar latent heat at the boiling point the package finds.", unit: "J/mol" },
+      { sym: "T_b", means: "The boiling temperature at atmospheric pressure, from the boiling temperature the package finds.", unit: "K" },
+    ],
+    leadsTo: {
+      tool: "pure-fluid-states",
+      toolLabel: "States of a pure fluid",
+      stepTitle: "Latent heat and the slope of the saturation line",
+      body: "That chapter derives the latent heat as the temperature times the entropy difference.",
+    },
+  },
+  {
+    n: 8,
+    title: "Rate and temperature",
+    body: "The statement that a rate doubles for every ten kelvin is one point of a surface.  The case writes a first-order "
+      + "{@arrhenius-law|Arrhenius law} with one activation energy and evaluates it at four temperatures, two near room "
+      + "temperature and two where a plant runs; the preexponential factor is the author's and cancels in every ratio.  "
+      + "The ratio of the rate constants for ten kelvin is the page's quotient of two engine rows.  The reason is that the "
+      + "logarithm of the rate constant is a straight line in the reciprocal of the temperature, so ten kelvin is a "
+      + "smaller step in that variable the hotter the fluid is.  The statement fails with the temperature and with the "
+      + "activation energy, and for a mechanism with competing steps, which follows no single line.  The card asks for the "
+      + "ratio first.",
+    leadsTo: {
+      tool: "how-do-we-know-k",
+      toolLabel: "Rate constants from experiments",
+      stepTitle: "Temperature dependence: the modified Arrhenius law",
+      body: "That chapter fits the activation energy that this step takes as given.",
+    },
+  },
+  {
+    n: 9,
+    title: "Film coefficients and the resistance that governs",
+    body: "The film coefficient of a fluid against a wall is the product of a Nusselt number and the conductivity of the "
+      + "fluid over a length ({@nusselt-number|Nusselt number}).  At a {@reynolds-number|Reynolds number} of the same order the Nusselt number "
+      + "is of one size for a gas and for a liquid, so the coefficients differ as the conductivities do, as step 2 showed.  "
+      + "The chart puts five film coefficients of three shipped exchangers on one logarithmic bar: a gas and water in the "
+      + "same tubes, water across a bundle, and steam condensing.  The overall coefficient of "
+      + "an exchanger is the reciprocal of the sum of its resistances ({@overall-heat-transfer-coefficient|overall "
+      + "coefficient}), because the same heat crosses each layer in turn; the resistance that is largest governs, and the "
+      + "card names it from the case's own rows.  The page's sum of the three resistances is compared with the engine's "
+      + "overall coefficient, so one quantity is shown with one value.  The picture of resistances in series fails with "
+      + "radiation, a parallel path that is not linear in the temperature difference, and with a fin, whose area is not "
+      + "common to the two sides.  The {@mass-transfer-coefficient|mass-transfer coefficient} follows from the heat-transfer one by the "
+      + "{@chilton-colburn-analogy|Chilton-Colburn analogy}, which fails where form drag adds to skin friction.",
+    leadsTo: {
+      tool: "heat-between-two-streams",
+      toolLabel: "Heat between two streams",
+      stepTitle: "Overall coefficient: resistances in series",
+      body: "That chapter writes the sum of resistances with the wall and the fouling.",
+    },
+  },
+  {
+    n: 10,
+    title: "Lines, tanks and the size of a plant",
+    body: "Two shipped lines carry fluids whose densities differ by a large factor, a liquid and a gas at pressure, and "
+      + "both have nearly the same {@friction-factor|friction factor}, because both flows are turbulent in a commercial "
+      + "pipe, where the factor depends weakly on the {@reynolds-number|Reynolds number}.  The card reads the two factors "
+      + "and the two densities from the golden rows of the two cases; the curve of the factor against the Reynolds number "
+      + "is drawn by the chapter on the line of pipe and is not redrawn here.  A well-mixed tank is a "
+      + "{@time-constant|time constant}, its volume over its throughput, and the chapter on the tank in time holds its "
+      + "run.  The cost of equipment rises with its size less than proportionally; the chart draws the power law of "
+      + "the plant-cost chapter, as the relative cost against the relative size, by that chapter's own function and "
+      + "with the exponent declared on this page.  It carries no price and no year, because the page reads none: the "
+      + "curve of the correlation itself needs the constants of an item's design sheet, which that chapter reads from a run.  "
+      + "Velocities and pressure drops of practice are in the guide of the reference ranges, not here.",
+    leadsTo: {
+      tool: "plant-cost",
+      toolLabel: "From purchased cost to fixed capital",
+      stepTitle: "Purchased cost as a function of size",
+      body: "That chapter holds the correlation with its local exponent and its validity range.",
+    },
+  },
+  {
+    n: 11,
+    title: "What a logarithmic scale hides, and what a balance does not prove",
+    defines: [
+      { id: "logarithmic-scale", name: "Logarithmic scale",
+        terms: ["logarithmic scale", "logarithmic axis"] },
+    ],
+    body: "On a logarithmic scale equal distances are equal ratios.  Three facts follow, each shown by the "
+      + "card.  The point halfway between two marks is their geometric mean, not their arithmetic mean.  A ratio that looks "
+      + "small on the axis is still a ratio: a factor of two is a third of a power of ten.  And a line that looks straight "
+      + "over a few powers of ten proves no power law: the latent heat of water, read from the same reference equation at "
+      + "three states, falls with temperature while the vapour-pressure chart of step 7 looks like three straight lines.  "
+      + "A last caution is of another kind.  The closure of a balance ({@balance-closure|balance closure}) is not the "
+      + "accuracy of a number: the gas cooler of step 9 closes its energy balance to the last digit while its film "
+      + "coefficient rests on one correlation, so a number that closes is consistent, not right.",
+    leadsTo: {
+      tool: "rules-of-thumb",
+      toolLabel: "Design heuristics",
+      stepTitle: "Deviation of a heuristic from a run",
+      body: "That chapter measures how far a rule of thumb lies from a run.",
+    },
+  },
+  {
+    n: 12,
+    title: "Recall",
+    body: "The numbers of the chapter are kept by repeating them.  The card lists nine of them and hides the engine's "
+      + "value; the reader types each from memory, and only then does the card show the engine's value, the head number "
+      + "(the same value rounded to two significant figures) and the distance in powers of ten.  A recalled number "
+      + "that is within a factor of three is useful for a first judgement of a result; one that is further away says "
+      + "which step to read again.  Nothing is stored: the page keeps no score.",
+  },
 ];
 
 export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "runs",
     title: "Runs of the chapter",
-    body: "Every number is read from a table written from the expected files of four shipped cases (water and nitrogen, "
-      + "the map of fluids, the boiling and the vapour pressure of water, and the water line of the hydraulics tutorials). "
-      + "Nothing runs on the page; the test of the chapter holds the table equal to the files again.",
+    body: "Every number is read from a table written from the expected files of nine shipped cases (water and nitrogen, "
+      + "the map of fluids, the boiling and the vapour pressure of water, the rate law at four temperatures, three exchangers, "
+      + "and two lines).  The three vapour-pressure curves of step 7 are a recorded run of the case, not golden rows: "
+      + "the case's expected file holds their point counts.  Nothing runs on the page; the test of the chapter holds the "
+      + "table equal to the files again.",
   },
   {
     id: "arithmetic",
     title: "Arithmetic of the page",
     body: "The page forms quotients and products of engine rows (the ratios, the kinematic viscosity, the thermal diffusivity, "
-      + "the dimensionless groups, the diffusion time, the spans, the heat and time of the kettle) and rounds each engine "
-      + "value to two significant figures.  The heater power, the volume, the shower flow, the higher gas pressure and the head "
-      + "of water are inputs the page declares, and the kilowatt-hour is a unit's definition.",
+      + "the dimensionless groups, the diffusion time, the spans, the heat and time of the kettle, the entropy of "
+      + "vaporisation, the ratio of two rate constants, the sum of resistances) and rounds each engine value to two "
+      + "significant figures.  The heater power, the volume, the shower flow, the higher gas pressure, the head of water, the "
+      + "exponent of the cost rule and the steam of the last problem are inputs the page declares; the kilowatt-hour is a "
+      + "unit's definition.  The page runs no physics of its own.",
   },
   {
     id: "water",
@@ -222,13 +350,14 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
     id: "gas",
     title: "Nitrogen stands for air",
     body: "Air as a mixture needs a molar mass that the property route does not print; nitrogen, four fifths of air, "
-      + "stands for it.  The gas is taken as ideal where the pressure card changes the pressure.",
+      + "stands for it.  The gas is taken as ideal where the pressure card changes the pressure.  The latent heat per "
+      + "kilogram of an organic liquid is not shown for the same reason.",
   },
   {
-    id: "unfinished",
-    title: "What the chapter does not yet contain",
-    body: "The latent heat and the vapour pressure against temperature, the rate of a reaction against temperature, the "
-      + "film coefficients, the lines and the size of a plant, the meaning of a logarithmic scale and the recall step "
-      + "are the next slice.  The chapter is not yet in the tree.",
+    id: "drawn",
+    title: "What is not drawn",
+    body: "The curve of the friction factor against the Reynolds number and the curve of purchased cost against size are "
+      + "produced by runs inside the chapters that own them; the facts of those chapters export no static data to draw, "
+      + "so this chapter draws only the power law of the cost rule and the two golden points of the lines.",
   },
 ];

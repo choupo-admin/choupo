@@ -130,7 +130,7 @@ export const RT_STEPS: readonly LessonStep[] = [
     title: "Decisions governed by a standard",
     body: "Pressure relief, fired equipment, toxic or flammable inventories, electrical area classification "
       + "and effluent limits are decided by the applicable code or standard and by review by a qualified "
-      + "engineer.  A heuristic of the guide for these items fixes an order of magnitude for a conceptual "
+      + "engineer.  A heuristic of the guide for these items fixes an {@order-of-magnitude|order of magnitude} for a conceptual "
       + "estimate (a first line of the cost, a first space allowance) and names the controlling standard; "
       + "a simulation that confirms the order of magnitude leaves the decision with the standard.  The "
       + "guide's opening disclaimer states the same division, and the chapters on relief, layout and effluent "

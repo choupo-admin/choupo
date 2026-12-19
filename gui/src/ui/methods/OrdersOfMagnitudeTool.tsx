@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   OrdersOfMagnitudeTool -- the chapter "Orders of magnitude: the numbers an
   engineer carries" (tool id `orders-of-magnitude`; BACKLOG C665 slice K1:
-  steps 1-6, charts C1 and C2), in the handbook form (lessonDocument.tsx).
+  steps 1-12, charts C1 to C5, the recall, quiz and problems), in the handbook form (lessonDocument.tsx).
 
   The page runs nothing.  Every value is a golden row of a case, read through
   ordersOfMagnitudeFacts.ts; the head number is the engine value rounded to
@@ -30,8 +30,12 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import { Plot, PLOT_COLORS, darkLayout } from "../plotting/plotly.js";
 import { ORDERS_LIMITS, ORDERS_OPENING, ORDERS_STEPS, RATIO_TEXT } from "./ordersOfMagnitudeLesson.js";
+import { ORDERS_QUIZ } from "./ordersOfMagnitudeQuiz.js";
 import {
   CASE_A, CASE_B, CASE_C, CASE_PIPE, CASE_PATH, KWH_IN_MJ, NU_DIAGONALS_M2S, PAGE_INPUTS, PIPE_DZ_M,
+  CASE_RATE, CASE_HX, CASE_COND, CASE_GAS_COOLER, CASE_GAS_LINE, COST_RULE,
+  arrheniusRows, closureGap, filmRatio, filmRows, geometricMidpoint, latentFall, lines, overallRows, problemSolutions,
+  recallItems, relativeCost, scanCurves, troutonRows, troutonSpread,
   cloudDistance, decadeGap, diffusionTime, dGas, dLiquid, fluidPoints, groups, headNumber, hydrogenViscosity,
   kettle, molarVolumes, pipeDensity, pressurePerMetre, pressureUnderHead, ratioRows, ratiosAtHighPressure,
   rulerMarks, spans,
@@ -290,14 +294,230 @@ function Step6(): JSX.Element {
   );
 }
 
-const CARDS: Record<number, JSX.Element | undefined> = { 2: <Step2 />, 3: <Step3 />, 4: <Step4 />, 5: <Step5 />, 6: <Step6 /> };
+// ---- step 7 ---------------------------------------------------------------------------------
+function Step7(): JSX.Element {
+  const rows = troutonRows();
+  const curves = scanCurves();
+  const [axis, setAxis] = useState<"inverse" | "reduced">("inverse");
+  const x = (c: { Tb: number }, T: number): number => (axis === "inverse" ? 1000 / T : c.Tb / T);
+  const colors = [PLOT_COLORS.accent, PLOT_COLORS.warm, PLOT_COLORS.accent2];
+  return (
+    <Frame id="step7" title="Entropy of vaporisation and the vapour pressure of three liquids">
+      {engineMark(CASE_C)}{pageMark("latent heat over boiling temperature; the curves are a recorded run of the same case, inside each record's window")}
+      <Predict id="trouton" question="What is the entropy of vaporisation of toluene, a liquid without hydrogen bonds?" unit="J/(mol K)" engine={rows[0]!.entropy} />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="trouton">
+          <Table.Thead><Table.Tr><Table.Th>liquid</Table.Th><Table.Th>boiling temperature, K</Table.Th><Table.Th>latent heat, J/mol</Table.Th><Table.Th>entropy of vaporisation, J/(mol K)</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{rows.map((r) => (
+            <Table.Tr key={r.id} data-trouton={r.id}><Table.Td>{r.label}{r.hbonded ? " (hydrogen bonds)" : ""}</Table.Td><Table.Td>{sig(r.Tb)}</Table.Td><Table.Td>{sig(r.hvap)}</Table.Td>
+              <Table.Td>{sig(r.entropy)}</Table.Td><Table.Td>{sig(r.head, 2)}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" mt="xs" data-trouton-spread={sig(troutonSpread())}>The liquids with hydrogen bonds stand {sig(troutonSpread(), 3)} times above the one without (page quotient of the means).</Text>
+      <Group gap={6} mt="xs">
+        <button type="button" data-axis="inverse" aria-pressed={axis === "inverse"} onClick={() => setAxis("inverse")} style={{ cursor: "pointer", fontWeight: axis === "inverse" ? 700 : 400 }}>against 1000 over T</button>
+        <button type="button" data-axis="reduced" aria-pressed={axis === "reduced"} onClick={() => setAxis("reduced")} style={{ cursor: "pointer", fontWeight: axis === "reduced" ? 700 : 400 }}>against T_b over T</button>
+      </Group>
+      <Box style={{ minWidth: 0, height: 320 }} data-chart="C3">
+        <Plot
+          data={curves.map((c, i) => ({ x: c.points.map((p) => x(c, p.T)), y: c.points.map((p) => p.P), type: "scatter", mode: "lines+markers", name: c.label,
+            line: { color: colors[i % colors.length] }, hovertemplate: `${c.label}: %{y:.4g} Pa<extra></extra>` }))}
+          layout={{
+            ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },
+            xaxis: { ...darkLayout.xaxis, title: { text: axis === "inverse" ? "1000 / T, 1/K" : "T_b / T" } },
+            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: "vapour pressure, Pa (log axis)" } },
+          }}
+          useResizeHandler style={{ width: "100%", height: "100%" }}
+        />
+      </Box>
+    </Frame>
+  );
+}
+
+// ---- step 8 ---------------------------------------------------------------------------------
+function Step8(): JSX.Element {
+  const a = arrheniusRows();
+  return (
+    <Frame id="step8" title="Ten kelvin warmer: the same activation energy at two temperatures">
+      {engineMark(CASE_RATE)}{pageMark("the ratio of two rate constants of the case")}
+      <Predict id="rate-ratio" question="By what factor does the rate constant grow for ten kelvin near room temperature?" unit="-" engine={a.room.ratio} />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="arrhenius">
+          <Table.Thead><Table.Tr><Table.Th>between</Table.Th><Table.Th>k at the lower, kmol/(m3 s)</Table.Th><Table.Th>k at the higher</Table.Th><Table.Th>ratio</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{([["room", a.room], ["hot", a.hot]] as const).map(([id, r]) => (
+            <Table.Tr key={id} data-arrhenius={id}><Table.Td>{sig(r.T1)} K and {sig(r.T2)} K</Table.Td><Table.Td>{sig(r.k1)}</Table.Td><Table.Td>{sig(r.k2)}</Table.Td>
+              <Table.Td>{sig(r.ratio, 3)}</Table.Td><Table.Td>{sig(headNumber(r.ratio), 2)}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+    </Frame>
+  );
+}
+
+// ---- step 9 ---------------------------------------------------------------------------------
+function Step9(): JSX.Element {
+  const films = filmRows(), ov = overallRows();
+  return (
+    <Frame id="step9" title="Film coefficients on one logarithmic bar, and the resistance that governs">
+      {engineMark(CASE_GAS_COOLER)}{engineMark(CASE_HX)}{engineMark(CASE_COND)}{pageMark("the sum of the three resistances of an exchanger, and the quotient of two films")}
+      <Predict id="film-ratio" question="How many times larger is the film coefficient of water across the bundle than that of the gas inside the tubes, in the gas cooler?" unit="-" engine={filmRatio()} />
+      <Box style={{ minWidth: 0, height: 300 }} data-chart="C4">
+        <Plot
+          data={[{ x: films.map((f) => f.h), y: films.map((f) => f.label), type: "bar", orientation: "h",
+            marker: { color: films.map((f) => (f.kind === "gas" ? PLOT_COLORS.warm : PLOT_COLORS.accent)) },
+            hovertemplate: "%{y}: %{x:.4g} W/(m2 K)<extra></extra>" }]}
+          layout={{
+            ...darkLayout, margin: { l: 250, r: 20, t: 20, b: 50 },
+            xaxis: { ...darkLayout.xaxis, type: "log", title: { text: "film coefficient, W/(m2 K) (log axis)" } },
+            yaxis: { ...darkLayout.yaxis, automargin: true },
+          }}
+          useResizeHandler style={{ width: "100%", height: "100%" }}
+        />
+      </Box>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="films">
+          <Table.Thead><Table.Tr><Table.Th>film</Table.Th><Table.Th>h, W/(m2 K)</Table.Th><Table.Th>head number</Table.Th><Table.Th>row</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{films.map((f) => (
+            <Table.Tr key={f.id} data-film={f.id}><Table.Td>{f.label}</Table.Td><Table.Td>{sig(f.h)}</Table.Td><Table.Td>{sig(headNumber(f.h), 2)}</Table.Td><Table.Td>{f.of}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+        <Table withTableBorder withColumnBorders fz="xs" mt="xs" data-table="overall">
+          <Table.Thead><Table.Tr><Table.Th>exchanger</Table.Th><Table.Th>overall coefficient (engine), W/(m2 K)</Table.Th><Table.Th>reciprocal of the sum of the resistances (page)</Table.Th><Table.Th>governing resistance</Table.Th><Table.Th>rows</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{ov.map((o) => (
+            <Table.Tr key={o.id} data-overall={o.id}><Table.Td>{o.label}</Table.Td><Table.Td>{sig(o.U)}</Table.Td><Table.Td>{sig(1 / o.resistances)}</Table.Td><Table.Td>{o.governing}</Table.Td><Table.Td>{o.of}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+    </Frame>
+  );
+}
+
+// ---- step 10 --------------------------------------------------------------------------------
+function Step10(): JSX.Element {
+  const L = lines();
+  const sizes = COST_RULE.sizeRatios;
+  return (
+    <Frame id="step10" title="A liquid line and a gas line; the cost of a larger item">
+      {engineMark(CASE_PIPE)}{engineMark(CASE_GAS_LINE)}{pageMark("the density quotient of the two lines; the cost curve is the plant-cost chapter's function at the exponent this page declares")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="lines">
+          <Table.Thead><Table.Tr><Table.Th>line</Table.Th><Table.Th>density, kg/m3</Table.Th><Table.Th>velocity, m/s</Table.Th><Table.Th>friction factor</Table.Th><Table.Th>head numbers</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr data-line="water"><Table.Td>water line</Table.Td><Table.Td>{sig(L.water.rho)}</Table.Td><Table.Td>{sig(L.water.v)}</Table.Td><Table.Td>{sig(L.water.f)}</Table.Td><Table.Td>{sig(headNumber(L.water.f), 2)}</Table.Td></Table.Tr>
+            <Table.Tr data-line="gas"><Table.Td>gas line</Table.Td><Table.Td>{sig(L.gas.rho)}</Table.Td><Table.Td>{sig(L.gas.v)}</Table.Td><Table.Td>{sig(L.gas.f)}</Table.Td><Table.Td>{sig(headNumber(L.gas.f), 2)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" mt="xs" data-lines-ratio={sig(L.densityRatio)}>The densities differ by a factor of {sig(L.densityRatio, 3)} (head number {sig(headNumber(L.densityRatio), 2)}) and the friction factors by a factor of {sig(L.water.f / L.gas.f, 3)}.</Text>
+      <Box style={{ minWidth: 0, height: 260 }} data-chart="C5">
+        <Plot
+          data={[{ x: [...sizes], y: sizes.map((r) => relativeCost(r)), type: "scatter", mode: "lines+markers", name: "power law",
+            line: { color: PLOT_COLORS.accent }, hovertemplate: "size %{x}: cost %{y:.3g} of the smallest<extra></extra>" },
+          { x: [...sizes], y: [...sizes], type: "scatter", mode: "lines", name: "proportional", line: { color: PLOT_COLORS.grid, dash: "dot" } }]}
+          layout={{
+            ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },
+            xaxis: { ...darkLayout.xaxis, type: "log", title: { text: "size over the smallest size (log axis)" } },
+            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: "cost over the cost of the smallest (log axis)" } },
+          }}
+          useResizeHandler style={{ width: "100%", height: "100%" }}
+        />
+      </Box>
+      <Text size="xs" c="dimmed">Exponent declared by the page: {COST_RULE.exponent}; the function is the plant-cost chapter's scaleBySize; no price, no year.</Text>
+    </Frame>
+  );
+}
+
+// ---- step 11 --------------------------------------------------------------------------------
+function Step11(): JSX.Element {
+  const lf = latentFall();
+  return (
+    <Frame id="step11" title="Reading a logarithmic axis, a straight line, a closed balance">
+      {engineMark(CASE_C)}{engineMark(CASE_GAS_COOLER)}{pageMark("the geometric mean of two declared marks; the quotient of two latent heats; the closure row of the gas cooler")}
+      <Predict id="log-midpoint" question="Which number lies halfway between ten and one hundred on a logarithmic axis?" unit="-" engine={geometricMidpoint(10, 100)} />
+      <Text size="sm" mt="xs" data-latent-fall={sig(lf.ratio)}>
+        The latent heat of water, per kilogram, at three states of the reference equation: {sig(lf.at20 / 1000)} kJ/kg at 293.15 K, {sig(lf.at40 / 1000)} kJ/kg at 313.15 K,
+        {" "}{sig(lf.atBoil / 1000)} kJ/kg at the boiling point; the first is {sig(lf.ratio, 3)} times the last, although the curves of step 7 look straight.
+      </Text>
+      <Text size="sm" data-closure={sig(closureGap())}>
+        The gas cooler's energy closure row is {sig(closureGap(), 3)} kW, zero to the precision of the run, while the film coefficient of its gas rests on one correlation.
+      </Text>
+    </Frame>
+  );
+}
+
+// ---- step 12: the recall ---------------------------------------------------------------------
+function Recall(): JSX.Element {
+  const items = recallItems();
+  const [vals, setVals] = useState<Record<string, string>>({});
+  return (
+    <Frame id="step12" title="Recall: type the number, then see the engine's">
+      {pageMark("the distance in powers of ten between the typed number and the engine's value")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="recall">
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>from memory</Table.Th><Table.Th>engine</Table.Th><Table.Th>head number</Table.Th><Table.Th>distance, powers of ten</Table.Th><Table.Th>step</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{items.map((it) => {
+            const est = Number((vals[it.id] ?? "").replace(",", "."));
+            const ok = (vals[it.id] ?? "").trim() !== "" && Number.isFinite(est) && est > 0;
+            return (
+              <Table.Tr key={it.id} data-recall={it.id}>
+                <Table.Td>{it.ask} ({it.unit})</Table.Td>
+                <Table.Td><TextInput size="xs" data-recall-input={it.id} inputMode="decimal" value={vals[it.id] ?? ""}
+                  onChange={(e) => { const v = e.currentTarget.value; setVals((o) => ({ ...o, [it.id]: v })); }} style={{ maxWidth: 110 }} /></Table.Td>
+                {ok ? (
+                  <>
+                    <Table.Td data-recall-engine={it.id}>{sig(it.engine)}</Table.Td><Table.Td>{sig(it.head, 2)}</Table.Td>
+                    <Table.Td>{sig(decadeGap(est, it.engine), 2)}</Table.Td>
+                  </>
+                ) : <Table.Td colSpan={3}><Text size="xs" c="dimmed">hidden until a number is typed</Text></Table.Td>}
+                <Table.Td>{it.from}</Table.Td>
+              </Table.Tr>
+            );
+          })}</Table.Tbody>
+        </Table>
+      </Box>
+    </Frame>
+  );
+}
+
+// ---- problems --------------------------------------------------------------------------------
+function Problems(): JSX.Element {
+  const s = problemSolutions();
+  const P: { id: string; statement: string; solution: JSX.Element }[] = [
+    { id: "p1", statement: "Estimate the frictional pressure loss of the water line from a friction factor of about one fiftieth and the velocity, before opening the solution.",
+      solution: <>The engine's row of {CASE_PIPE}: {sig(s.p1.dPf)} Pa at a velocity of {sig(s.p1.v)} m/s and a friction factor of {sig(s.p1.f)}.  An estimate within a factor of two is good; the working is in the chapter on the line of pipe.</> },
+    { id: "p2", statement: "Estimate the area of the gas cooler from the gas film alone: the duty over the film coefficient and the log-mean temperature difference.",
+      solution: <>The page's quotient of three rows of {CASE_GAS_COOLER}: {sig(s.p2.estimate)} m2, against the case's area of {sig(s.p2.engine)} m2; the gas film governs, and the remaining resistances account for the difference.</> },
+    { id: "p3", statement: "How long does a solute need to cross one centimetre of still water, and what makes that time irrelevant in practice?",
+      solution: <>The page's definition, length squared over the diffusivity, gives {sig(s.p3.time)} s ({sig(s.p3.time / 86400, 2)} days); stirring replaces diffusion over the length by convection, which is why a liquid is stirred.</> },
+    { id: "p4", statement: "Estimate the steam needed to bring ten cubic metres of water from twenty to eighty degrees Celsius, from the two numbers of step 6.",
+      solution: <>The mass of water is {sig(s.p4.waterKg)} kg; taking the heat to eighty degrees as three times the row to forty (a declared straight-heat-capacity approximation) and the latent heat of the boiling state, the steam is {sig(s.p4.steamKg)} kg, all heat of condensation, no sensible heat of the steam counted.</> },
+  ];
+  return (
+    <Frame id="problems" title="Open problems, with worked solutions">
+      {pageMark("quotients of engine rows; the working of each problem is in the chapter named")}
+      {P.map((p) => (
+        <Box key={p.id} mt="xs" data-problem={p.id}>
+          <Text size="sm">{p.statement}</Text>
+          <details><summary style={{ cursor: "pointer" }}>Worked solution</summary><Text size="sm" mt={4}>{p.solution}</Text></details>
+        </Box>
+      ))}
+    </Frame>
+  );
+}
+
+const CARDS: Record<number, JSX.Element | undefined> = {
+  2: <Step2 />, 3: <Step3 />, 4: <Step4 />, 5: <Step5 />, 6: <Step6 />, 7: <Step7 />, 8: <Step8 />, 9: <Step9 />,
+  10: <Step10 />, 11: <Step11 />, 12: <Recall />,
+};
 
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function ordersBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   return ORDERS_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, ...(CARDS[s.n] ? [bench(CARDS[s.n])] : [])],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(CARDS[s.n] ? [bench(CARDS[s.n])] : []),
+      ...(s.n === 12 ? [bench(<Problems />)] : [])],
   }));
 }
 
@@ -307,7 +527,7 @@ export function OrdersOfMagnitudeTool(): JSX.Element {
     title: "Orders of magnitude: the numbers an engineer carries",
     question: ORDERS_OPENING,
     steps: ORDERS_STEPS,
-    quiz: [],
+    quiz: ORDERS_QUIZ,
     limits: ORDERS_LIMITS,
     blocks: ordersBlocks(),
   };

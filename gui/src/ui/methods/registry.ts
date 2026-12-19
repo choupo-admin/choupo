@@ -875,17 +875,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
       + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
   },
-  //  C665 (2026-12-19), slice K1: the numbers an engineer carries.  PLANNED until slice K2 (steps 7-11, the recall
-  //  step, charts C3-C4, quiz, problems) completes the chapter; then it takes its place LAST in the node `modelling`.
+  //  C665 (2026-12-19), slices K1-K2: the numbers an engineer carries; LAST in the node `modelling`.
   {
     id: "orders-of-magnitude", level: "core",
     blurb: "The numbers an engineer carries, each with its reason and its limit.",
     label: "Orders of magnitude",
-    discipline: "Process design & economics", kind: "construction", status: "planned",
+    discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, and the heat that warms a litre of water against the heat that boils it; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
+    teaches: "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, the kettle, the entropy of vaporisation and the vapour pressure of three liquids, the ratio of a rate for ten kelvin, film coefficients and the resistance that governs, two lines and the cost rule, what a logarithmic axis hides, and a recall of the numbers; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
     theory: "sec:orders-of-magnitude",
-    fedBy: "gui/src/case/ordersOfMagnitudeTable.json (bin/curate/c665_head_numbers_table.py, golden rows of headNumbers01, headNumbers02, headNumbers03 and pipe01)",
+    fedBy: "gui/src/case/ordersOfMagnitudeTable.json (bin/curate/c665_head_numbers_table.py, golden rows of headNumbers01-03, rate02, three exchangers and two lines; ordersOfMagnitudeScans.json is a recorded run)",
   },
   //  C747 P2 (2026-12-15): the last chapter of the trunk of the branch "Thermodynamics".  The Gibbs
   //  energy as the potential at fixed T and P, the chemical potential, the partial molar property,

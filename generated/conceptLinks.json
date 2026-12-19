@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 113,
-  "linkCount": 832,
-  "chapterCount": 131,
+  "conceptCount": 118,
+  "linkCount": 872,
+  "chapterCount": 134,
   "concepts": [
     {
       "id": "exact-differential",
@@ -68,6 +68,10 @@
         },
         {
           "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
           "marks": 1
         },
         {
@@ -955,11 +959,142 @@
       "title": "Closure of a solved problem",
       "linkedFrom": [
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
           "marks": 1
         },
         {
           "tool": "distillation-not-the-villain",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "order-of-magnitude",
+      "name": "Order of magnitude",
+      "terms": [
+        "order of magnitude",
+        "orders of magnitude"
+      ],
+      "not": [],
+      "tool": "orders-of-magnitude",
+      "toolLabel": "Orders of magnitude",
+      "key": "estimate-then-compute",
+      "title": "Estimate, then compute",
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "rules-of-thumb",
+          "marks": 1
+        },
+        {
+          "tool": "pure-fluid-states",
+          "marks": 1
+        },
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        },
+        {
+          "tool": "wegstein",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "demand-forecast",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "diffusion-time",
+      "name": "Diffusion time",
+      "terms": [
+        "diffusion time",
+        "time of diffusion"
+      ],
+      "not": [],
+      "tool": "orders-of-magnitude",
+      "toolLabel": "Orders of magnitude",
+      "key": "one-ruler-for-three-transports",
+      "title": "One ruler for three transports",
+      "linkedFrom": [
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "trouton-rule",
+      "name": "Trouton's rule",
+      "terms": [
+        "Trouton's rule",
+        "entropy of vaporisation"
+      ],
+      "not": [],
+      "tool": "orders-of-magnitude",
+      "toolLabel": "Orders of magnitude",
+      "key": "latent-heat-boiling-point-and-vapour-pressure",
+      "title": "Latent heat, boiling point and vapour pressure",
+      "linkedFrom": []
+    },
+    {
+      "id": "logarithmic-scale",
+      "name": "Logarithmic scale",
+      "terms": [
+        "logarithmic scale",
+        "logarithmic axis"
+      ],
+      "not": [],
+      "tool": "orders-of-magnitude",
+      "toolLabel": "Orders of magnitude",
+      "key": "what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove",
+      "title": "What a logarithmic scale hides, and what a balance does not prove",
+      "linkedFrom": [
+        {
+          "tool": "compression",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
           "marks": 1
         }
       ]
@@ -1444,6 +1579,10 @@
           "marks": 1
         },
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "phases-in-contact",
           "marks": 1
         },
@@ -1577,6 +1716,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
           "marks": 1
         },
         {
@@ -1860,6 +2003,10 @@
           "marks": 1
         },
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "pure-fluid-states",
           "marks": 1
         },
@@ -1953,6 +2100,10 @@
       "linkedFrom": [
         {
           "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
           "marks": 1
         }
       ]
@@ -2461,6 +2612,10 @@
       "linkedFrom": [
         {
           "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
           "marks": 1
         },
         {
@@ -3250,6 +3405,10 @@
       "title": "Film coefficients and their driving forces",
       "linkedFrom": [
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "packing-correlations",
           "marks": 1
         },
@@ -3458,6 +3617,10 @@
           "marks": 1
         },
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -3541,6 +3704,10 @@
       "title": "Three diffusivities with one unit",
       "linkedFrom": [
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -3562,6 +3729,10 @@
       "key": "three-diffusivities-with-one-unit",
       "title": "Three diffusivities with one unit",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
         {
           "tool": "psychro",
           "marks": 1
@@ -3589,6 +3760,10 @@
       "key": "reynolds-number-inertia-against-viscous-diffusion",
       "title": "Reynolds number: inertia against viscous diffusion",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 2
+        },
         {
           "tool": "pump-system",
           "marks": 1
@@ -3640,6 +3815,10 @@
       "title": "Prandtl, Schmidt and Lewis numbers: ratios of properties",
       "linkedFrom": [
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -3662,6 +3841,10 @@
       "title": "Prandtl, Schmidt and Lewis numbers: ratios of properties",
       "linkedFrom": [
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -3679,6 +3862,10 @@
       "key": "prandtl-schmidt-and-lewis-numbers-ratios-of-properties",
       "title": "Prandtl, Schmidt and Lewis numbers: ratios of properties",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
         {
           "tool": "which-towel-dries-first",
           "marks": 1
@@ -3723,6 +3910,10 @@
       "title": "Péclet number: convection against diffusion",
       "linkedFrom": [
         {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -3757,6 +3948,10 @@
       "key": "nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless",
       "title": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -3833,6 +4028,10 @@
       "key": "the-analogy-between-heat-and-mass-transfer",
       "title": "The analogy between heat and mass transfer",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
         {
           "tool": "psychro",
           "marks": 1
@@ -3923,6 +4122,10 @@
       "key": "temperature-dependence-the-modified-arrhenius-law",
       "title": "Temperature dependence: the modified Arrhenius law",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
         {
           "tool": "methane-assembly",
           "marks": 1
@@ -4803,6 +5006,19 @@
       ]
     },
     {
+      "id": "six-tenths-rule",
+      "name": "Six-tenths rule",
+      "terms": [
+        "six-tenths rule"
+      ],
+      "not": [],
+      "tool": "plant-cost",
+      "toolLabel": "Capital cost of a plant",
+      "key": "purchased-cost-as-a-function-of-size",
+      "title": "Purchased cost as a function of size",
+      "linkedFrom": []
+    },
+    {
       "id": "friction-factor",
       "name": "Friction factor",
       "terms": [
@@ -4815,6 +5031,10 @@
       "key": "friction-factor",
       "title": "Friction factor",
       "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
         {
           "tool": "pump-system",
           "marks": 2
@@ -4943,6 +5163,10 @@
         {
           "tool": "flash-operating-line",
           "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 2
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -5105,6 +5329,10 @@
         {
           "concept": "saturation",
           "in": "Temperature in the engine"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "Difference between T and T90"
         }
       ]
     },
@@ -5805,6 +6033,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "order-of-magnitude",
+          "in": "Decisions governed by a standard"
+        },
+        {
           "concept": "azeotrope",
           "in": "Approximate character of a heuristic"
         }
@@ -5909,6 +6141,105 @@
       ]
     },
     {
+      "tool": "orders-of-magnitude",
+      "label": "Orders of magnitude",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "kinematic-viscosity",
+          "in": "Water and a gas at ambient conditions"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "Water and a gas at ambient conditions"
+        },
+        {
+          "concept": "thermal-diffusivity",
+          "in": "One ruler for three transports"
+        },
+        {
+          "concept": "prandtl-number",
+          "in": "One ruler for three transports"
+        },
+        {
+          "concept": "schmidt-number",
+          "in": "One ruler for three transports"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "One ruler for three transports"
+        },
+        {
+          "concept": "peclet-number",
+          "in": "One ruler for three transports"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "The volume of a gas, a head of water, the unit of energy"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Heating water and boiling it"
+        },
+        {
+          "concept": "saturation",
+          "in": "Heating water and boiling it"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "Latent heat, boiling point and vapour pressure"
+        },
+        {
+          "concept": "clapeyron-equation",
+          "in": "Latent heat, boiling point and vapour pressure"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "Latent heat, boiling point and vapour pressure"
+        },
+        {
+          "concept": "arrhenius-law",
+          "in": "Rate and temperature"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "Film coefficients and the resistance that governs"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Film coefficients and the resistance that governs"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Film coefficients and the resistance that governs"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "Film coefficients and the resistance that governs"
+        },
+        {
+          "concept": "chilton-colburn-analogy",
+          "in": "Film coefficients and the resistance that governs"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "Lines, tanks and the size of a plant"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Lines, tanks and the size of a plant"
+        },
+        {
+          "concept": "time-constant",
+          "in": "Lines, tanks and the size of a plant"
+        },
+        {
+          "concept": "balance-closure",
+          "in": "What a logarithmic scale hides, and what a balance does not prove"
+        }
+      ]
+    },
+    {
       "tool": "gibbs-chemical-potential",
       "label": "Gibbs energy and chemical potential",
       "homes": 6,
@@ -5944,6 +6275,10 @@
       "label": "States of a pure fluid",
       "homes": 10,
       "marks": [
+        {
+          "concept": "order-of-magnitude",
+          "in": "The surface of one substance and its views"
+        },
         {
           "concept": "latent-heat",
           "in": "The saturation line: vapour pressure against temperature"
@@ -6072,6 +6407,10 @@
         {
           "concept": "degrees-of-freedom",
           "in": "What the plant fixed and what is left to choose"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "A first estimate before any stage is solved"
         },
         {
           "concept": "hetp",
@@ -6343,6 +6682,10 @@
         {
           "concept": "bubble-point",
           "in": "Two NRTL parameters from the activity coefficients"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "Composition range fixed by the measurements"
         }
       ]
     },
@@ -7109,6 +7452,10 @@
           "in": "Energy balance of each stream"
         },
         {
+          "concept": "order-of-magnitude",
+          "in": "Overall coefficient: resistances in series"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Integrated forms: log-mean difference and effectiveness"
         }
@@ -7169,6 +7516,10 @@
       "label": "compression",
       "homes": 0,
       "marks": [
+        {
+          "concept": "logarithmic-scale",
+          "in": "Compression path"
+        },
         {
           "concept": "dew-point",
           "in": "Isentropic efficiency and the discharge of an adiabatic pass"
@@ -7293,6 +7644,10 @@
           "in": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless"
         },
         {
+          "concept": "diffusion-time",
+          "in": "Damköhler number: reaction against transport"
+        },
+        {
           "concept": "hatta-number",
           "in": "Damköhler number: reaction against transport"
         },
@@ -7367,6 +7722,10 @@
         {
           "concept": "friction-factor",
           "in": "The family on one page"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "Ratios of estimates"
         }
       ]
     },
@@ -7980,6 +8339,10 @@
           "in": "Heat released in an isothermal reactor balance"
         },
         {
+          "concept": "order-of-magnitude",
+          "in": "Adiabatic temperature rise"
+        },
+        {
           "concept": "extent-of-reaction",
           "in": "Adiabatic temperature rise"
         },
@@ -8095,6 +8458,10 @@
         {
           "concept": "partial-pressure",
           "in": "Effect of temperature and pressure on the equilibrium"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "Global direction of the approach and a minor product"
         },
         {
           "concept": "partial-pressure",
@@ -8420,6 +8787,10 @@
           "in": "Constant-velocity closure"
         },
         {
+          "concept": "order-of-magnitude",
+          "in": "Transport coefficients"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Transport coefficients"
         }
@@ -8556,6 +8927,10 @@
         {
           "concept": "steady-state",
           "in": "State variables of a batch membrane run"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "Optimum concentration by the flux-concentration construction"
         }
       ]
     },
@@ -8626,6 +9001,10 @@
         {
           "concept": "arrhenius-law",
           "in": "Limiting regimes"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "Weisz modulus"
         }
       ]
     },
@@ -8767,6 +9146,10 @@
         {
           "concept": "jacobian",
           "in": "Coupling and the cost of Newton's Jacobian"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "The stopping test and its scaling"
         }
       ]
     },
@@ -9069,6 +9452,10 @@
         {
           "concept": "chemical-potential",
           "in": "Composition at the minimum of Gibbs energy"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "Constant enthalpy and entropy in the hand estimate of K"
         }
       ]
     },
@@ -9082,6 +9469,23 @@
           "in": "Mass of each input per kilogram of product"
         }
       ]
+    },
+    {
+      "tool": "demand-forecast",
+      "label": "demand-forecast",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "order-of-magnitude",
+          "in": "Units of a series"
+        }
+      ]
+    },
+    {
+      "tool": "plant-cost",
+      "label": "Capital cost of a plant",
+      "homes": 1,
+      "marks": []
     },
     {
       "tool": "site-process-price",

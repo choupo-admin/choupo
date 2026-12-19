@@ -18,6 +18,8 @@
 \*---------------------------------------------------------------------------*/
 
 import table from "../../case/ordersOfMagnitudeTable.json";
+import scanFixture from "../../case/ordersOfMagnitudeScans.json";
+import { scaleBySize } from "./plantCostMath.js";
 
 export const HEAD_FIGURES = 2;
 /** The head number of an engine value: two significant figures, always. */
@@ -29,9 +31,16 @@ export const CASE_A = "headNumbers01_water_nitrogen_20C";
 export const CASE_B = "headNumbers02_fluid_map_20C";
 export const CASE_C = "headNumbers03_boiling_and_vapour_pressure";
 export const CASE_PIPE = "pipe01_water_line";
+export const CASE_RATE = "rate02_arrhenius_ten_kelvin";
+export const CASE_HX = "heatExchanger02_geometry_U";
+export const CASE_COND = "condenser01_film_nusselt";
+export const CASE_GAS_COOLER = "heatExchanger06_gas_cooler_in_tubes";
+export const CASE_GAS_LINE = "pipe09_isothermal_gas_line";
 export const CASE_PATH: Readonly<Record<string, string>> = {
   [CASE_A]: "props/transport/" + CASE_A, [CASE_B]: "props/transport/" + CASE_B,
   [CASE_C]: "props/thermo/" + CASE_C, [CASE_PIPE]: "steady/hydraulics/" + CASE_PIPE,
+  [CASE_RATE]: "props/kinetics/" + CASE_RATE, [CASE_HX]: "steady/heat/" + CASE_HX, [CASE_COND]: "steady/heat/" + CASE_COND,
+  [CASE_GAS_COOLER]: "steady/heat/" + CASE_GAS_COOLER, [CASE_GAS_LINE]: "steady/hydraulics/" + CASE_GAS_LINE,
 };
 
 type Diag = Record<string, Record<string, number>>;
@@ -44,10 +53,10 @@ export function d(c: string, name: string, key: string): number {
   if (typeof v !== "number") throw new Error(`ordersOfMagnitude: no golden row ${c} ${name} ${key}`);
   return v;
 }
-/** One golden kpi row of the pipe. */
-export function k(name: string, key: string): number {
-  const v = CASES[CASE_PIPE]?.kpi?.[name]?.[key];
-  if (typeof v !== "number") throw new Error(`ordersOfMagnitude: no golden row ${CASE_PIPE} ${name} ${key}`);
+/** One golden kpi row of a steady case (the pipe unless another case is named). */
+export function k(name: string, key: string, c: string = CASE_PIPE): number {
+  const v = CASES[c]?.kpi?.[name]?.[key];
+  if (typeof v !== "number") throw new Error(`ordersOfMagnitude: no golden row ${c} ${name} ${key}`);
   return v;
 }
 export const PIPE_DZ_M: number = CASES[CASE_PIPE]!.dz_m as number;
@@ -227,5 +236,115 @@ export function seenTwice(): { what: string; a: number; b: number }[] {
     { what: "nitrogen density (steps 2 and 4)", a: d(CASE_A, "refN2_20", "rho"), b: d(CASE_B, "R_N2", "rho") },
     { what: "nitrogen conductivity (steps 2 and 4)", a: d(CASE_A, "n2gas20", "thermal_conductivity"), b: d(CASE_B, "G_N2", "thermal_conductivity") },
     { what: "water density, case A and the water the kettle weighs (step 6)", a: d(CASE_A, "refWater20", "rho"), b: d(CASE_C, "liquid20", "rho") },
+  ];
+}
+
+// ---- step 7: latent heat, boiling point, vapour pressure (case C) -----------------------------
+export interface TroutonRow { id: string; label: string; Tb: number; hvap: number; entropy: number; head: number; hbonded: boolean }
+const LIQ3: readonly [string, string, boolean][] = [["toluene", "toluene", false], ["water", "water", true], ["ethanol", "ethanol", true]];
+/** Latent heat at the boiling point the package finds, over that temperature (the page's quotient). */
+export function troutonRows(): TroutonRow[] {
+  return LIQ3.map(([id, label, hb]) => {
+    const Tb = d(CASE_C, `tb_${id}`, "T_bubble"), hvap = d(CASE_C, `hv_${id}`, `Hvap_${id}`);
+    return { id, label, Tb, hvap, entropy: hvap / Tb, head: headNumber(hvap / Tb), hbonded: hb };
+  });
+}
+/** The spread of the three entropies of vaporisation about the lowest (hydrogen-bonded over the non-bonded). */
+export function troutonSpread(): number {
+  const r = troutonRows(), lo = r.filter((x) => !x.hbonded), hi = r.filter((x) => x.hbonded);
+  return (hi.reduce((a, x) => a + x.entropy, 0) / hi.length) / (lo.reduce((a, x) => a + x.entropy, 0) / lo.length);
+}
+export interface ScanCurve { id: string; label: string; Tb: number; points: { T: number; P: number }[] }
+/** The recorded scans (each held inside its record's window by the recorder); T_b from the case's golden rows. */
+export function scanCurves(): ScanCurve[] {
+  const sc = scanFixture.scans as unknown as Record<string, number[][]>;
+  return LIQ3.map(([id, label]) => ({ id, label, Tb: d(CASE_C, `tb_${id}`, "T_bubble"), points: sc[id]!.map(([T, P]) => ({ T: T!, P: P! })) }));
+}
+/** Latent heat of water per kilogram at three golden states: it falls with temperature (a straight line on a log axis is no proof). */
+export function latentFall(): { at20: number; at40: number; atBoil: number; ratio: number } {
+  const a = d(CASE_C, "satWater_20C", "hLV"), b = d(CASE_C, "satWater_40C", "hLV"), c = d(CASE_C, "satWater_boil", "hLV");
+  return { at20: a, at40: b, atBoil: c, ratio: a / c };
+}
+
+// ---- step 8: rate and temperature (rate02) ----------------------------------------------------
+export function arrheniusRows(): { room: { k1: number; k2: number; T1: number; T2: number; ratio: number }; hot: { k1: number; k2: number; T1: number; T2: number; ratio: number } } {
+  const g = (key: string): number => d(CASE_RATE, "arrhenius", key);
+  return {
+    room: { T1: 298.15, T2: 308.15, k1: g("T298_k"), k2: g("T308_k"), ratio: g("T308_k") / g("T298_k") },
+    hot: { T1: 600, T2: 610, k1: g("T600_k"), k2: g("T610_k"), ratio: g("T610_k") / g("T600_k") },
+  };
+}
+
+// ---- step 9: film coefficients (case E and the two exchangers) --------------------------------
+export interface FilmRow { id: string; label: string; h: number; of: string; kind: "gas" | "liquid" | "condensing" }
+export function filmRows(): FilmRow[] {
+  return [
+    { id: "gas-tube", label: "a gas inside tubes (Re of tens of thousands)", h: k("hx", "h_inner", CASE_GAS_COOLER), of: `${CASE_GAS_COOLER} hx h_inner`, kind: "gas" },
+    { id: "water-shell-gascooler", label: "water across the bundle of the gas cooler", h: k("hx", "h_outer", CASE_GAS_COOLER), of: `${CASE_GAS_COOLER} hx h_outer`, kind: "liquid" },
+    { id: "water-tube", label: "water inside tubes", h: k("hx", "h_inner", CASE_HX), of: `${CASE_HX} hx h_inner`, kind: "liquid" },
+    { id: "water-shell", label: "water across the bundle", h: k("hx", "h_outer", CASE_HX), of: `${CASE_HX} hx h_outer`, kind: "liquid" },
+    { id: "steam-film", label: "steam condensing as a film", h: k("condenser", "h_condensation", CASE_COND), of: `${CASE_COND} condenser h_condensation`, kind: "condensing" },
+  ];
+}
+export interface OverallRow { id: string; label: string; U: number; resistances: number; governing: string; of: string }
+export function overallRows(): OverallRow[] {
+  const hx = (c: string, u: string, name: string): { U: number; rin: number; rout: number; rw: number } =>
+    ({ U: k(name, u, c), rin: k(name, "R_inner", c), rout: k(name, "R_outer", c), rw: k(name, "R_wall", c) });
+  const gc = hx(CASE_GAS_COOLER, "U", "hx"), w = hx(CASE_HX, "U", "hx");
+  return [
+    { id: "gas-cooler", label: "gas inside, water outside", U: gc.U, resistances: gc.rin + gc.rout + gc.rw, governing: gc.rin > gc.rout ? "the gas film" : "the water film", of: `${CASE_GAS_COOLER} hx U, R_inner, R_outer, R_wall` },
+    { id: "water-water", label: "water on both sides", U: w.U, resistances: w.rin + w.rout + w.rw, governing: w.rin > w.rout ? "the tube-side film" : "the shell-side film", of: `${CASE_HX} hx U, R_inner, R_outer, R_wall` },
+    { id: "condenser", label: "steam condensing on water", U: k("condenser", "U_overall", CASE_COND), resistances: k("condenser", "R_coolant", CASE_COND) + k("condenser", "R_film", CASE_COND) + k("condenser", "R_wall", CASE_COND), governing: k("condenser", "R_coolant", CASE_COND) > k("condenser", "R_film", CASE_COND) ? "the coolant film" : "the condensate film", of: `${CASE_COND} condenser U_overall, R_coolant, R_film, R_wall` },
+  ];
+}
+/** Gas film over liquid film at the same Reynolds order, in the gas cooler's own water side (the page's quotient). */
+export const filmRatio = (): number => k("hx", "h_outer", CASE_GAS_COOLER) / k("hx", "h_inner", CASE_GAS_COOLER);
+/** Problem P2's estimate: the area from the gas film alone, Q / (h LMTD), against the case's area (page quotients of rows). */
+export function areaFromGasFilm(): { estimate: number; engine: number } {
+  const Q = k("hx", "Q", CASE_GAS_COOLER), h = k("hx", "h_inner", CASE_GAS_COOLER), L = k("hx", "LMTD", CASE_GAS_COOLER);
+  return { estimate: Q / (h * L), engine: k("hx", "area", CASE_GAS_COOLER) };
+}
+
+// ---- step 10: two lines, a tank, the size of a plant -----------------------------------------
+export function lines(): { water: { f: number; rho: number; v: number; dPf: number }; gas: { f: number; rho: number; v: number }; densityRatio: number } {
+  const water = { f: k("P1", "frictionFactor"), rho: k("P1", "density"), v: k("P1", "velocity"), dPf: k("P1", "dP_friction") };
+  const gas = { f: k("P1", "frictionFactor", CASE_GAS_LINE), rho: k("P1", "density", CASE_GAS_LINE), v: k("P1", "velocity", CASE_GAS_LINE) };
+  return { water, gas, densityRatio: water.rho / gas.rho };
+}
+/** The exponent of the page's declared power law (the rule of the plant-cost chapter) and the sizes it is drawn between. */
+export const COST_RULE = { exponent: 0.6, sizeRatios: [1, 2, 5, 10, 20, 50, 100] as readonly number[] };
+/** Relative cost C/C1 against size S/S1, by the plant-cost chapter's own function scaleBySize (never re-derived here). */
+export const relativeCost = (sizeRatio: number, n: number = COST_RULE.exponent): number => scaleBySize(1, 1, sizeRatio, n);
+
+// ---- step 11: what a log axis hides (and a closed balance does not prove) --------------------
+export const geometricMidpoint = (a: number, b: number): number => Math.sqrt(a * b);
+export const closureGap = (): number => k("hx", "H_closure_gap_kW", CASE_GAS_COOLER);
+
+// ---- problems of the chapter (worked solutions are rows and page quotients) -------------------
+export function problemSolutions(): { p1: { dPf: number; v: number; f: number }; p2: { estimate: number; engine: number }; p3: { time: number }; p4: { steamKg: number; waterKg: number } } {
+  const L = lines();
+  const q = kettle();
+  const waterKg = d(CASE_A, "refWater20", "rho") * 10;
+  //  the 20 -> 80 C sensible heat is three times the row to 40 C: a declared straight-heat-capacity approximation
+  const steamKg = (waterKg * 3 * q.heating40) / q.boiling;
+  return { p1: { dPf: L.water.dPf, v: L.water.v, f: L.water.f }, p2: areaFromGasFilm(), p3: { time: diffusionTime(0.01, dLiquid()) }, p4: { steamKg, waterKg } };
+}
+
+// ---- the recall step (decision 6): the head numbers, hidden then shown -----------------------
+export interface RecallItem { id: string; ask: string; unit: string; engine: number; head: number; from: string }
+export function recallItems(): RecallItem[] {
+  const ratios = Object.fromEntries(ratioRows().map((r) => [r.id, r]));
+  const g = groups(), v = molarVolumes(), q = kettle(), tr = troutonRows(), ar = arrheniusRows();
+  const mk = (id: string, ask: string, unit: string, engine: number, from: string): RecallItem => ({ id, ask, unit, engine, head: headNumber(engine), from });
+  return [
+    mk("density-ratio", "density of water over density of a gas at ambient conditions", "-", ratios.density!.ratio, "step 2"),
+    mk("viscosity-ratio", "viscosity of water over viscosity of a gas", "-", ratios.viscosity!.ratio, "step 2"),
+    mk("schmidt-water", "Schmidt number of a solute in water", "-", g.scWater, "step 3"),
+    mk("molar-volume", "molar volume of an ideal gas at room temperature", "L/mol", v.at293 * 1000, "step 5"),
+    mk("head-of-water", "pressure under ten metres of water", "kPa", pressureUnderHead() / 1000, "step 5"),
+    mk("kettle-ratio", "latent heat of water over the sensible heat to the boil", "-", q.ratio, "step 6"),
+    mk("trouton-nonbonded", "entropy of vaporisation of a liquid without hydrogen bonds", "J/(mol K)", tr[0]!.entropy, "step 7"),
+    mk("rate-room", "factor in rate for ten kelvin near room temperature", "-", ar.room.ratio, "step 8"),
+    mk("film-ratio", "film coefficient of water over that of a gas in the same tube", "-", k("hx", "h_inner", CASE_HX) / k("hx", "h_inner", CASE_GAS_COOLER), "step 9"),
   ];
 }
