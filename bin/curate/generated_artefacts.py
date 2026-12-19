@@ -121,6 +121,14 @@ ENTRIES = [
        note="C579: one generator from gui/src/theme/tokens.json; also patches "
             "theme_color in gui/public/manifest.webmanifest and gui/index.html "
             "in place (hand-written files, so not listed)"),
+    _e("packingCorrelationsTable", ["gui/src/ui/methods/packingCorrelationsTable.json"],
+       [PY, "bin/curate/c733_packing_table.py"],
+       [PY, "bin/curate/c733_packing_table.py", "--check"], "pre",
+       note="C733: the packing chapter's golden rows, read from the packing cases' expected files"),
+    _e("packingCorrelationsRuns", ["gui/src/ui/methods/packingCorrelationsRuns.json"],
+       [PY, "bin/curate/c733_packing_runs.py"],
+       [PY, "bin/curate/c733_packing_runs.py", "--check"], "build",
+       note="C733: recorded native runs of the packing cases (point by point); needs the built engine"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",
