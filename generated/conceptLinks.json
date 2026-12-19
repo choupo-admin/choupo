@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 118,
-  "linkCount": 872,
-  "chapterCount": 134,
+  "conceptCount": 124,
+  "linkCount": 878,
+  "chapterCount": 135,
   "concepts": [
     {
       "id": "exact-differential",
@@ -968,6 +968,10 @@
         },
         {
           "tool": "distillation-not-the-villain",
+          "marks": 1
+        },
+        {
+          "tool": "equations-to-result",
           "marks": 1
         }
       ]
@@ -2458,6 +2462,10 @@
           "marks": 1
         },
         {
+          "tool": "equations-to-result",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -2913,6 +2921,10 @@
           "marks": 1
         },
         {
+          "tool": "equations-to-result",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -2929,6 +2941,108 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "residual",
+      "name": "Residual",
+      "terms": [
+        "residual",
+        "residuals"
+      ],
+      "not": [
+        "residual stress",
+        "residual liquid",
+        "residual curve",
+        "residual curves",
+        "residual moisture"
+      ],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "an-equation-as-a-residual",
+      "title": "An equation as a residual",
+      "linkedFrom": []
+    },
+    {
+      "id": "initial-estimate",
+      "name": "Initial estimate",
+      "terms": [
+        "initial estimate",
+        "initial estimates",
+        "initial guess",
+        "starting value",
+        "first estimate"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "one-unknown-solved-by-iteration",
+      "title": "One unknown, solved by iteration",
+      "linkedFrom": []
+    },
+    {
+      "id": "fixed-point-iteration",
+      "name": "Fixed-point iteration",
+      "terms": [
+        "fixed-point iteration",
+        "fixed point iteration",
+        "direct substitution",
+        "successive substitution"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "fixed-point-and-newton-scalar-and-vector",
+      "title": "Fixed point and Newton, scalar and vector",
+      "linkedFrom": []
+    },
+    {
+      "id": "order-of-convergence",
+      "name": "Order of convergence",
+      "terms": [
+        "order of convergence",
+        "rate of convergence",
+        "convergence rate",
+        "quadratic convergence",
+        "linear convergence"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "how-fast-the-order-of-convergence",
+      "title": "How fast: the order of convergence",
+      "linkedFrom": []
+    },
+    {
+      "id": "convergence-criterion",
+      "name": "Convergence criterion",
+      "terms": [
+        "convergence criterion",
+        "convergence criteria",
+        "tolerance",
+        "convergence tolerance"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "when-to-stop-tolerance-and-what-converged-says",
+      "title": "When to stop: tolerance and what \"converged\" says",
+      "linkedFrom": []
+    },
+    {
+      "id": "measurement-uncertainty",
+      "name": "Measurement uncertainty",
+      "terms": [
+        "measurement uncertainty",
+        "uncertainty of a measurement",
+        "experimental uncertainty",
+        "stated uncertainty"
+      ],
+      "not": [],
+      "tool": "equations-to-result",
+      "toolLabel": "From equations to a result",
+      "key": "a-measurement-and-its-uncertainty",
+      "title": "A measurement and its uncertainty",
+      "linkedFrom": []
     },
     {
       "id": "pitzer-equations",
@@ -4688,6 +4802,10 @@
       "title": "Tear stream and the fixed-point problem",
       "linkedFrom": [
         {
+          "tool": "equations-to-result",
+          "marks": 1
+        },
+        {
           "tool": "column-network",
           "marks": 1
         },
@@ -4728,6 +4846,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "equations-to-result",
           "marks": 1
         },
         {
@@ -4813,6 +4935,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "equations-to-result",
           "marks": 1
         },
         {
@@ -6488,6 +6614,37 @@
         {
           "concept": "activity-coefficient",
           "in": "The molality scale and the chemical potential of an ion"
+        }
+      ]
+    },
+    {
+      "tool": "equations-to-result",
+      "label": "From equations to a result",
+      "homes": 6,
+      "marks": [
+        {
+          "concept": "bubble-point",
+          "in": "An equation as a residual"
+        },
+        {
+          "concept": "tear-stream",
+          "in": "Fixed point and Newton, scalar and vector"
+        },
+        {
+          "concept": "newton-method",
+          "in": "Fixed point and Newton, scalar and vector"
+        },
+        {
+          "concept": "jacobian",
+          "in": "Fixed point and Newton, scalar and vector"
+        },
+        {
+          "concept": "balance-closure",
+          "in": "When to stop: tolerance and what \"converged\" says"
+        },
+        {
+          "concept": "ph",
+          "in": "A measurement and its uncertainty"
         }
       ]
     },

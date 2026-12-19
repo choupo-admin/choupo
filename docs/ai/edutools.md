@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 151 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 152 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -191,6 +191,7 @@ Inherent safety, overpressure, the radiation and dispersion of a release, and co
 
 From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.
 
+- From equations to a result (`equations-to-result`, C): Residual, iteration, order, tolerance and measurement uncertainty.
 - Origin of property data (measurement, correlation, Joback) (`property-origins`, C): Measured, correlated and estimated property values; Joback group contribution.
 - Sources of property data (selection, licence, provenance) (`property-data-sources`, I): Where property data come from, their licences, and a held-out fit.
 - Consistency of property data (`property-trust`, C): Consistency tests of property records and measured equilibrium data.

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 118 concepts, each with one home section, and 872 links to them from the prose of 134 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 124 concepts, each with one home section, and 878 links to them from the prose of 135 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -25,7 +25,7 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 14 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 14 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 8 chapters |
-| Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 3 chapters |
+| Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 4 chapters |
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 13 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporisation | `orders-of-magnitude`: Latent heat, boiling point and vapour pressure (`step=latent-heat-boiling-point-and-vapour-pressure`) | 0 chapters |
@@ -49,7 +49,7 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 4 chapters |
 | Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 20 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |
-| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 24 chapters |
+| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 25 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 5 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 8 chapters |
@@ -61,7 +61,13 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 9 chapters |
 | Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
 | Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 5 chapters |
-| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 5 chapters |
+| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 6 chapters |
+| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 0 chapters |
+| Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 0 chapters |
+| Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 0 chapters |
+| Order of convergence (`order-of-convergence`) | rate of convergence, convergence rate, quadratic convergence, linear convergence | `equations-to-result`: How fast: the order of convergence (`step=how-fast-the-order-of-convergence`) | 0 chapters |
+| Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 0 chapters |
+| Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 0 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 8 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 13 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |
@@ -113,9 +119,9 @@ There are 118 concepts, each with one home section, and 872 links to them from t
 | Ergun equation (`ergun-equation`) | Ergun | `fluidised-beds`: Minimum fluidisation velocity (`step=minimum-fluidisation-velocity`) | 3 chapters |
 | Thiele modulus (`thiele-modulus`) | Thiele moduli | `thiele`: Thiele modulus (`step=thiele-modulus`) | 1 chapters |
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
-| Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 4 chapters |
-| Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 15 chapters |
-| Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `relaxation`: Newton's method and the line search (`step=newton-s-method-and-the-line-search`) | 26 chapters |
+| Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 5 chapters |
+| Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 16 chapters |
+| Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `relaxation`: Newton's method and the line search (`step=newton-s-method-and-the-line-search`) | 27 chapters |
 | KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
 | Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 6 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |

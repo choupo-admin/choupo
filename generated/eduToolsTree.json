@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 151,
+      "chapterCount": 152,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -819,6 +819,12 @@
           "label": "Bund",
           "why": "Geometric, net and useful capacity of a bund, and four failure scenarios.",
           "href": "/app/?workspace=methods&tool=bund"
+        },
+        {
+          "tool": "equations-to-result",
+          "label": "From equations to a result",
+          "why": "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables.",
+          "href": "/app/?workspace=methods&tool=equations-to-result"
         },
         {
           "tool": "property-origins",
@@ -4265,13 +4271,19 @@
         "computation-data"
       ],
       "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
-      "intro": null,
-      "entry": null,
+      "intro": "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimisation.",
+      "entry": "equations-to-result",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 14,
+      "chapterCount": 15,
       "chapters": [
+        {
+          "tool": "equations-to-result",
+          "label": "From equations to a result",
+          "why": "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables.",
+          "href": "/app/?workspace=methods&tool=equations-to-result"
+        },
         {
           "tool": "property-origins",
           "label": "Origins",
@@ -4357,13 +4369,7 @@
           "href": "/app/?workspace=methods&tool=interior-point"
         }
       ],
-      "toWrite": [
-        {
-          "id": "equations-to-result",
-          "title": "Entry: from equations and measurements to a verifiable result; F(x) = 0, residual, error, convergence",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4850,6 +4856,12 @@
       "id": "ionic-solutions",
       "home": "electrolyte-solutions",
       "family": "electrolyte-solutions",
+      "referencedFrom": []
+    },
+    {
+      "id": "equations-to-result",
+      "home": "computation-data",
+      "family": null,
       "referencedFrom": []
     },
     {

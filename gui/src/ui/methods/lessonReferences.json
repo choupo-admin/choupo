@@ -6056,7 +6056,7 @@
     "orders-of-magnitude": {
       "references": [
         {
-          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387\u2013535.",
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
           "doi": "10.1063/1.1461829",
           "note": "The reference equation the chapter reads for every water number (density, heat capacity, enthalpies, saturation rows).",
           "verified": {
@@ -6066,7 +6066,7 @@
           }
         },
         {
-          "text": "Span, R.; Lemmon, E. W.; Jacobsen, R. T.; Wagner, W.; Yokozeki, A. (2000). A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa. J. Phys. Chem. Ref. Data 29(6), 1361\u20131433.",
+          "text": "Span, R.; Lemmon, E. W.; Jacobsen, R. T.; Wagner, W.; Yokozeki, A. (2000). A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa. J. Phys. Chem. Ref. Data 29(6), 1361–1433.",
           "doi": "10.1063/1.1349047",
           "note": "The reference equation the chapter reads for the density and heat capacity of nitrogen.",
           "verified": {
@@ -6175,6 +6175,30 @@
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to heat-pump-cycle, C776 A1, 2026-12-19: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "equations-to-result": {
+      "references": [
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "The Newton step, its quadratic convergence near a simple root, and the line search (chapters 3 and 11); the bibliographic record only was verified, the pages were not read for this chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, publisher and year 2006 matched (C535, 2026-12-06) (record carried to equations-to-result, C747 P11, 2026-12-19: the catalogue record is what was checked)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Wegstein, J. H. (1958). Accelerating convergence of iterative processes. Communications of the ACM 1(6), 9–13.",
+          "doi": "10.1145/368861.368871",
+          "note": "The accelerated fixed-point step of the engine's recycle solver; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1145/368861.368871: authors, title, container, volume, pages and year matched (C259 numerics audit) (record carried to equations-to-result, C747 P11, 2026-12-19)",
             "date": "2026-11-09"
           }
         }
