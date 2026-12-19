@@ -16,8 +16,8 @@
      ^                                                              |
      +------------------ [expansionValve] <------- liquidHP <-------+
 
-  Ammonia on its reference equation (Gao et al. 2023, validity 195.49 to
-  725 K).  The two PRESSURES are the specification of the cycle; they are the
+  Ammonia on its reference equation (Gao et al. 2023, validity range of
+  the record).  The two PRESSURES are the specification of the cycle; they are the
   saturation pressures of the evaporating and condensing temperatures, read
   from the companion properties case refEoS03_ammonia_dome:
       psat(263.15 K) = 2.906396 bar   psat(308.15 K) = 13.499922 bar

@@ -17,7 +17,7 @@
   the point of the case rather than an omission: the rate law is an
   INDEPENDENT source, and comparing it with what Choupo's own SRK + Gibbs
   minimisation says is a comparison between two sources instead of a model
-  checking itself.  See README.md section 4 -- they agree to 0.63 %.
+  checking itself.  See README.md section 4 for the comparison.
 \*---------------------------------------------------------------------------*/
 application  choupoProps;
 tier         tutorial;

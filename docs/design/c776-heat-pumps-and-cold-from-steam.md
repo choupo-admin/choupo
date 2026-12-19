@@ -559,7 +559,7 @@ run IN SERIES in one lane.  Builders: Sonnet, about 60 tool calls each.
   `laval-nozzle` step 8 and the import of its entrainment function (no copy),
   the box that states what is not run and why, Theory Guide
   `\label{sec:cold-from-heat}`, guides, catalogue, PDFs.  Acceptance: no
-  number on the page without an origin mark; a test asserts the page
+  number on the page without a named source, and a test asserts the page
   contains no heat ratio of an absorption machine unless a reference id is
   attached to it; the four of section 3.
 * **B2  Live absorption (after M3).**  A single-effect LiBr/water case

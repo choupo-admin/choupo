@@ -15854,7 +15854,7 @@ a vapour-compression cycle: the heat pump and the refrigerator are THIS machine
 
 +-$\to$ [evaporator] -$\to$ vapourLP -$\to$ [compressor] -$\to$ vapourHP --+ | | twoPhaseLP [condenser] \textasciicircum{} | +------------------ [expansionValve] <------- liquidHP <-------+
 
-Ammonia on its reference equation (Gao et al. 2023, validity 195.49 to 725 K). The two PRESSURES are the specification of the cycle; they are the saturation pressures of the evaporating and condensing temperatures, read from the companion properties case refEoS03\_ammonia\_dome: psat(263.15 K) = 2.906396 bar psat(308.15 K) = 13.499922 bar The valve is isenthalpic (no work, no heat); the evaporator delivers saturated vapour, the condenser saturated liquid; the compressor is adiabatic with isentropic efficiency 0.75. The shaft work and both duties are RESULTS; the first law W + Q\_evaporator + Q\_condenser = 0 closes the loop.
+Ammonia on its reference equation (Gao et al. 2023, validity range of the record). The two PRESSURES are the specification of the cycle; they are the saturation pressures of the evaporating and condensing temperatures, read from the companion properties case refEoS03\_ammonia\_dome: psat(263.15 K) = 2.906396 bar psat(308.15 K) = 13.499922 bar The valve is isenthalpic (no work, no heat); the evaporator delivers saturated vapour, the condenser saturated liquid; the compressor is adiabatic with isentropic efficiency 0.75. The shaft work and both duties are RESULTS; the first law W + Q\_evaporator + Q\_condenser = 0 closes the loop.
 
 The loop is slaved (the liquid state is fixed by the condensing pressure), so the tear is the liquid with Wegstein at q = 0, as in rankine05.
 

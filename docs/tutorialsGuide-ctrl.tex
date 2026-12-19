@@ -1010,7 +1010,7 @@ The liquid is ideal as in tank01 (no heat of mixing, announced in the log).
 \begin{tutnarrative}
 the tracer step of the mixing tank of ctrl19.
 
-A perfectly mixed tank at constant volume (V = 0.001 m3, N = 0.012 kmol) and constant throughput (F = 5e-5 kmol/s): tau = N/F = 240 s. The tracer (compB) steps from 4e-6 to 6e-6 kmol/s at 300 s; the carrier (compA) steps down by the same amount, so the throughput is pinned. The tracer held follows n\_B(t) = n\_B0 + (n\_B,inf - n\_B0)(1 - exp(-(t - 300)/tau)), 63.2 \% of the way after one tau. ANCHOR: the closed form of the first-order lag (any process-control text); the case reads it against the engine's table.
+A perfectly mixed tank at constant volume (V = 0.001 m3, N = V rho) and constant throughput (F = 5e-5 kmol/s): tau = N/F = 240 s. The tracer (compB) steps from 4e-6 to 6e-6 kmol/s at 300 s; the carrier (compA) steps down by the same amount, so the throughput is pinned. The tracer held follows n\_B(t) = n\_B0 + (n\_B,inf - n\_B0)(1 - exp(-(t - 300)/tau)): about two thirds of the way after one tau. ANCHOR: the closed form of the first-order lag (any process-control text); the case reads it against the engine's table.
 
 \end{tutnarrative}
 \tutreadme{The step twin of the sinusoidal ctrl19\_freq\_response\_cstr: the same tank (0.012 kmol held, throughput 5e-5 kmol/s, residence time tau = N/F = 240 s), the same substitution of tracer for carrier so that the throughput never moves, but the tracer feed steps from 4e-6 to 6e-6 kmol/s at 300 s (the carrier steps down by the same amount).}
