@@ -511,3 +511,147 @@ working-capital methods.
   brief); any screen.
 * Differences and ratios in sections 2 and 3 are the designer's arithmetic
   on printed rows and are recomputed by the page.
+
+## Independent review (2026-12-19)
+
+Reviewer: an independent general (Opus), on the merged tree at
+`4b62712a16`, primary binary `/home/user/choupo/choupoSolve`, scratch copies
+of `economics04_building_royalty_breakeven` under the session's scratchpad,
+each edited by one string replacement; numbers read from the result JSON of
+the log (`kpis.economics`, `economics.books`, `economics.workingCapital`)
+and `reports/economics/sensitivity.csv`.  The SCRIPT for Vítor that slice R0
+also names was NOT written by this review (a review owns only this
+section); it is still owed before K0/K1.
+
+**What holds.**  R0, R1, R2, every knob of the knob table and the two
+refusals reproduce to the printed digits: R0 NPV 6 951 107.17, IRR
+0.376570, payback 3.1393, WC 612 575.53, break-even price 15.4337; R1 WC
+692 494.996, NPV 6 902 000.12, IRR 0.369884, payback 3.2037, break-even
+15.4173, payables 97 202.65 as the first liability, total assets of year 0
+4 873 534.50 against share capital 4 776 331.85; R2 loan 2 041 918.43, share
+capital 2 734 413.42, year 1 interest 122 515.11, tax 337 156.31, profit
+after tax 1 268 349.93, `equity_NPV` 6 421 053.58, `equity_IRR` 0.552660,
+closing cash of year 10 16 886 712.86, project NPV/IRR UNCHANGED (Z-1
+holds).  Knobs: life 9 -> 5 (NPV 7 052 532.61, year 1 tax 286 652.86,
+profit 1 078 360.77, operating cash 1 895 128.14, year-10 cash unchanged
+19 313 752.93); tax 0.30 (NPV 5 948 788.27, IRR 0.340532, break-even
+15.5897); discount 0.15 (NPV 4 747 531.30, payback 3.5226, IRR unchanged,
+statements unchanged); discount = IRR (NPV 0.166 EUR, payback 9.999998,
+and the engine's break-even price becomes 19.9999997, the declared price);
+WC 0.25 (NPV 6 700 173.07, IRR 0.344594); salvage 0.10 (NPV 7 075 492.34,
+cash 19 636 376.05); price at break-even (NPV -1.2e-5, IRR 0.0999999,
+payback none, year 1 profit after tax 243 973.64, simple payback 5.853);
+receivables 60 days (WC 1 219 200.20, NPV 6 578 362.57, profit unchanged);
+loan rate 0.09 (interest 183 772.66, `equity_NPV` 6 267 901.19,
+`equity_IRR` 0.542158); debt 0.7 (share capital 1 917 646.05, `equity_IRR`
+0.727063, `equity_NPV` 6 618 742.37, cash 15 883 929.04).  The engine's
+book checks stay below 5e-16 in every run.  Refusals, verbatim:
+"economics { financing { ... } }: `debtFraction 0;` must lie strictly
+between 0 and 1 -- the share of the financed capital the loan lends.  0 is
+no loan (delete the block); 1 or more leaves the owners nothing invested,
+and an equity return on nothing has no meaning." and "economics:
+constructionPeriod is 2 and no capitalSchedule is declared.  How the fixed
+capital is spent over the 2 years moves the NPV (spending late is cheaper in
+present value than spending early), and an even split would be a policy
+nobody chose. ..." (exit 2 each).  The R0 tornado reproduces (price -20 %:
+862 006; swing 12 178 202; FCI 9 195 031 to 3 211 234).  Citations opened:
+`EconomicsPass.cpp:1752-1755, 2361-2362, 2995-3009, 4602-4606`,
+`methodRun.ts:116-119`, `plantRunEngine.ts:43-60` (`ECON_DEFAULTS` at
+`:48`), `theoryGuide.tex:50689, 50854`, `curriculumTree.ts:509-573`,
+`plant-books.md:68-72`: as stated.
+
+**The bodies of the four neighbours, read.**  What each step of this design
+would SAY that a neighbour already says (the substance of D1/D2; the
+mechanical test fires only on equal titles and equal equations):
+
+| step | already explained in | verdict |
+|---|---|---|
+| 4 Depreciation | `plantRunLesson.ts:102-121` ("Depreciation is not a payment ... the cash flow takes the depreciation back ... the sooner the shield, the larger its present value"; straight line only, announced) | the PROSE duplicates; keep the two-run difference on the statements, link the explanation (row + link) |
+| 5 Tax | `plantRunLesson.ts:125` step 4 (taxable income G_j, loss year a credit), `economicsErrorsLesson.ts:110` "Tax on taxable income" | row + link; the `taxOnLoss` sentence is already there |
+| 6 profit is not cash | `plantRunLesson.ts:125` derivation "Profit after tax ... depreciation, never paid, is added back" | the cash-flow STATEMENT is new (keep); the add-back sentence is a link |
+| 8 Working capital | `plantCostLesson.ts:207` (three rules, itemised days, the engine's two models) and `economicsErrorsLesson.ts:153` (three rules, "costs the NPV only its time value", the same four days) | duplicate twice; the step should be the R1 statements and the receivables knob only |
+| 9 Money in time | `plantRunLesson.ts:125` (discounting, NPV) | row + link (as designed) |
+| 10 IRR and payback | `economicsErrorsLesson.ts:188` ("It is a property of the cash flow and does not depend on the rate declared") and `plantRunLesson.ts:125` | the step's message IS that sentence: row + link |
+| 11 Break-even | `plantRunLesson.ts:163` (three break-evens, "putting the break-even back into the appraisal must return zero") | the NEW part is the profit of 243 974 at an NPV of zero; the rest is a link |
+| 12 Loan and tornado | `plantCostLesson.ts:235` ("The loan changes who pays, not what the plant costs: the project's net present value does not depend on it, and the engine prints the owners' view beside the project's"), `plantRunLesson.ts:193` (one input at a time, "not an uncertainty analysis") | both halves duplicate; the balance sheet gaining a liability is new |
+| closing questions | `sinesPtaLesson.ts:536` (seven questions before signing, general) | different questions on a different plant; link, no duplicate |
+
+Steps 1, 2, 3, 6 (statement), 7 and the new part of 11 are the chapter's
+own; the rest are rows plus a link, which is what Z-4 says and what the
+step texts of section 2 do not yet keep to.
+
+### S1 (blocks building)
+
+None for K0 (the two cases are buildable as measured).  K1 waits on X2 as
+designed; see S2.1 for one more wait.
+
+### S2 (must be corrected in a slice)
+
+1. **Step 1 marks `economic-potential`, whose home is P9's**, not X2's:
+   `generated/conceptLinks.json` has no economics id but `six-tenths-rule`,
+   and P9 itself waits on X2 (`c747-entry-chapters.md:719`).  K1 waits on P9
+   too, or step 1 drops the mark (rule L-marks to a missing home fail).
+2. **The rung changes under the reader.**  Step 8 runs R1, but the knob
+   table puts steps 9-11 (`discountRate`, the IRR, the break-even price) on
+   R0: the NPV the reader sees goes 6 951 107 (R0) -> 6 902 000 (R1) ->
+   6 951 107 (R0) -> 6 902 000 (R2).  That is two changes at once against
+   Vítor's "uma alteração de cada vez".  Order the steps 1-7, 9, 10, 11 on
+   R0, then 8 on R1, then 12 on R2, and name the rung in each step's data.
+3. **The tornado is quoted on R0 and built on R1.**  K0 puts the
+   `sensitivity {}` block in R1 (`economics05`), and step 12 reads "of R1";
+   measured on R1 the bars differ (price -20 %: 877 627 against R0's
+   862 006; swing 12 048 747 against 12 178 202; FCI 9 038 572 to
+   3 341 046).  Problem P4's answer and section 3's "the bar price -20 %
+   leaves 862 006" must be R1's or the block must go on R0 (then Z-1's
+   "every account R1 does not touch equal" must also exclude the new file).
+4. **Knobs inside one-line blocks cannot be posed.**  `ScalarOverride`
+   matches a key at the start of a line (`methodRun.ts:153-157`); the scratch
+   R1 block `workingCapital { rawMaterialStock 30 day; receivables 30 day;
+   ... }` is one line, so the `receivables` knob throws.  K0 must write the
+   `workingCapital {}` and `financing {}` blocks one key per line.  `rate`
+   then needs `occurrence: 2` (royalty's `rate 0.03;` is occurrence 1) and
+   `price` keeps `occurrence: 1` as `plantRunEngine.ts:56`.
+5. **The duplicates of the table above.**  Steps 4, 5, 8, 10 and 12 must
+   carry the two-run difference and a link, not the explanation; the step
+   texts of section 2 currently restate the neighbours' sentences ("a cost
+   nobody pays", "the IRR does not move with the discount rate", "the
+   project's NPV does not move").
+6. **Declaring `working-capital` in `plant-cost` step "Working capital"
+   (`plantCostLesson.ts:207`) makes `economicsErrorsLesson.ts:153`, titled
+   "Working capital", a D1 failure** in a neighbour (and step 8 of this
+   chapter one too if its title is "Working capital").  K2 must retitle the
+   economics-errors step or pin a debt row with its reason; the design's
+   section 4 does not list it.
+7. **Pedagogy against row C525.**  The row asks for a student with NO
+   experience and lists NPV, IRR, payback, depreciation, tax and sensitivity
+   as things to learn here.  Z-4 sends each to `plant-running-cost`, whose
+   steps are formula-first (`CF_j = (R_j - K_j - d_j)(1 - t) + d_j`, the NPV
+   sum, elasticities) — not "from zero".  The fix is not a second
+   derivation: each step must make the concept READABLE on its own from the
+   statement row, the engine's `help` sentence and the one-knob difference
+   (the design's Z-3 already allows this), and the link is for the formula
+   only.  The builder's acceptance should test that each of the row's ten
+   items has a step in which its value is seen to MOVE.
+
+### S3 (nits)
+
+* The `economics` node intro types "Nine chapters" (`curriculumTree.ts:563`);
+  a first child makes it ten.
+* `EconomicsPass.cpp:2995-3009` holds the `taxOnLoss` reading as well as the
+  depreciation notice (at its end); the notice goes to stderr, not to the
+  result's advisories, so the page can show it only from a recorded run.
+* Step 3 says "the eleven rows"; the engine publishes sixteen
+  (`startupCost`, `disposalResult`, `disposalTax`, `netProfit` beside the
+  eleven); the table must render the engine's list, not eleven.
+* The engine's break-even price at discount = IRR is the declared price
+  (19.9999997): a good quiz item, not used.
+
+### Architect's decisions needed
+
+1. Step order (S2.2) and the rung of the tornado (S2.3).
+2. Whether the five duplicate steps are cut to rows plus links (S2.5) or
+   pinned as debt with a reason.
+3. The D1 row for `economics-errors` "Working capital" (retitle or pin).
+4. F1 (the teaching plant buys its heat): an engineer of 50 asks it first;
+   with no energy bill the chapter teaches on a plant that shows none.
+5. The script for Vítor (R0 of section 5): who writes it, before K0.
