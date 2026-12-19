@@ -59,6 +59,7 @@ License
 import type { ReactNode } from "react";
 import { Children, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { openAppTab, toolsTabSearch } from "./openInTab.js";
+import { screenSoluteFor, solventScreenSearch } from "./methods/solventScreenSeed.js";
 import {
   ActionIcon, Alert, Anchor, Badge, Box, Button, Chip, Code, Collapse, CopyButton, Group, Loader, NumberInput,
   Popover, SegmentedControl, Select, Stack, Switch, Text, Tooltip,
@@ -682,9 +683,20 @@ export function ExploreWorkspace() {
       ?? selected.find((c) => { const m = metaByName(c, catalogue); return !!m && m.vleAble && !m.isPermanentGas; });
     return gas && vap && selected.length === 2 ? { carrier: gas, condensable: vap } : null;
   }, [selected, catalogue]);
+  //  THE SOLVENT SCREEN, one click from one component that carries a Hansen triple (the same way in
+  //  as the chart above: a new tab on the tool with the component in the address).
+  const screenSolute = useMemo(() => screenSoluteFor(selected, catalogue), [selected, catalogue]);
   const railLine = useMemo<ReactNode>(() => (
     <>
       {unlockLine}
+      {screenSolute && (
+        <Box mt={unlockLine ? 4 : 0}>
+          <Anchor component="button" type="button" size="xs" data-testid="open-solvent-screen"
+            onClick={() => openAppTab(solventScreenSearch(screenSolute))}>
+            Screen solvents for this substance ({screenSolute}) — opens a new tab {"\u2197"}
+          </Anchor>
+        </Box>
+      )}
       {psychroPair && (
         <Box mt={unlockLine ? 4 : 0}>
           <Anchor component="button" type="button" size="xs" data-testid="open-psychro"
@@ -694,7 +706,7 @@ export function ExploreWorkspace() {
         </Box>
       )}
     </>
-  ), [unlockLine, psychroPair]);
+  ), [unlockLine, psychroPair, screenSolute]);
 
   const spec = useMemo<ExploreSpec>(() => {
     const composition: { [c: string]: number } = {};
