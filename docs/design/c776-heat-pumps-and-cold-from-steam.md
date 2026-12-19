@@ -750,3 +750,228 @@ this session); every bibliographic detail of section 6; whether
 at a compression ratio of 8.46 with steam's heat-capacity ratio or returns
 null (if null, B-5 shows the ratio at which it stops and says a single stage
 cannot make the lift in that model); the cause of M1.
+
+## Independent review (2026-12-19)
+
+Reviewer: an independent general, on this worktree after merging
+`claude/choupo-simulator-new-session-s494v2` (head 6746d2d0ef).  Every run
+below used the primary binaries (`/home/user/choupo/choupoSolve`,
+`choupoProps`, banner commit f99df708b3) on copies of the designer's scratch
+cases in an untracked `scratch_c776/` of the worktree, `CHOUPO_HOME` at this
+tree.  Nothing under `tutorials/` was touched.
+
+### What was reproduced
+
+* **Base ammonia cycle** (`hp01`, pressures 2.908 / 13.50 bar): W 5.0621 kW,
+  Q_e +18.4675 kW, Q_c -23.5296 kW, vapour fraction after the valve 0.1634,
+  T_out 402.84 K, T_out_isen 373.48 K, Tsat 263.164 / 308.150 K,
+  `globalEnergyBoundary residual_kW` 1.0e-12 (the CSV prints 0.000000).
+  Exergy rows 0.3474 / 0.0000 / 0.9727 / 0.5233 kW, Ex_heat -2.4552 and
+  -0.7636 kW, PLANT efficiency 0.6359: all as section 2.  The ledger sum
+  2.4552 + 0.7636 + 1.8433 = 5.0621 holds.
+* **Eight corners**: all exit 0 and every row of the section-3 table is
+  reproduced to the digits shown, with the pressures taken from a
+  `referenceEoS Gao2023` run (psat 290 639.6149 Pa at 263.15 K, 1 349 992.161
+  Pa at 308.15 K; 100/100 check values).  With the props pressure the
+  evaporator prints Tsat 263.150 K exactly: the knob-against-`Tsat` gap of
+  section 5.4 is zero to three decimals, not something to bound.
+* Four more corners, the extremes of the 32-corner walk: (223.15, 353.15,
+  0.60, SH 10, SC 0) and (.., SC 10): exit 0, COP 0.538 / 0.575, compressor
+  outlet **836.8 K**; (283.15, 298.15, 0.60, 0, 10): COP 11.048;
+  (223.15, 298.15, 1.00, 0, 0): COP 2.110.  Residuals <= 2e-10 kW.
+* **H9 run** (`hp02` scratch dir, 1.013 / 13.50 bar): W 9.141 kW, Q_e
+  17.924 kW, COP 1.961, Tsat 239.829 K, Carnot 3.510, fraction 0.559,
+  outlet 485.5 K.  Confirmed.
+* **Water vacuum cycle** (rebuilt from section 3; the designer's copy was
+  not in the scratchpad): exit 0, Q_e 42.201 kW, W 8.652 kW, outlet 529.6 K,
+  vf after the valve 0.0589, Tsat 278.150 / 313.151 K.  Confirmed.  The pump
+  was not rebuilt; 0.156 W agrees with v dP / eta = 0.018 x 1.0e-3 x 6512 /
+  0.75 by hand.
+* **M1 reproduced, and located.**  Propane, Peng-Robinson phi-phi, 3.45 bar:
+  `twoPhaseLP` 263.170 K, `vapourLP` 262.232 K (evaporator `Tsat(P_out)`
+  262.232 K).  R134a, 2.006 bar: 263.226 against 263.167 K.  The cause is
+  two homes for the saturation temperature of a pure fluid:
+  - the valve's outlet goes through `flashState::specifiedFlash`
+    (`Valve.cpp:131-145`), whose plateau takes `pureSaturationT`
+    (`src/unitOperations/flash/SpecifiedFlash.cpp:230-255`, used at `:517`):
+    the root of ln K_pure(T, P) = 0 **on the package**, i.e. the
+    Peng-Robinson isofugacity temperature;
+  - the phase changer's `saturationT` (`PhaseChanger.cpp:109-150`, called at
+    `:369`, `:427`, `:493`) returns the pure-fluid kernel's `T_sat` when one
+    is declared (`:116-117`; hence ammonia and water agree) and otherwise
+    **bisects the component record's vapour-pressure correlation**
+    (`comp(dom).vp().Psat_Pa`, `:144-149`), ignoring the equation of state.
+  Proof: propane's Antoine (`data/standards/components/propane.dat:41-48`,
+  A 3.98292, B 819.296, C -24.417) gives 3.45002 bar at 262.232 K and 3.5592
+  bar at 263.170 K.  So the phase changer writes a "saturated vapour" at a
+  temperature where its own package says the stable phase is liquid, and
+  prices its duty there.  The defect reaches every `phaseChanger` with
+  `outletState`/`superheat`/`subcool`/`outletQuality` on a phi-phi (or any
+  non-Raoult) package without a `pureFluids` kernel; on gamma-phi with an
+  ideal liquid both homes read the same Antoine and agree.  The design's
+  pointer "`PhaseChanger.cpp:655` on the pure dome" is imprecise: `:655` is
+  the final flash at the already-chosen T_out.
+
+### Findings
+
+**S1-1  The freezer problem and the low corners run outside the validity of
+the ammonia equation, and the design shows them as plain answers.**
+`Gao2023.dat:40-45`: validated 195.49 K <= T <= 725 K.  The problem "a
+freezer at -50 degC" (223.15/333.15 K, eta 0.6) delivers vapour at 736.4 K,
+and the corner (223.15, 353.15, 0.60, SH 10) at 836.8 K; the engine prints
+`[referenceEoS] Gao2023: ... is OUTSIDE the window ... EXTRAPOLATED` 29 times
+in that run's log.  Neither section 2 nor section 7 mentions it; the corner
+test as written would pass these runs silently.  Either the knob domain is
+cut so the compressor outlet stays inside 725 K (and the problem is restated),
+or the page carries the engine's extrapolation sentence on every number of
+such a run and the corner test asserts the sentence is shown.  ("Why one
+stage is not built" is the right lesson; it must not rest on extrapolated
+numbers presented as reference-quality.)
+
+**S1-2  A second COP function for the column's 9.90.**  H11 says the 9.90
+is computed "by the page's one COP function" (`cop()` of the new facts
+module).  `gui/src/ui/methods/notVillainFacts.ts:68` already exports
+`copValue = () => coilKW() / workKW()` for the same two golden rows of
+`column44`, shown in `distillation-not-the-villain`.  Two functions for one
+quantity the user sees in two chapters breaks CLAUDE.md section 2 ("computed
+in ONE home").  H11 imports `copValue` (or both chapters import one shared
+`cop(Q, W)` and `copValue` becomes a call to it); section 5.4's row changes
+accordingly.
+
+**S2-1  Bad news 3 is stale.**  `notVillainLesson.ts`, `notVillainFacts.ts`,
+`NotVillainTool.tsx` are on this tree (f2ac548ecb is an ancestor of
+6746d2d0ef).  The link to `distillation-not-the-villain` is written in A3
+now; H11 hands over by `leadsTo` instead of reading the golden rows "itself".
+Section 4's counts are also stale: `generated/conceptLinks.json` now holds
+108 concepts, 798 links, 130 chapters (was 96 / 741 / 124); the builder
+re-measures.
+
+**S2-2  The design does not decide its relation to `utilities-heat-quality`,
+which already teaches most of H6, H7 and H10.**  Steps of
+`utilitiesHeatLesson.ts`: "Refrigeration: work per unit of cold" (`:221`,
+Carnot COP formula `:240`), "Refrigerants and their temperature ranges"
+(`:251`, the T_b and T_c rules over seven fluids), and **"Heat pumps"**
+(`:283`: COP_h = T_cond/(T_cond - T_evap), COP_h = COP_c + 1, the COP falling
+with lift).  Consequences the builder will hit:
+- D1 (`conceptLinks.test.ts:354-365`): if the home `heat-pump` lists the
+  term "heat pumps" (the catalogue's habit of listing plurals, e.g.
+  `absorption-factor`), the utilities step titled "Heat pumps" fails D1;
+- D2 (`:369-380`): if H6 or H7 prints COP_Carnot = T_e/(T_c - T_e) or
+  T_c/(T_c - T_e) as a formula, the utilities steps that print the same
+  equation fail D2;
+- `notVillainLesson.ts:78` `leadsTo` the utilities step "Heat pumps" for
+  "the work a heat pump needs for a given lift and the COP it implies": once
+  H7 exists that hand-over belongs to H7.
+The design should say which chapter founds the Carnot COP and COP_h = COP_c
++ 1 (proposal: the new chapter, on a run; the utilities steps keep the
+fraction-of-Carnot pricing, mark the new homes and leadsTo H6/H7), and list
+the D1/D2 rows it creates or retitles.
+
+**S2-3  The knob domain contradicts a rule the tree already teaches.**  The
+utilities step at `:251-262` says an evaporator kept at or above 1 atm is no
+colder than T_b (ammonia 239.82 K).  The evaporating-temperature knob goes to
+223.15 K (psat 40 776 Pa, 0.40 bar: a vacuum evaporator).  The cycle runs,
+but the page must say so when T_e < T_b (a sentence on the panel, from the
+props run's psat < 101 325 Pa), or the lower bound moves to 240 K.  H10's
+own criterion ("a saturation pressure above atmospheric at the cold end")
+says the same thing.
+
+**S2-4  The page refuses T_c - T_e < 10 K, but the domain cannot reach it.**
+The smallest lift of the knob domain is 298.15 - 283.15 = 15 K.  The rule is
+dead; drop it or widen the domain to show it (and the COP of 17.7 at 15 K
+lift is already the most striking number of the chapter).
+
+**S2-5  Tree: a second "Heat pump" label.**  `curriculumTree.ts:526` labels
+`distillation-not-the-villain` "Heat pump" in `energy-integration`, and
+`:416` lists it in the distillation sub-branch.  A new `heat-pump-cycle`
+in `pure-fluids-cycles` (`:152-156`, lines confirmed) gives the tree two
+entries a student reads as the heat pump.  Relabel `:526` (e.g. "Heat pump
+on a column") and add the new chapter as `seeAlso` there.  Line references
+in section 2 have moved: `energy-integration` is `:521` (not `:515`),
+`laval-nozzle` `:366` and `:414` (not `:364`), `utilities-heat-quality`
+`:385` and `:524`.
+
+**S2-6  The steam jet answers, but on a perfect gas that cannot do this
+expansion.**  `ejectorEntrainment` (`lavalNozzle.ts:340-349`) returns a
+number at the design's compression ratio 7385/872.6 = 8.46 (the model's
+zero-entrainment ratio is about 30 to 60, so it is far from null).  With the
+chapter's efficiencies `EJECTOR_ETA` (0.95, 0.85, 0.85; `:322`), M = 18.015
+and suction 278.15 K: motive `steamLP` 2.5 bar / 400.3 K gives w = 0.204
+(k 1.30) or 0.192 (k 1.33); the Laval chapter's own motive state, 8 bar /
+453.15 K (`LavalNozzleTool.tsx:95, :475`), gives 0.277 / 0.260.  So B-5's
+"not checked" closes: it answers; B-5 must name its `EjectorInput` (motive
+P and T, and k from the same `kOf` reader the Laval tool uses at `:364`, not
+a typed constant).  But: saturated steam expanded from 2.5 bar to 872 Pa is
+about a fifth liquid at the nozzle exit, and the ideal-gas enthalpy drop
+cp T0 (1 - (Ps/Pm)^((k-1)/k)) is about 560 kJ/kg against roughly 750 kJ/kg
+isentropic on the steam tables (reviewer's hand estimate, not an engine
+number).  The mixed-origin heat ratio of B-5 therefore inherits a bias of a
+quarter in the jet's energy; the step must say the model is dry and perfect
+while the jet is wet, or take the isentropic drop from an engine run on IF97
+and state which of the two it uses.
+
+**S2-7  Pedagogy: the mechanism comes third.**  Vítor's words are "nunca me
+disseram como funcionavam".  H1 opens on a first-law table; the one idea
+that answers "how" -- a liquid boils cold at low pressure and condenses hot
+at high pressure, so the compressor's job is to change the pressure -- is H3.
+Proposal: the `lead` states that idea in plain words with the two numbers of
+the run (2.9 bar boils at -10 degC, 13.5 bar condenses at 35 degC); H2 (the
+four devices) and H3 come before the balance; H1's "more heat out than work
+in" follows as the consequence.  For "É possível usar vapor para gerar
+frio?" the chapter B lead answers "yes" in its first sentence and points to
+the one live route (the steam jet, S2-6), with absorption explained in words
+-- not a drawing with no number as the first thing he meets.
+
+**S3-1  R-3 is not a theorem with superheat or subcooling.**  With
+subcooling the fluid rejects heat down to T_c - SC; with superheat it
+absorbs up to T_e + SH.  The bound T_e/(T_c - T_e) held on every measured
+run by a wide margin, but the test should either use the extreme
+temperatures (absorption at most T_e + SH, rejection at least T_c - SC) or
+call the nominal bound what it is.
+
+**S3-2  B-2's ratio of 55 000 compares equal masses.**  An absorption
+machine pumps the solution, several times the refrigerant's mass; the page
+must not imply the pump moves only the refrigerant.  Words only (no engine
+number exists for the circulation ratio until M3).
+
+**S3-3  Unverified refrigerant data origins.**  `R134a.dat:31` comments
+its Antoine as "fitted to CoolProp EOS": a third-party databank as origin
+(CLAUDE.md section 7), besides `reviewStatus interim`.  This supports D2 and
+is a curation item for Main, not for this design.
+
+**S3-4  Checked and correct:** `Valve.cpp:55`, `:210-218`;
+`Compressor.cpp:95`, `:142`, `:227-241`; `PhaseChanger.cpp:284-285`, `:437`,
+`:443`, `:462-464`, `:829-840`; `lavalNozzle.ts:322`, `:340`;
+`lavalNozzleLesson.ts:23-26`, `:251`; `RankineCycleTool.tsx:257`, `:271`
+(the efficiency is page arithmetic on kpis by one function,
+`rankineCycleFacts.ts:226`: COP = Q/W by one function is the same pattern);
+`utilitiesHeatLesson.ts:129`, `:226`; `refrigerationNH3.dat:70-73`.  The
+Rankine chain (`RankineCycleTool.tsx:131-142`) runs the cycle first and the
+dome from the cycle's `Tsat`; the heat pump reverses the dependency (props
+first), which is fine but means the cycle cannot start before the props run
+returns.  No LiBr/water or NH3/water model: `parameters/Pitzer/pairs/Li-Br.dat`
+and `parameters/Henry/NH3-water.dat` are the only records naming the pairs
+(listing confirmed; the designer's reading of both stands).  The
+concept ids of section 4 are all free; `rankine-cycle` and
+`utilities-heat-quality` are home of nothing.
+
+### Architect's decisions needed
+
+1. S1-1: cut the knob domain to keep the compressor outlet under 725 K, or
+   keep it and show the engine's extrapolation sentence (and restate the
+   freezer problem either way).
+2. S1-2: one COP function shared with `notVillainFacts.ts` -- which file is
+   its home.
+3. S2-2: which chapter founds the Carnot COP and COP_h = COP_c + 1; what
+   happens to the utilities steps "Heat pumps" and "Refrigerants" (mark and
+   hand over, retitle, or pin as D1/D2 rows) and to `notVillainLesson.ts:78`.
+4. S2-3: lower bound of the evaporating temperature (T_b or a vacuum
+   sentence).
+5. S2-5: the label of `distillation-not-the-villain` at `curriculumTree.ts:526`.
+6. S2-6: whether B-5 may show a mixed-origin heat ratio on a perfect-gas
+   entrainment with a known bias, or waits for M5 and shows only the water
+   side plus the bias stated.
+7. S2-7: step order (mechanism first) and chapter B's first sentence.
+8. M1 now has its cause (two `Tsat` homes); whether Main fixes it by routing
+   `PhaseChanger::saturationT` through `pureSaturationT` of the package (one
+   home) is Main's design, with the gate the designer proposed.
