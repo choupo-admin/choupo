@@ -180,8 +180,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + sig3(dCpTerm(Math.max(...CYCLO.points.map((p) => p.T)), cpW)) + " at "
       + Math.max(...CYCLO.points.map((p) => p.T)) + " K, the warmest measurement.  The relations of this chapter "
       + "neglect it; the engine's crystallising solid does too for any crystal but ice, whose law "
-      + "(Murphy and Koop 2005) carries it, so for water the dHfus relation differs from the engine's saturation value by "
-      + "0.0139 in ln a_w at 253.15 K.  The consequence is exact: every "
+      + "(Murphy and Koop 2005) carries it, so for water the dHfus relation differs from the engine's saturation value in "
+      + "ln a_w, by the difference the ice rows of the figure show at each temperature.  The consequence is exact: every "
       + "\\(\\gamma_1\\) extracted without the term is the true one divided by the exponential of "
       + "the term, and a fitted pair absorbs that.  Such a pair is correct when used again with "
       + "the same neglect, inside a model that omits \\(\\Delta C_p\\), and is wrong by up to that "
@@ -257,8 +257,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "refined by bisection.  More than one sign change means that the pair predicts two "
       + "saturated liquids at that temperature (a liquid-liquid split).  The temperature of "
       + "saturation of a given composition is found in the same way, solving in T.  The "
-      + "melting point enters only through the ideal solubility: a solid that melts higher is "
-      + "less soluble in the same solvent with the same pair.",
+      + "melting point enters only through the ideal solubility: a solid that melts higher, with the same "
+      + "enthalpy of fusion, is less soluble in the same solvent with the same pair.",
     formula: String.raw`\ln x_1 + \ln\gamma_1(x_1,T) = \ln x_1^\mathrm{id}(T)`,
     where: [],
   },
@@ -273,7 +273,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + " K.  No point measures \\(\\gamma_2\\), the solvent's coefficient, or the acid-rich end.  Two pairs "
       + "that agree on every measurement can differ there by {@order-of-magnitude|orders of magnitude}: the pair fitted to "
       + "the cold half of the acetone data reproduces that half, and predicts \\(\\gamma_2^\\infty\\) at "
-      + "320 K about 190 000 times larger than the pair fitted to the training points (the held-out "
+      + "320 K far larger than the pair fitted to the training points (the table of this step gives both; the held-out "
       + "ones excluded).  A pair obtained from solubility alone describes the solvent-rich side it was "
       + "measured on and extrapolates to the other end.",
     formula: String.raw`\gamma_2^\infty = \lim_{x_1 \to 1} \gamma_2`,

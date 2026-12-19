@@ -201,8 +201,8 @@ export const SOLVENT_SCREEN_QUIZ: readonly QuizQuestion[] = [
       "Both solvents are secretly inside the sphere",
     ],
     correct: 0,
-    feedback: "The blend sits on the straight line between the two points of the parameter space, so a line "
-      + "between two points on different sides of a sphere crosses it.  The average of the two distances is not "
+    feedback: "The blend sits on the straight line between the two points of the parameter space, so the "
+      + "line crosses the sphere when the segment passes within \\(R_0\\) of its centre, as for two points on opposite sides.  The average of the two distances is not "
       + "the distance of the average.",
   },
   {

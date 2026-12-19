@@ -246,8 +246,9 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "operation and, since 2026-09-27, the equilibriumReactor, which takes a declared reaction list and "
       + "reads the approach per reaction on the same sign rule (EquilibriumReactor.cpp; the chapter on "
       + "declared pathways treats it).  A case that declares an approach can mean only this definition.  The "
-      + "pellet effectiveness factor η is a separate quantity and is absent: the kinetic reactors evaluate "
-      + "the rate at bulk conditions, which is η = 1, and say so without judging it (CatalystPellet.cpp).  It "
+      + "pellet effectiveness factor η is a separate quantity: the kinetic reactors take η = 1, evaluating "
+      + "the rate at bulk conditions, and say so without judging it (CatalystPellet.cpp), and the engine "
+      + "computes η for a pellet in the thielePellet operation (chapter on the {@thiele-modulus|Thiele modulus}).  It "
       + "is the next step beyond the equilibrium reactor, the one that turns an assumed approach into a "
       + "predicted one.",
     formula: String.raw`\eta_\mathrm{eq} = \frac{X}{X_\mathrm{eq}(T,\,P)}

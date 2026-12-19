@@ -216,7 +216,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     body: "The cycle does not care where the heat comes from: the boiler is a duty, and what changes with the source is the "
       + "steam it can make.  A boiler fired with fossil fuel or biomass is the base case.  A field of mirrors heats a "
       + "transfer fluid that raises steam of conditions close to the base case, and the plant stops with the sun.  A "
-      + "pressurised-water reactor makes saturated steam at a moderate pressure and cannot superheat it, so the expansion "
+      + "pressurised-water reactor makes steam at a moderate pressure, most designs delivering it saturated (a few, with once-through generators, slightly superheated), so the expansion "
       + "ends very wet, and real turbines separate the liquid and reheat the steam between sections.  A geothermal well "
       + "gives saturated steam at a low pressure, with the same wet exhaust and a low efficiency.  A low-temperature "
       + "source of heat is the field of the organic Rankine cycle, whose working fluid is not water but one whose "
