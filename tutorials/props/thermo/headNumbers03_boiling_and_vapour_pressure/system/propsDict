@@ -1,0 +1,165 @@
+/*---------------------------------------------------------------------------*\
+  headNumbers03_boiling_and_vapour_pressure --- the boiling point, the latent
+  heat and the vapour pressure of water, ethanol and toluene, every number
+  an engine row; water's caloric numbers from IAPWS-95.
+
+  tb_<c>     the normal boiling point the package finds (T_bubble of the pure
+             liquid at 101 325 Pa): 373.124, 351.453 and 383.773 K
+  hv_<c>     the molar latent heat of each record at ITS OWN boiling point
+             (the temperature typed is the one tb_<c> returned: one state
+             per liquid), then the entropy of vaporisation is the page's
+             arithmetic (Trouton's row)
+  satWater_* water on IAPWS-95 on the saturation line, mass basis: at the
+             boiling point (h_f, h_fg, vapour density), at 20 C, and at
+             40 C (the reduced pressure of the kettle at altitude)
+  liquid20   the compressed liquid at 20 C and 1 atm (the kettle's start)
+  scan_<c>   the vapour pressure of each liquid over the window of its OWN
+             law (water: Wagner, 280 to 500 K; ethanol: Antoine, 280 to
+             369 K; toluene: Antoine, 280 to 380 K), so that no point is an
+             extrapolation the engine would have to announce
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        tb_water;
+        type        propertyPoint;
+        state       { T 350 K;  P 101325 Pa;  composition { water 1.0; } }
+        properties  ( T_bubble );
+    }
+    {
+        name        tb_ethanol;
+        type        propertyPoint;
+        state       { T 350 K;  P 101325 Pa;  composition { ethanol 1.0; } }
+        properties  ( T_bubble );
+    }
+    {
+        name        tb_toluene;
+        type        propertyPoint;
+        state       { T 350 K;  P 101325 Pa;  composition { toluene 1.0; } }
+        properties  ( T_bubble );
+    }
+    {
+        name        hv_water;
+        type        propertyPoint;
+        state       { T 373.124 K;  P 101325 Pa;  composition { water 1.0; } }
+        properties  ( Hvap_water );
+    }
+    {
+        name        hv_ethanol;
+        type        propertyPoint;
+        state       { T 351.453 K;  P 101325 Pa;  composition { ethanol 1.0; } }
+        properties  ( Hvap_ethanol );
+    }
+    {
+        name        hv_toluene;
+        type        propertyPoint;
+        state       { T 383.773 K;  P 101325 Pa;  composition { toluene 1.0; } }
+        properties  ( Hvap_toluene );
+    }
+    {
+        name     satWater_boil;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 373.124 K; }
+        output   { file satWater_boil.csv; }
+    }
+    {
+        name     satWater_20C;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 293.15 K; }
+        output   { file satWater_20C.csv; }
+    }
+    {
+        name     satWater_40C;
+        type     referenceEoS;
+        equation IAPWS95;
+        saturation { T 313.15 K; }
+        output   { file satWater_40C.csv; }
+    }
+    {
+        name     liquid20;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 293.15 K; p 101325 Pa; branch liquid; }
+        output   { file liquid20.csv; }
+    }
+    {
+        name        scan_water;
+        type        propertyScan1D;
+        vary        { variable T;  from 280 K;  to 500 K;  n 12; }
+        state       { P 101325 Pa;  composition { water 1.0; } }
+        properties  ( Psat_water );
+        output      { file scan_water.csv; }
+    }
+    {
+        name        scan_ethanol;
+        type        propertyScan1D;
+        vary        { variable T;  from 280 K;  to 369 K;  n 12; }
+        state       { P 101325 Pa;  composition { ethanol 1.0; } }
+        properties  ( Psat_ethanol );
+        output      { file scan_ethanol.csv; }
+    }
+    {
+        name        scan_toluene;
+        type        propertyScan1D;
+        vary        { variable T;  from 280 K;  to 380 K;  n 12; }
+        state       { P 101325 Pa;  composition { toluene 1.0; } }
+        properties  ( Psat_toluene );
+        output      { file scan_toluene.csv; }
+    }
+);
+
+views
+(
+    {
+        name    waterSaturation;
+        type    table;
+        title   "What the kettle pays: water on the saturation line, per kilogram (IAPWS-95)";
+        note    "Heating the liquid from 20 C to the boil adds the difference of the two h_f values; boiling it adds h_fg. At a lower pressure (the 40 C row) the sensible part shrinks and the latent part grows.";
+        columns
+        (
+            { name T;   label "saturation temperature"; unit "K"; }
+            { name psat; label "saturation pressure"; unit "Pa"; }
+            { name hL;  label "liquid enthalpy h_f"; unit "J/kg"; }
+            { name hLV; label "latent heat h_fg"; unit "J/kg"; }
+            { name rhoV; label "vapour density"; unit "kg/m3"; }
+        );
+        rows
+        (
+            { name boil; label "at the normal boiling point"; op satWater_boil; cells { T T; psat psat; hL hL; hLV hLV; rhoV rhoV; } }
+            { name c20;  label "at 20 C";                    op satWater_20C;  cells { T T; psat psat; hL hL; hLV hLV; rhoV rhoV; } }
+            { name c40;  label "at 40 C";                    op satWater_40C;  cells { T T; psat psat; hL hL; hLV hLV; rhoV rhoV; } }
+        );
+    }
+    {
+        name    latentHeat;
+        type    table;
+        title   "Molar latent heat at the normal boiling point: three liquids";
+        note    "Each row is evaluated at the boiling point the package itself finds. Divide by the boiling temperature for the entropy of vaporisation: about 86 J/(mol K) for toluene, about 109 for the two liquids with hydrogen bonds.";
+        columns
+        (
+            { name Hv; label "latent heat"; unit "J/mol"; }
+        );
+        rows
+        (
+            { name water;   label "water";   op hv_water;   cells { Hv Hvap_water; } }
+            { name ethanol; label "ethanol"; op hv_ethanol; cells { Hv Hvap_ethanol; } }
+            { name toluene; label "toluene"; op hv_toluene; cells { Hv Hvap_toluene; } }
+        );
+    }
+    {
+        name    vapourPressure;
+        type    series;
+        title   "How steeply does the vapour pressure rise with temperature? Water, ethanol and toluene, each over the window of its own law";
+        note    "Each curve is drawn only where the record's law is valid; the three laws are read, never extended.";
+        xAxis   { label "temperature, T"; unit "K"; }
+        yAxis   { label "vapour pressure, Psat"; unit "Pa"; scale log; }
+        series
+        (
+            { name water;   label "water";   op scan_water;   table scan; x T; y Psat_water;   style lines; }
+            { name ethanol; label "ethanol"; op scan_ethanol; table scan; x T; y Psat_ethanol; style lines; }
+            { name toluene; label "toluene"; op scan_toluene; table scan; x T; y Psat_toluene; style lines; }
+        );
+    }
+);

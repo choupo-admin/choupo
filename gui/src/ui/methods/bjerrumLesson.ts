@@ -80,7 +80,7 @@ export const BJERRUM_STEPS: readonly LessonStep[] = [
       + "carries a factor of the activity of water, a_w, which stays above 0.9997 in every solution of the "
       + "witness at its default controls; the exponents of this chapter leave that factor out and the worked "
       + "example reports its size.  The activity of a species is the product of its activity coefficient and its "
-      + "molality (molality basis, Davies model of the case's thermoPhysPropDict); CO2(aq) is neutral and has an "
+      + "{@molality|molality} (molality basis, Davies model of the case's thermoPhysPropDict); CO2(aq) is neutral and has an "
       + "activity coefficient of 1.",
     formula: String.raw`\begin{aligned}
 K_1 &= \frac{a_{\mathrm{H}}\,a_{\mathrm{HCO_3}}}{a_{\mathrm{CO_2}}} & K_2 &= \frac{a_{\mathrm{H}}\,a_{\mathrm{CO_3}}}{a_{\mathrm{HCO_3}}}\\
@@ -98,7 +98,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       { sym: "m_i", means: "molality of species i", unit: "mol/kg" },
       { sym: "\\mathrm{p}K", means: "negative decimal logarithm of a dissociation constant", unit: "dimensionless" },
     ],
-    note: "The pH of the engine is -log10 of the activity of the free hydrogen ion, on the Davies convention: it is "
+    note: "The {@ph|pH} of the engine is -log10 of the activity of the free hydrogen ion, on the Davies convention: it is "
       + "neither the total proton concentration nor the operational scale of a meter calibrated with buffers.",
   },
   {
@@ -111,7 +111,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "(diagnostics chargeResidual, with chargeImposed = 0).  An imposed-pH diagram is a valid specification; it "
       + "describes a real solution once the amount of acid or base that holds the pH is named.  The witness of this "
       + "chapter declares \"pH solve;\" on every operation: the hydrogen-ion molality joins the unknowns of the {@newton-method|Newton "
-      + "iteration} and the electroneutrality condition closes the system.  The totals are then those of a real "
+      + "iteration} and the {@electroneutrality|electroneutrality} condition closes the system.  The totals are then those of a real "
       + "solution, the pH is the result, and the reported residual is the convergence residual of the charge balance "
       + "(chargeImposed = 1: the electroneutrality condition is imposed).",
     formula: String.raw`\sum_i z_i\,m_i = 0 \quad\longrightarrow\quad a_{\mathrm{H}} = 10^{-\mathrm{pH}}`,
@@ -211,7 +211,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "plus the change of that expression between 298.15 K and T, with the constant-enthalpy {@vant-hoff-equation|van't Hoff} relation as "
       + "the fallback for a record without an analytic form (SpeciationSolver.cpp, K(T) priority).  The textbook "
       + "relation with a constant enthalpy is therefore not the one evaluated for these two records, and the two "
-      + "crossings move by different amounts.  A change of ionic strength leaves the constants unchanged and lowers "
+      + "crossings move by different amounts.  A change of {@ionic-strength|ionic strength} leaves the constants unchanged and lowers "
       + "the activity coefficients, most for the divalent carbonate (Davies), which moves the crossings by the "
       + "logarithms of step 4.  Davies' relation, with A = 0.51 at 298.15 K and scaled in T by the solvent "
       + "factor of the engine, is the model of the case; it is quoted in the literature as useful to about "

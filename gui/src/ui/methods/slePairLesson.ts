@@ -271,7 +271,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + sig3(Math.max(...ACETONE.points.map((p) => p.x1))) + ", over "
       + Math.round(Math.max(...ACETONE.points.map((p) => p.T)) - Math.min(...ACETONE.points.map((p) => p.T)))
       + " K.  No point measures \\(\\gamma_2\\), the solvent's coefficient, or the acid-rich end.  Two pairs "
-      + "that agree on every measurement can differ there by orders of magnitude: the pair fitted to "
+      + "that agree on every measurement can differ there by {@order-of-magnitude|orders of magnitude}: the pair fitted to "
       + "the cold half of the acetone data reproduces that half, and predicts \\(\\gamma_2^\\infty\\) at "
       + "320 K about 190 000 times larger than the pair fitted to the training points (the held-out "
       + "ones excluded).  A pair obtained from solubility alone describes the solvent-rich side it was "

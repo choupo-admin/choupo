@@ -194,6 +194,12 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Absorption factor and stripping factor",
+    defines: [
+      { id: "absorption-factor", name: "Absorption factor",
+        terms: ["absorption factor", "absorption factors"] },
+      { id: "stripping-factor", name: "Stripping factor",
+        terms: ["stripping factor", "stripping factors"] },
+    ],
     body: "The absorption factor is the ratio of the slope of the operating line to the "
       + "slope of the equilibrium line; the stripping factor is its reciprocal.  With "
       + "\\(A > 1\\) the two lines diverge towards the rich end and each added stage adds to "
@@ -402,7 +408,7 @@ export const KREMSER_LIMITS: readonly { id: string; title: string; body: string 
     body: "N is a count of ideal equilibrium stages.  A real tray column needs an "
       + "efficiency; a packed column needs the count converted to a height through an HTU "
       + "or an {@hetp|HETP}, which depends on the packing, the flows and the system.  That "
-      + "conversion is the subject of the chapter on transfer units.",
+      + "conversion is the subject of the chapter on {@transfer-unit|transfer units}.",
   },
 ];
 

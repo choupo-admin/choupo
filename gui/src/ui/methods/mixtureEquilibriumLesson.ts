@@ -62,7 +62,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the {@gibbs-energy|Gibbs energy} "
       + "of the whole is at its lowest, and there the {@chemical-potential|chemical potential} of every component is the same in "
       + "both phases.  The chemical potential is awkward to use, because it tends to minus infinity as a "
-      + "component vanishes; Lewis (1901) replaced it by the fugacity, a pressure that carries the same "
+      + "component vanishes; Lewis (1901) replaced it by the {@fugacity|fugacity}, a pressure that carries the same "
       + "information and has the ideal-gas value \\(y_i P\\) in the limit of low pressure.  The condition is "
       + "then written as the equality of fugacities, one equation for each component, and it is the one "
       + "starting point of every model of the family.  The unknowns are the composition of the vapour for "
@@ -93,8 +93,6 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Two ways to write the fugacity of the liquid",
     defines: [
-      { id: "fugacity", name: "Fugacity",
-        terms: ["fugacity", "fugacities"] },
       { id: "poynting-factor", name: "Poynting factor",
         terms: ["Poynting factor", "Poynting correction", "Poynting"] },
     ],

@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- eight liquids and four gases, ideal.
+  The gas records of N2, CO2, CH4 and H2 are the case-local ones of
+  transport02 (they carry the Lennard-Jones pair of Svehla's fits), so the
+  gas viscosity is Chapman-Enskog and the gas conductivity the modified
+  Eucken.  The liquids take the records' own viscosity laws.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water methanol acetone benzene cyclohexane chloroform ethyleneGlycol 13Butanediol N2 CO2 CH4 H2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    interface { surfaceTension { } }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    liquid
+    {
+        viscosity           { }
+        thermalConductivity { }
+        diffusivity
+        {
+            returns infiniteDilution;
+            infiniteDilution { default { model WilkeChang; } }
+        }
+    }
+    interface { surfaceTension { } }
+    vapour
+    {
+        viscosity           { model ChapmanEnskog; }
+        thermalConductivity { model modifiedEucken; }
+        diffusivity         { model Fuller; }
+    }
+}

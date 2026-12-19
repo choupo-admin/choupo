@@ -71,8 +71,8 @@ import {
   type Appraisal, type Status,
 } from "../src/ui/methods/sinesPta.js";
 import {
-  SINES_CHECKLIST, SINES_INSTITUTIONAL_NOTE, SINES_LIMITS, SINES_MARKET_QUOTES,
-  SINES_OPENING, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS,
+  SINES_INSTITUTIONAL_NOTE, SINES_LIMITS, SINES_MARKET_QUOTES, SINES_OPENING,
+  SINES_QUESTIONS, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS,
   SINES_TITLE, type Quote,
 } from "../src/ui/methods/sinesPtaLesson.js";
 import { SinesPtaTool } from "../src/ui/methods/SinesPtaTool.js";
@@ -345,7 +345,7 @@ describe("the page", () => {
     expect(html).toContain("These figures overlap and are not added.");
     expect(html).toContain("break-even spread s*");
     for (const l of SINES_LIMITS) expect(text).toContain(l.title);
-    for (const c of SINES_CHECKLIST.slice(0, 3)) expect(text).toContain(c.slice(0, 30));
+    for (const q of SINES_QUESTIONS) expect(text).toContain(prose(q.question));
     for (const c of SINES_RISKS) expect(text).toContain(c.title);
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
   });
@@ -551,9 +551,72 @@ describe("the chapter's register", () => {
     expect(text).toContain("Limits and sources");
   });
 
-  it("the figure comes before the first section's text", () => {
-    expect(html.indexOf('data-testid="sines-appraisal"'))
-      .toBeLessThan(html.indexOf("The cash flow of each year") > 0 ? html.indexOf("Example 1.") : 1e9);
+  it("the figure stands in the first section, after the case and before the first example", () => {
+    const fig = html.indexOf('data-testid="sines-appraisal"');
+    expect(html.indexOf('data-handbook-section="case"')).toBeLessThan(fig);
+    expect(fig).toBeLessThan(html.indexOf('data-handbook-section="spread"'));
+    expect(fig).toBeLessThan(html.indexOf("Example 1."));
     expect(html.indexOf('data-testid="sines-results"')).toBeGreaterThan(0);
+  });
+
+  //  C778 (Vitor, 2026-12-19: the case "ainda nao esta cristal clear e falta-lhe
+  //  uma conclusao").  The defect these would have caught: the story of the
+  //  case told only in the LAST section, the four terms of the figure used
+  //  before any sentence said what they are, and a chapter that ended on a
+  //  list with no link back to the method answering each item.
+  it("tells the case first: what was decided, on which numbers, what went wrong, what was on record", () => {
+    const first = SINES_STEPS[0]!;
+    expect(html.indexOf(first.title)).toBeLessThan(html.indexOf('data-testid="sines-appraisal"'));
+    for (const w of ["What was decided:", "On which numbers:", "What went wrong:",
+      "What was on record before the decision:", "The question follows:"])
+      expect(first.body).toContain(w);
+    //  the four terms of the figure, said in words before the figure
+    for (const w of ["The spread is", "The merchant share is", "The net present value (NPV) is",
+      "The break-even spread is"]) expect(first.body).toContain(w);
+    expect(prose(SINES_OPENING)).toContain("The chapter asks the question an engineer faces");
+  });
+
+  it("reads in one order: the case, the calculation, the record, the conclusion, the sources", () => {
+    const order = [...html.matchAll(/data-handbook-section="([^"]+)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["case", "spread", "capital", "offtake", "npv", "break-even",
+      "sensitivity", "market", "risks", "chronology", "loss-figures", "conclusion", "documents"]);
+  });
+
+  it("concludes with questions, each an action linked to a section that exists", () => {
+    expect(SINES_QUESTIONS.length).toBeGreaterThanOrEqual(5);
+    expect(SINES_QUESTIONS.length).toBeLessThanOrEqual(7);
+    const sections = new Set([...html.matchAll(/data-handbook-section="([^"]+)"/g)].map((m) => m[1]));
+    const linked = new Set<string>();
+    for (const q of SINES_QUESTIONS) {
+      expect(q.question.trim().endsWith("?"), q.id).toBe(true);
+      expect(q.action.length, q.id).toBeGreaterThan(80);
+      expect(q.inThisCase.length, q.id).toBeGreaterThan(60);
+      expect(q.sections.length, q.id).toBeGreaterThan(0);
+      for (const id of q.sections) {
+        expect(sections.has(id), `${q.id} -> ${id}`).toBe(true);
+        expect(html).toContain(`href="#lesson-block-${id}"`);
+        expect(html).toContain(`id="lesson-block-${id}"`);
+        linked.add(id);
+      }
+    }
+    //  every section of the calculation is the answer to some question
+    for (const id of ["spread", "capital", "offtake", "npv", "break-even", "sensitivity", "risks"])
+      expect(linked.has(id), id).toBe(true);
+    //  and the chapter's last words before the sources are the engineer's statement
+    const closing = SINES_STEPS.find((s) => s.n === 15)!;
+    expect(closing.body).toContain("the numbers do not support the project as proposed");
+    expect(html.indexOf('data-testid="sines-questions"')).toBeLessThan(html.indexOf(closing.title));
+    expect(html.indexOf(closing.title)).toBeLessThan(html.indexOf('data-handbook-section="documents"'));
+  });
+
+  it("shows the NPV and the break-even spread in one form wherever they stand", () => {
+    const d = appraise(DEFAULT_APPRAISAL);
+    const npv = d.npv.toFixed(1).replace("-", "\u2212");
+    const sStar = breakEvenSpread(DEFAULT_APPRAISAL).toFixed(1);
+    expect(text.split(`NPV ${npv} M EUR`).length - 1).toBeGreaterThanOrEqual(1);   // the opening
+    expect(text).toContain(`NPV = ${npv} M EUR`);                                  // the results box, Example 4
+    expect(text).toContain(`break-even spread s* = ${sStar} US$/t`);
+    expect(text).toContain(`break-even spread ${sStar} US$/t`);
+    expect(text).toContain(`merchant share (year 2) = ${d.merchantShare.toFixed(3)}`);
   });
 });

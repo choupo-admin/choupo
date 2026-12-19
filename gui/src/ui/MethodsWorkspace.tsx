@@ -450,6 +450,9 @@ const DataReconciliationTool = lazy(() =>
 const SolventMixtureTool = lazy(() =>
   import("./methods/SolventMixtureTool.js")
     .then((m) => ({ default: m.SolventMixtureTool })));
+const SolventScreenTool = lazy(() =>
+  import("./methods/SolventScreenTool.js")
+    .then((m) => ({ default: m.SolventScreenTool })));
 const MaterialsTool = lazy(() =>
   import("./methods/MaterialsTool.js")
     .then((m) => ({ default: m.MaterialsTool })));
@@ -489,6 +492,15 @@ const GlassColumnTool = lazy(() =>
 const TankResponseTool = lazy(() =>
   import("./methods/TankResponseTool.js")
     .then((m) => ({ default: m.TankResponseTool })));
+const OrdersOfMagnitudeTool = lazy(() =>
+  import("./methods/OrdersOfMagnitudeTool.js")
+    .then((m) => ({ default: m.OrdersOfMagnitudeTool })));
+const HeatPumpCycleTool = lazy(() =>
+  import("./methods/HeatPumpCycleTool.js")
+    .then((m) => ({ default: m.HeatPumpCycleTool })));
+const StagesToHardwareTool = lazy(() =>
+  import("./methods/StagesToHardwareTool.js")
+    .then((m) => ({ default: m.StagesToHardwareTool })));
 const ProcessFormulationTool = lazy(() =>
   import("./methods/ProcessFormulationTool.js")
     .then((m) => ({ default: m.ProcessFormulationTool })));
@@ -510,6 +522,9 @@ const PackingCorrelationsTool = lazy(() =>
 const ColumnCaseStudyTool = lazy(() =>
   import("./methods/ColumnCaseStudyTool.js")
     .then((m) => ({ default: m.ColumnCaseStudyTool })));
+const IonicSolutionsTool = lazy(() =>
+  import("./methods/IonicSolutionsTool.js")
+    .then((m) => ({ default: m.IonicSolutionsTool })));
 const ColumnSystemTool = lazy(() =>
   import("./methods/ColumnSystemTool.js")
     .then((m) => ({ default: m.ColumnSystemTool })));
@@ -810,6 +825,7 @@ export function MethodsWorkspace() {
               : tool === "correlation-simplicity" ? <CorrelationSimplicityTool />
               : tool === "data-reconciliation" ? <DataReconciliationTool />
               : tool === "solvent-mixture" ? <SolventMixtureTool />
+              : tool === "solvent-screen" ? <SolventScreenTool />
               : tool === "linear-algebra-without-pain" ? <LinearAlgebraTool />
               : tool === "relaxation" ? <RelaxationTool />
               : tool === "wegstein" ? <WegsteinTool />
@@ -818,12 +834,15 @@ export function MethodsWorkspace() {
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "tank-response" ? <TankResponseTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
+              : tool === "stages-to-hardware" ? <StagesToHardwareTool />
+              : tool === "orders-of-magnitude" ? <OrdersOfMagnitudeTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
               : tool === "distillation-not-the-villain" ? <NotVillainTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
+              : tool === "ionic-solutions" ? <IonicSolutionsTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />
@@ -836,6 +855,7 @@ export function MethodsWorkspace() {
               : tool === "reactor-balances" ? <ReactorBalancesTool />
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
               : tool === "rankine-cycle" ? <RankineCycleTool />
+              : tool === "heat-pump-cycle" ? <HeatPumpCycleTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />

@@ -1,0 +1,26 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- water, ethanol and toluene, ideal gamma-phi.
+  Only the pure-component laws of the records are read here: vapour
+  pressure (Wagner for water, Antoine for the other two), latent heat, and
+  the boiling point the package finds from them.  Water's caloric numbers
+  come from IAPWS-95 (referenceEoS), not from the record.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water ethanol toluene );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

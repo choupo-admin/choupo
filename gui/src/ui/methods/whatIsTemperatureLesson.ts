@@ -332,7 +332,7 @@ export const TEMPERATURE_LIMITS: readonly { id: string; title: string; body: str
     id: "scale-difference",
     title: "Difference between T and T90",
     body: "The difference between the thermodynamic temperature and ITS-90 near 500 K is given as "
-      + "an order of magnitude; the tabulated value is a published number that has not been read "
+      + "an {@order-of-magnitude|order of magnitude}; the tabulated value is a published number that has not been read "
       + "back against its source here.",
   },
   {

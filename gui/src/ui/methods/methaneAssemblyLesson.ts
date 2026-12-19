@@ -48,7 +48,7 @@ export const METHANE_OPENING = "The ignition delay \\(\\tau\\) of a methane, oxy
   + "radical \\(\\mathrm{CH_3}\\); the branching \\(\\mathrm{CH_3 + O_2 = CH_3O + O}\\) starts the "
   + "runaway; the oxidation of \\(\\mathrm{CH_2O}\\) to \\(\\mathrm{CO}\\) and \\(\\mathrm{CO_2}\\) "
   + "sets the final temperature; and the pressure-dependent recombination of two methyl radicals "
-  + "into ethane delays the ignition by an order of magnitude at the pressure of the measurement.  "
+  + "into ethane delays the ignition by an {@order-of-magnitude|order of magnitude} at the pressure of the measurement.  "
   + "The figure is the engine's batch reactor run on the six stages in turn, a closed adiabatic "
   + "vessel of constant volume started at the temperature and pressure of one shock-tube point; "
   + "the sensitivity coefficients of the delay to every rate constant and a recorded comparison "

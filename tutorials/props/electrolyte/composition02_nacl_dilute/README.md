@@ -19,9 +19,12 @@ The golden: the solved pH is **7.003**<!--golden: diag naclDilute pH-->, the ion
    residual of the row".
 3. **Activities are not molalities.**  gamma = 0.8212 at I = 0.05 mol/kg
    (Davies), so the activity of Na+ is 0.0411, not 0.05.
-4. **pH 7.003, not 7.000.**  Pure NaCl does not change the pH of water; the
-   small offset comes from the activity coefficient of H+ and OH- in the
-   ionic atmosphere (pH is -log10 of an ACTIVITY).
+4. **pH 7.003, not 7.000.**  H+ and OH- carry the same activity coefficient
+   here, so it cannot move the pH.  The offset is the neutral species HCl(aq),
+   which takes 1.4e-9 mol/kg of the chloride out of the charge balance:
+   m(OH-) - m(H+) = m(HCl(aq)), so the activity of H+ is a little below that
+   of OH- and pH = -log10 a(H+) a little above 7.  The molalities of all five
+   species are published (`diagSpecies`).
 
 ## Hypotheses
 

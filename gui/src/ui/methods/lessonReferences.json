@@ -5283,7 +5283,7 @@
           }
         },
         {
-          "text": "Wagner, W.; Pruss, A. (2002). The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use. J. Phys. Chem. Ref. Data 31(2), 387-535. doi:10.1063/1.1461829",
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use. J. Phys. Chem. Ref. Data 31(2), 387-535. doi:10.1063/1.1461829",
           "note": "The reference for water that the water record cites.",
           "verified": {
             "method": "crossref",
@@ -6049,6 +6049,133 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
             "date": "2026-12-19"
+          }
+        }
+      ]
+    },
+    "orders-of-magnitude": {
+      "references": [
+        {
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387\u2013535.",
+          "doi": "10.1063/1.1461829",
+          "note": "The reference equation the chapter reads for every water number (density, heat capacity, enthalpies, saturation rows).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched; text not read for this page (C665 K1)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Span, R.; Lemmon, E. W.; Jacobsen, R. T.; Wagner, W.; Yokozeki, A. (2000). A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa. J. Phys. Chem. Ref. Data 29(6), 1361\u20131433.",
+          "doi": "10.1063/1.1349047",
+          "note": "The reference equation the chapter reads for the density and heat capacity of nitrogen.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1349047: authors, title, container, volume, pages and year matched; text not read for this page (C665 K1)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
+    },
+    "stages-to-hardware": {
+      "references": [
+        {
+          "text": "Yanagi, T.; Sakata, M. (1982). Performance of a commercial scale 14% hole area sieve tray. Ind. Eng. Chem. Process Des. Dev. 21(4), 712–717.",
+          "doi": "10.1021/i200019a029",
+          "note": "The tray geometry and the measured total-reflux efficiencies behind the example column's trays (Table I of the paper); the example column at finite reflux is the case's own assumption, not the paper's.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200019a029: authors, title, container, volume, pages and year matched; text not read for this page (C755 A1)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
+    },
+    "solvent-screen": {
+      "references": [
+        {
+          "text": "Hansen, C. M. (1967). The Three Dimensional Solubility Parameter and Solvent Diffusion Coefficient. Danish Technical Press, Copenhagen.",
+          "note": "The three-dimensional solubility parameter, original.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library record: author, title, Danish Technical Press, 1967 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Hansen, C. M. (2007). Hansen Solubility Parameters: A User's Handbook, 2nd ed. CRC Press. ISBN 978-0-8493-7248-3.",
+          "doi": "10.1201/9781420006834",
+          "note": "The handbook of Hansen solubility parameters.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1201/9781420006834: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); Open Library ISBN 9780849372483",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "ionic-solutions": {
+      "references": [
+        {
+          "text": "Stumm, W.; Morgan, J. J. (1996). Aquatic Chemistry: Chemical Equilibria and Rates in Natural Waters, 3rd ed. Wiley. ISBN 0-471-51185-4.",
+          "note": "Ionic strength, the charge balance and the pH of natural waters as the textbook states them; the bibliographic record only was verified.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471511854: authors, title, 3rd ed., Wiley, 1996 (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Parkhurst, D. L.; Appelo, C. A. J. (2013). Description of Input and Examples for PHREEQC Version 3. U.S. Geological Survey Techniques and Methods 6-A43.",
+          "doi": "10.3133/tm6A43",
+          "note": "The pH scale, the charge-balance residual and the Davies convention of the speciation the engine follows; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.3133/tm6A43: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "Measured mean ionic activity coefficients of uni-univalent salts at 25 C, the quantity that the mean coefficient of the chapter is; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Davies, C. W. (1938). The extent of dissociation of salts in water. Part VIII. An equation for the mean ionic activity coefficient of an electrolyte in water, and a revision of the dissociation constants of some sulphates. J. Chem. Soc., 2093–2098.",
+          "doi": "10.1039/JR9380002093",
+          "note": "The equation of the activity coefficient the engine applies in the dilute case of the chapter; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/JR9380002093: author, title, container, page and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "date": "2026-11-12"
+          }
+        }
+      ]
+    },
+    "heat-pump-cycle": {
+      "references": [
+        {
+          "text": "Gao, K.; Wu, J.; Bell, I. H.; Harvey, A. H.; Lemmon, E. W. (2023). A Reference Equation of State with an Associating Term for the Thermodynamic Properties of Ammonia. Journal of Physical and Chemical Reference Data 52, 013102.",
+          "doi": "10.1063/5.0128269",
+          "note": "The reference equation of state of ammonia the cycle runs on; cited as the source of the fluid's properties, not of the cycle relations.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/5.0128269: title, journal, volume 52, article 013102, year 2023 and the five authors matched; text not read (C776 A1)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the refrigeration and heat-pump cycle and of the entropy balance of a reversible machine; cited as the place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to heat-pump-cycle, C776 A1, 2026-12-19: catalogue record only; text not read)",
+            "date": "2026-11-09"
           }
         }
       ]

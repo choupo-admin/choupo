@@ -75,12 +75,12 @@ export const EM_STEPS: readonly LessonStep[] = [
     body: "A charged ion orders the solution around it: ions of the opposite "
       + "sign gather closer, ions of the same sign are displaced. This ionic "
       + "atmosphere lowers the energy of the ion, so its activity is lower "
-      + "than its molality. A Coulomb field is long-ranged, and the effect "
+      + "than its {@molality|molality}. A Coulomb field is long-ranged, and the effect "
       + "persists at dilutions where a neutral solute is already ideal. "
       + "Debye and Hückel (1923) derived the limit for infinite dilution; "
       + "the derivation follows, in the forms of Pitzer's notation.",
     derivation: [
-      { step: "The ionic strength weights each ion by the square of its "
+      { step: "The {@ionic-strength|ionic strength} weights each ion by the square of its "
           + "charge:",
         eq: String.raw`I = \tfrac{1}{2}\sum_i m_i z_i^2` },
       { step: "Around a central ion of charge z_i e_0, the Poisson "
@@ -101,7 +101,7 @@ export const EM_STEPS: readonly LessonStep[] = [
         eq: String.raw`\ln\gamma_i = -3A_\phi\, z_i^2 \sqrt{I}, \qquad A_\phi = \frac{1}{3}\left(2\pi N_A \rho_w\right)^{1/2}\left(\frac{e_0^2}{4\pi\varepsilon\, k_B T}\right)^{3/2}` },
       { step: "A single ion's coefficient cannot be measured, because a "
           + "solution is electrically neutral. The measured quantity is the "
-          + "mean over the ions of one salt; electroneutrality turns the "
+          + "mean over the ions of one salt; {@electroneutrality|electroneutrality} turns the "
           + "sum of squared charges into the product of the two charges:",
         eq: String.raw`\ln\gamma_\pm = \frac{\nu_+\ln\gamma_+ + \nu_-\ln\gamma_-}{\nu}, \qquad \nu_+ z_+ = \nu_- \lvert z_- \rvert` },
       { step: "The osmotic coefficient follows from the {@gibbs-duhem|Gibbs-Duhem} "
@@ -129,7 +129,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       { sym: "\\gamma_i", means: "activity coefficient of ion i on the molality scale: activity divided by molality" },
       { sym: "A_\\phi", means: "Debye-Hückel osmotic slope of water, 0.3915 (kg/mol)^1/2 at 25 °C in the engine; "
         + "3 A_phi / ln 10 = 0.510 is the log10 slope", unit: "(kg/mol)^1/2" },
-      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the salt: the quantity measured tables report" },
+      { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt: the quantity measured tables report" },
       { sym: "\\nu_+", means: "cations one formula unit of the salt releases (2 for Na2SO4)" },
       { sym: "\\nu_-", means: "anions one formula unit releases (2 for CaCl2)" },
       { sym: "\\gamma_+", means: "activity coefficient of the cation" },

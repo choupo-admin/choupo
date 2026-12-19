@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Ammonia on its reference equation (Gao 2023): the saturation pressures of the heat-pump cycle (evaporating 263.15 K and condensing 308.15 K, the two ends of the knob domain), the saturation dome from 200 to 400 K (T, psat, rho, h, s of both branches) and three superheated states on the condensing isobar; the properties the vapour-compression chapter draws its T-s and log P-h diagrams from.";
+verbosity     3;

@@ -232,7 +232,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
       {/* the opening sentence of the page is the WORKED EXAMPLE; the chart is the reader's (review 2026-12-18, 3.2) */}
       <Group gap={6} mt={2} data-worked-example={isWorked ? "current" : "changed"}>
         <Badge size="xs" variant="light" tt="none" color={isWorked ? "teal" : "gray"}>
-          {isWorked ? "Worked example" : "Entered values"}
+          {isWorked ? "Worked example" : "Values set here"}
         </Badge>
         {!isWorked && (
           <>

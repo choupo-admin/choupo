@@ -121,7 +121,7 @@ THE TANKS (DEV.md 4c C87). The methanol is BOUGHT and held in a feed tank before
 \goldrow{stream}{condensate}{F}{0.00606305791081}
 \goldrow{stream}{condensate}{T}{330}
 \goldrow{stream}{crudeAcid}{F}{0.0279721199787}
-\goldrow{stream}{crudeAcid}{T}{432.279369583}
+\goldrow{stream}{crudeAcid}{T}{432.279078289}
 \goldrow{stream}{freshCO}{F}{0.0291666666667}
 \goldrow{stream}{freshCO}{T}{300}
 \goldmore{776}
@@ -194,21 +194,21 @@ DEPARTURES FROM HIS FIGURE 1, each argued rather than absorbed
 \tutreadme{1. The error has an address, and it was written down first. UNIFAC invents an acetone/water azeotrope at x 0.978 where Luyben's UNIQUAC has none (acetone04), which caps C1; UNIFAC also misplaces the real isopropanol/water azeotrope at x 0.590 against 0.673 (acetone01), which caps C2. Both ceilings were measured on isolated units before either column was built, and the golden shows them arriving: C2 x\_D\_LK is 0.5044436071, and a wetter recycle carries less isopropanol, which makes less acetone, which is the production figure in the table. A plant whose disagreement you can name unit by unit is worth more than one that agrees for reasons nobody checked. 2. Two thermodynamic worlds, and the boundary is priced. Handed the plant's global UNIFAC package the absorber REFUSES by name: it solves Kremser, Kremser reads Henry's law, and an activity model carries no answer it can use. So that unit alone selects its own named variant (thermo henryAbsorber;) --- water the solvent on the pure-liquid rung, acetone the solute on the Henry rung --- declared where the model boundary is and announced when the run crosses it. The block is inline in system/flowsheetDict rather than in a file of its own for exactly that reason. The model-boundary ledger then prices the crossing independently and writes its verdict to reports/balances/energyBalance\_byUnit.csv: raw imbalance -11.2496 kW (before C707), declared boundary step 0.0000 kW, remaining -11.2496 kW, and in the report's own words $\ast$the step is NOT credited$\ast$. Read the report for it, not the expected file: that row is held by check\_model\_boundary\_ledger, and this case's golden carries no row kind that can read it. Since C707 the absorber's stage energy rows are written on the very enthalpy surface the report prices (KremserStageEnergy.H; a Henry solute carries its heat of solution), the plant's first-law residual is -2.64 kW (was +11.16) and it sits wholly in the absorber's model-boundary step (2.63 kW, the unit's Henry world against the plant's UNIFAC world; named in docs/design/model-boundary-energy-ledger.md).}
 \tutreadme{The absorber bottoms read 324.7 K (324.6 before). Between the first and the final C707 build they read 343 K, and that 18 K was an artefact worth keeping in mind: the method assumes no evaporation, and the first build condensed ALL the 0.31 mol/s of water of the gas (y = 2.6 mol \%, below the 3.6 \% saturation at 318 K and 5 \% at 324 K) onto the bottom stage, at 43 kJ/mol = 13.4 kW into a 5.96 mol/s liquid of about 0.79 kW/K, i.e. +17 K by hand (+18.5 K measured). An undersaturated gas condenses nothing; the absorber now condenses only the water above saturation, and the heat that heats the bottoms is the acetone's: 0.21 mol/s absorbed at about -42 kJ/mol = 9 kW, of which about 6 kW warms the gas (leaves at 333 K) and about 3 kW the liquid (+4 K). M2's steam duty is 10.55 kW (10.61 before). 3. A declared approximation was not locally contained. constant/thermoPhysPropDict authorises hydrogen to run at gamma = 1, by name and with its reason: no UNIFAC group for hydrogen exists, and inventing one would be fabrication. The stated stake was small --- a liquid mole fraction of 2e-4. Three units downstream that residue diverges the rigorous MESH in C1, which is why there is a vent flash in this flowsheet that is not in his Figure 1. It is an explicit unit, not a deletion, so what leaves with the hydrogen is computed: the golden pins vent V\_over\_F at 0.004740897714. This is the clearest thing the plant has to teach. 4. The tear seed is a guess, and the plant walks away from it. 0/ here is authored and committed, one file per stream, and 0/ipaRecycle is seeded with Luyben's own published recycle composition --- 3.822 kmol/h isopropanol, 0.004116 acetone, 2.053884 water in 5.88 kmol/h, which is x 0.650 and 0.0007 exactly as his table reports. The converged answer is x 0.5044. The seed is the author's, visible, and owned; the solver moved off it and said so. (Where a case ships no 0/, bin/choupo-init0 materialises one from the authored inlets and the tear seed.) 5. A specification that survives a recycle is not the same as a rate. C1 asks for distillateRecovery \{ component acetone; fraction 0.97; \} rather than Luyben's 32.25 kmol/h, because the acetone reaching C1 shrinks on every turn of the loop: a rate that is feasible on the first pass is infeasible on the third, and the flowsheet would then fail on arithmetic instead of physics. The golden confirms the spec was met --- C1 recovery\_acetone 0.9699999924 --- in three outer searches. C2 keeps his rate, because its feed is not starved the same way. 6. Mass closes; the first law is open, and the opening is located in the absorber. Global mass closure at 100 \%. The plant-boundary first law is NOT closed: it is pinned at H\_feeds\_kW -5862.46655892, Q\_boundary\_kW 637.441880, H\_products\_kW -5222.3801, a residual of -2.64457850 kW (+11.16 kW before C707 put the dissolution heat of the absorbed gases into the absorber's stage rows; the figure is the run's, and check\_energy\_closure is the gate that holds its size). The residual is 0.055 \% of a 4800 kW denominator and belongs to the absorber (item 2 above). A disagreement with a paper and a violation of conservation are different things; this case closes mass and says where its energy residual lives.}
 \begin{tutgolden}
-\goldrow{stream}{B1}{F}{0.011570875312}
-\goldrow{stream}{F1}{F}{0.0192732811889}
+\goldrow{stream}{B1}{F}{0.0115708750499}
+\goldrow{stream}{F1}{F}{0.0192733088023}
 \goldrow{stream}{Rin}{F}{0.0160666666667}
-\goldrow{stream}{Rout}{F}{0.025511498769}
-\goldrow{stream}{absBottoms}{F}{0.00576992449516}
-\goldrow{stream}{acetoneProduct}{F}{0.00761103322211}
-\goldrow{stream}{columnFeed}{F}{0.0191819085341}
-\goldrow{stream}{flashGas}{F}{0.0120081420753}
-\goldrow{stream}{flashLiquid}{F}{0.0135033566937}
+\goldrow{stream}{Rout}{F}{0.0255114983329}
+\goldrow{stream}{absBottoms}{F}{0.0057699520413}
+\goldrow{stream}{acetoneProduct}{F}{0.00761106098536}
+\goldrow{stream}{columnFeed}{F}{0.0191819360353}
+\goldrow{stream}{flashGas}{F}{0.0120081415719}
+\goldrow{stream}{flashLiquid}{F}{0.013503356761}
 \goldrow{stream}{freshFeed}{F}{0.0144333333333}
 \goldrow{stream}{ipaRecycle}{F}{0.00163333333333}
 \goldrow{stream}{mixedFeed}{F}{0.0160666666667}
-\goldrow{stream}{offgas}{F}{0.0117937731357}
-\goldrow{stream}{ventGas}{F}{9.13726547234e-05}
-\goldmore{207}
+\goldrow{stream}{offgas}{F}{0.0117937450862}
+\goldrow{stream}{ventGas}{F}{9.13727670099e-05}
+\goldmore{209}
 \end{tutgolden}
 
 \clearpage
@@ -574,9 +574,9 @@ DECLARED CHOICES (each inside Ullmann's window, p. 468): capacity 0.0373 kmol/s 
 \tutreadme{$\ast$ No feed-effluent exchange: the gas is preheated to 300 C by a utility (38.5 MW of dowthermA) while the effluent exports 37.5 MW as steam. Ullmann says the heat of hydrogenation is used "for steam production and for heating up the recycle gas stream". The heat-integrated loop is the next slice. $\ast$ The aniline in the waste water (1.6 \% of the production) is not recovered. A real plant strips it. $\ast$ Nitrobenzene pairs are IDEAL (no primary pair in hand). The 0.7 ppm figure is a comparison, not a prediction. $\ast$ The aniline-water pair is fit-consistency only. It has no independent anchor until Griswold et al. 1940 is read. $\ast$ Aniline's Antoine line is fitted only from 420.7 K. The 40 C separator, the settler, the degasser and the decanter use the CONTINUED vapour pressure, announced in every run. $\ast$ The H2 solubility rests on one measurement (Srebniak et al. 2017). Its mixture data lie below both pure-solvent constants, which no mixing rule reproduces (C729). $\ast$ The dewatering column's summary prints the overhead vapour as the "distillate", and its bubble point does not converge on the H2-bearing vapour (a numerics warning). The stream drawn is the decanter water at 313.15 K (C726).}
 \begin{tutgolden}
 \goldrow{stream}{anilineDry}{F}{0.0367794867846}
-\goldrow{stream}{anilineDry}{T}{455.474815964}
+\goldrow{stream}{anilineDry}{T}{455.474815972}
 \goldrow{stream}{anilineProduct}{F}{0.0366388888889}
-\goldrow{stream}{anilineProduct}{T}{422.696068666}
+\goldrow{stream}{anilineProduct}{T}{422.696068677}
 \goldrow{stream}{bfw}{F}{0.853611111111}
 \goldrow{stream}{bfw}{T}{378.15}
 \goldrow{stream}{columnAqueous}{F}{0.0114583333333}
@@ -664,17 +664,17 @@ The let-down from 6 bar to the drum's 2 bar is the flash's own pressure specific
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.694444444444}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{liquid}{F}{0.372982991371}
+\goldrow{stream}{liquid}{F}{0.372982886522}
 \goldrow{stream}{liquid}{T}{374}
 \goldrow{stream}{pumped}{F}{0.694444444444}
-\goldrow{stream}{pumped}{T}{298.293741645}
-\goldrow{stream}{vapor}{F}{0.321461453074}
+\goldrow{stream}{pumped}{T}{298.293903783}
+\goldrow{stream}{vapor}{F}{0.321461557922}
 \goldrow{stream}{vapor}{T}{374}
-\goldrow{kpi}{drum}{F\_alpha}{0.372982991371}
-\goldrow{kpi}{drum}{F\_beta}{0.321461453074}
+\goldrow{kpi}{drum}{F\_alpha}{0.372982886522}
+\goldrow{kpi}{drum}{F\_beta}{0.321461557922}
 \goldrow{kpi}{drum}{F\_in}{0.694444444444}
-\goldrow{kpi}{drum}{K\_ethanol}{2.12030006177}
-\goldrow{kpi}{drum}{K\_water}{0.599389246112}
+\goldrow{kpi}{drum}{K\_ethanol}{2.12030006184}
+\goldrow{kpi}{drum}{K\_water}{0.599389246105}
 \goldrow{kpi}{drum}{P}{200000}
 \goldmore{257}
 \end{tutgolden}
@@ -819,20 +819,20 @@ THE PLOT PLAN (system/layoutDict) is Choupo's design of a plant of this scale up
 \tutreadme{The intake does not solve to 8.2 and nothing was tuned to make it: Table 2's carbonate to bicarbonate ratio (0.044 molar) with 0.49 mmol/L of boron is not the composition of a pH 8.2 seawater on Pitzer constants, and the scale of the plant's probe is unknown. The first pass sees 8.09 because the recycle returns almost all the caustic. The stream table prints the same pH: a stream that carries no solid is speciated as the solution it is, supersaturated or not, with no mineral allowed to form (before C661 the table let calcite precipitate in its own speciation and printed 7.43 for this intake). Dose: 1809 kg/h of 4 wt \% NaOH (0.382 g per kg of permeate; ASSUMED strength).}
 \tutreadme{Boron: 5.30 mg/L in the intake, 6.41 at the first-pass inlet (the recycle returns it), 3.36 in the first-pass permeate, 0.455 in the product. The sheet's 91 \% (pH 8) and 95 \% (pH 10) are manufacturer's test figures; the case does not use them, and with 50 \% for the acid the product passes the 0.5 mg/L target with a margin of 9 \%. The apparent pKa at seawater strength, 8.92, is not Dickson's conditional constant (8.60, total scale): printed, never tuned. Chloride's observed rejection is 0.99672 in the first pass.}
 \begin{tutgolden}
-\goldrow{stream}{boosted}{F}{81.1606000591}
-\goldrow{stream}{boosted}{T}{298.203706705}
-\goldrow{stream}{brine}{F}{83.0604688878}
+\goldrow{stream}{boosted}{F}{81.1605935968}
+\goldrow{stream}{boosted}{T}{298.203829589}
+\goldrow{stream}{brine}{F}{83.0604634545}
 \goldrow{stream}{brine}{T}{298.15}
-\goldrow{stream}{conc2}{F}{9.91117824415}
-\goldrow{stream}{conc2}{T}{298.229324628}
-\goldrow{stream}{conc2a}{F}{22.4821338462}
-\goldrow{stream}{conc2a}{T}{298.229324628}
-\goldrow{stream}{disinfected}{F}{63.2014935623}
+\goldrow{stream}{conc2}{F}{9.91118534799}
+\goldrow{stream}{conc2}{T}{298.229502799}
+\goldrow{stream}{conc2a}{F}{22.4821389947}
+\goldrow{stream}{conc2a}{T}{298.229502799}
+\goldrow{stream}{disinfected}{F}{63.2014887226}
 \goldrow{stream}{disinfected}{T}{298.15}
-\goldrow{stream}{feed1}{F}{156.943477792}
+\goldrow{stream}{feed1}{F}{156.943484684}
 \goldrow{stream}{feed1}{T}{298.15}
-\goldrow{stream}{feed2}{F}{73.1126718064}
-\goldrow{stream}{feed2}{T}{298.229324628}
+\goldrow{stream}{feed2}{F}{73.1126740706}
+\goldrow{stream}{feed2}{T}{298.229502799}
 \goldmore{4524}
 \end{tutgolden}
 

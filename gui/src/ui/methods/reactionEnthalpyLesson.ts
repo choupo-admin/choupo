@@ -213,7 +213,7 @@ K(T)`,
       + "outlet mixture to \\(T_\\mathrm{out}\\)) and the mean heat capacity of the outlet mixture.  The "
       + "298.15 K value in its place is wrong by the relative difference between \\(\\Delta_r H^\\circ\\) at "
       + "298.15 K and at \\(T_\\mathrm{in}\\); this is zero at 298.15 K and grows with the inlet temperature.  "
-      + "The formula is an estimate of order of magnitude: the heat capacity of the gas also changes along "
+      + "The formula is an estimate of {@order-of-magnitude|order of magnitude}: the heat capacity of the gas also changes along "
       + "the bed, and the composition changes as it reacts.",
     formula: String.raw`\Delta T_\mathrm{ad} \approx
 \frac{\left(-\Delta_r H^\circ(T_\mathrm{in})\right)\,\dot{\xi}}{\dot{F}\,\bar{c}_p}`,
