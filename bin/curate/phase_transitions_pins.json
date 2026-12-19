@@ -464,7 +464,7 @@
  "butylVinylEther|Tb": -116.97209209227,
  "butylVinylEther|windowHi": -1193.8982955995,
  "butylVinylEther|windowLo": 25.5465832152404,
- "calciumHydroxide|bound": -0.13809815620011587,
+ "calciumHydroxide|bound": -0.1380981562000904,
  "carbonTetrachloride|Tb": 44.4226806504303,
  "carbonTetrachloride|windowHi": -3080.99227367216,
  "carbonTetrachloride|windowLo": 66.4620146491507,
@@ -501,6 +501,30 @@
  "cisDecahydronaphthalene|Tb": -139.757395756082,
  "cisDecahydronaphthalene|windowHi": -2439.58769949811,
  "cisDecahydronaphthalene|windowLo": 246.333306147309,
+ "copies": {
+  "water": [
+   {
+    "count": 130,
+    "example": "tutorials/batch/drying/dryer01_sucrose_tray/constant/components/water.dat",
+    "resid": [
+     -43.5,
+     4.0,
+     146.0,
+     245.7
+    ]
+   },
+   {
+    "count": 23,
+    "example": "tutorials/batch/combustion/ignition01_h2o2/constant/components/water.dat",
+    "resid": [
+     -43.5,
+     4.0,
+     144.9,
+     242.3
+    ]
+   }
+  ]
+ },
  "cumeneHydroperoxide|Tb": -1989.64360247878,
  "cumeneHydroperoxide|windowHi": -2117.46918406931,
  "cumeneHydroperoxide|windowLo": -1183.88929437217,
@@ -732,7 +756,7 @@
  "mXylene|Tb": -110.270842727768,
  "mXylene|windowHi": -2279.85946136329,
  "mXylene|windowLo": 6.02108015406702,
- "magnesiumHydroxide|bound": -0.3603410292424269,
+ "magnesiumHydroxide|bound": -0.3603410292424218,
  "maleicAcid|Tb": -3541.39960675582,
  "maleicAcid|windowHi": -12739.5790145599,
  "maleicAnhydride|Tb": -3530.94014674227,
@@ -1090,7 +1114,7 @@
  "secButylbenzene|Tb": 146.02974883467,
  "secButylbenzene|windowHi": -1523.2602170381,
  "secButylbenzene|windowLo": 338.807417022093,
- "silica|bound": 1.499236144133432,
+ "silica|bound": 1.4992361441334274,
  "squalane|Tb": -1836.91663629725,
  "squalane|windowHi": -1836.91663629725,
  "styrene|Tb": 372.138944924322,
@@ -1175,7 +1199,5 @@
  "vinylChloride|Tb": 220.560020952718,
  "vinylChloride|windowHi": -867.427048029946,
  "vinylChloride|windowLo": 220.281037435183,
- "water|Tb": 97.3192732443567,
- "water|windowHi": -1686.44051910867,
- "water|windowLo": -44.67061284394
+ "water|windowHi": -2355.41468986281
 }

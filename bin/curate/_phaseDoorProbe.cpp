@@ -19,7 +19,9 @@
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/Component.H"
+#include "thermo/Database.H"
 #include "thermo/phase/PurePhase.H"
+#include "thermo/pureFluid/PureFluidModel.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 #include <cmath>
@@ -28,8 +30,10 @@
 #include <exception>
 #include <filesystem>
 #include <iostream>
+#include <memory>
 #include <algorithm>
 #include <set>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -86,17 +90,95 @@ std::string cpScan(const PurePhase& p, double lo, double hi)
     { return "{\"err\": \"" + esc(e.what()).substr(0, 160) + "\"}"; }
 }
 
+//  ARM (a) AGAINST THE REAL VAPOUR.  A record may name, in
+//      standardThermochemistry { vaporisation { checks { realVapour
+//          { equation <name>; temperatures ( ... ); tolerance <J/mol>; } } } }
+//  a reference equation of state the tree evaluates (`pureFluids { method
+//  Helmholtz; equation <name>; }`).  At saturation the two phases meet when
+//
+//      G_l(T) + INT_P0^Ps v_l dP = G_ig(T) + R T ln(phi_sat Ps / Pref)
+//
+//  P0 = Psat(298.15 K) is the isobar the door's liquid lives on.  phi_sat and
+//  v_l come from the equation; ln phi = INT_0^Ps (Z - 1)/p dp, with R T taken
+//  as p v at 1 Pa so the equation's own gas constant cancels.
+struct RealCheck { std::string equation; std::vector<double> T; double tol = 0.0; };
+
+double lnPhiSat(const PureFluidModel& f, double T, double Ps)
+{
+    const double RT = 1.0 * f.v_molar(T, 1.0);
+    const int n = 64;
+    double sum = 0.0;
+    for (int k = 0; k < n; ++k)
+    {
+        const double p = Ps * (k + 0.5) / n;
+        sum += (p * f.v_molar(T, p) / RT - 1.0) / p;
+    }
+    return sum * Ps / n;
 }
 
-int census(const std::string& home, const std::vector<std::string>& names)
+std::string realVapour(const Component& c, const PurePhase& gas, const PurePhase& liq,
+                       const RealCheck& rc)
+{
+    auto d = std::make_shared<Dictionary>("realVapour");
+    d->insert("method", EntryValue(std::string("Helmholtz")));
+    d->insert("equation", EntryValue(rc.equation));
+    const auto fluid = PureFluidModel::New(d, c.MW());
+    const auto& vp = c.vp();
+    const double P0 = vp.Psat_Pa(298.15);
+    const double lnPhi298 = lnPhiSat(*fluid, 298.15, fluid->p_sat(298.15) * (1.0 - 1e-9));
+    std::string out = "{" + key("equation", "\"" + rc.equation + "\"") + ", "
+                    + key("tolerance", num(rc.tol)) + ", " + key("points", "[");
+    for (std::size_t k = 0; k < rc.T.size(); ++k)
+    {
+        const double T = rc.T[k], Ps = vp.Psat_Pa(T);
+        const double Pk = fluid->p_sat(T);          // the equation's own saturation
+        const double RT = constant::R * T;
+        const double ideal = liq.g(T) - gas.g(T) - RT * std::log(Ps / constant::Pref);
+        const double phi = RT * lnPhiSat(*fluid, T, Pk * (1.0 - 1e-9));
+        const double vdP = fluid->v_molar(T, Pk * (1.0 + 1e-9)) * (Ps - P0);
+        out += std::string(k ? ", " : "") + "{" + key("T", num(T)) + ", "
+             + key("ideal", num(ideal)) + ", " + key("RTlnPhi", num(phi)) + ", "
+             + key("vdP", num(vdP)) + ", " + key("resid", num(ideal + vdP - phi)) + ", "
+             //  what tying G_l(298.15) to Psat with phi = 1 leaves at T
+             + key("tie", num(-RT * lnPhi298)) + "}";
+    }
+    return out + "]}";
+}
+
+//  The record's own `realVapour` check as `--real` takes it, or "" for none.
+//  The census only REPORTS it: the equation is a record of the catalogue and
+//  needs an active Database, which the census runs without (it would also
+//  bring in the vapour association records).
+std::string realCheckOf(const DictPtr& d)
+{
+    DictPtr b = d;
+    for (const char* k : {"standardThermochemistry", "vaporisation", "checks", "realVapour"})
+    {
+        if (!b->found(k)) return "";
+        b = b->subDict(k);
+    }
+    std::string Ts;
+    for (double T : b->lookupList("temperatures")) Ts += (Ts.empty() ? "" : ",") + num(T);
+    return "[\"" + b->lookupWord("equation") + "\", \"" + num(b->lookupScalar("tolerance"))
+         + "\", \"" + Ts + "\"]";
+}
+
+}
+
+//  A name is a catalogue record; an argument holding a `/` is a FILE (a case's
+//  copy), reported under its path.
+int census(const std::string& home, const std::vector<std::string>& names,
+           const RealCheck& over)
 {
     for (const auto& name : names)
     {
         Component c;
+        DictPtr rec;
         try
         {
-            c.readFromDict(Dictionary::fromFile(
-                home + "/data/standards/components/" + name + ".dat"));
+            rec = Dictionary::fromFile(name.find('/') != std::string::npos ? name
+                : home + "/data/standards/components/" + name + ".dat");
+            c.readFromDict(rec);
         }
         catch (const std::exception& e)
         {
@@ -152,6 +234,15 @@ int census(const std::string& home, const std::vector<std::string>& names)
                 first = false;
             }
             f.push_back(key("vl", vl + "}"));
+            if (const std::string rc = realCheckOf(rec); !rc.empty())
+                f.push_back(key("realCheck", rc));
+            if (!over.equation.empty())
+                f.push_back(key("real", [&]() -> std::string
+                {
+                    try { return realVapour(c, gas, liq, over); }
+                    catch (const std::exception& e)
+                    { return "{\"err\": \"" + esc(e.what()).substr(0, 160) + "\"}"; }
+                }()));
             //  The triple point against the liquid's own Psat.
             if (c.subTripleT() > 0.0)
                 f.push_back(key("tpPsat", ask([&]{ return vp.Psat_Pa(c.subTripleT()); })));
@@ -209,7 +300,22 @@ int main(int argc, char** argv)
         const char* hh = std::getenv("CHOUPO_HOME");
         VaporPressureModel::registerBuiltins();
         HeatCapacityModel::registerBuiltins();
-        return census(hh ? hh : ".", std::vector<std::string>(argv + 2, argv + argc));
+        std::vector<std::string> args(argv + 2, argv + argc);
+        RealCheck over;
+        std::unique_ptr<Database> db;
+        //  --real <equation> <tolerance> <T,T,...>: ask the real vapour too, of
+        //  every record named (a case copy carries no such check of its own)
+        if (args.size() > 3 && args[0] == "--real")
+        {
+            PureFluidModel::registerBuiltins();
+            db = std::make_unique<Database>("");   // the equation is a catalogue record
+            over.equation = args[1];
+            over.tol = std::stod(args[2]);
+            std::stringstream ts(args[3]);
+            for (std::string w; std::getline(ts, w, ',');) over.T.push_back(std::stod(w));
+            args.erase(args.begin(), args.begin() + 4);
+        }
+        return census(hh ? hh : ".", args, over);
     }
     const char* h = std::getenv("CHOUPO_HOME");
     const std::string home(h ? h : ".");
