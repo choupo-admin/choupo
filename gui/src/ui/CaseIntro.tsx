@@ -132,15 +132,15 @@ const GUIDE: { [id: string]: { model: string; sequence: string; trace: string } 
     trace:
       "Bracketed Newton in T on the shared (P,H) flash:\n"
       + "   it       T [K]       residual\n"
-      + "  0     358.2672    -3.2338e+03\n"
-      + "  1     364.1336    -2.3632e+03\n"
-      + "  2     367.0668    -1.9279e+03\n"
-      + "  3     368.5334    -6.1777e+02\n"
-      + "  4     368.6637    -5.0598e-01\n"
-      + "  5     368.6638    -2.8042e-07   ✓\n"
+      + "  0     358.2090    -3.2425e+03\n"
+      + "  1     364.1045    -2.3675e+03\n"
+      + "  2     367.0522    -1.9301e+03\n"
+      + "  3     368.5261    -6.4184e+02\n"
+      + "  4     368.6602    -5.5098e-01\n"
+      + "  5     368.6603    -3.3499e-07   ✓\n"
       + "\n"
       + "T_out = 368.66 K   (ΔT drop 11.34 K — no duty, the vapour pays for itself)\n"
-      + "V/F  = 0.0522   (two-phase)",
+      + "V/F  = 0.0517   (two-phase)",
   },
 };
 

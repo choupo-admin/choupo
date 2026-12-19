@@ -178,6 +178,14 @@ CLAIMS = [
      "an ejector unit in the engine (C673: the page's ejector is a one-dimensional model of its own)",
      [("absent", "src/**/*.cpp", r"[Ee]jector"),
       ("absent", "src/**/*.H", r"[Ee]jector")]),
+    #  2026-12-19: two sentences that say what the ENGINE does where a relation or a datum is absent.
+    (M + "pumpSystemLesson.ts", "where that relation has no value, the vapour-pressure curve is used",
+     "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",
+     [("present", "src/unitOperations/rotating/Pump.cpp", r"saturationPressureOrCurve\(thermo, i, T_in\)"),
+      ("present", "src/thermo/PureSaturation.cpp", r"scalar saturationPressureOrCurve\(")]),
+    (M + "PropertyOriginsTool.tsx", "where the record has no vaporisation datum at 298.15 K",
+     "the Watson relation read only by a record with no vaporisation datum",
+     [("present", "src/thermo/Component.cpp", r"bridge_\.H = dHvap298_ \? \*dHvap298_ : Hvap_latent\(298\.15\)")]),
 ]
 
 #  file, needle, why it is false today (the work list of the lesson's fixer)
@@ -294,7 +302,7 @@ def selftest():
         arm("claim sentence rewritten", (M + "bjerrumLesson.ts", "knob is not built", "knob is built"),
             "the sentence is gone")
         arm("a 'not built yet' sentence put back", (M + "FastSlowTool.tsx", "Not on this page: a cascade", "Not built yet: a cascade"),
-            "a new 'we do not have X'")
+            "absence sentence(s) in a file with no pin")   # the file's last pinned sentence was rewritten
     return 1 if fails else 0
 
 
