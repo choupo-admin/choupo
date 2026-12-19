@@ -536,7 +536,7 @@ The pair is a CASE-LOCAL record, `constant/parameters/UNIQUAC/nButanol-water.dat
 `thermoPhysPropDict`, C433).  The reviewer multiplied the six numbers
 `a_ij b_ij c_ij a_ji b_ji c_ji` in a copy.  The builder writes, per scale, a
 new case whose record carries the scaled numbers AND an honest provenance:
-`origin synthetic;` (vocabulary in use, e.g.
+the origin word `synthetic` (vocabulary in use, e.g.
 `batch11_adsorber_henry/.../henrySorbent/CO2.dat`), a `method` line
 "Winkelman et al. 2009 Table 2 pair with every coefficient multiplied by
 0.5: damaged on purpose for a teaching exhibit", and `curation "case-local
@@ -675,7 +675,7 @@ not a record file, so the scales ship as cases (as the design says).
 7. Steps 2 and 7 link `process-formulation` (closure is not validity) and
    `how-many-phases` (the certificate's scope); the scaled pair is this
    chapter's own content.  Epsilon of the certificate is read from the run.
-8. The damaged pair is a case-local record with `origin synthetic;`, a
+8. The damaged pair is a case-local record with the origin word `synthetic`, a
    `method` line saying it was scaled on purpose and by how much, and
    `curation "case-local only; NOT catalogue data"`; one case per scale.
 9. "About 20 %" appears once, on the efficiency; the rule is two numbers from
