@@ -63,8 +63,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import golden_bands as gb  # noqa: E402
 import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
+import delta_scope  # noqa: E402  (the ONE home of "judge only the named cases")
 
 ROOT = gb.ROOT
+#  UNDER `bin/integrate --amend` (bin/curate/delta_scope.py) only the goldens
+#  of the named cases are read -- the per-golden arm (a)+(b) is decided golden
+#  by golden.  Arms (c), (d), (e), (f) test the gate, the class table and
+#  bin/runTests on fixed WITNESS cases (about 25 runTests runs, most of the
+#  350 s); none depends on a case other than the witnesses, so they are
+#  carried unless the delta names a witness, when they run.  The corpus-wide
+#  counts of the whole claim (rows per class, rows held on form alone) are not
+#  printed by a scoped run.
+DELTA_SCOPE = "cases"
+WITNESSES = ("tutorials/batch/reactor/batch01_first_order",
+             "tutorials/props/curation/curate03_thermoml_fixture_bubble")
 NAME = "check_golden_bands"
 
 
@@ -387,14 +399,19 @@ def arm_comparator():
 
 def main():
     problems = []
-    problems += arm_checker()
-    problems += arm_transformation()
-    problems += arm_blind()
-    cmp_problems, n_cmp = arm_comparator()
-    problems += cmp_problems
+    nm = delta_scope.named()
+    arms_whole = nm is None or any(w in nm for w in WITNESSES)
+    n_cmp = 0
+    if arms_whole:
+        problems += arm_checker()
+        problems += arm_transformation()
+        problems += arm_blind()
+        cmp_problems, n_cmp = arm_comparator()
+        problems += cmp_problems
     n_rows = n_form_only = 0
     per_class = {}
-    gs = list(gb.goldens())
+    all_gs = list(gb.goldens())
+    gs, _ = delta_scope.pick(all_gs, ROOT, key=lambda g: g.parent)
     with ThreadPoolExecutor(max_workers=max(1, min(8, os.cpu_count() or 2))) as ex:
         blocks = dict(zip(gs, ex.map(cache_block, gs)))
     for g in gs:
@@ -408,7 +425,7 @@ def main():
             if c is not None:
                 n_rows += 1
                 per_class[c.name] = per_class.get(c.name, 0) + 1
-    if n_rows == 0:
+    if n_rows == 0 and nm is None:
         problems.append("no golden row was read: the table or the corpus is not being read")
     if problems:
         print(f"{NAME}: FAIL -- {len(problems)} problem(s):")
@@ -418,6 +435,17 @@ def main():
             print(f"  ... and {len(problems) - 60} more")
         return 1
     res = sum(v for k, v in per_class.items() if k.startswith("residual_"))
+    if nm is not None:
+        print(f"{NAME}: OK -- " + delta_scope.claim(
+            sorted({g.parent.relative_to(ROOT).as_posix() for g in gs}),
+            len({g.parent for g in all_gs}),
+            f"{n_rows} golden row(s) of those cases have a class and the "
+            "closure residuals among them the absolute form on disk; "
+            + ("the gate's own arms (c)-(f) ran too, a witness being named."
+               if arms_whole else
+               "the gate's own arms (c)-(f) on fixed witness cases are carried, "
+               "not re-run.")))
+        return 0
     print(f"{NAME}: OK -- all {n_rows} golden row(s) have a class ({', '.join(f'{k} {v}' for k, v in sorted(per_class.items()))}); "
           f"the {res} closure-residual row(s) carry the absolute form on disk ({n_form_only} boundary row(s) on FORM alone, "
           f"no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, "

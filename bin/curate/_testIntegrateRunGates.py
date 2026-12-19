@@ -37,7 +37,7 @@ try:
     wt = tmp / "wt"
     (wt / "bin" / "curate").mkdir(parents=True)
     (wt / "build").mkdir()
-    for f in ("gate_claim.py", "gate_pool.py"):
+    for f in ("gate_claim.py", "gate_pool.py", "delta_scope.py"):
         shutil.copy(ROOT / "bin" / "curate" / f, wt / "bin" / "curate" / f)
     for n in names:
         body = (f"import time, sys\ntime.sleep({SLEEP})\n"
@@ -65,5 +65,36 @@ try:
     assert [r[1] for r in rp] == [True, True, False, True, True, True, True, True], rp
     assert tp < ts * 0.7, "pool did not run side by side"
     print("PASS  run_gates pooled == serial (8 gates, 1 failing), same order")
+
+    # ---- the delta scope: handed to the named gates only, never recorded ----
+    for n in ("g_sc1", "g_sc2", "g_plain1", "g_plain2"):
+        scoped_gate = n.startswith("g_sc")
+        body = ("import os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n"
+                "import delta_scope\n"
+                + (f"print('{n}: OK -- ' + delta_scope.claim(sorted(delta_scope.named() or []), 5))\n"
+                   if scoped_gate else
+                   f"print('{n}: OK -- whole'); assert not delta_scope.active(), os.environ\n"))
+        (wt / "bin" / "curate" / f"{n}.py").write_text(body)
+    sg = ["g_sc1", "g_sc2", "g_plain1", "g_plain2"]
+    (wt / "bin" / "curate" / "suite_lanes.txt").write_text("".join(
+        f"PRE | PAR | bin/curate/{n}.py | test\n" for n in sg))
+    for jobs in (1, 4):
+        res, obs = [], {}
+        logdir = tmp / f"logsc{jobs}"
+        logdir.mkdir()
+        os.environ["CHOUPO_DELTA_CASES"] = "stale/leaked"     # tree_env must drop it
+        integ.run_gates(wt, sg, logdir, res, obs, jobs=jobs,
+                        scoped={"g_sc1": ["tutorials/x/a", "tutorials/x/b"],
+                                "g_sc2": ["tutorials/x/a"]})
+        del os.environ["CHOUPO_DELTA_CASES"]
+        rows = {g: (ok, txt) for g, ok, txt in res}
+        assert all(ok for ok, _ in rows.values()), rows
+        assert "judged 2 named case(s) (tutorials/x/a, tutorials/x/b)" in rows["g_sc1"][1], rows
+        assert "judged 1 named case(s) (tutorials/x/a)" in rows["g_sc2"][1], rows
+        assert rows["g_sc1"][1].startswith("SCOPED to 2 named case(s)"), rows
+        assert "SCOPED" not in rows["g_plain1"][1], rows
+        assert set(obs) == {"g_plain1", "g_plain2"}, f"a scoped claim reached the manifest: {obs}"
+    print("PASS  run_gates scope: named gates judge the named cases (pooled and serial), "
+          "the others run whole, no scoped claim is recorded for the manifest")
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
