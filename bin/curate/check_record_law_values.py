@@ -31,6 +31,11 @@ WHAT IT CHECKS, over data/standards/components:
      the reference formulation evaluated over the law's window: each must lie
      within its tolerance; a law that cannot be evaluated, or a block the
      engine cannot read, fails;
+     The same run reads the `checks` of a vaporisation datum
+     (`standardThermochemistry { vaporisation { dH_298; checks { ... } } }`):
+     the liquid's formation enthalpy and entropy the engine DERIVES through
+     it, against the source's printed values (absolute tolerances, SI);
+     its `realVapour` check is evaluated by check_phase_transitions;
   3. THE DEBT: the laws that carry no check value, counted per property, are
      pinned in debt_registry.LAWS_WITHOUT_CHECK; a count may only shrink (a new law without a
      check fails, a check added lowers the pin, said in the commit).  The
@@ -132,6 +137,14 @@ def main():
                              f" {what} gives {c[6]}: relative {rel:+.4g} beyond the tolerance {tol}"
                              " -- a coefficient in another unit, a logarithm in another base, or a"
                              " transcription error")
+        elif status == "checkedAbs":
+            #  A vaporisation datum's own checks: the liquid's number the
+            #  engine DERIVES, against the source's, absolute tolerance in SI.
+            diff, tol = float(c[8]), float(c[9])
+            checked.append(f"{c[0]}.{c[1]}.{c[2]} (derived) off by {diff:+.4g} within {tol:g}")
+            if not abs(diff) <= tol:
+                fails.append(f"{c[0]}: {c[2]} derived through the vaporisation datum is {c[7]},"
+                             f" the source prints {c[6]}: off by {diff:+.4g}, beyond {tol:g}")
         elif status in ("notEvaluable", "unreadable"):
             fails.append(f"{c[0]}: {c[1]} law `{c[2]}`: {status} -- {c[-1]}")
     #  The records not loadable alone are a pinned count that only shrinks (CV-08).

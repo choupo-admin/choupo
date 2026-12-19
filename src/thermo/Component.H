@@ -49,6 +49,7 @@ Description
 #include <map>
 #include <set>
 #include <memory>
+#include <optional>
 #include "thermo/phase/FusionLaw.H"
 #include "thermo/phase/DissolutionAnchor.H"
 #include <string>
@@ -724,6 +725,13 @@ public:
     bool hasDissolutionAnchor() const { return static_cast<bool>(dissolution_); }
     const DissolutionAnchor& dissolutionAnchor() const { return *dissolution_; }
 
+    //  The LIQUID's anchor: the record's sourced enthalpy from the liquid at
+    //  1 bar to the IDEAL gas at 1 bar, 298.15 K
+    //  (`standardThermochemistry { vaporisation { dH_298; } }`).  Without it
+    //  the liquid is bridged by the Watson estimate (datumBridge298).
+    bool   hasVaporisationDatum() const { return dHvap298_.has_value(); }
+    scalar vaporisationDatum298() const;    // .cpp -- throws by name when absent
+
     //  The declared anchor, 0 if the record declares none, and whether K_b
     //  above came from the derivation or fell back to the anchor.  Both are
     //  for the glass-box report: a student must be able to see which.
@@ -799,6 +807,8 @@ public:
     //  Psat) -- the Gibbs term of the entropy leg.  A component with no
     //  declared association returns Hvap_latent(298.15) and Psat unchanged
     //  (byte-identical).  Announced once per run when the derivation is used.
+    //  A record with a vaporisation datum answers THAT (already to the ideal
+    //  gas) and never calls `Hvap_latent` -- the lock is not re-entered.
     struct DatumBridge298 { scalar H = 0.0; scalar pRefPa = 0.0; bool associated = false; };
     const DatumBridge298& datumBridge298() const;
 
@@ -976,6 +986,7 @@ private:
     std::string naturalPhase_ = "gas";   // gas | liquid | solid (default IG/NIST/JANAF)
     std::string refStateWord_ = "idealGas";   // the record's own word, verbatim
     std::map<std::string, Rung> rungs_;   // every standard state the record declares
+    std::optional<scalar> dHvap298_;      // standardThermochemistry.vaporisation.dH_298 [J/mol]
     std::map<std::string, scalar> dHdissByPhase_;   // phase -> dH [J/mol]
 
     // Solute support
@@ -1078,6 +1089,7 @@ private:
     void buildVP_(std::size_t lawIndex);
     void readCpBlock_(const std::string& key, const DictPtr& d);   // one heat-capacity block (C398 SB-02)
     void readDissolutionAnchor_(const DictPtr& d);
+    void readVaporisationDatum_(const DictPtr& v);
     void buildCp_(const std::string& property, std::size_t lawIndex);
     void refreshTables_(const std::string& property, recordLaws::Block& blk) const;   // C398 TG-06
     void requireViscosityTableSources_() const;                                       // C398 TG-14
