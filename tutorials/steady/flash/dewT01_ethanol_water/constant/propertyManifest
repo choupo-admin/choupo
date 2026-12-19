@@ -20,9 +20,9 @@ propertyManifest
 {
     pins
     {
-        "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
+        "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/ethanol.dat"  "e3adfecf528053990bf24e712bbcdefa56a713312821369e8bda0f25ce314cda";
-        "components/water.dat"  "55a662e42a7e043bcc930f784b95f7e273426bf0cc9784ac9f55e0faee60eafe";
+        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Henry/"  "relevant:551d791c6b7f3fb7e33d7b9da3a9477d5f21867c7d48e860de04e321c7e62d02";
         "parameters/Henry/ethanol-water.dat"  "8d6c542980e2dd37de73fd7fcc8d4e3b6538ccdaf208ec21180ba6dcbc7cf8d8";
         "parameters/NRTL/ethanol-water.dat"  "2fdbed17b503b8536583a6af7ea9d0fc87dad3944ec735fd696ea169de48f4c5";

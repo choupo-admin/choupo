@@ -251,7 +251,7 @@ propertyManifest
         "chemistry/TES-formation.dat"  "48864b17e87ab5f21d8b6596eee11d0141a57adef5ff5eb88242b3c023084c48";
         "chemistry/Tart-formation.dat"  "7daffa2aa0dfdb3540159bcefee4514f04f6a58e3baa75507d6d8cc4a67f0908";
         "chemistry/Tricine-formation.dat"  "9ae719ac2891c99dd7e4a6412b69e284d79e5861e905b0a1c13074fc972e3b81";
-        "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
+        "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "chemistry/water-dissociation.dat"  "a4bf1f8f902f95e740a3100399b149894b8d380a82c9dfb17c6e81362ff91c89";
         "chemistry/water-vapour-equilibrium.dat"  "41abc0f8e6b8c852f109f077759c3a3dab39ef5077b014e266b9e90c60c81248";
         "components/1122Tetrachloroethane.dat"  "198d7d857a25ec951e052faa80e091770880c6e53f7c4a26d551a1cb8ee782da";
@@ -911,7 +911,7 @@ propertyManifest
         "components/vinylChloride.dat"  "18dcb2042accffff9fecfe1828b7b9f2b111dc980401aedff7e30c026affd08a";
         "components/vinylPropionate.dat"  "8be86a6cdcaf1c4dd2c194f15d4dd30b1220681e207f52fb5249a8d0d71827c2";
         "components/vivianite.dat"  "2cabba5f6d72a9db682e6911ea9dec17d4ca971cb383797d7891d6026a4a1555";
-        "components/water.dat"  "5e9c1579d76a8d2daaa0133aa8c826090181b7528d382c5d15e34df8daefe185";
+        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "components/witherite.dat"  "2ece3b5ce031bec48ed6ba958fd563c5fe9a7acb77dc971b79ca9b34f5430fe3";
         "components/zabuyelite.dat"  "41361cd08329361646bc5eff6fbb3d0e37bf05c1f47ce8a692f0262a3c2cb172";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
