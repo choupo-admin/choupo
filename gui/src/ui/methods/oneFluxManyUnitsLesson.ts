@@ -54,7 +54,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     title: "Two-film model of the interfacial flux",
     body: "The two-film model places the whole resistance to transfer between a gas and a liquid in two "
       + "stagnant films, one on each side of the interface, and takes the two phases to be in equilibrium at "
-      + "the interface. At {@steady-state|steady state} the flux of the solute A through the gas film equals its flux through "
+      + "the interface. At {@steady-state|steady state} the {@flux|flux} of the solute A through the gas film equals its flux through "
       + "the liquid film, N_A = k_y (y_b − y_i) = k_x (x_i − x_b) (Treybal, Eqs. 5.1-5.9, pp. 108-110). On "
       + "the x-y diagram the bulk compositions are one point, (x_b, y_b), and the interface is a point of the "
       + "equilibrium curve. Dividing the two expressions of the flux gives (y_b − y_i)/(x_b − x_i) = "
@@ -92,7 +92,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
         terms: ["mass-transfer coefficient", "mass-transfer coefficients", "film coefficient", "film coefficients"] },
     ],
     body: "The flux N_A, in moles per unit interfacial area and per unit time, is one quantity. A film "
-      + "coefficient is that flux divided by a driving force, and the driving force is written as a "
+      + "coefficient is that flux divided by a {@driving-force|driving force}, and the driving force is written as a "
       + "difference of mole fractions, of molar concentrations or of {@partial-pressure|partial pressures}. In the gas, N_A = k_y "
       + "Δy = k_c Δc = k_p Δp; in the liquid, N_A = k_x Δx = k_L Δc (Seader et al., Eqs. 3-180, 3-181, 3-193 "
       + "and Table 3.12, pp. 76-78; Treybal, Eqs. 3.3-3.6, p. 48). The coefficients are related by the factor "

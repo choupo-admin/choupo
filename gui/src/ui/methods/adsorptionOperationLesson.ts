@@ -237,7 +237,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     title: "Rates: resistances in series",
     body: "The loading does not reach the isotherm at once.  The solute crosses, in series, the film of fluid "
       + "around the particle, the macropores of the particle, and, in a zeolite or a carbon, the micropores of "
-      + "the crystal.  The resistances add.  The linear driving-force model collects them in one rate "
+      + "the crystal.  The resistances add.  The linear {@driving-force|driving-force} model collects them in one rate "
       + "coefficient, \\(k_\\mathrm{LDF}\\), with which the loading follows the isotherm; each resistance has a "
       + "share of the total and the largest decides the width of the front.  A small particle shortens the "
       + "path in the macropores and the film, and a thick bed packed with large particles has a wider front "

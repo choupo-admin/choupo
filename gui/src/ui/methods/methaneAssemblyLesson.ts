@@ -325,7 +325,7 @@ export const METHANE_LIMITS: readonly LessonLimit[] = [
     id: "no-pressure-wave",
     title: "Idealisation of the shock tube",
     body: "The vessel is closed, adiabatic and at constant volume from the first instant.  A real "
-      + "shock tube has a finite test time, a pressure rise before ignition and boundary layers.  "
+      + "shock tube has a finite test time, a pressure rise before ignition and {@boundary-layer|boundary layers}.  "
       + "The model's start is the reported temperature and pressure of the experiment, and the "
       + "gas is an ideal gas at 114 atm by declaration of the case.",
   },

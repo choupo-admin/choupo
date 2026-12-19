@@ -72,7 +72,7 @@ export const MERKEL_STEPS: readonly LessonStep[] = [
       + "of dry air, from a datum of dry gas and liquid water at 0 °C.  Upper curve: the saturation "
       + "curve \\(h^*(T)\\), the enthalpy of air saturated at the water temperature.  Lower line: the "
       + "{@operating-line|operating line} \\(h(T)\\), the enthalpy of the bulk air at the section of the packing where "
-      + "the water is at \\(T\\).  The shaded band between them is the driving force \\(h^* - h\\) "
+      + "the water is at \\(T\\).  The shaded band between them is the {@driving-force|driving force} \\(h^* - h\\) "
       + "whose reciprocal Merkel's integral sums over the range.  The two vertical markers are the "
       + "water outlet and the water inlet as the engine publishes them.  The dashed line at the left "
       + "is the {@wet-bulb-temperature|wet-bulb temperature} of the inlet air; the distance from it to the water-outlet "

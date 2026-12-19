@@ -292,7 +292,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "relation per phase (the first two relations below, each with a convective term "
       + "proportional to the total transfer rate), the energy balances of the two bulk "
       + "phases and the continuity of energy at the interface. Both phases are in plug "
-      + "flow, discretised by the box scheme: the film driving forces use the averages of "
+      + "flow, discretised by the box scheme: the film {@driving-force|driving forces} use the averages of "
       + "a segment's inlet and outlet. The film conductances come from the packing "
       + "model's coefficients and effective area; the film heat-transfer coefficients "
       + "come from the same coefficients by the analogy of heat and mass transfer. The "
@@ -302,7 +302,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "relations, the slope \\(m\\) and the liquid-film share of the resistance, "
       + "\\(\\lambda H_L/H_{OG}\\). Differences from the textbook two-film model: the "
       + "interface compositions are solved, so the addition of resistances is a reported "
-      + "quantity and plays no part in the solution; the split of the two fluxes is "
+      + "quantity and plays no part in the solution; the split of the two {@flux|fluxes} is "
       + "fixed by the interface energy balance, so equimolar counter-diffusion is a "
       + "result to be compared (the KPIs `fluxRatio_min` and `fluxRatio_max`) where the "
       + "textbook assumes it; the interface has its own temperature.",

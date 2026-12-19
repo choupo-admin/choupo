@@ -610,12 +610,21 @@
       "light": "#c2570c",
       "dark": "#ff9d5c",
       "tools": [
+        "local-balance",
         "dimensionless-groups",
         "correlation-simplicity",
         "fast-and-slow",
         "orders-of-magnitude"
       ],
       "groups": [
+        {
+          "id": "local-balance",
+          "title": "Local balances and fluxes",
+          "entry": "local-balance",
+          "tools": [
+            "local-balance"
+          ]
+        },
         {
           "id": "modelling",
           "title": "Dimensional analysis and scales",
@@ -2228,8 +2237,8 @@
       ]
     }
   ],
-  "liveTools": 152,
-  "registryTools": 154,
+  "liveTools": 153,
+  "registryTools": 155,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2783,6 +2792,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=unit-operation-principle"
+    },
+    {
+      "id": "local-balance",
+      "label": "Local balances and fluxes",
+      "blurb": "Balance on a small volume, three flux laws, boundary conditions, wall flux.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=local-balance"
     },
     {
       "id": "column-system",

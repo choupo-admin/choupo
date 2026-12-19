@@ -99,7 +99,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
     title: "Isothermal flow",
     body: "Assumptions: steady flow of a single gas phase in a horizontal pipe of constant "
       + "cross-section; the temperature \\(T\\) constant along the line (the wall exchanges whatever "
-      + "heat that requires); the ratio \\(c = P/\\rho\\) constant.  Continuity fixes the mass flux "
+      + "heat that requires); the ratio \\(c = P/\\rho\\) constant.  Continuity fixes the mass {@flux|flux} "
       + "\\(G\\) at every section, so the velocity is \\(u = G c/P\\) and rises as the pressure falls.  "
       + "The mechanical-energy balance with Darcy friction then integrates in closed form to the "
       + "relation below, implicit in the outlet pressure \\(P_2\\).  The term \\(f L/D\\) is the "

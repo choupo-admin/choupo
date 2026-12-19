@@ -100,7 +100,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Ride on a weak pulse moving at a into still gas: the gas enters at a and leaves at a - dV, denser by d rho.  Mass balance across the pulse, to first order.",
         eq: String.raw`\rho\,a = (\rho + \mathrm{d}\rho)(a - \mathrm{d}V) \;\Rightarrow\; a\,\mathrm{d}\rho = \rho\,\mathrm{d}V` },
-      { step: "Momentum balance across the pulse: the pressure rise decelerates the mass flux rho a by dV.",
+      { step: "Momentum balance across the pulse: the pressure rise decelerates the mass {@flux|flux} rho a by dV.",
         eq: String.raw`\mathrm{d}p = \rho\,a\,\mathrm{d}V` },
       { step: "Eliminate dV between the two.  The change is isentropic, which the subscript s records.",
         eq: String.raw`a^2 = \left(\frac{\partial p}{\partial \rho}\right)_{s}` },

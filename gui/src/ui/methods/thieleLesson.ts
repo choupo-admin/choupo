@@ -113,7 +113,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "measured from the centre of the pellet (\\(\\xi = r/L_c\\)), \\(u = C/C_s\\) the concentration on the "
       + "external surface value, and primes denoting derivatives with respect to \\(\\xi\\), the balance is the "
       + "equation below.  The shape factor \\(s\\) is 0 for the slab, 1 for the cylinder and 2 for the sphere.  "
-      + "The surface concentration is the boundary condition (the external film is neglected), and the centre "
+      + "The surface concentration is the {@boundary-condition|boundary condition} (the external film is neglected), and the centre "
       + "carries the symmetry condition.  For a first-order rate the profile is positive everywhere: the interior "
       + "is starved of reactant and keeps reacting, and a finite region with \\(C = 0\\) requires an order below "
       + "one.  The engine solves the problem numerically and also evaluates the closed form at the same nodes, so "
@@ -123,7 +123,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "is multiplied by \\(h^2\\) so that its entries are of order one, and {@newton-method|Newton's method} with a "
       + "{@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
       + "truncation error scales as \\((\\phi_c h)^2\\), and the engine announces when \\(\\phi_c h\\) exceeds "
-      + "0.25, the boundary layer of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
+      + "0.25, the {@boundary-layer|boundary layer} of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
       + "below are evaluated with rescaled exponentials and, for \\(I_0\\) and \\(I_1\\), with the ascending "
       + "power series, whose terms are all positive.  The centre value of the sphere is \\(\\phi_c/\\sinh\\phi_c\\).",
     formula: String.raw`u'' + \frac{s}{\xi}\,u' = \phi_c^2\,u \qquad u'(0) = 0 \qquad u(1) = 1`,
@@ -147,7 +147,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "over the pellet, to the rate it would deliver with the surface concentration everywhere.  For a "
       + "first-order rate it is the volume average of \\(u\\).  The engine computes it by two independent "
       + "routes from the same numerical field and publishes both: the volume integral by the composite "
-      + "Simpson rule (the reason the number of grid points is odd), and the surface flux, with \\(u'(1)\\) from "
+      + "Simpson rule (the reason the number of grid points is odd), and the surface {@flux|flux}, with \\(u'(1)\\) from "
       + "a second-order one-sided difference, since the whole rate must enter through the surface.  A third "
       + "value is the closed form below.  For the sphere, with \\(\\phi = \\phi_c/3\\), the closed form reads "
       + "\\(\\eta = (1/\\phi)\\,[1/\\tanh(3\\phi) - 1/(3\\phi)]\\), the expression the reactor models of the "

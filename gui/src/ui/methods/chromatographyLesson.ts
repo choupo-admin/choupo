@@ -60,14 +60,14 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "is admitted for a time \\(t_\\mathrm{inj}\\) and followed by pure carrier.  The "
       + "engine holds no separate chromatography unit: the column is its fixed-bed adsorber "
       + "(`fixedBedAdsorber`, src/unitOperations/batch/FixedBedAdsorber.H), an isothermal "
-      + "gas-phase bed with axial dispersion and a linear-driving-force uptake, run by "
+      + "gas-phase bed with axial dispersion and a linear-{@driving-force|driving-force} uptake, run by "
       + "choupoBatch on a case written by this page.  The injection is the feed composition "
       + "of the bed, set to zero for both solutes at \\(t_\\mathrm{inj}\\) by two recipe "
       + "entries.  Each solute has a linear (Henry) isotherm on a sorbent defined in the "
       + "case, \\(q^* = H\\,p\\), with \\(p\\) the {@partial-pressure|partial pressure} in bar.  Per solute the "
       + "engine integrates a balance over the bed, written on the superficial basis, and an "
       + "uptake equation; the bed is discretised in finite volumes (200 cells here) and the "
-      + "inlet face carries the flux \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "
+      + "inlet face carries the {@flux|flux} \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "
       + "dispersive flux (closed, Danckwerts, boundaries).",
     formula: String.raw`\varepsilon\,\frac{\partial c}{\partial t} + \rho_b\,\frac{\partial q}{\partial t} = -u\,\frac{\partial c}{\partial z} + D_\mathrm{ax}\,\frac{\partial^2 c}{\partial z^2}, \qquad \frac{\partial q}{\partial t} = k\,(q^* - q), \qquad q^* = H\,p = K_c\,c, \quad K_c = \frac{H\,R\,T}{10^5}`,
     where: [
@@ -159,7 +159,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "the finite uptake rate, and the length of the injection.  The engine publishes no "
       + "moments; the page integrates the engine's sampled outlet history by the "
       + "trapezoidal rule and compares the result with the closed forms below, which are "
-      + "written for the boundary conditions of the engine's bed.",
+      + "written for the {@boundary-condition|boundary conditions} of the engine's bed.",
     derivation: [
       { step: "Definitions, applied to the sampled outlet history:",
         eq: String.raw`m_0 = \int_0^\infty c\,\mathrm{d}t, \qquad \mu_1 = \frac{1}{m_0}\int_0^\infty t\,c\,\mathrm{d}t, \qquad \sigma_t^2 = \frac{1}{m_0}\int_0^\infty (t-\mu_1)^2\,c\,\mathrm{d}t` },

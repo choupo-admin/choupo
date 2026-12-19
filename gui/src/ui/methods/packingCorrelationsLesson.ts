@@ -48,7 +48,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       + "volume of bed, \\(a_e\\), is the part of the packing's surface on which gas and liquid are in contact; it is smaller "
       + "than the packing's geometric area \\(a_p\\) when the liquid does not wet all of it, and it depends on the liquid "
       + "flow, the surface tension and the packing.  It multiplies every {@mass-transfer-coefficient|film coefficient} in "
-      + "the flux, so an error in \\(a_e\\) is an error in the height of the bed.  The card reads one live-case bed: its "
+      + "the {@flux|flux}, so an error in \\(a_e\\) is an error in the height of the bed.  The card reads one live-case bed: its "
       + "packing, its height and cell count, the height and number of {@transfer-unit|transfer units} it returns and the pressure drop and "
       + "flood fraction of the same run.",
     leadsTo: {

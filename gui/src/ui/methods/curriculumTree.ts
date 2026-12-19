@@ -258,9 +258,11 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "transport", title: "3. Transport phenomena",
       line: "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
+      entry: "local-balance",
+      intro: "The balance on a small volume and the three flux laws, then the dimensionless groups and time scales that carry a laboratory result to the plant.",
       accent: "Heat transfer & energy",
       children: [
-        { toWrite: "local-balance", title: "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions (flux laws; nu and alpha are defined in dimensionless-groups)" },
+        { tool: "local-balance", label: "Local balances and fluxes", why: "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves." },
         {
           id: "modelling", title: "Dimensional analysis and scales",
           intro: "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
@@ -836,7 +838,12 @@ export function indexTree(root: TreeNode, isLive: (tool: string) => boolean): Tr
     for (let i = path.length - 1; i >= 0; i--)
       if (path[i]!.sequence) { holder = path[i]!; break; }
     if (path.some((n) => n.lookup)) return null;
-    return chaptersUnder(holder).length >= 2 ? holder : null;
+    //  C747 P7: a branch that holds ONE entry chapter of its own and nested nodes with chapters of their own
+    //  has no chapter bar of its own (a bar lists the holder's own chapters, and the test asks for two).  A
+    //  `sequence` holder keeps the count of everything under it.
+    const own = holder.sequence ? chaptersUnder(holder).length
+      : holder.children.filter((c) => isChapterRef(c) && isLive(c.tool) && homeOf.get(c.tool) === holder).length;
+    return own >= 2 ? holder : null;
   };
 
   const familyCache = new Map<TreeNode, TreeFamily>();

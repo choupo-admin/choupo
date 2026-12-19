@@ -196,7 +196,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "fifth to a third for the fuels of this chapter, as thermal radiation in every direction.  A "
       + "receiver (a person, a wall, a vessel) takes a share of that radiation which falls with "
       + "distance: from a small source, as the inverse square of the distance.  Harm starts at a level "
-      + "of flux.  A person tolerates a low flux for minutes and is burned in seconds by a higher one; a "
+      + "of {@flux|flux}.  A person tolerates a low flux for minutes and is burned in seconds by a higher one; a "
       + "timber wall survives one flux and ignites at another.  A separation distance is therefore the "
       + "distance at which the flux has fallen to the level a given target bears.  The chapter builds "
       + "the flux from the fuel upward (the burning rate, the flame height, the emissive power), "

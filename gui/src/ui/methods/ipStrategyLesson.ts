@@ -851,7 +851,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "November membranes had that structure and 'actually worked to "
       + "desalinize seawater' (982 F.2d at 1552), so Cadotte conceived the "
       + "invention at MRI and title 'immediately vested in the United States "
-      + "by operation of law' (982 F.2d at 1553).  The November fluxes, "
+      + "by operation of law' (982 F.2d at 1553).  The November {@flux|fluxes}, "
       + "converted to the claims' 70 atm, were below the claimed minimum "
       + "(982 F.2d at 1552 n. 6) -- and it did not matter: to let 'narrow "
       + "performance limitations in the claims' expel the invention from the "

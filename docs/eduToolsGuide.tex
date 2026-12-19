@@ -544,6 +544,18 @@ purpose, that it is one salt at one temperature, and that single-ion coefficient
 each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:ionic-solutions}.
 \declaredanchor{sec:ionic-solutions}
 
+\subsection*{Local balances and fluxes \quad(\code{tool=local-balance})}\label{sec:edu-local-balance}
+The entry chapter of the branch \emph{Transport phenomena}, written as a handbook chapter.  It founds the \emph{flux} and the balance on a
+differential volume, the three molecular flux laws (\emph{Newton's law of viscosity}, \emph{Fourier's law} and \emph{Fick's law}) with their
+coefficients at one state, the \emph{boundary conditions} of a balance, and the \emph{driving force} and the \emph{boundary layer} of a flux at a wall.
+Three sources stand under it: the golden rows of the property case \code{headNumbers01\_water\_nitrogen\_20C} (the same rows the chapter on orders of
+magnitude reads), and two live runs of a catalyst sphere, \code{thiele01\_sphere\_first\_order} and \code{thiele02\_prater\_temperature}, whose species
+and heat balances the engine solves, with the concentration field drawn against its closed form.  The effective coefficient, the modulus, the concentration
+at the centre, the temperature rise, the flux at the surface, the conductance and the layer thickness are the page's declared arithmetic and are held to the engine's own
+numbers by a test.  The limits say that momentum is stated and not run, that the flux is read at the surface, and that the pellet is a teaching case.  Three open problems close the
+chapter, each with its worked solution folded apart.  Theory: Section~\ref{sec:local-balance}.
+\declaredanchor{sec:local-balance}
+
 \subsection*{Process formulation \quad(\code{tool=process-formulation})}\label{sec:edu-process-formulation}
 The entry chapter of the branch \emph{Process formulation and balances}, written as a handbook chapter.  It starts before any equation, at
 a drawing: a closed boundary round one tank with two feeds and one outlet, and the three streams that cross it, each fixed by the flow of

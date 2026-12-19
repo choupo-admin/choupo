@@ -165,7 +165,7 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)(1 - K a_w + C\, K a_w)} \q
       + "it belongs to the pair of solid and gas: the same solid at the same \\(X\\) has less free moisture "
       + "in a more humid gas.  The moisture below \\(X_\\mathrm{eq}\\) is removed only by changing the state "
       + "of the gas.  The engine writes the rate of drying below the critical moisture in terms of the "
-      + "free moisture: the flux is the constant-rate flux \\(R_c\\) multiplied by the characteristic "
+      + "free moisture: the {@flux|flux} is the constant-rate flux \\(R_c\\) multiplied by the characteristic "
       + "drying curve \\(f\\) of the reduced free moisture \\(\\Phi\\), the free moisture as a fraction of "
       + "its value at the critical point.  The case declares \\(f = \\Phi^n\\) and, in the witness of this "
       + "chapter, \\(n = 1\\), the linear falling rate.  The flux vanishes as \\(\\Phi\\) tends to zero, so "
@@ -224,7 +224,7 @@ R_c &= k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \qquad [\text{kg m}^
 t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
 \end{aligned}`,
     where: [
-      { sym: "k_Y", means: "Gas-film mass-transfer coefficient on a humidity-ratio driving force, "
+      { sym: "k_Y", means: "Gas-film mass-transfer coefficient on a humidity-ratio {@driving-force|driving force}, "
         + "declared by the case.", unit: "kg/(m2 s) per unit Y" },
       { sym: "Y_\\mathrm{sat}", means: "Saturation humidity ratio of the gas at the temperature in "
         + "brackets and the total pressure.", unit: "kg vapour / kg dry gas" },

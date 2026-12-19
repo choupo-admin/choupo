@@ -111,7 +111,7 @@ export const DRYING_STEPS: readonly LessonStep[] = [
     title: "The drying curve",
     body: "The figure has two views of one engine run, chosen with the control \"plot\".  "
       + "\\(X(t)\\): abscissa, time in s; ordinate, moisture content \\(X\\) in kg of moisture per kg of "
-      + "dry solid.  \\(R(X)\\): abscissa, moisture content; ordinate, drying flux \\(R\\) in kg/(m² s); "
+      + "dry solid.  \\(R(X)\\): abscissa, moisture content; ordinate, drying {@flux|flux} \\(R\\) in kg/(m² s); "
       + "the run proceeds from right to left.  Both curves are columns of the engine's trajectory; "
       + "the two colours separate the samples with \\(X > X_c\\) (constant rate) from those with "
       + "\\(X \\le X_c\\) (falling rate), by the comparison the engine's flux uses.  The dashed lines "
@@ -199,7 +199,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
       + "{@saturation|saturation pressure} of the thermodynamic package, third line.  The flux is then formed on the "
       + "mass-transfer side alone, second line, with a gas-{@mass-transfer-coefficient|film coefficient} \\(k_Y\\) that is declared "
       + "sample and equipment data: no correlation in gas velocity or geometry is evaluated, so the "
-      + "controls move \\(T_\\mathrm{wb}\\) and the driving force and leave \\(k_Y\\) as the case declares "
+      + "controls move \\(T_\\mathrm{wb}\\) and the {@driving-force|driving force} and leave \\(k_Y\\) as the case declares "
       + "it.  The textbook form on the heat-transfer side, \\(R_c = h\\,(T - T_\\mathrm{wb})/\\lambda\\), "
       + "is the same statement when \\(h = k_Y (c_c + Y c_v)\\).  \\(R_c\\) depends on the gas "
       + "(temperature, humidity, and velocity through \\(k_Y\\)) and on neither the solid nor the "

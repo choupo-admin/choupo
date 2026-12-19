@@ -42,7 +42,7 @@ export const UF_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Flux, pressure and the plateau",
-    body: "Below the knee the membrane alone decides the flux, which is proportional to the transmembrane pressure "
+    body: "Below the knee the membrane alone decides the {@flux|flux}, which is proportional to the transmembrane pressure "
       + "\\(\\Delta p\\) through the permeance \\(L_p\\) of the clean membrane (the line through the origin of "
       + "Table 3).  Above the knee the retained solute has reached the gel concentration \\(c_g\\) at the wall; "
       + "the film model then fixes the flux whatever the pressure, through the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) "
@@ -51,7 +51,7 @@ export const UF_STEPS: readonly LessonStep[] = [
     formula: String.raw`J_v = \min\!\left(L_p\,\Delta p,\; k \ln\frac{c_g}{C}\right)`,
     derivation: [
       { step: "Below the knee the flux is the clean-membrane law.", eq: String.raw`J_v = L_p\,\Delta p` },
-      { step: "At the wall the retained solute is at \\(c_g\\); the film model of the boundary layer, with the "
+      { step: "At the wall the retained solute is at \\(c_g\\); the film model of the {@boundary-layer|boundary layer}, with the "
           + "retained solute carried back by diffusion, gives the plateau.",
         eq: String.raw`J_v = k \ln\frac{c_g}{C}` },
       { step: "The two laws are equal at the knee pressure.", eq: String.raw`\Delta p_\mathrm{knee} = \frac{k}{L_p}\ln\frac{c_g}{C}` },

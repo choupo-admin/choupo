@@ -132,8 +132,8 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Flux, permeance and driving force",
-    body: "The flux of a species through the barrier, in moles or in volume per unit area and time, is "
-      + "proportional to the driving force acting on it, with a coefficient that belongs to the membrane "
+    body: "The {@flux|flux} of a species through the barrier, in moles or in volume per unit area and time, is "
+      + "proportional to the {@driving-force|driving force} acting on it, with a coefficient that belongs to the membrane "
       + "and the species.  This is the one law common to all variants.  In the solution-diffusion model "
       + "(Wijmans and Baker, 1995) the species dissolves in the barrier, diffuses across it under a "
       + "gradient of {@chemical-potential|chemical potential}, and leaves on the other side; each variant is that gradient "

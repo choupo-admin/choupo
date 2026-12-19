@@ -137,7 +137,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
       { sym: "t", means: "time since the pressure was applied to the charged vessel", unit: "s" },
       { sym: "c_i", means: "the bulk concentration of solute i in the vessel", unit: "kmol/m³" },
       { sym: "i", means: "an index over the solutes the case declares" },
-      { sym: "J_w", means: "the water flux through the membrane, volume of permeate per unit "
+      { sym: "J_w", means: "the water {@flux|flux} through the membrane, volume of permeate per unit "
         + "area and time.  The engine computes it in m/s and publishes it in L/(m²·h) "
         + "(BatchDiafilter.cpp)", unit: "L/(m²·h)" },
       { sym: "R_i", means: "the observed rejection of solute i, \\(1 - c_p/c_b\\), measured "
@@ -363,7 +363,7 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
     n: 6,
     title: "Fouling resistance and Hermia's blocking laws",
     body: "In the model without fouling the flux rises during a wash: the salt leaves, the "
-      + "osmotic pressure falls and the driving force grows.  On equipment the flux can fall "
+      + "osmotic pressure falls and the {@driving-force|driving force} grows.  On equipment the flux can fall "
       + "during a run, for three reasons: the osmotic pressure rises as the retentate "
       + "concentrates (the model contains this, in concentration mode), the viscosity rises "
       + "with concentration (the model keeps the viscosity fixed), and material accumulates on "
