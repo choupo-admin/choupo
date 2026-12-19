@@ -1092,6 +1092,7 @@
       "light": "#6b7a0c",
       "dark": "#c3d16a",
       "tools": [
+        "equations-to-result",
         "property-origins",
         "property-data-sources",
         "property-trust",
@@ -1108,6 +1109,14 @@
         "interior-point"
       ],
       "groups": [
+        {
+          "id": "equations-to-result",
+          "title": "From equations to a result",
+          "entry": "equations-to-result",
+          "tools": [
+            "equations-to-result"
+          ]
+        },
         {
           "id": "property-estimation",
           "title": "Properties and estimation",
@@ -2254,8 +2263,8 @@
       ]
     }
   ],
-  "liveTools": 155,
-  "registryTools": 157,
+  "liveTools": 156,
+  "registryTools": 158,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2854,6 +2863,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=product-to-investment"
+    },
+    {
+      "id": "equations-to-result",
+      "label": "From equations to a result",
+      "blurb": "Residual, iteration, order, tolerance and measurement uncertainty.",
+      "level": "core",
+      "discipline": "Flowsheeting & numerics",
+      "teaches": "What a numerical answer is: a point where a residual is small, reached by iteration from an initial estimate; the scalar Newton table of a bubble point and the tear loop of a recycle under Newton, Wegstein and direct substitution, read as printed; the order of convergence from three successive values; the tolerance and what converged says, checked against the closure of the balance; a failed run; and a result judged against the uncertainty of a measurement; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=equations-to-result"
     },
     {
       "id": "column-system",

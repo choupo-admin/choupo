@@ -9602,6 +9602,42 @@ as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measu
 Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
 
 % ---------------------------------------------------------------------
+
+\subsection{From equations to a result: the residual, the iteration, its order, the tolerance and the uncertainty of a measurement}\label{sec:equations-to-result}
+
+A numerical answer is a point $x^{\ast}$ at which the \emph{residual} of the model vanishes, with every equation written as zero on its right-hand side,
+\begin{equation}\label{eq:etr-residual}
+F(x^{\ast}) = 0 .
+\end{equation}
+For the bubble temperature of a liquid of fixed composition and pressure the unknown is $T$ and the residual is $F(T) = \sum_i K_i(T)\,x_i - 1$.  The
+engine's routine improves an \emph{initial estimate} $x_0$ by Newton's step, the zero of the tangent of the residual at the current point,
+\begin{equation}\label{eq:etr-newton}
+F(x_k) + F'(x_k)\,\Delta x_k = 0, \qquad x_{k+1} = x_k + \Delta x_k ,
+\end{equation}
+and prints, at every iteration, the temperature, the residual, its slope and the correction.  For $n$ unknowns the same step is the linear system
+$J(x_k)\,\Delta x_k = -F(x_k)$ with the Jacobian matrix $J_{ij} = \partial F_i/\partial x_j$, which is the form of the engine's Newton iteration on a tear
+stream (Section~\ref{ch:newton-tears}).  A \emph{fixed-point iteration} writes the model as $x = G(x)$ and takes $x_{k+1} = G(x_k)$; the residual of a recycle
+loop is $G(x) - x$, and Wegstein's acceleration \cite{Wegstein,Westerberg1979} weights the old estimate and $G(x_k)$ by a coefficient estimated from the secant
+slope of the last two passes (Section~\ref{sec:conv-recycle}).  The \emph{order of convergence} $p$ of an iteration is the exponent in
+$e_{k+1} \approx C\,e_k^{\,p}$; three successive errors give it without the answer,
+\begin{equation}\label{eq:etr-order}
+p_k = \frac{\ln\left(e_{k+1}/e_k\right)}{\ln\left(e_k/e_{k-1}\right)},
+\end{equation}
+which is two for Newton's method near a simple root and one, with the factor $|G'(x^{\ast})|$, for a fixed-point iteration.  A \emph{convergence criterion}
+stops the iteration when $\|F(x_k)\| \le \varepsilon$ or when the correction is below $\varepsilon(1 + \|x_k\|)$; the first states that the equations hold to that
+size and the second that the iteration has stopped moving.  Neither states that the equations are the right ones, so the closure of the mass, element and energy
+balances computed from the converged streams is the independent check (Section~\ref{sec:process-formulation}).  A result is judged against a measurement through
+the \emph{uncertainty} $u$ of the measurement,
+\begin{equation}\label{eq:etr-z}
+z = \frac{y_{\mathrm{model}} - y_{\mathrm{meas}}}{u},
+\end{equation}
+and a tolerance of the iteration far below $u$, converted to the unknown through the slope of the model, adds digits that no measurement supports.  Validity:
+equations~\eqref{eq:etr-residual} and~\eqref{eq:etr-newton} hold for any smooth residual with a nonzero slope at the answer; equation~\eqref{eq:etr-order} is
+asymptotic, so the first rows of a table give a rough estimate and rows at the floor of the arithmetic none.  Source: the Newton step and the order of convergence as in Nocedal and Wright,
+\emph{Numerical Optimization}, chapters~3 and~11; the engine's iteration is in the bubble-point routine and in the flowsheet's recycle solver.  Engine: the bubble
+tables, the three recycle solvers and their verdict lines are the engine's (\code{bubbleT01\_ethanol\_water}, \code{process03\_recycle}); the orders, ratios and
+differences are the page's declared arithmetic.
+
 \section{Electrolyte-NRTL: the activity coefficient of the
 \emph{ion}}\label{ch:enrtl}
 

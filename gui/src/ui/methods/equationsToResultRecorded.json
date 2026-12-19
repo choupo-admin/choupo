@@ -1,0 +1,49 @@
+{
+ "about": "Recorded rows of props/electrolyte/borate01_felmyWeare/expected for the chapter equations-to-result, step 7: for each anchor row the published value and the tolerance the case declares for it (the anchor rows) and the value the engine printed (the golden row of the same name and key).  A test holds this file equal to the expected file.",
+ "case": "tutorials/props/electrolyte/borate01_felmyWeare",
+ "date": "2026-12-19",
+ "rows": [
+  {
+   "name": "borax_table1",
+   "key": "m_Na",
+   "published": 0.323,
+   "tolerance": 0.05,
+   "engine": 0.323
+  },
+  {
+   "name": "borax_table1",
+   "key": "m_H3BO3",
+   "published": 0.081,
+   "tolerance": 0.05,
+   "engine": 0.0794370236861
+  },
+  {
+   "name": "borax_table1",
+   "key": "m_BOH4",
+   "published": 0.131,
+   "tolerance": 0.05,
+   "engine": 0.131083195993
+  },
+  {
+   "name": "borax_table1",
+   "key": "m_B3O3OH4",
+   "published": 0.05,
+   "tolerance": 0.05,
+   "engine": 0.0517007421955
+  },
+  {
+   "name": "borax_table1",
+   "key": "m_B4O5OH4",
+   "published": 0.071,
+   "tolerance": 0.05,
+   "engine": 0.0700943884336
+  },
+  {
+   "name": "seawater_boron_pH82",
+   "key": "m_H3BO3",
+   "published": 0.00034901,
+   "tolerance": 0.012,
+   "engine": 0.000346064657541
+  }
+ ]
+}

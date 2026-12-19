@@ -699,9 +699,11 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "computation-data", title: "9. Computational methods and data",
       line: "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
+      entry: "equations-to-result",
+      intro: "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimisation.",
       accent: "Flowsheeting & numerics",
       children: [
-        { toWrite: "equations-to-result", title: "Entry: from equations and measurements to a verifiable result; F(x) = 0, residual, error, convergence" },
+        { tool: "equations-to-result", label: "From equations to a result", why: "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables." },
         {
           id: "property-estimation", title: "Properties and estimation",
           intro: "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
@@ -835,8 +837,8 @@ export function indexTree(root: TreeNode, isLive: (tool: string) => boolean): Tr
   };
   const published = (node: TreeNode): boolean => chaptersUnder(node).length > 0;
 
-  /** The holder of a tool's chapter bar, or null (fewer than two chapters, or look-up). */
-  const holderOf = (tool: string): TreeNode | null =>
+  /** The node that would hold a tool's chapter bar, before the count of chapters is asked. */
+  const rawHolder = (tool: string): TreeNode | null =>
   {
     const home = homeOf.get(tool);
     if (!home) return null;
@@ -845,12 +847,17 @@ export function indexTree(root: TreeNode, isLive: (tool: string) => boolean): Tr
     for (let i = path.length - 1; i >= 0; i--)
       if (path[i]!.sequence) { holder = path[i]!; break; }
     if (path.some((n) => n.lookup)) return null;
-    //  C747 P7: a branch that holds ONE entry chapter of its own and nested nodes with chapters of their own
-    //  has no chapter bar of its own (a bar lists the holder's own chapters, and the test asks for two).  A
-    //  `sequence` holder keeps the count of everything under it.
-    const own = holder.sequence ? chaptersUnder(holder).length
-      : holder.children.filter((c) => isChapterRef(c) && isLive(c.tool) && homeOf.get(c.tool) === holder).length;
-    return own >= 2 ? holder : null;
+    return holder;
+  };
+
+  /** The holder of a tool's chapter bar, or null (fewer than two chapters of its own, or look-up).
+   *  A chapter of a nested node with a bar of its own is not counted for the node above it (C747
+   *  P11: a node with one chapter and two nested nodes drew a bar of one). */
+  const holderOf = (tool: string): TreeNode | null =>
+  {
+    const holder = rawHolder(tool);
+    if (!holder) return null;
+    return chaptersUnder(holder).filter((c) => rawHolder(c.tool) === holder).length >= 2 ? holder : null;
   };
 
   const familyCache = new Map<TreeNode, TreeFamily>();

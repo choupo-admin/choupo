@@ -534,6 +534,9 @@ const ProductToInvestmentTool = lazy(() =>
 const ReactionEquilibriumTool = lazy(() =>
   import("./methods/ReactionEquilibriumTool.js")
     .then((m) => ({ default: m.ReactionEquilibriumTool })));
+const EquationsToResultTool = lazy(() =>
+  import("./methods/EquationsToResultTool.js")
+    .then((m) => ({ default: m.EquationsToResultTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -859,6 +862,7 @@ export function MethodsWorkspace() {
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
               : tool === "local-balance" ? <LocalBalanceTool />
               : tool === "product-to-investment" ? <ProductToInvestmentTool />
+              : tool === "equations-to-result" ? <EquationsToResultTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />

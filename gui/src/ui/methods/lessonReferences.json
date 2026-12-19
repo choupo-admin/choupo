@@ -6280,6 +6280,30 @@
           }
         }
       ]
+    },
+    "equations-to-result": {
+      "references": [
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "The Newton step, its quadratic convergence near a simple root, and the line search (chapters 3 and 11); the bibliographic record only was verified, the pages were not read for this chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, publisher and year 2006 matched (C535, 2026-12-06) (record carried to equations-to-result, C747 P11, 2026-12-19: the catalogue record is what was checked)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Wegstein, J. H. (1958). Accelerating convergence of iterative processes. Communications of the ACM 1(6), 9–13.",
+          "doi": "10.1145/368861.368871",
+          "note": "The accelerated fixed-point step of the engine's recycle solver; the bibliographic record only was verified.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1145/368861.368871: authors, title, container, volume, pages and year matched (C259 numerics audit) (record carried to equations-to-result, C747 P11, 2026-12-19)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

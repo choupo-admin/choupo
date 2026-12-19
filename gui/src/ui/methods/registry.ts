@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -1062,6 +1062,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The order in which the decisions of a process are taken and the quantity each fixes: the product, its capacity and the hours on stream, the economic potential of the input-output structure before any equipment, the hierarchy of the design decisions (route, recycle, separation, energy) with the annual money at each level, what is bought once against what is paid every year, and the investment decision in time, read on one appraised plant and sent to the chapter that treats each line.",
     theory: "sec:product-to-investment",
+  //  C747 P11 (2026-12-19): the entry chapter of the branch "Equations, measurements and numerical results": the
+  //  residual, the iteration and its order, the tolerance and the initial estimate, and a result against a
+  //  measurement, read on the engine's own tables (bubbleT01_ethanol_water; process03_recycle under three solvers).
+  {
+    id: "equations-to-result", level: "core",
+    blurb: "Residual, iteration, order, tolerance and measurement uncertainty.",
+    label: "From equations to a result",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What a numerical answer is: a point where a residual is small, reached by iteration from an initial estimate; the scalar Newton table of a bubble point and the tear loop of a recycle under Newton, Wegstein and direct substitution, read as printed; the order of convergence from three successive values; the tolerance and what converged says, checked against the closure of the balance; a failed run; and a result judged against the uncertainty of a measurement; three open problems with worked solutions.",
+    theory: "sec:equations-to-result",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
