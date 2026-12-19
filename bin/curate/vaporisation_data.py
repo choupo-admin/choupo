@@ -55,6 +55,8 @@ the record keeps Watson, and is listed with its reason.
 THE CHECK kept in each record (`checks { liquidHf298 }`) is the gas datum less the
 heat of a SECOND route, the first of P, A, V, Watson inside the band.  P there is a
 slope regressed here, not a number of the archive; a measured heat M never enters.
+P and A are NOT independent where the record's law was itself fitted to measured
+pressures of the archive (the record says so, and so does its block).
 """
 import argparse
 import glob
@@ -76,6 +78,7 @@ P_SPAN, P_MIN = 40.0, 5  # K and points, a measured vapour-pressure slope
 T_SHORT = 10.0           # K, the furthest eq. 106 / 101 is read below its own Tmin
 P0_MAX = 10.0e5          # Pa, above it the truncated virial equation is not used
 CORR_MAX = 0.05          # of the heat: the largest correction trusted to it
+FITTED = "FITTED by bin/choupo-curate vp to"     # how such a vapour-pressure law says so
 MARK = "bin/curate/vaporisation_data.py"
 
 
@@ -346,6 +349,7 @@ def judge(r, d, meas, vps):
         row["cal"], row["dois"] = bool(best[0][2]), sorted({m[4] for m in best})
     elif ps:
         v_ = [p[0] + corr for p in ps]
+        row["Ps"] = [(v, p[1]) for v, p in zip(v_, ps)]
         row["P"], row["U"] = statistics.median(v_), (max(v_) - min(v_)) / 2
         row["dois"] = sorted({p[1] for p in ps})
     def near(a, b, u=0.0):
@@ -378,7 +382,11 @@ def judge(r, d, meas, vps):
     elif d and d["Hf"] is not None:
         row["check"], row["checkBy"], row["tol"] = d["Hf"] * 1e-3 - row["value"], "T", 100.0
     else:
-        return "noWitness", "no second route to check the datum with", row
+        return "measuredDisagrees", (f"the record's vapour pressure gives {row['value'] / 1e3:.2f}, {SAYS[by]} "
+                                     f"{row[by] / 1e3:.2f} kJ/mol: read " + ", ".join(row["dois"])), row
+    if body(live(r["raw"]), "liquidHeatCapacity") is None:
+        return "noLiquidCp", (f"{row['value'] / 1e3:.2f} kJ/mol is ready, but the record has no liquid heat "
+                              "capacity and the engine derives no liquid to check it on"), row
     return "write", "", row
 
 
@@ -406,7 +414,10 @@ def texts(r, row):
         what = {"M": "calorimetry" if row.get("cal") else "measured heats of vaporisation",
                 "P": "the slope of measured vapour pressures"}[row["by"]]
         held = [f"{what} near 298 K, located through the", "ThermoML archive, articles not opened:"]
-        held += [("doi:" + x + ("," if i < len(row["dois"]) - 1 else ".")) for i, x in enumerate(row["dois"])]
+        held += [("doi:" + x + ("," if i < len(row["dois"]) - 1 else "")) for i, x in enumerate(row["dois"])]
+        if row["source"] == "law" and FITTED in r["raw"]:
+            held += ["One body of evidence, not two: this record's law was itself fitted to",
+                     "measured vapour pressures located there."]
     else:
         held = [{"A": f"the slope of this record's own vapour pressure, {kj(row['A'])}."if "A" in row else "",
                  "V": f"the slope of ChemSep's vapour pressure (eq. 101), {kj(row['V'])}." if "V" in row else ""}[row["by"]]]
@@ -433,7 +444,10 @@ def texts(r, row):
          f"        method        \"{meth}; {MARK}\";\n"
          f"        citation      \"{cite}\";\n"
          f"        uncertainty   \"{100 * BAND:g} % of the heat: the band within which a second route agrees\";\n"
-         "    }\n")
+         + ("        inputs        // J/mol to the ideal gas, the slope of each article's vapour pressures\n        (\n"
+            + "".join(f'            {{ value {v:.0f}; unit J/mol; doi "{x}"; }}\n' for v, x in row["Ps"])
+            + "        );\n" if row["source"] == "law" else "")
+         +         "    }\n")
     return b, e
 
 
@@ -442,7 +456,7 @@ def strip(t):
     t = re.sub(r"\n    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298\.15 K \(a transition datum\)\.\n"
                r"(?:    //[^\n]*\n)+    vaporisation\n    \{\n.*?\n    \}\n", "", t, flags=re.S)
     t = re.sub(r"    vaporisation\n    \{\n        origin(?:(?!\n    \}).)*?" + re.escape(MARK) + r".*?\n    \}\n", "", t, flags=re.S)
-    return t
+    return re.sub(r"\n\nprovenance\n\{\n\}\n\Z", "\n", t)
 
 
 def close_of(t, key):
