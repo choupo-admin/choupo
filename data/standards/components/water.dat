@@ -125,9 +125,17 @@ idealGasHeatCapacity
 
 liquidHeatCapacity
 {
+    //  DERIVED, not transcribed: bin/curate/fit_water_liquid_cp.py fits the isobaric
+    //  cp of liquid water from the tree's IAPWS-95 kernel on the isobar the liquid
+    //  surface lives on (P_ref = psat(298.15 K), about 3.17 kPa), degree 7, over
+    //  the window below; the script prints the residual and rewrites this block.
+    //  It replaces the constant 75.5 J/(mol K) (Trange 273 373).
+    //  Largest cp residual 0.033 %, integrated H from 298.15 K within 0.1 J/mol.
     model         polynomial;
-    coefficients  (75.5);
-    Trange        (273  373);
+    coefficients  (3163.68803744459  -52.18912802423  0.374262199485233  -0.00147469461451508  3.44293637308295e-06  -4.75412193473235e-09  3.58647148703227e-12  -1.13526101402812e-15);
+    Trange        (273.16  523.15);
+    extrapolation linear;   // outside Trange: the tangent at the edge, announced (degree 7 diverges there)
+    check { formulation IAPWS-95; }   // evaluated over Trange within R6-95's own cp uncertainty
 }
 
 // Ebulioscopic / cryoscopic constants for water (v0.28+):
@@ -381,6 +389,15 @@ provenance
         validity     (273.16 647.096);
         uncertainty  "reproduces the release's Table 1 to 1.5e-7 relative and agrees with the tree's IF97 region-4 equation to 1.8e-4 over 273.16-623.15 K";
         replaces     "Antoine (5.40221 1838.675 -31.737), Trange (273 373): +2.47 % at 373.15 K, +6.4 % at 423 K against this equation";
+    }
+    liquidHeatCapacity
+    {
+        origin        regressed;
+        method        "weighted least squares (relative error in cp) of a degree-7 polynomial in T to the isobaric cp of liquid water from the tree's IAPWS-95 kernel on the isobar P_ref = psat(298.15 K) of the engine's liquid surface, 500 points 273.16-523.15 K";
+        fittedBy      "bin/curate/fit_water_liquid_cp.py";
+        validity      (273.16 523.15);
+        uncertainty   "fit residual vs IAPWS-95: RMS 0.006 %, max 0.033 % in cp; integrated H from 298.15 K within 0.1 J/mol; R6-95 states 0.1 % for liquid cp at these states (Fig. 3)";
+        notes         "IAPWS R6-95(2018) Sec. 6, Fig. 3: attribution to IAPWS; nothing is claimed outside Trange, where cp continues along the tangent at the edge (extrapolation linear; the script prints it against the kernel)";
     }
     liquidThermalConductivity
     {

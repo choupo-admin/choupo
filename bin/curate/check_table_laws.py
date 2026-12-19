@@ -128,6 +128,18 @@ PROPS = ROOT / "choupoProps"
 SOLVE = ROOT / "choupoSolve"
 T01 = ROOT / "tutorials/props/transport/table01_water_viscosity_points"
 T02 = ROOT / "tutorials/props/heat/table02_water_liquid_cp_points"
+
+
+def recordCp(T):
+    """The catalogue water record's own liquid cp (J/mol/K): the polynomial of its
+    liquidHeatCapacity block, read from the file (it was the constant 75.5 until the
+    IAPWS-95 fit; the gate takes whatever the record says, extrapolated as the engine does)."""
+    t = (ROOT / "data/standards/components/water.dat").read_text()
+    blk = t[t.index("\nliquidHeatCapacity"):]
+    k = blk.index("\n    coefficients") + len("\n    coefficients")
+    co = blk[k:blk.index(";", k)].replace("(", " ").replace(")", " ").split()
+    return sum(float(c) * T ** i for i, c in enumerate(co))
+
 T03 = ROOT / "tutorials/props/heat/table03_trial_state_refused"
 T05 = ROOT / "tutorials/steady/flowsheets/table05_sector_table_pins"
 PIPE = ROOT / "tutorials/steady/hydraulics/pipe01_water_line"
@@ -371,9 +383,9 @@ def arm_b(tmp):
         ht = op(res, f"b_h_{v}_{b!r}").get("ref_H", math.nan) - op(res, f"b_h_{v}_{a!r}").get("ref_H", math.nan)
         sc = op(res, f"b_h_const_{b!r}").get("S", math.nan) - op(res, f"b_h_const_{a!r}").get("S", math.nan)
         st = op(res, f"b_h_{v}_{b!r}").get("S", math.nan) - op(res, f"b_h_{v}_{a!r}").get("S", math.nan)
-        wantH = gauss(lambda T: f(T) - 75.5, a, b, xs)
-        wantS = gauss(lambda T: (f(T) - 75.5) / T, a, b, xs)
-        scaleH = 75.5 * (b - a)
+        wantH = gauss(lambda T: f(T) - recordCp(T), a, b, xs)
+        wantS = gauss(lambda T: (f(T) - recordCp(T)) / T, a, b, xs)
+        scaleH = 75.5 * (b - a)   # a scale only
         scaleS = 75.5 * math.log(b / a)
         if not (abs((ht - hc) - wantH) <= 1e-8 * scaleH):
             fail("b", f"H({b} K) - H({a} K): table minus constant {ht - hc!r} J/mol, this gate "
