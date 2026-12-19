@@ -5,7 +5,7 @@ CSTR.  One reaction (Fischer esterification), pseudo-first-order in
 ethanol, Arrhenius kinetics from `constant/reactions`.  The golden:
 **X = 50.75 %** conversion of ethanol, extent **ξ = 0.0705 mol/s**,
 residence time **τ = 288.3 s**, rate constant **k = 3.575e-3 s⁻¹** at
-350 K, and the reactor removing only **0.148 kW** to stay isothermal (the
+350 K, and the reactor removing only **0.171 kW** to stay isothermal (the
 reaction is only mildly exothermic; see lesson 4).
 
 ## The lesson
@@ -25,7 +25,7 @@ reaction is only mildly exothermic; see lesson 4).
    esterification is only mildly exothermic: calorimetry puts it at about
    −3 to −4 kJ/mol, and Choupo prices it from the four liquid formation
    enthalpies at about −2.4 kJ/mol at 350 K (`dHrxn_kJ_per_mol` in the
-   log; `Q_kW = −0.148`).  Acetic acid's liquid is bridged to the
+   log; `Q_kW = −0.171`).  Acetic acid's liquid is bridged to the
    ideal-gas monomer datum through the heat of vaporising to the MONOMER
    (the measured latent heat at Tb plus the dissociation of the dimers its
    vapour carries, carried to 298 K on the record's own heat capacities;

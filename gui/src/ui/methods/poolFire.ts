@@ -253,8 +253,8 @@ export function watsonHvap(f: Pick<FuelRecord, "Tb" | "Tc" | "HvapTb">, T: numbe
 }
 
 /** Lower heating value of the LIQUID at 298.15 K [J/mol]: the vapour's,
- *  less the latent heat at 298.15 K -- the crossing the engine takes when
- *  it prices a gas-datum species as a liquid (Component.cpp:1367-1368). */
+ *  less the latent heat at 298.15 K -- the engine's crossing of a gas-datum
+ *  record without a `vaporisation` datum (Component.cpp:1367-1368, hvap298). */
 export function lhvLiquid(f: FuelRecord, p: Products): number {
   return lhvVapour(f, p) - watsonHvap(f, AMBIENT_T_K);
 }

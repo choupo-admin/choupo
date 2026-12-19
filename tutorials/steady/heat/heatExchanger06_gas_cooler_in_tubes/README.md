@@ -15,9 +15,9 @@ governs", chart C4).
 | quantity | value |
 |---|---|
 | gas film h_inner, W/(m2 K) | **164.8**<!--golden: kpi hx h_inner--> |
-| water film h_outer, W/(m2 K) | **2592**<!--golden: kpi hx h_outer--> |
+| water film h_outer, W/(m2 K) | **2589**<!--golden: kpi hx h_outer--> |
 | overall U, W/(m2 K) | **131.1**<!--golden: kpi hx U--> |
-| duty, kW | **86.72**<!--golden: kpi hx Q_kW--> |
+| duty, kW | **86.71**<!--golden: kpi hx Q_kW--> |
 | NTU | **2.32**<!--golden: kpi hx NTU--> |
 | effectiveness | **0.891**<!--golden: kpi hx effectiveness--> |
 | gas outlet / water outlet, K | **313.1**<!--golden: kpi hx T_hot_out--> / **302.8**<!--golden: kpi hx T_cold_out--> |

@@ -37,8 +37,8 @@
   effluent outlet allows -- Ullmann says "high pressure steam", but the 41 bar
   steamHP boils at 252 C and would cross the effluent; at 11 bar the water
   starts boiling where the effluent is near 196 C, about 12 K above its
-  184 C), boiler feed water 3073 kmol/h at 105 C, sized so the steam leaves
-  saturated (vf 0.9997), not superheated; dewatering distillate 41.25 kmol/h
+  184 C), boiler feed water 3073 kmol/h at 105 C, which raises it to
+  steam at 473.3 K, 16 K superheated (README); dewatering distillate 41.25 kmol/h
   (the stand-alone 41.17 left 540 ppm water in the product; 41.25 gives 423).
   The 0/ seeds of the loop are a converged loop-only run (README).
   PIECES REUSED (copied with their provenance, one number one home):

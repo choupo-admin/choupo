@@ -15,16 +15,16 @@
         -> gasTurbine (-600 kW, eta 0.85)
         -> gasTurbExhaust  (~4.0 bar, ~1131 K)
         -> HRSG hot side ----- counter ----- HRSG cold side (steam)
-        -> gasFlueWarm     (~4.0 bar, ~1051 K)   ^
+        -> gasFlueWarm     (~4.0 bar, ~1054 K)   ^
                                                 |
                                           steamFeed (5 bar, 430 K)
                                                 |
                                                 v
-                                        heatedSteam (5 bar, ~1131 K)
+                                        heatedSteam (5 bar, ~1129 K)
                                                 v
                                         steamTurbine (-50 kW, eta 0.85)
                                                 v
-                                        steamExhaust (~2.6 bar, ~1011 K)
+                                        steamExhaust (~2.6 bar, ~1010 K)
                                                 -> steamCooler -> condensate
 
   (steamFeed is superheated: water boils at 425 K at 5 bar.  Until 2026-12-19

@@ -329,7 +329,7 @@ author-set assumption said so on its line; `relative` ends are DEVIATIONS from
 the base (`( -0.3 0.3 )` is +-30 %).  Grammar: `docs/ai/packs/design-cost.md`
 section 4; the route for a group: `docs/pif-student-path.md`.  **And the price is per kg of a
 RESULT stream**: `constant/economics` carries 344.55 EUR/kg because the run's
-`packagedTablets` is 206.879 kg/h for 712 800 tablets/h; change the formula,
+`packagedTablets` is 206.884 kg/h for 712 800 tablets/h; change the formula,
 the coat or the reject fraction and that division is yours to redo -- nothing
 warns you.
 

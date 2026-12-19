@@ -50,15 +50,15 @@ his purities (below).
 | azeotrope 1 atm, x_acetone / T | 0.776 / 328 K (Fig. 1A) | 0.773 / 328.5 K | -0.003 / +0.5 K |
 | azeotrope 10 atm, x_acetone / T | 0.375 / 408 K (Fig. 1A) | 0.390 / 406.6 K (at 10 bar) | +0.015 / -1.4 K |
 | recycle D2 (kmol/h) | 34.89 (D2/F = 0.349) | 34.89 | 0 (given) |
-| LP distillate D1 x_acetone | 0.75 (spec) | 0.7562 | +0.006 |
+| LP distillate D1 x_acetone | 0.75 (spec) | 0.7563 | +0.006 |
 | HP distillate D2 x_acetone | 0.40 (spec) | 0.4079 | +0.008 |
 | LP bottoms x_MeOH | 0.995 (spec) | 0.99997 | +0.005 |
 | HP bottoms x_acetone | 0.994 (spec) | 0.99897 | +0.005 |
 | LP bottoms / HP bottoms T | 345 K / 418 K | 337.7 K / 416.2 K | -7.3 K / -1.8 K |
-| QR1 (kW per 100 kmol/h; MW at 540) | 2926 (15.8 MW, Table 1) or 2735 (14.77 MW, Fig. 2) | 2876.7<!--golden: kpi lpColumn Q_reboiler_kW--> (15.53 MW) | -1.7 % / +5.2 % |
-| QC1 | 2796 (15.1 MW, Table 1) or 2793 (15.08, Fig. 2) | 2833.9<!--golden: kpi lpColumn Q_condenser_kW *-1--> (15.30 MW) | +1.4 % |
-| QR2 | 1374 (7.42 MW) | 1467.5<!--golden: kpi hpColumn Q_reboiler_kW--> (7.92 MW) | +6.8 % |
-| QC2 | 1085 (5.86 MW) | 1241.8<!--golden: kpi hpColumn Q_condenser_kW *-1--> (6.71 MW) | +14.5 % |
+| QR1 (kW per 100 kmol/h; MW at 540) | 2926 (15.8 MW, Table 1) or 2735 (14.77 MW, Fig. 2) | 2871.6<!--golden: kpi lpColumn Q_reboiler_kW--> (15.51 MW) | -1.9 % / +5.0 % |
+| QC1 | 2796 (15.1 MW, Table 1) or 2793 (15.08, Fig. 2) | 2828.8<!--golden: kpi lpColumn Q_condenser_kW *-1--> (15.28 MW) | +1.2 % |
+| QR2 | 1374 (7.42 MW) | 1462.0<!--golden: kpi hpColumn Q_reboiler_kW--> (7.89 MW) | +6.4 % |
+| QC2 | 1085 (5.86 MW) | 1236.3<!--golden: kpi hpColumn Q_condenser_kW *-1--> (6.68 MW) | +13.9 % |
 | T of condensers | 328 K / 407 K (p. 2698) | 328.5 K / 407.2 K | +0.5 / +0.2 K |
 
 Luyben's own Fig. 2 (QR1 14.77 MW) and Table 1 (15.8 MW) disagree with each
@@ -83,7 +83,7 @@ other; both are shown.
   rigorous stage-by-stage model: every stage carries its own energy balance,
   so, like his simulator, the vapour and liquid traffic is resolved stage by
   stage and the reboiler's own envelope (V_N h_V + B h_L - L_(N-1) h_L - H of
-  the feed) equals the duty, 2876.7 kW (LP) and 1467.5 kW (HP), to 1e-6 kW.
+  the feed) equals the duty, 2871.6 kW (LP) and 1462.0 kW (HP), to 1e-6 kW.
   The duties come out within 1.7 % (QR1, against Table 1) and 6.8 % (QR2) of
   his, for the reasons of the thermodynamics bullet above.
 * **What `model simultaneous` would have assumed.** `simultaneous` is the

@@ -30,7 +30,7 @@
   the liquid esterification is nearly thermoneutral (dH_rxn about -3.0 kJ/mol,
   where the engine used to print about -25.7), the complete-conversion
   adiabatic temperature is only 312.0 K, and G(T) is far too small to cut the
-  removal line more than once: the scan finds ONE steady state, 300.04 K,
+  removal line more than once: the scan finds ONE steady state, 300.05 K,
   whatever `T_guess` is (380 here, and the log says it landed from it).
 
   The original teaching point (multiplicity, ignition and extinction, a start-up

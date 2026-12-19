@@ -136,7 +136,7 @@ const CLAIMS: Record<string, string> = {
   "Turbine.cpp:210-235": "ANNOUNCED only",
   "Turbine.cpp:64": "THE INLET MUST BE A VAPOUR",
   "IF97.cpp:388": "22.064 MPa only",
-  "PhaseChanger.cpp:248": "held from inlet unless set explicitly",
+  "PhaseChanger.cpp:224": "held from inlet unless set explicitly",
 };
 describe("the limits", () => {
   const body = RANKINE_LIMITS.map((l) => l.body).join(" ");

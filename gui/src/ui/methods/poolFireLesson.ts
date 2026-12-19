@@ -227,8 +227,9 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "steam.  The catalogue's formation enthalpies are those of the ideal gas, so the sum is the heat "
       + "of burning the fuel's vapour.  A pool burns a liquid, which must first be vaporised, so the "
       + "{@latent-heat|latent heat} at 25 °C is subtracted, by Watson's rule from the record's boiling point, "
-      + "critical temperature and latent heat at the boiling point: the crossing the engine takes when "
-      + "it prices a gas-datum species as a liquid.  The textbook route reads a tabulated heat of "
+      + "critical temperature and latent heat at the boiling point: the crossing the engine takes for a "
+      + "record that carries no measured latent heat at 25 °C.  A record with one (its `vaporisation` datum: methanol's "
+      + "here) the engine bridges by that datum; the chapter keeps Watson's rule for every fuel.  The textbook route reads a tabulated heat of "
       + "combustion; the chapter evaluates the engine's route and compares it, for methanol, with the "
       + "net heat of combustion that US Bureau of Mines Bulletin 680 lists (159 kcal/mol, "
       + "665 kJ/mol), two independent routes.",

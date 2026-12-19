@@ -171,7 +171,12 @@ describe("the wet bulb, as the engine computes it", () => {
     expect(s.formula).toContain(String.raw`(c_\mathrm{pc} + Y_\mathrm{in}\, c_\mathrm{pv})`);
     expect(s.formula).toContain(String.raw`\lambda(T_\mathrm{wb,in})`);
     expect(PSY_H).toContain("- (cpc + Y * cpv) * (T - Twb) / lam;");
-    expect(PSY_H).toContain("const scalar lam = moist.Hvap_latent(Twb) / Mv * 1000.0;");
+    //  W1c: the package's vapour less liquid, never the record's correlation.
+    expect(PSY_H).toContain("const scalar lam = latentHeat(thermo, iMoist, yGas, Twb, P);");
+    expect(PSY_H).toContain("return thermo.latentHeat(iMoist, T, P, y)");
+    expect(PSY_H).not.toContain("Hvap_latent");
+    expect(stepText(3)).toContain("less that of the pure liquid, both from the thermodynamic package");
+    expect(prose(s.where!.find((w) => w.sym === "\\lambda")!.means)).not.toContain("component record");
   });
 
   it("keeps the wet bulb and adiabatic saturation apart (C150 R15)", () => {
@@ -202,7 +207,8 @@ describe("the enthalpy of humid air and the saturation curve", () => {
     expect(f).toContain("kJ per kg dry air");
     expect(ENGINE_CPP).toContain("return cpc * (T - T0) + Y * (lam0 + cpv * (T - T0));");
     expect(ENGINE_CPP).toContain("const scalar T0   = 273.15;");
-    expect(ENGINE_CPP).toContain("const scalar lam0 = condensable.Hvap_latent(T0) / Mv * 1000.0;");
+    expect(ENGINE_CPP).toContain("const scalar lam0 = psychrometry::latentHeat(thermo, iW, yAir, T0, P);");
+    expect(prose(step(4).where!.find((w) => w.sym === "\\lambda_0")!.means)).toContain("the same package difference");
   });
 
   it("prints Dalton's saturation humidity and the limit at 0.95 P", () => {
@@ -296,7 +302,7 @@ describe("Merkel's integral, printed as the engine evaluates it", () => {
       merkelNumber_chebyshev4: golden("merkelNumber_chebyshev4"),
     })!;
     expect(check.nearlyExact).toBe(true);
-    expect(Math.round(check.relDeviation / 1e-5)).toBe(4);
+    expect(Math.round(check.relDeviation / 1e-6)).toBe(8);
   });
 });
 

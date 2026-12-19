@@ -38,7 +38,7 @@
   written out beside the engine's reading, marked as the page's arithmetic:
   `handDryingTime`, the closed form of the section "Drying time" for the
   power-law curve the case declares, on the engine's own KPIs.  The spray dryer's
-  axial particle temperature (SprayDryer.cpp:922) is a display interpolation of
+  axial particle temperature (SprayDryer.cpp:926) is a display interpolation of
   the engine and is NEVER shown here.
 \*---------------------------------------------------------------------------*/
 
@@ -699,12 +699,12 @@ export function SprayChamberCard({ n }: { n: number }): JSX.Element {
       )}
       <Alert color="gray" variant="light" mt={8} p="xs" data-spray-limits="">
         <Text size="xs">
-          The engine models one droplet size, the Sauter mean (SprayDryer.cpp:666), falling
+          The engine models one droplet size, the Sauter mean (SprayDryer.cpp:670), falling
           for a residence set by the chamber height and the particle&apos;s fall speed
-          (SprayDryer.cpp:773), so the real chamber&apos;s extra height for the coarse tail, the wall and
+          (SprayDryer.cpp:777), so the real chamber&apos;s extra height for the coarse tail, the wall and
           the cone is not in these numbers; wall deposition and stickiness are not computed either.
           The particle temperature along the chamber is not shown: the engine&apos;s own axial profile
-          interpolates it for display (SprayDryer.cpp:922) rather than solving it.  Spray dryers are
+          interpolates it for display (SprayDryer.cpp:926) rather than solving it.  Spray dryers are
           built with the gas co-current, counter-current or mixed with the spray; the engine
           offers co-current and counter-current (<code>flow</code>), this page runs the co-current
           witness, and the other flow gives another residence time.

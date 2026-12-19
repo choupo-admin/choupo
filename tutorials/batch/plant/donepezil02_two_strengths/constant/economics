@@ -28,8 +28,8 @@
       EUR over (26 121 + 8 707) kg = 12.6e6 / 34 828 = 361.78 EUR/kg.  It
       follows the demand split of system/postDict, not the run: change the
       split or a tablet price and redo this division.
-      The 10 mg price alone is 0.10 x 712 800 tablets/h / 206.879 kg/h =
-      344.55 EUR/kg (donepezil01_tablets); the 5 mg tablet weighs half, so
+      The 10 mg price alone is 0.10 x 712 800 tablets/h / 206.884 kg/h =
+      344.54 EUR/kg (donepezil01_tablets, which declares 344.55); the 5 mg tablet weighs half, so
       0.06 EUR is 413.46 EUR/kg.  Donepezil has been a GENERIC in Europe for
       over a decade, with many manufacturers, so the price a new entrant can
       ask is the group's market study: both figures are placeholders, not

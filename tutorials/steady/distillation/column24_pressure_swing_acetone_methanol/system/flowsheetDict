@@ -34,7 +34,7 @@
   188.4 of 540 kmol/h), `model fullMESH` here (CMO `simultaneous` gives the same duties within 0.1 % but a reboiler envelope that disagrees with its duty: README).  He specifies in the paper purities (bottoms 99.5 and
   99.4 mol %, distillates 0.75 and 0.40 acetone); here R and D are given and
   the purities are results: methanol product 0.99997 (LP bottoms, 337.7 K),
-  acetone product 0.99897 (HP bottoms, 416.2 K), LP distillate 0.7562, HP
+  acetone product 0.99897 (HP bottoms, 416.2 K), LP distillate 0.7563, HP
   distillate in the README.  The README compares duties and compositions with
   his, number by number, and gives the reasons for each difference.
 
@@ -49,8 +49,8 @@
   iterations.  The columns' reboiler duties are the overall first law and each
   matches its own stage envelope (full MESH: verified).  The LP column announces that its MESH did not converge
   from the default seed and was re-solved from the thermodynamic profile.
-  LP condenser -2834 kW, reboiler 2877 kW; HP condenser -1242 kW, reboiler
-  1468 kW.  The mixer's temperature is declared (320 K) to label the stream; its
+  LP condenser -2829 kW, reboiler 2872 kW; HP condenser -1236 kW, reboiler
+  1462 kW.  The mixer's temperature is declared (320 K) to label the stream; its
   -0.25 kW item is the 0.26 K difference between the recycle and the feed.
 
   WHAT IT DOES NOT CLAIM.  The vapour is IDEAL at 10 bar, where the real one is

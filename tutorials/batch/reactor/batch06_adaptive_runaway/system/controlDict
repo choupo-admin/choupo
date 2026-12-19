@@ -12,7 +12,7 @@
 
   Note: this case was written around a thermal runaway.  After the acetic-acid
   correction (docs/design/acetic-acid-latent-heat-closure.md) the liquid
-  esterification is nearly thermoneutral (T 320 -> 322 K, ~22 % converted in
+  esterification is nearly thermoneutral (T 320 -> 322.6 K, ~22 % converted in
   the window), so there is no runaway for the step to resolve; the adaptive
   mechanism below is unchanged.  A case with a genuine runaway is planned.
 

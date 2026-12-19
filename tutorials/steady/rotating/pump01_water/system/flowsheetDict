@@ -35,7 +35,7 @@
       w_isen = 0.65 * 200               = 130 J/mol
       dP     = 130 / 1.8e-5             ~ 7.2e6 Pa = 72 bar... (so P_out ~ 73 bar)
       dT     ~ (200 - 120) / 75         ~ 1.07 K (tiny --- pumps barely heat;
-                                           the engine: 1.069 K, the IAPWS-95
+                                           the engine: 1.072 K, the IAPWS-95
                                            balance: 1.071 K)
 
   "Pump to exactly 50 bar" is a DesignSpec on $W_shaft targeting

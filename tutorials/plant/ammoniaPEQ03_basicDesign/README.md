@@ -157,7 +157,7 @@ about 1.5 times and the diameter by 0.4 %.
 
 ### The gross margin, and what moved it
 
-The margin after the energy, R − C_RM − C_UT, is 26 M EUR/yr larger than the feasibility case's (53.7<!--golden: kpi economics grossMargin_RM_UT *1e-6--> against 27.5 M EUR/yr at the cited prices: it is positive in both now that the hydrogen is priced at the 2.0 EUR/kg cost of CONVENTIONAL hydrogen, from natural gas, which is 0.36 EUR per kg of ammonia; the numbers, by utility service, are in the generated section below). The difference is the feed/effluent exchanger the feasibility case's pinch
+The margin after the energy, R − C_RM − C_UT, is 26 M EUR/yr larger than the feasibility case's (53.3<!--golden: kpi economics grossMargin_RM_UT *1e-6--> against 27.5 M EUR/yr at the cited prices: it is positive in both now that the hydrogen is priced at the 2.0 EUR/kg cost of CONVENTIONAL hydrogen, from natural gas, which is 0.36 EUR per kg of ammonia; the numbers, by utility service, are in the generated section below). The difference is the feed/effluent exchanger the feasibility case's pinch
 targeted (minimum heating zero): built here, it carries the 64 MW the
 feasibility flowsheet bought as molten salt. Both margins are upper
 bounds for the same reason (the `StorageFlash`'s −35 °C duty, which no
@@ -165,7 +165,7 @@ catalogue utility serves); every price is the base case's cited public
 figure (`constant/economics`, the same three as the feasibility cases').
 
 **The plant is appraised as a conventional ammonia plant that buys its
-hydrogen, and it still does not pay: NPV -65.1<!--golden: kpi economics NPV *1e-6--> M EUR.** `system/postDict`
+hydrogen, and it still does not pay: NPV -67.9<!--golden: kpi economics NPV *1e-6--> M EUR.** `system/postDict`
 declares `breakEven { price ( ProductNH3 H2Feed ); }` and the run prints the
 two prices at which the NPV reaches zero, every other price held: ammonia at
 0.561<!--golden: kpi economics breakEven_price_ProductNH3--> EUR/kg (5.8 % above the 0.530 market), or hydrogen at 1.863<!--golden: kpi economics breakEven_price_H2Feed--> EUR/kg
@@ -186,14 +186,14 @@ not say.
 
 | | |
 |---|---|
-| minimum heating, Q_H,min | **0** (0.05<!--golden: kpi pinch Q_heat_current_kW *1e-3--> MW bought today, on the two cold flash drums) |
-| minimum cooling, Q_C,min | 71.43 MW<!--golden: kpi pinch Q_C_min_kW *1e-3--> (against 71.48 MW<!--golden: kpi pinch Q_cool_current_kW *1e-3--> cooled today) |
+| minimum heating, Q_H,min | **0** (0.06<!--golden: kpi pinch Q_heat_current_kW *1e-3--> MW bought today, on the two cold flash drums) |
+| minimum cooling, Q_C,min | 72.44 MW<!--golden: kpi pinch Q_C_min_kW *1e-3--> (against 72.50 MW<!--golden: kpi pinch Q_cool_current_kW *1e-3--> cooled today) |
 | class | threshold problem, no hot utility, **no interior pinch** (top of the range at 783.15 K shifted) |
 
 With the feed/effluent exchanger built, the 64.4<!--golden: kpi FEHE Q_kW *1e-3--> MW of FEHE recovery is all but
-0.06 MW of the population's maximum recovery (64.43 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3-->), and the cooling the
+0.06 MW of the population's maximum recovery (64.44 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3-->), and the cooling the
 plant buys is within 0.1 % of its target. The Q_C,min is larger than the
-feasibility case's 40.36 MW because the interbed coolers (29.4 MW<!--golden: kpi CONVERTER.InterbedCooler1 Q_kW & kpi CONVERTER.InterbedCooler2 Q_kW *-1e-3-->) now cool
+feasibility case's 41.68 MW because the interbed coolers (29.4 MW<!--golden: kpi CONVERTER.InterbedCooler1 Q_kW & kpi CONVERTER.InterbedCooler2 Q_kW *-1e-3-->) now cool
 bed effluent that the feasibility case took out of the population; they are
 heat the design could sell as steam, which is what their boiling-water
 utility does, not heat the pinch asks the plant to recover.
@@ -271,7 +271,7 @@ to make were not at one diameter: three shells at their OWN L/D 1.5 (1.96,
 around the widest of them, 3.00 m, cost 31.44 M EUR -- both figures measure
 the diameters, not the grouping.
 
-The fixed capital at 63.2<!--golden: kpi economics FCI *1e-6--> M EUR (59.1 M EUR at the 2026-11-07 design point) was 61.0 M EUR before C69, with three separate bed shells at
+The fixed capital at 63.3<!--golden: kpi economics FCI *1e-6--> M EUR (59.1 M EUR at the 2026-11-07 design point) was 61.0 M EUR before C69, with three separate bed shells at
 their own L/D 1.5; how it and the NPV compare with the feasibility case, and why, is in the
 generated section below.
 

@@ -51,7 +51,7 @@ The paper does not state these; each is a choice of this case.
 | pressure | 101.3 kPa on every stage | the tray pressure drop was measured and is not printed |
 | tray efficiency | Murphree 0.70 | the paper says 0.75 (6 theoretical stages, p. 5413) and 70 % (Figs 14-15, Conclusions); on SS2 the choice moves the fourth decimal of the bottoms |
 | reboiler | equilibrium stage | as in the paper |
-| boil-up | overhead 6.815e-3 mol/s | the column takes a reflux ratio and an overhead rate, not a duty; this rate gives a reboiler duty of 285.0 W (a result, pinned) |
+| boil-up | overhead 6.815e-3 mol/s | the column takes a reflux ratio and an overhead rate, not a duty; this rate gives a reboiler duty of 282.3 W (a result, pinned) |
 | distillate | 0.316e-3 mol/s | 78 mL/h of the measured SS2 decanter liquid at the catalogue's liquid molar volumes (298.15 K), ideal mixing; written as the fraction 0.04637 of the aqueous layer |
 | reflux temperature | 323.15 K | Table 1; set by `refluxHeater` |
 | decanter temperature | 293.15 K | the experiment's (the authors simulate at 298.15 K) |
@@ -94,7 +94,7 @@ and the run lies between them.
 
 Closures printed by the run: mass 100.000 %, worst element 0.0008 %,
 plant-boundary first law residual 5e-7 kW. Recycle: 104 Wegstein iterations.
-Reboiler 285.0 W; bottoms 0.733e-3 mol/s at 351.17 K.
+Reboiler 282.3 W; bottoms 0.733e-3 mol/s at 351.17 K.
 
 ## SS1: not reached, and why (re-run 2026-12-07 on the phase policy)
 

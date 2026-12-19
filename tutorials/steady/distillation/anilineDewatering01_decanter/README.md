@@ -30,10 +30,10 @@ water by about 120 %: the draw is hypersensitive, as in any decanter column.
 | anilineDry | 132.396 kmol/h, 455.22 K; water 0.3321 kmol/h = 486 ppm by mass (spec 500) |
 | columnAqueous (draw, 313.15 K) | 41.17 kmol/h, x_aniline 0.00795 (0.327 kmol/h aniline) |
 | reflux (organic layer) | 3.23 kmol/h, R = 0.0784 (a result) |
-| reboiler | 1109.05 kW, VERIFIED by the reboiler's own envelope (same 1109.05 kW) |
-| condenser + decanter | -581.13 kW |
+| reboiler | 1102.42 kW, VERIFIED by the reboiler's own envelope (same 1102.42 kW) |
+| condenser + decanter | -574.55 kW |
 | organic return heater | 9.79 kW (`Q_refluxHeater_kW`, no utility allocated) |
-| feed preheater | 543.40 kW |
+| feed preheater | 543.45 kW |
 | liquid stability (`certifyLiquids yes`) | 12 of 12 stages PROVEN one liquid |
 
 The stripping profile is PINCHED at the feed: stages 2-8 carry the feed's
@@ -74,7 +74,7 @@ measurement).  Nitrobenzene pairs declared ideal (ppm level).  The aniline
 Antoine line is fitted above 420.7 K; the top stages (377-382 K) read it
 CONTINUED in ln P vs 1/T, announced in the run: the top of the column rests on
 an extrapolated vapour pressure.  The column's summary line prints the
-"Distillate" at the top stage's T and vapour composition (379.69 K,
+"Distillate" at the top stage's T and vapour composition (379.68 K,
 x_aniline 0.0628); the drawn stream is the water layer at 313.15 K
 (x_aniline 0.00795), as the stream table and `columnAqueous` say.
 

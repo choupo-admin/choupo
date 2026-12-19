@@ -17,16 +17,16 @@
                  (LC1's MV) on the right (kmol/s).  Read from this run's tables
                  (100 s grid, 3600 s): the inflow steps from 1.0e-3 to 1.5e-3
                  kmol/s at 1200 s (first seen at 1300 s); the level peaks at
-                 0.509864 m at 1300 s (+0.0099 m), is within 0.0005 m of 0.5 m
+                 0.509879 m at 1300 s (+0.0099 m), is within 0.0005 m of 0.5 m
                  by 1700 s; the outflow peaks at 1.578e-3 kmol/s at 1400 s.
     temperature  "Does the temperature loop hold the reactor at 340 K through
                  the start-up and the step?"  PV (reactor T) and set point on
                  the left axis (K), the jacket T (TC1's MV) on the right.  Read
-                 from the table: the reactor dips to 337.945 K at 300 s from its
+                 from the table: the reactor dips to 338.135 K at 300 s from its
                  340 K start and returns; after the 1200 s step the cold feed
-                 pulls it down to 338.160 K at 1500 s, it is within 0.1 K by
-                 2200 s and ends at 339.992 K; the jacket goes from 374.462 K
-                 (1300 s) to 390.140 K (1900 s) and ends at 386.664 K.
+                 pulls it down to 338.151 K at 1500 s, it is within 0.1 K by
+                 2200 s and ends at 339.991 K; the jacket goes from 372.239 K
+                 (1300 s) to 387.802 K (1800 s) and ends at 384.075 K.
 \*---------------------------------------------------------------------------*/
 
 views
