@@ -78,7 +78,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
           + "described by two unknowns.",
         eq: String.raw`y(t) = \mathrm{mean}_\mathrm{out} + A\, \mathrm{AR} \sin(\omega t + \varphi)`},
       { step: "The two unknowns are the ordinates of the Bode diagram, each against ω "
-          + "on a logarithmic axis." },
+          + "on a {@logarithmic-scale|logarithmic axis}." },
     ],
     formula: String.raw`\begin{aligned}
 \text{in}\quad u(t) &= \mathrm{mean} + A \sin(\omega t)\\

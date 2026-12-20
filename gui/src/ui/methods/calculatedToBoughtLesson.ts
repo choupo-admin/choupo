@@ -198,7 +198,7 @@ export const CB_STEPS: readonly LessonStep[] = [
       { step: "A ladder of equal steps has rungs at whole multiples of the step; the frame is the first rung at or above the rating.",
         eq: String.raw`P_{\mathrm{frame}} = s\,\left\lceil P_{\mathrm{rated}}/s \right\rceil` },
     ],
-    note: "In the engine (CompressorDesign.cpp), driverMargin is a declared assumption of 1.10 with its source note, and the rating is the margin times the greatest shaft power.  At the sizer's own margin "
+    note: "In the engine (CompressorDesign.cpp), driverMargin is a {@model-assumption|declared assumption} of 1.10 with its source note, and the rating is the margin times the greatest shaft power.  At the sizer's own margin "
       + "the rating of this chapter's arithmetic equals the engine's printed rating.  The engine prices no driver, so no cost is shown.  Standard motor frames follow a preferred series, not equal steps.",
   },
 ];

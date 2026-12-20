@@ -16,7 +16,6 @@ electrolyte-models	activity-coefficient	other-sense	the activity coefficient of 
 electrolyte-engineering	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
 electrolyte-temperature	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
 electrolyte-side-by-side	activity-coefficient	other-sense	the activity coefficient of an ion or the mean ionic coefficient of a salt (Debye-Hueckel, Pitzer, Bromley), not the molecular gamma-phi coefficient the home explains; the ionic coefficient is a second concept homed in electrolyte-models
-property-data-sources	nrtl	debt	the first mention is a data path (data/standards/parameters/NRTL/...) and a table label, where a mark would break the path; the chapter's prose mention follows
 psychro	dew-point	other-sense	the dew point of humid air (saturation of the water vapour at constant humidity), not the dew point of a liquid mixture
 sentence-to-decision	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
 fault-diagnosis	degrees-of-freedom	other-sense	statistical degrees of freedom (residuals minus parameters, chi-square or Student t), not the specification count of a unit or a phase rule
@@ -49,10 +48,6 @@ column-exergy-heat-pump	leadsTo:Against a membrane or any other separation	debt	
 heat-between-two-streams	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
 entu	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
 merkel	transfer-unit	other-sense	the Merkel number of a cooling tower is a number of transfer units of enthalpy, not the gas-phase mass-transfer unit
-sour-water	order-of-magnitude	debt	the mention is in a place a mark cannot reach (a table cell or a card of the tool, not a step body); a mark lands with the chapter's next edit (C665 K2)
-adsorbent-selection	order-of-magnitude	debt	the mention is in a place a mark cannot reach (a table cell or a card of the tool, not a step body); a mark lands with the chapter's next edit (C665 K2)
-methane-assembly	order-of-magnitude	debt	the first mention beyond the marked one is in a quiz question and a comment, which carry no marks; the marked mention at the chapter's opening already links it (C665 K2)
-bode	logarithmic-scale	debt	the second mention is a figure note that carries no marks; the chapter links the concept at its first mention (C665 K2)
 property-data-sources	purity	other-sense	the purity of a sample of a substance (its assay), not the mole fraction of a product stream of a separation
 kremser	recovery	other-sense	the key name recovery_<component> of an engine output, not the concept
 utilities-heat-quality	recovery	other-sense	a heat-recovery exchanger, not the recovery of a component in a separation
@@ -83,19 +78,8 @@ fitted-model-limits	fenske-equation	other-sense	Fenske is the author of the 1937
 sines-pta	cash-cost	other-sense	a trade publication's "cash cost" quoted from the project's documents, with its own perimeter (the home says so: not the appraisal's cost of manufacture)
 reboiler-condenser-choice	cost-curve	other-sense	the extrapolation of a purchased-cost correlation (a cost against size), not the industry's cost curve of producers
 
-logic-and-measurement	tie-line	debt	C656 L2: the mention is in a limit's text, where no mark is drawn; the next edit moves it into a step and marks it
 logic-and-measurement	convergence-criterion	other-sense	the tolerance of a law's verdict in the laws file, not the tolerance of an iteration
 logic-and-measurement	transfer-unit	other-sense	the transfer units of a heat exchanger read as an effectiveness curve, not those of a mass-transfer column
 logic-and-measurement	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer in a tube, not a mass-transfer coefficient
-pinch-composite	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
-batch-adsorption	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
-calculated-to-bought	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
-property-data-sources	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
-electrolyte-parameter-sets	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
-residue-curves	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
-how-many-phases	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
-fitted-model-limits	predictive-model	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
-least-squares	identifiability	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
 orders-of-magnitude	cost-curve	other-sense	the purchased-cost correlation of one equipment class (a cost against size, the six-tenths rule), not the industry cost curve of producers
-chemical-competition	depreciation	debt	the chapter says the cash cost is the cost of manufacture WITHOUT depreciation and names the term in four sentences; the first mention is to be marked when the chapter is next edited (its file is under edit by another builder tonight, 2026-12-20)
 orders-of-magnitude	cost-curve	other-sense	the cost curve of ONE equipment class (purchased cost against size, one cost year), not the supply curve of an industry

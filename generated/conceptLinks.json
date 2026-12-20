@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 215,
-  "linkCount": 1332,
+  "linkCount": 1347,
   "chapterCount": 154,
   "concepts": [
     {
@@ -655,6 +655,10 @@
       "key": "nrtl-equation",
       "title": "NRTL equation",
       "linkedFrom": [
+        {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
         {
           "tool": "open-molecular-tools",
           "marks": 1
@@ -1544,7 +1548,23 @@
       "title": "What each family asks, and what the catalogue holds",
       "linkedFrom": [
         {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
+        {
           "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        },
+        {
+          "tool": "residue-curves",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
           "marks": 1
         }
       ]
@@ -1565,6 +1585,10 @@
         {
           "tool": "choosing-a-model",
           "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
         }
       ]
     },
@@ -1580,7 +1604,12 @@
       "toolLabel": "Model choice",
       "key": "what-one-parameter-buys-and-whether-the-data-can-fix-it",
       "title": "What one parameter buys, and whether the data can fix it",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "least-squares",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "order-of-magnitude",
@@ -1601,6 +1630,10 @@
         },
         {
           "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "sour-water",
           "marks": 1
         },
         {
@@ -1636,7 +1669,15 @@
           "marks": 1
         },
         {
+          "tool": "methane-assembly",
+          "marks": 1
+        },
+        {
           "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "adsorbent-selection",
           "marks": 1
         },
         {
@@ -1721,6 +1762,10 @@
         },
         {
           "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "bode",
           "marks": 1
         }
       ]
@@ -3322,6 +3367,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -3407,7 +3456,20 @@
       "toolLabel": "Proof and assumption",
       "key": "an-assumed-efficiency",
       "title": "An assumed efficiency",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "pinch-composite",
+          "marks": 1
+        },
+        {
+          "tool": "batch-adsorption",
+          "marks": 1
+        },
+        {
+          "tool": "calculated-to-bought",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "validation-anchor",
@@ -8770,6 +8832,10 @@
           "in": "Selection of a source"
         },
         {
+          "concept": "nrtl",
+          "in": "Measured, fitted and estimated values"
+        },
+        {
           "concept": "average-absolute-deviation",
           "in": "Uncertainty and the held-out deviation"
         },
@@ -8779,6 +8845,10 @@
         },
         {
           "concept": "measurement-uncertainty",
+          "in": "Uncertainty and the held-out deviation"
+        },
+        {
+          "concept": "pair-parameter",
           "in": "Uncertainty and the held-out deviation"
         }
       ]
@@ -9484,6 +9554,10 @@
           "in": "K-values of a reactive stage"
         },
         {
+          "concept": "order-of-magnitude",
+          "in": "pH profile of a three-family stripper"
+        },
+        {
           "concept": "pitzer-equations",
           "in": "Anchors and status of the numbers"
         },
@@ -10063,6 +10137,10 @@
         {
           "concept": "purity",
           "in": "What only a measurement gives"
+        },
+        {
+          "concept": "tie-line",
+          "in": "Agreement is not accuracy"
         }
       ]
     },
@@ -10698,6 +10776,10 @@
           "in": "Fitted parameters and their data"
         },
         {
+          "concept": "predictive-model",
+          "in": "Fitted parameters and their data"
+        },
+        {
           "concept": "activity-coefficient",
           "in": "Thermodynamic consistency of measured data"
         },
@@ -11008,6 +11090,10 @@
         {
           "concept": "ionic-strength",
           "in": "Two ways to write one attraction"
+        },
+        {
+          "concept": "pair-parameter",
+          "in": "Gypsum in NaCl"
         },
         {
           "concept": "molality",
@@ -11771,6 +11857,10 @@
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Minimum approach temperature"
+        },
+        {
+          "concept": "model-assumption",
+          "in": "Linear segment per duty-carrying unit"
         }
       ]
     },
@@ -12234,6 +12324,10 @@
           "in": "Pressure-dependent recombination of methyl radicals"
         },
         {
+          "concept": "order-of-magnitude",
+          "in": "Pressure-dependent recombination of methyl radicals"
+        },
+        {
           "concept": "boundary-layer",
           "in": "Idealisation of the shock tube"
         }
@@ -12395,6 +12489,10 @@
         },
         {
           "concept": "nrtl",
+          "in": "Equilibrium vapour and bubble temperature"
+        },
+        {
+          "concept": "pair-parameter",
           "in": "Equilibrium vapour and bubble temperature"
         },
         {
@@ -13400,6 +13498,10 @@
           "in": "Intraparticle resistance and the Biot number"
         },
         {
+          "concept": "model-assumption",
+          "in": "Intraparticle resistance and the Biot number"
+        },
+        {
           "concept": "partial-pressure",
           "in": "Solid-phase linear driving force: the engine's batch adsorber"
         },
@@ -13428,6 +13530,10 @@
         },
         {
           "concept": "vant-hoff-equation",
+          "in": "Adsorption equilibrium"
+        },
+        {
+          "concept": "order-of-magnitude",
           "in": "Adsorption equilibrium"
         },
         {
@@ -13876,6 +13982,10 @@
           "in": "Frequency response of a linear system"
         },
         {
+          "concept": "logarithmic-scale",
+          "in": "Frequency response of a linear system"
+        },
+        {
           "concept": "time-constant",
           "in": "The first-order lag of a stirred tank"
         },
@@ -14152,6 +14262,10 @@
         {
           "concept": "initial-estimate",
           "in": "Levenberg-Marquardt damping"
+        },
+        {
+          "concept": "identifiability",
+          "in": "Update of the damping parameter"
         },
         {
           "concept": "convergence-criterion",
@@ -14731,6 +14845,10 @@
         {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Calculated, required and bought area"
+        },
+        {
+          "concept": "model-assumption",
+          "in": "Driver: rating and frame"
         }
       ]
     },
@@ -14851,6 +14969,10 @@
         {
           "concept": "convergence-criterion",
           "in": "One feed judged three ways"
+        },
+        {
+          "concept": "pair-parameter",
+          "in": "What a certificate proves"
         },
         {
           "concept": "nrtl",

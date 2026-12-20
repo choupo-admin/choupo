@@ -548,7 +548,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
       + "latentWidth, 1 K by default, with Q ≠ 0) enters as a "
       + "near-isothermal slice of that width at the unit's temperature, the "
       + "standard composite-curve treatment of latent duty, and a visible "
-      + "approximation on the curve. The width is a declared assumption "
+      + "approximation on the curve. The width is a {@model-assumption|declared assumption} "
       + "(latentWidth in the postDict): it moves the boundaries "
       + "of the problem table, and the pass runs no sensitivity on it, so a "
       + "target that sits on a latent slice is to be re-run at another "

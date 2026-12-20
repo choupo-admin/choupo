@@ -197,7 +197,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "matrix multiplies \\(\\lambda\\) by 10 and the step is repeated.  The factors are fixed and "
       + "asymmetric: the damping relaxes slowly and tightens quickly.  Beyond \\(10^{12}\\) the engine "
       + "stops with the message that the starting guess is poor or the parameters are not "
-      + "identifiable, and returns no values.  The textbook rule of Marquardt and of trust-region "
+      + "{@identifiability|identifiable}, and returns no values.  The textbook rule of Marquardt and of trust-region "
       + "methods compares the actual fall of \\(\\chi^2\\) with the fall the linear model predicts "
       + "and sets the damping by that ratio; the engine uses the sign of the fall alone and the "
       + "fixed factors.  Each trial step is clamped to the bounds declared for the coefficients, "

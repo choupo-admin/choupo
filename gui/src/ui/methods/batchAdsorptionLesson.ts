@@ -383,7 +383,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "k_L", means: "film mass-transfer coefficient", unit: "m/s" },
       { sym: "R_p", means: "particle radius, d/2", unit: "m" },
       { sym: "D_e", means: "effective diffusivity in the pores, on the whole particle "
-        + "cross-section (a declared assumption)", unit: "m²/s" },
+        + "cross-section (a {@model-assumption|declared assumption})", unit: "m²/s" },
       { sym: "k_\\mathrm{ov}", means: "overall coefficient of film and particle in series",
         unit: "m/s" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number" },

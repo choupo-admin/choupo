@@ -431,7 +431,7 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "certificate-model",
     title: "What a certificate proves",
-    body: "A verdict of the certificate holds for the activity model and the pair parameters as "
+    body: "A verdict of the certificate holds for the activity model and the {@pair-parameter|pair parameters} as "
       + "stored, at the declared temperature, and under the stated assumption on the exponential "
       + "and logarithm of the C library.  It is no statement about the real mixture, about the "
       + "engine's double-precision evaluation of the activity coefficients inside a flash, or about "

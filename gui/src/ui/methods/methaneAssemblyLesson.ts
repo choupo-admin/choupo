@@ -212,7 +212,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "\\(F_\\mathrm{cent}\\) in the three-number form of the record.  Ethane is then attacked and "
       + "returns its carbon to \\(\\mathrm{CH_3}\\) or passes it on to ethylene.  The effect is "
       + "out of proportion to the seven records of the stage: the recombination removes methyl "
-      + "radicals from the branching, the ignition delay grows by about an order of magnitude "
+      + "radicals from the branching, the ignition delay grows by about an {@order-of-magnitude|order of magnitude} "
       + "and lies near the measurement.  The assembled set is the hydrogen and oxygen core with "
       + "the carbon chain of the preceding sections and this route.",
     formula: String.raw`k = k_\infty\,\frac{P_r}{1+P_r}\,F, \qquad P_r = \frac{k_0\,[\mathrm{M}]}{k_\infty}`,

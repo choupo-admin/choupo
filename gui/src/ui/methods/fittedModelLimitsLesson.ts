@@ -88,7 +88,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "temperature all fall within what was regressed. It leaves the data in one of four ways, "
       + "treated in the sections that follow in order of increasing risk: another composition, another "
       + "temperature, a third component, another kind of equilibrium.",
-    note: "A predictive model (group contributions, a surface-charge model) is bounded in the same way, "
+    note: "A {@predictive-model|predictive model} (group contributions, a surface-charge model) is bounded in the same way, "
       + "with the database it was built on in the place of the fitted set.",
   },
   {

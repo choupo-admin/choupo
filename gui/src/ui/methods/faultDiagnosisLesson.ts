@@ -363,7 +363,7 @@ export const FAULT_DIAGNOSIS_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "identifiability",
-    title: "Identifiability",
+    title: "What the residuals of a plant can tell apart",
     body: "A balance accuses the quantities in it; a one-balance reconciliation chooses "
       + "none of its meters; two sensors leave open which of them is wrong. Naming the "
       + "fault requires one more independent piece of information, and some faults are "

@@ -249,7 +249,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
 
 export const LOGIC_LIMITS: readonly LessonLimit[] = [
   { id: "damaged", title: "The scaled pairs are damaged on purpose", body: "The four cases of reduced strength carry an interaction pair whose coefficients were multiplied by a scale; the origin word of the record is assumed and its method line says so.  They are the only shipped cases whose parameters are wrong by design, and their names say it." },
-  { id: "agreement", title: "Agreement is not accuracy", body: "The three models that agree on the butanol-rich product are not held to a measured tie line in this case; the page claims agreement, not accuracy." },
+  { id: "agreement", title: "Agreement is not accuracy", body: "The three models that agree on the butanol-rich product are not held to a measured {@tie-line|tie line} in this case; the page claims agreement, not accuracy." },
   { id: "phase-rule", title: "The phase rule is a count made by the page", body: "The laws file judges five laws.  The phase rule is counted on the page for the two answers of step 7 and read from no verdict of the engine." },
   { id: "alarm", title: "Second law and energy are alarms", body: "A violation of the second law or of the energy balance is reported and the run continues; mass and elements are the gross checks.  An efficiency above one stops the run at the input, before any entropy is counted." },
   { id: "recorded", title: "Most runs are recorded", body: "The ladder, the damaged pairs and the other models are native runs written once into a table; the slider of step 4 and the laws it shows are a live run in the browser." },

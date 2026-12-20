@@ -150,7 +150,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "Working capital",
+    title: "Three rules for the working capital",
     body: "The money tied up in running the plant (raw material in stock, customers who have not yet paid, cash kept for wages, less what suppliers have not yet been paid) "
       + "is the working capital. Three rules are in use: a fraction of the fixed capital, a fraction of the annual sales, and a build-up from days of stock, receivables, cash and payables. "
       + "They answer one question with numbers that can differ by a large factor, and choosing the rule for its result is a choice about the result. "
