@@ -25811,6 +25811,38 @@ perfectly mixed, ideal liquid (no heat of mixing), isothermal, one lumped inlet.
 of the page, not a measurement.  Cases: \code{tutorials/ctrl/ctrl25\_tank\_imposed\_outflow\_step}, \code{ctrl26\_tank\_tracer\_step},
 \code{ctrl24\_tank\_two\_feeds\_step} and the Bode witness \code{ctrl19\_freq\_response\_cstr}.  Chapter: \code{tool=tank-response} of the EduTools Guide.
 
+\subsection{What a run proves and what it assumes: laws, declared assumptions and anchor rows}\label{sec:logic-and-measurement}
+
+A run says two kinds of sentence.  The first kind is true for any input.  The balances of mass and of each element close on every run
+(Section~\ref{sec:process-formulation}); in a unit at steady state the entropy generated cannot be negative,
+\begin{equation}\label{eq:lm-second-law}
+\dot S_\mathrm{gen} \ge 0,
+\end{equation}
+and the engine counts it per unit against a tolerance (\file{src/reporting/SecondLawLedger.cpp}).  Each judgement is written once per run as a
+\emph{law verdict} in \file{reports/laws/summary.csv} (\file{src/reporting/LawVerdicts.cpp}): the law, a severity (mass and elements are gross,
+energy, second law and exergy are alarms), the verdict HOLDS, VIOLATES, NOT\_JUDGED or NOT\_APPLICABLE with its reason, the value and its band.
+The element row prints the deviation of the worst element and the mass row a closure, so the verdict, not the value, is the common reading.
+The second kind of sentence depends on a \emph{declared assumption}: an isentropic efficiency
+\begin{equation}\label{eq:lm-efficiency}
+\dot W = \eta_\mathrm{s}\,\dot W_\mathrm{rev},\qquad 0<\eta_\mathrm{s}\le 1,
+\end{equation}
+that no law fixes (logic gives the ceiling at one, and the engine refuses a value above one at the input, \file{src/unitOperations/rotating/Turbine.cpp}),
+a correlation of the film coefficient, or a pair of interaction parameters.  The effect of an assumption on an answer is two numbers from two runs.
+For a duty $\dot Q$ and an overall coefficient $U$ made of resistances in series,
+\begin{equation}\label{eq:lm-attenuation}
+\frac{1}{U}=R_\mathrm{i}+R_\mathrm{w}+R_\mathrm{o},\qquad \alpha=\frac{\mathrm{d}\ln\dot Q}{\mathrm{d}\ln U},
+\end{equation}
+the attenuation $\alpha$ is below one at an operating point of moderate effectiveness, so a correlation uncertain by tens of per cent moves the duty by a few.
+An assumption can also change an answer in kind: a pair of liquid-liquid parameters scaled down on purpose turns a decanter's two liquids into one while
+every balance closes, and the stability certificate (Section~\ref{sec:stability-certificate}) proves the single liquid stable for the model and the parameters
+as stored.  The \emph{anchor rows} of a golden file carry a measured or a calculated number against which the engine's row is compared; their source is
+read from the case (a steam-table calculation is a hand check, a plant's purity a measurement), and a golden row without the word \code{anchor} pins what a
+run prints, not whether it is right.  Validity: the page counts the phase rule and reads no verdict of it from the engine; the scaled pairs are a damaged
+record, case-local, with the origin word \code{assumed}.  Cases: \code{tutorials/steady/power/rankine05\_condensing\_cycle},
+\code{tutorials/steady/heat/hxWorkflow2\_rate\_designed} and \code{hxWorkflow2b\_rate\_designed\_dittus\_boelter},
+\code{tutorials/steady/flash/vlle01\_waterButanol} and \code{vlle13} to \code{vlle16}, \code{tutorials/steady/distillation/column14\_klemola\_c4\_splitter}.
+Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]

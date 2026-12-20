@@ -149,6 +149,12 @@ ENTRIES = [
        [PY, "bin/curate/c666_model_cost.py", "--check"], "build",
        note="C666: instruction counts per evaluation of each model, as ratios to NRTL, "
             "from native runs under callgrind (never wall time); needs the built engine"),
+    _e("logicAndMeasurementTable", ["gui/src/ui/methods/logicAndMeasurementTable.json"],
+       [PY, "bin/curate/c656_logic_measurement.py"],
+       [PY, "bin/curate/c656_logic_measurement.py", "--check"], "build",
+       note="C656: the goldens of the decanter, exchanger, steam-cycle and splitter cases and native runs of "
+            "copies (the turbine efficiency ladder and its refusal, four liquid models, the laws summary "
+            "of each); needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",

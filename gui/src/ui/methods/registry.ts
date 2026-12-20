@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "logic-and-measurement" | "reboiler-condenser-choice"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -953,6 +953,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page"],
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
+  },
+  //  C656 L1 (2026-12-20): what a run proves and what it assumes; third child of the node `how-choupo-works`.
+  //  Steps 1-7, 10 and 11 (the laws file, the closures, entropy per unit, an assumed efficiency on the steam-cycle
+  //  knob, a correlation, the three values of a verdict, a damaged pair, the anchor rows, the four questions).
+  //  NOT LIVE until slice L2 lands (steps 8-9, quiz, problems): until then it is in no node of the tree.
+  {
+    id: "logic-and-measurement", level: "core",
+    blurb: "What a run proves for any input, what only a measurement gives.",
+    label: "Proof and assumption",
+    discipline: "Modelling & scale-up", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "The two kinds of sentence a run says: the verdicts of the laws (mass, elements, energy, second law, exergy), true for any input and read from the file the engine writes, and the declared assumptions (an efficiency, a correlation, a pair of parameters) that only a measurement supplies; how far an assumed efficiency and a correlation move an answer (two numbers from two runs), a decanter whose every balance closes while the second liquid is lost, and the anchor rows, a hand check against a measurement.",
+    theory: "sec:logic-and-measurement",
+    fedBy: "gui/src/ui/methods/logicAndMeasurementTable.json (bin/curate/c656_logic_measurement.py: goldens of rankine05, hxWorkflow2, hxWorkflow2b, vlle01, vlle13-16 and column14, and native runs of copies) and a live run of rankine05 on the efficiency knob",
   },
   //  C754 K1 (2026-12-18): the case-study chapter of the Distillation branch, steps 1-6 (the separation and its
   //  balances, the model and the pressure, what the plant fixed, the shortcut's refusal and estimate, the
