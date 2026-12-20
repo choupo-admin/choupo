@@ -6342,6 +6342,30 @@
         }
       ]
     },
+    "chemical-competition": {
+      "references": [
+        {
+          "text": "Lieberman, M. B. (1987). Postentry Investment and Market Structure in the Chemical Processing Industries. The RAND Journal of Economics 18(4), 533–549.",
+          "doi": "10.2307/2555640",
+          "note": "Capacity added after entry in the chemical processing industries (step 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555640: title, author, container, volume, issue and first page matched; text not read for this page (C779 K1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Gilbert, R. J.; Lieberman, M. (1987). Investment and Coordination in Oligopolistic Industries. The RAND Journal of Economics 18(1), 17–33.",
+          "doi": "10.2307/2555532",
+          "note": "The timing of lumps of capacity among producers (step 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555532: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K1)",
+            "date": "2026-12-20"
+          }
+        }
+      ]
+    },
     "dryer-diagnosis": {
       "references": [
         {
@@ -6420,26 +6444,25 @@
         }
       ]
     },
-    "chemical-competition": {
+    "logic-and-measurement": {
       "references": [
         {
-          "text": "Lieberman, M. B. (1987). Postentry Investment and Market Structure in the Chemical Processing Industries. The RAND Journal of Economics 18(4), 533–549.",
-          "doi": "10.2307/2555640",
-          "note": "Capacity added after entry in the chemical processing industries (step 6).",
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "The balances of a flow system, the first law and the entropy balance as the textbook states them; the bibliographic record only was verified, the pages were not re-read for this chapter.",
           "verified": {
-            "method": "crossref",
-            "evidence": "api.crossref.org/works/10.2307/2555640: title, author, container, volume, issue and first page matched; text not read for this page (C779 K1)",
-            "date": "2026-12-20"
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to process-formulation, C747 P1, 2026-12-15: the catalogue record is what was checked; the chapters were not read for this page) (record carried to logic-and-measurement, C656 L1, 2026-12-20)",
+            "date": "2026-12-15"
           }
         },
         {
-          "text": "Gilbert, R. J.; Lieberman, M. (1987). Investment and Coordination in Oligopolistic Industries. The RAND Journal of Economics 18(1), 17–33.",
-          "doi": "10.2307/2555532",
-          "note": "The timing of lumps of capacity among producers (step 6).",
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "A graduate textbook on entropy generation and the irreversibility of open systems; cited as the place to read further on the second law of step 3.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.2307/2555532: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K1)",
-            "date": "2026-12-20"
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read (record carried to thermodynamic-system, C674, 2026-12-12) (record carried to logic-and-measurement, C656 L1, 2026-12-20)",
+            "date": "2026-12-05"
           }
         }
       ]

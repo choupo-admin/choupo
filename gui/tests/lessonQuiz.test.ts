@@ -70,8 +70,11 @@ import { ChemicalCompetitionTool } from "../src/ui/methods/ChemicalCompetitionTo
 import { COMPETITION_QUIZ } from "../src/ui/methods/chemicalCompetitionQuiz.js";
 import { COMPETITION_STEPS } from "../src/ui/methods/chemicalCompetitionLesson.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
+import { LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
+import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
+import { LogicAndMeasurementTool } from "../src/ui/methods/LogicAndMeasurementTool.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { createElement, type FunctionComponent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -570,6 +573,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "orders-of-magnitude": {
     quiz: ORDERS_QUIZ, quizName: "ORDERS_QUIZ", lesson: ORDERS_STEPS, lessonName: "ORDERS_STEPS",
     file: "src/ui/methods/OrdersOfMagnitudeTool.tsx", tool: OrdersOfMagnitudeTool,
+  },
+  "logic-and-measurement": {
+    quiz: LOGIC_QUIZ, quizName: "LOGIC_QUIZ", lesson: LOGIC_STEPS, lessonName: "LOGIC_STEPS",
+    file: "src/ui/methods/LogicAndMeasurementTool.tsx", tool: LogicAndMeasurementTool,
   },
   "tank-response": {
     quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",

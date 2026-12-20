@@ -412,12 +412,13 @@
     {
       "id": "how-choupo-works",
       "title": "How Choupo works",
-      "line": "The case a run reads and the log it writes: the two pages to open before any other.",
+      "line": "The case a run reads, the log it writes and what the result is worth: the pages to open first.",
       "light": "#7a6a58",
       "dark": "#c9b8a3",
       "tools": [
         "case-assembly",
-        "run-log"
+        "run-log",
+        "logic-and-measurement"
       ],
       "groups": [
         {
@@ -434,6 +435,14 @@
           "entry": "run-log",
           "tools": [
             "run-log"
+          ]
+        },
+        {
+          "id": "logic-and-measurement",
+          "title": "Proof and assumption",
+          "entry": "logic-and-measurement",
+          "tools": [
+            "logic-and-measurement"
           ]
         }
       ]
@@ -1219,7 +1228,7 @@
     {
       "id": "how-choupo-works",
       "title": "How Choupo works",
-      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Two chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, and the run log.",
+      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
       "href": "/app/?workspace=methods&family=how-choupo-works",
       "steps": [
         {
@@ -1233,6 +1242,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "logic-and-measurement",
+          "label": "Proof and assumption",
+          "why": "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks.",
+          "href": "/app/?workspace=methods&tool=logic-and-measurement"
         }
       ]
     },
@@ -2295,8 +2310,8 @@
       ]
     }
   ],
-  "liveTools": 160,
-  "registryTools": 161,
+  "liveTools": 161,
+  "registryTools": 162,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2806,6 +2821,20 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=tank-response"
+    },
+    {
+      "id": "logic-and-measurement",
+      "label": "Proof and assumption",
+      "blurb": "What a run proves for any input, what only a measurement gives.",
+      "level": "core",
+      "discipline": "Modelling & scale-up",
+      "teaches": "The two kinds of sentence a run says: the verdicts of the laws (mass, elements, energy, second law, exergy), true for any input and read from the file the engine writes, and the declared assumptions (an efficiency, a correlation, a pair of parameters) that only a measurement supplies; how far an assumed efficiency and a correlation move an answer (two numbers from two runs), a decanter whose every balance closes while the second liquid is lost, three equations of state near the critical point, a simple activity law outside its range, and the anchor rows, a hand check against a measurement; a quiz of five and three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=logic-and-measurement"
     },
     {
       "id": "column-case-study",
