@@ -241,6 +241,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "s", means: "the secant slope through the last two passes: the estimate of the loop gain, dimensionless" },
       { sym: "q", means: "the Wegstein coefficient: the weight kept on the current assumption; q = 0 is direct substitution, q = -1 a step twice as long" },
+      { sym: "x_\\mathrm{next}", means: "the assumption handed to the next sweep" },
       { sym: "x_\\mathrm{prev}", means: "the assumption used on the previous pass: the second point of the secant" },
       { sym: "x_k", means: "the assumption used on the current pass" },
     ],
