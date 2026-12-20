@@ -6573,6 +6573,40 @@ reason a vessel that is filled to the top is dangerous when heated.  The case re
 \code{referenceEoS} states at the engine's fills; the quality, the level, the internal energy of the two-phase tank, the heat added and
 the join are the page's arithmetic on those rows, marked on the page.
 
+\subsubsection{Throttling a real gas: the enthalpy is kept and the temperature follows the gas}\label{sec:isenthalpic-gas}
+The third experiment of the chapter sets an insulated valve beside the piston of the first.  The system is the gas passing through the
+valve; no shaft crosses the boundary and no heat does, so the steady energy balance reduces to $h_\mathrm{out} = h_\mathrm{in}$, the
+throttling of Section~\ref{sec:heat-pump-cycle}, and the entropy balance has only the generation left, $s_\mathrm{gen} = s_\mathrm{out} - s_\mathrm{in}$.
+The temperature of the outlet is the root of $h(T, P_\mathrm{out}) = h_\mathrm{in}$ on the surface of the package; an ideal gas, whose enthalpy
+has no pressure term, leaves at the temperature it entered, and a real gas leaves cooler or warmer according to the sign of the
+Joule--Thomson coefficient $\mu_\mathrm{JT} = (\partial T/\partial P)_h = [T(\partial v/\partial T)_P - v]/c_P$, which is positive below the inversion
+temperature and negative above it.  The engine evaluates no coefficient: the page forms the mean coefficient over the whole drop as the finite
+difference $(T_\mathrm{out} - T_\mathrm{in})/(P_\mathrm{out} - P_\mathrm{in})$ of two engine rows, and the inversion temperature by linear interpolation
+between the two rows of the table, from 100~bar, at which the change of temperature reverses sign.  The cooling that a student expects belongs to the
+piston of the first experiment, where the gas does work and the entropy balance allows the temperature to fall to the isentropic value; the valve
+spends the pressure as entropy generated, which for the gases of the page is close to $R\ln(P_\mathrm{in}/P_\mathrm{out})$.  The experiment reads three gases on the
+Soave--Redlich--Kwong equation (nitrogen, hydrogen, carbon dioxide), and for nitrogen and carbon dioxide a second route: the reference equations of
+Span et al.~\cite{Span2000N2} and Span and Wagner~\cite{SpanWagner1996} (Section~\ref{sec:helmholtz-eos-reach}) return the enthalpy of the upstream state, and the
+page finds the temperature at 1~bar at which the same equation returns that enthalpy, between the rows of a short grid.  The cubic equation gives the smaller cooling in both
+comparisons, and its hydrogen has no reference to compare with.  The case read is \code{props/thermo/throttle01\_gas\_inversion}:
+\code{flashSpec} by pressure and enthalpy with \code{targetFrom} the upstream state, \code{propertyPoint} for the upstream entropy, \code{flashSpec}
+by pressure and entropy for the reversible piston, and \code{referenceEoS} states; the differences, the coefficient and the interpolations are the page's arithmetic.
+
+\subsubsection{A binary mixture boiled at constant pressure: the boiling range of a closed charge}\label{sec:isobaric-boiling-range}
+The fourth experiment heats one mole of a two-component liquid under a piston at constant pressure.  The charge is closed, so its overall
+composition $z$ never changes, and the piston's work is already inside the enthalpy at constant pressure, so the heat added is $Q = n\,(h_2 - h_1)$.
+A pure liquid boils at one temperature; a mixture boils from the bubble point, where the first vapour appears, to the dew point, where the last liquid
+disappears (Section~\ref{sec:bubble-pressure} gives the equal-fugacity conditions behind both), and the benzene balance
+\begin{equation}
+z = (1 - \psi)\,x + \psi\,y
+\end{equation}
+divides the charge between the phases at every state in between ($\psi$ the moles of vapour per mole of charge).  The first bubble is richer in the more
+volatile component than the liquid and the last drop is poorer than the charge, both phases change composition on the way, and the boiling range
+$T_\mathrm{dew} - T_\mathrm{bub}$ and the heat from the first bubble to the last drop are the page's differences of engine rows.  The package is ideal
+gamma--phi with Raoult's law declared, so the relative volatility $(y_B/x_B)/(y_T/x_T)$ is the ratio of the two vapour pressures and varies little along the range; a
+pair with an azeotrope has a composition at which the range is zero.  The case read is \code{props/thermo/boil01\_binary\_isobaric\_charge}:
+\code{flashSpec} by pressure and vapour fraction at 0, 0.25, 0.5, 0.75 and 1 and by pressure and enthalpy below and above the range, for benzene and toluene at 101\,325~Pa.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 
@@ -51715,6 +51749,11 @@ Vapour pressure (Eqs.~(1)--(5), Tables~II--III) and enthalpy (Eqs.~(12)--(16),
 Tables~VI--VII) of NaOH(aq), 0--200$^\circ$C, water mass fraction 0.2--1;
 the coefficients of the \code{OlssonNaOH} model.
 
+\bibitem{Span2000N2} R.~Span, E.~W.~Lemmon, R.~T Jacobsen, W.~Wagner and
+  A.~Yokozeki, A Reference Equation of State for the Thermodynamic Properties
+  of Nitrogen for Temperatures from 63.151 to 1000\,K and Pressures to
+  2200\,MPa, \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 29 (2000) 1361--1433.
+
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.
@@ -52085,11 +52124,6 @@ and ternary data (Tables 1--3) the Lee--Kesler--Pl\"ocker case is compared with.
 \bibitem{Gao2023NH3} K.~Gao, J.~Wu, I.~H.~Bell, A.~H.~Harvey and E.~W.~Lemmon,
 A Reference Equation of State with an Associating Term for the Thermodynamic
 Properties of Ammonia, \emph{J. Phys. Chem. Ref. Data} \textbf{52} (2023) 013102.
-
-\bibitem{Span2000N2} R.~Span, E.~W.~Lemmon, R.~T Jacobsen, W.~Wagner and
-  A.~Yokozeki, A Reference Equation of State for the Thermodynamic Properties
-  of Nitrogen for Temperatures from 63.151 to 1000\,K and Pressures to
-  2200\,MPa, \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 29 (2000) 1361--1433.
 
 \bibitem{GVL} Golub, G. H., \& Van Loan, C. F.,
 \emph{Matrix Computations}, 4th ed., Johns Hopkins University Press,

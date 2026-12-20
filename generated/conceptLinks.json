@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 215,
-  "linkCount": 1332,
+  "linkCount": 1340,
   "chapterCount": 154,
   "concepts": [
     {
@@ -95,6 +95,10 @@
           "marks": 1
         },
         {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -153,6 +157,10 @@
       "linkedFrom": [
         {
           "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
+          "tool": "thermo-experiments",
           "marks": 1
         },
         {
@@ -323,6 +331,10 @@
       "title": "Low pressure: modified Raoult's law and Raoult's law",
       "linkedFrom": [
         {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
           "tool": "property-trust",
           "marks": 1
         },
@@ -460,6 +472,10 @@
       "key": "deviations-azeotropes-and-two-liquids",
       "title": "Deviations, azeotropes and two liquids",
       "linkedFrom": [
+        {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
         {
           "tool": "four-ways-mixture",
           "marks": 1
@@ -2624,7 +2640,7 @@
         },
         {
           "tool": "thermo-experiments",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "ponchon-savarit",
@@ -3144,6 +3160,10 @@
       "title": "The first bubble and the last drop",
       "linkedFrom": [
         {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
           "tool": "property-data-sources",
           "marks": 1
         },
@@ -3266,6 +3286,10 @@
       "key": "the-first-bubble-and-the-last-drop",
       "title": "The first bubble and the last drop",
       "linkedFrom": [
+        {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
         {
           "tool": "ponchon-savarit",
           "marks": 1
@@ -8362,7 +8386,7 @@
         },
         {
           "tool": "thermo-experiments",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "thermometer-trust",
@@ -8682,8 +8706,40 @@
           "in": "Inside the dome: the lever rule at constant volume"
         },
         {
+          "concept": "throttling",
+          "in": "The valve beside the piston: the enthalpy is kept"
+        },
+        {
+          "concept": "heat-pump",
+          "in": "The valve beside the piston: the enthalpy is kept"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "The valve beside the piston: the enthalpy is kept"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "A mixture boils over a range of temperature"
+        },
+        {
+          "concept": "dew-point",
+          "in": "A mixture boils over a range of temperature"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "A mixture boils over a range of temperature"
+        },
+        {
+          "concept": "azeotrope",
+          "in": "A mixture boils over a range of temperature"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Gas model of the piston"
+        },
+        {
+          "concept": "raoult-law",
+          "in": "Equilibrium at every instant"
         }
       ]
     },

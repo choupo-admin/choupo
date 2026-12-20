@@ -67,7 +67,7 @@
         {
           "tool": "thermo-experiments",
           "label": "Experiments",
-          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
@@ -1164,7 +1164,7 @@
         {
           "tool": "thermo-experiments",
           "label": "Experiments",
-          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
@@ -1436,7 +1436,7 @@
         {
           "tool": "thermo-experiments",
           "label": "Experiments",
-          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {

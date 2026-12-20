@@ -148,7 +148,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "what-is-temperature", label: "Temperature", why: "The property that fixes the direction of heat, its scale and its measurement." },
             { tool: "thermometer-trust", label: "Thermometry", why: "Gas thermometer, ITS-90 and the limits of agreement as validation." },
             { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
-            { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden." },
+            { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture." },
             { tool: "gibbs-chemical-potential", label: "Gibbs energy", why: "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair." },
           ],
         },

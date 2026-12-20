@@ -7920,6 +7920,56 @@ VALIDATED: the dome is the surface held by steam01\_if97\_verification against t
 \subsection{thermo}
 \grouptheory{thermo}
 \clearpage
+\tutentry{boil01\_binary\_isobaric\_charge}{tutorials/props/thermo/boil01\_binary\_isobaric\_charge}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{bub10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{dew10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{bub20}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{dew20}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{bub30}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{dew30}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{bub40}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{dew40}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{bub50}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{dew50}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{bub60}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{dew60}\\[-1pt]{\tiny flashSpec}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A closed charge of benzene and toluene boiled under a piston at 1 atm: the bubble and dew lines of the T-x-y lens for nine charges, three intermediate vapour fractions and a state below and one above the boiling range for three charges, the numbers behind the boiling experiment of the chapter thermo-experiments}
+\begin{tutnarrative}
+A MIXTURE BOILS OVER A RANGE OF TEMPERATURE.
+
+One mole of benzene and toluene under a piston at 101 325 Pa (ideal gamma-phi, Raoult's law declared, the package of flash01) is heated. The charge is closed, so the overall composition z never changes; the first bubble is richer in benzene than the liquid, and the last drop is poorer than the charge.
+
+bubNN, dewNN flashSpec pair PVF at vapour fraction 0 and 1 for the charge z = NN / 100 benzene, NN = 10 ... 90: the two lines of the T-x-y lens (the bubble line is T against z, the dew line T against z, and the first bubble's y and the last drop's x are the tie-line ends). vfNN\_FF the same at vapour fraction FF / 100 = 0.25, 0.5, 0.75 for the charges 0.3, 0.5 and 0.7: T, x, y and the molar enthalpy H of the whole charge. subNN, supNN flashSpec pair PH with the enthalpy of the charge typed 6 000 J/mol below the first bubble and above the last drop of that charge (the heat "added" to the closed charge is the change of H at constant pressure, with the piston's work inside H). The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on these rows.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on benzene and toluene (ideal gamma-phi, Raoult declared, the package of flash01). One mole under a piston at 101 325 Pa is a CLOSED charge: its overall composition never changes.}
+\tutreadme{$\ast$ bub<NN>, dew<NN> (flashSpec pair PVF, vapour fraction 0 and 1): the first bubble and the last drop for the charges 0.1 ... 0.9 benzene (NN = 10 ... 90): the two lines of the T-x-y lens. $\ast$ vf<NN>\_<FF> (PVF, 0.25, 0.5, 0.75) for the charges 0.3, 0.5 and 0.7. $\ast$ sub<NN>, sup<NN> (flashSpec pair PH, H typed): the charge 6 000 J/mol below the first bubble and above the last drop.}
+\tutreadme{1. The 0.5 charge starts to boil at 365.27 K with a first bubble of 0.7136 benzene, and the last drop forms at 371.92 K with a liquid of 0.2910 benzene: the first bubble is richer in benzene than the charge, the last drop poorer. 2. Halfway (vapour fraction 0.5) the charge is at 368.64 K. 3. The heat from the first bubble to the last drop is the difference of the two enthalpies of the charge, 74 437 J/mol less 40 666.5 J/mol (the piston's work is inside H at constant pressure). 4. The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on the rows.}
+\tutreadme{Read the rows of expected: T, H, x\_benzene and y\_benzene of every bub$\ast$, dew$\ast$ and vf$\ast$ row. The EduTool thermo-experiments (Experiment 4) runs this case live.}
+\tutreadme{Equilibrium at every state; both phases uniform; a nearly ideal pair (a pair with an azeotrope has a composition at which the range is zero).}
+\begin{tutgolden}
+\goldrow{diag}{bub10}{H}{28614.5641818}
+\goldrow{diag}{bub10}{H\_per\_mass}{315.35265904}
+\goldrow{diag}{bub10}{P}{101325}
+\goldrow{diag}{bub10}{S}{256.315065137}
+\goldrow{diag}{bub10}{S\_per\_mass}{2.82477261682}
+\goldrow{diag}{bub10}{T}{379.287084883}
+\goldrow{diag}{bub10}{flashes}{39}
+\goldrow{diag}{bub10}{iterations}{35}
+\goldrow{diag}{bub10}{onSaturationPlateau}{0}
+\goldrow{diag}{bub10}{residual}{7.673298569e-13}
+\goldrow{diag}{bub10}{target}{0}
+\goldrow{diag}{bub10}{vaporFraction}{0}
+\goldrow{diag}{bub10}{x\_benzene}{0.1}
+\goldrow{diag}{bub10}{x\_toluene}{0.9}
+\goldmore{514}
+\end{tutgolden}
+
+\clearpage
 \tutentry{bubble01\_reaction\_mass\_boiling\_point}{tutorials/props/thermo/bubble01\_reaction\_mass\_boiling\_point}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8762,6 +8812,56 @@ DOWTHERM A IS ABSENT AND THAT IS A FINDING, not an oversight. The hot-oil fluid 
 \goldrow{diag}{rung\_H2}{v\_molar}{0.00167314969436}
 \goldrow{diag}{rung\_neon}{Cp\_ig}{20.7861}
 \goldmore{155}
+\end{tutgolden}
+
+\clearpage
+\tutentry{throttle01\_gas\_inversion}{tutorials/props/thermo/throttle01\_gas\_inversion}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{up\_N2\_10}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{valve\_N2\_10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{up\_N2\_20}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{valve\_N2\_20}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{up\_N2\_50}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{valve\_N2\_50}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{up\_N2\_100}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{valve\_N2\_100}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{up\_N2\_200}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{valve\_N2\_200}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{piston\_N2\_10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{up\_H2\_10}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A valve beside a piston: nitrogen, hydrogen and carbon dioxide throttled from 300 K to 1 bar (enthalpy kept, flashSpec pair PH) against the reversible piston, hydrogen and nitrogen throttled from several upstream temperatures to find the inversion, and the reference equations of nitrogen and carbon dioxide as a second route}
+\begin{tutnarrative}
+A VALVE DOES NO WORK AND EXCHANGES NO HEAT, SO THE ENTHALPY IS KEPT; WHAT THE TEMPERATURE DOES IS A PROPERTY OF THE GAS.
+
+Nitrogen, hydrogen and carbon dioxide at 300 K pass through an insulated valve to 1 bar. The valve is flashSpec pair PH with targetFrom the upstream state (the enthalpy is read from that state, nothing is typed). Beside it, the same gas between the same two pressures through a reversible piston (pair PS, 10 bar to 1 bar; 5 bar for carbon dioxide, whose reversible expansion from 10 bar ends two-phase in the package). The upstream state of every valve is a propertyPoint, whose S\_real gives the entropy generated s\_out - s\_in.
+
+inv\_$\ast$ hydrogen and nitrogen throttled from 100 bar at several upstream temperatures: where the outlet crosses the inlet temperature the sign of the effect changes (the inversion). ref$\ast$ the reference equations the engine carries (Span 2000 for nitrogen, Span and Wagner 1996 for carbon dioxide): the enthalpy of the upstream state and the enthalpy of the 1 bar isobar on a short temperature grid, so the page finds the temperature at which the reference equation returns the same enthalpy. The SRK package of the valve and the reference equation are two independent routes. An ideal gas does not change temperature across a valve (its enthalpy has no pressure term): a statement of the page, not a run.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on nitrogen, hydrogen and carbon dioxide (SRK, vapour root, pure gases). Each gas at 300 K passes through an insulated valve to 1 bar. The valve does no work and exchanges no heat, so the enthalpy is kept: flashSpec pair PH with targetFrom the upstream state. The same case sets the reversible piston beside it, finds the inversion of hydrogen and nitrogen, and asks the reference equations of nitrogen and carbon dioxide for a second opinion.}
+\tutreadme{$\ast$ up\_<gas>\_<bar> (propertyPoint): H\_real, S\_real of the upstream state. $\ast$ valve\_<gas>\_<bar> (flashSpec PH): the outlet at 1 bar. Five upstream pressures per gas: 10, 20, 50, 100, 200 bar for nitrogen and hydrogen; 5, 10, 20, 30, 40 bar for carbon dioxide. $\ast$ piston\_<gas>\_<bar> (flashSpec PS): the reversible piston between the same pressures (10 bar for nitrogen and hydrogen, 5 bar for carbon dioxide: carbon dioxide reversibly expanded from 10 bar ends two-phase in the package). $\ast$ inv\_<gas>\_<T> (flashSpec PH): hydrogen and nitrogen from 100 bar at six upstream temperatures each; the outlet is cooler than the inlet below the inversion and warmer above it. $\ast$ refN2\_$\ast$, refCO2\_$\ast$ (referenceEoS, Span 2000 and Span and Wagner 1996): h of the upstream state (nitrogen at 200 bar, carbon dioxide at 20 bar) and of the 1 bar isobar on a short grid, so the EduTool finds the temperature at which the reference equation returns the same enthalpy.}
+\tutreadme{1. Nitrogen at 200 bar leaves at 271.83 K and carbon dioxide at 20 bar at 277.86 K: both cool. Hydrogen at 200 bar leaves at 305.31 K: it warms. An ideal gas does not change (its enthalpy depends on temperature alone: a statement of the page, not a run). 2. The cooling a student expects belongs to the piston: nitrogen expanded reversibly from 10 bar leaves at 155.80 K, the valve at 10 bar far above it. 3. The coefficient (T\_out - T\_in)/(P\_out - P\_in) is a finite difference of two rows, formed by the page; the engine evaluates none. 4. Carbon dioxide at 40 bar leaves at 247.71 K; at larger pressures the outlet approaches the sublimation temperature, which the package does not describe.}
+\tutreadme{Read the rows of expected: T of every valve\_$\ast$, inv\_$\ast$ and piston\_$\ast$ row, S of the valve\_$\ast$ rows against S\_real of the up\_$\ast$ rows (the entropy generated), and the h of the ref$\ast$ rows. The EduTool thermo-experiments (Experiment 3) runs this case live.}
+\tutreadme{Sign and size are those of the cubic equation in use; the reference equations are a second route for nitrogen and carbon dioxide only. Kinetic energy of the jet neglected. The ideal-gas heat capacity of the records is fitted over 250 to 1500 K; the reversible search visits lower temperatures and the run announces that as a trial advisory.}
+\begin{tutgolden}
+\goldrow{diag}{up\_N2\_10}{Cp\_ig}{29.17564}
+\goldrow{diag}{up\_N2\_10}{H\_R}{-60.3636589711}
+\goldrow{diag}{up\_N2\_10}{H\_ig}{53.9760697712}
+\goldrow{diag}{up\_N2\_10}{H\_real}{-6.38758919987}
+\goldrow{diag}{up\_N2\_10}{P}{1000000}
+\goldrow{diag}{up\_N2\_10}{S\_R}{-0.19949220244}
+\goldrow{diag}{up\_N2\_10}{S\_ig}{172.645719601}
+\goldrow{diag}{up\_N2\_10}{S\_real}{172.446227399}
+\goldrow{diag}{up\_N2\_10}{T}{300}
+\goldrow{diag}{up\_N2\_10}{Z}{0.999909924849}
+\goldrow{diag}{up\_N2\_10}{gamma}{1.39856152248}
+\goldrow{diag}{up\_N2\_10}{v\_molar}{0.00249411410746}
+\goldrow{diag}{valve\_N2\_10}{H}{-6.38758919987}
+\goldrow{diag}{valve\_N2\_10}{H\_per\_mass}{-0.228022318205}
+\goldmore{899}
 \end{tutgolden}
 
 \subsection{thermoTest}

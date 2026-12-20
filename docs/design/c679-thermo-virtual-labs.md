@@ -1,6 +1,6 @@
 # C679: virtual laboratories for the Thermodynamics family
 
-Status: DESIGN, nothing built.  Written 2026-12-12 on the tree at `1fa6f7af5e`
+Status: BUILT 2026-12-20 for L1, L3, L4 and L5 (experiments 1 to 4 of the page `thermo-experiments`); L2 (the heat pump) is covered by the chapter `heat-pump-cycle` (C776) and is not built here.  Written 2026-12-12 on the tree at `1fa6f7af5e`
 (the branch `claude/choupo-simulator-new-session-s494v2` merged; it was already
 contained).  Every engine fact carries the `file:line` it was read at; every
 run number comes from a scratch run listed in section 9 (binary: the primary

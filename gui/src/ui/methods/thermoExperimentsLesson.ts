@@ -44,8 +44,9 @@ export const EXPERIMENTS_OPENING = "A closed volume of gas under a piston exchan
   + "pressure with different temperatures, different work and different entropy.  The chapter states the two "
   + "balances for the piston once, derives the enthalpy of a gas pushed by a constant external pressure, and runs "
   + "the engine on the piston for the number of steps the reader sets.  Experiment 1 is the adiabatic piston; "
-  + "Experiment 2 is a sealed tank of water, which keeps its volume and takes heat instead of work.  Both use the "
-  + "same layout.";
+  + "Experiment 2 is a sealed tank of water, which keeps its volume and takes heat instead of work; Experiment 3 is "
+  + "a valve beside the piston, which keeps the enthalpy; Experiment 4 is a mixture of two liquids boiled under a "
+  + "piston, which boils over a range of temperature.  All use the same layout.";
 
 export const EXPERIMENTS_STEPS: readonly LessonStep[] = [
   {
@@ -189,6 +190,61 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       + "the last bubble gone, the liquid filling the tank.  Only the critical fill reaches the {@critical-point|critical point}, "
       + "where the two legs have the same volume and the meniscus fades in the middle of the glass.",
   },
+  {
+    n: 7,
+    title: "The valve beside the piston: the enthalpy is kept",
+    body: "The system is the gas passing through an insulated valve.  No shaft crosses the boundary and no heat does, "
+      + "so the steady energy balance reduces to equal molar enthalpy at the inlet and at the outlet, which is the "
+      + "{@throttling|throttling} of the chapter on the {@heat-pump|heat pump}.  The piston of Experiment 1 does work and cools the "
+      + "gas, as far as the entropy balance allows; the valve does none, and the pressure it removes is spent as entropy "
+      + "generated.  The temperature then follows the gas, not the expansion: an ideal gas has an enthalpy that depends on "
+      + "temperature alone and leaves at the temperature it entered, a real gas leaves cooler or warmer according to the sign of "
+      + "the coefficient below.  The engine finds the outlet from the flash by pressure and enthalpy, the enthalpy being "
+      + "that of the upstream state; the page forms the mean coefficient as a finite "
+      + "difference of two engine rows.  The sign changes at the inversion temperature, below which the gas cools.",
+    formula: String.raw`h_\mathrm{out} = h_\mathrm{in}, \qquad \mu_\mathrm{JT} = \left(\frac{\partial T}{\partial P}\right)_h \approx \frac{T_\mathrm{out} - T_\mathrm{in}}{P_\mathrm{out} - P_\mathrm{in}}, \qquad s_\mathrm{gen} = s_\mathrm{out} - s_\mathrm{in}`,
+    where: [
+      { sym: "h_\\mathrm{in}", means: "Molar enthalpy of the gas entering the valve.", unit: "J/mol" },
+      { sym: "h_\\mathrm{out}", means: "Molar enthalpy of the gas leaving the valve.", unit: "J/mol" },
+      { sym: "\\mu_\\mathrm{JT}", means: "Joule-Thomson coefficient: the change of temperature per unit pressure at constant enthalpy; the page's value is the finite difference over the whole drop.", unit: "K/bar" },
+      { sym: "T", means: "Temperature of the gas.", unit: "K" },
+      { sym: "P", means: "Pressure of the gas.", unit: "bar" },
+      { sym: "h", means: "Molar enthalpy of the gas, held constant in the derivative.", unit: "J/mol" },
+      { sym: "T_\\mathrm{in}", means: "Temperature entering the valve.", unit: "K" },
+      { sym: "T_\\mathrm{out}", means: "Temperature leaving the valve.", unit: "K" },
+      { sym: "P_\\mathrm{in}", means: "Pressure entering the valve.", unit: "bar" },
+      { sym: "P_\\mathrm{out}", means: "Pressure leaving the valve.", unit: "bar" },
+      { sym: "s_\\mathrm{in}", means: "Molar entropy of the gas entering the valve.", unit: "J/(mol K)" },
+      { sym: "s_\\mathrm{out}", means: "Molar entropy of the gas leaving the valve.", unit: "J/(mol K)" },
+      { sym: "s_\\mathrm{gen}", means: "Molar entropy generated in the valve.", unit: "J/(mol K)" },
+    ],
+    note: "The cubic {@equation-of-state|equation of state} of the valve is one model and the reference equations of nitrogen and carbon "
+      + "dioxide are another; the page prints the temperature each returns for the same upstream enthalpy.  Liquid "
+      + "flashing across a valve is the subject of the letdown chapter.",
+  },
+  {
+    n: 8,
+    title: "A mixture boils over a range of temperature",
+    body: "The system is a closed charge of two liquids under a piston at constant pressure.  The charge is closed, so "
+      + "the overall composition never changes, and the piston's work is inside the enthalpy at constant pressure, so the "
+      + "heat added is the change of enthalpy.  A pure liquid boils at one temperature; a mixture boils from the "
+      + "{@bubble-point|bubble point}, where the first vapour appears, to the {@dew-point|dew point}, where the last liquid "
+      + "disappears, and both phases change composition on the way.  The first bubble is richer in the more volatile "
+      + "component than the liquid, and the last drop is poorer than the charge.  At every state in between the "
+      + "{@lever-rule|lever rule} on the benzene balance divides the charge between the phases.",
+    formula: String.raw`z = (1 - \psi)\,x + \psi\,y, \qquad Q = n\,(h_2 - h_1)`,
+    where: [
+      { sym: "z", means: "Overall benzene mole fraction of the charge, fixed.", unit: "–" },
+      { sym: "x", means: "Benzene mole fraction of the liquid.", unit: "–" },
+      { sym: "y", means: "Benzene mole fraction of the vapour.", unit: "–" },
+      { sym: "\\psi", means: "Vapour fraction: moles of vapour per mole of charge.", unit: "–" },
+      { sym: "Q", means: "Heat added to the charge at constant pressure.", unit: "J" },
+      { sym: "n", means: "Moles in the charge.", unit: "mol" },
+      { sym: "h", means: "Molar enthalpy of the whole charge.", unit: "J/mol" },
+    ],
+    note: "A pair with an {@azeotrope|azeotrope} has a composition at which the range is zero; benzene and toluene are nearly "
+      + "ideal and have none.",
+  },
 ];
 
 export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -232,6 +288,21 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
       + "few parts in a hundred thousand there.  The tank is uniform in temperature and in equilibrium at every instant, no "
       + "air is present, and within a few kelvin of the critical point the lever rule divides two nearly equal "
       + "volumes, so the level is drawn only where the engine's rows resolve it.",
+  },
+  {
+    id: "valve-gas-model",
+    title: "Gas models of the valve",
+    body: "The sign and the size of the temperature change are those of the equation of state in use.  The cubic "
+      + "equation returns a smaller cooling than the reference equation of nitrogen and of carbon dioxide at the states "
+      + "compared, and its hydrogen is not anchored.  The kinetic energy of the jet is neglected.  Carbon dioxide at "
+      + "the larger pressures leaves close to its sublimation temperature and the package describes no solid.",
+  },
+  {
+    id: "boil-ideal-pair",
+    title: "Equilibrium at every instant",
+    body: "Both phases are uniform and in equilibrium at every state of the charge, the liquid is an ideal solution "
+      + "({@raoult-law|Raoult's law} declared) and the vapour an ideal gas at 1 atm.  The height of the piston in the drawing follows "
+      + "the vapour fraction and is schematic.",
   },
 ];
 
@@ -304,5 +375,49 @@ export const TANK_PROBLEMS: readonly TankProblem[] = [
     statement: `A sealed tank is heated from ${TP.equalLevel.T1_C} °C to ${TP.equalLevel.T2_C} °C and the level in `
       + "its sight glass is the same at both temperatures.  Calculate the mean density of the fill, and say what "
       + "the level does in between.",
+  },
+];
+
+/** The knobs of Experiment 3, the valve. */
+export const THROTTLE_PROBLEM = {
+  /** problem 1: both gases from this pressure (bar) */
+  inversionBar: 100,
+  /** problem 2: carbon dioxide at 300 K */
+  gas: "CO2",
+} as const;
+/** The knobs of Experiment 4, the boiling charge. */
+export const BOIL_PROBLEM = {
+  /** problem 1: the charge */
+  z: 0.3,
+  /** problem 2: the charge and the benzene fraction of the vapour asked for */
+  z2: 0.5, y2: 0.6,
+} as const;
+
+export interface ExperimentProblem { n: number; title: string; statement: string }
+export const THROTTLE_PROBLEMS: readonly ExperimentProblem[] = [
+  {
+    n: 1, title: "Where hydrogen and nitrogen stop cooling",
+    statement: `Hydrogen and nitrogen at ${THROTTLE_PROBLEM.inversionBar} bar are throttled to 1 bar from several upstream `
+      + "temperatures.  Calculate the change of temperature at each, find the upstream temperature at which the change "
+      + "of each gas reverses sign, and say what that means for hydrogen at room temperature.",
+  },
+  {
+    n: 2, title: "Carbon dioxide: the effect per bar",
+    statement: "Carbon dioxide at 300 K is throttled to 1 bar from each of the upstream pressures of the experiment.  "
+      + "Calculate the mean coefficient for each, say whether the cooling per bar is larger at low or at high upstream "
+      + "pressure, and give the value for an ideal gas.",
+  },
+];
+export const BOIL_PROBLEMS: readonly ExperimentProblem[] = [
+  {
+    n: 1, title: "A charge of 30 % benzene",
+    statement: `A closed charge of ${BOIL_PROBLEM.z} benzene and ${Number((1 - BOIL_PROBLEM.z).toFixed(2))} toluene is heated at 1 atm.  `
+      + "Calculate the bubble and dew temperatures, the composition of the first bubble, the boiling range, the heat from "
+      + "the first bubble to the last drop, and the relative volatility at the first bubble and at the last drop.",
+  },
+  {
+    n: 2, title: "Heating until the vapour is 60 % benzene",
+    statement: `A closed charge of ${BOIL_PROBLEM.z2} benzene is heated at 1 atm from its first bubble.  Calculate the heat `
+      + `needed to reach a vapour of ${BOIL_PROBLEM.y2} benzene, the moles of liquid left and the composition of that liquid.`,
   },
 ];

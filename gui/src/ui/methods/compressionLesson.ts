@@ -367,6 +367,13 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
       + "degrade near the {@critical-point|critical point}.  The intercoolers are single-phase coolers in this design: a "
       + "gas that condenses between sections needs a separator at each cooler, which the sheet states "
       + "it has not tested.",
+    leadsTo: {
+      tool: "thermo-experiments",
+      toolLabel: "Experiments in thermodynamics",
+      stepTitle: "The piston and its two balances",
+      body: "The experiment compresses one mole of gas under a piston suddenly, in lots or reversibly, and reads the "
+        + "temperature, the work and the entropy generated of each path on the engine.",
+    },
   },
   {
     n: 8,
