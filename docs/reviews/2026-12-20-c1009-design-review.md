@@ -238,7 +238,7 @@ bound the distance to the optimum; hold the TIME to the grid's least time.
 
 **5. The reference rig lies outside the course's accepted range.**  The bench
 case's water permeability is 6.9444e-6 m/s per bar (`ufBenchRun.json`), that
-is 25.0 L/(m2 h bar); the accepted range of 1.3 is 18 to 24.  A student who
+is 25.0 L/(m2 h bar); the course's accepted range (not recorded here) does not contain it.  A student who
 fits the synthetic set correctly fails check 4.3 (7).  Either the checks are
 made against the engine only, or the reference model is declared as a
 different rig than the course's.  Decide with Q1.
