@@ -83,7 +83,22 @@ def price_edit(text, occurrence, value):
     return text[:m.start()] + m.group(1) + num(value) + m.group(3) + m.group(4) + m.group(5) + text[m.end():]
 
 
-def run(price=None, h2=None, scale=1.0):
+def extrapolations(out):
+    """The cost-correlation extrapolations the engine itself announces (its own EXTRAPOLATIONS AND VALIDITY block): one entry per
+    equipment whose SIZE lies outside its cost correlation's fitted range (the pressure factor is the same at every scale and is left out)."""
+    seen, res = set(), []
+    for ln in out.splitlines():
+        m = re.match(r"^\s+- (.+?): (.*purchased cost is EXTRAPOLATED.*|.*cost EXTRAPOLATED.*)$", ln)
+        if m and "pressureDesign" not in ln:
+            msg = m.group(2).split(" (the correlation")[0].rstrip(", ").strip()
+            key = (m.group(1), msg)
+            if key not in seen:
+                seen.add(key)
+                res.append({"locus": m.group(1), "message": msg})
+    return res
+
+
+def run(price=None, h2=None, scale=1.0, rate=None):
     """Copy the case, apply the overrides, run, return the parsed result."""
     tmp = Path(tempfile.mkdtemp(prefix="c779_"))
     dst = tmp / CASE.name
@@ -96,6 +111,9 @@ def run(price=None, h2=None, scale=1.0):
         if h2 is not None:
             t = price_edit(t, 2, h2)
         p.write_text(t)
+    if rate is not None:
+        p = dst / "system/postDict"
+        p.write_text(sub1(p.read_text(), r"(^[ \t]*streamFactor[ \t]+)[0-9.]+(;)", r"\g<1>%s\g<2>" % num(rate), "streamFactor"))
     if scale != 1.0:
         for f, comps in FEEDS.items():
             p = dst / f
@@ -115,6 +133,7 @@ def run(price=None, h2=None, scale=1.0):
     d = json.loads(out[a:out.index("<<<Choupo:result-end>>>")], strict=False)
     if not d.get("converged"):
         raise SystemExit("run (price=%s h2=%s scale=%s) did not converge -- not writing" % (price, h2, scale))
+    d["_extrapolations"] = extrapolations(out)
     return d
 
 
@@ -126,6 +145,7 @@ def record(d):
     rec["revenue"] = e["revenue"]
     rec["IRR"] = e.get("IRR")
     rec["operatingHours"] = e["operatingHours"]
+    rec["costExtrapolations"] = d.get("_extrapolations", [])
     return rec
 
 
@@ -161,6 +181,47 @@ def find(block, pattern, what):
     return ms[0]
 
 
+SCALES = [0.25, 0.5, 1.0, 2.0, 4.0]                          # at hydrogen 2.0 (step 7)
+H2_GRID = [1.5 + 0.5 * i for i in range(18)]                 # 1.5 .. 10 (the live knob of step 7)
+RATES = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]   # streamFactor at hydrogen 1.7 (step 10)
+RATE_PRICES = [0.530, 0.692]
+IDX_H2 = [1.7, 2.0, 2.8, 3.9, 8.0]                           # the hydrogen costs of the contract families
+IDX_SHARES = [0.0, 0.25, 0.5, 0.75, 1.0, 1.23]               # share of the hydrogen cost passed to the product price
+IDX_BASE_H2, IDX_BASE_PRICE = 1.7, 0.692
+TABLETS = {  # label, case path under tutorials/
+    "apalutamide01_tablets": "batch/plant/apalutamide01_tablets",
+    "donepezil01_tablets": "batch/plant/donepezil01_tablets",
+}
+ROYALTY_CASE = ROOT / "tutorials/steady/economics/economics04_building_royalty_breakeven"
+
+
+def golden_of(case_dir, keys):
+    rows = {}
+    for ln in (case_dir / "expected").read_text().splitlines():
+        w = ln.split()
+        if len(w) >= 4 and w[0] == "kpi" and w[1] == "economics" and w[2] in keys:
+            rows[w[2]] = float(w[3])
+    missing = [k for k in keys if k not in rows]
+    if missing:
+        raise SystemExit("%s: golden rows %s not found" % (case_dir.name, missing))
+    return rows
+
+
+def royalty_block():
+    t = (ROYALTY_CASE / "system/postDict").read_text()
+    m = re.search(r"royalty\s*\{(.*?)\}", t, re.S)
+    if not m:
+        raise SystemExit("royalty block not found in economics04")
+    b = m.group(1)
+    g = lambda k: re.search(r"^\s*%s\s+([^;]+);" % k, b, re.M).group(1).strip().strip('"')
+    return {"rate": float(g("rate")), "basis": g("basis"), "expiry": int(g("expiry")), "source": g("source")}
+
+
+def rows_of(r):
+    return {k: r[k] for k in ("productionCostPerKg", "breakEven_price_ProductNH3", "breakEven_operating_variable", "breakEven_operating_fixed",
+                              "C_RM", "C_UT", "FCI", "NPV", "revenue", "IRR")}
+
+
 def build():
     hb, pb = h2_block(), product_block()
     sources = {}
@@ -194,12 +255,49 @@ def build():
     for pr in prices:
         r = record(run(price=pr))
         price_runs.append({"price": pr, "NPV": r["NPV"], "IRR": r["IRR"]})
+
+    scale_runs = []
+    for f in SCALES:
+        r = record(run(h2=2.0, scale=f))
+        scale_runs.append({"scale": f, "FCI": r["FCI"], "cash": r["productionCostPerKg"], "full": r["breakEven_price_ProductNH3"],
+                           "costExtrapolations": r["costExtrapolations"], "C_OL_unused": None})
+    for s in scale_runs:
+        del s["C_OL_unused"]
+    h2_runs = []
+    for h in H2_GRID:
+        r = record(run(h2=h))
+        h2_runs.append({"hydrogen": h, "cash": r["productionCostPerKg"], "full": r["breakEven_price_ProductNH3"],
+                        "breakEven_price_H2Feed": r["breakEven_price_H2Feed"], "C_RM": r["C_RM"], "NPV": r["NPV"]})
+    kgC = base["annualKg"]
+    a, b = next(x for x in h2_runs if x["hydrogen"] == 2.0), next(x for x in h2_runs if x["hydrogen"] == 3.0)
+    h2_per_kg = (b["C_RM"] - a["C_RM"]) / (b["hydrogen"] - a["hydrogen"]) / kgC   # kg of hydrogen bought per kg of ammonia: the slope of the raw-material bill
+    rate_runs = []
+    for rate in RATES:
+        for pr in RATE_PRICES:
+            r = record(run(h2=IDX_BASE_H2, price=pr, rate=rate))
+            rate_runs.append({"rate": rate, "price": pr, "cash": r["productionCostPerKg"], "full": r["breakEven_price_ProductNH3"], "C_RM": r["C_RM"],
+                              "C_UT": r["C_UT"], "NPV": r["NPV"], "revenue": r["revenue"],
+                              "breakEven_operating_variable": r["breakEven_operating_variable"], "breakEven_operating_fixed": r["breakEven_operating_fixed"]})
+    idx_runs = []
+    for h in IDX_H2:
+        for sh in IDX_SHARES:
+            price = round(IDX_BASE_PRICE + sh * h2_per_kg * (h - IDX_BASE_H2), 4)
+            r = record(run(h2=h, price=price))
+            idx_runs.append({"hydrogen": h, "share": sh, "price": price, "NPV": r["NPV"]})
+    specialty = [{"case": name, "path": "tutorials/" + path,
+                  "rows": golden_of(ROOT / "tutorials" / path, ("breakEven_operating_variable", "breakEven_operating_fixed", "breakEven_operating_fraction", "productionCostPerKg"))}
+                 for name, path in TABLETS.items()]
+    royalty = dict(royalty_block(), case="steady/economics/economics04_building_royalty_breakeven",
+                   rows=golden_of(ROYALTY_CASE, ("royalty_total", "royalty_years", "COM_d", "C_RM")))
     data = {
         "_comment": "GENERATED by bin/curate/c779_cost_curve.py from native runs of tutorials/plant/ammoniaPEQ02_feasibility150bar under scalar overrides; do not edit by hand; --check fails when this file differs from a fresh run.",
         "case": "plant/ammoniaPEQ02_feasibility150bar",
         "construction": "eight producers of one product: one flowsheet under eight sets of a cited hydrogen cost and a scale",
         "market": market, "sources": sources, "producers": producers, "priceRunsC": price_runs,
         "golden": {k: v for k, v in golden().items() if k in KEYS or k.startswith("sens_price_ProductNH3")},
+        "scaleRuns": scale_runs, "hydrogenRuns": h2_runs, "h2PerKgProduct": h2_per_kg, "rateRuns": rate_runs,
+        "indexedRuns": idx_runs, "indexedBase": {"hydrogen": IDX_BASE_H2, "price": IDX_BASE_PRICE},
+        "specialty": specialty, "royalty": royalty,
     }
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 

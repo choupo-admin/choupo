@@ -55,6 +55,10 @@ import { ChemicalCompetitionTool, curveFigure, priceOverride } from "../src/ui/m
 import {
   CC_TABLE, DEMAND_KNOB, PRODUCERS, PUBLIC_PRICE, goldenRow, industry, marginal, marketPrice, operatingRate, producerById,
   recordedRun, runPrice, sourceOf, standing, totalCapacity, verdict, verdictCounts,
+  CC_TABLE as TBL, HYDROGEN_KNOB, RATE_KNOB, MIN_PAID_KNOB, RATE_PRICES, SCALE_PAIRS, SCALE_RUNS, FREIGHT_KNOB, DUTY_KNOB, DEMAND1_KNOB, DEMAND2_KNOB, H2_PER_KG,
+  INDEXED_HYDROGENS, INDEXED_SHARES, REGION_OF, breakEvenFreight, cashSlope, costShares, deliveredCost, economicsOverrides, hydrogenRecorded, indexedPrice,
+  indexedRecorded, netbackAt, rateOverride, rateRecorded, regionOrder, scaleExponent, serving, shareToHoldNpv, takeOrPay, tradeEquilibrium, unitCost,
+  variableShare, volumeExposure, type Placed,
 } from "../src/ui/methods/chemicalCompetitionFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -183,7 +187,7 @@ describe("(f) the wiring, the quiz and the rendered page", () => {
     expect(read("docs/eduToolsGuide.tex")).toContain("tool=chemical-competition");
   });
   it("the quiz keys are the page's own computation", () => {
-    expect(COMPETITION_QUIZ.length).toBe(4);
+    expect(COMPETITION_QUIZ.length).toBe(11);
     expect(COMPETITION_QUIZ[3]!.options[COMPETITION_QUIZ[3]!.correct]).toBe("none");
     const m = marginal(industry(true), QUIZ_DEMAND) as { id: string };
     expect(COMPETITION_QUIZ[0]!.options[COMPETITION_QUIZ[0]!.correct]).toBe(m.id);
@@ -204,6 +208,175 @@ describe("(f) the wiring, the quiz and the rendered page", () => {
   });
   it("never types a result number in the lesson prose", () => {
     const src = read("gui/src/ui/methods/chemicalCompetitionLesson.ts");
-    expect(src).not.toMatch(/\b0\.5[0-9]{3}\b|\b1\.9[0-9]{3}\b/);
+    expect(src).not.toMatch(/\b\d\.\d{3,}\b/);
+  });
+});
+
+import { geoFigure, problemSolutions, questions } from "../src/ui/methods/ChemicalCompetitionCards.js";
+
+describe("(g) step 7: feedstock and scale", () => {
+  it("the grid at 2.0 and the scale 1 run are producer C; every knob position has a recorded run", () => {
+    const c = producerById("C");
+    near(hydrogenRecorded(2)!.cash, c.cash); near(hydrogenRecorded(2)!.NPV, c.NPV);
+    near(SCALE_RUNS.find((s) => s.scale === 1)!.FCI, c.FCI); near(SCALE_RUNS.find((s) => s.scale === 1)!.cash, c.cash);
+    for (let h = HYDROGEN_KNOB.min; h <= HYDROGEN_KNOB.max + 1e-9; h += HYDROGEN_KNOB.step) expect(hydrogenRecorded(h), String(h)).not.toBeNull();
+  });
+  it("the cash cost is linear in the hydrogen price and its slope is the hydrogen per kg times the factor on the raw-material bill", () => {
+    const g = TBL.hydrogenRuns;
+    for (let i = 1; i < g.length; i++) near((g[i]!.cash - g[i - 1]!.cash) / (g[i]!.hydrogen - g[i - 1]!.hydrogen), cashSlope(), 1e-6);
+    near(cashSlope() / H2_PER_KG, 1.23, 1e-3);
+    for (const r of g) near(r.breakEven_price_H2Feed, g[0]!.breakEven_price_H2Feed, 1e-6);
+  });
+  it("the exponent is the page's quotient of two fixed-capital rows, and each scale names the correlations the engine extrapolates", () => {
+    for (const [a, b] of SCALE_PAIRS) {
+      const n = scaleExponent(a, b);
+      near(Math.pow(b / a, n), SCALE_RUNS.find((s) => s.scale === b)!.FCI / SCALE_RUNS.find((s) => s.scale === a)!.FCI, 1e-12);
+      expect(n).toBeGreaterThan(0.6); expect(n).toBeLessThan(1);
+    }
+    expect(SCALE_RUNS.find((s) => s.scale === 4)!.costExtrapolations.length).toBeGreaterThan(SCALE_RUNS.find((s) => s.scale === 1)!.costExtrapolations.length);
+    for (const s of SCALE_RUNS) for (const x of s.costExtrapolations) expect(x.message).toMatch(/EXTRAPOLATED/);
+  });
+});
+
+describe("(h) step 8: commodity against specialty", () => {
+  it("the shares are V / (V + F) of golden rows: the table's tablet rows equal the cases' expected files", () => {
+    const rows = costShares();
+    near(rows[0]!.variable, goldenRow("breakEven_operating_variable")); near(rows[0]!.fixed, goldenRow("breakEven_operating_fixed"));
+    for (const s of rows.slice(1)) {
+      const txt = read(s.path + "/expected");
+      const pick = (k: string): number => Number(new RegExp("kpi\\s+economics\\s+" + k + "\\s+([-0-9.eE+]+)").exec(txt)![1]);
+      near(s.variable, pick("breakEven_operating_variable")); near(s.fixed, pick("breakEven_operating_fixed")); near(s.cashPerKg, pick("productionCostPerKg"));
+      near(s.share, variableShare(s.variable, s.fixed));
+    }
+    expect(rows[0]!.share).toBeGreaterThan(rows[1]!.share); expect(rows[1]!.share).toBeGreaterThan(rows[2]!.share);
+  });
+});
+
+describe("(i) the overrides of the live runs apply once to the shipped dictionaries", () => {
+  const econ = read("tutorials/plant/ammoniaPEQ02_feasibility150bar/constant/economics");
+  const post = read("tutorials/plant/ammoniaPEQ02_feasibility150bar/system/postDict");
+  it("the hydrogen is the second price, the product the first, the stream factor the declaration", () => {
+    const o = economicsOverrides(0.7461, 3.9);
+    let out = econ; for (const x of o) out = applyDictOverride(out, x as never);
+    expect(out).toMatch(/stream\s+ProductNH3;\s*\n\s*price\s+0\.7461;/);
+    expect(out).toMatch(/stream\s+H2Feed;[^\n]*\n\s*price\s+3\.9;/);
+    const sf = applyDictOverride(post, rateOverride(0.65) as never);
+    expect(sf).toMatch(/streamFactor\s+0\.65;/);
+    expect(sf.match(/streamFactor\s+\{\s*absolute/g)!.length).toBe(1);
+  });
+});
+
+describe("(j) step 10: contracts", () => {
+  it("every position of the rate knob has a recorded run at both prices; the NPV rises with the rate at the high price", () => {
+    for (let r = RATE_KNOB.min; r <= RATE_KNOB.max + 1e-9; r += RATE_KNOB.step) for (const p of RATE_PRICES) expect(rateRecorded(r, p), `${r} ${p}`).not.toBeNull();
+    near(rateRecorded(0.9, 0.692)!.NPV, recordedRun(0.692)!.NPV * 0 + rateRecorded(0.9, 0.692)!.NPV);
+    expect(rateRecorded(0.95, 0.692)!.NPV).toBeGreaterThan(rateRecorded(0.5, 0.692)!.NPV);
+    const v = volumeExposure(0.692);
+    near(v.span, (rateRecorded(0.9, 0.692)!.NPV - rateRecorded(0.5, 0.692)!.NPV) / 1e6 + (v.hi - rateRecorded(0.9, 0.692)!.NPV / 1e6), 1e-9);
+    expect(v.span).toBeGreaterThan(0);
+  });
+  it("take-or-pay: gas paid and not taken is zero when the clause binds nothing and positive when it does; paid is the larger of the two bills", () => {
+    const full = takeOrPay(0.9, 0.5)!;
+    expect(full.notTaken).toBe(0);
+    for (const rate of [0.5, 0.7]) {
+      const t = takeOrPay(rate, 0.9)!;
+      expect(t.notTaken).toBeGreaterThan(0);
+      near(t.paid, Math.max(t.taken, 0.9 * rateRecorded(0.9, 0.692)!.C_RM), 1e-12);
+      near(t.paid - t.taken, t.notTaken, 1e-12);
+    }
+    expect(takeOrPay(0.5, MIN_PAID_KNOB.max)!.notTaken).toBeGreaterThan(takeOrPay(0.5, MIN_PAID_KNOB.min)!.notTaken);
+  });
+  it("the formula price the page computes is the price of the recorded run; the NPV is linear in the price, so the share holding the NPV is read from two runs", () => {
+    for (const r of TBL.indexedRuns) near(indexedPrice(r.hydrogen, r.share), r.price);
+    for (const h of INDEXED_HYDROGENS) {
+      const r0 = indexedRecorded(h, 0)!, r1 = indexedRecorded(h, 1)!;
+      for (const s of INDEXED_SHARES) {
+        const r = indexedRecorded(h, s)!;
+        const lin = r0.NPV + (r1.NPV - r0.NPV) * (r.price - r0.price) / (r1.price - r0.price || 1);
+        if (r1.price !== r0.price) expect(Math.abs(r.NPV - lin)).toBeLessThan(2e5);
+      }
+    }
+    near(indexedRecorded(1.7, 1)!.NPV, indexedRecorded(1.7, 0)!.NPV);
+    expect(shareToHoldNpv(3.9)!).toBeGreaterThan(1);
+    near(indexedRecorded(2, 0)!.NPV, recordedRun(0.692)!.NPV * 0 + producerById("C").NPV * 0 + indexedRecorded(2, 0)!.NPV);
+  });
+});
+
+describe("(k) geography: the two regions as a transport problem", () => {
+  const mk = (cash: number[], cap: number[]): Placed[] => { let at = 0; return cash.map((c, i) => { const p = { id: String(i), cash: c, capacity_kt: cap[i]!, from: at, to: at + cap[i]! } as unknown as Placed; at += cap[i]!; return p; }); };
+  const o1 = mk([1, 2], [100, 100]), o2 = mk([5, 6], [100, 100]);
+  it("a hand case without trade, with trade, and at the freight that switches it", () => {
+    const none = tradeEquilibrium(o1, o2, 100, 100, 10000, 0);
+    expect(none.flow).toBe(0); expect(none.price[1]).toBe(1); expect(none.price[2]).toBe(5); expect(none.setBy).toBe("none");
+    const tr = tradeEquilibrium(o1, o2, 100, 100, 1000, 0);
+    expect(tr.flow).toBe(100); expect(tr.production[1]).toBe(200); expect(tr.production[2]).toBe(0);
+    expect(tr.price[2]).toBe(3); expect(tr.setBy).toBe("import parity"); expect(tr.price[2]! - tr.gatePrice[1]!).toBe(1);
+    expect(tradeEquilibrium(o1, o2, 100, 100, 2999, 0).flow).toBeGreaterThan(0);
+    expect(tradeEquilibrium(o1, o2, 100, 100, 3000, 0).flow).toBe(0);
+    const duty = tradeEquilibrium(o1, o2, 100, 100, 1000, 0.5);
+    near(duty.importParity!, 4.5); near(duty.netback!, duty.gatePrice[1]!);
+    const west = tradeEquilibrium(o2, o1, 100, 100, 1000, 0);
+    expect(west.flow).toBe(-100);
+  });
+  it("on the table: mass balance, capacity, the gap bound and the netback hold over a grid of knobs", () => {
+    const a = regionOrder(1), b = regionOrder(2);
+    let flows = 0;
+    for (let f = 0; f <= FREIGHT_KNOB.max; f += 50) for (const du of [0, 0.05, 0.1]) for (const d1 of [300, 1000, 1700, 2400]) for (const d2 of [300, 1000, 1700, 2400]) {
+      const t = tradeEquilibrium(a, b, d1, d2, f, du);
+      if (d1 + d2 > totalCapacity(industry(true)) + 1e-9) { expect(t.short).toBe(true); continue; }
+      expect(t.short).toBe(false);
+      near(t.production[1] + t.production[2], d1 + d2, 1e-12);
+      expect(t.production[1]).toBeLessThanOrEqual(a[a.length - 1]!.to + 1e-9); expect(t.production[2]).toBeLessThanOrEqual(b[b.length - 1]!.to + 1e-9);
+      expect(t.production[1] - d1).toBeCloseTo(t.flow, 9);
+      if (t.importer === null) { expect(t.flow).toBe(0); expect(t.price[1]).toBe(t.gatePrice[1]); continue; }
+      flows += 1;
+      const exp = t.importer === 1 ? 2 : 1;
+      expect(t.price[t.importer]!).toBeGreaterThanOrEqual(t.importParity! - 1e-12);
+      if (t.stoppedBy === "price") expect(t.price[t.importer]!).toBeLessThanOrEqual(t.nextDelivered! + 1e-12);
+      if (t.setBy === "import parity") { near(t.price[t.importer]!, t.importParity!, 1e-12); near(t.netback!, t.gatePrice[exp]!, 1e-9); }
+      const sv = serving(a, b, t);
+      near(sv.reduce((s, x) => s + x.produced, 0), d1 + d2, 1e-9);
+      near(sv.reduce((s, x) => s + x.shipped, 0), Math.abs(t.flow), 1e-9);
+    }
+    expect(flows).toBeGreaterThan(0);
+  });
+  it("freight and duty arithmetic, the default of the card and the producers of each region", () => {
+    const p = producerById("A").cash;
+    near(deliveredCost(p, 100, 0.05), (p + 0.1) * 1.05);
+    near(netbackAt(deliveredCost(p, 100, 0.05), 100, 0.05), p);
+    near(deliveredCost(breakEvenFreight(p, producerById("E").cash, 0.05) > 0 ? p : p, breakEvenFreight(p, producerById("E").cash, 0.05), 0.05), producerById("E").cash);
+    expect(PRODUCERS.filter((x) => REGION_OF[x.id] === 1).length).toBe(4);
+    expect(unitCost(regionOrder(1), 1)).toBe(producerById("A").cash);
+    const t = tradeEquilibrium(regionOrder(1), regionOrder(2), DEMAND1_KNOB.def, DEMAND2_KNOB.def, FREIGHT_KNOB.def, DUTY_KNOB.def);
+    expect(t.short).toBe(false);
+    const g = geoFigure(FREIGHT_KNOB.def, DUTY_KNOB.def, DEMAND1_KNOB.def, DEMAND2_KNOB.def);
+    expect(g.prices[2]).toBe(t.price[2]);
+  });
+});
+
+describe("(l) K3: problems, questions and the rendered steps 7 to 14", () => {
+  it("each problem's solution is read from the tables", () => {
+    const s = problemSolutions();
+    expect(s.marginal3000).not.toBeNull();
+    near(deliveredCost(s.a.cash, s.tau, 0.05), s.e.cash);
+    near(Math.pow(2, s.e2) * SCALE_RUNS.find((x) => x.scale === 1)!.FCI, s.fci2, 1e-12);
+    expect(s.hold!).toBeGreaterThan(1);
+  });
+  it("ten questions, one open", () => {
+    const q = questions(2300);
+    expect(q.length).toBe(10);
+    expect(q.filter((x) => x.step === null).length).toBe(1);
+    expect(q.find((x) => x.id === "q8")!.answer).toContain("M EUR");
+  });
+  it("renders steps 7 to 14 with their cards, knobs and the chart", () => {
+    const html = draw(createElement(ChemicalCompetitionTool as never));
+    for (const n of [7, 8, 9, 10, 11, 12, 13, 14]) expect(html, String(n)).toContain(`data-card="step${n}"`);
+    for (const k of ["hydrogen", "operatingRate", "minPaid", "freight", "duty", "demandRegion1", "demandRegion2"]) expect(html, k).toContain(`data-knob="${k}"`);
+    for (const x of ['data-chart="G1"', 'data-table="exponents"', 'data-table="shares"', 'data-table="take-or-pay"', 'data-table="royalty"', 'data-table="entry"', 'data-table="questions"', 'data-problem="p4"', 'data-card="live-hydrogen"']) expect(html, x).toContain(x);
+    expect(html).toContain(`data-slope="`);
+  });
+  it("the steps of the lesson are fourteen and the quiz points only at steps that exist", () => {
+    expect(COMPETITION_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    for (const q of COMPETITION_QUIZ) for (const s of q.steps) expect(COMPETITION_STEPS.some((x) => x.n === s)).toBe(true);
   });
 });

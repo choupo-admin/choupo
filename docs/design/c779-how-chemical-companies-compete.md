@@ -504,8 +504,8 @@ None blocks K1 to K3.
 Real producers' capacities and names; a forecast of any price; a cycle in
 time (the page moves demand and capacity by hand: no dynamics of
 investment); game-theoretic models of entry (cited, not derived);
-exchange rates, freight and tariffs (`plant-running-cost` step 7 holds
-FOB/CIF); the 50 bar speculation; taxes and financing of a company
+exchange rates and every trade measure beyond one freight per tonne and ONE ad valorem duty on the customs value, both declared inputs of the page in the
+geography step (K2; `plant-running-cost` step 7 holds the FOB/CIF relation and is marked, not reprinted; insurance, terminal and export duty stay out); the 50 bar speculation; taxes and financing of a company
 (`economics-from-zero`); the industrial park (C139).
 
 ## 11. Measurement record

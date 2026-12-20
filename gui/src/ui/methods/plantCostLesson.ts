@@ -227,7 +227,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       { sym: "K", means: "annual cash {@operating-cost|cost of manufacture}, without {@depreciation|depreciation}", unit: "million EUR per year" },
       { sym: "d_{\\mathrm{s}}", means: "days of sales customers still owe (receivables)", unit: "day" },
       { sym: "S", means: "annual sales at the sales price", unit: "million EUR per year" },
-      { sym: "d_{\\mathrm{k}}", means: "days of cash cost held as minimum cash", unit: "day" },
+      { sym: "d_{\\mathrm{k}}", means: "days of {@cash-cost|cash cost} held as minimum cash", unit: "day" },
       { sym: "d_{\\mathrm{y}}", means: "days of the raw-material bill still owed to suppliers (payables)", unit: "day" },
       { sym: "W_{\\mathrm{S}}", means: "working capital as a fraction of the sales", unit: "million EUR" },
       { sym: "\\alpha", means: "that fraction of the annual sales" },

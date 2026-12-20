@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   ChemicalCompetitionTool -- the chapter "How chemical companies compete"
-  (tool id `chemical-competition`; BACKLOG C779 slice K1: steps 1-6), in the
+  (tool id `chemical-competition`; BACKLOG C779 slices K1-K3: steps 1-14, the cards of steps 7-14 in ChemicalCompetitionCards.tsx), in the
   handbook form (lessonDocument.tsx).
 
   The costs are rows of recorded native runs (chemicalCompetitionTable.json);
@@ -39,7 +39,10 @@ import {
   cashMinusVariable, goldenRow, industry, lumpOverRest, marginal, marketPrice, operatingRate, producerById,
   recordedRun, runPrice, shortRunFloor, standing, sourceOf, sweepRate, totalCapacity, verdictCounts, verdict,
   type Placed,
+  DUTY_KNOB, DEMAND1_KNOB, DEMAND2_KNOB, FREIGHT_KNOB, HYDROGEN_KNOB, MIN_PAID_KNOB, RATE_KNOB, RATE_BASE_HYDROGEN, RATE_PRICES, INDEXED_HYDROGENS, INDEXED_SHARES,
+  economicsOverrides, rateOverride, indexedPrice,
 } from "./chemicalCompetitionFacts.js";
+import { Problems, Step7, Step8, Step9, Step10, Step11, Step12, Step13, Step14, type CardsCtx } from "./ChemicalCompetitionCards.js";
 
 export const COMPETITION_THEORY_LABEL = "sec:chemical-competition";
 
@@ -106,7 +109,7 @@ function CurveChart({ demand, showPublic }: { demand: number; showPublic: boolea
   );
 }
 
-interface Ctx {
+interface Ctx extends CardsCtx {
   demand: number; setDemand: (d: number) => void; lump: boolean; setLump: (b: boolean) => void;
   runAll: MethodRunState; runBefore: MethodRunState; runHigh: MethodRunState;
 }
@@ -367,6 +370,8 @@ export function competitionBlocks(ctx: Ctx): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const CARDS: Record<number, JSX.Element | undefined> = {
     1: <Step1 />, 2: <Step2 />, 3: <Step3 ctx={ctx} />, 4: <Step4 ctx={ctx} />, 5: <Step5 ctx={ctx} />, 6: <Step6 ctx={ctx} />,
+    7: <Step7 ctx={ctx} />, 8: <Step8 />, 9: <Step9 />, 10: <Step10 ctx={ctx} />, 11: <Step11 ctx={ctx} />, 12: <Step12 />, 13: <Step13 />,
+    14: <><Step14 demand={ctx.demand} /><Box mt="xs"><Problems /></Box></>,
   };
   return COMPETITION_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
@@ -381,7 +386,20 @@ export function ChemicalCompetitionTool(): JSX.Element {
   const runAll = useMethodRun(pAll === null ? null : CC_WITNESS, priceOverride(pAll ?? PUBLIC_PRICE), `all|${pAll}`, "choupoSolve");
   const runBefore = useMethodRun(pBefore === null ? null : CC_WITNESS, priceOverride(pBefore ?? PUBLIC_PRICE), `before|${pBefore}`, "choupoSolve");
   const runHigh = useMethodRun(CC_WITNESS, priceOverride(0.692), "high|0.692", "choupoSolve");
-  const ctx: Ctx = { demand, setDemand, lump, setLump, runAll, runBefore, runHigh };
+  const [hydrogen, setHydrogen] = useState<number>(HYDROGEN_KNOB.def);
+  const [rate, setRate] = useState<number>(RATE_KNOB.def);
+  const [minPaid, setMinPaid] = useState<number>(MIN_PAID_KNOB.def);
+  const [idxH, setIdxH] = useState<number>(INDEXED_HYDROGENS[1]!);
+  const [share, setShare] = useState<number>(INDEXED_SHARES[4]!);
+  const [freight, setFreight] = useState<number>(FREIGHT_KNOB.def);
+  const [duty, setDuty] = useState<number>(DUTY_KNOB.def);
+  const [d1, setD1] = useState<number>(DEMAND1_KNOB.def);
+  const [d2, setD2] = useState<number>(DEMAND2_KNOB.def);
+  const runH = useMethodRun(CC_WITNESS, economicsOverrides(null, hydrogen), `h2|${hydrogen}`, "choupoSolve");
+  const runRate = useMethodRun(CC_WITNESS, [...economicsOverrides(RATE_PRICES[1], RATE_BASE_HYDROGEN), rateOverride(rate)], `rate|${rate}`, "choupoSolve");
+  const runIdx = useMethodRun(CC_WITNESS, economicsOverrides(indexedPrice(idxH, share), idxH), `idx|${idxH}|${share}`, "choupoSolve");
+  const ctx: Ctx = { demand, setDemand, lump, setLump, runAll, runBefore, runHigh, hydrogen, setHydrogen, runH, rate, setRate, runRate, minPaid, setMinPaid,
+    idxH, setIdxH, share, setShare, runIdx, freight, setFreight, duty, setDuty, d1, setD1, d2, setD2 };
   const doc: LessonDoc = {
     form: "handbook",
     title: "How chemical companies compete",

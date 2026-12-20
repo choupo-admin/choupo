@@ -25810,7 +25810,7 @@ the vapour pressure are a recorded run, not golden rows.  Cases:
 \code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
 Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
 
-\subsection{How chemical companies compete: the cost curve and the marginal producer}\label{sec:chemical-competition}
+\subsection{How chemical companies compete: the cost curve, contracts, geography and entry}\label{sec:chemical-competition}
 
 The chapter builds an industry from one flowsheet: the feasibility stage of the green-ammonia family
 (\code{tutorials/plant/ammoniaPEQ02\_feasibility150bar}), run eight times as eight producers that differ in two scalars, the price of the hydrogen
@@ -25840,6 +25840,40 @@ line to a cheaper step of the curve.  Capacity enters in lumps and its timing is
 live at the market price by the page, with the product price of the case replaced; the net present value so obtained holds if that price held for the
 whole life of the plant.  Validity: the eight producers are one plant model; the price of a route is inside the price of the hydrogen bought; the
 public price is an import customs value and the finding that no producer of the curve earns its full cost at it is about the construction.
+Chapter steps 7 to 14 add the following.  \emph{Scale and feedstock.}  The cash cost is linear in the price $h$ of the hydrogen bought, with slope
+$\phi\,(\mathrm{d}C_\mathrm{RM}/\mathrm{d}h)/Q$ (the hydrogen bought per kilogram of product times the factor $\phi$ the costing method puts on the raw-material bill), and the
+break-even hydrogen price does not move with $h$.  The capital exponent between two scales is
+\begin{equation}\label{eq:cc-exponent}
+n_{ab}=\frac{\ln\,(I_b/I_a)}{\ln\,(s_b/s_a)} ,
+\end{equation}
+formed by the page from the fixed capital $I$ of two runs; each run names the cost correlations the engine itself announces as evaluated outside their fitted
+sizes, so the exponent belongs to the costing method and to the synthesis loop (the capital of the hydrogen plant is inside the hydrogen price), and Haldi and
+Whitcomb (1967, \emph{J.\ Polit.\ Econ.}\ 75(4), 373) and Lieberman (1987c, \emph{J.\ Ind.\ Econ.}\ 36(2), 175) are cited for plants.  \emph{Commodity and specialty.}  The
+variable share $\sigma=V/(V+F)$ of the break-even appraisal is read on golden rows of the ammonia case and of two tablet plants; cost leadership and
+differentiation are named from Porter (1980).  \emph{Integration.}  The break-even hydrogen price of a run, an engine row, is the highest hydrogen price at which the
+plant repays its capital at the declared product price; Williamson (1999 reprint, 17) and Lieberman (1991, \emph{J.\ Ind.\ Econ.}\ 39(5), 451) are cited.
+\emph{Contracts.}  The operating rate (the engine's stream factor) moves revenue, raw materials and utilities together, so the spread of the net present value over
+the rates is the volume exposure of the seller.  A take-or-pay clause on the feed obliges the plant to pay
+\begin{equation}\label{eq:cc-top}
+P_\mathrm{paid}=\max\bigl(C_\mathrm{RM}(u),\,m\,C_\mathrm{RM}(u_0)\bigr),
+\end{equation}
+where $u_0$ is the declared stream factor and $m$ the minimum paid share; the page forms it from the engine's bill, the engine runs no clause (Masten and Crocker 1985,
+\emph{Am.\ Econ.\ Rev.}\ 75(5), 1083, for the mechanism; Joskow 1987, \emph{Am.\ Econ.\ Rev.}\ 77(1), 168).  A formula price $p(h)=p_0+s\,\gamma\,(h-h_0)$ with the hydrogen per kilogram of product $\gamma$ is an
+input of the page, run by the engine; a share $s$ above one is an allocation of the general-expense factor of the costing method, not a commercial term.
+\emph{Geography.}  With the eight producers split between two regions (a declared construction), freight $\tau$ per tonne and one ad valorem duty $\delta$ on the
+customs value, the duty-paid delivered cost of producer $k$ in the other region is
+\begin{equation}\label{eq:cc-delivered}
+d_k=(c_k+\tau)(1+\delta),\qquad p_\mathrm{net}=\frac{P}{1+\delta}-\tau ,
+\end{equation}
+and $p_\mathrm{net}$ is the netback at the exporter's gate of the duty-paid price $P$.  With demands that do not react to price the equilibrium is a transport problem: product
+moves from the exporter to the importer one kilotonne at a time while the delivered cost of the exporter's next unit is below the cost of the local unit it displaces; a region whose
+demand exceeds its capacity imports the excess whatever the price.  The importer's price is the larger of its local marginal cost and the import parity $d_{k^{*}}$ of the marginal
+exporter; the price gap stays within freight and duty (equality when imports set the price) and exceeds them only when the exporter's capacity is used up; a test holds mass balance, capacity,
+the bound and the netback.  \emph{Licence, barriers, questions.}  The royalty row of \code{economics04} (a declared share of sales for a declared window) is an added line, possibly
+counted twice with the costing method's own allowance for patents and royalties; the entry band $g_k=f_k-c_k$ is the price rise an entrant needs over an incumbent's running price;
+the licensing, entry and capacity references (Arora 1997; Arora and Fosfuri 2003; Lieberman 1984, 1987a; Spence 1977; Dixit 1980; Ghemawat 1984; Porter 1979) are cited for what their titles
+and abstracts state.  Validity: the producers, the regions, the freight and the duty are constructions of the page; no cost of insurance, terminal or export duty is formed; the Official Journal
+and the tariff database were not read.
 Chapter: \code{tool=chemical-competition} of the EduTools Guide.
 
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
