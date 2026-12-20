@@ -42,6 +42,7 @@ import { useStore } from "../state/store.js";
 import { dutyText } from "../case/resultUnits.js";
 import { inkFor, phaseColor as phaseColorFor } from "./plotting/palette.js";
 import { ink } from "../theme/inks.js";
+import { ColumnPartLink } from "./ColumnPartLink.js";
 
 /** One home for the stub card background (duty and energy stubs share it). */
 const STUB_BACKGROUND = "light-dark(var(--mantine-color-white), rgba(0,0,0,0.35))";
@@ -98,6 +99,8 @@ interface StreamTerminalData {
    *  base) or "condenser" (cooling, top).  dutyKW is filled post-run from
    *  the column's Q_reboiler_kW / Q_condenser_kW KPI. */
   dutyPort?: "reboiler" | "condenser" | "Q" | "power" | "jacket";
+  /** The unit the stub is docked to. */
+  ownerUnit?: string;
   /** "unknown": a single duty whose sign the declaration does not fix --
    *  drawn neutral until the run says (case/dutySign.ts). */
   tier?: "heating" | "cooling" | "power" | "unknown";
@@ -136,7 +139,7 @@ interface StreamTerminalData {
 export function StreamTerminal({ data, selected }: NodeProps) {
   const { name, role, stream, phaseColor, phaseLabel, phaseGlyph, utilityCategory, resolved,
           streamNumber, showNumbers, streamOrigin, feedDrivenTag,
-          dutyPort, tier, dockSide, dutyKW, utilityName, dutyAlloc, dutyEurH, seed,
+          dutyPort, ownerUnit, tier, dockSide, dutyKW, utilityName, dutyAlloc, dutyEurH, seed,
           energyStub, energyKW } =
     data as StreamTerminalData;
   const prefs = useStore((s) => s.displayPrefs);
@@ -220,7 +223,9 @@ export function StreamTerminal({ data, selected }: NodeProps) {
           <Text size="13px" data-legible-primary="" aria-label={isPower ? "power" : heating ? "heating" : unknown ? "sign after run" : "cooling"}>{icon}</Text>
           <Text size="11px" fw={700} ff="monospace" tt="uppercase"
                 style={{ color, letterSpacing: 0.4 }}>
-            {dutyPort === "Q" ? "duty" : dutyPort}
+            {(dutyPort === "condenser" || dutyPort === "reboiler") && ownerUnit
+              ? <ColumnPartLink unit={ownerUnit} part={dutyPort}>{dutyPort}</ColumnPartLink>
+              : dutyPort === "Q" ? "duty" : dutyPort}
           </Text>
           {/*  ONE WORD, and the sentence in the tooltip.  The run's typed
                facts win over the declared name; where the engine has prose
