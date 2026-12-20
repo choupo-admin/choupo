@@ -156,6 +156,10 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Rachford-Rice equation",
+    defines: [
+      { id: "rachford-rice-equation", name: "Rachford-Rice equation",
+        terms: ["Rachford-Rice", "Rachford and Rice"] },
+    ],
     body: "Substituting \\(y_i = K_i x_i\\) in the component balance gives "
       + "\\(x_i = z_i/(1 + \\psi\\,(K_i - 1))\\).  The condition \\(\\sum_i (y_i - x_i) = 0\\) is then one "
       + "equation in \\(\\psi\\), due to Rachford and Rice (1952).  At fixed K-values \\(g\\) decreases "

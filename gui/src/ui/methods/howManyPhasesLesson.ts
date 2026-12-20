@@ -352,7 +352,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "is computed.  (2) For an unstable or marginal feed the test has already found a trial "
       + "composition \\(y\\) at which the tangent-plane distance is negative: the incipient "
       + "liquid, the composition the second phase starts from.  From that phase and the feed the "
-      + "engine computes a phase fraction by Rachford-Rice, improves the two compositions by "
+      + "engine computes a phase fraction by {@rachford-rice-equation|Rachford-Rice}, improves the two compositions by "
       + "successive substitution of the distribution ratios, and finishes with Newton's method on "
       + "the equal-activity equations.  The start is far from the feed, so the iteration does not "
       + "fall into the trivial pair \\(x' = x'' = z\\), which also satisfies the equations.  "

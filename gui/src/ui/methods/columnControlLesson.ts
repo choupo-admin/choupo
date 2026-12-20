@@ -133,7 +133,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       + "hard to tune once both loops are closed.  The structures differ in the kind of "
       + "handle each loop uses: in LV both composition loops drive internal flows, in DV "
       + "the top loop drives a material-balance stream directly.  Whether that helps a given "
-      + "column is a quantitative question, normally settled by a relative-gain analysis.",
+      + "column is a quantitative question, normally settled by a {@relative-gain-array|relative-gain} analysis.",
     formula: String.raw`\begin{array}{llll}
 \text{LV} & T_\mathrm{top} \leftarrow L & T_\mathrm{bot} \leftarrow V & \text{both handles are internal flows}\\
 \text{DV} & T_\mathrm{top} \leftarrow D & T_\mathrm{bot} \leftarrow V & \text{the top loop is on a product}\\
@@ -161,7 +161,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
         + "the right is the valve the controller moves to hold it.", unit: "-" },
     ],
     note: "Choupo computes no gain matrix, at any frequency, so the chapter does not score "
-      + "the structures.  The Cited heuristics view of the chart prints what published "
+      + "the structures.  The Cited {@design-heuristic|heuristics} view of the chart prints what published "
       + "authorities assert, including where two of them disagree, with the conditions of "
       + "each assertion beside the claim; the disagreements concern the question each "
       + "authority was answering.",

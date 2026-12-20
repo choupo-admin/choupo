@@ -58,6 +58,10 @@ export const RT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Design heuristic",
+    defines: [
+      { id: "design-heuristic", name: "Design heuristic",
+        terms: ["design heuristic", "design heuristics", "heuristic", "heuristics", "rule of thumb", "rules of thumb"] },
+    ],
     body: "A heuristic has three parts: the class of problem to which it applies, the choice or range it "
       + "returns, and the reason for it.  The guide states each rule as a range with its reason, and "
       + "describes a rule as a starting bet that supplies most of an answer at a small part of the effort of a "

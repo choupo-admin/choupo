@@ -232,7 +232,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       tool: "plant-cost",
       toolLabel: "Plant cost",
       stepTitle: "Purchased cost as a function of size",
-      body: "That chapter derives the rule of thumb that this step sets beside the exponent of the costing method.",
+      body: "That chapter derives the {@design-heuristic|rule of thumb} that this step sets beside the exponent of the costing method.",
     },
   },
   {

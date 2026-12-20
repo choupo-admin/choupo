@@ -80,7 +80,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "\\(j\\)-\\(i\\) contact and the energy \\(g_{ii}\\) of an \\(i\\)-\\(i\\) contact.  Only differences of "
       + "energy enter; an absolute contact energy is never needed.  The three models differ in the quantity "
       + "that is weighted and in the excess function built on it.  Wilson weights volume fractions and inserts "
-      + "them in the Flory-Huggins entropy of mixing.  NRTL weights mole fractions, multiplies the energy "
+      + "them in the Flory-Huggins {@entropy|entropy} of mixing.  NRTL weights mole fractions, multiplies the energy "
       + "difference by a non-randomness parameter \\(\\alpha\\), and sums the energies of two kinds of cell.  "
       + "UNIQUAC weights area fractions and adds the result to a combinatorial term for molecular size and "
       + "shape.  The relation assumes that one average neighbourhood represents each species and that the "

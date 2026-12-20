@@ -49,6 +49,10 @@ export const SALT_MIXING_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Solubility product",
+    defines: [
+      { id: "solubility-product", name: "Solubility product",
+        terms: ["solubility product", "solubility products"] },
+    ],
     body: "A crystal of the salt MX in contact with water dissolves until the "
       + "{@chemical-potential|chemical potential} of MX in solution equals that of the solid. On "
       + "the {@molality|molality} scale, with activity coefficients referred to infinite "
@@ -137,7 +141,7 @@ K_{\mathrm{sp},M} &= m_M\,(m_M + m_N)\;\gamma_M\,\gamma_X
   {
     n: 3,
     title: "Pitzer mixing terms",
-    body: "{@pitzer-equations|Pitzer} writes the excess Gibbs energy as a Debye-Hückel term plus "
+    body: "{@pitzer-equations|Pitzer} writes the excess Gibbs energy as a {@debye-huckel-limiting-law|Debye-Hückel} term plus "
       + "a virial series in the molalities. For each salt alone, three "
       + "parameters (β⁽⁰⁾, β⁽¹⁾, C^φ) are regressed from that salt's own "
       + "activity and osmotic data and are held in the catalogue. Two new "

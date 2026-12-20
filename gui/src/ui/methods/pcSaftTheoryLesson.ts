@@ -225,7 +225,7 @@ X^{A}_{i} &= \frac{1}{1 + \rho\sum_{j} x_{j}\sum_{B} X^{B}_{j}\,\Delta_{ij}}\\[6
   {
     n: 5,
     title: "Pressure, density roots and fugacity coefficient",
-    body: "The properties are derivatives of \\(\\tilde{a}\\). The compressibility factor and the "
+    body: "The properties are derivatives of \\(\\tilde{a}\\). The {@compressibility-factor|compressibility factor} and the "
       + "pressure follow from the derivative with respect to density at fixed temperature and "
       + "composition. The residual {@chemical-potential|chemical potential} of component \\(i\\), and with it its {@fugacity|fugacity} "
       + "coefficient, follows from the derivative of \\(N\\tilde{a}\\) with respect to the amount of "

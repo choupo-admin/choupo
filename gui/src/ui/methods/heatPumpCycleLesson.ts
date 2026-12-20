@@ -173,7 +173,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "The cycle on the T-s diagram",
-    body: "A cycle drawn with temperature upward and specific entropy across shows where the heat moves and where entropy is "
+    body: "A cycle drawn with temperature upward and specific {@entropy|entropy} across shows where the heat moves and where entropy is "
       + "made.  The dome is the saturation line of ammonia from the properties case; the four states take their entropy from "
       + "the engine's entropy ledger, each divided by the mass flow.  The evaporator is a horizontal line at the low "
       + "temperature, and the heat picked up per kilogram is the area under it, the temperature times the entropy gained.  "
@@ -213,8 +213,8 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Where the work goes: the exergy ledger",
     body: "The first law counts energy and loses no kilojoule.  The second law counts what the energy could still do.  The "
-      + "engine's exergy ledger prices every heat at the temperature of the unit that exchanges it against the temperature of the "
-      + "surroundings and lists, per unit, the exergy destroyed by irreversibility.  The work paid for ends in three places: "
+      + "engine's {@exergy|exergy} ledger prices every heat at the temperature of the unit that exchanges it against the temperature of the "
+      + "surroundings and lists, per unit, the {@exergy-destruction|exergy destroyed} by irreversibility.  The work paid for ends in three places: "
       + "the exergy of the cold that was delivered, the exergy of the heat rejected, and the sum of what the four devices "
       + "destroyed.  The sum of the three equals the work.  Which of the first two is the product depends on the use: a "
       + "refrigerator sells the first and a heat pump the second, and the ledger's plant line, which counts both, is not the "

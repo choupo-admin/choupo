@@ -219,7 +219,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
     formula: String.raw`\log_{10}\gamma_z = -A\,z^{2}\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
     where: [
       { sym: "\\gamma_z", means: "activity coefficient of an ion of charge number z" },
-      { sym: "A", means: "Debye-Hückel slope of the Davies model; 0.51 at 298.15 K", unit: "-" },
+      { sym: "A", means: "{@debye-huckel-limiting-law|Debye-Hückel} slope of the Davies model; 0.51 at 298.15 K", unit: "-" },
       { sym: "z", means: "charge number of the ion", unit: "-" },
       { sym: "I", means: "ionic strength on the molality basis", unit: "mol/kg" },
     ],

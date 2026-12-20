@@ -298,7 +298,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     id: "osmotic-model",
     title: "Osmotic pressure by the van 't Hoff relation",
     body: "The page computes the osmotic pressure as \\(\\nu c R T\\), which is the engine's default model and "
-      + "sets the osmotic coefficient to one.  Concentrated brines depart from it; the engine offers a "
+      + "sets the {@osmotic-coefficient|osmotic coefficient} to one.  Concentrated brines depart from it; the engine offers a "
       + "{@pitzer-equations|Pitzer} model for them, declared by the case.  The flux of the example reproduces the "
       + "membrane record's permeability within one per cent on the van 't Hoff pressure, a "
       + "check of the model on this one case and not a proof of it at other concentrations.",

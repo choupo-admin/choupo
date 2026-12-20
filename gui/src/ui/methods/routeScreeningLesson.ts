@@ -91,6 +91,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Stoichiometric gross margin",
+    defines: [
+      { id: "gross-margin", name: "Stoichiometric gross margin",
+        terms: ["gross margin", "gross margins"] },
+    ],
     body: "The reaction equation fixes the mass of each raw material that accompanies one kilogram of product: "
       + "\\(\\nu_P\\) kilomoles of product, of mass \\(\\nu_P M_P\\), are formed from \\(|\\nu_r|\\) kilomoles of raw material \\(r\\), of mass "
       + "\\(|\\nu_r| M_r\\). Multiplied by the prices and subtracted from the price of the product, the masses give the stoichiometric "
@@ -128,6 +132,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Atom economy",
+    defines: [
+      { id: "atom-economy", name: "Atom economy",
+        terms: ["atom economy"] },
+    ],
     body: "Atom economy is the fraction of the mass fed that appears in the product when the reaction proceeds exactly as written "
       + "(Trost, Science 254 (1991) 1471). It is the margin's physical counterpart: where the margin counts euros, the atom economy "
       + "counts kilograms. A route whose equation carries every atom of the feed into the product has \\(AE=1\\). Where a co-product "
@@ -170,7 +178,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
         eq: String.raw`n_i=n_{i,0}+\nu_i\,\xi,\qquad y_i=\frac{n_i}{\sum_j n_j}` },
       { step: "For route A, fed with 1 kmol of CO and 2 kmol of H2, the product over the species reduces to one equation in the extent.",
         eq: String.raw`K\left(\frac{P}{P^\circ}\right)^{2}=\frac{\xi\,(3-2\xi)^{2}}{4\,(1-\xi)^{3}}` },
-      { step: "The temperature enters through the van 't Hoff relation; with the enthalpy and entropy of reaction held at their values at 298.15 K, integration gives a hand estimate of K.",
+      { step: "The temperature enters through the van 't Hoff relation; with the enthalpy and {@entropy|entropy} of reaction held at their values at 298.15 K, integration gives a hand estimate of K.",
         eq: String.raw`\frac{\mathrm{d}\ln K}{\mathrm{d}T}=\frac{\Delta H^\circ}{R\,T^{2}},\qquad \ln K\approx-\frac{\Delta H^\circ_{298}}{R\,T}+\frac{\Delta S^\circ_{298}}{R}` },
     ],
     formula: String.raw`K(T)=\exp\!\left(-\frac{\Delta G^\circ(T)}{R\,T}\right)=\prod_i\left(\frac{y_i\,P}{P^\circ}\right)^{\nu_i}`,

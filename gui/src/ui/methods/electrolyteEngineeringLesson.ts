@@ -56,7 +56,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "One parameter per salt",
     body: "Bromley (1973) writes the mean activity coefficient of a single salt as the "
-      + "Debye-Hückel term in a closest-approach form, plus a term in the {@ionic-strength|ionic strength} "
+      + "{@debye-huckel-limiting-law|Debye-Hückel} term in a closest-approach form, plus a term in the {@ionic-strength|ionic strength} "
       + "with a coefficient that depends on the single parameter \\(B\\), plus a term "
       + "linear in \\(I\\). The parameter is fitted to the activity data of the salt "
       + "at 25 °C, so inside the data the equation is a smooth fit with one adjustable "
@@ -129,7 +129,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Self-tests of the run",
     body: "Each run of Bromley and Meissner prints deviations that the engine measures on "
-      + "itself, always on the same three salts at fixed ionic strengths, whatever salt the run is about: the mean activity coefficient against Bromley's equation (4), the osmotic coefficient against his equation (5), the "
+      + "itself, always on the same three salts at fixed ionic strengths, whatever salt the run is about: the mean activity coefficient against Bromley's equation (4), the {@osmotic-coefficient|osmotic coefficient} against his equation (5), the "
       + "{@gibbs-duhem|Gibbs-Duhem} relation between activity coefficient and osmotic coefficient by finite "
       + "difference, and for Meissner the split of the per-ion coefficients against the "
       + "reduced curve. They prove that the code evaluates the equations it states and that "
@@ -168,7 +168,7 @@ export const EE_LIMITS: readonly LessonLimit[] = [
     title: "No enthalpy from Meissner",
     body: "Meissner supplies the activity coefficients and the osmotic coefficient from two "
       + "separate correlations, so the engine rejects it, by name, as the source of an enthalpy "
-      + "or an entropy.",
+      + "or an {@entropy|entropy}.",
   },
 ];
 

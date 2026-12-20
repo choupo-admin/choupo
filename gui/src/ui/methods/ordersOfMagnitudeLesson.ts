@@ -82,7 +82,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "rules-of-thumb",
       toolLabel: "Design heuristics",
       stepTitle: "Deviation of a heuristic from a run",
-      body: "That chapter sets a rule of thumb beside a run of the engine and measures how far the rule is from it.",
+      body: "That chapter sets a {@design-heuristic|rule of thumb} beside a run of the engine and measures how far the rule is from it.",
     },
   },
   {
@@ -161,7 +161,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     title: "The volume of a gas, a head of water, the unit of energy",
     body: "The molar volume of an ideal gas at atmospheric pressure is one number at two temperatures: the case reads it "
       + "at the freezing point and at room temperature, and the density of any gas near ambient is its molar mass over "
-      + "that volume.  The row holds under the case's own hypothesis that the compressibility factor is one; for a state where it is "
+      + "that volume.  The row holds under the case's own hypothesis that the {@compressibility-factor|compressibility factor} is one; for a state where it is "
       + "not, see the chapter on the {@equation-of-state|equation of state}.  The pressure under a head of water is read "
       + "from the elevation row of a shipped line: the engine's pressure change over the rise it declares, per metre, "
       + "then the page's head, at the density of that line's water at its own temperature.  The kilowatt-hour is the "
@@ -191,7 +191,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "pure-fluid-states",
       toolLabel: "States of a pure fluid",
       stepTitle: "Latent heat and the slope of the saturation line",
-      body: "That chapter reads the dome of water and the latent heat as the entropy difference times the temperature.",
+      body: "That chapter reads the dome of water and the latent heat as the {@entropy|entropy} difference times the temperature.",
     },
   },
   {

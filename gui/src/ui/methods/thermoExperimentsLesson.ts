@@ -55,8 +55,8 @@ export const EXPERIMENTS_STEPS: readonly LessonStep[] = [
     body: "The system is the gas in the cylinder.  The wall and the piston are insulated, so no heat crosses "
       + "the boundary; the weights on the piston act on the boundary and supply work.  The gas is closed, so "
       + "mass is conserved and the balance is written for one mole.  The energy balance gives the work received "
-      + "by the gas from the change of its internal energy.  In the entropy balance the heat term is zero, so the entropy "
-      + "generated is the change of the gas's own entropy and cannot be negative.  An adiabatic change of a closed "
+      + "by the gas from the change of its internal energy.  In the {@entropy|entropy} balance the heat term is zero, so the {@entropy-generation|entropy "
+      + "generated} is the change of the gas's own entropy and cannot be negative.  An adiabatic change of a closed "
       + "gas is therefore isentropic only when \\(s_\\mathrm{gen}\\) is zero, that is, when it is reversible.  The "
       + "gas is in internal equilibrium only at the ends; the path between them is not a sequence of "
       + "equilibrium states when the weights are applied at once.",
@@ -276,7 +276,7 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
     title: "Gas model of the piston",
     body: "The gas is nitrogen on the cubic {@equation-of-state|equation of state} of Soave, Redlich and Kwong with the ideal-gas heat "
       + "capacity of the catalogue, so the departure from the ideal gas at 1 bar and 300 K is of the order of "
-      + "three parts in a hundred thousand in the compressibility factor.  The constant-heat-capacity values "
+      + "three parts in a hundred thousand in the {@compressibility-factor|compressibility factor}.  The constant-heat-capacity values "
       + "printed beside the engine's differ from it because the heat capacity of nitrogen rises with temperature.",
   },
   {

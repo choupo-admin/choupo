@@ -142,7 +142,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its {@triple-point|triple point}; the difference is a few millikelvin).", unit: "K" },
       { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol K)" },
       { sym: "\\Delta H", means: "The enthalpy of melting at T (liquid minus crystal), along the path of the derivation.", unit: "J/mol" },
-      { sym: "\\Delta S", means: "The entropy of melting at T, along the same path.", unit: "J/(mol K)" },
+      { sym: "\\Delta S", means: "The {@entropy|entropy} of melting at T, along the same path.", unit: "J/(mol K)" },
     ],
     derivation: [
       { step: "Along the path crystal at T, crystal at the melting point, liquid there, liquid back at T, with the heat capacities constant:",

@@ -41,10 +41,6 @@ psychro	saturation	other-sense	the saturation curve is the humidity of air satur
 merkel	saturation	other-sense	the saturation curve is the enthalpy of air saturated with vapour at the water temperature, not the line of liquid and vapour of one substance
 equilibrium-moisture	critical-point	other-sense	the critical point of a drying curve is the critical moisture content, not the end of the saturation line
 chromatography	hetp	other-sense	the plate height of a chromatographic column (van Deemter, from the peak moments), not the height of packing equivalent to one equilibrium stage
-column-exergy-heat-pump	leadsTo:What the column itself destroys	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
-column-exergy-heat-pump	leadsTo:Before and after, in energy and in exergy	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
-column-exergy-heat-pump	leadsTo:The ledger of the loop	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
-column-exergy-heat-pump	leadsTo:Against a membrane or any other separation	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 heat-between-two-streams	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
 entu	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
 merkel	transfer-unit	other-sense	the Merkel number of a cooling tower is a number of transfer units of enthalpy, not the gas-phase mass-transfer unit
@@ -72,7 +68,6 @@ standard-state	residual	other-sense	the residual (departure) enthalpy of the equ
 unifac-theory	residual	other-sense	the residual part of a split ln gamma = combinatorial + residual (UNIFAC), not the error of an equation
 dryer-diagnosis	residual	other-sense	the residual moisture X_dry of a product, not the error of an equation
 drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is the air flow through a dryer, not the flow a thermosiphon loop sustains
-utilities-heat-quality	leadsTo:Carnot factor of heat	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 reaction-enthalpy	k-value	other-sense	"298.15 K value" is the value of a quantity at 298.15 kelvin, not the vapour-liquid ratio y/x
 fitted-model-limits	fenske-equation	other-sense	Fenske is the author of the 1937 tie-line data (Varteressian and Fenske), not the minimum-stages equation
 sines-pta	cash-cost	other-sense	a trade publication's "cash cost" quoted from the project's documents, with its own perimeter (the home says so: not the appraisal's cost of manufacture)
@@ -83,4 +78,19 @@ logic-and-measurement	transfer-unit	other-sense	the transfer units of a heat exc
 logic-and-measurement	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer in a tube, not a mass-transfer coefficient
 orders-of-magnitude	cost-curve	other-sense	the purchased-cost correlation of one equipment class (a cost against size, the six-tenths rule), not the industry cost curve of producers
 orders-of-magnitude	cost-curve	other-sense	the cost curve of ONE equipment class (purchased cost against size, one cost year), not the supply curve of an industry
+laval-nozzle	relative-gain-array	other-sense	the relative change of the gas velocity along a nozzle, not the relative gain of a control pairing
+adsorbent-selection	nominal-pipe-size	other-sense	the nominal pore sizes of the zeolites (nanometres), not the nominal size of a pipe
+rankine-cycle	back-pressure	other-sense	a back-pressure turbine (exhaust above the atmosphere, sold as process steam), not the pressure on the outlet side of a relief device
+letdown	back-pressure	other-sense	the pressure downstream of a control valve raised by a restriction orifice, not the pressure on the outlet side of a relief device
+laval-nozzle	back-pressure	other-sense	the pressure of the space a nozzle discharges into, not the pressure on the outlet side of a relief device
+four-ways-mixture	set-pressure	other-sense	a pressure fixed as the specification of a bubble-point calculation, not the opening pressure of a relief device
+fluidised-beds	freeboard	other-sense	the space above a fluidised bed where entrained particles disengage, not the empty top of a bund wall
+vanheerden	ignition-delay	other-sense	the time a stirred reactor takes to jump to its hot steady state, not the induction time of a gas mixture behind a shock
+what-is-entropy	residual	other-sense	the residual entropy of a crystal at 0 K and of a real gas against the ideal gas, not the residual of an equation being solved
+what-is-exergy	residual	other-sense	the residual (departure) property of an equation of state, not the residual of an equation being solved
+what-is-exergy	ph	other-sense	the subscript ph of the physical exergy b_ph, not the acidity of a solution
+what-is-entropy	firstSentence:entropy-generation	debt	the section states the generation as the third term of the entropy balance ("The generation is the entropy created inside by irreversibilities") and never writes the two words together; the paragraphs were moved word for word from the page (C747), so no sentence was rewritten
+thermometer-trust	firstSentence:compressibility-factor	debt	the definition is the glossary line of Z (P v/(R T), equal to 1 for the ideal gas); the body writes P v = Z R T and names the factor only in the title
+bode	firstSentence:frequency-response	debt	the body describes the response of a linear system to a sinusoid (same frequency, another amplitude, shifted phase) and names it only in the title and the opening
+front-end-loading	firstSentence:estimate-class	debt	the body states what a class carries ("A class carries an end usage, a typical estimating method and an expected accuracy range") and writes the two words together only in the title
 unit-operation-principle	mole-ratio	other-sense	the ratio of the mole ratios of two components between two products (the separation factor), not the solute-free composition variable X, Y of phase contact

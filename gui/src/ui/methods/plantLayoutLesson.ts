@@ -420,8 +420,8 @@ export const PLANT_LAYOUT_LIMITS: readonly LessonLimit[] = [
       + "multi-level unit and the support of an item lie outside the model; the pipe rack is a "
       + "routing line at a declared height." },
   { id: "drainage", title: "Bund drainage",
-    body: "A bund or an impounding area is held to the capacity rule that the case states (net "
-      + "volume, with the enclosed footprints taken off, against the largest of its terms plus "
+    body: "A bund or an impounding area is held to the capacity rule that the case states ({@bund-net-volume|net "
+      + "volume}, with the enclosed footprints taken off, against the largest of its terms plus "
       + "the rain and fire-water allowances), and a liquid store that no containment encloses is "
       + "announced.  The scenarios behind those terms (which tank fails, which rain event, how "
       + "long the fire water runs) are the case's to define and defend.  The slope of open "

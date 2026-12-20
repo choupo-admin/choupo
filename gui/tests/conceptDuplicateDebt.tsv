@@ -1,16 +1,17 @@
 # C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
 # tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
-# D1 (3)
+# D1 (10)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-# D2 (25)
+plant-cost	limits/estimate-class	estimate-class	D1	debt	no	the limit is titled after the concept homed in front-end-loading (C747 leftovers); a slice of C720 retitles it by what is local (the class of this chapter's routes)
+column-control	limits/relative-gain	relative-gain-array	D1	debt	no	the limit is titled after a term of the concept homed in loop-placement (C747 leftovers); a slice of C720 retitles it by what is local
+# D2 (47)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
 four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
 database-to-parameters	nrtl-form-of-the-regression	nrtl	D2	restated	no	the regression residual is computed with the binary form (tau = b/T, a held at 0, alpha at 0.30), which the home now prints as its derivation row; marked
 methane-assembly	rate-constant-of-an-elementary-reaction	arrhenius-law	D2	restated	no	the chapter reads the three numbers of a library record into k = A T^b exp(-Ea/RT), the modified form of the home; marked in the body
 correlation-simplicity	laminar-flow-a-group-drops-out-the-other-enters-as-a-power	friction-factor	D2	restated	yes	another argument for f = 64/Re (a group drops out of the dimensional analysis), derived from the momentum balance; marked
-thermometer-trust	gas-thermometer-and-compressibility-factor	equation-of-state	D2	other-equation	yes	B = bP/RT is an auxiliary of the cubic, not the concept
 transfer-unit	film-coefficients-and-the-overall-coefficient	overall-mass-transfer-coefficient	D2	restated	yes	the chapter keeps 1/K_y = 1/k_y + m/k_x as the restatement it divides by G/a into the heights H_OG = H_G + lambda H_L; marked, derived in the home
 wegstein	fixed-point-form-of-a-recycle	tear-stream	D2	restated	no	the formula x = G(x), r(x) = G(x) - x stays: every later step is written on G and r; the derivation rows are deleted and the body marks the home
 standard-state	standard-reaction-enthalpy-at-298-15-k-and-at-the-process-temperature	kirchhoff-relation	D2	restated	no	step 8 prints the relation as the restatement of the two ways to organise a reactor balance (its subject is the choice of route, not the relation); marked, home in reaction-enthalpy step 2

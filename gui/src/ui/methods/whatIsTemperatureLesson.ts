@@ -116,7 +116,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
     title: "Thermodynamic definition",
     body: "For a simple system in equilibrium, one substance at fixed volume \\(V\\) and amount "
       + "\\(N\\) with no other way of doing work, the temperature \\(T\\) is defined by the rate at "
-      + "which the entropy \\(S\\) rises with the internal energy \\(U\\), as in the first relation below.  "
+      + "which the {@entropy|entropy} \\(S\\) rises with the internal energy \\(U\\), as in the first relation below.  "
       + "Two such systems in contact, isolated from everything else, share a fixed total energy.  The "
       + "entropy of the pair is the sum of the two, and a small transfer of energy \\(\\mathrm{d}U_1\\) "
       + "into system 1 changes it as in the second relation.  The second law requires the entropy of "

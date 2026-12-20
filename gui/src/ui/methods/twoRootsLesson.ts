@@ -81,7 +81,7 @@ export const TWO_ROOTS_STEPS: readonly LessonStep[] = [
       + "1978, which keeps that quadratic up to an acentric factor of 0.491 and takes a "
       + "cubic polynomial above it. Propane lies on the common branch, and the page's "
       + "algebra carries that branch alone. At fixed "
-      + "\\(T\\) and \\(P\\) the equation is a cubic polynomial in the compressibility factor "
+      + "\\(T\\) and \\(P\\) the equation is a cubic polynomial in the {@compressibility-factor|compressibility factor} "
       + "\\(Z\\), with one or three real roots; only a root above \\(B\\), a molar volume above "
       + "the co-volume, is a state of the fluid. Above the critical temperature the isotherm "
       + "falls monotonically and every pressure gives one root. Below it the isotherm has a "

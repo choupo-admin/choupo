@@ -340,11 +340,15 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Operating, design, set and relieving pressure",
+    defines: [
+      { id: "set-pressure", name: "Set pressure",
+        terms: ["set pressure"] },
+    ],
     body: "Four pressures, and they are four different quantities.  The "
       + "operating pressure is where the process runs.  The design pressure "
       + "is what the designer chooses to design the vessel for, above the "
       + "operating pressure with a margin so that normal swings do not lift "
-      + "the device; the Design Guide's rule of thumb, the larger of 10 % "
+      + "the device; the Design Guide's {@design-heuristic|rule of thumb}, the larger of 10 % "
       + "and 1.7 bar above the operating pressure, gives a preliminary "
       + "design pressure and nothing more.  The maximum allowable working "
       + "pressure (MAWP) is a property of the built vessel: what its actual "
@@ -392,6 +396,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Relief devices and back pressure",
+    defines: [
+      { id: "back-pressure", name: "Back pressure",
+        terms: ["back pressure"] },
+    ],
     body: "A conventional spring-loaded valve holds its disc shut with a "
       + "spring; whatever pressure sits on the outlet side pushes on the "
       + "disc too, so back pressure changes when it opens and how far it "
@@ -469,7 +477,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "K_\\mathrm{b}", means: "the back-pressure correction "
         + "(1 for a conventional valve within its limit)", unit: "-" },
       { sym: "T", means: "the relieving temperature", unit: "K" },
-      { sym: "Z", means: "the compressibility factor at relieving "
+      { sym: "Z", means: "the {@compressibility-factor|compressibility factor} at relieving "
         + "conditions", unit: "-" },
       { sym: "M", means: "the molar mass of the gas", unit: "kg/kmol" },
       { sym: "k", means: "the ratio of specific heats Cp/Cv (ideal gas)",

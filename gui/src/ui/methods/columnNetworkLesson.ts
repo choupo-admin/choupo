@@ -120,7 +120,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "and a reference, with no engine number: the tree holds no study of alternative "
       + "sequences, and the two plants of this chapter were not chosen from one.",
     note: "The Design Guide's section on the sequencing of multicomponent splits lists the "
-      + "same heuristics with their sources; the reference list below gives the textbook "
+      + "same {@design-heuristic|heuristics} with their sources; the reference list below gives the textbook "
       + "behind them.",
   },
   {

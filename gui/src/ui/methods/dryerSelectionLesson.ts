@@ -151,7 +151,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Scale and mode of operation",
     body: "The throughput decides whether the dryer is filled and emptied in lots (batch) or fed "
-      + "without interruption (continuous).  Perry's rule of thumb is that batch dryers are almost invariably used below a mean "
+      + "without interruption (continuous).  Perry's {@design-heuristic|rule of thumb} is that batch dryers are almost invariably used below a mean "
       + "throughput of 50 kg/h and continuous dryers generally above 1 t/h, either being "
       + "suitable in between (p.12-36).  The other two books put the line elsewhere: Mujumdar "
       + "says a batch dryer may suit a feed rate below 100 kg/h (p.28), and van 't Land that "

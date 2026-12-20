@@ -586,7 +586,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "of both through the cases' approach-to-equilibrium model, not the "
       + "effect of pressure alone.  It is lower at 50 bar, so to make the "
       + "same product the loop circulates more gas, and the economics pass "
-      + "reports the gross margin after raw materials and utilities for "
+      + "reports the {@gross-margin|gross margin} after raw materials and utilities for "
       + "both.",
     formula: String.raw`X_\mathrm{H_2}^\mathrm{pass} = \frac{3}{2}\,\frac{F_\mathrm{NH_3}^\mathrm{out} - F_\mathrm{NH_3}^\mathrm{in}}{F_\mathrm{H_2}^\mathrm{in}}`,
     where: [
@@ -618,7 +618,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "concrete piece of that and a partial inventory beside it.  First "
       + "the volumetric flow of the converter feed, Q = F Z R T / P, from "
       + "each loop's molar flow, temperature and pressure and the engine's "
-      + "own compressibility factor Z at that state.  The ratio of the two "
+      + "own {@compressibility-factor|compressibility factor} Z at that state.  The ratio of the two "
       + "is a product of four factors (more moles, a lower temperature, a "
       + "third of the pressure, a Z nearer 1), multiplied out in the table: "
       + "the 50 bar converter must pass about four times the volume of gas "

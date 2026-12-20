@@ -70,7 +70,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     title: "Measured, correlated and estimated values",
     body: "A measured value comes from an instrument and carries the uncertainty of the instrument and of the "
       + "sample: the normal boiling point, the critical temperature and pressure, the {@latent-heat|latent heat} at the boiling "
-      + "point, the enthalpy of formation (from calorimetry) and the third-law entropy (from heat capacities and "
+      + "point, the enthalpy of formation (from calorimetry) and the third-law {@entropy|entropy} (from heat capacities and "
       + "transition enthalpies integrated from low temperature).  The molar mass is a different case: it is the "
       + "sum of the standard atomic masses over the formula, with no model of the substance behind it.  A "
       + "correlated value is a parameter of an equation fitted to measurements; it describes the equation and "

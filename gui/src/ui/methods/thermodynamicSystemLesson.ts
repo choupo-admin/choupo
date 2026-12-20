@@ -59,7 +59,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     body: "The system is the matter or the region chosen for the calculation, and the boundary is the "
       + "closed surface that separates it from the surroundings.  The boundary is a choice: around one "
       + "machine, around a section of a plant, or around the plant with its utilities.  Three things cross "
-      + "it.  Matter crosses as streams, each carrying its own energy and entropy.  Heat crosses where the "
+      + "it.  Matter crosses as streams, each carrying its own energy and {@entropy|entropy}.  Heat crosses where the "
       + "boundary is at a temperature different from that of the surroundings.  Work crosses at a shaft, "
       + "at a moving wall or as electrical power.  The figure draws the general case.  Three switches "
       + "reduce it to the systems of practice.  A closed system exchanges no matter: a sealed vessel, a batch "
@@ -109,7 +109,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "\\dot Q_k", means: "Heat flow \\(k\\), crossing where the boundary is at \\(T_{b,k}\\).", unit: "kW" },
       { sym: "T_{b,k}", means: "Absolute temperature of the boundary where heat \\(k\\) crosses.", unit: "K" },
       { sym: "s_j", means: "Specific entropy of stream \\(j\\).", unit: "kJ/(kg K)" },
-      { sym: "\\dot S_\\mathrm{gen}", means: "Entropy generated inside the boundary per unit time.", unit: "kW/K" },
+      { sym: "\\dot S_\\mathrm{gen}", means: "{@entropy-generation|Entropy generated} inside the boundary per unit time.", unit: "kW/K" },
     ],
     note: "The energy of a stream is taken as its enthalpy.  Its kinetic and potential energy are left "
       + "out, here and in the energy balance the engine reports for a steady run, which is written on "
@@ -289,7 +289,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     ],
     note: "For a compressor or a pump the efficiency is the inverse ratio, the isentropic work over the "
       + "work supplied.  The entropy generated, multiplied by the temperature of the environment, is the "
-      + "work lost; the chapters Entropy and Exergy take the subject from here.",
+      + "work lost; the chapters Entropy and {@exergy|Exergy} take the subject from here.",
   },
   {
     n: 7,

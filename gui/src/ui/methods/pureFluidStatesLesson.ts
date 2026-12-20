@@ -95,7 +95,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
       + "line is its graph against temperature; it rises steeply and is close to a straight line on a plot of "
       + "\\(\\ln P\\) against \\(1/T\\).  The line has two ends.  At its low end it meets the lines of fusion and of "
       + "sublimation at the triple point, the one state at which solid, liquid and vapour coexist, which for water "
-      + "is also the reference state of the steam tables (internal energy and entropy of the saturated liquid set to "
+      + "is also the reference state of the steam tables (internal energy and {@entropy|entropy} of the saturated liquid set to "
       + "zero there) and, until 2019, the defining fixed point of the kelvin.  At its high end it stops at the critical "
       + "point, where the liquid and the vapour become the same phase: the difference of their densities, and "
       + "with it the {@latent-heat|latent heat} of Section 4, falls to zero.  Above the critical temperature no pressure "

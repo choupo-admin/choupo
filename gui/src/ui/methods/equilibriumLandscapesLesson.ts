@@ -277,7 +277,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "declared phase, referenced to the elements at 298.15 K: the "
         + "record's `dHf_298` at the datum temperature, or "
         + "`Component::h_formation` beyond it", unit: "J/mol" },
-      { sym: "s_i(T)", means: "the molar third-law absolute entropy of species i on "
+      { sym: "s_i(T)", means: "the molar third-law absolute {@entropy|entropy} of species i on "
         + "its declared phase: the record's `s_298` at the datum, or "
         + "`Component::s_formation` beyond it; for liquid water, the "
         + "vaporisation crossing from the ideal-gas datum", unit: "J/(mol K)" },
