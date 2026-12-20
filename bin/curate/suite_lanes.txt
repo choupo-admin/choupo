@@ -458,6 +458,7 @@ PRE  | ISO    | bin/curate/check_solids_announcements.py             | C470 (202
 PRE  | ISO    | bin/curate/check_solver_failures.py                  | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_optimisation_answers.py           | 2026-12-20: writes only its own temporary directory; compiles one probe there
 PRE  | ISO    | bin/curate/check_package_inputs.py                 | 2026-12-20: writes only its own temporary directory; compiles one probe there
+PRE  | ISO    | bin/curate/check_flash_gibbs_hull.py               | 2026-12-20: writes only its own temporary directory; compiles one probe there, four processes
 PRE  | ISO    | bin/curate/check_table_laws.py                       | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_thermo_tables.py                    | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_third_body_rate.py                  | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier

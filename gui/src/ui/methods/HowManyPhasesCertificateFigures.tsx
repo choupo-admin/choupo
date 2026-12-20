@@ -734,7 +734,7 @@ export function flashWhyPieces(live: ReturnType<typeof parseStabilityRoute>): Pi
     bench(<P>
       What the route can hide: where it finds no pair below the feed&apos;s Gibbs energy, the flash falls back to the
       minimisation and prints a NOTE line, &quot;the route from the incipient phase gave no split (...); falling back
-      to the Gibbs minimisation (Nelder-Mead)&quot; (IsothermalFlash.cpp:1145-1148), so the cheaper route never
+      to the Gibbs minimisation (Nelder-Mead)&quot; (IsothermalFlash.cpp:1146-1149), so the cheaper route never
       replaces the other silently. The line `model gibbsMinimisation;` selects the minimisation first, for teaching
       and for a comparison like the one above.
     </P>),

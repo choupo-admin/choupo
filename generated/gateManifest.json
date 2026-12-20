@@ -2225,6 +2225,11 @@
       "exit": 0,
       "claim": "check_package_inputs: OK -- shortcutColumn closes the first law on a feed at its own equilibrium (6 feeds), a component without Tc or Pc is refused by Chung and Eucken at any fraction, a pair declared twice or of one component is refused (3 equations of state, NRTL), and a pair by name keeps the origin, span and warning of its record (NRTL, Wilson, UNIQUAC).  NOT CHECKED: whether the data are right, other transport models.",
       "seconds": 2.8
+    },
+    "check_flash_gibbs_hull": {
+      "exit": 0,
+      "claim": "check_flash_gibbs_hull: OK -- 162508 binary flashes (1958 catalogued pairs) lie on the convex hull of the Gibbs energy and 2688 ternary ones have no composition below their tangent plane; none refused; 1 mixture(s) with an associating vapour not asked.  NOT checked: non-ideal vapours, phi-phi, Henry, electrolytes, phaseSet LL, more than three components.",
+      "seconds": 50.6
     }
   }
 }

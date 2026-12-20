@@ -56,12 +56,16 @@ Description
 #pragma once
 
 #include "core/Types.H"
+#include "thermo/PropertyDomainError.H"
 #include "thermo/ThermoPackage.H"
 
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <exception>
 #include <limits>
+#include <utility>
+#include <vector>
 
 namespace Choupo {
 namespace incipientPhase {
@@ -168,6 +172,56 @@ inline Result liquid(const ThermoPackage& thermo, scalar T, scalar P,
         if (dx < tol) { r.converged = true; break; }
     }
     return r;
+}
+
+//  The same question asked from MORE THAN ONE START (C1002).  A strongly
+//  non-ideal LIQUID has several minima of its own (a water-rich and an
+//  organic-rich one), and the substitution above finds the one its seed leads
+//  to.  One start per component present, a liquid nearly pure in it; a corner
+//  the package cannot price, or where a component is nonvolatile, is left out.
+inline std::vector<Result> liquidCorners(const ThermoPackage& thermo, scalar T,
+                                         scalar P, const sVector& y,
+                                         int maxIter = 200, scalar tol = 1.0e-13)
+{
+    std::vector<Result> out;
+    const std::size_t n = thermo.n();
+    std::size_t present = 0;
+    for (const scalar v : y) if (v > 0.0) ++present;
+    if (present < 2) return out;
+    constexpr scalar rich = 0.999;
+    for (std::size_t k = 0; k < n; ++k)
+    {
+        if (!(y[k] > 0.0)) continue;
+        sVector seed(n, 1.0);                     // y / seed = the corner
+        for (std::size_t i = 0; i < n; ++i)
+            if (y[i] > 0.0)
+                seed[i] = y[i] / (i == k ? rich
+                                         : (1.0 - rich) / static_cast<scalar>(present - 1));
+        try
+        {
+            Result c = liquid(thermo, T, P, y, seed, maxIter, tol);
+            if (std::isfinite(c.S) && !c.K.empty()) out.push_back(std::move(c));
+        }
+        catch (const std::exception&) { rethrowHardRefusal(); }
+    }
+    return out;
+}
+
+//  `liquid` from K0 and from every corner: the trial with the largest
+//  S = sum y / K.  A search from a finite set of starts, not a proof.
+inline Result liquidFromEveryCorner(const ThermoPackage& thermo, scalar T, scalar P,
+                                    const sVector& y, const sVector& K0)
+{
+    Result best = liquid(thermo, T, P, y, K0);
+    if (!std::isfinite(best.S)) return best;      // a nonvolatile: no vapour alone
+    int its = best.iterations;
+    for (auto& c : liquidCorners(thermo, T, P, y))
+    {
+        its += c.iterations;
+        if (c.S > best.S) best = std::move(c);
+    }
+    best.iterations = its;
+    return best;
 }
 
 } // namespace incipientPhase

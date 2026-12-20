@@ -26691,6 +26691,41 @@ ed.\ (2007), ch.~10 (successive substitution, its rate near the critical
 point, second-order finish); Whitson \& Michelsen, \emph{Fluid Phase
 Equilib.}\ 53 (1989) 51 (the negative flash).
 
+\subsection{The state of lowest Gibbs energy}
+\label{sec:flash-gibbs-descent}
+
+Equal fugacities hold at every stationary point of the Gibbs energy, and a
+strongly non-ideal liquid has several.  Water and benzene at 101\,325~Pa and
+343~K have the right state (vapour over a water-rich liquid) and a $K$-value
+iteration that can cross the miscibility gap, collapse to one phase and stop
+there, all balances closed.  Over an ideal-gas vapour, with $l_i$ the liquid
+amounts per mole of feed and $v_i = z_i - l_i$,
+\begin{equation}
+  \frac{G}{RT} = \sum_i l_i\left(\ln x_i + \ln K_i(\vec{x})\right) + \sum_i v_i \ln y_i ,
+  \qquad
+  \frac{\partial (G/RT)}{\partial l_i} = \ln x_i + \ln K_i - \ln y_i ,
+\end{equation}
+referred to the pure ideal gases at $(T,P)$; the Gibbs--Duhem equation removes
+the derivatives of $\ln\gamma$ from the gradient.  At $K$ frozen, the
+Rachford--Rice state minimises a convex function that has this same gradient at
+the current point.  The step towards it therefore lowers $G$, and is halved until
+it does: the iteration cannot end higher than it began~\cite{Michelsen}.  Two
+liquids are the same problem with $K_i = \gamma_i(\vec{x}^\alpha)/\gamma_i(\vec{x}^\beta)$.
+
+The flash runs the descent from a liquid nearly pure in each component and keeps
+the lowest state found, one phase included.  A unit's final answer is replaced,
+with an announcement, when the descent holds a lower one; a search that found
+nothing takes the descent's state.  A vapour--liquid answer whose liquid would
+split in two is published with a warning: \code{phaseSet VL} looks for one
+liquid.  The starts are finite in number, so this is a search and not a proof.
+It is asked only of an ideal-gas vapour without association and of components
+with a vapour-pressure curve.
+
+The check \code{check\_flash\_gibbs\_hull.py} compares the published states with a
+minimum found without iterating: the lower convex hull of $G(x)$ on a fixed grid
+for every catalogued binary, and the tangent plane on a triangular grid for
+ternaries.
+
 \subsection{The verdict of a bubble or dew point}
 \label{sec:saturation-equation-residual}
 
