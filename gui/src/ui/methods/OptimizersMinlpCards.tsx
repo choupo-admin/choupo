@@ -44,7 +44,7 @@ const TEXT = "var(--mantine-color-text)";
 const INK = "var(--mantine-color-dimmed)";
 
 /** The engine build whose native runs the generator recorded (the two scratch runs of the table). */
-export const MINLP_RECORD_COMMIT = "369bdaa37a";
+export const MINLP_RECORD_COMMIT = "8d8511ff83";
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: "steady/optimisation/" + c, commit: MINLP_RECORD_COMMIT });
 const golden = (names: string): string => `golden rows of ${names} (${MINLP_CASE_DIR}<case>/expected), read by ${MINLP_GENERATOR}`;
 
