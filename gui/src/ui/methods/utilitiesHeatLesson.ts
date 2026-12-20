@@ -324,7 +324,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "target goes to the cold utility.  Heat that leaves the recovery exchanger below about the "
       + "cooling-water temperature plus \\(\\Delta T_\\mathrm{min}\\) can be given only to cooling water "
       + "or air.  For such low-grade heat the alternatives are the heat pump, computed above, and the "
-      + "absorption chiller and the organic Rankine cycle, which this chapter names and does not "
+      + "{@absorption-refrigeration|absorption chiller} and the organic Rankine cycle, which this chapter names and does not "
       + "compute.  \\(U\\) and every stream value are inputs: the example is the arithmetic of the "
       + "trade-off, not a design.",
     formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,

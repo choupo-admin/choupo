@@ -474,6 +474,7 @@
         "pure-fluid-states",
         "rankine-cycle",
         "heat-pump-cycle",
+        "cold-from-heat",
         "two-roots",
         "pcsaft-theory",
         "phases-in-contact",
@@ -528,7 +529,8 @@
           "tools": [
             "pure-fluid-states",
             "rankine-cycle",
-            "heat-pump-cycle"
+            "heat-pump-cycle",
+            "cold-from-heat"
           ]
         },
         {
@@ -1301,6 +1303,12 @@
           "label": "Heat pump",
           "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
           "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         }
       ]
     },
@@ -2287,8 +2295,8 @@
       ]
     }
   ],
-  "liveTools": 159,
-  "registryTools": 160,
+  "liveTools": 160,
+  "registryTools": 161,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2340,6 +2348,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+    },
+    {
+      "id": "cold-from-heat",
+      "label": "Cold from heat",
+      "blurb": "Steam can make cold: absorption, the steam jet, and their costs.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn without a number and the records that explain why; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=cold-from-heat"
     },
     {
       "id": "thermo-experiments",

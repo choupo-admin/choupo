@@ -498,6 +498,9 @@ const OrdersOfMagnitudeTool = lazy(() =>
 const HeatPumpCycleTool = lazy(() =>
   import("./methods/HeatPumpCycleTool.js")
     .then((m) => ({ default: m.HeatPumpCycleTool })));
+const ColdFromHeatTool = lazy(() =>
+  import("./methods/ColdFromHeatTool.js")
+    .then((m) => ({ default: m.ColdFromHeatTool })));
 const StagesToHardwareTool = lazy(() =>
   import("./methods/StagesToHardwareTool.js")
     .then((m) => ({ default: m.StagesToHardwareTool })));
@@ -884,6 +887,7 @@ export function MethodsWorkspace() {
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
               : tool === "rankine-cycle" ? <RankineCycleTool />
               : tool === "heat-pump-cycle" ? <HeatPumpCycleTool />
+              : tool === "cold-from-heat" ? <ColdFromHeatTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />

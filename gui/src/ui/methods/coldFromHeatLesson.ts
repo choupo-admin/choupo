@@ -1,0 +1,301 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  Cold from heat, the chapter, as DATA (tool id `cold-from-heat`, Thermodynamics
+  family; BACKLOG C776, design docs/design/c776-heat-pumps-and-cold-from-steam.md,
+  chapter B in its REDUCED form, slice B1).
+
+  THE TASK, in one sentence: answer "can steam make cold?" with a yes and the two
+  ways, price what the engine can price (the compressor against the pump on water
+  at vacuum, the steam of a jet through the Laval chapter's ejector function) and
+  draw, without a number, what it cannot price yet (an absorption machine).
+
+  THE ANSWER COMES FIRST (decision 8 of the design): step 1 says yes and names the
+  two ways before any device is drawn.
+
+  NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Every value the page shows is a
+  row of one live run of steady/power/heatPump02_water_vacuum_cycle, a row of a
+  utility record, or the return of the Laval chapter's own ejector function; the
+  heat ratio of the jet and the reversible bound are page arithmetic in
+  coldFromHeatFacts.ts.  NO heat ratio of an absorption machine appears: the
+  engine carries neither working pair as a model of a chiller (step 3 says so and
+  names the records).
+
+  STATUS: live in its reduced form (slice B1).  The complete form waits for a
+  lithium bromide property model (request M3) and an ejector unit (M5); B2 and B3
+  replace the drawing and the perfect-gas entrainment when they land.
+\*---------------------------------------------------------------------------*/
+
+import type { LessonStep } from "./lessonStep.js";
+import type { QuizQuestion } from "./lessonQuiz.js";
+export type { LessonStep };
+
+export const COLD_OPENING = "A plant with low-pressure steam to spare in summer needs chilled water.  The question is whether "
+  + "heat can make cold.  It can, in two ways, and both are the vapour-compression machine of the heat-pump chapter with the "
+  + "compressor, the expensive device, replaced by something that runs on heat.  The chapter says what the best such machine "
+  + "could reach between three temperatures, runs the water half of the machine on the engine to show why the compressor is "
+  + "the expensive part and a pump is not, draws the absorption machine without a number and says why, and prices the steam "
+  + "jet through the ejector model of the chapter on the Laval nozzle.";
+
+export const COLD_STEPS: readonly LessonStep[] = [
+  {
+    n: 1,
+    title: "Yes: heat can drive a refrigerator, in two ways",
+    body: "Steam can generate cold.  The vapour-compression machine of the chapter on the {@heat-pump|heat pump} takes its work as "
+      + "shaft power at the compressor.  Two machines take the same step with heat instead.  The ABSORPTION machine dissolves the "
+      + "cold vapour in a liquid, lifts the solution to the high pressure with a pump, which costs little, and boils the vapour "
+      + "out again with steam in a generator.  The STEAM JET machine lets a jet of motive steam entrain the cold vapour and "
+      + "compress it in a diffuser, with no moving part.  The best either could do is bounded by the second law with no "
+      + "knowledge of the working fluid: a reversible heat engine between the heat source and the surroundings drives a "
+      + "reversible refrigerator between the cold level and the surroundings.  Each of the two factors is one the earlier "
+      + "chapters founded, the Carnot factor of heat and the Carnot {@coefficient-of-performance|coefficient of performance} of cooling, so the bound is "
+      + "their product, and it needs three temperatures only: the steam, the surroundings and the cold level.  The table "
+      + "takes the steam temperature and the cooling-water return from the utility records and the cold level from the "
+      + "evaporator of the run.",
+    derivation: [
+      { step: "A reversible heat engine takes heat from the source at the steam temperature, rejects heat at the surroundings' "
+          + "temperature and delivers work, per unit of heat taken, equal to the Carnot factor of that heat.",
+        eq: String.raw`\frac{W}{\dot Q_\mathrm{g}} = 1 - \frac{T_0}{T_\mathrm{g}}` },
+      { step: "A reversible refrigerator between the cold level and the surroundings needs that work for each unit of cold it "
+          + "moves; its coefficient of performance of cooling is the Carnot value.",
+        eq: String.raw`\frac{\dot Q_\mathrm{e}}{W} = \frac{T_\mathrm{e}}{T_0 - T_\mathrm{e}}` },
+      { step: "The cold per unit of heat taken from the source is the product of the two ratios.",
+        eq: String.raw`\zeta_\mathrm{rev} = \frac{\dot Q_\mathrm{e}}{\dot Q_\mathrm{g}} = \left(1 - \frac{T_0}{T_\mathrm{g}}\right)\frac{T_\mathrm{e}}{T_0 - T_\mathrm{e}}` },
+    ],
+    formula: String.raw`\zeta_\mathrm{rev} = \left(1 - \frac{T_0}{T_\mathrm{g}}\right)\frac{T_\mathrm{e}}{T_0 - T_\mathrm{e}}`,
+    where: [
+      { sym: "\\zeta_\\mathrm{rev}", means: "Heat ratio of the reversible heat-driven refrigerator: cold picked up per unit of heat taken from the source.", unit: "-" },
+      { sym: "W", means: "Work the reversible heat engine delivers to the reversible refrigerator.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{g}", means: "Heat taken from the heat source.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{e}", means: "Cold picked up by the refrigerator at the cold level.", unit: "kW" },
+      { sym: "T_\\mathrm{g}", means: "Temperature of the heat source: the supply temperature of the low-pressure steam record.", unit: "K" },
+      { sym: "T_0", means: "Temperature of the surroundings, where heat is rejected: the return temperature of the cooling-water record.", unit: "K" },
+      { sym: "T_\\mathrm{e}", means: "Temperature of the cold level: the evaporating temperature the evaporator of the run prints.", unit: "K" },
+    ],
+    leadsTo: { tool: "utilities-heat-quality", toolLabel: "Heating and cooling utilities", stepTitle: "Carnot factor of heat",
+      body: "That chapter founds the Carnot factor of heat used here as the work a unit of heat at the steam's temperature is worth, and the work of cold." },
+    note: "The bound belongs to no fluid and no device.  A real machine reaches a fraction of it, and the page quotes no value of that fraction.",
+  },
+  {
+    n: 2,
+    title: "The compressor is the expensive part: a liquid is cheap to pump",
+    body: "The water half of the machine runs on the engine on the IAPWS industrial formulation of water and steam.  Water evaporating at a cold level held under vacuum "
+      + "gives the cold; the vapour has to be lifted to the pressure at which it condenses against cooling water.  The "
+      + "compressor that does it works on a very large volume of a very thin vapour, and the run prints what that costs in "
+      + "kilowatts against the kilowatts of cold.  The same mass of water as LIQUID, lifted across the same two pressures "
+      + "by an open pump, costs watts, because a liquid is nearly incompressible and its molar volume is small by a factor "
+      + "of the density ratio.  That is the whole idea of absorption: if the vapour can be turned into a liquid at the LOW "
+      + "pressure, the lift is nearly free, and what remains is to get the vapour back out of that liquid at the high "
+      + "pressure, which takes heat.  The comparison is of equal masses; a real absorption machine pumps a solution of "
+      + "several times the mass of the refrigerant, so the saving the table shows is the upper end of what the idea offers.  "
+      + "The run's {@vapour-compression-cycle|vapour-compression} loop is that of the heat-pump chapter, on water, and "
+      + "its first law closes in the same way.",
+    formula: String.raw`\dot W_\mathrm{pump} = \dot V\,\Delta P / \eta, \qquad \dot W_\mathrm{comp} = \dot m\,(h_\mathrm{out} - h_\mathrm{in})`,
+    where: [
+      { sym: "\\dot W_\\mathrm{pump}", means: "Shaft power of the liquid pump (engine kpi of the pump).", unit: "W" },
+      { sym: "\\dot V", means: "Volume flow of the liquid water.", unit: "m3/s" },
+      { sym: "\\Delta P", means: "Pressure rise from the evaporating pressure to the condensing pressure.", unit: "Pa" },
+      { sym: "\\eta", means: "Isentropic efficiency of the pump.", unit: "-" },
+      { sym: "\\dot W_\\mathrm{comp}", means: "Shaft power of the compressor (engine kpi of the compressor).", unit: "kW" },
+      { sym: "\\dot m", means: "Mass flow of the refrigerant.", unit: "kg/s" },
+      { sym: "h_\\mathrm{in}, h_\\mathrm{out}", means: "Specific enthalpy of the vapour entering and leaving the compressor.", unit: "kJ/kg" },
+    ],
+    note: "The two rows come from one run: the loop and the open pump line share the case, the mass flow and the two pressures.",
+  },
+  {
+    n: 3,
+    title: "Absorption: dissolve, pump, boil out",
+    defines: [
+      { id: "absorption-refrigeration", name: "Absorption refrigeration",
+        terms: ["absorption refrigeration", "absorption chiller", "absorption machine"] },
+    ],
+    body: "An absorption machine keeps the condenser, the {@throttling|expansion valve} and the evaporator of the vapour-compression loop and "
+      + "replaces the compressor with three devices.  The ABSORBER takes the cold vapour into a liquid that is hungry for it, "
+      + "and the heat of absorption goes to cooling water.  The SOLUTION PUMP lifts the solution to the high pressure.  The "
+      + "GENERATOR, heated by steam, boils the refrigerant out of the solution at the high pressure, and a solution heat "
+      + "exchanger returns the heat of the strong solution to the weak one on its way.  Two working pairs are common: water "
+      + "as the refrigerant with a lithium bromide solution as the absorbent, which chills water and cannot go below the "
+      + "freezing point of water; and ammonia as the refrigerant with water as the absorbent, which reaches below freezing "
+      + "and needs a rectifier because water also evaporates in the generator.  The half of the machine with the "
+      + "condenser, the valve and the evaporator is the loop of the run above, live.  The solution half is a drawing, and "
+      + "the box under it says why it carries no number.",
+    note: "The lithium bromide model and the ammonia-water model are requests to the engine session, named in the limits.",
+  },
+  {
+    n: 4,
+    title: "What the heat costs: the heat ratio",
+    defines: [
+      { id: "heat-ratio", name: "Heat ratio",
+        terms: ["heat ratio", "thermal coefficient of performance"], not: ["specific heat ratio"] },
+    ],
+    body: "A heat-driven machine is paid in heat, so its measure of success is the heat ratio: the cold picked "
+      + "up per unit of heat taken from the source.  It is the counterpart of the {@coefficient-of-performance|coefficient "
+      + "of performance} of the compressor machine, and the two must not be compared as they stand: one is paid in heat at "
+      + "the steam's temperature and the other in shaft work.  The fair comparisons are in exergy, where each unit of heat is "
+      + "weighed by its Carnot factor, or in primary energy, where each unit of work is weighed by the plant that made it.  "
+      + "The page shows the reversible bound of the first step, which no machine passes, and the compressor machine's coefficient of "
+      + "performance of the run beside it, each marked with its origin.  A heat ratio measured or published for a real "
+      + "absorption machine enters this chapter only as a quotation of a verified reference, in the reference's words and "
+      + "conditions; with no such quotation the page states that a real machine reaches a fraction of the bound and that the "
+      + "engine cannot yet say which fraction.",
+    formula: String.raw`\zeta = \frac{\dot Q_\mathrm{e}}{\dot Q_\mathrm{g}}, \qquad \zeta \le \zeta_\mathrm{rev}`,
+    where: [
+      { sym: "\\zeta", means: "Heat ratio of a heat-driven refrigerator.", unit: "-" },
+      { sym: "\\dot Q_\\mathrm{e}", means: "Cold picked up in the evaporator.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{g}", means: "Heat taken from the heat source (the generator of an absorption machine, the boiler of a jet).", unit: "kW" },
+      { sym: "\\zeta_\\mathrm{rev}", means: "The reversible bound of the first step.", unit: "-" },
+    ],
+    note: "The heat the machine rejects to the cooling tower is the cold plus the heat paid, by the first law.",
+  },
+  {
+    n: 5,
+    title: "The steam jet: an ejector for a compressor",
+    defines: [
+      { id: "steam-jet-refrigeration", name: "Steam-jet refrigeration",
+        terms: ["steam-jet refrigeration", "steam jet refrigeration", "steam jet machine"] },
+    ],
+    body: "The steam jet machine keeps the water half of the loop and replaces the compressor with an ejector: motive steam "
+      + "expands through a Laval nozzle, entrains the cold vapour from the evaporator, the two mix and a diffuser lifts the "
+      + "mixture to the condenser pressure.  The chapter on the Laval nozzle builds that ejector on a one-dimensional model "
+      + "with assumed efficiencies, and this step calls its own function, never a second copy, at the pressure ratio of the "
+      + "run and at that chapter's motive steam.  The function returns the entrainment ratio, the mass of cold vapour lifted "
+      + "per unit mass of motive steam.  The heat ratio is then the cold per kilogram of cold vapour, which the engine "
+      + "prints, times that entrainment ratio, over the heat the boiler spends per kilogram of motive steam, which the "
+      + "engine prints for a boiler line of the same case.  The product mixes an engine number with a model number and is "
+      + "marked so.  The model treats steam as a dry perfect gas while the real jet expands steam that partly condenses "
+      + "in the nozzle, so the model overstates the energy of the jet; the number is an {@order-of-magnitude|order of magnitude} with a stated "
+      + "bias, not a design value.",
+    formula: String.raw`\zeta_\mathrm{jet} = \omega\,\frac{q_\mathrm{e}}{q_\mathrm{b}}`,
+    where: [
+      { sym: "\\zeta_\\mathrm{jet}", means: "Heat ratio of the steam jet machine on this model.", unit: "-" },
+      { sym: "\\omega", means: "Entrainment ratio from the Laval chapter's ejector function: kg of cold vapour per kg of motive steam.", unit: "-" },
+      { sym: "q_\\mathrm{e}", means: "Cold picked up per kg of cold vapour, from the run: evaporator duty over mass flow.", unit: "kJ/kg" },
+      { sym: "q_\\mathrm{b}", means: "Heat the boiler spends per kg of motive steam, from the run: boiler duty over mass flow.", unit: "kJ/kg" },
+    ],
+    leadsTo: { tool: "laval-nozzle", toolLabel: "Laval nozzle", stepTitle: "The steam ejector",
+      body: "That chapter holds the ejector model, its efficiencies and its limits; this step reads its function and its motive steam." },
+    note: "Condensing the motive steam as well as the cold vapour adds to what the cooling tower rejects: the jet's condenser takes both.",
+  },
+  {
+    n: 6,
+    title: "Which one, when",
+    body: "The three machines answer three different situations.  The compressor machine suits a site with cheap electricity and "
+      + "no spare heat; its price is shaft work and its ratio is the coefficient of performance of the heat-pump chapter.  The "
+      + "absorption machine suits a site with waste heat or spare steam at a temperature above about the boiling point of "
+      + "water; its price is heat and its pump takes watts.  The steam jet machine suits steam, no moving parts and vacuum "
+      + "service on water; its price is the motive steam and its limit is the lowest temperature at which water is a "
+      + "refrigerant.  Each machine rejects to the cooling tower the cold it moved plus what it was paid, by the first law, and "
+      + "the machines paid in heat reject more per unit of cold because the heat paid is larger than the work of a "
+      + "compressor.  The table sets, for each machine, what drives it and what the engine can show today.",
+    note: "Each cell of the table is an engine row, a page ratio or a statement of what the engine cannot yet show; an empty cell is not filled with a typical value.",
+  },
+];
+
+export const COLD_LIMITS: readonly { id: string; title: string; body: string }[] = [
+  {
+    id: "absorption-drawn",
+    title: "Absorption is drawn, and no number is shown",
+    body: "The records of the catalogue carry lithium bromide in water as a {@pitzer-equations|Pitzer} pair at one temperature and ammonia in "
+      + "water as a dilute {@henry-law|Henry constant}.  A chiller works far outside both.  Showing a number of an absorption machine would "
+      + "be planting one.  The model of the pair over the working range (request M3) and of the ammonia pair (request M4) "
+      + "are the engine session's.",
+  },
+  {
+    id: "jet-model",
+    title: "The jet is a dry perfect-gas model with assumed efficiencies",
+    body: "The entrainment ratio is that of the Laval chapter's one-dimensional model: steam as a dry perfect gas, three assumed "
+      + "efficiencies, constant-pressure mixing.  Real motive steam expands wet and the model overstates the energy of the jet, so "
+      + "the heat ratio of the page is an order of magnitude with a bias in one direction.  An ejector unit on the real "
+      + "fluid (request M5) replaces it.",
+  },
+  {
+    id: "water-floor",
+    title: "Water as the refrigerant stops at its freezing point",
+    body: "The run evaporates water at five degrees Celsius.  Below the freezing point water is ice and the cycle ends; a "
+      + "machine for lower temperatures uses ammonia as the refrigerant.  Water at vacuum also needs a very large volume of "
+      + "vapour per unit of cold, which is why its compressor is large and its jet is a vacuum device.",
+  },
+  {
+    id: "condenser-load",
+    title: "The loop is run, the jet's condenser is not",
+    body: "The run closes the loop of a compressor machine on water.  The boiler of the jet is a separate line of the same "
+      + "case that heats liquid to the motive state; the case does not condense the motive steam together with the cold "
+      + "vapour, so the heat the cooling tower receives from a jet machine is stated by the first law and not run.",
+  },
+  {
+    id: "no-pressure-drop",
+    title: "Ideal exchangers",
+    body: "Each exchanger holds its pressure and the fluid leaves the evaporator and the condenser at {@saturation|saturation}: no approach "
+      + "temperature, no pressure drop, no heat loss, as in the heat-pump chapter.",
+  },
+];
+
+export const COLD_PROBLEMS: readonly { n: number; title: string; statement: string }[] = [
+  {
+    n: 1, title: "The bound for chilled water",
+    statement: "Steam at the supply temperature of the low-pressure steam record drives a refrigerator that rejects to the "
+      + "cooling-water return of its record and chills at the evaporating temperature of the run.  Calculate the Carnot "
+      + "factor of the steam, the Carnot coefficient of performance of cooling between the cold level and the surroundings, "
+      + "and the reversible heat ratio.  Then calculate the steam heat needed for one megawatt of cold at that reversible "
+      + "limit.",
+  },
+  {
+    n: 2, title: "A pump against a compressor",
+    statement: "The run lifts a refrigerant mass flow across two pressures with a compressor and, as a separate line, lifts the same "
+      + "mass flow of liquid with a pump.  Calculate the ratio of the two shaft powers and the ratio of the two pressures, "
+      + "and explain in a sentence why the first is so much larger than the second.",
+  },
+  {
+    n: 3, title: "A steam jet for chilled water",
+    statement: "The jet of the chapter, at the motive steam of the Laval chapter, entrains the cold vapour of the run.  Calculate "
+      + "the entrainment ratio, the motive steam needed for the mass flow of cold vapour of the run, and the heat ratio of the "
+      + "jet.  State which of the three numbers is an engine row and which is the model's.",
+  },
+];
+
+export const COLD_QUIZ: readonly QuizQuestion[] = [
+  {
+    id: "cold-yes",
+    q: "Can heat, such as spare steam, be used to generate cold?",
+    options: ["Yes: an absorption machine or a steam jet takes heat where a compressor takes work", "No: cold needs shaft work in every machine", "Only with a compressor driven by a steam turbine", "Only below the freezing point of water"],
+    correct: 0,
+    feedback: "The first step of the chapter says yes and names the two ways.  Both keep the condenser, the valve and the evaporator of the compressor machine and replace the compressor by something that runs on heat.",
+    steps: [1],
+  },
+  {
+    id: "cold-pump-cheap",
+    q: "Why does an absorption machine take so little electricity for its pump compared with a compressor?",
+    options: ["The pump lifts a liquid, which is nearly incompressible", "The pump runs at lower speed", "The generator does the lifting", "The pump lifts less mass than the compressor"],
+    correct: 0,
+    feedback: "A liquid has a small volume per unit mass, so lifting it across a pressure difference takes work in proportion to that small volume; the table of step 2 puts the pump's watts beside the compressor's kilowatts for the same mass and the same two pressures.",
+    steps: [2],
+  },
+  {
+    id: "cold-bound",
+    q: "What does the reversible heat ratio of step 1 depend on?",
+    options: ["Three temperatures: the heat source, the surroundings and the cold level", "The refrigerant chosen", "The pressure of the generator", "The efficiency of the pump"],
+    correct: 0,
+    feedback: "The second law bounds the machine with no knowledge of the fluid or of the devices: a reversible engine driving a reversible refrigerator needs the three temperatures only.",
+    steps: [1],
+  },
+  {
+    id: "cold-jet-bias",
+    q: "Why is the heat ratio of the steam jet on this page an order of magnitude and not a design value?",
+    options: ["The ejector model treats steam as a dry perfect gas with assumed efficiencies", "The engine cannot run water", "The cold vapour is not entrained", "The boiler is not on the engine"],
+    correct: 0,
+    feedback: "The entrainment ratio comes from the model of the Laval chapter, which assumes a dry perfect gas and three efficiencies; real motive steam expands wet, so the model overstates the jet's energy.",
+    steps: [5],
+  },
+];

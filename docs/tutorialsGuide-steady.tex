@@ -15976,6 +15976,67 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \end{tutgolden}
 
 \clearpage
+\tutentry{heatPump02\_water\_vacuum\_cycle}{tutorials/steady/power/heatPump02\_water\_vacuum\_cycle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (72.5,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (75.4,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (78.3,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (81.2,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (liquidPump) at (0.0,-0.0) {\textbf{liquidPump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (motiveBoiler) at (0.0,-1.7) {\textbf{motiveBoiler}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+  \draw[->] ($(liquidPump.west)+(-1.05,0.00)$) -- ($(liquidPump.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {coldLiquid};
+  \draw[->] ($(motiveBoiler.west)+(-1.05,0.00)$) -- ($(motiveBoiler.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {boilerFeed};
+  \draw[->] ($(liquidPump.east)+(0,0.00)$) -- ($(liquidPump.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {pumpedLiquid};
+  \draw[->] ($(motiveBoiler.east)+(0,0.00)$) -- ($(motiveBoiler.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {motiveSteam};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of WATER as the refrigerant (IAPWS-IF97) between 5 and 40 degC, evaporating under vacuum, plus the same mass of liquid pumped across the same two pressures: the compressor costs kilowatts, the pump watts (the idea behind absorption cooling).}
+\begin{tutnarrative}
+the same four devices with WATER as the refrigerant, and the pump beside them
+
++-$\to$ [evaporator] -$\to$ vapourLP -$\to$ [compressor] -$\to$ vapourHP --+ | | twoPhaseLP [condenser] \textasciicircum{} | +------------------ [expansionValve] <------- liquidHP <-------+
+
+coldLiquid -$\to$ [liquidPump] -$\to$ pumpedLiquid (a separate line)
+
+Water on IAPWS-IF97. The two PRESSURES are the specification of the cycle: the saturation pressures of 5 degC and 40 degC from the steamTables operations of the companion run (IF97, release R7-97(2012)), typed with their printed digits: psat(278.15 K) = 872.5748611 Pa psat(313.15 K) = 7384.427487 Pa The valve is isenthalpic; the evaporator delivers saturated vapour, the condenser saturated liquid; the compressor is adiabatic with isentropic efficiency 0.75. The shaft work and both duties are RESULTS.
+
+The pump takes the SAME mass of liquid water at the evaporating pressure to the condensing pressure. It is not part of the loop: it is the engine's price of lifting a LIQUID across the pressures the compressor lifts a VAPOUR across (the idea that absorption cooling uses).
+
+The motive boiler is a third separate line: the liquid at the condensing temperature raised to steam at 8 bar and 453.15 K, the motive state of the steam ejector of the chapter laval-nozzle. Its duty per kg is the price of the heat that drives a steam jet; it takes no part in the loop.
+
+The loop is slaved (the liquid state is fixed by the condensing pressure), so the tear is the liquid with Wegstein at q = 0, as in rankine05.
+
+\end{tutnarrative}
+\tutreadme{The four devices of heatPump01\_ammonia\_cycle with water on IAPWS-IF97 (pureFluids \{ water \{ method IF97; \} \}) between 5 degC (278.15 K) and 40 degC (313.15 K): an expansion valve, an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid), 3.6 kmol/h = 0.018 kg/s, the liquid as the tear (Wegstein, q = 0). The evaporator runs under vacuum: the two pressures, 872.5748611 Pa and 7384.427487 Pa, are the saturation pressures of the two temperatures, taken from a steamTables saturation operation (IAPWS-IF97, release R7-97(2012)) and typed with their printed digits. The work and both duties are RESULTS.}
+\tutreadme{Two separate lines stand beside the loop and take no part in it:}
+\tutreadme{$\ast$ liquidPump, an open pump (type pump, P\_out the condensing pressure, eta 0.75) on the SAME mass of liquid water (feed coldLiquid, 278 K, at the evaporating pressure). It is the engine's price of lifting a LIQUID across the two pressures the compressor lifts a VAPOUR across, the fact behind absorption cooling. The feed is 0.15 K below the saturation temperature of its pressure, so that it is a liquid by declaration and not on the saturation curve. $\ast$ motiveBoiler, a phaseChanger on liquid at the condensing temperature (feed boilerFeed, 8 bar) to steam at 8 bar and 453.15 K (superheat over the saturation temperature of 8 bar). The state is the motive steam of the steam ejector of the Laval chapter (laval-nozzle, step "The steam ejector"); the duty per kilogram is the heat a steam jet spends per kilogram of motive steam.}
+\tutreadme{Read by the EduTool chapter cold-from-heat (C776 slice B1, "Cold from heat", live): it runs this case once, reads the cold, the compressor, the pump and the boiler from its rows, and sets the compressor against the pump. The valve P, the compressor P\_out and the pump P\_out each stand alone on a line of system/flowsheetDict.}
+\tutreadme{$\ast$ cold picked up in the evaporator +42.201 kW at 278.15 K $\ast$ compressor shaft work 8.6513 kW, outlet 529.62 K (isentropic 468.27 K) $\ast$ condenser duty -50.852 kW at 313.15 K $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's residual 2.6e-12 kW (globalEnergyBoundary) $\ast$ vapour fraction after the valve 0.058866 (the enthalpy is kept; 6 \% of the liquid flashes) $\ast$ the pump: 0.15643 W for the same 0.018 kg/s across the same two pressures: the compressor's work is 55 310 times that (page arithmetic, the ratio of two engine powers) $\ast$ the motive boiler: 47.275 kW for 0.018 kg/s of steam at 8 bar and 453.15 K (2 624 kJ/kg of motive steam, page arithmetic) $\ast$ COP of cooling (page arithmetic, one function, the engine prints no COP): 42.201 / 8.6513 = 4.878, against the Carnot value 278.15 / 35 = 7.947 between the two saturation temperatures}
+\tutreadme{The mass balance of the loop reads NOT\_APPLICABLE, reason CLOSED\_CYCLE (as rankine05); the second law holds in every unit.}
+\begin{tutgolden}
+\goldrow{stream}{boilerFeed}{F}{0.001}
+\goldrow{stream}{boilerFeed}{T}{313.15}
+\goldrow{stream}{coldLiquid}{F}{0.001}
+\goldrow{stream}{coldLiquid}{T}{278}
+\goldrow{stream}{liquidHP}{F}{0.001}
+\goldrow{stream}{liquidHP}{T}{313.15}
+\goldrow{stream}{motiveSteam}{F}{0.001}
+\goldrow{stream}{motiveSteam}{T}{453.150010814}
+\goldrow{stream}{pumpedLiquid}{F}{0.001}
+\goldrow{stream}{pumpedLiquid}{T}{278.000522042}
+\goldrow{stream}{twoPhaseLP}{F}{0.001}
+\goldrow{stream}{twoPhaseLP}{T}{278.15}
+\goldrow{stream}{vapourHP}{F}{0.001}
+\goldrow{stream}{vapourHP}{T}{529.624890549}
+\goldmore{105}
+\end{tutgolden}
+
+\clearpage
 \tutentry{rankine01\_water}{tutorials/steady/power/rankine01\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

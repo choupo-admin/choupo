@@ -94,6 +94,8 @@ export const POWER_PRICE_KNOB = { id: "powerPrice", label: "price of electricity
 /** Assumed by the page: motive and suction temperatures, the pump's efficiency, the hours. */
 export const MOTIVE_T_K = 453.15;      // near saturation at 10 bar; held for every motive pressure
 export const SUCTION_T_K = 313.15;
+/** Motive pressure of the chapter's worked ejector problem (problem 5), Pa; chapters that run the same ejector read it here. */
+export const JET_MOTIVE_P = 8e5;
 export const PUMP_ETA = 0.5;
 export const HOURS_PER_YEAR = 8000;
 export const P_ATM = 101325;
@@ -472,7 +474,7 @@ export function LavalNozzleTool(): JSX.Element {
   const kF = kOf("flue", 1000), mwF = ENGINE_GAS.flue.MW, maF = machFromPressure(1 / 5, kF), tF = 1000 / tRatio(maF, kF);
   const kS = kOf("steam", 500), shS = normalShock(1.8, kS);
   const kN = kOf("air", 300), limN = backLimits(2.5, kN), stN = nozzleState(2.5, kN, 0.5);
-  const ejP: EjectorInput = { k: kOf("steam", MOTIVE_T_K), MW: ENGINE_GAS.steam.MW, Pm: 8e5, Tm: MOTIVE_T_K, Ps: 6000, Ts: SUCTION_T_K, ...EJECTOR_ETA };
+  const ejP: EjectorInput = { k: kOf("steam", MOTIVE_T_K), MW: ENGINE_GAS.steam.MW, Pm: JET_MOTIVE_P, Tm: MOTIVE_T_K, Ps: 6000, Ts: SUCTION_T_K, ...EJECTOR_ETA };
   const wP = ejectorEntrainment(ejP, 3), steamP = wP ? 50 / wP : NaN;
   const problems = (
     <Stack gap="sm" data-problems="">

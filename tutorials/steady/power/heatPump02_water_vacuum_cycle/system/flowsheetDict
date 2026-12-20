@@ -1,0 +1,113 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  heatPump02_water_vacuum_cycle  --  the same four devices with WATER as the
+                                   refrigerant, and the pump beside them
+
+     +--> [evaporator] --> vapourLP --> [compressor] --> vapourHP --+
+     |                                                              |
+  twoPhaseLP                                                   [condenser]
+     ^                                                              |
+     +------------------ [expansionValve] <------- liquidHP <-------+
+
+     coldLiquid --> [liquidPump] --> pumpedLiquid      (a separate line)
+
+  Water on IAPWS-IF97.  The two PRESSURES are the specification of the cycle:
+  the saturation pressures of 5 degC and 40 degC from the steamTables
+  operations of the companion run (IF97, release R7-97(2012)), typed with
+  their printed digits:
+      psat(278.15 K) = 872.5748611 Pa   psat(313.15 K) = 7384.427487 Pa
+  The valve is isenthalpic; the evaporator delivers saturated vapour, the
+  condenser saturated liquid; the compressor is adiabatic with isentropic
+  efficiency 0.75.  The shaft work and both duties are RESULTS.
+
+  The pump takes the SAME mass of liquid water at the evaporating
+  pressure to the condensing pressure.  It is not part of the loop: it is the
+  engine's price of lifting a LIQUID across the pressures the compressor lifts
+  a VAPOUR across (the idea that absorption cooling uses).
+
+  The motive boiler is a third separate line: the liquid at the condensing
+  temperature raised to steam at 8 bar and 453.15 K, the motive state of the
+  steam ejector of the chapter laval-nozzle.  Its duty per kg is the price of
+  the heat that drives a steam jet; it takes no part in the loop.
+
+  The loop is slaved (the liquid state is fixed by the condensing pressure), so
+  the tear is the liquid with Wegstein at q = 0, as in rankine05.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        expansionValve;
+        type        valve;
+        in          liquidHP;
+        outputs     ( twoPhaseLP );
+        operation
+        {
+            P 872.5748611 Pa;
+        }
+    }
+
+    {
+        name        evaporator;
+        type        phaseChanger;
+        in          twoPhaseLP;
+        outputs     ( vapourLP );
+        operation
+        {
+            outletState saturatedVapour;
+        }
+    }
+
+    {
+        name        compressor;
+        type        compressor;
+        in          vapourLP;
+        outputs     ( vapourHP );
+        operation
+        {
+            P_out 7384.427487 Pa;
+            eta   0.75;
+        }
+    }
+
+    {
+        name        condenser;
+        type        phaseChanger;
+        in          vapourHP;
+        outputs     ( liquidHP );
+        operation
+        {
+            outletState saturatedLiquid;
+        }
+    }
+
+    {
+        name        liquidPump;
+        type        pump;
+        in          coldLiquid;
+        outputs     ( pumpedLiquid );
+        operation
+        {
+            P_out 7384.427487 Pa;
+            eta   0.75;
+        }
+    }
+
+    {
+        name        motiveBoiler;
+        type        phaseChanger;
+        in          boilerFeed;
+        outputs     ( motiveSteam );
+        operation
+        {
+            superheat 9.5865 K;
+        }
+    }
+);

@@ -27326,6 +27326,38 @@ The volumetric cooling capacity of the working-fluid step is $\rho_\mathrm{V} q_
 Validity: the ledger's exergy of the cold is a lower bound (the heat is priced at the stream's temperature, below the room that gives it); the compressor and the valve paths on the diagrams are
 the page's straight segments between engine states.
 
+\subsection{Cold from heat: the reversible bound, the pump against the compressor and the steam jet}\label{sec:cold-from-heat}
+The EduTool \emph{Cold from heat} (C776, slice B1, reduced form) answers whether spare steam can make cold, with the case
+\code{steady/power/heatPump02\_water\_vacuum\_cycle}: water on IAPWS-IF97 round \code{expansionValve} $\to$ \code{evaporator} $\to$ \code{compressor} $\to$
+\code{condenser} between 5 and 40~$^\circ$C (872.57~Pa and 7384.4~Pa), with two lines beside the loop, \code{liquidPump} and \code{motiveBoiler}.  Symbols:
+$T_\mathrm{g}$ the temperature of the heat source, $T_0$ that of the surroundings, $T_\mathrm{e}$ the cold level (K); $\dot Q_\mathrm{e}$ the cold and $\dot Q_\mathrm{g}$ the
+heat taken from the source (kW); $\zeta$ the heat ratio; $\omega$ the entrainment ratio of the ejector (kg of cold vapour per kg of motive steam).
+\paragraph{The reversible bound.}  A reversible heat engine between $T_\mathrm{g}$ and $T_0$ delivers $W = (1 - T_0/T_\mathrm{g})\dot Q_\mathrm{g}$; a reversible refrigerator
+between $T_\mathrm{e}$ and $T_0$ moves $\dot Q_\mathrm{e} = W\,T_\mathrm{e}/(T_0 - T_\mathrm{e})$.  Their product bounds every heat-driven refrigerator, whatever its fluid:
+\begin{equation}
+  \zeta_\mathrm{rev} = \frac{\dot Q_\mathrm{e}}{\dot Q_\mathrm{g}} = \left(1 - \frac{T_0}{T_\mathrm{g}}\right)\frac{T_\mathrm{e}}{T_0 - T_\mathrm{e}} .
+  \label{eq:cold-bound}
+\end{equation}
+The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply temperature of the low-pressure steam record and the return temperature of the cooling-water record
+(\file{data/standards/utilities/}), and $T_\mathrm{e}$ from the evaporator of the run; the two factors are those of Section~\ref{sec:heat-pump-cycle} and of the exergy of heat.
+\paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
+same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
+two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
+\paragraph{Absorption: drawn, no number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
+(\file{data/standards/parameters/Pitzer/pairs/Li-Br.dat}) and ammonia in water as a Henry constant fitted to the dilute end between 273 and 373~K
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and shows no heat ratio of one; a
+published value enters only as a quotation of a verified reference.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
+ammonia and water at generator conditions).
+\paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
+entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
+\begin{equation}
+  \zeta_\mathrm{jet} = \omega\,\frac{q_\mathrm{e}}{q_\mathrm{b}}, \label{eq:cold-jet}
+\end{equation}
+with $q_\mathrm{e}$ the cold per kg of cold vapour and $q_\mathrm{b}$ the boiler heat per kg of motive steam, both read from the run, and $\omega$ the model's.  Real motive steam expands wet, which the
+model does not carry, so $\zeta_\mathrm{jet}$ overstates the energy of the jet: an order of magnitude with a stated bias.
+Validity: the water surface is the IF97 formulation within its range (the evaporator at 278.15~K is far inside it); the bound belongs to no fluid; the jet's $\omega$ holds for a dry perfect gas and the three assumed efficiencies of the Laval chapter.
+The reference for the property surface is the IAPWS release R7-97(2012); the chapter's references were checked on 2026-12-20.
+
 \subsection{Material balance with reaction extent}
 
 For one independent reaction with stoichiometry $\boldsymbol\nu$ and

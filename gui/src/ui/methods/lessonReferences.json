@@ -6269,6 +6269,29 @@
         }
       ]
     },
+    "cold-from-heat": {
+      "references": [
+        {
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
+          "note": "The release the engine's water-and-steam equations cite: the property surface the vacuum cycle of the chapter runs on.",
+          "verified": {
+            "method": "official",
+            "evidence": "iapws.org/technical-guidance/release/IF97-Rev read (canonical page of the release): designation R7-97(2012), title, filename IF97-Rev.pdf and the description of the range of validity matched; the PDF itself was not opened (C675 R4) (record carried to cold-from-heat, C776 B1, 2026-12-20: the record is what was checked; the text was not re-read for this chapter)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of refrigeration and of the absorption cycle; cited as the place to read further, not as the source of any number of the page.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to heat-pump-cycle, C776 A1, 2026-12-19: catalogue record only; text not read) (record carried to cold-from-heat, C776 B1, 2026-12-20)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "unit-operation-principle": {
       "references": [
         {
