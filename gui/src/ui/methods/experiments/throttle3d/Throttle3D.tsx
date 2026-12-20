@@ -27,7 +27,7 @@ const SILENT = (): Record<string, never> => ({});
 const RO = D.ri + D.wall;
 
 export const THROTTLE_ROOM: RoomOptions = { benchY: 0, height: 2.0 };
-export const THROTTLE_CAMERA = { position: [0.58, 0.34, 2.5] as [number, number, number], target: [0.16, 0.2, 0] as [number, number, number], fov: 22, far: 30 };
+export const THROTTLE_CAMERA = { position: [0.46, 0.3, 1.85] as [number, number, number], target: [0.16, 0.2, 0] as [number, number, number], fov: 22, far: 30 };
 export const THROTTLE_LIGHT = { position: [-1.0, 1.3, 1.6] as [number, number, number], target: [0.16, 0.2, 0] as [number, number, number], extent: 0.9 };
 
 export function buildThrottle(kit: Kit): KitScene<ThrottleSceneState> {
