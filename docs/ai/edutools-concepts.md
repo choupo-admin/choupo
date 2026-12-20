@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 276 concepts, each with one home section, and 1503 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 283 concepts, each with one home section, and 1510 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -129,7 +129,7 @@ There are 276 concepts, each with one home section, and 1503 links to them from 
 | Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 12 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
-| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 18 chapters |
+| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 19 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
 | Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 22 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
@@ -236,8 +236,15 @@ There are 276 concepts, each with one home section, and 1503 links to them from 
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 6 chapters |
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 16 chapters |
 | Loop gain of a recycle (`loop-gain`) | loop gain | `relaxation`: Direct substitution and the loop gain (`step=direct-substitution-and-the-loop-gain`) | 1 chapters |
-| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
-| Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 6 chapters |
+| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 1 chapters |
+| Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 7 chapters |
+| mixed-integer nonlinear program (`mixed-integer-program`) | mixed-integer nonlinear programme, mixed-integer program, MINLP | `optimizers`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 1 chapters |
+| integer variable (`integer-variable`) | integer variables, integer decision, integer decisions | `optimizers`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 1 chapters |
+| continuous relaxation (`continuous-relaxation`) | relaxed problem, relaxed optimum | `optimizers`: A continuous stand-in: the relaxation (`step=a-continuous-stand-in-the-relaxation`) | 0 chapters |
+| exhaustive enumeration (`integer-enumeration`) | integer enumeration | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
+| integer neighbourhood (`integer-neighbourhood`) | integer neighbourhoods, neighbourhood of ordinary columns | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
+| global optimum (`global-optimum`) | global minimum, globally optimal | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 0 chapters |
+| local optimum (`local-optimum`) | local minimum, local optima | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 2 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
 | Held-out deviation (`held-out-deviation`) | held-out deviations | `least-squares`: Held-out deviation and acceptance band (`step=held-out-deviation-and-acceptance-band`) | 2 chapters |
 | Case folder (`case-folder`) | case folders | `case-assembly`: Layout of a case (`step=layout-of-a-case`) | 1 chapters |

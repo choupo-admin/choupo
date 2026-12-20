@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 276,
-  "linkCount": 1503,
+  "conceptCount": 283,
+  "linkCount": 1510,
   "chapterCount": 163,
   "concepts": [
     {
@@ -5153,6 +5153,10 @@
         {
           "tool": "column-control",
           "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 1
         }
       ]
     },
@@ -8858,7 +8862,12 @@
       "toolLabel": "Quadratic programming with constraints (active set)",
       "key": "convex-quadratic-programme-and-its-optimality-conditions",
       "title": "Convex quadratic programme and its optimality conditions",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "lagrange-multiplier",
@@ -8896,7 +8905,136 @@
           "marks": 1
         },
         {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
           "tool": "element-potential",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "mixed-integer-program",
+      "name": "mixed-integer nonlinear program",
+      "terms": [
+        "mixed-integer nonlinear program",
+        "mixed-integer nonlinear programme",
+        "mixed-integer program",
+        "MINLP"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "what-a-mixed-integer-nonlinear-program-is",
+      "title": "What a mixed-integer nonlinear program is",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "integer-variable",
+      "name": "integer variable",
+      "terms": [
+        "integer variable",
+        "integer variables",
+        "integer decision",
+        "integer decisions"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "what-a-mixed-integer-nonlinear-program-is",
+      "title": "What a mixed-integer nonlinear program is",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "continuous-relaxation",
+      "name": "continuous relaxation",
+      "terms": [
+        "continuous relaxation",
+        "relaxed problem",
+        "relaxed optimum"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "a-continuous-stand-in-the-relaxation",
+      "title": "A continuous stand-in: the relaxation",
+      "linkedFrom": []
+    },
+    {
+      "id": "integer-enumeration",
+      "name": "exhaustive enumeration",
+      "terms": [
+        "exhaustive enumeration",
+        "integer enumeration"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "searching-several-integer-variables",
+      "title": "Searching several integer variables",
+      "linkedFrom": []
+    },
+    {
+      "id": "integer-neighbourhood",
+      "name": "integer neighbourhood",
+      "terms": [
+        "integer neighbourhood",
+        "integer neighbourhoods",
+        "neighbourhood of ordinary columns"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "searching-several-integer-variables",
+      "title": "Searching several integer variables",
+      "linkedFrom": []
+    },
+    {
+      "id": "global-optimum",
+      "name": "global optimum",
+      "terms": [
+        "global optimum",
+        "global minimum",
+        "globally optimal"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "what-the-end-of-a-run-certifies",
+      "title": "What the end of a run certifies",
+      "linkedFrom": []
+    },
+    {
+      "id": "local-optimum",
+      "name": "local optimum",
+      "terms": [
+        "local optimum",
+        "local minimum",
+        "local optima"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "what-the-end-of-a-run-certifies",
+      "title": "What the end of a run certifies",
+      "linkedFrom": [
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
           "marks": 1
         }
       ]
@@ -14747,6 +14885,14 @@
         {
           "concept": "jacobian",
           "in": "Recycle convergence"
+        },
+        {
+          "concept": "mixed-integer-program",
+          "in": "Recycle convergence"
+        },
+        {
+          "concept": "integer-variable",
+          "in": "Recycle convergence"
         }
       ]
     },
@@ -16226,6 +16372,10 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "local-optimum",
+          "in": "Convex quadratic programme and its optimality conditions"
+        },
+        {
           "concept": "convergence-criterion",
           "in": "Step length and blocking constraint"
         },
@@ -16242,7 +16392,7 @@
     {
       "tool": "optimizers",
       "label": "Optimisation of a flowsheet",
-      "homes": 1,
+      "homes": 8,
       "marks": [
         {
           "concept": "purity",
@@ -16251,6 +16401,18 @@
         {
           "concept": "capital-cost",
           "in": "Problem statement and test landscapes"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Why half a tray cannot be simulated"
+        },
+        {
+          "concept": "kkt-conditions",
+          "in": "What the end of a run certifies"
+        },
+        {
+          "concept": "lagrange-multiplier",
+          "in": "What the end of a run certifies"
         }
       ]
     },
@@ -17144,6 +17306,10 @@
         {
           "concept": "rachford-rice-equation",
           "in": "Liquid-liquid flash from the stability test"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "Stationary pairs above the lowest Gibbs energy"
         },
         {
           "concept": "pair-parameter",
