@@ -209,7 +209,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       + "times volume flow shows that the specific gas constant, and with it the molar mass, cancels from the power: two gases at the same \\(Q\\), \\(r\\) and suction "
       + "state need nearly the same power, the mass flow being proportional to the molar mass and the head inversely proportional to it. The head is the quantity a "
       + "dynamic machine is limited by (an impeller gives a head fixed by its tip speed), and the volume flow the quantity every type is sized by. "
-      + "As the engine evaluates it: the isentropic exponent of a stage is not taken from a ratio of heat capacities but from the thermodynamic package, "
+      + "As the engine evaluates it: the {@isentropic-temperature-exponent|isentropic temperature exponent} of a stage is not taken from a ratio of heat capacities but from the thermodynamic package, "
       + "\\(a=\\ln(T_{2s}/T_1)/\\ln r\\) with \\(T_{2s}\\) the temperature at the discharge pressure and the suction entropy; the path exponent is \\(m=a/\\eta_p\\) "
       + "(so that \\(n=1/(1-m)\\)); \\(Z\\) is the arithmetic mean of the compressibility at the suction and at the discharge of the stage, each from the package's "
       + "density. The textbook form for an ideal gas of constant heat capacities, \\(a=(k-1)/k\\) with \\(k=c_p/c_v\\) and \\(Z=1\\), is the limit of these.",

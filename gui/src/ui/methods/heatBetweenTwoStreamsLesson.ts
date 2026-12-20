@@ -231,7 +231,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "counter-current flow is multiplied by a correction factor \\(F\\) below one.  When the area "
       + "is given and the outlets are unknown (rating), the same integral is written without the "
       + "outlet temperatures: the effectiveness, the duty as a fraction of the duty of an exchanger of "
-      + "infinite area, is a function of the number of transfer units and of the ratio of the heat "
+      + "infinite area, is a function of the {@number-of-transfer-units|number of transfer units} and of the ratio of the heat "
       + "capacity rates.  The two forms contain the same three relations and give the same answer.  "
       + "Where \\(U\\) or a heat capacity varies strongly along the exchanger, as when a stream "
       + "changes phase over part of the area, neither form applies to the whole: the exchanger is "

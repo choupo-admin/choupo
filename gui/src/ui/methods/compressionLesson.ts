@@ -124,6 +124,9 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Isentropic work and head",
+    defines: [
+      { id: "isentropic-temperature-exponent", name: "Isentropic temperature exponent", terms: ["isentropic temperature exponent"] },
+    ],
     body: "The reference path of an uncooled compressor is adiabatic and reversible: the entropy of the "
       + "gas is constant from the suction state to the discharge pressure.  Its end temperature "
       + "\\(T_{2s}\\) is defined by the first relation below and its work by the second.  The flowsheet "
@@ -131,7 +134,7 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
       + "suction are those of the vapour root at the overall composition, \\(T_{2s}\\) is found by a "
       + "one-dimensional solve of \\(s(T, P_2) = s_1\\), and \\(w_s\\) is an enthalpy difference.  "
       + "The unit works per mole, in J/mol; divided by the molar mass the same quantity is the isentropic "
-      + "head in J/kg.  No heat-capacity ratio enters: the exponent of an ideal-gas isentrope with "
+      + "head in J/kg.  The third relation defines the isentropic temperature exponent \\(a\\).  No heat-capacity ratio enters: the exponent of an ideal-gas isentrope with "
       + "\\(k\\) = 1.3 is used only as the starting guess of the solve.",
     formula: String.raw`s(T_{2s}, P_2) = s(T_1, P_1) = s_1,\qquad
 w_s = h(T_{2s}, P_2) - h_1,\qquad

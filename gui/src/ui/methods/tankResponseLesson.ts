@@ -105,7 +105,7 @@ export const TANK_STEPS: readonly LessonStep[] = [
     body: "Drive the tracer feed with a sinusoid instead of a step.  A linear system answers with a sinusoid "
       + "of the same frequency, with a smaller amplitude and a delay.  For the lag of Step 2 the transfer "
       + "function is \\(1/(1+\\tau s)\\), its amplitude ratio at \\(\\omega\\tau = 1\\) is \\(1/\\sqrt{2}\\) and its phase "
-      + "is \\(-45^\\circ\\).  The chapter on the Bode diagram measures exactly this point on the engine: the run "
+      + "is \\(-45^\\circ\\).  The chapter on the Bode diagram derives the {@first-order-frequency-response|frequency response of a first-order lag} and measures exactly this point on the engine: the run "
       + "below is the one that tool draws at \\(\\omega\\tau = 1\\).  Its phase is a little more negative than "
       + "\\(-45^\\circ\\), by \\(0.18^\\circ\\), because the engine holds the drive constant across each step: "
       + "the measurement carries half a step of delay, not the tank.  The step and the sinusoid are two views "

@@ -198,7 +198,10 @@ Q &= \varepsilon\, C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})
   {
     n: 4,
     title: "Number of transfer units",
-    body: "The number of transfer units is the thermal conductance of the exchanger, \\(UA\\) in "
+    defines: [
+      { id: "number-of-transfer-units", name: "Number of transfer units (NTU) of an exchanger", terms: ["NTU"] },
+    ],
+    body: "The number of transfer units, NTU, is the thermal conductance of the exchanger, \\(UA\\) in "
       + "W/K, divided by the smaller heat capacity rate.  It is the dimensionless size of the "
       + "exchanger: the area is measured against the stream that limits the exchange, so the same "
       + "exchanger has a large NTU on a small flow and a small NTU on a large one.  Doubling the "
