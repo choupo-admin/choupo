@@ -572,7 +572,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "chemical-competition": {
     quiz: COMPETITION_QUIZ, quizName: "COMPETITION_QUIZ", lesson: COMPETITION_STEPS, lessonName: "COMPETITION_STEPS",
     file: "src/ui/methods/ChemicalCompetitionTool.tsx", tool: ChemicalCompetitionTool,
-    maxQuestions: { n: 11, why: "C779 K2+K3: the four questions of steps 1-6 keep their ids; seven are added for the capital exponent, the variable share, the formula price, take-or-pay, the delivered cost, the import parity and the royalty row, each computed by a page function" },
+    maxQuestions: { n: 11, why: "C1000 K2+K3: the four questions of steps 1-6 keep their ids; seven are added for the capital exponent, the variable share, the formula price, take-or-pay, the delivered cost, the import parity and the royalty row, each computed by a page function" },
   },
   "choosing-a-model": {
     quiz: CHOOSING_QUIZ, quizName: "CHOOSING_QUIZ", lesson: CHOOSING_STEPS, lessonName: "CHOOSING_STEPS",

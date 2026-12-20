@@ -152,7 +152,7 @@ ENTRIES = [
     _e("chemicalCompetitionTable", ["gui/src/ui/methods/chemicalCompetitionTable.json"],
        [PY, "bin/curate/c779_cost_curve.py"],
        [PY, "bin/curate/c779_cost_curve.py", "--check"], "build",
-       note="C779: the eight producers of one ammonia flowsheet (cited hydrogen costs, scales), native runs of "
+       note="C1000: the eight producers of one ammonia flowsheet (cited hydrogen costs, scales), native runs of "
             "plant/ammoniaPEQ02_feasibility150bar under scalar overrides; needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("logicAndMeasurementTable", ["gui/src/ui/methods/logicAndMeasurementTable.json"],
        [PY, "bin/curate/c656_logic_measurement.py"],

@@ -901,7 +901,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
       + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
   },
-  //  C779 (2026-12-20), slice K1: how chemical companies compete; branch 6, node `economics`, after the demand.
+  //  C1000 (2026-12-20), slice K1: how chemical companies compete; branch 6, node `economics`, after the demand.
   {
     id: "chemical-competition", level: "core",
     blurb: "Cost curve, marginal producer, capacity cycle, contracts and barriers to entry.",

@@ -1,6 +1,6 @@
-# C779 -- how chemical companies compete: one plant, eight producers, one price
+# C1000 -- how chemical companies compete: one plant, eight producers, one price
 
-Design, 2026-12-19.  Item C779 of `BACKLOG.tsv` (Vítor, 2026-12-19: the
+Design, 2026-12-19.  Item C1000 of `BACKLOG.tsv` (Vítor, 2026-12-19: the
 students "parecem raposas criadas em cativeiro e que não sabem como funciona
 o mundo lá fora").  An EduTool chapter, handbook tone, engineer's point of
 view: the industry cost curve and who sets the price, the capacity cycle,
@@ -924,7 +924,7 @@ whether a declared `royalty {}` removes the allowance.
   - No attribution error was found.  The records are plausible for what
     each step cites them for, on title and abstract only, as the design
     says.
-- **The row (C779):** "o engenheiro que sabe dimensionar a fábrica tem de
+- **The row (C1000):** "o engenheiro que sabe dimensionar a fábrica tem de
   saber porque é que ela ganha ou perde dinheiro contra as outras".  The
   design answers it with a live curve and a cycle on engine numbers, which
   is the right instrument.  The risk to the row is the opposite of

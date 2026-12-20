@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  chemicalCompetition -- the chapter "How chemical companies compete" (C779, slice K1).
+  chemicalCompetition -- the chapter "How chemical companies compete" (C1000, slice K1).
 
   WHAT IS HELD, and the defect each arm would have caught.
     (a) PRODUCER C IS THE CASE: the table's row equals the case's golden rows (a table stale against

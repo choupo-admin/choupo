@@ -9,7 +9,7 @@ in full (or, for the longest rows, its open clauses), together with its design u
 
 Scope: the 14 items named by the coordinator, plus every OPEN or PARTIAL row whose title
 begins with "EduTool"/"EduTools" (C525, C588, C633, C656, C665, C666, C722, C745, C747,
-C776, C777, C778, C779). C677 is a "Motor:" row and is included because it was named.
+C776, C777, C778, C1000). C677 is a "Motor:" row and is included because it was named.
 
 Facts measured once, used below:
 * 160 `*Tool.tsx` files, and all 160 are in the handbook list that
@@ -159,7 +159,7 @@ C777 | REMAINS:
 
 C778 | CLOSE. da36f47fa8 does every clause: the diagnosis is written in the commit body, the chapter is rewritten on one thread, and the conclusion "questions to ask before signing" has seven questions, each linked to the section that answers it (SINES_QUESTIONS, blockDomId). Vítor's reading is not a clause.
 
-C779 | REMAINS (design, independent review and the architect's decisions landed: 9eca1d84bc; no `chemical-competition` entry in registry.ts):
+C1000 | REMAINS (design, independent review and the architect's decisions landed: 9eca1d84bc; no `chemical-competition` entry in registry.ts):
 - K1: steps 1-6, the industry cost curve and the marginal producer (`bin/curate/c779_cost_curve.py`, `chemicalCompetition*`, sec:chemical-competition). BUILDABLE-NOW.
 - K2: steps 7-10, including geography (decision D-5/S2-10: a freight-per-tonne knob, one ad valorem duty knob, and the two-region equilibrium solved as a transport problem). BUILDABLE-NOW.
 - K3: steps 11-13, quiz, problems, marks. BUILDABLE-NOW.
@@ -187,7 +187,7 @@ C779 | REMAINS (design, independent review and the architect's decisions landed:
 18. **C776 B0 + B1.** Case `heatPump02_water_vacuum_cycle` with closures, then chapter `cold-from-heat` in reduced form (coldFromHeat{Lesson,Facts}.ts, ColdFromHeatTool.tsx, steps B-1..B-7). It imports laval-nozzle's entrainment function and adds sec:cold-from-heat. The box saying what is not run names M1-M6.
 19. **C656 L0a, L0b, L1.** Cases `vlle12_pair_strength_one_liquid` (damaged pair, documented) and `hxWorkflow3_tube_correlation_pair`, then chapter `logic-and-measurement` steps 1-7, 10, 11, with the one-number tests against rankine-cycle, how-many-phases and column-case-study.
 20. **C666 K0a, K0b, K1.** Cases `eosLadder01_...` and activity-model copies, `bin/curate/model_appetite.py`, then chapter `choosing-a-model` steps 1-4, 7-9, 12.
-21. **C779 K1, K2, K3.** The chapter `chemical-competition` as section 8 of its design gives it, with the architect's decisions on the review: the cost curve and marginal producer, then the scale, integration and geography steps (freight and duty knobs, two-region transport problem), then the reference steps, quiz and problems.
+21. **C1000 K1, K2, K3.** The chapter `chemical-competition` as section 8 of its design gives it, with the architect's decisions on the review: the cost curve and marginal producer, then the scale, integration and geography steps (freight and duty knobs, two-region transport problem), then the reference steps, quiz and problems.
 22. **C672 G7 and C633 criterion 2** (reviewers, laptop literature). G7: a Fable reviewer reads every ILLUSTRATIVE mark of the glass column against design section 3.2, and the architect rebuilds the WASM. C633: re-read every inherited number in its primary source, or withdraw it.
 
 ## (2) Rows that can be set DONE now

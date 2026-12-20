@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   ChemicalCompetitionTool -- the chapter "How chemical companies compete"
-  (tool id `chemical-competition`; BACKLOG C779 slices K1-K3: steps 1-14, the cards of steps 7-14 in ChemicalCompetitionCards.tsx), in the
+  (tool id `chemical-competition`; BACKLOG C1000 slices K1-K3: steps 1-14, the cards of steps 7-14 in ChemicalCompetitionCards.tsx), in the
   handbook form (lessonDocument.tsx).
 
   The costs are rows of recorded native runs (chemicalCompetitionTable.json);

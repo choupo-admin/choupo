@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   The chapter "How chemical companies compete", as DATA (tool id
-  `chemical-competition`; BACKLOG C779, design
+  `chemical-competition`; BACKLOG C1000, design
   docs/design/c779-how-chemical-companies-compete.md, slice K1: steps 1-6;
   slice K2 steps 7-11 (the geography step is 11), slice K3 steps 12-14).
 

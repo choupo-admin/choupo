@@ -144,22 +144,22 @@ DOMAINS = [
     (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
      "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
      "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "
-     "(2430.4 kt/yr) is answered 'short of capacity' by the page function (C779 K1)", False),
+     "(2430.4 kt/yr) is answered 'short of capacity' by the page function (C1000 K1)", False),
     (M + "chemicalCompetitionFacts.ts", "hydrogen", 1.5, 10.0,
      "the hydrogen price of producer C runs over the grid the generator ran (1.5 to 10 EUR/kg, 18 recorded native runs, the cited range of the case's hydrogen costs reaching 8 and 10); "
-     "the engine's cash cost is linear in it over the whole grid (C779 K2)", False),
+     "the engine's cash cost is linear in it over the whole grid (C1000 K2)", False),
     (M + "chemicalCompetitionFacts.ts", "operatingRate", 0.0, 1.0,
-     "the operating rate is the engine's stream factor, a share of the year on stream, valid between 0 and 1 (the case declares 0.90); the knob runs 0.5 to 0.95 on the recorded runs (C779 K2)", False),
+     "the operating rate is the engine's stream factor, a share of the year on stream, valid between 0 and 1 (the case declares 0.90); the knob runs 0.5 to 0.95 on the recorded runs (C1000 K2)", False),
     (M + "chemicalCompetitionFacts.ts", "minPaid", 0.0, 1.0,
-     "the minimum paid share of the feed bill under a take-or-pay clause is a fraction between 0 and 1 (page arithmetic on the engine's raw-material bill); the knob runs 0.5 to 1 (C779 K2)", False),
+     "the minimum paid share of the feed bill under a take-or-pay clause is a fraction between 0 and 1 (page arithmetic on the engine's raw-material bill); the knob runs 0.5 to 1 (C1000 K2)", False),
     (M + "chemicalCompetitionFacts.ts", "freight", 0.0, None,
-     "freight per tonne cannot be negative; it is a declared input of the page with no upper physical bound, the knob runs 0 to 600 EUR/t (C779 K2)", False),
+     "freight per tonne cannot be negative; it is a declared input of the page with no upper physical bound, the knob runs 0 to 600 EUR/t (C1000 K2)", False),
     (M + "chemicalCompetitionFacts.ts", "duty", 0.0, 1.0,
-     "an ad valorem duty is a fraction of the customs value between 0 and 1; the knob runs 0 to 0.10 and the range includes zero because a real duty depends on the product, the origin and the date (C779 K2)", False),
+     "an ad valorem duty is a fraction of the customs value between 0 and 1; the knob runs 0 to 0.10 and the range includes zero because a real duty depends on the product, the origin and the date (C1000 K2)", False),
     (M + "chemicalCompetitionFacts.ts", "demandRegion1", 0.0, 2430.5,
-     "the demand of region 1 lies between zero and the production of its four producers together, 2430.4 kt/yr (chemicalCompetitionTable.json); the page function imports the excess of a larger demand (C779 K2)", False),
+     "the demand of region 1 lies between zero and the production of its four producers together, 2430.4 kt/yr (chemicalCompetitionTable.json); the page function imports the excess of a larger demand (C1000 K2)", False),
     (M + "chemicalCompetitionFacts.ts", "demandRegion2", 0.0, 3985.9,
-     "the demand of region 2 lies between zero and the production of the eight producers together, 3985.8 kt/yr; the part above its own producers' 1555.4 kt/yr is imported by the page function, and the pair of demands is checked against the total (C779 K2)", False),
+     "the demand of region 2 lies between zero and the production of the eight producers together, 3985.8 kt/yr; the part above its own producers' 1555.4 kt/yr is imported by the page function, and the pair of demands is checked against the total (C1000 K2)", False),
     (M + "ReboilerCondenserChoiceTool.tsx", "P", 0.3, 1.2,
      "the live column pressure of the reboiler chapter runs over the range in which no tray of the column weeps: "
      "MEASURED natively on column32 and column32b (bin/curate/c588_reboiler_runs.py, pressureScan: 0 weeping trays "

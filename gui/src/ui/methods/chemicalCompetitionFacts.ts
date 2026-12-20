@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   chemicalCompetitionFacts -- what the chapter "How chemical companies
-  compete" shows (BACKLOG C779, slice K1, design
+  compete" shows (BACKLOG C1000, slice K1, design
   docs/design/c779-how-chemical-companies-compete.md), read from ONE generated
   table:
 

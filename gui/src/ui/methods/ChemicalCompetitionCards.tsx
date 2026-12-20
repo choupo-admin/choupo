@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   ChemicalCompetitionCards -- the cards of steps 7 to 14 of the chapter "How
-  chemical companies compete" (BACKLOG C779, slices K2 and K3), drawn by
+  chemical companies compete" (BACKLOG C1000, slices K2 and K3), drawn by
   ChemicalCompetitionTool.tsx.
 
   Every number is an engine row of a recorded run (chemicalCompetitionTable.json),

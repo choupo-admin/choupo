@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The quiz of the chapter `chemical-competition` (BACKLOG C779 slice K1).  Every
+  The quiz of the chapter `chemical-competition` (BACKLOG C1000 slice K1).  Every
   keyed answer is COMPUTED here from the facts module (no typed key): the right
   option is the one the page functions produce, the distractors are the
   neighbouring values of the same kind.
