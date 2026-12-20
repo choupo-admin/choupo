@@ -491,7 +491,7 @@ export function efzBlocks(parts: Readonly<Record<string, React.ReactNode>>): Les
   const blocks: LessonBlock[] = EFZ_STEPS.map((s) =>
     ({ id: EFZ_SECTION_IDS[s.n - 1]!, title: s.title, pieces: [{ kind: "step", n: s.n }, bench(parts[EFZ_SECTION_IDS[s.n - 1]!])] }));
   if (parts["questions"] !== undefined) blocks.push({ id: "questions", title: "The questions of an experienced engineer", pieces: [bench(parts["questions"])] });
-  if (parts["problems"] !== undefined) blocks.push({ id: "problems", title: "Problems", pieces: [bench(parts["problems"])] });
+  if (parts["problems"] !== undefined) blocks.push({ id: "problems", title: "Open problems", pieces: [bench(parts["problems"])] });
   return blocks;
 }
 
