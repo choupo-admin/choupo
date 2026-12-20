@@ -582,7 +582,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "150 bar and 733 K in one, at 50 bar and 673 K in the other, each "
       + "5 K short of equilibrium at its outlet.  The lower temperature "
       + "favours ammonia at equilibrium and the lower pressure works "
-      + "against it; the per-pass conversion the engine reports is the net "
+      + "against it; the {@single-pass-conversion|per-pass conversion} the engine reports is the net "
       + "of both through the cases' approach-to-equilibrium model, not the "
       + "effect of pressure alone.  It is lower at 50 bar, so to make the "
       + "same product the loop circulates more gas, and the economics pass "

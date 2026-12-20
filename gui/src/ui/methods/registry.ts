@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -989,6 +989,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page"],
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
+  },
+  //  C747 (2026-12-20): the first chapter of the sub-node `recycle-purge-bypass`; golden rows of two shipped loops.
+  {
+    id: "recycle-and-purge", level: "core",
+    blurb: "Two boundaries of a loop: recycle ratio, conversion per pass, purge.",
+    label: "Recycle and purge",
+    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products, the mixer's adds the recycle and gives what the reactor is fed.  The conversion per pass divides the extent by the reactant entering the reactor, the overall conversion by the fresh reactant only; an inert leaves a loop only by its purge and rises until the purge carries out what the make-up brings; total moles are counted with a generation term; a bypass is the same splitter joined downstream.",
+    theory: "sec:conv-recycle",
   },
   //  C656 (2026-12-20): what a run proves and what it assumes; THIRD child of the node `how-choupo-works`.
   //  The laws file, the closures, entropy per unit, an assumed efficiency on the steam-cycle knob, a correlation,

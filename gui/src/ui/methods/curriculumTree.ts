@@ -113,22 +113,34 @@ export const CURRICULUM_TREE: TreeNode =
       accent: "Modelling & scale-up",
       seeAlso: [
         { tool: "logic-and-measurement", why: "Closure is not validity: a decanter whose every balance closes while the second liquid is lost." },
+        { tool: "tank-response", why: "Accumulation: the same tank with the term a steady balance sets to zero, a ramp with a pump and a first-order lag for a tracer." },
+        { tool: "reactor-balances", why: "The balance with reaction: in, out, generation and accumulation of a species in a reactor." },
+        { tool: "thermodynamic-system", why: "The mass, energy and entropy balances of a system and its boundary." },
       ],
       children: [
         { tool: "process-formulation", label: "Process formulation", why: "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet." },
         {
           id: "balance-equations", title: "Mass, species, element and energy balances",
+          intro: "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
           children: [
           ],
         },
         {
           id: "accumulation", title: "Accumulation",
+          intro: "The term a steady balance sets to zero: a tank that fills, empties or changes composition with time.  Its chapter is the entry of the branch on dynamics, the tank in time.",
           children: [
           ],
         },
         {
           id: "recycle-purge-bypass", title: "Recycle, purge and bypass",
+          intro: "A stream that returns gives a flowsheet two boundaries.  What the balance of each says: the feed of the reactor, the conversion per pass and overall, the exit of an inert by a purge, and the bypass as the same splitter joined downstream.",
           children: [
+            { tool: "recycle-and-purge", label: "Recycle and purge", why: "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass." },
+          ],
+          seeAlso: [
+            { tool: "limiting-reactant", why: "The fresh-feed ratio against the reactor-inlet ratio of a loop with a purge." },
+            { tool: "tear-streams", why: "How a loop is solved: the stream that is cut and iterated." },
+            { tool: "wegstein", why: "Acceleration of the iteration on a recycle stream." },
           ],
         },
       ],
@@ -285,25 +297,31 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "flow-in-a-line", why: "Mechanical-energy balance of a line, friction factor, fittings, gravity flow." },
             { tool: "heat-between-two-streams", why: "Energy balance of each stream, local rate equation, U from series resistances." },
             { tool: "one-flux-many-units", why: "Film coefficients, Henry constants, overall coefficients and reaction in the film." },
+            { tool: "psychro", why: "Humid-gas properties and the psychrometric chart: the state of the gas where heat and mass cross one film at once." },
+            { tool: "merkel", why: "Heat and mass at once in a cooling tower: the enthalpy driving force." },
           ],
         },
         {
           id: "momentum-transport", title: "Momentum",
+          intro: "Shear stress and the velocity profile of a fluid in a tube, and the friction factor that follows from them.  The balance of a whole line is in Fluid movement.",
           children: [
           ],
         },
         {
           id: "heat-transfer", title: "Heat transfer",
+          intro: "Conduction through a wall, convection at a film and radiation, and the resistances in series that give an overall coefficient.  The exchanger built on them is in Heating and cooling.",
           children: [
           ],
         },
         {
           id: "mass-transfer", title: "Mass transfer",
+          intro: "Diffusion, the film coefficient of each phase and the overall coefficient between two phases.  The coefficients are developed where the packed column uses them, in Absorption and extraction.",
           children: [
           ],
         },
         {
           id: "simultaneous-transport", title: "Simultaneous transport",
+          intro: "Heat and mass crossing one film at once: the wet-bulb temperature, the Lewis relation and the enthalpy driving force of a cooling tower.",
           children: [
           ],
         },
@@ -609,6 +627,9 @@ export const CURRICULUM_TREE: TreeNode =
       line: "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
       entry: "tank-response",
       accent: "Hydraulics & control",
+      seeAlso: [
+        { tool: "thermometer-trust", why: "Instrumentation: what a temperature sensor reports, its scale and the limits of agreement between two instruments." },
+      ],
       children: [
         {
           id: "tank-response-entry", title: "Response of a tank to a disturbance",
@@ -618,11 +639,13 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "identification", title: "Identification",
+          intro: "A process model read from a test on the plant: the reaction curve of a step, a gain, a time constant and a dead time, and a sequence of pulses when a step is too costly.",
           children: [
           ],
         },
         {
           id: "instrumentation", title: "Instrumentation",
+          intro: "What a loop sees and what it moves: the sensor with its range, accuracy and lag, the transmitter and the final control element.",
           children: [
           ],
         },
@@ -663,6 +686,9 @@ export const CURRICULUM_TREE: TreeNode =
       line: "Inherent safety, overpressure, the radiation and dispersion of a release, and containment.",
       entry: "process-safety",
       accent: "Process safety",
+      seeAlso: [
+        { tool: "operator-panels", why: "The alarm as a layer of protection: limits, priorities and the operator's panel." },
+      ],
       children: [
         {
           id: "inherent-safety", title: "Inherent safety",
@@ -676,6 +702,7 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "scenarios-layers", title: "Scenarios and layers of protection",
+          intro: "From a deviation to its consequence: the scenarios of a plant section and the independent layers, from the control loop and the alarm to the relief device and the bund, that stand between them.",
           children: [
           ],
         },

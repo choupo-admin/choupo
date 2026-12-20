@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 163,
+      "chapterCount": 164,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -39,6 +39,12 @@
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "recycle-and-purge",
+          "label": "Recycle and purge",
+          "why": "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass.",
+          "href": "/app/?workspace=methods&tool=recycle-and-purge"
         },
         {
           "tool": "thermodynamic-system",
@@ -1048,13 +1054,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 1,
+      "chapterCount": 2,
       "chapters": [
         {
           "tool": "process-formulation",
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "recycle-and-purge",
+          "label": "Recycle and purge",
+          "why": "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass.",
+          "href": "/app/?workspace=methods&tool=recycle-and-purge"
         }
       ],
       "toWrite": [],
@@ -1062,6 +1074,18 @@
         {
           "tool": "logic-and-measurement",
           "why": "Closure is not validity: a decanter whose every balance closes while the second liquid is lost."
+        },
+        {
+          "tool": "tank-response",
+          "why": "Accumulation: the same tank with the term a steady balance sets to zero, a ramp with a pump and a first-order lag for a tracer."
+        },
+        {
+          "tool": "reactor-balances",
+          "why": "The balance with reaction: in, out, generation and accumulation of a species in a reactor."
+        },
+        {
+          "tool": "thermodynamic-system",
+          "why": "The mass, energy and entropy balances of a system and its boundary."
         }
       ]
     },
@@ -1074,7 +1098,7 @@
         "balance-equations"
       ],
       "line": null,
-      "intro": null,
+      "intro": "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -1093,7 +1117,7 @@
         "accumulation"
       ],
       "line": null,
-      "intro": null,
+      "intro": "The term a steady balance sets to zero: a tank that fills, empties or changes composition with time.  Its chapter is the entry of the branch on dynamics, the tank in time.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -1112,15 +1136,35 @@
         "recycle-purge-bypass"
       ],
       "line": null,
-      "intro": null,
+      "intro": "A stream that returns gives a flowsheet two boundaries.  What the balance of each says: the feed of the reactor, the conversion per pass and overall, the exit of an inert by a purge, and the bypass as the same splitter joined downstream.",
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "recycle-and-purge",
+          "label": "Recycle and purge",
+          "why": "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass.",
+          "href": "/app/?workspace=methods&tool=recycle-and-purge"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "limiting-reactant",
+          "why": "The fresh-feed ratio against the reactor-inlet ratio of a loop with a purge."
+        },
+        {
+          "tool": "tear-streams",
+          "why": "How a loop is solved: the stream that is cut and iterated."
+        },
+        {
+          "tool": "wegstein",
+          "why": "Acceleration of the iteration on a recycle stream."
+        }
+      ]
     },
     {
       "id": "thermo",
@@ -2102,6 +2146,14 @@
         {
           "tool": "one-flux-many-units",
           "why": "Film coefficients, Henry constants, overall coefficients and reaction in the film."
+        },
+        {
+          "tool": "psychro",
+          "why": "Humid-gas properties and the psychrometric chart: the state of the gas where heat and mass cross one film at once."
+        },
+        {
+          "tool": "merkel",
+          "why": "Heat and mass at once in a cooling tower: the enthalpy driving force."
         }
       ]
     },
@@ -2114,7 +2166,7 @@
         "momentum-transport"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Shear stress and the velocity profile of a fluid in a tube, and the friction factor that follows from them.  The balance of a whole line is in Fluid movement.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2133,7 +2185,7 @@
         "heat-transfer"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Conduction through a wall, convection at a film and radiation, and the resistances in series that give an overall coefficient.  The exchanger built on them is in Heating and cooling.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2152,7 +2204,7 @@
         "mass-transfer"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Diffusion, the film coefficient of each phase and the overall coefficient between two phases.  The coefficients are developed where the packed column uses them, in Absorption and extraction.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2171,7 +2223,7 @@
         "simultaneous-transport"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Heat and mass crossing one film at once: the wet-bulb temperature, the Lewis relation and the enthalpy driving force of a cooling tower.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4103,7 +4155,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "thermometer-trust",
+          "why": "Instrumentation: what a temperature sensor reports, its scale and the limits of agreement between two instruments."
+        }
+      ]
     },
     {
       "id": "tank-response-entry",
@@ -4140,7 +4197,7 @@
         "identification"
       ],
       "line": null,
-      "intro": null,
+      "intro": "A process model read from a test on the plant: the reaction curve of a step, a gain, a time constant and a dead time, and a sequence of pulses when a step is too costly.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4159,7 +4216,7 @@
         "instrumentation"
       ],
       "line": null,
-      "intro": null,
+      "intro": "What a loop sees and what it moves: the sensor with its range, accuracy and lag, the transmitter and the final control element.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4326,7 +4383,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "operator-panels",
+          "why": "The alarm as a layer of protection: limits, priorities and the operator's panel."
+        }
+      ]
     },
     {
       "id": "inherent-safety",
@@ -4368,7 +4430,7 @@
         "scenarios-layers"
       ],
       "line": null,
-      "intro": null,
+      "intro": "From a deviation to its consequence: the scenarios of a plant section and the independent layers, from the control loop and the alarm to the relief device and the bund, that stand between them.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4856,7 +4918,9 @@
       "id": "thermodynamic-system",
       "home": "thermodynamics",
       "family": "thermodynamics",
-      "referencedFrom": []
+      "referencedFrom": [
+        "balances"
+      ]
     },
     {
       "id": "rankine-cycle",
@@ -4909,7 +4973,9 @@
       "id": "thermometer-trust",
       "home": "thermodynamics",
       "family": "thermodynamics",
-      "referencedFrom": []
+      "referencedFrom": [
+        "control"
+      ]
     },
     {
       "id": "property-origins",
@@ -5078,6 +5144,14 @@
     {
       "id": "tank-response",
       "home": "tank-response-entry",
+      "family": null,
+      "referencedFrom": [
+        "balances"
+      ]
+    },
+    {
+      "id": "recycle-and-purge",
+      "home": "recycle-purge-bypass",
       "family": null,
       "referencedFrom": []
     },
@@ -5274,6 +5348,7 @@
       "family": "drying",
       "referencedFrom": [
         "mixtures-phase-equilibrium",
+        "modelling",
         "heat"
       ]
     },
@@ -5432,7 +5507,9 @@
       "id": "merkel",
       "home": "heat",
       "family": "heat",
-      "referencedFrom": []
+      "referencedFrom": [
+        "modelling"
+      ]
     },
     {
       "id": "rayleigh",
@@ -5470,7 +5547,9 @@
       "id": "reactor-balances",
       "home": "reactors",
       "family": "reactors",
-      "referencedFrom": []
+      "referencedFrom": [
+        "balances"
+      ]
     },
     {
       "id": "levenspiel",
@@ -5511,6 +5590,7 @@
       "home": "ideal-reactors",
       "family": "reactors",
       "referencedFrom": [
+        "recycle-purge-bypass",
         "flowsheets"
       ]
     },
@@ -5653,7 +5733,9 @@
       "id": "operator-panels",
       "home": "alarms-diagnosis",
       "family": "alarms-diagnosis",
-      "referencedFrom": []
+      "referencedFrom": [
+        "safety"
+      ]
     },
     {
       "id": "data-reconciliation",
@@ -5667,7 +5749,9 @@
       "id": "tear-streams",
       "home": "flowsheets",
       "family": "flowsheets",
-      "referencedFrom": []
+      "referencedFrom": [
+        "recycle-purge-bypass"
+      ]
     },
     {
       "id": "linear-algebra-without-pain",
@@ -5685,7 +5769,9 @@
       "id": "wegstein",
       "home": "flowsheets",
       "family": "flowsheets",
-      "referencedFrom": []
+      "referencedFrom": [
+        "recycle-purge-bypass"
+      ]
     },
     {
       "id": "active-set-qp",

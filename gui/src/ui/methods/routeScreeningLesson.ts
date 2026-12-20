@@ -159,7 +159,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "falls as the pressure rises and the extent at which \\(Q=K\\) rises with it. Each reaction is exothermic, so by the {@vant-hoff-equation|van 't Hoff} "
       + "relation \\(K\\) falls as the temperature rises, and the conversion with it. A conversion below one is not a verdict on the route: "
       + "unreacted feed is separated and recycled at a cost in flow, compression and separation, which the next level of design prices, "
-      + "and with recycle the consumption of raw material is set by the selectivity and the losses, not by the conversion per pass. "
+      + "and with recycle the consumption of raw material is set by the selectivity and the losses, not by the {@single-pass-conversion|conversion per pass}. "
       + "A conversion of \\(10^{-6}\\) would end the route; a conversion of one half does not.",
     derivation: [
       { step: "The equilibrium constant is the exponential of the standard Gibbs energy of reaction, the sum of the standard Gibbs energies of the species over the coefficients (ideal gas, 1 bar).",

@@ -77,6 +77,8 @@ import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
+import { RecycleAndPurgeTool } from "../src/ui/methods/RecycleAndPurgeTool.js";
+import { RECYCLE_QUIZ, RECYCLE_STEPS } from "../src/ui/methods/recycleAndPurgeLesson.js";
 import { LogicAndMeasurementTool } from "../src/ui/methods/LogicAndMeasurementTool.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { createElement, type FunctionComponent } from "react";
@@ -585,6 +587,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "logic-and-measurement": {
     quiz: LOGIC_QUIZ, quizName: "LOGIC_QUIZ", lesson: LOGIC_STEPS, lessonName: "LOGIC_STEPS",
     file: "src/ui/methods/LogicAndMeasurementTool.tsx", tool: LogicAndMeasurementTool,
+  },
+  "recycle-and-purge": {
+    quiz: RECYCLE_QUIZ, quizName: "RECYCLE_QUIZ", lesson: RECYCLE_STEPS, lessonName: "RECYCLE_STEPS",
+    file: "src/ui/methods/RecycleAndPurgeTool.tsx", tool: RecycleAndPurgeTool,
   },
   "tank-response": {
     quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",
