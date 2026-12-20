@@ -424,3 +424,12 @@ Every finding of the review is accepted.  What changes in the build:
   S2b (quiz, problems, limits, homes, Theory Guide, guides), S3 (glass scene),
   S3b (go-live), S4 (steam, after E1).  The five drifted line citations of
   the review are corrected by S1a.
+
+**Addendum to R3 (2026-12-20, after S1a).**  The `whole` reference unit sits
+in the same flowsheet, so `globalEnergyBoundary` counts it with the chain
+(stages01: 23.333 kW).  The chain's total has no engine home today.  Request
+E4 to the engine session: an energy boundary over a NAMED set of units (W_shaft,
+Q_heat, residual).  Until it lands, the chain total is the sum of the stage
+`W_shaft_kW` rows in ONE tagged function, written once in the generator for
+recorded rows and once in TypeScript for live runs, the two tested equal, and
+the boundary row is not shown on the page.

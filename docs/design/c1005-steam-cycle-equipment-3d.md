@@ -630,3 +630,56 @@ geometry variant: refused), `cond2` (copy of `condenser01_film_nusselt` at
 * The session branch does not merge cleanly into the lote-42 base (C1004,
   section 9); this design was written on a branch cut from the session
   branch itself.
+
+## Architect's decisions (2026-12-20, on docs/reviews/2026-12-20-c1005-design-review.md)
+
+Every finding of the review is accepted.  What changes in the build:
+
+* **R1.**  The deaerator's steam is fixed by its pressure and a state that
+  follows it (saturated or a declared superheat), never by a fixed 420 K; the
+  pressure knob's domain is measured by the builder (a run whose vent is
+  empty is outside it).
+* **R2.**  `condenser03` is the two-zone flowsheet of the review (main zone,
+  air-cooling zone, hotwell); experiment 4 reads the hotwell of that
+  flowsheet, not a whole cooled condensate.
+* **R3.**  C1008 is restated: the alarm is a test on TEMPERATURES at the ends
+  of a heat wire under a declared arrangement (counter- or co-current), with
+  the entropy of the pair as a second row; the review's 1.39 and 1.36 mol/s
+  rows (stack below the feedwater, entropy still positive) are its witnesses;
+  Main measures the 17 wired cases before switching it on.
+* **R4.**  Boiler experiment 2 waits for C1008.  Until then the gas-flow knob
+  has a measured floor, a tested guard that does not draw below it, and one
+  recorded crossed row is shown as an exhibit of what the engine does NOT yet
+  catch.
+* **R5.**  The boiler bench is a heat-recovery steam generator on a declared
+  gas (named so, no furnace drawn, no "fuel saved" sentence); the stack
+  temperature is a first-law result; a fired boiler waits for E3 and a
+  combustion case.  Pinch, approach and circulation ratio wait for a primary
+  text read in hand.
+* **R6/R7.**  The shipped deaerator runs inside the Henry window (1.0 bar,
+  steam at saturation; the review's 372.71 K, 7.6 µg/kg); the pressure
+  experiment waits for E7 (an advisory that names the converged temperature)
+  or is cut.
+* **R8/R9.**  Blowdown is the drum of the review (`outletQuality 0.98` plus an
+  `adiabaticFlash`, a named blowdown stream); nothing consumes the
+  economiser's `subcool 5 K` workaround as physics: experiment 1 reads
+  `Q_latent_kW`, and a recorded row at `rankine05`'s feedwater state is
+  tested equal to its golden boiler duty.  Both workarounds are named limits
+  that leave with C1007.
+* **R10/R11.**  Mass-basis numbers (µg/kg) are divided in the GENERATOR for
+  recorded rows; live runs show mol fractions until the engine gives a mass
+  basis (new request E9).  E6 is dropped.  Residual oxygen is framed as "left
+  by one equilibrium contact at this vent"; the lesson the engine proves is
+  residual inversely proportional to the vent; one contact zone is drawn, not
+  trays; no guarantee figure.
+* **R12.**  Engine requests restated as the review proposes: E1 = C1007 with
+  the six `outletState saturatedLiquid` cases as its delta; E3 per-stream IF97,
+  full reach; E5 split; E8 four rows; E9 mass basis of streams.
+* **R13.**  Condenser bench A ships just under the 20.9 m^2 the engine names;
+  no mist is drawn on a wet exhaust (not measured); the card says the coolant
+  side controls at the defaults.
+* **R14.**  Slices: S1a boiler, S1b condensers and deaerator, S1c generator,
+  table, facts, live-override and WASM-time calls first; then S2 (chapter),
+  S3 (scenes), S4 (go-live).  `check_one_number` and a knob-corner test are in
+  every acceptance; PDFs rebuilt in the slice that adds Theory text.  The
+  review's four file:line corrections and finding 15 are done by S1a.
