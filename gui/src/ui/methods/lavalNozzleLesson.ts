@@ -27,6 +27,7 @@
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep, SymbolGloss } from "./lessonStep.js";
+import type { Regime } from "./lavalNozzle.js";
 export type { LessonStep, SymbolGloss };
 
 export const LAVAL_OPENING = "A gas that expands from a vessel through a short passage converts "
@@ -347,8 +348,10 @@ export const LAVAL_LIMITS: readonly LessonLimit[] = [
     title: "One-dimensional, frictionless, adiabatic.",
     body: "The flow is uniform over each section, without wall friction and without heat exchange, "
       + "and the shock is normal and of no thickness.  A real diverging section separates under a "
-      + "strong adverse pressure, so the shock inside it is a system of oblique shocks; the "
-      + "over- and under-expanded jets are named here and not drawn.",
+      + "strong adverse pressure, so the shock inside it is a system of oblique shocks.  The jets "
+      + "outside the exit are drawn as SCHEMATICS: the kind of wave (oblique shocks for the "
+      + "over-expanded jet, expansion fans for the under-expanded one) follows the regime, while "
+      + "the positions and the angles of the waves are drawn by hand and carry no computed value.",
   },
   {
     id: "ejector-model",
@@ -376,3 +379,15 @@ export const LAVAL_LIMITS: readonly LessonLimit[] = [
       + "computed.",
   },
 ];
+
+/** What the figure draws outside the exit plane, per regime (C673): a SCHEMATIC whose kind of wave
+ *  follows `nozzleState(...).regime`, the regime the boundaries p_b1, p_b2, p_b3 of `backLimits`
+ *  decide.  Nothing is computed here: a table of words.  The sentence is the one the step shows. */
+export type JetKind = "obliqueShocks" | "expansionFans" | "parallel" | "none";
+export const JET_SCHEMATIC: Readonly<Record<Regime, { kind: JetKind; sentence: string }>> = {
+  subsonic: { kind: "none", sentence: "Subsonic throughout, the exit flow leaves at the back pressure and the stream outside shows no wave." },
+  shockInside: { kind: "none", sentence: "The normal shock stands inside the diverging part, the exit flow is subsonic and leaves at the back pressure, so the stream outside shows no wave." },
+  overexpanded: { kind: "obliqueShocks", sentence: "Over-expanded: the jet leaves below the back pressure, narrows outside and is compressed by oblique shocks that start at the lips of the exit." },
+  design: { kind: "parallel", sentence: "Design condition: the jet leaves at the back pressure and stays parallel, without waves." },
+  underexpanded: { kind: "expansionFans", sentence: "Under-expanded: the jet leaves above the back pressure and expands outside through fans that start at the lips of the exit, so the jet swells." },
+};
